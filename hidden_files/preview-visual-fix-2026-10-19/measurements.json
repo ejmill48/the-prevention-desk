@@ -1,0 +1,256 @@
+{
+  "home-dark-390": {
+    "bodyBg": "rgb(232, 236, 240)",
+    "colorScheme": "light",
+    "docScrollW": 390,
+    "innerW": 390,
+    "h1Text": "Pass the exam. Work the code.",
+    "h1Color": "rgb(255, 255, 255)",
+    "h1Contrast": "1.19",
+    "tracks": [
+      {
+        "label": "FIREFIGHTER",
+        "fontSize": "10.92px",
+        "bScrollW": 75,
+        "bClientW": 75,
+        "contained": true
+      },
+      {
+        "label": "EMT",
+        "fontSize": "10.92px",
+        "bScrollW": 75,
+        "bClientW": 75,
+        "contained": true
+      },
+      {
+        "label": "HAZMAT",
+        "fontSize": "10.92px",
+        "bScrollW": 75,
+        "bClientW": 75,
+        "contained": true
+      },
+      {
+        "label": "FIRE INSPECTOR",
+        "fontSize": "10.92px",
+        "bScrollW": 75,
+        "bClientW": 75,
+        "contained": true
+      }
+    ],
+    ".tabs": {
+      "scrollW": 981,
+      "clientW": 390,
+      "scrollable": true,
+      "mask": true
+    },
+    ".certbar": {
+      "scrollW": 1702,
+      "clientW": 390,
+      "scrollable": true,
+      "mask": true
+    },
+    "matchDark": true
+  },
+  "home-light-390": {
+    "bodyBg": "rgb(232, 236, 240)",
+    "colorScheme": "light",
+    "docScrollW": 390,
+    "innerW": 390,
+    "h1Text": "Pass the exam. Work the code.",
+    "h1Color": "rgb(255, 255, 255)",
+    "h1Contrast": "1.19",
+    "tracks": [
+      {
+        "label": "FIREFIGHTER",
+        "fontSize": "10.92px",
+        "bScrollW": 75,
+        "bClientW": 75,
+        "contained": true
+      },
+      {
+        "label": "EMT",
+        "fontSize": "10.92px",
+        "bScrollW": 75,
+        "bClientW": 75,
+        "contained": true
+      },
+      {
+        "label": "HAZMAT",
+        "fontSize": "10.92px",
+        "bScrollW": 75,
+        "bClientW": 75,
+        "contained": true
+      },
+      {
+        "label": "FIRE INSPECTOR",
+        "fontSize": "10.92px",
+        "bScrollW": 75,
+        "bClientW": 75,
+        "contained": true
+      }
+    ],
+    ".tabs": {
+      "scrollW": 981,
+      "clientW": 390,
+      "scrollable": true,
+      "mask": true
+    },
+    ".certbar": {
+      "scrollW": 1702,
+      "clientW": 390,
+      "scrollable": true,
+      "mask": true
+    },
+    "matchDark": false
+  },
+  "home-dark-360": {
+    "bodyBg": "rgb(232, 236, 240)",
+    "colorScheme": "light",
+    "docScrollW": 360,
+    "innerW": 360,
+    "h1Text": "Pass the exam. Work the code.",
+    "h1Color": "rgb(255, 255, 255)",
+    "h1Contrast": "1.19",
+    "tracks": [
+      {
+        "label": "FIREFIGHTER",
+        "fontSize": "10.08px",
+        "bScrollW": 69,
+        "bClientW": 69,
+        "contained": true
+      },
+      {
+        "label": "EMT",
+        "fontSize": "10.08px",
+        "bScrollW": 69,
+        "bClientW": 69,
+        "contained": true
+      },
+      {
+        "label": "HAZMAT",
+        "fontSize": "10.08px",
+        "bScrollW": 69,
+        "bClientW": 69,
+        "contained": true
+      },
+      {
+        "label": "FIRE INSPECTOR",
+        "fontSize": "10.08px",
+        "bScrollW": 69,
+        "bClientW": 69,
+        "contained": true
+      }
+    ],
+    ".tabs": {
+      "scrollW": 977,
+      "clientW": 360,
+      "scrollable": true,
+      "mask": true
+    },
+    ".certbar": {
+      "scrollW": 1698,
+      "clientW": 360,
+      "scrollable": true,
+      "mask": true
+    },
+    "matchDark": true
+  },
+  "home-dark-430": {
+    "bodyBg": "rgb(232, 236, 240)",
+    "colorScheme": "light",
+    "docScrollW": 430,
+    "innerW": 430,
+    "h1Text": "Pass the exam. Work the code.",
+    "h1Color": "rgb(255, 255, 255)",
+    "h1Contrast": "1.19",
+    "tracks": [
+      {
+        "label": "FIREFIGHTER",
+        "fontSize": "12.04px",
+        "bScrollW": 84,
+        "bClientW": 84,
+        "contained": true
+      },
+      {
+        "label": "EMT",
+        "fontSize": "12.04px",
+        "bScrollW": 84,
+        "bClientW": 84,
+        "contained": true
+      },
+      {
+        "label": "HAZMAT",
+        "fontSize": "12.04px",
+        "bScrollW": 84,
+        "bClientW": 84,
+        "contained": true
+      },
+      {
+        "label": "FIRE INSPECTOR",
+        "fontSize": "12.04px",
+        "bScrollW": 84,
+        "bClientW": 84,
+        "contained": true
+      }
+    ],
+    ".tabs": {
+      "scrollW": 985,
+      "clientW": 430,
+      "scrollable": true,
+      "mask": true
+    },
+    ".certbar": {
+      "scrollW": 1707,
+      "clientW": 430,
+      "scrollable": true,
+      "mask": true
+    },
+    "matchDark": true
+  },
+  "profession-dark-390": {
+    "bodyBg": "rgb(232, 236, 240)",
+    "colorScheme": "light",
+    "docScrollW": 390,
+    "innerW": 390,
+    "h1Text": "🧭 The Profession",
+    "h1Color": "rgb(32, 38, 45)",
+    "h1Contrast": "12.85",
+    "tracks": [],
+    ".tabs": {
+      "scrollW": 981,
+      "clientW": 390,
+      "scrollable": true,
+      "mask": true
+    },
+    ".certbar": {
+      "scrollW": 1702,
+      "clientW": 390,
+      "scrollable": true,
+      "mask": true
+    },
+    "matchDark": true
+  },
+  "profession-light-390": {
+    "bodyBg": "rgb(232, 236, 240)",
+    "colorScheme": "light",
+    "docScrollW": 390,
+    "innerW": 390,
+    "h1Text": "🧭 The Profession",
+    "h1Color": "rgb(32, 38, 45)",
+    "h1Contrast": "12.85",
+    "tracks": [],
+    ".tabs": {
+      "scrollW": 981,
+      "clientW": 390,
+      "scrollable": true,
+      "mask": true
+    },
+    ".certbar": {
+      "scrollW": 1702,
+      "clientW": 390,
+      "scrollable": true,
+      "mask": true
+    },
+    "matchDark": false
+  }
+}

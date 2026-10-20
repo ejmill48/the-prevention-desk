@@ -1,0 +1,3815 @@
+{
+  "meta": {
+    "browser": "HeadlessChrome/152.0.7977.82",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/152.0.7977.82 Safari/537.36"
+  },
+  "pages": {
+    "static-home-390": {
+      "url": "file:///home/hatch/workspace/tmp-build/keep-going-mirror/static/index.html",
+      "viewport": "390x844",
+      "base": {
+        "innerW": 390,
+        "innerH": 844,
+        "scrollW": 390,
+        "bodyScrollW": 390,
+        "scrollH": 25519,
+        "title": "Exam Prep for Firefighters, EMTs & Fire Inspectors — The Prevention Desk",
+        "ready": "complete",
+        "bodyBg": "rgb(232, 236, 240)"
+      },
+      "header": {
+        "headerRect": {
+          "top": 0,
+          "bottom": 99.9,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 99.9
+        },
+        "headerPos": "sticky",
+        "headerRowRect": {
+          "top": 12,
+          "bottom": 84.9,
+          "left": 15.6,
+          "right": 374.4,
+          "width": 358.8,
+          "height": 72.9
+        },
+        "tabsRect": {
+          "top": 99.9,
+          "bottom": 155.9,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "tabsPos": "static",
+        "certbarRect": {
+          "top": 155.9,
+          "bottom": 211.9,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "certbarPos": "static",
+        "chromeUnion": {
+          "top": 0,
+          "bottom": 211.9,
+          "height": 211.9
+        },
+        "chipRect": {
+          "top": 26.5,
+          "bottom": 70.5,
+          "left": 15.6,
+          "right": 114.6,
+          "width": 99,
+          "height": 44
+        },
+        "chipText": "StationBack to the Station",
+        "short": {
+          "display": "block",
+          "visibility": "visible",
+          "w": 49,
+          "text": "Station"
+        },
+        "full": {
+          "display": "none",
+          "visibility": "visible",
+          "w": 0,
+          "text": "Back to the Station"
+        },
+        "chipSvgCount": 1,
+        "doorCands": [],
+        "headerHTMLStart": "<header><div class=\"header-row\"><a class=\"station-chip\" href=\"index.html\" aria-label=\"Back to the Station\" title=\"Back to the Station\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3.5 20.5v-8.7L12 4.2l8.5 7.6v8.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\">"
+      },
+      "cta": {
+        "heroRect": {
+          "top": 335.9,
+          "bottom": 1167.8,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 831.8,
+          "text": "Pass the exam.Work the code. This is the Station — the Desk'",
+          "cls": "hero",
+          "href": null
+        },
+        "h1": {
+          "top": 369.9,
+          "bottom": 447.2,
+          "left": 20,
+          "right": 370,
+          "width": 350,
+          "height": 77.3,
+          "text": "Pass the exam.Work the code.",
+          "cls": "",
+          "href": null
+        },
+        "ctas": [
+          {
+            "top": 843.1,
+            "bottom": 896.7,
+            "left": 20,
+            "right": 274.5,
+            "width": 254.5,
+            "height": 53.6,
+            "text": "Get the free sample pack",
+            "cls": "cta",
+            "href": "sample-pack.html"
+          },
+          {
+            "top": 848.1,
+            "bottom": 929.7,
+            "left": 20,
+            "right": 327.1,
+            "width": 307.1,
+            "height": 81.6,
+            "text": "See products & prices",
+            "cls": "gbtn",
+            "href": "products.html"
+          },
+          {
+            "top": 1013.4,
+            "bottom": 1059,
+            "left": 20,
+            "right": 323.3,
+            "width": 303.3,
+            "height": 45.6,
+            "text": "Join free — email only — and save your sample results →",
+            "cls": "",
+            "href": "profile.html"
+          }
+        ],
+        "row": {
+          "primary": {
+            "top": 843.1,
+            "bottom": 896.7,
+            "left": 20,
+            "right": 274.5,
+            "width": 254.5,
+            "height": 53.6,
+            "text": "Get the free sample pack",
+            "cls": "cta",
+            "href": "sample-pack.html"
+          },
+          "siblings": [
+            {
+              "top": 843.1,
+              "bottom": 896.7,
+              "left": 20,
+              "right": 274.5,
+              "width": 254.5,
+              "height": 53.6,
+              "text": "Get the free sample pack",
+              "cls": "cta",
+              "href": "sample-pack.html"
+            },
+            {
+              "top": 848.1,
+              "bottom": 929.7,
+              "left": 20,
+              "right": 327.1,
+              "width": 307.1,
+              "height": 81.6,
+              "text": "See products & prices",
+              "cls": "gbtn",
+              "href": "products.html"
+            }
+          ],
+          "parentTag": "DIV",
+          "parentCls": "hero",
+          "rowBottom": 929.7
+        }
+      },
+      "overflowEls": [],
+      "screenshot": "static-index-390x844.png"
+    },
+    "static-home-360": {
+      "url": "file:///home/hatch/workspace/tmp-build/keep-going-mirror/static/index.html",
+      "viewport": "360x800",
+      "base": {
+        "innerW": 360,
+        "innerH": 800,
+        "scrollW": 360,
+        "bodyScrollW": 360,
+        "scrollH": 26847,
+        "title": "Exam Prep for Firefighters, EMTs & Fire Inspectors — The Prevention Desk",
+        "ready": "complete",
+        "bodyBg": "rgb(232, 236, 240)"
+      },
+      "header": {
+        "headerRect": {
+          "top": 0,
+          "bottom": 94.5,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 94.5
+        },
+        "headerPos": "sticky",
+        "headerRowRect": {
+          "top": 12,
+          "bottom": 79.5,
+          "left": 14.4,
+          "right": 345.6,
+          "width": 331.2,
+          "height": 67.5
+        },
+        "tabsRect": {
+          "top": 94.5,
+          "bottom": 150.5,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "tabsPos": "static",
+        "certbarRect": {
+          "top": 150.5,
+          "bottom": 206.5,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "certbarPos": "static",
+        "chromeUnion": {
+          "top": 0,
+          "bottom": 206.5,
+          "height": 206.5
+        },
+        "chipRect": {
+          "top": 23.8,
+          "bottom": 67.8,
+          "left": 14.4,
+          "right": 113.4,
+          "width": 99,
+          "height": 44
+        },
+        "chipText": "StationBack to the Station",
+        "short": {
+          "display": "block",
+          "visibility": "visible",
+          "w": 49,
+          "text": "Station"
+        },
+        "full": {
+          "display": "none",
+          "visibility": "visible",
+          "w": 0,
+          "text": "Back to the Station"
+        },
+        "chipSvgCount": 1,
+        "doorCands": [],
+        "headerHTMLStart": "<header><div class=\"header-row\"><a class=\"station-chip\" href=\"index.html\" aria-label=\"Back to the Station\" title=\"Back to the Station\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3.5 20.5v-8.7L12 4.2l8.5 7.6v8.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\">"
+      },
+      "cta": {
+        "heroRect": {
+          "top": 330.5,
+          "bottom": 1209.9,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 879.4,
+          "text": "Pass the exam.Work the code. This is the Station — the Desk'",
+          "cls": "hero",
+          "href": null
+        },
+        "h1": {
+          "top": 364.5,
+          "bottom": 441.8,
+          "left": 20,
+          "right": 340,
+          "width": 320,
+          "height": 77.3,
+          "text": "Pass the exam.Work the code.",
+          "cls": "",
+          "href": null
+        },
+        "ctas": [
+          {
+            "top": 862.2,
+            "bottom": 915.8,
+            "left": 20,
+            "right": 274.5,
+            "width": 254.5,
+            "height": 53.6,
+            "text": "Get the free sample pack",
+            "cls": "cta",
+            "href": "sample-pack.html"
+          },
+          {
+            "top": 867.2,
+            "bottom": 948.8,
+            "left": 20,
+            "right": 327.1,
+            "width": 307.1,
+            "height": 81.6,
+            "text": "See products & prices",
+            "cls": "gbtn",
+            "href": "products.html"
+          },
+          {
+            "top": 1032.5,
+            "bottom": 1078.1,
+            "left": 20,
+            "right": 323.3,
+            "width": 303.3,
+            "height": 45.6,
+            "text": "Join free — email only — and save your sample results →",
+            "cls": "",
+            "href": "profile.html"
+          }
+        ],
+        "row": {
+          "primary": {
+            "top": 862.2,
+            "bottom": 915.8,
+            "left": 20,
+            "right": 274.5,
+            "width": 254.5,
+            "height": 53.6,
+            "text": "Get the free sample pack",
+            "cls": "cta",
+            "href": "sample-pack.html"
+          },
+          "siblings": [
+            {
+              "top": 862.2,
+              "bottom": 915.8,
+              "left": 20,
+              "right": 274.5,
+              "width": 254.5,
+              "height": 53.6,
+              "text": "Get the free sample pack",
+              "cls": "cta",
+              "href": "sample-pack.html"
+            },
+            {
+              "top": 867.2,
+              "bottom": 948.8,
+              "left": 20,
+              "right": 327.1,
+              "width": 307.1,
+              "height": 81.6,
+              "text": "See products & prices",
+              "cls": "gbtn",
+              "href": "products.html"
+            }
+          ],
+          "parentTag": "DIV",
+          "parentCls": "hero",
+          "rowBottom": 948.8
+        }
+      },
+      "overflowEls": [],
+      "screenshot": "static-index-360x800.png"
+    },
+    "static-home-480": {
+      "url": "file:///home/hatch/workspace/tmp-build/keep-going-mirror/static/index.html",
+      "viewport": "480x844",
+      "base": {
+        "innerW": 480,
+        "innerH": 844,
+        "scrollW": 480,
+        "bodyScrollW": 480,
+        "scrollH": 22831,
+        "title": "Exam Prep for Firefighters, EMTs & Fire Inspectors — The Prevention Desk",
+        "ready": "complete",
+        "bodyBg": "rgb(232, 236, 240)"
+      },
+      "header": {
+        "headerRect": {
+          "top": 0,
+          "bottom": 75.6,
+          "left": 0,
+          "right": 480,
+          "width": 480,
+          "height": 75.6
+        },
+        "headerPos": "sticky",
+        "headerRowRect": {
+          "top": 12,
+          "bottom": 60.6,
+          "left": 19.2,
+          "right": 460.8,
+          "width": 441.6,
+          "height": 48.6
+        },
+        "tabsRect": {
+          "top": 75.6,
+          "bottom": 131.6,
+          "left": 0,
+          "right": 480,
+          "width": 480,
+          "height": 56
+        },
+        "tabsPos": "static",
+        "certbarRect": {
+          "top": 131.6,
+          "bottom": 187.6,
+          "left": 0,
+          "right": 480,
+          "width": 480,
+          "height": 56
+        },
+        "certbarPos": "static",
+        "chromeUnion": {
+          "top": 0,
+          "bottom": 187.6,
+          "height": 187.6
+        },
+        "chipRect": {
+          "top": 14.3,
+          "bottom": 58.3,
+          "left": 19.2,
+          "right": 118.2,
+          "width": 99,
+          "height": 44
+        },
+        "chipText": "StationBack to the Station",
+        "short": {
+          "display": "block",
+          "visibility": "visible",
+          "w": 49,
+          "text": "Station"
+        },
+        "full": {
+          "display": "none",
+          "visibility": "visible",
+          "w": 0,
+          "text": "Back to the Station"
+        },
+        "chipSvgCount": 1,
+        "doorCands": [],
+        "headerHTMLStart": "<header><div class=\"header-row\"><a class=\"station-chip\" href=\"index.html\" aria-label=\"Back to the Station\" title=\"Back to the Station\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3.5 20.5v-8.7L12 4.2l8.5 7.6v8.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\">"
+      },
+      "overflowEls": []
+    },
+    "static-home-721": {
+      "url": "file:///home/hatch/workspace/tmp-build/keep-going-mirror/static/index.html",
+      "viewport": "721x844",
+      "base": {
+        "innerW": 908,
+        "innerH": 1062,
+        "scrollW": 908,
+        "bodyScrollW": 907,
+        "scrollH": 19637,
+        "title": "Exam Prep for Firefighters, EMTs & Fire Inspectors — The Prevention Desk",
+        "ready": "complete",
+        "bodyBg": "rgb(232, 236, 240)"
+      },
+      "header": {
+        "headerRect": {
+          "top": 0,
+          "bottom": 187.2,
+          "left": 0,
+          "right": 721,
+          "width": 721,
+          "height": 187.2
+        },
+        "headerPos": "sticky",
+        "headerRowRect": {
+          "top": 18,
+          "bottom": 83.3,
+          "left": 43.3,
+          "right": 677.8,
+          "width": 634.5,
+          "height": 65.3
+        },
+        "tabsRect": {
+          "top": 187.2,
+          "bottom": 295.8,
+          "left": 0,
+          "right": 721,
+          "width": 721,
+          "height": 108.6
+        },
+        "tabsPos": "static",
+        "certbarRect": {
+          "top": 295.8,
+          "bottom": 581.8,
+          "left": 0,
+          "right": 721,
+          "width": 721,
+          "height": 286
+        },
+        "certbarPos": "static",
+        "chromeUnion": {
+          "top": 0,
+          "bottom": 581.8,
+          "height": 581.8
+        },
+        "chipRect": {
+          "top": 28.6,
+          "bottom": 72.6,
+          "left": 43.3,
+          "right": 232,
+          "width": 188.8,
+          "height": 44
+        },
+        "chipText": "StationBack to the Station",
+        "short": {
+          "display": "none",
+          "visibility": "visible",
+          "w": 0,
+          "text": "Station"
+        },
+        "full": {
+          "display": "block",
+          "visibility": "visible",
+          "w": 134.8,
+          "text": "Back to the Station"
+        },
+        "chipSvgCount": 1,
+        "doorCands": [],
+        "headerHTMLStart": "<header><div class=\"header-row\"><a class=\"station-chip\" href=\"index.html\" aria-label=\"Back to the Station\" title=\"Back to the Station\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3.5 20.5v-8.7L12 4.2l8.5 7.6v8.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\">"
+      },
+      "overflowEls": []
+    },
+    "app-home-390": {
+      "url": "file:///home/hatch/workspace/tmp-build/keep-going-mirror/app/index.html",
+      "viewport": "390x844",
+      "base": {
+        "innerW": 390,
+        "innerH": 844,
+        "scrollW": 390,
+        "bodyScrollW": 390,
+        "scrollH": 20171,
+        "title": "The Prevention Desk App — Firefighter, EMT & Fire Inspector Exam Prep",
+        "ready": "complete",
+        "bodyBg": "rgb(232, 236, 240)"
+      },
+      "header": {
+        "headerRect": {
+          "top": 156.9,
+          "bottom": 385.3,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 228.4
+        },
+        "headerPos": "sticky",
+        "headerRowRect": null,
+        "tabsRect": null,
+        "tabsPos": null,
+        "certbarRect": null,
+        "certbarPos": null,
+        "chromeUnion": {
+          "top": 156.9,
+          "bottom": 385.3,
+          "height": 228.4
+        },
+        "chipRect": null,
+        "chipText": null,
+        "short": null,
+        "full": null,
+        "chipSvgCount": null,
+        "doorCands": [],
+        "headerHTMLStart": "<header><svg viewBox=\"0 0 240 240\" width=\"52\" height=\"52\" class=\"mark\" aria-hidden=\"true\"><path d=\"M120 10 C157 10 191 24 204 42 L204 115 C204 171 168 207 120 226 C72 207 36 171 36 115 L36 42 C49 24 83 10 120 10 Z\" fill=\"#B3271E\"></path><path d=\"M120 44 C129 60 142 75 142 96 C142 115 132 128 120 134"
+      },
+      "cta": {
+        "heroRect": {
+          "top": 509.3,
+          "bottom": 1319.1,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 809.8,
+          "text": "Pass the exam.Work the code. This is the Station — the Desk'",
+          "cls": "hero",
+          "href": null
+        },
+        "h1": {
+          "top": 543.3,
+          "bottom": 620.5,
+          "left": 20,
+          "right": 370,
+          "width": 350,
+          "height": 77.3,
+          "text": "Pass the exam.Work the code.",
+          "cls": "",
+          "href": null
+        },
+        "ctas": [
+          {
+            "top": 1183.4,
+            "bottom": 1237,
+            "left": 20,
+            "right": 218.5,
+            "width": 198.5,
+            "height": 53.6,
+            "text": "Try the free demo",
+            "cls": "cta",
+            "href": "demo.html#demo-top"
+          }
+        ],
+        "row": {
+          "primary": {
+            "top": 1183.4,
+            "bottom": 1237,
+            "left": 20,
+            "right": 218.5,
+            "width": 198.5,
+            "height": 53.6,
+            "text": "Try the free demo",
+            "cls": "cta",
+            "href": "demo.html#demo-top"
+          },
+          "siblings": [
+            {
+              "top": 1183.4,
+              "bottom": 1237,
+              "left": 20,
+              "right": 218.5,
+              "width": 198.5,
+              "height": 53.6,
+              "text": "Try the free demo",
+              "cls": "cta",
+              "href": "demo.html#demo-top"
+            }
+          ],
+          "parentTag": "DIV",
+          "parentCls": "hero",
+          "rowBottom": 1237
+        }
+      },
+      "ctaWeb": {
+        "h1": {
+          "top": 543.3,
+          "bottom": 620.5,
+          "left": 20,
+          "right": 370,
+          "width": 350,
+          "height": 77.3,
+          "text": "Pass the exam.Work the code.",
+          "cls": "",
+          "href": null
+        },
+        "candidates": [
+          {
+            "top": 8,
+            "bottom": 32.3,
+            "left": 19.5,
+            "right": 269.9,
+            "width": 250.4,
+            "height": 24.3,
+            "text": "📱 THE PREVENTION DESK APP",
+            "cls": "",
+            "href": "index.html"
+          },
+          {
+            "top": 104.9,
+            "bottom": 148.9,
+            "left": 188.2,
+            "right": 370.5,
+            "width": 182.3,
+            "height": 44,
+            "text": "⬇ Download the app",
+            "cls": "dl",
+            "href": null
+          },
+          {
+            "top": 284.3,
+            "bottom": 328.3,
+            "left": 24.5,
+            "right": 67.7,
+            "width": 43.2,
+            "height": 44,
+            "text": "Home",
+            "cls": "",
+            "href": "index.html"
+          },
+          {
+            "top": 284.3,
+            "bottom": 328.3,
+            "left": 81.7,
+            "right": 133.3,
+            "width": 51.5,
+            "height": 44,
+            "text": "Pricing",
+            "cls": "",
+            "href": "pricing.html"
+          },
+          {
+            "top": 284.3,
+            "bottom": 328.3,
+            "left": 147.3,
+            "right": 190.1,
+            "width": 42.9,
+            "height": 44,
+            "text": "Demo",
+            "cls": "",
+            "href": "demo.html"
+          },
+          {
+            "top": 284.3,
+            "bottom": 328.3,
+            "left": 204.1,
+            "right": 256,
+            "width": 51.9,
+            "height": 44,
+            "text": "Library",
+            "cls": "",
+            "href": "library.html"
+          },
+          {
+            "top": 284.3,
+            "bottom": 328.3,
+            "left": 270,
+            "right": 365.5,
+            "width": 95.5,
+            "height": 44,
+            "text": "Departments",
+            "cls": "",
+            "href": "departments.html"
+          },
+          {
+            "top": 330.3,
+            "bottom": 374.3,
+            "left": 156.8,
+            "right": 233.3,
+            "width": 76.5,
+            "height": 44,
+            "text": "My Career",
+            "cls": "",
+            "href": "profile.html"
+          },
+          {
+            "top": 425.3,
+            "bottom": 481.3,
+            "left": 23.4,
+            "right": 104.7,
+            "width": 81.3,
+            "height": 56,
+            "text": "FIREFIGHTERFF-I & FF-II — IFSTA, keyed to NFPA 1010",
+            "cls": "trackbtn t-ff",
+            "href": "/cert/ff1"
+          },
+          {
+            "top": 425.3,
+            "bottom": 481.3,
+            "left": 110.7,
+            "right": 192,
+            "width": 81.3,
+            "height": 56,
+            "text": "EMTNREMT EMT — Guide + Exam System",
+            "cls": "trackbtn t-emt",
+            "href": "/cert/emt"
+          },
+          {
+            "top": 425.3,
+            "bottom": 481.3,
+            "left": 198,
+            "right": 279.3,
+            "width": 81.3,
+            "height": 56,
+            "text": "HAZMATAwareness & Operations — Paid packets in development",
+            "cls": "trackbtn t-haz",
+            "href": "/cert/hazmat-awareness"
+          },
+          {
+            "top": 425.3,
+            "bottom": 481.3,
+            "left": 285.3,
+            "right": 366.6,
+            "width": 81.3,
+            "height": 56,
+            "text": "FIRE INSPECTORNFPA CFI · ICC FI-I & FI-II",
+            "cls": "trackbtn t-insp",
+            "href": "/cert/cfi"
+          },
+          {
+            "top": 1183.4,
+            "bottom": 1237,
+            "left": 20,
+            "right": 218.5,
+            "width": 198.5,
+            "height": 53.6,
+            "text": "Try the free demo",
+            "cls": "cta",
+            "href": "demo.html#demo-top"
+          },
+          {
+            "top": 780.8,
+            "bottom": 844,
+            "left": 0,
+            "right": 43.3,
+            "width": 43.3,
+            "height": 63.2,
+            "text": "🏠Home",
+            "cls": "active",
+            "href": "index.html"
+          },
+          {
+            "top": 780.8,
+            "bottom": 844,
+            "left": 69.3,
+            "right": 112.7,
+            "width": 43.3,
+            "height": 63.2,
+            "text": "🏷️Pricing",
+            "cls": "",
+            "href": "pricing.html"
+          },
+          {
+            "top": 780.8,
+            "bottom": 844,
+            "left": 138.7,
+            "right": 182,
+            "width": 43.3,
+            "height": 63.2,
+            "text": "▶️Demo",
+            "cls": "",
+            "href": "demo.html"
+          },
+          {
+            "top": 780.8,
+            "bottom": 844,
+            "left": 208,
+            "right": 251.3,
+            "width": 43.3,
+            "height": 63.2,
+            "text": "📚Library",
+            "cls": "",
+            "href": "library.html"
+          },
+          {
+            "top": 780.8,
+            "bottom": 844,
+            "left": 277.3,
+            "right": 320.7,
+            "width": 43.3,
+            "height": 63.2,
+            "text": "🏢Departments",
+            "cls": "",
+            "href": "departments.html"
+          },
+          {
+            "top": 780.8,
+            "bottom": 844,
+            "left": 346.7,
+            "right": 390,
+            "width": 43.3,
+            "height": 63.2,
+            "text": "👤My Career",
+            "cls": "",
+            "href": "profile.html"
+          }
+        ]
+      },
+      "overflowEls": [],
+      "aboveFold": [
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 8,
+          "bottom": 32,
+          "text": "📱 THE PREVENTION DESK APP"
+        },
+        {
+          "tag": "B",
+          "cls": "",
+          "top": 11,
+          "bottom": 28,
+          "text": "📱 THE PREVENTION DESK APP"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "top": 44,
+          "bottom": 93,
+          "text": "Same Desk, in your pocket — free demo included."
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "dl",
+          "top": 105,
+          "bottom": 149,
+          "text": "⬇ Download the app"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "",
+          "top": 252,
+          "bottom": 270,
+          "text": "FIND IT FAST. KNOW WHY. WALK IN READY."
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 284,
+          "bottom": 328,
+          "text": "Home"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 284,
+          "bottom": 328,
+          "text": "Pricing"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 284,
+          "bottom": 328,
+          "text": "Demo"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 284,
+          "bottom": 328,
+          "text": "Library"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 284,
+          "bottom": 328,
+          "text": "Departments"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 330,
+          "bottom": 374,
+          "text": "My Career"
+        },
+        {
+          "tag": "P",
+          "cls": "eyebrow",
+          "top": 397,
+          "bottom": 417,
+          "text": "Start with your credential"
+        },
+        {
+          "tag": "A",
+          "cls": "trackbtn t-ff",
+          "top": 425,
+          "bottom": 481,
+          "text": "FIREFIGHTERFF-I & FF-II — IFSTA, keyed to NFPA 1010"
+        },
+        {
+          "tag": "B",
+          "cls": "",
+          "top": 435,
+          "bottom": 451,
+          "text": "FIREFIGHTER"
+        },
+        {
+          "tag": "A",
+          "cls": "trackbtn t-emt",
+          "top": 425,
+          "bottom": 481,
+          "text": "EMTNREMT EMT — Guide + Exam System"
+        },
+        {
+          "tag": "B",
+          "cls": "",
+          "top": 435,
+          "bottom": 451,
+          "text": "EMT"
+        },
+        {
+          "tag": "A",
+          "cls": "trackbtn t-haz",
+          "top": 425,
+          "bottom": 481,
+          "text": "HAZMATAwareness & Operations — Paid packets in development"
+        },
+        {
+          "tag": "B",
+          "cls": "",
+          "top": 435,
+          "bottom": 451,
+          "text": "HAZMAT"
+        },
+        {
+          "tag": "A",
+          "cls": "trackbtn t-insp",
+          "top": 425,
+          "bottom": 481,
+          "text": "FIRE INSPECTORNFPA CFI · ICC FI-I & FI-II"
+        },
+        {
+          "tag": "B",
+          "cls": "",
+          "top": 435,
+          "bottom": 451,
+          "text": "FIRE INSPECTOR"
+        },
+        {
+          "tag": "H1",
+          "cls": "",
+          "top": 543,
+          "bottom": 621,
+          "text": "Pass the exam.Work the code."
+        },
+        {
+          "tag": "SPAN",
+          "cls": "accent",
+          "top": 580,
+          "bottom": 621,
+          "text": "Work the code."
+        },
+        {
+          "tag": "P",
+          "cls": "station-line",
+          "top": 635,
+          "bottom": 711,
+          "text": "This is the Station — the Desk's home page. Every run rolls out from here, and every page "
+        },
+        {
+          "tag": "P",
+          "cls": "lede",
+          "top": 719,
+          "bottom": 1037,
+          "text": "The Prevention Desk app: ICC and NFPA exam prep built by fire-service professionals — NFPA"
+        },
+        {
+          "tag": "A",
+          "cls": "active",
+          "top": 781,
+          "bottom": 844,
+          "text": "🏠Home"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "top": 793,
+          "bottom": 815,
+          "text": "🏠"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 781,
+          "bottom": 844,
+          "text": "🏷️Pricing"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "top": 790,
+          "bottom": 812,
+          "text": "🏷️"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 781,
+          "bottom": 844,
+          "text": "▶️Demo"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "top": 790,
+          "bottom": 812,
+          "text": "▶️"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 781,
+          "bottom": 844,
+          "text": "📚Library"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "top": 790,
+          "bottom": 812,
+          "text": "📚"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 781,
+          "bottom": 844,
+          "text": "🏢Departments"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "top": 790,
+          "bottom": 812,
+          "text": "🏢"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 781,
+          "bottom": 844,
+          "text": "👤My Career"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "top": 790,
+          "bottom": 812,
+          "text": "👤"
+        }
+      ],
+      "screenshot": "app-index-390x844.png"
+    },
+    "app-home-360": {
+      "url": "file:///home/hatch/workspace/tmp-build/keep-going-mirror/app/index.html",
+      "viewport": "360x800",
+      "base": {
+        "innerW": 360,
+        "innerH": 800,
+        "scrollW": 360,
+        "bodyScrollW": 360,
+        "scrollH": 21191,
+        "title": "The Prevention Desk App — Firefighter, EMT & Fire Inspector Exam Prep",
+        "ready": "complete",
+        "bodyBg": "rgb(232, 236, 240)"
+      },
+      "header": {
+        "headerRect": {
+          "top": 156.9,
+          "bottom": 403.2,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 246.3
+        },
+        "headerPos": "sticky",
+        "headerRowRect": null,
+        "tabsRect": null,
+        "tabsPos": null,
+        "certbarRect": null,
+        "certbarPos": null,
+        "chromeUnion": {
+          "top": 156.9,
+          "bottom": 403.2,
+          "height": 246.3
+        },
+        "chipRect": null,
+        "chipText": null,
+        "short": null,
+        "full": null,
+        "chipSvgCount": null,
+        "doorCands": [],
+        "headerHTMLStart": "<header><svg viewBox=\"0 0 240 240\" width=\"52\" height=\"52\" class=\"mark\" aria-hidden=\"true\"><path d=\"M120 10 C157 10 191 24 204 42 L204 115 C204 171 168 207 120 226 C72 207 36 171 36 115 L36 42 C49 24 83 10 120 10 Z\" fill=\"#B3271E\"></path><path d=\"M120 44 C129 60 142 75 142 96 C142 115 132 128 120 134"
+      },
+      "overflowEls": [],
+      "screenshot": "app-index-360x800.png"
+    },
+    "webapp-home-390": {
+      "url": "file:///home/hatch/workspace/tmp-build/keep-going-mirror/webapp/index.html",
+      "viewport": "390x844",
+      "base": {
+        "innerW": 390,
+        "innerH": 844,
+        "scrollW": 390,
+        "bodyScrollW": 390,
+        "scrollH": 24887,
+        "title": "The Prevention Desk — Fire Inspector & Firefighter Exam Prep",
+        "ready": "complete",
+        "bodyBg": "rgb(232, 236, 240)"
+      },
+      "header": {
+        "headerRect": {
+          "top": 0,
+          "bottom": 174.4,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 174.4
+        },
+        "headerPos": "sticky",
+        "headerRowRect": {
+          "top": 0,
+          "bottom": 56.6,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56.6
+        },
+        "tabsRect": {
+          "top": 56.6,
+          "bottom": 114.4,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 57.8
+        },
+        "tabsPos": "static",
+        "certbarRect": {
+          "top": 114.4,
+          "bottom": 170.4,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "certbarPos": "static",
+        "chromeUnion": {
+          "top": 0,
+          "bottom": 174.4,
+          "height": 174.4
+        },
+        "chipRect": {
+          "top": 10.3,
+          "bottom": 54.3,
+          "left": 15.6,
+          "right": 118.6,
+          "width": 103,
+          "height": 44
+        },
+        "chipText": "StationBack to the Station",
+        "short": {
+          "display": "block",
+          "visibility": "visible",
+          "w": 53,
+          "text": "Station"
+        },
+        "full": {
+          "display": "none",
+          "visibility": "visible",
+          "w": 0,
+          "text": "Back to the Station"
+        },
+        "chipSvgCount": 1,
+        "doorCands": [],
+        "headerHTMLStart": "<header class=\"site-header\"><div class=\"header-row\"><a class=\"station-chip\" title=\"Back to the Station\" aria-label=\"Back to the Station\" href=\"/\"><svg viewBox=\"0 0 24 24\" class=\"chip-glyph\" aria-hidden=\"true\" role=\"presentation\"><path d=\"M3.5 20.5v-8.7L12 4.2l8.5 7.6v8.7\" fill=\"none\" stroke=\"current"
+      },
+      "ctaWeb": {
+        "h1": {
+          "top": 352.4,
+          "bottom": 429.6,
+          "left": 20,
+          "right": 370,
+          "width": 350,
+          "height": 77.3,
+          "text": "Pass the exam. Work the code.",
+          "cls": "",
+          "href": null
+        },
+        "candidates": [
+          {
+            "top": 10.3,
+            "bottom": 54.3,
+            "left": 15.6,
+            "right": 118.6,
+            "width": 103,
+            "height": 44,
+            "text": "StationBack to the Station",
+            "cls": "station-chip",
+            "href": "/"
+          },
+          {
+            "top": 8,
+            "bottom": 56.6,
+            "left": 126.6,
+            "right": 366.4,
+            "width": 239.8,
+            "height": 48.6,
+            "text": "THE PREVENTION DESKFIND IT FAST. KNOW WHY. WALK IN READY.",
+            "cls": "brand-center",
+            "href": "/"
+          },
+          {
+            "top": 62.6,
+            "bottom": 108.4,
+            "left": 23.4,
+            "right": 128.4,
+            "width": 105,
+            "height": 45.8,
+            "text": "🎓 Cadet",
+            "cls": "tab",
+            "href": "/cadet"
+          },
+          {
+            "top": 62.6,
+            "bottom": 108.4,
+            "left": 138.4,
+            "right": 267.4,
+            "width": 129,
+            "height": 45.8,
+            "text": "🛒 Products",
+            "cls": "tab",
+            "href": "/products"
+          },
+          {
+            "top": 62.6,
+            "bottom": 108.4,
+            "left": 277.4,
+            "right": 455.4,
+            "width": 178,
+            "height": 45.8,
+            "text": "🧭 The Profession",
+            "cls": "tab",
+            "href": "/profession"
+          },
+          {
+            "top": 62.6,
+            "bottom": 108.4,
+            "left": 465.4,
+            "right": 618.4,
+            "width": 153,
+            "height": 45.8,
+            "text": "🧪 Training Lab",
+            "cls": "tab",
+            "href": "/lab"
+          },
+          {
+            "top": 62.6,
+            "bottom": 108.4,
+            "left": 628.4,
+            "right": 823.4,
+            "width": 195,
+            "height": 45.8,
+            "text": "❓ The Daily Size-Up",
+            "cls": "tab",
+            "href": "/qotd"
+          },
+          {
+            "top": 62.6,
+            "bottom": 108.4,
+            "left": 833.4,
+            "right": 974.4,
+            "width": 141,
+            "height": 45.8,
+            "text": "📚 My Library",
+            "cls": "tab",
+            "href": "/library"
+          },
+          {
+            "top": 62.6,
+            "bottom": 108.4,
+            "left": 984.4,
+            "right": 1124.4,
+            "width": 140,
+            "height": 45.8,
+            "text": "👤 My Career",
+            "cls": "tab",
+            "href": "/profile"
+          },
+          {
+            "top": 120.4,
+            "bottom": 164.4,
+            "left": 167.4,
+            "right": 255.4,
+            "width": 88,
+            "height": 44,
+            "text": "Firefighter",
+            "cls": "cb-tab cb-lead gl-ff",
+            "href": "/cert/ff1"
+          },
+          {
+            "top": 120.4,
+            "bottom": 164.4,
+            "left": 267.4,
+            "right": 356.4,
+            "width": 89,
+            "height": 44,
+            "text": "Firefighter 1",
+            "cls": "acc-ff1",
+            "href": "/cert/ff1"
+          },
+          {
+            "top": 120.4,
+            "bottom": 164.4,
+            "left": 368.4,
+            "right": 460.4,
+            "width": 92,
+            "height": 44,
+            "text": "Firefighter 2",
+            "cls": "acc-ff2",
+            "href": "/cert/ff2"
+          },
+          {
+            "top": 120.4,
+            "bottom": 164.4,
+            "left": 472.4,
+            "right": 592.4,
+            "width": 120,
+            "height": 44,
+            "text": "Driver/Operator",
+            "cls": "acc-do",
+            "href": "/cert/driver-operator"
+          },
+          {
+            "top": 120.4,
+            "bottom": 164.4,
+            "left": 618.4,
+            "right": 730.4,
+            "width": 112,
+            "height": 44,
+            "text": "Fire Inspector",
+            "cls": "cb-tab cb-lead gl-insp",
+            "href": "/cert/cfi"
+          },
+          {
+            "top": 120.4,
+            "bottom": 164.4,
+            "left": 742.4,
+            "right": 961.4,
+            "width": 219,
+            "height": 44,
+            "text": "NFPA Certified Fire Inspector",
+            "cls": "acc-cfi",
+            "href": "/cert/cfi"
+          },
+          {
+            "top": 120.4,
+            "bottom": 164.4,
+            "left": 973.4,
+            "right": 1117.4,
+            "width": 144,
+            "height": 44,
+            "text": "ICC Fire Inspector 1",
+            "cls": "acc-fi1",
+            "href": "/cert/fi1"
+          },
+          {
+            "top": 120.4,
+            "bottom": 164.4,
+            "left": 1129.4,
+            "right": 1276.4,
+            "width": 147,
+            "height": 44,
+            "text": "ICC Fire Inspector 2",
+            "cls": "acc-fi2",
+            "href": "/cert/fi2"
+          },
+          {
+            "top": 120.4,
+            "bottom": 164.4,
+            "left": 1302.4,
+            "right": 1332.4,
+            "width": 30,
+            "height": 44,
+            "text": "EMT",
+            "cls": "cb-tab cb-lead gl-emt",
+            "href": "/cert/emt"
+          },
+          {
+            "top": 120.4,
+            "bottom": 164.4,
+            "left": 1344.4,
+            "right": 1447.4,
+            "width": 103,
+            "height": 44,
+            "text": "NREMT / EMT",
+            "cls": "acc-emt",
+            "href": "/cert/emt"
+          },
+          {
+            "top": 120.4,
+            "bottom": 164.4,
+            "left": 1473.4,
+            "right": 1531.4,
+            "width": 58,
+            "height": 44,
+            "text": "HazMat",
+            "cls": "cb-tab cb-lead gl-haz",
+            "href": "/cert/hazmat-awareness"
+          }
+        ]
+      },
+      "overflowEls": [],
+      "screenshot": "webapp-index-390x844.png"
+    },
+    "webapp-home-360": {
+      "url": "file:///home/hatch/workspace/tmp-build/keep-going-mirror/webapp/index.html",
+      "viewport": "360x800",
+      "base": {
+        "innerW": 360,
+        "innerH": 800,
+        "scrollW": 360,
+        "bodyScrollW": 360,
+        "scrollH": 26087,
+        "title": "The Prevention Desk — Fire Inspector & Firefighter Exam Prep",
+        "ready": "complete",
+        "bodyBg": "rgb(232, 236, 240)"
+      },
+      "header": {
+        "headerRect": {
+          "top": 0,
+          "bottom": 170.8,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 170.8
+        },
+        "headerPos": "sticky",
+        "headerRowRect": {
+          "top": 0,
+          "bottom": 53,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 53
+        },
+        "tabsRect": {
+          "top": 53,
+          "bottom": 110.8,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 57.8
+        },
+        "tabsPos": "static",
+        "certbarRect": {
+          "top": 110.8,
+          "bottom": 166.8,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "certbarPos": "static",
+        "chromeUnion": {
+          "top": 0,
+          "bottom": 170.8,
+          "height": 170.8
+        },
+        "chipRect": {
+          "top": 8.5,
+          "bottom": 52.5,
+          "left": 14.4,
+          "right": 117.4,
+          "width": 103,
+          "height": 44
+        },
+        "chipText": "StationBack to the Station",
+        "short": {
+          "display": "block",
+          "visibility": "visible",
+          "w": 53,
+          "text": "Station"
+        },
+        "full": {
+          "display": "none",
+          "visibility": "visible",
+          "w": 0,
+          "text": "Back to the Station"
+        },
+        "chipSvgCount": 1,
+        "doorCands": [],
+        "headerHTMLStart": "<header class=\"site-header\"><div class=\"header-row\"><a class=\"station-chip\" title=\"Back to the Station\" aria-label=\"Back to the Station\" href=\"/\"><svg viewBox=\"0 0 24 24\" class=\"chip-glyph\" aria-hidden=\"true\" role=\"presentation\"><path d=\"M3.5 20.5v-8.7L12 4.2l8.5 7.6v8.7\" fill=\"none\" stroke=\"current"
+      },
+      "ctaWeb": {
+        "h1": {
+          "top": 348.8,
+          "bottom": 426,
+          "left": 20,
+          "right": 340,
+          "width": 320,
+          "height": 77.3,
+          "text": "Pass the exam. Work the code.",
+          "cls": "",
+          "href": null
+        },
+        "candidates": [
+          {
+            "top": 8.5,
+            "bottom": 52.5,
+            "left": 14.4,
+            "right": 117.4,
+            "width": 103,
+            "height": 44,
+            "text": "StationBack to the Station",
+            "cls": "station-chip",
+            "href": "/"
+          },
+          {
+            "top": 8,
+            "bottom": 53,
+            "left": 125.4,
+            "right": 337.6,
+            "width": 212.2,
+            "height": 45,
+            "text": "THE PREVENTION DESKFIND IT FAST. KNOW WHY. WALK IN READY.",
+            "cls": "brand-center",
+            "href": "/"
+          },
+          {
+            "top": 59,
+            "bottom": 104.8,
+            "left": 21.6,
+            "right": 126.6,
+            "width": 105,
+            "height": 45.8,
+            "text": "🎓 Cadet",
+            "cls": "tab",
+            "href": "/cadet"
+          },
+          {
+            "top": 59,
+            "bottom": 104.8,
+            "left": 136.6,
+            "right": 265.6,
+            "width": 129,
+            "height": 45.8,
+            "text": "🛒 Products",
+            "cls": "tab",
+            "href": "/products"
+          },
+          {
+            "top": 59,
+            "bottom": 104.8,
+            "left": 275.6,
+            "right": 453.6,
+            "width": 178,
+            "height": 45.8,
+            "text": "🧭 The Profession",
+            "cls": "tab",
+            "href": "/profession"
+          },
+          {
+            "top": 59,
+            "bottom": 104.8,
+            "left": 463.6,
+            "right": 616.6,
+            "width": 153,
+            "height": 45.8,
+            "text": "🧪 Training Lab",
+            "cls": "tab",
+            "href": "/lab"
+          },
+          {
+            "top": 59,
+            "bottom": 104.8,
+            "left": 626.6,
+            "right": 821.6,
+            "width": 195,
+            "height": 45.8,
+            "text": "❓ The Daily Size-Up",
+            "cls": "tab",
+            "href": "/qotd"
+          },
+          {
+            "top": 59,
+            "bottom": 104.8,
+            "left": 831.6,
+            "right": 972.6,
+            "width": 141,
+            "height": 45.8,
+            "text": "📚 My Library",
+            "cls": "tab",
+            "href": "/library"
+          },
+          {
+            "top": 59,
+            "bottom": 104.8,
+            "left": 982.6,
+            "right": 1122.6,
+            "width": 140,
+            "height": 45.8,
+            "text": "👤 My Career",
+            "cls": "tab",
+            "href": "/profile"
+          },
+          {
+            "top": 116.8,
+            "bottom": 160.8,
+            "left": 165.6,
+            "right": 253.6,
+            "width": 88,
+            "height": 44,
+            "text": "Firefighter",
+            "cls": "cb-tab cb-lead gl-ff",
+            "href": "/cert/ff1"
+          },
+          {
+            "top": 116.8,
+            "bottom": 160.8,
+            "left": 265.6,
+            "right": 354.6,
+            "width": 89,
+            "height": 44,
+            "text": "Firefighter 1",
+            "cls": "acc-ff1",
+            "href": "/cert/ff1"
+          },
+          {
+            "top": 116.8,
+            "bottom": 160.8,
+            "left": 366.6,
+            "right": 458.6,
+            "width": 92,
+            "height": 44,
+            "text": "Firefighter 2",
+            "cls": "acc-ff2",
+            "href": "/cert/ff2"
+          },
+          {
+            "top": 116.8,
+            "bottom": 160.8,
+            "left": 470.6,
+            "right": 590.6,
+            "width": 120,
+            "height": 44,
+            "text": "Driver/Operator",
+            "cls": "acc-do",
+            "href": "/cert/driver-operator"
+          },
+          {
+            "top": 116.8,
+            "bottom": 160.8,
+            "left": 616.6,
+            "right": 728.6,
+            "width": 112,
+            "height": 44,
+            "text": "Fire Inspector",
+            "cls": "cb-tab cb-lead gl-insp",
+            "href": "/cert/cfi"
+          },
+          {
+            "top": 116.8,
+            "bottom": 160.8,
+            "left": 740.6,
+            "right": 959.6,
+            "width": 219,
+            "height": 44,
+            "text": "NFPA Certified Fire Inspector",
+            "cls": "acc-cfi",
+            "href": "/cert/cfi"
+          },
+          {
+            "top": 116.8,
+            "bottom": 160.8,
+            "left": 971.6,
+            "right": 1115.6,
+            "width": 144,
+            "height": 44,
+            "text": "ICC Fire Inspector 1",
+            "cls": "acc-fi1",
+            "href": "/cert/fi1"
+          },
+          {
+            "top": 116.8,
+            "bottom": 160.8,
+            "left": 1127.6,
+            "right": 1274.6,
+            "width": 147,
+            "height": 44,
+            "text": "ICC Fire Inspector 2",
+            "cls": "acc-fi2",
+            "href": "/cert/fi2"
+          },
+          {
+            "top": 116.8,
+            "bottom": 160.8,
+            "left": 1300.6,
+            "right": 1330.6,
+            "width": 30,
+            "height": 44,
+            "text": "EMT",
+            "cls": "cb-tab cb-lead gl-emt",
+            "href": "/cert/emt"
+          },
+          {
+            "top": 116.8,
+            "bottom": 160.8,
+            "left": 1342.6,
+            "right": 1445.6,
+            "width": 103,
+            "height": 44,
+            "text": "NREMT / EMT",
+            "cls": "acc-emt",
+            "href": "/cert/emt"
+          },
+          {
+            "top": 116.8,
+            "bottom": 160.8,
+            "left": 1471.6,
+            "right": 1529.6,
+            "width": 58,
+            "height": 44,
+            "text": "HazMat",
+            "cls": "cb-tab cb-lead gl-haz",
+            "href": "/cert/hazmat-awareness"
+          }
+        ]
+      },
+      "overflowEls": [],
+      "screenshot": "webapp-index-360x800.png"
+    },
+    "webapp-home-480": {
+      "url": "file:///home/hatch/workspace/tmp-build/keep-going-mirror/webapp/index.html",
+      "viewport": "480x844",
+      "base": {
+        "innerW": 480,
+        "innerH": 844,
+        "scrollW": 480,
+        "bodyScrollW": 480,
+        "scrollH": 22087,
+        "title": "The Prevention Desk — Fire Inspector & Firefighter Exam Prep",
+        "ready": "complete",
+        "bodyBg": "rgb(232, 236, 240)"
+      },
+      "header": {
+        "headerRect": {
+          "top": 0,
+          "bottom": 169.8,
+          "left": 0,
+          "right": 480,
+          "width": 480,
+          "height": 169.8
+        },
+        "headerPos": "sticky",
+        "headerRowRect": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 480,
+          "width": 480,
+          "height": 52
+        },
+        "tabsRect": {
+          "top": 52,
+          "bottom": 109.8,
+          "left": 0,
+          "right": 480,
+          "width": 480,
+          "height": 57.8
+        },
+        "tabsPos": "static",
+        "certbarRect": {
+          "top": 109.8,
+          "bottom": 165.8,
+          "left": 0,
+          "right": 480,
+          "width": 480,
+          "height": 56
+        },
+        "certbarPos": "static",
+        "chromeUnion": {
+          "top": 0,
+          "bottom": 169.8,
+          "height": 169.8
+        },
+        "chipRect": {
+          "top": 8,
+          "bottom": 52,
+          "left": 19.2,
+          "right": 122.2,
+          "width": 103,
+          "height": 44
+        },
+        "chipText": "StationBack to the Station",
+        "short": {
+          "display": "block",
+          "visibility": "visible",
+          "w": 53,
+          "text": "Station"
+        },
+        "full": {
+          "display": "none",
+          "visibility": "visible",
+          "w": 0,
+          "text": "Back to the Station"
+        },
+        "chipSvgCount": 1,
+        "doorCands": [],
+        "headerHTMLStart": "<header class=\"site-header\"><div class=\"header-row\"><a class=\"station-chip\" title=\"Back to the Station\" aria-label=\"Back to the Station\" href=\"/\"><svg viewBox=\"0 0 24 24\" class=\"chip-glyph\" aria-hidden=\"true\" role=\"presentation\"><path d=\"M3.5 20.5v-8.7L12 4.2l8.5 7.6v8.7\" fill=\"none\" stroke=\"current"
+      },
+      "overflowEls": []
+    },
+    "webapp-home-721": {
+      "url": "file:///home/hatch/workspace/tmp-build/keep-going-mirror/webapp/index.html",
+      "viewport": "721x844",
+      "base": {
+        "innerW": 721,
+        "innerH": 844,
+        "scrollW": 721,
+        "bodyScrollW": 721,
+        "scrollH": 17988,
+        "title": "The Prevention Desk — Fire Inspector & Firefighter Exam Prep",
+        "ready": "complete",
+        "bodyBg": "rgb(232, 236, 240)"
+      },
+      "header": {
+        "headerRect": {
+          "top": 0,
+          "bottom": 392.3,
+          "left": 0,
+          "right": 721,
+          "width": 721,
+          "height": 392.3
+        },
+        "headerPos": "sticky",
+        "headerRowRect": {
+          "top": 0,
+          "bottom": 82.5,
+          "left": 0,
+          "right": 721,
+          "width": 721,
+          "height": 82.5
+        },
+        "tabsRect": {
+          "top": 82.5,
+          "bottom": 196.1,
+          "left": 0,
+          "right": 721,
+          "width": 721,
+          "height": 113.6
+        },
+        "tabsPos": "static",
+        "certbarRect": {
+          "top": 196.1,
+          "bottom": 386.3,
+          "left": 0,
+          "right": 721,
+          "width": 721,
+          "height": 190.2
+        },
+        "certbarPos": "static",
+        "chromeUnion": {
+          "top": 0,
+          "bottom": 392.3,
+          "height": 392.3
+        },
+        "chipRect": {
+          "top": 24.3,
+          "bottom": 68.3,
+          "left": 43.3,
+          "right": 238.3,
+          "width": 195,
+          "height": 44
+        },
+        "chipText": "StationBack to the Station",
+        "short": {
+          "display": "none",
+          "visibility": "visible",
+          "w": 0,
+          "text": "Station"
+        },
+        "full": {
+          "display": "block",
+          "visibility": "visible",
+          "w": 141,
+          "text": "Back to the Station"
+        },
+        "chipSvgCount": 1,
+        "doorCands": [],
+        "headerHTMLStart": "<header class=\"site-header\"><div class=\"header-row\"><a class=\"station-chip\" title=\"Back to the Station\" aria-label=\"Back to the Station\" href=\"/\"><svg viewBox=\"0 0 24 24\" class=\"chip-glyph\" aria-hidden=\"true\" role=\"presentation\"><path d=\"M3.5 20.5v-8.7L12 4.2l8.5 7.6v8.7\" fill=\"none\" stroke=\"current"
+      },
+      "overflowEls": []
+    },
+    "static-cadet-390": {
+      "url": "file:///home/hatch/workspace/tmp-build/keep-going-mirror/static/cadet.html",
+      "viewport": "390x844",
+      "base": {
+        "innerW": 390,
+        "innerH": 844,
+        "scrollW": 390,
+        "bodyScrollW": 390,
+        "scrollH": 4237,
+        "title": "Cadet — Start Before the Start — The Prevention Desk",
+        "ready": "complete",
+        "bodyBg": "rgb(232, 236, 240)"
+      },
+      "header": {
+        "headerRect": {
+          "top": 0,
+          "bottom": 99.9,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 99.9
+        },
+        "headerPos": "sticky",
+        "headerRowRect": {
+          "top": 12,
+          "bottom": 84.9,
+          "left": 15.6,
+          "right": 374.4,
+          "width": 358.8,
+          "height": 72.9
+        },
+        "tabsRect": {
+          "top": 99.9,
+          "bottom": 155.9,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "tabsPos": "static",
+        "certbarRect": {
+          "top": 155.9,
+          "bottom": 211.9,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "certbarPos": "static",
+        "chromeUnion": {
+          "top": 0,
+          "bottom": 211.9,
+          "height": 211.9
+        },
+        "chipRect": {
+          "top": 26.5,
+          "bottom": 70.5,
+          "left": 15.6,
+          "right": 114.6,
+          "width": 99,
+          "height": 44
+        },
+        "chipText": "StationBack to the Station",
+        "short": {
+          "display": "block",
+          "visibility": "visible",
+          "w": 49,
+          "text": "Station"
+        },
+        "full": {
+          "display": "none",
+          "visibility": "visible",
+          "w": 0,
+          "text": "Back to the Station"
+        },
+        "chipSvgCount": 1,
+        "doorCands": [],
+        "headerHTMLStart": "<header><div class=\"header-row\"><a class=\"station-chip\" href=\"index.html\" aria-label=\"Back to the Station\" title=\"Back to the Station\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3.5 20.5v-8.7L12 4.2l8.5 7.6v8.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\">"
+      },
+      "overflowEls": [],
+      "aboveFold": [
+        {
+          "tag": "A",
+          "cls": "station-chip",
+          "top": 26,
+          "bottom": 70,
+          "text": "StationBack to the Station"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "st-short",
+          "top": 37,
+          "bottom": 60,
+          "text": "Station"
+        },
+        {
+          "tag": "A",
+          "cls": "brand",
+          "top": 12,
+          "bottom": 85,
+          "text": "THE PREVENTION DESKFIND IT FAST. KNOW WHY. WALK IN READY."
+        },
+        {
+          "tag": "A",
+          "cls": "career-door",
+          "top": 26,
+          "bottom": 70,
+          "text": "Log inMy Career"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "top": 37,
+          "bottom": 60,
+          "text": "Log in"
+        },
+        {
+          "tag": "A",
+          "cls": "tab",
+          "top": 106,
+          "bottom": 150,
+          "text": "🎓 Cadet"
+        },
+        {
+          "tag": "A",
+          "cls": "tab",
+          "top": 106,
+          "bottom": 150,
+          "text": "🛒 Products"
+        },
+        {
+          "tag": "A",
+          "cls": "tab",
+          "top": 106,
+          "bottom": 150,
+          "text": "🧭 The Profession"
+        },
+        {
+          "tag": "A",
+          "cls": "tab",
+          "top": 106,
+          "bottom": 150,
+          "text": "❓ The Daily Size-Up"
+        },
+        {
+          "tag": "A",
+          "cls": "tab app",
+          "top": 106,
+          "bottom": 150,
+          "text": "📱 Get the App"
+        },
+        {
+          "tag": "A",
+          "cls": "tab",
+          "top": 106,
+          "bottom": 150,
+          "text": "👤 My Career"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "top": 162,
+          "bottom": 182,
+          "text": "Certifications:"
+        },
+        {
+          "tag": "A",
+          "cls": "cb-tab cb-lead gl-ff",
+          "top": 162,
+          "bottom": 206,
+          "text": "Firefighter"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 162,
+          "bottom": 206,
+          "text": "Firefighter 1"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 162,
+          "bottom": 206,
+          "text": "Firefighter 2"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 162,
+          "bottom": 206,
+          "text": "Driver/Operator"
+        },
+        {
+          "tag": "A",
+          "cls": "cb-tab cb-lead gl-insp",
+          "top": 162,
+          "bottom": 206,
+          "text": "Fire Inspector"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 162,
+          "bottom": 206,
+          "text": "NFPA Certified Fire Inspector"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 162,
+          "bottom": 206,
+          "text": "ICC Fire Inspector 1"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 162,
+          "bottom": 206,
+          "text": "ICC Fire Inspector 2"
+        },
+        {
+          "tag": "A",
+          "cls": "cb-tab cb-lead gl-emt",
+          "top": 162,
+          "bottom": 206,
+          "text": "EMT"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 162,
+          "bottom": 206,
+          "text": "NREMT / EMT"
+        },
+        {
+          "tag": "A",
+          "cls": "cb-tab cb-lead gl-haz",
+          "top": 162,
+          "bottom": 206,
+          "text": "HazMat"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 162,
+          "bottom": 206,
+          "text": "Hazmat Awareness"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 162,
+          "bottom": 206,
+          "text": "Hazmat Operations"
+        },
+        {
+          "tag": "P",
+          "cls": "cite",
+          "top": 230,
+          "bottom": 253,
+          "text": "New to the fire service — start here"
+        },
+        {
+          "tag": "H1",
+          "cls": "",
+          "top": 275,
+          "bottom": 309,
+          "text": "🎓 Cadet"
+        },
+        {
+          "tag": "P",
+          "cls": "lede",
+          "top": 327,
+          "bottom": 573,
+          "text": "This is the door for the person who has no cert yet — maybe no class yet. Everything the D"
+        },
+        {
+          "tag": "P",
+          "cls": "",
+          "top": 573,
+          "bottom": 701,
+          "text": "One word, honestly used: a cadet is pre-hire — in the academy or headed there. Once you’re"
+        },
+        {
+          "tag": "B",
+          "cls": "",
+          "top": 575,
+          "bottom": 595,
+          "text": "cadet"
+        },
+        {
+          "tag": "B",
+          "cls": "",
+          "top": 626,
+          "bottom": 646,
+          "text": "probie"
+        },
+        {
+          "tag": "P",
+          "cls": "",
+          "top": 701,
+          "bottom": 803,
+          "text": "Cadet is written for adults and older teens starting a career. Accounts at the Desk are fo"
+        },
+        {
+          "tag": "A",
+          "cls": "gbtn",
+          "top": 728,
+          "bottom": 774,
+          "text": "Try a free sample"
+        },
+        {
+          "tag": "A",
+          "cls": "gbtn alt",
+          "top": 728,
+          "bottom": 774,
+          "text": "Join free"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 789,
+          "bottom": 844,
+          "text": "🏠Home"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "bni",
+          "top": 797,
+          "bottom": 816,
+          "text": "🏠"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "bnl",
+          "top": 817,
+          "bottom": 835,
+          "text": "Home"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 789,
+          "bottom": 844,
+          "text": "🛒Products"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "bni",
+          "top": 797,
+          "bottom": 816,
+          "text": "🛒"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "bnl",
+          "top": 817,
+          "bottom": 835,
+          "text": "Products"
+        }
+      ],
+      "screenshot": "static-cadet-390x844.png"
+    },
+    "static-cadet-360": {
+      "url": "file:///home/hatch/workspace/tmp-build/keep-going-mirror/static/cadet.html",
+      "viewport": "360x800",
+      "base": {
+        "innerW": 360,
+        "innerH": 800,
+        "scrollW": 360,
+        "bodyScrollW": 360,
+        "scrollH": 4450,
+        "title": "Cadet — Start Before the Start — The Prevention Desk",
+        "ready": "complete",
+        "bodyBg": "rgb(232, 236, 240)"
+      },
+      "overflowEls": [],
+      "aboveFold": [
+        {
+          "tag": "A",
+          "cls": "station-chip",
+          "top": 24,
+          "bottom": 68,
+          "text": "StationBack to the Station"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "st-short",
+          "top": 35,
+          "bottom": 57,
+          "text": "Station"
+        },
+        {
+          "tag": "A",
+          "cls": "brand",
+          "top": 12,
+          "bottom": 80,
+          "text": "THE PREVENTION DESKFIND IT FAST. KNOW WHY. WALK IN READY."
+        },
+        {
+          "tag": "A",
+          "cls": "career-door",
+          "top": 24,
+          "bottom": 68,
+          "text": "Log inMy Career"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "top": 34,
+          "bottom": 57,
+          "text": "Log in"
+        },
+        {
+          "tag": "A",
+          "cls": "tab",
+          "top": 101,
+          "bottom": 145,
+          "text": "🎓 Cadet"
+        },
+        {
+          "tag": "A",
+          "cls": "tab",
+          "top": 101,
+          "bottom": 145,
+          "text": "🛒 Products"
+        },
+        {
+          "tag": "A",
+          "cls": "tab",
+          "top": 101,
+          "bottom": 145,
+          "text": "🧭 The Profession"
+        },
+        {
+          "tag": "A",
+          "cls": "tab",
+          "top": 101,
+          "bottom": 145,
+          "text": "❓ The Daily Size-Up"
+        },
+        {
+          "tag": "A",
+          "cls": "tab app",
+          "top": 101,
+          "bottom": 145,
+          "text": "📱 Get the App"
+        },
+        {
+          "tag": "A",
+          "cls": "tab",
+          "top": 101,
+          "bottom": 145,
+          "text": "👤 My Career"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "top": 157,
+          "bottom": 177,
+          "text": "Certifications:"
+        },
+        {
+          "tag": "A",
+          "cls": "cb-tab cb-lead gl-ff",
+          "top": 157,
+          "bottom": 201,
+          "text": "Firefighter"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 157,
+          "bottom": 201,
+          "text": "Firefighter 1"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 157,
+          "bottom": 201,
+          "text": "Firefighter 2"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 157,
+          "bottom": 201,
+          "text": "Driver/Operator"
+        },
+        {
+          "tag": "A",
+          "cls": "cb-tab cb-lead gl-insp",
+          "top": 157,
+          "bottom": 201,
+          "text": "Fire Inspector"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 157,
+          "bottom": 201,
+          "text": "NFPA Certified Fire Inspector"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 157,
+          "bottom": 201,
+          "text": "ICC Fire Inspector 1"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 157,
+          "bottom": 201,
+          "text": "ICC Fire Inspector 2"
+        },
+        {
+          "tag": "A",
+          "cls": "cb-tab cb-lead gl-emt",
+          "top": 157,
+          "bottom": 201,
+          "text": "EMT"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 157,
+          "bottom": 201,
+          "text": "NREMT / EMT"
+        },
+        {
+          "tag": "A",
+          "cls": "cb-tab cb-lead gl-haz",
+          "top": 157,
+          "bottom": 201,
+          "text": "HazMat"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 157,
+          "bottom": 201,
+          "text": "Hazmat Awareness"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 157,
+          "bottom": 201,
+          "text": "Hazmat Operations"
+        },
+        {
+          "tag": "P",
+          "cls": "cite",
+          "top": 225,
+          "bottom": 248,
+          "text": "New to the fire service — start here"
+        },
+        {
+          "tag": "H1",
+          "cls": "",
+          "top": 270,
+          "bottom": 304,
+          "text": "🎓 Cadet"
+        },
+        {
+          "tag": "P",
+          "cls": "lede",
+          "top": 322,
+          "bottom": 598,
+          "text": "This is the door for the person who has no cert yet — maybe no class yet. Everything the D"
+        },
+        {
+          "tag": "P",
+          "cls": "",
+          "top": 598,
+          "bottom": 726,
+          "text": "One word, honestly used: a cadet is pre-hire — in the academy or headed there. Once you’re"
+        },
+        {
+          "tag": "B",
+          "cls": "",
+          "top": 600,
+          "bottom": 620,
+          "text": "cadet"
+        },
+        {
+          "tag": "B",
+          "cls": "",
+          "top": 651,
+          "bottom": 671,
+          "text": "probie"
+        },
+        {
+          "tag": "P",
+          "cls": "",
+          "top": 726,
+          "bottom": 828,
+          "text": "Cadet is written for adults and older teens starting a career. Accounts at the Desk are fo"
+        },
+        {
+          "tag": "A",
+          "cls": "gbtn",
+          "top": 659,
+          "bottom": 730,
+          "text": "Try a free sample"
+        },
+        {
+          "tag": "A",
+          "cls": "gbtn alt",
+          "top": 659,
+          "bottom": 730,
+          "text": "Join free"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 745,
+          "bottom": 800,
+          "text": "🏠Home"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "bni",
+          "top": 753,
+          "bottom": 772,
+          "text": "🏠"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "bnl",
+          "top": 773,
+          "bottom": 791,
+          "text": "Home"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 745,
+          "bottom": 800,
+          "text": "🛒Products"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "bni",
+          "top": 753,
+          "bottom": 772,
+          "text": "🛒"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "bnl",
+          "top": 773,
+          "bottom": 791,
+          "text": "Products"
+        }
+      ],
+      "screenshot": "static-cadet-360x800.png"
+    },
+    "webapp-cadet-390": {
+      "url": "file:///home/hatch/workspace/tmp-build/keep-going-mirror/webapp/cadet.html",
+      "viewport": "390x844",
+      "base": {
+        "innerW": 390,
+        "innerH": 844,
+        "scrollW": 390,
+        "bodyScrollW": 390,
+        "scrollH": 4020,
+        "title": "Cadet — Start Before the Start",
+        "ready": "complete",
+        "bodyBg": "rgb(232, 236, 240)"
+      },
+      "header": {
+        "headerRect": {
+          "top": 0,
+          "bottom": 174.4,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 174.4
+        },
+        "headerPos": "sticky",
+        "headerRowRect": {
+          "top": 0,
+          "bottom": 56.6,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56.6
+        },
+        "tabsRect": {
+          "top": 56.6,
+          "bottom": 114.4,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 57.8
+        },
+        "tabsPos": "static",
+        "certbarRect": {
+          "top": 114.4,
+          "bottom": 170.4,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "certbarPos": "static",
+        "chromeUnion": {
+          "top": 0,
+          "bottom": 174.4,
+          "height": 174.4
+        },
+        "chipRect": {
+          "top": 10.3,
+          "bottom": 54.3,
+          "left": 15.6,
+          "right": 118.6,
+          "width": 103,
+          "height": 44
+        },
+        "chipText": "StationBack to the Station",
+        "short": {
+          "display": "block",
+          "visibility": "visible",
+          "w": 53,
+          "text": "Station"
+        },
+        "full": {
+          "display": "none",
+          "visibility": "visible",
+          "w": 0,
+          "text": "Back to the Station"
+        },
+        "chipSvgCount": 1,
+        "doorCands": [],
+        "headerHTMLStart": "<header class=\"site-header\"><div class=\"header-row\"><a class=\"station-chip\" title=\"Back to the Station\" aria-label=\"Back to the Station\" href=\"/\"><svg viewBox=\"0 0 24 24\" class=\"chip-glyph\" aria-hidden=\"true\" role=\"presentation\"><path d=\"M3.5 20.5v-8.7L12 4.2l8.5 7.6v8.7\" fill=\"none\" stroke=\"current"
+      },
+      "overflowEls": [],
+      "aboveFold": [
+        {
+          "tag": "A",
+          "cls": "station-chip",
+          "top": 10,
+          "bottom": 54,
+          "text": "StationBack to the Station"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "st-short",
+          "top": 21,
+          "bottom": 44,
+          "text": "Station"
+        },
+        {
+          "tag": "A",
+          "cls": "brand-center",
+          "top": 8,
+          "bottom": 57,
+          "text": "THE PREVENTION DESKFIND IT FAST. KNOW WHY. WALK IN READY."
+        },
+        {
+          "tag": "A",
+          "cls": "tab",
+          "top": 63,
+          "bottom": 108,
+          "text": "🎓 Cadet"
+        },
+        {
+          "tag": "A",
+          "cls": "tab",
+          "top": 63,
+          "bottom": 108,
+          "text": "🛒 Products"
+        },
+        {
+          "tag": "A",
+          "cls": "tab",
+          "top": 63,
+          "bottom": 108,
+          "text": "🧭 The Profession"
+        },
+        {
+          "tag": "A",
+          "cls": "tab",
+          "top": 63,
+          "bottom": 108,
+          "text": "🧪 Training Lab"
+        },
+        {
+          "tag": "A",
+          "cls": "tab",
+          "top": 63,
+          "bottom": 108,
+          "text": "❓ The Daily Size-Up"
+        },
+        {
+          "tag": "A",
+          "cls": "tab",
+          "top": 63,
+          "bottom": 108,
+          "text": "📚 My Library"
+        },
+        {
+          "tag": "A",
+          "cls": "tab",
+          "top": 63,
+          "bottom": 108,
+          "text": "👤 My Career"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "certbar-label",
+          "top": 133,
+          "bottom": 152,
+          "text": "Certifications:"
+        },
+        {
+          "tag": "A",
+          "cls": "cb-tab cb-lead gl-ff",
+          "top": 120,
+          "bottom": 164,
+          "text": "Firefighter"
+        },
+        {
+          "tag": "A",
+          "cls": "acc-ff1",
+          "top": 120,
+          "bottom": 164,
+          "text": "Firefighter 1"
+        },
+        {
+          "tag": "A",
+          "cls": "acc-ff2",
+          "top": 120,
+          "bottom": 164,
+          "text": "Firefighter 2"
+        },
+        {
+          "tag": "A",
+          "cls": "acc-do",
+          "top": 120,
+          "bottom": 164,
+          "text": "Driver/Operator"
+        },
+        {
+          "tag": "A",
+          "cls": "cb-tab cb-lead gl-insp",
+          "top": 120,
+          "bottom": 164,
+          "text": "Fire Inspector"
+        },
+        {
+          "tag": "A",
+          "cls": "acc-cfi",
+          "top": 120,
+          "bottom": 164,
+          "text": "NFPA Certified Fire Inspector"
+        },
+        {
+          "tag": "A",
+          "cls": "acc-fi1",
+          "top": 120,
+          "bottom": 164,
+          "text": "ICC Fire Inspector 1"
+        },
+        {
+          "tag": "A",
+          "cls": "acc-fi2",
+          "top": 120,
+          "bottom": 164,
+          "text": "ICC Fire Inspector 2"
+        },
+        {
+          "tag": "A",
+          "cls": "cb-tab cb-lead gl-emt",
+          "top": 120,
+          "bottom": 164,
+          "text": "EMT"
+        },
+        {
+          "tag": "A",
+          "cls": "acc-emt",
+          "top": 120,
+          "bottom": 164,
+          "text": "NREMT / EMT"
+        },
+        {
+          "tag": "A",
+          "cls": "cb-tab cb-lead gl-haz",
+          "top": 120,
+          "bottom": 164,
+          "text": "HazMat"
+        },
+        {
+          "tag": "A",
+          "cls": "acc-hazaw",
+          "top": 120,
+          "bottom": 164,
+          "text": "Hazmat Awareness"
+        },
+        {
+          "tag": "A",
+          "cls": "acc-hazop",
+          "top": 120,
+          "bottom": 164,
+          "text": "Hazmat Operations"
+        },
+        {
+          "tag": "P",
+          "cls": "cite",
+          "top": 216,
+          "bottom": 239,
+          "text": "New to the fire service — start here"
+        },
+        {
+          "tag": "H1",
+          "cls": "",
+          "top": 239,
+          "bottom": 287,
+          "text": "🎓 Cadet"
+        },
+        {
+          "tag": "P",
+          "cls": "lede",
+          "top": 297,
+          "bottom": 533,
+          "text": "This is the door for the person who has no cert yet — maybe no class yet. Everything the D"
+        },
+        {
+          "tag": "P",
+          "cls": "",
+          "top": 545,
+          "bottom": 673,
+          "text": "One word, honestly used: a cadet is pre-hire — in the academy or headed there. Once you're"
+        },
+        {
+          "tag": "B",
+          "cls": "",
+          "top": 547,
+          "bottom": 567,
+          "text": "cadet"
+        },
+        {
+          "tag": "B",
+          "cls": "",
+          "top": 598,
+          "bottom": 618,
+          "text": "probie"
+        },
+        {
+          "tag": "P",
+          "cls": "",
+          "top": 683,
+          "bottom": 785,
+          "text": "Cadet is written for adults and older teens starting a career. Accounts at the Desk are fo"
+        }
+      ],
+      "screenshot": "webapp-cadet-390x844.png"
+    },
+    "static-corner-390": {
+      "url": "file:///home/hatch/workspace/tmp-build/keep-going-mirror/static/wellbeing.html",
+      "viewport": "390x844",
+      "base": {
+        "innerW": 390,
+        "innerH": 844,
+        "scrollW": 390,
+        "bodyScrollW": 390,
+        "scrollH": 4172,
+        "title": "Mental Health Corner — The Prevention Desk",
+        "ready": "complete",
+        "bodyBg": "rgb(232, 236, 240)"
+      },
+      "quiet": {
+        "headerRect": {
+          "top": 0,
+          "bottom": 69,
+          "height": 69,
+          "width": 390
+        },
+        "headerCls": "",
+        "headerChildTags": [
+          "A.brand",
+          "svg.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "DIV.wordmark",
+          "SMALL."
+        ],
+        "headerText": "THE PREVENTION DESKFIND IT FAST. KNOW WHY. WALK IN READY.",
+        "hasTabs": true,
+        "hasCertbar": false,
+        "hasChip": false,
+        "h1": {
+          "top": 165,
+          "bottom": 233.1,
+          "height": 68.1,
+          "width": 351
+        },
+        "h1Text": "💚 Mental Health Corner",
+        "bodyCls": "quiet has-bottomnav"
+      },
+      "overflowEls": [],
+      "aboveFold": [
+        {
+          "tag": "A",
+          "cls": "brand",
+          "top": 12,
+          "bottom": 56,
+          "text": "THE PREVENTION DESKFIND IT FAST. KNOW WHY. WALK IN READY."
+        },
+        {
+          "tag": "A",
+          "cls": "tab",
+          "top": 75,
+          "bottom": 119,
+          "text": "Mental Health Corner"
+        },
+        {
+          "tag": "A",
+          "cls": "tab",
+          "top": 75,
+          "bottom": 119,
+          "text": "Help Now"
+        },
+        {
+          "tag": "A",
+          "cls": "tab",
+          "top": 75,
+          "bottom": 119,
+          "text": "Resources"
+        },
+        {
+          "tag": "H1",
+          "cls": "",
+          "top": 165,
+          "bottom": 233,
+          "text": "💚 Mental Health Corner"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "top": 165,
+          "bottom": 199,
+          "text": "💚"
+        },
+        {
+          "tag": "P",
+          "cls": "",
+          "top": 251,
+          "bottom": 475,
+          "text": "This corner is support and resources, gathered for first responders and the people who lov"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 367,
+          "bottom": 387,
+          "text": "988"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 395,
+          "bottom": 443,
+          "text": "HOME to 741741"
+        },
+        {
+          "tag": "P",
+          "cls": "",
+          "top": 475,
+          "bottom": 755,
+          "text": "What this corner is: a quiet, gathered shelf — the real resources, the real phone numbers,"
+        }
+      ],
+      "screenshot": "static-wellbeing-corner-390x844.png"
+    },
+    "app-wellbeing-390": {
+      "url": "file:///home/hatch/workspace/tmp-build/keep-going-mirror/app/wellbeing.html",
+      "viewport": "390x844",
+      "base": {
+        "innerW": 390,
+        "innerH": 844,
+        "scrollW": 390,
+        "bodyScrollW": 390,
+        "scrollH": 4170,
+        "title": "Mental Health Corner — The Prevention Desk App",
+        "ready": "complete",
+        "bodyBg": "rgb(232, 236, 240)"
+      },
+      "quiet": {
+        "headerRect": {
+          "top": 0,
+          "bottom": 124.4,
+          "height": 124.4,
+          "width": 390
+        },
+        "headerCls": "",
+        "headerChildTags": [
+          "svg.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "DIV.wordmark",
+          "SMALL."
+        ],
+        "headerText": "THE PREVENTION DESKFIND IT FAST. KNOW WHY. WALK IN READY.",
+        "hasTabs": false,
+        "hasCertbar": false,
+        "hasChip": false,
+        "h1": {
+          "top": 164.4,
+          "bottom": 232.5,
+          "height": 68.1,
+          "width": 351
+        },
+        "h1Text": "💚 Mental Health Corner",
+        "bodyCls": "tier-visitor quiet"
+      },
+      "overflowEls": [],
+      "aboveFold": [
+        {
+          "tag": "SMALL",
+          "cls": "",
+          "top": 95,
+          "bottom": 113,
+          "text": "FIND IT FAST. KNOW WHY. WALK IN READY."
+        },
+        {
+          "tag": "H1",
+          "cls": "",
+          "top": 164,
+          "bottom": 232,
+          "text": "💚 Mental Health Corner"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "top": 164,
+          "bottom": 198,
+          "text": "💚"
+        },
+        {
+          "tag": "P",
+          "cls": "",
+          "top": 246,
+          "bottom": 470,
+          "text": "This corner is support and resources, gathered for first responders and the people who lov"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 362,
+          "bottom": 382,
+          "text": "988"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 390,
+          "bottom": 438,
+          "text": "HOME to 741741"
+        },
+        {
+          "tag": "P",
+          "cls": "",
+          "top": 470,
+          "bottom": 750,
+          "text": "What this corner is: a quiet, gathered shelf — the real resources, the real phone numbers,"
+        }
+      ],
+      "screenshot": "app-wellbeing-390x844.png"
+    },
+    "app-helpnow-390": {
+      "url": "file:///home/hatch/workspace/tmp-build/keep-going-mirror/app/help-now.html",
+      "viewport": "390x844",
+      "base": {
+        "innerW": 390,
+        "innerH": 844,
+        "scrollW": 390,
+        "bodyScrollW": 390,
+        "scrollH": 5259,
+        "title": "Help Now — The Prevention Desk App",
+        "ready": "complete",
+        "bodyBg": "rgb(232, 236, 240)"
+      },
+      "quiet": {
+        "headerRect": {
+          "top": 0,
+          "bottom": 124.4,
+          "height": 124.4,
+          "width": 390
+        },
+        "headerCls": "",
+        "headerChildTags": [
+          "svg.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "DIV.wordmark",
+          "SMALL."
+        ],
+        "headerText": "THE PREVENTION DESKFIND IT FAST. KNOW WHY. WALK IN READY.",
+        "hasTabs": false,
+        "hasCertbar": false,
+        "hasChip": false,
+        "h1": {
+          "top": 164.4,
+          "bottom": 198.4,
+          "height": 34,
+          "width": 351
+        },
+        "h1Text": "🆘 Help Now",
+        "bodyCls": "tier-visitor quiet"
+      },
+      "overflowEls": [],
+      "aboveFold": [
+        {
+          "tag": "SMALL",
+          "cls": "",
+          "top": 95,
+          "bottom": 113,
+          "text": "FIND IT FAST. KNOW WHY. WALK IN READY."
+        },
+        {
+          "tag": "H1",
+          "cls": "",
+          "top": 164,
+          "bottom": 198,
+          "text": "🆘 Help Now"
+        },
+        {
+          "tag": "H2",
+          "cls": "",
+          "top": 238,
+          "bottom": 271,
+          "text": "988 Suicide & Crisis Lifeline"
+        },
+        {
+          "tag": "P",
+          "cls": "crisis-num",
+          "top": 279,
+          "bottom": 456,
+          "text": "Call or text 988 · chat: 988lifeline.org"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "top": 279,
+          "bottom": 341,
+          "text": "988"
+        },
+        {
+          "tag": "B",
+          "cls": "",
+          "top": 407,
+          "bottom": 446,
+          "text": "988lifeline.org"
+        },
+        {
+          "tag": "P",
+          "cls": "",
+          "top": 464,
+          "bottom": 716,
+          "text": "Free, confidential, 24/7 — for anyone in emotional distress or suicidal crisis, and for pe"
+        },
+        {
+          "tag": "H2",
+          "cls": "",
+          "top": 779,
+          "bottom": 812,
+          "text": "Crisis Text Line"
+        },
+        {
+          "tag": "P",
+          "cls": "crisis-num",
+          "top": 820,
+          "bottom": 939,
+          "text": "Text HOME to 741741"
+        }
+      ],
+      "screenshot": "app-help-now-390x844.png"
+    },
+    "static-helpnow-390": {
+      "url": "file:///home/hatch/workspace/tmp-build/keep-going-mirror/static/help-now.html",
+      "viewport": "390x844",
+      "base": {
+        "innerW": 390,
+        "innerH": 844,
+        "scrollW": 390,
+        "bodyScrollW": 390,
+        "scrollH": 5102,
+        "title": "Help Now — Crisis & First-Responder Lines — The Prevention Desk",
+        "ready": "complete",
+        "bodyBg": "rgb(232, 236, 240)"
+      },
+      "quiet": {
+        "headerRect": {
+          "top": 0,
+          "bottom": 69,
+          "height": 69,
+          "width": 390
+        },
+        "headerCls": "",
+        "headerChildTags": [
+          "A.brand",
+          "svg.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "path.svg",
+          "DIV.wordmark",
+          "SMALL."
+        ],
+        "headerText": "THE PREVENTION DESKFIND IT FAST. KNOW WHY. WALK IN READY.",
+        "hasTabs": true,
+        "hasCertbar": false,
+        "hasChip": false,
+        "h1": {
+          "top": 165,
+          "bottom": 199,
+          "height": 34,
+          "width": 351
+        },
+        "h1Text": "🆘 Help Now",
+        "bodyCls": "quiet has-bottomnav"
+      },
+      "overflowEls": [],
+      "screenshot": "static-help-now-390x844.png"
+    },
+    "static-fi1-390": {
+      "url": "file:///home/hatch/workspace/tmp-build/keep-going-mirror/static/fi1.html",
+      "viewport": "390x844",
+      "base": {
+        "innerW": 390,
+        "innerH": 844,
+        "scrollW": 390,
+        "bodyScrollW": 390,
+        "scrollH": 14956,
+        "title": "ICC Fire Inspector I — The Prevention Desk",
+        "ready": "complete",
+        "bodyBg": "rgb(232, 236, 240)"
+      },
+      "header": {
+        "headerRect": {
+          "top": 103.6,
+          "bottom": 203.6,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 99.9
+        },
+        "headerPos": "sticky",
+        "headerRowRect": {
+          "top": 115.6,
+          "bottom": 188.6,
+          "left": 15.6,
+          "right": 374.4,
+          "width": 358.8,
+          "height": 72.9
+        },
+        "tabsRect": {
+          "top": 203.6,
+          "bottom": 259.6,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "tabsPos": "static",
+        "certbarRect": {
+          "top": 259.6,
+          "bottom": 315.6,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "certbarPos": "static",
+        "chromeUnion": {
+          "top": 103.6,
+          "bottom": 315.6,
+          "height": 211.9
+        },
+        "chipRect": {
+          "top": 130.1,
+          "bottom": 174.1,
+          "left": 15.6,
+          "right": 114.6,
+          "width": 99,
+          "height": 44
+        },
+        "chipText": "StationBack to the Station",
+        "short": {
+          "display": "block",
+          "visibility": "visible",
+          "w": 49,
+          "text": "Station"
+        },
+        "full": {
+          "display": "none",
+          "visibility": "visible",
+          "w": 0,
+          "text": "Back to the Station"
+        },
+        "chipSvgCount": 1,
+        "doorCands": [],
+        "headerHTMLStart": "<header><div class=\"header-row\"><a class=\"station-chip\" href=\"index.html\" aria-label=\"Back to the Station\" title=\"Back to the Station\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3.5 20.5v-8.7L12 4.2l8.5 7.6v8.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\">"
+      },
+      "preH1": {
+        "h1Top": 355.6,
+        "h1Bottom": 389.6,
+        "h1Text": "🔰 ICC Fire Inspector I",
+        "scrollY": 0
+      },
+      "overflowEls": [],
+      "screenshot": "static-fi1-390x844.png"
+    },
+    "static-ff1-390": {
+      "url": "file:///home/hatch/workspace/tmp-build/keep-going-mirror/static/ff1.html",
+      "viewport": "390x844",
+      "base": {
+        "innerW": 390,
+        "innerH": 844,
+        "scrollW": 390,
+        "bodyScrollW": 390,
+        "scrollH": 18560,
+        "title": "Firefighter I — The Prevention Desk",
+        "ready": "complete",
+        "bodyBg": "rgb(232, 236, 240)"
+      },
+      "preH1": {
+        "h1Top": 355.6,
+        "h1Bottom": 389.6,
+        "h1Text": "🚒 Firefighter I",
+        "scrollY": 0
+      },
+      "overflowEls": [],
+      "screenshot": "static-ff1-390x844.png"
+    }
+  },
+  "chipSweepStatic": [
+    {
+      "w": 640,
+      "short": {
+        "display": "block",
+        "visibility": "visible",
+        "w": 49,
+        "text": "Station"
+      },
+      "full": {
+        "display": "none",
+        "visibility": "visible",
+        "w": 0,
+        "text": "Back to the Station"
+      },
+      "chipText": "StationBack to the Station",
+      "scrollW": 640,
+      "innerW": 640
+    },
+    {
+      "w": 680,
+      "short": {
+        "display": "block",
+        "visibility": "visible",
+        "w": 51.2,
+        "text": "Station"
+      },
+      "full": {
+        "display": "none",
+        "visibility": "visible",
+        "w": 0,
+        "text": "Back to the Station"
+      },
+      "chipText": "StationBack to the Station",
+      "scrollW": 905,
+      "innerW": 905
+    },
+    {
+      "w": 700,
+      "short": {
+        "display": "block",
+        "visibility": "visible",
+        "w": 51.2,
+        "text": "Station"
+      },
+      "full": {
+        "display": "none",
+        "visibility": "visible",
+        "w": 0,
+        "text": "Back to the Station"
+      },
+      "chipText": "StationBack to the Station",
+      "scrollW": 906,
+      "innerW": 906
+    },
+    {
+      "w": 710,
+      "short": {
+        "display": "block",
+        "visibility": "visible",
+        "w": 51.2,
+        "text": "Station"
+      },
+      "full": {
+        "display": "none",
+        "visibility": "visible",
+        "w": 0,
+        "text": "Back to the Station"
+      },
+      "chipText": "StationBack to the Station",
+      "scrollW": 907,
+      "innerW": 907
+    },
+    {
+      "w": 715,
+      "short": {
+        "display": "block",
+        "visibility": "visible",
+        "w": 51.2,
+        "text": "Station"
+      },
+      "full": {
+        "display": "none",
+        "visibility": "visible",
+        "w": 0,
+        "text": "Back to the Station"
+      },
+      "chipText": "StationBack to the Station",
+      "scrollW": 908,
+      "innerW": 908
+    },
+    {
+      "w": 718,
+      "short": {
+        "display": "block",
+        "visibility": "visible",
+        "w": 51.2,
+        "text": "Station"
+      },
+      "full": {
+        "display": "none",
+        "visibility": "visible",
+        "w": 0,
+        "text": "Back to the Station"
+      },
+      "chipText": "StationBack to the Station",
+      "scrollW": 907,
+      "innerW": 907
+    },
+    {
+      "w": 719,
+      "short": {
+        "display": "block",
+        "visibility": "visible",
+        "w": 51.2,
+        "text": "Station"
+      },
+      "full": {
+        "display": "none",
+        "visibility": "visible",
+        "w": 0,
+        "text": "Back to the Station"
+      },
+      "chipText": "StationBack to the Station",
+      "scrollW": 907,
+      "innerW": 907
+    },
+    {
+      "w": 720,
+      "short": {
+        "display": "block",
+        "visibility": "visible",
+        "w": 51.2,
+        "text": "Station"
+      },
+      "full": {
+        "display": "none",
+        "visibility": "visible",
+        "w": 0,
+        "text": "Back to the Station"
+      },
+      "chipText": "StationBack to the Station",
+      "scrollW": 907,
+      "innerW": 907
+    },
+    {
+      "w": 721,
+      "short": {
+        "display": "none",
+        "visibility": "visible",
+        "w": 0,
+        "text": "Station"
+      },
+      "full": {
+        "display": "block",
+        "visibility": "visible",
+        "w": 134.8,
+        "text": "Back to the Station"
+      },
+      "chipText": "StationBack to the Station",
+      "scrollW": 908,
+      "innerW": 908
+    },
+    {
+      "w": 722,
+      "short": {
+        "display": "none",
+        "visibility": "visible",
+        "w": 0,
+        "text": "Station"
+      },
+      "full": {
+        "display": "block",
+        "visibility": "visible",
+        "w": 134.8,
+        "text": "Back to the Station"
+      },
+      "chipText": "StationBack to the Station",
+      "scrollW": 907,
+      "innerW": 907
+    },
+    {
+      "w": 725,
+      "short": {
+        "display": "none",
+        "visibility": "visible",
+        "w": 0,
+        "text": "Station"
+      },
+      "full": {
+        "display": "block",
+        "visibility": "visible",
+        "w": 134.8,
+        "text": "Back to the Station"
+      },
+      "chipText": "StationBack to the Station",
+      "scrollW": 907,
+      "innerW": 907
+    },
+    {
+      "w": 730,
+      "short": {
+        "display": "none",
+        "visibility": "visible",
+        "w": 0,
+        "text": "Station"
+      },
+      "full": {
+        "display": "block",
+        "visibility": "visible",
+        "w": 134.8,
+        "text": "Back to the Station"
+      },
+      "chipText": "StationBack to the Station",
+      "scrollW": 909,
+      "innerW": 909
+    },
+    {
+      "w": 740,
+      "short": {
+        "display": "none",
+        "visibility": "visible",
+        "w": 0,
+        "text": "Station"
+      },
+      "full": {
+        "display": "block",
+        "visibility": "visible",
+        "w": 134.8,
+        "text": "Back to the Station"
+      },
+      "chipText": "StationBack to the Station",
+      "scrollW": 908,
+      "innerW": 908
+    },
+    {
+      "w": 760,
+      "short": {
+        "display": "none",
+        "visibility": "visible",
+        "w": 0,
+        "text": "Station"
+      },
+      "full": {
+        "display": "block",
+        "visibility": "visible",
+        "w": 134.8,
+        "text": "Back to the Station"
+      },
+      "chipText": "StationBack to the Station",
+      "scrollW": 910,
+      "innerW": 910
+    }
+  ],
+  "chipSweepWebapp": [
+    {
+      "w": 700,
+      "short": {
+        "display": "block",
+        "visibility": "visible",
+        "w": 54,
+        "text": "Station"
+      },
+      "full": {
+        "display": "none",
+        "visibility": "visible",
+        "w": 0,
+        "text": "Back to the Station"
+      },
+      "chipText": "StationBack to the Station"
+    },
+    {
+      "w": 715,
+      "short": {
+        "display": "block",
+        "visibility": "visible",
+        "w": 54,
+        "text": "Station"
+      },
+      "full": {
+        "display": "none",
+        "visibility": "visible",
+        "w": 0,
+        "text": "Back to the Station"
+      },
+      "chipText": "StationBack to the Station"
+    },
+    {
+      "w": 718,
+      "short": {
+        "display": "block",
+        "visibility": "visible",
+        "w": 54,
+        "text": "Station"
+      },
+      "full": {
+        "display": "none",
+        "visibility": "visible",
+        "w": 0,
+        "text": "Back to the Station"
+      },
+      "chipText": "StationBack to the Station"
+    },
+    {
+      "w": 719,
+      "short": {
+        "display": "block",
+        "visibility": "visible",
+        "w": 54,
+        "text": "Station"
+      },
+      "full": {
+        "display": "none",
+        "visibility": "visible",
+        "w": 0,
+        "text": "Back to the Station"
+      },
+      "chipText": "StationBack to the Station"
+    },
+    {
+      "w": 720,
+      "short": {
+        "display": "block",
+        "visibility": "visible",
+        "w": 54,
+        "text": "Station"
+      },
+      "full": {
+        "display": "none",
+        "visibility": "visible",
+        "w": 0,
+        "text": "Back to the Station"
+      },
+      "chipText": "StationBack to the Station"
+    },
+    {
+      "w": 721,
+      "short": {
+        "display": "none",
+        "visibility": "visible",
+        "w": 0,
+        "text": "Station"
+      },
+      "full": {
+        "display": "block",
+        "visibility": "visible",
+        "w": 141,
+        "text": "Back to the Station"
+      },
+      "chipText": "StationBack to the Station"
+    },
+    {
+      "w": 722,
+      "short": {
+        "display": "none",
+        "visibility": "visible",
+        "w": 0,
+        "text": "Station"
+      },
+      "full": {
+        "display": "block",
+        "visibility": "visible",
+        "w": 141,
+        "text": "Back to the Station"
+      },
+      "chipText": "StationBack to the Station"
+    },
+    {
+      "w": 730,
+      "short": {
+        "display": "none",
+        "visibility": "visible",
+        "w": 0,
+        "text": "Station"
+      },
+      "full": {
+        "display": "block",
+        "visibility": "visible",
+        "w": 141,
+        "text": "Back to the Station"
+      },
+      "chipText": "StationBack to the Station"
+    }
+  ]
+}

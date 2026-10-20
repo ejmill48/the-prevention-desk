@@ -1,0 +1,621 @@
+{
+  "static-labels-360": [
+    {
+      "btnCls": "trackbtn t-ff",
+      "btnSW": 75,
+      "btnCW": 75,
+      "spans": [
+        {
+          "tag": "B",
+          "cls": "",
+          "text": "FIREFIGHTER",
+          "sw": 69,
+          "cw": 69,
+          "w": 68.7
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "text": "FF-I & FF-II — IFSTA, keyed to",
+          "sw": 0,
+          "cw": 0,
+          "w": 0
+        }
+      ]
+    },
+    {
+      "btnCls": "trackbtn t-emt",
+      "btnSW": 75,
+      "btnCW": 75,
+      "spans": [
+        {
+          "tag": "B",
+          "cls": "",
+          "text": "EMT",
+          "sw": 69,
+          "cw": 69,
+          "w": 68.7
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "text": "NREMT EMT — Guide + Exam Syste",
+          "sw": 0,
+          "cw": 0,
+          "w": 0
+        }
+      ]
+    },
+    {
+      "btnCls": "trackbtn t-haz",
+      "btnSW": 75,
+      "btnCW": 75,
+      "spans": [
+        {
+          "tag": "B",
+          "cls": "",
+          "text": "HAZMAT",
+          "sw": 69,
+          "cw": 69,
+          "w": 68.7
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "text": "Awareness & Operations — Paid ",
+          "sw": 0,
+          "cw": 0,
+          "w": 0
+        }
+      ]
+    },
+    {
+      "btnCls": "trackbtn t-insp",
+      "btnSW": 83,
+      "btnCW": 75,
+      "spans": [
+        {
+          "tag": "B",
+          "cls": "",
+          "text": "FIRE INSPECTOR",
+          "sw": 80,
+          "cw": 69,
+          "w": 68.7
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "text": "NFPA CFI · ICC FI-I & FI-II",
+          "sw": 0,
+          "cw": 0,
+          "w": 0
+        }
+      ]
+    }
+  ],
+  "static-labels-390": [
+    {
+      "btnCls": "trackbtn t-ff",
+      "btnSW": 81,
+      "btnCW": 81,
+      "spans": [
+        {
+          "tag": "B",
+          "cls": "",
+          "text": "FIREFIGHTER",
+          "sw": 75,
+          "cw": 75,
+          "w": 75.3
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "text": "FF-I & FF-II — IFSTA, keyed to",
+          "sw": 0,
+          "cw": 0,
+          "w": 0
+        }
+      ]
+    },
+    {
+      "btnCls": "trackbtn t-emt",
+      "btnSW": 81,
+      "btnCW": 81,
+      "spans": [
+        {
+          "tag": "B",
+          "cls": "",
+          "text": "EMT",
+          "sw": 75,
+          "cw": 75,
+          "w": 75.3
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "text": "NREMT EMT — Guide + Exam Syste",
+          "sw": 0,
+          "cw": 0,
+          "w": 0
+        }
+      ]
+    },
+    {
+      "btnCls": "trackbtn t-haz",
+      "btnSW": 81,
+      "btnCW": 81,
+      "spans": [
+        {
+          "tag": "B",
+          "cls": "",
+          "text": "HAZMAT",
+          "sw": 75,
+          "cw": 75,
+          "w": 75.3
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "text": "Awareness & Operations — Paid ",
+          "sw": 0,
+          "cw": 0,
+          "w": 0
+        }
+      ]
+    },
+    {
+      "btnCls": "trackbtn t-insp",
+      "btnSW": 89,
+      "btnCW": 81,
+      "spans": [
+        {
+          "tag": "B",
+          "cls": "",
+          "text": "FIRE INSPECTOR",
+          "sw": 86,
+          "cw": 75,
+          "w": 75.3
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "text": "NFPA CFI · ICC FI-I & FI-II",
+          "sw": 0,
+          "cw": 0,
+          "w": 0
+        }
+      ]
+    }
+  ],
+  "static-labels-430": [
+    {
+      "btnCls": "trackbtn t-ff",
+      "btnSW": 90,
+      "btnCW": 90,
+      "spans": [
+        {
+          "tag": "B",
+          "cls": "",
+          "text": "FIREFIGHTER",
+          "sw": 84,
+          "cw": 84,
+          "w": 84.1
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "text": "FF-I & FF-II — IFSTA, keyed to",
+          "sw": 0,
+          "cw": 0,
+          "w": 0
+        }
+      ]
+    },
+    {
+      "btnCls": "trackbtn t-emt",
+      "btnSW": 90,
+      "btnCW": 90,
+      "spans": [
+        {
+          "tag": "B",
+          "cls": "",
+          "text": "EMT",
+          "sw": 84,
+          "cw": 84,
+          "w": 84.1
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "text": "NREMT EMT — Guide + Exam Syste",
+          "sw": 0,
+          "cw": 0,
+          "w": 0
+        }
+      ]
+    },
+    {
+      "btnCls": "trackbtn t-haz",
+      "btnSW": 90,
+      "btnCW": 90,
+      "spans": [
+        {
+          "tag": "B",
+          "cls": "",
+          "text": "HAZMAT",
+          "sw": 84,
+          "cw": 84,
+          "w": 84.1
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "text": "Awareness & Operations — Paid ",
+          "sw": 0,
+          "cw": 0,
+          "w": 0
+        }
+      ]
+    },
+    {
+      "btnCls": "trackbtn t-insp",
+      "btnSW": 98,
+      "btnCW": 90,
+      "spans": [
+        {
+          "tag": "B",
+          "cls": "",
+          "text": "FIRE INSPECTOR",
+          "sw": 95,
+          "cw": 84,
+          "w": 84.1
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "text": "NFPA CFI · ICC FI-I & FI-II",
+          "sw": 0,
+          "cw": 0,
+          "w": 0
+        }
+      ]
+    }
+  ],
+  "webapp-labels-360": [
+    {
+      "btnCls": "trackbtn t-ff",
+      "btnSW": 75,
+      "btnCW": 75,
+      "spans": [
+        {
+          "tag": "B",
+          "cls": "",
+          "text": "FIREFIGHTER",
+          "sw": 69,
+          "cw": 69,
+          "w": 68.7
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "text": "FF-I & FF-II — IFSTA, keyed to",
+          "sw": 0,
+          "cw": 0,
+          "w": 0
+        }
+      ]
+    },
+    {
+      "btnCls": "trackbtn t-emt",
+      "btnSW": 75,
+      "btnCW": 75,
+      "spans": [
+        {
+          "tag": "B",
+          "cls": "",
+          "text": "EMT",
+          "sw": 69,
+          "cw": 69,
+          "w": 68.7
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "text": "NREMT EMT — Guide + Exam Syste",
+          "sw": 0,
+          "cw": 0,
+          "w": 0
+        }
+      ]
+    },
+    {
+      "btnCls": "trackbtn t-haz",
+      "btnSW": 75,
+      "btnCW": 75,
+      "spans": [
+        {
+          "tag": "B",
+          "cls": "",
+          "text": "HAZMAT",
+          "sw": 69,
+          "cw": 69,
+          "w": 68.7
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "text": "Awareness & Operations — Paid ",
+          "sw": 0,
+          "cw": 0,
+          "w": 0
+        }
+      ]
+    },
+    {
+      "btnCls": "trackbtn t-insp",
+      "btnSW": 88,
+      "btnCW": 75,
+      "spans": [
+        {
+          "tag": "B",
+          "cls": "",
+          "text": "FIRE INSPECTOR",
+          "sw": 85,
+          "cw": 69,
+          "w": 68.7
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "text": "NFPA CFI · ICC FI-I & FI-II",
+          "sw": 0,
+          "cw": 0,
+          "w": 0
+        }
+      ]
+    }
+  ],
+  "webapp-labels-390": [
+    {
+      "btnCls": "trackbtn t-ff",
+      "btnSW": 81,
+      "btnCW": 81,
+      "spans": [
+        {
+          "tag": "B",
+          "cls": "",
+          "text": "FIREFIGHTER",
+          "sw": 75,
+          "cw": 75,
+          "w": 75.3
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "text": "FF-I & FF-II — IFSTA, keyed to",
+          "sw": 0,
+          "cw": 0,
+          "w": 0
+        }
+      ]
+    },
+    {
+      "btnCls": "trackbtn t-emt",
+      "btnSW": 81,
+      "btnCW": 81,
+      "spans": [
+        {
+          "tag": "B",
+          "cls": "",
+          "text": "EMT",
+          "sw": 75,
+          "cw": 75,
+          "w": 75.3
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "text": "NREMT EMT — Guide + Exam Syste",
+          "sw": 0,
+          "cw": 0,
+          "w": 0
+        }
+      ]
+    },
+    {
+      "btnCls": "trackbtn t-haz",
+      "btnSW": 81,
+      "btnCW": 81,
+      "spans": [
+        {
+          "tag": "B",
+          "cls": "",
+          "text": "HAZMAT",
+          "sw": 75,
+          "cw": 75,
+          "w": 75.3
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "text": "Awareness & Operations — Paid ",
+          "sw": 0,
+          "cw": 0,
+          "w": 0
+        }
+      ]
+    },
+    {
+      "btnCls": "trackbtn t-insp",
+      "btnSW": 96,
+      "btnCW": 81,
+      "spans": [
+        {
+          "tag": "B",
+          "cls": "",
+          "text": "FIRE INSPECTOR",
+          "sw": 93,
+          "cw": 75,
+          "w": 75.3
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "text": "NFPA CFI · ICC FI-I & FI-II",
+          "sw": 0,
+          "cw": 0,
+          "w": 0
+        }
+      ]
+    }
+  ],
+  "webapp-labels-430": [
+    {
+      "btnCls": "trackbtn t-ff",
+      "btnSW": 90,
+      "btnCW": 90,
+      "spans": [
+        {
+          "tag": "B",
+          "cls": "",
+          "text": "FIREFIGHTER",
+          "sw": 84,
+          "cw": 84,
+          "w": 84.1
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "text": "FF-I & FF-II — IFSTA, keyed to",
+          "sw": 0,
+          "cw": 0,
+          "w": 0
+        }
+      ]
+    },
+    {
+      "btnCls": "trackbtn t-emt",
+      "btnSW": 90,
+      "btnCW": 90,
+      "spans": [
+        {
+          "tag": "B",
+          "cls": "",
+          "text": "EMT",
+          "sw": 84,
+          "cw": 84,
+          "w": 84.1
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "text": "NREMT EMT — Guide + Exam Syste",
+          "sw": 0,
+          "cw": 0,
+          "w": 0
+        }
+      ]
+    },
+    {
+      "btnCls": "trackbtn t-haz",
+      "btnSW": 90,
+      "btnCW": 90,
+      "spans": [
+        {
+          "tag": "B",
+          "cls": "",
+          "text": "HAZMAT",
+          "sw": 84,
+          "cw": 84,
+          "w": 84.1
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "text": "Awareness & Operations — Paid ",
+          "sw": 0,
+          "cw": 0,
+          "w": 0
+        }
+      ]
+    },
+    {
+      "btnCls": "trackbtn t-insp",
+      "btnSW": 104,
+      "btnCW": 90,
+      "spans": [
+        {
+          "tag": "B",
+          "cls": "",
+          "text": "FIRE INSPECTOR",
+          "sw": 101,
+          "cw": 84,
+          "w": 84.1
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "text": "NFPA CFI · ICC FI-I & FI-II",
+          "sw": 0,
+          "cw": 0,
+          "w": 0
+        }
+      ]
+    }
+  ],
+  "webapp360cta": [
+    {
+      "text": "Start free — pick your certification",
+      "top": 542.8,
+      "bottom": 618
+    },
+    {
+      "text": "See products & prices",
+      "top": 632,
+      "bottom": 681.6
+    }
+  ],
+  "static-band-640": {
+    "clientW": 640,
+    "scrollW": 640
+  },
+  "static-band-641": {
+    "clientW": 641,
+    "scrollW": 902
+  },
+  "static-band-700": {
+    "clientW": 700,
+    "scrollW": 906
+  },
+  "static-721-cadet.html": {
+    "clientW": 721,
+    "scrollW": 907,
+    "navs": [
+      {
+        "cls": "",
+        "aria": "Primary",
+        "w": 864,
+        "right": 907,
+        "text": "HomeProductsFirst-Due SamplesMembershipPlay & PracticeCode C"
+      }
+    ]
+  },
+  "static-721-fi1.html": {
+    "clientW": 721,
+    "scrollW": 792,
+    "navs": [
+      {
+        "cls": "",
+        "aria": "Primary",
+        "w": 749,
+        "right": 792,
+        "text": "HomeProductsFirst-Due SamplesMembershipPlay & PracticeCode C"
+      }
+    ]
+  },
+  "static-721-wellbeing.html": {
+    "clientW": 721,
+    "scrollW": 721,
+    "navs": []
+  }
+}

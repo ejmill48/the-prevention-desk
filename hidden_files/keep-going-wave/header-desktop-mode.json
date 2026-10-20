@@ -1,0 +1,576 @@
+{
+  "static-360": {
+    "innerW": 360,
+    "clientW": 360,
+    "vvW": 360,
+    "scrollW": 360,
+    "headerRect": {
+      "top": 0,
+      "bottom": 94.5,
+      "width": 360,
+      "height": 94.5
+    },
+    "headerPos": "sticky",
+    "tabsRect": {
+      "top": 94.5,
+      "bottom": 150.5,
+      "width": 360,
+      "height": 56
+    },
+    "certbarRect": {
+      "top": 150.5,
+      "bottom": 206.5,
+      "width": 360,
+      "height": 56
+    },
+    "chromeUnion": {
+      "top": 0,
+      "bottom": 206.5,
+      "height": 206.5
+    },
+    "short": {
+      "display": "block",
+      "w": 49,
+      "text": "Station"
+    },
+    "full": {
+      "display": "none",
+      "w": 0,
+      "text": "Back to the Station"
+    },
+    "mq721": false
+  },
+  "static-390": {
+    "innerW": 390,
+    "clientW": 390,
+    "vvW": 390,
+    "scrollW": 390,
+    "headerRect": {
+      "top": 0,
+      "bottom": 99.9,
+      "width": 390,
+      "height": 99.9
+    },
+    "headerPos": "sticky",
+    "tabsRect": {
+      "top": 99.9,
+      "bottom": 155.9,
+      "width": 390,
+      "height": 56
+    },
+    "certbarRect": {
+      "top": 155.9,
+      "bottom": 211.9,
+      "width": 390,
+      "height": 56
+    },
+    "chromeUnion": {
+      "top": 0,
+      "bottom": 211.9,
+      "height": 211.9
+    },
+    "short": {
+      "display": "block",
+      "w": 49,
+      "text": "Station"
+    },
+    "full": {
+      "display": "none",
+      "w": 0,
+      "text": "Back to the Station"
+    },
+    "mq721": false
+  },
+  "static-480": {
+    "innerW": 480,
+    "clientW": 480,
+    "vvW": 480,
+    "scrollW": 480,
+    "headerRect": {
+      "top": 0,
+      "bottom": 75.6,
+      "width": 480,
+      "height": 75.6
+    },
+    "headerPos": "sticky",
+    "tabsRect": {
+      "top": 75.6,
+      "bottom": 131.6,
+      "width": 480,
+      "height": 56
+    },
+    "certbarRect": {
+      "top": 131.6,
+      "bottom": 187.6,
+      "width": 480,
+      "height": 56
+    },
+    "chromeUnion": {
+      "top": 0,
+      "bottom": 187.6,
+      "height": 187.6
+    },
+    "short": {
+      "display": "block",
+      "w": 49,
+      "text": "Station"
+    },
+    "full": {
+      "display": "none",
+      "w": 0,
+      "text": "Back to the Station"
+    },
+    "mq721": false
+  },
+  "static-719": {
+    "innerW": 719,
+    "clientW": 719,
+    "vvW": 719,
+    "scrollW": 907,
+    "headerRect": {
+      "top": 0,
+      "bottom": 187.2,
+      "width": 719,
+      "height": 187.2
+    },
+    "headerPos": "sticky",
+    "tabsRect": {
+      "top": 187.2,
+      "bottom": 295.8,
+      "width": 719,
+      "height": 108.6
+    },
+    "certbarRect": {
+      "top": 295.8,
+      "bottom": 581.8,
+      "width": 719,
+      "height": 286
+    },
+    "chromeUnion": {
+      "top": 0,
+      "bottom": 581.8,
+      "height": 581.8
+    },
+    "short": {
+      "display": "block",
+      "w": 51.2,
+      "text": "Station"
+    },
+    "full": {
+      "display": "none",
+      "w": 0,
+      "text": "Back to the Station"
+    },
+    "mq721": false
+  },
+  "static-720": {
+    "innerW": 720,
+    "clientW": 720,
+    "vvW": 720,
+    "scrollW": 907,
+    "headerRect": {
+      "top": 0,
+      "bottom": 187.2,
+      "width": 720,
+      "height": 187.2
+    },
+    "headerPos": "sticky",
+    "tabsRect": {
+      "top": 187.2,
+      "bottom": 295.8,
+      "width": 720,
+      "height": 108.6
+    },
+    "certbarRect": {
+      "top": 295.8,
+      "bottom": 581.8,
+      "width": 720,
+      "height": 286
+    },
+    "chromeUnion": {
+      "top": 0,
+      "bottom": 581.8,
+      "height": 581.8
+    },
+    "short": {
+      "display": "block",
+      "w": 51.2,
+      "text": "Station"
+    },
+    "full": {
+      "display": "none",
+      "w": 0,
+      "text": "Back to the Station"
+    },
+    "mq721": false
+  },
+  "static-721": {
+    "innerW": 721,
+    "clientW": 721,
+    "vvW": 721,
+    "scrollW": 907,
+    "headerRect": {
+      "top": 0,
+      "bottom": 187.2,
+      "width": 721,
+      "height": 187.2
+    },
+    "headerPos": "sticky",
+    "tabsRect": {
+      "top": 187.2,
+      "bottom": 295.8,
+      "width": 721,
+      "height": 108.6
+    },
+    "certbarRect": {
+      "top": 295.8,
+      "bottom": 581.8,
+      "width": 721,
+      "height": 286
+    },
+    "chromeUnion": {
+      "top": 0,
+      "bottom": 581.8,
+      "height": 581.8
+    },
+    "short": {
+      "display": "none",
+      "w": 0,
+      "text": "Station"
+    },
+    "full": {
+      "display": "block",
+      "w": 134.8,
+      "text": "Back to the Station"
+    },
+    "mq721": true
+  },
+  "static-722": {
+    "innerW": 722,
+    "clientW": 722,
+    "vvW": 722,
+    "scrollW": 907,
+    "headerRect": {
+      "top": 0,
+      "bottom": 187.2,
+      "width": 722,
+      "height": 187.2
+    },
+    "headerPos": "sticky",
+    "tabsRect": {
+      "top": 187.2,
+      "bottom": 295.8,
+      "width": 722,
+      "height": 108.6
+    },
+    "certbarRect": {
+      "top": 295.8,
+      "bottom": 581.8,
+      "width": 722,
+      "height": 286
+    },
+    "chromeUnion": {
+      "top": 0,
+      "bottom": 581.8,
+      "height": 581.8
+    },
+    "short": {
+      "display": "none",
+      "w": 0,
+      "text": "Station"
+    },
+    "full": {
+      "display": "block",
+      "w": 134.8,
+      "text": "Back to the Station"
+    },
+    "mq721": true
+  },
+  "webapp-360": {
+    "innerW": 360,
+    "clientW": 360,
+    "vvW": 360,
+    "scrollW": 360,
+    "headerRect": {
+      "top": 0,
+      "bottom": 170.8,
+      "width": 360,
+      "height": 170.8
+    },
+    "headerPos": "sticky",
+    "tabsRect": {
+      "top": 53,
+      "bottom": 110.8,
+      "width": 360,
+      "height": 57.8
+    },
+    "certbarRect": {
+      "top": 110.8,
+      "bottom": 166.8,
+      "width": 360,
+      "height": 56
+    },
+    "chromeUnion": {
+      "top": 0,
+      "bottom": 170.8,
+      "height": 170.8
+    },
+    "short": {
+      "display": "block",
+      "w": 53,
+      "text": "Station"
+    },
+    "full": {
+      "display": "none",
+      "w": 0,
+      "text": "Back to the Station"
+    },
+    "mq721": false
+  },
+  "webapp-390": {
+    "innerW": 390,
+    "clientW": 390,
+    "vvW": 390,
+    "scrollW": 390,
+    "headerRect": {
+      "top": 0,
+      "bottom": 174.4,
+      "width": 390,
+      "height": 174.4
+    },
+    "headerPos": "sticky",
+    "tabsRect": {
+      "top": 56.6,
+      "bottom": 114.4,
+      "width": 390,
+      "height": 57.8
+    },
+    "certbarRect": {
+      "top": 114.4,
+      "bottom": 170.4,
+      "width": 390,
+      "height": 56
+    },
+    "chromeUnion": {
+      "top": 0,
+      "bottom": 174.4,
+      "height": 174.4
+    },
+    "short": {
+      "display": "block",
+      "w": 53,
+      "text": "Station"
+    },
+    "full": {
+      "display": "none",
+      "w": 0,
+      "text": "Back to the Station"
+    },
+    "mq721": false
+  },
+  "webapp-480": {
+    "innerW": 480,
+    "clientW": 480,
+    "vvW": 480,
+    "scrollW": 480,
+    "headerRect": {
+      "top": 0,
+      "bottom": 169.8,
+      "width": 480,
+      "height": 169.8
+    },
+    "headerPos": "sticky",
+    "tabsRect": {
+      "top": 52,
+      "bottom": 109.8,
+      "width": 480,
+      "height": 57.8
+    },
+    "certbarRect": {
+      "top": 109.8,
+      "bottom": 165.8,
+      "width": 480,
+      "height": 56
+    },
+    "chromeUnion": {
+      "top": 0,
+      "bottom": 169.8,
+      "height": 169.8
+    },
+    "short": {
+      "display": "block",
+      "w": 53,
+      "text": "Station"
+    },
+    "full": {
+      "display": "none",
+      "w": 0,
+      "text": "Back to the Station"
+    },
+    "mq721": false
+  },
+  "webapp-719": {
+    "innerW": 719,
+    "clientW": 719,
+    "vvW": 719,
+    "scrollW": 719,
+    "headerRect": {
+      "top": 0,
+      "bottom": 379.8,
+      "width": 719,
+      "height": 379.8
+    },
+    "headerPos": "sticky",
+    "tabsRect": {
+      "top": 70,
+      "bottom": 183.6,
+      "width": 719,
+      "height": 113.6
+    },
+    "certbarRect": {
+      "top": 183.6,
+      "bottom": 373.8,
+      "width": 719,
+      "height": 190.2
+    },
+    "chromeUnion": {
+      "top": 0,
+      "bottom": 379.8,
+      "height": 379.8
+    },
+    "short": {
+      "display": "block",
+      "w": 54,
+      "text": "Station"
+    },
+    "full": {
+      "display": "none",
+      "w": 0,
+      "text": "Back to the Station"
+    },
+    "mq721": false
+  },
+  "webapp-720": {
+    "innerW": 720,
+    "clientW": 720,
+    "vvW": 720,
+    "scrollW": 720,
+    "headerRect": {
+      "top": 0,
+      "bottom": 379.8,
+      "width": 720,
+      "height": 379.8
+    },
+    "headerPos": "sticky",
+    "tabsRect": {
+      "top": 70,
+      "bottom": 183.6,
+      "width": 720,
+      "height": 113.6
+    },
+    "certbarRect": {
+      "top": 183.6,
+      "bottom": 373.8,
+      "width": 720,
+      "height": 190.2
+    },
+    "chromeUnion": {
+      "top": 0,
+      "bottom": 379.8,
+      "height": 379.8
+    },
+    "short": {
+      "display": "block",
+      "w": 54,
+      "text": "Station"
+    },
+    "full": {
+      "display": "none",
+      "w": 0,
+      "text": "Back to the Station"
+    },
+    "mq721": false
+  },
+  "webapp-721": {
+    "innerW": 721,
+    "clientW": 721,
+    "vvW": 721,
+    "scrollW": 721,
+    "headerRect": {
+      "top": 0,
+      "bottom": 392.3,
+      "width": 721,
+      "height": 392.3
+    },
+    "headerPos": "sticky",
+    "tabsRect": {
+      "top": 82.5,
+      "bottom": 196.1,
+      "width": 721,
+      "height": 113.6
+    },
+    "certbarRect": {
+      "top": 196.1,
+      "bottom": 386.3,
+      "width": 721,
+      "height": 190.2
+    },
+    "chromeUnion": {
+      "top": 0,
+      "bottom": 392.3,
+      "height": 392.3
+    },
+    "short": {
+      "display": "none",
+      "w": 0,
+      "text": "Station"
+    },
+    "full": {
+      "display": "block",
+      "w": 141,
+      "text": "Back to the Station"
+    },
+    "mq721": true
+  },
+  "webapp-722": {
+    "innerW": 722,
+    "clientW": 722,
+    "vvW": 722,
+    "scrollW": 722,
+    "headerRect": {
+      "top": 0,
+      "bottom": 392.3,
+      "width": 722,
+      "height": 392.3
+    },
+    "headerPos": "sticky",
+    "tabsRect": {
+      "top": 82.5,
+      "bottom": 196.1,
+      "width": 722,
+      "height": 113.6
+    },
+    "certbarRect": {
+      "top": 196.1,
+      "bottom": 386.3,
+      "width": 722,
+      "height": 190.2
+    },
+    "chromeUnion": {
+      "top": 0,
+      "bottom": 392.3,
+      "height": 392.3
+    },
+    "short": {
+      "display": "none",
+      "w": 0,
+      "text": "Station"
+    },
+    "full": {
+      "display": "block",
+      "w": 141,
+      "text": "Back to the Station"
+    },
+    "mq721": true
+  }
+}

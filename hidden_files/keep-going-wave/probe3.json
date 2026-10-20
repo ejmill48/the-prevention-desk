@@ -1,0 +1,1358 @@
+{
+  "webappHome390": {
+    "heroLinks": [
+      {
+        "top": 546.4,
+        "bottom": 596,
+        "left": 20,
+        "right": 350,
+        "width": 330,
+        "height": 49.6,
+        "text": "Start free — pick your certification",
+        "cls": "btn light"
+      },
+      {
+        "top": 610,
+        "bottom": 659.6,
+        "left": 20,
+        "right": 245,
+        "width": 225,
+        "height": 49.6,
+        "text": "See products & prices",
+        "cls": "btn alt"
+      }
+    ],
+    "trackbtns": [
+      {
+        "top": 222.4,
+        "bottom": 278.4,
+        "left": 23.4,
+        "right": 104.7,
+        "width": 81.3,
+        "height": 56,
+        "text": "FIREFIGHTERFF-I & FF-II — IFSTA, keyed t",
+        "cls": "trackbtn t-ff",
+        "sw": 81,
+        "cw": 81
+      },
+      {
+        "top": 222.4,
+        "bottom": 278.4,
+        "left": 110.7,
+        "right": 192,
+        "width": 81.3,
+        "height": 56,
+        "text": "EMTNREMT EMT — Guide + Exam System",
+        "cls": "trackbtn t-emt",
+        "sw": 81,
+        "cw": 81
+      },
+      {
+        "top": 222.4,
+        "bottom": 278.4,
+        "left": 198,
+        "right": 279.3,
+        "width": 81.3,
+        "height": 56,
+        "text": "HAZMATAwareness & Operations — Paid pack",
+        "cls": "trackbtn t-haz",
+        "sw": 81,
+        "cw": 81
+      },
+      {
+        "top": 222.4,
+        "bottom": 278.4,
+        "left": 285.3,
+        "right": 366.6,
+        "width": 81.3,
+        "height": 56,
+        "text": "FIRE INSPECTORNFPA CFI · ICC FI-I & FI-I",
+        "cls": "trackbtn t-insp",
+        "sw": 96,
+        "cw": 81
+      }
+    ],
+    "trackParent": {
+      "cls": "tracks",
+      "top": 222.4,
+      "bottom": 278.4,
+      "left": 23.4,
+      "right": 366.6,
+      "width": 343.2,
+      "height": 56,
+      "sw": 343,
+      "cw": 343,
+      "overflowX": "visible"
+    },
+    "homecta": null
+  },
+  "staticHome390": {
+    "trackbtns": [
+      {
+        "top": 251.9,
+        "bottom": 307.9,
+        "left": 23.4,
+        "right": 104.7,
+        "width": 81.3,
+        "height": 56,
+        "text": "FIREFIGHTERFF-I & FF-II — IFSTA, keyed t",
+        "cls": "trackbtn t-ff",
+        "sw": 81,
+        "cw": 81
+      },
+      {
+        "top": 251.9,
+        "bottom": 307.9,
+        "left": 110.7,
+        "right": 192,
+        "width": 81.3,
+        "height": 56,
+        "text": "EMTNREMT EMT — Guide + Exam System",
+        "cls": "trackbtn t-emt",
+        "sw": 81,
+        "cw": 81
+      },
+      {
+        "top": 251.9,
+        "bottom": 307.9,
+        "left": 198,
+        "right": 279.3,
+        "width": 81.3,
+        "height": 56,
+        "text": "HAZMATAwareness & Operations — Paid pack",
+        "cls": "trackbtn t-haz",
+        "sw": 81,
+        "cw": 81
+      },
+      {
+        "top": 251.9,
+        "bottom": 307.9,
+        "left": 285.3,
+        "right": 366.6,
+        "width": 81.3,
+        "height": 56,
+        "text": "FIRE INSPECTORNFPA CFI · ICC FI-I & FI-I",
+        "cls": "trackbtn t-insp",
+        "sw": 89,
+        "cw": 81
+      }
+    ],
+    "trackParent": {
+      "cls": "tracks",
+      "top": 251.9,
+      "bottom": 307.9,
+      "left": 23.4,
+      "right": 366.6,
+      "width": 343.2,
+      "height": 56,
+      "sw": 343,
+      "cw": 343,
+      "overflowX": "visible",
+      "display": "grid"
+    },
+    "homecta": {
+      "top": 719.4,
+      "bottom": 782,
+      "left": 0,
+      "right": 390,
+      "width": 390,
+      "height": 62.6,
+      "pos": "fixed",
+      "links": [
+        {
+          "top": 728.4,
+          "bottom": 774,
+          "left": 10,
+          "right": 191,
+          "width": 181,
+          "height": 45.6,
+          "text": "Try a free sample"
+        },
+        {
+          "top": 728.4,
+          "bottom": 774,
+          "left": 199,
+          "right": 380,
+          "width": 181,
+          "height": 45.6,
+          "text": "Join free"
+        }
+      ]
+    },
+    "bottomnav": null
+  },
+  "careerDoor": [
+    {
+      "reqW": 360,
+      "present": true,
+      "doorRect": {
+        "top": 23.8,
+        "bottom": 67.8,
+        "left": 286.9,
+        "right": 351.2,
+        "width": 64.3,
+        "height": 44
+      },
+      "login": {
+        "display": "flex",
+        "top": 34.2,
+        "bottom": 57.3,
+        "left": 297.9,
+        "right": 340.2,
+        "width": 42.3,
+        "height": 23,
+        "svg": {
+          "display": "none",
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "textSpan": [
+          {
+            "display": "block",
+            "w": 42.3,
+            "text": "Log in"
+          }
+        ]
+      },
+      "career": {
+        "display": "none",
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "height": 0,
+        "svg": {
+          "display": "none",
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "textSpan": [
+          {
+            "display": "inline",
+            "w": 0,
+            "text": "My Career"
+          }
+        ]
+      },
+      "clientW": 360
+    },
+    {
+      "reqW": 390,
+      "present": true,
+      "doorRect": {
+        "top": 26.5,
+        "bottom": 70.5,
+        "left": 310.1,
+        "right": 374.4,
+        "width": 64.3,
+        "height": 44
+      },
+      "login": {
+        "display": "flex",
+        "top": 36.9,
+        "bottom": 60,
+        "left": 321.1,
+        "right": 363.4,
+        "width": 42.3,
+        "height": 23,
+        "svg": {
+          "display": "none",
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "textSpan": [
+          {
+            "display": "block",
+            "w": 42.3,
+            "text": "Log in"
+          }
+        ]
+      },
+      "career": {
+        "display": "none",
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "height": 0,
+        "svg": {
+          "display": "none",
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "textSpan": [
+          {
+            "display": "inline",
+            "w": 0,
+            "text": "My Career"
+          }
+        ]
+      },
+      "clientW": 390
+    },
+    {
+      "reqW": 420,
+      "present": true,
+      "doorRect": {
+        "top": 26.5,
+        "bottom": 70.5,
+        "left": 338.9,
+        "right": 403.2,
+        "width": 64.3,
+        "height": 44
+      },
+      "login": {
+        "display": "flex",
+        "top": 36.9,
+        "bottom": 60,
+        "left": 349.9,
+        "right": 392.2,
+        "width": 42.3,
+        "height": 23,
+        "svg": {
+          "display": "none",
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "textSpan": [
+          {
+            "display": "block",
+            "w": 42.3,
+            "text": "Log in"
+          }
+        ]
+      },
+      "career": {
+        "display": "none",
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "height": 0,
+        "svg": {
+          "display": "none",
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "textSpan": [
+          {
+            "display": "inline",
+            "w": 0,
+            "text": "My Career"
+          }
+        ]
+      },
+      "clientW": 420
+    },
+    {
+      "reqW": 421,
+      "present": true,
+      "doorRect": {
+        "top": 26.5,
+        "bottom": 70.5,
+        "left": 309.8,
+        "right": 404.2,
+        "width": 94.3,
+        "height": 44
+      },
+      "login": {
+        "display": "flex",
+        "top": 36.9,
+        "bottom": 60,
+        "left": 320.8,
+        "right": 393.2,
+        "width": 72.3,
+        "height": 23,
+        "svg": {
+          "display": "block",
+          "top": 37.5,
+          "bottom": 59.5,
+          "left": 320.8,
+          "right": 342.8,
+          "width": 22,
+          "height": 22
+        },
+        "textSpan": [
+          {
+            "display": "block",
+            "w": 42.3,
+            "text": "Log in"
+          }
+        ]
+      },
+      "career": {
+        "display": "none",
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "height": 0,
+        "svg": {
+          "display": "inline",
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "textSpan": [
+          {
+            "display": "inline",
+            "w": 0,
+            "text": "My Career"
+          }
+        ]
+      },
+      "clientW": 421
+    },
+    {
+      "reqW": 480,
+      "present": true,
+      "doorRect": {
+        "top": 14.3,
+        "bottom": 58.3,
+        "left": 366.5,
+        "right": 460.8,
+        "width": 94.3,
+        "height": 44
+      },
+      "login": {
+        "display": "flex",
+        "top": 24.8,
+        "bottom": 47.8,
+        "left": 377.5,
+        "right": 449.8,
+        "width": 72.3,
+        "height": 23,
+        "svg": {
+          "display": "block",
+          "top": 25.3,
+          "bottom": 47.3,
+          "left": 377.5,
+          "right": 399.5,
+          "width": 22,
+          "height": 22
+        },
+        "textSpan": [
+          {
+            "display": "block",
+            "w": 42.3,
+            "text": "Log in"
+          }
+        ]
+      },
+      "career": {
+        "display": "none",
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "height": 0,
+        "svg": {
+          "display": "inline",
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "textSpan": [
+          {
+            "display": "inline",
+            "w": 0,
+            "text": "My Career"
+          }
+        ]
+      },
+      "clientW": 480
+    },
+    {
+      "reqW": 721,
+      "present": true,
+      "doorRect": {
+        "top": 28.6,
+        "bottom": 72.6,
+        "left": 573.1,
+        "right": 677.8,
+        "width": 104.7,
+        "height": 44
+      },
+      "login": {
+        "display": "flex",
+        "top": 38.5,
+        "bottom": 62.8,
+        "left": 588.1,
+        "right": 662.8,
+        "width": 74.7,
+        "height": 24.3,
+        "svg": {
+          "display": "block",
+          "top": 39.6,
+          "bottom": 61.6,
+          "left": 588.1,
+          "right": 610.1,
+          "width": 22,
+          "height": 22
+        },
+        "textSpan": [
+          {
+            "display": "block",
+            "w": 44.7,
+            "text": "Log in"
+          }
+        ]
+      },
+      "career": {
+        "display": "none",
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "height": 0,
+        "svg": {
+          "display": "inline",
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "textSpan": [
+          {
+            "display": "inline",
+            "w": 0,
+            "text": "My Career"
+          }
+        ]
+      },
+      "clientW": 721
+    }
+  ],
+  "fi1Stack": {
+    "h1top": 355.6,
+    "bands": [
+      {
+        "tag": "DIV",
+        "cls": "apppromo",
+        "top": 0,
+        "bottom": 103.6,
+        "h": 103.6,
+        "text": "📱 NEW — THE PREVENTION DESK APPFree diagnostics, "
+      },
+      {
+        "tag": "B",
+        "cls": "",
+        "top": 7,
+        "bottom": 24.9,
+        "h": 17.9,
+        "text": "📱 NEW — THE PREVENTION DESK APP"
+      },
+      {
+        "tag": "SPAN",
+        "cls": "",
+        "top": 60.8,
+        "bottom": 96.6,
+        "h": 35.8,
+        "text": "Free diagnostics, member games, and PLUS exam sims"
+      },
+      {
+        "tag": "A",
+        "cls": "",
+        "top": 26.9,
+        "bottom": 58.8,
+        "h": 31.9,
+        "text": "Download the app →"
+      },
+      {
+        "tag": "HEADER",
+        "cls": "",
+        "top": 103.6,
+        "bottom": 203.6,
+        "h": 99.9,
+        "text": "StationBack to the StationTHE PREVENTION DESKFIND "
+      },
+      {
+        "tag": "DIV",
+        "cls": "header-row",
+        "top": 115.6,
+        "bottom": 188.6,
+        "h": 72.9,
+        "text": "StationBack to the StationTHE PREVENTION DESKFIND "
+      },
+      {
+        "tag": "NAV",
+        "cls": "tabs",
+        "top": 203.6,
+        "bottom": 259.6,
+        "h": 56,
+        "text": "🎓 Cadet🛒 Products🧭 The Profession❓ The Daily Si"
+      },
+      {
+        "tag": "A",
+        "cls": "tab",
+        "top": 209.6,
+        "bottom": 253.6,
+        "h": 44,
+        "text": "🎓 Cadet"
+      },
+      {
+        "tag": "A",
+        "cls": "tab",
+        "top": 209.6,
+        "bottom": 253.6,
+        "h": 44,
+        "text": "🛒 Products"
+      },
+      {
+        "tag": "A",
+        "cls": "tab",
+        "top": 209.6,
+        "bottom": 253.6,
+        "h": 44,
+        "text": "🧭 The Profession"
+      },
+      {
+        "tag": "A",
+        "cls": "tab",
+        "top": 209.6,
+        "bottom": 253.6,
+        "h": 44,
+        "text": "❓ The Daily Size-Up"
+      },
+      {
+        "tag": "A",
+        "cls": "tab app",
+        "top": 209.6,
+        "bottom": 253.6,
+        "h": 44,
+        "text": "📱 Get the App"
+      },
+      {
+        "tag": "A",
+        "cls": "tab",
+        "top": 209.6,
+        "bottom": 253.6,
+        "h": 44,
+        "text": "👤 My Career"
+      },
+      {
+        "tag": "NAV",
+        "cls": "certbar",
+        "top": 259.6,
+        "bottom": 315.6,
+        "h": 56,
+        "text": "Certifications:FirefighterFirefighter 1Firefighter"
+      },
+      {
+        "tag": "SPAN",
+        "cls": "",
+        "top": 265.6,
+        "bottom": 285.5,
+        "h": 20,
+        "text": "Certifications:"
+      },
+      {
+        "tag": "SPAN",
+        "cls": "cb-group",
+        "top": 265.6,
+        "bottom": 309.6,
+        "h": 44,
+        "text": "FirefighterFirefighter 1Firefighter 2Driver/Operat"
+      },
+      {
+        "tag": "SPAN",
+        "cls": "cb-group",
+        "top": 265.6,
+        "bottom": 309.6,
+        "h": 44,
+        "text": "Fire InspectorNFPA Certified Fire InspectorICC Fir"
+      },
+      {
+        "tag": "SPAN",
+        "cls": "cb-group",
+        "top": 265.6,
+        "bottom": 309.6,
+        "h": 44,
+        "text": "EMTNREMT / EMT"
+      },
+      {
+        "tag": "SPAN",
+        "cls": "cb-group",
+        "top": 265.6,
+        "bottom": 309.6,
+        "h": 44,
+        "text": "HazMatHazmat AwarenessHazmat Operations"
+      }
+    ]
+  },
+  "staticCorner": {
+    "tabs": {
+      "top": 69,
+      "bottom": 125,
+      "left": 0,
+      "right": 390,
+      "width": 390,
+      "height": 56,
+      "display": "flex",
+      "pos": "static",
+      "text": "Mental Health CornerHelp NowResources"
+    },
+    "header": {
+      "top": 0,
+      "bottom": 69,
+      "left": 0,
+      "right": 390,
+      "width": 390,
+      "height": 69
+    }
+  },
+  "appWellbeing": {
+    "header": {
+      "top": 0,
+      "bottom": 124.4,
+      "left": 0,
+      "right": 390,
+      "width": 390,
+      "height": 124.4
+    },
+    "kids": [
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "top": 8,
+        "bottom": 52,
+        "left": 173,
+        "right": 217,
+        "width": 44,
+        "height": 44
+      },
+      {
+        "tag": "DIV",
+        "cls": "wordmark",
+        "top": 66,
+        "bottom": 113.4,
+        "left": 19.6,
+        "right": 370.4,
+        "width": 350.8,
+        "height": 47.4
+      }
+    ]
+  },
+  "static721": {
+    "clientW": 721,
+    "scrollW": 907,
+    "offenders": [
+      {
+        "tag": "NAV",
+        "cls": "",
+        "left": 43,
+        "right": 907,
+        "w": 864,
+        "text": "HomeProductsFirst-Due SamplesMembershipP"
+      },
+      {
+        "tag": "A",
+        "cls": "",
+        "left": 734,
+        "right": 792,
+        "w": 58,
+        "text": "Contact"
+      },
+      {
+        "tag": "A",
+        "cls": "",
+        "left": 849,
+        "right": 907,
+        "w": 58,
+        "text": "Help & Contact"
+      }
+    ]
+  },
+  "appHome": {
+    "headerRect": {
+      "top": 156.9,
+      "bottom": 385.3,
+      "left": 0,
+      "right": 390,
+      "width": 390,
+      "height": 228.4
+    },
+    "above": [
+      {
+        "tag": "A",
+        "cls": "skip-link",
+        "top": -64,
+        "bottom": -18.4,
+        "text": "Skip to main content"
+      },
+      {
+        "tag": "DIV",
+        "cls": "appbar",
+        "top": 0,
+        "bottom": 156.9,
+        "text": "📱 THE PREVENTION DESK APPSame Desk, in your pocket — free d"
+      }
+    ],
+    "kids": [
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "top": 164.9,
+        "bottom": 208.9,
+        "left": 173,
+        "right": 217,
+        "width": 44,
+        "height": 44,
+        "text": ""
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "top": 166.8,
+        "bottom": 206.4,
+        "left": 179.6,
+        "right": 210.4,
+        "width": 30.8,
+        "height": 39.6,
+        "text": ""
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "top": 173,
+        "bottom": 189.5,
+        "left": 191,
+        "right": 199,
+        "width": 8.1,
+        "height": 16.5,
+        "text": ""
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "top": 186.5,
+        "bottom": 196.8,
+        "left": 182.9,
+        "right": 193.5,
+        "width": 10.6,
+        "height": 10.3,
+        "text": ""
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "top": 186.5,
+        "bottom": 196.8,
+        "left": 196.5,
+        "right": 207.1,
+        "width": 10.6,
+        "height": 10.3,
+        "text": ""
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "top": 189,
+        "bottom": 189.9,
+        "left": 185.1,
+        "right": 192.4,
+        "width": 7.3,
+        "height": 0.8,
+        "text": ""
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "top": 191.4,
+        "bottom": 192.3,
+        "left": 185.1,
+        "right": 192.4,
+        "width": 7.3,
+        "height": 0.8,
+        "text": ""
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "top": 193.7,
+        "bottom": 194.5,
+        "left": 185.1,
+        "right": 192.4,
+        "width": 7.3,
+        "height": 0.7,
+        "text": ""
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "top": 189,
+        "bottom": 189.9,
+        "left": 197.6,
+        "right": 204.9,
+        "width": 7.3,
+        "height": 0.8,
+        "text": ""
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "top": 191.4,
+        "bottom": 192.3,
+        "left": 197.6,
+        "right": 204.9,
+        "width": 7.3,
+        "height": 0.8,
+        "text": ""
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "top": 193.7,
+        "bottom": 194.5,
+        "left": 197.6,
+        "right": 204.9,
+        "width": 7.3,
+        "height": 0.7,
+        "text": ""
+      },
+      {
+        "tag": "DIV",
+        "cls": "wordmark",
+        "top": 222.9,
+        "bottom": 270.3,
+        "left": 19.6,
+        "right": 370.4,
+        "width": 350.8,
+        "height": 47.4,
+        "text": "THE PREVENTION DESKFIND IT FAST. KNOW WH"
+      },
+      {
+        "tag": "SMALL",
+        "cls": "",
+        "top": 252.4,
+        "bottom": 270.3,
+        "left": 19.6,
+        "right": 370.4,
+        "width": 350.8,
+        "height": 17.9,
+        "text": "FIND IT FAST. KNOW WHY. WALK IN READY."
+      },
+      {
+        "tag": "NAV",
+        "cls": "",
+        "top": 284.3,
+        "bottom": 374.3,
+        "left": 19.5,
+        "right": 370.5,
+        "width": 351,
+        "height": 90,
+        "text": "HomePricingDemoLibraryDepartmentsMy Care"
+      }
+    ]
+  },
+  "staticCadetDoors": {
+    "afterFold": [
+      {
+        "top": 1168.5,
+        "bottom": 1188.5,
+        "left": 40.5,
+        "right": 240.3,
+        "width": 199.8,
+        "height": 20,
+        "text": "Going to the Academy? →",
+        "cls": ""
+      },
+      {
+        "top": 1435,
+        "bottom": 1455,
+        "left": 40.5,
+        "right": 240.8,
+        "width": 200.3,
+        "height": 20,
+        "text": "EMT Class Coming Up? →",
+        "cls": ""
+      },
+      {
+        "top": 1701.5,
+        "bottom": 1721.5,
+        "left": 40.5,
+        "right": 151.9,
+        "width": 111.4,
+        "height": 20,
+        "text": "The Road In →",
+        "cls": ""
+      },
+      {
+        "top": 1923.1,
+        "bottom": 2084.8,
+        "left": 19.5,
+        "right": 370.5,
+        "width": 351,
+        "height": 161.7,
+        "text": "🎓 Going to the Academy?What academy days demand, where cade",
+        "cls": "card linkcard"
+      },
+      {
+        "top": 2104.8,
+        "bottom": 2266.5,
+        "left": 19.5,
+        "right": 370.5,
+        "width": 351,
+        "height": 161.7,
+        "text": "🚑 EMT Class Coming Up?What the class asks of you, how to st",
+        "cls": "card linkcard"
+      },
+      {
+        "top": 2286.5,
+        "bottom": 2422.7,
+        "left": 19.5,
+        "right": 370.5,
+        "width": 351,
+        "height": 136.1,
+        "text": "🧭 The Road InHow hiring actually works: the lists, the stag",
+        "cls": "card linkcard"
+      }
+    ],
+    "doorCls": [
+      {
+        "top": 26.5,
+        "bottom": 70.5,
+        "left": 310.1,
+        "right": 374.4,
+        "width": 64.3,
+        "height": 44,
+        "cls": "career-door",
+        "text": "Log inMy Career"
+      },
+      {
+        "top": 936.6,
+        "bottom": 1746.1,
+        "left": 19.5,
+        "right": 370.5,
+        "width": 351,
+        "height": 809.4,
+        "cls": "cards",
+        "text": "🚒 Academy aheadI have an academy date — or I’m ap"
+      },
+      {
+        "top": 936.6,
+        "bottom": 1213.1,
+        "left": 19.5,
+        "right": 370.5,
+        "width": 351,
+        "height": 276.4,
+        "cls": "card acc-ff1",
+        "text": "🚒 Academy aheadI have an academy date — or I’m ap"
+      },
+      {
+        "top": 1233.1,
+        "bottom": 1479.6,
+        "left": 19.5,
+        "right": 370.5,
+        "width": 351,
+        "height": 246.5,
+        "cls": "card acc-emt",
+        "text": "🚑 Class aheadAn EMT class is on my calendarNervou"
+      },
+      {
+        "top": 1499.6,
+        "bottom": 1746.1,
+        "left": 19.5,
+        "right": 370.5,
+        "width": 351,
+        "height": 246.5,
+        "cls": "card",
+        "text": "🧭 Still decidingI don’t know yetThat’s the honest"
+      },
+      {
+        "top": 1923.1,
+        "bottom": 3175.1,
+        "left": 19.5,
+        "right": 370.5,
+        "width": 351,
+        "height": 1252,
+        "cls": "cards",
+        "text": "🎓 Going to the Academy?What academy days demand, "
+      },
+      {
+        "top": 1923.1,
+        "bottom": 2084.8,
+        "left": 19.5,
+        "right": 370.5,
+        "width": 351,
+        "height": 161.7,
+        "cls": "card linkcard",
+        "text": "🎓 Going to the Academy?What academy days demand, "
+      },
+      {
+        "top": 2104.8,
+        "bottom": 2266.5,
+        "left": 19.5,
+        "right": 370.5,
+        "width": 351,
+        "height": 161.7,
+        "cls": "card linkcard",
+        "text": "🚑 EMT Class Coming Up?What the class asks of you,"
+      },
+      {
+        "top": 2286.5,
+        "bottom": 2422.7,
+        "left": 19.5,
+        "right": 370.5,
+        "width": 351,
+        "height": 136.1,
+        "cls": "card linkcard",
+        "text": "🧭 The Road InHow hiring actually works: the lists"
+      },
+      {
+        "top": 2442.7,
+        "bottom": 2604.4,
+        "left": 19.5,
+        "right": 370.5,
+        "width": 351,
+        "height": 161.7,
+        "cls": "card linkcard",
+        "text": "🗺️ Pick Your TrackFour tracks, one Station — the "
+      }
+    ],
+    "h2s": [
+      {
+        "top": 875.1,
+        "bottom": 918.6,
+        "left": 19.5,
+        "right": 370.5,
+        "width": 351,
+        "height": 43.5,
+        "text": "Which door am I?"
+      },
+      {
+        "top": 1818.1,
+        "bottom": 1905.1,
+        "left": 19.5,
+        "right": 370.5,
+        "width": 351,
+        "height": 87,
+        "text": "The rooms behind this door"
+      }
+    ]
+  },
+  "webappCadetDoors": {
+    "afterFold": [
+      {
+        "top": 1127.1,
+        "bottom": 1147.1,
+        "left": 45.5,
+        "right": 244.5,
+        "width": 199,
+        "height": 20,
+        "text": "Going to the Academy? →",
+        "cls": ""
+      },
+      {
+        "top": 1392.1,
+        "bottom": 1412.1,
+        "left": 45.5,
+        "right": 246.5,
+        "width": 201,
+        "height": 20,
+        "text": "EMT Class Coming Up? →",
+        "cls": ""
+      },
+      {
+        "top": 1657.1,
+        "bottom": 1677.1,
+        "left": 40.5,
+        "right": 155.5,
+        "width": 115,
+        "height": 20,
+        "text": "The Road In →",
+        "cls": ""
+      },
+      {
+        "top": 1853.9,
+        "bottom": 1963.4,
+        "left": 19.5,
+        "right": 370.5,
+        "width": 351,
+        "height": 109.5,
+        "text": "🎓 Going to the Academy?What academy days demand, where cade",
+        "cls": "door"
+      },
+      {
+        "top": 1975.4,
+        "bottom": 2085,
+        "left": 19.5,
+        "right": 370.5,
+        "width": 351,
+        "height": 109.5,
+        "text": "🚑 EMT Class Coming Up?What the class asks of you, how to st",
+        "cls": "door"
+      },
+      {
+        "top": 2097,
+        "bottom": 2187.7,
+        "left": 19.5,
+        "right": 370.5,
+        "width": 351,
+        "height": 90.7,
+        "text": "🧭 The Road InHow hiring actually works: the lists, the stag",
+        "cls": "door"
+      }
+    ],
+    "doorCls": [
+      {
+        "top": 904.3,
+        "bottom": 1701.7,
+        "left": 19.5,
+        "right": 370.5,
+        "width": 351,
+        "height": 797.4,
+        "cls": "cards",
+        "text": "🚒 Academy aheadI have an academy date — or I'm ap"
+      },
+      {
+        "top": 904.3,
+        "bottom": 1171.7,
+        "left": 19.5,
+        "right": 370.5,
+        "width": 351,
+        "height": 267.4,
+        "cls": "card acc-ff1",
+        "text": "🚒 Academy aheadI have an academy date — or I'm ap"
+      },
+      {
+        "top": 1191.7,
+        "bottom": 1436.7,
+        "left": 19.5,
+        "right": 370.5,
+        "width": 351,
+        "height": 245,
+        "cls": "card acc-emt",
+        "text": "🚑 Class aheadAn EMT class is on my calendarNervou"
+      },
+      {
+        "top": 1456.7,
+        "bottom": 1701.7,
+        "left": 19.5,
+        "right": 370.5,
+        "width": 351,
+        "height": 245,
+        "cls": "card",
+        "text": "🧭 Still decidingI don't know yetThat's the honest"
+      },
+      {
+        "top": 1853.9,
+        "bottom": 2617.4,
+        "left": 19.5,
+        "right": 370.5,
+        "width": 351,
+        "height": 763.5,
+        "cls": "doorgrid",
+        "text": "🎓 Going to the Academy?What academy days demand, "
+      },
+      {
+        "top": 1853.9,
+        "bottom": 1963.4,
+        "left": 19.5,
+        "right": 370.5,
+        "width": 351,
+        "height": 109.5,
+        "cls": "door",
+        "text": "🎓 Going to the Academy?What academy days demand, "
+      },
+      {
+        "top": 1975.4,
+        "bottom": 2085,
+        "left": 19.5,
+        "right": 370.5,
+        "width": 351,
+        "height": 109.5,
+        "cls": "door",
+        "text": "🚑 EMT Class Coming Up?What the class asks of you,"
+      },
+      {
+        "top": 2097,
+        "bottom": 2187.7,
+        "left": 19.5,
+        "right": 370.5,
+        "width": 351,
+        "height": 90.7,
+        "cls": "door",
+        "text": "🧭 The Road InHow hiring actually works: the lists"
+      },
+      {
+        "top": 2199.7,
+        "bottom": 2290.4,
+        "left": 19.5,
+        "right": 370.5,
+        "width": 351,
+        "height": 90.7,
+        "cls": "door",
+        "text": "🗺️ Pick Your TrackFour tracks, one Station — the "
+      },
+      {
+        "top": 2302.4,
+        "bottom": 2393.1,
+        "left": 19.5,
+        "right": 370.5,
+        "width": 351,
+        "height": 90.7,
+        "cls": "door",
+        "text": "🎯 Set Yourself Up for SuccessYour work. Your reco"
+      }
+    ],
+    "h2s": [
+      {
+        "top": 853.1,
+        "bottom": 886.3,
+        "left": 19.5,
+        "right": 370.5,
+        "width": 351,
+        "height": 33.1,
+        "text": "Which door am I?"
+      },
+      {
+        "top": 1769.7,
+        "bottom": 1835.9,
+        "left": 19.5,
+        "right": 370.5,
+        "width": 351,
+        "height": 66.2,
+        "text": "The rooms behind this door"
+      }
+    ]
+  }
+}

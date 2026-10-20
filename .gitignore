@@ -1,0 +1,21 @@
+# The Prevention Desk — local safety net (git) + snapshot hygiene.
+# Dependencies and build output are reproducible; never commit them.
+webapp/node_modules/
+webapp/.next/
+webapp/.devdb.json
+webapp/out/
+
+# Secrets — env files are created at the launch sitting, on the host only.
+**/.env
+**/.env.*
+!**/.env.example
+
+# OS / editor noise
+.DS_Store
+*.log
+
+# Custody exclusions — LOCAL ONLY, never pushed (Eric's ruling, Oct 19, 2026;
+# pre-push audit, Oct 20, 2026). Paid masters are trade-secret material.
+files/paid-masters/
+# Launch records carry business identifiers (EIN/license docs) — local only.
+hidden_files/launch-records/

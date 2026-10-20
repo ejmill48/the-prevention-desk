@@ -1,0 +1,40 @@
+{
+ "banks": {
+  "cfi": {
+   "basis": "Eric accuracy process: launch VERIFY-flag clusters C1-C6 resolved Oct 16, 2026 (files/Review Checklist - VERIFY Flags by Cluster.md; hidden_files/CFI-I VERIFY Flag Decision Log - 2026-10-16.md).",
+   "reviewStatus": "verified"
+  },
+  "emt": {
+   "basis": "Eric accuracy process: launch VERIFY-flag clusters E1/E2 resolved Oct 16, 2026 (files/Review Checklist - VERIFY Flags by Cluster.md), incl. the Q15 SpO2 content fix per 2025 AHA Part 11; Assembly A remap adopted in the Desk Packet, Oct 17, 2026. Wave 2 (50: 40 standard + 10 TEI, all ten TEI keys passed explicitly) approved by Eric Oct 17, 2026 and integrated Oct 18, 2026 (hidden_files/Eric Wave 2 Accuracy Pass - Decisions - 2026-10-17.md); the 10 Wave 1 TEI pilots integrated the same day under the Desk Packet approval.",
+   "reviewStatus": "verified"
+  },
+  "ff1": {
+   "basis": "Eric accuracy process: launch VERIFY-flag clusters A1 resolved Oct 16, 2026 (files/Review Checklist - VERIFY Flags by Cluster.md); Wave 1 growth to 100 adopted in the Desk Packet, Oct 17, 2026 (files/Eric Desk Packet - Rulings and Reviews - 2026-10-17.md). Wave 2 (50) approved by Eric Oct 17, 2026 (flags F2W-23/24/40 ruled: 1,700 stands, stream distinction stands, inverted-V stands) and integrated Oct 18, 2026 (hidden_files/Eric Wave 2 Accuracy Pass - Decisions - 2026-10-17.md).",
+   "reviewStatus": "verified"
+  },
+  "ff2": {
+   "basis": "Eric accuracy process: launch VERIFY-flag clusters B1/B2 resolved Oct 16, 2026 (files/Review Checklist - VERIFY Flags by Cluster.md).",
+   "reviewStatus": "verified"
+  },
+  "fi1": {
+   "basis": "Eric accuracy process: launch VERIFY-flag clusters I1/I2/I3 resolved Oct 16, 2026 (files/Review Checklist - VERIFY Flags by Cluster.md).",
+   "reviewStatus": "verified"
+  },
+  "fi2": {
+   "basis": "Eric accuracy process: launch VERIFY-flag clusters F1/F2 resolved Oct 16, 2026 (files/Review Checklist - VERIFY Flags by Cluster.md).",
+   "reviewStatus": "verified"
+  },
+  "fi2-timed": {
+   "basis": "Shipped FI-II Exam Sim bank (50) of the launch corpus: authored with code citations inline, carries no VERIFY flags, answer balance guarded by qa.py (13/13/12/12 canonical). Provenance: hidden_files/Timed Bank Provenance - 2026-10-17.md. CITATIONS — closed Oct 18, 2026 (Recommendations Execution, under Eric's delegation of the questions packets): the 24 Wave 1B drafted citations integrated at the TBANK source exactly as drafted (15 pinpoint-traced; 9 at family level, no pinpoint invented) — 44 of 50 items now carry citations in the webapp JSON. The remaining 6 (009, 031, 032, 033, 036, 038) stay citation=null BY DESIGN: they test practice/terminology with no governing code section, and a code cite for them would be fabricated. Eric's item-level reversal of any integrated citation stays open.",
+   "reviewStatus": "verified"
+  }
+ },
+ "teasers": {
+  "basis": "CERTQ/TRACKQ cert-page teasers (36; registry: teaser_registry.json + teaser_review.json). SME accuracy pass completed Oct 18, 2026 under Eric's delegation of the questions packets ('do your recommendation for the questions'): all 36 verified stem/key/rationale against their governing sources — 36 pass, 0 corrected, 0 held from display. Citations populated 19/36 (12 affirmed from the notes + 7 completed where the governing source gives one: fi2-02, fi2-03, fi2-04, fi2-05, fi2-06, fi1-04, emt-06); the other 17 are doctrine/practice items whose citation stays null by the house convention (sources recorded in teaser_review.json). Display state matches review state. Eric's item-level reversal stays open; nothing is deployed and the pass is reversible pre-launch. The set remains outside every bank, the QOTD pool, and the tutor corpus.",
+  "reviewStatus": "reviewed"
+ },
+ "default": "pending",
+ "purpose": "Gate record for reviewStatus derivation (Foundation fix F-05, Oct 17, 2026). import_banks.py reads this file on every run and stamps each bank's questions with the reviewStatus recorded here, instead of a hardcoded default. A bank NOT listed here imports as 'pending'. Change a bank's status ONLY by editing this record with its basis — never by patching the generated JSON (the next import would keep or wipe it inconsistently).",
+ "updated": "2026-10-18",
+ "version": 1
+}

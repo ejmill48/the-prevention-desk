@@ -1,0 +1,952 @@
+[
+ {
+  "id": "fi2-timed-001",
+  "cert": "fi2",
+  "domain": "General Provisions",
+  "subsection": null,
+  "stem": "After hot work ends, the fire watch must remain at least:",
+  "options": [
+   "30 minutes",
+   "15 minutes",
+   "45 minutes",
+   "60 minutes"
+  ],
+  "answerIndex": 0,
+  "explanation": "The fire watch stays at least 30 minutes after hot work ends because slag, sparks, and heated metal can smolder unseen in walls, floors, and debris long after the torch is off; the watch catches that ignition while it is still small. Fifteen minutes quits before the smolder window closes, and the longer figures are stricter local policy or other operations' numbers, not the code floor.",
+  "citation": "2021 IFC §3504.2.1",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-002",
+  "cert": "fi2",
+  "domain": "General Provisions",
+  "subsection": null,
+  "stem": "Combustibles must be cleared or protected within what distance of hot work?",
+  "options": [
+   "25 feet",
+   "35 feet",
+   "30 feet",
+   "50 feet"
+  ],
+  "answerIndex": 1,
+  "explanation": "Hot work needs a 35-foot zone: combustibles inside it are removed, covered with listed welding blankets or shields, or the work moves, because sparks and slag routinely travel that far. The 25- and 30-foot figures are other rules' distances borrowed as near-misses, and 50 feet overshoots the rule, shutting down work the code allows once the zone is made safe.",
+  "citation": "2021 IFC §3504.1",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-003",
+  "cert": "fi2",
+  "domain": "General Provisions",
+  "subsection": null,
+  "stem": "Storage below sprinkler deflectors must generally stay at least:",
+  "options": [
+   "6 inches",
+   "12 inches",
+   "18 inches",
+   "24 inches"
+  ],
+  "answerIndex": 2,
+  "explanation": "Storage stays at least 18 inches below sprinkler deflectors so the discharge pattern can open up and distribute water across the fire instead of breaking on the top of the pile. Six and 12 inches crowd the deflector and shadow the floor below it; 24 inches is the companion clearance kept below ceilings in nonsprinklered areas, a different rule for a different condition.",
+  "citation": "2021 IFC §315.3.1; NFPA 13 §10.2.8.1 (storage clearance below deflectors)",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-004",
+  "cert": "fi2",
+  "domain": "General Provisions",
+  "subsection": null,
+  "stem": "Clear space required around a fire hydrant:",
+  "options": [
+   "1 foot",
+   "2 feet",
+   "5 feet",
+   "3 feet"
+  ],
+  "answerIndex": 3,
+  "explanation": "A 3-foot clear space is kept all the way around a fire hydrant so crews can connect hose and swing a wrench on any outlet without first moving whatever is stored against it. One or 2 feet leaves no working room at the connections, and the 5-foot figure belongs to a different separation rule, dumpsters kept away from combustible walls and openings.",
+  "citation": "2021 IFC §507.5.5",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-005",
+  "cert": "fi2",
+  "domain": "General Provisions",
+  "subsection": null,
+  "stem": "A fire watch is required when a fire protection system is:",
+  "options": [
+   "Being tested",
+   "Inspected annually",
+   "Out of service",
+   "Brand new"
+  ],
+  "answerIndex": 2,
+  "explanation": "A fire watch is the substitute protection posted when a required fire protection system is out of service: people watching for fire and ready to summon the department while sprinklers or alarms are impaired. Testing and annual inspections are planned work on systems that stay in service, and a brand-new system is an acceptance question, not an impairment.",
+  "citation": "2021 IFC §901.7",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-006",
+  "cert": "fi2",
+  "domain": "General Provisions",
+  "subsection": null,
+  "stem": "Portable extinguisher visual checks are required:",
+  "options": [
+   "Monthly",
+   "Weekly",
+   "Quarterly",
+   "Annually"
+  ],
+  "answerIndex": 0,
+  "explanation": "Portable extinguishers get a documented visual inspection monthly by the owner's side: in place, accessible, charged on the gauge, pin and seal intact, no visible damage. The annual clock is the other one, maintenance by a certified technician who services the unit itself. Weekly belongs to fire pump runs and quarterly leaves an extinguisher unexamined three times too long.",
+  "citation": "2021 IFC §906.2",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-007",
+  "cert": "fi2",
+  "domain": "General Provisions",
+  "subsection": null,
+  "stem": "Maximum travel distance to a Class A extinguisher:",
+  "options": [
+   "50 feet",
+   "100 feet",
+   "150 feet",
+   "75 feet"
+  ],
+  "answerIndex": 3,
+  "explanation": "Seventy-five feet is the maximum travel distance to a Class A extinguisher, measured along the actual walking path, so ordinary combustibles are never more than a short carry from an agent that works on them. Fifty feet is the table's travel figure on the Class B side, and 100 or 150 feet would leave Class A hazards far beyond a quick grab-and-return.",
+  "citation": "2021 IFC Table 906.3(1)",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-008",
+  "cert": "fi2",
+  "domain": "General Provisions",
+  "subsection": null,
+  "stem": "An extinguisher for a commercial cooking area is Class:",
+  "options": [
+   "A",
+   "K",
+   "B",
+   "C"
+  ],
+  "answerIndex": 1,
+  "explanation": "Commercial cooking fires burn in vegetable oils and animal fats that hold heat and re-ignite on contact with air; Class K is built for exactly that fuel, a wet chemical that cools the oil and blankets it with a soapy layer. Class A agents serve ordinary combustibles, Class B serves flammable-liquid pools, and Class C is an electrical-safety rating, none of which handles a fryer.",
+  "citation": "2021 IFC §906.3",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-009",
+  "cert": "fi2",
+  "domain": "General Provisions",
+  "subsection": null,
+  "stem": "P.A.S.S. stands for:",
+  "options": [
+   "Push, Aim, Spray, Stop",
+   "Pull, Aim, Squeeze, Sweep",
+   "Pull, Activate, Spray, Sweep",
+   "Point, Aim, Squeeze, Sweep"
+  ],
+  "answerIndex": 1,
+  "explanation": "P.A.S.S. is Pull, Aim, Squeeze, Sweep: pull the pin, aim at the base of the flames, squeeze the handle, and sweep across the fuel. Every wrong option scrambles one verb: pushing or pointing is not the first move, spraying without squeezing the handle discharges nothing, and stopping mid-sweep leaves half the fuel burning behind the agent's edge.",
+  "citation": "2021 IFC §906 (portable fire extinguishers); IFSTA, Fire Inspection and Code Enforcement, 9th ed. (extinguisher use — P.A.S.S.)",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-010",
+  "cert": "fi2",
+  "domain": "General Provisions",
+  "subsection": null,
+  "stem": "The color for an exit sign's letters is not the test — their minimum height is:",
+  "options": [
+   "4 inches",
+   "5 inches",
+   "8 inches",
+   "6 inches"
+  ],
+  "answerIndex": 3,
+  "explanation": "Exit sign letters are at least 6 inches tall, with a 3/4-inch stroke, sized to stay legible down a corridor and through light smoke. Four- and 5-inch letters fall under that readability floor, and 8 inches is a dimension from other sign requirements; the letter color can vary on an approved sign, which is why the stem tests the dimension instead.",
+  "citation": "2021 IBC §1013",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-011",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": null,
+  "stem": "Assembly dining occupant load factor (net) is:",
+  "options": [
+   "15 sq ft",
+   "7 sq ft",
+   "50 sq ft",
+   "100 sq ft"
+  ],
+  "answerIndex": 0,
+  "explanation": "Assembly seating at tables, a dining room or banquet layout, carries an occupant load factor of 15 square feet per person, net: the tables and the circulation around them sit inside the number. Seven net is the chairs-only concentrated assembly row, standing space runs tighter still, and the larger figures belong to other rows of the same table, not to table seating.",
+  "citation": "2021 IBC Table 1004.5",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-012",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": null,
+  "stem": "Child care for children over 2½ years old is generally Group:",
+  "options": [
+   "I-4",
+   "R-3",
+   "E",
+   "A-3"
+  ],
+  "answerIndex": 2,
+  "explanation": "Child care for children older than 2-1/2 years is Group E, educational: occupants old enough to be taught, drilled, and evacuated as a group. Group I-4 is the institutional day care for children 2-1/2 and younger, who cannot self-evacuate and draw the heavier institutional protections; R-3 is a dwelling classification and A-3 is assembly, neither of which describes a day care's risk.",
+  "citation": "2021 IBC §305.2",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-013",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": null,
+  "stem": "A warehouse used for storage is generally Group:",
+  "options": [
+   "F",
+   "M",
+   "B",
+   "S"
+  ],
+  "answerIndex": 3,
+  "explanation": "A warehouse is Group S, storage: the building's job is holding goods, and the subgroup turns on the hazard of what is stored. Group F is factory, where goods are manufactured or assembled; M is mercantile, where goods are displayed and sold; B is business offices. Calling a warehouse F or M misreads what the occupants are doing in the space.",
+  "citation": "2021 IBC §311",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-014",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": null,
+  "stem": "An office building is generally Group:",
+  "options": [
+   "A",
+   "M",
+   "B",
+   "R"
+  ],
+  "answerIndex": 2,
+  "explanation": "An office building is Group B, business: professional services, transactions, and record keeping, in a space whose occupants are awake, alert, and mostly familiar with the exits. It is not assembly (A), not mercantile display and sale (M), and not residential (R), and the classification is what drives the space's alarm, egress, and sprinkler thresholds.",
+  "citation": "2021 IBC §304.1",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-015",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": null,
+  "stem": "A single-family home is generally Group:",
+  "options": [
+   "R-1",
+   "R-3",
+   "R-2",
+   "U"
+  ],
+  "answerIndex": 1,
+  "explanation": "A single-family home is Group R-3, the residential bucket that is not R-1, R-2, or R-4, including detached one- and two-family dwellings. R-1 is transient lodging such as hotels, R-2 is permanent multifamily living such as apartments, and U is utility and miscellaneous, sheds and similar structures, not a home at all.",
+  "citation": "2021 IBC §310 (R-3)",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-016",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": null,
+  "stem": "A theater with fixed seats is generally Group:",
+  "options": [
+   "A-1",
+   "A-2",
+   "A-3",
+   "A-5"
+  ],
+  "answerIndex": 0,
+  "explanation": "A theater with fixed seats is Group A-1: assembly with fixed seating and a performance, plays, concerts, motion pictures, with the audience facing one way. A-2 is where food and drink are consumed, A-3 covers worship, lecture halls, and recreation without that stage focus, and A-5 is outdoor assembly such as bleachers and stadiums.",
+  "citation": "2021 IBC §303 (A-1)",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-017",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": null,
+  "stem": "A restaurant is generally Group:",
+  "options": [
+   "A-2",
+   "A-1",
+   "A-3",
+   "B"
+  ],
+  "answerIndex": 0,
+  "explanation": "A restaurant is Group A-2 because the assembly gathers around food and drink consumption; banquet halls and taverns sit in the same subgroup. A-1 is the theater and concert subgroup, A-3 is worship and recreation, and B is business, which a dining room full of patrons is not, however office-like the paperwork at the host stand looks.",
+  "citation": "2021 IBC §303 (A-2)",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-018",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": null,
+  "stem": "A school classroom building is generally Group:",
+  "options": [
+   "I",
+   "B",
+   "E",
+   "A"
+  ],
+  "answerIndex": 2,
+  "explanation": "A school classroom building is Group E, educational: instruction for students through the twelfth grade, with occupants who drill and evacuate as a class. It is not institutional (I), whose occupants are restrained or incapable of self-preservation, not business (B), and not assembly (A), even though a school contains assembly spaces inside it.",
+  "citation": "2021 IBC §305.1",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-019",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": null,
+  "stem": "Apartments are generally Group:",
+  "options": [
+   "R-1",
+   "R-2",
+   "R-3",
+   "R-4"
+  ],
+  "answerIndex": 1,
+  "explanation": "Apartments are Group R-2: residential occupancies where the sleeping units are primarily permanent in nature, more than two units under one roof. R-1 is the transient side, hotels and short-stay lodging; R-3 is the one- and two-family and small-residential bucket; and R-4 is supervised residential care, a different occupant capability, not market-rate apartments.",
+  "citation": "2021 IBC §310 (R-2)",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-020",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": null,
+  "stem": "A motor vehicle repair garage is generally Group:",
+  "options": [
+   "S-2",
+   "F-1",
+   "H",
+   "S-1"
+  ],
+  "answerIndex": 3,
+  "explanation": "A motor vehicle repair garage is Group S-1, moderate-hazard storage: vehicles, their fuel, and repair work put it above low-hazard storage. S-2 is the low-hazard side, parking garages and similar; F-1 is factory work, manufacturing products rather than repairing vehicles; and H is high hazard, a threshold a repair garage does not cross.",
+  "citation": "2021 IBC §311 (S-1)",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-021",
+  "cert": "fi2",
+  "domain": "Systems",
+  "subsection": null,
+  "stem": "Sprinkler requirements in the IFC are found at:",
+  "options": [
+   "§906",
+   "§907",
+   "§912",
+   "§903"
+  ],
+  "answerIndex": 3,
+  "explanation": "Chapter 9 of the IFC is the fire protection systems chapter, and its automatic sprinkler requirements sit at §903: where sprinklers are required and the standards governing them. The neighboring sections are the traps by number: §906 is portable extinguishers, §907 is fire alarm and detection systems, and §912 is fire department connections.",
+  "citation": "2021 IFC §903",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-022",
+  "cert": "fi2",
+  "domain": "Systems",
+  "subsection": null,
+  "stem": "Fire alarm and detection systems are found at:",
+  "options": [
+   "§903",
+   "§907",
+   "§906",
+   "§915"
+  ],
+  "answerIndex": 1,
+  "explanation": "Fire alarm and detection systems sit at IFC §907: where alarms are required, how they initiate and notify, and how they are inspected, tested, and maintained. The section lives inside Chapter 9 between its two most-confused neighbors, §903 for sprinklers and §906 for portable extinguishers, and §915 is the carbon monoxide detection section candidates reach for by mistake.",
+  "citation": "2021 IFC §907",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-023",
+  "cert": "fi2",
+  "domain": "Systems",
+  "subsection": null,
+  "stem": "Portable extinguishers are found at:",
+  "options": [
+   "§903",
+   "§907",
+   "§906",
+   "§912"
+  ],
+  "answerIndex": 2,
+  "explanation": "Portable fire extinguishers sit at IFC §906: selection by hazard class, placement and travel distances, and the monthly visual and annual maintenance clocks. The surrounding Chapter 9 sections are the look-alikes this sort tests: §903 is sprinklers, §907 is fire alarms and detection, and §912 is fire department connections.",
+  "citation": "2021 IFC §906",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-024",
+  "cert": "fi2",
+  "domain": "Systems",
+  "subsection": null,
+  "stem": "A fire department connection must be:",
+  "options": [
+   "Accessible and visible from the street side",
+   "Painted blue",
+   "Locked at all times",
+   "Inside the riser room only"
+  ],
+  "answerIndex": 0,
+  "explanation": "A fire department connection has to be found and charged in the dark, in a hurry: readily accessible, unobstructed, and identifiable from the street side the apparatus arrives on. Painting it blue is no code marking, locking it defeats its purpose, and an FDC hidden inside the riser room cannot be reached by the engine company that needs it.",
+  "citation": "2021 IFC §912",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-025",
+  "cert": "fi2",
+  "domain": "Systems",
+  "subsection": null,
+  "stem": "Standpipe systems are covered by IFC:",
+  "options": [
+   "§905",
+   "§903",
+   "§906",
+   "§912"
+  ],
+  "answerIndex": 0,
+  "explanation": "Standpipe systems sit at IFC §905: the standpipe classes, where they are required, and the hose connections firefighters use floor by floor. The neighboring Chapter 9 sections are the sort: §903 is sprinklers, §906 is portable extinguishers, and §912 is fire department connections.",
+  "citation": "2021 IFC §905",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-026",
+  "cert": "fi2",
+  "domain": "Systems",
+  "subsection": null,
+  "stem": "Smoke alarms in existing homes are required by:",
+  "options": [
+   "IFC Chapter 11",
+   "IFC §907 / local adoption",
+   "IBC Chapter 3",
+   "NFPA 13 only"
+  ],
+  "answerIndex": 1,
+  "explanation": "Smoke alarms in existing homes ride on the fire alarm section, IFC §907, as it applies to existing occupancies, layered with whatever the local adoption adds, which is why the honest wording carries the adoption note. NFPA 13 is the sprinkler installation standard and says nothing about smoke alarms, and IBC Chapter 3 classifies occupancies rather than setting alarm rules.",
+  "citation": "2021 IFC §907",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-027",
+  "cert": "fi2",
+  "domain": "Systems",
+  "subsection": null,
+  "stem": "Kitchen hood suppression systems are inspected:",
+  "options": [
+   "Monthly",
+   "Every 2 years",
+   "Semiannually",
+   "Only after a fire"
+  ],
+  "answerIndex": 2,
+  "explanation": "Kitchen hood suppression systems are serviced semiannually: grease loads the system continuously, and the six-month service interval by a qualified provider is the rhythm the referenced standards set. Monthly is the owner's extinguisher visual check, every two years lets grease and wear run far too long, and inspecting only after a fire reviews the system after the moment it was needed.",
+  "citation": "NFPA 17A / NFPA 96 via 2021 IFC §904",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-028",
+  "cert": "fi2",
+  "domain": "Systems",
+  "subsection": null,
+  "stem": "A sprinkler head painted by a tenant must be:",
+  "options": [
+   "Cleaned",
+   "Documented only",
+   "Left alone",
+   "Replaced"
+  ],
+  "answerIndex": 3,
+  "explanation": "A painted sprinkler head is a compromised head: paint insulates the thermal element so the head operates late, and it can foul the deflector so the spray pattern never forms. The head is replaced with one of the same characteristics, never cleaned and returned to service, because cleaning cannot prove the element or the pattern is restored; documenting it or leaving it keeps a dead head on the ceiling.",
+  "citation": "2021 IFC §901.6",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-029",
+  "cert": "fi2",
+  "domain": "Systems",
+  "subsection": null,
+  "stem": "Fire alarm inspection/testing records must be:",
+  "options": [
+   "Mailed to the fire marshal",
+   "Discarded after 30 days",
+   "Kept on site and available",
+   "Kept only by the vendor"
+  ],
+  "answerIndex": 2,
+  "explanation": "Fire alarm inspection, testing, and maintenance records stay on the premises, available to the fire code official on request: the building's own file is what an inspector reviews. Records held only by the vendor, mailed away to a fire marshal, or discarded after 30 days leave the owner unable to prove the system was ever serviced when the question is asked.",
+  "citation": "2021 IFC §907.8",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-030",
+  "cert": "fi2",
+  "domain": "Systems",
+  "subsection": null,
+  "stem": "The purpose of a waterflow switch is to:",
+  "options": [
+   "Signal the alarm when water flows",
+   "Shut off water",
+   "Test pressure",
+   "Drain the system"
+  ],
+  "answerIndex": 0,
+  "explanation": "A waterflow switch does one job: when sprinkler water moves through it, it signals the fire alarm system so the building responds as if an alarm had been pulled at a station. It shuts nothing off, tests nothing, and drains nothing; valves, test connections, and drains are separate devices doing those jobs, and the switch is routinely confused with all three.",
+  "citation": "2021 IFC §903.4",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-031",
+  "cert": "fi2",
+  "domain": "Administration",
+  "subsection": null,
+  "stem": "In code language, 'shall' means:",
+  "options": [
+   "Advisory",
+   "Optional",
+   "Recommended",
+   "Mandatory"
+  ],
+  "answerIndex": 3,
+  "explanation": "In code language 'shall' is a mandate: the thing is required whenever the provision applies. The precision is deliberate, since the code uses other words, 'should' and 'may', where a provision is advisory or permissive. Reading 'shall' as recommended or optional quietly rewrites the requirement, and enforcement, appeals, and liability all turn on the mandatory reading.",
+  "citation": "2021 IFC Ch. 1 (Scope and Administration); IFSTA, Fire Inspection and Code Enforcement, 9th ed. (code language)",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-032",
+  "cert": "fi2",
+  "domain": "Administration",
+  "subsection": null,
+  "stem": "The official who enforces the fire code locally is the:",
+  "options": [
+   "CEO",
+   "AHJ",
+   "OSHA officer",
+   "Plan reviewer only"
+  ],
+  "answerIndex": 1,
+  "explanation": "The fire code is enforced locally by the official acting for the Authority Having Jurisdiction, the AHJ: the office the jurisdiction has charged with administering and enforcing the code, in practice the fire code official. There is no CEO in the code's chain, OSHA enforces worker safety rather than the fire code, and a plan reviewer is one role inside the AHJ's shop, not the authority itself.",
+  "citation": "2021 IFC Ch. 1 (Scope and Administration); IFSTA, Fire Inspection and Code Enforcement, 9th ed. (roles and authority)",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-033",
+  "cert": "fi2",
+  "domain": "Administration",
+  "subsection": null,
+  "stem": "An inspector's first step on a complaint is typically to:",
+  "options": [
+   "Issue a fine",
+   "Verify and document the condition",
+   "Call the news",
+   "Close the business"
+  ],
+  "answerIndex": 1,
+  "explanation": "A complaint starts with verification: go look, confirm the condition exists, and document what is actually there, before any enforcement follows. Fining a business, closing it, or publicizing an unverified complaint punishes on an accusation and collapses if the condition is not real; the documented facts are what a correction notice, an order, or a dismissal all stand on.",
+  "citation": "IFSTA, Fire Inspection and Code Enforcement, 9th ed. (complaint investigation)",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-034",
+  "cert": "fi2",
+  "domain": "Administration",
+  "subsection": null,
+  "stem": "Permits for hot work are issued under IFC:",
+  "options": [
+   "Chapter 1",
+   "Chapter 9",
+   "Chapter 50",
+   "Chapter 35"
+  ],
+  "answerIndex": 3,
+  "explanation": "The subject lives in Chapter 35: hot work operations, the fire watch, the clearance rules, while the permit itself is an operational permit issued through Chapter 1's machinery. Chapter 9 is fire protection systems and Chapter 50 is hazardous materials general provisions, and the question sorts candidates who know the subject chapter from those who stop at the permit counter.",
+  "citation": "2021 IFC Ch. 35",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-035",
+  "cert": "fi2",
+  "domain": "Administration",
+  "subsection": null,
+  "stem": "An appeal of a fire code decision goes to:",
+  "options": [
+   "The jurisdiction's appeals process",
+   "The inspector's supervisor only",
+   "The state governor",
+   "ICC directly"
+  ],
+  "answerIndex": 0,
+  "explanation": "An appeal of a fire code decision runs through the jurisdiction's own appeals process, the board of appeals the code's administrative chapter provides: the local decision is reviewed locally, on its local record. The inspector's supervisor is a conversation, not the appeal; ICC writes the model code and hears no local appeals; and the state governor is nowhere in the chain.",
+  "citation": "2021 IFC Ch. 1",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-036",
+  "cert": "fi2",
+  "domain": "Administration",
+  "subsection": null,
+  "stem": "Records of inspections should be:",
+  "options": [
+   "Verbal only",
+   "Kept in the inspector's truck",
+   "Written, dated, and retained",
+   "Optional"
+  ],
+  "answerIndex": 2,
+  "explanation": "Inspection records are written, dated, and retained because the record is the inspection: it proves what was found, what was ordered, and when, for the owner, the department, and any court that reads it later. Verbal-only accounts and notes kept in a truck are unverifiable when it matters, and optional record keeping is how a department loses an enforcement case it won in the field.",
+  "citation": "IFSTA, Fire Inspection and Code Enforcement, 9th ed. (inspection records)",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-037",
+  "cert": "fi2",
+  "domain": "Administration",
+  "subsection": null,
+  "stem": "A violation notice should include:",
+  "options": [
+   "Only a photograph",
+   "A personal opinion",
+   "A fine amount in all cases",
+   "The code section and a correction timeframe"
+  ],
+  "answerIndex": 3,
+  "explanation": "A violation notice has to hand the owner two things: the code section violated, and the timeframe to correct it. Without the citation the owner cannot look the rule up or contest it, and without the timeframe there is nothing enforceable; a photograph supports a notice but is not the notice, an opinion is not a requirement, and a fine is a separate penalty step rather than part of every notice.",
+  "citation": "2021 IFC §109.3",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-038",
+  "cert": "fi2",
+  "domain": "Administration",
+  "subsection": null,
+  "stem": "Ethics: an inspector may accept from a business they inspect:",
+  "options": [
+   "Lunch weekly",
+   "Gift cards at holidays",
+   "Nothing of value that could influence judgment",
+   "Free services"
+  ],
+  "answerIndex": 2,
+  "explanation": "An inspector accepts nothing of value from a business they inspect that could influence, or appear to influence, judgment: the weekly lunches, holiday gift cards, and free services in the other options are exactly how impartial enforcement is bought cheap. The rule protects the inspected business too, since a citation from an inspector on the take is worthless the moment it is disputed.",
+  "citation": "IFSTA, Fire Inspection and Code Enforcement, 9th ed. (professional ethics)",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-039",
+  "cert": "fi2",
+  "domain": "Administration",
+  "subsection": null,
+  "stem": "Existing buildings under the fire code:",
+  "options": [
+   "Are exempt from all rules",
+   "Must maintain required safety features",
+   "Only matter when sold",
+   "Follow the newest code in full"
+  ],
+  "answerIndex": 1,
+  "explanation": "Existing buildings are neither exempt from the fire code nor dragged wholesale to the newest edition: the code reaches them for maintenance, requiring the fire protection features, egress provisions, and safety systems they already have to be kept in operating condition. A sale changes nothing, and the two extreme answers, exempt from all rules and full compliance with the newest code, fail in opposite directions.",
+  "citation": "2021 IFC §102",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-040",
+  "cert": "fi2",
+  "domain": "Administration",
+  "subsection": null,
+  "stem": "The IFC is primarily which type of code?",
+  "options": [
+   "Maintenance and operational",
+   "Design-only",
+   "Criminal",
+   "Federal"
+  ],
+  "answerIndex": 0,
+  "explanation": "The IFC is primarily a maintenance and operational code: it governs how existing buildings and processes are run, protection features kept working, hazards controlled, operations permitted. New-building design and construction is the building code's first job; the IFC is a model code adopted and enforced locally, not a criminal code and not a federal one.",
+  "citation": "2021 IFC §101.2",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-041",
+  "cert": "fi2",
+  "domain": "Regulated Materials",
+  "subsection": null,
+  "stem": "High-piled storage rules are in IFC:",
+  "options": [
+   "Chapter 32",
+   "Chapter 23",
+   "Chapter 50",
+   "Chapter 61"
+  ],
+  "answerIndex": 0,
+  "explanation": "High-piled combustible storage is IFC Chapter 32: permit thresholds, sprinkler and access provisions, and aisle and pile rules that scale with the storage height and commodity. Chapter 23 covers motor fuel dispensing and repair garages, Chapter 50 is hazardous materials general provisions, and Chapter 61 is LP-gas, the neighbors this sort most often confuses it with.",
+  "citation": "2021 IFC Ch. 32",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-042",
+  "cert": "fi2",
+  "domain": "Regulated Materials",
+  "subsection": null,
+  "stem": "Flammable liquid storage cabinets are covered by IFC:",
+  "options": [
+   "Chapter 32",
+   "Chapter 23",
+   "Chapter 57",
+   "Chapter 9"
+  ],
+  "answerIndex": 2,
+  "explanation": "Flammable liquid storage cabinets are a flammable liquids subject, so they sit in IFC Chapter 57 with the liquids rules, which govern the cabinets' construction, capacity, and marking. Chapter 32 is high-piled storage, Chapter 23 is motor fuel dispensing and repair garages, and Chapter 9 is fire protection systems; none of the three governs a storage cabinet.",
+  "citation": "2021 IFC Ch. 57",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-043",
+  "cert": "fi2",
+  "domain": "Regulated Materials",
+  "subsection": null,
+  "stem": "An SDS provides information about:",
+  "options": [
+   "Building exits",
+   "A chemical's hazards and handling",
+   "Employee schedules",
+   "Water pressure"
+  ],
+  "answerIndex": 1,
+  "explanation": "A Safety Data Sheet is the chemical's own documentation: its hazards, safe handling and storage, first aid, and spill response, kept available wherever the chemical is used or stored. It says nothing about the building's exits, anyone's work schedule, or the water pressure; those live in the plan set, the roster, and the water supply's records, not in the SDS.",
+  "citation": "2021 IFC Ch. 50 (SDS availability)",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-044",
+  "cert": "fi2",
+  "domain": "Regulated Materials",
+  "subsection": null,
+  "stem": "Oxygen and fuel-gas cylinders in storage must be separated by:",
+  "options": [
+   "They cannot be stored together at all",
+   "5 feet",
+   "A curtain",
+   "20 feet or a rated barrier"
+  ],
+  "answerIndex": 3,
+  "explanation": "Oxygen and fuel-gas cylinders in storage stand 20 feet apart, or are divided by a rated barrier at least 5 feet high in many arrangements, because a leaking oxidizer stored against a leaking fuel turns a single failure into a fire. They are not banned from the same area, 5 feet alone sits far inside the hazard distance, and a curtain is not a rated barrier.",
+  "citation": "2021 IFC Ch. 53 (compressed-gas storage separation)",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-045",
+  "cert": "fi2",
+  "domain": "Regulated Materials",
+  "subsection": null,
+  "stem": "Compressed gas cylinder valve caps must be:",
+  "options": [
+   "Removed in storage",
+   "Painted red",
+   "Taped",
+   "In place when not in use"
+  ],
+  "answerIndex": 3,
+  "explanation": "Cylinder valve caps stay in place whenever the cylinder is not connected for use: the valve is the cylinder's weakest point, and the cap is what keeps a fall or a blow from shearing it into an uncontrolled release. Caps come off for connection, not for storage, and neither paint nor tape protects anything; they mark and seal, which is a different job.",
+  "citation": "2021 IFC Ch. 53 (container protection)",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-046",
+  "cert": "fi2",
+  "domain": "Regulated Materials",
+  "subsection": null,
+  "stem": "A safety can for flammable liquids has a maximum size of:",
+  "options": [
+   "1 gallon",
+   "5 gallons",
+   "2 gallons",
+   "10 gallons"
+  ],
+  "answerIndex": 1,
+  "explanation": "A safety can tops out at 5 gallons by definition: an approved closed container with a spring-closing lid and spout cover and a flame arrester, sized for carrying and dispensing small quantities by hand. One- and 2-gallon cans are common sizes but not the definition's ceiling, and at 10 gallons the container is no longer a safety can and belongs in approved storage.",
+  "citation": "2021 IFC §202 (definition: Safety Can)",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-047",
+  "cert": "fi2",
+  "domain": "Regulated Materials",
+  "subsection": null,
+  "stem": "Aerosol storage is covered by IFC:",
+  "options": [
+   "Chapter 28",
+   "Chapter 19",
+   "Chapter 51",
+   "Chapter 41"
+  ],
+  "answerIndex": 2,
+  "explanation": "Aerosol storage is IFC Chapter 51, aerosols as their own regulated material, with storage levels and arrangements keyed to the products' flammability. The other chapter numbers govern other materials and operations entirely; aerosols left Chapter-agnostic answers behind because a pallet of pressurized cans behaves like neither ordinary combustibles nor bulk liquids in a fire.",
+  "citation": "2021 IFC Ch. 51",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-048",
+  "cert": "fi2",
+  "domain": "Regulated Materials",
+  "subsection": null,
+  "stem": "LP-gas is covered by IFC:",
+  "options": [
+   "Chapter 61",
+   "Chapter 57",
+   "Chapter 38",
+   "Chapter 23"
+  ],
+  "answerIndex": 0,
+  "explanation": "LP-gas storage, handling, and use sit in IFC Chapter 61, the liquefied petroleum gas chapter. Chapter 57 is flammable and combustible liquids, liquid fuel country rather than gas; Chapter 23 is motor fuel dispensing and repair garages; and Chapter 38 is the edition trap, since it carried LP-gas in older editions of the code before the reorganization moved it.",
+  "citation": "2021 IFC Ch. 61",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-049",
+  "cert": "fi2",
+  "domain": "Regulated Materials",
+  "subsection": null,
+  "stem": "Fireworks storage and sales are covered by IFC:",
+  "options": [
+   "Chapter 56",
+   "Chapter 33",
+   "Chapter 25",
+   "Chapter 43"
+  ],
+  "answerIndex": 0,
+  "explanation": "Explosives and fireworks sit in IFC Chapter 56: manufacture, storage, handling, and sale, including the fireworks retail rules an inspector meets most often. The neighboring numbers in the options govern other subjects entirely, and fireworks do not ride the flammable liquids or general hazardous materials chapters just because they burn.",
+  "citation": "2021 IFC Ch. 56",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ },
+ {
+  "id": "fi2-timed-050",
+  "cert": "fi2",
+  "domain": "Regulated Materials",
+  "subsection": null,
+  "stem": "Tents and membrane structures are covered by IFC:",
+  "options": [
+   "Chapter 24",
+   "Chapter 31",
+   "Chapter 45",
+   "Chapter 10"
+  ],
+  "answerIndex": 1,
+  "explanation": "Tents, temporary special event structures, and membrane structures sit in IFC Chapter 31: approvals, flame performance, anchorage, and separation for temporary occupancies. Chapter 24 is flammable finishes, Chapter 10 is means of egress, which tents must satisfy but which does not govern the structures themselves, and Chapter 45 holds nothing on tents in this code.",
+  "citation": "2021 IFC Ch. 31",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "source": "timed-bank"
+ }
+]

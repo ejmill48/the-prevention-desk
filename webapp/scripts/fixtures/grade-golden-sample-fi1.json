@@ -1,0 +1,70 @@
+{
+ "request": {
+  "cert": "fi1",
+  "mode": "sample",
+  "answers": [
+   {
+    "questionId": "fi1-007",
+    "chosen": 1
+   },
+   {
+    "questionId": "fi1-001",
+    "chosen": 0
+   },
+   {
+    "questionId": "fi1-004",
+    "chosen": 3
+   },
+   {
+    "questionId": "fi1-032",
+    "chosen": 2
+   },
+   {
+    "questionId": "fi1-011",
+    "chosen": 1
+   },
+   {
+    "questionId": "fi1-014",
+    "chosen": 0
+   },
+   {
+    "questionId": "fi1-018",
+    "chosen": 3
+   },
+   {
+    "questionId": "fi1-021",
+    "chosen": 2
+   },
+   {
+    "questionId": "fi1-025",
+    "chosen": 1
+   },
+   {
+    "questionId": "fi1-028",
+    "chosen": 0
+   },
+   {
+    "questionId": "fi1-040",
+    "chosen": 3
+   },
+   {
+    "questionId": "fi1-034",
+    "chosen": 2
+   },
+   {
+    "questionId": "fi1-037",
+    "chosen": 1
+   },
+   {
+    "questionId": "fi1-047",
+    "chosen": 0
+   },
+   {
+    "questionId": "fi1-043",
+    "chosen": 3
+   }
+  ]
+ },
+ "responseText": "{\"cert\":\"fi1\",\"mode\":\"sample\",\"total\":15,\"correct\":4,\"pct\":27,\"scaledScore\":null,\"passed\":null,\"domains\":[{\"domain\":\"General Inspection Administration\",\"total\":3,\"correct\":1,\"pct\":33},{\"domain\":\"General Provisions for Fire Safety\",\"total\":7,\"correct\":2,\"pct\":29},{\"domain\":\"Occupancies\",\"total\":3,\"correct\":0,\"pct\":0},{\"domain\":\"Regulated Materials and Processes\",\"total\":2,\"correct\":1,\"pct\":50}],\"review\":[{\"questionId\":\"fi1-007\",\"chosen\":1,\"correctIndex\":2,\"correct\":false,\"explanation\":\"Codes set the requirement (\\\"sprinklers shall be maintained\\\"); standards such as NFPA 25 supply the detailed method (\\\"inspect quarterly, test annually, in this manner\\\"). Inspectors work from both, but the legal hook is the adopted code and the standards it incorporates by reference.\",\"citation\":\"IFSTA, Fire Inspection and Code Enforcement, 9th ed. (codes and standards)\"},{\"questionId\":\"fi1-001\",\"chosen\":0,\"correctIndex\":1,\"correct\":false,\"explanation\":\"Professional procedure starts with contact: identify yourself, show credentials, and tell the responsible party why you are there and what the inspection will cover. Walking in unannounced and starting the tour — or asking for signatures before looking at anything — poisons the working relationship the inspection depends on.\",\"citation\":\"IFSTA, Fire Inspection and Code Enforcement, 9th ed. (inspection procedures)\"},{\"questionId\":\"fi1-004\",\"chosen\":3,\"correctIndex\":3,\"correct\":true,\"explanation\":\"The report is the record the whole enforcement process stands on. Every deficiency needs its code reference and required correction, tied to a specific property, occupant, date, and inspector — including deficiencies the owner disputes. Opinions and agreed-to-only lists have no place in it.\",\"citation\":\"IFSTA, Fire Inspection and Code Enforcement, 9th ed. (inspection reports and documentation)\"},{\"questionId\":\"fi1-032\",\"chosen\":2,\"correctIndex\":2,\"correct\":true,\"explanation\":\"Flexible cords are for temporary, portable use — plugged directly into a permanent receptacle, visible, and protected from damage. The moment a cord becomes the wiring method (under carpet, through walls, daisy-chained through adapters), it is an electrical hazard the inspector cites.\",\"citation\":\"2021 IFC §603.6\"},{\"questionId\":\"fi1-011\",\"chosen\":1,\"correctIndex\":1,\"correct\":true,\"explanation\":\"A fire lane only works if drivers know it is one. The code requires approved marking — signs or notices carrying the fire-lane message — so the prohibition is enforceable and visible. Paint without the approved notice, or movable cones, does not meet the requirement.\",\"citation\":\"2021 IFC §503.3\"},{\"questionId\":\"fi1-014\",\"chosen\":0,\"correctIndex\":3,\"correct\":false,\"explanation\":\"Maintenance is the owner's obligation, and the records are the proof. An inspector who cannot see current inspection and test records cannot verify the system is being maintained — that is itself a citable deficiency, not a paperwork technicality.\",\"citation\":\"2021 IFC §901.6\"},{\"questionId\":\"fi1-018\",\"chosen\":3,\"correctIndex\":0,\"correct\":false,\"explanation\":\"Pull stations live at the exits because that is the path people take to escape: a person discovering a fire activates the alarm on the way out. The code places each box within 5 feet of the entrance to each exit, mounted between 42 and 48 inches above the floor.\",\"citation\":\"2021 IFC §907.4.2.1\"},{\"questionId\":\"fi1-021\",\"chosen\":2,\"correctIndex\":3,\"correct\":false,\"explanation\":\"Ninety minutes is the required endurance for emergency egress illumination (and exit sign power) — long enough to evacuate and to hold the egress path during the early stages of an incident on battery or generator power. A system that dies at 20 minutes fails its test even if every fixture lights.\",\"citation\":\"2021 IFC/IBC §1008.3.4\"},{\"questionId\":\"fi1-025\",\"chosen\":1,\"correctIndex\":2,\"correct\":false,\"explanation\":\"Posting the occupant load at the main exit lets staff, patrons, and inspectors verify at a glance that the room is not over capacity. An inspector who finds 300 people in a room posted for 180 has an objective, documentable violation.\",\"citation\":\"2021 IFC §1004.9\"},{\"questionId\":\"fi1-028\",\"chosen\":0,\"correctIndex\":1,\"correct\":false,\"explanation\":\"Schools drill monthly — students and staff must be able to empty the building on practiced routine, and the frequency reflects how completely the occupant population turns over. Drill records (date, time, evacuation time) are part of what the inspector reviews.\",\"citation\":\"2021 IFC Table 405.2\"},{\"questionId\":\"fi1-040\",\"chosen\":3,\"correctIndex\":2,\"correct\":false,\"explanation\":\"The R subgroups turn on transiency: R-1 is transient lodging (hotels and motels), R-2 is primarily permanent occupancy (apartment houses, dormitories, fraternities and sororities). Long-term tenants in apartment units = R-2.\",\"citation\":\"2021 IBC §310.2 (Group R definitions)\"},{\"questionId\":\"fi1-034\",\"chosen\":2,\"correctIndex\":1,\"correct\":false,\"explanation\":\"Group M covers occupancies used for the display and sale of merchandise — department stores, retail and wholesale stores, markets, and drug stores. Classify by what the space is used for, not by the building it sits in.\",\"citation\":\"2021 IBC §309.1\"},{\"questionId\":\"fi1-037\",\"chosen\":1,\"correctIndex\":3,\"correct\":false,\"explanation\":\"The care occupancies turn on the residents' capability and the head count. More than 16 persons receiving care on a 24-hour basis who are capable of self-preservation = Group I-1. Sixteen or fewer in a residential-style setting points to R-4, and residents incapable of self-preservation point to I-2.\",\"citation\":\"2021 IBC §308.4\"},{\"questionId\":\"fi1-047\",\"chosen\":0,\"correctIndex\":0,\"correct\":true,\"explanation\":\"Five gallons is the ceiling in the safety can definition — an approved container with a spring-closing lid, spout cover, and flame arrester design. Larger quantities belong in approved storage cabinets, rooms, or tanks, not in portable cans, however they are labeled.\",\"citation\":\"2021 IFC §202 (definition of \\\"safety can\\\")\"},{\"questionId\":\"fi1-043\",\"chosen\":3,\"correctIndex\":2,\"correct\":false,\"explanation\":\"The liquid classes run on flash point: Class I liquids flash below 100°F, Class II covers 100°F up to (but not including) 140°F, Class IIIA covers 140°F to below 200°F, and Class IIIB is 200°F and above. Class II is the band for common liquids like kerosene and many paints and solvents.\",\"citation\":\"2021 IFC §202 (definitions of combustible and flammable liquid classes)\"}]}",
+ "capturedFrom": "Wave 2 build (Oct 18, 2026): re-captured after the Wave 2 bank integration (FF-I 150, EMT 150 incl. 20 TEI items) changed the deterministic sample/system draws. The grading engine is unchanged since the pre-TEI capture; the pre-change baseline tei-audit run on the untouched tree passed 77/77 with the original goldens replaying byte-identical, which isolates this re-capture to the bank-data change."
+}

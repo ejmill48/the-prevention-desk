@@ -1,0 +1,68 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
+import { connection } from "next/server";
+import { getServerAccess } from "@/lib/entitlements.server";
+import { WATCHME_DATA } from "@/lib/watchme-data";
+import WatchMeFirst from "@/components/WatchMeFirst";
+
+/**
+ * Watch Me First (NGR-03, Gold Games W4) — the scripted replay player:
+ * two authored families (EMT oxygen, the ranch-house radio report),
+ * each printing its source basis on its opener, fading Replay 1 -> 4
+ * until the family's own Lab run goes unaided. The scripts are member
+ * content: the gate runs on the SERVER — a signed-out visitor's
+ * response carries the locknote and ZERO script data (the Daily Board /
+ * Why Round gate pattern).
+ */
+export const metadata: Metadata = {
+  title: "Watch Me First — The Prevention Desk",
+  description:
+    "Watch an expert work the call, thinking out loud — predict at the freezes, then supply the reasoning, then the actions, then run it alone.",
+};
+
+export default function WatchMeFirstPage() {
+  return (
+    <section>
+      <p className="qotd-domain">Play &amp; Practice · Watch Me First</p>
+      <h1 style={{ fontSize: "2.2rem", margin: "8px 0 10px" }}>👀 Watch Me First</h1>
+      <p className="lede" style={{ maxWidth: 680 }}>
+        Every scenario family opens the same way: <b>watch an expert work it first, thinking out
+        loud</b> — freezing at the decisions to ask what you would do next and what you are watching
+        for. Once in each script the expert makes a recoverable error <b>and catches it, on the
+        face of the script</b>. Then the help fades, replay by replay, until the last run is the
+        family&apos;s own activity, unaided. Every script prints its source basis before the first
+        replay starts.
+      </p>
+      <Suspense fallback={<p className="lede">Hold on — checking your access…</p>}>
+        <ReplayGate />
+      </Suspense>
+    </section>
+  );
+}
+
+async function ReplayGate() {
+  await connection();
+  const access = await getServerAccess();
+
+  if (!access.user) {
+    return (
+      <div className="locknote">
+        🔒 Watch Me First is member content — both authored replays (Oxygen, Start to Finish and
+        The Ranch House, Watched First) are free with a member account.
+        <br />
+        <Link className="btn" href="/signup" style={{ marginTop: 12 }}>
+          Join free
+        </Link>{" "}
+        <Link className="btn alt" href="/login" style={{ marginTop: 12 }}>
+          Log in
+        </Link>{" "}
+        <Link className="btn alt" href="/lab" style={{ marginTop: 12 }}>
+          See the Training Lab
+        </Link>
+      </div>
+    );
+  }
+
+  return <WatchMeFirst data={WATCHME_DATA} />;
+}

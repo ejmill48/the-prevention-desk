@@ -1,0 +1,70 @@
+{
+  "request": {
+    "cert": "emt",
+    "mode": "sample",
+    "answers": [
+      {
+        "questionId": "emt-060",
+        "chosen": 1
+      },
+      {
+        "questionId": "emt-077",
+        "chosen": 0
+      },
+      {
+        "questionId": "emt-002",
+        "chosen": 3
+      },
+      {
+        "questionId": "emt-008",
+        "chosen": 2
+      },
+      {
+        "questionId": "emt-019",
+        "chosen": 1
+      },
+      {
+        "questionId": "emt-031",
+        "chosen": 0
+      },
+      {
+        "questionId": "emt-085",
+        "chosen": 3
+      },
+      {
+        "questionId": "emt-017",
+        "chosen": 2
+      },
+      {
+        "questionId": "emt-065",
+        "chosen": 1
+      },
+      {
+        "questionId": "emt-037",
+        "chosen": 0
+      },
+      {
+        "questionId": "emt-070",
+        "chosen": 3
+      },
+      {
+        "questionId": "emt-034",
+        "chosen": 2
+      },
+      {
+        "questionId": "emt-043",
+        "chosen": 1
+      },
+      {
+        "questionId": "emt-048",
+        "chosen": 0
+      },
+      {
+        "questionId": "emt-054",
+        "chosen": 3
+      }
+    ]
+  },
+  "responseText": "{\"cert\":\"emt\",\"mode\":\"sample\",\"total\":15,\"correct\":0,\"pct\":0,\"scaledScore\":null,\"passed\":null,\"domains\":[{\"domain\":\"Primary Assessment\",\"total\":6,\"correct\":0,\"pct\":0},{\"domain\":\"Patient Treatment & Transport\",\"total\":3,\"correct\":0,\"pct\":0},{\"domain\":\"Operations\",\"total\":2,\"correct\":0,\"pct\":0},{\"domain\":\"Secondary Assessment\",\"total\":1,\"correct\":0,\"pct\":0},{\"domain\":\"Scene Size-Up & Safety\",\"total\":3,\"correct\":0,\"pct\":0}],\"review\":[{\"questionId\":\"emt-080\",\"chosen\":null,\"correctIndex\":1,\"correct\":false,\"explanation\":\"For an infant under one year with a complete obstruction, the sequence is back blows and chest thrusts — five and five, repeated — because an infant's liver sits exposed below the ribs where abdominal thrusts (A) can rupture it. Finger sweeps (C) are only for objects you can actually see; blind sweeps push grapes deeper. Hanging and shaking (D) is a folk remedy that adds head and neck injury to an obstructed airway.\",\"citation\":\"National EMS Education Standards — Pediatric airway obstruction; AHA Guidelines (2025).\"},{\"questionId\":\"emt-106\",\"chosen\":null,\"correctIndex\":2,\"correct\":false,\"explanation\":\"Air under pressure in the left chest explains the whole picture at once: the collapsed lung takes breath sounds with it, the pressure squeezes the great veins (distended neck veins), venous return and pressure fall, and the mediastinum — trachea included — gets pushed to the opposite side (C). Tamponade (B) shares the distended veins and falling pressure but leaves breath sounds present and equal; hemothorax (D) typically flattens the neck veins as volume is lost; flail chest (A) is a chest-wall motion problem, not a pressure problem.\",\"citation\":\"National EMS Education Standards — Chest trauma; tension pneumothorax.\"},{\"questionId\":\"emt-115\",\"chosen\":null,\"correctIndex\":2,\"correct\":false,\"explanation\":\"Five minutes of continuous convulsing is the working definition of status epilepticus — a true emergency of oxygen consumption, acidosis, and rising temperature — so care is active during the seizure: protect from injury, position and suction the airway, oxygenate, check glucose, and move toward a hospital (C). Nothing goes between the teeth (A) — the tongue cannot be swallowed, but teeth and airways break; limbs are protected, never pinned (B); and \\\"wait it out\\\" (D) is precisely the delay that makes status dangerous.\",\"citation\":\"National EMS Education Standards — Seizure emergencies; status epilepticus.\"},{\"questionId\":\"emt-009\",\"chosen\":null,\"correctIndex\":2,\"correct\":false,\"explanation\":\"No chest rise with air leaking at the face means the seal is failing — the most common BVM problem. Fix it with a proper two-handed E-C clamp seal (ideally with a second rescuer squeezing the bag), reposition the head, and consider an adjunct. Speed and bag size do not matter if the air never reaches the lungs.\",\"citation\":\"National EMS Education Standards — Bag-valve mask ventilation; AHA Guidelines (2025).\"},{\"questionId\":\"emt-025\",\"chosen\":null,\"correctIndex\":2,\"correct\":false,\"explanation\":\"An unresponsive patient cannot protect his airway, and anything placed in his mouth — gel included — can be aspirated into the lungs. The EMT play is airway, oxygen, rapid transport, and ALS intercept for IV dextrose or glucagon. Waiting it out gambles on a brain starved of sugar.\",\"citation\":\"National EMS Education Standards — Endocrine emergencies; airway.\"},{\"questionId\":\"emt-006\",\"chosen\":null,\"correctIndex\":3,\"correct\":false,\"explanation\":\"This is the classic picture of croup — a swollen upper airway in a young child. Agitating her (throat exams, forced separation, lying flat) can close a marginal airway completely. Calm, upright, with the parent, oxygen as tolerated, and transport is the play. Abdominal thrusts are for a foreign body, which does not fit the fever-and-bark picture.\",\"citation\":\"National EMS Education Standards — Pediatric respiratory emergencies.\"},{\"questionId\":\"emt-119\",\"chosen\":null,\"correctIndex\":0,\"correct\":false,\"explanation\":\"Aspirin earns its place in chest pain by stopping platelet clotting — the same action that can turn an actively bleeding ulcer into a hemorrhage. Coffee-ground vomit this morning is active bleeding until proven otherwise, so the drug is withheld and medical control owns the judgment call (A). A full dose anyway (B) treats the protocol instead of the patient; a half dose (C) splits a difference that does not exist — the bleeding risk is not halved by halving the antiplatelet effect; and ibuprofen (D) is another antiplatelet-class insult to the same stomach lining.\",\"citation\":\"National EMS Education Standards — Pharmacology; aspirin contraindications.\"},{\"questionId\":\"emt-013\",\"chosen\":null,\"correctIndex\":0,\"correct\":false,\"explanation\":\"Nitroglycerin combined with erectile-dysfunction drugs can cause a severe, dangerous drop in blood pressure. Recent use of these medications is a hard contraindication to assisting with nitro — within 24 hours for sildenafil and vardenafil, 48 hours for tadalafil in standard national teaching, with local protocol governing — and there is no \\\"half dose\\\" workaround at the EMT level. Transport and notify the hospital.\",\"citation\":\"National EMS Education Standards — Pharmacology; AHA Guidelines (2025) — ACS guidance.\"},{\"questionId\":\"emt-066\",\"chosen\":null,\"correctIndex\":3,\"correct\":false,\"explanation\":\"Nitroglycerin dilates blood vessels and drops blood pressure further; a systolic already below the protocol floor is a contraindication, full stop — pain severity (A) does not waive it, and there is no EMT \\\"half dose\\\" workaround (B). He still gets his ACS care — oxygen as needed, aspirin if appropriate, rapid transport — and blood pressure is rechecked because a recovering pressure may reopen the option under protocol. Option C's error is quieter: aspirin is right, but hiding a withheld-medication decision from the receiving team is not.\",\"citation\":\"National EMS Education Standards — Pharmacology; cardiovascular emergencies.\"},{\"questionId\":\"emt-088\",\"chosen\":null,\"correctIndex\":2,\"correct\":false,\"explanation\":\"Implied consent exists for exactly this patient: unresponsive or otherwise unable to decide, facing a life threat, where a reasonable person would want the care. Expressed and informed consent (A, B) both require a patient who can communicate a decision — he cannot. And \\\"no doctrine applies\\\" (D) is the dangerous version: consent law never switches off in an emergency; implied consent is the mechanism that keeps emergency care lawful.\",\"citation\":\"National EMS Education Standards — Medical/legal; consent.\"},{\"questionId\":\"emt-016\",\"chosen\":null,\"correctIndex\":1,\"correct\":false,\"explanation\":\"A valid DNR order is a physician's order that travels with the patient and is honored in the field — the whole point is that it applies exactly here, outside the hospital. When a document is genuinely questionable or cannot be verified, standard practice is to begin resuscitation while it is sorted out; a clearly valid order is honored as written.\",\"citation\":\"National EMS Education Standards — Medical/legal; end-of-life care.\"},{\"questionId\":\"emt-063\",\"chosen\":null,\"correctIndex\":0,\"correct\":false,\"explanation\":\"OPQRST is a history framework: Onset, Provocation/Palliation (what triggers it, what relieves it), Quality (what it feels like), Region/Radiation (where it is and where it travels), Severity (0–10), Time. \\\"What were you doing / what makes it better or worse\\\" is the textbook P. The distractors are the neighboring letters — the item tests whether the framework is a tool you use, not an acronym you recite.\",\"citation\":\"National EMS Education Standards — History taking; OPQRST.\"},{\"questionId\":\"emt-093\",\"chosen\":null,\"correctIndex\":1,\"correct\":false,\"explanation\":\"Multiple people with the same sudden symptoms in one enclosed space is an environmental exposure (carbon monoxide is the classic) until proven otherwise — and it is, by definition, more patients than one crew can manage. The size-up decisions are to get people out of the environment and to call the incident's real size early (B), because resources requested late arrive late. Quietly transporting one patient (A) leaves the rest — and the next crew — inside the exposure, and a detailed in-place assessment (C) is time spent breathing it.\",\"citation\":\"National EMS Education Standards — Scene size-up; incident recognition and resource requests.\"},{\"questionId\":\"emt-043\",\"chosen\":1,\"correctIndex\":2,\"correct\":false,\"explanation\":\"Standard precautions are scaled to the exposure you anticipate. Visible blood plus an active cough means splash and droplet exposure to the face, so gloves alone under-protect — and the protection goes on before contact, not after the assessment. A hazmat suit is for chemical hazards, and \\\"no precautions\\\" ignores that blood is blood regardless of the call type.\",\"citation\":\"National EMS Education Standards — Scene size-up; standard precautions.\"},{\"questionId\":\"emt-052\",\"chosen\":null,\"correctIndex\":0,\"correct\":false,\"explanation\":\"Ejection/being thrown from a motorcycle with a cracked helmet is high-energy transfer — the mechanism itself predicts injuries the first set of vitals will not show. Size-up converts that into action early: resources coming, trauma center chosen, scene time short. Stable vitals in a young trauma patient are compensation, not clearance, and a long on-scene exam spends the golden hour at the curb.\",\"citation\":\"National EMS Education Standards — Scene size-up; mechanism of injury.\"}]}",
+  "capturedFrom": "Production build of the Provenance Fix Loop tree (HEAD 0745e23 + golden recapture), Oct 18, 2026 — recaptured after F-9 pinned the AHA edition (2025) in EMT citations; diff proof: every differing leaf is a citation string, grading output otherwise byte-identical."
+}

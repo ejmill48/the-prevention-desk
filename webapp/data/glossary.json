@@ -1,0 +1,72 @@
+[
+ {
+  "term": "Occupant Load",
+  "definition": "The number of people a space is designed for, calculated from the floor area and a per-person factor. Get this number wrong and exits, alarms, and sprinklers all size wrong behind it.",
+  "tested": "Exam 66 & 67 · IBC Chapter 10"
+ },
+ {
+  "term": "Means of Egress",
+  "definition": "The continuous, unobstructed way out of a building — access, the exit itself, and the discharge to a public way. Three parts, and inspectors test all three.",
+  "tested": "Exam 66 & 67 · IBC/IFC Chapter 10"
+ },
+ {
+  "term": "Fire Area",
+  "definition": "The floor area bounded by fire walls, fire barriers, and exterior walls. Fire areas decide when sprinklers and alarms are required — a definition that quietly runs half the code.",
+  "tested": "Exam 67 · IBC Chapter 9"
+ },
+ {
+  "term": "Hot Work",
+  "definition": "Cutting, welding, grinding, and other spark-producing work. The code wraps it in permits, a cleared work area, and a fire watch — because it keeps starting fires.",
+  "tested": "Exam 66 & 67 · IFC Chapter 35"
+ },
+ {
+  "term": "Fire Watch",
+  "definition": "A trained person assigned to watch for fire during and after an operation like hot work — 30 minutes past the last spark under the 2021 IFC — with an extinguisher and a way to call it in.",
+  "tested": "Exam 66 & 67 · IFC §3504"
+ },
+ {
+  "term": "AHJ",
+  "definition": "Authority Having Jurisdiction — the organization or official who enforces the code where you stand. Knowing who your AHJ is, and what edition they adopted, comes before every other answer.",
+  "tested": "All exams"
+ },
+ {
+  "term": "ITM",
+  "definition": "Inspection, Testing, and Maintenance — the scheduled care that keeps alarms, sprinklers, and extinguishers ready. Most system findings are ITM findings: overdue, undocumented, or both.",
+  "tested": "CFI-I · NFPA 25 / NFPA 72 / NFPA 10"
+ },
+ {
+  "term": "High-Piled Storage",
+  "definition": "Stacks of combustible goods over set heights (12 feet for most commodities). Triggers its own chapter of sprinkler, access, and aisle rules.",
+  "tested": "Exam 67 · IFC Chapter 32"
+ },
+ {
+  "term": "Travel Distance",
+  "definition": "How far an occupant walks to reach an exit. Every occupancy has a limit, and sprinklers often buy more of it — a favorite exam trade-off.",
+  "tested": "Exam 66 & 67 · IBC Table 1017.2"
+ },
+ {
+  "term": "Common Path of Travel",
+  "definition": "The stretch where occupants have only one way out before a choice of two paths appears. Short limits, heavily tested.",
+  "tested": "Exam 66 & 67 · IBC Chapter 10"
+ },
+ {
+  "term": "Fire Separation Distance",
+  "definition": "The measured distance from a building to a lot line or another building. It drives exterior wall ratings and how many openings the wall may have.",
+  "tested": "Exam 67 · IBC Chapter 7"
+ },
+ {
+  "term": "Occupancy Classification",
+  "definition": "The code's sorting of buildings by use — Assembly, Business, Educational, Institutional, and the rest. Classify it wrong and every requirement that follows is wrong.",
+  "tested": "All ICC exams · IBC Chapter 3"
+ },
+ {
+  "term": "Deflector Clearance",
+  "definition": "The open space a sprinkler needs to throw its pattern — storage stays at least 18 inches below deflectors in most arrangements. The most-cited warehouse finding in America.",
+  "tested": "CFI-I · NFPA 13 (applied in high-piled storage, IFC Ch. 32)"
+ },
+ {
+  "term": "Rated Assembly",
+  "definition": "A wall, floor, or door tested to hold fire for a stated time — 1-hour, 2-hour. Ratings live in tables, and the tables live on the exam.",
+  "tested": "Exam 67 · IBC Chapter 7"
+ }
+]

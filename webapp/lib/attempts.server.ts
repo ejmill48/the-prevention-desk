@@ -1,0 +1,179 @@
+import type { AttemptRecord, DomainScore, GradeResult, SessionUser } from "./types";
+import { supabaseConfigured } from "./auth.supabase";
+import { supabaseAdmin, supabaseAdminConfigured } from "./supabase.server";
+import { DevFileStore } from "./store.server";
+
+/**
+ * SERVER-ONLY attempt persistence — AI Tutor Build Spec Step 0 + Profiles
+ * audit B2. /api/grade calls recordAttempt() after grading a signed-in
+ * user's run; /profile reads the rows back through /api/attempts and shows
+ * them as the member's diagnostics / Desk Check history.
+ *
+ * Production: public.attempts + public.attempt_answers, written with the
+ * service role (the schema's write path). Requires migration
+ * 0003_attempts_profiles.sql — it widens the attempts.mode check to the
+ * grade modes ('sample' | 'system' | 'sim'); without it, inserts of those
+ * modes are rejected by the 0001 constraint and logged here. TEI answer
+ * rows additionally require 0006_tei_attempts.sql (chosen_set /
+ * chosen_order columns); without it, TEI answer inserts fail and log the
+ * same way — the attempt summary row still lands.
+ *
+ * Dev: the JSON file store, keyed by the same user id the dev session
+ * cookie carries.
+ *
+ * Writes are BEST-EFFORT by design: a persistence failure is logged and
+ * never fails the grade the student already earned.
+ */
+
+export async function recordAttempt(
+  user: SessionUser,
+  result: GradeResult,
+  durationSeconds: number | null = null,
+): Promise<void> {
+  try {
+    if (supabaseConfigured()) {
+      await recordAttemptSupabase(user, result, durationSeconds);
+    } else {
+      await new DevFileStore().recordAttempt(user.id, result, durationSeconds);
+    }
+  } catch (e) {
+    console.error(
+      `[attempts] persist failed for user ${user.id} (${result.cert}/${result.mode}): ${
+        e instanceof Error ? e.message : String(e)
+      }`,
+    );
+  }
+}
+
+async function recordAttemptSupabase(
+  user: SessionUser,
+  result: GradeResult,
+  durationSeconds: number | null,
+): Promise<void> {
+  if (!supabaseAdminConfigured()) {
+    // Auth is configured but the service key is not: no safe write path
+    // from a route handler (RLS would need the user's JWT, which the seam
+    // deliberately keeps in the browser). Log and move on — the sitting
+    // checklist carries the key.
+    console.error(
+      "[attempts] SUPABASE_SERVICE_ROLE_KEY unset — attempt not persisted (grade unaffected).",
+    );
+    return;
+  }
+  const admin = supabaseAdmin();
+  const now = new Date().toISOString();
+  const { data, error } = await admin
+    .from("attempts")
+    .insert({
+      user_id: user.id,
+      cert: result.cert,
+      mode: result.mode,
+      total: result.total,
+      correct: result.correct,
+      scaled_score: result.scaledScore,
+      domain_scores: result.domains,
+      // VDOC-1: the run's measured practice time when the grade
+      // carried a usable dwell map; null otherwise (pre-0009 rows and
+      // dwell-less runs simply never enter the practice-time sum).
+      duration_seconds: durationSeconds,
+      started_at: now,
+      finished_at: now,
+    })
+    .select("id")
+    .single();
+  if (error) {
+    console.error(`[attempts] insert failed (${result.cert}/${result.mode}): ${error.message}`);
+    return;
+  }
+  // Answer detail for the tutor's missed-item reads. Only answered items.
+  // Single-answer rows write chosen_index, as always; TEI rows (migration
+  // 0006) write chosen_set / chosen_order with chosen_index null and the
+  // item's question_type recorded. A failure here (e.g. the questions
+  // table not yet imported) must not orphan the attempt row the profile
+  // displays, so it logs and continues.
+  const answered = result.review.filter((r) =>
+    r.type === "multi"
+      ? (r.selected?.length ?? 0) > 0
+      : r.type === "order"
+        ? (r.order?.length ?? 0) > 0
+        : r.chosen !== null,
+  );
+  if (answered.length > 0) {
+    const rows = answered.map((r) => ({
+      attempt_id: data.id as string,
+      question_id: r.questionId,
+      chosen_index: r.type === undefined ? (r.chosen as number) : null,
+      chosen_set: r.type === "multi" ? (r.selected as number[]) : null,
+      chosen_order: r.type === "order" ? (r.order as number[]) : null,
+      question_type: r.type ?? "single",
+      correct: r.correct,
+    }));
+    const { error: ansError } = await admin.from("attempt_answers").insert(rows);
+    if (ansError) {
+      console.error(`[attempts] answer rows failed for attempt ${data.id}: ${ansError.message}`);
+    }
+  }
+}
+
+interface AttemptRow {
+  id: string;
+  user_id: string;
+  cert: AttemptRecord["cert"];
+  mode: AttemptRecord["mode"];
+  total: number;
+  correct: number;
+  scaled_score: number | null;
+  domain_scores: DomainScore[] | Record<string, DomainScore> | null;
+  duration_seconds: number | null;
+  finished_at: string | null;
+  started_at: string;
+}
+
+function domainScoresFrom(row: AttemptRow): DomainScore[] {
+  const raw = row.domain_scores;
+  if (Array.isArray(raw)) return raw;
+  if (raw && typeof raw === "object") {
+    // Tolerate the object-map shape ({domain: {total, correct, pct}}) so a
+    // row written by any writer still displays.
+    return Object.entries(raw).map(([domain, d]) => ({
+      domain,
+      total: d.total ?? 0,
+      correct: d.correct ?? 0,
+      pct: d.pct ?? (d.total ? Math.round(((d.correct ?? 0) / d.total) * 100) : 0),
+    }));
+  }
+  return [];
+}
+
+export async function listAttempts(user: SessionUser): Promise<AttemptRecord[]> {
+  if (!supabaseConfigured()) {
+    return new DevFileStore().listAttempts(user.id);
+  }
+  if (!supabaseAdminConfigured()) {
+    console.error("[attempts] SUPABASE_SERVICE_ROLE_KEY unset — attempt history unavailable.");
+    return [];
+  }
+  const { data, error } = await supabaseAdmin()
+    .from("attempts")
+    .select("*")
+    .eq("user_id", user.id)
+    .order("finished_at", { ascending: false })
+    .limit(100);
+  if (error) {
+    console.error(`[attempts] history read failed for ${user.id}: ${error.message}`);
+    return [];
+  }
+  return ((data ?? []) as AttemptRow[]).map((row) => ({
+    id: row.id,
+    userId: row.user_id,
+    cert: row.cert,
+    mode: row.mode,
+    total: row.total,
+    correct: row.correct,
+    pct: row.total > 0 ? Math.round((row.correct / row.total) * 100) : 0,
+    scaledScore: row.scaled_score,
+    domainScores: domainScoresFrom(row),
+    createdAt: row.finished_at ?? row.started_at,
+    durationSeconds: typeof row.duration_seconds === "number" ? row.duration_seconds : null,
+  }));
+}

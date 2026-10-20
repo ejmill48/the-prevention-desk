@@ -1,0 +1,174 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+/**
+ * E1 (Cadet/Header digestion, Oct 19, 2026): the Cadet hub — the Start
+ * door promoted, renamed, and filled. A HUB, not a seventh content
+ * silo: every door lands on beginner material that already exists
+ * (Start Here pathways, the Profession rooms, the hiring road) plus
+ * the hub's two new rooms. No buy doors on this page (Certification
+ * Managers' condition): the funnel for a pre-cert reader is trust,
+ * directed to free value — free pathways, free samples, Join Free.
+ * Kids Corner is a different audience behind a different gate: the
+ * teen bridge below points at the Division Start Here ADULT page
+ * only, the safeguarding line travels with it, and no door or link is
+ * shared in either direction.
+ */
+export const metadata: Metadata = {
+  title: "Cadet — Start Before the Start",
+  description:
+    "The Cadet hub: the Desk's door for people starting out — going to the academy, an EMT class coming up, how hiring actually works, and the free first steps. No cert yet? Start here.",
+};
+
+export default function CadetPage() {
+  return (
+    <>
+      <section>
+        <p className="cite">New to the fire service — start here</p>
+        <h1 style={{ fontSize: "2.6rem", marginBottom: 10 }}>🎓 Cadet</h1>
+        <p className="lede">
+          This is the door for the person who has no cert yet — maybe no class yet.
+          Everything the Desk has for starting out lives behind this one door: what the
+          academy actually asks of you, what an EMT class demands, how hiring really
+          works, and the free first steps you can take this week.
+        </p>
+        <p style={{ marginTop: 12 }}>
+          One word, honestly used: a <b>cadet</b> is pre-hire — in the academy or headed
+          there. Once you&apos;re hired, you&apos;re the <b>probie</b>, serving your
+          probationary year. This page is for the road to that day.
+        </p>
+        <p style={{ marginTop: 10, color: "var(--slate)" }}>
+          Cadet is written for adults and older teens starting a career. Accounts at the
+          Desk are for adults (18+); exploring costs nothing and needs no account.
+        </p>
+      </section>
+
+      <section>
+        <h2>Which door am I?</h2>
+        <div className="cards" style={{ marginTop: 14 }}>
+          <article className="card acc-ff1">
+            <span className="status">🚒 Academy ahead</span>
+            <h3 style={{ marginTop: 8 }}>I have an academy date — or I&apos;m applying</h3>
+            <p style={{ marginTop: 6, color: "var(--slate)" }}>
+              The academy is hands-on, and the written exams are where cadets quietly
+              fall behind. Start with the room built for academy season.
+            </p>
+            <p className="sample-cta">
+              <Link href="/cadet/academy">Going to the Academy? →</Link>
+            </p>
+          </article>
+          <article className="card acc-emt">
+            <span className="status">🚑 Class ahead</span>
+            <h3 style={{ marginTop: 8 }}>An EMT class is on my calendar</h3>
+            <p style={{ marginTop: 6, color: "var(--slate)" }}>
+              Nervous is normal — and fixable. The room for class season: how to study
+              alongside the class, and what the NREMT asks after it.
+            </p>
+            <p className="sample-cta">
+              <Link href="/cadet/emt-class">EMT Class Coming Up? →</Link>
+            </p>
+          </article>
+          <article className="card">
+            <span className="status">🧭 Still deciding</span>
+            <h3 style={{ marginTop: 8 }}>I don&apos;t know yet</h3>
+            <p style={{ marginTop: 6, color: "var(--slate)" }}>
+              That&apos;s the honest place to start. The Road In walks how hiring
+              actually works — the lists, the stages, and the long waits between them.
+            </p>
+            <p className="sample-cta">
+              <Link href="/profession/success/hiring-road">The Road In →</Link>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>The rooms behind this door</h2>
+        <div className="doorgrid" style={{ marginTop: 14 }}>
+          <Link className="door" href="/cadet/academy">
+            <b>🎓 Going to the Academy?</b>
+            <span>What academy days demand, where cadets fall behind, and how the Firefighter I desk fits academy season.</span>
+          </Link>
+          <Link className="door" href="/cadet/emt-class">
+            <b>🚑 EMT Class Coming Up?</b>
+            <span>What the class asks of you, how to study alongside it, and what the exam asks after — before class even starts.</span>
+          </Link>
+          <Link className="door" href="/#tracks">
+            <b>🗺️ Pick Your Track</b>
+            <span>Four tracks, one Station — the home page&apos;s track buttons land you on each track&apos;s lead desk.</span>
+          </Link>
+          <Link className="door" href="/start-here">
+            <b>🆓 Free Credentials &amp; Readiness</b>
+            <span>The Division&apos;s free shelf: FEMA Independent Study, CERT, CPR pointers, Stop The Bleed — first steps that cost nothing.</span>
+          </Link>
+          <Link className="door" href="/qotd">
+            <b>❓ The Daily Size-Up</b>
+            <span>One real exam question a day, the same on every desk — the free taste of the work.</span>
+          </Link>
+        </div>
+      </section>
+
+      <section>
+        <h2>The Profession — the career around the certs</h2>
+        <p style={{ marginTop: 10 }}>
+          Certs make you eligible. The Profession is everything around them — getting
+          hired, the packet you hand in, the board you sit in front of, and the
+          watch-outs that quietly end candidacies. It lives under the Cadet door
+          because this is where the career starts.
+        </p>
+        <div className="doorgrid" style={{ marginTop: 14 }}>
+          <Link className="door" href="/profession">
+            <b>🧭 The Profession</b>
+            <span>The hub for the career itself: hiring, packets, boards — and staying in once you&apos;re in.</span>
+          </Link>
+          <Link className="door" href="/profession/success/hiring-road">
+            <b>🛣️ The Road In</b>
+            <span>How hiring actually works — the lists, the stages, and what each one is really for.</span>
+          </Link>
+          <Link className="door" href="/profession/success">
+            <b>🎯 Set Yourself Up for Success</b>
+            <span>Your work. Your record. We bring the map.</span>
+          </Link>
+          <Link className="door" href="/profession/success/resume">
+            <b>📄 Resume &amp; the Application Packet</b>
+            <span>The resume that gets read, and the packet that gets you to the board.</span>
+          </Link>
+          <Link className="door" href="/profession/success/interviews">
+            <b>🎤 Interviews — the Oral Board</b>
+            <span>What the board is scoring, and how to answer like it.</span>
+          </Link>
+          <Link className="door" href="/profession/success/inspector-career">
+            <b>🔍 Inspector Careers</b>
+            <span>The prevention track: how inspectors are hired, and where the work goes.</span>
+          </Link>
+          <Link className="door" href="/profession/success/watch-outs">
+            <b>⚠️ The Watch-Outs</b>
+            <span>The quiet candidacy-enders — and how to never hand one over.</span>
+          </Link>
+        </div>
+      </section>
+
+      <section>
+        <p style={{ marginTop: 16 }}>
+          Exploring early — under 18, or looking for a young person in your life? The
+          Division&apos;s <Link href="/start-here#kids-corner">Start Here</Link> page carries the
+          family shelf and the honest pointers, free and public, including Kids Corner,
+          in preparation. Accounts are for adults (18+). Kids Corner is free, needs no
+          account, and collects no information from children.
+        </p>
+      </section>
+
+      <section>
+        <div className="card">
+          <h3>Nothing is sold on this page</h3>
+          <p style={{ marginTop: 6 }}>
+            The Cadet hub&apos;s only asks are free: look around, take the free steps,
+            and come back when you&apos;ve picked a class — the cert desks are one door
+            over when you&apos;re ready. A free account saves where you left off:{" "}
+            <Link href="/signup">Join free →</Link>
+          </p>
+        </div>
+      </section>
+    </>
+  );
+}

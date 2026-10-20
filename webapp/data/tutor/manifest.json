@@ -1,0 +1,37 @@
+{
+ "generatedAt": "2026-10-19T22:04:41.859Z",
+ "chunks": 623,
+ "questions": 550,
+ "flaggedExcluded": 0,
+ "perCert": {
+  "fi1": {
+   "sample": 15,
+   "packet": 35
+  },
+  "fi2": {
+   "sample": 15,
+   "packet": 85,
+   "timed": 50
+  },
+  "cfi": {
+   "sample": 15,
+   "packet": 35
+  },
+  "ff1": {
+   "sample": 15,
+   "packet": 135
+  },
+  "ff2": {
+   "sample": 15,
+   "packet": 35
+  },
+  "emt": {
+   "sample": 15,
+   "packet": 135
+  }
+ },
+ "glossaryTerms": 14,
+ "docChunks": 59,
+ "certChunks": "runtime-derived from lib/certs.ts in lib/tutor/grounding.ts (single source, drift-free)",
+ "corpusHash": "5730fce106c8e2d3fe4b8b959615c015c0ec111dd4f78f597f2ecf97ec147427"
+}

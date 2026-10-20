@@ -1,0 +1,63 @@
+import { NextResponse } from "next/server";
+import { SESSION_COOKIE } from "@/lib/cookies";
+import { DevFileStore } from "@/lib/store.server";
+import type { SessionUser } from "@/lib/types";
+
+/**
+ * DEV ONLY — the server→browser entitlement sync (the seam the owner
+ * account build named, Oct 19, 2026).
+ *
+ * In dev mode the browser's localStorage store is the session's source
+ * of truth and writes the pd_ent cookie the server gates read — but
+ * SERVER-side grants (the Lemon Squeezy webhook's, the owner-comp
+ * grant's) land in the server file store against the mirror user
+ * (/api/dev/register) and never flowed back, so a granted account's
+ * browser session stayed locked in dev even though its server state
+ * was fully granted. Production has no such seam: Supabase is the one
+ * store and the session loads entitlements from Postgres directly.
+ *
+ * This route closes the dev seam the smallest honest way: for the
+ * signed-in dev session (the pd_session cookie, whose SHAPE is
+ * validated exactly as the access seam validates it), return the
+ * server file store's entitlements for the mirror account bearing the
+ * session's email. The browser merges them into its local store on
+ * refresh (lib/auth.tsx + lib/devsync.ts) — from then on they are
+ * ordinary local entitlements and ride the pd_ent cookie like any
+ * other. Entitlements only ever flow server→browser here; nothing the
+ * client sends can add a row to the server store through this route.
+ *
+ * In Supabase mode it refuses (409), same as /api/dev/register.
+ */
+export async function GET(request: Request) {
+  if (process.env.NEXT_PUBLIC_SUPABASE_URL) {
+    return NextResponse.json({ ok: false, reason: "supabase mode" }, { status: 409 });
+  }
+  const header = request.headers.get("cookie") ?? "";
+  const raw = header
+    .split(";")
+    .map((part) => part.trim())
+    .find((part) => part.startsWith(`${SESSION_COOKIE}=`))
+    ?.slice(SESSION_COOKIE.length + 1);
+  let session: SessionUser | null = null;
+  if (raw) {
+    try {
+      const parsed = JSON.parse(Buffer.from(raw, "base64url").toString("utf8")) as unknown;
+      if (typeof parsed === "object" && parsed !== null) {
+        const { id, email } = parsed as { id?: unknown; email?: unknown };
+        if (typeof id === "string" && typeof email === "string") session = { id, email };
+      }
+    } catch {
+      session = null;
+    }
+  }
+  if (!session) {
+    return NextResponse.json({ ok: false, reason: "no dev session" }, { status: 401 });
+  }
+  const store = new DevFileStore();
+  const mirror = await store.findUserByEmail(session.email);
+  if (!mirror) {
+    return NextResponse.json({ ok: true, entitlements: [] });
+  }
+  const entitlements = await store.listEntitlements(mirror.id);
+  return NextResponse.json({ ok: true, entitlements });
+}

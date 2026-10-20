@@ -1,0 +1,692 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { useAuth } from "@/lib/auth";
+import { CERT_ORDER, CERTS } from "@/lib/certs";
+import { activeEntitlements, isPlus, memberLabel, ownsProduct } from "@/lib/entitlements";
+import { money, productBySlug } from "@/lib/products";
+import type { AttemptRecord, CertSlug } from "@/lib/types";
+import BuyButton from "@/components/BuyButton";
+import AskTheDesk from "@/components/AskTheDesk";
+import MissDeck from "@/components/MissDeck";
+import MemberDates from "@/components/MemberDates";
+import DataExport from "@/components/DataExport";
+import VoucherCard from "@/components/VoucherCard";
+import TodaysMission from "@/components/TodaysMission";
+import CountdownPlan from "@/components/CountdownPlan";
+import { localDayStr } from "@/lib/retention";
+import DeskMarks from "@/components/DeskMarks";
+import DeleteAccount from "@/components/DeleteAccount";
+import { studyLinksFor } from "@/lib/library";
+import { formatDuration, practiceTimeSummary } from "@/lib/memberdata";
+
+const DEV_GRANTS = ["fi2-guide", "fi2-system", "career-track", "plus-1yr", "all-access"];
+
+const MODE_LABEL: Record<AttemptRecord["mode"], string> = {
+  sample: "Sample",
+  system: "Exam System",
+  sim: "Exam Sim",
+};
+
+function weakestDomain(a: AttemptRecord): string | null {
+  let worst: { domain: string; pct: number } | null = null;
+  for (const d of a.domainScores) {
+    if (d.total <= 0) continue;
+    if (!worst || d.pct < worst.pct) worst = { domain: d.domain, pct: d.pct };
+  }
+  // A perfect run has no weakest domain (F-GAME S2-1) — never name one.
+  if (worst && worst.pct >= 100) return null;
+  return worst?.domain ?? null;
+}
+
+interface LocalDiag {
+  cert: CertSlug;
+  score: number;
+  total: number;
+  weak: string;
+  date: string;
+}
+
+export default function ProfilePage() {
+  const auth = useAuth();
+  const { user, profile, entitlements, ready, mode } = auth;
+  const [name, setName] = useState("");
+  const [targets, setTargets] = useState<CertSlug[]>([]);
+  const [examDate, setExamDate] = useState("");
+  const [saveMsg, setSaveMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [attempts, setAttempts] = useState<AttemptRecord[] | null>(null);
+  const [localDiags, setLocalDiags] = useState<LocalDiag[]>([]);
+
+  // Sync the form from the loaded profile (React's adjust-during-render
+  // pattern: keyed on the profile's id + updatedAt, so it re-syncs only
+  // when the stored profile actually changes).
+  const [formKey, setFormKey] = useState<string | null>(null);
+  if (profile && formKey !== `${profile.id}:${profile.updatedAt}`) {
+    setFormKey(`${profile.id}:${profile.updatedAt}`);
+    setName(profile.displayName);
+    setTargets(profile.targetCerts);
+    setExamDate(profile.examDate ?? "");
+  }
+
+  // B2: the diagnostics this page displays come from the server-side
+  // attempts store (graded system/sim runs) plus the sample reports the
+  // practice engine saved on this device (pd_diag_<cert>). The server
+  // rows are the record; the device rows are labeled as what they are.
+  const userId = user?.id;
+  useEffect(() => {
+    if (!userId) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetch("/api/attempts");
+        if (res.ok) {
+          const data = (await res.json()) as { attempts: AttemptRecord[] };
+          if (!cancelled) setAttempts(data.attempts);
+        } else if (!cancelled) {
+          setAttempts([]);
+        }
+      } catch {
+        if (!cancelled) setAttempts([]);
+      }
+      try {
+        const found: LocalDiag[] = [];
+        for (const cert of CERT_ORDER) {
+          const raw = localStorage.getItem(`pd_diag_${cert}`);
+          if (!raw) continue;
+          const parsed = JSON.parse(raw) as Partial<LocalDiag>;
+          if (typeof parsed.score === "number" && typeof parsed.total === "number") {
+            found.push({
+              cert,
+              score: parsed.score,
+              total: parsed.total,
+              weak: parsed.weak ?? "",
+              date: parsed.date ?? "",
+            });
+          }
+        }
+        if (!cancelled) setLocalDiags(found);
+      } catch {
+        // storage unavailable — the server history still renders
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [userId]);
+
+  // "Now" for the exam countdown, captured on mount (render stays pure).
+  const [todayMs, setTodayMs] = useState<number | null>(null);
+  useEffect(() => {
+    let live = true;
+    void Promise.resolve().then(() => {
+      if (live) setTodayMs(Date.now());
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  if (!ready) {
+    return (
+      <section>
+        <h1>👤 My Career</h1>
+        <p className="lede">Stand by — loading your profile…</p>
+      </section>
+    );
+  }
+
+  if (!user) {
+    return (
+      <section>
+        <div className="form-card">
+          <h1>👤 My Career</h1>
+          <p className="lede" style={{ fontSize: "1.02rem" }}>
+            You&apos;re browsing as a visitor. A free account saves your progress, opens the member
+            starter library, and keeps everything you buy in one library — labeled clearly, free
+            or paid.
+          </p>
+          <p style={{ marginTop: 18 }}>
+            <Link className="btn" href="/signup">
+              Create your free account
+            </Link>{" "}
+            <Link className="btn alt" href="/login">
+              Log in
+            </Link>
+          </p>
+        </div>
+        <div className="card" style={{ marginTop: 24 }}>
+          <h3>📄 Career support lives here</h3>
+          <p style={{ marginTop: 6 }}>
+            Resume Builder and Application Support live in this hub for members — build
+            your resume on the published rubric, turn it in, and ask for a review; run a
+            full practice application and get it judged and corrected. The guidance pages
+            are public today:
+          </p>
+          <p className="sample-cta">
+            <Link href="/profession/success/resume">📄 Resume &amp; the Application Packet →</Link>
+          </p>
+          <p className="sample-cta">
+            <Link href="/profession/success/interviews">🎤 Interviews — the Oral Board →</Link>
+          </p>
+        </div>
+      </section>
+    );
+  }
+
+  const label = memberLabel(entitlements);
+  const plus = isPlus(entitlements);
+  const owned = activeEntitlements(entitlements);
+  const plusEnt = owned.find((e) => productBySlug(e.productSlug)?.kind === "plus_term");
+  const initials = (profile?.displayName || user.email)
+    .split(/\s+|@/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((s) => s[0]!.toUpperCase())
+    .join("");
+
+  async function onSave(e: React.FormEvent) {
+    e.preventDefault();
+    setSaving(true);
+    setSaveMsg(null);
+    const res = await auth.updateProfile({
+      displayName: name,
+      targetCerts: targets,
+      examDate: examDate || null,
+    });
+    setSaving(false);
+    setSaveMsg(
+      res.error ? { ok: false, text: res.error } : { ok: true, text: "Saved — your profile is up to date." },
+    );
+  }
+
+  function toggleTarget(slug: CertSlug) {
+    setTargets((t) => (t.includes(slug) ? t.filter((s) => s !== slug) : [...t, slug]));
+  }
+
+  return (
+    <section>
+      <div className="profile-head">
+        <span className="avatar" aria-hidden="true">
+          {initials}
+        </span>
+        <div>
+          <h1 style={{ fontSize: "2.1rem" }}>{profile?.displayName || user.email}</h1>
+          <p className="cite" style={{ marginTop: 2 }}>
+            {user.email}
+            {profile?.createdAt &&
+              ` · Member since ${new Date(profile.createdAt).toLocaleDateString("en-US", { month: "long", year: "numeric" })}`}
+          </p>
+        </div>
+        <span className={plus ? "badge plus" : label === "PAID MEMBER" ? "badge paid" : "badge"} style={{ marginLeft: "auto" }}>
+          {plus ? "⭐ Paid Member — PLUS" : label === "PAID MEMBER" ? "Paid Member" : "Free Member"}
+        </span>
+      </div>
+
+      {/* E3 (Oct 19, 2026): Log out moved here from the header — the
+          state-aware header control is the door in; this is the door
+          out, on the member home itself. */}
+      <p style={{ marginTop: 8, textAlign: "right" }}>
+        <button type="button" className="nav-linklike" onClick={() => void auth.signOut()}>
+          Log out
+        </button>
+      </p>
+
+      <p className="tierline">
+        {plus ? (
+          <>
+            ⭐ Member status: <b>PAID MEMBER — PLUS</b>
+            {plusEnt?.expiresAt &&
+              ` · PLUS active through ${new Date(plusEnt.expiresAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })} · rate locked`}
+          </>
+        ) : label === "PAID MEMBER" ? (
+          <>
+            🔓 Member status: <b>PAID MEMBER</b> — you own training packets. Add PLUS for the Exam
+            Sim, the full game suite, and 10% off Guides, Exam Systems, and the Career Track.
+          </>
+        ) : (
+          <>
+            🔓 Member status: <b>FREE MEMBER</b> — starter library, samples, games, and the daily
+            question are yours. Paid content stays locked until you own it or join PLUS.
+          </>
+        )}
+      </p>
+
+      {profile?.examDate &&
+        todayMs !== null &&
+        (() => {
+          const exam = new Date(`${profile.examDate}T12:00:00`);
+          const days = Math.ceil((exam.getTime() - todayMs) / 86_400_000);
+          const when = exam.toLocaleDateString("en-US", {
+            month: "long",
+            day: "numeric",
+            year: "numeric",
+          });
+          const targetName = targets[0] ? CERTS[targets[0]].short : "Your exam";
+          return (
+            <p className="tierline" style={{ marginTop: 12 }}>
+              ⏳ <b>
+                {targetName} — {when}
+              </b>{" "}
+              ·{" "}
+              {days > 1
+                ? `${days} days out. The Desk Check below shows where the next study hour goes.`
+                : days === 1
+                  ? "tomorrow. One light review pass, then rest — the work is done."
+                  : days === 0
+                    ? "today. Walk in ready."
+                    : "that date has passed — set the next one below when you're ready."}
+            </p>
+          );
+        })()}
+
+      {/* COMP2-1 finish: the dated, day-by-day countdown plan — the
+          first thing under the countdown line, at join and at every
+          first run. Renders from the SAVED date + first target cert;
+          the builder (lib/countdownPlan) states what the published
+          pace covers by when, never a predicted score. */}
+      <CountdownPlan
+        cert={targets[0] ?? null}
+        examDate={profile?.examDate ?? null}
+        attempts={attempts}
+        today={todayMs !== null ? localDayStr(new Date(todayMs)) : null}
+      />
+
+      <nav aria-label="My Career sections" className="pickrow" style={{ marginTop: 20 }}>
+        <Link className="chip" href="#my-library">
+          📚 My Library
+        </Link>
+        <Link className="chip" href="#resume-builder">
+          📄 Resume Builder
+        </Link>
+        <Link className="chip" href="#application-support">
+          🎤 Application Support
+        </Link>
+        <Link className="chip" href="#my-record">
+          👤 My Record
+        </Link>
+        <Link className="chip" href="#my-study">
+          📊 My Study
+        </Link>
+        <Link className="chip" href="#my-dates">
+          🗓️ Dates &amp; my data
+        </Link>
+      </nav>
+
+      <TodaysMission attempts={attempts} examDate={profile?.examDate ?? null} plus={plus} />
+      <section id="my-library">
+        <h2>📚 My Library</h2>
+        <div className="card">
+          <span className="status">My Library</span>
+          <h3>
+            📚 My Library — licensed to{" "}
+            {profile?.displayName ? `${profile.displayName} (${user.email})` : user.email}
+          </h3>
+          <p className="cite" style={{ marginBottom: 10 }}>
+            Everything here opens only in your account, for your study alone.
+          </p>
+          {owned.length === 0 ? (
+            <p>
+              Nothing purchased yet — and that&apos;s fine. Your free shelf below is already
+              yours: every 15-question sample, the games, and the daily question. Anything you
+              buy lands here — packets permanently, PLUS for its term — with a door straight
+              into it.
+            </p>
+          ) : (
+            <ul className="includes" style={{ marginLeft: 18 }}>
+              {owned.map((e) => {
+                const p = productBySlug(e.productSlug);
+                return (
+                  <li key={e.id}>
+                    <b>{p?.name ?? e.productSlug}</b>
+                    <br />
+                    <span className="cite">
+                      {e.expiresAt
+                        ? `Active through ${new Date(e.expiresAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}`
+                        : "Owned — never expires"}
+                      {e.source === "promo" && " · granted in dev mode"}
+                      {e.source === "admin" && " · owner grant — comp ($0, no charge)"}
+                    </span>
+                    {studyLinksFor(e.productSlug).map((l) => (
+                      <span key={l.href + l.label}>
+                        <br />
+                        <Link href={l.href}>{l.label}</Link>
+                      </span>
+                    ))}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          {(plus || ownsProduct(owned, "all-access")) && (
+            <p style={{ marginTop: 12 }}>
+              ⭐ <b>Your PLUS Bay:</b>{" "}
+              <Link href="/practice/fi2/sim">Exam Sim</Link> ·{" "}
+              <Link href="/qotd/archive">QOTD archive</Link>
+            </p>
+          )}
+          <p style={{ marginTop: 12 }}>
+            <Link href="/library">
+              Open your full library — search, filters, and favorites →
+            </Link>
+            <br />
+            <Link href="/products">Browse the catalog →</Link>
+          </p>
+        </div>
+      </section>
+
+      <div className="cards" style={{ marginTop: 24 }}>
+        <section className="card" id="resume-builder">
+          <span className="status">Free for members — live</span>
+          <h3>📄 Resume Builder</h3>
+          <p>
+            Build your fire-service resume on the Desk&apos;s published rubric — a guided
+            outline, turned in to your own private account space — then work the
+            structured self-check and ask for a review: tips and advice grounded in the
+            rubric and your own words, never a hiring prediction. (Packet-file storage —
+            the resume vault — is a later wave; the outline and a pasted draft are the
+            working documents today.)
+          </p>
+          <p className="sample-cta">
+            <Link href="/profile/resume">📄 Open the Resume Builder →</Link>
+          </p>
+          <p className="sample-cta">
+            <Link href="/profession/success/resume">📄 Resume &amp; the Application Packet →</Link>
+          </p>
+        </section>
+
+        <section className="card" id="application-support">
+          <span className="status">Free for members — live</span>
+          <h3>🎤 Application Support</h3>
+          <p>
+            The practice application is live: a full fire-service application, judged and
+            corrected field by field, with a practice verdict — missed the list, on the
+            waitlist, or you got an interview. Your private application tracker —
+            department, stage, dates, next step — is still in preparation for a later
+            wave of this hub. The process guidance is live today:
+          </p>
+          <p className="sample-cta">
+            <Link href="/profile/practice-application">📝 Practice application — judged &amp; corrected →</Link>
+          </p>
+          <p className="sample-cta">
+            <Link href="/profile/background-packet">🗂️ Background Packet Builder — the real packet, organized →</Link>
+          </p>
+          <p className="sample-cta">
+            <Link href="/profession/success/interviews">🎤 Interviews — the Oral Board →</Link>
+          </p>
+          <p className="sample-cta">
+            <Link href="/profession/success/hiring-road">🛣️ The Road In →</Link>
+          </p>
+        </section>
+      </div>
+
+      {ownsProduct(owned, "emt-voucher-bundle") && (
+        <div style={{ marginTop: 24 }}>
+          <VoucherCard />
+        </div>
+      )}
+
+      <section id="my-study">
+        <h2>📊 My Study</h2>
+      <div className="cards" style={{ marginTop: 24 }}>
+        <div className="card">
+          <span className="status">Free shelf — yours</span>
+          <h3>Start studying — free</h3>
+          <p>Every desk&apos;s 15-question sample, playable now. Finish one and save the report —
+            it lands in your diagnostics below.</p>
+          <ul className="includes" style={{ marginLeft: 18, marginTop: 10 }}>
+            {CERT_ORDER.map((c) => (
+              <li key={c}>
+                <Link href={`/practice/${c}`}>
+                  {CERTS[c].short} — free 15-question sample →
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/calculators">Code calculators →</Link>
+            </li>
+            <li>
+              <Link href="/qotd">Today&apos;s Daily Size-Up →</Link>
+            </li>
+          </ul>
+        </div>
+
+        <div className="card">
+          <span className="status">Diagnostics</span>
+          <h3>My diagnostics — Desk Check history</h3>
+          {attempts === null ? (
+            <p>Stand by — loading your graded runs…</p>
+          ) : attempts.length === 0 && localDiags.length === 0 ? (
+            <p>
+              No diagnostics saved yet — finish any free sample above and save the report, or run
+              an Exam System set, and it lands here: score, date, and the weakest domain to work
+              next.
+            </p>
+          ) : (
+            <>
+              {attempts.length > 0 && (
+                <ul className="includes" style={{ marginLeft: 18 }}>
+                  {attempts.slice(0, 10).map((a) => {
+                    const weak = weakestDomain(a);
+                    return (
+                      <li key={a.id}>
+                        <b>
+                          {CERTS[a.cert].short} — {MODE_LABEL[a.mode]}: {a.correct}/{a.total} (
+                          {a.pct}%)
+                        </b>
+                        {a.scaledScore !== null && <> · scaled {a.scaledScore}</>}
+                        <br />
+                        <span className="cite">
+                          {new Date(a.createdAt).toLocaleDateString("en-US", {
+                            month: "short",
+                            day: "numeric",
+                            year: "numeric",
+                          })}
+                          {weak && (
+                            <>
+                              {" "}
+                              · Weakest domain: <b>{weak}</b>
+                            </>
+                          )}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+              {attempts.length > 0 && (
+                <p className="cite" style={{ marginTop: 10 }}>
+                  {CERT_ORDER.filter((c) => attempts.some((a) => a.cert === c))
+                    .map((c) => {
+                      const last3 = attempts.filter((a) => a.cert === c).slice(0, 3);
+                      const avg = Math.round(last3.reduce((s, a) => s + a.pct, 0) / last3.length);
+                      return `${CERTS[c].short}: last ${last3.length} run${last3.length > 1 ? "s" : ""} average ${avg}%`;
+                    })
+                    .join(" · ")}
+                </p>
+              )}
+              {attempts.length > 0 &&
+                (() => {
+                  // VDOC-1: practice time sums ONLY attempts carrying a
+                  // real dwell measurement (migration 0009). When none
+                  // do, the figure doesn't print — never an estimate.
+                  const pt = practiceTimeSummary(attempts);
+                  if (pt.timedRuns === 0) return null;
+                  return (
+                    <p style={{ marginTop: 12 }}>
+                      ⏱ <b>Practice time in graded runs: {formatDuration(pt.totalSeconds)}</b>{" "}
+                      <span className="cite">
+                        across {pt.timedRuns} timed run{pt.timedRuns === 1 ? "" : "s"} — measured
+                        while a question was on screen; runs graded before timing began
+                        aren&apos;t counted.
+                      </span>
+                    </p>
+                  );
+                })()}
+              {localDiags.length > 0 && (
+                <>
+                  <p style={{ marginTop: 12 }}>
+                    <b>Saved sample reports</b>{" "}
+                    <span className="cite">(kept on this device)</span>
+                  </p>
+                  <ul className="includes" style={{ marginLeft: 18 }}>
+                    {localDiags.map((d) => (
+                      <li key={d.cert}>
+                        <b>
+                          {CERTS[d.cert].short} sample: {d.score}/{d.total}
+                        </b>
+                        <br />
+                        <span className="cite">
+                          {d.date}
+                          {d.weak && (
+                            <>
+                              {" "}
+                              · Weakest domain: <b>{d.weak}</b>
+                            </>
+                          )}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </>
+          )}
+        </div>
+      </div>
+
+        <DeskMarks attempts={attempts} plus={plus} />
+
+        <MissDeck />
+      </section>
+
+      <section id="my-record">
+        <h2>👤 My Record</h2>
+        <form className="card" onSubmit={onSave}>
+          <span className="status">My Profile — account settings</span>
+          <h3>Your details</h3>
+          <div className="field">
+            <label htmlFor="displayName">Your name</label>
+            <input
+              id="displayName"
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="e.g. Alex Carter"
+              autoComplete="name"
+            />
+          </div>
+          <div className="field">
+            <label>Certifications I&apos;m working toward</label>
+            <div className="cert-checks">
+              {CERT_ORDER.map((slug) => (
+                <label key={slug} className="cert-check">
+                  <input
+                    type="checkbox"
+                    checked={targets.includes(slug)}
+                    onChange={() => toggleTarget(slug)}
+                  />
+                  <span className="cert-dot" style={{ background: CERTS[slug].accent }} />
+                  {CERTS[slug].short}
+                </label>
+              ))}
+            </div>
+          </div>
+          <div className="field">
+            <label htmlFor="examDate">My next exam date</label>
+            <input
+              id="examDate"
+              type="date"
+              value={examDate}
+              onChange={(e) => setExamDate(e.target.value)}
+            />
+            <p className="cite" style={{ marginTop: 4 }}>
+              Optional — set it and your profile counts down and paces to the day.
+            </p>
+          </div>
+          {saveMsg && <p className={saveMsg.ok ? "form-ok" : "form-error"}>{saveMsg.text}</p>}
+          <div style={{ marginTop: 16 }}>
+            <button type="submit" className="gbtn" disabled={saving}>
+              {saving ? "Saving…" : "Save changes"}
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section id="my-dates">
+        <h2>🗓️ Dates &amp; my data</h2>
+      <div className="cards" style={{ marginTop: 24 }}>
+        <MemberDates examDate={profile?.examDate ?? null} />
+        <DataExport attempts={attempts} />
+      </div>
+      </section>
+
+      <div id="ask-the-desk">
+        <AskTheDesk />
+      </div>
+
+      {!plus && (
+        <div className="card" style={{ borderTop: "8px solid var(--amber)", marginTop: 24 }}>
+          <span className="status">Upgrade</span>
+          <h3>You&apos;re a {label === "PAID MEMBER" ? "packet owner" : "Free Member"} — go PLUS</h3>
+          <p>
+            PLUS unlocks the full game suite, the
+            puzzle and <Link href="/qotd/archive">QOTD archives</Link>, and the full flashcard decks — and takes 10% off Guides, Exam Systems, and the Career Track while you&apos;re a member.
+            Pick a term; the rate is locked for the whole term.
+          </p>
+          <div className="cards" style={{ marginTop: 16 }}>
+            {(["plus-3mo", "plus-6mo", "plus-1yr"] as const).map((slug) => {
+              const p = productBySlug(slug)!;
+              return (
+                <div key={slug} className="card acc-ff1">
+                  <h3 style={{ fontSize: "1.05rem" }}>{p.name.replace("Prevention Desk PLUS — ", "")}</h3>
+                  <p>
+                    <span className="price">{money(p.price)}</span>
+                  </p>
+                  <div style={{ marginTop: 10 }}>
+                    <BuyButton product={p} />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <p className="cite" style={{ marginTop: 14 }}>
+            <b>Licensed to you alone.</b> Your purchase is for one person&apos;s study — it lands
+          in your account library for online study only. No downloads, no sharing, no shared
+          logins. (Crew packs: one seat per person, as labeled.)
+          </p>
+        </div>
+      )}
+
+      {mode === "dev" && (
+        <div className="card" style={{ marginTop: 24, borderTopColor: "var(--slate)" }}>
+          <span className="status">Dev tools — not in production</span>
+          <h3>Simulate purchases</h3>
+          <p>
+            Dev mode only: grant yourself products to watch the FREE → PAID label flip and the
+            paid practice gates open. Server-side checks read the same state, so the demo is
+            honest.
+          </p>
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 12 }}>
+            {DEV_GRANTS.map((slug) => (
+              <button
+                key={slug}
+                type="button"
+                className="gbtn alt"
+                onClick={() => void auth.simulatePurchase(slug)}
+              >
+                Grant {slug}
+              </button>
+            ))}
+            <button type="button" className="gbtn alt" onClick={() => void auth.clearEntitlements()}>
+              Clear all entitlements
+            </button>
+          </div>
+        </div>
+      )}
+
+      <DeleteAccount />
+    </section>
+  );
+}

@@ -1,0 +1,148 @@
+import Link from "next/link";
+import { Suspense } from "react";
+import { connection } from "next/server";
+import { getServerAccess } from "@/lib/entitlements.server";
+import { qotdArchive, QOTD_EPOCH } from "@/lib/questions";
+import { cleanCitation, stripFlagText } from "@/lib/citation";
+import { CERTS, CERT_ORDER, bankLabel, isCertSlug } from "@/lib/certs";
+import type { CertSlug } from "@/lib/types";
+
+/**
+ * The QOTD archive — a PLUS perk. Past daily questions from the system's
+ * first day (EPOCH, 2026-10-16 UTC) through yesterday, newest first, each
+ * with its answer, explanation, and cleaned citation. The list is computed
+ * from the same deterministic algorithm as the daily pick (no storage), and
+ * the gate runs on the SERVER: without PLUS the response carries the
+ * locknote and ZERO question data.
+ */
+export default function QotdArchivePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ cert?: string }>;
+}) {
+  return (
+    <section>
+      <p className="eyebrow">PLUS archive</p>
+      <h1 style={{ fontSize: "2.2rem", margin: "8px 0 10px" }}>Size-Up Archive</h1>
+      <p className="lede" style={{ marginBottom: 20 }}>
+        Every daily question since the Desk opened its Daily Size-Up on October 16, 2026 — one question a
+        day for the whole Desk, drawn from any of the six certification banks.
+      </p>
+      <Suspense fallback={<p className="lede">Hold on — checking your access…</p>}>
+        <ArchiveGate searchParams={searchParams} />
+      </Suspense>
+    </section>
+  );
+}
+
+function dateLabel(day: number): string {
+  return new Date(day * 86_400_000).toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+async function ArchiveGate({
+  searchParams,
+}: {
+  searchParams: Promise<{ cert?: string }>;
+}) {
+  await connection();
+  const { cert } = await searchParams;
+  const filter: CertSlug | null = cert && isCertSlug(cert) ? cert : null;
+  const access = await getServerAccess();
+
+  if (!access.isPlus) {
+    return (
+      <div className="locknote">
+        🔒 The QOTD archive is PLUS content — every daily question since the archive opened
+        on October 16, 2026, with its answer, explanation, and its source citation. PLUS is the paid practice membership, on top of a free
+        member account: 3 months $39 · 6 months $65 · 1 year $89, rate locked for your term.
+        <br />
+        <Link className="btn" href="/products" style={{ marginTop: 12 }}>
+          See PLUS + products
+        </Link>{" "}
+        {!access.user && (
+          <Link className="btn alt" href="/login" style={{ marginTop: 12 }}>
+            Log in
+          </Link>
+        )}
+      </div>
+    );
+  }
+
+  const all = qotdArchive();
+  const entries = filter ? all.filter((e) => e.question.cert === filter) : all;
+
+  const chips = (
+    <div className="pickrow" style={{ marginBottom: 18 }} role="navigation" aria-label="Filter archive by certification">
+      <Link className="chip" href="/qotd/archive" aria-current={!filter ? "page" : undefined}>
+        All desks
+      </Link>
+      {CERT_ORDER.map((slug) => (
+        <Link
+          key={slug}
+          className="chip"
+          href={`/qotd/archive?cert=${slug}`}
+          aria-current={filter === slug ? "page" : undefined}
+        >
+          {CERTS[slug].short}
+        </Link>
+      ))}
+    </div>
+  );
+
+  if (all.length === 0) {
+    return (
+      <p className="lede">
+        Nothing to archive yet — the first question is today&apos;s. Past questions file
+        themselves here automatically, one a day, starting tomorrow.
+      </p>
+    );
+  }
+
+  return (
+    <>
+      {chips}
+      {entries.length === 0 && filter && (
+        <p className="lede" style={{ marginBottom: 18 }}>
+          No questions from the {bankLabel(filter)} bank have come up yet — the daily draw
+          cycles the whole pool, so every desk takes its turn.
+        </p>
+      )}
+      <div className="cards" style={{ gridTemplateColumns: "1fr" }}>
+      {entries.map(({ day, question }) => {
+        const citation = cleanCitation(question.citation);
+        return (
+          <article key={day} className={`card acc-${question.cert}`}>
+            <span className="status">
+              {dateLabel(day)} · From the {bankLabel(question.cert)} bank
+            </span>
+            <p className="qotd-domain" style={{ marginTop: 8 }}>
+              {question.domain}
+            </p>
+            <p className="qotd-stem">{stripFlagText(question.stem)}</p>
+            <div className="opts" style={{ marginTop: 10 }}>
+              {question.options.map((opt, i) => (
+                <p key={i} className={i === question.answerIndex ? "optbtn right" : "optbtn"}>
+                  <b>{String.fromCharCode(65 + i)}.</b> {opt}
+                  {i === question.answerIndex ? " ✓" : ""}
+                </p>
+              ))}
+            </div>
+            <p style={{ marginTop: 8 }}>{question.explanation}</p>
+            {citation && <p className="cite">Reference: {citation}</p>}
+          </article>
+        );
+      })}
+      <p className="cite">
+        Archive begins October 16, 2026 (day {QOTD_EPOCH}) — the first day of the one-question
+        system. There are no earlier entries; the Desk does not backdate.
+      </p>
+      </div>
+    </>
+  );
+}

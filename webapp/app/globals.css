@@ -1,0 +1,1695 @@
+/* The Prevention Desk — theme.
+   Ported 1:1 from files/Design System.md: core palette + heat gradient +
+   per-track accents. Archivo display, Inter body. */
+
+:root {
+  color-scheme: light;
+  --ember: #b3271e;
+  --ember-d: #8c1d15;
+  --flame: #e4572e;
+  --flame-text: #C1411E;
+  --ink: #20262d;
+  --body: #3e4854;
+  --surface: #ffffff;
+  --linklt: #f0765b;
+  --slate: #4e5a66;
+  --paper: #e8ecf0;
+  --amber: #e39b2d;
+  --line: #c9d2db;
+  /* Fresh-Eyes #2 V-04: every stop passes WCAG AA for white label text
+     (white on the stops: 9.12 / 6.51 / 4.83 / 5.04 — the old #e4572e and
+     #e39b2d stops measured 3.68 and 2.34). */
+  --heat: linear-gradient(100deg, #8c1d15, #b3271e 45%, #c7471f 80%, #9c6206);
+  --heat-text: linear-gradient(100deg, var(--ember-d), var(--flame-text));
+  --c-fi2: #b3271e;
+  --c-fi1: #e4572e;
+  --c-cfi: #2563eb;
+  --c-ff1: #e39b2d;
+  --c-ff2: #3e5c7a;
+  --c-emt: #0e7c7b;
+  --c-hazaw: #6c4ab0;
+  --c-hazop: #4c7a34;
+  --c-do: #8c5a00;
+  --font-display: var(--font-archivo), "Archivo", Arial, sans-serif;
+  --font-body: var(--font-inter), "Inter", Arial, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: var(--amber); color: var(--ink); }
+
+a {
+  color: var(--ember);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--ink);
+  font-family: var(--font-display);
+  line-height: 1.15;
+}
+
+main {
+  display: block;
+}
+
+section {
+  padding: 48px 6vw;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+section h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  border-left: 7px solid var(--ember);
+  padding-left: 14px;
+  margin-bottom: 18px;
+}
+
+.lede {
+  font-size: 1.15rem;
+  color: var(--slate);
+  max-width: 680px;
+}
+
+.cite {
+  color: var(--slate);
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+/* ---------- dev ribbon ---------- */
+.dev-ribbon {
+  background: var(--ink);
+  color: #ffd9a0;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  padding: 7px 12px;
+}
+
+/* ---------- header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--ink);
+  color: #eef1f4;
+  box-shadow: 0 2px 12px rgba(16, 19, 22, 0.35);
+}
+.site-header::after {
+  content: "";
+  display: block;
+  height: 6px;
+  background: var(--heat);
+}
+.header-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 6vw 4px;
+}
+/* .mark = the header brand logo ONLY (Logo.tsx). Desk Marks items are
+   .dmark — see the marks block; the two must never share the name again
+   (Eric-found overlap defect, Oct 19, 2026). */
+.mark {
+  width: 52px;
+  height: 52px;
+  flex: none;
+}
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 1px;
+  font-size: 1.12rem;
+  color: #fff;
+  text-decoration: none;
+}
+.wordmark small {
+  display: block;
+  /* Fresh-Eyes #2 V-S3-4: 0.7rem (11.2px) — the tagline is real text,
+     never microcopy (was 0.6rem / 9.6px). */
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  color: #b9bec6;
+  font-weight: 600;
+}
+/* E3 three-zone brand row (Cadet/Header digestion, Oct 19, 2026):
+   Station chip left, the brand pair centered, the state-aware account
+   door right — inside the same row height the old two-item row used.
+   The compact mark (Bc) is phone-only here; the primary mark carries
+   the center at desktop widths (design-system rule: Bc below 48px). */
+.brand-center {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  justify-self: center;
+  text-decoration: none;
+  color: #fff;
+}
+.brand-lg { display: inline-flex; }
+.brandmark-c { display: none; }
+.station-chip {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap);
+  padding: 6px 12px 6px 8px;
+  border: 1px solid rgba(233, 237, 241, 0.35);
+  border-radius: 10px;
+  color: #eef1f4;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+.station-chip:hover { color: var(--linklt); border-color: var(--amber); }
+.station-chip .chip-glyph { width: 24px; height: 24px; flex: none; }
+.station-chip .st-full { display: none; }
+/* The full phrase joins the chip only where the row's geometry fits it
+   alongside a never-truncating name and the full account door
+   (>=721px); below that the ruled short form "Station" shows. The
+   control's accessible name is the full phrase at every width. */
+@media (min-width: 721px) {
+  .station-chip .st-full { display: inline; }
+  .station-chip .st-short { display: none; }
+}
+.mainnav a.career-door {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap);
+  padding: 8px 14px;
+  border: 1px solid rgba(233, 237, 241, 0.35);
+  border-radius: 999px;
+  color: #eef1f4;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+.mainnav a.career-door:hover { color: #fff; border-color: var(--amber); }
+.career-door .chip-glyph { width: 22px; height: 22px; flex: none; }
+.mainnav.authnav { margin-left: 0; justify-self: end; }
+.mainnav {
+  margin-left: auto;
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+.mainnav a {
+  min-height: var(--tap);
+  display: inline-flex;
+  align-items: center;
+  color: #e9edf1;
+  text-decoration: none;
+  padding: 10px 2px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+:focus-visible {
+  outline: 2px solid var(--ember-d);
+  outline-offset: 2px;
+}
+
+.mainnav a:hover {
+  color: var(--linklt);
+}
+.mainnav .nav-cta {
+  background: var(--ember);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 999px;
+}
+.mainnav .nav-cta:hover {
+  background: var(--ember-d);
+  color: #fff;
+}
+.nav-user {
+  font-weight: 700;
+  color: #b9bec6;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nav-linklike {
+  background: none;
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  padding: 0;
+}
+.nav-linklike:hover {
+  color: var(--ember);
+}
+
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- tabs + cert bar ---------- */
+.tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 6vw 0;
+}
+.tabs .tab {
+  background: var(--ink);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 11px 18px;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(34, 38, 42, 0.25);
+  font-size: 0.93rem;
+}
+.tabs .tab:hover {
+  background: var(--ember);
+}
+.tabs .tab.app {
+  background: var(--heat-text);
+}
+/* Current-location cue (Doctrine Fix Pass FIX-16 / NAV-2). */
+.tabs .tab[aria-current="page"] {
+  background: var(--ember);
+  box-shadow: 0 0 0 2px var(--amber), 0 2px 8px rgba(34, 38, 42, 0.25);
+}
+.certbar a[aria-current="page"] {
+  color: var(--ember);
+  background: #fdf3e0;
+  border-radius: 6px;
+  padding-left: 6px;
+  padding-right: 6px;
+}
+nav[aria-label="Breadcrumb"] [aria-current="page"] {
+  font-weight: 700;
+  color: var(--ink);
+}
+.certbar {
+  display: flex;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 10px 6vw 12px;
+  font-size: 0.92rem;
+}
+/* Fresh-Eyes #2 V-01: the certbar lives on the ink header — its text is
+   the light-on-ink set. Measured on #20262d: links #e9edf1 = 12.97:1,
+   label/group tabs #a7b4c2 = 7.23:1, hover #f0765b = 5.41:1 — all AA.
+   (The old ink/slate values measured 1.00:1 and 2.16:1 here.) The
+   aria-current chip below keeps its own amber-tint ground + ember text. */
+.certbar .certbar-label {
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #a7b4c2;
+  font-size: 0.76rem;
+}
+.certbar a {
+  color: #e9edf1;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 10px 0 4px;
+}
+.certbar a:hover {
+  color: var(--linklt);
+}
+.certbar a.acc-fi2 { box-shadow: inset 0 -3px 0 var(--c-fi2); }
+.certbar a.acc-fi1 { box-shadow: inset 0 -3px 0 var(--c-fi1); }
+.certbar a.acc-cfi { box-shadow: inset 0 -3px 0 var(--c-cfi); }
+.certbar a.acc-ff1 { box-shadow: inset 0 -3px 0 var(--c-ff1); }
+.certbar a.acc-ff2 { box-shadow: inset 0 -3px 0 var(--c-ff2); }
+.certbar a.acc-emt { box-shadow: inset 0 -3px 0 var(--c-emt); }
+.certbar a.acc-hazaw { box-shadow: inset 0 -3px 0 var(--c-hazaw); }
+.certbar a.acc-hazop { box-shadow: inset 0 -3px 0 var(--c-hazop); }
+.certbar a.acc-do { box-shadow: inset 0 -3px 0 var(--c-do); }
+.certbar .cb-group {
+  display: inline-flex;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.certbar .cb-group + .cb-group { margin-left: 10px; }
+.certbar .cb-tab {
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #a7b4c2;
+  font-size: 0.72rem;
+}
+/* E2 (Oct 19, 2026): the group label as a link to the track's lead
+   desk — same label color and type as the old decorative label, plus
+   the lead cert's accent as its door underline. */
+.certbar a.cb-lead { text-decoration: none; }
+.certbar a.cb-lead:hover { color: var(--linklt); }
+.certbar a.gl-ff { box-shadow: inset 0 -3px 0 var(--c-ff1); }
+.certbar a.gl-insp { box-shadow: inset 0 -3px 0 var(--c-cfi); }
+.certbar a.gl-emt { box-shadow: inset 0 -3px 0 var(--c-emt); }
+.certbar a.gl-haz { box-shadow: inset 0 -3px 0 var(--c-hazaw); }
+.certbar a.gl-ff:hover { box-shadow: inset 0 -5px 0 var(--c-ff1); }
+.certbar a.gl-insp:hover { box-shadow: inset 0 -5px 0 var(--c-cfi); }
+.certbar a.gl-emt:hover { box-shadow: inset 0 -5px 0 var(--c-emt); }
+.certbar a.gl-haz:hover { box-shadow: inset 0 -5px 0 var(--c-hazaw); }
+
+/* ---------- filter chips (QOTD archive) ---------- */
+.pickrow {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  /* Sweep #2 L1-02: filter chips meet the 44px target standard. */
+  min-height: 44px;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 14px;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: border-color 0.12s, background 0.12s;
+}
+.chip:hover { border-color: var(--ember); }
+.chip[aria-current="page"] {
+  border-color: var(--ember);
+  color: var(--ember-d);
+  font-weight: 700;
+  background: #fdf0ec;
+}
+
+/* ---------- hero + strips ---------- */
+.hero {
+  background:
+    radial-gradient(640px 320px at 85% 15%, rgba(227, 155, 45, 0.14), transparent 60%),
+    linear-gradient(150deg, #262b31 0%, #22262a 55%, #181b1f 100%);
+  color: #fff;
+  border-radius: 14px;
+  padding: 44px 40px 40px;
+  margin: 26px 6vw 0;
+}
+.hero h1 {
+  font-size: clamp(2.3rem, 5.6vw, 3.7rem);
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  line-height: 1.05;
+  margin-bottom: 14px;
+ color: #fff; }
+.hero h1 .accent {
+  color: #f0765b;
+}
+.hero .lede {
+  color: #c9cdd4;
+}
+.hero .station-line {
+  font-weight: 700;
+  color: #ffffff;
+  max-width: 640px;
+  margin: 4px 0 12px;
+}
+.hero .cta-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+.hero .cta-note {
+  color: #b9bec6;
+  font-size: 0.9rem;
+  margin-top: 12px;
+}
+.strip {
+  background: linear-gradient(100deg, #571307, #8c1d15 55%, #b3271e);
+  color: #fff;
+  padding: 18px 6vw;
+  display: flex;
+  gap: 34px;
+  flex-wrap: wrap;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-top: 26px;
+}
+.strip b {
+  color: #ffd9a0;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-block;
+  background: var(--heat-text);
+  color: #fff;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 10px;
+  text-decoration: none;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(179, 39, 30, 0.35);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(179, 39, 30, 0.45);
+}
+.btn.alt {
+  background: var(--ink);
+  box-shadow: 0 3px 10px rgba(34, 38, 42, 0.3);
+}
+.btn.light {
+  background: #fff;
+  color: var(--ember-d);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+}
+.btn-wait {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.gbtn {
+  background: var(--heat-text);
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(179, 39, 30, 0.3);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.gbtn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(179, 39, 30, 0.4);
+}
+.gbtn.alt {
+  background: var(--ink);
+}
+.gbtn:disabled {
+  /* Sweep #2 L1-10: a disabled exam control must read as unavailable,
+     not washed-out/broken — .45 dropped the label to ≈2.5:1 effective. */
+  opacity: 0.65;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ---------- cards ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 20px;
+}
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 6px solid var(--ember);
+  border-radius: 10px;
+  padding: 24px;
+  cursor: default;
+  box-shadow: 0 1px 3px rgba(34, 38, 42, 0.05);
+}
+a.card, .card.linkcard {
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+a.card:hover, .card.linkcard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(34, 38, 42, 0.12);
+}
+.card.acc-fi2 { border-top-color: var(--c-fi2); }
+.card.acc-fi1 { border-top-color: var(--c-fi1); }
+.card.acc-cfi { border-top-color: var(--c-cfi); }
+.card.acc-ff1 { border-top-color: var(--c-ff1); }
+.card.acc-ff2 { border-top-color: var(--c-ff2); }
+.card.acc-emt { border-top-color: var(--c-emt); }
+.card.acc-hazaw { border-top-color: var(--c-hazaw); }
+.card.acc-hazop { border-top-color: var(--c-hazop); }
+.card.acc-do { border-top-color: var(--c-do); }
+.card h3 {
+  margin-bottom: 6px;
+  font-size: 1.22rem;
+}
+.card .status {
+  color: var(--slate);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.card p {
+  color: var(--slate);
+  margin-top: 8px;
+}
+.card .price {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--ember-d);
+  font-family: var(--font-display);
+}
+.card .listprice {
+  color: var(--slate);
+  text-decoration: line-through;
+  font-weight: 600;
+  margin-right: 8px;
+}
+.card .save {
+  color: #2f6b2f;
+  font-weight: 700;
+}
+.card ul.includes {
+  margin: 12px 0 16px 18px;
+  color: var(--slate);
+}
+.card ul.includes li {
+  margin-top: 4px;
+}
+.badge {
+  display: inline-block;
+  background: var(--slate);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+.badge.free { background: var(--ember); }
+.badge.plus { background: var(--heat-text); }
+.badge.paid { background: #2f6b2f; }
+
+/* ---------- QOTD + quiz ---------- */
+.qotd {
+  border: 2px solid var(--amber);
+  /* Palette C only (Sweep #2 roll-call, Design): the last warm-cream
+     wash is gone — white surface token over the steel ground. */
+  background: linear-gradient(180deg, var(--surface), var(--paper));
+  border-radius: 10px;
+  padding: 20px 22px;
+  box-shadow: 0 2px 10px rgba(34, 38, 42, 0.06);
+}
+.qotd-label {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--ember-d);
+  letter-spacing: 0.4px;
+}
+.qotd-domain {
+  color: var(--slate);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+.qotd-stem {
+  font-size: 1.08rem;
+  font-weight: 600;
+  margin-top: 8px;
+}
+.streakline {
+  margin-top: 10px;
+  font-weight: 700;
+  color: var(--ember-d);
+}
+.taste-invite {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #c9d2db;
+  font-weight: 600;
+}
+.taste-invite .btn {
+  margin-left: 8px;
+}
+.opts {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0;
+}
+.optbtn {
+  background: #fff;
+  border: 1.5px solid #c9d2db;
+  border-radius: 8px;
+  padding: 11px 14px;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.12s, transform 0.12s;
+}
+.optbtn:hover:not(:disabled) {
+  border-color: var(--flame);
+  transform: translateY(-1px);
+}
+.optbtn.picked {
+  border-color: var(--ember);
+  background: #fdf0ec;
+  font-weight: 600;
+}
+.optbtn.right {
+  background: #e3f2e1;
+  border-color: #4c9a4c;
+}
+.optbtn.wrong {
+  background: #fbe3e0;
+  border-color: var(--ember);
+}
+.optbtn:disabled {
+  cursor: default;
+}
+/* Call Your Shot (Gold W2): the one-tap mark row — targets ≥42px. */
+.shotrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+.shotq {
+  font-weight: 600;
+  margin-right: 2px;
+}
+.shotbtn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 18px;
+  background: #fff;
+  border: 1.5px solid #c9d2db;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.shotbtn:hover {
+  border-color: var(--ember);
+}
+/* TEI controls (multi-select checkboxes + ordering rows) — same visual
+   system as .optbtn so the formats read as one engine. */
+label.optbtn.tei-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  cursor: pointer;
+}
+label.optbtn.tei-check input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  margin-top: 2px;
+  flex: none;
+  accent-color: var(--ember);
+  cursor: pointer;
+}
+label.optbtn.tei-check input[type="checkbox"]:disabled {
+  cursor: default;
+}
+.tei-order-list {
+  list-style: none;
+  margin: 14px 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.tei-order-row {
+  background: #fff;
+  border: 1.5px solid #c9d2db;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: inherit;
+}
+.tei-order-row[draggable="true"] {
+  cursor: grab;
+}
+.tei-order-row.right {
+  background: #e3f2e1;
+  border-color: #4c9a4c;
+}
+.tei-order-row.wrong {
+  background: #fbe3e0;
+  border-color: var(--ember);
+}
+.tei-order-num {
+  font-weight: 700;
+  color: var(--ember-d);
+  flex: none;
+}
+.tei-order-text {
+  flex: 1;
+}
+.tei-order-btns {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
+.tei-move {
+  padding: 4px 11px;
+  line-height: 1.2;
+  /* 44px tap standard (Sweep #2 L1-01): the reorder buttons are a scored
+     exam interaction — min-height/min-width carry the target size
+     without disturbing the row layout the padding was tuned for. */
+  min-height: var(--tap);
+  min-width: var(--tap);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.fb-right { color: #2f6b2f; font-weight: 600; }
+.fb-wrong { color: var(--ember-d); font-weight: 600; }
+
+.game {
+  background: #fff;
+  border: 2px solid #c9d2db;
+  border-radius: 12px;
+  padding: 24px;
+  margin: 22px 0;
+  box-shadow: 0 12px 32px rgba(34, 38, 42, 0.13);
+}
+.game h3 {
+  color: var(--ink);
+  font-size: 1.4rem;
+}
+.quiz-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.timer {
+  font-weight: 800;
+  font-family: var(--font-display);
+  color: var(--ember-d);
+}
+.timer.done { color: var(--ember); }
+.timerbar {
+  height: 8px;
+  background: #dce2e9;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+.timerbar div {
+  height: 100%;
+  background: var(--amber);
+  transition: width 0.3s;
+}
+.quiz-meta {
+  color: var(--slate);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.quiz-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+/* RR-L15-02: run save/resume furniture — the sync line states the
+   save's status in plain words (never silent), the question map is
+   the jump grid, and the resume card reuses .game. */
+.sync-line {
+  color: var(--slate);
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin: 4px 0 10px;
+}
+.runmap-wrap { margin: 0 0 12px; }
+.runmap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.runmap-cell {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 6px 8px;
+  border: 2px solid #c9d2db;
+  border-radius: 8px;
+  background: #fff;
+  font-weight: 700;
+  font-family: var(--font-display);
+  color: var(--slate);
+  cursor: pointer;
+}
+.runmap-cell.done {
+  background: #d8dee5;
+  border-color: var(--amber);
+  color: var(--ink);
+}
+.runmap-cell.current {
+  border-color: var(--ember);
+  color: var(--ember-d);
+  box-shadow: 0 0 0 2px rgba(179, 39, 30, 0.25);
+}
+.resume-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.score-big {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--ember-d);
+  margin: 10px 0 4px;
+}
+.pass-line { font-size: 1.05rem; margin-bottom: 8px; }
+.pass-line.pass { color: #2f6b2f; }
+.pass-line.fail { color: var(--ember-d); }
+.domain-bars { margin: 16px 0; display: grid; gap: 8px; }
+.domain-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 260px) 1fr auto;
+  gap: 12px;
+  align-items: center;
+  font-size: 0.92rem;
+}
+.domain-name { font-weight: 600; }
+.domain-track {
+  background: #dce2e9;
+  border-radius: 4px;
+  height: 10px;
+  overflow: hidden;
+}
+.domain-fill {
+  display: block;
+  height: 100%;
+  background: var(--heat-text);
+}
+.domain-pct { color: var(--slate); font-weight: 600; }
+.review-h { margin: 22px 0 10px; font-size: 1.15rem; }
+.review-list { list-style: none; display: grid; gap: 14px; }
+.rev {
+  border-left: 5px solid var(--ember);
+  background: var(--surface);
+  border-radius: 6px;
+  padding: 12px 16px;
+}
+.rev.right { border-left-color: #4c9a4c; }
+.rev-stem { font-weight: 600; }
+.rev-answer { margin-top: 4px; font-weight: 600; }
+.rev-why { color: var(--slate); margin-top: 4px; }
+
+/* ---------- buy / checkout ---------- */
+.buybox { display: inline-block; }
+.plusprice {
+  display: block;
+  color: #2f6b2f;
+  font-weight: 700;
+  margin-top: 6px;
+  font-size: 0.92rem;
+}
+.checkout-note {
+  display: block;
+  margin-top: 10px;
+  background: #fdf3e0;
+  border: 1px solid var(--amber);
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: var(--ink);
+  font-size: 0.92rem;
+  max-width: 420px;
+}
+.owned-line { font-weight: 700; color: #2f6b2f; }
+.dev-sim {
+  display: block;
+  margin-top: 8px;
+  background: none;
+  border: 1px dashed var(--slate);
+  color: var(--slate);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.dev-sim:hover { border-color: var(--ember); color: var(--ember); }
+
+/* ---------- forms + profile ---------- */
+.form-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 6px solid var(--ember);
+  border-radius: 8px;
+  padding: 28px;
+  max-width: 520px;
+}
+.form-card h1 { font-size: 1.9rem; margin-bottom: 8px; }
+.field { margin-top: 16px; }
+.field label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 5px;
+  font-size: 0.95rem;
+}
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="password"],
+.field input[type="date"] {
+  width: 100%;
+  padding: 12px;
+  border: 1.5px solid #c9d2db;
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+}
+.field input:focus {
+  outline: 2px solid var(--ember-d);
+  border-color: var(--ember-d);
+}
+.form-error {
+  background: #fbe3e0;
+  border: 1px solid var(--ember);
+  color: var(--ember-d);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-top: 14px;
+  font-weight: 600;
+}
+.form-ok {
+  background: #e3f2e1;
+  border: 1px solid #4c9a4c;
+  color: #2f6b2f;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-top: 14px;
+  font-weight: 600;
+}
+.cert-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.cert-check {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #fff;
+}
+.cert-check input { accent-color: var(--ember); width: 17px; height: 17px; }
+.cert-dot { width: 11px; height: 11px; border-radius: 50%; flex: none; }
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(100deg, var(--ember-d), var(--ember));
+  color: #fff;
+  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  flex: none;
+}
+.profile-head {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.tierline {
+  font-size: 1.02rem;
+  background: #fdf3e0;
+  border: 1px solid var(--amber);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-top: 14px;
+}
+.locknote {
+  margin-top: 12px;
+  background: #fdf3e0;
+  border: 1px solid var(--amber);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.locknote .btn { margin-top: 10px; }
+
+/* ---------- footer ---------- */
+.site-footer {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 32px 6vw;
+  font-size: 0.92rem;
+  margin-top: 30px;
+}
+.site-footer .tag { color: var(--amber); font-weight: 700; font-family: var(--font-display); }
+.site-footer a { color: var(--paper); }
+.site-footer .foot-links { display: flex; gap: 20px; flex-wrap: wrap; margin: 10px 0; }
+.site-footer .fine { color: #aab3bb; margin-top: 8px; max-width: 760px; }
+.site-footer .cb-tab {
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #aab3bb;
+  font-size: 0.72rem;
+}
+
+@media (max-width: 700px) {
+  .mainnav { gap: 14px; }
+  .nav-user { display: none; }
+  section { padding: 36px 5vw; }
+  .hero { margin: 16px 4vw 0; padding: 30px 24px 28px; }
+  .domain-row { grid-template-columns: 1fr auto; }
+  .domain-track { grid-column: 1 / -1; order: 3; }
+}
+
+/* ================= design system v2 (Oct 16 rebuild) ================= */
+:root {
+  --shadow-sm: 0 1px 3px rgba(34, 38, 42, 0.06);
+  --shadow-md: 0 8px 22px rgba(34, 38, 42, 0.1);
+  --shadow-lg: 0 16px 38px rgba(34, 38, 42, 0.14);
+  --radius: 12px;
+}
+section.alt {
+  background: #fff;
+  max-width: none;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+section.alt > * { max-width: 1180px; margin-left: auto; margin-right: auto; }
+section.tight { padding-top: 30px; padding-bottom: 30px; }
+.eyebrow {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: var(--ember);
+  margin-bottom: 10px;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 34px;
+  align-items: center;
+}
+.hero-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius);
+  padding: 22px;
+  backdrop-filter: blur(2px);
+}
+.hero-card h3 { color: #fff; font-size: 1.1rem; margin-bottom: 8px; }
+.hero-card p { color: #c9cdd4; font-size: 0.95rem; }
+.hero-card .stat-row { display: flex; gap: 22px; margin-top: 14px; flex-wrap: wrap; }
+.hero-card .stat b { display: block; font-family: var(--font-display); font-size: 1.5rem; color: #ffc46b; }
+.hero-card .stat span { font-size: 0.8rem; color: #b9bec6; }
+@media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; counter-reset: step; }
+.step { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-sm); }
+.step .num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--heat-text); color: #fff; font-family: var(--font-display); font-weight: 800;
+  margin-bottom: 12px;
+}
+.step h3 { margin-bottom: 6px; }
+.step p { color: var(--slate); }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.feature { padding: 6px 2px; }
+.feature .iconchip {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 12px; font-size: 1.25rem;
+  background: #fdf0ec; border: 1px solid #f3d9d2; margin-bottom: 10px;
+}
+.feature h3 { font-size: 1.08rem; margin-bottom: 5px; }
+.feature p { color: var(--slate); font-size: 0.96rem; }
+.tiergrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; align-items: stretch; }
+.tier {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 26px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+}
+.tier.featured { border: 2px solid var(--ember); box-shadow: var(--shadow-md); }
+.tier .status { color: var(--slate); font-size: 0.8rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+.tier h3 { font-size: 1.3rem; margin: 4px 0 6px; }
+.tier .tierprice { font-family: var(--font-display); font-weight: 800; font-size: 1.7rem; color: var(--ember-d); }
+.tier ul { margin: 12px 0 18px 18px; color: var(--slate); display: grid; gap: 5px; }
+.tier .spacer { flex: 1; }
+.faq { display: grid; gap: 12px; max-width: 820px; }
+.faq details { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; }
+.faq summary { font-family: var(--font-display); font-weight: 700; cursor: pointer; font-size: 1.02rem; }
+.faq details p { color: var(--slate); margin-top: 8px; }
+.cta-band {
+  background: linear-gradient(120deg, #571307, #8c1d15 55%, #b3271e);
+  color: #fff; border-radius: 14px; padding: 38px 40px; text-align: center;
+  margin: 10px 6vw 0;
+}
+.cta-band h2 { border: 0; padding: 0; color: #fff; }
+.cta-band p { color: #ffe9d6; max-width: 560px; margin: 8px auto 20px; }
+.join-band {
+  background: #fdf3e0; border: 1px solid var(--amber); border-left: 6px solid var(--amber);
+  border-radius: 12px; padding: 22px 26px; margin: 22px 0; color: var(--ink);
+}
+.join-band h2 { border: 0; padding: 0; margin-top: 0; }
+.join-band p { max-width: 640px; margin: 8px 0 16px; }
+.founder { display: flex; gap: 22px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow-sm); }
+.founder .avatar { width: 64px; height: 64px; font-size: 1.4rem; }
+.founder p { color: var(--slate); margin-top: 6px; }
+@media (max-width: 640px) { .founder { flex-direction: column; } .cta-band { padding: 30px 22px; } }
+/* BYOB picker */
+.byob-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-top: 16px; }
+.byob-item {
+  display: flex; gap: 10px; align-items: center; background: #fff;
+  border: 1.5px solid var(--line); border-radius: 10px; padding: 13px 15px;
+  font-weight: 600; cursor: pointer; transition: border-color 0.12s, background 0.12s;
+}
+.byob-item input { accent-color: var(--ember); width: 18px; height: 18px; flex: none; }
+.byob-item:has(input:checked) { border-color: var(--ember); background: #fdf0ec; }
+.byob-item .kind { display: block; font-size: 0.85rem; color: var(--slate); font-weight: 500; }
+.byob-item .amt { margin-left: auto; font-family: var(--font-display); font-weight: 800; color: var(--ember-d); }
+.byob-bar {
+  position: sticky; bottom: 14px; margin-top: 20px;
+  background: var(--ink); color: #fff; border-radius: var(--radius);
+  padding: 16px 20px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap;
+  box-shadow: var(--shadow-lg); z-index: 30;
+}
+.byob-bar .msg { font-weight: 600; }
+.byob-bar .figures { color: #ffd9a0; font-weight: 700; }
+.byob-bar .btn { margin-left: auto; }
+/* calculators */
+.calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.calc-out {
+  margin-top: 14px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 10px; padding: 14px 16px; font-weight: 600;
+}
+.calc-out .big { font-family: var(--font-display); font-size: 1.35rem; font-weight: 800; color: var(--ember-d); }
+.field select {
+  width: 100%; padding: 12px; border: 1.5px solid #c9d2db; border-radius: 8px; font: inherit; background: #fff;
+}
+.field input[type="number"] {
+  width: 100%; padding: 12px; border: 1.5px solid #c9d2db; border-radius: 8px; font: inherit; background: #fff;
+}
+select:focus, input[type="number"]:focus { outline: 2px solid var(--ember-d); border-color: var(--ember-d); }
+.citechip {
+  display: inline-block; background: #fdf3e0; border: 1px solid var(--amber); color: var(--ink);
+  border-radius: 999px; padding: 2px 10px; font-size: 0.8rem; font-weight: 700; margin-top: 8px;
+}
+
+/* Reduced motion — honor the OS setting: no lifts, slides, or smooth scroll. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Sticky phone CTA — rendered by the landing only, shown on small screens. */
+.stickycta { display: none; }
+.stickycta-spacer { display: none; }
+@media (max-width: 860px) {
+  .stickycta {
+    display: flex; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: var(--surface); border-top: 1px solid var(--line);
+    box-shadow: 0 -6px 18px rgba(34, 38, 42, 0.12);
+  }
+  .stickycta .btn { flex: 1; text-align: center; }
+  .stickycta-spacer { display: block; height: 76px; }
+}
+
+/* === DESIGNER POLISH — team pass Oct 16, 2026 (design lane) ===
+   Appended last so it wins on equal specificity. No color values changed;
+   no contrast ratio regressed; affordance law preserved. */
+:root {
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
+  --radius-sm: 8px; --radius-lg: 14px;
+  --ease: cubic-bezier(.2,.7,.3,1);
+  --tap: 44px;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 118px; -webkit-text-size-adjust: 100%; scrollbar-color: #a7b0ba transparent; scrollbar-width: thin; }
+body { -webkit-tap-highlight-color: transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #a7b0ba; border-radius: 8px; border: 2px solid var(--paper); }
+::-webkit-scrollbar-thumb:hover { background: var(--slate); }
+::-webkit-scrollbar-track { background: transparent; }
+img, svg { max-width: 100%; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
+:focus-visible { outline: 3px solid var(--ember-d); outline-offset: 2px; }
+/* Tabular numbers wherever money, scores, timers or stats sit */
+.card .price, .tier .tierprice, .score-big, .timer, .strip b, .hero-card .stat b,
+.domain-pct, .byob-bar .figures, .calc-out .big, .plusprice {
+  font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1;
+}
+/* Button state completeness: press + disabled for .btn (gbtn already had disabled) */
+.btn, .gbtn { transition: transform .15s var(--ease), box-shadow .15s var(--ease), background-color .15s var(--ease); }
+.btn:active, .gbtn:active:not(:disabled) { transform: translateY(0) scale(.99); box-shadow: 0 1px 4px rgba(179,39,30,.35); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .7; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+.optbtn:focus-visible, .byob-item:focus-within, .certbar a:focus-visible, .tabs .tab:focus-visible { outline: 3px solid var(--ember-d); outline-offset: 2px; }
+.tei-check:focus-within, .tei-move:focus-visible { outline: 3px solid var(--ember-d); outline-offset: 2px; }
+/* Card discipline: unify on the v2 shadow/radius tokens */
+.card { border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+.tier, .step, .form-card { border-radius: var(--radius); }
+/* Mobile composition at 390px: tighten rhythm, keep 44px targets */
+@media (max-width: 480px) {
+  section { padding: 34px 5vw; }
+  .hero { padding: 26px 20px; }
+  .cards, .tiergrid, .steps, .features { grid-template-columns: 1fr; }
+  .strip { gap: 16px 20px; }
+  .certbar a, .tabs .tab { min-height: var(--tap); display: inline-flex; align-items: center; }
+  .card, .tier { padding: 20px; }
+  .cta-band { margin-left: 4vw; margin-right: 4vw; }
+}
+/* Reduced motion: also kill the lift itself, not just its transition */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn:hover, .gbtn:hover, .optbtn:hover, a.card:hover, .card.linkcard:hover { transform: none !important; }
+}
+/* Print: one-pager + study materials (webapp previously had NO print rules) */
+@media print {
+  .site-header, .site-footer, .tabs, .certbar, .dev-ribbon, .stickycta, .stickycta-spacer,
+  .byob-bar, .btn, .gbtn, .dev-sim, .authnav { display: none !important; }
+  body { background: #fff !important; color: #000; }
+  section { padding: 18px 0; max-width: none; }
+  .hero, .strip, .cta-band { background: #fff !important; color: #000 !important; border: 1px solid #999; border-radius: 0; margin-left: 0; margin-right: 0; }
+  .hero h1, .hero .lede, .cta-band h2, .cta-band p, .hero-card p, .hero-card h3 { color: #000 !important; }
+  .card, .game, .tier, .qotd, .form-card, .step, .founder { box-shadow: none !important; border: 1px solid #bbb !important; break-inside: avoid; page-break-inside: avoid; }
+  a { color: #000 !important; text-decoration: none; }
+  h1, h2, h3 { color: #000 !important; }
+}
+
+/* === DESIGNER ROUND 2 — team pass Oct 16, 2026 (design lane, Eric's rulings) ===
+   (1) CODE CHECK chip: this file's pill IS the canonical design — unchanged;
+       the static + app stylesheets were restyled to match it exactly.
+   (2) "Desk at night" dark study surfaces — practice components only.
+   (3) Designed print: masthead + @page footer. (4) Per-track identity.
+   Appended last; wins on equal specificity. All dark text pairs ≥ AA
+   (verified numerically, see round report). */
+
+/* --- (4) Per-track identity: left accent edge, status underline, badge
+   ring on acc cards; certbar underline deepens on hover. Decorative only. */
+.card.acc-fi2 { border-left: 6px solid var(--c-fi2); } .card.acc-fi1 { border-left: 6px solid var(--c-fi1); }
+.card.acc-cfi { border-left: 6px solid var(--c-cfi); } .card.acc-ff1 { border-left: 6px solid var(--c-ff1); }
+.card.acc-ff2 { border-left: 6px solid var(--c-ff2); } .card.acc-emt { border-left: 6px solid var(--c-emt); }
+.card.acc-hazaw { border-left: 6px solid var(--c-hazaw); } .card.acc-hazop { border-left: 6px solid var(--c-hazop); } .card.acc-do { border-left: 6px solid var(--c-do); }
+.card.acc-fi2 .status { border-bottom: 2px solid var(--c-fi2); padding-bottom: 2px; } .card.acc-fi1 .status { border-bottom: 2px solid var(--c-fi1); padding-bottom: 2px; }
+.card.acc-cfi .status { border-bottom: 2px solid var(--c-cfi); padding-bottom: 2px; } .card.acc-ff1 .status { border-bottom: 2px solid var(--c-ff1); padding-bottom: 2px; }
+.card.acc-ff2 .status { border-bottom: 2px solid var(--c-ff2); padding-bottom: 2px; } .card.acc-emt .status { border-bottom: 2px solid var(--c-emt); padding-bottom: 2px; }
+.card.acc-hazaw .status { border-bottom: 2px solid var(--c-hazaw); padding-bottom: 2px; } .card.acc-hazop .status { border-bottom: 2px solid var(--c-hazop); padding-bottom: 2px; } .card.acc-do .status { border-bottom: 2px solid var(--c-do); padding-bottom: 2px; }
+.card.acc-fi2 .badge { border: 2px solid var(--c-fi2); } .card.acc-fi1 .badge { border: 2px solid var(--c-fi1); }
+.card.acc-cfi .badge { border: 2px solid var(--c-cfi); } .card.acc-ff1 .badge { border: 2px solid var(--c-ff1); }
+.card.acc-ff2 .badge { border: 2px solid var(--c-ff2); } .card.acc-emt .badge { border: 2px solid var(--c-emt); }
+.card.acc-hazaw .badge { border: 2px solid var(--c-hazaw); } .card.acc-hazop .badge { border: 2px solid var(--c-hazop); } .card.acc-do .badge { border: 2px solid var(--c-do); }
+.certbar a.acc-fi2:hover { box-shadow: inset 0 -5px 0 var(--c-fi2); }
+.certbar a.acc-fi1:hover { box-shadow: inset 0 -5px 0 var(--c-fi1); }
+.certbar a.acc-cfi:hover { box-shadow: inset 0 -5px 0 var(--c-cfi); }
+.certbar a.acc-ff1:hover { box-shadow: inset 0 -5px 0 var(--c-ff1); }
+.certbar a.acc-ff2:hover { box-shadow: inset 0 -5px 0 var(--c-ff2); }
+.certbar a.acc-emt:hover { box-shadow: inset 0 -5px 0 var(--c-emt); }
+.certbar a.acc-hazaw:hover { box-shadow: inset 0 -5px 0 var(--c-hazaw); }
+.certbar a.acc-hazop:hover { box-shadow: inset 0 -5px 0 var(--c-hazop); }
+.certbar a.acc-do:hover { box-shadow: inset 0 -5px 0 var(--c-do); }
+
+/* REMOVED Oct 19, 2026 — Preview Visual Fix Pass (Eric's phone captures): the OS-dark color-scheme media block that lived here is gone. Signal palette C (Eric's ruling, Oct 19) is the only customer face and renders identically in both OS schemes; :root pins color-scheme: light. The removed dark rules are recoverable from git history if an approved dark mode is ever built. */
+
+/* --- (3) Designed print: masthead + @page footer line.
+   Margin boxes are supported in Firefox; Chromium/Safari currently ignore
+   margin-box content (they honor the @page margins). The Round 1 print
+   block hides .site-header wholesale; this block re-displays it as a
+   masthead (brand row only — .tabs/.certbar stay hidden above). */
+@page { margin: 18mm 16mm 20mm;
+  @bottom-left { content: "The Prevention Desk — Find it fast. Know why. Walk in ready."; font-family: Inter, Arial, sans-serif; font-size: 8pt; color: #5a6570; }
+  @bottom-right { content: "HereToHelp@thepreventiondesk.com · Page " counter(page) " of " counter(pages); font-family: Inter, Arial, sans-serif; font-size: 8pt; color: #5a6570; }
+}
+@media print {
+  .site-header { display: block !important; position: static; background: #fff !important; box-shadow: none; border-bottom: 3px solid #b3271e; padding-bottom: 10px; margin-bottom: 14px; }
+  .site-header::after { display: none; }
+  .citechip { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+/* === DESIGN CRITIC — Experience Board pass, Oct 17, 2026 (new-team design lane) ===
+   One alignment repair: the hero kept 6vw side margins while sections
+   center on the 1180px column, so on wide screens the hero box ran wider
+   than the content below it. The hero now caps and centers on the same
+   column (landing + cert pages). Horizontal longhands only — the base
+   26px top margin and the ≤700px media margins are untouched in effect
+   (at phone widths the box fills the screen and auto margins resolve 0). */
+.hero { max-width: 1180px; margin-left: auto; margin-right: auto; }
+
+/* Ask the Desk tutor (Oct 17, 2026) — chat turns mirror the recorded demo
+   and the live panel so the visitor recording and the member feature read
+   as one product. */
+/* Sweep #2 L1-06: ember, not flame-text — #C1411E on the paper ground
+   measured 4.38:1; #B3271E on #E8ECF0 is ≈8.2:1. */
+.tutor-tag { font-weight: 700; color: var(--ember); margin-bottom: 6px; }
+.tutor-qotd, .tutor-coach, .tutor-explain {
+  border: 1px solid var(--amber, #e39b2d);
+  background: #fdf3e0;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 14px;
+}
+.tutor-demo { max-width: 760px; }
+.tutor-log {
+  max-height: 420px;
+  overflow-y: auto;
+  border: 1px solid var(--line, #ddd);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-top: 12px;
+}
+.tutor-turn { margin: 10px 0; }
+.tutor-turn .tutor-who { font-weight: 700; font-size: 0.85rem; margin-bottom: 2px; }
+.tutor-turn.user { text-align: left; }
+.tutor-turn.desk {
+  border-left: 3px solid var(--amber, #e39b2d);
+  padding-left: 10px;
+}
+.tutor-note { margin-top: 8px; color: var(--slate); }
+.tutor-btn { margin-top: 8px; }
+.tutor-plan {
+  border: 1px solid var(--line, #ddd);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-top: 12px;
+}
+.tutor-history { list-style: none; padding: 0; }
+.tutor-history li { margin: 6px 0; }
+
+/* === RETENTION & DELIGHT — RD-1..RD-5 (Oct 17, 2026) ===
+   Mission card, Desk Marks strip, Readout ring/bars, instructor line,
+   streak-freeze line. Sound-free motion only; the global
+   prefers-reduced-motion rule above collapses every transition here
+   to the static final state. Non-interactive elements never lift. */
+.mission-card { margin-top: 18px; }
+.mission-count { font-weight: 700; margin-top: 4px; }
+.mission-segs { list-style: none; display: grid; gap: 8px; margin-top: 10px; }
+.mission-segs .seg { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.mission-segs .seg-box { font-weight: 800; color: var(--ember); }
+.mission-segs .seg.done { color: var(--slate); }
+.mission-segs .seg.done .seg-box { color: #2f6b2f; }
+.mission-done { margin-top: 12px; font-weight: 700; color: #2f6b2f; }
+.freezeline { color: var(--slate); font-size: 0.92rem; margin-top: 2px; }
+.readout-head { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin: 8px 0 4px; }
+.readout-ring { position: relative; width: 92px; height: 92px; flex: 0 0 auto; }
+.readout-ring-num {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; color: var(--ink);
+  padding-bottom: 14px;
+}
+.readout-ring-cap {
+  position: absolute; left: 0; right: 0; bottom: 16px; text-align: center;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.4px; color: var(--slate);
+  text-transform: uppercase;
+}
+.readout-fill { transition: width 0.7s var(--ease, ease); }
+.instr-line { margin-top: 10px; font-size: 1.02rem; }
+.instr-tag {
+  display: inline-block; background: #fdf3e0; border: 1px solid var(--amber); color: var(--ink);
+  border-radius: 999px; padding: 1px 9px; font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.4px; text-transform: uppercase; margin-right: 9px; vertical-align: 2px;
+}
+/* Desk Marks items are .dmark — NEVER .mark. Class ownership (Eric-found
+   overlap defect, Oct 19, 2026): .mark belongs to the header brand logo
+   (Logo.tsx) and carries fixed square dimensions (52px, 44px at phone);
+   when the marks items shared the name, the cascade pinned every item
+   to that square and its text overflowed across the grid rows below. */
+.marks-strip { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin-top: 14px; }
+.dmark { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.dmark .mark-name { font-weight: 700; font-size: 0.95rem; }
+.dmark .mark-cap { color: var(--slate); font-size: 0.82rem; line-height: 1.35; }
+.dmark:not(.earned) { opacity: 0.62; }
+.dmark.earned .mark-cap { color: #2f6b2f; font-weight: 600; }
+
+/* Fix Loop C (H13), reconciled by Fresh-Eyes #2 / Sweep #2 L1-05: at
+   phone widths the certbar is ONE scrollable row (the FE-8 block at the
+   end of this file) — the old ≤560px stack block fought it in the
+   cascade (direction overridden, align-items surviving) and is removed.
+   What survives from H13 is the target rule: certbar links keep a 44px
+   touch target up to 640px. */
+@media (max-width: 640px) {
+  .certbar a { min-height: var(--tap); display: inline-flex; align-items: center; }
+}
+
+/* ---------- Corner Quiet Mode (F-DESIGN S1-1) ----------
+   The Mental Health Corner is not the sales floor. While a Corner page
+   is mounted (body.quiet, set by the wellbeing layout), the commerce
+   chrome stands down: the pill tab bar, the certifications bar, the
+   header heat bar, and the footer's commerce link rows. Corner content
+   renders on the flat Paper surface in Ink — no gradients, slate card
+   rules instead of ember — and crisis numbers become large, tappable
+   rows. Styling only: not one word of Corner copy changes. */
+body.quiet .site-header .tabs,
+body.quiet .site-header .certbar { display: none; }
+body.quiet .site-header::after { display: none; }
+body.quiet .site-header { box-shadow: none; border-bottom: 1px solid #c9d2db; }
+body.quiet .site-footer .foot-links { display: none; }
+body.quiet .site-header .authnav .nav-cta { display: none; }
+.quiet-corner { line-height: 1.75; }
+.quiet-corner .card { border-top-color: var(--slate); }
+.quiet-corner .crisis-num { font-size: 2rem !important; line-height: 1.8; }
+.quiet-corner .crisis-num a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; padding: 2px 8px; }
+/* ---- Interactive Training Lab (Wave L1, Oct 18, 2026) ---- */
+.pairline{color:var(--slate);font-size:.92rem;border-left:3px solid var(--amber);padding-left:10px}
+.labmodes,.labsegs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.labmode{background:var(--paper);border:1px solid #C9D2DB;border-radius:8px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}
+.labmode.on{background:var(--ember);color:#fff;border-color:var(--ember)}
+.labmode:disabled{opacity:.55;cursor:not-allowed}
+.labseg{background:#fff;border:1px solid #C9D2DB;border-radius:999px;padding:6px 12px;min-height:44px;display:inline-flex;align-items:center;font:inherit;font-size:.9rem;cursor:pointer}
+.labseg.on{border-color:var(--ember);color:var(--ember);font-weight:700}
+.labrec{color:var(--slate);font-size:.9rem}
+.labstage{position:relative;width:100%;max-width:640px;aspect-ratio:4/3;background:#fff;border:1px solid #C9D2DB;border-radius:10px;overflow:hidden;margin:10px 0}
+.labinner{position:absolute;inset:0;transition:transform .45s ease}
+.labinner svg{width:100%;height:100%;display:block}
+.labhot{position:absolute;transform:translate(-50%,-50%);width:11%;min-width:44px;min-height:44px;aspect-ratio:1;border-radius:50%;background:transparent;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;z-index:2}
+.labdot{width:15px;height:15px;border-radius:50%;background:var(--ember);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);display:block;pointer-events:none}
+.labdot.found{background:#4C9A4C}
+.labdot.target{background:var(--amber);animation:labpulse 1.1s infinite}
+@keyframes labpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
+.labtoken{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--ember);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4);transform:translate(-50%,-50%);transition:left .6s ease,top .6s ease;pointer-events:none;z-index:3}
+
+/* The Bottle (FG-1) — air gauge, alarm, floor-plan zones */
+.bgauge-wrap{margin:10px 0 4px}
+.bgauge{position:relative;height:26px;border:2px solid #22303C;border-radius:8px;background:#D8DEE5;overflow:hidden}
+.bgauge-fill{position:absolute;top:0;bottom:0;left:0;background:#2E7D4F;transition:width .2s linear}
+.bgauge.low .bgauge-fill{background:var(--ember,#B3271E)}
+.bgauge-tick{position:absolute;top:0;bottom:0;width:2px;background:rgba(20,28,36,.55)}
+.bgauge-scale{display:flex;justify-content:space-between;gap:6px;font-size:.78rem;color:var(--slate,#5A6570);margin-top:3px}
+.bstatus{font-weight:600;margin:4px 0 0}
+.balarm{background:var(--ember,#B3271E);color:#fff;font-weight:700;padding:10px 12px;border-radius:8px;margin:10px 0;animation:balarmflash 1s steps(2,start) infinite}
+@keyframes balarmflash{50%{background:#7E1B14}}
+.bzone{position:absolute;transform:translate(-50%,-50%);text-align:center;pointer-events:none;z-index:2}
+.bzonedot{display:block;width:10px;height:10px;margin:0 auto;border-radius:50%;background:#fff;border:2px solid #22303C}
+.bzonename{display:block;font-size:.68rem;font-weight:700;line-height:1.25;color:#22303C;background:rgba(255,255,255,.8);padding:0 3px;border-radius:3px;margin-top:1px;white-space:nowrap}
+.btoken{z-index:3}
+.bchoice{text-align:left}
+.bdetail{display:block;font-weight:400;font-size:.85em;margin-top:2px}
+.bneed{font-weight:700}
+.bexit{margin-top:6px}
+
+.labprompt{font-weight:700;margin:10px 0 4px}
+.labchips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.labchip{min-height:56px;padding:12px 16px;font-weight:600;text-align:left}
+.labhint{align-self:center}
+.labfeed{min-height:1.4em}
+.labcard{background:var(--paper);border:1px solid #C9D2DB;border-radius:10px;padding:16px;margin:12px 0}
+.labcard h4{margin-top:0}
+.lablist{margin:8px 0;padding-left:20px}
+.labmodel{background:#fff;border-left:4px solid var(--ember);padding:10px 14px;font-style:italic}
+.labfield{display:block;margin:12px 0}
+.labfield input[type="text"],.labfield textarea{width:100%;padding:10px;border:1px solid #C9D2DB;border-radius:8px;font:inherit;margin-top:6px;box-sizing:border-box}
+.labflabel{font-weight:700;display:block;margin-bottom:6px}
+.labnote{color:var(--slate);font-size:.92rem}
+.labsteps{margin:10px 0;padding-left:22px}
+.labsteps li{margin:8px 0}
+.labchip.placed{opacity:.45;text-decoration:line-through}
+
+/* === RUN AUTOPSY + MISS DECK (IBS-5 / GF-2 / COMP2-2, Oct 18, 2026) ===
+   The titled weak-spot artifact on run end screens + the profile.
+   Print: body.printing-autopsy shows ONLY the artifact (masthead at
+   its head) through the designed print system. */
+/* COMP2-4 half 1: the score-interpretation block sits immediately
+   before the autopsy on every graded end screen — a lighter card than
+   the artifact (the plain-language read, not the titled document). */
+.interp-block { margin-top: 22px; border: 1px solid var(--line, #C9D2DB); border-left: 6px solid var(--ember); border-radius: 12px; padding: 14px 18px; background: #FFFFFF; }
+.interp-block h4 { margin: 0 0 8px; }
+.interp-block p { margin: 8px 0; }
+/* COMP2-1: countdown-plan day rows on the profile. */
+.plan-days { list-style: none; display: grid; gap: 6px; margin-top: 12px; }
+.plan-days .plan-day { color: var(--slate); }
+.plan-days .plan-day.today { color: var(--ink); }
+.autopsy-artifact { margin-top: 22px; border: 2px solid var(--ink); border-radius: 12px; padding: 18px 20px; background: #FFFFFF; }
+.autopsy-artifact h3 { margin-top: 0; }
+.autopsy-artifact h4 { margin: 16px 0 6px; }
+.autopsy-miss { border-top: 1px solid #C9D2DB; padding: 10px 0; }
+.autopsy-class { display: inline-block; font-weight: 700; border: 1.5px solid var(--ink); border-radius: 20px; padding: 2px 10px; font-size: .85rem; }
+.autopsy-artifact .print-masthead { display: none; }
+@media print {
+  body.printing-autopsy main section, body.printing-autopsy main .game, body.printing-autopsy main .card { visibility: hidden; }
+  body.printing-autopsy .autopsy-artifact { visibility: visible; position: absolute; left: 0; top: 0; width: 100%; border: 0; }
+  body.printing-autopsy .autopsy-artifact * { visibility: visible; }
+  body.printing-autopsy .autopsy-artifact .print-masthead { display: block; font-weight: 700; letter-spacing: .06em; border-bottom: 3px solid #B3271E; padding-bottom: 6px; margin-bottom: 12px; }
+  body.printing-autopsy .autopsy-actions { display: none !important; }
+  .autopsy-artifact { break-inside: avoid-page; }
+  .autopsy-miss { break-inside: avoid; }
+}
+
+/* Homepage proof figure (ported from the static styles, Homepage Build Oct 18, 2026) */
+.pvfig{margin:0}
+.pvfig svg{display:block;width:100%;height:auto}
+.pvfig figcaption{color:var(--slate);font-size:.85rem;margin-top:8px}
+.pvfig figcaption b{color:var(--ink)}
+
+/* === Signal Colors homepage (Oct 19, 2026): track buttons, Station doors, games band === */
+.trackbar { display: block; padding: 18px 6vw 2px; max-width: 1100px; margin: 0 auto; }
+.tracks { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+@media (min-width: 820px) { .tracks { grid-template-columns: repeat(4, 1fr); } }
+.trackbtn { display: block; text-decoration: none; border-radius: 12px; padding: 12px 14px; min-height: 64px; color: #fff; }
+.trackbtn b { display: block; font-family: var(--font-display); font-size: 1.02rem; letter-spacing: 0.05em; color: #fff; }
+.trackbtn span { display: block; font-size: 0.74rem; margin-top: 2px; color: #fff; line-height: 1.35; }
+.t-ff { background: #e39b2d; color: var(--ink); }
+.t-ff b, .t-ff span { color: var(--ink); }
+.t-emt { background: #0e7c7b; }
+.t-haz { background: #6c4ab0; }
+.t-insp { background: #2563eb; }
+.missionband { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+.m1 { font-size: 1.06rem; font-weight: 600; line-height: 1.55; max-width: 680px; color: var(--ink); }
+.doorgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 8px; }
+.door { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; text-decoration: none; color: inherit; }
+.door b { display: block; font-family: var(--font-display); font-size: 0.98rem; color: var(--ink); }
+.door span { display: block; font-size: 0.84rem; color: var(--slate); margin-top: 2px; line-height: 1.4; }
+.door.quiet { border-style: dashed; background: transparent; }
+.funband { background: var(--ink); color: #eef1f4; border-radius: 14px; padding: 26px 24px; }
+.funband h2 { color: #fff; }
+.funband p { color: #c9cdd4; max-width: 680px; }
+.finalband { padding: 10px 0 4px; }
+
+/* === FE-8 stack compression (Oct 19, 2026): one-row scrollable bars on small screens === */
+@media (max-width: 640px) {
+  .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-top: 6px; padding-bottom: 6px; -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 30px), transparent 100%); mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 30px), transparent 100%); }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs .tab { flex: none; }
+  .certbar { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-top: 6px; padding-bottom: 6px; -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 30px), transparent 100%); mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 30px), transparent 100%); }
+  .certbar::-webkit-scrollbar { display: none; }
+  .certbar .cb-group { flex: none; }
+  .certbar .cb-lead { flex: none; }
+}
+
+/* First-viewport trims (Oct 19, 2026): name-only track buttons on small screens */
+@media (max-width: 640px) {
+  .tracks { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .trackbtn { min-height: 56px; padding: 10px 3px; text-align: center; min-width: 0; overflow: hidden; }
+  /* Fresh-Eyes #2 V-S3-1: whole-word only — the label never breaks
+     mid-word (the old overflow-wrap:break-word split FIREFIGHTER).
+     The 2.6vw scale fits the longest label in a quarter-width column
+     at 360px with headroom, in the display font and in fallbacks. */
+  .trackbtn b { font-size: clamp(0.58rem, 2.6vw, 0.92rem); letter-spacing: 0.01em; white-space: nowrap; }
+  /* Keep-Going Wave Lane 3 F3 (Oct 19, 2026): rendered pass showed the
+     FIRE INSPECTOR label's final R clipped at 360/390/430 — the scale
+     above does not fit the longest label in the real display font.
+     Only this label wraps, at its word space, never mid-word, so all
+     four labels stay fully visible in the one row; the other three
+     labels' rendering is unchanged. */
+  .trackbtn.t-insp b { white-space: normal; }
+  .trackbtn span { display: none; }
+}
+
+/* === Fresh-Eyes #2 fix pass (Oct 19, 2026) ===
+   V-02: phone chrome compaction. Every door stays visible at all times
+   (D9: brand bar + tabs + certbar never hide); the header is shorter at
+   rest, and once the reader scrolls, HeaderCompact sets data-compact
+   and the brand row shrinks further (tagline line folds away, mark
+   steps down). The sticky CTA slims to match. Corner quiet mode is
+   untouched — its header was already the compact shape. */
+@media (max-width: 640px) {
+  html { scroll-padding-top: 164px; }
+  .header-row { padding: 8px 4vw 0; gap: 8px; }
+  /* Scoped to the header (Oct 19, 2026 overlap cure): this sizes the brand
+     logo only — .mark is the logo's class and nothing else's. */
+  .site-header .mark { width: 44px; height: 44px; }
+  /* E3 phone brand row (Oct 19, 2026): the compact mark carries the
+     center at 40px, the name steps down but never truncates, and the
+     tagline exits the phone header (it lives in the footer and the
+     home hero). Row height is unchanged from the V-02 budget:
+     8 top pad + 44 brand/control + 0 bottom ≈ the old 52px row at
+     8px padding — the compacted scrolled state steps Bc to 32px. */
+  .brand-lg { display: none; }
+  .brand-center { gap: 8px; }
+  .brandmark-c { display: block; width: 40px; height: 40px; }
+  .brand-center .wordmark { font-size: 0.95rem; letter-spacing: 0.5px; }
+  .brand-center .wordmark small { display: none; }
+  .station-chip { padding: 6px 8px; font-size: 0.88rem; }
+  .mainnav a.career-door { padding: 8px 10px; font-size: 0.9rem; }
+  .site-header::after { height: 4px; }
+  .site-header[data-compact="true"] .header-row { padding-top: 4px; }
+  .site-header[data-compact="true"] .mark { width: 32px; height: 32px; }
+  .site-header[data-compact="true"] .brandmark-c { width: 32px; height: 32px; }
+  .site-header[data-compact="true"] .wordmark small { display: none; }
+  .site-header[data-compact="true"] .tabs { padding-top: 2px; padding-bottom: 2px; }
+  .site-header[data-compact="true"] .certbar { padding-top: 2px; padding-bottom: 4px; }
+}
+@media (max-width: 420px) {
+  /* The door's word carries the meaning; its glyph yields first so the
+     row never overflows at the narrowest phones. */
+  .career-door .chip-glyph { display: none; }
+}
+@media (max-width: 380px) {
+  .brand-center .wordmark { font-size: 0.88rem; }
+  .brandmark-c { width: 36px; height: 36px; }
+}
+@media (max-width: 860px) {
+  .stickycta { padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
+  .stickycta .btn { padding-top: 9px; padding-bottom: 9px; }
+  /* Sweep #2 L1-04: the spacer must carry the safe-area term too — a
+     flat 68px left the footer tail behind the bar on notched phones. */
+  .stickycta-spacer { height: calc(64px + env(safe-area-inset-bottom)); }
+}
+/* V-S3-3: standalone door links (path doors, Lab doors) carry a real
+   44px target box instead of a bare line of text. */
+.doorlink { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 2px; font-weight: 600; }
+
+/* P5 focus cure (Sweep #2 S2-3): the ember-d ring measures 1.40-1.67:1 on the
+   dark chrome. Focusable elements inside dark containers get the on-dark
+   ring token - white measures 6.51:1 on ember, 9.12:1 on ember-d, 13.99:1 on
+   the darkest strip/cta stop, 15.26:1 on ink (all >= 3:1). The ring on
+   light grounds stays ember-d (7.68-9.12:1, unchanged). */
+:root { --focus-ondark: #ffffff; }
+.site-header :focus-visible, .site-footer :focus-visible, .hero :focus-visible,
+.cta-band :focus-visible, .funband :focus-visible, .strip :focus-visible,
+.byob-bar :focus-visible, .dev-ribbon :focus-visible { outline-color: var(--focus-ondark); }
+.site-header .tabs .tab:focus-visible, .site-header .certbar a:focus-visible,
+.site-header .nav-cta:focus-visible, .site-header .authnav :focus-visible { outline-color: var(--focus-ondark); }

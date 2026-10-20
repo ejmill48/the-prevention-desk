@@ -1,0 +1,335 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+import BuyButton from "@/components/BuyButton";
+import { productBySlug } from "@/lib/products";
+
+export const metadata: Metadata = {
+  title: "Inside the Exam Room Kit — Firefighter I — The Prevention Desk",
+  description:
+    "The full contents of the Firefighter I Exam Room Kit: the exact-edition materials, the Find-your-testing-authority walkthrough, the JPR study map, and the written + skills-day checklist.",
+};
+
+/**
+ * The Exam Room Kit's concierge layer (FF-I) — the deliverable itself,
+ * shown in full before purchase ("the Desk sells nothing you can't inspect
+ * first") and delivered in the buyer's library on purchase. Mirrors the
+ * static kit-ff1.html section for section. The Amazon link is a title
+ * search until the Associates tag exists (launch sitting), exactly as
+ * generated on the static side; the affiliate disclosure below runs
+ * regardless. No prices or fees are printed for the materials or the
+ * testing: none were verified for this desk, and academy/state fees are
+ * set locally.
+ */
+export default function KitFf1Page() {
+  const kit = productBySlug("ff1-exam-room-kit")!;
+
+  return (
+    <>
+      <section>      <nav aria-label="Breadcrumb">
+        <p style={{ color: "var(--slate)", fontSize: ".9rem" }}>
+          <Link href="/products">Products</Link> ›{" "}
+        <span aria-current="page">Firefighter I Exam Room Kit</span>
+        </p>
+      </nav>
+
+        <h1>🧰 Inside the Exam Room Kit — Firefighter I</h1>
+        <p style={{ maxWidth: 680 }}>
+          The Kit is the FF-I <b>Study Guide + Flashcards</b> and the <b>Exam System</b>, plus
+          this concierge layer. Everything on this page lands in your library when you buy,
+          right next to the packets — we show it in full here because the Desk sells nothing you
+          can&apos;t inspect first.
+        </p>
+        <p style={{ maxWidth: 680 }}>
+          <b>One desk, deep.</b> The Kit takes a single credential — Firefighter I — all the way
+          from bookshelf to test day: the written exam and the skills stations. Reaching for the
+          whole shelf instead? <Link href="/products">All-Access ($499)</Link> covers every desk.
+          The Kit is deeper on this one; the Pass is wider.
+        </p>
+        <div className="card acc-ff1" style={{ maxWidth: 760 }}>
+          <span className="status">Exam Room Kit</span>
+          <div className="price">$169</div>
+          <p>
+            One-time purchase — yours permanently. Bundle-class item: PLUS 10% packet pricing
+            doesn&apos;t stack on the Kit.
+          </p>
+          <div style={{ marginTop: 12 }}>
+            <BuyButton product={kit} />
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>📚 1 · The exact materials — edition is the whole point</h2>
+        <p style={{ maxWidth: 680 }}>
+          Firefighter I is taught from one academy text and one standard — and the standard has
+          two layers, so this page names both. Washington certifies Firefighter I to{" "}
+          <b>NFPA 1001 (2019)</b>: its published skills packet is a 1001 packet, and that is the
+          basis you will be tested against. <b>NFPA 1010 (2024), Chapter 6</b> is the successor
+          standard that consolidated the firefighter standards — NFPA 1001 among them — and the
+          current academy text is written to it. This Kit is built for the basis you will actually
+          sit: its study map pairs every Chapter 6 area with the Essentials topics and with
+          Washington&apos;s packet, so the edition question never steers you wrong.
+        </p>
+        <div className="cards">
+          <div className="card">
+            <span className="status">The academy text</span>
+            <h3>Essentials of Fire Fighting, 8th edition</h3>
+            <p>
+              IFSTA / Fire Protection Publications — the standard academy textbook, written to
+              the NFPA 1010 (2024) Chapter 6 (Firefighter I) and Chapter 7 (Firefighter II) job
+              performance requirements. <b>Edition check:</b> the 7th edition teaches NFPA 1001
+              (2019) — the standard Washington still certifies Firefighter I to, so it is not a
+              dead book; the 8th edition is the current text, written to the successor standard,
+              NFPA 1010 (2024). If a listing doesn&apos;t say 8th edition, it isn&apos;t the
+              current text.
+            </p>
+            <p>
+              <a className="btn alt" href="https://www.ifsta.org/">
+                IFSTA — the publisher&apos;s store
+              </a>
+            </p>
+            <p>
+              <a href="https://www.amazon.com/s?k=Essentials+of+Fire+Fighting+8th+edition+IFSTA">
+                Find it on Amazon
+              </a>
+            </p>
+            <p style={{ color: "var(--slate)" }}>
+              We don&apos;t print a price: it moves between sellers and formats, and many
+              academies bundle the book into tuition. What matters is the edition — check the
+              publisher&apos;s store for the current figure.
+            </p>
+          </div>
+          <div className="card">
+            <span className="status">The standard itself</span>
+            <h3>NFPA 1010 (2024), Chapter 6</h3>
+            <p>
+              The job performance requirements in NFPA&apos;s consolidated successor standard —
+              the list this Desk&apos;s bank is organized by, area for area. Washington&apos;s
+              certification and its skills packet are still keyed to NFPA 1001 (2019) — the packet
+              card below is the document your skills stations are built from. NFPA posts its
+              standards for free read-only viewing on its site; an hour with Chapter 6 tells you
+              exactly what &quot;ready&quot; means.
+            </p>
+            <p>
+              <a className="btn alt" href="https://www.nfpa.org/">
+                NFPA — read the standard online
+              </a>
+            </p>
+          </div>
+          <div className="card">
+            <span className="status">Your program&apos;s packet</span>
+            <h3>Your academy&apos;s own skills sheets</h3>
+            <p>
+              Most academies and state programs hand you JPR checklists or a skills packet of
+              their own — the exact stations, in the exact order, with the exact pass marks. If
+              your program&apos;s packet names a different text edition or adds state content,{" "}
+              <b>that packet outranks any list, including this one</b>. Bring it to your study
+              sessions and study against it.
+            </p>
+          </div>
+        </div>
+        <p style={{ maxWidth: 720 }}>
+          <b>Link disclosure:</b> The Amazon link on this page is a plain search today — it
+          carries no affiliate tag and earns the Desk nothing. When the Desk&apos;s Amazon
+          Associates tag is applied at launch, that link becomes an affiliate link: a buy
+          through it would earn a small commission at no extra cost to you, and this
+          disclosure will say so plainly. The IFSTA and NFPA
+          links are <b>not</b> affiliate links; they earn us nothing and are here because they
+          are the publishers&apos; own sites.
+        </p>
+        <p
+          style={{
+            maxWidth: 720,
+            borderLeft: "4px solid var(--ember)",
+            padding: "8px 12px",
+          }}
+        >
+          <b>No book goes into the room with you.</b> Unlike the open-book ICC inspector exams,
+          Firefighter I testing follows your academy&apos;s rules — most written exams are closed
+          book, and the skills stations are hands, not pages. The book work happens here, before
+          test day; §4 below is how the day itself runs.
+        </p>
+      </section>
+
+      <section>
+        <h2>🧭 2 · Find your testing authority — there is no national ticket</h2>
+        <p style={{ maxWidth: 680 }}>
+          <b>Read this first, because it saves you money:</b> there is{" "}
+          <b>no national Firefighter I exam, ticket, or testing company</b>. Nobody — not us, not
+          anyone — can sell you a seat at &quot;the FF-I exam,&quot; because it doesn&apos;t
+          exist as a single exam. Firefighter I certification is issued through your state and
+          academy system. Anyone offering to sell you a national FF-I ticket is selling something
+          that isn&apos;t real.
+        </p>
+        <ol style={{ maxWidth: 680 }}>
+          <li>
+            <b>Your state fire marshal&apos;s office / state fire academy</b> accredits the
+            programs, sets the testing rules, and records your certification. That office is your
+            testing authority — find it first (your state&apos;s fire marshal or fire training
+            academy pages carry the program list).
+          </li>
+          <li>
+            <b>Two doors in:</b> an approved academy or college fire program, or a department
+            hiring process that runs its own academy. Enrollment is the entry — there is no
+            walk-in registration.
+          </li>
+          <li>
+            <b>IFSAC / Pro Board:</b> many states certify through one of these accreditation
+            systems, and the seal matters if you later move your certification across state
+            lines. Ask which seal your program issues.
+          </li>
+          <li>
+            <b>Ask your authority five questions</b> before you study a page: (1) Which standard
+            and edition — NFPA 1010 Chapter 6, or still NFPA 1001 (2019)? (2) What does the
+            written exam look like — length, format, who writes it? (3) Which skills stations
+            will I be tested on? (4) What are the retake rules if a station or the written goes
+            wrong? (5) Does my certification carry an IFSAC or Pro Board seal?
+          </li>
+          <li>
+            <b>Dates and fees are local</b> — set by your academy and state, which is why this
+            page prints none. Your program&apos;s office has the real numbers; anything printed
+            here would be a guess wearing a uniform.
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>🗺️ 3 · The JPR study map — Essentials topics ↔ NFPA 1010 Chapter 6 ↔ this bank</h2>
+        <p style={{ maxWidth: 680 }}>
+          Thirteen areas, one map. The left column is the NFPA 1010 Chapter 6 area and how many
+          of this bank&apos;s 150 questions drill it; the right is where it lives in{" "}
+          <i>Essentials of Fire Fighting</i> (8th ed.). Match by chapter title in your copy&apos;s
+          table of contents — the 8th edition reorganized its chapters, and IFSTA keys each
+          chapter to the JPRs it covers. The workflow: take an Exam System run, read the
+          weak-spot report, open the mapped Essentials topics for your weakest area, then
+          re-run.
+        </p>
+        <div className="cards">
+          <div className="card">
+            <h3>Area 1 — Organization &amp; Communication · 12 questions</h3>
+            <p>
+              Essentials: the fire service orientation and fire department communications topics
+              — the department, the incident command system, and how the radio stays disciplined.
+            </p>
+          </div>
+          <div className="card">
+            <h3>Area 2 — Fire Behavior · 14 questions</h3>
+            <p>Essentials: fire dynamics / fire behavior — how fire starts, grows, and moves through a compartment.</p>
+          </div>
+          <div className="card">
+            <h3>Area 3 — Building Construction · 12 questions</h3>
+            <p>Essentials: building construction — the five types, structural members, and what fire does to each.</p>
+          </div>
+          <div className="card">
+            <h3>Area 4 — PPE &amp; SCBA · 14 questions</h3>
+            <p>Essentials: firefighter personal protective equipment, including SCBA — donning, limitations, and air discipline.</p>
+          </div>
+          <div className="card">
+            <h3>Area 5 — Ladders · 12 questions</h3>
+            <p>Essentials: ground ladders — carries, raises, placement, and climbing.</p>
+          </div>
+          <div className="card">
+            <h3>Area 6 — Hose, Water Supply &amp; Fire Streams · 15 questions</h3>
+            <p>
+              Essentials: water supply, fire hose, and hose operations &amp; streams — the biggest
+              single block of the bank, because it is the biggest block of the job.
+            </p>
+          </div>
+          <div className="card">
+            <h3>Area 7 — Ventilation · 12 questions</h3>
+            <p>Essentials: tactical ventilation — horizontal, vertical, and mechanical, coordinated with the attack.</p>
+          </div>
+          <div className="card">
+            <h3>Area 8 — Search &amp; Rescue · 12 questions</h3>
+            <p>Essentials: structural search and rescue — primary and secondary searches, victim removal, and rescuer survival.</p>
+          </div>
+          <div className="card">
+            <h3>Area 9 — Fire Suppression, Overhaul &amp; Salvage · 12 questions</h3>
+            <p>Essentials: fire suppression / fire control, plus overhaul, property conservation (salvage), and scene preservation.</p>
+          </div>
+          <div className="card">
+            <h3>Area 10 — Forcible Entry Basics · 10 questions</h3>
+            <p>Essentials: forcible entry — tools, doors, locks, and through-the-lock technique.</p>
+          </div>
+          <div className="card">
+            <h3>Area 11 — Ropes &amp; Knots · 8 questions</h3>
+            <p>Essentials: ropes and knots — the working knots, hoisting, and rope care.</p>
+          </div>
+          <div className="card">
+            <h3>Area 12 — Hazardous Materials Awareness Interface · 9 questions</h3>
+            <p>Essentials: the hazardous materials awareness topics — recognizing the incident, protecting yourself, isolating, and notifying.</p>
+          </div>
+          <div className="card">
+            <h3>Area 13 — Fire &amp; Life-Safety Basics · 8 questions</h3>
+            <p>Essentials: fire prevention and public education (community risk reduction) and portable fire extinguishers.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>✅ 4 · Test day — the written exam and the skills stations</h2>
+        <p style={{ maxWidth: 680 }}>
+          Two different tests on (usually) two different days, both run by your academy. The
+          pattern below holds at most programs — <b>your academy&apos;s own instructions outrank
+          this list</b>, and §2&apos;s five questions get you their version.
+        </p>
+        <div className="cards">
+          <div className="card">
+            <h3>📝 The written exam</h3>
+            <ul>
+              <li>☐ Photo ID and your academy registration — the name must match the roster exactly.</li>
+              <li>☐ Arrive early; written exams start on academy time, not yours.</li>
+              <li>☐ Closed book unless your program says otherwise — nothing goes in but you (see §1).</li>
+              <li>☐ Work the paper the way the Exam System trained you: answer, mark the uncertain ones, come back — never leave a blank.</li>
+              <li>☐ Know your program&apos;s retake rule before you sit (§2, question 4) — it changes how a bad morning feels.</li>
+            </ul>
+          </div>
+          <div className="card">
+            <h3>🧑‍🚒 The skills stations</h3>
+            <ul>
+              <li>☐ Full issued PPE, inspected the night before: coat, pants, hood, gloves, helmet, boots — and your SCBA facepiece seal checked.</li>
+              <li>☐ PASS device on and working; radio discipline the way your academy taught it.</li>
+              <li>☐ The stations are the JPR list performed live — ladders, hose, search, forcible entry, SCBA. Verbalize as you work if your evaluators expect it; many do.</li>
+              <li>☐ Water, food, and rest the night before are test equipment. Skills are graded on hands that shake less when you slept.</li>
+              <li>☐ A failed station is usually retestable — ask the rule (§2) before test day, not after a bad station.</li>
+            </ul>
+          </div>
+        </div>
+        <p style={{ maxWidth: 680 }}>
+          And the number that makes this Kit worth it: the Desk&apos;s half of the day — the
+          written side — is the half you can rehearse to reflexes before you ever walk in. A
+          150-question bank, timed runs, and a weak-spot report that names the area to drill
+          next.
+        </p>
+      </section>
+
+      <section>
+        <div className="card acc-ff1" style={{ maxWidth: 760 }}>
+          <h2>The Exam Room Kit — Firefighter I</h2>
+          <div className="price">$169</div>
+          <p>
+            Study Guide + Flashcards · Exam System · this concierge layer — delivered in your
+            account library. One-time purchase, yours permanently. PLUS 10% packet pricing
+            doesn&apos;t stack on the Kit.
+          </p>
+          <div style={{ marginTop: 12 }}>
+            <BuyButton product={kit} />
+          </div>
+          <p style={{ color: "var(--slate)", fontSize: 14 }}>
+            Refund terms: full refund within 14 days of purchase if never accessed; once
+            accessed, the sale is final.
+          </p>
+          <p className="cite" style={{ marginTop: 12 }}>
+            <b>Licensed to you alone.</b> Your purchase is for one person&apos;s study — it lands
+          in your account library for online study only. No downloads, no sharing, no shared
+          logins. (Crew packs: one seat per person, as labeled.)
+          </p>
+        </div>
+        <p style={{ marginTop: 22 }}>
+          <Link href="/products">← Back to all products</Link>
+        </p>
+      </section>
+    </>
+  );
+}

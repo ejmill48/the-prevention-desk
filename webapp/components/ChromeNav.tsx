@@ -1,0 +1,144 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { isCornerPath } from "@/lib/corner";
+
+/**
+ * The layout's tab bar + certification bar (Doctrine Fix Pass, FIX-16 /
+ * FIX-20). Client component so the current door carries
+ * aria-current="page" (NAV-2): the tab or certbar entry for the page
+ * you are on. The Question of the Day tab points at the real /qotd
+ * page — anchor-tabs are banned (NAV-10) — and Get the App is a
+ * utility door, never a primary tab (naming dictionary), so it no
+ * longer sits in the tab bar.
+ *
+ * Corner stand-down (Sweep #2 L6-01, the FC-08 standard): on Mental
+ * Health Corner routes this renders NOTHING — suppressed in render
+ * code, not merely CSS-hidden — and the layout's Suspense fallback is
+ * null, so prerendered Corner HTML ships zero commerce chrome. The
+ * shell below survives only as the aria-current-free markup the client
+ * component itself renders once the pathname is known.
+ *
+ * Cadet/Header pass (Oct 19, 2026): the tab bar opens with the Cadet
+ * tab (E1 — the Start door promoted + renamed, FIRST among the tabs),
+ * and the member-home tab carries its new door name, "My Career" (E3;
+ * the href is unchanged — the rename is at the door, and the Career
+ * Passport content path grows behind it).
+ *
+ * Hub Structure Amendments (Oct 19, 2026): The Profession nests under
+ * the Cadet hub and My Library folds into My Career (owner
+ * amendments). The routes are unchanged — they are rooms behind the
+ * hubs now; estate footer doors + the homepage door preserve 1-tap
+ * parity.
+ */
+const TABS: { href: string; label: string; app?: boolean }[] = [
+  { href: "/cadet", label: "🎓 Cadet" },
+  { href: "/products", label: "🛒 Products" },
+  { href: "/lab", label: "🧪 Training Lab" },
+  { href: "/qotd", label: "❓ The Daily Size-Up" },
+  { href: "/profile", label: "👤 My Career" },
+];
+
+/**
+ * E2 (Cadet/Header digestion, Oct 19, 2026): each group label is now a
+ * LINK to the track's lead desk — the same targets as the homepage
+ * track buttons (Firefighter → FF-I · Fire Inspector → CFI, Eric's
+ * CFI-first order · EMT → EMT · HazMat → Awareness). The label keeps
+ * its #a7b4c2 label color (7.23:1 measured) and gains the group's lead
+ * cert accent as an inset underline, so it reads as the group's door,
+ * not a ninth cert link.
+ */
+const CERT_GROUPS: {
+  group: string;
+  lead: { href: string; cls: string };
+  certs: { href: string; cls: string; label: string }[];
+}[] = [
+  {
+    group: "Firefighter",
+    lead: { href: "/cert/ff1", cls: "gl-ff" },
+    certs: [
+      { href: "/cert/ff1", cls: "acc-ff1", label: "Firefighter 1" },
+      { href: "/cert/ff2", cls: "acc-ff2", label: "Firefighter 2" },
+      { href: "/cert/driver-operator", cls: "acc-do", label: "Driver/Operator" },
+    ],
+  },
+  {
+    group: "Fire Inspector",
+    lead: { href: "/cert/cfi", cls: "gl-insp" },
+    certs: [
+      { href: "/cert/cfi", cls: "acc-cfi", label: "NFPA Certified Fire Inspector" },
+      { href: "/cert/fi1", cls: "acc-fi1", label: "ICC Fire Inspector 1" },
+      { href: "/cert/fi2", cls: "acc-fi2", label: "ICC Fire Inspector 2" },
+    ],
+  },
+  {
+    group: "EMT",
+    lead: { href: "/cert/emt", cls: "gl-emt" },
+    certs: [{ href: "/cert/emt", cls: "acc-emt", label: "NREMT / EMT" }],
+  },
+  {
+    group: "HazMat",
+    lead: { href: "/cert/hazmat-awareness", cls: "gl-haz" },
+    certs: [
+      { href: "/cert/hazmat-awareness", cls: "acc-hazaw", label: "Hazmat Awareness" },
+      { href: "/cert/hazmat-operations", cls: "acc-hazop", label: "Hazmat Operations" },
+    ],
+  },
+];
+
+function isCurrent(pathname: string | null, href: string) {
+  if (!pathname) return false;
+  return pathname === href || pathname.startsWith(href + "/");
+}
+
+/**
+ * The nav markup itself, hook-free, rendered by the client component
+ * below once usePathname() resolves (Cache Components requires the
+ * hook inside a Suspense boundary; the layout's fallback is null so
+ * no route-blind chrome is ever baked into prerendered HTML).
+ */
+export function ChromeNavShell({ pathname }: { pathname: string | null }) {
+  return (
+    <>
+      <nav className="tabs" aria-label="Main">
+        {TABS.map((t) => (
+          <Link
+            key={t.href}
+            className="tab"
+            href={t.href}
+            aria-current={isCurrent(pathname, t.href) ? "page" : undefined}
+          >
+            {t.label}
+          </Link>
+        ))}
+      </nav>
+      <nav className="certbar" aria-label="Certifications">
+        <span className="certbar-label">Certifications:</span>
+        {CERT_GROUPS.map((g) => (
+          <span key={g.group} className="cb-group" role="group" aria-label={g.group}>
+            <Link href={g.lead.href} className={`cb-tab cb-lead ${g.lead.cls}`}>
+              {g.group}
+            </Link>
+            {g.certs.map((c) => (
+              <Link
+                key={c.href}
+                href={c.href}
+                className={c.cls}
+                aria-current={isCurrent(pathname, c.href) ? "page" : undefined}
+              >
+                {c.label}
+              </Link>
+            ))}
+          </span>
+        ))}
+      </nav>
+    </>
+  );
+}
+
+export default function ChromeNav() {
+  const pathname = usePathname();
+  if (isCornerPath(pathname)) return null;
+  return <ChromeNavShell pathname={pathname} />;
+}

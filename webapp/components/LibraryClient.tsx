@@ -1,0 +1,259 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import { useAuth } from "@/lib/auth";
+import { CERT_ORDER, CERTS } from "@/lib/certs";
+import { activeEntitlements, isPlus } from "@/lib/entitlements";
+import {
+  filterLibrary,
+  itemAccess,
+  type LibraryItem,
+  type LibraryItemType,
+} from "@/lib/library";
+import { formatReviewDate } from "@/lib/reviewed";
+import type { CertSlug } from "@/lib/types";
+
+/**
+ * VDOC-2 — the /library client: smart search + certification/topic
+ * filtering + private favorites over the account library.
+ *
+ * Favorites persist per account server-side (/api/member/favorites,
+ * migration 0009) — they follow the member across devices, and a
+ * star the server didn't keep is never shown as saved: a failed
+ * write reverts the star and says so.
+ */
+export default function LibraryClient({ items }: { items: LibraryItem[] }) {
+  const { user, entitlements, ready } = useAuth();
+  const [query, setQuery] = useState("");
+  const [cert, setCert] = useState<CertSlug | "all">("all");
+  const [type, setType] = useState<LibraryItemType | "all">("all");
+  const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [favorites, setFavorites] = useState<ReadonlySet<string>>(new Set());
+  const [favError, setFavError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!user) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetch("/api/member/favorites");
+        if (res.ok) {
+          const data = (await res.json()) as { favorites: string[] };
+          if (!cancelled) setFavorites(new Set(data.favorites));
+        }
+      } catch {
+        // favorites stay empty this view; the stars still work on click
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [user]);
+
+  const ownedSlugs = useMemo(
+    () => new Set(activeEntitlements(entitlements).map((e) => e.productSlug)),
+    [entitlements],
+  );
+  const plus = isPlus(entitlements);
+  const types = useMemo(
+    () => [...new Set(items.map((i) => i.type))].sort(),
+    [items],
+  );
+  const shown = useMemo(
+    () => filterLibrary(items, favorites, { query, cert, type, favoritesOnly }),
+    [items, favorites, query, cert, type, favoritesOnly],
+  );
+
+  async function toggleFavorite(item: LibraryItem) {
+    setFavError(null);
+    const isFav = favorites.has(item.key);
+    const next = new Set(favorites);
+    if (isFav) next.delete(item.key);
+    else next.add(item.key);
+    setFavorites(next);
+    try {
+      const res = isFav
+        ? await fetch(`/api/member/favorites?key=${encodeURIComponent(item.key)}`, {
+            method: "DELETE",
+          })
+        : await fetch("/api/member/favorites", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ key: item.key }),
+          });
+      if (!res.ok) throw new Error("save failed");
+      const data = (await res.json()) as { favorites: string[] };
+      setFavorites(new Set(data.favorites));
+    } catch {
+      setFavorites(favorites);
+      setFavError("That favorite didn't save — check your connection and try again.");
+    }
+  }
+
+  if (!ready) return <p className="lede">Stand by — loading your library…</p>;
+
+  if (!user) {
+    return (
+      <div className="form-card">
+        <p className="lede" style={{ fontSize: "1.02rem" }}>
+          Your library lives in your account. A free account opens the member shelf — every
+          desk&apos;s 15-question sample, the calculators, the Lab — and keeps everything you
+          buy in one place, labeled clearly, free or paid.
+        </p>
+        <p style={{ marginTop: 18 }}>
+          <Link className="btn" href="/signup">
+            Create your free account
+          </Link>{" "}
+          <Link className="btn alt" href="/login">
+            Log in
+          </Link>
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <div className="card" style={{ marginBottom: 18 }}>
+        <div className="field">
+          <label htmlFor="libSearch">Search your library</label>
+          <input
+            id="libSearch"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Try a certification, a topic (occupant load), or a tool…"
+          />
+        </div>
+        <div className="cert-checks" role="group" aria-label="Filter by certification">
+          <button
+            type="button"
+            className={cert === "all" ? "gbtn" : "gbtn alt"}
+            onClick={() => setCert("all")}
+          >
+            All certifications
+          </button>
+          {CERT_ORDER.map((slug) => (
+            <button
+              key={slug}
+              type="button"
+              className={cert === slug ? "gbtn" : "gbtn alt"}
+              onClick={() => setCert(slug)}
+            >
+              <span className="cert-dot" style={{ background: CERTS[slug].accent }} />{" "}
+              {CERTS[slug].short}
+            </button>
+          ))}
+        </div>
+        <div style={{ display: "flex", gap: 16, flexWrap: "wrap", marginTop: 12 }}>
+          <div className="field" style={{ margin: 0 }}>
+            <label htmlFor="libType">Kind</label>
+            <select
+              id="libType"
+              value={type}
+              onChange={(e) => setType(e.target.value as LibraryItemType | "all")}
+            >
+              <option value="all">Everything</option>
+              {types.map((t) => (
+                <option key={t} value={t}>
+                  {t}
+                </option>
+              ))}
+            </select>
+          </div>
+          <label className="cert-check" style={{ alignSelf: "end" }}>
+            <input
+              type="checkbox"
+              checked={favoritesOnly}
+              onChange={(e) => setFavoritesOnly(e.target.checked)}
+            />
+            ★ Favorites only
+          </label>
+        </div>
+        <p className="cite" style={{ marginTop: 10 }}>
+          {shown.length} of {items.length} items · {favorites.size} favorite
+          {favorites.size === 1 ? "" : "s"}
+        </p>
+        {favError && (
+          <p className="form-error" role="alert">
+            {favError}
+          </p>
+        )}
+      </div>
+
+      {shown.length === 0 ? (
+        <div className="card">
+          <p>
+            {favoritesOnly && !query
+              ? "No favorites yet — star anything in your library and it pins here."
+              : "Nothing in your library matches that search. Try a certification name, a topic, or clear the filters."}
+          </p>
+        </div>
+      ) : (
+        <div className="cards">
+          {shown.map((item) => {
+            const access = itemAccess(item, ownedSlugs, plus);
+            const isFav = favorites.has(item.key);
+            const reviewDate = item.bankReview ? formatReviewDate(item.bankReview.date) : null;
+            return (
+              <article key={item.key} className="card">
+                <span className="status">
+                  {item.type}
+                  {item.cert ? ` · ${CERTS[item.cert].short}` : ""}
+                </span>
+                <h3 style={{ fontSize: "1.08rem" }}>{item.title}</h3>
+                <p className="cite">
+                  {access.has
+                    ? access.via && access.via !== "PLUS"
+                      ? `✅ Yours — via ${access.via}`
+                      : access.via === "PLUS"
+                        ? "⭐ Yours — with PLUS"
+                        : item.access === "member"
+                          ? "✅ On your member shelf"
+                          : "✅ Owned"
+                    : item.access === "plus"
+                      ? "⭐ Opens with PLUS"
+                      : item.access === "member"
+                        ? "Member shelf"
+                        : "Not yet yours"}
+                </p>
+                {reviewDate && (
+                  <p className="cite">Question bank last reviewed {reviewDate}.</p>
+                )}
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 12,
+                    alignItems: "center",
+                    flexWrap: "wrap",
+                    marginTop: 10,
+                  }}
+                >
+                  {access.has ? (
+                    item.doors.map((d) => (
+                      <Link key={d.href + d.label} href={d.href}>
+                        {d.label}
+                      </Link>
+                    ))
+                  ) : (
+                    <Link href={item.catalogHref}>See it in the catalog →</Link>
+                  )}
+                  <button
+                    type="button"
+                    className="gbtn alt"
+                    aria-pressed={isFav}
+                    aria-label={isFav ? `Remove ${item.title} from favorites` : `Favorite ${item.title}`}
+                    onClick={() => void toggleFavorite(item)}
+                  >
+                    {isFav ? "★ Favorited" : "☆ Favorite"}
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}

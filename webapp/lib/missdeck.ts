@@ -1,7 +1,16 @@
+import {
+  initialDifficulty,
+  initialStability,
+  reviewFsrs,
+  type FsrsRating,
+  type FsrsState,
+} from "./fsrs";
+import { clampDueToExam, retentionTargetFor } from "./retention-target";
+
 /**
  * The Miss Deck + Run Autopsy (IBS-5 / GF-2 / COMP2-2, Oct 18, 2026) —
  * the webapp mirror of the site's missdeck.js (PDMiss) and the app's
- * PDMiss (app.js): one ladder, one classifier, one artifact, every
+ * PDMiss (app.js): one pile, one classifier, one artifact, every
  * surface.
  *
  * IBS-5: every miss from every graded run flows AUTOMATICALLY into the
@@ -9,14 +18,57 @@
  * device-local (pd_missdeck_v1, shared with the static site on the
  * same origin — the house pattern for device state: pd_diag_<cert>,
  * pd_qotd_streak_v1, the Lab keys). Entries are whole questions, keyed
- * "<cert>:<questionId>". The SCHEDULING SEMANTICS are the retention
- * engine's own RD-3 ladder, unchanged (lib/retention.ts is NOT forked;
- * the ladder numbers are reused): a miss lands at stage 0, due +1d; a
- * correct re-answer AT the due interval advances +3d (stage 1), then
- * +7d (stage 2), then graduates out; a wrong re-answer re-arms stage
- * 0 due +1d; a correct answer BEFORE the due day changes nothing.
- * Dedupe is the engine's rule: an existing entry re-arms, never
- * duplicates.
+ * "<cert>:<questionId>".
+ *
+ * SCHEDULING — FSRS-6 (Rail #44, Oct 27, 2026; ruled CREATE at the
+ * seat, Oct 26, 2026): the RD-3 ladder (+1d/+3d/+7d, graduate at stage
+ * 2) is RETIRED for this deck. Scheduling is the FSRS-6 memory model
+ * (lib/fsrs.ts, a verified port of open-spaced-repetition/py-fsrs):
+ * every event — a graded miss, a deck re-answer — is an FSRS review
+ * rated from the answer itself (a miss or a wrong re-answer is
+ * Again/1; a correct re-answer is Good/3 — the deck's answers are
+ * binary, so the rating is binary; the four-grade refinement was NOT
+ * taken). Each entry carries its FSRS state (stability, difficulty,
+ * last review day) and its `due` is the model's whole-day interval
+ * projected onto a local day string, so every existing reader of the
+ * pile (due lists, the Next-Rep Rail's due count) reads the same
+ * shape as before. A correct re-answer whose computed interval
+ * reaches FSRS_RETIRE_INTERVAL_DAYS retires the entry from the pile —
+ * FSRS itself has no graduation; the pile's leave-when-spaced-out
+ * contract is kept as a Desk rule on top of the model, named here so
+ * it is never mistaken for an FSRS behavior. A correct re-answer
+ * BEFORE the due day is no longer a no-op (the ladder's "early" rule
+ * died with the ladder): it is a real review at its true elapsed
+ * days, and the model reschedules from it.
+ *
+ * R-7 RETENTION TARGETS (FSRS × Miss Deck Fusion, adopted at the
+ * seat Oct 27, 2026; lib/retention-target.ts): scheduling events
+ * resolve the member's desired-retention target at serve time from
+ * their declared exam date (Profile.examDate) — 0.90 standing,
+ * 0.93 inside the final 21 days — and no due day extends past
+ * exam date − 1 day while the exam is ahead. The context is
+ * OPTIONAL at every entry point: a caller that passes no exam date
+ * gets exactly the pre-fusion behavior (standing 0.90, no clamp),
+ * so un-wired surfaces and the audit harnesses are unmoved. A
+ * target change never rewrites a stored due: the promise stands,
+ * and the next event schedules under the then-current target.
+ * State treatment: entries' FSRS state and stored dues are
+ * preserved whole — the fusion changes the interval a NEW event
+ * computes, never the history already recorded.
+ *
+ * MIGRATION (no silent change): ladder-era entries carry no FSRS
+ * state. On first load under this engine each such entry gains a
+ * state synthesized from its ladder position — stage 0 → a fresh
+ * Again card (S = w[0], D = D0(Again)); stage 1 → S = 3, the ladder
+ * interval it was sitting on, D = D0(Good); stage 2 → S = 7,
+ * D = D0(Good) — and its stored `due` day is preserved EXACTLY:
+ * migration never moves a due date. From the first real event on,
+ * the state is the model's own. The legacy `stage` field is still
+ * written as a coarse mirror of the current interval so older
+ * readers of the shared store see a sane stage; scheduling truth is
+ * `fsrs` + `due`, never the mirror.
+ * Dedupe is the engine's rule: an existing entry takes the lapse,
+ * never duplicates.
  *
  * GF-2: classification uses ONLY signals the run actually carries —
  * per-question dwell vs. the run's pace budget, whether the desk is an
@@ -26,9 +78,10 @@
  * but no current bank carries distractor-level tags, so classify()
  * never returns it — that restraint is the feature.
  *
- * COMP2-2: the autopsy is a titled, saveable, printable artifact; the
- * latest snapshot per cert is kept under pd_autopsy_<cert> for the
- * profile's library shelf.
+ * COMP2-2: the autopsy is a titled, saveable artifact, read
+ * in-portal only (its print path was removed under the Oct 20, 2026
+ * boundary — Phase 2 Lane C); the latest snapshot per cert is kept
+ * under pd_autopsy_<cert> for the profile's library shelf.
  */
 
 export type MissClass = "lookup" | "knowledge" | "pacing" | "misread" | "unclassified";
@@ -154,10 +207,21 @@ export interface MissEntry {
   citation: string | null;
   domain: string;
   cls: MissClass;
+  /**
+   * Legacy RD-3 ladder stage. Since Rail #44 this is a WRITE-ONLY
+   * MIRROR (a coarse bucket of the current FSRS interval) kept so
+   * older readers of the shared store see a sane stage. It drives
+   * nothing: scheduling truth is `fsrs` + `due`.
+   */
   stage: number;
   due: string;
   misses: number;
   lastDay: string;
+  /**
+   * The entry's FSRS-6 state (Rail #44). Absent on ladder-era
+   * entries until loadMissStore migrates them (see the header).
+   */
+  fsrs?: FsrsState;
   /** Call Your Shot mark from the graded miss that filed this entry
    *  (absent on entries filed before the mark existed, and on misses
    *  from flows that carry no mark). */
@@ -187,10 +251,70 @@ export function keyOf(cert: string, qid: string): string {
   return `${cert}:${qid}`;
 }
 
+/**
+ * A correct re-answer retires its entry from the pile when the
+ * FSRS-computed next interval reaches this many days (Rail #44).
+ * FSRS has no graduation concept; this is the Desk's pile contract
+ * kept on top of the model — a named constant so the rule is one
+ * visible line, never buried in the transition code.
+ */
+export const FSRS_RETIRE_INTERVAL_DAYS = 30;
+
+/** The legacy `stage` mirror: a coarse bucket of the current
+ *  interval (0 ≈ due again within a day or two, 1 ≈ inside the
+ *  week, 2 ≈ spaced further out). Display compat only. */
+export function stageMirror(intervalDays: number): number {
+  return intervalDays <= 1 ? 0 : intervalDays <= 4 ? 1 : 2;
+}
+
+/**
+ * Synthesize an FSRS state for a ladder-era entry from its ladder
+ * position (migration, Rail #44 — see the header). The entry's `due`
+ * is NOT touched: migration preserves the promised due day exactly.
+ */
+export function synthesizeFsrs(e: MissEntry): FsrsState {
+  const stage = e.stage ?? 0;
+  const misses = e.misses || 1;
+  return {
+    s: stage >= 2 ? 7 : stage === 1 ? 3 : initialStability(1),
+    d: stage >= 1 ? initialDifficulty(3) : initialDifficulty(1),
+    lastDay: e.lastDay || e.due,
+    reps: misses + stage,
+    lapses: misses,
+  };
+}
+
+/** Return the entry's FSRS state, synthesizing it in place when the
+ *  entry predates the FSRS engine. */
+export function ensureFsrs(e: MissEntry): FsrsState {
+  if (!e.fsrs) e.fsrs = synthesizeFsrs(e);
+  return e.fsrs;
+}
+
 export function loadMissStore(): MissStore {
   if (typeof window === "undefined") return {};
   try {
-    return (JSON.parse(localStorage.getItem(MISS_STORE_KEY) ?? "null") as MissStore) || {};
+    const raw = localStorage.getItem(MISS_STORE_KEY);
+    if (!raw) return {};
+    const store = (JSON.parse(raw) as MissStore) || {};
+    // Migration discipline: ladder-era entries gain synthesized FSRS
+    // state on first load; the migrated store is persisted back so
+    // the synthesis happens once, audibly, not on every read.
+    let migrated = false;
+    for (const k of Object.keys(store)) {
+      if (!store[k].fsrs) {
+        store[k].fsrs = synthesizeFsrs(store[k]);
+        migrated = true;
+      }
+    }
+    if (migrated) {
+      try {
+        localStorage.setItem(MISS_STORE_KEY, JSON.stringify(store));
+      } catch {
+        // storage unavailable — the in-memory store still migrated
+      }
+    }
+    return store;
   } catch {
     return {};
   }
@@ -204,14 +328,33 @@ export function saveMissStore(store: MissStore): void {
   }
 }
 
-/** The IBS-5 feed. Returns the number of NEW entries added. */
-export function addMisses(items: MissItem[], today: string): number {
+/**
+ * The scheduling context a caller may pass (R-7): the member's
+ * declared exam date (Profile.examDate, YYYY-MM-DD) or null. Absent
+ * context = the pre-fusion behavior exactly (standing 0.90 target,
+ * no exam clamp).
+ */
+export interface ScheduleCtx {
+  examDate?: string | null;
+}
+
+/** The IBS-5 feed. Returns the number of NEW entries added.
+ *  A graded miss is an FSRS review event rated Again: for a new
+ *  entry it is the card's first event (S = w[0], due tomorrow — the
+ *  same landing the ladder gave); for an existing entry it is a
+ *  lapse at its true elapsed days, and the model re-spaces it.
+ *  Under R-7 the event's interval is computed at the member's
+ *  serve-time retention target and the due day is clamped to the
+ *  exam calendar when a context is passed. */
+export function addMisses(items: MissItem[], today: string, ctx?: ScheduleCtx): number {
   if (!items.length) return 0;
   const store = loadMissStore();
+  const target = retentionTargetFor(ctx?.examDate, today);
   let added = 0;
   for (const it of items) {
     const k = keyOf(it.cert, it.qid);
     const prev = store[k];
+    const { state, intervalDays } = reviewFsrs(prev ? ensureFsrs(prev) : null, 1, today, target);
     store[k] = {
       cert: it.cert,
       qid: it.qid,
@@ -222,10 +365,11 @@ export function addMisses(items: MissItem[], today: string): number {
       citation: it.citation || null,
       domain: it.domain || "",
       cls: it.cls || "unclassified",
-      stage: 0,
-      due: addDays(today, 1),
+      stage: stageMirror(intervalDays),
+      due: clampDueToExam(addDays(today, intervalDays), ctx?.examDate, today),
       misses: prev ? (prev.misses || 1) + 1 : 1,
       lastDay: today,
+      fsrs: state,
       // The latest mark wins when the miss carries one; a miss from a
       // flow with no mark never erases a mark already on the entry.
       ...(isShot(it.shot) ? { shot: it.shot } : isShot(prev?.shot) ? { shot: prev.shot } : {}),
@@ -250,40 +394,44 @@ export function dueCount(store: MissStore, today: string): number {
   return dueEntries(store, today).length;
 }
 
-export type ReviewOutcome = "advanced" | "graduated" | "early" | "rearmed" | "missing";
+export type ReviewOutcome = "advanced" | "graduated" | "rearmed" | "missing";
 
-/** A re-answer inside the miss-deck review run — the RD-3 ladder. */
+/**
+ * A re-answer inside the miss-deck review run — an FSRS-6 review
+ * event (Rail #44): correct rates Good, wrong rates Again, and the
+ * model re-spaces the entry from its own history at the true elapsed
+ * days. There is no "early" outcome anymore: a re-answer before the
+ * due day is a real review (at elapsed 0 it lands on the model's
+ * same-day short-term branch), never a silent no-op. A correct
+ * re-answer whose new interval reaches FSRS_RETIRE_INTERVAL_DAYS
+ * retires the entry from the pile ("graduated"). Under R-7 the
+ * review runs at the member's serve-time retention target when a
+ * context is passed; the retire rule still keys on the model's
+ * computed interval, and the stored due is exam-clamped after.
+ */
 export function reviewAnswer(
   store: MissStore,
   key: string,
   correct: boolean,
   today: string,
+  ctx?: ScheduleCtx,
 ): ReviewOutcome {
   const e = store[key];
   if (!e) return "missing";
-  let out: ReviewOutcome;
-  if (!correct) {
-    e.stage = 0;
-    e.due = addDays(today, 1);
-    out = "rearmed";
-  } else if (e.due && e.due <= today) {
-    if (e.stage >= 2) {
-      delete store[key];
-      out = "graduated";
-    } else if (e.stage === 1) {
-      e.stage = 2;
-      e.due = addDays(today, 7);
-      out = "advanced";
-    } else {
-      e.stage = 1;
-      e.due = addDays(today, 3);
-      out = "advanced";
-    }
-  } else {
-    out = "early";
+  const rating: FsrsRating = correct ? 3 : 1;
+  const target = retentionTargetFor(ctx?.examDate, today);
+  const { state, intervalDays } = reviewFsrs(ensureFsrs(e), rating, today, target);
+  if (correct && intervalDays >= FSRS_RETIRE_INTERVAL_DAYS) {
+    delete store[key];
+    saveMissStore(store);
+    return "graduated";
   }
+  e.fsrs = state;
+  e.stage = stageMirror(intervalDays);
+  e.due = clampDueToExam(addDays(today, intervalDays), ctx?.examDate, today);
+  e.lastDay = today;
   saveMissStore(store);
-  return out;
+  return correct ? "advanced" : "rearmed";
 }
 
 /* ---------- fixes (GF-2: max 3, drills deep-linked, no paid pointer) ---------- */
@@ -353,6 +501,19 @@ export interface AutopsySnapshot {
   weakestDomain: string | null;
   misses: AutopsyMiss[];
   fixes: AutopsyFix[];
+  /**
+   * By-book split for the two IBC-module tracks (FI-I / FI-II): the
+   * run's scored items divided by source book — 2021 IBC vs IFC/other
+   * (lib/ibc.ts's bookOf labels) — each book's correct/total named, the
+   * module test's chapterSplit rule carried to the full-track autopsy:
+   * the split is reported, never hidden. Present only when the run
+   * actually carried IBC items; snapshots saved before this field
+   * existed lack it and the autopsy renders without the line.
+   */
+  bookSplit?: {
+    ibc: { total: number; correct: number };
+    other: { total: number; correct: number };
+  } | null;
 }
 
 export function saveSnapshot(cert: string, snap: AutopsySnapshot): void {
@@ -367,7 +528,21 @@ export function loadSnapshot(cert: string): AutopsySnapshot | null {
   if (typeof window === "undefined") return null;
   try {
     const v = localStorage.getItem(SNAP_PREFIX + cert);
-    return v ? (JSON.parse(v) as AutopsySnapshot) : null;
+    if (!v) return null;
+    const snap = JSON.parse(v) as AutopsySnapshot;
+    // F-1 rider (seat ruling, Oct 25, 2026 — recompute on read; stored
+    // snapshots are never rewritten): a snapshot saved before the
+    // grading fence carries the whole timed bank as its total (102)
+    // for a 50-question Timed Run. The snapshot's own by-book split was
+    // fenced to the run's scored set when it was built, so its two
+    // totals ARE the run's size — where they sum below the stored
+    // total, the readout renders the fenced total. The stored JSON is
+    // left exactly as saved; only the returned copy changes.
+    if (snap.bookSplit) {
+      const runTotal = snap.bookSplit.ibc.total + snap.bookSplit.other.total;
+      if (runTotal > 0 && runTotal < snap.total) return { ...snap, total: runTotal };
+    }
+    return snap;
   } catch {
     return null;
   }
@@ -401,7 +576,7 @@ export function groupByDomain<T extends { domain: string }>(misses: T[]): { doma
   return order.map((d) => ({ domain: d, misses: by.get(d)! }));
 }
 
-/** The tutor pre-load text (GF-2) — Desk Check language throughout. */
+/** The tutor pre-load text (GF-2) — Tool Roll language throughout. */
 export function tutorSeedText(snap: AutopsySnapshot): string {
   const counts = {} as Record<string, number>;
   for (const m of snap.misses) counts[m.cls] = (counts[m.cls] || 0) + 1;

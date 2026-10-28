@@ -17,7 +17,28 @@ import { supabaseConfigured } from "../auth.supabase";
  *    may TUTOR_PROVIDER=mock force the mock for test rigs.
  */
 
-export const PROMPT_VERSION = 1;
+/**
+ * The prompt configuration version — the Tutor Gate's drift
+ * fingerprint reads it as its prompt leg. v2 (Oct 27, 2026): the N-2
+ * runtime conform of the O-1 settlement — a second system-prompt
+ * configuration now exists (the answer-and-label variant the service
+ * assembles for below-floor study turns: lib/tutor/guard.ts
+ * ANSWER_AND_LABEL_NOTE) and the service's below-floor branch
+ * answers under it. The standing prompt's own text is unchanged; the
+ * version moves because the prompt configuration the tutor can be
+ * served under has changed — exactly what the fingerprint exists to
+ * catch. (Mechanism, corrected at the N-2 merge conform per the
+ * Independent Verify's NOTE N-1: this version is write-stamped on
+ * cached explanation rows, but no read path compares a cached row's
+ * promptVersion — the explanation cache (lib/tutor/cache.ts)
+ * invalidates on bankHash alone. The version's consumers are the
+ * gate fingerprint, whose drift hook resets the streak on a version
+ * move, and the gate runner's packet display. The bump's proven
+ * effect is that fingerprint/drift reset; no stale content can
+ * result, because the explain path's prompt is byte-identical
+ * across the bump.)
+ */
+export const PROMPT_VERSION = 2;
 
 export function tutorEnabled(): boolean {
   const v = (process.env.TUTOR_ENABLED ?? "").toLowerCase();
@@ -65,6 +86,32 @@ export function planModel(): string {
 export function monthlyBudgetUsd(): number {
   const n = Number(process.env.TUTOR_MONTHLY_BUDGET_USD ?? "50");
   return Number.isFinite(n) && n >= 0 ? n : 50;
+}
+
+/**
+ * The Tutor Gate's eval identities — the ONE source of truth for
+ * "this user is the gate, not a student" (spec §5; F-2 cure, Oct 26,
+ * 2026). Both consumers read this function: the service
+ * (lib/tutor/usage.ts — eval spend is excluded from the student
+ * budget guard) and the gate runner (its run-cost read over these
+ * ids). The built-in list is the gate's DEV identities, matching
+ * EVAL_USERS in scripts/tutor-gate/gate-lib.mjs (a gate proof pins
+ * the two together). Production: the sitting creates the production
+ * eval profile and registers its id via TUTOR_EVAL_USER_IDS
+ * (comma-separated) — env-provided, never invented in code.
+ */
+export const DEV_EVAL_USER_IDS: readonly string[] = [
+  "eval-tutor-gate-owner",
+  "eval-tutor-gate-partial",
+  "eval-tutor-gate-free",
+];
+
+export function evalUserIds(): string[] {
+  const fromEnv = (process.env.TUTOR_EVAL_USER_IDS ?? "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return fromEnv.length ? [...new Set(fromEnv)] : [...DEV_EVAL_USER_IDS];
 }
 
 /** Daily chat caps by tier — the DECIDED tiering (spec §2.6). Env overrides

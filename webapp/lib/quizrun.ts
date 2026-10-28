@@ -1,7 +1,7 @@
 import type { PublicQuestion } from "./types";
 
 /**
- * Per-run shuffling for the paid practice sets (Exam System + Exam Sim).
+ * Per-run shuffling for the paid practice sets (Exam System + Timed Run).
  *
  * Design (Retention audit F1/F2 fix, Oct 17, 2026): the run is a pure
  * function of (questions, seed). The practice pages render at request time

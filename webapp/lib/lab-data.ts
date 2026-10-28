@@ -7,9 +7,9 @@ export interface LabPart { id: string; name: string; x: number; y: number; seg: 
 export interface LabStep { id: string; name: string; why: string }
 export interface LabCloser { q: string; o: string[]; a: number; n: string; app?: boolean; id?: string; domain?: string }
 export interface LabProvenance { authority: string; source: string; closers: string }
-export interface LabPack { id: string; kind: string; pathway: string; tier: string; title: string; pair: string; pairline: string; blurb: string; vb: string; art: string; segments: { id: string; name: string; box: string }[]; modes: string[]; domain: string; parts?: LabPart[]; steps?: LabStep[]; closer: LabCloser[]; provenance: LabProvenance }
+export interface LabPack { id: string; kind: string; pathway: string; tier: string; title: string; pair: string; pairline: string; jobskillsline?: string; blurb: string; vb: string; art: string; segments: { id: string; name: string; box: string }[]; modes: string[]; domain: string; pass?: string; parts?: LabPart[]; steps?: LabStep[]; closer: LabCloser[]; provenance: LabProvenance }
 export interface LabGate { id: string; name: string; fn: string; x: number; y: number; x2: number; y2: number }
-export interface LabCircuit { id: string; pathway: string; tier: string; title: string; pair: string; pairline: string; blurb: string; domain: string; gates: LabGate[]; closer: LabCloser[]; provenance: LabProvenance }
+export interface LabCircuit { id: string; pathway: string; tier: string; title: string; pair: string; pairline: string; blurb: string; domain: string; pass?: string; gates: LabGate[]; closer: LabCloser[]; provenance: LabProvenance }
 export interface LabRadioField { id: string; element: string; label: string; options: string[]; truth: number | number[]; multi?: boolean }
 export interface LabRadio { id: string; pathway: string; tier: string; title: string; pair: string; pairline: string; brief: string; scene: string; fields: LabRadioField[]; model: string; notes: string; domain: string; provenance: LabProvenance }
 export interface LabBottleModel { cylinderPsi: number; liters: number; alarmPsi: number; rates: Record<string, number>; rateLabels: Record<string, string> }
@@ -17,7 +17,20 @@ export interface LabBottleZone { id: string; name: string; x: number; y: number 
 export interface LabBottleLeg { a: string; b: string; secs: number; rate: string }
 export interface LabBottleCard { id: string; zone: string; label: string; detail: string; secs: number; rate: string; need: boolean; repeat: boolean; finds?: string }
 export interface LabBottle { id: string; pathway: string; tier: string; title: string; pair: string; pairline: string; blurb: string; domain: string; scene: string; model: LabBottleModel; dragFactor: number; dragRate: string; zones: LabBottleZone[]; art: string; legs: LabBottleLeg[]; cards: LabBottleCard[]; provenance: LabProvenance }
-export interface LabSlice { packs: LabPack[]; circuits: LabCircuit[]; radios: LabRadio[]; bottles: LabBottle[]; heartGate: string }
+export interface LabTriagePatient { id: string; name: string; steps: string[]; cat: string; step: string | null; why: string }
+export interface LabTriage { id: string; pathway: string; tier: string; title: string; pair: string; pairline: string; blurb: string; domain: string; patients: LabTriagePatient[]; provenance: LabProvenance }
+export interface LabFindEl { id: string; name: string; x: number; y: number; room: string; violation: boolean; cite: string; why: string }
+export interface LabPlan { id: string; kind: string; pathway: string; tier: string; title: string; pair: string; pairline: string; jobskillsline?: string; blurb: string; vb: string; art: string; segments: { id: string; name: string; box: string }[]; modes: string[]; domain: string; parts: LabFindEl[]; closer: LabCloser[]; provenance: LabProvenance }
+export interface LabBeatChoice { t: string; out: string; good: boolean }
+export interface LabBeat { prompt: string; banner: string; choices: LabBeatChoice[] }
+export interface LabMayday { id: string; pathway: string; tier: string; title: string; pair: string; pairline: string; brief: string; shouldcall: number; beats: LabBeat[]; fields: LabRadioField[]; model: string; debrief: string[]; domain: string; provenance: LabProvenance }
+export interface LabSide { id: string; name: string; art: string; obs: string }
+export interface LabSizeup { id: string; pathway: string; tier: string; title: string; pair: string; pairline: string; brief: string; scene?: string; archetype: string; location: string; sides: LabSide[]; fields: LabRadioField[]; model: string; notes: string; smokeNote: string; domain: string; provenance: LabProvenance }
+export interface LabStudio { archetypes: { id: string; name: string; built: boolean; note?: string }[]; smokes: { id: string; label: string; note: string }[]; conditions: { id: string; label: string }[]; rule: string }
+export interface LabKitCard { id: string; name: string; form: string; does: string; give: string; never: string; dose: string; check: string; tags: string[]; source: string }
+export interface LabKitRound { id: string; drug: string; patient: string; call: string[]; truth: number; reveal: string; dose?: string[]; doseTruth?: number }
+export interface LabKit { id: string; pathway: string; tier: string; title: string; pair: string; pairline: string; brief: string; scene: string; domain: string; pass?: string; scope: string; cards: LabKitCard[]; rounds: LabKitRound[]; notes: string; provenance: LabProvenance }
+export interface LabSlice { packs: LabPack[]; circuits: LabCircuit[]; radios: LabRadio[]; bottles: LabBottle[]; triages: LabTriage[]; plans: LabPlan[]; maydays: LabMayday[]; sizeups: LabSizeup[]; kits: LabKit[]; studio: LabStudio; heartGate: string }
 
 export const LAB_MEMBER: LabSlice = {
  "packs": [
@@ -609,6 +622,308 @@ export const LAB_MEMBER: LabSlice = {
     "source": "Pairs to the EMT trauma and splinting skills stations",
     "closers": "Authored inline in gen_lab.py — no bank ID, no pinpoint citation; UNTRACED — held under Eric's reserved Lab accuracy pass (Lab batch gate)."
    }
+  },
+  {
+   "id": "heart",
+   "kind": "label",
+   "pathway": "emt",
+   "tier": "member",
+   "title": "Anatomy Lab — The Heart: Name the Part",
+   "pair": "SUBSTRATE",
+   "pairline": "Builds the cardiovascular anatomy the EMT patient-assessment and CPR/AED work tests hands-on — names, jobs, and flow here; compressions, the AED, and patient care are proven on a manikin, with an evaluator.",
+   "blurb": "Fifteen parts, one loop: name the chambers, the four valves, and the great vessels — then trace which side carries oxygen-poor blood and which side carries it rich. Schematic teaching art, drawn for the Desk: the heart's left and right are shown in mirror, the way you face a patient.",
+   "vb": "0 0 400 300",
+   "art": "<path d=\"M200 58 V18\" stroke=\"#22262A\" stroke-width=\"10\"/><path d=\"M168 52 q-34 -26 -58 -6 q-14 12 -8 30\" fill=\"none\" stroke=\"#22262A\" stroke-width=\"9\"/><path d=\"M238 50 q26 -20 44 -8\" fill=\"none\" stroke=\"#2563EB\" stroke-width=\"8\"/><path d=\"M96 118 q-22 -4 -34 4 M96 140 q-22 2 -32 10\" stroke=\"#B3271E\" stroke-width=\"5\" fill=\"none\"/><path d=\"M200 52 C150 30 96 62 88 118 C80 172 118 224 158 256 L186 282 L214 256 C254 224 292 172 284 118 C276 62 250 30 200 52 Z\" fill=\"#F7E8E4\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M196 70 V250\" stroke=\"#5A6570\" stroke-width=\"4\"/><path d=\"M196 148 H282 M196 148 H92\" stroke=\"#5A6570\" stroke-width=\"2.5\"/><path d=\"M238 148 q10 12 0 24 M160 148 q-10 12 0 24\" stroke=\"#B3271E\" stroke-width=\"3\" fill=\"none\"/><path d=\"M214 282 V292\" stroke=\"#22262A\" stroke-width=\"7\"/>",
+   "segments": [
+    {
+     "id": "vessels",
+     "name": "Great vessels segment",
+     "box": "40 0 320 150"
+    },
+    {
+     "id": "right",
+     "name": "Right side segment",
+     "box": "175 55 205 240"
+    },
+    {
+     "id": "left",
+     "name": "Left side segment",
+     "box": "55 55 205 240"
+    }
+   ],
+   "modes": [
+    "learn",
+    "drill",
+    "recall",
+    "apply",
+    "timed"
+   ],
+   "domain": "Anatomy — Cardiovascular",
+   "pass": "eric-ruled-correct-to-the-book",
+   "parts": [
+    {
+     "id": "svc",
+     "name": "Superior vena cava",
+     "x": 205,
+     "y": 30,
+     "seg": "vessels",
+     "why": "The large vein entering the top of the right atrium.",
+     "fn": "Returns oxygen-poor blood from the head, neck, arms, and upper chest to the right atrium.",
+     "apply": {
+      "q": "Blood is returning from the arms and head toward the heart. Which vessel delivers it to the right atrium?",
+      "note": "The superior vena cava — the upper body's venous return, emptying into the top of the right atrium."
+     }
+    },
+    {
+     "id": "ivc",
+     "name": "Inferior vena cava",
+     "x": 214,
+     "y": 284,
+     "seg": "vessels",
+     "why": "The large vein entering the bottom of the right atrium.",
+     "fn": "Returns oxygen-poor blood from the legs, abdomen, and lower body to the right atrium.",
+     "apply": {
+      "q": "Venous blood from the legs is arriving at the heart. Which vessel carries that final stretch?",
+      "note": "The inferior vena cava — the lower body's return, entering the right atrium from below."
+     }
+    },
+    {
+     "id": "ra",
+     "name": "Right atrium",
+     "x": 262,
+     "y": 112,
+     "seg": "right",
+     "why": "The heart's upper-right receiving chamber (on your left, facing the patient).",
+     "fn": "Collects oxygen-poor blood from both venae cavae and passes it through the tricuspid valve into the right ventricle.",
+     "apply": {
+      "q": "A blood cell has just entered the heart from the vena cava. Which chamber is it standing in?",
+      "note": "The right atrium — the receiving chamber for all systemic venous return."
+     }
+    },
+    {
+     "id": "tricuspid",
+     "name": "Tricuspid valve",
+     "x": 240,
+     "y": 158,
+     "seg": "right",
+     "why": "The three-cusp valve between the right atrium and the right ventricle.",
+     "fn": "Opens to fill the right ventricle, then closes so ventricular contraction pushes blood toward the lungs — not back into the atrium.",
+     "apply": {
+      "q": "The right ventricle contracts and no blood slips backward into the atrium. Which valve made sure of that?",
+      "note": "The tricuspid valve — it seals the right atrium off while the ventricle ejects."
+     }
+    },
+    {
+     "id": "rv",
+     "name": "Right ventricle",
+     "x": 252,
+     "y": 208,
+     "seg": "right",
+     "why": "The heart's lower-right pumping chamber.",
+     "fn": "Pumps oxygen-poor blood through the pulmonary valve into the pulmonary artery — the short trip to the lungs.",
+     "apply": {
+      "q": "Which chamber does the pushing that sends blood to the lungs?",
+      "note": "The right ventricle — the pulmonary circuit's pump."
+     }
+    },
+    {
+     "id": "pulmvalve",
+     "name": "Pulmonary valve",
+     "x": 232,
+     "y": 74,
+     "seg": "right",
+     "why": "The semilunar valve at the exit of the right ventricle.",
+     "fn": "Opens as the right ventricle ejects into the pulmonary artery, then snaps shut so blood cannot fall back into the ventricle.",
+     "apply": {
+      "q": "Blood has left the right ventricle but must not return between beats. Which valve holds it out?",
+      "note": "The pulmonary (semilunar) valve — the right ventricle's one-way exit door."
+     }
+    },
+    {
+     "id": "pulma",
+     "name": "Pulmonary artery",
+     "x": 272,
+     "y": 44,
+     "seg": "vessels",
+     "why": "The great vessel leaving the right side of the heart for the lungs.",
+     "fn": "The body's exception: an artery carrying oxygen-poor blood — arteries are named for carrying blood away from the heart, not for its oxygen content.",
+     "apply": {
+      "q": "A vessel carries oxygen-poor blood away from the heart. Name it — and say why it is still an artery.",
+      "note": "The pulmonary artery — 'artery' names the direction (away from the heart), not the oxygen level."
+     }
+    },
+    {
+     "id": "pulmveins",
+     "name": "Pulmonary veins",
+     "x": 92,
+     "y": 128,
+     "seg": "vessels",
+     "why": "The veins returning blood from the lungs to the left atrium (four in the body; the pair is drawn here).",
+     "fn": "Carry oxygen-rich blood — the mirror exception: veins named for carrying blood toward the heart, whatever its oxygen content.",
+     "apply": {
+      "q": "Oxygen-rich blood is on its way back from the lungs. Which vessels deliver it to the left atrium?",
+      "note": "The pulmonary veins — toward the heart, so veins, even carrying the richest blood in the circuit."
+     }
+    },
+    {
+     "id": "la",
+     "name": "Left atrium",
+     "x": 138,
+     "y": 112,
+     "seg": "left",
+     "why": "The heart's upper-left receiving chamber (on your right, facing the patient).",
+     "fn": "Receives oxygen-rich blood from the pulmonary veins and passes it through the mitral valve into the left ventricle.",
+     "apply": {
+      "q": "Fresh from the lungs, a blood cell enters the heart's second receiving chamber. Which one?",
+      "note": "The left atrium — where the pulmonary circuit hands off to the systemic pump."
+     }
+    },
+    {
+     "id": "mitral",
+     "name": "Mitral (bicuspid) valve",
+     "x": 164,
+     "y": 158,
+     "seg": "left",
+     "why": "The two-cusp valve between the left atrium and the left ventricle — the heart's only bicuspid valve.",
+     "fn": "Opens to fill the left ventricle, then closes against the highest pressures in the heart so ejection goes out the aorta, not back into the atrium.",
+     "apply": {
+      "q": "The left ventricle fills from the atrium above it. Which valve did the blood just pass?",
+      "note": "The mitral (bicuspid) valve — two cusps, between left atrium and left ventricle."
+     }
+    },
+    {
+     "id": "lv",
+     "name": "Left ventricle",
+     "x": 142,
+     "y": 210,
+     "seg": "left",
+     "why": "The heart's lower-left pumping chamber — its thickest-walled chamber.",
+     "fn": "Pumps oxygen-rich blood through the aortic valve into the aorta, at pressures that must reach every tissue in the body.",
+     "apply": {
+      "q": "Why is one ventricle's wall so much thicker than the other's?",
+      "note": "The left ventricle's — it pumps against the whole systemic circuit, not just the short loop to the lungs."
+     }
+    },
+    {
+     "id": "aorticvalve",
+     "name": "Aortic valve",
+     "x": 186,
+     "y": 82,
+     "seg": "left",
+     "why": "The semilunar valve at the exit of the left ventricle.",
+     "fn": "Opens as the left ventricle ejects into the aorta, then closes to hold the pressure head that keeps blood moving between beats.",
+     "apply": {
+      "q": "Blood is leaving the left ventricle for the body and must not fall back. Which valve is on guard?",
+      "note": "The aortic (semilunar) valve — the left ventricle's one-way exit."
+     }
+    },
+    {
+     "id": "aorta",
+     "name": "Aorta",
+     "x": 138,
+     "y": 40,
+     "seg": "vessels",
+     "why": "The body's largest artery, arching out of the top of the heart.",
+     "fn": "Receives every drop the left ventricle ejects and branches it to the whole body — the systemic circuit's main trunk.",
+     "apply": {
+      "q": "Every tissue downstream is fed from one great vessel leaving the heart. Name it.",
+      "note": "The aorta — the left ventricle's output, branched to the entire body."
+     }
+    },
+    {
+     "id": "septum",
+     "name": "Septum",
+     "x": 198,
+     "y": 188,
+     "seg": "left",
+     "why": "The muscular wall dividing the heart's right and left sides.",
+     "fn": "Keeps oxygen-poor and oxygen-rich blood from mixing — the two circuits share a pump housing, never a stream.",
+     "apply": {
+      "q": "What stops the right side's oxygen-poor blood from mixing with the left side's rich blood?",
+      "note": "The septum — the wall between the two sides of the heart."
+     }
+    },
+    {
+     "id": "apex",
+     "name": "Apex",
+     "x": 188,
+     "y": 278,
+     "seg": "left",
+     "why": "The heart's pointed lower tip, formed by the left ventricle.",
+     "fn": "Points down and to the patient's left; it is where the heartbeat is felt strongest against the chest wall.",
+     "apply": {
+      "q": "You feel for the strongest heartbeat low on the left chest. Which landmark are you over?",
+      "note": "The apex — the left ventricle's tip, down and left."
+     }
+    }
+   ],
+   "closer": [
+    {
+     "q": "Blood returning from the body enters the heart at the:",
+     "o": [
+      "Left atrium, through the pulmonary veins",
+      "Right atrium, through the venae cavae",
+      "Left ventricle, through the aorta",
+      "Right ventricle, through the pulmonary artery"
+     ],
+     "a": 1,
+     "n": "Systemic venous return ends at the right atrium — the venae cavae are its doors.",
+     "app": true
+    },
+    {
+     "q": "The pulmonary artery is the exception students trip on because it:",
+     "o": [
+      "Carries oxygen-rich blood to the lungs",
+      "Carries oxygen-poor blood — arteries are named for direction away from the heart",
+      "Has no valves at its base",
+      "Returns blood to the left atrium"
+     ],
+     "a": 1,
+     "n": "Artery = away from the heart. The pulmonary artery carries oxygen-poor blood to the lungs; the pulmonary veins carry the rich blood back.",
+     "app": true
+    },
+    {
+     "q": "In the correct order, blood leaving the right ventricle passes next through the:",
+     "o": [
+      "Tricuspid valve",
+      "Mitral valve",
+      "Pulmonary valve into the pulmonary artery",
+      "Aortic valve into the aorta"
+     ],
+     "a": 2,
+     "n": "Right ventricle → pulmonary (semilunar) valve → pulmonary artery → lungs. The atrioventricular valves (tricuspid, mitral) sit behind the ventricles, not ahead of them.",
+     "app": true
+    },
+    {
+     "q": "The left ventricle's wall is the thickest in the heart because it:",
+     "o": [
+      "Stores the most blood",
+      "Pumps against the resistance of the entire systemic circuit",
+      "Contains the heart's pacemaker",
+      "Receives the pulmonary veins"
+     ],
+     "a": 1,
+     "n": "Same volume, far greater resistance: the systemic circuit is the whole body, the pulmonary circuit is two lungs next door.",
+     "app": true
+    },
+    {
+     "q": "A patient's chest pain radiates to the jaw with nausea and sweating. The circuit this pack traces matters to that call because:",
+     "o": [
+      "The pain proves a valve has failed",
+      "The heart muscle itself depends on that circuit's output — coronary flow rides the aorta",
+      "Chest pain is not an EMT call",
+      "The septum blocks pain signals"
+     ],
+     "a": 1,
+     "n": "The coronary arteries branch from the aorta first: the pump's own muscle lives on the circuit it drives — the anatomy behind the chest-pain call.",
+     "app": false
+    }
+   ],
+   "provenance": {
+    "authority": "National EMS Education Standards / NREMT EMT Test Plan — anatomy (cardiovascular system)",
+    "source": "Pairs to the EMT patient-assessment and CPR/AED skills work — heart anatomy and flow are the knowledge under the chest-pain and arrest calls",
+    "closers": "Authored inline in gen_lab.py — no bank ID; content conformed line-by-line Oct 21, 2026 to AAOS Emergency Care and Transportation of the Sick and Injured, 12th ed., Ch. 7 (Anatomy and Physiology — cardiovascular system) under Eric's ruling — ruled by Eric as correct-to-the-book, team-executed + checker-verified (record: hidden_files/CONFORMANCE - Heart Circuit + Name-the-Part - EMT Book - 2026-10-21.md); pass: eric-ruled-correct-to-the-book in the data"
+   }
   }
  ],
  "circuits": [
@@ -719,10 +1034,10 @@ export const LAB_MEMBER: LabSlice = {
      "domain": "Primary Assessment",
      "q": "You find an unresponsive 40-year-old man on his couch. He is breathing slowly with loud snoring sounds and has no history of trauma. The snoring most likely indicates:",
      "o": [
-      "Fluid in the lower airways",
-      "A complete foreign body obstruction",
+      "Fluid in the lower airways, collecting in the alveoli and producing the snoring sound as air moves past it",
+      "A complete foreign body obstruction, with the object lodged at the vocal cords and blocking all airflow",
       "His tongue has fallen back and is partially blocking his airway",
-      "Swelling of the vocal cords"
+      "Swelling of the vocal cords, narrowing the upper airway until the tissues vibrate as he breathes"
      ],
      "a": 2,
      "n": "In an unresponsive patient without muscle tone, the tongue falls against the back of the throat and produces snoring respirations. The fix is mechanical: open the airway with a head tilt–chin lift and keep it open, with an adjunct as needed. Fluids produce gurgling; a complete obstruction is silent."
@@ -758,10 +1073,10 @@ export const LAB_MEMBER: LabSlice = {
      "domain": "Primary Assessment",
      "q": "A 19-year-old who overdosed is breathing 6 times per minute with shallow, barely visible chest rise. His SpO₂ is 84%. Your partner reaches for a nonrebreather mask. The better intervention is to:",
      "o": [
-      "Agree — a nonrebreather at 15 L/min will correct the hypoxia",
+      "Agree — a nonrebreather at 15 L/min will correct the hypoxia, since it delivers the highest oxygen concentration",
       "Assist his ventilations with a bag-valve mask connected to oxygen",
-      "Apply a nasal cannula so he is not disturbed",
-      "Sit him upright and coach deeper breaths"
+      "Apply a nasal cannula at a low flow so he is not disturbed, and let his own breathing recover on its own",
+      "Sit him upright, coach him to breathe more deeply, and reassess his rate in five minutes before doing more"
      ],
      "a": 1,
      "n": "A mask only delivers oxygen to a patient who is moving air. At 6 shallow breaths a minute, his problem is ventilation, not just oxygenation — he needs you to breathe for him with a BVM and high-flow oxygen. A nonrebreather on an inadequately breathing patient is one of the most tested traps in this domain."
@@ -784,6 +1099,217 @@ export const LAB_MEMBER: LabSlice = {
     "authority": "National EMS Education Standards + AHA Guidelines for CPR & ECC (2025), via the live EMT bank",
     "source": "Gate Circuit on the EMT oxygen-administration teaching line — pairs to the BVM Ventilation and Oxygen Administration stations",
     "closers": "TRACED — closer items drawn verbatim from the live EMT bank by ID (emt-002, emt-003, emt-005, emt-008, emt-009), enforced by this generator's circuit validator"
+   }
+  },
+  {
+   "id": "heartcircuit",
+   "pathway": "emt",
+   "tier": "member",
+   "title": "Gate Circuit — The Heart Circuit",
+   "pair": "SUBSTRATE",
+   "pairline": "Builds the knowledge the EMT patient-assessment and CPR/AED stations test hands-on — the circuit here; compressions, the AED, and patient care are proven on a manikin, with an evaluator.",
+   "blurb": "Ride one blood cell around the whole loop: in from the body oxygen-poor, through the right heart to the lungs, back rich, and out the left heart to the body again. Name each gate to open it — and watch the blood's state flip at the lungs.",
+   "domain": "Primary Assessment",
+   "pass": "eric-ruled-correct-to-the-book",
+   "gates": [
+    {
+     "id": "venousreturn",
+     "name": "Systemic veins (vena cavae)",
+     "fn": "Where the ride starts: oxygen-poor blood returns from the whole body through the superior and inferior vena cavae. From here to the lungs, every gate runs oxygen-poor.",
+     "x": 330,
+     "y": 35,
+     "x2": 60,
+     "y2": 40
+    },
+    {
+     "id": "ratrium",
+     "name": "Right atrium",
+     "fn": "The heart's first receiving chamber. It collects the venous return, then contracts to push it onward into the ventricle below — a receiving chamber, not the main pump; the ventricle does the heavy pushing.",
+     "x": 305,
+     "y": 85,
+     "x2": 110,
+     "y2": 90
+    },
+    {
+     "id": "tricuspid",
+     "name": "Tricuspid valve",
+     "fn": "The three-cusp gate between right atrium and right ventricle. It opens to fill the ventricle, then closes so the squeeze goes forward, never back.",
+     "x": 275,
+     "y": 115,
+     "x2": 70,
+     "y2": 150
+    },
+    {
+     "id": "rventricle",
+     "name": "Right ventricle",
+     "fn": "The right pump. It squeezes the oxygen-poor blood onward — a short, low-pressure trip, because the lungs are next door.",
+     "x": 235,
+     "y": 155,
+     "x2": 130,
+     "y2": 200
+    },
+    {
+     "id": "pulmvalve",
+     "name": "Pulmonary semilunar valve",
+     "fn": "The right ventricle's one-way exit. It opens on the squeeze and snaps shut between beats so blood cannot fall back.",
+     "x": 195,
+     "y": 120,
+     "x2": 200,
+     "y2": 160
+    },
+    {
+     "id": "pulmart",
+     "name": "Pulmonary artery",
+     "fn": "The circuit's famous exception: an artery carrying oxygen-poor blood. Arteries are named for carrying blood away from the heart — this one carries it to the lungs.",
+     "x": 155,
+     "y": 80,
+     "x2": 180,
+     "y2": 90
+    },
+    {
+     "id": "lungs",
+     "name": "Lungs",
+     "fn": "THE FLIP. In the lungs' capillaries the blood drops off carbon dioxide and loads oxygen — the cell that leaves here is oxygen-rich, and every gate from here to the body runs rich.",
+     "x": 75,
+     "y": 55,
+     "x2": 250,
+     "y2": 50
+    },
+    {
+     "id": "pulmveins",
+     "name": "Pulmonary veins",
+     "fn": "Oxygen-rich blood rides the pulmonary veins back to the heart — veins, because they carry blood toward the heart, whatever its oxygen content.",
+     "x": 70,
+     "y": 185,
+     "x2": 330,
+     "y2": 90
+    },
+    {
+     "id": "latrium",
+     "name": "Left atrium",
+     "fn": "The second receiving chamber. It collects the oxygen-rich return from the lungs and passes it down to the heart's main pump.",
+     "x": 130,
+     "y": 205,
+     "x2": 300,
+     "y2": 160
+    },
+    {
+     "id": "mitral",
+     "name": "Mitral (bicuspid) valve",
+     "fn": "The two-cusp gate between left atrium and left ventricle — the heart's only bicuspid valve. It closes against the highest pressures in the heart.",
+     "x": 170,
+     "y": 175,
+     "x2": 240,
+     "y2": 200
+    },
+    {
+     "id": "lventricle",
+     "name": "Left ventricle",
+     "fn": "The main pump — the thickest-walled chamber in the heart. Its squeeze must push blood through the entire body, so it is built for pressure.",
+     "x": 215,
+     "y": 210,
+     "x2": 170,
+     "y2": 235
+    },
+    {
+     "id": "aorticvalve",
+     "name": "Aortic semilunar valve",
+     "fn": "The left ventricle's one-way exit. It opens on the squeeze, then closes to hold the pressure that keeps blood moving between beats.",
+     "x": 260,
+     "y": 175,
+     "x2": 90,
+     "y2": 220
+    },
+    {
+     "id": "aorta",
+     "name": "Aorta",
+     "fn": "The body's largest artery. Every drop the left ventricle ejects enters here and branches to the whole body — the coronary arteries to the heart muscle itself come first.",
+     "x": 305,
+     "y": 150,
+     "x2": 200,
+     "y2": 235
+    },
+    {
+     "id": "body",
+     "name": "Body (systemic circulation)",
+     "fn": "Delivery: the tissues take the oxygen and load the carbon dioxide, and the blood leaves oxygen-poor for the veins — which is exactly where this circuit began. The loop never stops.",
+     "x": 350,
+     "y": 215,
+     "x2": 340,
+     "y2": 225
+    }
+   ],
+   "closer": [
+    {
+     "id": "emt-010",
+     "domain": "Patient Treatment & Transport",
+     "q": "A 58-year-old man complains of crushing substernal chest pressure radiating to his jaw, with nausea and sweating. His blood pressure is 128/82 and he has no allergies. Along with oxygen as needed and rapid transport, the EMT-level medication you should give (per protocol) is:",
+     "o": [
+      "Oral glucose gel",
+      "His nitroglycerin first, before any other medication",
+      "An epinephrine auto-injector",
+      "Chewable aspirin, 162–325 mg"
+     ],
+     "a": 3,
+     "n": "This is a textbook acute coronary syndrome presentation. Chewed aspirin — given early, if he is not allergic and hasn't just taken it — is the EMT intervention that changes outcomes, because it limits clot growth. Nitroglycerin may follow under protocol, glucose is for a diabetic emergency he isn't having, and epinephrine belongs to anaphylaxis."
+    },
+    {
+     "id": "emt-011",
+     "domain": "Primary Assessment",
+     "q": "You begin CPR on an adult in cardiac arrest. High-quality compressions for an adult require a rate and depth of:",
+     "o": [
+      "80–100 per minute; at least 1 inch deep",
+      "120–140 per minute; at least 3 inches deep",
+      "As fast as possible; depth does not matter in the first minutes",
+      "100–120 per minute; 2 to 2.4 inches deep"
+     ],
+     "a": 3,
+     "n": "AHA adult standards: compress 100–120 times per minute, 2 to 2.4 inches deep, allow full chest recoil, and keep interruptions under 10 seconds. Too slow or shallow starves the brain; too deep or fast injures the patient and wrecks recoil."
+    },
+    {
+     "id": "emt-013",
+     "domain": "Patient Treatment & Transport",
+     "q": "A 64-year-old man with chest pain has his own prescribed nitroglycerin. His systolic blood pressure is 118. Before assisting him with a dose, you learn he took sildenafil (Viagra) about 12 hours ago. You should:",
+     "o": [
+      "Not assist with the nitroglycerin and transport promptly",
+      "Assist with the nitroglycerin — 12 hours is long enough",
+      "Give half a tablet to reduce the risk",
+      "Assist only if his pain reaches 10 out of 10"
+     ],
+     "a": 0,
+     "n": "Nitroglycerin combined with erectile-dysfunction drugs can cause a severe, dangerous drop in blood pressure. Recent use of these medications is a hard contraindication to assisting with nitro — within 24 hours for sildenafil and vardenafil, 48 hours for tadalafil in standard national teaching, with local protocol governing — and there is no \"half dose\" workaround at the EMT level. Transport and notify the hospital."
+    },
+    {
+     "id": "emt-014",
+     "domain": "Patient Treatment & Transport",
+     "q": "Your crew achieves return of spontaneous circulation (ROSC) in a 70-year-old cardiac arrest patient. She remains unresponsive with a pulse of 88 and respirations of 8 per minute. Your post-ROSC priorities include:",
+     "o": [
+      "Supporting her ventilations and titrating oxygen to an SpO₂ of about 90–98%",
+      "Ventilating rapidly at 24 breaths per minute — well above her own rate of 8 — to clear carbon dioxide and protect her injured brain from acidosis",
+      "Placing her on a nonrebreather at 15 L/min regardless of her SpO₂, since more oxygen is always safer after an arrest",
+      "Sitting her upright in a semi-reclined position to protect her airway while her own breathing recovers"
+     ],
+     "a": 0,
+     "n": "After ROSC the brain is injured and fragile: support breathing (she's only breathing 8 times a minute), and titrate oxygen to normal levels — the current AHA post-ROSC target is an SpO₂ of 90–98%, and prolonged SpO₂ of 100% on high-flow oxygen is associated with worse outcomes, and hyperventilating her blows off CO₂ and drops cerebral blood flow. She stays supine for transport."
+    },
+    {
+     "id": "emt-018",
+     "domain": "Primary Assessment",
+     "q": "During a witnessed adult cardiac arrest, the AED advises a shock, which you deliver. Immediately after the shock you should:",
+     "o": [
+      "Check for a pulse for up to 30 seconds, since a successful shock should have restored a perfusing rhythm",
+      "Resume chest compressions at once and continue CPR for about 2 minutes before re-analysis",
+      "Ventilate the patient 10 times before resuming compressions, to re-oxygenate the blood the shock has just organized",
+      "Wait for the AED to advise the next step before touching the patient, so its analysis is not disturbed"
+     ],
+     "a": 1,
+     "n": "Even a successful shock leaves the heart stunned and not yet pumping effectively. Compressions resume immediately — pulse checks and pauses cost coronary perfusion. The AED will prompt re-analysis after roughly 2 minutes of CPR."
+    }
+   ],
+   "provenance": {
+    "authority": "National EMS Education Standards + AHA Guidelines for CPR & ECC (2025), via the live EMT bank",
+    "source": "Gate Circuit on the EMT circulation teaching line (Lab design amendment A-1/A-2) — pairs to the EMT patient-assessment and CPR/AED stations; gate misses are domain-tagged to Primary Assessment, closer misses to their bank items' own domains (Primary Assessment / Patient Treatment & Transport, per A-2f)",
+    "closers": "TRACED — closer items drawn verbatim from the live EMT bank by ID (emt-010, emt-011, emt-013, emt-014, emt-018), enforced by this generator's circuit validator and re-verified verbatim Oct 21, 2026; gate copy conformed line-by-line Oct 21, 2026 to AAOS Emergency Care and Transportation of the Sick and Injured, 12th ed., Ch. 7 (Anatomy and Physiology — cardiovascular system) under Eric's ruling — ruled by Eric as correct-to-the-book, team-executed + checker-verified (record: hidden_files/CONFORMANCE - Heart Circuit + Name-the-Part - EMT Book - 2026-10-21.md); pass: eric-ruled-correct-to-the-book in the data"
    }
   }
  ],
@@ -1067,7 +1593,767 @@ export const LAB_MEMBER: LabSlice = {
    }
   }
  ],
- "heartGate": "The Working Heart — the Desk's animated blood-flow maze — is in final accuracy review and opens when it passes. It does not ship ahead of that pass."
+ "triages": [
+  {
+   "id": "triage1",
+   "pathway": "emt",
+   "tier": "member",
+   "title": "Triage Sort — START, Card by Card",
+   "pair": "SUBSTRATE",
+   "pairline": "Builds the triage knowledge the EMT Assessment—Medical and Assessment—Trauma stations test hands-on. No triage/MCI station is claimed — this is the algorithm, practiced until the steps are automatic.",
+   "blurb": "Thirty patients, one algorithm: walk R-P-M (respirations, perfusion, mental status), tap the category, and learn the step that decided it. Learn mode carries the algorithm coach; the MCI set runs all thirty against the clock of your own making. START is taught here — your local protocol governs on the day.",
+   "domain": "EMT — Triage (START)",
+   "patients": [
+    {
+     "id": "t01",
+     "name": "Man, 40s — walking toward you, holding a bleeding forearm",
+     "steps": [
+      "He walked to the treatment area on his own.",
+      "Bleeding is controlled with direct pressure."
+     ],
+     "cat": "green",
+     "step": null,
+     "why": "START's first question sorts him: everyone who can walk is GREEN (minor) at the first pass, whatever the injury looks like."
+    },
+    {
+     "id": "t02",
+     "name": "Woman, 30s — not walking; you open her airway and she does not breathe",
+     "steps": [
+      "She is not breathing.",
+      "You reposition her airway — still no breathing."
+     ],
+     "cat": "black",
+     "step": "R",
+     "why": "No breathing after airway positioning in an MCI = BLACK (expectant/deceased under START). The algorithm spends your hands where breathing can be saved."
+    },
+    {
+     "id": "t03",
+     "name": "Man, 20s — not walking, breathing at 36/min",
+     "steps": [
+      "Respirations are 36 per minute.",
+      "Radial pulse is present."
+     ],
+     "cat": "red",
+     "step": "R",
+     "why": "Respirations over 30 = RED at the R step. You never reach P or M — the first failed step decides."
+    },
+    {
+     "id": "t04",
+     "name": "Teen — not walking, breathing 24/min, no radial pulse, weak carotid",
+     "steps": [
+      "Respirations 24/min.",
+      "No radial pulse; capillary refill about 4 seconds."
+     ],
+     "cat": "red",
+     "step": "P",
+     "why": "R passes (under 30), P fails: absent radial pulse / refill over 2 seconds = RED — perfusion is the deciding step."
+    },
+    {
+     "id": "t05",
+     "name": "Woman, 50s — not walking, breathing 20/min, radial pulse strong, cannot follow commands",
+     "steps": [
+      "Respirations 20/min.",
+      "Radial pulse present, refill under 2 seconds.",
+      "She moans but cannot follow a simple command."
+     ],
+     "cat": "red",
+     "step": "M",
+     "why": "R and P pass; M fails. Altered mentation under START = RED."
+    },
+    {
+     "id": "t06",
+     "name": "Man, 60s — not walking, breathing 18/min, radial pulse present, follows commands, broken leg",
+     "steps": [
+      "Respirations 18/min.",
+      "Radial pulse present, refill fast.",
+      "Follows commands; complains of leg pain."
+     ],
+     "cat": "yellow",
+     "step": null,
+     "why": "Walks through R-P-M clean but cannot walk — YELLOW (delayed): real injuries, stable physiology, waits behind the reds."
+    },
+    {
+     "id": "t07",
+     "name": "Child, ~6 — carried in by a bystander, limp, not breathing",
+     "steps": [
+      "The child is not breathing when set down.",
+      "You open the airway — still no breathing. (JumpSTART-flagged card: a pulse check comes next under JumpSTART.)"
+     ],
+     "cat": "black",
+     "step": "R",
+     "why": "Under START this reads black; the card flags the JumpSTART difference for children: check for a pulse, and if present give rescue breaths before tagging. Local protocol governs pediatric triage — the flag is the lesson."
+    },
+    {
+     "id": "t08",
+     "name": "Man, 30s — walked away from the vehicle, now sitting, dizzy, pale",
+     "steps": [
+      "He walked to the curb (walking wounded at first pass).",
+      "On re-triage: respirations 26, radial pulse weak, slow to answer."
+     ],
+     "cat": "yellow",
+     "step": null,
+     "why": "First pass made him GREEN by walking; re-triage is standing practice — borderline presentations get re-sorted as resources arrive. His R-P-M still passes, injuries unclear: YELLOW at re-triage. Triage is a loop, not a label."
+    },
+    {
+     "id": "t09",
+     "name": "Woman, 20s — screaming, not walking, breathing fast",
+     "steps": [
+      "Respirations 34/min.",
+      "She is screaming and moving air well."
+     ],
+     "cat": "red",
+     "step": "R",
+     "why": "Noise is not a downgrade: respirations over 30 still tag RED at the R step. The algorithm counts rate, not volume."
+    },
+    {
+     "id": "t10",
+     "name": "Man, 70s — not walking, breathing 12/min, radial pulse present, follows commands",
+     "steps": [
+      "Respirations 12/min.",
+      "Radial pulse present.",
+      "Follows commands, airway clear."
+     ],
+     "cat": "yellow",
+     "step": null,
+     "why": "Slow is not a START failure — the R threshold is rate over 30. R-P-M passes; he cannot walk: YELLOW."
+    },
+    {
+     "id": "t11",
+     "name": "Man, 45s — major bleeding from the thigh, bystander holding pressure",
+     "steps": [
+      "A tourniquet has been placed by a bystander; bleeding is slowing.",
+      "Respirations 28/min, radial pulse present, follows commands."
+     ],
+     "cat": "yellow",
+     "step": null,
+     "why": "Life-threat bleeding control is START's one permitted intervention before tagging. With bleeding controlled and R-P-M passing, he is YELLOW — and rechecked often."
+    },
+    {
+     "id": "t12",
+     "name": "Woman, 40s — trapped, not breathing after airway opened, pulse absent",
+     "steps": [
+      "Not breathing after airway positioning.",
+      "No pulse found."
+     ],
+     "cat": "black",
+     "step": "R",
+     "why": "Apneic after airway opening with no pulse = BLACK. The hard tag is the algorithm protecting the salvageable many."
+    },
+    {
+     "id": "t13",
+     "name": "Man, 25s — walking, minor cuts, anxious, wants to leave",
+     "steps": [
+      "He is walking and talking.",
+      "Wounds are superficial."
+     ],
+     "cat": "green",
+     "step": null,
+     "why": "Walking = GREEN. The walking wounded are a resource and a re-triage pool, not an afterthought."
+    },
+    {
+     "id": "t14",
+     "name": "Teen — not walking, respirations 28, capillary refill 3 seconds",
+     "steps": [
+      "Respirations 28/min.",
+      "Capillary refill about 3 seconds; radial pulse faint."
+     ],
+     "cat": "red",
+     "step": "P",
+     "why": "R passes at 28; P fails on refill over 2 seconds. Borderline numbers are decided by the step, not by feel."
+    },
+    {
+     "id": "t15",
+     "name": "Woman, 60s — not walking, breathing 16, pulse present, answers name only after delay",
+     "steps": [
+      "Respirations 16/min.",
+      "Radial pulse present, refill normal.",
+      "She cannot follow 'squeeze my fingers' — stares, does not respond to commands."
+     ],
+     "cat": "red",
+     "step": "M",
+     "why": "M is about following commands, not about being awake. Eyes open + no command-following = RED at M."
+    },
+    {
+     "id": "t16",
+     "name": "Man, 50s — burns to face, singed nasal hair, hoarse, breathing 26",
+     "steps": [
+      "Respirations 26/min, hoarse voice.",
+      "Radial pulse present; follows commands."
+     ],
+     "cat": "red",
+     "step": null,
+     "why": "R-P-M mechanically passes toward yellow — and airway burns are the borderline exception experienced triage officers upgrade: a swelling airway is a red problem arriving early. This card is tagged RED with its reason printed: algorithm first, upgrade for a named threat, never a vibe."
+    },
+    {
+     "id": "t17",
+     "name": "Woman, 30s — not walking, shallow breathing 8/min",
+     "steps": [
+      "Respirations 8/min and shallow.",
+      "Radial pulse present."
+     ],
+     "cat": "red",
+     "step": "R",
+     "why": "Critically slow respirations with poor depth fail the spirit and the practice of the R step — inadequate breathing is RED. (Strict START counts >30; real algorithms and protocols treat inadequate rate/depth as immediate — local protocol governs.)"
+    },
+    {
+     "id": "t18",
+     "name": "Man, 35s — walking wounded, impaled object in cheek, talking clearly",
+     "steps": [
+      "He walked in, talking.",
+      "Impaled object stable, airway clear."
+     ],
+     "cat": "green",
+     "step": null,
+     "why": "Walking still governs the first pass: GREEN, with the object stabilized and the re-triage flag set."
+    },
+    {
+     "id": "t19",
+     "name": "Child, ~9 — not walking, respirations 30, refill 2 seconds, crying, follows commands",
+     "steps": [
+      "Respirations right at 30/min.",
+      "Refill about 2 seconds.",
+      "Crying, consolable, follows commands."
+     ],
+     "cat": "yellow",
+     "step": null,
+     "why": "Every value sits on its border and none crosses: rate not over 30, refill not over 2, M passes. YELLOW — the borderline card that punishes rounding."
+    },
+    {
+     "id": "t20",
+     "name": "Man, 55s — chest pain, not walking, respirations 22, pulse present, follows commands",
+     "steps": [
+      "Respirations 22/min.",
+      "Radial pulse present.",
+      "Follows commands; grey, sweaty, clutching his chest."
+     ],
+     "cat": "yellow",
+     "step": null,
+     "why": "R-P-M passes: YELLOW by algorithm. Chest pain earns him the front of the yellow line and early reassessment — priority inside a category is judgment; the category is the algorithm's."
+    },
+    {
+     "id": "t21",
+     "name": "Woman, 25s — not walking, respirations 32, pulse present",
+     "steps": [
+      "Respirations 32/min.",
+      "Radial pulse present, mentation clear."
+     ],
+     "cat": "red",
+     "step": "R",
+     "why": "Clear mentation does not rescue a failed R. First failed step decides: RED."
+    },
+    {
+     "id": "t22",
+     "name": "Man, 65s — not walking, respirations 20, no radial pulse, refill delayed",
+     "steps": [
+      "Respirations 20/min.",
+      "No radial pulse palpable; refill delayed."
+     ],
+     "cat": "red",
+     "step": "P",
+     "why": "The perfusion step is the whole call here: RED at P."
+    },
+    {
+     "id": "t23",
+     "name": "Teen — walked to you, then fainted; now awake, respirations 20, pulse present",
+     "steps": [
+      "Walking at first contact.",
+      "Fainted once; now awake, R-P-M passing."
+     ],
+     "cat": "yellow",
+     "step": null,
+     "why": "Walking made the first tag GREEN; a faint is new information — re-triage moves him to YELLOW. Tags change when patients do."
+    },
+    {
+     "id": "t24",
+     "name": "Man, 40s — both legs injured, not walking, respirations 18, pulse strong, alert",
+     "steps": [
+      "Respirations 18/min.",
+      "Strong radial pulse.",
+      "Alert, follows commands."
+     ],
+     "cat": "yellow",
+     "step": null,
+     "why": "Serious injury + passing R-P-M = YELLOW. Delayed does not mean minor — it means stable enough to wait behind reds."
+    },
+    {
+     "id": "t25",
+     "name": "Woman, 70s — not walking, respirations 28, refill 1 second, follows commands",
+     "steps": [
+      "Respirations 28/min.",
+      "Refill 1 second.",
+      "Follows commands."
+     ],
+     "cat": "yellow",
+     "step": null,
+     "why": "All three steps pass at honest borderline values: YELLOW. Borderline-weighted sets exist to teach exactly this discipline."
+    },
+    {
+     "id": "t26",
+     "name": "Man, 30s — not walking, gasping occasionally, airway open",
+     "steps": [
+      "Agonal gasps only.",
+      "No effective breathing after airway opening."
+     ],
+     "cat": "black",
+     "step": "R",
+     "why": "Agonal gasps are not breathing under the algorithm: BLACK at R."
+    },
+    {
+     "id": "t27",
+     "name": "Woman, 45s — not walking, respirations 24, pulse present, vomited once, now follows commands",
+     "steps": [
+      "Respirations 24/min.",
+      "Radial pulse present.",
+      "Follows commands between retching."
+     ],
+     "cat": "yellow",
+     "step": null,
+     "why": "R-P-M passes: YELLOW — with an airway watch riding on the tag; categories sort, they do not sedate clinical attention."
+    },
+    {
+     "id": "t28",
+     "name": "Man, 20s — severed fingers wrapped, walking, respirations normal",
+     "steps": [
+      "Walking, talking, pressure on the dressing.",
+      "Respirations and mentation unremarkable."
+     ],
+     "cat": "green",
+     "step": null,
+     "why": "Walking wounded: GREEN — and the amputated parts travel with the system, tagged and cooled per protocol, not with this card's category."
+    },
+    {
+     "id": "t29",
+     "name": "Child, ~4 — not walking, respirations 38, refill fast, screams at strangers, follows mother's voice",
+     "steps": [
+      "Respirations 38/min (JumpSTART-flagged card).",
+      "Refill fast; follows a familiar voice."
+     ],
+     "cat": "red",
+     "step": "R",
+     "why": "Pediatric rates run higher, and JumpSTART adjusts thresholds — at 38 with the rest passing, the rate still tags RED at R under both. Flagged because children's numbers are not small adults'."
+    },
+    {
+     "id": "t30",
+     "name": "Man, 80s — not walking, respirations 19, pulse present, confused baseline per family",
+     "steps": [
+      "Respirations 19/min.",
+      "Radial pulse present.",
+      "Family says this confusion is his everyday baseline; he cannot follow commands."
+     ],
+     "cat": "red",
+     "step": "M",
+     "why": "The algorithm cannot see baselines: M fails on command-following today, so RED — and the family's note rides the tag for the next clinician. Judgment documents; it does not silently retag."
+    }
+   ],
+   "provenance": {
+    "authority": "START triage algorithm (Simple Triage And Rapid Treatment) as taught on the EMT line; JumpSTART flags printed on pediatric cards",
+    "source": "SUBSTRATE to EMT Assessment stations; no triage/MCI station is claimed (Review §3); local protocol governs — printed in the activity",
+    "closers": "Not a closer set — 30 patient cards with per-card algorithm-step resolutions, authored inline; UNTRACED to a pinpoint citation, held under Eric's reserved Lab accuracy pass (10-card batches, §6)"
+   }
+  }
+ ],
+ "plans": [],
+ "maydays": [],
+ "sizeups": [
+  {
+   "id": "sizeup1",
+   "pathway": "ff1",
+   "tier": "member",
+   "title": "Size-Up Studio — Ranch, Kitchen Fire",
+   "pair": "SUBSTRATE",
+   "pairline": "Builds the size-up knowledge the Firefighter pathway's scene work tests in person — the size-up component pairs SUBSTRATE to the attack/search sheets; the radio-report component is LAB-E's DIRECT pair (FF-I #4). The written size-up's home is job-skills / officer development, labelled as such — no sheet grades a written size-up, and this player never pretends one does.",
+   "brief": "Size-Up Studio — the ranch, fire in the kitchen. Walk all four sides before you report: the form will ask what each side showed.",
+   "archetype": "Single-story ranch",
+   "location": "kitchen",
+   "sides": [
+    {
+     "id": "A",
+     "name": "Side A — front",
+     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#22262A\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M60 118 q30 -18 60 -4 q28 -16 55 -2 q30 -14 55 0 q26 -12 50 2 q24 -8 40 4\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"0.75\"/>",
+     "obs": "Smoke pushing from the eaves across the front. Occupants reported out, on the lawn. Front door center, windows either side."
+    },
+    {
+     "id": "B",
+     "name": "Side B — right",
+     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#22262A\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M292 150 q10 -22 26 -26 M306 152 q12 -18 26 -20\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0.8\"/>",
+     "obs": "Smoke from the kitchen window on this side. A side gate stands open; a gas meter is mounted at the rear corner."
+    },
+    {
+     "id": "C",
+     "name": "Side C — rear",
+     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#22262A\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M60 118 q30 -18 60 -4 q28 -16 55 -2 q30 -14 55 0 q26 -12 50 2 q24 -8 40 4\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"0.75\"/><rect x=\"150\" y=\"170\" width=\"100\" height=\"30\" fill=\"#DCE9F5\" stroke=\"#2563EB\" stroke-width=\"2\"/>",
+     "obs": "Sliding door to a deck. Smoke at the eaves, heaviest over the kitchen end. No fire showing from the rear."
+    },
+    {
+     "id": "D",
+     "name": "Side D — left",
+     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#22262A\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"40\" y=\"150\" width=\"46\" height=\"100\" fill=\"#E8E2D4\" stroke=\"#5A6570\" stroke-width=\"2\"/>",
+     "obs": "Attached garage on this side, door closed, no smoke from the garage. The exposure that matters if the kitchen fire travels."
+    }
+   ],
+   "fields": [
+    {
+     "id": "building",
+     "element": "Building described",
+     "label": "The building",
+     "options": [
+      "One-story single-family residence (ranch)",
+      "Two-story residence",
+      "Garden apartment",
+      "Strip mall"
+     ],
+     "truth": 0
+    },
+    {
+     "id": "sideA",
+     "element": "Side A read",
+     "label": "What Side A showed",
+     "options": [
+      "Smoke pushing from the eaves; occupants reported out",
+      "Flames through the roof",
+      "Nothing showing",
+      "Heavy fire from the front windows"
+     ],
+     "truth": 0
+    },
+    {
+     "id": "sideC",
+     "element": "Side C read",
+     "label": "What Side C showed",
+     "options": [
+      "Smoke at the eaves, heaviest over the kitchen end; deck slider",
+      "Fire showing from the rear door",
+      "A second building involved",
+      "Nothing at all on the rear"
+     ],
+     "truth": 0
+    },
+    {
+     "id": "hazard",
+     "element": "Top life hazard / priority",
+     "label": "Top priority (the prioritization element)",
+     "options": [
+      "Confirm occupants out + protect the search of the room off the kitchen",
+      "Protect the garage exposure first, above all",
+      "Ventilate the roof before any entry",
+      "Establish a water supply before reporting"
+     ],
+     "truth": 0
+    },
+    {
+     "id": "actions",
+     "element": "Actions stated",
+     "label": "What you are doing (all that apply)",
+     "options": [
+      "Stretching a handline to the front door",
+      "Beginning a primary search",
+      "Setting up a defensive master stream",
+      "Laying a supply line"
+     ],
+     "truth": [
+      0,
+      1
+     ],
+     "multi": true
+    },
+    {
+     "id": "needs",
+     "element": "Needs requested",
+     "label": "What you need (all that apply)",
+     "options": [
+      "A truck company for search and ventilation",
+      "A second engine",
+      "Utilities for the gas meter on Side B",
+      "A second alarm"
+     ],
+     "truth": [
+      0,
+      1,
+      2
+     ],
+     "multi": true
+    }
+   ],
+   "model": "Dispatch, Engine 12 on scene. One-story single-family ranch, smoke pushing from the eaves, heaviest over the kitchen end on Side C, working kitchen fire. Occupants reported out. Top priority is confirming the occupants are out and protecting a primary search off the kitchen. Engine 12 is stretching a line to the front door and starting the search. Send a truck company for search and ventilation, a second engine, and utilities for the gas meter on Side B.",
+   "notes": "The four sides each carried one fact the report needed: eaves smoke on A, the kitchen window and the gas meter on B, the heaviest smoke and the deck slider on C, the uninvolved garage — tomorrow's exposure — on D. A size-up that skips a side is a report with a hole the fire will find.",
+   "smokeNote": "Smoke read: dark, pressurized smoke pushing at the eaves = a fire with ventilation-limited growth below it. Velocity lives in the animated inset on the Studio board — a still cannot grade velocity, so no field here scores it (A-5e).",
+   "domain": "Size-up & reports",
+   "provenance": {
+    "authority": "NFPA 1010 (2024) Firefighter I/II JPRs — size-up and the initial report (4.2.3 / 5.1.2 / 5.2.2 line)",
+    "source": "Size-up component SUBSTRATE (no dedicated size-up sheet is enumerated, Review §3 gap action open); report component inherits LAB-E's DIRECT pair; written-size-up home is job-skills/OFF-3, labelled in the pairline",
+    "closers": "Not a closer set — rubric fields carry checkable truths, authored inline; UNTRACED, held under Eric's reserved pass (per-archetype batch, §6)"
+   }
+  }
+ ],
+ "kits": [
+  {
+   "id": "jumpkit1",
+   "pathway": "emt",
+   "tier": "member",
+   "title": "The Jump Kit — Rounds 1: The Chest-Pain Calls",
+   "pair": "SUBSTRATE",
+   "pairline": "Builds the medication-decision knowledge the EMT pathway's bank tests and its skills stations examine — the drugs themselves are given or assisted only under local protocol and medical direction; your agency's list governs what you carry.",
+   "brief": "Three of the kit's drugs earn their keep on one call type: aspirin, nitroglycerin, and oxygen. Learn the three cards cold, then make six calls — several of them are won by keeping the drug in the kit.",
+   "scene": "Chest pain is where the jump kit opens first. Three drugs, three different gates: aspirin is gated by allergy and bleeding, nitro by blood pressure, oxygen by the reading. Run the gates before you reach.",
+   "domain": "EMT — Pharmacology",
+   "pass": "eric-approved",
+   "scope": "Drawn from the National EMS Scope of Practice Model's EMT medication list and the National EMS Education Standards — medications an EMT administers or assists with at this scope: the set this game teaches. Your local protocol and medical direction govern what you actually carry, give, or assist with; services differ.",
+   "cards": [
+    {
+     "id": "aspirin",
+     "name": "Aspirin",
+     "form": "Chewable tablets, 81 mg — the pack in the pouch is four of them.",
+     "does": "Stops platelets from clumping. A heart attack is a clot growing on a torn plaque inside a heart artery; aspirin keeps that clot from recruiting more platelets and growing.",
+     "give": "Chest pain or discomfort suspected to be cardiac — the crushing, sweating, pressure-style pain of acute coronary syndrome.",
+     "never": "Known aspirin or NSAID allergy · active bleeding or a bleeding disorder · he already took a full dose before you arrived (ask first). And nothing by mouth for a patient who can't swallow.",
+     "dose": "162–324 mg by mouth, chewed — the working adult dose is 324 mg (four 81-mg chewables). Chewed, not swallowed whole: chewing gets it working faster.",
+     "check": "Two questions before it leaves the kit: “Are you allergic to aspirin?” and “Are you bleeding anywhere — or have you already taken aspirin?”",
+     "tags": [
+      "allerg",
+      "bleed"
+     ],
+     "source": "AAOS Emergency Care and Transportation of the Sick and Injured, 12th ed. — Pharmacology / cardiac emergencies (working adult dose 324 mg = four 81-mg chewables); National EMS Scope of Practice Model (NHTSA) — EMT: administer aspirin; AHA Guidelines (2025) — ACS: chewed loading dose 162–325 mg"
+    },
+    {
+     "id": "nitro",
+     "name": "Nitroglycerin",
+     "form": "The patient's own prescription — 0.4 mg tablets or spray, carried in its dark bottle.",
+     "does": "Widens the veins. Less blood returns to the heart with each beat, so the heart pumps against less and needs less oxygen — the squeeze pain eases. The same widening is why it drops blood pressure.",
+     "give": "Chest pain of suspected cardiac origin, in a patient who has his own prescribed nitro, with a systolic pressure that can afford the drop.",
+     "never": "Systolic BP under 90–100 (your protocol sets the floor) · an ED drug aboard — sildenafil (Viagra) within about 24 hours, tadalafil (Cialis) within about 48, avanafil (Stendra) within about 12 · suspected head injury · a suspected right-ventricular infarct, or a heart rate that's markedly slow or fast — mostly monitor calls, and nitro can drop these patients hard · already at the max doses, or the pain is gone · not his prescription — EMTs assist with the patient's own.",
+     "dose": "0.4 mg sublingual — one tablet or one spray under the tongue. May repeat every 3–5 minutes to 3 doses total if the pressure holds and the pain persists, per protocol and medical direction.",
+     "check": "Blood pressure first — the systolic, out loud, before every dose. Then: “Is it yours? When did you last take one? Any Viagra, Cialis, or Stendra in the last two days?”",
+     "tags": [
+      "blood pressure",
+      "systolic"
+     ],
+     "source": "AAOS, 12th ed. — Pharmacology / cardiac emergencies; Scope Model — EMT: assist with the patient's own prescribed nitroglycerin; AHA Guidelines (2025) — ACS"
+    },
+    {
+     "id": "oxygen",
+     "name": "Oxygen",
+     "form": "A gas, dosed like a drug: cylinder, regulator, and the delivery device — cannula, mask, or bag-valve mask.",
+     "does": "Raises the oxygen share of every breath, so the blood leaving the lungs carries more of it to the tissues. It treats hypoxia — it does not move air; a patient who isn't breathing needs ventilation, with oxygen attached.",
+     "give": "Hypoxemia, or the work of getting there: SpO2 below target, respiratory distress, shock, chest pain with low readings — titrated to an SpO2 of 94–99%.",
+     "never": "Never withhold it from a hypoxic patient out of fear of the “hypoxic drive” — that myth has kept oxygen from hypoxic patients for decades, and hypoxia is the harm in front of you. The real errors are the two ends: blasting a comfortable 97% patient at 15 liters for no reason, and bagging a patient who is breathing fine on his own.",
+     "dose": "Nasal cannula 1–6 L/min · nonrebreather mask 10–15 L/min · bag-valve mask at 15 L/min when you are breathing FOR him. Titrate to 94–99% and reassess.",
+     "check": "Two numbers before the device: his SpO2, and whether his own breathing is adequate — rate and volume decide cannula vs. mask vs. bag.",
+     "tags": [
+      "spo2",
+      "94"
+     ],
+     "source": "AAOS, 12th ed. — Airway management / respiratory emergencies; Scope Model — EMT: oxygen administration; AHA Guidelines (2025) — titrate to SpO2 94–99%"
+    }
+   ],
+   "rounds": [
+    {
+     "id": "jk1-r1",
+     "drug": "aspirin",
+     "patient": "58-year-old man, crushing substernal pressure for 40 minutes, pale and sweating, pain 8/10. No allergies. No bleeding. He hasn't taken anything for it.",
+     "call": [
+      "Give him aspirin now",
+      "Withhold it — aspirin is for headaches and fevers",
+      "Give his wife's ibuprofen instead — same family",
+      "Hold all medications until ALS arrives and decides"
+     ],
+     "truth": 0,
+     "reveal": "Give. The checks that gate aspirin are allergy and bleeding — he clears both, and he hasn't taken any. Chewed, not swallowed: chewing starts it faster, and in a growing coronary clot, faster is the point.",
+     "dose": [
+      "324 mg, chewed — four 81-mg chewables",
+      "325 mg swallowed whole with a full glass of water",
+      "81 mg — one baby aspirin is the dose",
+      "Two 325-mg tablets from the kitchen cabinet"
+     ],
+     "doseTruth": 0
+    },
+    {
+     "id": "jk1-r2",
+     "drug": "aspirin",
+     "patient": "71-year-old woman, the same crushing chest pain — but she has vomited blood twice tonight, she is pale and weak, and her daughter says her stomach has been bleeding for weeks.",
+     "call": [
+      "Give the aspirin — chest pain outranks everything",
+      "Withhold it — she is actively bleeding",
+      "Give half the dose as a compromise",
+      "Give it rectally so it skips the stomach"
+     ],
+     "truth": 1,
+     "reveal": "Withhold. Aspirin's whole job is stopping clots from forming — in a patient bleeding into her stomach, that job description is the harm. Same pain, same drug, opposite call: the bleeding decides it. She still gets oxygen to her numbers, a fast ride, and ALS intercept."
+    },
+    {
+     "id": "jk1-r3",
+     "drug": "nitro",
+     "patient": "64-year-old man, chest pain 7/10. His own nitro bottle is in his fist and he's asking for it. His pressure reads 84/58 and his skin is grey.",
+     "call": [
+      "Give 0.4 mg — pain this bad outranks a number",
+      "Give two tablets, so it works before the pressure drops more",
+      "Withhold it — his pressure can't afford the drop",
+      "Give it, and lay him flat to protect the pressure"
+     ],
+     "truth": 2,
+     "reveal": "Withhold. Nitro widens the veins and the pressure falls with them — at 84 systolic there is nothing left to spend. Blood pressure before every nitro dose, out loud: it is the check that decides this drug. His pain gets the fast ride and ALS, not a pressure he doesn't have."
+    },
+    {
+     "id": "jk1-r4",
+     "drug": "nitro",
+     "patient": "59-year-old woman, chest pain 7/10. Pressure 128/82. The nitro is hers, in date. No dose yet today, and no ED medication in the picture.",
+     "call": [
+      "Withhold it — nitro is a hospital drug",
+      "Give her partner's nitro instead — his bottle is newer",
+      "Give her own nitro now",
+      "Give aspirin and skip the nitro entirely"
+     ],
+     "truth": 2,
+     "reveal": "Give — hers, under the tongue. All three gates clear: it's her prescription, the pressure (128 systolic) can afford the drop, and no ED drug is aboard. Under the tongue is the route — it absorbs straight into the blood from there.",
+     "dose": [
+      "0.4 mg swallowed with water",
+      "0.4 mg chewed, like the aspirin",
+      "Two sprays at once, one in each cheek",
+      "0.4 mg — one tablet or one spray under the tongue"
+     ],
+     "doseTruth": 3
+    },
+    {
+     "id": "jk1-r5",
+     "drug": "oxygen",
+     "patient": "66-year-old man with chest tightness. He is breathing easy at 14 a minute, speaking in full sentences, and his SpO2 reads 97% on room air.",
+     "call": [
+      "Nonrebreather at 15 L/min — every chest pain gets high-flow",
+      "Bag him at 15 L/min — 97% is close to low",
+      "No oxygen — he's already inside the 94–99% band",
+      "Cannula at 6 L/min, just in case — more can't hurt"
+     ],
+     "truth": 2,
+     "reveal": "No device. Oxygen is a drug with a target — an SpO2 of 94 to 99% — not a comfort blanket. At 97%, breathing easy, he is already at target; flooding him treats your nerves, not his numbers. Recheck the SpO2 as the call goes."
+    },
+    {
+     "id": "jk1-r6",
+     "drug": "oxygen",
+     "patient": "72-year-old man with COPD, tripod position, working hard to breathe. His SpO2 reads 86%. A family member warns you: “Don't give him too much oxygen, it'll stop his breathing.”",
+     "call": [
+      "Withhold oxygen — it will knock out his hypoxic drive",
+      "Give oxygen, titrated up to 94–99%, and keep watching him",
+      "Wait for a blood gas before any oxygen",
+      "Oxygen only if he asks for it by name"
+     ],
+     "truth": 1,
+     "reveal": "Give it. The hypoxic-drive story has kept oxygen away from hypoxic COPD patients for decades — and hypoxia is what harms them tonight. Titrate to the same 94–99% band, monitor him, and let the reading — not the myth — set the flow.",
+     "dose": [
+      "Cannula or mask, flow titrated to his SpO2 — reassess often",
+      "Nonrebreather pinned at 15 L/min and left alone",
+      "Bag-valve mask — he's talking, but his rate is up",
+      "One liter by cannula, never more, for any COPD patient"
+     ],
+     "doseTruth": 0
+    }
+   ],
+   "notes": "The chest-pain triad on one spine: aspirin is gated by allergy and bleeding, nitro by blood pressure, oxygen by the reading. Same pain, different patient, opposite call — the check is the skill.",
+   "provenance": {
+    "authority": "AAOS Emergency Care and Transportation of the Sick and Injured, 12th ed. — Pharmacology / cardiac emergencies; National EMS Scope of Practice Model (NHTSA) — EMT medication list (administer aspirin and oxygen; assist with the patient's own prescribed nitroglycerin); AHA Guidelines (2025) — ACS, oxygen titration",
+    "source": "The FG-23 drug table (build record, Oct 21, 2026) — seven cards on one spine, each card's source line printed in the data; rounds authored from the cards, truths checkable against them",
+    "closers": "Not a closer set — decision rounds with checkable truths authored from the FG-23 drug table; UNTRACED to a bank key, held under Eric's reserved FG-23 accuracy pass on the table (Accuracy Review Packet §1, ruled Oct 21, 2026)"
+   }
+  }
+ ],
+ "studio": {
+  "archetypes": [
+   {
+    "id": "ranch",
+    "name": "Single-story ranch",
+    "built": true
+   },
+   {
+    "id": "colonial",
+    "name": "Two-story colonial",
+    "built": false,
+    "note": "Art + model reports for this archetype are in their SME batch — the configurator opens it when its per-archetype accuracy pass lands (Lab §6)."
+   },
+   {
+    "id": "splitlevel",
+    "name": "Split-level",
+    "built": false,
+    "note": "Art + model reports for this archetype are in their SME batch — the configurator opens it when its per-archetype accuracy pass lands (Lab §6)."
+   },
+   {
+    "id": "garden",
+    "name": "Garden apartment",
+    "built": false,
+    "note": "Art + model reports for this archetype are in their SME batch — the configurator opens it when its per-archetype accuracy pass lands (Lab §6)."
+   },
+   {
+    "id": "stripmall",
+    "name": "Strip mall",
+    "built": false,
+    "note": "Art + model reports for this archetype are in their SME batch — the configurator opens it when its per-archetype accuracy pass lands (Lab §6)."
+   }
+  ],
+  "smokes": [
+   {
+    "id": "s0",
+    "label": "Light grey · lazy · thin",
+    "note": "Lazy, light smoke: early or well-ventilated fire; read the building, not the plume."
+   },
+   {
+    "id": "s1",
+    "label": "Grey-brown · moderate push · medium density",
+    "note": "Moderate push: a working fire finding its air."
+   },
+   {
+    "id": "s2",
+    "label": "Dark grey · pushing · dense",
+    "note": "Dark and pushing: ventilation-limited — the smoke is fuel that has not lit yet."
+   },
+   {
+    "id": "s3",
+    "label": "Black · turbulent · very dense",
+    "note": "Turbulent black smoke: high heat release close under it; conditions change fast when it gets air."
+   },
+   {
+    "id": "s4",
+    "label": "Brown · steady flow · medium density",
+    "note": "Brown tones often mean unfinished wood/pyrolysis products — a fire working structural members."
+   },
+   {
+    "id": "s5",
+    "label": "Whitish-grey · fast · thin",
+    "note": "Fast and light can mean steam conversion — water is reaching the fire, or a very hot, clean-burning load."
+   },
+   {
+    "id": "s6",
+    "label": "Dark · low and banking down",
+    "note": "Smoke banking down to the ground: it's losing buoyancy or being pushed — the street-level read understates the interior."
+   },
+   {
+    "id": "s7",
+    "label": "Yellowish-grey · pushing · dense",
+    "note": "Off-colors get named out loud on the radio of a good size-up: unusual smoke is information, not decoration."
+   },
+   {
+    "id": "s8",
+    "label": "Nearly none showing",
+    "note": "Nothing showing is a read too: sealed building, deep-seated fire, or a fire that already ate its air. The 360 decides."
+   }
+  ],
+  "conditions": [
+   {
+    "id": "day-out",
+    "label": "Daytime · occupants reported out"
+   },
+   {
+    "id": "night-out",
+    "label": "Night · occupants reported out"
+   },
+   {
+    "id": "day-unknown",
+    "label": "Daytime · occupants unaccounted for"
+   },
+   {
+    "id": "night-unknown",
+    "label": "Night · occupants unaccounted for"
+   }
+  ],
+  "rule": "RUN FIRST, REVEAL FULLY, REGISTER TO SAVE — an assigned scenario opens instantly, plays in full, and shows the complete readout and model to every runner; the account ask comes after the reveal, in exchange for saving the run and keeping the miss-queue. Assigned runs are exempt from the demo limit and from PLUS gating (A-5c)."
+ },
+ "heartGate": "The Working Heart — the Desk's blood-flow maze and heart labeling pack — stands ruled by Eric as correct-to-the-book, team-executed + checker-verified (conformance pass Oct 21, 2026, against AAOS Emergency Care and Transportation of the Sick and Injured, 12th ed.). It ships with the next deploy wave."
 };
 
 export const LAB_PLUS: LabSlice = {
@@ -3025,6 +4311,1663 @@ export const LAB_PLUS: LabSlice = {
     "source": "Pairs to the EMT airway-management and ventilation skills stations",
     "closers": "Authored inline in gen_lab.py — no bank ID, no pinpoint citation; UNTRACED — held under Eric's reserved Lab accuracy pass (Lab batch gate)."
    }
+  },
+  {
+   "id": "con1",
+   "kind": "label",
+   "pathway": "ff1",
+   "tier": "plus",
+   "title": "Construction ID — Type I: Fire Resistive",
+   "pair": "SUBSTRATE",
+   "pairline": "Builds the construction knowledge the Firefighter interior-attack sheets and CFI Activity 11 (Verify Compliance with Construction Documents) test in person — identification here; the building itself is read on the fireground and the job site.",
+   "jobskillsline": "Exam 66/67 have no practical component — certification is the written exam alone. What follows is job-skills practice for the work the credential certifies, not exam prep.",
+   "blurb": "The building built to shrug off fire: steel and concrete, protected. Learn what the protection is — and what happens when it isn't there.",
+   "vb": "0 0 400 300",
+   "art": "<rect x=\"60\" y=\"90\" width=\"280\" height=\"170\" fill=\"#DCE9F5\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M45 92 L200 30 L355 92 Z\" fill=\"#8C8574\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M60 150 H340 M60 205 H340\" stroke=\"#5A6570\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><rect x=\"110\" y=\"180\" width=\"36\" height=\"50\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"255\" y=\"180\" width=\"36\" height=\"50\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M200 92 V260\" stroke=\"#5A6570\" stroke-width=\"3\"/><path d=\"M85 260 H315\" stroke=\"#22262A\" stroke-width=\"5\"/><path d=\"M90 110 L310 110 M120 110 V240 M280 110 V240\" stroke=\"#2563EB\" stroke-width=\"4\"/>",
+   "segments": [
+    {
+     "id": "all",
+     "name": "Whole building",
+     "box": "0 0 400 300"
+    }
+   ],
+   "modes": [
+    "learn",
+    "drill",
+    "recall",
+    "apply",
+    "timed"
+   ],
+   "domain": "Building construction — Type I",
+   "parts": [
+    {
+     "id": "frame",
+     "name": "Structural steel frame",
+     "x": 200,
+     "y": 118,
+     "seg": "all",
+     "why": "The skeleton: columns and beams carrying the loads.",
+     "fn": "Carries the building. Unprotected steel loses strength as it heats — Type I protects it; that protection is the type.",
+     "apply": {
+      "q": "A Type I building with its spray-on fireproofing knocked off a beam — what did the building just lose?",
+      "note": "Its rating at that member. Exposed steel heats fast and weakens — the protection, not the steel alone, makes it Type I."
+     }
+    },
+    {
+     "id": "fireproofing",
+     "name": "Spray-applied fireproofing",
+     "x": 122,
+     "y": 118,
+     "seg": "all",
+     "why": "The fuzzy coat on the steel — insulation, not decoration.",
+     "fn": "Buys the steel time: it keeps structural temperatures down for the rated hours.",
+     "apply": {
+      "q": "During overhaul you find fireproofing scraped away in a tenant remodel. First concern?",
+      "note": "That member is now unprotected steel — it will weaken far earlier in a fire than the rating promises."
+     }
+    },
+    {
+     "id": "deck",
+     "name": "Concrete deck",
+     "x": 200,
+     "y": 150,
+     "seg": "all",
+     "why": "The floor slab — concrete over steel decking.",
+     "fn": "A noncombustible floor that also separates stories vertically.",
+     "apply": {
+      "q": "Fire on floor 3, heavy smoke on floor 4 with no visible fire there. Likely path?",
+      "note": "Look for unprotected penetrations and shafts — the deck itself is not the weak path; the holes through it are."
+     }
+    },
+    {
+     "id": "core",
+     "name": "Protected core / shaft",
+     "x": 200,
+     "y": 205,
+     "seg": "all",
+     "why": "Stairs and shafts wrapped in rated construction.",
+     "fn": "Keeps the exit path and vertical arteries alive while the floor burns.",
+     "apply": {
+      "q": "Why does the size-up name the core's location out loud?",
+      "note": "Crews orient by it: attack stairs, search direction, and the protected path out all key off the core."
+     }
+    },
+    {
+     "id": "curtain",
+     "name": "Curtain wall",
+     "x": 76,
+     "y": 205,
+     "seg": "all",
+     "why": "The non-load-bearing skin hung on the frame's edge.",
+     "fn": "Weather and looks — it carries only itself; the gap at the slab edge is its known weakness.",
+     "apply": {
+      "q": "Flames lapping out a window and smoke two floors up on the outside. What failed?",
+      "note": "The perimeter gap between slab edge and curtain wall — exterior vertical spread is Type I's classic leak."
+     }
+    },
+    {
+     "id": "roof",
+     "name": "Roof assembly",
+     "x": 200,
+     "y": 62,
+     "seg": "all",
+     "why": "Rated roof deck over the top floor.",
+     "fn": "Caps the building; in Type I it is noncombustible and rated like the floors.",
+     "apply": {
+      "q": "A roof report of 'heavy dead load, multiple re-roofs' matters most in which construction worry?",
+      "note": "Collapse weight and hidden void fire — added layers hide conditions and add load the rating never counted."
+     }
+    },
+    {
+     "id": "partitions",
+     "name": "Rated partitions",
+     "x": 282,
+     "y": 150,
+     "seg": "all",
+     "why": "Interior walls built to a fire rating.",
+     "fn": "Compartmentation: they slow the fire room by room so the frame never sees the whole load at once.",
+     "apply": {
+      "q": "Open tenant doors propped on both sides of a corridor — what did that defeat?",
+      "note": "The compartmentation. Rated walls with open doors are just walls; the fire treats the floor as one space."
+     }
+    },
+    {
+     "id": "standpipe",
+     "name": "Standpipe outlet",
+     "x": 262,
+     "y": 196,
+     "seg": "all",
+     "why": "The building's own water point, in the stair.",
+     "fn": "Crews connect here instead of stretching from the street — Type I heights make it the plan, not the backup.",
+     "apply": {
+      "q": "First line in a Type I high-rise comes off what, by default?",
+      "note": "The standpipe in the attack stair — one floor below the fire floor."
+     }
+    }
+   ],
+   "closer": [
+    {
+     "q": "What makes steel 'fire resistive' in a Type I building?",
+     "o": [
+      "The steel is a special alloy",
+      "The steel is protected so it keeps strength for the rated period",
+      "The building has sprinklers",
+      "The steel is painted red"
+     ],
+     "a": 1,
+     "n": "Bare steel weakens as it heats. Type I = structural members protected to a rating.",
+     "app": true
+    },
+    {
+     "q": "Fire is extending vertically on the OUTSIDE of a Type I. The classic path is:",
+     "o": [
+      "Through the concrete deck",
+      "The slab-edge / curtain-wall gap",
+      "Down the standpipe",
+      "Through rated partitions"
+     ],
+     "a": 1,
+     "n": "The perimeter void between slab edge and curtain wall is the known leak.",
+     "app": true
+    },
+    {
+     "q": "A beam's fireproofing was removed in a remodel and never replaced. On the fireground that member is best treated as:",
+     "o": [
+      "Still rated — the steel is thick",
+      "Unprotected steel that weakens early",
+      "A reason to go defensive building-wide",
+      "No concern if sprinklers work"
+     ],
+     "a": 1,
+     "n": "The rating lived in the protection. Gone is gone.",
+     "app": true
+    },
+    {
+     "q": "In Type I, the first handline normally comes off:",
+     "o": [
+      "The engine's tank, stretched up the stairs",
+      "The standpipe, one floor below the fire",
+      "An aerial master stream",
+      "A foyer lobby system"
+     ],
+     "a": 1,
+     "n": "Heights make the standpipe the default water supply.",
+     "app": true
+    },
+    {
+     "q": "Type I compartmentation fails most often because:",
+     "o": [
+      "Concrete cracks at low temperature",
+      "Rated doors are held open and penetrations are unsealed",
+      "Steel expands",
+      "Curtain walls melt"
+     ],
+     "a": 1,
+     "n": "The system is only as good as its closures and seals.",
+     "app": true
+    }
+   ],
+   "provenance": {
+    "authority": "NFPA 1010 (2024) Firefighter JPRs — building construction; IFC Ch. 4 construction types",
+    "source": "Type I identification content; pairs SUBSTRATE to FF-I interior-attack sheets + CFI Activity 11; JOB-SKILLS ONLY on ICC placements (A-12)",
+    "closers": "Authored inline in gen_lab.py — no bank ID, no pinpoint citation; UNTRACED — held under Eric's reserved Lab accuracy pass (Lab batch gate)."
+   }
+  },
+  {
+   "id": "con2",
+   "kind": "label",
+   "pathway": "ff1",
+   "tier": "plus",
+   "title": "Construction ID — Type II: Noncombustible",
+   "pair": "SUBSTRATE",
+   "pairline": "Builds the construction knowledge the Firefighter interior-attack sheets and CFI Activity 11 (Verify Compliance with Construction Documents) test in person — identification here; the building itself is read on the fireground and the job site.",
+   "jobskillsline": "Exam 66/67 have no practical component — certification is the written exam alone. What follows is job-skills practice for the work the credential certifies, not exam prep.",
+   "blurb": "Type I's leaner sibling: noncombustible bones, little or no protection on them. The big-box store is the classroom.",
+   "vb": "0 0 400 300",
+   "art": "<rect x=\"60\" y=\"90\" width=\"280\" height=\"170\" fill=\"#E8E2D4\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M45 92 L200 30 L355 92 Z\" fill=\"#8C8574\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M60 150 H340 M60 205 H340\" stroke=\"#5A6570\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><rect x=\"110\" y=\"180\" width=\"36\" height=\"50\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"255\" y=\"180\" width=\"36\" height=\"50\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M200 92 V260\" stroke=\"#5A6570\" stroke-width=\"3\"/><path d=\"M85 260 H315\" stroke=\"#22262A\" stroke-width=\"5\"/><path d=\"M90 110 L310 110 M120 110 V240 M280 110 V240\" stroke=\"#5A6570\" stroke-width=\"4\"/>",
+   "segments": [
+    {
+     "id": "all",
+     "name": "Whole building",
+     "box": "0 0 400 300"
+    }
+   ],
+   "modes": [
+    "learn",
+    "drill",
+    "recall",
+    "apply",
+    "timed"
+   ],
+   "domain": "Building construction — Type II",
+   "parts": [
+    {
+     "id": "barjoist",
+     "name": "Steel bar joist",
+     "x": 200,
+     "y": 118,
+     "seg": "all",
+     "why": "The open-web truss under the roof of nearly every big box.",
+     "fn": "Spans wide spaces cheaply — and, unprotected, is among the first things heat takes.",
+     "apply": {
+      "q": "COMMIT — prediction: in a working fire under an unprotected bar-joist roof, what gives first?",
+      "note": "The joists themselves. Lightweight unprotected steel fails early — the roof follows the joists."
+     }
+    },
+    {
+     "id": "deck2",
+     "name": "Metal roof deck",
+     "x": 200,
+     "y": 62,
+     "seg": "all",
+     "why": "Corrugated steel sheeting over the joists.",
+     "fn": "Carries the roof covering, nothing more; it telegraphs heat and sags with its joists.",
+     "apply": {
+      "q": "Roof crew reports the deck 'spongy' underfoot. The read?",
+      "note": "Heat is working the joists below it — the deck is the messenger; get off and report it."
+     }
+    },
+    {
+     "id": "columns",
+     "name": "Unprotected steel columns",
+     "x": 122,
+     "y": 180,
+     "seg": "all",
+     "why": "The posts carrying the joists — bare steel in most Type II.",
+     "fn": "No fireproofing: direct flame impingement starts the strength clock immediately.",
+     "apply": {
+      "q": "A column taking direct flame in a Type II — how does its clock compare to Type I?",
+      "note": "Much shorter. Same steel, no insulation — protection was the whole difference."
+     }
+    },
+    {
+     "id": "masonry",
+     "name": "Masonry walls",
+     "x": 76,
+     "y": 205,
+     "seg": "all",
+     "why": "Block or tilt-up concrete panels forming the shell.",
+     "fn": "Noncombustible and strong in compression — but they depend on the roof to hold them up; lose the joists, lean the walls.",
+     "apply": {
+      "q": "Joists have failed and a masonry wall is leaning out. Your call?",
+      "note": "Collapse zone. A wall that lost its lateral support is a wall deciding where to fall."
+     }
+    },
+    {
+     "id": "roofover",
+     "name": "Roof covering / insulation",
+     "x": 268,
+     "y": 62,
+     "seg": "all",
+     "why": "The membrane and foam insulation above the deck.",
+     "fn": "Combustible contents of the roof sandwich — it can burn and drip above the ceiling line, out of sight.",
+     "apply": {
+      "q": "Fire 'in the roof' of a big box with little showing inside — where is it traveling?",
+      "note": "In the covering/insulation layer above the deck — a horizontal highway sprinkler spray may not reach."
+     }
+    },
+    {
+     "id": "span",
+     "name": "Wide clear span",
+     "x": 200,
+     "y": 205,
+     "seg": "all",
+     "why": "The open sales floor: no interior columns for long stretches.",
+     "fn": "One joist failure is never local — the span shares loads across the whole bay.",
+     "apply": {
+      "q": "Why do officers limit interior time under a fire-involved Type II roof?",
+      "note": "Early, wide collapse: when the span goes, it goes as a system, not a square foot at a time."
+     }
+    },
+    {
+     "id": "parapet",
+     "name": "Parapet",
+     "x": 62,
+     "y": 92,
+     "seg": "all",
+     "why": "The wall's extension above the roof line.",
+     "fn": "Hides the roof edge from the street — and is itself a falling hazard when the wall is stressed.",
+     "apply": {
+      "q": "From the street the roof line looks fine but smoke pushes at the parapet base. Read?",
+      "note": "Fire at the roof/wall junction — the parapet hides the roof's true edge and condition."
+     }
+    },
+    {
+     "id": "dock",
+     "name": "Loading dock / overhead door",
+     "x": 300,
+     "y": 232,
+     "seg": "all",
+     "why": "The big door at the back — the building's other face.",
+     "fn": "Access and ventilation point; also where the C and D sides hide their hazards (compactors, storage, gas).",
+     "apply": {
+      "q": "Size-up is incomplete until what happens at the dock side?",
+      "note": "A 360: the rear carries its own fire load and its own access — never size up three sides of a four-sided building."
+     }
+    }
+   ],
+   "closer": [
+    {
+     "q": "Type II differs from Type I mainly because:",
+     "o": [
+      "It uses wood joists",
+      "Its structural members have little or no fire protection",
+      "It is limited to one story",
+      "It cannot have masonry walls"
+     ],
+     "a": 1,
+     "n": "Noncombustible, but unprotected — that is the Type II bargain.",
+     "app": true
+    },
+    {
+     "q": "COMMIT — under fire, an unprotected bar-joist roof most likely fails:",
+     "o": [
+      "Last, after the walls",
+      "Early — lightweight steel heats and weakens fast",
+      "Only if sprinklers fail",
+      "Never; steel doesn't burn"
+     ],
+     "a": 1,
+     "n": "Steel doesn't burn; it weakens. Light, bare steel weakens first.",
+     "app": true
+    },
+    {
+     "q": "A leaning masonry wall after joist failure means:",
+     "o": [
+      "The wall is self-supporting now",
+      "Establish a collapse zone — it lost lateral support",
+      "Vent the wall",
+      "Nothing unusual"
+     ],
+     "a": 1,
+     "n": "Walls stand because the frame holds them. Remove the frame's support and gravity votes.",
+     "app": true
+    },
+    {
+     "q": "Fire traveling unseen in a Type II roof is usually in:",
+     "o": [
+      "The bar joists' webbing",
+      "The roof covering/insulation above the deck",
+      "The masonry cores",
+      "The standpipe"
+     ],
+     "a": 1,
+     "n": "The roof sandwich burns above the deck, out of the room's sight.",
+     "app": true
+    },
+    {
+     "q": "The wide clear span's collapse lesson is:",
+     "o": [
+      "Failures stay local",
+      "The span fails as a system — limit interior exposure under it",
+      "Spans make collapse impossible",
+      "Only the fire bay matters"
+     ],
+     "a": 1,
+     "n": "Shared loads, shared fate.",
+     "app": true
+    }
+   ],
+   "provenance": {
+    "authority": "NFPA 1010 (2024) Firefighter JPRs — building construction; IFC Ch. 4 construction types",
+    "source": "Type II identification content; pairs SUBSTRATE to FF-I interior-attack sheets + CFI Activity 11; JOB-SKILLS ONLY on ICC placements (A-12)",
+    "closers": "Authored inline in gen_lab.py — no bank ID, no pinpoint citation; UNTRACED — held under Eric's reserved Lab accuracy pass (Lab batch gate)."
+   }
+  },
+  {
+   "id": "con3",
+   "kind": "label",
+   "pathway": "ff1",
+   "tier": "plus",
+   "title": "Construction ID — Type III: Ordinary",
+   "pair": "SUBSTRATE",
+   "pairline": "Builds the construction knowledge the Firefighter interior-attack sheets and CFI Activity 11 (Verify Compliance with Construction Documents) test in person — identification here; the building itself is read on the fireground and the job site.",
+   "jobskillsline": "Exam 66/67 have no practical component — certification is the written exam alone. What follows is job-skills practice for the work the credential certifies, not exam prep.",
+   "blurb": "Brick on the outside, wood on the inside: the downtown mainstay. Its voids are the lesson — fire travels where you cannot see it.",
+   "vb": "0 0 400 300",
+   "art": "<rect x=\"60\" y=\"90\" width=\"280\" height=\"170\" fill=\"#FFE9D6\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M45 92 L200 30 L355 92 Z\" fill=\"#8C8574\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M60 150 H340 M60 205 H340\" stroke=\"#5A6570\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><rect x=\"110\" y=\"180\" width=\"36\" height=\"50\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"255\" y=\"180\" width=\"36\" height=\"50\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M200 92 V260\" stroke=\"#5A6570\" stroke-width=\"3\"/><path d=\"M85 260 H315\" stroke=\"#22262A\" stroke-width=\"5\"/><path d=\"M90 118 H310 M100 150 H300 M100 205 H300\" stroke=\"#B3271E\" stroke-width=\"3\"/>",
+   "segments": [
+    {
+     "id": "all",
+     "name": "Whole building",
+     "box": "0 0 400 300"
+    }
+   ],
+   "modes": [
+    "learn",
+    "drill",
+    "recall",
+    "apply",
+    "timed"
+   ],
+   "domain": "Building construction — Type III",
+   "parts": [
+    {
+     "id": "bearing",
+     "name": "Masonry bearing wall",
+     "x": 76,
+     "y": 180,
+     "seg": "all",
+     "why": "The brick wall that carries the floors.",
+     "fn": "Load-bearing: it holds the joists. Fire that reaches it — or the joist pockets in it — threatens the whole stack.",
+     "apply": {
+      "q": "COMMIT — prediction: fire in the joist pockets of a bearing wall attacks the building how?",
+      "note": "At the connection: burn the joist ends in their pockets and floors drop while the wall still stands."
+     }
+    },
+    {
+     "id": "joists3",
+     "name": "Wood floor joists",
+     "x": 200,
+     "y": 150,
+     "seg": "all",
+     "why": "Dimensional lumber spanning wall to wall.",
+     "fn": "Combustible structure inside a noncombustible shell — the floors are fuel with a job.",
+     "apply": {
+      "q": "Heavy fire on floor 1, nothing showing on floor 2, but the floor feels soft. Explanation?",
+      "note": "The joists between are burning in the void — the floor you stand on is the ceiling of the fire."
+     }
+    },
+    {
+     "id": "void",
+     "name": "Concealed void space",
+     "x": 200,
+     "y": 178,
+     "seg": "all",
+     "why": "The hidden channels: between joists, inside walls, above ceilings.",
+     "fn": "Type III's fire highway — fire runs the voids and shows up floors away from where it started.",
+     "apply": {
+      "q": "Smoke at the top-floor ceiling while the fire apartment is two floors down. Path?",
+      "note": "Vertical voids — pipe chases and wall channels carried it past the middle floor unseen."
+     }
+    },
+    {
+     "id": "cockloft",
+     "name": "Cockloft",
+     "x": 200,
+     "y": 92,
+     "seg": "all",
+     "why": "The shallow void between top-floor ceiling and roof deck.",
+     "fn": "A horizontal fire spreader for the whole top floor — pull ceilings early or chase it unit by unit.",
+     "apply": {
+      "q": "Top-floor fire, multiple units. The first ceiling you pull tells you what?",
+      "note": "Whether the cockloft is involved — that answer sets the whole top-floor strategy."
+     }
+    },
+    {
+     "id": "party",
+     "name": "Party / parapet wall",
+     "x": 340,
+     "y": 150,
+     "seg": "all",
+     "why": "The shared wall between attached buildings.",
+     "fn": "The exposure's only real defense — if it runs unbroken through the roof. Gaps at the cockloft are the classic failure.",
+     "apply": {
+      "q": "Fire in the cockloft at the party wall line. The exposure question is:",
+      "note": "Does the wall truly separate the cocklofts? Check the other side before the fire does."
+     }
+    },
+    {
+     "id": "joistpocket",
+     "name": "Joist pocket",
+     "x": 108,
+     "y": 150,
+     "seg": "all",
+     "why": "The notch in the masonry where each joist end rests.",
+     "fn": "The connection point of the whole floor system — fire here unbuilds floors quietly.",
+     "apply": {
+      "q": "Why do overhaul crews open the wall at the joist line after a floor fire?",
+      "note": "To see the pockets: smoldering joist ends inside masonry reignite and drop floors after crews leave."
+     }
+    },
+    {
+     "id": "stairs3",
+     "name": "Enclosed stair (in better examples)",
+     "x": 262,
+     "y": 205,
+     "seg": "all",
+     "why": "The vertical artery, sometimes protected, often not in older stock.",
+     "fn": "In ordinary construction the stair may be an open channel — treat its protection as a question, not a given.",
+     "apply": {
+      "q": "Residents above a working fire are using an open wooden stair to evacuate. Your size-up changes how?",
+      "note": "Life hazard first: that stair is both their exit and a potential chimney — protect it or move them another way."
+     }
+    },
+    {
+     "id": "storefront",
+     "name": "Storefront / display front",
+     "x": 200,
+     "y": 245,
+     "seg": "all",
+     "why": "The glass face of the ground-floor occupancy.",
+     "fn": "Ventilation and access in one — and a collapse and exposure face when the bulkhead and signage burn.",
+     "apply": {
+      "q": "Taking the storefront glass — what two things did you just do?",
+      "note": "Vented the occupancy and opened your access — and committed the fire's air track; coordinate it with the line."
+     }
+    }
+   ],
+   "closer": [
+    {
+     "q": "Type III — ordinary construction — is defined by:",
+     "o": [
+      "All-wood framing",
+      "Masonry exterior walls with combustible (wood) interior structure",
+      "Steel frame, concrete floors",
+      "Heavy timber throughout"
+     ],
+     "a": 1,
+     "n": "Brick outside, wood inside.",
+     "app": true
+    },
+    {
+     "q": "COMMIT — fire in Type III most dangerously travels:",
+     "o": [
+      "Across the brick face",
+      "Through concealed voids, floors away from the seat",
+      "Only downward",
+      "It cannot travel; walls stop it"
+     ],
+     "a": 1,
+     "n": "The voids are the highway — check remote areas early.",
+     "app": true
+    },
+    {
+     "q": "The cockloft's tactical meaning is:",
+     "o": [
+      "Storage for the top floor",
+      "A shared void that can involve every top-floor unit",
+      "A rated separation",
+      "Where the standpipe lives"
+     ],
+     "a": 1,
+     "n": "Pull ceilings and read it before it reads you.",
+     "app": true
+    },
+    {
+     "q": "Joist pockets matter because:",
+     "o": [
+      "They are decorative",
+      "Burned joist ends drop floors while walls still stand",
+      "They hold the plumbing",
+      "They are fire-stopped by code in all eras"
+     ],
+     "a": 1,
+     "n": "The connection is the weak point.",
+     "app": true
+    },
+    {
+     "q": "At a party wall, the exposure-protection question is:",
+     "o": [
+      "The wall's color",
+      "Whether it separates the cocklofts unbroken through the roof",
+      "Its age",
+      "Nothing — party walls always work"
+     ],
+     "a": 1,
+     "n": "Continuity is the whole game.",
+     "app": true
+    }
+   ],
+   "provenance": {
+    "authority": "NFPA 1010 (2024) Firefighter JPRs — building construction; IFC Ch. 4 construction types",
+    "source": "Type III identification content; pairs SUBSTRATE to FF-I interior-attack sheets + CFI Activity 11; JOB-SKILLS ONLY on ICC placements (A-12)",
+    "closers": "Authored inline in gen_lab.py — no bank ID, no pinpoint citation; UNTRACED — held under Eric's reserved Lab accuracy pass (Lab batch gate)."
+   }
+  },
+  {
+   "id": "con4",
+   "kind": "label",
+   "pathway": "ff1",
+   "tier": "plus",
+   "title": "Construction ID — Type IV: Heavy Timber",
+   "pair": "SUBSTRATE",
+   "pairline": "Builds the construction knowledge the Firefighter interior-attack sheets and CFI Activity 11 (Verify Compliance with Construction Documents) test in person — identification here; the building itself is read on the fireground and the job site.",
+   "jobskillsline": "Exam 66/67 have no practical component — certification is the written exam alone. What follows is job-skills practice for the work the credential certifies, not exam prep.",
+   "blurb": "The old mill: massive wood members that char instead of failing fast. Its enemy is not the timber — it is what hides inside the walls.",
+   "vb": "0 0 400 300",
+   "art": "<rect x=\"60\" y=\"90\" width=\"280\" height=\"170\" fill=\"#F7F4EE\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M45 92 L200 30 L355 92 Z\" fill=\"#8A5A2B\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M60 150 H340 M60 205 H340\" stroke=\"#5A6570\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><rect x=\"110\" y=\"180\" width=\"36\" height=\"50\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"255\" y=\"180\" width=\"36\" height=\"50\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M200 92 V260\" stroke=\"#5A6570\" stroke-width=\"3\"/><path d=\"M85 260 H315\" stroke=\"#22262A\" stroke-width=\"5\"/><path d=\"M110 110 V250 M290 110 V250 M110 150 H290\" stroke=\"#8A5A2B\" stroke-width=\"7\"/>",
+   "segments": [
+    {
+     "id": "all",
+     "name": "Whole building",
+     "box": "0 0 400 300"
+    }
+   ],
+   "modes": [
+    "learn",
+    "drill",
+    "recall",
+    "apply",
+    "timed"
+   ],
+   "domain": "Building construction — Type IV",
+   "parts": [
+    {
+     "id": "column4",
+     "name": "Heavy timber column",
+     "x": 110,
+     "y": 180,
+     "seg": "all",
+     "why": "A post you cannot wrap your arms around — solid, massive wood.",
+     "fn": "Chars on the surface and keeps its strength in the core for a long time — mass is its fire rating.",
+     "apply": {
+      "q": "COMMIT — prediction: which fails first under the same fire — this column, or an unprotected steel bar joist?",
+      "note": "The bar joist, by a wide margin. Heavy timber's char layer insulates its own core."
+     }
+    },
+    {
+     "id": "girder",
+     "name": "Timber girder / beam",
+     "x": 200,
+     "y": 150,
+     "seg": "all",
+     "why": "The horizontal giants carrying the floors.",
+     "fn": "Same char logic as the columns — they outlast light framing by hours, not minutes.",
+     "apply": {
+      "q": "After a working fire is knocked down in a mill, the girders look charred black. Are they done?",
+      "note": "Not necessarily — char is shallow. Sound the core before you condemn the member; mass survives."
+     }
+    },
+    {
+     "id": "deck4",
+     "name": "Thick plank decking",
+     "x": 200,
+     "y": 118,
+     "seg": "all",
+     "why": "Floors and roof of thick, tight planks — no concealed space by design.",
+     "fn": "No voids to hide fire: what burns in a Type IV floor system burns in the open.",
+     "apply": {
+      "q": "Why is 'no concealed spaces' the Type IV headline?",
+      "note": "Fire cannot travel unseen inside the structure — the classic Type III ambush is designed out."
+     }
+    },
+    {
+     "id": "masonry4",
+     "name": "Masonry exterior walls",
+     "x": 76,
+     "y": 205,
+     "seg": "all",
+     "why": "Brick or stone shell around the timber frame.",
+     "fn": "Noncombustible enclosure; the frame inside is self-supporting if the walls go.",
+     "apply": {
+      "q": "An old mill's brick wall bows outward after hours of fire. New priority?",
+      "note": "Collapse zone — hours of heat and water load have been voting on that wall."
+     }
+    },
+    {
+     "id": "connections",
+     "name": "Cast-iron / steel connections",
+     "x": 290,
+     "y": 150,
+     "seg": "all",
+     "why": "The plates, rods, and hangers joining timber to timber.",
+     "fn": "The system's honest weak point: metal connectors heat, expand, and let go before the wood does.",
+     "apply": {
+      "q": "A floor drops at one bay while the timbers nearby are barely charred. Suspect?",
+      "note": "The connections — the metal gave up before the mass did."
+     }
+    },
+    {
+     "id": "shafts4",
+     "name": "Unprotected shafts & openings",
+     "x": 200,
+     "y": 232,
+     "seg": "all",
+     "why": "Belt shafts, chutes, and open stairs left from mill days.",
+     "fn": "Vertical fire travel, gift-wrapped: old process openings connect floors the plans forgot.",
+     "apply": {
+      "q": "Fire on floor 1, smoke suddenly heavy on floor 4. First suspicion in a mill?",
+      "note": "A legacy shaft or chute — find the building's old process paths on the pre-plan, not during the fire."
+     }
+    },
+    {
+     "id": "selfsupport",
+     "name": "Self-supporting frame",
+     "x": 340,
+     "y": 205,
+     "seg": "all",
+     "why": "The frame stands on its own posts, not on the walls.",
+     "fn": "Wall failure does not automatically drop the frame — and frame failure does not need the walls to go first.",
+     "apply": {
+      "q": "Why do mill fires run so long once established?",
+      "note": "Fuel load plus massive members: hours of charring fire, enormous water demand, and contents to match."
+     }
+    },
+    {
+     "id": "finish",
+     "name": "Exposed wood finish",
+     "x": 262,
+     "y": 232,
+     "seg": "all",
+     "why": "No gypsum, no concealment — the structure is the finish.",
+     "fn": "You can read the building's condition with your eyes: char depth is printed on every member.",
+     "apply": {
+      "q": "During overhaul, what is the exposed structure telling you that drywall would hide?",
+      "note": "Exactly how far the fire got into each member — the damage report is written on the wood."
+     }
+    }
+   ],
+   "closer": [
+    {
+     "q": "Type IV heavy timber resists fire because:",
+     "o": [
+      "The wood is treated",
+      "Massive members char on the surface and keep a strong core",
+      "It is sprinklered by definition",
+      "The masonry does all the work"
+     ],
+     "a": 1,
+     "n": "Char insulates; mass endures.",
+     "app": true
+    },
+    {
+     "q": "COMMIT — the first structural failures in a Type IV are usually at:",
+     "o": [
+      "The middle of the biggest column",
+      "The metal connections",
+      "The masonry walls",
+      "The roof planks"
+     ],
+     "a": 1,
+     "n": "Metal lets go before mass does.",
+     "app": true
+    },
+    {
+     "q": "Type IV's designed advantage over Type III is:",
+     "o": [
+      "It is taller",
+      "No concealed spaces in the structural system",
+      "It uses no wood",
+      "It needs no sprinklers"
+     ],
+     "a": 1,
+     "n": "Fire has nowhere hidden to travel inside the frame.",
+     "app": true
+    },
+    {
+     "q": "Smoke floors above the fire in an old mill — check first:",
+     "o": [
+      "The elevator",
+      "Legacy process shafts and chutes",
+      "The windows",
+      "The standpipe"
+     ],
+     "a": 1,
+     "n": "Old openings connect floors invisibly.",
+     "app": true
+    },
+    {
+     "q": "A blackened girder after knockdown should be:",
+     "o": [
+      "Condemned on sight",
+      "Sounded — char is shallow; the core decides",
+      "Cut out immediately",
+      "Painted"
+     ],
+     "a": 1,
+     "n": "Judge the core, not the color.",
+     "app": true
+    }
+   ],
+   "provenance": {
+    "authority": "NFPA 1010 (2024) Firefighter JPRs — building construction; IFC Ch. 4 construction types",
+    "source": "Type IV identification content; pairs SUBSTRATE to FF-I interior-attack sheets + CFI Activity 11; JOB-SKILLS ONLY on ICC placements (A-12)",
+    "closers": "Authored inline in gen_lab.py — no bank ID, no pinpoint citation; UNTRACED — held under Eric's reserved Lab accuracy pass (Lab batch gate)."
+   }
+  },
+  {
+   "id": "con5",
+   "kind": "label",
+   "pathway": "ff1",
+   "tier": "plus",
+   "title": "Construction ID — Type V: Wood Frame",
+   "pair": "SUBSTRATE",
+   "pairline": "Builds the construction knowledge the Firefighter interior-attack sheets and CFI Activity 11 (Verify Compliance with Construction Documents) test in person — identification here; the building itself is read on the fireground and the job site.",
+   "jobskillsline": "Exam 66/67 have no practical component — certification is the written exam alone. What follows is job-skills practice for the work the credential certifies, not exam prep.",
+   "blurb": "The house itself: platform or balloon, truss or rafter. The most common building you will ever fight fire in — and the least forgiving of a slow read.",
+   "vb": "0 0 400 300",
+   "art": "<rect x=\"60\" y=\"90\" width=\"280\" height=\"170\" fill=\"#F3ead9\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M45 92 L200 30 L355 92 Z\" fill=\"#B08954\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M60 150 H340 M60 205 H340\" stroke=\"#5A6570\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><rect x=\"110\" y=\"180\" width=\"36\" height=\"50\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"255\" y=\"180\" width=\"36\" height=\"50\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M200 92 V260\" stroke=\"#5A6570\" stroke-width=\"3\"/><path d=\"M85 260 H315\" stroke=\"#22262A\" stroke-width=\"5\"/><path d=\"M95 105 V250 M150 105 V250 M205 105 V250 M260 105 V250 M315 105 V250 M95 130 H315\" stroke=\"#B08954\" stroke-width=\"4\"/>",
+   "segments": [
+    {
+     "id": "all",
+     "name": "Whole building",
+     "box": "0 0 400 300"
+    }
+   ],
+   "modes": [
+    "learn",
+    "drill",
+    "recall",
+    "apply",
+    "timed"
+   ],
+   "domain": "Building construction — Type V",
+   "parts": [
+    {
+     "id": "studs",
+     "name": "Wood studs",
+     "x": 150,
+     "y": 180,
+     "seg": "all",
+     "why": "The 2× framing of the walls — structure and fuel in one.",
+     "fn": "Carries the building and burns with it; a stud wall under fire is a structure on a timer.",
+     "apply": {
+      "q": "COMMIT — prediction: fire inside a stud void in balloon framing travels where?",
+      "note": "Straight up, floor to attic, inside the wall — balloon channels have no stops."
+     }
+    },
+    {
+     "id": "balloon",
+     "name": "Balloon-frame channel",
+     "x": 95,
+     "y": 150,
+     "seg": "all",
+     "why": "Continuous studs from sill to attic in old framing.",
+     "fn": "An open chimney inside every exterior wall — the reason old houses light their attics from basement fires.",
+     "apply": {
+      "q": "Basement fire, smoke at the eaves within minutes. Framing type suspicion?",
+      "note": "Balloon frame — the wall voids ran it to the top before crews made the stairs."
+     }
+    },
+    {
+     "id": "platform",
+     "name": "Platform-frame break",
+     "x": 200,
+     "y": 130,
+     "seg": "all",
+     "why": "Each floor its own platform — a built-in void break at every level.",
+     "fn": "Modern framing stops void travel at each floor; fire must find another way up.",
+     "apply": {
+      "q": "Same basement fire, platform frame: attic involvement is more likely via what?",
+      "note": "Stairs, chases, and penetrations — the wall voids themselves are stopped at each floor."
+     }
+    },
+    {
+     "id": "truss",
+     "name": "Lightweight wood truss",
+     "x": 200,
+     "y": 62,
+     "seg": "all",
+     "why": "Engineered chords and webs joined by gusset plates.",
+     "fn": "Spans far on little wood — and fails early and all at once when fire enters the truss void.",
+     "apply": {
+      "q": "Fire in the attic/truss space: the standing order about working under it?",
+      "note": "Do not commit crews under a fire-involved truss — its failure is early and total."
+     }
+    },
+    {
+     "id": "gusset",
+     "name": "Gusset plate",
+     "x": 268,
+     "y": 62,
+     "seg": "all",
+     "why": "The toothed metal plate pressed into truss joints.",
+     "fn": "Shallow teeth in thin wood: heat pops plates and the truss unbuilds itself joint by joint.",
+     "apply": {
+      "q": "A truss 'looks fine' but plates have lifted in the heat. Verdict?",
+      "note": "It is already failing — the joints are the truss; there is no spare structure."
+     }
+    },
+    {
+     "id": "sheathing",
+     "name": "Sheathing / siding",
+     "x": 340,
+     "y": 180,
+     "seg": "all",
+     "why": "The skin over the studs — plywood, board, vinyl over foam.",
+     "fn": "Exterior fire spread runs the skin: window-to-window lapping is a siding fire until it is a void fire.",
+     "apply": {
+      "q": "Flames lapping from a first-floor window: what is the second-floor window's risk?",
+      "note": "Auto-exposure — flame contact ignites the room above through its window; check it before it declares itself."
+     }
+    },
+    {
+     "id": "attic5",
+     "name": "Attic void",
+     "x": 200,
+     "y": 92,
+     "seg": "all",
+     "why": "The open space over the top-floor ceiling.",
+     "fn": "Every vertical path ends here; an involved attic over occupied rooms is a race you call early.",
+     "apply": {
+      "q": "Pulling a top-floor ceiling and finding the attic fully involved changes the job to what?",
+      "note": "Protect the floor below and the exposures, and get ahead of it — the top floor is now the ceiling of the fire."
+     }
+    },
+    {
+     "id": "firestop",
+     "name": "Fire blocking",
+     "x": 315,
+     "y": 220,
+     "seg": "all",
+     "why": "Blocks inside voids at floors and ceilings.",
+     "fn": "The small wood that stops the big travel — missing or drilled-through blocking reopens the chimney.",
+     "apply": {
+      "q": "A remodel ran plumbing through every block in a chase. What did the building lose?",
+      "note": "Its void stops — that chase is now an open vertical channel, balloon-style."
+     }
+    }
+   ],
+   "closer": [
+    {
+     "q": "Type V construction is:",
+     "o": [
+      "Steel frame, wood floors",
+      "Wood frame — the structure itself is combustible",
+      "Masonry bearing, wood joists",
+      "Heavy timber"
+     ],
+     "a": 1,
+     "n": "The house: structure and fuel in the same material.",
+     "app": true
+    },
+    {
+     "q": "COMMIT — balloon framing's fire problem is:",
+     "o": [
+      "Weak floors",
+      "Unstopped wall voids running sill to attic",
+      "Heavy collapse",
+      "No problem; it's old and solid"
+     ],
+     "a": 1,
+     "n": "The walls are chimneys.",
+     "app": true
+    },
+    {
+     "q": "Lightweight trusses under fire involvement demand:",
+     "o": [
+      "Extra crews beneath them",
+      "No crews committed under them — early, total failure",
+      "Immediate ventilation only",
+      "Nothing special"
+     ],
+     "a": 1,
+     "n": "Gusset plates let go early; the truss follows.",
+     "app": true
+    },
+    {
+     "q": "Platform framing improves on balloon because:",
+     "o": [
+      "It uses bigger studs",
+      "Each floor breaks the wall voids",
+      "It is always sprinklered",
+      "The siding is metal"
+     ],
+     "a": 1,
+     "n": "A stop at every floor.",
+     "app": true
+    },
+    {
+     "q": "Window-to-window fire spread on a wood-frame face is called:",
+     "o": [
+      "Backdraft",
+      "Auto-exposure / lapping",
+      "Rollover",
+      "Conduction"
+     ],
+     "a": 1,
+     "n": "The fire exposes the floor above itself.",
+     "app": true
+    }
+   ],
+   "provenance": {
+    "authority": "NFPA 1010 (2024) Firefighter JPRs — building construction; IFC Ch. 4 construction types",
+    "source": "Type V identification content; pairs SUBSTRATE to FF-I interior-attack sheets + CFI Activity 11; JOB-SKILLS ONLY on ICC placements (A-12)",
+    "closers": "Authored inline in gen_lab.py — no bank ID, no pinpoint citation; UNTRACED — held under Eric's reserved Lab accuracy pass (Lab batch gate)."
+   }
+  },
+  {
+   "id": "tools",
+   "kind": "label",
+   "pathway": "ff2",
+   "tier": "plus",
+   "title": "Label the Gear — Tools: Axe, Halligan, Pike Pole",
+   "pair": "SUBSTRATE",
+   "pairline": "Builds tool knowledge for the Firefighter II pathway at family level — no specific FF-II tool sheet is enumerated in the Desk's verified inventory yet, so this pack claims knowledge only and names no sheet. The tools themselves are proven in the hand, at the station.",
+   "blurb": "The irons and the hook: three tools, every part named. Forcible entry and overhaul start with knowing which end does what.",
+   "vb": "0 0 400 300",
+   "art": "<path d=\"M40 60 L150 60 L150 78 L40 78 Z\" fill=\"#E9E4D8\" stroke=\"#22262A\" stroke-width=\"2.5\"/><path d=\"M150 52 L196 60 L150 78 Z\" fill=\"#5A6570\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"30\" y=\"63\" width=\"12\" height=\"12\" fill=\"#B3271E\"/><path d=\"M60 78 L66 250\" stroke=\"#8A5A2B\" stroke-width=\"7\"/><path d=\"M250 50 L262 50 L262 240 L250 240 Z\" fill=\"#5A6570\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M262 60 L306 44 L310 56 L266 74 Z\" fill=\"#5A6570\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M262 84 L292 96 L288 108 L262 100 Z\" fill=\"#5A6570\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M356 40 L362 40 L362 250 L356 250 Z\" fill=\"#8A5A2B\" stroke-width=\"5\"/><path d=\"M362 44 L388 30 L392 40 L366 56 Z\" fill=\"#5A6570\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M362 70 q14 4 12 16\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"4\"/>",
+   "segments": [
+    {
+     "id": "all",
+     "name": "All three tools",
+     "box": "0 0 400 300"
+    }
+   ],
+   "modes": [
+    "learn",
+    "drill",
+    "recall",
+    "apply",
+    "timed"
+   ],
+   "domain": "Firefighter II — Tools",
+   "parts": [
+    {
+     "id": "blade",
+     "name": "Axe blade",
+     "x": 95,
+     "y": 69,
+     "seg": "all",
+     "why": "The cutting edge of the flat-head axe.",
+     "fn": "Cuts, chops — and as the striking face's partner, drives the Halligan in the irons.",
+     "apply": {
+      "q": "Your axe edge is rolled and dull before a roof evolution. The problem beyond sharpness?",
+      "note": "A dull edge bounces and glances instead of biting — tool condition is a safety check, not cosmetics."
+     }
+    },
+    {
+     "id": "poll",
+     "name": "Axe poll (flat head)",
+     "x": 36,
+     "y": 69,
+     "seg": "all",
+     "why": "The flat striking face opposite the blade.",
+     "fn": "The hammer of the irons: it drives the Halligan's fork and adze.",
+     "apply": {
+      "q": "In the irons, which part strikes the Halligan?",
+      "note": "The poll — the flat head. The blade never does the striking."
+     }
+    },
+    {
+     "id": "axehandle",
+     "name": "Axe handle",
+     "x": 63,
+     "y": 160,
+     "seg": "all",
+     "why": "Fiberglass or wood, the lever you swing.",
+     "fn": "Length is leverage; a cracked handle under load is a failure announced in advance.",
+     "apply": {
+      "q": "A handle shows a hairline crack at the head. Disposition?",
+      "note": "Out of service until replaced — handles fail at the worst swing, not the first crack."
+     }
+    },
+    {
+     "id": "adz",
+     "name": "Halligan adze",
+     "x": 288,
+     "y": 50,
+     "seg": "all",
+     "why": "The right-angle blade at the Halligan's top.",
+     "fn": "Pries, gaps doors, and sets the tool — swung into a jamb it opens the purchase for the fork.",
+     "apply": {
+      "q": "Door is tight in the frame, no gap for the fork. First move?",
+      "note": "Set the adze to create the gap, then work the fork into it."
+     }
+    },
+    {
+     "id": "fork",
+     "name": "Halligan fork",
+     "x": 277,
+     "y": 96,
+     "seg": "all",
+     "why": "The split, beveled end at the bottom.",
+     "fn": "Goes into the gap the adze made; crotch depth and bevel decide how it bites locks and jambs.",
+     "apply": {
+      "q": "The fork slips off the jamb twice. Likely cause?",
+      "note": "It isn't set deep enough or the bevel faces wrong — reset it past the jamb before you pry."
+     }
+    },
+    {
+     "id": "bar",
+     "name": "Halligan bar (shaft)",
+     "x": 256,
+     "y": 150,
+     "seg": "all",
+     "why": "The steel bar between adze/pike and fork.",
+     "fn": "Your lever arm — length here is prying power there.",
+     "apply": {
+      "q": "Why is the Halligan pried with steady pressure, not bounced?",
+      "note": "Bouncing walks the fork out of its set; steady leverage keeps the bite and moves the door."
+     }
+    },
+    {
+     "id": "pike",
+     "name": "Halligan pike",
+     "x": 262,
+     "y": 55,
+     "seg": "all",
+     "why": "The tapered point beside the adze.",
+     "fn": "Pierces, punches lock cylinders' housings, and starts holes where the adze can't bite.",
+     "apply": {
+      "q": "A padlock hasp needs a purchase point started. Tool part?",
+      "note": "The pike — it starts what the fork and adze then work."
+     }
+    },
+    {
+     "id": "hook",
+     "name": "Pike pole hook",
+     "x": 377,
+     "y": 38,
+     "seg": "all",
+     "why": "The steel hook at the pole's business end.",
+     "fn": "Pulls ceiling, opens walls, drags material — reach translated into work.",
+     "apply": {
+      "q": "Ceiling won't come down with pushes from below. Technique fix?",
+      "note": "Set the hook over a joist or lath and PULL — the hook works in tension, not by poking."
+     }
+    },
+    {
+     "id": "pole",
+     "name": "Pike pole shaft",
+     "x": 359,
+     "y": 150,
+     "seg": "all",
+     "why": "Six to twelve feet of reach.",
+     "fn": "Length picks the job: short poles inside, long poles for high ceilings and roofs.",
+     "apply": {
+      "q": "High-ceiling commercial space, one pole on the truck is 6 ft, one is 12 ft. Which rides in?",
+      "note": "The 12 — reach decides; a short pole in a tall space is an observer, not a tool."
+     }
+    },
+    {
+     "id": "buttend",
+     "name": "Butt end (pike pole)",
+     "x": 359,
+     "y": 246,
+     "seg": "all",
+     "why": "The plain end opposite the hook.",
+     "fn": "Pushes material, sounds floors, and is the end that stays in your hands — know which end you hold.",
+     "apply": {
+      "q": "Sounding a floor ahead of you, which end works?",
+      "note": "The butt end — flat, blunt, and it keeps the hook pointed away from the work."
+     }
+    }
+   ],
+   "closer": [
+    {
+     "q": "In 'the irons,' the Halligan is driven by:",
+     "o": [
+      "The axe blade",
+      "The axe poll (flat head)",
+      "A sledge only",
+      "The pike pole"
+     ],
+     "a": 1,
+     "n": "Flat head strikes; blade cuts.",
+     "app": true
+    },
+    {
+     "q": "The fork won't bite the jamb. The fix sequence is:",
+     "o": [
+      "Pry harder",
+      "Use the adze to open a gap, then set the fork deep",
+      "Switch to the pike pole",
+      "Strike the door with the poll"
+     ],
+     "a": 1,
+     "n": "Adze makes the gap; fork works the gap.",
+     "app": true
+    },
+    {
+     "q": "A pike pole pulls ceiling best by:",
+     "o": [
+      "Poking upward repeatedly",
+      "Setting the hook over structure and pulling down",
+      "Twisting the shaft",
+      "Using the butt end overhead"
+     ],
+     "a": 1,
+     "n": "The hook is a tension tool.",
+     "app": true
+    },
+    {
+     "q": "A cracked axe handle is:",
+     "o": [
+      "Fine until it breaks",
+      "Out of service until replaced",
+      "A two-person tool now",
+      "Only a roof concern"
+     ],
+     "a": 1,
+     "n": "Handles fail under the worst swing.",
+     "app": true
+    },
+    {
+     "q": "The Halligan's three working ends are:",
+     "o": [
+      "Blade, poll, hook",
+      "Adze, fork, pike",
+      "Fork, shaft, grip",
+      "Adze, blade, fork"
+     ],
+     "a": 1,
+     "n": "Adze, fork, pike — one bar, three arguments with a door.",
+     "app": true
+    }
+   ],
+   "provenance": {
+    "authority": "NFPA 1010 (2024) Firefighter II JPRs — forcible entry / tools teaching line",
+    "source": "Family-level SUBSTRATE only: no FF-II tool sheet is enumerated in the verified inventory (Review §3 gap register) — no sheet is named or claimed",
+    "closers": "Authored inline in gen_lab.py — no bank ID, no pinpoint citation; UNTRACED — held under Eric's reserved Lab accuracy pass (Lab batch gate)."
+   }
+  },
+  {
+   "id": "bodysystems",
+   "kind": "label",
+   "pathway": "emt",
+   "tier": "plus",
+   "title": "Anatomy Lab — Body Systems Overview",
+   "pair": "SUBSTRATE",
+   "pairline": "Builds the systems knowledge the EMT Assessment—Medical and Assessment—Trauma stations test hands-on — the map here; the assessment itself is proven on a patient, with an evaluator.",
+   "blurb": "Ten systems, one body, EMT scope: what each system does, and the failure you will actually meet in the field.",
+   "vb": "0 0 400 300",
+   "art": "<circle cx=\"200\" cy=\"42\" r=\"26\" fill=\"#E9E4D8\" stroke=\"#22262A\" stroke-width=\"2.5\"/><path d=\"M200 68 V210 M200 92 L130 130 M200 92 L270 130 M200 210 L160 282 M200 210 L240 282\" stroke=\"#22262A\" stroke-width=\"4\"/><circle cx=\"200\" cy=\"128\" r=\"17\" fill=\"#fff\" stroke=\"#B3271E\" stroke-width=\"2.5\"/><path d=\"M168 104 q32 -14 64 0 M172 160 q28 12 56 0\" fill=\"none\" stroke=\"#2563EB\" stroke-width=\"3\"/><rect x=\"182\" y=\"168\" width=\"36\" height=\"26\" rx=\"6\" fill=\"#E8E2D4\" stroke=\"#5A6570\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"86\" r=\"6\" fill=\"#B3271E\"/>",
+   "segments": [
+    {
+     "id": "all",
+     "name": "Whole body",
+     "box": "0 0 400 300"
+    }
+   ],
+   "modes": [
+    "learn",
+    "drill",
+    "recall",
+    "apply",
+    "timed"
+   ],
+   "domain": "EMT — Anatomy & physiology",
+   "parts": [
+    {
+     "id": "nervous",
+     "name": "Nervous system",
+     "x": 200,
+     "y": 42,
+     "seg": "all",
+     "why": "Brain, cord, and nerves — command and sensation.",
+     "fn": "Controls everything else; its failures present as altered mentation, weakness, and unequal pupils.",
+     "apply": {
+      "q": "Your patient's mentation is slipping. Which system's failure tops the list of things to rule out en route?",
+      "note": "Nervous — but you treat the causes you can reach: glucose, oxygen, and perfusion feed it."
+     }
+    },
+    {
+     "id": "cardio",
+     "name": "Cardiovascular system",
+     "x": 200,
+     "y": 128,
+     "seg": "all",
+     "why": "Heart and vessels — the pump and the plumbing.",
+     "fn": "Moves oxygen and fuel to tissue; its failure is shock, in every flavor.",
+     "apply": {
+      "q": "Cool, pale, clammy skin with a racing pulse is this system announcing what?",
+      "note": "Compensation for failing perfusion — the pump-and-pipes system is losing ground."
+     }
+    },
+    {
+     "id": "resp",
+     "name": "Respiratory system",
+     "x": 200,
+     "y": 106,
+     "seg": "all",
+     "why": "Airway, lungs, and the muscles of breathing.",
+     "fn": "Loads oxygen and unloads CO2; its failure starves every other system in minutes.",
+     "apply": {
+      "q": "Two systems fail together in most arrests. Name the pair.",
+      "note": "Respiratory and cardiovascular — air and circulation are one delivery chain."
+     }
+    },
+    {
+     "id": "musculo",
+     "name": "Musculoskeletal system",
+     "x": 148,
+     "y": 240,
+     "seg": "all",
+     "why": "Bones, muscles, joints — structure and movement.",
+     "fn": "Protects, supports, and moves; its injuries bleed more than they look, femur first.",
+     "apply": {
+      "q": "A mid-shaft femur deformity with a tense thigh — the hidden danger is:",
+      "note": "Blood loss into the thigh — the musculoskeletal injury is a cardiovascular problem too."
+     }
+    },
+    {
+     "id": "digest",
+     "name": "Digestive system",
+     "x": 200,
+     "y": 181,
+     "seg": "all",
+     "why": "The tract from mouth to intestines.",
+     "fn": "Fuel processing on a slow clock — its field emergencies are bleeding, pain, and obstruction.",
+     "apply": {
+      "q": "Rigid, board-like abdomen with severe pain suggests what in this system?",
+      "note": "Perforation or internal bleeding — a surgical abdomen; move with purpose."
+     }
+    },
+    {
+     "id": "urinary",
+     "name": "Urinary system",
+     "x": 186,
+     "y": 181,
+     "seg": "all",
+     "why": "Kidneys and bladder — filtration and waste.",
+     "fn": "Balances fluids and clears waste; its output is a perfusion report card.",
+     "apply": {
+      "q": "No urine output in a shocky patient is the kidneys reporting what?",
+      "note": "That perfusion is being triaged — the body shunts blood to heart and brain first."
+     }
+    },
+    {
+     "id": "endo",
+     "name": "Endocrine system",
+     "x": 200,
+     "y": 86,
+     "seg": "all",
+     "why": "Hormone glands — the slow chemical command net.",
+     "fn": "Regulates metabolism and sugar; its classic field emergency is the diabetic whose glucose is wrong.",
+     "apply": {
+      "q": "Sweaty, shaky, confused, and combative — check this system's most famous number:",
+      "note": "Blood glucose. The endocrine emergency you can measure and treat on scene."
+     }
+    },
+    {
+     "id": "immune",
+     "name": "Immune / lymphatic system",
+     "x": 236,
+     "y": 160,
+     "seg": "all",
+     "why": "Defense cells and lymph — the body's security service.",
+     "fn": "Fights infection; its overreaction is anaphylaxis — the emergency where it tries to kill the patient.",
+     "apply": {
+      "q": "Hives, swelling lips, and wheezing after a bee sting: which system is over-responding?",
+      "note": "Immune — anaphylaxis is defense turned attack."
+     }
+    },
+    {
+     "id": "integ",
+     "name": "Integumentary system (skin)",
+     "x": 268,
+     "y": 128,
+     "seg": "all",
+     "why": "Skin — barrier, radiator, and sensor.",
+     "fn": "Protects and thermoregulates; in assessment it is the billboard: color, temperature, moisture.",
+     "apply": {
+      "q": "Why do EMTs read skin signs on nearly every patient?",
+      "note": "It is the one system you can inspect at a glance — and it reports perfusion honestly."
+     }
+    },
+    {
+     "id": "repro",
+     "name": "Reproductive system",
+     "x": 214,
+     "y": 196,
+     "seg": "all",
+     "why": "The organs of reproduction and childbearing.",
+     "fn": "Its field emergencies are obstetric: labor, delivery complications, and gynecologic bleeding.",
+     "apply": {
+      "q": "A patient with severe lower abdominal pain and a missed period raises which emergency?",
+      "note": "Ectopic pregnancy until proven otherwise — bleeding you cannot see."
+     }
+    }
+   ],
+   "closer": [
+    {
+     "q": "Shock, at the systems level, is failure of:",
+     "o": [
+      "The nervous system only",
+      "Cardiovascular delivery of oxygen to tissue",
+      "The digestive system",
+      "The integumentary system"
+     ],
+     "a": 1,
+     "n": "Perfusion is the cardiovascular system's whole job.",
+     "app": true
+    },
+    {
+     "q": "The sweaty, confused diabetic's first measurement belongs to which system?",
+     "o": [
+      "Respiratory",
+      "Endocrine — blood glucose",
+      "Urinary",
+      "Musculoskeletal"
+     ],
+     "a": 1,
+     "n": "Glucose first; it is measurable and treatable on scene.",
+     "app": true
+    },
+    {
+     "q": "Anaphylaxis is an overreaction of the:",
+     "o": [
+      "Nervous system",
+      "Immune system",
+      "Endocrine system",
+      "Digestive system"
+     ],
+     "a": 1,
+     "n": "Defense turned attack.",
+     "app": true
+    },
+    {
+     "q": "A femur fracture's hidden threat is:",
+     "o": [
+      "Infection",
+      "Blood loss into the thigh — a perfusion problem",
+      "Nerve damage only",
+      "None; it is just painful"
+     ],
+     "a": 1,
+     "n": "Musculoskeletal injury, cardiovascular consequence.",
+     "app": true
+    },
+    {
+     "q": "Skin signs are read on most patients because skin:",
+     "o": [
+      "Is the largest organ only",
+      "Reports perfusion — color, temperature, moisture",
+      "Is easy to bill for",
+      "Never lies about pain"
+     ],
+     "a": 1,
+     "n": "The billboard system.",
+     "app": true
+    }
+   ],
+   "provenance": {
+    "authority": "National EMS Education Standards / NREMT EMT Test Plan — anatomy & physiology (systems overview)",
+    "source": "Pairs SUBSTRATE to the EMT Assessment—Medical / Assessment—Trauma stations",
+    "closers": "Authored inline in gen_lab.py — no bank ID, no pinpoint citation; UNTRACED — held under Eric's reserved Lab accuracy pass (Lab batch gate)."
+   }
+  },
+  {
+   "id": "capnography",
+   "kind": "label",
+   "pathway": "emt",
+   "tier": "plus",
+   "title": "Anatomy Lab — Capnography: Read the Waveform",
+   "pair": "SUBSTRATE",
+   "pairline": "Builds waveform knowledge for the EMT BVM Ventilation and Assessment—Medical stations. No separate capnography station is claimed — this pack teaches the trace those stations' ventilation work produces.",
+   "blurb": "One breath, drawn as a line: the phases of the capnography waveform, and the shark-fin that means the airway is fighting back.",
+   "vb": "0 0 400 300",
+   "art": "<path d=\"M20 220 H90 L120 120 L150 118 L300 96 L330 220 H380\" fill=\"none\" stroke=\"#2563EB\" stroke-width=\"4\"/><path d=\"M20 220 H380\" stroke=\"#5A6570\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"330\" cy=\"150\" r=\"4\" fill=\"#B3271E\"/><path d=\"M300 96 q40 -14 52 10 q6 14 -6 22\" fill=\"none\" stroke=\"#B3271E\" stroke-width=\"3\"/>",
+   "segments": [
+    {
+     "id": "all",
+     "name": "One breath",
+     "box": "0 0 400 300"
+    }
+   ],
+   "modes": [
+    "learn",
+    "drill",
+    "recall",
+    "apply",
+    "timed"
+   ],
+   "domain": "EMT — Airway & ventilation",
+   "parts": [
+    {
+     "id": "baseline",
+     "name": "Baseline (Phase 0)",
+     "x": 55,
+     "y": 220,
+     "seg": "all",
+     "why": "The flat line between breaths — inhalation, fresh gas, near-zero CO2.",
+     "fn": "Should return to zero; a baseline that won't is rebreathing or a valve problem.",
+     "apply": {
+      "q": "The trace never returns to zero between breaths. First checks?",
+      "note": "Rebreathing: exhausted absorbent/valve or too little fresh gas flow — the patient is re-inhaling CO2."
+     }
+    },
+    {
+     "id": "upstroke",
+     "name": "Expiratory upstroke (Phase I→II)",
+     "x": 105,
+     "y": 170,
+     "seg": "all",
+     "why": "The steep rise as exhalation begins and CO2-rich gas arrives.",
+     "fn": "Dead-space gas first, then alveolar gas — the rise should be sharp in a healthy airway.",
+     "apply": {
+      "q": "The upstroke turns slanted and lazy. What is the airway telling you?",
+      "note": "Obstruction — exhaled gas is fighting its way out; think bronchospasm."
+     }
+    },
+    {
+     "id": "plateau",
+     "name": "Alveolar plateau (Phase III start)",
+     "x": 225,
+     "y": 106,
+     "seg": "all",
+     "why": "The near-flat top as alveolar gas empties.",
+     "fn": "Its slight rise is normal; its end-point number is the EtCO2 you chart.",
+     "apply": {
+      "q": "Where on the trace do you read the EtCO2 value?",
+      "note": "At the end of the plateau, just before inhalation drops the trace."
+     }
+    },
+    {
+     "id": "etco2",
+     "name": "End-tidal point (EtCO2)",
+     "x": 300,
+     "y": 96,
+     "seg": "all",
+     "why": "The peak at the very end of exhalation.",
+     "fn": "The number that tracks ventilation and perfusion: normal roughly 35–45 mmHg.",
+     "apply": {
+      "q": "EtCO2 is falling breath by breath during CPR. First interpretation?",
+      "note": "Perfusion is failing — EtCO2 in arrest rides on blood flow more than breathing."
+     }
+    },
+    {
+     "id": "downstroke",
+     "name": "Inspiratory downstroke (Phase IV)",
+     "x": 330,
+     "y": 150,
+     "seg": "all",
+     "why": "The sharp fall as the next breath begins.",
+     "fn": "Fresh gas washes the sensor; a slow downstroke suggests a sampling or valve problem.",
+     "apply": {
+      "q": "Downstroke gets sluggish while everything else looks normal. Suspect?",
+      "note": "The measurement path — kinked sampling line or moisture — before you suspect the patient."
+     }
+    },
+    {
+     "id": "sharkfin",
+     "name": "Shark-fin waveform",
+     "x": 352,
+     "y": 108,
+     "seg": "all",
+     "why": "No plateau at all — the trace climbs in a fin.",
+     "fn": "The obstruction signature: bronchospasm (asthma/COPD) slowing exhalation so the breath ends before the plateau forms.",
+     "apply": {
+      "q": "Shark-fin trace, wheezing patient. The trace just told you what about your treatment?",
+      "note": "Bronchospasm is present — bronchodilator territory per protocol, and re-check the fin after."
+     }
+    },
+    {
+     "id": "absent",
+     "name": "Absent waveform",
+     "x": 370,
+     "y": 220,
+     "seg": "all",
+     "why": "Flat line where a trace should live.",
+     "fn": "No exhaled CO2 detected: apnea, dislodged tube, or no perfusion — the most urgent shape there is.",
+     "apply": {
+      "q": "Waveform vanishes mid-transport of an intubated patient. First three checks?",
+      "note": "Tube, circuit, patient: displacement, disconnection, or deterioration — in that breath, not the next one."
+     }
+    },
+    {
+     "id": "curare",
+     "name": "Plateau notch ('curare cleft')",
+     "x": 262,
+     "y": 100,
+     "seg": "all",
+     "why": "A dip in the plateau as the patient tries to breathe over the ventilator.",
+     "fn": "Spontaneous effort breaking through — in a paralyzed patient it means the blockade is wearing off.",
+     "apply": {
+      "q": "A notch appears in the plateau of a vented patient. It means:",
+      "note": "The patient is making inspiratory efforts — breathing is returning."
+     }
+    }
+   ],
+   "closer": [
+    {
+     "q": "The EtCO2 number is read at:",
+     "o": [
+      "The baseline",
+      "The end of the alveolar plateau, just before inhalation",
+      "The top of the upstroke",
+      "Any point on the trace"
+     ],
+     "a": 1,
+     "n": "End-tidal means exactly that — the end of the plateau.",
+     "app": true
+    },
+    {
+     "q": "A shark-fin waveform with no plateau indicates:",
+     "o": [
+      "A normal variant",
+      "Obstructed exhalation — bronchospasm",
+      "A dead sensor battery",
+      "Hyperventilation only"
+     ],
+     "a": 1,
+     "n": "The fin is the obstruction signature.",
+     "app": true
+    },
+    {
+     "q": "Normal EtCO2 range is approximately:",
+     "o": [
+      "15–25 mmHg",
+      "35–45 mmHg",
+      "60–80 mmHg",
+      "90–100 mmHg"
+     ],
+     "a": 1,
+     "n": "35–45, tracking the arterial CO2 a few points below.",
+     "app": true
+    },
+    {
+     "q": "A suddenly absent waveform in a tubed patient means check, in order:",
+     "o": [
+      "Chart, radio, hospital",
+      "Tube position, circuit, patient perfusion",
+      "Only the monitor",
+      "Nothing — it self-clears"
+     ],
+     "a": 1,
+     "n": "Displacement, disconnection, deterioration.",
+     "app": true
+    },
+    {
+     "q": "During CPR, falling EtCO2 most directly tracks:",
+     "o": [
+      "Ventilation rate",
+      "Falling perfusion / compression quality",
+      "Oxygen cylinder pressure",
+      "Patient temperature"
+     ],
+     "a": 1,
+     "n": "In arrest, EtCO2 rides on flow.",
+     "app": true
+    }
+   ],
+   "provenance": {
+    "authority": "National EMS Education Standards — airway/ventilation monitoring teaching line",
+    "source": "SUBSTRATE — weak (Review §3): pairs to BVM Ventilation + Assessment—Medical station cards; no capnography station is claimed; WA state-pattern verification gap remains open in the register",
+    "closers": "Authored inline in gen_lab.py — no bank ID, no pinpoint citation; UNTRACED — held under Eric's reserved Lab accuracy pass (Lab batch gate)."
+   }
   }
  ],
  "circuits": [],
@@ -3547,5 +6490,1090 @@ export const LAB_PLUS: LabSlice = {
    }
   }
  ],
- "heartGate": "The Working Heart — the Desk's animated blood-flow maze — is in final accuracy review and opens when it passes. It does not ship ahead of that pass."
+ "triages": [],
+ "plans": [
+  {
+   "id": "plan1",
+   "kind": "find",
+   "pathway": "fi1",
+   "tier": "plus",
+   "title": "Plan Review — Small Assembly Occupancy (A-3)",
+   "pair": "JOB-SKILLS ONLY",
+   "pairline": "Job-skills practice for the work the credential certifies — Exam 66/67 have no practical component. On the CFI pathway this same lab is DIRECT-partial practice for the plan-review activities (see the CFI placement).",
+   "jobskillsline": "Exam 66/67 have no practical component — certification is the written exam alone. What follows is job-skills practice for the work the credential certifies, not exam prep.",
+   "blurb": "A small assembly space, four rooms, and a plan with planted findings. Learn mode names every egress component; Find mode sends you hunting, room by room — every finding resolves with its citation.",
+   "vb": "0 0 400 300",
+   "art": "<rect x=\"20\" y=\"20\" width=\"360\" height=\"260\" fill=\"#F7F4EE\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M20 150 H380 M200 20 V150 M200 150 V280\" stroke=\"#22262A\" stroke-width=\"2.5\"/><rect x=\"86\" y=\"66\" width=\"28\" height=\"46\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/><rect x=\"286\" y=\"66\" width=\"28\" height=\"46\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/><rect x=\"86\" y=\"196\" width=\"28\" height=\"46\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/><rect x=\"286\" y=\"196\" width=\"28\" height=\"46\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/><path d=\"M186 150 v-26 M214 150 v-26\" stroke=\"#B3271E\" stroke-width=\"3\"/>",
+   "segments": [
+    {
+     "id": "hall",
+     "name": "Entry hall",
+     "box": "20 20 180 130"
+    },
+    {
+     "id": "main",
+     "name": "Main room",
+     "box": "200 20 180 130"
+    },
+    {
+     "id": "kitchen",
+     "name": "Kitchen",
+     "box": "20 150 180 130"
+    },
+    {
+     "id": "storage",
+     "name": "Storage",
+     "box": "200 150 180 130"
+    }
+   ],
+   "modes": [
+    "learn",
+    "find"
+   ],
+   "domain": "Fire Inspector — Plan review / egress",
+   "parts": [
+    {
+     "id": "exitdoor",
+     "name": "Exit door swings against egress travel",
+     "x": 100,
+     "y": 89,
+     "room": "hall",
+     "violation": true,
+     "cite": "IFC §1003 / door-swing provisions (2021 IFC §1010.1.2.1 line)",
+     "why": "In an assembly occupancy at this occupant load, exit doors must swing in the direction of egress travel. This one swings in — a planted violation."
+    },
+    {
+     "id": "panic",
+     "name": "Panic hardware present on the main exit",
+     "x": 300,
+     "y": 89,
+     "room": "main",
+     "violation": false,
+     "cite": "2021 IFC §1010.2.9",
+     "why": "Compliant — assembly main exits at this load carry panic hardware, and this one does. Tapping it in Find mode earns the near-miss lesson: present hardware is not a finding."
+    },
+    {
+     "id": "corridorw",
+     "name": "Corridor below required width for its occupant load",
+     "x": 200,
+     "y": 137,
+     "room": "hall",
+     "violation": true,
+     "cite": "2021 IFC Table 1020.3 line (corridor width)",
+     "why": "The corridor's clear width comes in under the table's minimum for the load it serves. Measure, don't eyeball — the plan gives the dimension."
+    },
+    {
+     "id": "deadend",
+     "name": "Dead-end corridor beyond the limit",
+     "x": 290,
+     "y": 215,
+     "room": "storage",
+     "violation": true,
+     "cite": "2021 IFC §1020.4 line (dead ends)",
+     "why": "The storage corridor's dead end runs past the permitted length for a sprinklered building — the tape on the plan is the finding."
+    },
+    {
+     "id": "exit sign",
+     "name": "Illuminated exit sign shown over the hall exit",
+     "x": 100,
+     "y": 215,
+     "room": "kitchen",
+     "violation": false,
+     "cite": "2021 IFC §1013",
+     "why": "Compliant as drawn — exit signage is shown where required. A near-miss distractor: not every red rectangle is a violation."
+    },
+    {
+     "id": "exting",
+     "name": "Extinguisher shown at the kitchen exit path",
+     "x": 300,
+     "y": 219,
+     "room": "kitchen",
+     "violation": false,
+     "cite": "2021 IFC §906",
+     "why": "Compliant placement as drawn — within travel distance of the cooking hazard. Present and placed: not a finding."
+    },
+    {
+     "id": "travel",
+     "name": "Common path of travel exceeds the limit from the main room's far corner",
+     "x": 340,
+     "y": 60,
+     "room": "main",
+     "violation": true,
+     "cite": "2021 IFC Table 1006.2.1 line (common path)",
+     "why": "From the far corner, occupants share one path longer than the table allows before two exits diverge — a geometry violation you find with the scale, not the eye."
+    },
+    {
+     "id": "doorclear",
+     "name": "Door maneuvering clearance blocked by stored material shown on plan",
+     "x": 60,
+     "y": 240,
+     "room": "kitchen",
+     "violation": true,
+     "cite": "2021 IFC §1010.1 line (door operations/clearances)",
+     "why": "The plan itself draws storage inside the required door clearance. Plans confess storage sins early — catch them on paper, not at final."
+    }
+   ],
+   "closer": [
+    {
+     "q": "An exit door in an assembly occupancy at this load swings against egress. Disposition?",
+     "o": [
+      "Approve — swing is cosmetic",
+      "Correction: swing must follow egress travel",
+      "Approve if it has a closer",
+      "Note it for the final only"
+     ],
+     "a": 1,
+     "n": "Swing follows travel where the code requires it.",
+     "app": true
+    },
+    {
+     "q": "In Find mode you tap a compliant exit sign. The lesson is:",
+     "o": [
+      "Signs are never findings",
+      "Near-misses teach discrimination — compliant elements are not violations",
+      "The game is broken",
+      "Signs belong to electrical review"
+     ],
+     "a": 1,
+     "n": "Discrimination is half of plan review.",
+     "app": true
+    },
+    {
+     "q": "A dead-end corridor's limit is checked against:",
+     "o": [
+      "The architect's preference",
+      "The code table, as modified by sprinkler status",
+      "The corridor's paint color",
+      "Nothing — dead ends are unlimited"
+     ],
+     "a": 1,
+     "n": "Table + sprinkler condition.",
+     "app": true
+    },
+    {
+     "q": "Common path of travel is measured from:",
+     "o": [
+      "The exit door",
+      "The most remote point, to where two separate paths begin",
+      "The corridor centerline",
+      "The property line"
+     ],
+     "a": 1,
+     "n": "Remote point to divergence.",
+     "app": true
+    },
+    {
+     "q": "Plan review's planted-storage-in-clearance finding is best caught:",
+     "o": [
+      "At final inspection",
+      "On paper, in review — plans confess early",
+      "Never; storage moves",
+      "By the fire marshal only"
+     ],
+     "a": 1,
+     "n": "Paper first.",
+     "app": true
+    }
+   ],
+   "provenance": {
+    "authority": "2021 IFC means-of-egress provisions (Ch. 10 lines named per element)",
+    "source": "JOB-SKILLS ONLY on ICC placements (Exams 66/67 verified written-only, §2c line printed); DIRECT-partial on CFI placement (Activities 2/15/16/17 identification core — limit printed, A-9)",
+    "closers": "Authored inline in gen_lab.py — no bank ID, no pinpoint citation; UNTRACED — held under Eric's reserved Lab accuracy pass (Lab batch gate)."
+   }
+  },
+  {
+   "id": "plan2",
+   "kind": "find",
+   "pathway": "fi1",
+   "tier": "plus",
+   "title": "Plan Review — Mercantile Strip Unit (M)",
+   "pair": "JOB-SKILLS ONLY",
+   "pairline": "Job-skills practice for the work the credential certifies — Exam 66/67 have no practical component. On the CFI pathway this same lab is DIRECT-partial practice for the plan-review activities (see the CFI placement).",
+   "jobskillsline": "Exam 66/67 have no practical component — certification is the written exam alone. What follows is job-skills practice for the work the credential certifies, not exam prep.",
+   "blurb": "A retail unit in a strip: stockroom, sales floor, and an office — with findings planted in the egress path and the paperwork the plan carries.",
+   "vb": "0 0 400 300",
+   "art": "<rect x=\"20\" y=\"20\" width=\"360\" height=\"260\" fill=\"#F7F4EE\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M20 110 H380 M140 110 V280 M260 110 V280\" stroke=\"#22262A\" stroke-width=\"2.5\"/><rect x=\"66\" y=\"46\" width=\"28\" height=\"40\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/><rect x=\"306\" y=\"46\" width=\"28\" height=\"40\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/><rect x=\"186\" y=\"180\" width=\"28\" height=\"46\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/>",
+   "segments": [
+    {
+     "id": "sales",
+     "name": "Sales floor",
+     "box": "20 20 360 90"
+    },
+    {
+     "id": "stock",
+     "name": "Stockroom",
+     "box": "20 110 120 170"
+    },
+    {
+     "id": "office",
+     "name": "Office",
+     "box": "140 110 120 170"
+    },
+    {
+     "id": "rear",
+     "name": "Rear corridor",
+     "box": "260 110 120 170"
+    }
+   ],
+   "modes": [
+    "learn",
+    "find"
+   ],
+   "domain": "Fire Inspector — Plan review / egress",
+   "parts": [
+    {
+     "id": "rearexit",
+     "name": "Rear exit door locked type shown (key-operated deadbolt)",
+     "x": 320,
+     "y": 66,
+     "room": "sales",
+     "violation": true,
+     "cite": "2021 IFC §1010.2.4 line (locks/latches)",
+     "why": "The rear exit is drawn with a keyed deadbolt — egress doors must be openable from the egress side without a key. The hardware schedule on the plan is the confession."
+    },
+    {
+     "id": "aisle",
+     "name": "Sales aisle below required width at the fixture layout",
+     "x": 200,
+     "y": 66,
+     "room": "sales",
+     "violation": true,
+     "cite": "2021 IFC §1018 line (aisles)",
+     "why": "The fixture plan pinches the aisle under its required width. Occupants evacuate through the store you drew, not the one you imagined."
+    },
+    {
+     "id": "stockpile",
+     "name": "Stockroom storage drawn over the electrical panel clearance",
+     "x": 80,
+     "y": 190,
+     "room": "stock",
+     "violation": true,
+     "cite": "2021 IFC §603 / working-space line",
+     "why": "Boxes drawn across the panel's working space. Storage over electrical clearance is a plan-stage catch."
+    },
+    {
+     "id": "sprinkler",
+     "name": "Sprinkler coverage shown throughout, including stockroom",
+     "x": 200,
+     "y": 190,
+     "room": "office",
+     "violation": false,
+     "cite": "2021 IFC Ch. 9 line",
+     "why": "Compliant as drawn — coverage extends into the stockroom. Near-miss: the presence of heads is not the finding; missing coverage would be."
+    },
+    {
+     "id": "fem",
+     "name": "Fire extinguisher shown near the rear door",
+     "x": 330,
+     "y": 200,
+     "room": "rear",
+     "violation": false,
+     "cite": "2021 IFC §906",
+     "why": "Compliant placement as drawn. Not every correct thing is a trap — the discipline is checking."
+    },
+    {
+     "id": "exitlight",
+     "name": "No exit sign shown over the rear exit",
+     "x": 320,
+     "y": 40,
+     "room": "sales",
+     "violation": true,
+     "cite": "2021 IFC §1013",
+     "why": "The rear exit has no sign in the reflected ceiling/electrical set. A missing thing is a finding too — absence is the hardest pattern to hunt."
+    },
+    {
+     "id": "traveldist",
+     "name": "Travel distance from stockroom exceeds the sprinklered limit",
+     "x": 80,
+     "y": 250,
+     "room": "stock",
+     "violation": true,
+     "cite": "2021 IFC Table 1017.2 line (travel distance)",
+     "why": "Measured along the actual path — around the fixtures, not through them — the stockroom's travel distance runs long."
+    },
+    {
+     "id": "officewin",
+     "name": "Office has an openable rescue window shown",
+     "x": 200,
+     "y": 250,
+     "room": "office",
+     "violation": false,
+     "cite": "Local amendment territory — not an IFC finding",
+     "why": "A deliberate non-finding: rescue windows are a residential concept misapplied here. Knowing what the code does NOT ask is plan review too."
+    }
+   ],
+   "closer": [
+    {
+     "q": "A keyed deadbolt drawn on an egress door means:",
+     "o": [
+      "Approve — security matters",
+      "Correction: egress must open without a key from inside",
+      "Approve for stockrooms only",
+      "It is an electrical item"
+     ],
+     "a": 1,
+     "n": "Keyless egress from the inside.",
+     "app": true
+    },
+    {
+     "q": "Travel distance is measured:",
+     "o": [
+      "Straight-line",
+      "Along the natural path of travel, around fixtures",
+      "From the building centroid",
+      "Only in corridors"
+     ],
+     "a": 1,
+     "n": "The path people actually walk.",
+     "app": true
+    },
+    {
+     "q": "The hardest findings to hunt are usually:",
+     "o": [
+      "Wrong colors",
+      "Missing required elements — absences",
+      "Typos",
+      "North arrows"
+     ],
+     "a": 1,
+     "n": "Absence has no red flag of its own.",
+     "app": true
+    },
+    {
+     "q": "Sprinklers shown throughout the stockroom is:",
+     "o": [
+      "A violation — water damages stock",
+      "Compliant coverage as drawn",
+      "Optional in mercantile",
+      "An insurance matter only"
+     ],
+     "a": 1,
+     "n": "Coverage where the hazard lives.",
+     "app": true
+    },
+    {
+     "q": "A 'finding' that the code never required teaches:",
+     "o": [
+      "To cite it anyway",
+      "Discrimination — plan review includes knowing the code's limits",
+      "That amendments don't exist",
+      "Nothing"
+     ],
+     "a": 1,
+     "n": "Over-citing is its own error.",
+     "app": true
+    }
+   ],
+   "provenance": {
+    "authority": "2021 IFC means-of-egress provisions (Ch. 10 lines named per element)",
+    "source": "JOB-SKILLS ONLY on ICC placements (Exams 66/67 verified written-only, §2c line printed); DIRECT-partial on CFI placement (Activities 2/15/16/17 identification core — limit printed, A-9)",
+    "closers": "Authored inline in gen_lab.py — no bank ID, no pinpoint citation; UNTRACED — held under Eric's reserved Lab accuracy pass (Lab batch gate)."
+   }
+  }
+ ],
+ "maydays": [
+  {
+   "id": "mayday1",
+   "pathway": "ff1",
+   "tier": "plus",
+   "title": "MAYDAY Transmitter — Lost in the Ranch",
+   "pair": "SUBSTRATE",
+   "pairline": "Builds the knowledge the Firefighter I radio sheet (#4, 4.2.3) and SCBA emergency sheets (#7/#8, 4.3.1) test hands-on — the transmission builder is structured practice for #4's content; the call itself is proven on the fireground, never on a screen. Your department's MAYDAY policy is the standard; this is a training aid.",
+   "brief": "Interior attack, single-story ranch. Conditions are about to change faster than your air. The literature's first lesson: declare early — the call you make at 80% is worth ten of the call you make at 8%.",
+   "shouldcall": 1,
+   "beats": [
+    {
+     "prompt": "You are on the nozzle team, second room in. Visibility drops to zero in under a minute and the heat is building at floor level.",
+     "banner": "🔊 SOUND: PASS devices chirping nearby · VISUAL: heat shimmer at the ceiling, visibility gone",
+     "choices": [
+      {
+       "t": "Keep working — the line is making progress",
+       "out": "You push on. The room is changing faster than the line is.",
+       "good": false
+      },
+      {
+       "t": "Tell your officer conditions are deteriorating, on the radio, now",
+       "out": "Your officer acknowledges and starts accounting for the crew. Information moved while it was cheap.",
+       "good": true
+      },
+      {
+       "t": "Say nothing yet — don't clutter the channel",
+       "out": "The channel stays clear. So does everyone's picture of your room.",
+       "good": false
+      }
+     ]
+    },
+    {
+     "prompt": "Your SCBA low-air alarm sounds. You check: the needle is at the bottom of the green. Your partner's voice sounds far away and you cannot see the hose line.",
+     "banner": "🔊 SOUND: your low-air alarm · VISUAL: red low-air HUD indication",
+     "choices": [
+      {
+       "t": "Head for where you think the door was, alone, quietly",
+       "out": "You move — unannounced, unaccounted. If you're wrong about the door, nobody knows where to look.",
+       "good": false
+      },
+      {
+       "t": "Transmit the MAYDAY now, with your format of choice",
+       "out": "The call goes out while you still have air to talk with. This is the moment the literature means by 'early.'",
+       "good": true
+      },
+      {
+       "t": "Wait — try to find the hose line first, call only if that fails",
+       "out": "Ninety seconds of searching burns the air the call needed. The window narrows.",
+       "good": false
+      }
+     ]
+    },
+    {
+     "prompt": "You transmitted. The IC answers: 'Unit calling MAYDAY, go with your information.' Your transmission builder opens — say it in LUNAR or UCAN, completely, once.",
+     "banner": "📻 CHANNEL: the IC is listening; companies are holding traffic",
+     "choices": [
+      {
+       "t": "Open the transmission builder",
+       "out": "Builder opened — the transmission is the next beat.",
+       "good": true
+      }
+     ]
+    },
+    {
+     "prompt": "Transmission sent. You are low on air, disoriented, and the room is heating. The self-rescue chain begins.",
+     "banner": "🔊 SOUND: RIT team tones being assigned · VISUAL: your air gauge falling",
+     "choices": [
+      {
+       "t": "Conserve air: control breathing, stay low, activate your PASS fully",
+       "out": "Air stretches. Your PASS is now screaming your location to everyone searching.",
+       "good": true
+      },
+      {
+       "t": "Move constantly — any direction is progress",
+       "out": "Movement burns air and distance from the hose line — your two remaining assets.",
+       "good": false
+      },
+      {
+       "t": "Remove your facepiece to call out louder",
+       "out": "The atmosphere owns that breath. Facepieces stay on — voice amplifiers and radio exist for this.",
+       "good": false
+      }
+     ]
+    },
+    {
+     "prompt": "You find a wall. The hose line is not on it. Your training offers a sequence.",
+     "banner": "VISUAL: wall contact, baseboard under your glove",
+     "choices": [
+      {
+       "t": "Follow the wall, feel for the line, sweep for a doorway or window",
+       "out": "Wall-following is a system: it leads to openings, and openings lead out or to rescuers.",
+       "good": true
+      },
+      {
+       "t": "Cross the room's center toward the far side",
+       "out": "The center is where orientation goes to die — nothing to follow, nothing to find by hand.",
+       "good": false
+      },
+      {
+       "t": "Stay still and stop moving entirely to save air",
+       "out": "Stillness saves air but spends your other asset: self-rescue chances found by methodical movement.",
+       "good": false
+      }
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "id": "format",
+     "element": "Format chosen (either is correct — never marked wrong)",
+     "label": "Your format",
+     "options": [
+      "LUNAR",
+      "UCAN"
+     ],
+     "truth": 0
+    },
+    {
+     "id": "who",
+     "element": "Who you are",
+     "label": "Who / unit",
+     "options": [
+      "Engine 12 nozzle team, firefighter, second room in",
+      "Somebody inside",
+      "The crew with the line"
+     ],
+     "truth": 0
+    },
+    {
+     "id": "where",
+     "element": "Where you are",
+     "label": "Location",
+     "options": [
+      "Single-story ranch, second room in from the front door, off the hallway",
+      "In the house somewhere",
+      "Near the fire room"
+     ],
+     "truth": 0
+    },
+    {
+     "id": "problem",
+     "element": "The problem stated",
+     "label": "What happened",
+     "options": [
+      "Low air, disoriented, zero visibility, cannot locate the hose line",
+      "Having trouble",
+      "Need a little help"
+     ],
+     "truth": 0
+    },
+    {
+     "id": "needs",
+     "element": "What you need",
+     "label": "Needs",
+     "options": [
+      "RIT to my location, bring a search rope and a spare bottle",
+      "Assistance when convenient",
+      "Another crew to check on us eventually"
+     ],
+     "truth": 0
+    }
+   ],
+   "model": "MAYDAY, MAYDAY, MAYDAY — Engine 12 nozzle team. Firefighter, second room in from the front door of the ranch, off the hallway. Low air alarm sounding, disoriented, zero visibility, cannot locate the hose line. I need RIT to my location with a search rope and a spare bottle. PASS is activated, I am staying on the wall.",
+   "debrief": [
+    "The call belonged at the low-air alarm (beat 2) — the first beat was for telling your officer, the second was for the MAYDAY. Every beat later is bought with air you no longer have.",
+    "The transmission's completeness is the rescue's speed: who, where, what happened, what you need — LUNAR and UCAN are two orders for the same five facts, and neither is ever the wrong answer.",
+    "Self-rescue is a sequence, not a scramble: conserve air, signal (PASS), then move on a system — wall, line, openings.",
+    "Transfer limit, printed plainly: a screen cannot make this call for you at 2 AM. It can only make the shape automatic enough that your air is spent on the fireground, not on remembering."
+   ],
+   "domain": "Firefighter — MAYDAY",
+   "provenance": {
+    "authority": "NFPA 1010 (2024) Firefighter I JPRs — SCBA emergencies / radio (4.3.1, 4.2.3); LUNAR/UCAN as taught in the MAYDAY literature",
+    "source": "Transmission builder DIRECT (component) to FF-I #4 (4.2.3); decision chain SUBSTRATE to FF-I #7/#8 (4.3.1); no dedicated MAYDAY sheet is enumerated (Review §3) — department policy governs, printed in the activity",
+    "closers": "Not a closer set — branching beats + rubric transmission fields with checkable truths, authored inline; UNTRACED, held under Eric's reserved pass (one MAYDAY scenario set per §6 batch)"
+   }
+  }
+ ],
+ "sizeups": [
+  {
+   "id": "sizeup2",
+   "pathway": "ff1",
+   "tier": "plus",
+   "title": "Size-Up Studio — Ranch, Garage Fire",
+   "pair": "SUBSTRATE",
+   "pairline": "Builds the size-up knowledge the Firefighter pathway's scene work tests in person — the size-up component pairs SUBSTRATE to the attack/search sheets; the radio-report component is LAB-E's DIRECT pair (FF-I #4). The written size-up's home is job-skills / officer development, labelled as such — no sheet grades a written size-up, and this player never pretends one does.",
+   "brief": "Size-Up Studio — the ranch, fire in the garage. Walk all four sides before you report: the form will ask what each side showed.",
+   "archetype": "Single-story ranch",
+   "location": "garage",
+   "sides": [
+    {
+     "id": "A",
+     "name": "Side A — front",
+     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#22262A\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M286 196 q8 -18 4 -30 q12 10 12 22 q10 -12 6 -24 q14 16 8 32 q-14 8 -30 0 Z\" fill=\"#E39B2D\" stroke=\"#B3271E\" stroke-width=\"2\"/>",
+     "obs": "Flames showing from the front window nearest the garage side. Driveway clear; one car in it, close to the garage door."
+    },
+    {
+     "id": "B",
+     "name": "Side B — right",
+     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#22262A\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M292 150 q10 -22 26 -26 M306 152 q12 -18 26 -20\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0.8\"/>",
+     "obs": "Smoke from the eaves on the bedroom end. Windows closed; a child's bicycle under one window."
+    },
+    {
+     "id": "C",
+     "name": "Side C — rear",
+     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#22262A\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M292 150 q10 -22 26 -26 M306 152 q12 -18 26 -20\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0.8\"/>",
+     "obs": "Light smoke from a rear window. Rear door to the kitchen, closed."
+    },
+    {
+     "id": "D",
+     "name": "Side D — garage side",
+     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#22262A\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M60 118 q30 -18 60 -4 q28 -16 55 -2 q30 -14 55 0 q26 -12 50 2 q24 -8 40 4\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"0.75\"/><path d=\"M52 170 h70 M52 196 h70 M52 222 h70\" stroke=\"#B3271E\" stroke-width=\"3\"/>",
+     "obs": "Smoke pushing under and around the closed garage door; the door is discolored and hot to the back of the hand at the top. Solvent and fuel storage is the garage's ordinary cargo."
+    }
+   ],
+   "fields": [
+    {
+     "id": "building",
+     "element": "Building described",
+     "label": "The building",
+     "options": [
+      "One-story single-family residence with attached garage",
+      "Detached garage only",
+      "Two-story residence",
+      "Commercial auto shop"
+     ],
+     "truth": 0
+    },
+    {
+     "id": "sideD",
+     "element": "Side D read",
+     "label": "What Side D showed",
+     "options": [
+      "Smoke pushing around a hot, discolored garage door — fire in the garage",
+      "The garage is clear and cool",
+      "The garage door is open with cars inside",
+      "Nothing to report on Side D"
+     ],
+     "truth": 0
+    },
+    {
+     "id": "hazard",
+     "element": "Top life hazard / priority",
+     "label": "Top priority (the prioritization element)",
+     "options": [
+      "Keep the garage door closed and protect the house/garage separation while confirming occupants",
+      "Open the garage door immediately to vent it",
+      "Commit the first line into the garage through the overhead door",
+      "Start with a roof vent over the bedrooms"
+     ],
+     "truth": 0
+    },
+    {
+     "id": "actions",
+     "element": "Actions stated",
+     "label": "What you are doing (all that apply)",
+     "options": [
+      "Stretching a line to protect the interior door between house and garage",
+      "Checking the bedrooms on Side B",
+      "Opening the overhead door for access",
+      "Setting up for a defensive garage attack from the driveway"
+     ],
+     "truth": [
+      0,
+      1
+     ],
+     "multi": true
+    },
+    {
+     "id": "needs",
+     "element": "Needs requested",
+     "label": "What you need (all that apply)",
+     "options": [
+      "A second engine and a truck company",
+      "An ambulance standing by",
+      "A foam tender",
+      "The power company only"
+     ],
+     "truth": [
+      0,
+      1
+     ],
+     "multi": true
+    }
+   ],
+   "model": "Dispatch, Engine 12 on scene. One-story ranch with an attached garage, fire in the garage — smoke pushing around a hot, discolored overhead door on Side D, flames at the front window nearest the garage. Occupants unaccounted for. Top priority: keep that overhead door closed, protect the house/garage separation, and confirm the bedrooms on Side B. Engine 12 is stretching to the interior door and checking the bedrooms. Send a second engine, a truck company, and an ambulance to stand by.",
+   "notes": "A garage fire is two fires negotiating: the fuel load in the garage and the house it is attached to. The closed overhead door is a wall until somebody opens it — the size-up's job is to say, on the record, that nobody should.",
+   "smokeNote": "Smoke read: smoke forcing its way around a closed door under pressure = a contained, ventilation-limited fire looking for air. Opening the door is the ventilation event — it happens on the attack's timing, not curiosity's.",
+   "domain": "Size-up & reports",
+   "provenance": {
+    "authority": "NFPA 1010 (2024) Firefighter I/II JPRs — size-up and the initial report (4.2.3 / 5.1.2 / 5.2.2 line)",
+    "source": "Size-up component SUBSTRATE (no dedicated size-up sheet is enumerated, Review §3 gap action open); report component inherits LAB-E's DIRECT pair; written-size-up home is job-skills/OFF-3, labelled in the pairline",
+    "closers": "Not a closer set — rubric fields carry checkable truths, authored inline; UNTRACED, held under Eric's reserved pass (per-archetype batch, §6)"
+   }
+  }
+ ],
+ "kits": [
+  {
+   "id": "jumpkit2",
+   "pathway": "emt",
+   "tier": "plus",
+   "title": "The Jump Kit — Rounds 2: Allergy & Airway",
+   "pair": "SUBSTRATE",
+   "pairline": "Builds the medication-decision knowledge the EMT pathway's bank tests and its skills stations examine — the drugs themselves are given or assisted only under local protocol and medical direction; your agency's list governs what you carry.",
+   "brief": "The allergy and airway set: epinephrine for the reaction that is closing the airway, and the patient's own inhaler for the spasm that is squeezing it. Six calls — including the two traps: the drug withheld for the wrong reason, and the right drug offered to the wrong lungs.",
+   "scene": "Two drugs that both touch breathing, for opposite machinery: epinephrine treats the allergic flood, albuterol opens the spasm. The rounds turn on telling the mechanisms apart — and on not letting a scary history talk you out of the one drug that saves the anaphylaxis patient.",
+   "domain": "EMT — Pharmacology",
+   "pass": "eric-approved",
+   "scope": "Drawn from the National EMS Scope of Practice Model's EMT medication list and the National EMS Education Standards — medications an EMT administers or assists with at this scope: the set this game teaches. Your local protocol and medical direction govern what you actually carry, give, or assist with; services differ.",
+   "cards": [
+    {
+     "id": "epi",
+     "name": "Epinephrine auto-injector",
+     "form": "A spring-loaded auto-injector: adult 0.3 mg, junior 0.15 mg. One dose, one shot, no measuring.",
+     "does": "Adrenaline, pre-loaded. It squeezes blood vessels back up (reversing the pressure crash), relaxes the squeezed airways, and pushes back the allergic flood — the only drug that treats anaphylaxis itself.",
+     "give": "Anaphylaxis: a severe allergic reaction with the airway, breathing, or circulation involved — swelling lips or tongue, wheeze, falling pressure. Early, not as a last resort.",
+     "never": "In true anaphylaxis there is no absolute contraindication — age and a cardiac history are reasons to monitor, never to withhold the one drug that treats it. What it is NOT for: hives alone with easy breathing and steady pressure — that's a watch-and-transport patient, with the injector ready.",
+     "dose": "Adult 0.3 mg · child 0.15 mg — intramuscular, into the side of the thigh (vastus lateralis), through clothing if needed; hold in place per the device's printed instructions. May repeat every 5–15 minutes per protocol if he isn't turning.",
+     "check": "Right size in hand (adult vs. junior), in date, solution clear through the window — then don't let the checks delay the shot.",
+     "tags": [
+      "anaphylaxis",
+      "0.3",
+      "junior",
+      "in date"
+     ],
+     "source": "AAOS, 12th ed. — Allergic reactions / anaphylaxis; Scope Model — EMT: epinephrine auto-injector; AHA Guidelines (2025) — intramuscular epinephrine is first-line in anaphylaxis"
+    },
+    {
+     "id": "albuterol",
+     "name": "Albuterol — inhaled beta-agonist (assist)",
+     "form": "The patient's own prescribed inhaler — metered-dose, 90 mcg per puff — with a spacer if he carries one.",
+     "does": "A beta-2 key in the airway's lock: it relaxes the smooth muscle squeezing the small airways, so the tubes open and air moves. A bronchodilator — aimed at spasm, not fluid.",
+     "give": "Bronchospasm — the asthma patient wheezing and working to breathe, with his own inhaler prescribed for exactly this.",
+     "never": "Not his inhaler — you assist with the patient's own prescription · already at his max doses · and not a universal key for every breathing problem: pink frothy sputum and crackles are fluid (heart failure), not spasm — an inhaler does nothing for a flooded lung.",
+     "dose": "1–2 puffs of his own inhaler, inhaled slow and deep; spacer if available. Repeat per protocol and medical direction.",
+     "check": "“Is it yours? When did you last puff, and how many?” — then shake it, spacer on, and coach the inhale.",
+     "tags": [
+      "his own",
+      "bronchospasm"
+     ],
+     "source": "AAOS, 12th ed. — Respiratory emergencies / pharmacology; Scope Model — EMT: assist the patient with a prescribed inhaled bronchodilator"
+    }
+   ],
+   "rounds": [
+    {
+     "id": "jk2-r1",
+     "drug": "epi",
+     "patient": "22-year-old woman, stung by a bee five minutes ago. Hives are spreading, her lips are swelling, she is wheezing, and her pressure is falling.",
+     "call": [
+      "An antihistamine first — epi only if she stops breathing",
+      "Epinephrine now — this is anaphylaxis",
+      "Withhold it — her racing heart makes epi too dangerous",
+      "Wait ten minutes to see if the hives fade"
+     ],
+     "truth": 1,
+     "reveal": "Give, now, in the thigh. Airway swelling plus wheeze plus falling pressure is anaphylaxis, and epinephrine is the only drug on the truck that treats the reaction itself — antihistamines are passengers. Adult dose 0.3 mg, lateral thigh: the big muscle takes it up fastest.",
+     "dose": [
+      "0.15 mg — the junior dose, to be gentle",
+      "0.3 mg into the deltoid",
+      "0.3 mg under the tongue",
+      "0.3 mg into the side of the thigh"
+     ],
+     "doseTruth": 3
+    },
+    {
+     "id": "jk2-r2",
+     "drug": "epi",
+     "patient": "30-year-old man who ate shrimp 20 minutes ago. Hives across his chest — but he is breathing easy, his voice is normal, and his pressure is steady.",
+     "call": [
+      "Give epi anyway — allergies only get worse",
+      "A double dose now, to prevent anaphylaxis",
+      "Withhold epi for now — monitor, transport, injector ready",
+      "Give his inhaler — hives are an airway problem"
+     ],
+     "truth": 2,
+     "reveal": "Not yet. Hives alone — no airway trouble, no breathing trouble, no pressure drop — is not anaphylaxis, and epi is not a vaccine against it. The skill is the line: watch him like he could cross it, transport, and the moment breathing or pressure joins the picture, the call flips."
+    },
+    {
+     "id": "jk2-r3",
+     "drug": "epi",
+     "patient": "78-year-old man, peanut exposure. His tongue is swelling, stridor is starting, and his pressure is soft. His wife grabs your sleeve: “He has a bad heart — is that shot safe for him?”",
+     "call": [
+      "Withhold it — his heart can't take epi",
+      "Half the dose, because of his age",
+      "Give it — in anaphylaxis there is no absolute contraindication",
+      "Antihistamine and a slow ride instead"
+     ],
+     "truth": 2,
+     "reveal": "Give it. A cardiac history is a reason to monitor him closely — it is not a contraindication. Untreated anaphylaxis stops the heart it was “protected” from; epinephrine is the treatment, at his age as at 22.",
+     "dose": [
+      "0.15 mg — the junior dose, to be gentle",
+      "0.3 mg into the deltoid",
+      "0.3 mg under the tongue",
+      "0.3 mg into the side of the thigh"
+     ],
+     "doseTruth": 3
+    },
+    {
+     "id": "jk2-r4",
+     "drug": "albuterol",
+     "patient": "19-year-old man mid asthma attack, wheezing in both lungs, speaking in short phrases. His own blue inhaler is in his pocket, in date; he took one puff an hour ago and it isn't holding.",
+     "call": [
+      "Withhold it — inhalers are ALS-only",
+      "Use your partner's inhaler — same drug, closer",
+      "Oral glucose first — he's shaky",
+      "Assist him with his own inhaler"
+     ],
+     "truth": 3,
+     "reveal": "Assist — his own inhaler, his own prescription. EMT scope here is assist: the right patient, with his own prescribed bronchodilator, for bronchospasm. Shake it, spacer if he has one, coach the slow inhale — the drug only works in the airways it reaches.",
+     "dose": [
+      "1–2 puffs of his own inhaler, coached slow and deep",
+      "Six puffs back-to-back, to finish it off",
+      "One puff sprayed into the air near his face",
+      "His inhaler, while he holds his breath shut"
+     ],
+     "doseTruth": 0
+    },
+    {
+     "id": "jk2-r5",
+     "drug": "albuterol",
+     "patient": "68-year-old woman, severely breathless, bolt upright. Pink froth at her lips, crackles in both lungs, swollen ankles. A neighbor hurries over holding her husband's inhaler: “Here — this always helps breathing.”",
+     "call": [
+      "Take the inhaler — breathless is breathless",
+      "Two puffs, then reassess in twenty minutes",
+      "Not an inhaler call — this is fluid, not spasm",
+      "Give aspirin — breathlessness is a heart symptom"
+     ],
+     "truth": 2,
+     "reveal": "Not the inhaler. Albuterol opens squeezed airways; her lungs are flooded — heart-failure fluid, pink froth and crackles, not bronchospasm. Wrong drug for the mechanism: she gets sat up, oxygen to her numbers, and a fast ride. Match the drug to the machinery that's failing."
+    },
+    {
+     "id": "jk2-r6",
+     "drug": "epi",
+     "patient": "Back to the bee-sting patient, ten minutes after her injection. She is still wheezing, her pressure is still soft, and her lips are still swollen.",
+     "call": [
+      "Never repeat — one dose is the whole rule",
+      "A second dose, per protocol — she isn't turning",
+      "Switch to her inhaler and stop the epi",
+      "Both thighs at once — a double dose"
+     ],
+     "truth": 1,
+     "reveal": "Repeat it, per protocol and medical direction. Anaphylaxis that isn't turning around gets more epinephrine — typically every 5–15 minutes — while the airway work and the ride continue. One-and-done is a myth; reassess and re-dose is the standard.",
+     "dose": [
+      "0.15 mg — the junior dose, to be gentle",
+      "0.3 mg into the deltoid",
+      "0.3 mg under the tongue",
+      "0.3 mg into the side of the thigh"
+     ],
+     "doseTruth": 3
+    }
+   ],
+   "notes": "Epinephrine is the only drug here that treats its disease — the traps are withholding it for a cardiac history, firing it at hives alone, and stopping at one dose. Albuterol is the mirror trap: right drug, wrong lungs.",
+   "provenance": {
+    "authority": "AAOS, 12th ed. — Allergic reactions / anaphylaxis, respiratory emergencies; National EMS Scope of Practice Model — EMT (epinephrine auto-injector; assist with a prescribed inhaled bronchodilator); AHA Guidelines (2025) — anaphylaxis",
+    "source": "The FG-23 drug table (build record, Oct 21, 2026) — seven cards on one spine, each card's source line printed in the data; rounds authored from the cards, truths checkable against them",
+    "closers": "Not a closer set — decision rounds with checkable truths authored from the FG-23 drug table; UNTRACED to a bank key, held under Eric's reserved FG-23 accuracy pass on the table (see jumpkit1)"
+   }
+  },
+  {
+   "id": "jumpkit3",
+   "pathway": "emt",
+   "tier": "plus",
+   "title": "The Jump Kit — Rounds 3: The Altered Calls",
+   "pair": "SUBSTRATE",
+   "pairline": "Builds the medication-decision knowledge the EMT pathway's bank tests and its skills stations examine — the drugs themselves are given or assisted only under local protocol and medical direction; your agency's list governs what you carry.",
+   "brief": "The altered-mental-status set: oral glucose for the brain that is starving, naloxone for the breathing the opioid switched off — and the airway gate that outranks both.",
+   "scene": "Altered patients test the gate, not the drug. Glucose is gated by the swallow; naloxone is gated by the breathing that comes before it. Six calls where the number on the meter or the story in the room pushes one way — and the airway decides.",
+   "domain": "EMT — Pharmacology",
+   "pass": "eric-approved",
+   "scope": "Drawn from the National EMS Scope of Practice Model's EMT medication list and the National EMS Education Standards — medications an EMT administers or assists with at this scope: the set this game teaches. Your local protocol and medical direction govern what you actually carry, give, or assist with; services differ.",
+   "cards": [
+    {
+     "id": "glucose",
+     "name": "Oral glucose",
+     "form": "A tube of glucose gel — roughly 15 grams of fast sugar.",
+     "does": "Sugar the body can grab immediately. The hypoglycemic brain is starving with the pantry locked; oral glucose restocks blood sugar through the gut.",
+     "give": "Suspected hypoglycemia — the diabetic who is sweaty, shaky, confused, with a low reading — who is awake enough to swallow and protect his airway.",
+     "never": "Cannot swallow or protect the airway — the unconscious or deeply altered diabetic gets NOTHING by mouth; gel in a throat that can't guard itself goes into the lungs. And it is not a default for the high-sugar patient.",
+     "dose": "One tube (≈15 g glucose) by mouth — squeezed between the cheek and gum or on a tongue depressor. Recheck the glucose in about 10 minutes.",
+     "check": "The gate is the swallow: “Show me you can swallow” beats the number. Altered and can't protect the airway — the tube stays in the kit.",
+     "tags": [
+      "swallow",
+      "airway",
+      "protect"
+     ],
+     "source": "AAOS, 12th ed. — Endocrine emergencies / pharmacology; Scope Model — EMT: oral glucose"
+    },
+    {
+     "id": "naloxone",
+     "name": "Naloxone",
+     "form": "Intranasal spray (pre-packaged 4 mg) or an atomized dose per protocol; some services carry the IM auto-injector.",
+     "does": "An opioid antagonist — it knocks the opioid off the receptors it was sitting on, and the brain's order to breathe comes back. It reverses opioids. Nothing else.",
+     "give": "Suspected opioid overdose with breathing too slow or stopped — pinpoint pupils, the syringe on the seat, the bystander's story — as the partner to ventilation, never the substitute for it.",
+     "never": "Never INSTEAD of ventilating: the overdose kills by apnea, and the bag is the treatment that keeps the brain alive while naloxone works. And it does nothing for non-opioid sedation — benzos, alcohol — where the answer is still the bag.",
+     "dose": "Intranasal per protocol — a 4 mg pre-packaged spray (one nostril) or 2 mg atomized, split between the nostrils; 0.4 mg IM by auto-injector where carried. May repeat; expect it to wear off before a long-acting opioid does — keep watching.",
+     "check": "Breathing first: rate and volume. If he isn't moving air, the BVM opens before the naloxone does.",
+     "tags": [
+      "ventil",
+      "breathing"
+     ],
+     "source": "AAOS, 12th ed. — Toxicology / substance abuse; Scope Model — EMT: naloxone by intranasal or auto-injector route; AHA Guidelines (2025) — opioid emergency: ventilation first, naloxone as the adjunct (the live bank teaches the same line, emt-029)"
+    }
+   ],
+   "rounds": [
+    {
+     "id": "jk3-r1",
+     "drug": "glucose",
+     "patient": "45-year-old diabetic man: sweaty, shaky, confused — but awake, following commands, and swallowing fine. His meter reads 52.",
+     "call": [
+      "Withhold it — never give anything by mouth to an altered patient",
+      "Oral glucose now — he's awake and swallowing",
+      "Give his insulin — sugar problems need insulin",
+      "Wait for ALS to start an IV first"
+     ],
+     "truth": 1,
+     "reveal": "Give it. Awake, following commands, swallowing — the gate is open, and his brain is running on empty at 52. One tube, placed between the cheek and gum the way the card prints it. Recheck the meter in about ten minutes.",
+     "dose": [
+      "One tube (≈15 g), between the cheek and gum",
+      "Two tubes — 52 is low enough to double",
+      "The tube's contents in a cup of water, drunk fast",
+      "Half a tube — full doses are for medics"
+     ],
+     "doseTruth": 0
+    },
+    {
+     "id": "jk3-r2",
+     "drug": "glucose",
+     "patient": "A diabetic man found unconscious on his kitchen floor. His meter reads 48.",
+     "call": [
+      "Tip the gel in slowly — it absorbs through the cheek anyway",
+      "Withhold it — nothing by mouth; protect the airway, transport, ALS",
+      "Give half a tube and watch him closely",
+      "Sit him up and give it through a straw"
+     ],
+     "truth": 1,
+     "reveal": "Withhold. The number begs for sugar and the airway forbids it: an unconscious patient cannot protect his airway, and gel in an unguarded throat ends up in the lungs. The swallow is the gate — airway position, suction ready, fast transport, and glucose by a route that skips the throat (ALS) is the fix."
+    },
+    {
+     "id": "jk3-r3",
+     "drug": "glucose",
+     "patient": "A diabetic woman, altered and mumbling. Her husband presses the glucose tube into your hand: “She always bounces back with this.” She is drooling, and she doesn't swallow when you ask her to.",
+     "call": [
+      "Give it — the family knows her best",
+      "Withhold it — she can't protect her airway",
+      "Give a small squirt and see how it goes",
+      "Have the husband give it — his responsibility"
+     ],
+     "truth": 1,
+     "reveal": "Withhold, kindly and out loud. The husband's history is gold for the report — but the test in front of you governs: drooling, no swallow on command, no protected airway. Explain it as you position her: “Her swallow isn't protecting her airway right now — the gel could go into her lungs. Here's what we do instead.”"
+    },
+    {
+     "id": "jk3-r4",
+     "drug": "naloxone",
+     "patient": "24-year-old man in a parked car: unresponsive, pinpoint pupils, breathing 4 times a minute and shallow. A syringe sits on the seat beside him. He has a pulse.",
+     "call": [
+      "Naloxone first — ventilate only if it fails in 30 seconds",
+      "Compressions — four breaths a minute is an arrest",
+      "Recovery position, and wait for the naloxone to be fetched",
+      "Ventilate with the BVM and oxygen — naloxone rides along; it never outranks the breathing"
+     ],
+     "truth": 3,
+     "reveal": "Ventilate — this is the live bank's own teaching (emt-029) played as a round. Opioids kill by stopping breathing; the bag treats that directly while the naloxone goes to work. He has a pulse — no compressions — and no position substitutes for air moving.",
+     "dose": [
+      "Under the tongue, like nitro",
+      "In his own insulin syringe, into the arm fat",
+      "Intranasal, per protocol — the spray or the atomized dose",
+      "Naloxone isn't an EMT drug at any scope"
+     ],
+     "doseTruth": 2
+    },
+    {
+     "id": "jk3-r5",
+     "drug": "naloxone",
+     "patient": "A woman found down at a party, breathing 6 times a minute. Her pupils are normal size. An empty benzodiazepine bottle is in her pocket.",
+     "call": [
+      "Naloxone reverses all sedatives — give it",
+      "Double the naloxone — non-opioid cases need more",
+      "Naloxone won't fix this — the treatment is ventilation and transport",
+      "Withhold everything — nothing at this scope helps her"
+     ],
+     "truth": 2,
+     "reveal": "Ventilate and go. Naloxone is a specific key — it evicts opioids from their receptors and touches nothing else. For the sedative overdose, the universal treatment is the same as the opioid one: a protected airway and a bag moving air. The drug differs; the breathing work doesn't. And the bottle in her pocket names the drug — this is a known non-opioid, with nothing here for naloxone to evict."
+    },
+    {
+     "id": "jk3-r6",
+     "drug": "naloxone",
+     "patient": "The car patient from Round 4, ten minutes on: breathing 12 a minute, SpO2 96% — but drowsy, hard to keep awake, and he can't protect his airway yet. No trauma.",
+     "call": [
+      "Flat on his back, a pillow under his head — rest is best",
+      "On his side — recovery position, suction ready, breathing watched",
+      "Sit him up in the captain's chair, belted",
+      "He's breathing — clear the call and leave him to sleep it off"
+     ],
+     "truth": 1,
+     "reveal": "On his side — the live bank's aftercare line (emt-074). He's breathing but can't guard his airway; gravity drains what comes up out of the mouth instead of into the lungs. And keep watching his breathing: naloxone can wear off before a long-acting opioid does, and the breathing can slide again mid-ride."
+    }
+   ],
+   "notes": "Glucose is gated by the swallow, naloxone by the breathing that comes before it. In both sets the airway outranks the drug — the rounds are built so the number on the meter and the story in the room both lose to it.",
+   "provenance": {
+    "authority": "AAOS, 12th ed. — Endocrine emergencies, toxicology; National EMS Scope of Practice Model — EMT (oral glucose; naloxone intranasal / auto-injector); AHA Guidelines (2025) — opioid emergency (mirrors the live bank, emt-029 / emt-074)",
+    "source": "The FG-23 drug table (build record, Oct 21, 2026) — seven cards on one spine, each card's source line printed in the data; rounds authored from the cards, truths checkable against them",
+    "closers": "Not a closer set — decision rounds with checkable truths authored from the FG-23 drug table; UNTRACED to a bank key, held under Eric's reserved FG-23 accuracy pass on the table (see jumpkit1)"
+   }
+  }
+ ],
+ "studio": {
+  "archetypes": [
+   {
+    "id": "ranch",
+    "name": "Single-story ranch",
+    "built": true
+   },
+   {
+    "id": "colonial",
+    "name": "Two-story colonial",
+    "built": false,
+    "note": "Art + model reports for this archetype are in their SME batch — the configurator opens it when its per-archetype accuracy pass lands (Lab §6)."
+   },
+   {
+    "id": "splitlevel",
+    "name": "Split-level",
+    "built": false,
+    "note": "Art + model reports for this archetype are in their SME batch — the configurator opens it when its per-archetype accuracy pass lands (Lab §6)."
+   },
+   {
+    "id": "garden",
+    "name": "Garden apartment",
+    "built": false,
+    "note": "Art + model reports for this archetype are in their SME batch — the configurator opens it when its per-archetype accuracy pass lands (Lab §6)."
+   },
+   {
+    "id": "stripmall",
+    "name": "Strip mall",
+    "built": false,
+    "note": "Art + model reports for this archetype are in their SME batch — the configurator opens it when its per-archetype accuracy pass lands (Lab §6)."
+   }
+  ],
+  "smokes": [
+   {
+    "id": "s0",
+    "label": "Light grey · lazy · thin",
+    "note": "Lazy, light smoke: early or well-ventilated fire; read the building, not the plume."
+   },
+   {
+    "id": "s1",
+    "label": "Grey-brown · moderate push · medium density",
+    "note": "Moderate push: a working fire finding its air."
+   },
+   {
+    "id": "s2",
+    "label": "Dark grey · pushing · dense",
+    "note": "Dark and pushing: ventilation-limited — the smoke is fuel that has not lit yet."
+   },
+   {
+    "id": "s3",
+    "label": "Black · turbulent · very dense",
+    "note": "Turbulent black smoke: high heat release close under it; conditions change fast when it gets air."
+   },
+   {
+    "id": "s4",
+    "label": "Brown · steady flow · medium density",
+    "note": "Brown tones often mean unfinished wood/pyrolysis products — a fire working structural members."
+   },
+   {
+    "id": "s5",
+    "label": "Whitish-grey · fast · thin",
+    "note": "Fast and light can mean steam conversion — water is reaching the fire, or a very hot, clean-burning load."
+   },
+   {
+    "id": "s6",
+    "label": "Dark · low and banking down",
+    "note": "Smoke banking down to the ground: it's losing buoyancy or being pushed — the street-level read understates the interior."
+   },
+   {
+    "id": "s7",
+    "label": "Yellowish-grey · pushing · dense",
+    "note": "Off-colors get named out loud on the radio of a good size-up: unusual smoke is information, not decoration."
+   },
+   {
+    "id": "s8",
+    "label": "Nearly none showing",
+    "note": "Nothing showing is a read too: sealed building, deep-seated fire, or a fire that already ate its air. The 360 decides."
+   }
+  ],
+  "conditions": [
+   {
+    "id": "day-out",
+    "label": "Daytime · occupants reported out"
+   },
+   {
+    "id": "night-out",
+    "label": "Night · occupants reported out"
+   },
+   {
+    "id": "day-unknown",
+    "label": "Daytime · occupants unaccounted for"
+   },
+   {
+    "id": "night-unknown",
+    "label": "Night · occupants unaccounted for"
+   }
+  ],
+  "rule": "RUN FIRST, REVEAL FULLY, REGISTER TO SAVE — an assigned scenario opens instantly, plays in full, and shows the complete readout and model to every runner; the account ask comes after the reveal, in exchange for saving the run and keeping the miss-queue. Assigned runs are exempt from the demo limit and from PLUS gating (A-5c)."
+ },
+ "heartGate": "The Working Heart — the Desk's blood-flow maze and heart labeling pack — stands ruled by Eric as correct-to-the-book, team-executed + checker-verified (conformance pass Oct 21, 2026, against AAOS Emergency Care and Transportation of the Sick and Injured, 12th ed.). It ships with the next deploy wave."
 };

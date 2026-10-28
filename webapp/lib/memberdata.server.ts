@@ -197,10 +197,23 @@ interface MemberDateRow {
   name: string;
   kind: MemberDateEntry["kind"];
   date: string;
+  issuer?: string | null;
+  credential_number?: string | null;
+  issued_date?: string | null;
+  credential_key?: string | null;
 }
 
 function rowToEntry(r: MemberDateRow): MemberDateEntry {
-  return { id: r.id, name: r.name, kind: r.kind, date: r.date };
+  return {
+    id: r.id,
+    name: r.name,
+    kind: r.kind,
+    date: r.date,
+    issuer: r.issuer ?? null,
+    credentialNumber: r.credential_number ?? null,
+    issuedDate: r.issued_date ?? null,
+    credentialKey: r.credential_key ?? null,
+  };
 }
 
 export async function listMemberDates(user: SessionUser): Promise<MemberDateEntry[]> {
@@ -212,7 +225,7 @@ export async function listMemberDates(user: SessionUser): Promise<MemberDateEntr
     }
     const { data, error } = await supabaseAdmin()
       .from("member_dates")
-      .select("id, name, kind, date")
+      .select("id, name, kind, date, issuer, credential_number, issued_date, credential_key")
       .eq("user_id", user.id)
       .order("date", { ascending: true });
     if (error) {
@@ -228,7 +241,15 @@ export async function listMemberDates(user: SessionUser): Promise<MemberDateEntr
 
 export async function addMemberDate(
   user: SessionUser,
-  input: { name: string; kind: MemberDateEntry["kind"]; date: string },
+  input: {
+    name: string;
+    kind: MemberDateEntry["kind"];
+    date: string;
+    issuer?: string | null;
+    credentialNumber?: string | null;
+    issuedDate?: string | null;
+    credentialKey?: string | null;
+  },
 ): Promise<MemberDateEntry | null> {
   try {
     if (!supabaseConfigured()) return new DevFileStore().addMemberDate(user.id, input);
@@ -238,8 +259,17 @@ export async function addMemberDate(
     }
     const { data, error } = await supabaseAdmin()
       .from("member_dates")
-      .insert({ user_id: user.id, name: input.name, kind: input.kind, date: input.date })
-      .select("id, name, kind, date")
+      .insert({
+        user_id: user.id,
+        name: input.name,
+        kind: input.kind,
+        date: input.date,
+        issuer: input.issuer ?? null,
+        credential_number: input.credentialNumber ?? null,
+        issued_date: input.issuedDate ?? null,
+        credential_key: input.credentialKey ?? null,
+      })
+      .select("id, name, kind, date, issuer, credential_number, issued_date, credential_key")
       .single();
     if (error) {
       console.error(`[member] date save failed for ${user.id}: ${error.message}`);
@@ -352,6 +382,17 @@ interface ProfileRow {
   exam_date: string | null;
   exam_editions?: unknown;
   interest?: string | null;
+  story_started?: string | null;
+  story_now?: string | null;
+  story_headed?: string | null;
+  story_why?: string | null;
+  service_type?: string | null;
+  service_years_band?: string | null;
+  goal_type?: string | null;
+  goal_cert?: string | null;
+  goal_statement?: string | null;
+  goal_date?: string | null;
+  goal_state?: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -383,6 +424,21 @@ export async function getProfileForExport(user: SessionUser): Promise<Profile | 
       interest: r.interest ?? null,
       examDate: r.exam_date ?? null,
       examEditions: sanitizeExamEditions(r.exam_editions),
+      // Professional record (0025): enrichment row data joins the
+      // by-request export like every other row set — story + goal
+      // ride the profile read (credential + application reads live
+      // in lib/career-record.server.ts).
+      storyStarted: r.story_started ?? null,
+      storyNow: r.story_now ?? null,
+      storyHeaded: r.story_headed ?? null,
+      storyWhy: r.story_why ?? null,
+      serviceType: r.service_type ?? null,
+      serviceYearsBand: r.service_years_band ?? null,
+      goalType: r.goal_type ?? null,
+      goalCert: r.goal_cert ?? null,
+      goalStatement: r.goal_statement ?? null,
+      goalDate: r.goal_date ?? null,
+      goalState: r.goal_state ?? null,
       createdAt: r.created_at,
       updatedAt: r.updated_at,
     };

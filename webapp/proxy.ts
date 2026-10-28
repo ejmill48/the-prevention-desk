@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { GATE_COOKIE, gateCookieValid } from "@/lib/gate";
+import { devRoutesEnabled } from "@/lib/devroutes";
+import { GATE_PUBLIC_PATHS } from "@/lib/film";
+import { gatePage } from "@/lib/gate-page";
+import { isInvalidDynamicSlug } from "@/lib/route-validity";
 
 /**
  * Site-wide password gate — gated soft launch (Eric's ruling, Oct 19, 2026).
@@ -15,11 +19,64 @@ import { GATE_COOKIE, gateCookieValid } from "@/lib/gate";
  * Fail closed: gate enabled but GATE_PASSWORD unset => everyone stays out.
  *
  * Exempt by design: /.well-known/* (Android asset links must stay publicly
- * reachable for Google Play) and /api/gate itself (the way in).
+ * reachable for Google Play), /api/gate itself (the way in), and
+ * /api/launch-list (the gate page's launch-email capture — the one public
+ * write the gated estate accepts; it stores signups only, serves nothing).
  * Everything else is gated — pages, /app, content APIs, sitemap, robots.
  *
  * While the gate is up, every response it touches carries
  * X-Robots-Tag: noindex, nofollow, gate page and behind-gate pages alike.
+ *
+ * MHC-01 (Phase 2 Lane E2, Oct 21, 2026): the holding page carries the
+ * Corner's X6 footer line + the 988 crisis line — while the gate is up
+ * this page is the only publicly reachable page of the estate, and the
+ * X6 ruling ("every page on every surface") now holds on it too.
+ *
+ * F-6 (Remediation Lane W1, Oct 21, 2026): the footer Mental Health
+ * Corner link no longer points at /profession/wellbeing — that route
+ * sits behind this gate, so a locked-out visitor in crisis hit the
+ * 401 holding page again. It now anchors to #mental-health-resources,
+ * a pre-gate resources section rendered on this holding page itself
+ * (988, Crisis Text Line, Veterans Crisis Line,
+ * Safe Call Now, SAMHSA — drawn from the Corner's Help Now page), so
+ * the cure lands the visitor on crisis/resources content WITHOUT
+ * passing the gate. The tel:988 line is unchanged.
+ *
+ * N-08 (Remediation Lane W1, Oct 21, 2026): the launch-list honeypot
+ * ("website" field) no longer renders a human-facing "Leave this field
+ * empty" label — the field sits in the aria-hidden, off-screen .hp
+ * container with no label text at all; the bot trap is unchanged (the
+ * field name and the server-side check in app/api/launch-list are
+ * untouched).
+ *
+ * ORDER 4 (Eric at the seat, Oct 21, 2026, 20:16 PDT): the front page
+ * film plays ON this standby page. The page gains the film block
+ * (poster + native controls, preload="none", captions default ON —
+ * click-to-play, so nothing moves or downloads until a visitor taps;
+ * reduced-motion and data-saver are honored by that construction).
+ * The four film assets are exempt BY EXACT NAME (FILM_PUBLIC_PATHS in
+ * lib/film.ts) because the holding page cannot otherwise reach them —
+ * the film is the approved public face, it carries no paid content,
+ * and it is the same film the launched site shows publicly. NOTHING
+ * else is exempted: every protected class behind the gate is still
+ * refused signed-out, exercised after this change (see the Placement
+ * Record, files/video/v4/). The gate page's bytes change with the
+ * film block, so the production gate fingerprint RE-BASELINES at the
+ * deploy wave that carries this — reported as by his order.
+ *
+ * ORDER 5 (Eric, business chat, Oct 22, 2026): the standby page is
+ * rebuilt as the HYPE FRONT DOOR — coin pair at the top, the film
+ * high, the three social cuts placed mid-page, what's-coming blocks
+ * (ruled facts only), the launch-list capture top AND bottom, a
+ * check-back strip, and the password door demoted to a discreet
+ * section at the bottom. The renderer moved to lib/gate-page.ts;
+ * the exemption set widened to GATE_PUBLIC_PATHS (lib/film.ts) —
+ * still exact names only: the film set, the three cuts + their
+ * posters, and the two coin WebP derivatives. Everything else
+ * behind the gate stays refused, the crisis resources stay on the
+ * face (F-6), and the gate fingerprint re-baselines at the deploy
+ * wave that carries this (build record: files/Gate Hype Page -
+ * Build Record - 2026-10-22.md).
  */
 
 const NOINDEX = "noindex, nofollow";
@@ -29,74 +86,86 @@ function gateEnabled(): boolean {
   return v !== "0" && v !== "false" && v !== "off";
 }
 
+/** Install assets (install cure packet, Oct 23, 2026): the manifest,
+ *  its icons, and the root service worker, by exact name only — the
+ *  GATE_PUBLIC_PATHS discipline. Chrome's installability fetch and
+ *  the worker update check must never depend on a gate cookie
+ *  existing in the fetching context: these are public brand assets
+ *  that identify the app, and no install decision should hinge on
+ *  an auth state. Nothing else joins this set without the same
+ *  reasoning written down. */
+const INSTALL_PUBLIC_PATHS: readonly string[] = [
+  "/manifest.webmanifest",
+  "/icon-192.png",
+  "/icon-512.png",
+  "/icon-maskable-512.png",
+  "/apple-touch-icon.png",
+  "/sw.js",
+];
+
 function isExempt(pathname: string): boolean {
-  return pathname.startsWith("/.well-known/") || pathname === "/api/gate";
+  return (
+    pathname.startsWith("/.well-known/") ||
+    pathname === "/api/gate" ||
+    pathname === "/api/launch-list" ||
+    INSTALL_PUBLIC_PATHS.includes(pathname) ||
+    // ORDER 4: the standby page's film assets, by exact name only
+    // (see the header note). A prefix would exempt whatever a future
+    // hand dropped into /film/; the exact set cannot grow by accident.
+    GATE_PUBLIC_PATHS.includes(pathname)
+  );
 }
 
-function escapeAttr(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/"/g, "&quot;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
-}
-
-function gatePage(nextPath: string, showError: boolean): string {
-  const next = escapeAttr(nextPath);
-  const error = showError
-    ? `<p class="err" role="alert">That password didn&rsquo;t work. Check it and try again.</p>`
-    : "";
-  return `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>The Prevention Desk</title>
-<style>
-  :root { color-scheme: light; }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: "Inter", Arial, sans-serif; background: #e8ecf0; color: #3e4854; line-height: 1.6; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
-  .card { background: #ffffff; border: 1px solid #c9d2db; border-top: 6px solid #b3271e; border-radius: 10px; max-width: 430px; width: 100%; padding: 36px 30px 30px; text-align: center; box-shadow: 0 10px 34px rgba(16,19,22,.14); }
-  .lockup { margin-bottom: 4px; }
-  .gate-mark { display: block; margin: 0 auto 12px; }
-  .wordmark { font-family: "Archivo", Arial, sans-serif; font-weight: 800; letter-spacing: 3px; font-size: 1.02rem; color: #20262d; text-transform: uppercase; }
-  .lockup-rule { width: 56px; height: 4px; border-radius: 2px; background: #b3271e; margin: 12px auto 0; }
-  h1 { font-family: "Archivo", Arial, sans-serif; color: #20262d; font-size: 1.55rem; line-height: 1.25; margin: 20px 0 10px; }
-  .plain { font-size: 1rem; margin-bottom: 22px; }
-  .err { color: #8c1d15; font-weight: 600; font-size: .95rem; margin-bottom: 14px; }
-  form { text-align: left; }
-  label { display: block; font-weight: 600; color: #20262d; font-size: .95rem; margin-bottom: 6px; }
-  input[type="password"] { width: 100%; min-height: 48px; border: 1.5px solid #c9d2db; border-radius: 6px; padding: 10px 12px; font-size: 1rem; color: #20262d; background: #ffffff; }
-  input[type="password"]:focus { outline: 3px solid #b3271e; outline-offset: 1px; border-color: #b3271e; }
-  button { width: 100%; min-height: 48px; margin-top: 14px; border: 0; border-radius: 6px; background: #8c1d15; color: #ffffff; font-family: "Archivo", Arial, sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: .4px; cursor: pointer; }
-  button:hover { background: #b3271e; }
-</style>
-</head>
-<body>
-  <main class="card">
-    <div class="lockup">
-      <svg class="gate-mark" viewBox="0 0 240 240" width="64" height="64" aria-hidden="true"><path d="M120 10 C157 10 191 24 204 42 L204 115 C204 171 168 207 120 226 C72 207 36 171 36 115 L36 42 C49 24 83 10 120 10 Z" fill="#B3271E"/><rect x="106" y="48" width="28" height="22" rx="4" fill="#F7F4EE"/><path d="M84 196 V134 C84 108 100 94 120 94 C140 94 156 108 156 134 V196 Z" fill="#F7F4EE"/><rect x="90" y="140" width="60" height="5" fill="#B3271E"/><rect x="90" y="158" width="60" height="5" fill="#B3271E"/><rect x="90" y="176" width="60" height="5" fill="#B3271E"/></svg>
-      <p class="wordmark">The Prevention Desk</p>
-      <div class="lockup-rule" aria-hidden="true"></div>
-    </div>
-    <h1>Still in training &mdash; the Station opens soon.</h1>
-    <p class="plain">If you were invited to test the site, enter the password you were given.</p>
-    ${error}
-    <form method="post" action="/api/gate">
-      <input type="hidden" name="next" value="${next}">
-      <label for="gate-password">Password</label>
-      <input id="gate-password" type="password" name="password" autocomplete="current-password" required>
-      <button type="submit">Enter</button>
-    </form>
-  </main>
-</body>
-</html>`;
+/**
+ * Soft-404 cure (Site Panel Defect 4, Oct 22, 2026): a request-time
+ * slug check for the dynamic route families (lib/route-validity.ts).
+ * Under Cache Components a page's own notFound() fires only after the
+ * shell has streamed, so bogus slugs answered 200 with a 404 payload;
+ * the Next docs' sanctioned cure is a Proxy check before the page
+ * renders. A failed slug is REWRITTEN to /__desk-404 — a route that
+ * reaches notFound() at prerender — so the answer is a true 404 with
+ * the estate's branded not-found body, at the URL the visitor asked
+ * for. This runs ONLY where the gate lets the request through (gate
+ * off, or a valid gate cookie): the gated face is byte-untouched, and
+ * a signed-out visitor still meets the gate, never a 404.
+ */
+function slugGuard(request: NextRequest): NextResponse | null {
+  if (!isInvalidDynamicSlug(request.nextUrl.pathname)) return null;
+  return NextResponse.rewrite(new URL("/__desk-404", request.url));
 }
 
 export async function proxy(request: NextRequest) {
+  // Dev-routes fence (Error Hunt F-2 cure, Oct 22, 2026): the whole
+  // /api/dev/* prefix answers 404 unless the fence is explicitly open
+  // (PD_DEV_ROUTES=1 — local dev + the audit batteries' server envs
+  // only; never a deployment). This runs BEFORE the gate on purpose:
+  // the gate is designed to switch off at launch, and these routes
+  // must not become reachable the moment it does. The route handlers
+  // carry the same flag check plus, for owner-grant, the grant key —
+  // this layer is the in-depth outer wall, and it is also why a
+  // gated deployment now answers 404 (not the gate's 401) for these
+  // paths. Attempts are logged here; route-level refusals also write
+  // the durable ops record (lib/devroutes.server.ts).
+  if (
+    (request.nextUrl.pathname.startsWith("/api/dev/") ||
+      // The internal benchmark preview page (Idea Run #7, Oct 26,
+      // 2026) lives under /dev/ and carries the SAME fence as the
+      // API family: it exists only to be shown to Eric at his
+      // publication decision, so the proxy 404s it whenever the
+      // fence is closed — the page's own gate child also refuses,
+      // but a streamed shell must never be the only wall.
+      request.nextUrl.pathname === "/dev" ||
+      request.nextUrl.pathname.startsWith("/dev/")) &&
+    !devRoutesEnabled()
+  ) {
+    console.error(
+      `[dev-routes] proxy blocked ${request.method} ${request.nextUrl.pathname} — PD_DEV_ROUTES is not "1"`,
+    );
+    return NextResponse.json({ ok: false, reason: "not found" }, { status: 404 });
+  }
+
   if (!gateEnabled()) {
-    return NextResponse.next();
+    return slugGuard(request) ?? NextResponse.next();
   }
 
   const { pathname, searchParams } = request.nextUrl;
@@ -109,6 +178,11 @@ export async function proxy(request: NextRequest) {
 
   const cookie = request.cookies.get(GATE_COOKIE)?.value;
   if (await gateCookieValid(cookie, process.env.GATE_PASSWORD)) {
+    const blocked = slugGuard(request);
+    if (blocked) {
+      blocked.headers.set("X-Robots-Tag", NOINDEX);
+      return blocked;
+    }
     const response = NextResponse.next();
     response.headers.set("X-Robots-Tag", NOINDEX);
     return response;
@@ -116,7 +190,17 @@ export async function proxy(request: NextRequest) {
 
   const safeNext =
     pathname.startsWith("/") && !pathname.startsWith("//") ? pathname : "/";
-  return new NextResponse(gatePage(safeNext, searchParams.get("e") === "1"), {
+  const listState =
+    searchParams.get("l") === "1"
+      ? "ok"
+      : searchParams.get("le") === "1"
+        ? "bad-email"
+        : searchParams.get("le") === "2"
+          ? "error"
+          : null;
+  return new NextResponse(
+    gatePage(safeNext, searchParams.get("e") === "1", listState),
+    {
     status: 401,
     headers: {
       "Content-Type": "text/html; charset=utf-8",

@@ -17,7 +17,7 @@ export interface CorpusChunk {
   /** Certs this chunk can teach for (question chunks: exactly one). */
   certs: CertSlug[];
   depth: Depth;
-  /** Exam Sim bank chunks — packet depth for fi2, gated on Sim access. */
+  /** Timed Run bank chunks — packet depth for fi2, gated on Sim access. */
   sim?: boolean;
   sourceId: string;
   questionId?: string;
@@ -44,7 +44,12 @@ export interface ConversationRow {
   createdAt: string; // ISO
 }
 
-export type TutorMessageKind = "chat" | "explain" | "plan" | "reeval" | "qotd";
+/** "sitehelp" = a Talk to Dispatch SITE-HELP turn (the labeled
+ *  navigation scope, Oct 21, 2026 ruling) — its own kind so the log,
+ *  history, and the study provider's context can keep it visibly
+ *  separate from study turns forever. Migration 0023 widens the
+ *  database CHECK to match. */
+export type TutorMessageKind = "chat" | "explain" | "plan" | "reeval" | "qotd" | "sitehelp";
 
 export type RefusalReason =
   | "cap"
@@ -57,7 +62,18 @@ export type RefusalReason =
   | "ahj-ruling"
   | "validator"
   | "disabled"
-  | "budget";
+  | "budget"
+  // Remediation S-4/S-5 (Oct 22, 2026): feed-completeness reasons.
+  // "provider-failure" = the provider call itself failed outright
+  // (chat/plan/reeval/explain) and the turn was refunded — previously
+  // those turns wrote NO tutor_messages row at all. "validation" /
+  // "not-found" = pre-log request rejections (400/404/403-scope rows
+  // written as role:"system"). DB NOTE: tutor_messages.refusal_reason
+  // is plain `text` with NO CHECK constraint (0004_tutor.sql — the
+  // value list there is a comment), so these values need NO migration.
+  | "provider-failure"
+  | "validation"
+  | "not-found";
 
 export interface MessageRow {
   id: string;

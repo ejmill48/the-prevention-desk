@@ -4,6 +4,7 @@ import path from "path";
 import { supabaseConfigured } from "./auth.supabase";
 import { ownsProduct } from "./entitlements";
 import { supabaseAdmin, supabaseAdminConfigured } from "./supabase.server";
+import { VOUCHER_GRANT_SLUGS } from "./components";
 import type { Entitlement, SessionUser, VoucherStateView } from "./types";
 
 /**
@@ -31,19 +32,32 @@ import type { Entitlement, SessionUser, VoucherStateView } from "./types";
 
 export const VOUCHER_BUNDLE_SLUG = "emt-voucher-bundle";
 
+/** Slugs whose purchase includes the NREMT voucher leg (the single
+ *  statement lives in lib/components.ts): the Voucher Bundle itself, and
+ *  the Full Boat Bundle (A2 — Ruling Sheet, Material Plus Shirt Bundle;
+ *  Option A adopted Oct 22, 2026), whose voucher leg rides this same
+ *  inventory and reveal. The 0005 SQL guard hard-checks
+ *  'emt-voucher-bundle'; migration 0029 widens it to both slugs — until
+ *  0029 applies, a production A2 draw is refused by the guard and the
+ *  buyer sees "preparing" (the dev store, which has no SQL guard, draws
+ *  normally). */
+export function ownsVoucherGrant(entitlements: Entitlement[]): boolean {
+  return VOUCHER_GRANT_SLUGS.some((slug) => ownsProduct(entitlements, slug));
+}
+
 /** The assignment key for an entitlement: its processor order id, or the
  *  entitlement id for grants (admin/promo) that carry no order id. */
 export function grantKeyFor(entitlement: Entitlement): string {
   return entitlement.orderId ?? `ent:${entitlement.id}`;
 }
 
-/** The buyer's active voucher-bundle entitlement, when one exists. */
+/** The buyer's active voucher-granting entitlement, when one exists. */
 function bundleEntitlement(entitlements: Entitlement[]): Entitlement | null {
-  if (!ownsProduct(entitlements, VOUCHER_BUNDLE_SLUG)) return null;
+  if (!ownsVoucherGrant(entitlements)) return null;
   return (
     entitlements.find(
       (e) =>
-        e.productSlug === VOUCHER_BUNDLE_SLUG &&
+        VOUCHER_GRANT_SLUGS.includes(e.productSlug) &&
         new Date(e.startsAt).getTime() <= Date.now() &&
         (!e.expiresAt || new Date(e.expiresAt).getTime() > Date.now()),
     ) ?? null
@@ -462,7 +476,7 @@ export async function assignVoucherForGrant(
   userId: string,
   entitlement: Entitlement,
 ): Promise<void> {
-  if (entitlement.productSlug !== VOUCHER_BUNDLE_SLUG) return;
+  if (!VOUCHER_GRANT_SLUGS.includes(entitlement.productSlug)) return;
   try {
     const store = getVoucherStore();
     if (!store) {
@@ -554,7 +568,7 @@ export async function getVoucherState(
   user: SessionUser,
   entitlements: Entitlement[],
 ): Promise<VoucherStateView> {
-  if (!ownsProduct(entitlements, VOUCHER_BUNDLE_SLUG)) return { state: "none" };
+  if (!ownsVoucherGrant(entitlements)) return { state: "none" };
   const store = getVoucherStore();
   if (!store) return { state: "preparing" };
   const assigned = await ensureAssigned(store, user, entitlements);
@@ -579,7 +593,7 @@ export async function revealVoucher(
   user: SessionUser,
   entitlements: Entitlement[],
 ): Promise<VoucherStateView> {
-  if (!ownsProduct(entitlements, VOUCHER_BUNDLE_SLUG)) return { state: "none" };
+  if (!ownsVoucherGrant(entitlements)) return { state: "none" };
   const store = getVoucherStore();
   if (!store) return { state: "preparing" };
   const assigned = await ensureAssigned(store, user, entitlements);

@@ -19,7 +19,7 @@ import type { AnswerInput, GradeReviewItem, Question, QuestionType } from "./typ
  *  - unanswered (no pick / empty selection / no sequence) is wrong.
  *
  * Why all-or-nothing: it is the conservative read, and the Desk's
- * readiness math (Desk Check verdicts, the Exam Sim's scaled-75 readout)
+ * readiness math (Tool Roll verdicts, the Timed Run's scaled-75 readout)
  * is built on binary items — a partially-correct item would inflate the
  * pace signal the brand promises to keep honest ("pace, not a promise").
  * It also matches the pass rules the shipped samples already use. The

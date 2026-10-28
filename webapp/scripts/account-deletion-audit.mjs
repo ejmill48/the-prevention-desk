@@ -197,10 +197,22 @@ async function assertPortSilent(port, label) {
   );
 }
 
+// GATE_ENABLED=0 is passed to BOTH server children (sibling-battery
+// pattern; launch-sitting dry run, Oct 21, 2026): the gated-launch proxy
+// defaults the gate ON and would otherwise hold every request at the
+// gate page — as shipped, this battery reported 16 passed / 28 failed,
+// every failure a 401 against the HTML gate, while the substance was
+// 44/44 with the flag set. The gate is a preview posture, not part of
+// the deletion path under test.
 const CLEAN_ENV = {
   NEXT_PUBLIC_SUPABASE_URL: "",
   NEXT_PUBLIC_SUPABASE_ANON_KEY: "",
   SUPABASE_SERVICE_ROLE_KEY: "",
+  GATE_ENABLED: "0",
+  // Dev-routes fence (Error Hunt F-2 cure, Oct 22, 2026): the dev
+  // phase's re-register step calls /api/dev/register, which now
+  // requires the explicit opt-in in the server child's env.
+  PD_DEV_ROUTES: "1",
 };
 
 // --- HTTP helpers -------------------------------------------------------------
@@ -720,6 +732,9 @@ try {
     NEXT_PUBLIC_SUPABASE_URL: "https://unreachable.invalid",
     NEXT_PUBLIC_SUPABASE_ANON_KEY: "audit-fake-anon-key",
     SUPABASE_SERVICE_ROLE_KEY: "audit-fake-service-key",
+    // Gate off here too: the desk phase's 401s must come from the auth
+    // seam failing to verify the token, never from the launch gate.
+    GATE_ENABLED: "0",
   });
   const sbUp = await waitReady(BASE_SB);
   check(sbUp, "supabase-mode server boots");

@@ -8,8 +8,10 @@
  *       its own cert (and no other), the H4-01 predicate cure;
  *     · LADDER_RUNGS is exactly the seven ruled rungs with the right
  *       prerequisite/delivers pairs;
- *     · purchaseGate's full matrix: direct ownership, bundle/kit/voucher/
- *       crew coverage ("Yours — via …", never a second checkout),
+ *     · purchaseGate's full matrix: direct ownership, bundle/kit/voucher
+ *       coverage ("Yours — via …", never a second checkout), crew packs
+ *       covering NOTHING for the buyer's own account (Integrity Audit,
+ *       Oct 20, 2026 — seats belong to the named holders),
  *       All-Access as the pinned 12 (ladder rungs NOT absorbed), ladder
  *       rungs locked without the prerequisite and open with it (directly
  *       or via a covering bundle), expired prerequisites do not unlock.
@@ -193,9 +195,14 @@ console.log("== Phase 1: entitlements + library purchaseGate unit ==");
 
     const vb = gate(["emt-voucher-bundle"], "emt-system");
     check(vb.state === "owned" && vb.via === P("emt-voucher-bundle").name, "Voucher Bundle owner: the EMT system is Yours — via the bundle");
-    const crew = gate(["crew-5"], "cfi-system");
-    check(crew.state === "owned" && crew.via === P("crew-5").name, "Crew owner: a system is Yours — via the crew pack");
-    check(gate(["crew-5"], "fi1-guide").state === "open", "Crew owner: guides are NOT covered (systems only)");
+    // Integrity Audit (Oct 20, 2026): a crew pack covers NOTHING for
+    // the buyer's own account — seats belong to the named holders and
+    // are granted into their accounts at activation. The pack owner
+    // can still buy a system for themselves, and coveringSlug never
+    // reports crew coverage.
+    check(gate(["crew-5"], "cfi-system").state === "open", "Crew owner: a system is NOT covered by the pack (seats are other people's) — buy stays open");
+    check(gate(["crew-10"], "emt-system").state === "open", "Crew-10 owner: same — no self-coverage from the pack");
+    check(lib.coveringSlug("cfi-system", new Set(["crew-5"])) === null, "coveringSlug: crew-5 covers no system slug");
 
     // H4-05 — All-Access is the pinned snapshot of 12.
     check(

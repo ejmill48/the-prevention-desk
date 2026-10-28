@@ -79,10 +79,20 @@ function check(cond, label, detail = "") {
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// Test variant map: numeric LS variant ids for three catalog products.
-// Prices (lib/products.ts): ff1-guide $59 (PLUS $53.10), ff1-system $99,
-// all-access $499.
-const VARIANTS = { "ff1-guide": "710059", "ff1-system": "710099", "all-access": "710499" };
+// Test variant map: numeric LS variant ids for catalog products.
+// Prices (lib/products.ts): guides $59 (PLUS $53.10), ff1-system $99
+// (PLUS $89.10), all-access $499, plus-3mo $39.
+const VARIANTS = {
+  "ff1-guide": "710059",
+  "emt-guide": "710159",
+  "ff2-guide": "710259",
+  "fi1-guide": "710359",
+  "fi2-guide": "710459",
+  "cfi-guide": "710559",
+  "ff1-system": "710099",
+  "all-access": "710499",
+  "plus-3mo": "710039",
+};
 
 const CLEAN_ENV = {
   NEXT_PUBLIC_SUPABASE_URL: "",
@@ -261,14 +271,25 @@ try {
   check(entsFor(db, buyer3).length === 0, "3: NO entitlement was written for the mismatched order");
   check(!db.orders.some((o) => o.id === `cure-amt-${stamp}`), "3: NO order row was written (held convention — a corrected redelivery can still grant)");
 
-  // --- 3b. PLUS-discounted total accepted; absent total still grants --
+  // --- 3b. PLUS-priced total from a NON-member → held, not granted ---
+  // (Integrity Audit, Oct 20, 2026: the discount code is a public
+  // bearer string, so the member price must be fenced by membership in
+  // the grant path — the amount check alone blessed it for anyone.)
   const plusPriced = await webhook({
     email: email3,
     orderId: `cure-plus-${stamp}`,
     variantId: VARIANTS["ff1-guide"],
     total: 5310, // ff1-guide's catalog PLUS-member price, $53.10
   });
-  check(plusPriced.data.granted === true, "3b: a total equal to the catalog PLUS-member price grants (legitimate discount, not a mismatch)");
+  check(plusPriced.data.granted === false, "3b: a PLUS-priced total from a buyer who does NOT hold PLUS does NOT grant");
+  db = readDb();
+  check(entsFor(db, buyer3).length === 0, "3b: NO entitlement was written for the non-member discounted order");
+  const heldRow = db.orders.find((o) => o.id === `cure-plus-${stamp}`);
+  check(
+    !!heldRow && heldRow.status === "held_plus_membership",
+    "3b: the order is recorded held_plus_membership for human reconciliation",
+    JSON.stringify(heldRow),
+  );
   const noTotal = await webhook({
     email: email3,
     orderId: `cure-nototal-${stamp}`,
@@ -276,6 +297,50 @@ try {
     total: undefined,
   });
   check(noTotal.data.granted === true, "3b: an event with NO total still grants (the amount rule fires only when total is present)");
+
+  // --- 3c. PLUS member: discounted grants flow; the per-term cap holds
+  const email7 = `cure-7-${stamp}@example.com`;
+  const buyer7 = await register(email7);
+  const plusBuy = await webhook({
+    email: email7,
+    orderId: `cure-plusbuy-${stamp}`,
+    variantId: VARIANTS["plus-3mo"],
+    total: 3900,
+  });
+  check(plusBuy.data.granted === true, "3c: the PLUS term purchase itself grants");
+  // Six discounted guides: 6 × $5.90 savings = $35.40 ≤ $39 term cap.
+  for (const g of ["ff1-guide", "emt-guide", "ff2-guide", "fi1-guide", "fi2-guide", "cfi-guide"]) {
+    const r = await webhook({ email: email7, orderId: `cure-disc-${g}-${stamp}`, variantId: VARIANTS[g], total: 5310 });
+    check(r.data.granted === true, `3c: member's discounted ${g} grants (within the term cap)`);
+  }
+  // A discounted system next: +$9.90 → $45.30 > $39 cap → held.
+  const capCross = await webhook({
+    email: email7,
+    orderId: `cure-cap-${stamp}`,
+    variantId: VARIANTS["ff1-system"],
+    total: 8910,
+  });
+  check(capCross.data.granted === false, "3c: the discounted order that would cross the per-term savings cap does NOT grant");
+  db = readDb();
+  check(
+    !entsFor(db, buyer7).some((e) => e.productSlug === "ff1-system"),
+    "3c: NO ff1-system entitlement was written for the cap-crossing order",
+  );
+  const capRow = db.orders.find((o) => o.id === `cure-cap-${stamp}`);
+  check(
+    !!capRow && capRow.status === "held_plus_savings_cap",
+    "3c: the cap-crossing order is recorded held_plus_savings_cap",
+    JSON.stringify(capRow),
+  );
+  // The same system at FULL price still grants (the fence prices the
+  // discount, never the product).
+  const fullPrice = await webhook({
+    email: email7,
+    orderId: `cure-fullprice-${stamp}`,
+    variantId: VARIANTS["ff1-system"],
+    total: 9900,
+  });
+  check(fullPrice.data.granted === true, "3c: the same member buying at full price grants normally");
 
   // --- 4. honest order: custom_data agrees with the variant -----------
   const email4 = `cure-4-${stamp}@example.com`;

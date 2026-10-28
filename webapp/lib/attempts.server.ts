@@ -1,13 +1,23 @@
-import type { AttemptRecord, DomainScore, GradeResult, SessionUser } from "./types";
+import type {
+  AttemptRecord,
+  AttemptTag,
+  DomainScore,
+  Entitlement,
+  GradeResult,
+  SessionUser,
+} from "./types";
 import { supabaseConfigured } from "./auth.supabase";
 import { supabaseAdmin, supabaseAdminConfigured } from "./supabase.server";
 import { DevFileStore } from "./store.server";
+import { fencedReadout } from "./fenced-readout";
+import { resolveAttemptTag } from "./bureau";
+import { loadBureauSeats } from "./bureau.server";
 
 /**
  * SERVER-ONLY attempt persistence — AI Tutor Build Spec Step 0 + Profiles
  * audit B2. /api/grade calls recordAttempt() after grading a signed-in
  * user's run; /profile reads the rows back through /api/attempts and shows
- * them as the member's diagnostics / Desk Check history.
+ * them as the member's diagnostics / Tool Roll history.
  *
  * Production: public.attempts + public.attempt_answers, written with the
  * service role (the schema's write path). Requires migration
@@ -25,16 +35,49 @@ import { DevFileStore } from "./store.server";
  * never fails the grade the student already earned.
  */
 
+/**
+ * Bureau Console Stage 1 — THE tagging seam (S0-1: exactly one
+ * attempt write seam exists, and this is it). The caller (the grade
+ * route, at the grade-claim winner's call only — retries write
+ * nothing) passes the winner's entitlement list; the F-1 resolution
+ * (lib/bureau.ts) stamps the run's entitlement source exactly once,
+ * here, at creation. Tagging is best-effort like the write itself:
+ * a resolution failure degrades to an UNTAGGED row (aggregate-only
+ * forever) — never to a guessed tag, because over-attribution is the
+ * consent harm.
+ */
 export async function recordAttempt(
   user: SessionUser,
   result: GradeResult,
   durationSeconds: number | null = null,
+  opts?: { entitlements?: Entitlement[]; entryContext?: "org" | null },
 ): Promise<void> {
+  let tag: AttemptTag | null = null;
+  if (opts?.entitlements) {
+    try {
+      const seats = await loadBureauSeats();
+      tag = resolveAttemptTag({
+        userId: user.id,
+        entitlements: opts.entitlements,
+        mode: result.mode,
+        cert: result.cert,
+        seats,
+        entryContext: opts.entryContext ?? null,
+      });
+    } catch (e) {
+      console.error(
+        `[attempts] entitlement-source tagging failed for user ${user.id} (${result.cert}/${result.mode}) — row lands untagged: ${
+          e instanceof Error ? e.message : String(e)
+        }`,
+      );
+      tag = null;
+    }
+  }
   try {
     if (supabaseConfigured()) {
-      await recordAttemptSupabase(user, result, durationSeconds);
+      await recordAttemptSupabase(user, result, durationSeconds, tag);
     } else {
-      await new DevFileStore().recordAttempt(user.id, result, durationSeconds);
+      await new DevFileStore().recordAttempt(user.id, result, durationSeconds, tag);
     }
   } catch (e) {
     console.error(
@@ -49,6 +92,7 @@ async function recordAttemptSupabase(
   user: SessionUser,
   result: GradeResult,
   durationSeconds: number | null,
+  tag: AttemptTag | null,
 ): Promise<void> {
   if (!supabaseAdminConfigured()) {
     // Auth is configured but the service key is not: no safe write path
@@ -72,10 +116,22 @@ async function recordAttemptSupabase(
       correct: result.correct,
       scaled_score: result.scaledScore,
       domain_scores: result.domains,
+      // Fork 2 Q1 (migration 0035): the grade-time by-book split,
+      // recorded additively; null when the run carried no IBC items.
+      // The wave carrying this insert deploys only after 0035 applies.
+      book_split: result.bookSplit,
       // VDOC-1: the run's measured practice time when the grade
       // carried a usable dwell map; null otherwise (pre-0009 rows and
       // dwell-less runs simply never enter the practice-time sum).
       duration_seconds: durationSeconds,
+      // Bureau Console Stage 1 (migration 0042): the F-1 entitlement-
+      // source tag, written once at creation; nulls = untagged
+      // (tagging unavailable at grade time). The wave carrying this
+      // insert deploys only after 0042 applies.
+      entitlement_source: tag?.source ?? null,
+      seat_id: tag?.seatId ?? null,
+      org_id: tag?.orgId ?? null,
+      order_ref: tag?.orderRef ?? null,
       started_at: now,
       finished_at: now,
     })
@@ -124,7 +180,12 @@ interface AttemptRow {
   correct: number;
   scaled_score: number | null;
   domain_scores: DomainScore[] | Record<string, DomainScore> | null;
+  book_split: import("./types").BookSplit | null;
   duration_seconds: number | null;
+  entitlement_source: import("./types").AttemptEntitlementSource | null;
+  seat_id: string | null;
+  org_id: string | null;
+  order_ref: string | null;
   finished_at: string | null;
   started_at: string;
 }
@@ -145,9 +206,18 @@ function domainScoresFrom(row: AttemptRow): DomainScore[] {
   return [];
 }
 
+/**
+ * The F-1 rider readout lives in lib/fenced-readout.ts — ONE
+ * definition, imported by this member path AND by the Bureau seam's
+ * loader (lib/bureau.server.ts), so the officer's field 5 and the
+ * member's own surface recompute a pre-fence row identically
+ * (Bureau Stage 1 cure round 2, Oct 26, 2026). Never re-define it
+ * here.
+ */
+
 export async function listAttempts(user: SessionUser): Promise<AttemptRecord[]> {
   if (!supabaseConfigured()) {
-    return new DevFileStore().listAttempts(user.id);
+    return (await new DevFileStore().listAttempts(user.id)).map(fencedReadout);
   }
   if (!supabaseAdminConfigured()) {
     console.error("[attempts] SUPABASE_SERVICE_ROLE_KEY unset — attempt history unavailable.");
@@ -163,17 +233,24 @@ export async function listAttempts(user: SessionUser): Promise<AttemptRecord[]> 
     console.error(`[attempts] history read failed for ${user.id}: ${error.message}`);
     return [];
   }
-  return ((data ?? []) as AttemptRow[]).map((row) => ({
-    id: row.id,
-    userId: row.user_id,
-    cert: row.cert,
-    mode: row.mode,
-    total: row.total,
-    correct: row.correct,
-    pct: row.total > 0 ? Math.round((row.correct / row.total) * 100) : 0,
-    scaledScore: row.scaled_score,
-    domainScores: domainScoresFrom(row),
-    createdAt: row.finished_at ?? row.started_at,
-    durationSeconds: typeof row.duration_seconds === "number" ? row.duration_seconds : null,
-  }));
+  return ((data ?? []) as AttemptRow[]).map((row) =>
+    fencedReadout({
+      id: row.id,
+      userId: row.user_id,
+      cert: row.cert,
+      mode: row.mode,
+      total: row.total,
+      correct: row.correct,
+      pct: row.total > 0 ? Math.round((row.correct / row.total) * 100) : 0,
+      scaledScore: row.scaled_score,
+      domainScores: domainScoresFrom(row),
+      bookSplit: row.book_split ?? null,
+      createdAt: row.finished_at ?? row.started_at,
+      durationSeconds: typeof row.duration_seconds === "number" ? row.duration_seconds : null,
+      entitlementSource: row.entitlement_source ?? null,
+      seatId: row.seat_id ?? null,
+      orgId: row.org_id ?? null,
+      orderRef: row.order_ref ?? null,
+    }),
+  );
 }

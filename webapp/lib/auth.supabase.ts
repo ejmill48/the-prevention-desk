@@ -326,7 +326,14 @@ export const supabaseBackend = {
         },
       },
     });
-    if (error) throw new Error(error.message);
+    if (error) {
+      // S-6/S-7 (Remediation, Oct 22, 2026): carry the GoTrue CODE (as
+      // signIn/resend already do) so the auth layer can record the
+      // failed-login / sign-up trail with a reason code — never the
+      // password, never free text beyond the existing user copy.
+      const code = (error as { code?: string }).code ?? "auth_error";
+      throw new AuthApiError(error.message, code);
+    }
     if (!data.user) throw new Error("Sign-up did not return a user.");
     if (Array.isArray(data.user.identities) && data.user.identities.length === 0) {
       // TS-L3-01 (Trust Sweep): GoTrue answers a signup for an
@@ -360,7 +367,11 @@ export const supabaseBackend = {
     const { error } = await supabase().auth.resetPasswordForEmail(email.trim().toLowerCase(), {
       redirectTo: `${window.location.origin}/reset-password`,
     });
-    if (error) throw new Error(error.message);
+    if (error) {
+      // S-6/S-7: GoTrue code rides along for the auth-event trail.
+      const code = (error as { code?: string }).code ?? "auth_error";
+      throw new AuthApiError(error.message, code);
+    }
   },
 
   /** TS-L3-02: ask GoTrue to send the signup confirmation email again
@@ -388,7 +399,12 @@ export const supabaseBackend = {
    *  reset page that session is the recovery session from the email link. */
   async updatePassword(newPassword: string): Promise<void> {
     const { error } = await supabase().auth.updateUser({ password: newPassword });
-    if (error) throw new Error(error.message);
+    if (error) {
+      // S-6/S-7: GoTrue code rides along for the auth-event trail
+      // (password-reset completion success/failure).
+      const code = (error as { code?: string }).code ?? "auth_error";
+      throw new AuthApiError(error.message, code);
+    }
   },
 
   async signIn(email: string, password: string): Promise<SupabaseSession> {

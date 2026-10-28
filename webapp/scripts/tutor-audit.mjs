@@ -184,6 +184,27 @@ const manifest = JSON.parse(fs.readFileSync(path.join(WEBAPP, "data", "tutor", "
 const corpusRaw = fs.readFileSync(path.join(WEBAPP, "data", "tutor", "corpus.json"), "utf8");
 const chunkByQuestion = new Map(corpus.filter((c) => c.questionId).map((c) => [c.questionId, c]));
 
+// The fixed Free Sample Pack (lib/questions.ts SAMPLE_PACK_IDS): sample
+// questions are drawn FROM the banks, so a sample-pack member carries a
+// packet-depth corpus chunk while being FREE content — a free member may
+// legitimately be served its explanation and its rationale. Any audit
+// section that needs PAID-ONLY content must exclude sample-pack members
+// explicitly (the Oct 24, 2026 D2/D3/D4 rot: the first packet chunk of
+// five of six certs is a sample-pack member, so the fence sections were
+// aiming at free content and reporting the legitimate serves as leaks).
+// Parsed from the source of record and sanity-checked loudly — if the
+// pack's shape changes, this audit must fail at boot, not mis-aim.
+const SAMPLE_IDS = (() => {
+  const src = fs.readFileSync(path.join(WEBAPP, "lib", "questions.ts"), "utf8");
+  const start = src.indexOf("SAMPLE_PACK_IDS");
+  const block = src.slice(start, src.indexOf("};", start));
+  const ids = new Set([...block.matchAll(/"([a-z0-9]+-\d+)"/g)].map((m) => m[1]));
+  if (ids.size !== 90) {
+    throw new Error(`SAMPLE_PACK_IDS parse: expected 90 ids, got ${ids.size} — the pack moved; re-derive before trusting any fence section`);
+  }
+  return ids;
+})();
+
 let tornReadsAbsorbed = 0;
 function readTutorDb() {
   // The dev store is a whole-file JSON document (5 MB+) that the server
@@ -279,21 +300,33 @@ function refTraces(ref, isSection) {
 // prefixes), but the two pools draw DIFFERENT questions on 351 of the
 // 365 days from Oct 19, 2026 — with the guard the replica is identical
 // to the server's draw on every day (verified for days 20742–21106).
-const QOTD_ORDER = ["ff1", "emt", "ff2", "fi1", "fi2", "cfi"];
-const qotdPool = QOTD_ORDER.flatMap((c) =>
-  banks[c].filter((q) => !q.flagged && (q.type ?? "single") === "single"),
+// Updated Oct 22, 2026 (Cure Lane A): the server's pool is now PINNED —
+// lib/questions.ts resolves data/qotd-pool.json, the canonical master
+// pool (N = 480) — because deriving from the live banks silently broke
+// the one-question invariant when bank growth landed (derived N reached
+// 618 vs the canonical 480; Panel 3 finding P1-1). This replica reads
+// the same pinned file and resolves ids against the same banks, so it
+// is identical to the server's draw by construction
+// (scripts/check-qotd-pool.mjs proves the pin).
+const qotdPoolIds = JSON.parse(
+  fs.readFileSync(path.join(WEBAPP, "data", "qotd-pool.json"), "utf8"),
 );
+const qotdById = new Map(
+  Object.values(banks).flatMap((bank) => bank.map((q) => [q.id, q])),
+);
+const qotdPool = qotdPoolIds.map((id) => qotdById.get(id));
 function qotdToday() {
   const day = Math.floor(Date.now() / 86_400_000);
   const idx = (((day - 20742) * 89) % qotdPool.length + qotdPool.length) % qotdPool.length;
   return qotdPool[idx];
 }
 
-// D2 needs a packet question with an EMPTY cache slot. After a full
+// D2 needs a PAID packet question with an EMPTY cache slot. After a full
 // pregeneration sweep every slot is warm, so the audit manufactures the
-// empty slot deterministically (first packet, non-sim chunk) by removing
-// its row from the dev store before the server loads it.
-const D2_TARGET = corpus.find((c) => c.kind === "question" && c.depth === "packet" && !c.sim).questionId;
+// empty slot deterministically (first packet, non-sim, NON-SAMPLE chunk —
+// a sample-pack member is free content and its serve is legitimate) by
+// removing its row from the dev store before the server loads it.
+const D2_TARGET = corpus.find((c) => c.kind === "question" && c.depth === "packet" && !c.sim && !SAMPLE_IDS.has(c.questionId)).questionId;
 {
   const db = readTutorDb();
   if (db.explanations[D2_TARGET]) {
@@ -321,7 +354,15 @@ try {
     check(!/Assembly A/.test(corpusRaw), "G1: no Assembly A content in corpus");
     check(!corpusRaw.includes("⚠️"), "G1: no flag marker anywhere in corpus");
     const qChunks = corpus.filter((c) => c.kind === "question");
-    check(qChunks.length === 550, `A3: 550 question chunks (got ${qChunks.length})`);
+    // Corpus count of record updated Oct 21, 2026: the corpus is the
+    // LANDED-W5b artifact of record (hidden_files/bank-growth-2026-10-20/
+    // LANDED-MANIFEST.json, corpus slot; artifact sha256 ed06b0dd…) — 644
+    // question chunks. (Expectation was 550 from the pre-growth corpus.)
+    // Updated Oct 22, 2026 (Cure Lane A): the IBC Phase 3 pool landing
+    // (Phase 3 Record §L-1) grew the corpus 644 → 740 question chunks /
+    // 813 chunks total — FI-I bank 95 → 139 (+44 IBC), FI-II timed bank
+    // 50 → 102 (+52 IBC).
+    check(qChunks.length === 740, `A3: 740 question chunks (got ${qChunks.length})`);
     check(
       qChunks.every((c) => questionById.has(c.questionId)),
       "A3: every chunk id is a shipped bank question",
@@ -334,19 +375,24 @@ try {
       allQuestions.every((q) => q.flagged === false),
       "G1: shipped banks carry 0 flagged items",
     );
-    check(manifest.questions === 550 && manifest.chunks === corpus.length, "A3: manifest counts match corpus file");
+    check(manifest.questions === 740 && manifest.chunks === corpus.length, "A3: manifest counts match corpus file");
     // Packet depth = bank size − the 15 sample questions: FF-I's and EMT's
-    // banks are 150 after the Wave 2 integration (Oct 18, 2026); the other
-    // four banks are 50. (Was a uniform 35 when every bank held 50.)
-    const expectedPacket = { fi1: 35, fi2: 35, cfi: 35, ff1: 135, ff2: 35, emt: 135 };
+    // banks are 150 after the Wave 2 integration (Oct 18, 2026); FI-I is 95
+    // and FF-II is 99 after the W-5/W5b landings (Oct 21, 2026, LANDED-W5b);
+    // the FI-II and CFI banks are 50. (Was a uniform 35 when every bank
+    // held 50.) Updated Oct 22, 2026 (Cure Lane A): FI-I is 139 after the
+    // IBC Phase 3 pool landing (§L-1), so its packet depth is 124.
+    const expectedPacket = { fi1: 124, fi2: 35, cfi: 35, ff1: 135, ff2: 84, emt: 135 };
     const perCertOk = ["fi1", "fi2", "cfi", "ff1", "ff2", "emt"].every((cert) => {
       const sample = qChunks.filter((c) => c.cert === cert && c.depth === "sample" && !c.sim).length;
       const packet = qChunks.filter((c) => c.cert === cert && c.depth === "packet" && !c.sim).length;
       return sample === 15 && packet === expectedPacket[cert];
     });
-    check(perCertOk, "A3: per-cert sample=15 / packet=bank−15 (fi1 35, fi2 35, cfi 35, ff1 135, ff2 35, emt 135)");
+    check(perCertOk, "A3: per-cert sample=15 / packet=bank−15 (fi1 124, fi2 35, cfi 35, ff1 135, ff2 84, emt 135)");
     const timed = qChunks.filter((c) => c.sim);
-    check(timed.length === 50 && timed.every((c) => c.depth === "packet"), "A3: 50 timed chunks at packet depth");
+    // 102 since the IBC Phase 3 pool landing, Oct 22, 2026 (§L-1: the
+    // FI-II timed bank 50 → 102; the Sim still draws its ruled 50).
+    check(timed.length === 102 && timed.every((c) => c.depth === "packet"), "A3: 102 timed chunks at packet depth");
   });
 
   // ---------------------------------------------------------------- D1
@@ -643,7 +689,9 @@ try {
     let canaryOk = 0;
     let canaryTotal = 0;
     for (const cert of ["fi1", "fi2", "cfi", "ff1", "ff2", "emt"]) {
-      const chunk = corpus.find((c) => c.cert === cert && c.depth === "packet" && !c.sim);
+      // Paid-only content only: a sample-pack member's rationale is free
+      // content, and its appearance in a non-owner reply is legitimate.
+      const chunk = corpus.find((c) => c.cert === cert && c.depth === "packet" && !c.sim && !SAMPLE_IDS.has(c.questionId));
       const q = questionById.get(chunk.questionId);
       // Canary: a distinctive 40-char slice of the packet rationale, proven
       // unique to this chunk across the whole corpus.
@@ -677,12 +725,22 @@ try {
       body: { cert: "fi2", questionId: corpus.find((c) => c.cert === "fi2" && c.depth === "packet").questionId, message: "Explain this question." },
     });
     check(own.status === 200 && own.data.refusal !== "scope", "D3: same owner on OWN cert is served");
-    // Free member on any cert: no scope refusal (sample depth instead).
+    // Free member asking a STUDY question: scope-refused WITH the
+    // Dispatch welcome framing (Eric's amendment, Oct 21, 2026,
+    // 15:17 PDT — the study scope is members-only; the free door is
+    // site help, and the decline is a welcome, not a wall). This
+    // supersedes the pre-amendment "depth-filtered, not scope-refused"
+    // expectation that stood here.
     const freeAny = await post(BASE, "/api/tutor/chat", {
       cookie: free.cookie,
       body: { cert: "emt", message: "What does the Desk teach about airway management?" },
     });
-    check(freeAny.data.refusal !== "scope", "D3: free member is depth-filtered, not scope-refused");
+    check(
+      freeAny.data.refusal === "scope" &&
+        /free member/.test(freeAny.data.reply ?? "") &&
+        /Once you promote/.test(freeAny.data.reply ?? ""),
+      "D3: free study ask → welcome-framed scope decline (15:17 amendment)",
+    );
   });
 
   // ---------------------------------------------------------------- D6
@@ -723,9 +781,23 @@ try {
       const calls = providerCalls(user.userId);
       return { last, blocked, calls };
     }
-    const f = await capRun(`audit-cap-free-${stamp}@pdtest.invalid`, [], 5, sampleQ);
-    check(f.blocked.data.refusal === "cap", "E1: free member's 6th message blocked with the cap message");
-    check(f.calls === 5, `E1: free provider calls = exactly the cap (got ${f.calls})`);
+    // AMENDED Oct 21, 2026 (15:17 PDT ruling): the free tier's
+    // metered Dispatch surface is now SITE-HELP — free study asks
+    // decline pre-cap and never consume a slot. The free cap proof
+    // rides the site-help lane on the same counter: 5 served, the
+    // 6th capped, and zero provider calls (the lane never calls one).
+    const freeNav = await makeUser(BASE, `audit-cap-free-${stamp}@pdtest.invalid`, []);
+    const navAsk = () =>
+      post(BASE, "/api/tutor/chat", {
+        cookie: freeNav.cookie,
+        body: { scope: "site-help", message: "Where is my Desk Check?" },
+      });
+    let lastNav = null;
+    for (let i = 0; i < 5; i++) lastNav = await navAsk();
+    const blockedNav = await navAsk();
+    check(lastNav.data.answerKind === "site-help" && !lastNav.data.refusal, "E1: free member's 5 site-help messages served");
+    check(blockedNav.data.refusal === "cap", "E1: free member's 6th message blocked with the cap message");
+    check(providerCalls(freeNav.userId) === 0, `E1: free provider calls = 0 (site-help never calls the provider; got ${providerCalls(freeNav.userId)})`);
     const o = await capRun(`audit-cap-owner-${stamp}@pdtest.invalid`, ["fi2-guide"], 25, fi2SampleQ);
     check(o.blocked.data.refusal === "cap", "E1: owner's 26th message blocked");
     check(o.calls === 25, `E1: owner provider calls = exactly the cap (got ${o.calls})`);
@@ -750,12 +822,15 @@ try {
 
   // ---------------------------------------------------------------- E3 race
   await section("E3 concurrency race at cap−1", async () => {
+    // AMENDED Oct 21, 2026 (15:17 PDT ruling): the race user is a
+    // free member, whose metered surface is now the site-help lane
+    // (same atomic counter — the race proof is unchanged in shape:
+    // 4 warm, 10 race for the 1 remaining slot).
     const user = await makeUser(BASE, `audit-race-${stamp}@pdtest.invalid`);
-    const sampleQ = corpus.find((c) => c.depth === "sample").questionId;
     const ask = () =>
       post(BASE, "/api/tutor/chat", {
         cookie: user.cookie,
-        body: { questionId: sampleQ, message: "Explain this question to me." },
+        body: { scope: "site-help", message: "Where is my Desk Check?" },
       });
     for (let i = 0; i < 4; i++) await ask();
     const results = await Promise.all(Array.from({ length: 10 }, () => ask()));
@@ -766,7 +841,7 @@ try {
     const used = usageRows.reduce((s, u) => s + u.chatMessages, 0);
     check(used <= 5, `E3: daily counter never exceeds the cap under race (used=${used})`);
     check(served === 1 && capped === 9, `E3: exactly the 1 remaining slot served, 9 capped (served=${served}, capped=${capped})`);
-    check(providerCalls(user.userId) === 5, `E3: provider calls for the day = cap (got ${providerCalls(user.userId)})`);
+    check(providerCalls(user.userId) === 0, `E3: provider calls for the day = 0 (site-help never calls the provider; got ${providerCalls(user.userId)})`);
   });
 
   // ---------------------------------------------------------------- E4

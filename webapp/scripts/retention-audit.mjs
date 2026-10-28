@@ -340,7 +340,16 @@ console.log("RD-4 wrapper (QotdWidget answer path):");
       target: "es2022", module: "commonjs", jsx: "react-jsx",
       esModuleInterop: true, skipLibCheck: true, moduleResolution: "node",
       baseUrl: webapp, paths: { "@/*": ["./*"] },
-      outDir: wout, rootDir: webapp, types: [],
+      outDir: wout, rootDir: webapp,
+      // Node types the way the project compile gets them: the project
+      // tsconfig sits in the webapp, so its default typeRoots find
+      // node_modules/@types (incl. @types/node → `process`, used by
+      // lib/auth.supabase.ts / lib/auth.tsx via QotdWidget's auth import).
+      // This generated tsconfig lives in a tmpdir, so the defaults never
+      // reach the webapp — types:[] failed TS2591, and types:["node"]
+      // alone fails TS2688. Pin both explicitly.
+      types: ["node"],
+      typeRoots: [path.join(webapp, "node_modules", "@types")],
     },
     files: [path.join(webapp, "components", "QotdWidget.tsx")],
   };
@@ -357,8 +366,20 @@ console.log("RD-4 wrapper (QotdWidget answer path):");
   const widgetFile = path.join(wout, "components", "QotdWidget.js");
   writeFileSync(
     widgetFile,
-    readFileSync(widgetFile, "utf8").replace('require("@/lib/retention")', 'require("../lib/retention")'),
+    readFileSync(widgetFile, "utf8")
+      .replace('require("@/lib/retention")', 'require("../lib/retention")')
+      // "@/lib/auth" → the harness stub below (same treatment as react:
+      // the real useAuth throws without an <AuthProvider>, which this
+      // harness never mounts, and its module pulls the Supabase seam).
+      .replace('require("@/lib/auth")', 'require("../harness-auth")'),
   );
+  // Harness stub for lib/auth's useAuth: a signed-out, ready session.
+  // The answer path under test never reads user/ready (they only gate
+  // the post-answer signup invite), and the stub consumes no hook
+  // slots, so the slot indices the fixtures assert (0/1/2) are unchanged.
+  writeFileSync(path.join(wout, "harness-auth.js"), `"use strict";
+exports.useAuth = () => ({ user: null, ready: true });
+`);
   // Fake react: just enough hook semantics for the component to run, with
   // inspectable state slots (0 pickedNow, 1 streakNow, 2 freezeNow).
   const reactDir = path.join(wout, "node_modules", "react");
@@ -380,6 +401,17 @@ module.exports = { useState, useSyncExternalStore,
   writeFileSync(path.join(reactDir, "jsx-runtime.js"), `"use strict";
 const jsx = (type, props) => ({ type, props: props || {} });
 exports.jsx = jsx; exports.jsxs = jsx; exports.Fragment = Symbol.for("react.fragment");
+`);
+  // Harness stub for next/link: the emitted component requires it at
+  // load, but the real package is unreachable from the tmpdir output
+  // tree (and the fake jsx runtime never invokes the component — it
+  // only records it as an element type in the feedback branch).
+  const nextDir = path.join(wout, "node_modules", "next");
+  mkdirSync(nextDir, { recursive: true });
+  writeFileSync(path.join(nextDir, "package.json"), JSON.stringify({ name: "next", version: "0.0.0-harness", main: "index.js" }));
+  writeFileSync(path.join(nextDir, "link.js"), `"use strict";
+function Link() { return null; }
+module.exports = Link; module.exports.default = Link;
 `);
 
   const mem = new Map();

@@ -185,7 +185,7 @@ export const ROAD_STAGES: RoadStage[] = [
       { href: "/profile/practice-application", label: "📝 Practice application — the disclosure questions, judged →" },
       { href: "/profession/success/resume", label: "📄 Resume & the Application Packet →" },
       { href: "/profession/success/hiring-road/oral-board", label: "Next stage: Oral board →" },
-      { href: "/profile/background-packet", label: "🗂️ Background Packet Builder ($39) — organize the real packet in your private record →" },
+      { href: "/profile/background-packet", label: "🗂️ Background Packet Builder ($45) — organize the real packet in your private record →" },
     ],
   },
   {

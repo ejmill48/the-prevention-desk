@@ -203,9 +203,9 @@ export function pickInstructorLine(lastIdx: number | null, seed: number): number
 /* conservatively where the slate left them open, Oct 17):             */
 /*  - Domain Leveled: a domain at ≥75% across ≥10 answered questions   */
 /*    in that domain (aggregated over every recorded run) — the        */
-/*    Desk Check's scaled-75 line, with enough reps behind it to       */
+/*    Tool Roll's scaled-75 line, with enough reps behind it to       */
 /*    mean something.                                                  */
-/*  - Full Sim Finished: a completed 50-question Exam Sim, any score   */
+/*  - Full Sim Finished: a completed 50-question Timed Run, any score   */
 /*    — finishing is the feat.                                         */
 /* Marks are permanent once earned; the earned date is the day the     */
 /* evidence crossed the line.                                          */
@@ -231,7 +231,7 @@ export const MARK_DEFS: readonly MarkDef[] = [
   {
     id: "sim-finished",
     name: "Full Sim Finished",
-    caption: "A complete 50-question Exam Sim, start to finish — any score.",
+    caption: "A complete 50-question Timed Run, start to finish — any score.",
     plus: true,
   },
   {
@@ -335,7 +335,7 @@ export function answeredTotal(attempts: AttemptRecord[]): number {
 }
 
 /**
- * The Mission's pace flag: true exactly when the Desk Check verdict for
+ * The Mission's pace flag: true exactly when the Tool Roll verdict for
  * this attempt set is "On pass pace" — last-3 measured average ≥ 75 AND
  * every domain ≥ 60%, over at least 3 measured runs. This mirrors the
  * verdict rule in lib/readiness.server.ts (the canonical math — the
@@ -344,16 +344,23 @@ export function answeredTotal(attempts: AttemptRecord[]): number {
  * can never drift apart silently.
  */
 export function paceHoldsFromAttempts(attempts: AttemptRecord[]): boolean {
-  if (attempts.length < 3) return false;
-  const chronological = [...attempts].sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+  // The same mode fence as lib/readiness.server.ts (Scenario 1 audit
+  // F-1, cured Oct 27, 2026): Walk the Inspection walks are not
+  // measured runs — they supply neither the last-3 window nor rows
+  // for the domain floor, so this flag stays exactly the Tool Roll
+  // verdict's "On pass pace" and the two can never drift apart on a
+  // farmed walk.
+  const measured = attempts.filter((a) => a.mode !== "inspection");
+  if (measured.length < 3) return false;
+  const chronological = [...measured].sort((a, b) => a.createdAt.localeCompare(b.createdAt));
   const last3 = chronological.slice(-3);
   const avg = Math.round(last3.reduce((s, a) => s + a.pct, 0) / last3.length);
   if (avg < 75) return false;
   // The verdict's domain floor aggregates by domain NAME across certs
   // (readinessOverall does the same) — aggregate per (cert, domain)
-  // pair here and the flag could disagree with the Desk Check.
+  // pair here and the flag could disagree with the Tool Roll.
   const byName = new Map<string, { correct: number; total: number }>();
-  for (const a of attempts) {
+  for (const a of measured) {
     for (const d of a.domainScores) {
       const v = byName.get(d.domain) ?? { correct: 0, total: 0 };
       v.correct += d.correct;
@@ -400,7 +407,7 @@ export interface MissionInput {
   /** PLUS member with an exam inside the near window gets a Sim block. */
   plusSim: boolean;
   simDone: boolean;
-  /** The readiness verdict is "On pass pace" (Desk Check language). */
+  /** The readiness verdict is "On pass pace" (Tool Roll language). */
   paceHolds: boolean;
 }
 
@@ -456,3 +463,168 @@ export function composeMission(input: MissionInput): Mission {
 
 /** The Mission's done-for-today line (slate copy). */
 export const MISSION_DONE_LINE = "Done for today. The standard's met — tomorrow's rep posts at 5 PM.";
+
+/* ------------------------------------------------------------------ */
+/* RD-2 — flashcard due scheduling                                     */
+/*                                                                     */
+/* Ported (Site-Tree Migration build pass, Oct 21, 2026) from the      */
+/* static site's retention engine (files/site/retention.js, RD-2),     */
+/* where this schedule lived before the migration; the semantics are   */
+/* IDENTICAL to that implementation, rule for rule:                    */
+/*                                                                     */
+/*   Pile entry shape (pd_flashcards_v1):                              */
+/*     { know: [idx], learn: [idx], due: {idx: dayStr},                */
+/*       stage: {idx: 0|1|2} }                                         */
+/*   due/stage are added compatibly — pre-change saves have neither    */
+/*   and load fine (ensureSchedule migrates them).                     */
+/*     mark Learn        -> due tomorrow, stage 0                      */
+/*     mark Know at/after its due day:                                 */
+/*         stage 0 -> due +3 days, stage 1                             */
+/*         stage 1 -> due +7 days, stage 2                             */
+/*         stage 2 -> graduates (schedule cleared)                     */
+/*     mark Know early (or never scheduled) -> schedule unchanged      */
+/*   A card in the Know pile with a live schedule still resurfaces on  */
+/*   its due day for a confirmation review.                            */
+/*                                                                     */
+/* Day strings are LOCAL calendar days (localDayStr) — the due         */
+/* schedule runs on the learner's own day, per the site engine.        */
+/* ------------------------------------------------------------------ */
+
+export interface FlashcardPileEntry {
+  know: number[];
+  learn: number[];
+  /** Card index (string key) -> local day it comes due. */
+  due?: Record<string, string>;
+  /** Card index (string key) -> ladder stage 0|1|2. */
+  stage?: Record<string, number>;
+}
+
+/** Migrate a pre-RD-2 pile entry in place: still-learning cards with
+ *  no schedule become due today at stage 0. Returns true if it changed
+ *  the entry (the caller persists). */
+export function ensureSchedule(entry: FlashcardPileEntry, today: string): boolean {
+  let changed = false;
+  if (!entry.due) {
+    entry.due = {};
+    changed = true;
+  }
+  if (!entry.stage) {
+    entry.stage = {};
+    changed = true;
+  }
+  for (const idx of entry.learn ?? []) {
+    if (!(String(idx) in entry.due)) {
+      entry.due[String(idx)] = today;
+      entry.stage[String(idx)] = 0;
+      changed = true;
+    }
+  }
+  return changed;
+}
+
+/** Cards due on or before `today`, in due order (then deck order). */
+export function dueList(
+  entry: FlashcardPileEntry | null | undefined,
+  today: string,
+): { idx: number; due: string }[] {
+  if (!entry?.due) return [];
+  return Object.keys(entry.due)
+    .filter((k) => (entry.due as Record<string, string>)[k] <= today)
+    .map((k) => ({ idx: Number(k), due: (entry.due as Record<string, string>)[k] }))
+    .sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : a.idx - b.idx));
+}
+
+/** Total due cards across a whole pile store (all decks). */
+export function dueCount(
+  store: Record<string, FlashcardPileEntry | null | undefined> | null | undefined,
+  today: string,
+): number {
+  if (!store) return 0;
+  return Object.values(store).reduce((n, entry) => n + dueList(entry, today).length, 0);
+}
+
+/** Apply a Know / Still-learning mark to the schedule, in place. */
+export function onMark(
+  entry: FlashcardPileEntry,
+  idx: number,
+  kind: "know" | "learn",
+  today: string,
+): void {
+  if (!entry.due) entry.due = {};
+  if (!entry.stage) entry.stage = {};
+  const key = String(idx);
+  if (kind === "learn") {
+    entry.stage[key] = 0;
+    entry.due[key] = addDays(today, 1);
+    return;
+  }
+  // kind === "know"
+  if (key in entry.due && today >= entry.due[key]) {
+    const st = entry.stage[key] || 0;
+    if (st === 0) {
+      entry.due[key] = addDays(today, 3);
+      entry.stage[key] = 1;
+    } else if (st === 1) {
+      entry.due[key] = addDays(today, 7);
+      entry.stage[key] = 2;
+    } else {
+      delete entry.due[key];
+      delete entry.stage[key];
+    }
+  }
+}
+
+/** A deck is cleared when every card sits in the Know pile. */
+export function deckCleared(
+  entry: FlashcardPileEntry | null | undefined,
+  total: number,
+): boolean {
+  return (
+    !!entry && total > 0 && (entry.learn ?? []).length === 0 && (entry.know ?? []).length === total
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* RD-3 (static evidence) — marks a device's local stores can prove    */
+/*                                                                     */
+/* Ported with RD-2 from files/site/retention.js: what the local       */
+/* stores honestly prove — a saved Tool Roll diagnostic (First Rep),  */
+/* the QOTD streak (7-Day Streak), and the flashcard piles (Deck       */
+/* Cleared). Question clubs and the Full Sim need run history the      */
+/* static stores don't keep; the account surfaces prove those from     */
+/* attempts instead (marksFromAttempts above). Same mark ids, same     */
+/* earned-on semantics (the day the evidence crossed the line).        */
+/* ------------------------------------------------------------------ */
+
+export function marksFromStaticEvidence(ev: {
+  /** Saved Tool Roll diagnostics on this device ({date} each). */
+  diags: { date?: string }[];
+  /** The device's QOTD streak record. */
+  streak: { streak?: number } | null;
+  /** The flashcard pile store (pd_flashcards_v1 shape). */
+  piles: Record<string, FlashcardPileEntry>;
+  /** Deck slug -> card total. */
+  deckTotals: Record<string, number>;
+  /** Local day the evidence is read (earned-on day for new crossings). */
+  today: string;
+}): EarnedMark[] {
+  const earned: EarnedMark[] = [];
+  let earliest: string | null = null;
+  for (const d of ev.diags) {
+    if (!d.date) continue;
+    const t = new Date(d.date);
+    if (!Number.isNaN(t.getTime())) {
+      const ds = localDayStr(t);
+      if (!earliest || ds < earliest) earliest = ds;
+    }
+  }
+  if (earliest) earned.push({ id: "first-rep", earnedOn: earliest });
+  if (ev.streak && typeof ev.streak.streak === "number" && ev.streak.streak >= 7) {
+    earned.push({ id: "streak7", earnedOn: ev.today });
+  }
+  const cleared = Object.keys(ev.piles).some((slug) =>
+    deckCleared(ev.piles[slug], ev.deckTotals[slug] || 0),
+  );
+  if (cleared) earned.push({ id: "deck-cleared", earnedOn: ev.today });
+  return earned;
+}

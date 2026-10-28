@@ -2,9 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Fragment, Suspense } from "react";
 import { CERT_ORDER, CERTS, isCertSlug } from "@/lib/certs";
+import { STUDY_PLAN_LIVE } from "@/lib/launch-state";
 import { bankFor, domainsFor } from "@/lib/questions";
 import { money, productsForCert } from "@/lib/products";
 import ProfileDoorLink from "@/components/ProfileDoorLink";
+import RefundShortForm from "@/components/RefundShortForm";
 import QotdSection, { QotdFallback } from "@/components/QotdSection";
 import BuyButton from "@/components/BuyButton";
 import SampleReport from "@/components/SampleReport";
@@ -12,11 +14,19 @@ import SampleAutopsy from "@/components/SampleAutopsy";
 import AccuracyProof, { evidenceForCert } from "@/components/AccuracyProof";
 import EditionTab from "@/components/EditionTab";
 import CfiPipelineNote from "@/components/CfiPipelineNote";
-import GuardianWelcomeNote from "@/components/GuardianWelcomeNote";
+import GuardianWelcomeNote, {
+  GuardianWelcomeBanner,
+} from "@/components/GuardianWelcomeNote";
 import BookExam from "@/components/BookExam";
-import Practicals, { PathwayNext } from "@/components/Practicals";
+import Practicals from "@/components/Practicals";
+import DoorRow from "@/components/DoorRow";
+import { ScenicBand } from "@/components/ScenicBand";
 import JoinFreeBand from "@/components/JoinFreeBand";
 import NextPath from "@/components/NextPath";
+import CertCover, { coverFor } from "@/components/CertCover";
+import TrackCoin from "@/components/TrackCoin";
+import PathwayDevice from "@/components/PathwayDevice";
+import { CERT_PATHWAY } from "@/lib/pathways";
 
 export function generateStaticParams() {
   return CERT_ORDER.map((slug) => ({ slug }));
@@ -26,9 +36,29 @@ export async function generateMetadata(props: PageProps<"/cert/[slug]">) {
   const { slug } = await props.params;
   if (!isCertSlug(slug)) return {};
   const cert = CERTS[slug];
+  // Per-cert share crops from the adopted covers where they exist
+  // (Placement Design §3); every other desk shares the master OG crop.
+  const ogImage =
+    slug === "fi2"
+      ? "/brand/og-fi2.png"
+      : slug === "emt"
+        ? "/brand/og-emt.png"
+        : "/og-image.png";
   return {
     title: `${cert.name} — The Prevention Desk`,
     description: cert.metaDescription ?? cert.blurb,
+    alternates: { canonical: `/cert/${slug}` },
+    openGraph: {
+      title: `${cert.name} — The Prevention Desk`,
+      description: cert.metaDescription ?? cert.blurb,
+      images: [{ url: ogImage, width: 1200, height: 630, alt: cert.name }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${cert.name} — The Prevention Desk`,
+      description: cert.metaDescription ?? cert.blurb,
+      images: [ogImage],
+    },
   };
 }
 
@@ -47,6 +77,10 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
   return (
     <>
       <div className="hero">
+        {/* Pathway header device (Pathway Theming, adopted Oct 24, 2026):
+            the pathway's band opens the desk, edged in this cert's shade;
+            the pathway name is printed in the device (D-5). */}
+        <PathwayDevice pathway={CERT_PATHWAY[slug]} edge={slug} />
         <p className="qotd-domain" style={{ color: "#ffd9a0" }}>
           {cert.org} · Certification desk
         </p>
@@ -59,14 +93,110 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
           <Link className="btn alt" href={`/practice/${slug}/system`}>
             Exam System (owners + PLUS)
           </Link>
+          {/* N-04 (Needs Register, ruled Oct 23, 2026): the FI-1 desk
+              names the IBC throughout but doored nowhere to its module;
+              one door in the practice row, straight to it. FI-1 only —
+              the ruling names this desk. */}
+          {slug === "fi1" && (
+            <Link className="btn alt" href="/practice/fi1/ibc">
+              The 2021 IBC Module →
+            </Link>
+          )}
+          {/* Structure Guard cure (Oct 26, 2026): the mini-check
+              (/diagnostic/mini, Run #1) was the enlarged estate's one
+              TRUE ORPHAN — a ruled free door with zero inbound doors
+              anywhere. It doors here, in this desk's practice row,
+              directly before the full diagnostic it feeds: the free
+              first step of the diagnostic family, on the family's
+              home desk. FI-1 only — the mini serves Exam 66 alone.
+              The label states the surface's own facts (10 questions,
+              free, no account) and nothing more. */}
+          {slug === "fi1" && (
+            <Link className="btn alt" href="/diagnostic/mini">
+              Free 10-Question Mini-Check →
+            </Link>
+          )}
+          {/* Run #2 door (Oct 26, 2026): the Tab Map free download
+              (/cert/fi1/tab-map) doors here, in this desk's practice
+              row beside the Mini-Check — the diagnostic family's free
+              book-craft step, on the family's home desk. FI-1 only —
+              the map is keyed to the 2021 IFC for Exam 66 alone. The
+              label states the surface's own facts (free, two pages)
+              and nothing more. */}
+          {slug === "fi1" && (
+            <Link className="btn alt" href="/cert/fi1/tab-map">
+              Free Tab Map — How to Tab Your IFC →
+            </Link>
+          )}
+          {/* F-10 door (Stage 1 audit finding → Gate-Off Ledger §C;
+              built under the Open Door addition, Oct 26, 2026): the
+              readiness diagnostic had NO inbound door anywhere — a
+              member could not navigate to it. The FI-I desk is its
+              home (the Exam 66 wedge); the label carries the name of
+              record — "Fire Inspector I Readiness Check — 66 Sprint,"
+              adopted by Eric Oct 26, 2026 (it shipped nameless until
+              then, adoption being his tap) — no prices (the cohort
+              door runs through Departments; this is the candidate's
+              entrance). FI-1 only, the N-04 pattern. */}
+          {slug === "fi1" && (
+            <Link className="btn alt" href="/diagnostic">
+              Fire Inspector I Readiness Check — 66 Sprint →
+            </Link>
+          )}
+          {/* Run #33 door (Oct 26, 2026): the Code-Lookup Timed Run
+              lives in the Timed Runs family; its home row is this
+              practice row on the two ICC inspector desks — the only
+              certs the drill serves. PLUS-gated at the surface. */}
+          {(slug === "fi1" || slug === "fi2") && (
+            <Link className="btn alt" href={`/practice/${slug}/cite`}>
+              Code-Lookup Timed Run (PLUS) →
+            </Link>
+          )}
         </div>
+        {/* Emblem placement P03 (Placement Design §3): the cert's cover at
+            the page head, proof stack in the same first screen below it.
+            Renders only where the adopted cover exists (FI-I + FI-II =
+            Eric's uploaded emblems, designated Oct 22, 2026; EMT
+            Student; HazMat ×2 Eric uploads + the approved D/O emblem,
+            adopted Oct 23, 2026); owed covers are D-06, Eric's gate. */}
+        {/* S-4 succession, as amended by Mark Law Amendment 6 Q4: while a
+            cert has no adopted cover, its track door art holds this
+            display slot in the hero (TrackCoin — a track emblem where
+            art exists; the four R-2 gap doors keep their held coin
+            mapping). The moment a cover enters CertCover's COVERS map,
+            the cover takes the slot — never both. */}
+        {coverFor(slug) ? <CertCover slug={slug} /> : <TrackCoin slug={slug} />}
       </div>
 
       <div className="strip" aria-label="Exam facts">
+        {/* D-C8, ruled WIRE by Eric's tap (Oct 25, 2026): the EMS coin
+            single takes its Oct 21 mapped display slot on the EMT
+            desk, leading the facts strip as the desk's seal. The hero
+            cover slot is untouched (Amendment 6 succession — never
+            both in that slot); this is display duty, ≥96px floor
+            honored at 112px, from the locked master strike. */}
+        {slug === "emt" && (
+          /* eslint-disable-next-line @next/next/no-img-element -- locked display master, display duty only */
+          <img
+            src="/brand/coin-ems-dark.png"
+            alt="EMS coin — The Prevention Desk"
+            className="strip-seal"
+            width={112}
+            height={112}
+            loading="lazy"
+          />
+        )}
         {cert.examFacts.map((f) => (
           <span key={f}>{f}</span>
         ))}
       </div>
+
+      {/* Guardian banner (QA Fork 2, Oct 26, 2026, seat settlement B by
+          delegation): the EMT desk opens with the closure fact — the
+          banner rides directly under the exam-facts strip, ahead of the
+          desk's first section; the complete note stays lower (below the
+          products section). EMT only — the banner renders null elsewhere. */}
+      <GuardianWelcomeBanner cert={slug} />
 
       {/* Exam-Edition Tab (Oct 19, 2026): FI-I alone carries it — the
           only desk with two verified live exam editions (ET-1 fence). */}
@@ -83,9 +213,70 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
 
       <CfiPipelineNote cert={slug} />
 
-      <GuardianWelcomeNote cert={slug} />
+      {/* GEN-12 scenic band (placement of record, Oct 25, 2026): one
+          photographic plate per assigned desk, by subject — the PASS
+          device for FF-I (SCBA discipline), The Measure for FI-I (the
+          inspector's first tool). Desks without an assigned plate
+          render nothing; the band is data, not chrome. */}
+      {slug === "ff1" && (
+        <ScenicBand
+          plate="g12-03-pass-device"
+          alt="A black PASS device with a red button and a green status light, clipped to a woven SCBA shoulder strap with a breathing mask soft behind it."
+          caption="The PASS — the personal alert safety system. It rides every SCBA evolution, and checking it is FF-I muscle memory."
+        />
+      )}
+      {slug === "fi1" && (
+        <ScenicBand
+          plate="g12-05-the-measure"
+          alt="A vintage brass tape measure on a scarred workbench, its yellow tape pulled out in a full circle."
+          caption="The measure — the inspector's first tool. What gets measured gets prevented."
+        />
+      )}
 
-      <section>
+      {/* DoorRow (Organization Pass, Oct 21, 2026): the desk door-index
+          strip adopted in the Oct 19 IA pass (P2) — every section below
+          carries the id its door names. Ask the Desk is a named door,
+          never collapsed (Sales condition, carried). */}
+      <DoorRow
+        label="On this desk"
+        doors={[
+          { href: "#bank", label: "Practice questions" },
+          ...(bank.length > 0 && STUDY_PLAN_LIVE.has(slug) ? [{ href: "#plan", label: "Study plan" }] : []),
+          { href: "#practicals", label: "Practicals" },
+          { href: "#lab", label: "Lab on this pathway" },
+          { href: "#dispatch", label: "Ask the Desk" },
+          /* Homepage/FI-1 v2 adoption (Eric, Oct 24, 2026 — "chip out, as
+             proposed"): on the FI-1 desk the door row drops its
+             "Book your exam" chip; the Book section below is the single
+             booking door. FI-1 only — the ruling names this desk. */
+          ...(slug === "fi1" ? [] : [{ href: "#book-exam", label: "Book your exam" }]),
+          { href: "#products", label: "Products" },
+        ]}
+      />
+
+      {/* Edition-checker door (Run #35, Oct 26, 2026): the checker's
+          NAMED HOME is every cert desk + /products — the desk is where
+          a candidate asks "is my material current?" The DoorRow above
+          is fragment-only by contract, so the cross-page door rides as
+          its own line directly beneath it, on all six desks. */}
+      <p style={{ margin: "2px 0 0" }}>
+        <Link className="doorlink" href="/edition-checker">
+          📅 Is this edition current? Check the edition your exam keys to →
+        </Link>
+      </p>
+
+      {/* Code Watch door (QA-06, Oct 26, 2026): the Watch's NAMED
+          HOME rides the checker door's line — the desk is where a
+          candidate asks "what changed?" The checker answers which
+          edition; the Watch is the dated log of the changes
+          themselves. One line, all six desks, same idiom. */}
+      <p style={{ margin: "2px 0 0" }}>
+        <Link className="doorlink" href="/code-watch">
+          📰 The Code Watch — exam and code changes, dated as they land →
+        </Link>
+      </p>
+
+      <section id="bank">
         <h2>What the bank covers</h2>
         <p className="lede" style={{ marginBottom: 16 }}>
           {cert.sampleNote} The full bank works these areas:
@@ -107,10 +298,43 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
         )}
       </section>
 
-      <Practicals cert={slug} />
+      {/* The plan door (Strand F cure F-4, Oct 23, 2026) — LAUNCH
+          STATE (Gate-Off Readiness Ledger, Oct 26, 2026; census
+          items 9–11): at gate-off a desk shows a study-plan section
+          only when the plan is LIVE (STUDY_PLAN_LIVE). FI-I/CFI
+          plans are written and restore with Eric's accuracy pass
+          (add the slug to STUDY_PLAN_LIVE + flip the draft gate);
+          FF-I/FF-II/EMT plans don't exist yet and their desks carry
+          no plan promise at launch. The in-preparation cards this
+          section used to render are retired: honest behind the gate,
+          impermissible at gate-off under the Completeness Law. */}
+      {bank.length > 0 && STUDY_PLAN_LIVE.has(slug) && (
+        <section id="plan">
+          <h2>🗓️ Your study plan</h2>
+          {slug === "fi2" ? (
+            <div className="card" style={{ marginTop: 14 }}>
+              <span className="status">Study plan · Live</span>
+              <h3 style={{ marginTop: 8 }}>The 8-Week Tour — the FI-II study plan</h3>
+              <p>
+                Exam 67 in the order that passes: eight weeks of chapters, drills, flashcards,
+                and timed exams, checked off as you finish — progress saves on this device,
+                where anyone who uses this browser can see and change it; signing out clears
+                it. Week 1 is open to everyone; the full plan is member content.{" "}
+                <Link href="/practice/fi2/study-plan">
+                  <b>Open the study plan →</b>
+                </Link>
+              </p>
+            </div>
+          ) : null}
+        </section>
+      )}
+
+      <div id="practicals">
+        <Practicals cert={slug} />
+      </div>
 
       {(slug === "ff1" || slug === "ff2" || slug === "emt") && (
-        <section>
+        <section id="lab">
           <h2>🧪 Training Lab — hands-on, in this pathway</h2>
           <div className="card" style={{ marginTop: 16 }}>
             <h3>{slug === "emt" ? "The Oxygen Path — a Gate Circuit" : "Label the Gear — ladders, SCBA, hose, PPE"}</h3>
@@ -139,7 +363,7 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
       )}
 
       {(slug === "fi1" || slug === "fi2" || slug === "cfi") && (
-        <section>
+        <section id="lab">
           <h2>🧪 Training Lab — hands-on practice</h2>
           <div className="card" style={{ marginTop: 16 }}>
             <h3>
@@ -161,7 +385,12 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
         </section>
       )}
 
-      <PathwayNext cert={slug} />
+      {/* Exactly ONE "Next on your pathway" block (Oct 19 P2 cure,
+          completed Oct 21, 2026): NextPath — whose bodies carry both
+          Eric's Oct 17 next-rung mapping and the F2-07 sibling doors —
+          takes the in-body slot PathwayNext held; the duplicate foot
+          render is removed below. */}
+      <NextPath slug={slug} />
 
       {slug === "fi1" && (
         <section style={{ paddingTop: 0 }}>
@@ -212,7 +441,7 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
         </section>
       )}
 
-      <section style={{ paddingTop: 0 }}>
+      <section id="products" style={{ paddingTop: 0 }}>
         <h2>{cert.short} products</h2>
         {cert.productNote && (
           <p className="lede" style={{ marginBottom: 16 }}>
@@ -221,7 +450,7 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
         )}
         {slug === "ff2" && (
           <p className="lede" style={{ marginBottom: 16 }}>
-            <b>This bank is growing:</b> 50 questions today, on the Desk&apos;s standing
+            <b>This bank is growing:</b> 99 questions today, on the Desk&apos;s standing
             growth path — 150, then 300, 600, and 1,000 — thin spots first, and every added
             question passes the same citation check as the first 50 before it ships.
           </p>
@@ -288,6 +517,17 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
             </Fragment>
           ))}
         </div>
+        {/* FI-1 v2 adoption (W-T6, Oct 24, 2026): the ruled refund line
+            stands beside this desk's pricing. FI-1 only — the training
+            proposal the ruling adopted is this desk's. QA Fork 1 (seat
+            ruling B, Oct 26, 2026): the line now renders the ONE short
+            form of record (components/RefundShortForm) — full text lives
+            on /legal only, verbatim everywhere else. */}
+        {slug === "fi1" && (
+          <p className="cite" style={{ marginTop: 16 }}>
+            <RefundShortForm />
+          </p>
+        )}
         {/* F2-06 (Fresh-Eyes #2): the free-join door precedes the PLUS
             purchase door on EVERY desk — the funnel is member → PLUS →
             buy more, and no desk may open with the paid door. */}
@@ -295,20 +535,33 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
         <article className="card" style={{ marginTop: 16 }}>
           <span className="badge">PLUS</span>
           <h3>Prevention Desk PLUS — the practice layer for this desk</h3>
-          {slug === "fi2" ? (
+          {slug === "cfi" ? (
             <p>
-              PLUS adds the full 50-question Exam Sim — Fire Inspector II, at real Exam 67
-              pace — the complete game suite
-              (Lookup Racer, crossword, word search), the puzzle and QOTD archives, and the
-              full 50-card flashcard decks — and 10% off this desk&apos;s Guide, Exam System,
+              PLUS adds the puzzle and Daily Size-Up archives — and, because PLUS is one
+              membership across every desk, the full FI-II Exam Bank flashcard deck in the Desk app, whichever desk you study — and 10% off
+              this desk&apos;s Guide, Exam System, and the Career Track
+              while you are a member. The Lookup Racer is an ICC IFC/IBC drill and is not
+              part of this desk&apos;s shelf — those books sit outside the CFI reference
+              shelf. PLUS is the practice layer only; the packets above are
+              bought separately. One payment per term — never a subscription, never
+              auto-renews.
+            </p>
+          ) : slug === "fi2" ? (
+            <p>
+              PLUS adds the full 50-question Timed Run — Fire Inspector II, at real Exam 67
+              pace — and the 10-question Code-Lookup Timed Run, the PLUS games
+              (Lookup Racer in the Desk app, plus the Training Lab&apos;s word games — two fire-code crosswords and a daily word search — same PLUS account), the puzzle and Daily Size-Up archives, and the
+              full FI-II Exam Bank flashcard deck — and 10% off this desk&apos;s Guide, Exam System,
               and the Career Track while you are a member. PLUS is the practice layer only;
               the packets above are bought separately. One payment per term — never a
               subscription, never auto-renews.
             </p>
           ) : (
             <p>
-              PLUS adds the complete game suite (Lookup Racer, crossword, word search), the
-              puzzle and QOTD archives, and the full 50-card flashcard decks — and 10% off
+              PLUS adds the PLUS games (Lookup Racer in the Desk app, plus the Training Lab&apos;s word games — two fire-code crosswords and a daily word search — same PLUS account), the
+              puzzle and Daily Size-Up archives — and, because PLUS is one membership across every
+              desk, the full FI-II Exam Bank flashcard deck in the
+              Desk app, whichever desk you study — and 10% off
               this desk&apos;s Guide, Exam System, and the Career Track
               while you are a member. PLUS is the practice layer only; the packets above are
               bought separately. One payment per term — never a subscription, never
@@ -316,7 +569,7 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
             </p>
           )}
           <p>
-            <b>3 months $39 · 6 months $65 · 1 year $89</b> — rate locked for the whole term.
+            <b>3 months $39 · 6 months $65 · 1 year $99</b> — rate locked for the whole term.
           </p>
           <p>
             <Link className="btn" href="/products#plus">
@@ -336,6 +589,80 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
         </p>
       </section>
 
+      <GuardianWelcomeNote cert={slug} />
+
+      {/* The First Read door (P-4, Eric's pass Oct 25, 2026): the free
+          method artifact is this desk's top-of-funnel — EMT only, placed
+          ahead of the daily surfaces so a new candidate meets the method
+          before the questions. Distinct registered free door from the
+          Sample Pack (Free Doors Register, Launch Completeness Census). */}
+      {slug === "emt" && (
+        <section style={{ paddingTop: 0 }}>
+          <h2>📖 The First Read — free</h2>
+          <div className="card" style={{ marginTop: 16 }}>
+            <h3>Learn to read the question before you study for it</h3>
+            <p>
+              EMT exams are lost two ways: not knowing the medicine, and not reading
+              the question. <b>The First Read</b> is the Desk&apos;s free
+              question-reading method — five moves, one worked example, no account
+              and no questions on the page. It is the method you bring to this
+              desk&apos;s bank, starting with the free Sample Pack.
+            </p>
+            <p>
+              <Link className="btn" href="/emt/first-read">
+                Read the method →
+              </Link>
+            </p>
+          </div>
+        </section>
+      )}
+
+      {/* The First Read doors for the inspector desks (Run #32, Oct 26,
+          2026): the FI-1 code-lookup teardown and the CFI plans-review
+          teardown — siblings of the EMT artifact, same placement law
+          (method before the daily surfaces), each desk's own page. */}
+      {slug === "fi1" && (
+        <section style={{ paddingTop: 0 }}>
+          <h2>📖 The First Read — free</h2>
+          <div className="card" style={{ marginTop: 16 }}>
+            <h3>Learn to find it before you time yourself finding it</h3>
+            <p>
+              Exam 66 is an open-book exam, which makes it a finding test, not a
+              memory test. <b>The First Read: The Code Lookup</b> is the
+              Desk&apos;s free lookup method — name the book, enter by the index,
+              read the footnotes, hunt the exception — with one worked example.
+              No account, and no bank questions on the page.
+            </p>
+            <p>
+              <Link className="btn" href="/cert/fi1/first-read">
+                Read the method →
+              </Link>
+            </p>
+          </div>
+        </section>
+      )}
+      {slug === "cfi" && (
+        <section style={{ paddingTop: 0 }}>
+          <h2>📖 The First Read — free</h2>
+          <div className="card" style={{ marginTop: 16 }}>
+            <h3>Learn to read a plan set the way a reviewer does</h3>
+            <p>
+              Plans review is sixteen percent of the CFI exam under NFPA 1030 —
+              and it is a different skill from walking a building.{" "}
+              <b>The First Read: The Plan Review</b> is the Desk&apos;s free
+              plans method — name the governing standard, sweep sheet to sheet,
+              separate not-shown from shown-wrong — with one worked example. No
+              account, and no bank questions on the page.
+            </p>
+            <p>
+              <Link className="btn" href="/cert/cfi/first-read">
+                Read the method →
+              </Link>
+            </p>
+          </div>
+        </section>
+      )}
+
       <section style={{ paddingTop: 0 }}>
         <h2>Today at the Desk</h2>
         <Suspense fallback={<QotdFallback />}>
@@ -343,19 +670,19 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
         </Suspense>
       </section>
 
-      <section style={{ paddingTop: 0 }}>
-        <h2>🎓 Ask the Desk — the Desk&apos;s tutor</h2>
+      <section id="dispatch" style={{ paddingTop: 0 }}>
+        <h2>🎓 Talk to Dispatch — the Desk&apos;s tutor</h2>
         <div className="card" style={{ marginTop: 16 }}>
           <h3>Stuck on why an answer is right?</h3>
           <p>
-            <b>Ask the Desk</b> teaches only from the Desk&apos;s own questions, guides, and
-            glossary, shows the code section behind every answer, and re-reads your Desk
+            <b>Talk to Dispatch</b> teaches only from the Desk&apos;s own questions, guides, and
+            glossary, shows the code section behind every answer wherever a code section governs, and re-reads your Desk
             Check after each run. Free members get a taste; packet owners get a tutor for
-            their exam; PLUS gets the full coach.
+            their exam; PLUS gets the full coach. The live tutor switches on at launch — until then, the recorded demo and today's explained question are open to everyone.
           </p>
           <p>
             <ProfileDoorLink className="btn" href="/profile#ask-the-desk">
-              Ask the Desk →
+              Talk to Dispatch →
             </ProfileDoorLink>
           </p>
         </div>
@@ -389,11 +716,9 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
         </div>
       </section>
 
-      <NextPath slug={slug} />
-
-
-
-      <BookExam cert={slug} />
+      <div id="book-exam">
+        <BookExam cert={slug} />
+      </div>
     </>
   );
 }

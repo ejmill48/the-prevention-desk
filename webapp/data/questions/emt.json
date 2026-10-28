@@ -25,10 +25,10 @@
   "subsection": null,
   "stem": "You find an unresponsive 40-year-old man on his couch. He is breathing slowly with loud snoring sounds and has no history of trauma. The snoring most likely indicates:",
   "options": [
-   "Fluid in the lower airways",
-   "A complete foreign body obstruction",
+   "Fluid in the lower airways, collecting in the alveoli and producing the snoring sound as air moves past it",
+   "A complete foreign body obstruction, with the object lodged at the vocal cords and blocking all airflow",
    "His tongue has fallen back and is partially blocking his airway",
-   "Swelling of the vocal cords"
+   "Swelling of the vocal cords, narrowing the upper airway until the tissues vibrate as he breathes"
   ],
   "answerIndex": 2,
   "explanation": "In an unresponsive patient without muscle tone, the tongue falls against the back of the throat and produces snoring respirations. The fix is mechanical: open the airway with a head tilt–chin lift and keep it open, with an adjunct as needed. Fluids produce gurgling; a complete obstruction is silent.",
@@ -63,10 +63,10 @@
   "subsection": null,
   "stem": "A 22-year-old was struck in the face with a bat. He is unconscious with blood in his airway, raccoon eyes, and clear fluid draining from one ear. When choosing an airway adjunct for this patient, you should:",
   "options": [
-   "Insert a nasopharyngeal airway, which is better tolerated",
-   "Insert both adjuncts for maximum airway control",
+   "Insert a nasopharyngeal airway, which is better tolerated and gentler on a patient with facial fractures",
+   "Insert both adjuncts — nasal first, then oral — for maximum airway control in an unconscious patient",
    "Avoid the nasopharyngeal airway and use an oropharyngeal airway instead",
-   "Avoid all adjuncts and rely on suction alone"
+   "Avoid all adjuncts entirely and rely on suction alone to keep the airway clear during transport"
   ],
   "answerIndex": 2,
   "explanation": "Raccoon eyes and clear fluid from the ear suggest a basilar skull fracture. A nasal airway can pass through a fractured skull base into the cranial vault — it is contraindicated when midface or basilar skull injury is suspected. The oral airway is the safe choice in an unconscious patient without a gag reflex.",
@@ -101,9 +101,9 @@
   "subsection": null,
   "stem": "A 3-year-old girl has a barky, seal-like cough and high-pitched inspiratory stridor that started tonight. She is clinging to her mother and drooling slightly. Fever is low-grade. Your management should be to:",
   "options": [
-   "Look in her throat with a tongue depressor to check for swelling",
-   "Perform abdominal thrusts, since stridor means a foreign body",
-   "Lay her flat and insert an oropharyngeal airway",
+   "Look in her throat with a tongue depressor to check for swelling before deciding how to manage the airway",
+   "Perform abdominal thrusts, since stridor means a foreign body is obstructing her upper airway",
+   "Lay her flat, separate her from her mother, and insert an oropharyngeal airway to secure the airway",
    "Keep her calm with her parent, give oxygen if she tolerates it, and transport promptly"
   ],
   "answerIndex": 3,
@@ -121,9 +121,9 @@
   "stem": "Before inserting an oropharyngeal airway, you measure it to confirm the correct size. The proper measurement for an OPA is from the:",
   "options": [
    "Corner of the patient's mouth to the earlobe (angle of the jaw)",
-   "Center of the mouth to the back of the throat",
-   "Tip of the nose to the earlobe",
-   "Chin to the top of the forehead"
+   "Center of the mouth to the back of the throat (where the flange will seat against the palate)",
+   "Tip of the nose to the earlobe, measured along the side of the face with the head neutral",
+   "Chin to the top of the forehead, measured over the curve of the face in the midline"
   ],
   "answerIndex": 0,
   "explanation": "An OPA is sized corner of mouth to earlobe/angle of jaw. Too short and it pushes the tongue backward; too long and it can press on the epiglottis — both make the obstruction worse instead of better. The nose-to-earlobe measurement belongs to the nasopharyngeal airway.",
@@ -139,10 +139,10 @@
   "subsection": null,
   "stem": "A 19-year-old who overdosed is breathing 6 times per minute with shallow, barely visible chest rise. His SpO₂ is 84%. Your partner reaches for a nonrebreather mask. The better intervention is to:",
   "options": [
-   "Agree — a nonrebreather at 15 L/min will correct the hypoxia",
+   "Agree — a nonrebreather at 15 L/min will correct the hypoxia, since it delivers the highest oxygen concentration",
    "Assist his ventilations with a bag-valve mask connected to oxygen",
-   "Apply a nasal cannula so he is not disturbed",
-   "Sit him upright and coach deeper breaths"
+   "Apply a nasal cannula at a low flow so he is not disturbed, and let his own breathing recover on its own",
+   "Sit him upright, coach him to breathe more deeply, and reassess his rate in five minutes before doing more"
   ],
   "answerIndex": 1,
   "explanation": "A mask only delivers oxygen to a patient who is moving air. At 6 shallow breaths a minute, his problem is ventilation, not just oxygenation — he needs you to breathe for him with a BVM and high-flow oxygen. A nonrebreather on an inadequately breathing patient is one of the most tested traps in this domain.",
@@ -215,10 +215,10 @@
   "subsection": null,
   "stem": "A 6-year-old collapses at a park and is in cardiac arrest. CPR is in progress. Your AED has only adult pads available. You should:",
   "options": [
-   "Delay defibrillation until pediatric pads arrive",
-   "Cut one adult pad in half to make two smaller pads",
+   "Delay defibrillation until pediatric pads arrive, because adult pads deliver an unsafe energy dose to a child",
+   "Cut one adult pad in half to make two smaller pads that will fit on the child's chest without touching",
    "Use the adult pads, placing them so they do not touch each other, and use the AED without delay",
-   "Double the shock energy to compensate for the larger pads"
+   "Double the shock energy to compensate for the larger pads, so enough current reaches the child's heart"
   ],
   "answerIndex": 2,
   "explanation": "A shock delivered beats a shock delayed. If pediatric pads/a dose attenuator aren't available, use adult pads — front-and-back (anterior-posterior) placement keeps them from touching on a small chest. Never modify pads or improvise energy settings.",
@@ -254,9 +254,9 @@
   "stem": "Your crew achieves return of spontaneous circulation (ROSC) in a 70-year-old cardiac arrest patient. She remains unresponsive with a pulse of 88 and respirations of 8 per minute. Your post-ROSC priorities include:",
   "options": [
    "Supporting her ventilations and titrating oxygen to an SpO₂ of about 90–98%",
-   "Ventilating rapidly at 24 breaths per minute to clear carbon dioxide",
-   "Placing her on a nonrebreather at 15 L/min regardless of her SpO₂",
-   "Sitting her upright to protect her airway"
+   "Ventilating rapidly at 24 breaths per minute — well above her own rate of 8 — to clear carbon dioxide and protect her injured brain from acidosis",
+   "Placing her on a nonrebreather at 15 L/min regardless of her SpO₂, since more oxygen is always safer after an arrest",
+   "Sitting her upright in a semi-reclined position to protect her airway while her own breathing recovers"
   ],
   "answerIndex": 0,
   "explanation": "After ROSC the brain is injured and fragile: support breathing (she's only breathing 8 times a minute), and titrate oxygen to normal levels — the current AHA post-ROSC target is an SpO₂ of 90–98%, and prolonged SpO₂ of 100% on high-flow oxygen is associated with worse outcomes, and hyperventilating her blows off CO₂ and drops cerebral blood flow. She stays supine for transport.",
@@ -272,9 +272,9 @@
   "subsection": null,
   "stem": "You are dispatched to an elderly man found by family. He is cold and stiff in the jaw and arms, with dark purple discoloration on the underside of his body. Family last saw him two days ago. The correct action is to:",
   "options": [
-   "Begin CPR immediately — you can never assume death",
-   "Apply the AED and let it decide whether to shock",
-   "Ventilate him for two minutes to see if he responds",
+   "Begin CPR immediately (you can never assume death) even when the body is cold, stiff, and discolored, and the family last saw him two days ago",
+   "Apply the AED and let it decide whether to shock, since the device can detect rhythms a rescuer cannot feel",
+   "Ventilate him for two minutes to see if he responds before deciding whether resuscitation is warranted",
    "Recognize obvious signs of death (rigor mortis and dependent lividity) and not begin CPR, per protocol"
   ],
   "answerIndex": 3,
@@ -291,10 +291,10 @@
   "subsection": null,
   "stem": "At a nursing home, staff hand you a signed, valid do-not-resuscitate (DNR) order for an 80-year-old resident who has just been found pulseless and apneic. Per standard practice you should:",
   "options": [
-   "Begin CPR anyway, because DNRs do not apply outside a hospital",
+   "Begin CPR anyway, because DNR orders do not apply outside a hospital and the nursing home counts as the field",
    "Withhold CPR in accordance with the valid DNR and follow local protocol for documentation and notification",
-   "Perform CPR until a family member arrives to confirm the order verbally",
-   "Shock once with the AED, then stop if there is no response"
+   "Perform CPR until a family member arrives to confirm the order verbally, since staff signatures are not enough",
+   "Shock once with the AED, then stop if there is no response, as a compromise between the order and your duty"
   ],
   "answerIndex": 1,
   "explanation": "A valid DNR order is a physician's order that travels with the patient and is honored in the field — the whole point is that it applies exactly here, outside the hospital. When a document is genuinely questionable or cannot be verified, standard practice is to begin resuscitation while it is sorted out; a clearly valid order is honored as written.",
@@ -311,9 +311,9 @@
   "stem": "A 72-year-old woman with heart failure called 911 for severe shortness of breath. She is sitting bolt upright, gasping, with pink frothy sputum, crackles in both lungs, and an SpO₂ of 86%. Her blood pressure is 188/104. The most appropriate positioning and initial care is to:",
   "options": [
    "Keep her sitting upright with her legs dangling, give high-concentration oxygen, and apply CPAP if your protocol allows",
-   "Lay her flat with her legs elevated",
-   "Have her lie on her left side",
-   "Assist her to walk to the ambulance to reduce her anxiety"
+   "Lay her flat with her legs elevated, so blood returns to her heart and her blood pressure stabilizes before transport",
+   "Have her lie on her left side in the recovery position, so the frothy sputum can drain out of her airway",
+   "Assist her to walk slowly to the ambulance, since moving under her own power will reduce her anxiety and work of breathing"
   ],
   "answerIndex": 0,
   "explanation": "This is acute pulmonary edema: her lungs are filling with fluid. Sitting upright with the legs dependent pools blood in the legs and reduces the fluid load returning to the heart and lungs; lying her flat would drown her faster. CPAP (where protocols include it) pushes fluid out of the airspaces and is a mainstay EMT-level intervention for this picture.",
@@ -329,10 +329,10 @@
   "subsection": null,
   "stem": "During a witnessed adult cardiac arrest, the AED advises a shock, which you deliver. Immediately after the shock you should:",
   "options": [
-   "Check for a pulse for up to 30 seconds",
+   "Check for a pulse for up to 30 seconds, since a successful shock should have restored a perfusing rhythm",
    "Resume chest compressions at once and continue CPR for about 2 minutes before re-analysis",
-   "Ventilate the patient 10 times before resuming compressions",
-   "Wait for the AED to advise the next step before touching the patient"
+   "Ventilate the patient 10 times before resuming compressions, to re-oxygenate the blood the shock has just organized",
+   "Wait for the AED to advise the next step before touching the patient, so its analysis is not disturbed"
   ],
   "answerIndex": 1,
   "explanation": "Even a successful shock leaves the heart stunned and not yet pumping effectively. Compressions resume immediately — pulse checks and pauses cost coronary perfusion. The AED will prompt re-analysis after roughly 2 minutes of CPR.",
@@ -367,10 +367,10 @@
   "subsection": null,
   "stem": "A construction worker fell from scaffolding and has a deep thigh laceration pumping bright red blood. Direct pressure and a pressure dressing have not slowed the bleeding, and blood is soaking through. Your next action is to:",
   "options": [
-   "Remove the dressing and pack the wound with your fingers to find the artery",
+   "Remove the dressing and pack the wound with your fingers, probing the wound track until you can find the artery — then pinch it closed and hold it that way",
    "Apply a tourniquet 2–3 inches above the wound (not over a joint), tighten until bleeding stops, and note the time",
-   "Elevate the leg and wait five minutes to reassess",
-   "Apply a second tourniquet below the wound to trap the blood"
+   "Elevate the leg above the heart (propped on a pillow or a gear bag) and wait a full five minutes to reassess before escalating to any further hemorrhage control",
+   "Apply a second tourniquet below the wound to trap the blood in the leg and slow the loss from the laceration"
   ],
   "answerIndex": 1,
   "explanation": "Life-threatening limb bleeding that direct pressure can't control gets a tourniquet — high, tight, above the wound, tightened until the bleeding stops, with the time documented and the tourniquet left visible. Elevation and waiting waste the minutes this patient is bleeding out.",
@@ -386,9 +386,9 @@
   "subsection": null,
   "stem": "A 7-year-old was struck by a car while riding a bicycle. She is anxious and crying. Her skin is pale, cool, and mottled; her pulse is 138 and weak; respirations are 30; capillary refill is 3 seconds. Her blood pressure is 96/58. She is most likely:",
   "options": [
-   "In decompensated shock, because her blood pressure is low for her age",
-   "Not in shock, because children do not develop shock from bleeding",
-   "Having an anxiety attack that will resolve on its own",
+   "In decompensated shock, because her blood pressure of 96/58 is low for a 7-year-old and proves compensation has failed",
+   "Not in shock at all, because children do not develop shock from bleeding the way adults with the same injuries do",
+   "Having an anxiety attack brought on by the crash and the pain, which will resolve on its own — once she calms down, is reassured, and the pain eases",
    "In compensated shock — her body is maintaining blood pressure at the cost of everything else"
   ],
   "answerIndex": 3,
@@ -462,10 +462,10 @@
   "subsection": null,
   "stem": "A 26-year-old diabetic man is found unresponsive on his bathroom floor. He is breathing adequately but will not respond to voice and cannot swallow. Family says his blood sugar \"crashes a lot.\" The correct action is to:",
   "options": [
-   "Squirt glucose gel into his cheek so it absorbs slowly",
-   "Give him sips of orange juice with his head elevated",
+   "Squirt glucose gel into his cheek so it absorbs slowly through the lining of the mouth (buccal absorption) while you transport him to the hospital",
+   "Give him small sips of orange juice with his head elevated, stopping if he coughs, since juice raises sugar fastest",
    "Give nothing by mouth; manage his airway, provide oxygen, and transport rapidly (requesting ALS if available)",
-   "Wait 10 minutes to see if he wakes up on his own"
+   "Wait a full 10 minutes beside him to see whether he wakes up on his own before committing to transport"
   ],
   "answerIndex": 2,
   "explanation": "An unresponsive patient cannot protect his airway, and anything placed in his mouth — gel included — can be aspirated into the lungs. The EMT play is airway, oxygen, rapid transport, and ALS intercept for IV dextrose or glucagon. Waiting it out gambles on a brain starved of sugar.",
@@ -481,10 +481,10 @@
   "subsection": null,
   "stem": "A 68-year-old woman has sudden right-sided facial droop, a weak right arm that drifts downward, and garbled speech. Her husband says she was perfectly fine 40 minutes ago. The single most important piece of information to establish and relay to the hospital is:",
   "options": [
-   "Her blood pressure history",
+   "Her blood pressure history (including the readings you take on scene today)",
    "The time she was last known to be well (normal)",
-   "Whether she took her medications today",
-   "Her last meal"
+   "Whether she took her medications today (including the doses and the times)",
+   "Her last meal (what she ate this morning and when she ate it)"
   ],
   "answerIndex": 1,
   "explanation": "Hospital stroke interventions are clock-driven, and the clock starts at \"last known well,\" not at symptom discovery. Document that time precisely, keep her NPO, protect the weak side, and transport to a stroke-capable facility per protocol with early notification — her 40-minute window makes her exactly the patient the system is built to move fast for.",
@@ -539,9 +539,9 @@
   "stem": "A 24-year-old is found unresponsive in a car with pinpoint pupils and respirations of 4 per minute. A syringe is on the seat beside him. Your priority sequence is to:",
   "options": [
    "Open the airway and ventilate him with a bag-valve mask and oxygen; administer naloxone per protocol as part of his care",
-   "Give naloxone first, then begin ventilating if he doesn't respond in 30 seconds",
-   "Start chest compressions, since a rate of 4 equals arrest",
-   "Place him in the recovery position and wait for the naloxone to be fetched"
+   "Give naloxone first, then begin ventilating only if he does not respond within 30 seconds of the dose",
+   "Start chest compressions, since a respiratory rate of 4 per minute equals arrest and compressions come first",
+   "Place him in the recovery position on his side and wait there while your partner fetches the naloxone from the truck"
   ],
   "answerIndex": 0,
   "explanation": "Opioid overdose kills by stopping breathing. Ventilation is the treatment that keeps his brain alive, and it starts immediately — naloxone matters, but it never outranks oxygenating the patient in front of you. He has a pulse and agonal-rate breathing, not an arrest, so compressions are not the move; the recovery position leaves hypoxia untreated.",
@@ -558,9 +558,9 @@
   "stem": "A roofer collapses on a 100°F day. He is confused and combative, his skin is hot and dry, and his temperature (where measured) is 105°F. This is exertional heat stroke. The priority treatment is:",
   "options": [
    "Rapid, aggressive whole-body cooling (cold-water immersion where available) started immediately, with rapid transport",
-   "Sips of cold water and shade, then reassess in 15 minutes",
-   "Wrap him in wet sheets and fan him only during transport",
-   "Antipyretic medication such as acetaminophen"
+   "Sips of cold water and shade (resting him in the shade beside the truck), then reassess in 15 minutes to see whether his temperature is coming down on its own",
+   "Wrap him in wet sheets and fan him, but only during transport, since cooling belongs to the hospital phase of care",
+   "Antipyretic medication such as acetaminophen, dosed now, to reset his temperature the way it works in a fever"
   ],
   "answerIndex": 0,
   "explanation": "Hot, dry skin plus altered mental status is heat stroke — a core temperature emergency where survival is decided by how fast he cools. Aggressive cooling (immersion is the gold standard for exertional cases) starts on scene, not at the hospital. Where immersion isn't available, cool aggressively by the best available method and continue during transport — local protocols vary in method, not in the urgency of cooling. Antipyretics don't work here; his thermostat isn't \"set\" high, it's overwhelmed.",
@@ -576,10 +576,10 @@
   "subsection": null,
   "stem": "A snowmobiler was pulled from a frozen lake after roughly 20 minutes in the water. He is unresponsive, apneic, and pulseless, with a body temperature too low for your thermometer to read. Regarding resuscitation, you should:",
   "options": [
-   "Withhold CPR — a core temperature this low is incompatible with life",
+   "Withhold CPR — a core temperature this low is incompatible with life, and resuscitation would only prolong the inevitable",
    "Handle him very gently, begin CPR, and transport — hypothermic patients have survived prolonged arrest with good outcomes",
-   "Rub his arms and legs vigorously to restore circulation before starting CPR",
-   "Give him hot coffee by mouth once he is in the ambulance"
+   "Rub his arms and legs vigorously to restore circulation and warm his core before starting CPR, so compressions can work",
+   "Give him hot coffee by mouth once he is in the ambulance, since internal warming is the fastest way to revive him"
   ],
   "answerIndex": 1,
   "explanation": "Profound hypothermia protects the brain while it stops the heart — the origin of the saying that a patient \"isn't dead until he's warm and dead.\" Gentle handling matters because a cold heart is irritable and rough movement can trigger a fatal rhythm. Nothing by mouth for an unresponsive patient, ever.",
@@ -614,9 +614,9 @@
   "subsection": null,
   "stem": "During a delivery at home, you see a loop of umbilical cord presenting in the vaginal opening ahead of the baby (prolapsed cord). The correct immediate actions are to:",
   "options": [
-   "Push the cord back inside and continue the delivery",
-   "Clamp and cut the cord to remove the obstruction",
-   "Have the mother push as hard as possible to deliver before the cord is compressed",
+   "Push the cord back inside the vagina with a gloved hand and hold it there (tucked above the presenting part), out of the way, while you coach the mother through the delivery of the baby",
+   "Clamp and cut the cord cleanly to remove the obstruction from the birth canal, then deliver the baby quickly before its oxygen supply is interrupted any longer",
+   "Have the mother push as hard as she possibly can with each contraction to deliver the baby before the cord is compressed any further or the baby is harmed",
    "Position the mother with hips elevated (or knee-chest), insert a gloved hand to gently lift the baby's presenting part off the cord, and transport rapidly"
   ],
   "answerIndex": 3,
@@ -633,10 +633,10 @@
   "subsection": null,
   "stem": "A 26-year-old woman reports sudden, severe pain low on the left side of her abdomen. Her last menstrual period was 8 weeks ago. She is pale and sweaty with a pulse of 118 and a blood pressure of 100/64. This presentation most suggests:",
   "options": [
-   "A kidney stone",
-   "Appendicitis",
+   "A kidney stone passing down the ureter, causing the one-sided pain and the stress response behind her fast pulse",
+   "Appendicitis, with inflammation of the appendix producing the sudden severe lower abdominal pain she describes",
    "A ruptured ectopic pregnancy with internal bleeding",
-   "A urinary tract infection"
+   "A urinary tract infection that has spread upward from the bladder to involve the kidney on the left side"
   ],
   "answerIndex": 2,
   "explanation": "Missed period plus sudden one-sided pelvic/abdominal pain plus signs of shock in a woman of childbearing age is ruptured ectopic pregnancy until proven otherwise — the bleeding is internal and can be life-threatening. Treat for shock, keep her NPO, and transport rapidly to a surgical-capable facility.",
@@ -653,9 +653,9 @@
   "stem": "A 35-year-old man who has been told to leave a shelter is agitated and tells you, \"Everyone would be better off if I just ended it tonight.\" He has a bag of his belongings and says he has a plan. The correct approach is to:",
   "options": [
    "Take his statements seriously, ensure scene and personal safety, do not leave him alone, and transport for evaluation per protocol (involving law enforcement if needed)",
-   "Leave him alone, since involving EMS against his wishes violates his rights",
-   "Promise him complete secrecy so he trusts you",
-   "Tell him to sleep it off and call back tomorrow if he still feels that way"
+   "Leave him alone with his belongings and walk away, since involving EMS against his wishes (or calling law enforcement) would violate his rights and make his situation worse",
+   "Promise him complete secrecy about everything he has told you — nothing repeated to anyone, ever — so that he trusts you enough to accept the transport to the hospital",
+   "Tell him to sleep it off at the shelter tonight, get a meal and some rest, and call back tomorrow if he still feels that way in the morning after thinking it over"
   ],
   "answerIndex": 0,
   "explanation": "A stated plan with intent is a high-risk suicidal presentation. He is not left alone, his statements are believed rather than debated, and he is transported for evaluation — using law enforcement support where safety or refusal requires it. Promising secrecy you cannot keep destroys trust and can violate mandatory processes.",
@@ -671,10 +671,10 @@
   "subsection": null,
   "stem": "You arrive first at a car-versus-pole crash. A power line is down across the hood of the car, and the driver is waving at you to hurry. The correct action is to:",
   "options": [
-   "Rush in with rubber gloves on, since they insulate against household current",
-   "Have the driver climb out quickly before the line shifts",
+   "Rush in wearing rubber gloves, since they insulate against household current and the driver is calling for help",
+   "Have the driver climb out of the car quickly on the far side before the downed line has a chance to shift",
    "Keep everyone back, stay clear of the vehicle and line, and request the power company and additional resources",
-   "Pull the line off the car with the wooden handle of your extrication tool"
+   "Pull the line off the car using the wooden handle of your extrication tool, then begin patient care at once"
   ],
   "answerIndex": 2,
   "explanation": "A downed line can energize the car and the ground around it. Scene safety outranks speed: stage back, keep bystanders away, coach the driver to stay inside the vehicle if it is not on fire, and let the utility company make the scene safe. Gloves and wooden handles are not rated protection against distribution lines.",
@@ -691,9 +691,9 @@
   "stem": "A competent 40-year-old man with a minor laceration and normal vital signs refuses transport after you control the bleeding. He is alert, oriented, and understands your explanation. You should:",
   "options": [
    "Explain the risks of refusing (including infection and deterioration), encourage transport, document the refusal carefully, and obtain his signature with a witness if possible",
-   "Transport him anyway — refusing care is never permitted",
-   "Tell him that if he refuses now, EMS cannot return for this injury later",
-   "Call law enforcement to force him to go"
+   "Transport him anyway against his stated will — refusing care is never permitted once EMS has begun treating a patient, and his signature on a refusal form would not protect the crew anyway",
+   "Tell him plainly that if he refuses now, EMS cannot return for this injury later (the refusal closes the call for good), so he understands the finality of what he is signing",
+   "Call law enforcement to the scene to force him to go to the hospital, since a refusal that goes against medical advice requires police authority to override it safely"
   ],
   "answerIndex": 0,
   "explanation": "A competent adult may refuse care, but the refusal must be informed: he hears the risks in plain language, is genuinely encouraged to go, and the encounter is documented with a witnessed refusal signature per protocol. Threats and misinformation (\"we can't come back\") invalidate the process and the chart.",
@@ -710,9 +710,9 @@
   "stem": "After you drop off a patient, a neighbor who recognized the address stops you at the ambulance and asks, \"What happened to Mrs. Alvarez — is she going to be okay?\" The correct response is to:",
   "options": [
    "Decline to share any information about the patient — her care is confidential",
-   "Give a brief, general update, since neighbors have a right to know",
-   "Confirm only that someone was transported, with no other details",
-   "Refer the neighbor to the patient's family member who rode along"
+   "Give a brief, general update — she is stable and resting comfortably — since close neighbors have a right to know",
+   "Confirm only that someone was transported — no name, no condition, no other details — since that much is public",
+   "Refer the neighbor to the patient's family member who rode along — the family can decide what to share"
   ],
   "answerIndex": 0,
   "explanation": "Patient information is protected health information. Even confirming that a specific person was a patient discloses information that isn't yours to share. The polite, lawful answer is a general statement that you can't discuss patient care — full stop.",
@@ -728,9 +728,9 @@
   "subsection": null,
   "stem": "At a multi-casualty bus crash, you are triaging using START. A adult patient is apneic. You open his airway with a head tilt — he still does not breathe. His triage category is:",
   "options": [
-   "Red (immediate)",
-   "Yellow (delayed)",
-   "Green (minimal)",
+   "Red (immediate) — first priority for treatment and transport once resources allow",
+   "Yellow (delayed) — serious injuries that can safely wait behind the immediate group",
+   "Green (minimal) — the walking wounded, who can wait the longest for care",
    "Black/gray (expectant/deceased)"
   ],
   "answerIndex": 3,
@@ -747,10 +747,10 @@
   "subsection": null,
   "stem": "While responding with lights and sirens, you approach a busy intersection where your light is red. National safety guidance for emergency vehicle operations says you should:",
   "options": [
-   "Maintain speed — other drivers are required to clear the intersection",
+   "Maintain speed through the intersection at the posted pace — other drivers are legally required to hear the siren, see the lights, and clear the way for an emergency vehicle",
    "Slow down or stop as needed and proceed only when you can confirm other drivers have seen you and yielded — most ambulance collisions happen at intersections",
-   "Turn off the siren so drivers are not startled into the intersection",
-   "Use the oncoming lane without slowing, since it is usually emptier"
+   "Turn off the siren as you approach the intersection so drivers are not startled into it, keeping the emergency lights on for visibility while you proceed through carefully",
+   "Use the oncoming lane to pass the stopped traffic without slowing at all, since that lane is usually emptier and other drivers expect an ambulance to use it in an emergency"
   ],
   "answerIndex": 1,
   "explanation": "Lights and sirens request the right of way; they don't grant it, and they never excuse due regard. Intersections are where ambulances get hit. Slow, verify each lane is yielding, then proceed — arriving 20 seconds later beats not arriving at all.",
@@ -767,9 +767,9 @@
   "stem": "Hours after a call, you realize you documented the wrong oxygen flow rate on your patient care report; the rest of the report is accurate. The correct way to handle the error is to:",
   "options": [
    "Correct it transparently per your agency's policy (such as a dated, initialed addendum or late entry) so the original entry remains visible",
-   "Retrieve the report and quietly rewrite the page so it is correct",
-   "Leave it — flow rate is too minor to matter",
-   "Ask your partner to change their copy so both reports match"
+   "Retrieve the report and quietly rewrite the whole page so it reads correctly from the start, discarding the original version (the one with the wrong flow rate) and telling no one",
+   "Leave it uncorrected in the chart — an oxygen flow rate is too minor a detail to matter to anyone reviewing the record later, and drawing attention to it only creates problems",
+   "Ask your partner to change the flow rate on their own copy of the report (and initial it as if it were their entry) so both partners' reports match each other exactly"
   ],
   "answerIndex": 0,
   "explanation": "The patient care report is a legal document. Corrections are made openly — the original entry stays legible, the correction is dated and initialed (or entered as an addendum in an electronic system). Erasing, rewriting, or syncing stories is falsification, and it converts a small charting error into a career-ending one.",
@@ -785,10 +785,10 @@
   "subsection": null,
   "stem": "You are first on scene at a warehouse with a hissing chemical leak. A placarded tanker is inside, several workers are coughing near the door, and you have no hazmat training beyond awareness level. You should:",
   "options": [
-   "Enter quickly with your partner to pull the workers out",
+   "Enter quickly with your partner, staying low and moving fast through the doorway, to pull the coughing workers out of the warehouse before the leak gets any worse",
    "Stay uphill and upwind at a safe distance, deny entry, identify the material from a distance (placards, shipping papers, ERG) and request a hazardous materials team",
-   "Have the workers walk through the leaking area to reach your ambulance",
-   "Open the warehouse doors to ventilate the chemical out toward the street"
+   "Have the workers walk out through the leaking area to reach your ambulance parked by the door, since ambulatory workers can self-extricate through a hazard area quickly if they hold their breath (for the few seconds it takes)",
+   "Open the warehouse doors wide and set a fan in the doorway to ventilate the chemical out toward the street, clearing the air so a rescue entry can be made safely"
   ],
   "answerIndex": 1,
   "explanation": "Awareness-level responders recognize, protect, isolate, and notify — they do not enter the hot zone. Position uphill and upwind, keep others out, use the Emergency Response Guidebook from a safe distance, and let the hazmat team make entry. Would-be rescuers becoming patients is the recurring pattern in hazmat fatalities.",
@@ -804,10 +804,10 @@
   "subsection": null,
   "stem": "You are called to a home for a 58-year-old man who has been coughing up blood for two days. You can see blood on his shirt and on a towel beside him, and he is still coughing as you approach. Before you make patient contact, the most appropriate precaution is to:",
   "options": [
-   "Proceed without precautions — he called for help and appears cooperative",
-   "Put on gloves only; respiratory symptoms are not an exposure concern for EMTs",
+   "Proceed without precautions — he called for help, appears cooperative, and precautions would only slow the assessment",
+   "Put on gloves only; respiratory symptoms like a cough are not an exposure concern for EMTs working a medical call",
    "Put on gloves plus a mask and eye protection, matched to the blood and cough exposure you can already see",
-   "Put on a full hazmat suit, since any blood at a scene is a hazmat incident"
+   "Put on a full hazmat suit with sealed seams, since any visible blood at a scene makes the call a hazmat incident"
   ],
   "answerIndex": 2,
   "explanation": "Standard precautions are scaled to the exposure you anticipate. Visible blood plus an active cough means splash and droplet exposure to the face, so gloves alone under-protect — and the protection goes on before contact, not after the assessment. A hazmat suit is for chemical hazards, and \"no precautions\" ignores that blood is blood regardless of the call type.",
@@ -824,9 +824,9 @@
   "stem": "You arrive at a single-car crash. The driver's door is pushed in about 18 inches, the steering wheel is bent, and the driver — belted, airbag deployed — complains of abdominal pain. Your scene size-up should lead you to:",
   "options": [
    "Anticipate serious internal injury from a significant mechanism, request ALS or additional resources, and move toward rapid transport to a trauma center",
-   "Conclude the mechanism is minor, because the airbag deployed and the patient is talking",
-   "Plan a full 20-minute on-scene assessment before deciding anything about transport",
-   "Have the patient climb out and walk to the ambulance to save time"
+   "Conclude the mechanism is minor, because the airbag deployed as designed and the patient is awake, belted, and talking to you",
+   "Plan a complete 20-minute on-scene assessment — full vitals, full secondary exam — before deciding anything about transport",
+   "Have the patient climb out of the wreck and walk to the ambulance under his own power to save the time a carry would take"
   ],
   "answerIndex": 0,
   "explanation": "Intrusion into the passenger compartment and a bent steering wheel are high-energy transfer findings — the classic significant-mechanism markers. Size-up exists to make exactly this call early: expect injuries the exam hasn't found yet, get resources moving, and shorten scene time. Airbags and a talking patient do not downgrade the energy involved, and walking a patient with this mechanism trades speed for harm.",
@@ -842,10 +842,10 @@
   "subsection": null,
   "stem": "You are the first unit at a crash between a school bus and a car. Roughly a dozen children are walking around the bus, the car's driver is trapped, and more patients may still be inside the bus. Your most important size-up actions are to:",
   "options": [
-   "Begin treating the most seriously injured child you can reach",
+   "Begin treating the most seriously injured child you can reach right away, beginning with the trapped car's driver if he looks worst, since treatment delayed for counting and reporting helps no one at all",
    "Establish the approximate number of patients, request the additional ambulances and resources the scene will need, and report the scope to dispatch before committing to individual treatment",
-   "Transport two children immediately so the hospital can start helping",
-   "Wait for the fire department to arrive before counting patients, since extrication is their job"
+   "Load the two most seriously injured children into your ambulance immediately and transport them, so the hospital can begin helping right away while the other responding units size up the scene behind you",
+   "Wait for the fire department to arrive before counting patients or reporting a scope to dispatch, since extrication is their job and an accurate patient count is part of the extrication work"
   ],
   "answerIndex": 1,
   "explanation": "At a multi-patient scene, the first crew's size-up is the resource decision: an early count and an early request are what get enough ambulances coming while they can still change the outcome. Treating or transporting the first patients you touch consumes the only crew that knows the scene's size. Who owns extrication doesn't change who counts patients — you do, on arrival.",
@@ -861,9 +861,9 @@
   "subsection": null,
   "stem": "You are dispatched to an assault victim. As you pull up, a man is standing in the front yard shouting and holding a baseball bat; the victim is sitting on the porch steps. You should:",
   "options": [
-   "Approach the victim quickly with your partner while keeping an eye on the man",
-   "Ask the man to put the bat down so you can get to the patient",
-   "Have your partner distract the man while you reach the victim",
+   "Approach the victim quickly with your partner, keeping one eye on the man with the bat while you begin treating the porch patient",
+   "Ask the man to put the bat down and step aside so you can get to the patient, using a calm voice to de-escalate the yard",
+   "Have your partner step between the man and the porch to distract him while you reach the victim and start care",
    "Stay in the ambulance at a safe distance, stage, and wait for law enforcement to secure the scene before making contact"
   ],
   "answerIndex": 3,
@@ -880,10 +880,10 @@
   "subsection": null,
   "stem": "Your ambulance is first on scene at a nighttime crash on a two-lane highway, positioned to shield the working area. Before you begin working around the vehicles, the correct protective measures include:",
   "options": [
-   "Turning off all emergency lights so approaching drivers are not blinded",
+   "Turning off all emergency lights once you are parked at the scene so approaching drivers are not blinded by them as they pass the crash in the dark",
    "Wearing a high-visibility (ANSI) vest and working inside the zone shielded by the apparatus, on the side away from moving traffic",
-   "Setting burning flares in a line beside the leaking fuel tank to mark the lane",
-   "Relying on traffic to slow down on its own once drivers see the ambulance"
+   "Setting burning road flares in a long line beside the leaking fuel tank (dripping onto the shoulder) to mark the closed lane clearly for approaching drivers",
+   "Relying on traffic to slow down on its own once drivers see the ambulance, the wreckage, and the crew at work, since drivers always slow for a crash scene"
   ],
   "answerIndex": 1,
   "explanation": "Traffic is the hazard that kills responders at roadside scenes. The national pattern: apparatus as a shield, high-visibility clothing whenever you are exposed to traffic, and the work done inside the protected zone. Flares and fuel don't mix, and emergency lighting is part of the protection, not the problem.",
@@ -899,10 +899,10 @@
   "subsection": null,
   "stem": "Dispatch sends you to a 74-year-old woman who is \"weak and dizzy.\" Walking in, you notice several prescription bottles on the counter, a home oxygen concentrator by the couch, and the patient wearing a medical-alert bracelet. Noting these during size-up helps you determine:",
   "options": [
-   "Her diagnosis, so the primary assessment can be skipped",
-   "Her exact medication doses for the report",
+   "Her diagnosis itself, so the primary assessment can be skipped and treatment can begin from the doorway findings",
+   "Her exact medication doses for the report — every bottle, strength, and schedule — which the labels let you record before you ever touch her",
    "The nature of her illness — early clues that shape your first questions and your index of suspicion",
-   "Nothing useful; environmental details only matter to the hospital"
+   "Nothing useful at all; environmental details inside a home only matter to the hospital staff who treat her later"
   ],
   "answerIndex": 2,
   "explanation": "Determining the nature of illness is a size-up step, built from dispatch information and what the environment shows you before you ever touch the patient. A concentrator and a counter of medications don't hand you a diagnosis — they tell you where to aim the assessment. They never replace the primary assessment, and dose-level detail belongs to history-taking, not size-up.",
@@ -919,9 +919,9 @@
   "stem": "A car rolled over on a rural road. A restrained 4-year-old in a child seat is alert and crying, with no visible injuries. Your size-up determination should be:",
   "options": [
    "This is a significant mechanism for a child — anticipate injuries that may not be visible, request appropriate resources, and transport to a trauma center per protocol",
-   "The mechanism is minor because the child was restrained and looks well",
-   "The child can be left with a parent to sign a refusal on scene",
-   "A full secondary assessment on scene will rule out internal injury before you decide"
+   "The mechanism is minor for size-up purposes — the child was restrained in a child seat, exactly as designed — because the seat did its job and the child looks well on arrival, alert and crying normally",
+   "The child can be left with a parent to sign a refusal on scene after a brief check, since an alert, crying child with no visible injuries needs no transport and the parents know him best",
+   "A complete secondary assessment performed carefully on scene — every region examined in turn — will rule out internal injury before you decide whether transport to a trauma center is needed"
   ],
   "answerIndex": 0,
   "explanation": "A rollover is a high-energy mechanism, and children hide serious injury behind an alert, crying presentation better than adults do. Size-up treats the mechanism, not the first impression: significant mechanism in a child earns resources and a trauma-center trip. No field assessment — primary or secondary — can rule out internal bleeding in a 4-year-old.",
@@ -937,10 +937,10 @@
   "subsection": null,
   "stem": "Store staff wave you to a man down in an aisle. He is unresponsive and gasping occasionally (agonal breaths), with no signs of trauma. After confirming he is unresponsive, your next actions are to:",
   "options": [
-   "Check his pulse for a full 30 seconds before doing anything else",
+   "Check his pulse carefully for a full 30 seconds before doing anything else (counting slowly and deliberately), since everything else in the sequence depends on whether he has one",
    "Activate the emergency response (or send your partner for the AED) and check for a pulse and breathing at the same time, taking no more than 10 seconds",
-   "Give two rescue breaths, then check a pulse for one minute",
-   "Attach the AED and let it decide before any pulse check is needed"
+   "Give two rescue breaths first, then check his pulse for a full minute (watching his chest the whole time), since agonal gasps mean his airway needs attention before compressions begin",
+   "Attach the AED pads to his bare chest and let the device analyze and decide before any pulse check is needed, to avoid delaying the first shock by even a few seconds"
   ],
   "answerIndex": 1,
   "explanation": "The BLS sequence is built to reach compressions fast: responsiveness, activate and get the AED coming, then one simultaneous check of breathing and pulse capped at 10 seconds — and agonal gasps do not count as breathing. Long pulse checks and ventilation-first sequences are exactly the delays the current guidelines were written to remove.",
@@ -956,10 +956,10 @@
   "subsection": null,
   "stem": "You are dispatched to an overdose in an apartment. Through the open door you can see several people inside arguing loudly, and as you watch, one man throws a bottle against a wall. Your patient is somewhere inside. You should:",
   "options": [
-   "Enter quickly and move straight to the patient before the situation gets worse",
+   "Enter quickly and move straight to the patient before the argument inside gets worse and someone else is hurt",
    "Stay outside, stage at a safe distance, and request law enforcement to secure the scene",
-   "Announce loudly that EMS is here and order everyone to sit down",
-   "Send your partner in alone to scout while you wait at the door"
+   "Announce loudly from the doorway that EMS is here and order everyone inside to sit down and be quiet",
+   "Send your partner in alone to scout the apartment and locate the patient while you wait at the open door"
   ],
   "answerIndex": 1,
   "explanation": "A volatile scene with thrown objects and unknown occupants is not safe, and EMS does not secure scenes by presence or by splitting the crew — one rescuer inside alone is worse than none. You stage out of harm's way, let law enforcement make the scene safe, and treat the patient once it is. An overdose patient's clock matters, but it does not outrank not becoming a second call.",
@@ -976,9 +976,9 @@
   "stem": "A motorcyclist struck a car and was thrown about 15 feet. His helmet is cracked, he is complaining of abdominal and left leg pain, and his vital signs are currently stable. Your scene size-up should lead you to:",
   "options": [
    "Anticipate multisystem internal injury from a significant mechanism, request additional resources, and plan rapid transport to a trauma center",
-   "Reassure yourself that stable vital signs rule out serious injury at this point",
-   "Perform a complete head-to-toe examination on scene before deciding where he goes",
-   "Splint the leg and reassess for 20 minutes before choosing a destination"
+   "Reassure yourself that his currently stable vital signs rule out serious injury at this point, and treat the leg as the main problem",
+   "Perform a complete head-to-toe examination on scene, including full vitals twice, before deciding which hospital he goes to",
+   "Splint the leg carefully, then reassess him in place for 20 minutes before choosing a destination for transport"
   ],
   "answerIndex": 0,
   "explanation": "Ejection/being thrown from a motorcycle with a cracked helmet is high-energy transfer — the mechanism itself predicts injuries the first set of vitals will not show. Size-up converts that into action early: resources coming, trauma center chosen, scene time short. Stable vitals in a young trauma patient are compensation, not clearance, and a long on-scene exam spends the golden hour at the curb.",
@@ -994,10 +994,10 @@
   "subsection": null,
   "stem": "You are called to a homeless shelter for a man with a chronic productive cough, night sweats, and weight loss. Several other residents are coughing. Tuberculosis is a consideration. Before patient contact, the appropriate precautions include:",
   "options": [
-   "Gloves only, since coughs are a droplet concern handled by distance",
-   "No precautions until tuberculosis is confirmed by the hospital",
+   "Gloves only for the crew (plus ordinary distance from the patient), since a cough is a droplet concern that distance and gloves adequately handle on a shelter call",
+   "No precautions at all until tuberculosis is confirmed by the hospital, since suspicion alone does not justify respirators",
    "Gloves plus a fit-tested respirator (such as an N95) for the crew, and a surgical mask on the patient if he tolerates it",
-   "A full hazmat suit, because tuberculosis is airborne"
+   "A full hazmat suit for each crew member, because tuberculosis is airborne and only sealed chemical protection covers airborne spread"
   ],
   "answerIndex": 2,
   "explanation": "Tuberculosis spreads by airborne particles that stay suspended, so the protection is a fit-tested respirator — not a standard surgical mask on the crew — plus source control with a mask on the patient. Gloves alone leave the actual route of transmission open, waiting for hospital confirmation ignores that precautions exist for suspected exposures, and a hazmat suit is chemical protection, not respiratory protection.",
@@ -1013,9 +1013,9 @@
   "subsection": null,
   "stem": "In January, a family of four all report headache, nausea, and dizziness that improve when they go outside. The furnace has been running constantly. As you step through the front door, you begin to feel dizzy yourself. You should:",
   "options": [
-   "Open windows as you move through the house and begin assessing the patients",
-   "Move the family into the kitchen, farthest from the furnace, and treat them there",
-   "Continue in — dizziness in one rescuer is not enough reason to delay care",
+   "Open the windows as you move through the house and begin assessing the patients, ventilating as you go from room to room",
+   "Move the family into the kitchen, the room farthest from the furnace, and assess and treat them together inside there",
+   "Continue inside and begin care — dizziness in a single rescuer is not, by itself, enough reason to delay treatment for four patients",
    "Back out immediately, move everyone you can reach safely outside, and request the fire department/hazmat with gas monitoring before anyone re-enters"
   ],
   "answerIndex": 3,
@@ -1032,10 +1032,10 @@
   "subsection": null,
   "stem": "A 5-year-old fell from the top of a slide. He does not respond when you call his name or shake his shoulder, but when you apply a trapezius squeeze he moans and pulls away. On the AVPU scale, his level of consciousness is:",
   "options": [
-   "Alert",
-   "Responsive to verbal stimuli",
+   "Alert — he is awake and aware of his surroundings",
+   "Responsive to verbal stimuli — he answers when his name is called out",
    "Responsive to painful stimuli",
-   "Unresponsive"
+   "Unresponsive — he makes no response of any kind to anything you do"
   ],
   "answerIndex": 2,
   "explanation": "AVPU grades the best stimulus that gets a response. He ignores voice (not A, not V), but pain produces moaning and withdrawal — that is P. U is reserved for no response to pain at all. The distinction drives urgency: a child at P has an airway at risk and a brain injury on the table until proven otherwise.",
@@ -1051,10 +1051,10 @@
   "subsection": null,
   "stem": "A motorcyclist is unresponsive with snoring respirations. He has facial abrasions and a suspected cervical spine injury. The preferred first maneuver to open his airway is:",
   "options": [
-   "Head tilt–chin lift, since it opens the airway fastest",
+   "Head tilt–chin lift, since it opens the airway fastest and speed matters most in an unresponsive trauma patient",
    "Jaw thrust without tilting the head, maintaining in-line stabilization",
-   "A blind finger sweep of the mouth",
-   "Hyperextending the neck to pull the tongue forward"
+   "A blind finger sweep of the mouth, sweeping deep on both sides to clear any blood or debris before ventilating",
+   "Hyperextending the neck well back to pull the tongue forward off the posterior wall of the throat"
   ],
   "answerIndex": 1,
   "explanation": "With a suspected spine injury, the jaw thrust opens the airway by moving the jaw — and the tongue attached to it — forward without extending the neck. Head tilt and hyperextension trade airway for cord injury risk, and a blind sweep can push material deeper and injure tissue (sweeps are for visible obstructions). If a jaw thrust cannot open the airway, opening it takes priority — but it is not the first move here.",
@@ -1070,9 +1070,9 @@
   "subsection": null,
   "stem": "A 4-month-old is brought to you because she \"seems to be breathing fast.\" She is alert, pink, and feeding well. Her respiratory rate is 56 per minute with no retractions, flaring, or grunting. This rate is:",
   "options": [
-   "Dangerously fast — begin assisted ventilations",
-   "Abnormal; the normal infant rate is 12–20 per minute",
-   "Explained only by fever, so an antipyretic is the priority",
+   "Dangerously fast — begin assisted ventilations at once, since a rate of 56 always means respiratory failure in a baby this young",
+   "Abnormal and concerning; the normal infant rate is 12–20 per minute (the range printed for adults), so 56 is nearly three times the expected rate",
+   "Explained only by fever, so an antipyretic to bring the rate down is the priority intervention for this infant",
    "Within the normal range for an infant (about 30–60 per minute); judge breathing by the whole picture and continue your assessment"
   ],
   "answerIndex": 3,
@@ -1089,10 +1089,10 @@
   "subsection": null,
   "stem": "A worker's deep groin laceration from machinery is spurting blood. Direct pressure is not controlling it, and the wound is too close to the trunk for a tourniquet. Your next action is to:",
   "options": [
-   "Apply a tourniquet around the lower abdomen to cut off flow to the leg",
+   "Apply a tourniquet snugly around the lower abdomen (cinched over the pelvis) to cut off arterial flow to the entire leg below the wound",
    "Pack the wound tightly with gauze (hemostatic gauze if available) and hold firm, continuous pressure",
-   "Elevate the leg and reassess in five minutes",
-   "Probe the wound with your fingers to find and pinch the vessel"
+   "Elevate the bleeding leg well above the heart and reassess the bleeding in five minutes before escalating care",
+   "Probe the wound deeply with your fingers until you find the spurting vessel, then pinch it closed between them"
   ],
   "answerIndex": 1,
   "explanation": "Junctional wounds — groin, armpit, neck — cannot take a tourniquet, so the hemorrhage-control answer is wound packing: gauze driven into the wound to the bone, then hard pressure that does not let up. A tourniquet cannot be placed on the abdomen (A), elevation and waiting (C) spend blood this patient cannot spare, and blind probing (D) injures tissue without reliably finding anything.",
@@ -1165,10 +1165,10 @@
   "subsection": null,
   "stem": "An adult man at a restaurant is clutching his throat with both hands. He cannot speak or cough, and you hear no air moving. He is conscious and standing. You should:",
   "options": [
-   "Encourage him to keep coughing while you prepare oxygen",
+   "Encourage him to keep coughing hard while you prepare oxygen, since a strong cough may still clear the object on its own",
    "Alternate cycles of 5 back blows and 5 abdominal thrusts until the object is expelled or he becomes unresponsive",
-   "Perform a blind finger sweep to hook the object out",
-   "Strike him once on the back and then reassess in one minute"
+   "Perform a blind finger sweep, hooking two fingers deep into his throat to catch and pull the object out",
+   "Strike him once, firmly, on the back, then step back and reassess him in one minute to see whether that single blow worked"
   ],
   "answerIndex": 1,
   "explanation": "Silent, with no effective cough and no air exchange, is a complete obstruction — the current AHA sequence is cycles of 5 back blows and 5 abdominal thrusts, alternating until the object clears or he goes unresponsive (then CPR, checking the mouth before ventilations). Encouraging coughing (A) is the play for a partial obstruction with good air exchange — he has neither. Blind sweeps (C) push objects deeper; you only remove what you can see. Back blows (D) are half the treatment, but one blow followed by a minute of watching is not the cycle — you give five, then five thrusts, and keep cycling while his brain gets no oxygen.",
@@ -1185,9 +1185,9 @@
   "stem": "Interviewing a patient with chest pain, you ask: \"What were you doing when the pain started? Does anything make it better or worse?\" These questions gather which element of OPQRST?",
   "options": [
    "Provocation / Palliation",
-   "Quality",
-   "Region / Radiation",
-   "Severity"
+   "Quality — what the pain feels like",
+   "Region / Radiation — where the pain is and where it travels",
+   "Severity — how bad the pain is, rated on a scale"
   ],
   "answerIndex": 0,
   "explanation": "OPQRST is a history framework: Onset, Provocation/Palliation (what triggers it, what relieves it), Quality (what it feels like), Region/Radiation (where it is and where it travels), Severity (0–10), Time. \"What were you doing / what makes it better or worse\" is the textbook P. The distractors are the neighboring letters — the item tests whether the framework is a tool you use, not an acronym you recite.",
@@ -1241,9 +1241,9 @@
   "subsection": null,
   "stem": "A 70-year-old man with crushing chest pain has his own prescribed nitroglycerin. Your protocol requires a systolic blood pressure of at least 110 mmHg before assisting with it. His blood pressure is 96/64. You should:",
   "options": [
-   "Assist with the nitroglycerin anyway — the pain is severe",
-   "Assist with half a tablet to stay under the limit",
-   "Give him aspirin instead and skip notifying the hospital about the nitro decision",
+   "Assist with the nitroglycerin anyway — the crushing pain is severe, and severe pain outranks a blood pressure 14 points under the floor",
+   "Assist with half a tablet under the tongue, a reduced dose to stay under the limit while still treating his pain",
+   "Give him aspirin instead, and skip notifying the hospital about the nitroglycerin decision so the chart stays simple",
    "Withhold the nitroglycerin, transport promptly, and reassess his blood pressure en route"
   ],
   "answerIndex": 3,
@@ -1261,9 +1261,9 @@
   "stem": "A 72-year-old woman has a facial droop, right-arm drift, and slurred speech. Her family is certain she was completely normal 50 minutes ago. The closest hospital is 5 minutes away but has no stroke capability; a stroke center is 25 minutes away. Per standard stroke protocol, you should:",
   "options": [
    "Transport to the stroke center, notifying them early — she is inside the intervention window and needs a facility that can act on it",
-   "Transport to the closest hospital, because nearest is always correct",
-   "Remain on scene and wait for an ALS rendezvous, regardless of the delay",
-   "Let the family choose the destination, since it is their right in all cases"
+   "Transport to the closest hospital five minutes away, because in an emergency the nearest facility is always the correct destination — a short drive beats a long one, every time",
+   "Remain on scene and wait for an ALS rendezvous to arrive, regardless of the delay it adds, since stroke care needs ALS aboard",
+   "Let the family choose the destination hospital, since destination choice is their right in all cases and they know her best"
   ],
   "answerIndex": 0,
   "explanation": "A last-known-well of 50 minutes puts her squarely in the window where hospital stroke interventions work — but only a stroke-capable facility can deliver them, and a stop at a hospital that cannot means a second transfer burning the same clock. Stroke destination protocols exist for exactly this trade: a longer drive to the right door beats a short drive to the wrong one, with prenotification so the team is waiting. Waiting on scene (C) spends the window at the curb.",
@@ -1279,10 +1279,10 @@
   "subsection": null,
   "stem": "A cook splashed hot oil across his forearm. The burn is blistered, red, and very painful — a partial-thickness burn covering roughly 3% of his body surface. After stopping the burning process, correct care is to:",
   "options": [
-   "Apply ice directly to the burn to draw the heat out",
-   "Break the blisters and apply burn ointment, then wrap tightly",
+   "Apply ice directly to the burn and hold it there to draw the heat out of the tissue before you dress it",
+   "Break the blisters open, apply burn ointment across the surface, and wrap the arm tightly to protect it",
    "Cover the burn with a dry, sterile dressing, keep the patient warm, and transport",
-   "Leave the burn uncovered so air can reach it during transport"
+   "Leave the burn completely uncovered for the ride so air can reach the skin and cool the injured tissue"
   ],
   "answerIndex": 2,
   "explanation": "A partial-thickness burn gets a dry sterile dressing — it protects the open blister surface from contamination and air currents that drive the pain — while the rest of the patient is kept warm. Ice (A) causes vasoconstriction and can deepen the injury; rupturing blisters (B) removes the body's own sterile cover and adds infection risk, and ointments just give the burn center something to scrub off. Uncovered (D) invites contamination and pain for the whole ride.",
@@ -1298,9 +1298,9 @@
   "subsection": null,
   "stem": "A 20-month-old with a temperature of 103.4°F had a two-minute generalized seizure at home. He is now postictal — drowsy but breathing adequately, with no ongoing convulsions. Your care should be to:",
   "options": [
-   "Immerse him in cold water to bring the fever down rapidly",
-   "Give him oral fever medicine immediately, while he is still drowsy",
-   "Place a padded tongue blade in his mouth in case he seizes again",
+   "Immerse him in cold water in the bathtub to bring the fever down rapidly before it can trigger another seizure",
+   "Give him oral fever medicine right away, while he is still drowsy, so the fever is treated before you leave the house",
+   "Place a padded tongue blade between his teeth and hold it there in case he seizes again during the transport",
    "Protect and position his airway, give oxygen as needed, keep him from overheating, and transport for evaluation"
   ],
   "answerIndex": 3,
@@ -1336,10 +1336,10 @@
   "subsection": null,
   "stem": "Dispatch sends you to a nursing home for one resident with difficulty breathing. Walking in, staff tell you \"half the wing is sick this week\" with the same cough and fever, and you can hear coughing from several rooms. Your size-up should include:",
   "options": [
-   "Treating the first resident and leaving — additional patients are the facility's problem",
+   "Treating the first resident you were sent for, documenting her carefully, and leaving when she is transported — any additional patients inside are the facility's own problem to identify and report to the next crew",
    "Anticipating multiple patients with a contagious respiratory illness: take precautions, estimate how many patients there may be, and request additional resources early if the count warrants it",
-   "Assuming it is a hazmat exposure and evacuating the entire facility",
-   "Refusing the call until the health department clears the building"
+   "Assuming it is a hazmat exposure somewhere in the wing and evacuating the entire facility — every resident, sick or not — out to the parking lot before treating anyone, so the building can be checked first",
+   "Refusing the call outright and clearing the scene until the health department has tested the building, identified the illness, and formally cleared it for EMS entry with written documentation"
   ],
   "answerIndex": 1,
   "explanation": "Size-up starts with the dispatch information and what the scene shows on arrival — here, a pattern of identical illness in a congregate facility, which means your one-patient call may be several, and the exposure is contagious. Precautions go on before contact, the patient count gets estimated honestly, and resources are requested while the request can still change the outcome. Evacuation (C) leaps past every finding, and refusing the call (D) abandons patients for a situation EMS handles with precautions every flu season.",
@@ -1356,9 +1356,9 @@
   "stem": "You are dispatched to a suicidal man at his home. His wife meets you at the curb and says he is inside with his hunting rifle and has locked himself in the bedroom. You should:",
   "options": [
    "Stage away from the home, out of sight, and wait for law enforcement to secure the scene before approaching",
-   "Enter with your partner and attempt to talk him into putting the rifle down",
-   "Have the wife go back in and bring him out to the porch",
-   "Knock and announce EMS loudly so he knows help has arrived"
+   "Enter the home with your partner, spread out on both sides of the bedroom door, and attempt to talk him into putting the rifle down",
+   "Have the wife go back inside ahead of you and bring him out to the porch, since he is most likely to listen to her",
+   "Knock firmly on the front door and announce EMS loudly and repeatedly so he knows help has arrived and can come out"
   ],
   "answerIndex": 0,
   "explanation": "A reported firearm plus a barricaded, suicidal patient makes the scene unsafe by definition, and EMS does not negotiate with armed patients or send family members into the room as intermediaries (B, C). Announcing at the door (D) puts you in the fatal funnel of a home whose occupant is armed and in crisis. You stage, law enforcement secures, and your patient care starts the moment the scene allows it — the same rule as every other weapon call.",
@@ -1374,10 +1374,10 @@
   "subsection": null,
   "stem": "A roofer fell two stories — about 20 feet — onto grass. He is alert and complaining only of back pain, with no other findings so far. Your size-up determination should be:",
   "options": [
-   "Minor mechanism — grass is a forgiving surface, so injuries are unlikely",
-   "Significant only if he had lost consciousness, which he did not",
+   "A minor mechanism — grass is a forgiving landing surface, soft enough to absorb the fall, so significant injuries are unlikely from a two-story fall onto it",
+   "Significant only if he had lost consciousness at some point in the fall, which he did not, so without a blackout the mechanism downgrades to minor",
    "A significant mechanism — anticipate spinal, pelvic, and internal injuries, request appropriate resources, and transport to a trauma center per protocol",
-   "A refusal candidate — an alert patient with one complaint can sign off after a secondary exam"
+   "A refusal candidate — an alert patient whose only complaint so far is back pain can sign off on scene after a careful secondary exam rules out anything serious"
   ],
   "answerIndex": 2,
   "explanation": "An adult fall of about 20 feet is a classic significant mechanism — the energy is in the fall, not in the landing surface or the first complaint. Back pain after that fall is a spinal injury until the trauma center says otherwise, and internal injuries hide behind an alert presentation. Judging mechanism by whether he blacked out (B) or by how the ground felt (A) discards the one thing size-up exists to catch: energy transfer predicts injury patterns before the exam can.",
@@ -1393,9 +1393,9 @@
   "subsection": null,
   "stem": "An overdose patient who received naloxone is now breathing adequately at 12 breaths per minute with an SpO₂ of 96%, but he remains drowsy and hard to keep awake. He has no signs of trauma. To protect his airway during transport, the best position is:",
   "options": [
-   "Flat on his back with a pillow under his head",
-   "Sitting upright in the captain's chair, belted in",
-   "Prone, so secretions drain forward",
+   "Flat on his back with a pillow propped under his head (to keep it raised), so his head stays elevated above his stomach for the whole transport",
+   "Sitting upright in the captain's chair, belted in, where he can be watched from the front of the module",
+   "Prone, face down on the stretcher, so secretions and vomit drain forward out of his mouth by gravity",
    "On his side (recovery position), with suction ready and his breathing monitored"
   ],
   "answerIndex": 3,
@@ -1413,9 +1413,9 @@
   "stem": "A 2-year-old is found in cardiac arrest after a choking episode at daycare that staff could not clear in time. Regarding pediatric arrest, which statement is correct?",
   "options": [
    "Most pediatric cardiac arrests are asphyxial — they begin with respiratory failure — so effective ventilation is a critical part of pediatric CPR",
-   "Most pediatric arrests are caused by ventricular fibrillation, like adults",
-   "Ventilations add little in pediatric arrest, so compressions alone are preferred",
-   "CPR should be delayed until a full assessment identifies the cause"
+   "Most pediatric arrests are caused by ventricular fibrillation — a sudden primary rhythm failure — the same mechanism that arrests adults, so compressions and early defibrillation are what matter",
+   "Ventilations add little in pediatric arrest, so compressions alone (hands-only CPR) are preferred for children, exactly as they are for adults found by lay rescuers",
+   "CPR should be delayed until a full assessment identifies the cause of the arrest, so the treatment can be aimed at the cause instead of applied blindly"
   ],
   "answerIndex": 0,
   "explanation": "Children rarely arrest from a primary heart problem — they arrest because breathing failed first: obstruction, respiratory illness, drowning. That is why pediatric resuscitation weights ventilations so heavily and why this child's pathway (an uncleared obstruction) is the textbook pediatric arrest. Compressions-only (C) withholds the intervention his physiology actually needs, VF (B) is the adult pattern transplanted onto the wrong patient, and assessment never delays CPR (D) in a pulseless child.",
@@ -1450,10 +1450,10 @@
   "subsection": null,
   "stem": "Minutes after a bee sting, a 19-year-old's voice has gone hoarse and you hear a harsh, high-pitched sound when he breathes in. That inspiratory sound is stridor, which indicates:",
   "options": [
-   "Fluid in the lower airways",
-   "Bronchospasm in the small airways, heard best with a stethoscope",
+   "Fluid collecting in the lower airways — in the alveoli and small air passages of the lungs themselves",
+   "Bronchospasm in the small airways — a tightening of the bronchioles — heard best over the chest with a stethoscope",
    "Narrowing or swelling of the upper airway — a life threat at the breathing step of your assessment",
-   "A normal finding in young adults who are anxious"
+   "A normal finding in young adults who are anxious — a catch in the voice from a dry, tight throat — and no cause for concern"
   ],
   "answerIndex": 2,
   "explanation": "Sound localizes the problem: stridor is generated at the larynx and upper airway, and in a sting patient it means the airway itself is swelling shut — minutes matter, and this finding drives immediate anaphylaxis treatment and rapid transport. Fluid makes crackles (A), bronchospasm makes wheezing (B) — both lower-airway sounds, both different emergencies. Stridor is never a normal anxiety finding (D); treating it as one is how airways are lost.",
@@ -1470,9 +1470,9 @@
   "stem": "A man who fell from a ladder is anxious and restless. His pulse is 118 and weak, his skin is pale and cool, and his blood pressure is 108/72. He has a tender, distending abdomen. The correct interpretation and priority are:",
   "options": [
    "Compensated shock — his body is holding his blood pressure for now; the priorities are oxygen, warmth, and rapid transport with minimal scene time",
-   "Not shock, because his blood pressure is still normal",
-   "Anxiety from pain, which will settle once he is reassured",
-   "Decompensated shock, because his pulse is above 100"
+   "Not shock at all, because his blood pressure is still normal at 108/72 — shock, by definition, requires a falling blood pressure — and his pressure has not fallen",
+   "Anxiety from the pain of the fall, which will settle on its own once he is reassured, packaged carefully, and given a few quiet minutes on the stretcher to calm down",
+   "Decompensated shock, because his pulse is above 100 — a resting pulse over 100 is, by itself, the finding that defines decompensation — regardless of what his blood pressure shows"
   ],
   "answerIndex": 0,
   "explanation": "Tachycardia, weak pulse, pale cool skin, and restlessness with a mechanism for internal bleeding is shock — the normal blood pressure is the compensation, not a contradiction of it (B is the classic trap). Compensation is borrowed time: when it fails, the pressure falls off a cliff, which is the decompensation D mislabels — a fast pulse alone doesn't define it; a falling pressure does. Reassurance (C) is not a treatment for a bleeding abdomen.",
@@ -1564,10 +1564,10 @@
   "subsection": null,
   "stem": "A 19-year-old with type 1 diabetes missed her insulin today. She is breathing deep and fast, her breath smells fruity, her skin is dry, and she complains of abdominal pain. Her glucometer reads \"HIGH.\" Your care should be to:",
   "options": [
-   "Give oral glucose in case the reading is wrong",
+   "Give oral glucose at once in case the glucometer reading is wrong, since glucose will not harm a patient whose sugar is actually high",
    "Support her airway and breathing, give oxygen as needed, and transport rapidly — she shows signs of diabetic ketoacidosis",
-   "Administer her insulin for her, since she missed the dose",
-   "Give her several glasses of water and reassess at home in an hour"
+   "Administer her insulin for her from her own supply (the dose she missed today), since she missed the dose and replacing it treats the cause of the problem",
+   "Give her several glasses of water to drink — as much as she will take — then reassess her at home in an hour to see whether the breathing slows down"
   ],
   "answerIndex": 1,
   "explanation": "Deep, rapid (Kussmaul) breathing, fruity/acetone breath, dehydration, abdominal pain, and a meter reading HIGH is the DKA picture — her body is blowing off CO₂ to fight an acidosis. The EMT treatment is support and speed: ABCs, oxygen as indicated, rapid transport, ALS intercept per protocol. Oral glucose (A) treats the opposite emergency, EMTs never administer insulin (C), and home reassessment (D) leaves a worsening metabolic emergency off the monitor.",
@@ -1583,10 +1583,10 @@
   "subsection": null,
   "stem": "A warehouse worker on a hot day is dizzy and nauseated, with pale, cool, clammy skin and heavy sweating. His temperature is 100.9°F and he is alert and oriented. He most likely has heat exhaustion. Appropriate care includes:",
   "options": [
-   "Immersing him in cold water immediately",
-   "Giving salt tablets and having him finish his shift indoors",
+   "Immerse him in cold water immediately — head out, trunk and limbs under — and keep him immersed, because aggressive immersion cooling is the correct treatment for every heat illness, including this one",
+   "Give him salt tablets to replace the salt he has sweated out and let him finish his shift working indoors out of the sun, with a full reassessment before he drives himself home",
    "Moving him to a cool environment, loosening or removing excess clothing, and offering small sips of water if he is alert and not nauseated to the point of vomiting — with transport and monitoring for worsening",
-   "Withholding all fluids, because fluids are never given in heat illness"
+   "Withhold all fluids by mouth for the entire call and during transport, because oral fluids are never given in any form of heat illness until the hospital has evaluated the patient"
   ],
   "answerIndex": 2,
   "explanation": "Heat exhaustion is volume and salt lost to sweating with the thermostat still working — skin cool and clammy, temperature only modestly up, mentation intact. Care is shade/cool air, less insulation, and cautious oral fluids in a patient who is alert and can swallow, while watching for the slide into heat stroke. Cold-water immersion (A) is the heat-stroke treatment and an overshoot here; salt tablets (B) are dated practice that irritates the stomach; and \"never fluids\" (D) confuses heat illness with the surgical nothing-by-mouth rules.",
@@ -1602,9 +1602,9 @@
   "subsection": null,
   "stem": "A hiker's fingers are white, hard, and waxy after prolonged cold exposure — frostbite. There is no chance the hand will be refrozen during your short transport. Correct care is to:",
   "options": [
-   "Rub the fingers briskly with snow to restore circulation",
-   "Hold the hand near the ambulance's exhaust to warm it quickly",
-   "Massage the fingers firmly to work the blood back in",
+   "Rub the fingers briskly with snow (packed snow from the ground beside him) to restore circulation to the frozen tissue as fast as possible",
+   "Hold the hand close to the ambulance's exhaust outlet to warm it quickly with the hot air during the short transport",
+   "Massage the fingers firmly and steadily to work the blood back into the tissue before the hand is dressed and splinted",
    "Rewarm the hand in warm (not hot) water, handle it gently, and never rub or massage the tissue"
   ],
   "answerIndex": 3,
@@ -1621,10 +1621,10 @@
   "subsection": null,
   "stem": "A 5-month-old has had vomiting and diarrhea for two days. She has not had a wet diaper in about 12 hours, her fontanelle looks sunken, her mouth is dry, and she is listless. Your assessment and care should be to:",
   "options": [
-   "Give her oral rehydration solution by bottle and have the parents reassess at home",
-   "Delay transport to obtain a complete feeding history first",
+   "Give her oral rehydration solution by bottle at the parents' home (small, frequent sips) and have the parents reassess her there in a few hours before deciding about the hospital",
+   "Delay transport until you have obtained a complete feeding history — every feeding, every diaper, for two days — since the history determines how serious this dehydration is",
    "Recognize serious dehydration in an infant — support airway and breathing, keep her warm, and transport rapidly (requesting ALS per protocol)",
-   "Give oral glucose gel, since irritability and listlessness mean hypoglycemia"
+   "Give oral glucose gel along her gum line, since irritability and listlessness in an infant mean hypoglycemia until proven otherwise"
   ],
   "answerIndex": 2,
   "explanation": "Infants dehydrate fast and compensate poorly: no wet diapers for half a day, a sunken fontanelle, dry mucous membranes, and listlessness is a serious volume problem in a 15-pound patient. The EMT interventions are recognition, ABCs, warmth, and speed — she needs hospital fluids, and an ALS intercept if your system offers one. Oral fluids at home (A) undertreats a listless infant who may not protect her airway, a feeding history (B) can be gathered en route, and glucose (D) treats a diagnosis the stem never made.",
@@ -1659,10 +1659,10 @@
   "subsection": null,
   "stem": "You find an unresponsive overdose patient who is barely breathing. You begin ventilating him and transport him, though he never agreed to any of it. The legal basis for treating and transporting him is:",
   "options": [
-   "Expressed consent",
-   "Informed consent",
+   "Expressed consent, since bystanders called 911 on his behalf and someone who knows him consented to whatever care he needed",
+   "Informed consent, since a patient in an emergency is presumed to have been informed by the circumstances of the call",
    "Implied consent — a reasonable person in his condition would consent to life-saving care, and the law presumes it",
-   "No consent doctrine applies during an emergency"
+   "No consent doctrine applies during an emergency — consent law suspends itself whenever the care being given is life-saving, and resumes afterward"
   ],
   "answerIndex": 2,
   "explanation": "Implied consent exists for exactly this patient: unresponsive or otherwise unable to decide, facing a life threat, where a reasonable person would want the care. Expressed and informed consent (A, B) both require a patient who can communicate a decision — he cannot. And \"no doctrine applies\" (D) is the dangerous version: consent law never switches off in an emergency; implied consent is the mechanism that keeps emergency care lawful.",
@@ -1678,9 +1678,9 @@
   "subsection": null,
   "stem": "A 3-year-old has bruises in several stages of healing on her torso and ears, and the caregiver's explanation does not match the injuries. You suspect child abuse. Your responsibilities are to:",
   "options": [
-   "Confront the caregiver and refuse to leave until they admit what happened",
-   "Document only if the child is admitted to the hospital",
-   "Keep your suspicions out of the patient care report to avoid legal trouble",
+   "Confront the caregiver in the home and refuse to leave until they admit what happened to the child",
+   "Document the findings only if the child ends up admitted to the hospital, since reports are for admitted patients",
+   "Keep your suspicions entirely out of the patient care report, so the family is protected from legal trouble",
    "Document your findings objectively and report your suspicions through the channel your state law and protocol require"
   ],
   "answerIndex": 3,
@@ -1697,9 +1697,9 @@
   "subsection": null,
   "stem": "During a call, blood splashes into your partner's eyes. The correct actions are to:",
   "options": [
-   "Document the exposure in the patient care report and nothing further",
-   "Wait to see whether any symptoms develop before reporting it",
-   "Report it at the end of the shift when paperwork is done",
+   "Document the exposure carefully and completely in the patient care report and take no further action, since the report goes to the hospital and the hospital will handle any follow-up that is needed",
+   "Wait to see whether any symptoms develop in the coming days before reporting it to anyone, since most blood splashes come to nothing and an early report only creates paperwork",
+   "Report it at the end of the shift, when the run paperwork is done and the call is closed, so the exposure is filed together with the rest of the call's documentation in one place",
    "Flush the eyes immediately with clean water or saline, then report the exposure promptly under your agency's exposure control plan and seek evaluation"
   ],
   "answerIndex": 3,
@@ -1717,9 +1717,9 @@
   "stem": "You arrive at a nighttime car crash. Gasoline is pooling under the wrecked car, the belted driver is alert inside, and two bystanders are standing in the fuel smoking. Your first size-up action is to:",
   "options": [
    "Move the bystanders well back, keep every ignition source away from the fuel, and request the fire department",
-   "Begin extricating the driver immediately before the fuel can ignite",
-   "Set out road flares to warn approaching traffic",
-   "Start triaging the driver through the window while standing in the pooled fuel"
+   "Begin extricating the driver immediately, working fast to get him out of the car before the pooled fuel can ignite",
+   "Set out road flares in a line behind the wreck to warn approaching traffic away from the crash scene at night",
+   "Start triaging the driver through his open window while standing beside the car in the pooled fuel, to save time"
   ],
   "answerIndex": 0,
   "explanation": "A leaking fuel pool plus a lit cigarette is a fire that has not happened yet — the scene-safety decision comes before any patient contact. Removing people and ignition sources and getting the fire department coming (A) controls the hazard; road flares (C) are themselves an ignition source in fuel vapor; extrication (B) and window triage (D) put rescuers inside the hazard zone the size-up exists to keep them out of.",
@@ -1735,10 +1735,10 @@
   "subsection": null,
   "stem": "You arrive at an apartment fire before the fire department. Two coughing adults are outside; one tells you a child is still inside the smoke-filled apartment. You should:",
   "options": [
-   "Crawl inside low under the smoke with a wet towel over your face and search for the child",
-   "Send your partner in while you treat the two patients outside",
+   "Crawl inside low under the smoke with a wet towel tied over your face and search the apartment room by room for the child",
+   "Send your partner in alone to search while you stay outside and treat the two coughing adults who are already out",
    "Stay out, treat the patients you can reach, and give the child's location and description to the arriving fire crews",
-   "Open every hallway door and window to clear the smoke, then enter"
+   "Open every hallway door and window wide to clear the smoke out of the apartment, then enter and search once you can see"
   ],
   "answerIndex": 2,
   "explanation": "Entering a smoke-filled structure without breathing apparatus or fire training is how rescuers become the second and third patients — carbon monoxide and toxic gases disable in a few breaths, with no warning signs a wet towel (A) protects against. The EMT's contribution is patients treated outside plus precise information for the crews equipped to enter (C). Splitting the crew (B) combines both errors, and ventilating the fire (D) feeds it air and spreads the hazard.",
@@ -1754,10 +1754,10 @@
   "subsection": null,
   "stem": "Dispatch sends you to a restaurant where six patrons are vomiting and complaining of headache and dizziness, and two staff members say they feel dizzy too. Your size-up should conclude that:",
   "options": [
-   "This is likely food poisoning; load the sickest patient and transport quietly",
+   "This is most likely food poisoning; load the single sickest patient onto your stretcher and transport quietly to the hospital",
    "This is a multi-patient incident in a possibly contaminated environment — get everyone out to fresh air and request additional resources early",
-   "One patient should be fully assessed inside before anyone is moved",
-   "Staff should close the kitchen and keep serving the dining room while you work"
+   "One patient should be fully assessed inside the restaurant — vitals, history, the works — before anyone else is moved out",
+   "Staff should close the kitchen but keep serving the dining room while you work, so the rest of the patrons stay calm"
   ],
   "answerIndex": 1,
   "explanation": "Multiple people with the same sudden symptoms in one enclosed space is an environmental exposure (carbon monoxide is the classic) until proven otherwise — and it is, by definition, more patients than one crew can manage. The size-up decisions are to get people out of the environment and to call the incident's real size early (B), because resources requested late arrive late. Quietly transporting one patient (A) leaves the rest — and the next crew — inside the exposure, and a detailed in-place assessment (C) is time spent breathing it.",
@@ -1773,9 +1773,9 @@
   "subsection": null,
   "stem": "A car has rolled onto its side against a tree. The belted driver is conscious inside, and the car rocks noticeably whenever anyone pushes on it. You should:",
   "options": [
-   "Climb in through the rear window so you can assess him from inside",
-   "Have bystanders help you rock the car back onto its wheels",
-   "Reach through the window and begin a full secondary assessment",
+   "Climb in through the rear window so you can reach the driver and assess him from inside the car while help is coming",
+   "Have several bystanders help you rock the car back onto its wheels, since four wheels on the ground is the stable position",
+   "Reach through the open window and begin a full secondary assessment, leaning on the car's frame to get close enough",
    "Keep everyone clear and do not enter or lean on the vehicle until fire/rescue crews stabilize it"
   ],
   "answerIndex": 3,
@@ -1792,10 +1792,10 @@
   "subsection": null,
   "stem": "A worker has collapsed inside a storage tank at a plant. A second worker is dizzy and clutching the hatch, saying the first man \"just went down.\" You should:",
   "options": [
-   "Enter quickly, holding your breath, and drag the worker out",
+   "Enter quickly while holding your breath, grab the worker under the arms, and drag him out to the hatch before you need air",
    "Not enter — request confined-space/hazmat rescue and keep everyone else out of the space",
-   "Send your partner in with a rope tied around his waist while you hold the end",
-   "Lower a fan into the hatch, wait two minutes, then enter yourself"
+   "Send your partner into the tank — a rope tied around his waist, the free end in your hands — while you hold on from outside the hatch and pull him out if he calls",
+   "Lower a box fan into the hatch, wait two minutes, then enter yourself"
   ],
   "answerIndex": 1,
   "explanation": "Confined spaces kill in chains — the would-be rescuer is the classic second fatality, because the atmosphere that dropped the first worker (oxygen-poor or toxic) gives no warning and no time to retreat. Holding your breath (A), a rope with no retrieval system or air supply (C), and a fan followed by entry (D) are all versions of the same error. The trained, equipped confined-space team is the resource; your job is to keep the space from collecting more victims (B).",
@@ -1830,9 +1830,9 @@
   "subsection": null,
   "stem": "You arrive at a single-car crash. The injured driver, the only person found, keeps repeating \"the babies.\" Two child seats are in the back, both empty, and a rear door is hanging open. Your size-up must include:",
   "options": [
-   "Concluding the children were not in the car, since the seats are empty",
-   "Transporting the driver immediately — searching is the fire department's problem later",
-   "Assigning yourself to search the woods alone while your partner stays with the car",
+   "Concluding the children were not in the car for this trip, since both child seats are empty and no child can be seen",
+   "Transporting the driver immediately and leaving the question alone — searching the area is the fire department's problem later",
+   "Assigning yourself to search the woods and roadside alone on foot while your partner stays with the car and the driver",
    "Ensuring a coordinated search of the area around the vehicle for additional, possibly ejected, patients"
   ],
   "answerIndex": 3,
@@ -1849,7 +1849,7 @@
   "subsection": null,
   "stem": "A golfer was struck by lightning during a storm that is still passing over. Bystanders are refusing to touch him, saying he is \"still charged with electricity.\" He is unresponsive and not breathing normally. The correct understanding is:",
   "options": [
-   "He carries a residual charge for several minutes, so wait before touching him",
+   "He carries a residual electrical charge in his body for several minutes — ten to fifteen, by most accounts — so wait at a safe distance before touching him",
    "He is safe to touch only if rescuers wear rubber gloves",
    "A lightning victim carries no charge — once the immediate strike hazard allows, begin care, including CPR and an AED",
    "He should be moved only by dragging him with a nonconductive rope"
@@ -1868,10 +1868,10 @@
   "subsection": "Primary Assessment (W2-10…W2-29)",
   "stem": "You call a patient's name and shake his shoulder — nothing. When you pinch the trapezius muscle, he pulls away from the pinch but does not open his eyes or make any sound. On the AVPU scale, he is:",
   "options": [
-   "A — Alert",
+   "A — Alert and oriented, answering appropriately with no stimulus needed",
    "P — Responds to painful stimuli",
-   "V — Responds to verbal stimuli",
-   "U — Unresponsive"
+   "V — Responds to verbal stimuli, rousing when his name is called or he is spoken to",
+   "U — Unresponsive to every stimulus offered, including painful ones"
   ],
   "answerIndex": 1,
   "explanation": "AVPU classifies by the strongest stimulus that gets a response: he did not answer voice (rules out A and V) but he did respond to pain — withdrawing counts as a response — so he is P, not U (B). The distinction drives care: a P-level patient cannot protect his airway reliably, which puts airway positioning and adjuncts at the top of the primary assessment, while a U patient is one step further down the same road.",
@@ -1887,9 +1887,9 @@
   "subsection": "Primary Assessment (W2-10…W2-29)",
   "stem": "A 4-year-old has a sudden high fever, a sore throat that began this morning, and is now drooling, sitting bolt upright leaning forward, with a muffled voice. His immunizations are incomplete. Your first actions are to:",
   "options": [
-   "Look in his throat with a tongue depressor to check for swelling",
-   "Lay him flat so you can get an accurate blood pressure",
-   "Have him lie on his side and insert an oral airway if he tolerates it",
+   "Look in his throat with a tongue depressor — gently, and only for a second — to check how swollen the epiglottis is before deciding on a destination hospital",
+   "Lay him flat on the stretcher so you can get an accurate blood pressure and a full set of vital signs — pulse, respirations, saturation — before you start moving",
+   "Have him lie on his side in his parent's arms and insert an oral airway if he tolerates it, to keep the airway open during the ride",
    "Keep him upright and calm in his parent's arms, give oxygen as tolerated, and transport rapidly — without putting anything in his mouth"
   ],
   "answerIndex": 3,
@@ -1963,7 +1963,7 @@
   "subsection": "Primary Assessment (W2-10…W2-29)",
   "stem": "A 78-year-old woman is confused and cool and clammy, breathing 28 times a minute with an SpO₂ of 88% on room air. You have started oxygen. The correct primary-assessment decision is:",
   "options": [
-   "Complete a full secondary assessment and a full set of vitals on scene before moving her",
+   "Complete a full secondary assessment — head to toe, system by system — and a complete set of vital signs on scene before moving her to the ambulance",
    "Wait for her daughter to arrive with her medication list before deciding anything",
    "Reassess her in 15 minutes to see whether she improves on her own",
    "Treat her as a priority patient — begin rapid transport and finish the secondary assessment en route"
@@ -1983,9 +1983,9 @@
   "stem": "An adult man is coughing forcefully and continuously after inhaling a piece of food. He can speak a few words between coughs, his color is good, and air is clearly moving. You should:",
   "options": [
    "Encourage him to keep coughing, monitor him closely, and transport — do not perform thrusts while his cough is effective",
-   "Begin abdominal thrusts immediately",
-   "Perform a blind finger sweep to try to hook the object",
-   "Give five back blows between the shoulder blades now"
+   "Begin abdominal thrusts immediately — five in a row, then reassess — since any food obstruction in an adult gets thrusts",
+   "Perform a blind finger sweep of his mouth to try to hook the piece of food and pull it out before it drops further",
+   "Give five firm back blows between the shoulder blades now, while he is still upright and coughing, to help it out"
   ],
   "answerIndex": 0,
   "explanation": "A forceful cough with good air movement is a partial obstruction the patient is clearing with the most effective tool available — his own cough generates more force than any maneuver. The EMT's job is encouragement, close monitoring for the cough weakening (which changes the answer), and transport (A). Thrusts and back blows (B, D) are for the obstruction that has gone silent and severe; a blind sweep (C) risks pushing the object deeper and converting a partial obstruction into a complete one.",
@@ -2001,10 +2001,10 @@
   "subsection": "Primary Assessment (W2-10…W2-29)",
   "stem": "A man stabbed once in the left chest is in severe respiratory distress. Breath sounds are absent on the left, his neck veins are distended, his blood pressure is falling, and his trachea is beginning to shift to the right. These findings indicate:",
   "options": [
-   "Flail chest",
-   "Cardiac tamponade",
+   "Flail chest — two or more ribs fractured in two or more places, moving paradoxically",
+   "Cardiac tamponade — blood filling the pericardial sac and squeezing the heart",
    "Tension pneumothorax",
-   "Massive hemothorax"
+   "Massive hemothorax — blood filling the pleural space and collapsing the lung"
   ],
   "answerIndex": 2,
   "explanation": "Air under pressure in the left chest explains the whole picture at once: the collapsed lung takes breath sounds with it, the pressure squeezes the great veins (distended neck veins), venous return and pressure fall, and the mediastinum — trachea included — gets pushed to the opposite side (C). Tamponade (B) shares the distended veins and falling pressure but leaves breath sounds present and equal; hemothorax (D) typically flattens the neck veins as volume is lost; flail chest (A) is a chest-wall motion problem, not a pressure problem.",
@@ -2021,9 +2021,9 @@
   "stem": "You are assessing circulation in a patient with dark skin and are concerned about pallor and cyanosis, which are hard to judge on his face and arms. You should assess color at the:",
   "options": [
    "Conjunctiva of the eyes, mucous membranes of the mouth, nail beds, and palms",
-   "Cheeks and forehead, the same as any other patient",
-   "Earlobes and the bridge of the nose",
-   "You cannot assess color in dark skin — skip it and rely on pulse alone"
+   "The cheeks and forehead, assessed under the same lighting and with the same technique as any other patient",
+   "The earlobes and the bridge of the nose, where the skin is thinnest and color shows earliest on the face",
+   "You cannot assess color in dark skin at all — skip the color assessment and rely on the pulse alone"
   ],
   "answerIndex": 0,
   "explanation": "Melanin masks the color changes of the skin surface, so the exam moves to where pigment is thin or absent: the conjunctiva, the oral mucous membranes, the nail beds, and the palms and soles show pallor, cyanosis, and jaundice in every patient (A). Checking the cheeks and forehead anyway (B) manufactures a normal finding; skipping the assessment (D) abandons a real primary-assessment input — peripheral color is one of the earliest shock signs there is.",
@@ -2039,10 +2039,10 @@
   "subsection": "Primary Assessment (W2-10…W2-29)",
   "stem": "Parents call for their 6-week-old daughter. Her rectal temperature is 101.8°F, she is fussy, and she is feeding poorly. She has no cough, rash, or other findings. You should:",
   "options": [
-   "Reassure the parents — this is a low-grade fever, and they can recheck it tomorrow",
-   "Give infant acetaminophen and reassess in an hour before deciding about transport",
+   "Reassure the parents — at 101.8°F this is only a low-grade fever, and they can safely recheck her temperature tomorrow",
+   "Give infant acetaminophen at home and reassess her in an hour before deciding whether transport is needed at all",
    "Transport promptly — fever of 100.4°F or higher in an infant under about 3 months is a high-risk presentation",
-   "Sponge her with cold water until the temperature falls below 100°F, then let the parents decide"
+   "Sponge her down with cold water until her temperature falls below 100°F, and then let the parents decide about transport"
   ],
   "answerIndex": 2,
   "explanation": "In the first months of life the immune system cannot localize infection, so a documented fever of 100.4°F (38°C) or higher in an infant under roughly 3 months is treated as possible serious bacterial infection until a hospital proves otherwise — regardless of how well the baby otherwise looks (C). Reassurance (A) and home antipyretics with rechecks (B) gamble against meningitis and sepsis in the one age group that declares neither early; cold sponging (D) treats the number while causing shivering and discomfort and delaying the only thing that matters.",
@@ -2058,10 +2058,10 @@
   "subsection": "Primary Assessment (W2-10…W2-29)",
   "stem": "Police have a handcuffed man who is sweating, agitated, and fighting, and they ask you to \"take him to psych.\" Before this is treated as a behavioral call, your assessment priority is to:",
   "options": [
-   "Restrain him fully, then begin your assessment once he is secured",
+   "Restrain him fully first — with police help — then begin your assessment once he is secured and no longer fighting anyone",
    "Check for medical causes — airway, breathing and oxygen saturation, and blood glucose — because hypoxia and hypoglycemia mimic behavioral crises",
-   "Have police transport him to jail, where medical staff can evaluate him",
-   "Document \"behavioral\" and clear the scene once police say he is calm enough"
+   "Have the police transport him directly to jail in their car, where the jail's medical staff can evaluate him when he gets there",
+   "Document the call as \"behavioral\" in your report, note the handcuffs and the fight, and clear the scene once police say he is calm enough"
   ],
   "answerIndex": 1,
   "explanation": "Agitation and combativeness are findings, not diagnoses — hypoxia, hypoglycemia, head injury, and overdose all present exactly this way, and each is a primary-assessment problem with a primary-assessment fix. Oxygen saturation and glucose (B) take a minute and can convert a \"psych\" call into a medical rescue. Restraint before assessment (A) buries the findings under the fight; jail transport (C) outsources the one evaluation that cannot wait; documenting the label (D) is how reversible causes get charted instead of treated.",
@@ -2077,7 +2077,7 @@
   "subsection": "Primary Assessment (W2-10…W2-29)",
   "stem": "Your partner has been doing compressions for about four minutes on an adult in cardiac arrest, and you can see his compressions getting shallower. You should:",
   "options": [
-   "Let him finish a full five-minute rotation before switching",
+   "Let him finish a full five-minute rotation — however much the depth fades in the last minutes — before switching compressors",
    "Have him slow his rate so he can keep going longer",
    "Increase the ventilation rate to make up for the weaker compressions",
    "Switch compressors — roughly every 2 minutes — with an interruption of under 10 seconds"
@@ -2116,9 +2116,9 @@
   "stem": "A motorcyclist has an arterial bleed spurting from his forearm and a suspected cervical spine injury. Your partner is ready to apply a cervical collar and board. Your first action is to:",
   "options": [
    "Control the catastrophic bleeding immediately (tourniquet) while your partner manually stabilizes the head — bleeding control does not wait for spinal precautions",
-   "Complete full spinal motion restriction before anyone touches the arm",
-   "Log-roll him first to check his back for other injuries",
-   "Obtain a full set of vital signs before intervening"
+   "Complete full spinal motion restriction — collar, long board, and head blocks — before anyone touches the bleeding arm, so the spine is protected first and the bleeding addressed second",
+   "Log-roll him onto his side first, as a team, to check his back and buttocks for other injuries before deciding which of his problems to treat first",
+   "Obtain a complete set of vital signs (pulse, blood pressure, respirations, oxygen saturation, and pupils) before intervening in either the bleeding or the spine concern"
   ],
   "answerIndex": 0,
   "explanation": "In trauma the sequence starts with the bleed that kills in minutes: catastrophic external hemorrhage is controlled the moment it is seen (A) — the modern XABC order — while a second rescuer's hands provide manual stabilization in parallel, so spinal care is not skipped, it is sequenced. Packaging him first (B) lets him bleed out protected from a hypothetical injury; a log-roll (C) and vitals (D) are assessments that belong after the life threat is stopped.",
@@ -2134,9 +2134,9 @@
   "subsection": "Primary Assessment (W2-10…W2-29)",
   "stem": "A 68-year-old man with a tracheostomy tube is in respiratory distress. Thick mucus is visible plugging the tube, his SpO₂ is falling, and he cannot clear it coughing. You should:",
   "options": [
-   "Cover the stoma and ventilate him with a mask over his nose and mouth",
-   "Insert an oropharyngeal airway to bypass the obstruction",
-   "Remove the tracheostomy tube permanently and let him breathe around it",
+   "Cover the stoma and ventilate him with a mask over his nose and mouth — the standard face-mask technique — as you would any other patient in respiratory distress",
+   "Insert an oropharyngeal airway past the tongue to bypass the obstruction and open a channel for ventilations from above",
+   "Remove the tracheostomy tube permanently, discard it, and let him breathe around the open stoma on his own",
    "Suction through the tracheostomy tube to clear the plug — and if ventilation is needed, ventilate through the stoma/tube"
   ],
   "answerIndex": 3,
@@ -2153,10 +2153,10 @@
   "subsection": "Primary Assessment (W2-10…W2-29)",
   "stem": "You are transporting a man with crushing chest pain and signs of instability (blood pressure 92/60, cool and clammy). An ALS unit is 12 minutes away, in the direction of the hospital. The best transport decision is to:",
   "options": [
-   "Wait on scene for the ALS unit to arrive before moving him",
+   "Wait on scene with him for the ALS unit to arrive before moving him, so advanced care is aboard from the start",
    "Request an ALS intercept en route, per local protocol, rather than delaying transport at the scene",
-   "Drive past the closest hospital to reach a cardiac center alone, without ALS",
-   "Stop the ambulance and assist his nitroglycerin before deciding"
+   "Drive past the closest hospital to reach a cardiac center alone, without ALS aboard, since the center is what he needs",
+   "Stop the ambulance partway there and assist his nitroglycerin before deciding whether to continue to the hospital"
   ],
   "answerIndex": 1,
   "explanation": "An unstable chest-pain patient needs the hospital and advanced care in parallel, not in series: an intercept (B) puts ALS in the moving ambulance without spending scene minutes waiting (A), and it does not require gambling on an unassisted long drive past closer help (C). Nitroglycerin (D) is the wrong errand at a systolic of 92 — the floor for it is higher — and a stopped ambulance is a delayed hospital either way. (Intercept and destination specifics ride on local protocol; the tested principle is no delay for the rendezvous.)",
@@ -2172,10 +2172,10 @@
   "subsection": "Primary Assessment (W2-10…W2-29)",
   "stem": "Bystanders tell you a man's seizure has been going continuously for about 7 minutes. He is still convulsing when you arrive. Your priorities are to:",
   "options": [
-   "Insert a bite block or oral airway between his teeth so he does not swallow his tongue",
-   "Have bystanders help hold his limbs still until the convulsion stops",
+   "Insert a bite block or an oral airway between his teeth at once — wedging his jaw open if you must — so he does not swallow his tongue during the convulsion",
+   "Have the bystanders help you hold his arms and legs still until the convulsion stops on its own, pinning him flat so he cannot hurt himself or anyone else nearby",
    "Protect him from injury, manage his airway and oxygenation, suction as needed, check glucose, note the duration, and transport rapidly — a seizure past 5 minutes is status epilepticus",
-   "Wait beside him until the seizure stops on its own before doing anything, however long it takes"
+   "Wait beside him until the seizure stops on its own before doing anything, however long it takes — seizures burn themselves out if you simply give them time"
   ],
   "answerIndex": 2,
   "explanation": "Five minutes of continuous convulsing is the working definition of status epilepticus — a true emergency of oxygen consumption, acidosis, and rising temperature — so care is active during the seizure: protect from injury, position and suction the airway, oxygenate, check glucose, and move toward a hospital (C). Nothing goes between the teeth (A) — the tongue cannot be swallowed, but teeth and airways break; limbs are protected, never pinned (B); and \"wait it out\" (D) is precisely the delay that makes status dangerous.",
@@ -2191,10 +2191,10 @@
   "subsection": "Secondary Assessment (W2-30…W2-32)",
   "stem": "The Pediatric Assessment Triangle — the from-the-doorway assessment of a child — is made up of:",
   "options": [
-   "Airway, breathing, and circulation",
+   "Airway, breathing, and circulation — the steps of the primary assessment itself",
    "Appearance, work of breathing, and circulation to the skin",
-   "Capillary refill, pulse rate, and blood pressure",
-   "Allergies, medications, and last oral intake"
+   "Capillary refill time, pulse rate, and blood pressure — the child's vital signs",
+   "Allergies, medications, and last oral intake — the child's SAMPLE history"
   ],
   "answerIndex": 1,
   "explanation": "The Triangle is three observations you can make before touching the child: appearance (tone, interaction, consolability), work of breathing (sounds, position, retractions), and circulation to the skin (color, mottling) (B). Together they sort sick from not-sick and point at the failing system in under a minute — no cuffs, no crying caused by equipment. Airway-breathing-circulation (A) is the primary assessment the Triangle feeds into; vitals (C) come after, and SAMPLE (D) is history, not a doorway impression.",
@@ -2210,9 +2210,9 @@
   "subsection": "Secondary Assessment (W2-30…W2-32)",
   "stem": "A restrained driver crawled out of a high-speed rollover before you arrived. His only complaint is ankle pain, his vitals are normal, and he wants you to \"just splint the ankle.\" Your secondary assessment should be:",
   "options": [
-   "A focused examination of the ankle only, as he requests",
-   "No physical examination — normal vitals rule out serious injury",
-   "A refusal form, since he is declining most of your assessment",
+   "A focused examination of the ankle only, examining the injury he is complaining about, as he specifically requests",
+   "No physical examination at all — normal vital signs after a crash rule out serious injury, so the ankle is the whole call",
+   "A refusal form for him to sign, since by asking for only a splint he is declining most of your assessment",
    "A rapid trauma assessment — a full head-to-toe examination — because the mechanism can hide injuries his symptoms have not announced yet"
   ],
   "answerIndex": 3,
@@ -2229,10 +2229,10 @@
   "subsection": "Patient Treatment & Transport (W2-33…W2-44)",
   "stem": "A 6-year-old who weighs 22 kg is in anaphylaxis after eating a peanut. His mother carries both her own adult epinephrine auto-injector (0.3 mg) and his junior auto-injector (0.15 mg). With medical control's direction per protocol, you should assist with:",
   "options": [
-   "The adult auto-injector — in anaphylaxis, more epinephrine is better",
-   "Half of an adult dose drawn up from a vial",
+   "The adult auto-injector (0.3 mg) — in anaphylaxis, more epinephrine is better, and underdosing is the greater risk",
+   "Half of an adult dose, drawn up from a vial with a syringe and injected into his thigh by the EMT on scene",
    "The junior auto-injector (0.15 mg) — the device dosed for a child of about 15–30 kg",
-   "Neither — wait for ALS to arrive and dose the epinephrine"
+   "Neither device — wait for the ALS unit to arrive and let the paramedics dose the epinephrine themselves"
   ],
   "answerIndex": 2,
   "explanation": "Auto-injectors come in two doses because children are dosed by weight: the junior device (0.15 mg) is the one built for roughly 15–30 kg, and this 22-kg child sits squarely in that band (C). The adult device (A) doubles his dose for no benefit and real risk; drawing a fractional dose from a vial (B) is outside EMT scope and wastes anaphylaxis minutes on arithmetic; and waiting for ALS (D) withholds the one drug that reverses anaphylaxis during the window when it works best.",
@@ -2249,9 +2249,9 @@
   "stem": "A 61-year-old man has chest pressure and asks for aspirin. He tells you he has a stomach ulcer and vomited material that looked like coffee grounds this morning. You should:",
   "options": [
    "Withhold the aspirin, contact medical control, and transport — active gastrointestinal bleeding is a reason not to give it",
-   "Give the full aspirin dose anyway; chest pain outranks an ulcer history",
-   "Give half a dose to balance the two risks",
-   "Substitute ibuprofen, which is gentler on the stomach"
+   "Give the full aspirin dose anyway — chest pain outranks an ulcer history — and document the ulcer carefully for the hospital team",
+   "Give half a dose of aspirin to balance the two risks, splitting the difference between the heart and the stomach",
+   "Substitute ibuprofen for the aspirin, since it is gentler on the stomach lining while giving similar protection"
   ],
   "answerIndex": 0,
   "explanation": "Aspirin earns its place in chest pain by stopping platelet clotting — the same action that can turn an actively bleeding ulcer into a hemorrhage. Coffee-ground vomit this morning is active bleeding until proven otherwise, so the drug is withheld and medical control owns the judgment call (A). A full dose anyway (B) treats the protocol instead of the patient; a half dose (C) splits a difference that does not exist — the bleeding risk is not halved by halving the antiplatelet effect; and ibuprofen (D) is another antiplatelet-class insult to the same stomach lining.",
@@ -2267,10 +2267,10 @@
   "subsection": "Patient Treatment & Transport (W2-33…W2-44)",
   "stem": "A 58-year-old man with chest pain has his prescribed nitroglycerin, and his blood pressure is 138/84. On your checklist questions he mentions he took sildenafil (Viagra) about 12 hours ago. You should:",
   "options": [
-   "Assist the nitroglycerin — his blood pressure comfortably passes the minimum",
+   "Assist the nitroglycerin — his blood pressure of 138/84 comfortably passes the protocol minimum, so the dose is cleared and his chest pain should be treated now",
    "Not assist the nitroglycerin — combined with the erectile-dysfunction drug it can cause a dangerous drop in blood pressure — and contact medical control while transporting",
-   "Assist half a tablet as a compromise",
-   "Delay the question and chart that he declined the medication"
+   "Assist half a tablet under his tongue as a compromise, so he gets partial pain relief at what you judge to be partial interaction risk, since some relief is better than none",
+   "Delay raising the sildenafil question with him at all and chart that he declined the medication when asked, to keep the record simple and the call moving"
   ],
   "answerIndex": 1,
   "explanation": "The blood-pressure check passes but the medication check fails: nitrates plus a phosphodiesterase inhibitor (sildenafil and its relatives, within roughly the past 24–48 hours) stack two vasodilators and can crash the pressure — so this dose is withheld and medical control decides the rest (B). A passing pressure today (A) says nothing about the pressure after the interaction; half a tablet (C) is half an interaction, not half a risk; and charting a refusal that never happened (D) falsifies the record to hide the catch the checklist exists to make.",
@@ -2286,9 +2286,9 @@
   "subsection": "Patient Treatment & Transport (W2-33…W2-44)",
   "stem": "A stroke patient is alert, breathing comfortably 16 times a minute, with an SpO₂ of 97% on room air. Regarding oxygen, you should:",
   "options": [
-   "Apply a nonrebreather at 15 L/min — all stroke patients get high-flow oxygen",
-   "Apply a nasal cannula at 6 L/min as a routine precaution",
-   "Assist ventilations with a bag-valve mask to maximize oxygen delivery",
+   "Apply a nonrebreather mask at 15 L/min — all stroke patients receive high-flow oxygen as a standing rule",
+   "Apply a nasal cannula at 6 L/min as a routine precaution, since extra oxygen can only help an injured brain",
+   "Assist his ventilations with a bag-valve mask to maximize oxygen delivery to the ischemic tissue",
    "Give no supplemental oxygen — monitor the saturation and titrate oxygen only if it falls"
   ],
   "answerIndex": 3,
@@ -2306,7 +2306,7 @@
   "stem": "A man fell onto a kitchen knife, which is still impaled in his thigh. Bleeding around it is moderate and he is alert. You should:",
   "options": [
    "Stabilize the knife in place with bulky dressings and transport — do not remove it",
-   "Remove the knife and pack the wound with hemostatic dressing",
+   "Remove the knife — slowly, along its entry path — and pack the wound with hemostatic dressing",
    "Twist the knife gently to judge how deep it goes",
    "Remove the knife only if it will catch on the stretcher or seatbelt"
   ],
@@ -2324,10 +2324,10 @@
   "subsection": "Patient Treatment & Transport (W2-33…W2-44)",
   "stem": "A worker splashed an alkaline cleaning chemical into his right eye. He is in severe pain, the eye is tearing heavily, and he cannot open it. You should:",
   "options": [
-   "Neutralize the alkaline chemical by irrigating with a mild acid solution",
-   "Patch both eyes and transport without irrigating, so the hospital can treat it",
+   "Neutralize the alkaline chemical by irrigating the eye with a mild acid solution (a weak vinegar wash) until the burning sensation stops",
+   "Patch both eyes shut and transport without irrigating at all, so the hospital can begin its treatment with the injured eye completely untouched",
    "Begin irrigating the eye immediately with clean water or saline and continue during transport — prolonged irrigation, on the order of 20 minutes",
-   "Irrigate the uninjured eye first to have a clean comparison"
+   "Irrigate the uninjured left eye first — thoroughly, for several minutes — so you have a clean comparison eye before treating the injured one"
   ],
   "answerIndex": 2,
   "explanation": "A chemical burn keeps burning until the chemical is diluted away, so the treatment is water, immediately, and a lot of it — continuous irrigation begun on scene and continued en route (C) is the single biggest determinant of how much eye he keeps. Neutralizing chemistry in a patient's eye (A) adds a second uncontrolled reaction to the first; patching and waiting (B) lets the alkali keep dissolving tissue for the whole transport; the uninjured eye (D) needs protection from runoff, not irrigation.",
@@ -2343,10 +2343,10 @@
   "subsection": "Patient Treatment & Transport (W2-33…W2-44)",
   "stem": "A woman delivered a baby at home 10 minutes ago. She is now bleeding heavily from the vagina, and when you palpate her abdomen her fundus (top of the uterus) feels soft and boggy rather than firm. You should:",
   "options": [
-   "Pack the vagina tightly with towels to stop the bleeding",
+   "Pack the vagina tightly with towels (and gauze, and anything absorbent at hand) to stop the bleeding at its source before you begin transport",
    "Massage the fundus until it firms up, keep the baby skin-to-skin (nursing helps the uterus contract), and transport rapidly",
-   "Have her stand and walk around to help the placenta deliver",
-   "Delay transport until the placenta delivers on scene, however long it takes"
+   "Have her stand up and walk around the room to help the placenta deliver, since delivery will slow the bleeding",
+   "Delay transport at the home until the placenta delivers on scene, however long that takes, then reassess her bleeding"
   ],
   "answerIndex": 1,
   "explanation": "Postpartum hemorrhage is usually a tone problem: a soft, boggy uterus is a relaxed muscle that cannot clamp its own vessels, and fundal massage (B) mechanically stimulates it to contract and firm — nursing the baby helps the same way, releasing the mother's own oxytocin. Packing the vagina (A) hides the bleeding without stopping it and injures tissue; standing and walking (C) spends blood pressure she is losing; and waiting on the placenta (D) parks a hemorrhaging patient at home — it delivers en route if it delivers at all.",
@@ -2362,9 +2362,9 @@
   "subsection": "Patient Treatment & Transport (W2-33…W2-44)",
   "stem": "A hiker was found after hours in the cold. His temperature is 93°F, he has stopped shivering, his wet clothes are still on, and he is confused but rousable. Your care is to:",
   "options": [
-   "Have him walk briskly to the ambulance to generate body heat",
-   "Give him hot coffee to warm him from the inside",
-   "Place him in a hot shower at the trailhead lodge",
+   "Have him walk briskly alongside the stretcher to the ambulance to generate body heat through exertion on the way",
+   "Give him hot coffee from the lodge to drink, to warm him from the inside while you package him for transport",
+   "Place him in a hot shower at the trailhead lodge for ten minutes to bring his temperature up before the ride",
    "Handle him gently, remove the wet clothing, wrap him in blankets including his head, and transport in a warmed compartment"
   ],
   "answerIndex": 3,
@@ -2382,9 +2382,9 @@
   "stem": "A hiker was bitten on the hand by a rattlesnake about 20 minutes ago. There are two puncture marks, swelling is spreading, and he is in significant pain. Correct field care is to:",
   "options": [
    "Keep him still, immobilize the hand, note the time and the spread of swelling, and transport rapidly — no tourniquet, suction, ice, or cutting",
-   "Apply a tourniquet above the bite to keep the venom out of his body",
-   "Use a suction device on the punctures to draw the venom out",
-   "Pack the hand in ice and elevate it above his head"
+   "Apply a tight tourniquet above the bite — on the forearm, between the bite and the heart — to keep the venom out of the rest of his body during transport",
+   "Use a suction device on the two punctures for several minutes, working each puncture in turn, to draw as much of the venom back out as possible",
+   "Pack the bitten hand in ice inside a plastic bag and elevate it above his head, propped on pillows, for the entire transport"
   ],
   "answerIndex": 0,
   "explanation": "Nothing applied to the bite removes meaningful venom, and most additions make the injury worse: a tourniquet (B) concentrates venom in the limb and trades tissue for nothing; suction devices (C) extract a negligible amount while damaging tissue; ice (D) adds a cold injury to an envenomation. What actually helps is time bought correctly — a still patient with an immobilized limb slows venom spread, marked swelling and a bite time give the hospital its antivenom picture, and rapid transport is the treatment (A).",
@@ -2400,10 +2400,10 @@
   "subsection": "Operations (W2-45…W2-50)",
   "stem": "A 3-year-old with a minor injury is stable and calm. For the transport, his mother asks to hold him in her arms on the stretcher so he does not get scared. You should:",
   "options": [
-   "Allow it — a belted adult holding a child is acceptable restraint",
-   "Allow it if she also wears the stretcher straps over both of them",
+   "Allow it — a belted adult holding a child securely in her arms on the stretcher is an acceptable form of restraint for a short, low-speed transport",
+   "Allow it if she also wears the stretcher's straps over both of them, so mother and child are belted down together as a single unit for the ride",
    "Secure him in an appropriate child restraint — his own safety seat secured per protocol, or an integrated child restraint system — and keep his mother beside him",
-   "Refuse to transport him if she will not ride up front"
+   "Refuse to transport him at all if she will not agree to ride up front in the cab, belted in the passenger seat, away from the patient compartment"
   ],
   "answerIndex": 2,
   "explanation": "In a crash or a hard stop, an adult's arms are not a restraint system: the child becomes the adult's airbag, crushed between her body and the forces she cannot hold against — which is why a child is never transported loose in someone's arms (A, B). The restraint is a device, not a person: his own seat secured to the stretcher or cot per protocol, or the ambulance's integrated child restraint, with his mother at his side where she can comfort him without being the equipment (C). Refusing transport (D) punishes the family for a request that education solves.",
@@ -2420,9 +2420,9 @@
   "stem": "You must back the ambulance out of a tight, dark driveway with fences on both sides. The correct procedure is to:",
   "options": [
    "Use a spotter positioned where you can see him, with agreed signals — and stop immediately if you lose sight of him",
-   "Rely on your mirrors and the backup camera alone; they cover the blind spots",
-   "Have your partner ride on the rear step so he can watch the back bumper",
-   "Back out quickly to minimize the time spent in the roadway"
+   "Rely on your mirrors and the backup camera alone — they cover the blind spots behind the unit — for the entire maneuver",
+   "Have your partner ride standing on the rear step so he can watch the back bumper and shout directions as you back",
+   "Back out quickly in one continuous motion to minimize the time the ambulance spends exposed in the roadway"
   ],
   "answerIndex": 0,
   "explanation": "Backing is one of EMS's most reliable ways to hit things, and the countermeasure is a second set of eyes: a spotter in the driver's line of sight (A), with the hard rule that losing sight of the spotter means stopping, because the spotter may be the thing about to be hit. Mirrors and cameras (B) narrow the blind spots but leave the zones behind the rear corners unseen; riding the rear step (C) puts the \"spotter\" in the crush zone — it is a prohibited position, not a technique; speed (D) trades the whole problem for less reaction time.",
@@ -2438,10 +2438,10 @@
   "subsection": "Operations (W2-45…W2-50)",
   "stem": "An 84-year-old woman has bruises at several stages of healing, appears malnourished, and flinches when her caregiver-son speaks. He answers every question for her. Beyond her immediate care, you should:",
   "options": [
-   "Confront the son and remove her from the home against his objections",
+   "Confront the son in the home and remove her from the house against his objections, since her safety comes first and waiting only protects him",
    "Report your suspicion to the appropriate agency or hotline as mandatory-reporting law requires, document your observations objectively, and transport her for evaluation",
-   "Note it privately but say nothing — privacy law prohibits reporting suspicions",
-   "Photograph her injuries and question the son until he explains them"
+   "Note what you saw privately but say nothing to anyone — privacy law prohibits reporting mere suspicions, and families have a right to their privacy in their own home",
+   "Photograph all of her injuries with your phone from several angles and question the son repeatedly, on the spot, until he explains how each bruise happened"
   ],
   "answerIndex": 1,
   "explanation": "Elder abuse sits on the mandatory-reporting list in every state: the EMT's duty is an objective record (what you saw, in plain descriptive language) and a report through the required channel, plus transport so she is evaluated somewhere safe (B). Privacy law does not prohibit the report (C) — reporting statutes exist precisely to override that instinct, with legal protection for good-faith reporters. Confronting the suspected abuser (A) endangers the patient and the crew and contaminates any investigation; interrogating him and staging photographs (D) is an investigator's job done badly by the wrong profession.",
@@ -2457,7 +2457,7 @@
   "subsection": "Operations (W2-45…W2-50)",
   "stem": "Your unit is the second ambulance to arrive at a multi-casualty incident. The first crew is working and bystanders are pointing you toward patients. You should:",
   "options": [
-   "Begin treating the nearest patient immediately — every second counts",
+   "Begin treating the nearest patient immediately — every second counts (and checking in only delays care)",
    "Take over triage from the first crew, since you have fresh eyes",
    "Set up your own command post so your unit stays organized",
    "Report to the incident commander (or staging) for an assignment — do not self-deploy"

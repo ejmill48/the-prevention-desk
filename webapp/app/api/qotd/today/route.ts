@@ -4,10 +4,11 @@ import { bankLabel } from "@/lib/certs";
 import { cleanCitation, stripFlagText } from "@/lib/citation";
 import { getQotdExplanation } from "@/lib/tutor/cache";
 import { getTutorStore } from "@/lib/tutor/store";
+import { dualUnitize } from "@/lib/tutor/units";
 import type { CertSlug } from "@/lib/types";
 
 /**
- * Today's Question of the Day, in the app pool's wire shape (Security F3
+ * Today's Daily Size-Up, in the app pool's wire shape (Security F3
  * remedy, Oct 17, 2026).
  *
  * Public by design: the QOTD is the Desk's daily public question — the
@@ -60,7 +61,8 @@ export async function GET() {
       },
       tutor: qotdRow
         ? {
-            explanation: qotdRow.explanation,
+            // FORK-2 item (4): dual units at serve time, as on the web.
+            explanation: dualUnitize(qotdRow.explanation),
             citation: cleanCitation(qotdRow.citation),
           }
         : null,

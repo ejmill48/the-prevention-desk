@@ -61,7 +61,7 @@ export function scoreChain(entry: WhyEntry, placedIds: string[]): { kind: WhyRes
 }
 
 const boxStyle: React.CSSProperties = {
-  border: "2px solid var(--ink, #22262A)",
+  border: "2px solid var(--ink, #0d0e11)",
   borderRadius: 10,
   padding: 14,
   marginTop: 12,
@@ -80,7 +80,7 @@ const slotStyle: React.CSSProperties = {
   minHeight: 48,
   textAlign: "left",
   margin: "8px 0",
-  border: "2px dashed #9aa3ab",
+  border: "2px dashed #a7b0ba",
   borderRadius: 10,
   padding: "10px 12px",
   background: "#F7F4EE",

@@ -23,6 +23,18 @@ export async function generateMetadata(
   return {
     title: `${room.name} — The Road In`,
     description: `${room.kicker} The ${room.name} stage of fire-service hiring, in depth: what actually happens, how candidates lose ground, and how to prepare.`,
+    alternates: { canonical: `/profession/success/hiring-road/${stage}` },
+    openGraph: {
+      title: `${room.name} — The Road In`,
+      description: `${room.kicker} The ${room.name} stage of fire-service hiring, in depth: what actually happens, how candidates lose ground, and how to prepare.`,
+      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: `${room.name} — The Road In` }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${room.name} — The Road In`,
+      description: `${room.kicker} The ${room.name} stage of fire-service hiring, in depth: what actually happens, how candidates lose ground, and how to prepare.`,
+      images: ["/og-image.png"],
+    },
   };
 }
 

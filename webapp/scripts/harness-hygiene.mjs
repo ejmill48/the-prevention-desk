@@ -56,6 +56,17 @@
  *   owner-grant:        5000 + pid % 97   (port  +0)      PD_OWNER_PORT
  *   upgrade-access:     5100 + pid % 97   (port  +0)      PD_UPGRADE_PORT
  *   webhook-cure:       5200 + pid % 97   (port  +0)      PD_WEBHOOK_CURE_PORT
+ *
+ *  7. DEV-ROUTES FENCE (Error Hunt F-2 cure, Oct 22, 2026) — every
+ *     server-booting battery that calls /api/dev/* (register /
+ *     entitlements / owner-grant) must put PD_DEV_ROUTES: "1" in its
+ *     server child's env, beside GATE_ENABLED: "0". The routes are
+ *     default-OFF in every runtime now; without the opt-in they (and
+ *     the proxy, for the whole /api/dev/* prefix) answer 404 and the
+ *     battery fails loud at its first register call — by design.
+ *     /api/dev/owner-grant additionally requires the grant key:
+ *     PD_DEV_GRANT_SECRET in the server env + the x-pd-dev-grant-key
+ *     header (owner-grant-audit.mjs is the worked example).
  */
 import fs from "node:fs";
 import net from "node:net";

@@ -1,7 +1,7 @@
 import type { CertSlug } from "./types";
 
 /**
- * Published sample Desk Check reports (Proof Plan, Build B).
+ * Published sample Tool Roll reports (Proof Plan, Build B).
  *
  * Each entry is the output of ONE recorded run of the live free sample,
  * recorded question-by-question in

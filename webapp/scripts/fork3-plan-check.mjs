@@ -1,0 +1,30 @@
+import { readFileSync } from "node:fs";
+import ts from "../node_modules/typescript/lib/typescript.js";
+const src = readFileSync("lib/study-plan-fi2.ts", "utf8");
+const js = ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
+const M = await import(`data:text/javascript;base64,${Buffer.from(js).toString("base64")}`);
+const weeks = M.STUDY_PLAN_FI2_WEEKS, TOTAL = M.STUDY_PLAN_FI2_TOTAL, KEYS = M.STUDY_PLAN_FI2_KEYS;
+const text = (t) => t.parts.map((p) => p.s).join("");
+const links = (t) => t.parts.filter((p) => p.t === "link").map((p) => p.href);
+let pass = 0, fail = 0; const check = (n, c) => { c ? pass++ : (fail++, console.log("FAIL:", n)); };
+const ORIG = ["w1t0","w1t1","w1t2","w1t3","w1t4","w2t0","w2t1","w2t2","w2t3","w3t0","w3t1","w3t2","w3t3","w4t0","w4t1","w4t2","w4t3","w5t0","w5t1","w5t2","w5t3","w6t0","w6t1","w6t2","w6t3","w7t0","w7t1","w7t2","w7t3","w8t0","w8t1","w8t2","w8t3"];
+const THREAD = { w1t5: 1, w2t4: 2, w3t4: 3, w4t4: 4, w4t5: 4, w5t4: 5, w6t4: 6, w6t5: 6, w7t4: 7 };
+check("TOTAL = 42", TOTAL === 42 && KEYS.length === 42);
+check("original 33 keys in original relative order", JSON.stringify(KEYS.filter((k) => ORIG.includes(k))) === JSON.stringify(ORIG));
+check("no key duplicated", new Set(KEYS).size === 42);
+for (const [k, wk] of Object.entries(THREAD)) {
+  const w = weeks.find((x) => x.n === wk); const t = w?.tasks.find((x) => x.k === k);
+  check(`${k} in week ${wk}`, !!t);
+  check(`${k} links the module`, !!t && links(t).includes("/practice/fi2/ibc"));
+  check(`${k} is the week's last task`, !!t && w.tasks[w.tasks.length - (k === "w4t5" || k === "w6t5" ? 1 : k === "w4t4" || k === "w6t4" ? 2 : 1)] === t || (k === "w4t4" && w.tasks[w.tasks.length - 2] === t) || (k === "w6t4" && w.tasks[w.tasks.length - 2] === t));
+}
+check("week 8 carries NO thread task", weeks.find((x) => x.n === 8).tasks.every((t) => ORIG.includes(t.k)));
+const model = weeks[0].tasks.find((t) => t.k === "w1t5");
+check("model line verbatim as passed", text(model) === "Open the second book: tab your 2021 IBC beside the IFC, and start the 2021 IBC Module — about a quarter of Exam 67 is sourced from this book, and this plan works it across the whole tour, not in one week");
+const all = Object.fromEntries(weeks.flatMap((w) => w.tasks.map((t) => [t.k, t])));
+check("w1t0 text untouched", text(all.w1t0) === "Read Chapter 1 — Fire apparatus access, water supply, premises identification");
+check("w4t0 text untouched", text(all.w4t0) === "Read Chapter 7 — Occupancy classification masterclass");
+check("w8t3 text untouched", text(all.w8t3) === "Book — or sit — Exam 67. You have done the reps; trust the tabs");
+check("w6t5 names the 25-question test", text(all.w6t5).includes("25 questions, territory-weighted"));
+console.log(`FORK3 INSERTION CHECK: ${pass} pass / ${fail} fail`);
+process.exit(fail ? 1 : 0);

@@ -6,7 +6,7 @@
  * site/app engine (files/site/practicals.js) — same cards, same keys,
  * same scoring law, from the same generated data (lib/practicals-data).
  *
- * Scoring law (the drill's own, Desk Check language only): a card is
+ * Scoring law (the drill's own, Tool Roll language only): a card is
  * clean when its answer is right on the first try; a round clears — as
  * a practice standard, never as an evaluation — on two consecutive
  * clean rounds. All state is local (this device's localStorage); the

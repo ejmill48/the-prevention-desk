@@ -42,7 +42,7 @@ import type { CertSlug, ExamEdition, ExamEditions } from "@/lib/types";
 const DELTA_BRIEF: { heading: string; carried: string; moved: string; added: string } = {
   heading: "Delta Brief — Exam 66, 2021 → 2024: what changed, what didn't",
   carried:
-    "This bank is carried from 2021 — not rebuilt for 2024. We walked all 50 items in it against the 2024 codes: 48 of 50 verified identical — same facts, same keys.",
+    "This bank is carried from 2021 — not rebuilt for 2024. We walked the bank's original 50 items against the 2024 codes: 48 of 50 verified identical — same facts, same keys — with the 2 citation moves noted below. The bank has since grown to 139 items; the 89 items added after that walk have not been checked against the 2024 codes, and this brief claims nothing for them yet.",
   moved:
     "Two items' citations moved in 2024, noted here: panic hardware, 2021 IFC §1010.2.9 → 2024 §1010.2.8 (the rule itself is unchanged), and the dumpster-clearance item, whose home section (§304.3) was reorganized — the 5-foot clearance fact is confirmed for 2024; its exact subsection pin is being confirmed against the 2024 text.",
   added:
@@ -165,7 +165,19 @@ export default function EditionTab({ cert }: { cert: CertSlug }) {
             <h3 style={{ fontSize: "1.05rem" }}>{DELTA_BRIEF.heading}</h3>
             <p style={{ marginTop: 8 }}>{DELTA_BRIEF.carried}</p>
             <p style={{ marginTop: 8 }}>{DELTA_BRIEF.moved}</p>
+            <p className="dmarks" aria-label="Change marks for the moved citations">
+              <span className="dmark"><b>M</b> panic hardware — §1010.2.9 → §1010.2.8</span>
+              <span className="dmark"><b>M</b> dumpster clearance — §304.3 reorganized</span>
+            </p>
             <p style={{ marginTop: 8 }}>{DELTA_BRIEF.added}</p>
+            <p className="dmarks" aria-label="Change marks for the 2024 additions">
+              <span className="dmark"><b>N</b> CO program — §915 · §1103.9</span>
+              <span className="dmark"><b>N</b> battery storage — §320</span>
+              <span className="dmark"><b>N</b> micromobility — §322</span>
+              <span className="dmark"><b>N</b> ERCES — §510</span>
+              <span className="dmark"><b>N</b> FDC sign detail — §§912.5.1–.4</span>
+            </p>
+            <p className="dlegend">Change marks: <b>M</b> = citation moved in the 2024 codes · <b>N</b> = new in the 2024 codes · no mark = verified identical in both editions.</p>
             <p style={{ marginTop: 10 }}>
               <b>{EDITION_2024_NOTICE}</b>
             </p>

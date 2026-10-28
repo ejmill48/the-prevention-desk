@@ -12,7 +12,7 @@ import { isCornerPath } from "@/lib/corner";
  * (lib/analytics.ts).
  *
  * Fresh-Eyes #2 FE6-04: the Corner stand-down is deliberate in code —
- * on Mental Health Corner routes the loader never runs, so the
+ * on Mental Health Briefing routes the loader never runs, so the
  * sitting's analytics decision can never switch measurement on inside
  * the Corner by configuration alone.
  */

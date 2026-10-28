@@ -1,10 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import WellbeingTabs from "@/components/WellbeingTabs";
 
 export const metadata: Metadata = {
   title: "Help Now — Crisis & First-Responder Lines",
+  alternates: { canonical: "/profession/wellbeing/help-now" },
+  openGraph: {
+    title: "Help Now — Crisis & First-Responder Lines",
+    description: "Help right now: 988 Suicide & Crisis Lifeline, Crisis Text Line (HOME to 741741), Veterans Crisis Line, Safe Call Now, and SAMHSA — full-size and verified.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Help Now — Crisis & First-Responder Lines" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Help Now — Crisis & First-Responder Lines",
+    description: "Help right now: 988 Suicide & Crisis Lifeline, Crisis Text Line (HOME to 741741), Veterans Crisis Line, Safe Call Now, and SAMHSA — full-size and verified.",
+    images: ["/og-image.png"],
+  },
   description:
-    "Help right now: 988 Suicide & Crisis Lifeline, Crisis Text Line (HOME to 741741), Veterans Crisis Line, the Fire/EMS Helpline, Safe Call Now, and SAMHSA — full-size and verified.",
+    "Help right now: 988 Suicide & Crisis Lifeline, Crisis Text Line (HOME to 741741), Veterans Crisis Line, Safe Call Now, and SAMHSA — full-size and verified.",
 };
 
 export default function HelpNowPage() {
@@ -13,15 +26,12 @@ export default function HelpNowPage() {
       <nav aria-label="Breadcrumb">
         <p style={{ color: "var(--slate)", fontSize: ".9rem" }}>
         <Link href="/profession">The Profession</Link> ›{" "}
-        <Link href="/profession/wellbeing">Mental Health Corner</Link> › <span aria-current="page">Help Now</span></p>
+        <Link href="/profession/wellbeing">Mental Health Briefing</Link> › <span aria-current="page">Help Now</span></p>
       </nav>
-      <nav className="tabs" aria-label="Mental Health Corner — pages">
-        <Link className="tab" href="/profession/wellbeing">Mental Health Corner</Link>
-        <Link className="tab" href="/profession/wellbeing/help-now">Help Now</Link>
-        <Link className="tab" href="/profession/wellbeing/resources">Resources</Link>
-      </nav>
+      <WellbeingTabs />
       <section>
         <h1 style={{ fontSize: "2.6rem", marginBottom: 10 }}>🆘 Help Now</h1>
+        <p className="crisis-num" style={{ fontSize: "1.3rem" }}><b>If someone is in immediate danger, call <a href="tel:911">911</a> first.</b></p>
         <article className="card">
           <h2>988 Suicide &amp; Crisis Lifeline</h2>
           <p className="crisis-num" style={{ fontSize: "1.3rem" }}>Call or text <b><a href="tel:988">988</a></b> · chat: <b>988lifeline.org</b></p>
@@ -42,7 +52,6 @@ export default function HelpNowPage() {
       <section style={{ paddingTop: 0 }}>
         <h2>Lines staffed by people from this job</h2>
         <div className="cards">
-          <article className="card"><h3>Fire/EMS Helpline</h3><p className="crisis-num" style={{ fontSize: "1.15rem" }}><b><a href="tel:+18887313473">1-888-731-FIRE (3473)</a></b></p><p>The NVFC&apos;s Share the Load helpline — free, confidential, 24/7, for firefighters, EMTs, and their families, staffed by people who understand the fire service.</p></article>
           <article className="card"><h3>Safe Call Now</h3><p className="crisis-num" style={{ fontSize: "1.15rem" }}><b><a href="tel:+12064593020">(206) 459-3020</a></b></p><p>Confidential, 24/7/365, staffed by current and former first responders — for first responders and their families. safecallnow.us</p></article>
         </div>
       </section>

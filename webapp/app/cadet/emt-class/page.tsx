@@ -11,6 +11,18 @@ import Link from "next/link";
  */
 export const metadata: Metadata = {
   title: "EMT Class Coming Up? — Cadet",
+  alternates: { canonical: "/cadet/emt-class" },
+  openGraph: {
+    title: "EMT Class Coming Up? — Cadet",
+    description: "What an EMT class asks of you, how to study alongside it, and what the NREMT asks after — the Cadet hub's room for class season.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "EMT Class Coming Up? — Cadet" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "EMT Class Coming Up? — Cadet",
+    description: "What an EMT class asks of you, how to study alongside it, and what the NREMT asks after — the Cadet hub's room for class season.",
+    images: ["/og-image.png"],
+  },
   description:
     "What an EMT class asks of you, how to study alongside it, and what the NREMT asks after — the Cadet hub's room for class season.",
 };
@@ -58,7 +70,7 @@ export default function CadetEmtClassPage() {
         <p>
           The adaptive exam rewards a rhythm: question, decision, move on. Scenario
           practice is how the rhythm gets built — you stop reading questions and start
-          working patients, and your Desk Check names the weakest domain so study time
+          working patients, and your Tool Roll names the weakest domain so study time
           goes where it counts. That is true in week two of class and in the last week
           before the exam.
         </p>

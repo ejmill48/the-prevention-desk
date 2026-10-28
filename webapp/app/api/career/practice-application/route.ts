@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getServerAccess } from "@/lib/entitlements.server";
 import { addPracticeSubmission, listPracticeSubmissions } from "@/lib/career.server";
-import { judgePracticeApplication, sanitizePracticeAnswers } from "@/lib/career";
+import { isEmptyPracticeAnswers, judgePracticeApplication, sanitizePracticeAnswers } from "@/lib/career";
 
 /**
  * The practice application (Career Path Deep Build, 2026-10-19).
@@ -41,6 +41,16 @@ export async function POST(request: Request) {
   );
   if (!answers) {
     return NextResponse.json({ error: "That application didn't parse — nothing was judged." }, { status: 400 });
+  }
+  // Emptiness gate (Stage 7 cure, 2026-10-22): an all-blank
+  // application is not a submission — it is not judged and nothing is
+  // stored. (A thin-but-real application — even a name alone — is
+  // judged on its merits; see isEmptyPracticeAnswers.)
+  if (isEmptyPracticeAnswers(answers)) {
+    return NextResponse.json(
+      { error: "That application is empty — nothing was judged. Fill in the form and submit again." },
+      { status: 400 },
+    );
   }
   const verdict = judgePracticeApplication(answers, new Date());
   const record = await addPracticeSubmission(access.user, answers, verdict);

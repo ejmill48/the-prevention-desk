@@ -162,6 +162,6 @@ npm run lint
 - PLUS grants paid-practice access (mirrors the migration's RLS policy);
   the Sim itself is PLUS / All-Access only.
 - FI-II guide "owner price" ($39) is the FI-I-guide-owner ladder item
-  (`fi2-guide-upgrade`); every cert also has a $99 System owner upgrade.
+  (`fi2-guide-upgrade`); every cert also has a $69 System owner upgrade.
   Ladder and bundle prices never stack with the PLUS 10% (they carry no
   `plusPrice`).

@@ -1,7 +1,7 @@
 import type { AttemptRecord, CertSlug } from "./types";
 
 /**
- * Desk Check readiness — the SERVER port of the static app's PDReadiness
+ * Tool Roll readiness — the SERVER port of the static app's PDReadiness
  * (files/app/app.js). AI Tutor Build Spec §2.2/§2.5: ONE implementation of
  * the readiness math, shared by the tutor and the profile, so the tutor can
  * never invent a sixth verdict. The verdict states are exactly the app's:
@@ -17,11 +17,19 @@ import type { AttemptRecord, CertSlug } from "./types";
  *    measured runs → "Early days"; below the line → "Not yet".
  *  - "Pace, not a promise" — the verdict reports standing, never odds.
  *
- * Parity adaptation: the app excludes PAUSED Exam Sims from "measured"
+ * Parity adaptation: the app excludes PAUSED Timed Runs from "measured"
  * runs. Server attempts are written at grade time — a paused, unfinished
  * sim is never submitted and never becomes a row — so every stored attempt
  * is a measured run. scripts/readiness-parity.mjs proves verdict / avg /
  * weakest / per-domain parity against PDReadiness on recorded run sets.
+ *
+ * One server-side fence the app never needed (Scenario 1 audit F-1,
+ * cured Oct 27, 2026): mode "inspection" attempts — Walk the Inspection
+ * walks over one fixed building whose key the first grade's review
+ * discloses — are NOT measured runs. They stay recorded and listed in
+ * the Tool Roll as "Field Inspection"; they never enter this math.
+ * lib/retention.ts paceHoldsFromAttempts carries the identical fence —
+ * the two must never drift.
  *
  * Pure functions over AttemptRecord[] — the caller loads the rows (the
  * tutor reads them through lib/attempts.server.ts, own-rows only).
@@ -46,9 +54,11 @@ export interface ReadinessDomain {
 
 export interface ReadinessSummary {
   cert: CertSlug | null;
-  /** Attempts considered (the input set, after any cert filter). */
+  /** Attempts considered (the input set, after any cert filter and
+   *  the inspection mode fence). */
   runs: number;
-  /** Runs counting toward the verdict — on the server, every graded run. */
+  /** Runs counting toward the verdict — on the server, every graded
+   *  non-inspection run. */
   measuredRuns: number;
   /** Per-domain mastery across measured runs, weakest first. */
   domains: ReadinessDomain[];
@@ -62,8 +72,17 @@ export interface ReadinessSummary {
 }
 
 function summarize(attempts: AttemptRecord[], cert: CertSlug | null): ReadinessSummary {
+  // The mode fence (Scenario 1 audit F-1, cured Oct 27, 2026): a Walk
+  // the Inspection walk replays one fixed, disclosed key, so it is a
+  // practice walk, not a measurement — excluded from the last-3
+  // average, the run counts, the best, and the per-domain mastery pool
+  // alike. The attempts themselves are untouched: they remain in the
+  // member's history and the profile Tool Roll as "Field Inspection".
+  //
   // Chronological, oldest first — the app's store appends in run order.
-  const runs = [...attempts].sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+  const runs = attempts
+    .filter((a) => a.mode !== "inspection")
+    .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
   const measured = runs;
 
   const agg = new Map<string, { correct: number; total: number }>();
@@ -96,7 +115,7 @@ function summarize(attempts: AttemptRecord[], cert: CertSlug | null): ReadinessS
   if (!runs.length) {
     verdict = "No runs yet";
     detail =
-      "Take an Exam System run or the Exam Sim and this turns into your Desk Check readout — per-domain mastery and a plain-language verdict.";
+      "Take an Exam System run or the Timed Run and this turns into your Tool Roll readout — per-domain mastery and a plain-language verdict.";
   } else if (measured.length < 3) {
     verdict = "Early days";
     detail = `Only ${measured.length} measured run${measured.length > 1 ? "s" : ""} in — the verdict firms up at 3 runs. Best so far: ${bestPct}%.`;
@@ -146,12 +165,12 @@ export function readinessOverall(attempts: AttemptRecord[]): ReadinessSummary {
 /**
  * The compact readiness block the tutor quotes. Deterministic text built
  * from the summary — the model receives THESE numbers and words, and the
- * verdict line is the Desk Check's own, never a fresh judgment.
+ * verdict line is the Tool Roll's own, never a fresh judgment.
  */
 export function readinessContext(summary: ReadinessSummary): string {
   const lines: string[] = [];
   lines.push(
-    `Desk Check readiness${summary.cert ? ` (${summary.cert})` : ""}: verdict "${summary.verdict}". ` +
+    `Tool Roll readiness${summary.cert ? ` (${summary.cert})` : ""}: verdict "${summary.verdict}". ` +
       `${summary.measuredRuns} measured run(s); last-3 average ${summary.last3Avg}%; best ${summary.bestPct}%.`,
   );
   if (summary.domains.length) {
@@ -161,6 +180,6 @@ export function readinessContext(summary: ReadinessSummary): string {
         ".",
     );
   }
-  lines.push(`Desk Check detail: ${summary.detail}`);
+  lines.push(`Tool Roll detail: ${summary.detail}`);
   return lines.join("\n");
 }

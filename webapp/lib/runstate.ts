@@ -12,7 +12,7 @@ import type { CertSlug, ExamRunState } from "./types";
 
 export const RUN_STATE_MODES = ["system", "sim"] as const;
 
-/** The Exam Sim's time limit — the single source the sim page renders
+/** The Timed Run's time limit — the single source the sim page renders
  *  with and the server anchors deadlines against (TDOC-2). */
 export const SIM_TIME_LIMIT_SEC = 2 * 60 * 60;
 /** Save-time clamp slack: a first save may legitimately land moments

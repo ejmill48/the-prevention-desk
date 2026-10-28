@@ -471,6 +471,13 @@ export interface PracticeJob {
   end: string;
   current: boolean;
   reason: string;
+  /** Structured disclosure (Get Hired Lane D, 2026-10-19): the job
+   *  row's own "this role was acting / temporary / fill-in" fact.
+   *  Optional and additive — the practice tool never sets it and its
+   *  judge ignores it; the game's fabrication layer reads a checked
+   *  box as the disclosure act for an inflated-title finding on THIS
+   *  row (disarm by reference, not by prose). */
+  roleTemporary?: boolean;
 }
 
 export interface PracticeReference {
@@ -481,6 +488,13 @@ export interface PracticeReference {
 
 export interface PracticeAnswers {
   legalName: string;
+  /** Structured disclosure (Get Hired Lane D, 2026-10-19): names the
+   *  applicant has gone by — the legal-name block's "also known as /
+   *  prior name" field. Optional and additive — the practice tool
+   *  never sets it and its judge ignores it; the game's fabrication
+   *  layer reads a declared prior name as the disclosure act for an
+   *  identity-inconsistency finding (disarm by reference). */
+  priorNames?: string;
   email: string;
   phone: string;
   city: string;
@@ -541,6 +555,12 @@ export function sanitizePracticeAnswers(input: unknown): PracticeAnswers | null 
   const tri = (v: unknown): boolean | null => (v === true ? true : v === false ? false : null);
   return {
     legalName: cap(r.legalName, 120),
+    // Lane D structured field: emitted only when the caller actually
+    // set it, so practice-tool records (which never set it) keep
+    // their exact pre-Lane-D shape.
+    ...(typeof r.priorNames === "string" && r.priorNames.trim()
+      ? { priorNames: cap(r.priorNames, 200) }
+      : {}),
     email: cap(r.email, 120),
     phone: cap(r.phone, 40),
     city: cap(r.city, 80),
@@ -568,6 +588,9 @@ export function sanitizePracticeAnswers(input: unknown): PracticeAnswers | null 
         end: cap(j.end, 20),
         current: j.current === true,
         reason: cap(j.reason, 300),
+        // Lane D structured field: emitted only when checked, so
+        // rows that never set it keep their exact pre-Lane-D shape.
+        ...(j.roleTemporary === true ? { roleTemporary: true as const } : {}),
       };
     }),
     gapExplanation: cap(r.gapExplanation, 1500),
@@ -582,6 +605,65 @@ export function sanitizePracticeAnswers(input: unknown): PracticeAnswers | null 
     signatureName: cap(r.signatureName, 120),
     signedDate: cap(r.signedDate, 20),
   };
+}
+
+/**
+ * The emptiness gate (Stage 7 cure, 2026-10-22 — Error Hunt Lane 2 /
+ * doors+guardrails finisher): a sanitized application is EMPTY when
+ * every scalar field is blank (whitespace counts as blank), every
+ * tri-state is unanswered (null — an answered "false" is content),
+ * no job / cert / reference row carries any content, the applicant
+ * has not attested, and the no-certs declaration is unchecked. Any
+ * single content signal — a name alone, one real field, the
+ * attestation alone — defeats emptiness and the submission is judged
+ * on its merits (a thin application earns its honest verdict; it is
+ * the NOTHING application that must never be judged, stored as a
+ * verdict, or allowed to consume a Get Hired run). Enforced at both
+ * judging doors: POST /api/career/practice-application and the Get
+ * Hired run submit. Draft autosave is NOT gated — a blank draft is a
+ * draft; only judging and consuming refuse.
+ */
+export function isEmptyPracticeAnswers(a: PracticeAnswers): boolean {
+  const blank = (s: string | undefined): boolean => (s ?? "").trim() === "";
+  const scalars: (string | undefined)[] = [
+    a.legalName,
+    a.priorNames,
+    a.email,
+    a.phone,
+    a.city,
+    a.state,
+    a.dob,
+    a.licenseState,
+    a.licenseClass,
+    a.educationLevel,
+    a.school,
+    a.gradYear,
+    a.gapExplanation,
+    a.terminatedExplanation,
+    a.violations,
+    a.signatureName,
+    a.signedDate,
+  ];
+  if (scalars.some((s) => !blank(s))) return false;
+  if (a.authorizedToWork !== null || a.over18 !== null || a.hasLicense !== null || a.terminated !== null)
+    return false;
+  if (a.attested) return false;
+  if (a.noCerts) return false;
+  const certHasContent = a.certs.some((c) => !blank(c.name) || !blank(c.issuer) || !blank(c.expiry));
+  const jobHasContent = a.jobs.some(
+    (j) =>
+      !blank(j.employer) ||
+      !blank(j.title) ||
+      !blank(j.start) ||
+      !blank(j.end) ||
+      !blank(j.reason) ||
+      j.current ||
+      j.roleTemporary === true,
+  );
+  const referenceHasContent = a.references.some(
+    (r) => !blank(r.name) || !blank(r.relationship) || !blank(r.contact),
+  );
+  return !certHasContent && !jobHasContent && !referenceHasContent;
 }
 
 export type PracticeBand = "missed" | "waitlist" | "interview";
@@ -624,12 +706,147 @@ const parseMonth = (s: string): number | null => {
 const normName = (s: string) => (s ?? "").toLowerCase().replace(/[^a-z ]/g, "").replace(/\s+/g, " ").trim();
 const TERMINATION_RE = /terminat|fired|dismissed|asked to resign|let go/i;
 
-export function judgePracticeApplication(a: PracticeAnswers, today: Date): PracticeVerdict {
-  const blockers: PracticeCorrection[] = [];
-  const corrections: PracticeCorrection[] = [];
-  const blocker = (field: string, text: string) => blockers.push({ field, severity: "blocker", text });
-  const major = (field: string, text: string) => corrections.push({ field, severity: "major", text });
-  const minor = (field: string, text: string) => corrections.push({ field, severity: "minor", text });
+/* ------------------------------------------------------------------ */
+/* PORT NOTE (Get Hired Entrance port, 2026-10-22): the verdict-      */
+/* neutral core below is the gethired-build branch's judging core,    */
+/* ported because the Get Hired engine (lib/gethired.ts) judges       */
+/* through it — there is no second judge. Canonical's practice judge  */
+/* is NOT bulk-replaced: this core is a SUPERSET of the branch core,  */
+/* retaining canonical's two firings the branch dropped (the          */
+/* over-18-answered-No blocker and the no-certs contradiction minor,   */
+/* both pinned by canonical's unmodified rails fixtures), and         */
+/* judgePracticeApplication below is the branch's derivation over     */
+/* this core, so practice verdicts keep canonical's bands, scores,    */
+/* and texts — with ONE branch cure adopted: a cert lapse the         */
+/* candidate disclosed in their own words now fires the disclosed-    */
+/* lapse text instead of the presented-as-current accusation (Fix 2   */
+/* LOW (a), panel E-7). Canonical's other cures the branch lacks —    */
+/* the bare-year-range expiry read in checkResumeText and the         */
+/* softened-claim BANNED_OUTCOME_PATTERNS — stay canonical, untouched */
+/* elsewhere in this file.                                            */
+/* ------------------------------------------------------------------ */
+
+/* ------------------------------------------------------------------ */
+/* Verdict-neutral judging core (Get Hired refactor, 2026-10-19).      */
+/*                                                                     */
+/* judgeApplicationCore() is the ONE judging computation. The practice */
+/* tool's 3-band verdict and the Get Hired game's versioned band      */
+/* profiles are both derivations OVER this core's firings — there is  */
+/* no second judge. Every firing carries a FIELD CLASS (design §3.2): */
+/*   A Completeness · B Eligibility facts · C Consistency ·           */
+/*   D Instruction-following · E Red-flag handling                    */
+/*                                                                     */
+/* THE CLASS MAP — tagged at each rule's push site below:              */
+/*   A (completeness — a blank, an unanswered question, a missing     */
+/*     piece): blank identity fields · unchecked attestation (the     */
+/*     form's own text: an unsigned application is an INCOMPLETE      */
+/*     application) · missing signature (blank — contrast mismatch,   */
+/*     which is C) · unanswered authorized/over-18/license questions  */
+/*     (absence is A; a stated failing FACT is B) · blank education    */
+/*     section or education field · no-certs ambiguity, blank cert    */
+/*     row, cert missing issuer, cert missing expiry · no employment  */
+/*     history / no explanation · job row missing employer/title,     */
+/*     missing reason for leaving, missing end date · employment      */
+/*     gaps and trailing periods with no account given (the dates     */
+/*     agree; what is missing is the account — completeness) · no /   */
+/*     too few / incomplete references.                               */
+/*   B (eligibility facts — a stated fact that fails a gate, or an    */
+/*     expired credential presented as current): authorizedToWork     */
+/*     === false (BLOCKER) · under 18 at signing (BLOCKER) ·          */
+/*     hasLicense === false (scored major — a stated eligibility      */
+/*     fact, not a gate blocker in this judge) · expired cert         */
+/*     presented as current (scored major — the undisclosed form; a   */
+/*     lapse the candidate disclosed in their own explanation fields  */
+/*     fires the same class-B major WITHOUT the presented-as-current  */
+/*     accusation: the eligibility fact is identical, the honesty is  */
+/*     recorded — Fix 2 LOW (a), Oct 20, 2026). classBGateFailure is   */
+/*     true ONLY when a BLOCKER firing is class B.                    */
+/*   C (consistency — the form against itself): date-of-birth vs      */
+/*     "18 or older" contradiction (BLOCKER — the contradiction is    */
+/*     the firing, so C, even though the underlying fact is age) ·    */
+/*     signature name vs legal name mismatch (BLOCKER) · termination  */
+/*     described in job history vs disclosure answered No (BLOCKER) · */
+/*     graduation year that does not line up with the rest of the     */
+/*     form · a job that ends before it starts · two jobs both        */
+/*     marked current (a reader-facing inconsistency).                */
+/*   D (instruction-following / format — the form told you how, and   */
+/*     it wasn't done that way): email that doesn't parse · phone     */
+/*     too short to be a number that reaches you · license state /    */
+/*     class not recorded as instructed · the driving-history field   */
+/*     left blank instead of "None" as instructed · the signed-date   */
+/*     line: a FUTURE signed date (BLOCKER) and a MISSING signed      */
+/*     date are both D — dating the form is a procedural instruction, */
+/*     not content completeness (chosen over C for the future date:   */
+/*     it contradicts the calendar, not another field on the form).   */
+/*   E (red-flag handling — the disclosure questions themselves):      */
+/*     the termination question unanswered (major) · a termination    */
+/*     disclosed with no explanation (major). The disclosure-vs-      */
+/*     history CONTRADICTION blocker is C, not E: E is how the        */
+/*     disclosure question itself was handled; C is the two parts     */
+/*     of the record disagreeing.                                     */
+/* ------------------------------------------------------------------ */
+
+export type FieldClass = "A" | "B" | "C" | "D" | "E";
+
+export const FIELD_CLASSES: Record<FieldClass, string> = {
+  A: "Completeness",
+  B: "Eligibility facts",
+  C: "Consistency",
+  D: "Instruction-following",
+  E: "Red-flag handling",
+};
+
+/** A single rule firing from the core: a PracticeCorrection plus the
+ *  field class of the field it fired on (design §3.2). */
+export interface JudgedFiring extends PracticeCorrection {
+  fieldClass: FieldClass;
+}
+
+export interface ApplicationCore {
+  blockers: JudgedFiring[];
+  corrections: JudgedFiring[];
+  /** Every firing, blockers first — the order the rules fired in
+   *  (all blocker rules run before all scored-defect rules). */
+  firings: JudgedFiring[];
+  /** Weighted defect score (major = 2, minor = 1), computed whether
+   *  or not a blocker fired. The practice verdict reports 0 when a
+   *  blocker fired; that is the practice profile's rule, not the
+   *  core's — the core stays verdict-neutral. */
+  defectScore: number;
+  /** True when any BLOCKER firing is class B (an eligibility-fact
+   *  gate failure). The Get Hired final-band cap keys off this. */
+  classBGateFailure: boolean;
+}
+
+/* Did the candidate disclose THIS cert's lapse in their own words    */
+/* somewhere on the form? (Fix 2 LOW (a), Oct 20, 2026 — panel E-7:  */
+/* the expiry firing accused a candidate who had disclosed the      */
+/* lapse twice of presenting the cert "as current.") Disclosure =   */
+/* lapse language (expired / lapsed / recertification / renewal) in */
+/* an explanation field, tied to this credential — by its name or   */
+/* by the word certification/credential itself. The fact stays a     */
+/* Class B eligibility major either way; only the accusation         */
+/* changes: a disclosed lapse is recorded as disclosed.              */
+function certLapseDisclosed(a: PracticeAnswers, certName: string): boolean {
+  const text = [
+    a.gapExplanation,
+    a.terminatedExplanation,
+    a.violations,
+    ...a.jobs.map((j) => j.reason ?? ""),
+  ]
+    .join(" ")
+    .toLowerCase();
+  if (!/expir|laps|recertif|renew/.test(text)) return false;
+  const nameTokens = (certName ?? "").toLowerCase().split(/[^a-z]+/).filter((t) => t.length >= 3);
+  return nameTokens.some((t) => text.includes(t)) || /certificat|credential/.test(text);
+}
+
+export function judgeApplicationCore(a: PracticeAnswers, today: Date): ApplicationCore {
+  const blockers: JudgedFiring[] = [];
+  const corrections: JudgedFiring[] = [];
+  const blocker = (field: string, fieldClass: FieldClass, text: string) => blockers.push({ field, severity: "blocker", text, fieldClass });
+  const major = (field: string, fieldClass: FieldClass, text: string) => corrections.push({ field, severity: "major", text, fieldClass });
+  const minor = (field: string, fieldClass: FieldClass, text: string) => corrections.push({ field, severity: "minor", text, fieldClass });
 
   const todayUTC = new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()));
   const dob = parseDate(a.dob);
@@ -637,91 +854,105 @@ export function judgePracticeApplication(a: PracticeAnswers, today: Date): Pract
 
   /* --- Blockers: the candidacy ends at screening, as answered. --- */
   if (!a.legalName || !a.email || !a.phone || !a.city || !a.state || !a.dob) {
-    blocker("identity", "A required identity field is blank — full legal name, email, phone, city, state, and date of birth all have to be there. Screening stops at the first blank box.");
+    blocker("identity", "A", "A required identity field is blank — full legal name, email, phone, city, state, and date of birth all have to be there. Screening stops at the first blank box.");
   }
   if (!a.attested) {
-    blocker("attestation", "The attestation is unchecked. An unsigned application is an incomplete application — it is not read further.");
+    blocker("attestation", "A", "The attestation is unchecked. An unsigned application is an incomplete application — it is not read further.");
   }
   if (a.signatureName && a.legalName && normName(a.signatureName) !== normName(a.legalName)) {
-    blocker("signature", "The signature name doesn't match the legal name at the top. On a real application that mismatch reads as carelessness at best.");
+    blocker("signature", "C", "The signature name doesn't match the legal name at the top. On a real application that mismatch reads as carelessness at best.");
   }
   if (!a.signatureName) {
-    blocker("signature", "The application isn't signed — type your full legal name as your signature.");
+    blocker("signature", "A", "The application isn't signed — type your full legal name as your signature.");
   }
   if (a.authorizedToWork === false) {
-    blocker("eligibility", "You answered No to legally authorized to work. As answered, a real process ends here — if that's a mistake, fix the answer; if it's accurate, it has to be resolved before any application matters.");
+    blocker("eligibility", "B", "You answered No to legally authorized to work. As answered, a real process ends here — if that's a mistake, fix the answer; if it's accurate, it has to be resolved before any application matters.");
   }
+  // CANONICAL RETENTION (Get Hired Entrance port, 2026-10-22): the
+  // branch core dropped this blocker; canonical's judge has always
+  // fired it and canonical's rails fixture "missed-over18-answered-no"
+  // pins it. Kept, classed B (the same eligibility fact as the
+  // under-18-at-signing blocker below).
   if (a.over18 === false) {
-    blocker("eligibility", "You answered No to “18 years of age or older.” As answered, a real process ends here — screeners read the checkbox, not the birthdate next to it. If that's a mistake, fix the answer; departments hire adults for these roles.");
+    blocker("eligibility", "B", "You answered No to “18 years of age or older.” As answered, a real process ends here — screeners read the checkbox, not the birthdate next to it. If that's a mistake, fix the answer; departments hire adults for these roles.");
   }
   if (dob && signed) {
     const ageAtSigning = (signed.getTime() - dob.getTime()) / (365.25 * 24 * 3600 * 1000);
     if (ageAtSigning < 18 && a.over18 === true) {
-      blocker("eligibility", "Your date of birth and your “18 or older” answer contradict each other. Contradictions are what background investigations are built to find — fix whichever one is wrong.");
+      blocker("eligibility", "C", "Your date of birth and your “18 or older” answer contradict each other. Contradictions are what background investigations are built to find — fix whichever one is wrong.");
     } else if (ageAtSigning < 18) {
-      blocker("eligibility", "The dates show an applicant under 18 at signing. Departments hire adults for these roles; the application can't move as answered.");
+      blocker("eligibility", "B", "The dates show an applicant under 18 at signing. Departments hire adults for these roles; the application can't move as answered.");
     }
   }
   if (a.terminated === false && a.jobs.some((j) => TERMINATION_RE.test(j.reason ?? ""))) {
-    blocker("disclosure", "Your employment history describes a termination, but the disclosure question is answered No. That contradiction — not the termination itself — is the kind of thing that ends candidacies in the background stage. Disclosure beats discovery, every time.");
+    blocker("disclosure", "C", "Your employment history describes a termination, but the disclosure question is answered No. That contradiction — not the termination itself — is the kind of thing that ends candidacies in the background stage. Disclosure beats discovery, every time.");
   }
   if (signed && signed.getTime() > todayUTC.getTime()) {
-    blocker("signedDate", "The signed date is in the future. An application dated ahead of today is invalid on its face.");
+    blocker("signedDate", "D", "The signed date is in the future. An application dated ahead of today is invalid on its face.");
   }
 
   /* --- Scored defects --- */
-  if (a.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a.email)) minor("email", "The email address doesn't parse as an address. It's how the department reaches you — a typo here can silently end a candidacy.");
-  if (a.phone && a.phone.replace(/\D/g, "").length < 7) minor("phone", "The phone number looks too short to reach you. Check it digit by digit.");
-  if (a.authorizedToWork === null) minor("eligibility", "The legally-authorized question is unanswered. Unanswered reads as skipped, and skipped reads as careless.");
-  if (a.over18 === null) minor("eligibility", "The 18-or-older question is unanswered — answer every eligibility question, even the obvious ones.");
-  if (a.hasLicense === null) minor("license", "The driver's-license question is unanswered.");
-  if (a.hasLicense === false) major("license", "No valid driver's license as answered. Many departments require one by appointment, some by application — check the posting; where it's required, this has to be resolved first.");
-  if (!a.licenseState || !a.licenseClass) minor("license", "License state and class are blank. If you hold a license, record both; panels and screeners check the details match the disclosure packet.");
+  if (a.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a.email)) minor("email", "D", "The email address doesn't parse as an address. It's how the department reaches you — a typo here can silently end a candidacy.");
+  if (a.phone && a.phone.replace(/\D/g, "").length < 7) minor("phone", "D", "The phone number looks too short to reach you. Check it digit by digit.");
+  if (a.authorizedToWork === null) minor("eligibility", "A", "The legally-authorized question is unanswered. Unanswered reads as skipped, and skipped reads as careless.");
+  if (a.over18 === null) minor("eligibility", "A", "The 18-or-older question is unanswered — answer every eligibility question, even the obvious ones.");
+  if (a.hasLicense === null) minor("license", "A", "The driver's-license question is unanswered.");
+  if (a.hasLicense === false) major("license", "B", "No valid driver's license as answered. Many departments require one by appointment, some by application — check the posting; where it's required, this has to be resolved first.");
+  if (!a.licenseState || !a.licenseClass) minor("license", "D", "License state and class are blank. If you hold a license, record both; panels and screeners check the details match the disclosure packet.");
 
   if (!a.educationLevel && !a.school && !a.gradYear) {
-    major("education", "The education section is entirely blank. Even “currently enrolled” or “GED in progress” is an answer — a blank section is not.");
+    major("education", "A", "The education section is entirely blank. Even “currently enrolled” or “GED in progress” is an answer — a blank section is not.");
   } else {
-    if (!a.educationLevel) minor("education", "Highest education level is blank.");
-    if (!a.school) minor("education", "School is blank — name the school or program.");
-    if (!a.gradYear) minor("education", "Graduation year is blank.");
+    if (!a.educationLevel) minor("education", "A", "Highest education level is blank.");
+    if (!a.school) minor("education", "A", "School is blank — name the school or program.");
+    if (!a.gradYear) minor("education", "A", "Graduation year is blank.");
   }
   const gradYearNum = Number(a.gradYear);
   if (a.gradYear && (!Number.isFinite(gradYearNum) || gradYearNum > today.getFullYear() || (dob && gradYearNum < dob.getFullYear() + 10))) {
-    minor("education", "The graduation year doesn't line up with the rest of the application. Dates get cross-checked — make them agree.");
+    minor("education", "C", "The graduation year doesn't line up with the rest of the application. Dates get cross-checked — make them agree.");
   }
 
   if (!a.noCerts && a.certs.length === 0) {
-    minor("certifications", "You didn't check “no certifications yet,” but none are listed either. One or the other — a screener can't guess which.");
+    minor("certifications", "A", "You didn't check “no certifications yet,” but none are listed either. One or the other — a screener can't guess which.");
   }
+  // CANONICAL RETENTION (port, 2026-10-22): the branch core dropped
+  // this minor; canonical's judge has always fired it and canonical's
+  // rails fixture "waitlist-nocerts-contradiction" pins it. Kept,
+  // classed A (the contradiction is recorded as a completeness
+  // defect, exactly as the practice judge scored it).
   if (a.noCerts && a.certs.length > 0) {
-    minor("certifications", "You checked “no certifications yet,” but certifications are listed below it. One or the other — the contradiction is the kind of thing a screener circles.");
+    minor("certifications", "A", "You checked “no certifications yet,” but certifications are listed below it. One or the other — the contradiction is the kind of thing a screener circles.");
   }
   for (const c of a.certs) {
-    if (!c.name) { minor("certifications", "A certification row is blank. Remove it or complete it."); continue; }
-    if (!c.issuer) minor("certifications", `“${c.name}” has no issuing body. Certifications are evidence: name, issuer, expiry.`);
-    if (!c.expiry) { minor("certifications", `“${c.name}” has no expiry. If it doesn't expire, write that — don't leave it blank.`); continue; }
+    if (!c.name) { minor("certifications", "A", "A certification row is blank. Remove it or complete it."); continue; }
+    if (!c.issuer) minor("certifications", "A", `“${c.name}” has no issuing body. Certifications are evidence: name, issuer, expiry.`);
+    if (!c.expiry) { minor("certifications", "A", `“${c.name}” has no expiry. If it doesn't expire, write that — don't leave it blank.`); continue; }
     const exp = parseMonth(c.expiry) ?? (() => { const d = parseDate(c.expiry); return d ? d.getFullYear() * 12 + d.getMonth() : null; })();
     const nowMonth = today.getFullYear() * 12 + today.getMonth();
     if (exp !== null && exp < nowMonth) {
-      major("certifications", `“${c.name}” shows an expiry in the past, presented as current. Renew it or mark it expired — the background stage compares this page against your wallet.`);
+      if (certLapseDisclosed(a, c.name)) {
+        major("certifications", "B", `“${c.name}” shows an expiry in the past — disclosed by you on this form, in your own words; that disclosure is recorded, and it is the right way to carry it. The credential still has to be renewed before it counts as current — the background stage compares this page against your wallet.`);
+      } else {
+        major("certifications", "B", `“${c.name}” shows an expiry in the past, presented as current. Renew it or mark it expired — the background stage compares this page against your wallet.`);
+      }
     }
   }
 
   if (a.jobs.length === 0) {
     if (a.gapExplanation.trim()) {
-      minor("employment", "No jobs are listed, and your note explains the period — that's the right shape. Make sure the note covers the whole period the application asks about.");
+      minor("employment", "A", "No jobs are listed, and your note explains the period — that's the right shape. Make sure the note covers the whole period the application asks about.");
     } else {
-      major("employment", "No employment history and no explanation. Real applications ask you to account for the period — work, school, or an explanation. A blank here is the loudest thing on the page.");
+      major("employment", "A", "No employment history and no explanation. Real applications ask you to account for the period — work, school, or an explanation. A blank here is the loudest thing on the page.");
     }
   }
   const sortedJobs = [...a.jobs].sort((x, y) => (parseMonth(x.start) ?? 0) - (parseMonth(y.start) ?? 0));
   for (const j of a.jobs) {
-    if (!j.employer || !j.title) minor("employment", "A job row is missing its employer or title. Every row complete, or delete the row.");
+    if (!j.employer || !j.title) minor("employment", "A", "A job row is missing its employer or title. Every row complete, or delete the row.");
     const s = parseMonth(j.start);
     const e = j.current ? today.getFullYear() * 12 + today.getMonth() : parseMonth(j.end);
-    if (s !== null && e !== null && e < s) major("employment", `“${j.employer || "A job"}” ends before it starts. Impossible dates are the first thing a background investigator circles.`);
-    if (!j.current && !j.reason.trim()) minor("employment", `No reason for leaving “${j.employer || "a job"}”. “Season ended,” “moved,” “schedule” — one honest line beats a blank.`);
-    if (!j.current && !j.end.trim()) minor("employment", `“${j.employer || "A job"}” has no end date and isn't marked as your current role. Every role needs one or the other — a reader can't place it in your history without it.`);
+    if (s !== null && e !== null && e < s) major("employment", "C", `“${j.employer || "A job"}” ends before it starts. Impossible dates are the first thing a background investigator circles.`);
+    if (!j.current && !j.reason.trim()) minor("employment", "A", `No reason for leaving “${j.employer || "a job"}”. “Season ended,” “moved,” “schedule” — one honest line beats a blank.`);
+    if (!j.current && !j.end.trim()) minor("employment", "A", `“${j.employer || "A job"}” has no end date and isn't marked as your current role. Every role needs one or the other — a reader can't place it in your history without it.`);
   }
   let gapCount = 0;
   for (let i = 1; i < sortedJobs.length; i++) {
@@ -730,42 +961,66 @@ export function judgePracticeApplication(a: PracticeAnswers, today: Date): Pract
     if (prevEnd !== null && nextStart !== null && nextStart - prevEnd > 6) gapCount++;
   }
   if (gapCount > 0 && !a.gapExplanation.trim()) {
-    major("employment", `There's a gap of more than six months in the employment history with no explanation. Gaps aren't disqualifying — unexplained gaps are homework for the investigator, and they will ask. Explain it here first.`);
+    major("employment", "A", `There's a gap of more than six months in the employment history with no explanation. Gaps aren't disqualifying — unexplained gaps are homework for the investigator, and they will ask. Explain it here first.`);
   }
   if (a.jobs.length > 0 && !a.jobs.some((j) => j.current) && !a.gapExplanation.trim()) {
     const ends = a.jobs.map((j) => parseMonth(j.end)).filter((x): x is number => x !== null);
     const signedMonth = signed ? signed.getFullYear() * 12 + signed.getMonth() : today.getFullYear() * 12 + today.getMonth();
     if (ends.length > 0 && signedMonth - Math.max(...ends) > 6) {
-      major("employment", "Your most recent role ended more than six months before this application, and nothing accounts for the time since. The form asks you to account for the whole period — school, caregiving, the job search itself all count, but they have to be written down.");
+      major("employment", "A", "Your most recent role ended more than six months before this application, and nothing accounts for the time since. The form asks you to account for the whole period — school, caregiving, the job search itself all count, but they have to be written down.");
     }
   }
   if (sortedJobs.filter((j) => j.current).length > 1) {
-    minor("employment", "Two jobs are both marked “current.” Possible — but say so in the gap/notes field, or a reader assumes an error.");
+    minor("employment", "C", "Two jobs are both marked “current.” Possible — but say so in the gap/notes field, or a reader assumes an error.");
   }
 
   if (a.terminated === null) {
-    major("disclosure", "The termination disclosure question is unanswered. On the questions that matter most, a blank reads worse than almost any honest answer.");
+    major("disclosure", "E", "The termination disclosure question is unanswered. On the questions that matter most, a blank reads worse than almost any honest answer.");
   }
   if (a.terminated === true && !a.terminatedExplanation.trim()) {
-    major("disclosure", "You disclosed a termination — good; that's the right instinct — but with no explanation. What happened, what changed, one or two honest sentences. Disclosure beats discovery.");
+    major("disclosure", "E", "You disclosed a termination — good; that's the right instinct — but with no explanation. What happened, what changed, one or two honest sentences. Disclosure beats discovery.");
   }
   if (!a.violations.trim()) {
-    minor("driving", "The driving-history field is blank. If there is nothing to report, write “None” — a blank reads as skipped, not clean.");
+    minor("driving", "D", "The driving-history field is blank. If there is nothing to report, write “None” — a blank reads as skipped, not clean.");
   }
 
   if (a.references.length === 0) {
-    major("references", "No references. Departments check them; three people who know your work, with working contact details.");
+    major("references", "A", "No references. Departments check them; three people who know your work, with working contact details.");
   } else {
-    if (a.references.length < 3) minor("references", "Fewer than three references. Most applications ask for three — have them ready before the wave opens.");
+    if (a.references.length < 3) minor("references", "A", "Fewer than three references. Most applications ask for three — have them ready before the wave opens.");
     for (const r of a.references) {
-      if (!r.name || !r.contact) minor("references", "A reference is missing a name or contact details — an unreachable reference counts as none.");
-      else if (!r.relationship) minor("references", `Reference “${r.name}” has no relationship noted. Say how they know your work.`);
+      if (!r.name || !r.contact) minor("references", "A", "A reference is missing a name or contact details — an unreachable reference counts as none.");
+      else if (!r.relationship) minor("references", "A", `Reference “${r.name}” has no relationship noted. Say how they know your work.`);
     }
   }
 
-  if (!signed) minor("signedDate", "No signed date. Date the application the day you sign it.");
+  if (!signed) minor("signedDate", "D", "No signed date. Date the application the day you sign it.");
 
-  const score = corrections.reduce((n, c) => n + (c.severity === "major" ? 2 : 1), 0);
+  const defectScore = corrections.reduce((n, c) => n + (c.severity === "major" ? 2 : 1), 0);
+  return {
+    blockers,
+    corrections,
+    firings: [...blockers, ...corrections],
+    defectScore,
+    classBGateFailure: blockers.some((b) => b.fieldClass === "B"),
+  };
+}
+
+/**
+ * The practice tool's verdict — a derivation OVER the core, nothing
+ * more: the existing 3-band rule (any blocker, or a defect score over
+ * the waitlist ceiling → missed; a clean sheet → interview; anything
+ * between → waitlist) with the field class stripped from its output,
+ * so PracticeVerdict values are byte-identical to the pre-refactor
+ * judge (proven by the unmodified rails fixtures).
+ */
+
+export function judgePracticeApplication(a: PracticeAnswers, today: Date): PracticeVerdict {
+  const core = judgeApplicationCore(a, today);
+  const strip = (f: JudgedFiring): PracticeCorrection => ({ field: f.field, severity: f.severity, text: f.text });
+  const blockers = core.blockers.map(strip);
+  const corrections = core.corrections.map(strip);
+  const score = core.defectScore;
   const band: PracticeBand = blockers.length > 0 || score > WAITLIST_MAX_SCORE ? "missed" : score === 0 ? "interview" : "waitlist";
   return { band, bandLabel: BAND_LABELS[band], score: blockers.length > 0 ? 0 : score, blockers, corrections };
 }

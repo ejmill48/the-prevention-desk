@@ -3,8 +3,20 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "The Profession — Getting In, and Staying In",
+  alternates: { canonical: "/profession" },
+  openGraph: {
+    title: "The Profession — Getting In, and Staying In",
+    description: "The Profession: the Desk's home for the career around the certifications — hiring, interviews, resumes, watch-outs, inspector careers, and a mental health briefing for first responders.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "The Profession — Getting In, and Staying In" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The Profession — Getting In, and Staying In",
+    description: "The Profession: the Desk's home for the career around the certifications — hiring, interviews, resumes, watch-outs, inspector careers, and a mental health briefing for first responders.",
+    images: ["/og-image.png"],
+  },
   description:
-    "The Profession: the Desk's home for the career around the certifications — hiring, interviews, resumes, watch-outs, inspector careers, and a mental health corner for first responders.",
+    "The Profession: the Desk's home for the career around the certifications — hiring, interviews, resumes, watch-outs, inspector careers, and a mental health briefing for first responders.",
 };
 
 export default function ProfessionPage() {
@@ -43,7 +55,7 @@ export default function ProfessionPage() {
           </article>
           <article className="card">
             <span className="status">Door two</span>
-            <h3>💚 Mental Health Corner</h3>
+            <h3>💚 Mental Health Briefing</h3>
             <p>
               A quiet corner of support and resources for first responders and the people who
               love them — gathered, plain, and free of selling. If you need help right now,
@@ -60,7 +72,7 @@ export default function ProfessionPage() {
               The Division is the Desk&apos;s free public shelf: Start Here pathways to FEMA
               Independent Study, CERT, CPR, and Stop The Bleed — pointers, not promises; the
               Desk issues no credential here. Kids Corner, the Division&apos;s family room,
-              is in preparation there. Nothing on a Division page is ever sold.
+              is open there. Nothing on a Division page is ever sold.
             </p>
             <p>
               <Link href="/start-here">Start Here →</Link>

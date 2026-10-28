@@ -16,6 +16,18 @@ import Link from "next/link";
  */
 export const metadata: Metadata = {
   title: "Cadet — Start Before the Start",
+  alternates: { canonical: "/cadet" },
+  openGraph: {
+    title: "Cadet — Start Before the Start",
+    description: "The Cadet hub: the Desk's door for people starting out — going to the academy, an EMT class coming up, how hiring actually works, and the free first steps. No cert yet? Start here.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Cadet — Start Before the Start" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Cadet — Start Before the Start",
+    description: "The Cadet hub: the Desk's door for people starting out — going to the academy, an EMT class coming up, how hiring actually works, and the free first steps. No cert yet? Start here.",
+    images: ["/og-image.png"],
+  },
   description:
     "The Cadet hub: the Desk's door for people starting out — going to the academy, an EMT class coming up, how hiring actually works, and the free first steps. No cert yet? Start here.",
 };
@@ -26,6 +38,20 @@ export default function CadetPage() {
       <section>
         <p className="cite">New to the fire service — start here</p>
         <h1 style={{ fontSize: "2.6rem", marginBottom: 10 }}>🎓 Cadet</h1>
+        {/* Emblem placement P05 (Placement Design §4): the Cadet emblem as
+            header art on a dark ground — dark grounds only, per the
+            adopted strike's clearance. */}
+        <div className="cadet-art">
+          <picture>
+            <source
+              type="image/webp"
+              srcSet="/brand/cadet-emblem-480.webp 480w, /brand/cadet-emblem-768.webp 768w, /brand/cadet-emblem.webp 992w"
+              sizes="(max-width: 900px) 92vw, 720px"
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element -- adopted Cadet emblem with generated WebP derivatives */}
+            <img src="/brand/cadet-emblem.png" alt="Cadet emblem — The Prevention Desk" width={992} height={783} />
+          </picture>
+        </div>
         <p className="lede">
           This is the door for the person who has no cert yet — maybe no class yet.
           Everything the Desk has for starting out lives behind this one door: what the
@@ -69,6 +95,18 @@ export default function CadetPage() {
             </p>
           </article>
           <article className="card">
+            <span className="status">🚪 The hiring game</span>
+            <h3 style={{ marginTop: 8 }}>I want to practice the hiring process itself</h3>
+            <p style={{ marginTop: 6, color: "var(--slate)" }}>
+              Get Hired is the run: a full practice application, judged and corrected
+              field by field, with the resume and the background packet built around it.
+              Practice for the real process — no hiring outcome is promised.
+            </p>
+            <p className="sample-cta">
+              <Link href="/get-hired">Get Hired — play the hiring game →</Link>
+            </p>
+          </article>
+          <article className="card">
             <span className="status">🧭 Still deciding</span>
             <h3 style={{ marginTop: 8 }}>I don&apos;t know yet</h3>
             <p style={{ marginTop: 6, color: "var(--slate)" }}>
@@ -103,7 +141,7 @@ export default function CadetPage() {
           </Link>
           <Link className="door" href="/qotd">
             <b>❓ The Daily Size-Up</b>
-            <span>One real exam question a day, the same on every desk — the free taste of the work.</span>
+            <span>One original exam-style question a day, the same on every desk — the free taste of the work.</span>
           </Link>
         </div>
       </section>
@@ -117,6 +155,10 @@ export default function CadetPage() {
           because this is where the career starts.
         </p>
         <div className="doorgrid" style={{ marginTop: 14 }}>
+          <Link className="door" href="/get-hired">
+            <b>🚪 Get Hired</b>
+            <span>The hiring run, door by door: the practice application, the resume, the packet — practice the process before it counts.</span>
+          </Link>
           <Link className="door" href="/profession">
             <b>🧭 The Profession</b>
             <span>The hub for the career itself: hiring, packets, boards — and staying in once you&apos;re in.</span>
@@ -152,8 +194,8 @@ export default function CadetPage() {
         <p style={{ marginTop: 16 }}>
           Exploring early — under 18, or looking for a young person in your life? The
           Division&apos;s <Link href="/start-here#kids-corner">Start Here</Link> page carries the
-          family shelf and the honest pointers, free and public, including Kids Corner,
-          in preparation. Accounts are for adults (18+). Kids Corner is free, needs no
+          family shelf and the honest pointers, free and public, including Kids Corner.
+          Accounts are for adults (18+). Kids Corner is free, needs no
           account, and collects no information from children.
         </p>
       </section>

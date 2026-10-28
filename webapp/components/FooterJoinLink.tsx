@@ -11,7 +11,7 @@ import { isCornerPath } from "@/lib/corner";
  * already see "Log out" in the header) and nothing until auth state is
  * known, so it never flashes at a member on first paint. Corner
  * stand-down (Sweep #2 L6-01, the FC-08 standard): never rendered on
- * Mental Health Corner routes, suppressed here in render code as well
+ * Mental Health Briefing routes, suppressed here in render code as well
  * as by its FooterChrome parent.
  */
 export default function FooterJoinLink() {

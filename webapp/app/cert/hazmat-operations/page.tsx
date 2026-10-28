@@ -2,6 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ProfileDoorLink from "@/components/ProfileDoorLink";
 import PracticalsCta from "@/components/PracticalsCta";
+import { HazmatMappingNote } from "@/components/HazmatMappingNote";
+import TrackCoin from "@/components/TrackCoin";
+import CertCover, { coverFor } from "@/components/CertCover";
+import DoorRow from "@/components/DoorRow";
+import { ScenicBand } from "@/components/ScenicBand";
+import PathwayDevice from "@/components/PathwayDevice";
 
 /**
  * HazMat Operations desk — IN DEVELOPMENT (Eric's ruling, Oct 17, 2026).
@@ -14,16 +20,29 @@ import PracticalsCta from "@/components/PracticalsCta";
  */
 export const metadata: Metadata = {
   title: "HazMat Operations — The Prevention Desk",
+  alternates: { canonical: "/cert/hazmat-operations" },
+  openGraph: {
+    title: "HazMat Operations — The Prevention Desk",
+    description: "HazMat Operations under NFPA 470 — operations core competencies plus mission-specific competencies (Chapter 7 lineage, the former NFPA 1072 operations content). What the credential is, who needs it, and how certification actually happens. The desk is open.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "HazMat Operations — The Prevention Desk" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "HazMat Operations — The Prevention Desk",
+    description: "HazMat Operations under NFPA 470 — operations core competencies plus mission-specific competencies (Chapter 7 lineage, the former NFPA 1072 operations content). What the credential is, who needs it, and how certification actually happens. The desk is open.",
+    images: ["/og-image.png"],
+  },
   description:
-    "HazMat Operations under NFPA 470 — operations core competencies plus mission-specific competencies (Chapter 7 lineage, the former NFPA 1072 operations content). What the credential is, who needs it, and how certification actually happens. The desk is open; its paid packets are in development.",
+    "HazMat Operations under NFPA 470 — operations core competencies plus mission-specific competencies (Chapter 7 lineage, the former NFPA 1072 operations content). What the credential is, who needs it, and how certification actually happens. The desk is open.",
 };
 
 export default function HazmatOperationsPage() {
   return (
     <>
       <div className="hero">
+        <PathwayDevice pathway="hazmat" edge="hazop" />
         <p className="qotd-domain" style={{ color: "#ffd9a0" }}>
-          NFPA 470 · Certification desk — paid packets in development
+          NFPA 470 · Certification desk
         </p>
         <h1>HazMat Operations</h1>
         <p className="lede">
@@ -31,6 +50,9 @@ export default function HazmatOperationsPage() {
           works to control them defensively — and the mission-specific, hands-on work built
           on top of that core.
         </p>
+        {/* S-4 (Family Law 5): no adopted emblem cover exists for this
+            desk, so the fire coin holds its display slot in the hero. */}
+        {coverFor("hazmat-operations") ? <CertCover slug="hazmat-operations" /> : <TrackCoin slug="hazmat-operations" />}
       </div>
 
       <div className="strip" aria-label="Desk facts">
@@ -40,7 +62,44 @@ export default function HazmatOperationsPage() {
         <span>Certification runs through your academy / state process</span>
       </div>
 
-      <section>
+      {/* DoorRow (Organization Pass, Oct 21, 2026): the desk door-index
+          strip (Oct 19 P2 pattern) for the standalone desks. */}
+      <DoorRow
+        label="On this desk"
+        doors={[
+          { href: "#certification", label: "The certification" },
+          { href: "#practicals", label: "Practicals" },
+          { href: "#lab", label: "Training Lab" },
+          { href: "#dispatch", label: "Ask the Desk" },
+          { href: "#next", label: "Next on your pathway" },
+        ]}
+      />
+      {/* Edition-checker door (Run #35, Oct 26, 2026): the checker's
+          NAMED HOME is every cert desk — this standalone desk carries
+          the same line as the [slug] desks, beneath its DoorRow. */}
+      <p style={{ margin: "2px 0 0" }}>
+        <Link className="doorlink" href="/edition-checker">
+          📅 Is this edition current? Check the edition your exam keys to →
+        </Link>
+      </p>
+
+      {/* Code Watch door (QA-06, Oct 26, 2026): the Watch's NAMED
+          HOME rides the checker door's line on every cert desk —
+          this standalone desk carries the same line as the [slug]
+          desks, beneath its checker door. */}
+      <p style={{ margin: "2px 0 0" }}>
+        <Link className="doorlink" href="/code-watch">
+          📰 The Code Watch — exam and code changes, dated as they land →
+        </Link>
+      </p>
+      {/* GEN-12 scenic band (placement of record, Oct 25, 2026): the
+          thermal view — reconnaissance reads heat before eyes can. */}
+      <ScenicBand
+        plate="g12-06-thermal"
+        alt="A thermal imaging view: a doorway blooming white and amber with heat, and a firefighter in turnout gear and SCBA kneeling at the threshold, seen from behind."
+        caption="Through the camera: heat reads before eyes can. Thermal imaging is part of the HazMat size-up."
+      />
+      <section id="certification">
         <h2>What this certification is</h2>
         <p className="lede" style={{ maxWidth: 680 }}>
           HazMat Operations builds directly on Awareness. Operations-level responders go to
@@ -96,7 +155,9 @@ export default function HazmatOperationsPage() {
         </p>
       </section>
 
-      <section style={{ paddingTop: 0 }}>
+      <HazmatMappingNote />
+
+      <section id="practicals" style={{ paddingTop: 0 }}>
         <h2>
           <span aria-hidden="true">🧰</span> Practicals — the hands-on half
         </h2>
@@ -111,85 +172,65 @@ export default function HazmatOperationsPage() {
           Safety fields. The written exam is only half of this credential; the stations
           are the half that ends evaluations early when a critical step is missed.
         </p>
-        <article className="card acc-hazop" style={{ marginTop: 16 }}>
-          <span className="badge">In development</span>
-          <h3>Skill Sheets — in development</h3>
-          <p>
-            The Desk is building Skill Sheets for this credential: station-by-station
-            objectives, the evaluator&apos;s step sequence, the critical-fail traps,
-            and a self-scoring rubric to rehearse against before skills day. They ship
-            only after the same accuracy review as our question banks.
-          </p>
-          <PracticalsCta
-            join={
-              <p>
-                <Link href="/signup?interest=hazmat-operations">Join the Desk List</Link>{" "}
-                for the launch notice.
-              </p>
-            }
-            member={
-              <p>
-                Members: Skill Sheets open in your library first — you are already on
-                the list. Watch <Link href="/profile">your library</Link> for launch
-                day.
-              </p>
-            }
-          />
-        </article>
+        {/* LAUNCH STATE (Gate-Off Readiness Ledger, Oct 26, 2026;
+            census item 12): the Skill Sheets "in development" card
+            stood here. Removed at gate-off — the practicals section
+            presents how the real evaluation runs, which is finished
+            content; the Sheets return when they exist. */}
         <p style={{ marginTop: 14 }}>
           Every desk&apos;s hands-on half, gathered in one place:{" "}
           <Link href="/practicals">Open the Practicals hub →</Link>
         </p>
       </section>
 
-      <section style={{ paddingTop: 0 }}>
+      <section id="lab" style={{ paddingTop: 0 }}>
         <h2>🧪 Training Lab — hands-on practice</h2>
         <div className="card" style={{ marginTop: 16 }}>
           <h3>Hands-on reps, on the Lab&apos;s engines</h3>
           <p>The Training Lab is the Desk&apos;s hands-on wing — labeling engines, gate circuits, and timed drills. This desk&apos;s hands-on half is the Practicals program above; the Lab&apos;s pathways (Firefighter, EMT, and Driver/Operator) train on the same engines: name the part, walk the system, put the call in the right shape.</p>
+          <p>
+            <b>New on this desk — the HazMat Photo ID Deck (Operations):</b> the full
+            placard table, container and marking reads with route conflicts, and the
+            wider ERG guide races.{" "}
+            <Link href="/cert/hazmat-operations/photo-id">Open the Photo ID Deck →</Link>
+          </p>
           <p>
             <Link href="/lab">Open the Training Lab →</Link>
           </p>
         </div>
       </section>
 
-      <section style={{ paddingTop: 0 }}>
-        <h2>🎓 Ask the Desk — the Desk&apos;s tutor</h2>
+      <section id="dispatch" style={{ paddingTop: 0 }}>
+        <h2>🎓 Talk to Dispatch — the Desk&apos;s tutor</h2>
         <div className="card" style={{ marginTop: 16 }}>
           <h3>Stuck on why an answer is right?</h3>
           <p>
-            <b>Ask the Desk</b> teaches only from the Desk&apos;s own questions, guides, and
-            glossary, shows the code section behind every answer, and re-reads your Desk
-            Check after each run. Free members get a taste; packet owners get a tutor for
-            their exam; PLUS gets the full coach.
+            <b>Talk to Dispatch</b> teaches only from the Desk&apos;s own questions, guides, and
+            glossary, shows the code section behind every answer wherever a code section governs, and re-reads your Desk
+            Check after each run. Free members get a taste on the six banked desks; packet
+            owners get a tutor for their exam; PLUS gets the full coach. This desk has no
+            bank yet, so it has no tutor scope yet — the tutor arrives with the bank.
           </p>
           <p>
             <ProfileDoorLink className="btn" href="/profile#ask-the-desk">
-              Ask the Desk →
+              Talk to Dispatch →
             </ProfileDoorLink>
           </p>
         </div>
       </section>
 
-      <section style={{ paddingTop: 0 }}>
-        <h2>The paid packets are in development</h2>
-        <article className="card acc-hazop">
-          <span className="status">Paid packets in development</span>
-          <h3>HazMat Operations paid packets — in development</h3>
-          <p>
-            The paid packets for this desk are being built; there is nothing to buy here
-            yet. Joining the Desk List gets you the launch notice the day these packets
-            open and first access when the banks ship — plus the free Daily Size-Up
-            from the live desks in the meantime. The Desk&apos;s HazMat build order:
-            the Awareness packets open first; these follow.
-          </p>
-          <p style={{ marginTop: 12 }}>
-            <Link className="btn" href="/signup?interest=hazmat-operations">
-              Join the Desk List
-            </Link>
-          </p>
-        </article>
-      </section>
+      {/* LAUNCH STATE (Gate-Off Readiness Ledger, Oct 26, 2026;
+          census item 12): the "paid packets are in development"
+          section stood here. Removed at gate-off under the
+          Completeness Law — the desk presents its finished content
+          (credential facts, the HAZWOPER mapping note, practicals).
+          The packets are a TAP→FINISH: Eric's accuracy pass on the
+          staged Operations packet starts their build, and the
+          section returns when packets exist to sell. Recorded
+          judgment call: the census offered FINISH-or-hide-the-door;
+          the desk-stays form was taken because the desk's remaining
+          content is finished and real — the seat may reverse it to
+          the literal door-hide with one route guard. */}
 
       <section style={{ paddingTop: 0 }}>
         <h2>⏱ Ten minutes or less — a complete session</h2>
@@ -219,7 +260,7 @@ export default function HazmatOperationsPage() {
         </div>
       </section>
 
-      <section style={{ paddingTop: 0 }}>
+      <section id="next" style={{ paddingTop: 0 }}>
         <h2>Next on your pathway</h2>
         <p className="lede" style={{ maxWidth: 680 }}>
           Operations completes the HazMat rungs of the recruit stack. It stands beside{" "}

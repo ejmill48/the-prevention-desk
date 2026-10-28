@@ -1,0 +1,70 @@
+# Proposed location in repo ejmill48/the-prevention-desk:
+#   .github/workflows/ci.yml
+#
+# Purpose: move the webapp's type-check, lint, and production build OFF the
+# local 2-core VM and onto GitHub Actions runners (Eric's ruling, Oct 27, 2026:
+# "Both — API overflow and build offload").
+#
+# Grounding (verified Oct 27, 2026 against the canonical tree):
+#   - build script: "node assemble.mjs && next build"
+#   - package-lock.json exists -> npm ci is usable
+#   - typescript ^5 + tsconfig.json -> tsc --noEmit works
+#   - lint script: "eslint" -> npm run lint
+#   - NO test runner/test files exist inside the webapp tree today,
+#     so this workflow deliberately has NO test step.
+#
+# Env posture: only NEXT_PUBLIC_* client values are wired, from GitHub repo
+# variables/secrets. Server-side secrets are intentionally NOT referenced.
+
+name: webapp-ci
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "webapp/**"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    paths:
+      - "webapp/**"
+      - ".github/workflows/ci.yml"
+
+concurrency:
+  group: webapp-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  typecheck-lint-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: webapp
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+      NEXT_PUBLIC_LS_STORE_ID: ${{ vars.NEXT_PUBLIC_LS_STORE_ID }}
+      NEXT_PUBLIC_LS_STORE_SLUG: ${{ vars.NEXT_PUBLIC_LS_STORE_SLUG }}
+      NEXT_PUBLIC_GOATCOUNTER_CODE: ${{ vars.NEXT_PUBLIC_GOATCOUNTER_CODE }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: webapp/package-lock.json
+
+      - name: Install dependencies (lockfile-exact)
+        run: npm ci
+
+      - name: Production build (assemble + next build)
+        run: npm run build
+
+      - name: Type-check
+        run: npx tsc --noEmit
+
+      - name: Lint
+        run: npm run lint

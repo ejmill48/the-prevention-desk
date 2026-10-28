@@ -78,7 +78,7 @@ function SkillsPracticals({ cert }: { cert: CertSlug }) {
           member={
             <p>
               Members: Skill Sheets open in your library first — you are already on the
-              list. <Link href="/profile">Watch your library</Link> for launch day.
+              list. <Link href="/profile#my-library">Watch My Career</Link> for launch day.
             </p>
           }
         />
@@ -151,7 +151,8 @@ function NonePracticals({ cert }: { cert: CertSlug }) {
         <h3>Job-skills practice: Spot the Violation</h3>
         <p>
           The Desk&apos;s field-inspection walkthrough game is practice for the job, not
-          for an exam station. The exam itself is drilled with reps — start with this
+          for an exam station. Its scenes run as a per-level deck for this credential
+          (FG-37 Split the Shelf). The exam itself is drilled with reps — start with this
           desk&apos;s free sample:
         </p>
         <p>
@@ -161,13 +162,13 @@ function NonePracticals({ cert }: { cert: CertSlug }) {
           join={
             <p>
               <Link href="/signup">Join the Desk List — free</Link> and the sample saves
-              to your library with your Desk Check report.
+              to your library with your Tool Roll report.
             </p>
           }
           member={
             <p>
-              Members: your sample results and Desk Check live in{" "}
-              <Link href="/profile">your library</Link>.
+              Members: your sample results and Tool Roll live in{" "}
+              <Link href="/profile#my-library">My Career</Link>.
             </p>
           }
         />
@@ -214,7 +215,7 @@ export function PathwayNext({ cert }: { cert: CertSlug }) {
           <Link href="/cert/driver-operator">Driver/Operator</Link> — the NFPA 1010
           apparatus credential (written bank in development at the Desk). With Firefighter 2 in hand,
           the inspector ladder also opens at{" "}
-          <Link href="/cert/fi1">ICC Fire Inspector 1</Link> — the prevention path. And if
+          <Link href="/cert/fi1">ICC Fire Inspector I</Link> — the prevention path. And if
           the stack isn&apos;t complete yet:{" "}
           <Link href="/cert/hazmat-awareness">HazMat Awareness</Link> (paid packets in development),{" "}
           <Link href="/cert/hazmat-operations">HazMat Operations</Link> (paid packets in development),
@@ -225,7 +226,7 @@ export function PathwayNext({ cert }: { cert: CertSlug }) {
       {cert === "emt" && (
         <p className="lede" style={{ maxWidth: 680 }}>
           Headed for prevention? The next rung is{" "}
-          <Link href="/cert/fi1">ICC Fire Inspector 1</Link>. On the firefighter path, the
+          <Link href="/cert/fi1">ICC Fire Inspector I</Link>. On the firefighter path, the
           HazMat rungs come next: <Link href="/cert/hazmat-awareness">HazMat Awareness</Link>{" "}
           (paid packets in development) and{" "}
           <Link href="/cert/hazmat-operations">HazMat Operations</Link> (paid packets in development).

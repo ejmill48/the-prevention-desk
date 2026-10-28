@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { GATE_COOKIE, gateToken, constantTimeEqual } from "@/lib/gate";
+import { recordAuthEvent } from "@/lib/observability.server";
 
 /**
  * POST /api/gate — the gate page's form target (gated soft launch,
@@ -10,6 +11,13 @@ import { GATE_COOKIE, gateToken, constantTimeEqual } from "@/lib/gate";
  * the visitor originally asked for. A wrong password bounces back to the
  * same page with a generic try-again flag; no detail about the failure
  * is ever returned.
+ *
+ * S-6/S-7 (Remediation, Oct 22, 2026): every attempt — success and
+ * failure alike — leaves a durable auth_events row through the
+ * observability seam. The row carries the outcome ONLY: never the
+ * submitted password, never the configured one, never a token.
+ * Recording never throws, so a failed write can never change the
+ * gate's answer.
  */
 export async function POST(request: Request) {
   const form = await request.formData().catch(() => null);
@@ -30,6 +38,15 @@ export async function POST(request: Request) {
     ]);
     ok = constantTimeEqual(presented, expected);
   }
+
+  await recordAuthEvent({
+    event: "gate-attempt",
+    outcome: ok ? "success" : "failure",
+    // Distinguishes a mistyped password from a gate that was never
+    // configured (the sitting's own misconfiguration signal) — the
+    // password itself is never a reason.
+    reason: ok ? null : configured ? "bad_password" : "gate_not_configured",
+  });
 
   if (!ok) {
     back.searchParams.set("e", "1");

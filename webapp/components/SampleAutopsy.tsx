@@ -7,7 +7,7 @@ import type { CertSlug } from "@/lib/types";
 /**
  * The published SAMPLE Run Autopsy (COMP2-2): the weak-spot artifact
  * from a real recorded run of the free sample — the same run behind
- * the sample Desk Check report (SampleReport) — labeled on the
+ * the sample Tool Roll report (SampleReport) — labeled on the
  * artifact itself so a screenshot carries its honesty with it.
  * Renders nothing for certs without a recorded run.
  */
@@ -32,7 +32,7 @@ export default function SampleAutopsy({ cert }: { cert: CertSlug }) {
         <span className="status">SAMPLE AUTOPSY</span>
         <h3 style={{ marginTop: 8 }}>🩺 Run Autopsy — your weak-spot report</h3>
         <p className="cite">
-          {CERTS[cert].name} · Free sample diagnostic · internal review run, {a.runDate} ·{" "}
+          {CERTS[cert].name} · Free sample diagnostic · sample run, {a.runDate} ·{" "}
           {a.score} of {a.total}
         </p>
         <p>
@@ -82,7 +82,7 @@ export default function SampleAutopsy({ cert }: { cert: CertSlug }) {
       </div>
       <figcaption className="cite" style={{ marginTop: 8 }}>
         A sample Run Autopsy from a real run of the free 15-question diagnostic — the same run
-        behind the sample Desk Check report above. Take the sample and your autopsy is built
+        behind the sample Tool Roll report above. Take the sample and your autopsy is built
         from your answers, miss by miss.
       </figcaption>
     </figure>

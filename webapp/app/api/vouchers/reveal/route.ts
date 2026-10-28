@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { getServerAccess } from "@/lib/entitlements.server";
-import { ownsProduct } from "@/lib/entitlements";
-import { revealVoucher, VOUCHER_BUNDLE_SLUG } from "@/lib/vouchers.server";
+import { ownsVoucherGrant, revealVoucher } from "@/lib/vouchers.server";
 
 /**
  * Reveal the signed-in buyer's own NREMT voucher code (migration 0005;
@@ -21,7 +20,7 @@ export async function POST() {
   if (!access.user) {
     return NextResponse.json({ error: "Sign in to reveal your voucher." }, { status: 401 });
   }
-  if (!ownsProduct(access.entitlements, VOUCHER_BUNDLE_SLUG)) {
+  if (!ownsVoucherGrant(access.entitlements)) {
     return NextResponse.json(
       { error: "That voucher belongs to the EMT Voucher Bundle, which this account doesn't own." },
       { status: 403 },

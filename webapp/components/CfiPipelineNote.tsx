@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { CFI_PRE_REBASE_LABEL } from "@/lib/certs";
 import type { CertSlug } from "@/lib/types";
 
 /**
@@ -19,14 +20,22 @@ export default function CfiPipelineNote({ cert }: { cert: CertSlug }) {
       className="card"
       style={{ borderLeft: "6px solid var(--ember)", marginTop: 16, marginBottom: 16 }}
     >
-      <span className="badge">PROGRAM UPDATE</span>
+      <span className="badge">PROGRAM UPDATE — PIPELINE PREP</span>
       <h3 style={{ marginTop: 8 }}>⏰ Who the CFI-I prep on this page is for</h3>
       <p>
         NFPA closed CFI-I to new applications on June 30, 2026. This prep serves candidates
         already accepted into the program (your 12-month completion window) and retesters. New
         to NFPA inspector certification? The current credential is the NFPA Certified Fire
-        Inspector (CFI) under NFPA 1030 — our CFI (1030) prep is in build;{" "}
-        <Link href="/signup">join the Desk List</Link> for its launch.
+        Inspector (CFI) under NFPA 1030 — its prep opens with the post-launch re-base;{" "}
+        <Link href="/signup?interest=cfi-1030">join the Desk List</Link> to be told when it
+        opens.{" "}
+        <Link href="/cert/cfi/bridge">Read the 1030 Bridge — what today&apos;s prep covers, and what it doesn&apos;t →</Link>
+      </p>
+      {/* The interim basis label (Review 002 Decision 1 — LABEL NOW,
+          Oct 26, 2026): the bank's basis stated on the surface, in
+          buyer words, in the estate's one verbatim sentence. */}
+      <p style={{ marginTop: 8 }}>
+        <b>{CFI_PRE_REBASE_LABEL}</b>
       </p>
       <p style={{ color: "var(--slate)", fontSize: 13, marginTop: 8 }}>
         Verified Oct 17, 2026 against NFPA&apos;s program pages.

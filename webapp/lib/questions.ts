@@ -1,5 +1,6 @@
 import type { CertSlug, PublicQuestion, Question } from "./types";
 import { stripFlagText } from "./citation";
+import { seededRandom } from "./quizrun";
 import { questionType } from "./tei";
 
 import fi1Data from "@/data/questions/fi1.json";
@@ -9,6 +10,9 @@ import ff1Data from "@/data/questions/ff1.json";
 import ff2Data from "@/data/questions/ff2.json";
 import emtData from "@/data/questions/emt.json";
 import fi2TimedData from "@/data/questions/fi2-timed.json";
+import qotdPoolIds from "@/data/qotd-pool.json";
+import ibcFi1Data from "@/data/questions/ibc-fi1.json";
+import ibcFi2Data from "@/data/questions/ibc-fi2.json";
 
 const BANKS: Record<CertSlug, Question[]> = {
   fi1: fi1Data as unknown as Question[],
@@ -28,13 +32,53 @@ export function bankFor(cert: CertSlug): Question[] {
   return BANKS[cert];
 }
 
-/** The FI-II timed bank (50) behind the PLUS Exam Sim. */
+/** The FI-II timed bank (102 since the IBC pool landing, Oct 22, 2026:
+ *  the original 50 + the 52 Eric-approved IBC pool items) behind the
+ *  PLUS Timed Run, which draws its ruled 50-question set from it. */
 export function timedBank(): Question[] {
   return TIMED_FI2;
 }
 
-export function bankForMode(cert: CertSlug, mode: "sample" | "system" | "sim"): Question[] {
+/** Run #33 (Oct 26, 2026) — the Code-Lookup Timed Run: a 10-question
+ *  speed drill scored on TIME-TO-CITE. Ten items at a 60-second budget
+ *  each = a 10-minute clock. The draw is a seeded shuffle of the mode
+ *  pool (bankForMode "cite") — a pure function of (pool, seed), so the
+ *  page's seed rebuilds the exact run, same discipline as the paid
+ *  sets' shuffles. No IBC quota is ruled for this drill; the pool's own
+ *  mix is the mix. */
+export const CITE_COUNT = 10;
+export const CITE_TIME_LIMIT_SEC = 600;
+
+export function assembleCiteDraw(pool: Question[], count: number, seed: number): Question[] {
+  const random = seededRandom(seed);
+  const items = [...pool];
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  return items.slice(0, Math.min(count, items.length));
+}
+
+/** The Sim taste set (TASTE F-1 / SALES-01): a fixed, labeled subset of
+ *  the FI-II timed bank — 10 of the Sim's 50, evenly spread across the
+ *  bank so the taste touches every domain the Sim does. Fixed by
+ *  construction (same pick everywhere) so the taste's review can never
+ *  reach beyond these 10 items. The spread runs over the ORIGINAL 50
+ *  timed items: the IBC pool landing (Oct 22, 2026) appended the 52
+ *  pool items after them in the bank, and the taste — a reviewed,
+ *  fixed set — does not re-derive over the grown bank. */
+export function simTasteBank(): Question[] {
+  return pickSpread(TIMED_FI2.slice(0, 50), 10, 0);
+}
+
+export function bankForMode(cert: CertSlug, mode: "sample" | "system" | "sim" | "simtaste" | "cite"): Question[] {
   if (mode === "sim") return TIMED_FI2;
+  if (mode === "simtaste") return simTasteBank();
+  // Run #33 (Oct 26, 2026) — the Code-Lookup Timed Run draws from the
+  // timed family: FI-II cites out of the same 102-item timed bank the
+  // Timed Run draws from; every other cert cites out of its full bank
+  // (FI-I's 139 — its IBC module items ride inside it).
+  if (mode === "cite") return cert === "fi2" ? TIMED_FI2 : BANKS[cert];
   // Sample grading covers exactly the 15 public sample questions. Returning
   // the full bank here would put all 50 answer keys + explanations into an
   // unauthenticated response — the other 35 questions are paid content.
@@ -62,16 +106,6 @@ export function toPublicSet(questions: Question[]): PublicQuestion[] {
   return questions.map(toPublic);
 }
 
-/** Small deterministic string hash (FNV-1a) — same input, same pick, everywhere. */
-function hashSeed(text: string): number {
-  let h = 0x811c9dc5;
-  for (let i = 0; i < text.length; i++) {
-    h ^= text.charCodeAt(i);
-    h = Math.imul(h, 0x01000193);
-  }
-  return h >>> 0;
-}
-
 /** Evenly-spaced deterministic pick of `count` items from a list. */
 function pickSpread<T>(items: T[], count: number, seed: number): T[] {
   if (count >= items.length) return [...items];
@@ -85,87 +119,51 @@ function pickSpread<T>(items: T[], count: number, seed: number): T[] {
 }
 
 /**
- * The free 15-question sample for a cert: drawn from the cert's bank
- * proportionally across its domains (largest-remainder allocation), and
- * deterministic — every visitor gets the same sample, like the static packs.
+ * THE FREE SAMPLE PACKS — PINNED SETS (Eric's ruling, Oct 23, 2026:
+ * "Make sure the free sample packs stay the same for the free
+ * viewers. I don't want someone to be able to keep getting new
+ * ones."). One fixed pack per cert — the same 15 questions for every
+ * free viewer, first visit or repeat, never rotated, never
+ * regenerated per person.
+ *
+ * The sets of record are the delivered packs: the packdata sidecars
+ * (tmp-build/packdata/<cert>.json) that both baked surfaces play
+ * verbatim — the static cert pages' embedded sets and the app
+ * artifact's DIAG packs are stem-for-stem identical to them. The
+ * IDs below are those packs, in pack order, resolved against the
+ * webapp banks (every pack item exists in its bank; three stems
+ * differ only by markdown asterisks the banks don't carry).
+ *
+ * This function previously DERIVED a 15 from the live bank
+ * (proportional allocation + seeded spread + an EMT pediatric
+ * floor): deterministic, but a DIFFERENT 15 from the delivered
+ * packs on every cert, and one bank edit away from drifting again.
+ * The derivation is retired. A pinned ID missing from a future bank
+ * is a bank-edit defect to census, never a cue to substitute
+ * another question — sampleFor simply serves what the pack holds.
  */
-export function sampleFor(cert: CertSlug, count = 15): Question[] {
-  // Single-answer items only — the same guard as the QOTD pool, for the
-  // same reason family: the free sample is a one-pick surface on every
-  // surface (the static packs draw from the masters' standard items only),
-  // and its published Desk Check report protocol is defined on
-  // single-answer picks. TEI items serve in the full-bank surfaces (Exam
-  // System / practice), where the engine renders and scores them.
-  const bank = BANKS[cert].filter((q) => questionType(q) === "single");
-  if (count >= bank.length) return [...bank];
-
-  const byDomain = new Map<string, Question[]>();
-  for (const q of bank) {
-    const list = byDomain.get(q.domain) ?? [];
-    list.push(q);
-    byDomain.set(q.domain, list);
-  }
-
-  const domains = [...byDomain.entries()];
-  const raw = domains.map(([, qs]) => (qs.length / bank.length) * count);
-  const alloc = raw.map((r) => Math.floor(r));
-  let remaining = count - alloc.reduce((a, b) => a + b, 0);
-  const byRemainder = domains
-    .map((_, i) => i)
-    .sort((a, b) => raw[b] - Math.floor(raw[b]) - (raw[a] - Math.floor(raw[a])));
-  for (const i of byRemainder) {
-    if (remaining <= 0) break;
-    if (alloc[i] < domains[i][1].length) {
-      alloc[i] += 1;
-      remaining -= 1;
-    }
-  }
-
-  const sample: Question[] = [];
-  domains.forEach(([domain, qs], i) => {
-    sample.push(...pickSpread(qs, alloc[i], hashSeed(`${cert}:${domain}`)));
-  });
-  if (cert === "emt") emtPediatricFloor(sample, bank);
-  return sample;
-}
+export const SAMPLE_PACK_IDS: Readonly<Record<CertSlug, readonly string[]>> = {
+  fi2: ["fi2-002", "fi2-003", "fi2-004", "fi2-007", "fi2-010", "fi2-016", "fi2-019", "fi2-020", "fi2-026", "fi2-030", "fi2-033", "fi2-037", "fi2-041", "fi2-044", "fi2-047"],
+  fi1: ["fi1-001", "fi1-004", "fi1-007", "fi1-010", "fi1-013", "fi1-016", "fi1-020", "fi1-023", "fi1-027", "fi1-030", "fi1-034", "fi1-037", "fi1-040", "fi1-043", "fi1-047"],
+  cfi: ["cfi-001", "cfi-002", "cfi-005", "cfi-007", "cfi-014", "cfi-017", "cfi-020", "cfi-023", "cfi-026", "cfi-029", "cfi-032", "cfi-036", "cfi-039", "cfi-043", "cfi-047"],
+  ff1: ["ff1-002", "ff1-015", "ff1-020", "ff1-028", "ff1-039", "ff1-053", "ff1-065", "ff1-072", "ff1-080", "ff1-092", "ff1-104", "ff1-116", "ff1-126", "ff1-134", "ff1-143"],
+  ff2: ["ff2-001", "ff2-003", "ff2-006", "ff2-008", "ff2-011", "ff2-013", "ff2-016", "ff2-018", "ff2-021", "ff2-023", "ff2-026", "ff2-031", "ff2-036", "ff2-041", "ff2-046"],
+  emt: ["emt-001", "emt-002", "emt-003", "emt-006", "emt-011", "emt-081", "emt-010", "emt-035", "emt-087", "emt-016", "emt-088", "emt-023", "emt-036", "emt-049", "emt-091"],
+};
 
 /**
- * EMT pediatric floor — the webapp twin of build_pack.py's gated swap
- * (Wave 2 integration, Oct 18, 2026; audit item L5-02). The composed
- * 150-item EMT bank carries 21 pediatric items (14.0%) — census by
- * composed-bank number: the Wave 1B strict set 6, 12, 19, 21, 27, 49,
- * 55, 57, 69, 75, 80, 82, 86, 89 plus 45 (pediatric patient involved) and
- * the Wave 2 additions 100, 108, 111, 116, 118, 127. The natural spread
- * draw put one pediatric item in this sample; the floor is 2, reached by
- * swapping in the earliest undrawn pediatric item of a domain for a
- * same-domain, non-pediatric donor (same answer key preferred), which
- * preserves the sample's per-domain allocation exactly. Deterministic.
+ * The free 15-question sample for a cert: the pinned pack above, in
+ * pack order. Every visitor gets the same sample — it IS the pack,
+ * not a draw from the bank.
  */
-const EMT_PEDIATRIC_IDS: ReadonlySet<string> = new Set(
-  [6, 12, 19, 21, 27, 45, 49, 55, 57, 69, 75, 80, 82, 86, 89,
-   100, 108, 111, 116, 118, 127].map((n) => `emt-${String(n).padStart(3, "0")}`),
-);
-
-function emtPediatricFloor(sample: Question[], bank: Question[]): void {
-  const isPed = (q: Question) => EMT_PEDIATRIC_IDS.has(q.id);
-  let have = sample.filter(isPed).length;
-  if (have >= 2) return;
-  const inSample = new Set(sample.map((q) => q.id));
-  for (const cand of bank) {
-    if (have >= 2) break;
-    if (!isPed(cand) || inSample.has(cand.id)) continue;
-    const donors = sample
-      .map((q, i) => ({ q, i }))
-      .filter(({ q }) => q.domain === cand.domain && !isPed(q))
-      .sort((a, b) =>
-        Number(a.q.answerIndex !== cand.answerIndex) - Number(b.q.answerIndex !== cand.answerIndex)
-        || b.i - a.i);
-    if (donors.length === 0) continue;
-    sample[donors[0].i] = cand;
-    inSample.add(cand.id);
-    have += 1;
-  }
+export function sampleFor(cert: CertSlug, count = 15): Question[] {
+  const byId = new Map(BANKS[cert].map((q) => [q.id, q]));
+  const pack = SAMPLE_PACK_IDS[cert]
+    .map((id) => byId.get(id))
+    .filter((q): q is Question => q !== undefined);
+  return pack.slice(0, count);
 }
+
 
 /** Domains present in a cert bank, in bank order. */
 export function domainsFor(cert: CertSlug): string[] {
@@ -188,7 +186,7 @@ export function certOfQuestion(id: string): CertSlug | null {
   return QUESTION_BY_ID.get(id)?.cert ?? null;
 }
 
-/** Is this id a timed-bank (Exam Sim) question? */
+/** Is this id a timed-bank (Timed Run) question? */
 export function isSimQuestion(id: string): boolean {
   return TIMED_FI2.some((q) => q.id === id);
 }
@@ -273,43 +271,55 @@ export function sha256Hex(input: string): string {
  * site, the app, and the webapp on the same day. This implementation must
  * match tmp-build/qotd_pool.py (the canonical generator) EXACTLY:
  *
- * - Pool: all UNFLAGGED questions from the six banks, in Eric's cert order
- *   (ff1, emt, ff2, fi1, fi2, cfi), bank order within a cert. The pool is
- *   DERIVED from the bank data at runtime — no N is hard-coded. N was 209,
- *   then 214 (a generator block-splitter artifact, fixed at the source),
- *   and was 300 from the evening of Oct 16, 2026, when all 86 VERIFY flags
- *   were resolved and cleared across the masters. N was 390 after the
- *   Oct 17, 2026 Packet Integration grew the banks (FF-I 100, EMT 90),
- *   and is 480 since the Oct 18, 2026 Wave 2 Integration grew FF-I to 150
- *   and EMT to 150 — the pool counts EMT's 130 single-answer items only;
- *   its 20 TEI items stay out under the single-only guard below. If flags
- *   return to the data, N shrinks and picks re-anchor — that is the
- *   designed behavior, logged on the static side.
+ * - Pool: PINNED to the canonical master pool — data/qotd-pool.json, the
+ *   generator's unflagged master-bank questions as an ordered list of
+ *   question ids (Eric's cert order ff1, emt, ff2, fi1, fi2, cfi; bank
+ *   order within a cert; EMT's 20 TEI items out under the generator's
+ *   single-answer rule), PLUS — since the Fork 1 re-pin (Eric's ruling,
+ *   Oct 25, 2026: GROW the pool, take no slots from the pinned master) —
+ *   the IBC module pools of record appended beyond the master: FI-I IBC
+ *   44 + FI-II IBC 85, all eric-approved and unflagged. N = 609 — by the
+ *   pin, not by derivation. History: the pool was derived from the live banks at
+ *   runtime through Oct 21, 2026, which silently broke the invariant
+ *   when bank growth landed (FI-I +44 IBC and FF-II +49 growth items
+ *   took the derived pool to 618 while the canonical master pool stayed
+ *   480 — Panel 3 finding P1-1, Oct 22, 2026: the webapp and the baked
+ *   master served different questions the same day). The pin restores
+ *   one-question-everywhere by construction: bank growth can no longer
+ *   move the pool. The pool changes only by a deliberate re-pin —
+ *   re-run the canonical generator over the masters, re-map stems to
+ *   ids, replace the file, and re-run scripts/check-qotd-pool.mjs.
  * - day = floor(unix_seconds / 86400) (UTC day number).
  * - pick(day) = POOL[ ((day - EPOCH) * STEP) mod N ]; STEP = 89 is coprime
- *   with 480 (and was with 390 and 300), so the draw cycles the full pool
- *   before repeating.
- * - Verification anchors: day 20742 → pool[0] = FF-I unity of command
- *   (unchanged under every pool size — the archive's first entry). Under
- *   N = 300, day 20743 (2026-10-17 UTC) drew pool[89] = EMT, stem begins
- *   "During a delivery at home, you see a loop of umbilical cord…"; under
- *   N = 390 and N = 480 the same day draws pool[89] inside the enlarged
- *   FF-I bank — the archive names the question actually served each day.
+ *   with 609 (and was with 480, 390 and 300), so the draw cycles the full
+ *   pool before repeating.
+ * - Verification anchors: day 20742 → pool[0] = ff1-001, FF-I unity of
+ *   command (unchanged under every pool size — the archive's first
+ *   entry); day 20748 (2026-10-22 UTC) → pool[534 mod 609 = 534] =
+ *   fi2-ibc-011 — under N = 480 this day picked ff1-055; a deliberate
+ *   re-pin re-derives every day's pick from the standing formula, and
+ *   the anchor restates with the pin. scripts/check-qotd-pool.mjs
+ *   re-proves the pin (609 ids, order, anchors, full-cycle draw) on
+ *   demand.
  */
 export const QOTD_EPOCH = 20742; // UTC day number of 2026-10-16
 export const QOTD_STEP = 89;
-const QOTD_CERT_ORDER: CertSlug[] = ["ff1", "emt", "ff2", "fi1", "fi2", "cfi"];
 
-export const QOTD_POOL: Question[] = QOTD_CERT_ORDER.flatMap((slug) =>
-  // Single-answer items only: the QOTD card renders one-pick options and
-  // grades against answerIndex, so a TEI item in the pool would render
-  // unanswerable. Since the Wave 2 Integration (Oct 18, 2026) the EMT
-  // bank carries 20 TEI items and this guard removes exactly those 20:
-  // the pool is the corpus's 480 single-answer items, STEP 89 re-proven
-  // coprime at N = 480 with the full-cycle draw verified. TEI items stay
-  // OUT of the pool until a future pass deliberately brings them in.
-  BANKS[slug].filter((q) => !q.flagged && questionType(q) === "single"),
+const QOTD_BY_ID = new Map<string, Question>(
+  Object.values(BANKS).flatMap((bank) => bank.map((q) => [q.id, q] as const)),
 );
+// Fork 1 re-pin (Oct 25, 2026): the pool's IBC appendix resolves from the
+// module pools of record — the main BANKS registry stays the six master
+// banks, so the appendix items join the id index here.
+for (const q of [...(ibcFi1Data as unknown as Question[]), ...(ibcFi2Data as unknown as Question[])]) {
+  QOTD_BY_ID.set(q.id, q);
+}
+
+export const QOTD_POOL: Question[] = (qotdPoolIds as string[]).map((id) => {
+  const q = QOTD_BY_ID.get(id);
+  if (!q) throw new Error(`qotd-pool.json names unknown question id: ${id}`);
+  return q;
+});
 
 export function qotdDayNumber(date: Date = new Date()): number {
   return Math.floor(date.getTime() / 86_400_000);

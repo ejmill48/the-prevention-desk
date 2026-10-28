@@ -1,0 +1,176 @@
+import { LIBRARY_KEYS } from "./library.js";
+/**
+ * Member-library data discipline (rank 8: VDOC-1 / VDOC-2 / MDOC-8).
+ * Pure shape + honesty rules shared by the /api/member routes, the
+ * grade route, and the profile/library UI — the same pattern as
+ * lib/runstate.ts: the wire is never trusted, junk is dropped field
+ * by field, and a figure that can't be sourced is never manufactured.
+ */
+/* VDOC-1 — practice time ------------------------------------------------ */
+/** Per-question dwell cap: the engine measures seconds a question was
+ *  on screen; a question left open through a shift break would
+ *  otherwise book hours nobody studied. One hour per question is the
+ *  honest ceiling — anything past it is idle time, not practice. */
+export const DWELL_CAP_PER_QUESTION_SEC = 3600;
+/** Whole-run cap (8 h): a single graded run cannot book more. */
+export const DWELL_CAP_PER_RUN_SEC = 8 * 3600;
+/**
+ * The run's measured practice time from the engine's dwell map
+ * (questionId → seconds on screen). Only entries for questions the
+ * run actually graded count — the caller passes the graded id set,
+ * so a payload can't inflate the figure with invented ids. Returns
+ * null when no usable dwell arrived: the attempt then carries NO
+ * duration, and the profile's practice-time figure simply excludes
+ * it (never zero-filled, never estimated).
+ */
+export function durationFromDwell(dwell, gradedQuestionIds) {
+    if (!dwell || typeof dwell !== "object" || Array.isArray(dwell))
+        return null;
+    let total = 0;
+    let counted = 0;
+    for (const [qid, raw] of Object.entries(dwell)) {
+        if (!gradedQuestionIds.has(qid))
+            continue;
+        if (typeof raw !== "number" || !Number.isFinite(raw) || raw <= 0)
+            continue;
+        total += Math.min(raw, DWELL_CAP_PER_QUESTION_SEC);
+        counted++;
+    }
+    if (counted === 0)
+        return null;
+    return Math.min(Math.round(total), DWELL_CAP_PER_RUN_SEC);
+}
+/** Sum ONLY the attempts that carry a real measurement. */
+export function practiceTimeSummary(attempts) {
+    let totalSeconds = 0;
+    let timedRuns = 0;
+    for (const a of attempts) {
+        if (typeof a.durationSeconds === "number" && a.durationSeconds > 0) {
+            totalSeconds += a.durationSeconds;
+            timedRuns++;
+        }
+    }
+    return { totalSeconds, timedRuns };
+}
+/** "2 h 14 min" / "47 min" / "35 sec" — plain, no false precision. */
+export function formatDuration(totalSeconds) {
+    const s = Math.max(0, Math.round(totalSeconds));
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    if (h > 0)
+        return m > 0 ? `${h} h ${m} min` : `${h} h`;
+    if (m > 0)
+        return `${m} min`;
+    return `${s} sec`;
+}
+/* VDOC-2 — favorites ---------------------------------------------------- */
+/** A favorite key is valid only if it names a real catalog item. */
+export function sanitizeFavoriteKey(raw) {
+    if (typeof raw !== "string")
+        return null;
+    const key = raw.trim();
+    return LIBRARY_KEYS.has(key) ? key : null;
+}
+/* MDOC-8 — member-entered dates ----------------------------------------- */
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+export function isDateString(raw) {
+    if (typeof raw !== "string" || !DATE_RE.test(raw))
+        return false;
+    const d = new Date(`${raw}T12:00:00`);
+    return !Number.isNaN(d.getTime());
+}
+export function sanitizeMemberDateInput(raw) {
+    if (!raw || typeof raw !== "object")
+        return null;
+    const { name, kind, date } = raw;
+    if (typeof name !== "string")
+        return null;
+    const cleanName = name.trim().replace(/\s+/g, " ").slice(0, 80);
+    if (!cleanName)
+        return null;
+    if (kind !== "certification" && kind !== "training")
+        return null;
+    if (!isDateString(date))
+        return null;
+    return { name: cleanName, kind, date };
+}
+/** In-product reminder window: a date earns a "coming up" flag at 30
+ *  days out (MDOC-8's date-keyed reminders, in-product form). */
+export const REMINDER_WINDOW_DAYS = 30;
+export function daysUntil(dateStr, todayStr) {
+    const a = new Date(`${dateStr}T12:00:00`).getTime();
+    const b = new Date(`${todayStr}T12:00:00`).getTime();
+    return Math.round((a - b) / 86_400_000);
+}
+export function reminderState(dateStr, todayStr) {
+    const d = daysUntil(dateStr, todayStr);
+    if (d < 0)
+        return "past";
+    if (d <= REMINDER_WINDOW_DAYS)
+        return "soon";
+    return "later";
+}
+/** Local-day string (YYYY-MM-DD) — the house day math (lib/retention). */
+export function todayLocalStr(now = new Date()) {
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+}
+/* Exam editions (Exam-Edition Tab, Oct 19, 2026) ------------------------- */
+/**
+ * THE FENCE: which certs may carry a declared edition at all. An
+ * edition tab ships ONLY where two exam editions are verified live
+ * (ET-1/ET-3, ICC 2024 Exam Transition protocol). Today that is FI-I
+ * alone: Exam 66 lists in both the 2021 and 2024 code years (verified,
+ * ICC store + Catalog). FI-II's 2024 listing is UNVERIFIED — it gets
+ * NO tab and NO edition until ET-1 verifies it; every other desk
+ * likewise. Extending this map is the whole code change a future desk
+ * needs, and it must cite the verification that earned it.
+ */
+export const EDITIONS_BY_CERT = {
+    fi1: ["2021", "2024"],
+};
+/** Unset reads as 2021 everywhere: the desk exactly as it stands. */
+export const DEFAULT_EDITION = "2021";
+/** localStorage key for a visitor's pick, per cert — the same key on
+ *  the static site, the app, and the webapp (one origin in
+ *  production), so a pick made anywhere carries into signup. */
+export function editionStorageKey(cert) {
+    return `pd_edition_${cert}`;
+}
+export function isExamEdition(raw) {
+    return raw === "2021" || raw === "2024";
+}
+/** Drop everything that isn't a fenced cert carrying a listed
+ *  edition. Used on every boundary: signup metadata, API payloads,
+ *  stored profile reads, localStorage mirrors. */
+export function sanitizeExamEditions(raw) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw))
+        return {};
+    const out = {};
+    for (const [cert, edition] of Object.entries(raw)) {
+        const allowed = EDITIONS_BY_CERT[cert];
+        if (allowed && isExamEdition(edition) && allowed.includes(edition)) {
+            out[cert] = edition;
+        }
+    }
+    return out;
+}
+/** One tab selection off the wire: { cert, edition }, fenced. */
+export function sanitizeEditionSelection(raw) {
+    if (!raw || typeof raw !== "object")
+        return null;
+    const { cert, edition } = raw;
+    if (typeof cert !== "string" || !isExamEdition(edition))
+        return null;
+    const allowed = EDITIONS_BY_CERT[cert];
+    if (!allowed || !allowed.includes(edition))
+        return null;
+    return { cert: cert, edition };
+}
+/** The edition a surface must name for this member + cert: the
+ *  declared one, or the 2021 default posture when unset. */
+export function editionFor(editions, cert) {
+    return editions[cert] ?? DEFAULT_EDITION;
+}

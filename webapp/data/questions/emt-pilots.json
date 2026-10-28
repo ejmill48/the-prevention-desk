@@ -1,0 +1,2622 @@
+[
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Neurologic assessment; Glasgow Coma Scale.",
+  "domain": "Secondary Assessment",
+  "explanation": "GCS eye opening scores the best response: 4 spontaneous, 3 to speech, 2 to pain, 1 none. His eyes open only when a painful stimulus is applied, so the eye component is 2 — recorded and reported as part of the total score and, just as importantly, re-checked on reassessment for change.",
+  "flagged": false,
+  "id": "emt-draft-001",
+  "options": [
+   "4 — opens spontaneously",
+   "3 — opens to speech",
+   "2 — opens to pain",
+   "1 — no eye opening"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "You are assessing a patient who was struck in the head with a bottle. He does not open his eyes when you speak to him, but when you apply a trapezius squeeze, his eyes open. On the Glasgow Coma Scale, his eye-opening score is:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Neurologic assessment; Glasgow Coma Scale.",
+  "domain": "Secondary Assessment",
+  "explanation": "Add the best of each component: eyes open to speech = 3, confused conversation = 4, localizes pain = 5. The total is 12 — a moderate-range score that belongs in the radio report and on the chart, and that you trend: a falling GCS is one of the earliest objective warnings of a worsening brain injury.",
+  "flagged": false,
+  "id": "emt-draft-002",
+  "options": [
+   "9",
+   "10",
+   "12",
+   "14"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A fall patient opens her eyes when you speak to her, carries on a conversation but is confused about where she is, and pulls her arm away from a painful stimulus by localizing toward it with the other hand. Her total Glasgow Coma Scale score is:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Chest trauma; secondary assessment.",
+  "domain": "Secondary Assessment",
+  "explanation": "Air under pressure in the chest collapses the lung and squeezes the great veins, so venous return falls and the neck veins distend while breath sounds vanish on the injured side. Distended neck veins plus absent unilateral breath sounds in a chest-trauma patient is the classic assessment picture of a tension pneumothorax — a load-and-go finding that goes in the report immediately.",
+  "flagged": false,
+  "id": "emt-draft-003",
+  "options": [
+   "A simple rib fracture",
+   "A tension pneumothorax",
+   "An allergic reaction",
+   "A fractured clavicle"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "During the neck portion of a rapid trauma assessment on a driver with chest injuries, you find distended neck veins, and your partner reports breath sounds are absent on the patient's left side. Taken together, these findings most strongly suggest:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Neurologic assessment; head trauma.",
+  "domain": "Secondary Assessment",
+  "explanation": "Pupils should be equal, round, and reactive to light. A single dilated, unreactive pupil in a head-injured patient is a late and serious sign of rising intracranial pressure compressing the third cranial nerve — possible herniation. It raises the transport priority, belongs in the hospital notification, and is rechecked on every reassessment.",
+  "flagged": false,
+  "id": "emt-draft-004",
+  "options": [
+   "A normal variation found in most adults",
+   "An eye injury on the opposite side",
+   "Rising pressure inside the skull affecting the nerve that controls the pupil",
+   "A reaction to the oxygen he is receiving"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A patient with a severe head injury has one pupil that is noticeably larger than the other and does not constrict when you shine a light in that eye. The other pupil reacts normally. This finding indicates:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Respiratory assessment; breath sounds.",
+  "domain": "Secondary Assessment",
+  "explanation": "Stridor is the harsh, high-pitched inspiratory sound of a narrowed upper airway — the sound in croup and partial upper-airway obstruction. Wheezes are musical sounds from narrowed lower airways, crackles are fluid sounds in the small airways, and rhonchi are rattling sounds from secretions in larger airways. Naming the sound correctly in the report tells the hospital which airway problem is coming.",
+  "flagged": false,
+  "id": "emt-draft-005",
+  "options": [
+   "Crackles; lower",
+   "Rhonchi; upper",
+   "Wheezing; lower",
+   "Stridor; upper"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Listening to a toddler with a barky cough, you hear a harsh, high-pitched crowing sound each time he breathes in. That sound is called ________, and it is produced in the ________ airway.",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Reassessment; musculoskeletal assessment.",
+  "domain": "Secondary Assessment",
+  "explanation": "Reassessment exists to check interventions, not just the patient. Distal pulse, motor function, and sensation are checked before and after splinting precisely because a splint that is too tight — or swelling inside it — can strangle circulation. Cool, pale, tingling fingers after splinting mean loosen and readjust the splint, recheck distal function, and note the times.",
+  "flagged": false,
+  "id": "emt-draft-007",
+  "options": [
+   "The expected course of a healing fracture",
+   "A splint that is compromising circulation and needs to be loosened and rechecked",
+   "A new allergic reaction to the splint material",
+   "A sign that the fracture is worse than first thought and nothing can be done"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "On reassessment of a patient whose fractured forearm you splinted, the fingers of that hand have become cool and pale and the patient says the hand feels 'asleep.' What has the reassessment most likely caught?",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — History taking; OPQRST.",
+  "domain": "Secondary Assessment",
+  "explanation": "The O in OPQRST is Onset: what the patient was doing and exactly when the problem began. Pain that began during exertion, after a meal, or at rest points the differential in different directions before a hand is ever laid on the patient — and sudden versus gradual onset separates emergencies from processes that have been building for days.",
+  "flagged": false,
+  "id": "emt-draft-008",
+  "options": [
+   "Quality",
+   "Region and radiation",
+   "Severity",
+   "Onset"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Interviewing a patient with abdominal pain, you ask: \"Did this come on suddenly or gradually — and what time did it begin?\" In the OPQRST history, these questions gather the:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Secondary assessment; focused examination.",
+  "domain": "Secondary Assessment",
+  "explanation": "The secondary assessment matches the exam to the patient. A responsive medical patient with one complaint gets a focused examination — hands on the abdomen, related systems checked — guided by the history. The rapid head-to-toe exam belongs to trauma patients and unresponsive medical patients whose problem cannot be localized by asking.",
+  "flagged": false,
+  "id": "emt-draft-009",
+  "options": [
+   "A full rapid head-to-toe trauma examination",
+   "A focused examination of the abdomen and the systems her complaint points to",
+   "Omitted entirely, because she is alert",
+   "A detailed examination performed only after arriving at the hospital"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "An alert, responsive 40-year-old woman complains only of right-lower-abdominal pain. Her airway, breathing, and circulation are stable and there is no significant mechanism of injury. The physical-exam portion of her secondary assessment should be:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Endocrine emergencies; blood glucose assessment.",
+  "domain": "Secondary Assessment",
+  "explanation": "A normal fasting glucose runs roughly 70–100 mg/dL, and values below about 70 starve the brain of its only fuel — producing confusion that mimics stroke, intoxication, and head injury. A reading of 53 mg/dL in an altered patient is not a number to file away; it is the probable cause of his presentation, and it drives treatment and the report.",
+  "flagged": false,
+  "id": "emt-draft-010",
+  "options": [
+   "A normal reading that rules out a diabetic cause",
+   "A high blood glucose consistent with ketoacidosis",
+   "An error, because confusion does not affect glucose readings",
+   "A low blood glucose that explains his altered mental status"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A 55-year-old man is confused and cannot tell you the date. He has no obvious trauma and his breathing is adequate. You check his blood glucose and the meter reads 53 mg/dL. The correct interpretation of this assessment finding is:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Circulation assessment; perfusion.",
+  "domain": "Secondary Assessment",
+  "explanation": "Capillary refill under about 2 seconds is normal in a warm adult; a refill of 3 seconds is delayed and points to poor peripheral perfusion — the same direction as his other shock signs. It is one piece of the perfusion picture, read alongside pulse, skin color and temperature, and blood pressure — and it is unreliable in the cold, which is why it never stands alone.",
+  "flagged": false,
+  "id": "emt-draft-011",
+  "options": [
+   "Delayed refill, consistent with poor peripheral perfusion",
+   "Normal refill for an adult",
+   "Faster-than-normal refill caused by fever",
+   "A finding that rules out shock"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "You press on the nail bed of a pale, cool, tachycardic trauma patient and release. The color returns in about 3 seconds. In an adult, this capillary refill is:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Oxygen therapy; pulse oximetry limits.",
+  "domain": "Secondary Assessment",
+  "explanation": "A standard pulse oximeter reads carboxyhemoglobin as if it were oxygen-carrying hemoglobin, so a carbon-monoxide patient can show a normal or near-normal SpO₂ while his tissues are starving. With a CO exposure in the history, the oximeter number is not trusted to rule anything out — the exposure story and the symptoms drive oxygen and transport decisions.",
+  "flagged": false,
+  "id": "emt-draft-012",
+  "options": [
+   "Unreliable because the meter always reads low in smoke",
+   "A true measure of the oxygen in his tissues",
+   "Falsely reassuring, because a standard oximeter cannot distinguish carbon monoxide bound to hemoglobin",
+   "Useless data that should never be recorded"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A man rescued from a house fire has a headache and nausea, and you suspect carbon monoxide poisoning. His pulse oximeter reads 99%. That reading is best described as:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Secondary assessment; abdominal examination.",
+  "domain": "Secondary Assessment",
+  "explanation": "Palpating the painful area first causes guarding — voluntary or involuntary tensing that then masks findings everywhere else. Examining the painless quadrants first and the painful quadrant last gives an honest examination, and the sequence gets documented with the location, rigidity, and tenderness found.",
+  "flagged": false,
+  "id": "emt-draft-013",
+  "options": [
+   "First, so the examination can be finished quickly",
+   "Last, after the quadrants that do not hurt",
+   "Not at all, because palpation worsens abdominal pain",
+   "Only if the patient asks you to"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A patient points to pain in one area of his abdomen. During your abdominal examination, you palpate the quadrant where the pain is:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Musculoskeletal assessment; secondary assessment.",
+  "domain": "Secondary Assessment",
+  "explanation": "PMS — pulse, motor function, sensation — is the distal neurovascular check performed on an injured extremity before and after splinting and on reassessment. It answers one question: is blood flow and nerve function beyond the injury intact? A lost or weakening finding changes the patient's priority and is reported, because it can mean the injury — or a splint — is closing off the limb.",
+  "flagged": false,
+  "id": "emt-draft-014",
+  "options": [
+   "Whether the bone is broken or only bruised",
+   "How much pain the patient can tolerate",
+   "Whether the patient will need surgery",
+   "Whether circulation and nerve function beyond the injury are intact"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Before applying a splint to a deformed leg, you check the patient's distal pulse, ask him to wiggle his toes, and ask whether he can feel you touching his foot. This PMS check establishes:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Patient history; pain assessment.",
+  "domain": "Secondary Assessment",
+  "explanation": "Pain is a vital sign that has to be measured on a scale the patient can actually use. Adults use the 0–10 numeric scale; a young child points to the face that matches how much it hurts on a faces scale — the Wong-Baker approach. Severity goes in the history and gets re-measured on reassessment, because a changing number is data about whether the patient is getting better or worse.",
+  "flagged": false,
+  "id": "emt-draft-016",
+  "options": [
+   "A faces pain scale, matching the picture to how much it hurts",
+   "The 0–10 numeric scale used for adults",
+   "Guessing severity from how loudly she cries",
+   "Asking her mother to assign the number"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "You need to assess pain severity in an alert 4-year-old with a leg injury so you can track it during transport. The most useful pain scale for this patient is:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Secondary assessment; skin and liver findings.",
+  "domain": "Secondary Assessment",
+  "explanation": "Jaundice is the yellow staining of skin and the whites of the eyes from excess bilirubin — a liver or bile problem signature that redirects the history (alcohol use, hepatitis exposure, gallbladder disease) and the differential. In darker skin it shows best in the sclera, the palms, and under the tongue, which is why the assessment looks there.",
+  "flagged": false,
+  "id": "emt-draft-018",
+  "options": [
+   "Dehydration from two days of vomiting",
+   "A liver or bile problem — excess bilirubin in the blood",
+   "An allergic reaction to a new medication",
+   "Sun exposure during outdoor work"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "During your assessment, you notice that a patient's skin and the whites of his eyes have a yellow tint. This finding — jaundice — most directly points to:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Respiratory assessment; breath sounds.",
+  "domain": "Secondary Assessment",
+  "explanation": "Crackles (rales) are the fine, wet, popping sounds of air moving through fluid in the small airways and alveoli — classically at the lung bases in heart failure. They are an assessment finding with a direction: fluid where air should be. Wheezes come from narrowed airways, stridor from the upper airway, and rhonchi from secretions in the larger airways.",
+  "flagged": false,
+  "id": "emt-draft-019",
+  "options": [
+   "Fluid in the small airways and air spaces of the lungs",
+   "Narrowed lower airways",
+   "A blocked upper airway",
+   "Secretions in the trachea only"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Listening at the bases of the lungs of a patient with worsening shortness of breath, you hear fine, wet, crackling sounds as he breathes in. Those crackles indicate:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Obstetric assessment; labor evaluation.",
+  "domain": "Secondary Assessment",
+  "explanation": "Frequency is start-to-start: the clock starts when one contraction begins and stops when the next one begins. Duration is how long a single contraction lasts, and intensity is judged by palpation. The numbers belong in the hospital notification — contractions every 2 minutes lasting a minute are a different delivery picture from contractions every 10 minutes lasting 30 seconds.",
+  "flagged": false,
+  "id": "emt-draft-020",
+  "options": [
+   "From the end of one contraction to the end of the next",
+   "From the peak of one contraction to the peak of the next",
+   "By how long each contraction lasts",
+   "From the beginning of one contraction to the beginning of the next"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "You are timing the contractions of a woman in labor for your hospital report. Contraction frequency is measured:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — History taking; OPQRST.",
+  "domain": "Secondary Assessment",
+  "explanation": "The Q in OPQRST is Quality: the character of the symptom in the patient's own words. Sharp, dull, crushing, burning, and tearing pains build different differentials — a tearing pain that migrates to the back and a crushing pressure with exertion are not the same emergency, and the descriptive word is often the first clue that separates them.",
+  "flagged": false,
+  "id": "emt-draft-021",
+  "options": [
+   "Region and radiation",
+   "Quality",
+   "Severity",
+   "Onset"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Interviewing a patient, you ask: \"How would you describe the pain — is it sharp, dull, crushing, or more of a tearing feeling?\" In the OPQRST history, this question gathers the:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — History taking; OPQRST.",
+  "domain": "Secondary Assessment",
+  "explanation": "The R in OPQRST covers both where the pain is (region) and where it goes (radiation). Radiation patterns are diagnostic gold: chest pain traveling to the jaw or arm, ulcer pain boring through to the back, kidney-stone pain marching from flank to groin. Mapping the path of the pain narrows the differential before any equipment is unpacked.",
+  "flagged": false,
+  "id": "emt-draft-022",
+  "options": [
+   "Onset",
+   "Provocation",
+   "Region and radiation",
+   "Quality"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A patient with upper abdominal pain tells you the pain also shoots through to the middle of her back. By asking where the pain travels, you are documenting which OPQRST element?",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — History taking; OPQRST.",
+  "domain": "Secondary Assessment",
+  "explanation": "The S in OPQRST is Severity — how bad it is, on a scale the patient understands, usually 0 (no pain) to 10 (the worst imaginable). Severity completes the pain picture alongside onset, provocation, quality, and region — and because it is measured the same way every time, a change from 8 to 4 on reassessment is objective evidence the patient is improving.",
+  "flagged": false,
+  "id": "emt-draft-023",
+  "options": [
+   "Severity",
+   "Signs and symptoms",
+   "SAMPLE",
+   "Secondary survey"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "You ask a patient with a kidney stone to rate his pain from 0 to 10, and he answers \"a nine.\" Which OPQRST element have you just documented?",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Neurologic assessment; skull fracture signs.",
+  "domain": "Secondary Assessment",
+  "explanation": "Bruising behind the ear (Battle's sign) and bruising around the eyes (raccoon eyes) are classic signs of a fracture at the base of the skull. They develop over hours, which is why they belong to the head-to-toe examination rather than the first look — and either one found on a head-injured patient raises the index of suspicion and the transport priority.",
+  "flagged": false,
+  "id": "emt-draft-024",
+  "options": [
+   "A basilar artery stroke",
+   "An infection around the eyes",
+   "A reaction to blood-thinning medication",
+   "A fracture at the base of the skull"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "During the head examination of a patient who was assaulted several hours ago, you find bruising behind one ear and dark bruising around both eyes, though neither eye was struck. These findings are associated with:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Secondary assessment; rapid trauma assessment.",
+  "domain": "Secondary Assessment",
+  "explanation": "A rapid trauma assessment that skips the back is unfinished: posterior wounds, bleeding soaking into the surface underneath, step-offs in the spine, and bleeding from the rectum all hide underneath the patient. The standard method is a coordinated log roll — spine protected, one rescuer at the head calling it — performed during the rapid exam, before packaging, so findings are treated rather than discovered at the hospital.",
+  "flagged": false,
+  "id": "emt-draft-025",
+  "options": [
+   "Only at the hospital, during imaging",
+   "By log-rolling the patient with spinal precautions during the rapid trauma assessment",
+   "By sliding a hand under the patient wherever it fits",
+   "Only if the patient complains of back pain"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A trauma patient's rapid head-to-toe examination is nearly complete, but his back has not been examined. The correct way to complete that part of the assessment is:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Abdominal assessment; internal bleeding.",
+  "domain": "Secondary Assessment",
+  "explanation": "A rigid, board-like abdomen means the abdominal muscles are splinting against irritation of the peritoneum — classically blood or hollow-organ contents where they do not belong. It is a far more ominous finding than tenderness alone: treat for internal bleeding and shock, keep the patient from eating or drinking, and move. Bruising (a contusion) and bowel-sound questions do not capture what rigidity means.",
+  "flagged": false,
+  "id": "emt-draft-026",
+  "options": [
+   "Gas pain that will resolve on its own",
+   "Normal muscle tone in a young athlete",
+   "Irritation of the abdominal lining, classically from internal bleeding or a perforated organ",
+   "A full bladder pushing on the abdominal wall"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Palpating the abdomen of a man who was kicked in the stomach, you find it rigid and board-like, and he resists your touch. A rigid abdomen most strongly indicates:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Musculoskeletal assessment; pelvic injuries.",
+  "domain": "Secondary Assessment",
+  "explanation": "An unstable pelvis is a bleeding reservoir, and repeated rocking or compression can disrupt forming clots and restart it. The discipline is once and gentle: a single assessment for instability or crepitus, then it is left alone. What the pelvis needs after that is stabilization in treatment — not repeated proof that it moves.",
+  "flagged": false,
+  "id": "emt-draft-027",
+  "options": [
+   "Once, gently — repeated rocking can disrupt clots and worsen bleeding",
+   "Firmly, several times, to be certain of the finding",
+   "Never — the pelvis is never assessed",
+   "With full body weight, to test its strength"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "You suspect a pelvic fracture in a patient who fell from a ladder. How should pelvic stability be assessed?",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Patient history; SAMPLE.",
+  "domain": "Secondary Assessment",
+  "explanation": "Last oral intake does real work. A patient who may need surgery or sedation is an aspiration risk with a full stomach, a diabetic's last meal interprets the glucose reading, and last intake times help sort food poisoning from appendicitis. It is the L in SAMPLE because the answer changes decisions — including what the hospital does in the first minutes.",
+  "flagged": false,
+  "id": "emt-draft-029",
+  "options": [
+   "To fill a required blank on the report form",
+   "Because patients expect to be asked",
+   "To decide whether the patient may ride in the front of the ambulance",
+   "Because it affects aspiration risk, the reading of a glucose measurement, and the hospital's first decisions"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Taking a SAMPLE history, you ask when the patient last ate or drank anything. This element matters most because:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Shock; vital-sign trends.",
+  "domain": "Secondary Assessment",
+  "explanation": "Trends are the assessment. As bleeding continues, the body compensates by clamping down: the systolic drifts down slowly while the diastolic rises toward it, so the pulse pressure narrows, and the heart rate climbs. A narrowing pulse pressure with a rising pulse in a bleeding patient is compensated shock tightening its grip — a load-and-go trend that gets reported, not averaged away.",
+  "flagged": false,
+  "id": "emt-draft-030",
+  "options": [
+   "Improving, because the rate is stronger",
+   "Compensating but worsening shock — the pulse pressure is narrowing as the body clamps down",
+   "A normal response to the ambulance ride",
+   "A cuff-size error that should be ignored"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A bleeding patient's first vitals were 118/76 with a pulse of 96. Fifteen minutes later they are 106/84 with a pulse of 118. This trend is best interpreted as:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Toxicology; altered mental status assessment.",
+  "domain": "Secondary Assessment",
+  "explanation": "The opioid toxidrome is a cluster, and clusters are what assessment recognizes: depressed level of consciousness, slow and shallow respirations, and pinpoint pupils, taken together, point at opioids. Depression alone is nonspecific — but add the pupils and the respiratory pattern and the differential narrows hard, which is what directs the next interventions and the questions asked of bystanders.",
+  "flagged": false,
+  "id": "emt-draft-031",
+  "options": [
+   "Alcohol intoxication",
+   "Hypoglycemia",
+   "An opioid overdose",
+   "A postictal state"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Assessing an unresponsive man, you find a respiratory rate of 6 and shallow, pinpoint pupils, and a depressed level of consciousness. This combination of findings is the classic cluster for:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Head trauma; secondary assessment.",
+  "domain": "Secondary Assessment",
+  "explanation": "Clear, watery drainage from the ear or nose after head trauma is cerebrospinal fluid leaking through a skull-base fracture — it sometimes forms a ring (halo) when it drops onto a dressing. The discipline is to let it drain: do not pack the ear or nose, cover loosely with a sterile dressing, and report it — the patient has an open pathway between the outside world and the brain.",
+  "flagged": false,
+  "id": "emt-draft-032",
+  "options": [
+   "Cerebrospinal fluid leaking through a skull fracture — let it drain and cover it loosely",
+   "A sinus infection, unrelated to the trauma",
+   "Sweat collecting during a seizure",
+   "Blood plasma that should be packed tightly to stop it"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "After a head injury, you notice clear, watery fluid draining from the patient's ear. This drainage most likely is:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Vital signs; blood pressure measurement.",
+  "domain": "Secondary Assessment",
+  "explanation": "Palpation gives the systolic number only: the pressure at which the pulse disappears as the cuff inflates (or returns as it deflates). There is no diastolic to report, and the honest chart entry says so — '118 by palpation' or '118/P.' Inventing a diastolic the cuff never gave you is falsified data in a medical record.",
+  "flagged": false,
+  "id": "emt-draft-033",
+  "options": [
+   "A diastolic pressure only",
+   "A systolic pressure only, documented as palpated",
+   "Both pressures, estimated from the pulse strength",
+   "The mean arterial pressure"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "In a loud environment you cannot hear Korotkoff sounds, so you obtain a blood pressure by palpation. A palpated blood pressure gives you:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Vital signs; respiratory assessment technique.",
+  "domain": "Secondary Assessment",
+  "explanation": "People who know their breathing is being counted change it — they slow down, deepen, or hold. So the count is taken on the sly, typically right after the pulse while the fingers stay on the wrist and the eyes move to the chest, for 30 seconds multiplied by two (a full minute if the pattern is irregular). An honest respiratory rate is a diagnostic number; a performed one is not.",
+  "flagged": false,
+  "id": "emt-draft-034",
+  "options": [
+   "Telling him to breathe normally while you count aloud",
+   "Counting for 6 seconds and multiplying by ten",
+   "Counting while appearing to still take his pulse, so he does not change his breathing",
+   "Asking his wife what his breathing is usually like"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "You need an accurate respiratory rate on an alert, anxious patient who keeps watching what you are doing. The accepted technique is:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Shock; pediatric and sepsis assessment.",
+  "domain": "Secondary Assessment",
+  "explanation": "Mottling is the skin's map of failing perfusion: as the body sacrifices the periphery to protect the core, flow to the skin becomes patchy and the color turns blotchy, marbled purple and pale. In children and in septic patients it is one of the visible early-serious signs — skin findings are perfusion findings, and mottling belongs in the report alongside the numbers.",
+  "flagged": false,
+  "id": "emt-draft-035",
+  "options": [
+   "Perfusion is failing and blood flow to the skin has become patchy",
+   "The patient has been lying on something patterned",
+   "A rash from a new laundry detergent",
+   "Normal circulation in an elderly patient"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "The skin of a sick infant is blotchy — a marbled mix of purple and pale patches across the trunk and legs (mottling). Mottled skin indicates:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Cardiovascular assessment; fluid overload signs.",
+  "domain": "Secondary Assessment",
+  "explanation": "Pitting edema is fluid you can measure with a thumb: press over the shin or ankle, and in a fluid-overloaded patient a pit remains where the fluid was displaced. It is a tracked finding in heart failure — how far up the leg it reaches and how deep the pit is go in the report, because the hospital will grade today's legs against it to judge whether treatment is working.",
+  "flagged": false,
+  "id": "emt-draft-036",
+  "options": [
+   "Dehydration pulling fluid out of the tissues",
+   "A deep vein injury from the fall",
+   "Normal aging of the skin",
+   "Excess fluid in the tissues — fluid overload, as in worsening heart failure"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Pressing a thumb against the shin of a patient with heart failure leaves a dent that stays for several seconds after you let go (pitting edema). Pitting edema is a sign of:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Pediatric respiratory assessment.",
+  "domain": "Secondary Assessment",
+  "explanation": "Grunting is the infant's emergency splint: exhaling against a partly closed glottis to keep pressure in the lungs and hold the air sacs open. It means the child is working at the edge of compensation — with retractions and flaring it marks severe respiratory distress, and a grunting infant is a load-and-go patient whose airway and breathing are the entire mission.",
+  "flagged": false,
+  "id": "emt-draft-038",
+  "options": [
+   "Severe respiratory distress — the infant is splinting to keep air in the lungs",
+   "A normal vocalization in infants",
+   "A sign the infant is only hungry",
+   "Mild congestion that will clear on its own"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A 3-month-old with a respiratory infection makes a short grunting sound with every breath out, and you see retractions between her ribs. The grunting indicates:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Pediatric assessment; dehydration.",
+  "domain": "Secondary Assessment",
+  "explanation": "Skin turgor tests the water in the tissues: hydrated skin snaps back; dehydrated skin stays tented. Read with dry mucous membranes, absent tears, and sunken eyes or fontanelle, tenting is part of the dehydration cluster that grades severity in a child — the focused examination findings that decide how fast this patient moves and what the hospital prepares.",
+  "flagged": false,
+  "id": "emt-draft-039",
+  "options": [
+   "Normal elasticity in all children",
+   "A skin infection under the surface",
+   "An allergic skin reaction",
+   "Dehydration — the tissue has lost enough water to lose its recoil"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "You gently pinch and release the skin on a young child's abdomen, and it stays tented up for a couple of seconds instead of snapping back, along with dry lips and no tears when she cries. The tenting indicates:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Cardiovascular emergencies; aortic dissection assessment.",
+  "domain": "Secondary Assessment",
+  "explanation": "A tearing pain between the shoulder blades plus unequal arm pressures is the classic field picture of an aortic dissection — the tear propagates and compromises one arm's blood flow before the other's. It is a measurement worth taking when the story fits, because the finding redirects everything: gentle handling, no exertion, rapid transport to a facility that can image and operate, and a heads-up in the notification.",
+  "flagged": false,
+  "id": "emt-draft-040",
+  "options": [
+   "A panic attack with hyperventilation",
+   "An aortic dissection tearing and compromising flow to one arm",
+   "A fractured clavicle on the low-pressure side",
+   "A cuff that needs to be replaced"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A man describes tearing chest pain that bores through to his back between the shoulder blades. Because of his description, you take a blood pressure in both arms and find a large difference between them. That difference supports suspicion of:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Burns; burn depth assessment.",
+  "domain": "Secondary Assessment",
+  "explanation": "Burn depth is read by look and by feeling. A full-thickness (third-degree) burn destroys the full skin including the nerve endings — so the center of the burn is white, brown, or charred, dry and leathery, and insensate: it does not hurt, while the painful partial-thickness zones around it do. 'It doesn't hurt' in the middle of a serious burn is a depth finding, not reassurance.",
+  "flagged": false,
+  "id": "emt-draft-041",
+  "options": [
+   "A superficial (first-degree) burn",
+   "A partial-thickness burn, because it is not blistered",
+   "A sunburn-type injury that will heal in days",
+   "A full-thickness (third-degree) burn"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Examining a burn, you find an area that is white and charred, dry and leathery to the touch. The patient says that exact area does not hurt at all, though the red, blistered areas around it are very painful. The white, painless area is:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Patient history; mental status documentation.",
+  "domain": "Secondary Assessment",
+  "explanation": "A&O×4 is a complete orientation statement: the patient knows who he is (person), where he is (place), when it is (time), and what happened (event). Each missing element drops the number — A&O×3, ×2 — and the actual questions and answers are documented rather than the word 'oriented' alone, because the number today is tomorrow's comparison when the head injury declares itself.",
+  "flagged": false,
+  "id": "emt-draft-043",
+  "options": [
+   "Alert and oriented to person, pulse, and pressure",
+   "Alert and oriented to person, place, time, and event",
+   "Awake, oxygenated, and observed four times",
+   "Alert with four normal vital signs"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Your report describes a patient as 'alert and oriented ×4' (A&O×4). Documenting A&O×4 means the patient is oriented to:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Respiratory assessment; breath sounds.",
+  "domain": "Secondary Assessment",
+  "explanation": "Wheezes are continuous, musical, high-pitched sounds made by air forcing through narrowed lower airways — bronchospasm, as in asthma and allergic reactions — heard best on exhalation. They are the lower-airway entry in the sound vocabulary: stridor is the upper airway, crackles are fluid, rhonchi are secretions. The word in the report tells the receiving team which airway level is in trouble.",
+  "flagged": false,
+  "id": "emt-draft-044",
+  "options": [
+   "Fluid in the alveoli",
+   "An obstructed upper airway",
+   "Narrowed small (lower) airways, as in bronchospasm",
+   "Mucus in the trachea"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "You hear continuous, musical, high-pitched sounds — mostly as the patient breathes out — through your stethoscope on both sides of the chest. These wheezes are produced by:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Patient history; medication history.",
+  "domain": "Secondary Assessment",
+  "explanation": "Patients misremember names and doses; bottles do not. The physical medications — or at minimum the current list — are primary evidence: they reveal conditions the patient forgot to mention (the inhaler that discloses asthma, the insulin that explains the glucose), they let the hospital verify interactions, and they travel with the patient. 'Brown-bagging' the medications is part of the history, not housekeeping.",
+  "flagged": false,
+  "id": "emt-draft-046",
+  "options": [
+   "Leave them — the hospital has its own pharmacy",
+   "Collect the medication bottles (or the current list) and bring them with the patient",
+   "Throw away any that are expired",
+   "Count the pills to check whether doses were missed"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A patient takes nine prescription medications and cannot reliably name them or their doses. The most valuable history action is to:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Patient history; SAMPLE — events.",
+  "domain": "Secondary Assessment",
+  "explanation": "The E in SAMPLE — Events leading up — is pattern recognition. A faint immediately after standing from a hot shower, with a prodrome of nausea and tunnel vision and a rapid recovery, is the vasovagal pattern: a benign mechanism that still gets documented precisely because the pattern is what separates it from a cardiac faint, which arrives without warning and without the trigger.",
+  "flagged": false,
+  "id": "emt-draft-047",
+  "options": [
+   "A cardiac faint, regardless of circumstances",
+   "A seizure that has ended",
+   "A vasovagal (reflex) faint",
+   "An episode of hypoglycemia by definition"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A young woman fainted. Her history shows she stood up quickly after a long hot shower, felt nauseated and lightheaded with tunnel vision, then lost consciousness for about 20 seconds and recovered quickly. The events leading up to the episode most strongly suggest:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Abdominal assessment; examination priorities.",
+  "domain": "Secondary Assessment",
+  "explanation": "Bowel sounds are a hospital luxury: they take minutes of quiet the field does not have, they vary enormously in health, and almost nothing in EMT care changes because of them. The abdominal assessment that matters is inspection (distention, bruising, wounds), palpation (tenderness, rigidity, masses), and the mechanism and history. Time spent listening for bowel sounds is time taken from that — and from the road.",
+  "flagged": false,
+  "id": "emt-draft-048",
+  "options": [
+   "They are the single most important abdominal finding",
+   "They must be documented before transport",
+   "They determine whether the patient can have oral glucose",
+   "They carry little value in the field and should not delay the assessments that matter"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Regarding listening for bowel sounds during a field abdominal assessment, the correct position is:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Neurologic assessment; motor examination.",
+  "domain": "Secondary Assessment",
+  "explanation": "The motor screen compares sides: squeeze my fingers, push your feet against my hands, pull them back. Symmetry is the finding — a hand that grips weakly or a foot that cannot push on one side localizes the problem to the opposite side of the brain or the cord on that side, and asymmetries found in the secondary assessment steer the stroke and trauma workups.",
+  "flagged": false,
+  "id": "emt-draft-049",
+  "options": [
+   "Whether the patient is strong enough to walk",
+   "Motor symmetry — whether both sides move with equal strength",
+   "How quickly the patient follows commands",
+   "Whether sensation is present in the feet"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "During a neurologic check you have the patient squeeze your fingers with both hands and then push both feet against your palms. This maneuver primarily tests:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Incident management; START triage.",
+  "domain": "Operations",
+  "explanation": "START begins with a shout, not a stretcher: everyone who can walk is directed to a safe, designated area and tagged minor (green) — they will be reassessed later. That single move clears the scene, identifies the least-injured group instantly, and lets the triage officer spend the first minutes on the patients who could not walk. The respiratory–perfusion–mental-status checks come next, on the patients who remain.",
+  "flagged": false,
+  "id": "emt-draft-050",
+  "options": [
+   "Announce for everyone who can walk to move to a designated safe area — they are the minor (green) group for now",
+   "Begin chest compressions on the first patient found",
+   "Assign transport units to the most critical patients",
+   "Start oxygen on every patient who cannot walk"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "You are the first triage officer at a bus crash with about 20 patients. The FIRST action in START triage is to:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Incident management; START triage criteria.",
+  "domain": "Operations",
+  "explanation": "START's first check on a non-walking patient is respirations. An adult breathing faster than 30 per minute is tagged immediate (red) on the spot — no further checks needed to earn the tag, because a rate that high in a trauma patient is the respiratory system failing in public. Patients breathing at or under 30 move on to the perfusion and mental-status checks.",
+  "flagged": false,
+  "id": "emt-draft-051",
+  "options": [
+   "Delayed (yellow)",
+   "Immediate (red)",
+   "Minor (green)",
+   "Expectant (black)"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "During START triage, a non-walking adult patient is breathing at a rate of 36 per minute. He is triaged as:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Incident management; START triage criteria.",
+  "domain": "Operations",
+  "explanation": "START's perfusion check in an adult is circulation in one touch: a radial pulse present means perfusion adequate for the algorithm; absent — or capillary refill beyond 2 seconds in the classic formulation — tags the patient immediate (red) after the respiratory check passes. Bleeding control comes before the tag is finished: major hemorrhage is controlled during triage, not after it.",
+  "flagged": false,
+  "id": "emt-draft-052",
+  "options": [
+   "Minor (green)",
+   "Delayed (yellow)",
+   "Expectant (black)",
+   "Immediate (red)"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Continuing START triage on an adult who did not walk away: his breathing rate is 22, but you cannot feel a radial pulse. He is triaged as:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Medical/legal; negligence.",
+  "domain": "Operations",
+  "explanation": "Negligence needs all four elements — duty, breach of that duty, damages, and causation — and causation is the one most often fought over: the plaintiff must show the breach actually caused the injury, not merely that care was imperfect and an injury exists. A sloppy act that causes no harm, or harm that would have happened anyway, breaks the chain.",
+  "flagged": false,
+  "id": "emt-draft-054",
+  "options": [
+   "The EMT had a duty to act",
+   "The EMT breached the standard of care",
+   "The breach actually caused the patient's injury",
+   "The patient suffered damages"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A negligence claim against an EMT requires four elements: duty, breach of duty, damages, and causation. The causation element specifically requires proving that:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Medical/legal; abandonment.",
+  "domain": "Operations",
+  "explanation": "Abandonment is a one-way door: once care begins, it continues until it is handed to someone of equal or higher training who accepts it. Leaving a patient in a hallway, with a lower-level provider, or simply 'at the hospital' without transfer completes the offense even if the ride was flawless — the duty ends at the hand-off, not at the door.",
+  "flagged": false,
+  "id": "emt-draft-055",
+  "options": [
+   "Refusing to start care on a patient who is combative",
+   "Ending care without transferring the patient to a provider of equal or higher level who accepts them",
+   "Transporting a patient to a hospital farther away at the patient's request",
+   "Documenting a hand-off report in the chart"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Which action is abandonment?",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Medical/legal; Good Samaritan laws.",
+  "domain": "Operations",
+  "explanation": "Good Samaritan statutes encourage bystander and off-duty aid by shielding care that is voluntary, in good faith, and within the rescuer's training — care rendered without expectation of payment. The shield has edges: it does not cover gross negligence or reckless disregard, and it generally does not apply to on-duty care the provider was obligated to give. Exact provisions vary by state, which is why the limits are taught with the protection.",
+  "flagged": false,
+  "id": "emt-draft-056",
+  "options": [
+   "In good faith, voluntarily, and without gross negligence",
+   "Any care given anywhere, on or off duty",
+   "Only care given by physicians",
+   "Care given in exchange for a fee"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Good Samaritan laws generally protect an off-duty EMT's care when the care is given:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Crime scene operations; evidence preservation.",
+  "domain": "Operations",
+  "explanation": "On a crime scene, the patient's clothing is evidence with a body in it. Cutting through an existing hole — a bullet's entry, a knife's tear — destroys the very feature investigators measure. The discipline is to cut around damage, handle clothing minimally, avoid shaking it out, and bag items separately (paper, not plastic, where local protocol directs) while care proceeds.",
+  "flagged": false,
+  "id": "emt-draft-057",
+  "options": [
+   "Cut directly through the bullet hole to save time",
+   "Remove clothing as fast as possible and discard it",
+   "Wash blood from the clothing before bagging it",
+   "Cut around existing holes and tears, not through them"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "You must remove the clothing of a shooting victim who is also your patient. To preserve evidence, you should:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Ambulance operations; due regard.",
+  "domain": "Operations",
+  "explanation": "Lights and sirens request the right of way; they do not grant immunity. The legal standard is due regard — the emergency driver remains responsible for driving with regard for the safety of everyone else, and exemptions (speed, signals, direction of travel) apply only while that standard is met. Most ambulance crashes happen in intersections, in the middle of 'we had the lights on.'",
+  "flagged": false,
+  "id": "emt-draft-058",
+  "options": [
+   "The ambulance is automatically not at fault",
+   "Other drivers bear all responsibility for yielding",
+   "The driver must still operate with due regard for the safety of all others",
+   "Traffic laws no longer apply in any respect"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "While responding with lights and sirens, the legal principle of 'due regard' means:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Communications; transfer of care.",
+  "domain": "Operations",
+  "explanation": "Care is a baton, and the pass is not complete until the other runner has it. Transfer occurs when a qualified receiving clinician accepts the patient and the report — until that moment, the patient remains legally and clinically yours, which is why a hallway drop-off with no accepting provider is abandonment, and why the hand-off report is given to a person, not a room.",
+  "flagged": false,
+  "id": "emt-draft-059",
+  "options": [
+   "A receiving provider of equal or higher level accepts the patient and your report",
+   "You arrive at the hospital entrance",
+   "The patient signs the transport form",
+   "You finish writing the run report"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Legally and clinically, transfer of a patient's care at the hospital is complete when:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Communications; radio operations.",
+  "domain": "Operations",
+  "explanation": "Ten-codes are local dialects: a 10-50 in one county is not a 10-50 in the next, and on a multi-agency incident the dialect becomes a hazard. National incident-management guidance is plain speech for shared operations — say 'traffic accident' and everyone, from the neighboring county to the state team, knows what is coming. Agency-internal codes are a local habit; interoperability is the standard.",
+  "flagged": false,
+  "id": "emt-draft-060",
+  "options": [
+   "They are faster than plain speech",
+   "Plain language is understood by every agency on a shared incident; 10-codes are not",
+   "Federal law bans all radio codes",
+   "Patients might be listening to scanners"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "On a multi-agency incident, radio traffic should use plain English rather than agency 10-codes because:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Medical/legal; duty to act.",
+  "domain": "Operations",
+  "explanation": "A legal duty to act arises from role and circumstance: on duty, dispatched, in your response area — the duty attaches. Off duty, an EMT generally has no more legal obligation to stop than any other citizen (some states vary), which is part of why Good Samaritan protections exist for the voluntary help an off-duty provider chooses to give. The duty question is always: were you acting in the role when the need arose?",
+  "flagged": false,
+  "id": "emt-draft-061",
+  "options": [
+   "When the EMT witnesses any emergency anywhere, on or off duty",
+   "When a family member asks for help",
+   "Because an EMT is on duty and dispatched to the call",
+   "When the patient is able to pay for the service"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "An EMT's legal duty to act exists in which circumstance?",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Medical/legal; standard of care.",
+  "domain": "Operations",
+  "explanation": "The standard of care is comparative: it is what a reasonable, similarly trained provider would have done under similar circumstances, built from statutes, protocols, texts, and practice. It is not perfection, and it is not what the best medic in the state might have done — it is the profession's floor, measured against peers in the same situation.",
+  "flagged": false,
+  "id": "emt-draft-062",
+  "options": [
+   "The care a similarly trained provider would give in a similar situation",
+   "The best care available anywhere in medicine",
+   "Care that guarantees a good outcome",
+   "Whatever the patient's family requests"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "The 'standard of care' against which an EMT's actions are judged is best defined as:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Medical/legal; defamation.",
+  "domain": "Operations",
+  "explanation": "Defamation splits on the medium: a false statement of fact written down is libel; spoken, it is slander. A run report is a written, permanent record — a false statement in it that harms the patient (an invented drug-use claim, for instance) is libel territory, which is one more reason reports stick to observable facts and quoted words rather than conclusions about character.",
+  "flagged": false,
+  "id": "emt-draft-063",
+  "options": [
+   "Slander",
+   "Libel",
+   "Battery",
+   "Perjury"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "An EMT writes a statement in a patient care report that is false and damages the patient's reputation. Written defamation of this kind is called:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Medical/legal; consent and battery.",
+  "domain": "Operations",
+  "explanation": "Battery in medicine is physical: treating or touching a patient without consent. A competent adult who refuses an intervention has exercised the exact right consent law exists to protect — proceeding anyway, however good the intention, is battery. The lawful path is persuasion, information, medical-control involvement, and documentation — never overriding a competent refusal with your hands.",
+  "flagged": false,
+  "id": "emt-draft-064",
+  "options": [
+   "Assault",
+   "Negligence",
+   "Abandonment",
+   "Battery"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A competent adult refuses a procedure, but the EMT performs it anyway because he believes it will help. Performing a procedure on a patient without consent can constitute:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Medical/legal; false imprisonment.",
+  "domain": "Operations",
+  "explanation": "False imprisonment is unlawful restraint or confinement — and a competent patient transported against their will, or restrained without justification, fits it. The patient's liberty does not end because a provider disagrees with their decision; restraint and involuntary transport live inside narrow legal doors (danger to self or others, legal holds, altered competence), and the reason must be real and documented.",
+  "flagged": false,
+  "id": "emt-draft-065",
+  "options": [
+   "Negligence",
+   "False imprisonment",
+   "Abandonment",
+   "Defamation"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Transporting a competent, alert patient against their will — without a legal hold or other lawful authority — can constitute:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Medical/legal; consent by minors.",
+  "domain": "Operations",
+  "explanation": "Emancipation moves the consent right to the minor: marriage, active military service, and in many states living apart while financially self-supporting are the classic markers. An emancipated minor consents and refuses like an adult — which is why the questions about status are asked early, and why a parent's signature is not the plan for a married 17-year-old.",
+  "flagged": false,
+  "id": "emt-draft-066",
+  "options": [
+   "Any minor over the age of 15",
+   "A minor whose parents are out of town",
+   "A minor who is married, in the military, or living apart and self-supporting",
+   "A minor with a driver's license"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Which minor can generally consent to (or refuse) medical care for themselves as an emancipated minor?",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Infection control; equipment decontamination.",
+  "domain": "Operations",
+  "explanation": "The stretcher, rails, and monitor surfaces get cleaning and disinfection between patients: remove the soil, then apply an approved disinfectant for its full contact time. Sterilization — the destruction of every microorganism including spores — is reserved for critical instruments that enter sterile tissue, and essentially nothing on an ambulance is sterilized. Naming the process correctly is part of doing it correctly.",
+  "flagged": false,
+  "id": "emt-draft-067",
+  "options": [
+   "Cleaning followed by disinfection",
+   "Sterilization",
+   "Rinsing with water only",
+   "Wiping with a dry towel"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Between patients, ambulance surfaces and equipment that contacted a patient are processed by:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Lifting and moving; body mechanics.",
+  "domain": "Operations",
+  "explanation": "The power lift is the spine-sparing technique: feet apart, back locked in its natural curve, the load close to the body, and the work done by the legs — the strongest muscles available. Backs end EMS careers one lift at a time, and the injuries happen on the routine moves, not the heroic ones, which is why technique is graded on every lift.",
+  "flagged": false,
+  "id": "emt-draft-068",
+  "options": [
+   "Bending at the waist and lifting with the back",
+   "Keeping the load at arm's length for balance",
+   "Twisting toward the stretcher while lifting",
+   "Squatting with the back locked and lifting with the legs, load close to the body"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "The power lift — the technique for lifting a stretcher or patient with the least risk of back injury — is performed by:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Lifting and moving; stretcher safety.",
+  "domain": "Operations",
+  "explanation": "A raised stretcher is a high, narrow platform with a patient on it — it can tip, and the patient cannot catch themselves. The rule is absolute: a patient on a stretcher is never left unattended, the patient is secured with straps before movement, and enough hands control the stretcher for the terrain. Falls from stretchers are 'never events' built out of 30-second absences.",
+  "flagged": false,
+  "id": "emt-draft-069",
+  "options": [
+   "Only if the stretcher is fully raised",
+   "Never — a patient on a stretcher is never left unattended",
+   "Only for alert patients",
+   "Only during transport, not at the scene"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Regarding leaving a patient alone on a raised stretcher while you retrieve equipment, the correct practice is:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Quality improvement; CQI.",
+  "domain": "Operations",
+  "explanation": "Continuous quality improvement audits the system, not the scapegoat: run reviews, documentation checks, and protocol-compliance data are gathered to find where the system can improve — a confusing protocol, a training gap, an equipment pattern. Blame ends reporting; a non-punitive CQI culture is what makes providers surface errors early, when they are still cheap lessons.",
+  "flagged": false,
+  "id": "emt-draft-070",
+  "options": [
+   "To discipline providers who make mistakes",
+   "To reduce the number of calls the agency runs",
+   "To review care and system performance so the quality of care improves",
+   "To prepare reports for insurance companies"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "The purpose of a continuous quality improvement (CQI) program in an EMS agency is:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Ambulance operations; readiness checks.",
+  "domain": "Operations",
+  "explanation": "The first call of the shift may come one minute into it. The unit check — oxygen levels, suction, defibrillator, airway kit, fuel, and vehicle systems — happens at shift start, before the unit is placed in service, because discovering an empty oxygen cylinder at a cardiac arrest is a system failure that began at the station. Checks are documented, and deficiencies are fixed or reported before the rig rolls.",
+  "flagged": false,
+  "id": "emt-draft-071",
+  "options": [
+   "At the start of the shift, before the unit is placed in service",
+   "After the first call, when there is time",
+   "Only when equipment has been used",
+   "Weekly, by the supply officer only"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "The full equipment and vehicle readiness check of an ambulance is performed:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Ambulance operations; compartment safety.",
+  "domain": "Operations",
+  "explanation": "In a crash or a hard stop, everything unsecured becomes a projectile traveling at the vehicle's former speed — monitors, oxygen bottles, toolboxes — inside a box containing a strapped-down patient and a crew. Equipment is secured before the wheels move, every time; 'just a short trip' is how compartment safety habits quietly die.",
+  "flagged": false,
+  "id": "emt-draft-072",
+  "options": [
+   "To keep the compartment tidy for inspection",
+   "Because unsecured items slide and annoy the crew",
+   "Because in a crash, loose equipment becomes projectiles that can injure the patient and crew",
+   "So equipment is easier to inventory at the hospital"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "All equipment in the patient compartment must be secured before the ambulance moves primarily because:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Air medical operations; landing zone safety.",
+  "domain": "Operations",
+  "explanation": "Helicopter approaches are choreographed: nobody approaches until the crew signals, and then only from the front or side, in the pilot's view, staying low. The tail is forbidden ground — the tail rotor is nearly invisible when spinning and has killed rescuers who walked around the back. The landing zone itself (about 100 × 100 feet, flat, clear of wires and debris) is prepared and reported by ground crews who then wait to be invited in.",
+  "flagged": false,
+  "id": "emt-draft-073",
+  "options": [
+   "From the rear, staying clear of the main rotor",
+   "Only after being signaled, from the front or side, within the pilot's view",
+   "Immediately when the skids touch, from any direction",
+   "From downhill, so the pilot can see you against the sky"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "After a helicopter lands at your landing zone, you may approach the aircraft:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Rescue operations; water rescue.",
+  "domain": "Operations",
+  "explanation": "Water rescue escalates by risk: reach (extend a pole, a branch, yourself anchored from shore), throw (a flotation device or rope), row (a boat), and only then go — entering the water is the last resort, reserved for trained rescuers, because a panicking victim can drown an untrained would-be rescuer. Two victims help no one; the sequence exists so the rescuer stays on the survivable side of the water.",
+  "flagged": false,
+  "id": "emt-draft-074",
+  "options": [
+   "Reach — extend something to the victim from shore",
+   "Go — swim out to the victim immediately",
+   "Row — launch any boat available first",
+   "Throw — ropes are only for victims far from shore"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A victim is struggling in the water just beyond a dock, within reach of a pole you could extend from shore. In the reach–throw–row–go sequence, your first attempt is:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Terrorism awareness; secondary devices.",
+  "domain": "Operations",
+  "explanation": "The secondary device is a tactic, not an accident: a second explosive placed to detonate after responders converge on the first blast, targeting the response itself. Awareness changes behavior — apparatus staged away from the scene, crews alert for out-of-place objects, nobody touching suspicious items, and law enforcement sweeping before the scene is declared safe.",
+  "flagged": false,
+  "id": "emt-draft-075",
+  "options": [
+   "A backup generator for the command post",
+   "A second patient surge expected later",
+   "A malfunction in ambulance electrical systems",
+   "A second explosive device intended to harm responders who gather after the first blast"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "After an explosion at a public gathering, responders are warned to watch for a 'secondary device.' A secondary device is:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Hazardous materials and toxicology; nerve agents.",
+  "domain": "Operations",
+  "explanation": "SLUDGE names the muscarinic flood a nerve agent causes: Salivation, Lacrimation, Urination, Defecation, GI cramping, Emesis — and miosis, the pinpoint pupils that ride with it. A scene where several people suddenly show that pattern is a hazmat/terrorism scene, not a food-poisoning call: the EMT's jobs are recognition, distance, notification, and not becoming the next entry in the pattern.",
+  "flagged": false,
+  "id": "emt-draft-076",
+  "options": [
+   "Dilated, unreactive pupils",
+   "Dry mouth and dry skin",
+   "Pinpoint pupils (miosis)",
+   "A slow, bounding pulse"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "The SLUDGE mnemonic describes the signs of nerve-agent exposure. Which of these findings belongs to that pattern?",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Communications; death and dying.",
+  "domain": "Operations",
+  "explanation": "'There must be a mistake — run the test again' is the voice of denial, the first stage in the classic Kübler-Ross sequence (denial, anger, bargaining, depression, acceptance). Recognizing the stage is a communication skill: denial is not argued with or 'corrected'; it is met with honesty, patience, and information at the pace the patient can take it in.",
+  "flagged": false,
+  "id": "emt-draft-078",
+  "options": [
+   "Denial",
+   "Anger",
+   "Bargaining",
+   "Acceptance"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A patient who has just been told his cancer is terminal says, 'No — the lab must have mixed up the results. This can't be right.' He is most likely in which stage of grief?",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Documentation; patient care reports.",
+  "domain": "Operations",
+  "explanation": "The chief complaint is the patient's story in the patient's language, recorded in quotation marks: 'crushing pressure in the middle of my chest.' Your interpretation — 'possible MI' — belongs in the assessment and impression, not in the complaint. The distinction keeps the record honest about who said what, which is what makes it useful clinically and defensible legally.",
+  "flagged": false,
+  "id": "emt-draft-079",
+  "options": [
+   "In the EMT's clinical interpretation of the problem",
+   "As the formal medical diagnosis",
+   "In the patient's own words, in quotation marks",
+   "Using standard medical abbreviations only"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "When documenting the chief complaint on a patient care report, it should be recorded:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Documentation; subjective vs objective data.",
+  "domain": "Operations",
+  "explanation": "Subjective data is what the patient reports — symptoms felt and described ('I feel nauseous,' 'the pain is a seven'). Objective data is what you measure and observe — vital signs, skin signs, the vomit itself. Reports keep them separate because they carry different weight: a patient's nausea is real because they say so; a blood pressure is real because the cuff said so.",
+  "flagged": false,
+  "id": "emt-draft-080",
+  "options": [
+   "Objective data, because nausea is observable",
+   "Subjective data, because it is what the patient reports feeling",
+   "Neither — nausea is not documented",
+   "Objective data, because it appears on the monitor"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A patient tells you, 'I feel nauseous.' In your documentation, this statement is classified as:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Communications; special populations.",
+  "domain": "Operations",
+  "explanation": "Hearing loss is defeated with sight, not volume: most hard-of-hearing patients speech-read to some degree, so face the patient in good light, speak slowly and clearly at normal volume, and keep sentences short. Shouting distorts the mouth shapes the patient is reading. When speech fails, write it down or use a qualified interpreter — and find out early whether the patient has hearing aids and whether they are in.",
+  "flagged": false,
+  "id": "emt-draft-081",
+  "options": [
+   "Shout slowly into the patient's better ear",
+   "Speak only to the family member with the patient",
+   "Use hand gestures and avoid speaking",
+   "Face the patient, speak slowly and clearly at normal volume, and use writing or an interpreter if needed"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Your patient is hard of hearing and does not have her hearing aids. The most effective communication approach is to:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Incident management; MCI roles.",
+  "domain": "Operations",
+  "explanation": "The MCI roles divide the two great problems: the triage officer solves sorting (who is what color), and the transport officer solves movement — matching tagged patients to ambulances and destinations, tracking who went where, and keeping the loading area flowing. When one person tries to hold both jobs at a big incident, both fail; the transport officer's clipboard is where patients stop being a crowd and start being a manifest.",
+  "flagged": false,
+  "id": "emt-draft-082",
+  "options": [
+   "Sorting patients into triage categories",
+   "Matching triaged patients to ambulances and hospital destinations, and tracking them",
+   "Commanding the entire incident",
+   "Treating the most critical patients"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "At a mass-casualty incident, the transport officer's primary responsibility is:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Incident management; staging.",
+  "domain": "Operations",
+  "explanation": "Staging is controlled readiness: incoming units park in an organized area, check in, and deploy on assignment instead of converging on the scene and clogging it with apparatus and good intentions. On larger incidents a staging-area manager runs it formally. The scene gets exactly the resources it asked for, in the order it asked, and the rest stay one radio call away instead of one traffic jam deep.",
+  "flagged": false,
+  "id": "emt-draft-083",
+  "options": [
+   "To park apparatus where the public can see it",
+   "To give crews a rest area away from the scene",
+   "To hold resources in an organized area, ready for assignment, without congesting the scene",
+   "To serve as the treatment area for green-tagged patients"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "The purpose of a staging area at a large incident is:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Communications; radio systems.",
+  "domain": "Operations",
+  "explanation": "A repeater is a relay with a memory for nothing but range: it receives a weak transmission on one frequency and simultaneously retransmits it at higher power on another, vaulting signals over terrain and distance. It is the reason a handheld radio in a valley can reach dispatch — and why a dead repeater shrinks a whole system's world.",
+  "flagged": false,
+  "id": "emt-draft-084",
+  "options": [
+   "It receives a transmission and retransmits it at higher power to extend range",
+   "It records all radio traffic for review",
+   "It converts radio signals into telephone calls",
+   "It encrypts transmissions for privacy"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "In a radio system, a repeater's function is to:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Communications; telemetry.",
+  "domain": "Operations",
+  "explanation": "Telemetry is data in flight: the patient's ECG (and with modern monitors, vitals and 12-leads) transmitted from the field to the receiving hospital ahead of the patient. It converts the notification from a description into the tracing itself — the cardiologist can be looking at the STEMI while the ambulance is still ten minutes out.",
+  "flagged": false,
+  "id": "emt-draft-085",
+  "options": [
+   "Radioing a verbal report to dispatch",
+   "Any use of a cellular phone on a call",
+   "The written transfer-of-care form",
+   "Transmitting patient data — such as an ECG — from the field to the hospital electronically"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Telemetry in EMS communications means:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Incident command; span of control.",
+  "domain": "Operations",
+  "explanation": "Span of control is the ICS load limit: one supervisor can effectively manage about 3–7 subordinates, with 5 the planning optimum. Exceed it and the structure grows — group supervisors, division supervisors, branches — because a commander trying to run twelve direct reports is not commanding; they are spectating with a radio.",
+  "flagged": false,
+  "id": "emt-draft-086",
+  "options": [
+   "1–3",
+   "3–7",
+   "8–12",
+   "As many as are available"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Under the incident command system, the recommended span of control — the number of subordinates one supervisor can effectively manage — is:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Incident command; unified command.",
+  "domain": "Operations",
+  "explanation": "Unified command is the ICS answer to multi-agency incidents: the agencies with jurisdiction share one command structure and one incident action plan, while each keeps its own authority. A fire that is also a crime scene in two jurisdictions does not get three competing commands — it gets one plan the fire chief, the sheriff, and the city manager all signed.",
+  "flagged": false,
+  "id": "emt-draft-087",
+  "options": [
+   "The federal government takes command of a local incident",
+   "The first-arriving officer commands until relieved",
+   "Agencies with jurisdiction share a single command structure and one action plan",
+   "Each agency commands its own people with no shared plan"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A unified command is used at an incident when:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Medical direction; protocols and standing orders.",
+  "domain": "Operations",
+  "explanation": "Medical direction comes in two tenses. On-line (direct) direction is the physician's voice in real time — radio or phone orders during the call. Off-line (indirect) direction is everything written in advance: protocols, standing orders, policies, and the education and QA built around them. Most of EMT practice runs on off-line direction, which is why the protocol book carries a physician's authority.",
+  "flagged": false,
+  "id": "emt-draft-088",
+  "options": [
+   "Protocols and standing orders written in advance",
+   "Radio orders from a physician during the call",
+   "Orders given by the patient's own doctor at the scene",
+   "Direction from the incident commander"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "An EMT's protocols and standing orders are an example of which type of medical direction?",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Medical/legal; patient privacy (HIPAA).",
+  "domain": "Operations",
+  "explanation": "HIPAA's rule is minimum necessary: patient information travels only to people who need it for treatment, payment, or operations. The curious coworker, the neighbor, and the social-media audience are not on that list — and 'I didn't use the name' does not rescue a post with enough detail to identify the patient. The chart is a medical record, not a story bank.",
+  "flagged": false,
+  "id": "emt-draft-089",
+  "options": [
+   "Anyone who works for the same agency",
+   "The patient's neighbors, if they ask",
+   "Only if the patient's name is omitted",
+   "Only people who need it to care for the patient or run the service"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Under HIPAA, a patient's protected health information may be shared with:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Medical/legal; advance directives and portable medical orders.",
+  "domain": "Operations",
+  "explanation": "A POLST (Physician Orders for Life-Sustaining Treatment) form is not advice — it is a portable medical order, signed by a clinician, that travels with the patient and directs exactly what EMS is to do: resuscitation or not, transport or comfort measures only. When a valid form is present, the crew follows the orders on it as written and contacts medical control with questions — the document exists precisely so that this patient's wishes are not re-litigated at 3 a.m.",
+  "flagged": false,
+  "id": "emt-draft-090",
+  "options": [
+   "Treat it as a family preference sheet and provide full resuscitation regardless",
+   "Follow the orders on the form as written, contacting medical control with questions",
+   "Ignore it, because only a hospital can honor medical orders",
+   "Honors it only if the family is present to confirm it"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "At a nursing facility, staff hand you a valid, signed POLST form for your unresponsive, pulseless patient that specifies 'do not attempt resuscitation — comfort measures only.' Your correct action is to:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Ambulance operations; post-call readiness.",
+  "domain": "Operations",
+  "explanation": "A call is not finished when the patient is delivered. The unit returns to service only after the compartment is cleaned and disinfected as needed, used equipment and supplies are restocked, and the unit is again a complete response package — an 'in service' ambulance missing its suction unit is a promise the system cannot keep, and the next call does not schedule itself around the restock.",
+  "flagged": false,
+  "id": "emt-draft-091",
+  "options": [
+   "As soon as the wheels stop at the station",
+   "When the run report is finished, regardless of supplies",
+   "Only after cleaning, restocking, and readiness are restored",
+   "After the crew has eaten and rested"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "After delivering a patient and completing care, the ambulance should be placed back in service:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Trauma assessment; mechanism of injury criteria.",
+  "domain": "Scene Size-Up & Safety",
+  "explanation": "The mechanism already proved itself lethal once. If the energy of the crash killed one occupant, every other occupant rode through energy of the same order — a death in the same passenger compartment is a benchmark significant mechanism for the survivors, however stable they appear, because the injuries that kill quietly (internal bleeding, aortic injury) do not announce themselves at the roadside.",
+  "flagged": false,
+  "id": "emt-draft-093",
+  "options": [
+   "No — only the deceased patient's outcome matters",
+   "Only if the survivor was on the same side of the car",
+   "Only for pediatric survivors",
+   "Yes — a death in the same vehicle is a benchmark significant mechanism for all occupants"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "At a crash, the front-seat passenger is dead on arrival. The rear-seat passenger is alert with minor complaints. Is the death of the other occupant, by itself, a significant mechanism of injury for the survivor?",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Blast injuries; primary blast injury.",
+  "domain": "Scene Size-Up & Safety",
+  "explanation": "Blast injuries come in phases. The primary injury is the pressure wave itself, and pressure injures gas-filled organs: ruptured eardrums (the most common), blast lung, and hollow-organ injury in the abdomen. Secondary is fragments, tertiary is the body thrown, quaternary is everything else — burns, collapse, dust. Sorting a blast patient's injuries by phase tells you which hidden ones (blast lung above all) to hunt for.",
+  "flagged": false,
+  "id": "emt-draft-096",
+  "options": [
+   "The overpressure wave damaging gas-filled organs such as the ears, lungs, and bowel",
+   "Injuries from flying debris and shrapnel",
+   "The victim being thrown into objects by the blast wind",
+   "Burns and building collapse"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Following an explosion, 'primary blast injury' refers to injury caused by:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Crime scene awareness; evidence preservation.",
+  "domain": "Scene Size-Up & Safety",
+  "explanation": "A hanging is a crime scene until law enforcement says otherwise, and the ligature and its knot are evidence — the knot's construction can corroborate or destroy a suicide conclusion. Care comes first (support the body, cut the ligature to lower the patient), but the cut is made away from the knot, which is left intact and handed to investigators. Preserving evidence never delays resuscitation; it rides along with it.",
+  "flagged": false,
+  "id": "emt-draft-098",
+  "options": [
+   "Cut through the knot to free the patient quickly",
+   "Cut the ligature away from the knot, leaving the knot intact",
+   "Untie the knot carefully so the rope can be reused",
+   "Remove the ligature from the neck and discard it"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "You are cutting down a hanging victim to begin resuscitation, and law enforcement will be investigating the death. To preserve evidence, you should:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Hazardous materials awareness; clandestine laboratories.",
+  "domain": "Scene Size-Up & Safety",
+  "explanation": "A clandestine lab is an uncontrolled chemical plant guarded by people who do not want it found — solvents, compressed-gas cylinders, chemical odors, and improvised wiring, sometimes booby-trapped. It is a hazmat and law-enforcement scene, not a medical one: nothing is touched, nobody goes further in, and the crew withdraws to a safe distance upwind and upgrades the response. The patient, if any, is treated after the scene is safe — or brought out by those equipped to go in.",
+  "flagged": false,
+  "id": "emt-draft-099",
+  "options": [
+   "Enter carefully and ventilate the room by opening windows",
+   "Begin treating the patient found inside, working around the equipment",
+   "Withdraw, touch nothing further, and notify hazmat and law enforcement from a safe distance",
+   "Photograph the equipment for the report before leaving"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "During a welfare check you notice chemical odors, numerous solvent containers, tubing, and compressed-gas cylinders rigged in a residence — signs of a clandestine drug lab. Your action is to:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Highway operations; apparatus positioning.",
+  "domain": "Scene Size-Up & Safety",
+  "explanation": "On a highway, the apparatus is armor: it is parked upstream of the working area, angled to deflect, blocking the lane being worked plus a buffer lane, so an errant driver meets 20 tons of fire truck or ambulance before meeting a rescuer. Crews then work in the protected shadow, exit on the protected side, and treat every passing vehicle as a threat that has already killed providers in high-visibility vests — the vest is the last layer, not the plan.",
+  "flagged": false,
+  "id": "emt-draft-101",
+  "options": [
+   "Downstream of the scene, facing traffic",
+   "In the median, clear of all lanes",
+   "Directly beside the patient, doors open to traffic",
+   "Upstream of the work area, blocking the working lane plus a buffer, as a shield"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Working a crash on a multi-lane highway, the ambulance should be positioned to protect the scene:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Rescue awareness; trench emergencies.",
+  "domain": "Scene Size-Up & Safety",
+  "explanation": "An unshored trench is a trap with the bait already taken: the walls that buried the first victim are still loaded and ready, and soil piled at the lip — plus rescuers standing on it — adds the weight that triggers the second collapse. EMTs stay back from the edge, keep apparatus and crowds away, and wait for a trench-rescue team with shoring. More would-be rescuers die in secondary collapses than victims die in first ones.",
+  "flagged": false,
+  "id": "emt-draft-102",
+  "options": [
+   "Enter quickly and dig with hands before the soil settles",
+   "Stay back from the edge and wait for a trench-rescue team with shoring",
+   "Pile the excavated soil at the trench edge for easy backfilling",
+   "Send one rescuer in tied to a rope"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A construction worker is buried to the waist in a collapsed trench. Until a technical rescue team arrives, EMTs should:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Active-threat response; Rescue Task Force.",
+  "domain": "Scene Size-Up & Safety",
+  "explanation": "The Rescue Task Force is the compromise between 'wait for all-clear' and 'go in alone': teams of EMS providers move under dedicated law-enforcement force protection into the warm zone — areas cleared but not yet declared fully secure — to apply tourniquets and extract casualties while the incident continues. The concept exists because bleeding patients cannot wait for a cold zone that may be an hour away, and unescorted entry into a hot zone is suicide, not courage.",
+  "flagged": false,
+  "id": "emt-draft-103",
+  "options": [
+   "EMS providers working alone in the hot zone",
+   "Fire crews suppressing fire while police treat patients",
+   "EMS teams escorted by law-enforcement protection, treating and evacuating casualties in the warm zone",
+   "A hospital-based surgical team responding to the scene"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "In an active-threat incident, the Rescue Task Force concept means:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Infection control; transmission-based precautions.",
+  "domain": "Scene Size-Up & Safety",
+  "explanation": "Droplet precautions match the physics: influenza, pertussis, and similar illnesses travel in large droplets that fall within a few feet, so a surgical mask on the provider — and one on the patient, who is the source — contains them. Airborne diseases (tuberculosis, measles) float on air currents and demand the fit-tested respirator instead. Matching the mask to the transmission route is the whole game.",
+  "flagged": false,
+  "id": "emt-draft-104",
+  "options": [
+   "A surgical mask on the provider and on the patient",
+   "An N95 respirator and a negative-pressure room",
+   "No mask is needed for influenza",
+   "A full hazmat suit with supplied air"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Your patient has influenza-like illness with a heavy cough. The transmission-based precaution that fits a droplet-spread illness is:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Infection control; infestation management.",
+  "domain": "Scene Size-Up & Safety",
+  "explanation": "Scabies and bedbugs travel with the patient into your unit and home with anyone who ignores them. The containment routine: gloves (and gown for close contact), the patient's belongings bagged and sealed, linens treated as contaminated, the unit cleaned per protocol afterward and receiving staff notified so the next crew and the next patient are protected. The patient is treated with the same dignity as anyone else — the infestation is contained, the person is cared for.",
+  "flagged": false,
+  "id": "emt-draft-105",
+  "options": [
+   "Refuse transport until the patient has showered",
+   "Nothing special — normal linen changes suffice",
+   "Spray the patient with disinfectant before loading",
+   "Bag and seal linens and belongings, wear gloves, notify the receiving facility, and decontaminate the unit per protocol"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "After a patient with a scabies infestation (and possible bedbugs in their belongings) is unloaded at the hospital, the crew should:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Lifting and moving; bariatric patients.",
+  "domain": "Scene Size-Up & Safety",
+  "explanation": "Size-up includes your own capacity. A patient whose weight and the route (stairs, narrow halls) exceed the crew's safe lifting ability is identified during size-up, not mid-lift with the patient suspended on a staircase — additional personnel, a bariatric unit, or specialized equipment is requested early, while it is a logistics decision, and not later, when it becomes an injury report or a dropped patient.",
+  "flagged": false,
+  "id": "emt-draft-106",
+  "options": [
+   "Attempt the lift anyway with the crew available",
+   "Request additional lift-assist personnel or a bariatric-capable resource early",
+   "Ask family members to take most of the weight",
+   "Use a bed sheet drag regardless of the route"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "During size-up of a call for a very large patient who must be carried down a narrow staircase, you determine your two-person crew cannot safely move him. The correct action is to:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Scene size-up; resource management.",
+  "domain": "Scene Size-Up & Safety",
+  "explanation": "Size-up ends in arithmetic: how many patients, how sick, how many units — and the request goes out early, when it is cheap. Mutual aid takes time to arrive; a request made when the need is obvious at minute two arrives by minute fifteen, while a request made at minute fifteen, when the crew is drowning, arrives at thirty. Resources can always be cancelled; they cannot be conjured retroactively.",
+  "flagged": false,
+  "id": "emt-draft-107",
+  "options": [
+   "After the first patient is packaged",
+   "Only by the incident commander, an hour into the event",
+   "Early in the size-up, as soon as the need is recognized",
+   "Never — work with what arrived"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Your size-up of a multi-patient crash shows more patients than your unit can handle. Additional ambulances and resources should be requested:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Rescue awareness; electrical hazards.",
+  "domain": "Scene Size-Up & Safety",
+  "explanation": "A downed line is energized until the utility says otherwise — and it can energize the ground itself in a gradient around it. The stand-off is at least one full span (the distance between poles) away, farther if the line is whipping or the ground is wet. Patients inside a vehicle touched by wires are coached to stay in the vehicle; the rescue starts when the utility confirms the line is dead or grounded.",
+  "flagged": false,
+  "id": "emt-draft-108",
+  "options": [
+   "Close enough to confirm the wire is uninsulated",
+   "At least 10 feet",
+   "One car length",
+   "At least one full span — the distance between utility poles"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A car has struck a utility pole and wires are down across the hood. Until the utility confirms the wires are de-energized, responders and bystanders should stay back at least:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Hazardous atmospheres; multiple-victim pattern recognition.",
+  "domain": "Scene Size-Up & Safety",
+  "explanation": "People do not faint in threes by coincidence. Multiple victims down in an enclosed space — with the next would-be rescuer feeling dizzy at the door — is the signature of a toxic or oxygen-poor atmosphere (carbon monoxide, hydrogen sulfide, a leaking fuel). The sequence is fixed: stop, withdraw anyone who can withdraw, do not enter, and bring the hazmat and fire resources with meters and breathing apparatus. The deadliest sentence in rescue is 'I'll just be a second.'",
+  "flagged": false,
+  "id": "emt-draft-110",
+  "options": [
+   "A toxic or oxygen-deficient atmosphere — do not enter; withdraw and call hazmat/fire resources",
+   "Food poisoning shared by the family",
+   "A carbon dioxide buildup that is harmless to rescuers",
+   "A situation safe to enter while holding your breath"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "You arrive to find two family members unconscious in a basement and a third, who went down to help, now dizzy and vomiting at the top of the stairs. The pattern most likely indicates:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Infection control; airborne precautions.",
+  "domain": "Scene Size-Up & Safety",
+  "explanation": "Tuberculosis travels on air, not droplets: the particles stay suspended and infectious in shared air, so the defense is a fit-tested N95 (or higher) respirator on the provider and a mask on the patient to cut the source, with the transport compartment ventilated. The N95's seal is the point — a surgical mask's loose edges are why droplet protection fails against an airborne disease.",
+  "flagged": false,
+  "id": "emt-draft-111",
+  "options": [
+   "A surgical mask alone",
+   "Gloves and gown, no mask",
+   "A fit-tested N95 respirator for the provider and a mask on the patient",
+   "No precautions after the patient has been coughing for weeks"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "You are treating a patient with suspected active tuberculosis who has had a productive cough for weeks. The respiratory protection required is:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Infection control; standard precautions.",
+  "domain": "Scene Size-Up & Safety",
+  "explanation": "Standard precautions scale with the exposure: gloves for fluid contact, and a mask with eye protection whenever fluids can splash or spray — suctioning an airway, delivering a baby, irrigating a wound. Eyes are mucous membranes and a documented infection route; 'the splash hit my face but not my mouth' is not protection. The gear is chosen by the task's splash risk, not by habit.",
+  "flagged": false,
+  "id": "emt-draft-112",
+  "options": [
+   "During any procedure where blood or body fluids may splash or spray",
+   "Only when the patient is known to be infected",
+   "Only inside the hospital",
+   "Never — eye protection is for industrial work"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "In addition to gloves, mask and eye protection are required as standard precautions:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Scene safety; violent scenes.",
+  "domain": "Scene Size-Up & Safety",
+  "explanation": "A scene where violence has just occurred — an assault in progress, a fight, a weapon reported — is not a medical scene yet; it is a law-enforcement scene with a patient in it. EMS stages at a safe distance until police secure the scene and signal entry. The discipline feels like delay and is actually arithmetic: an injured EMT treats nobody, and the patient is not helped by a second casualty beside them.",
+  "flagged": false,
+  "id": "emt-draft-113",
+  "options": [
+   "Enter quickly while the parties are distracted",
+   "Stage at a safe distance until law enforcement secures the scene",
+   "Ask the patient to come out to the ambulance alone",
+   "Enter with one provider while the partner waits in the cab"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Dispatch advises that your assault patient was attacked minutes ago and the assailant may still be in the home. The correct action is to:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Rescue awareness; vehicles in water.",
+  "domain": "Scene Size-Up & Safety",
+  "explanation": "A submerged or sinking vehicle is a specialized rescue — water rescue teams with the training, suits, and tethers for it. An untrained entry trades a trapped patient for a trapped patient and a drowned rescuer: cold shock, current, and a vehicle that shifts and sinks unpredictably. What EMS does is stabilize the scene, establish communication with occupants if possible, mark the entry point, and stage for the water team's arrival.",
+  "flagged": false,
+  "id": "emt-draft-114",
+  "options": [
+   "Swim out immediately with a life jacket",
+   "Drive the ambulance to the water's edge and winch the car out",
+   "Enter the water if the patient can be seen",
+   "Do not enter the water; secure the scene and await the water-rescue team"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A car has slid into a flooded creek and is sinking with the driver inside. As an EMT without water-rescue training, your correct action is to:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Highway operations; warning devices.",
+  "domain": "Scene Size-Up & Safety",
+  "explanation": "A flare is an open flame that burns at well over 1,000°F — an ideal ignition source standing in a fuel spill. Where fuel or other flammables are present, warning comes from reflective cones, triangles, vehicle lighting, and apparatus placement instead. Classic highway discipline: the warning device must never be capable of becoming the second emergency.",
+  "flagged": false,
+  "id": "emt-draft-115",
+  "options": [
+   "Anywhere they will be seen early",
+   "Only on the downhill side of the scene",
+   "Never near a spilled-fuel area — flares are an ignition source",
+   "Inside the patient compartment to mark the stretcher"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Road flares are used to warn traffic at a nighttime crash scene. Flares must be placed:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Hazardous materials awareness; approach and staging.",
+  "domain": "Scene Size-Up & Safety",
+  "explanation": "Chemistry respects wind and gravity, so the approach does too: uphill, so liquids and heavy vapors flow away from you, and upwind, so airborne products travel away from you — at a distance, with binoculars if identification is needed, and never through the visible cloud or the pooled liquid. Every later hazmat decision is easier from ground the material cannot reach.",
+  "flagged": false,
+  "id": "emt-draft-116",
+  "options": [
+   "Uphill and upwind of the release",
+   "Downhill, so you can see the product flow",
+   "Downwind, to identify the odor",
+   "Directly beside the leaking container for the best view"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Approaching a scene with an unknown chemical release (a leaking tanker with vapor visible), your apparatus should approach and stage:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Incident management; mass-casualty definitions.",
+  "domain": "Scene Size-Up & Safety",
+  "explanation": "An MCI is defined by the mismatch, not a magic number: the incident becomes mass-casualty when the patients' needs exceed the resources immediately available — two critical patients can overwhelm a rural unit, while fifty walking wounded may not overwhelm a city system. Recognizing the mismatch early is what triggers the incident-command structure, triage discipline, and the mutual-aid calls while they can still change the outcome.",
+  "flagged": false,
+  "id": "emt-draft-117",
+  "options": [
+   "Whenever 10 or more patients are involved",
+   "When patient needs exceed the resources immediately available",
+   "Whenever a helicopter is requested",
+   "Only when the mayor declares an emergency"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "An incident is classified as a mass-casualty incident when:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Scene size-up; patient accountability.",
+  "domain": "Scene Size-Up & Safety",
+  "explanation": "Crash scenes hide patients: occupants are ejected into brush and ditches, wander away dazed, or are thrown clear and found by no one because the first count was never taken. The size-up discipline is to account for every occupant — count seats, belts, car seats, and witnesses' stories — and search the area around the vehicle, especially at night. The patient nobody looked for is the one who dies of a treatable injury in the dark.",
+  "flagged": false,
+  "id": "emt-draft-118",
+  "options": [
+   "To recover personal property for the patients",
+   "To look for vehicle registration documents",
+   "To find ejected or wandering patients who may have been missed in the first count",
+   "To check whether the vehicle can be driven away"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "At a nighttime crash, the driver is your only obvious patient, but a child seat is in the back and the rear door is open. Before leaving the scene, the area around the vehicle must be searched. Why?",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Scene safety; animal hazards.",
+  "domain": "Scene Size-Up & Safety",
+  "explanation": "A protective dog does not distinguish uniforms; it distinguishes threats to its person. Bites are a leading cause of EMS injury on residential calls, and the solutions are procedural: have the animal secured in another room by someone it knows, or wait for animal control or law enforcement — never reach past it, corner it, or let urgency talk you into a bite that takes a provider off the call and off the schedule.",
+  "flagged": false,
+  "id": "emt-draft-119",
+  "options": [
+   "Enter slowly while avoiding eye contact with the dog",
+   "Ask dispatch to call the patient and settle the dog by phone",
+   "Offer the dog food from the ambulance to distract it",
+   "Wait until the animal is secured by its owner, animal control, or law enforcement"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "On arrival at a home, a large dog is lunging and barking protectively over your injured patient, and no one can control it. The correct action is to:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Rescue awareness; structural hazards.",
+  "domain": "Scene Size-Up & Safety",
+  "explanation": "Fire-weakened floors, leaning walls, and sagging roofs are collapse mechanics waiting for a load — and a rescuer is a load. Buildings damaged by fire, explosion, flood, or impact are entered only after assessment and shoring by fire/rescue or technical teams; EMTs treat the patients who are brought out. The size-up question 'will this structure hold us?' is answered from outside.",
+  "flagged": false,
+  "id": "emt-draft-120",
+  "options": [
+   "Stay out until the structure is assessed and cleared by fire/rescue personnel",
+   "Enter quickly, staying near the walls",
+   "Enter only through the roof",
+   "Enter if the patient inside is calling for help"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A house fire has been knocked down, but floors are sagging, a wall leans noticeably, and part of the roof has fallen in. A victim is reported inside. EMTs should:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Scene management; perimeter and crowd control.",
+  "domain": "Scene Size-Up & Safety",
+  "explanation": "A crowd is managed, never ignored: a working perimeter keeps bystanders out of the hazard and the workspace, law enforcement owns crowd control where available, and willing bystanders are converted from obstacle to asset with specific jobs — hold this light, watch for the next unit, keep this doorway clear. People given a task become part of the response; people given nothing become part of the problem.",
+  "flagged": false,
+  "id": "emt-draft-122",
+  "options": [
+   "Ignore the crowd unless someone interferes",
+   "Order all bystanders to leave the neighborhood",
+   "Let family members move freely through the work area",
+   "Establish a working perimeter and give willing bystanders specific tasks"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A growing crowd of onlookers is pressing into your work area at a crash scene. The correct scene-management approach is to:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Vehicle extrication; supplemental restraint systems.",
+  "domain": "Scene Size-Up & Safety",
+  "explanation": "An undeployed airbag is a loaded device: frontal bags can still fire during extrication, and side-curtain systems add their own zones. The discipline is to identify which bags have and have not deployed, disconnect the battery when directed by the rescue team, and keep bodies and tools out of the inflation paths (the classic standoff distances) while working in the compartment. The bag that saved the patient can injure the rescuer on a delay.",
+  "flagged": false,
+  "id": "emt-draft-123",
+  "options": [
+   "Identify undeployed airbags and keep rescuers and tools out of their inflation paths",
+   "All airbags are harmless once the crash is over",
+   "Pull the dashboard toward you to check for bags",
+   "Cut through airbag modules to reach the patient faster"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "During extrication, you notice the passenger-side airbag never deployed in the crash. The hazard this creates is managed by:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Hazardous materials awareness; chemical suicide.",
+  "domain": "Scene Size-Up & Safety",
+  "explanation": "Chemical (detergent) suicides mix household chemicals in an enclosed vehicle or room to generate hydrogen sulfide gas — lethal to the victim and to anyone who opens the door. The scene announces itself: chemical containers, mixing buckets, a taped-shut or fogged interior, sometimes a warning note. Recognition is the rescue: nobody opens that door; the scene belongs to hazmat, and the gas that killed in a sealed car will kill in a opened one too, downwind helpers included.",
+  "flagged": false,
+  "id": "emt-draft-124",
+  "options": [
+   "Open the door quickly and pull the victim out",
+   "Ventilate the car by breaking a window and reaching in",
+   "Do not open the vehicle — withdraw and treat it as a hazmat scene",
+   "It is safe once the victim has been inside for an hour"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "You find an unresponsive person in a car with taped windows, mixed chemical containers and a bucket inside, and a note on the windshield warning of gas. This is a suspected chemical-suicide (hydrogen sulfide) scene. You should:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Respiratory emergencies; CPAP. AHA Guidelines (2025) where applicable.",
+  "domain": "Patient Treatment & Transport",
+  "explanation": "CPAP recruits a conscious patient's own breathing against continuous pressure — which requires a patient who is alert, breathing on their own, and protecting their airway. An apneic, unresponsive patient cannot do any of those: that patient needs ventilations with a bag-valve mask and a different plan. Other stops on the checklist (suspected pneumothorax, severe hypotension, facial trauma preventing a seal, vomiting) follow the same logic — CPAP is a tool for the breathing, mentating patient.",
+  "flagged": false,
+  "id": "emt-draft-128",
+  "options": [
+   "An apneic, unresponsive patient",
+   "An alert patient with pulmonary edema who is working hard to breathe",
+   "A patient with COPD in moderate distress who follows commands",
+   "A patient with pneumonia and rising respiratory effort"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Which patient is NOT a candidate for CPAP?",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Toxicology; opioid overdose management. AHA Guidelines (2025) where applicable.",
+  "domain": "Patient Treatment & Transport",
+  "explanation": "What kills in opioid overdose is the breathing, so the breathing is treated first: open the airway and ventilate with the bag-valve mask. Naloxone — intranasal or intramuscular per protocol — is the antidote and is given, but it works over minutes and does not replace a single breath. The order is not pedantic: a patient ventilated without naloxone survives; a patient given naloxone without ventilation does not.",
+  "flagged": false,
+  "id": "emt-draft-129",
+  "options": [
+   "Give naloxone first and wait to see if it works before ventilating",
+   "Ventilate with a bag-valve mask first — naloxone is an adjunct, never a substitute for breathing for the patient",
+   "Place the patient in the recovery position and monitor",
+   "Start chest compressions immediately in all cases"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A suspected opioid-overdose patient is apneic with a pulse. Your FIRST treatment priority is to:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Cardiovascular emergencies; nitroglycerin administration.",
+  "domain": "Patient Treatment & Transport",
+  "explanation": "Nitroglycerin is a sublingual drug: tablet or spray goes under the tongue and dissolves into the rich blood supply there — swallowing it sends it to the liver first and largely wastes it. The patient sits (the drug drops blood pressure), the dose is given after the blood-pressure check (and the contraindication screen), and chest pain and pressure are rechecked in about 5 minutes before any repeat dose per protocol.",
+  "flagged": false,
+  "id": "emt-draft-130",
+  "options": [
+   "Chew and swallow the tablet with water",
+   "Place it on top of the tongue",
+   "Give it while the patient stands, to speed absorption",
+   "Place the tablet or spray under the tongue with the patient seated, after checking blood pressure"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Assisting a patient with prescribed nitroglycerin for chest pain (blood pressure adequate, no contraindications), the medication is correctly given:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Cardiovascular emergencies; 12-lead ECG acquisition.",
+  "domain": "Patient Treatment & Transport",
+  "explanation": "In systems that authorize it, the EMT's 12-lead job is acquisition, not interpretation: correct electrode placement (limb leads on the limbs, precordial leads in their anatomical positions), a still, dry patient, a clean tracing, and transmission to the hospital. Placement errors manufacture fake heart attacks and hide real ones — the tracing the cardiologist acts on is exactly as good as the stickers.",
+  "flagged": false,
+  "id": "emt-draft-131",
+  "options": [
+   "Interpret the tracing and decide the destination",
+   "Place electrodes approximately — the monitor corrects errors",
+   "Acquire a correctly placed, clean tracing and transmit it per protocol",
+   "Apply only the three limb leads for speed"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Your service authorizes EMTs to obtain 12-lead ECGs. The EMT's role in 12-lead care is to:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Pediatric respiratory emergencies; croup.",
+  "domain": "Patient Treatment & Transport",
+  "explanation": "Croup care is calm engineering: the swollen subglottic airway narrows further with crying and agitation, so the child stays upright in the parent's arms, the environment stays quiet, nothing is put in the throat to look, and oxygen comes by blow-by if tolerated. Cool night air often eases it on the way out the door. The anti-intervention is the treatment — a forced examination can complete the obstruction.",
+  "flagged": false,
+  "id": "emt-draft-132",
+  "options": [
+   "Keep the child calm and upright with the parent, avoid examining the throat, and give blow-by oxygen if needed",
+   "Lay the child flat and inspect the throat with a tongue depressor",
+   "Give oral fluids to soothe the airway",
+   "Perform back blows to clear the obstruction"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A 3-year-old with the barking cough and inspiratory stridor of croup is clinging to his mother. The correct treatment approach is to:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Respiratory care; pediatric oxygen delivery.",
+  "domain": "Patient Treatment & Transport",
+  "explanation": "Blow-by is the toddler compromise: the mask that would deliver perfect oxygen delivers none when the child is fighting it off screaming — and the screaming itself worsens the distress. Oxygen tubing or a mask held a few inches from the face (often by the parent, or through a favorite cup or toy) enriches the air the child is actually breathing. The best device is the one the patient accepts.",
+  "flagged": false,
+  "id": "emt-draft-133",
+  "options": [
+   "Hold the child down and strap the mask on",
+   "Withhold oxygen — toddlers do not need it",
+   "Sedate the child before applying the mask",
+   "Use blow-by oxygen held near the face, often by the parent"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A frightened 2-year-old who needs oxygen screams and pushes away every mask you offer. The appropriate oxygen delivery method is:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Neurologic emergencies; seizure management.",
+  "domain": "Patient Treatment & Transport",
+  "explanation": "Seizure care is protective, not corrective: move objects away, cushion the head, loosen restrictive clothing, protect the airway without putting anything in the mouth (the 'swallowed tongue' is a myth and the spoon breaks teeth), never restrain the convulsions, and time the event. Care changes after the convulsions stop — recovery position, airway, oxygen, glucose check, and the postictal assessment — but during the storm, the job is a safe environment and a stopwatch.",
+  "flagged": false,
+  "id": "emt-draft-134",
+  "options": [
+   "Hold the patient still to stop the convulsions",
+   "Protect the patient from injury, put nothing in the mouth, and time the seizure",
+   "Insert an oral airway between the clenched teeth",
+   "Give oral glucose gel during the convulsions"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Your patient is actively convulsing in a generalized seizure on the floor of a restaurant. During the convulsions, you should:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Musculoskeletal trauma; fracture and dislocation care.",
+  "domain": "Patient Treatment & Transport",
+  "explanation": "A pulseless limb distal to a fracture or dislocation is a limb on a clock, and gentle in-line traction to restore alignment — one careful attempt, per protocol — is the field move that can restore flow before splinting in the corrected position. If resistance or severe pain stops the attempt, splint as found and move fast. The pulse check that found the problem is repeated after every intervention so the limb's story is documented, not assumed.",
+  "flagged": false,
+  "id": "emt-draft-135",
+  "options": [
+   "Splint the limb exactly as found in all cases",
+   "Apply a traction splint regardless of the injury",
+   "Make one gentle attempt to realign the limb to restore the pulse, per protocol",
+   "Wait for ALS to attempt anything"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A patient with a deformed, angulated forearm fracture has no radial pulse and a pale, cool hand. Before splinting, the appropriate action is to:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Soft-tissue trauma; amputations.",
+  "domain": "Patient Treatment & Transport",
+  "explanation": "Replantation is a race run at refrigerator temperature: the part is wrapped in sterile gauze moistened with saline, sealed in a plastic bag, and the bag placed on an ice-and-water mixture — cooling the part without ever letting it touch ice directly (frostbite kills the tissue) or soak in water (maceration kills it too). The part travels with the patient, labeled, and the clock and the handling both go in the report.",
+  "flagged": false,
+  "id": "emt-draft-136",
+  "options": [
+   "Wrap the part in moist sterile gauze, seal it in a bag, and place the bag on an ice-water mixture",
+   "Place the part directly on ice",
+   "Soak the part in a container of sterile water",
+   "Scrub the part clean with antiseptic"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A worker has amputated a finger in machinery. The amputated part should be cared for by:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Abdominal trauma; evisceration.",
+  "domain": "Patient Treatment & Transport",
+  "explanation": "Exposed bowel loses heat and moisture and is injured by handling. The field care is a large sterile dressing soaked in saline laid over the organs (kept moist), covered to hold warmth — never push the organs back, never apply dry dressings that will stick, nothing by mouth. Position with knees flexed to relax the abdomen if no contraindication, and treat this as the load-and-go injury it is.",
+  "flagged": false,
+  "id": "emt-draft-137",
+  "options": [
+   "Gently push the organs back into the abdomen",
+   "Cover with a dry sterile dressing",
+   "Cover with adhesive plastic directly and press firmly",
+   "Cover with a sterile dressing moistened with saline and keep it moist and warm"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A stabbing victim has a loop of bowel protruding through the abdominal wound (evisceration). Correct field care is to:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Burns and chemical exposure; dry chemicals.",
+  "domain": "Patient Treatment & Transport",
+  "explanation": "Water is not neutral for every chemical: dry powders (lime is the classic) react with water and can generate heat or activate the agent on the skin. So the sequence is brush first — remove the excess dry chemical with gloved hands and a cloth — then irrigate copiously. Fifteen seconds of brushing can prevent the burn the irrigation would have caused.",
+  "flagged": false,
+  "id": "emt-draft-138",
+  "options": [
+   "Irrigate immediately with large amounts of water",
+   "Apply a neutralizing acid from the first-aid kit",
+   "Brush off the excess dry chemical first, then irrigate with water",
+   "Cover the powder with a wet dressing and transport"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A patient's arm is covered with a dry powdered chemical (dry lime). Before irrigating with water, you should:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Bites and stings; stinger removal.",
+  "domain": "Patient Treatment & Transport",
+  "explanation": "A honeybee stinger is a pump left running: the venom sac keeps injecting after the bee is gone, and squeezing it with tweezers injects the rest. Scraping it off with the edge of a card or fingernail removes it without compressing the sac. Speed matters more than the tool — every second of delay is more venom delivered.",
+  "flagged": false,
+  "id": "emt-draft-139",
+  "options": [
+   "Scrape it off with the edge of a card or a fingernail",
+   "Squeeze it out with tweezers gripping the sac",
+   "Leave it in place for the hospital",
+   "Cut the skin open to remove it fully"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A honeybee stinger (with its venom sac) is embedded in a patient's skin. The correct removal is to:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Dental trauma; avulsed tooth.",
+  "domain": "Patient Treatment & Transport",
+  "explanation": "A knocked-out permanent tooth is a replantation candidate measured in minutes, and its enemy is a dead root surface. Handle it by the crown only (the root's living cells are the graft), rinse briefly only if dirty, and store it wet — milk or saline are the field-available media — or reimplant it in the socket if the patient and situation allow. Dry time on the pavement is what kills the tooth, so the tooth travels with the patient, in liquid, fast.",
+  "flagged": false,
+  "id": "emt-draft-140",
+  "options": [
+   "Hold it by the root and scrub it clean",
+   "Pick it up by the crown, rinse briefly only if dirty, and transport it in milk or saline",
+   "Wrap it dry in gauze for the ride",
+   "Teeth cannot be saved — discard it and control bleeding"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A teenager's permanent tooth has been knocked completely out in a fall. The tooth should be:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Eye injuries; impaled objects.",
+  "domain": "Patient Treatment & Transport",
+  "explanation": "Eyes move as a pair: covering only the injured eye leaves it tracking every movement the open eye makes, grinding the impaled object with it. So the object is stabilized in place with a bulky dressing and a shield (never pressed on, never removed), and BOTH eyes are covered so the pair rests together. The patient is kept calm and still, and the clock to a facility with ophthalmology starts immediately.",
+  "flagged": false,
+  "id": "emt-draft-141",
+  "options": [
+   "Remove the object and apply a pressure patch",
+   "Cover only the injured eye",
+   "Apply cold packs directly over the object",
+   "Stabilize the object without pressure and cover both eyes"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A patient has a stick impaled in one eye. Correct field care is to:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Musculoskeletal trauma; pelvic stabilization.",
+  "domain": "Patient Treatment & Transport",
+  "explanation": "An unstable pelvis bleeds into a space that can hold liters, and every transfer and bump re-opens it. Circumferential compression — a commercial binder or a sheet wrapped snugly at the level of the greater trochanters and secured — narrows the pelvic volume and stabilizes the fracture, exactly like closing a book that was sprung open. Applied early, moved minimally afterward, and reassessed like the hemorrhage intervention it is.",
+  "flagged": false,
+  "id": "emt-draft-142",
+  "options": [
+   "Wrap a sheet or pelvic binder snugly around the pelvis at the level of the greater trochanters",
+   "Log-roll the patient repeatedly to check for bleeding",
+   "Apply traction to both legs",
+   "Place the patient in a seated position for transport"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A patient with a suspected unstable pelvic fracture is showing signs of shock. Early field treatment to stabilize the pelvis is to:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Shock; neurogenic shock management.",
+  "domain": "Patient Treatment & Transport",
+  "explanation": "Neurogenic shock is a plumbing failure, not a volume failure: the vessels have lost their tone, so field care is oxygen, warmth (these patients lose temperature control below the injury), minimal handling of the spine, and rapid transport toward ALS-level vasopressor and fluid care — while remembering that bleeding can coexist and must still be hunted. The warm skin and slow pulse are not reassurance; they are the diagnosis.",
+  "flagged": false,
+  "id": "emt-draft-143",
+  "options": [
+   "Sit the patient up to improve breathing",
+   "Oxygen, keep the patient warm, protect the spine, and transport rapidly for ALS care",
+   "Apply a tourniquet to each leg to raise pressure",
+   "Give oral fluids if the patient is thirsty"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A patient with a spinal cord injury has low blood pressure with warm, dry skin and a pulse of 52 (neurogenic shock). Appropriate field care includes:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Obstetric emergencies; supine hypotensive syndrome.",
+  "domain": "Patient Treatment & Transport",
+  "explanation": "After about 20 weeks, the uterus is heavy enough to compress the inferior vena cava and aorta against the spine when the mother lies flat, strangling her venous return — and the treatment is positional: tilt her 15–30 degrees to the left (or manually displace the uterus) and watch the pressure come back. It is the rare hypotension cured by a wedge, and it is missed whenever a pregnant patient's dizziness on the stretcher is blamed on anxiety.",
+  "flagged": false,
+  "id": "emt-draft-144",
+  "options": [
+   "Raise her legs on pillows",
+   "Place a cold pack on her forehead",
+   "Tilt her to the left (or displace the uterus manually) to take the uterus off the vena cava",
+   "Sit her fully upright immediately"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A woman who is 32 weeks pregnant becomes pale, nauseated, and hypotensive while lying flat on your stretcher. The most likely cause is the uterus compressing the vena cava. Your first treatment is to:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Obstetric emergencies; breech delivery.",
+  "domain": "Patient Treatment & Transport",
+  "explanation": "In a breech delivery the delivered body is the fragile part and the head is the emergency: support the body as it delivers (never pull — traction injures the neck and traps the arms), keep the body warm, and if the head does not follow, the airway is made by gloved fingers in a V around the baby's nose and mouth while transport races. Pulling feels like helping and is the one thing that injures.",
+  "flagged": false,
+  "id": "emt-draft-145",
+  "options": [
+   "Support the body as it delivers and never pull; create an airway with gloved fingers if the head is delayed",
+   "Pull steadily on the legs to speed delivery",
+   "Push the baby back in and transport",
+   "Hold the baby by the feet and swing gently"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "During a breech delivery, the infant's body has delivered but the head has not. The EMT's correct actions are to:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Obstetric emergencies; abnormal presentations.",
+  "domain": "Patient Treatment & Transport",
+  "explanation": "A limb presentation cannot be delivered vaginally — it is a surgical delivery, and the field role is speed and protection: do not push the limb back, do not pull it, support the mother per protocol (positioning such as knee-chest may relieve cord pressure), oxygen, and immediate transport with early notification. Every minute of scene time is spent against the baby and the mother both.",
+  "flagged": false,
+  "id": "emt-draft-146",
+  "options": [
+   "Attempt to deliver the baby by guiding the arm",
+   "Push the limb back inside and transport",
+   "Tell the mother to push with each contraction",
+   "Do not push the limb back — transport immediately with early notification, supporting the mother per protocol"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A woman in labor presents with the baby's arm protruding from the vagina (limb presentation). Correct management is to:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Obstetric emergencies; placenta previa.",
+  "domain": "Patient Treatment & Transport",
+  "explanation": "The placenta lying over the cervical opening bleeds bright red and painlessly as the cervix changes — and any internal examination can tear it and convert a bleed into a hemorrhage. So the previa rule is absolute: nothing in the vagina, no internal exam, ever. External pads only (counted, to measure the loss), oxygen, left-lateral positioning, and transport to a facility that can operate.",
+  "flagged": false,
+  "id": "emt-draft-147",
+  "options": [
+   "Perform a gentle internal exam to confirm the placenta's position",
+   "Absolutely no internal examination — external pads only, oxygen, and rapid transport",
+   "Have the patient bear down to deliver the placenta",
+   "Insert a gloved hand to apply pressure to the bleeding"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A woman in her third trimester has painless, bright-red vaginal bleeding — you suspect placenta previa. Regarding vaginal examination:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Obstetric emergencies; preeclampsia.",
+  "domain": "Patient Treatment & Transport",
+  "explanation": "The severely preeclamptic brain is irritable and stimulation-provoked seizures (eclampsia) are the feared next event, so the transport environment is part of the treatment: dim, quiet, minimal siren and jostling, left-lateral position, oxygen, and gentle handling with frequent reassessment. You are transporting a seizure that has not happened yet, and conducting the ride accordingly.",
+  "flagged": false,
+  "id": "emt-draft-148",
+  "options": [
+   "Transport her sitting upright with lights and sirens to save time",
+   "Encourage her to walk to the ambulance to stay active",
+   "Position her on her left side and transport in a quiet, dim environment with minimal stimulation",
+   "Give her something sweet to eat to prevent seizures"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A pregnant patient with severe preeclampsia (blood pressure 178/112, headache, visual changes) is being transported. The transport environment and position should be:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Allergic reactions vs anaphylaxis. AHA Guidelines (2025) where applicable.",
+  "domain": "Patient Treatment & Transport",
+  "explanation": "Epinephrine is an anaphylaxis drug, and anaphylaxis is defined by involvement beyond the skin — airway swelling, wheezing or stridor, or falling blood pressure. Hives and itching alone are a mild allergic reaction: monitor closely (mild reactions can declare themselves), antihistamines per protocol, and transport. The moment the airway, breathing, or circulation joins the skin findings, the call changes and the epinephrine comes out.",
+  "flagged": false,
+  "id": "emt-draft-149",
+  "options": [
+   "Airway, breathing, or circulation involvement (such as wheezing, swelling, or hypotension)",
+   "Hives appearing on a second body area",
+   "Itching lasting more than 10 minutes",
+   "The patient having a known allergy history"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A patient has hives and itching after eating shrimp, with normal breathing, clear lungs, normal blood pressure, and no swelling. Which additional finding would make this anaphylaxis and require epinephrine?",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Behavioral emergencies; restraint safety.",
+  "domain": "Patient Treatment & Transport",
+  "explanation": "Physically restrained patients die of position, not of the restraints themselves: prone and hog-tied positions strangle breathing in a patient whose physiology is already red-lined. The safety rules are inviolable — restrain supine, never hog-tie, reassess airway, breathing, and distal circulation continuously, never leave the patient alone, and document the reason, the method, and the checks. A restrained patient becomes the most-watched patient in the unit.",
+  "flagged": false,
+  "id": "emt-draft-150",
+  "options": [
+   "Prone, with hands and feet tied together behind the back",
+   "Only when two providers hold the patient down continuously",
+   "With the patient sedated by exhaustion before transport",
+   "Supine, never hog-tied, with continuous monitoring of breathing and circulation and never left alone"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "A violent, combative patient must be physically restrained for transport. The safe restraint standard is:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ }
+]

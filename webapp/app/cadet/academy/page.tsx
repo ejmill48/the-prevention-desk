@@ -11,6 +11,18 @@ import Link from "next/link";
  */
 export const metadata: Metadata = {
   title: "Going to the Academy? — Cadet",
+  alternates: { canonical: "/cadet/academy" },
+  openGraph: {
+    title: "Going to the Academy? — Cadet",
+    description: "What the academy actually asks of you, where cadets fall behind, and how the Firefighter I desk fits academy season — from the Cadet hub.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Going to the Academy? — Cadet" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Going to the Academy? — Cadet",
+    description: "What the academy actually asks of you, where cadets fall behind, and how the Firefighter I desk fits academy season — from the Cadet hub.",
+    images: ["/og-image.png"],
+  },
   description:
     "What the academy actually asks of you, where cadets fall behind, and how the Firefighter I desk fits academy season — from the Cadet hub.",
 };

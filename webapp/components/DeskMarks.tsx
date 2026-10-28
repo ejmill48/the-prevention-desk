@@ -62,6 +62,7 @@ interface MarkView {
   caption: string;
   earnedOn: string | null;
   accent: string;
+  cut: "tools" | "pulse";
   plus?: boolean;
 }
 
@@ -74,22 +75,31 @@ function fmtDay(day: string): string {
   });
 }
 
-function ShieldMark({ earned, accent }: { earned: boolean; accent: string }) {
+/**
+ * Lane E1 (Phase 2, Oct 20, 2026): Desk Marks are in-product small duty,
+ * which LOCKED.md Amendment 3 assigns to the locked pair's emblem cuts —
+ * the C4-shield glyph family that previously drew these marks is retired
+ * from this duty. House default = emblem-tools; marks earned inside EMT
+ * surfaces (domain marks for the emt cert) fly emblem-pulse. Masters of
+ * record: files/brand/locked-2026-10-20/emblem-{tools,pulse}.svg.
+ * Earned = full color; unearned = the same cut, dimmed — no second
+ * glyph family, no invented art.
+ * Wave-2 R-2 (Eric's seat ruling, Oct 21, 2026): Family Law 2's letter
+ * holds — these marks render on carbon card grounds, so the DARK
+ * variants (emblem-{tools,pulse}-dark) are mandatory here; the color
+ * cuts fly only on light grounds.
+ */
+function EmblemMark({ earned, cut }: { earned: boolean; cut: "tools" | "pulse" }) {
   return (
-    <svg viewBox="0 0 240 240" width="34" height="34" aria-hidden="true" focusable="false">
-      <path
-        d="M120 10 C157 10 191 24 204 42 L204 115 C204 171 168 207 120 226 C72 207 36 171 36 115 L36 42 C49 24 83 10 120 10 Z"
-        fill={earned ? accent : "none"}
-        stroke={earned ? accent : "#b9b0a0"}
-        strokeWidth="14"
-      />
-      {earned && (
-        <path
-          d="M88 204 V138 C88 110 102 84 120 84 C138 84 152 110 152 138 V204 Z"
-          fill="#F7F4EE"
-        />
-      )}
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element -- locked emblem-cut masters at fixed 34px duty
+    <img
+      src={cut === "pulse" ? "/brand/emblem-pulse-dark.svg" : "/brand/emblem-tools-dark.svg"}
+      width={34}
+      height={34}
+      alt=""
+      aria-hidden="true"
+      style={earned ? undefined : { opacity: 0.35, filter: "grayscale(1)" }}
+    />
   );
 }
 
@@ -166,6 +176,7 @@ export default function DeskMarks({
         : def.caption,
     earnedOn: earned[def.id] ?? null,
     accent: "var(--ember)",
+    cut: "tools",
     plus: def.plus,
   }));
   // Domain Leveled marks — one per (cert, domain) the evidence levels.
@@ -180,9 +191,10 @@ export default function DeskMarks({
       return {
         id,
         name: domainMarkName(domain),
-        caption: "Domain at the Desk Check mastery line — 75% across 10+ questions.",
+        caption: "Domain at the Tool Roll mastery line — 75% across 10+ questions.",
         earnedOn: earned[id] ?? null,
         accent: certAccent,
+        cut: cert === "emt" ? ("pulse" as const) : ("tools" as const),
       };
     });
   const all = [...views, ...domainViews];
@@ -202,7 +214,7 @@ export default function DeskMarks({
           const lockedTeaser = !v.earnedOn && v.plus && !plus;
           return (
             <li key={v.id} className={v.earnedOn ? "dmark earned" : "dmark"}>
-              <ShieldMark earned={!!v.earnedOn} accent={v.accent} />
+              <EmblemMark earned={!!v.earnedOn} cut={v.cut} />
               <span className="mark-name">
                 {lockedTeaser ? "🔒 " : ""}
                 {v.name}

@@ -24,6 +24,9 @@
  *
  * Usage:
  *   Dev (server running):  node scripts/owner-grant.mjs --email a@b.c --by "Slappy" [--base http://127.0.0.1:3000]
+ *     The server must be booted with PD_DEV_ROUTES=1 + PD_DEV_GRANT_SECRET
+ *     and this script needs the same PD_DEV_GRANT_SECRET in its env —
+ *     the dev grant route's fence (Error Hunt F-2 cure, Oct 22, 2026).
  *   Production (sitting):  node scripts/owner-grant.mjs --prod --email a@b.c --by "Slappy"
  *     --prod reads NEXT_PUBLIC_SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY
  *     from the environment (the vault/Vercel values, passed in by the
@@ -55,10 +58,27 @@ if (!grantedBy) {
 
 if (!has("prod")) {
   // ---- dev: the dev route on a running dev server ---------------------
+  // FENCE (Error Hunt F-2 cure, Oct 22, 2026): the route stands behind
+  // PD_DEV_ROUTES=1 on the server AND the grant key — this script must
+  // present PD_DEV_GRANT_SECRET (from the operator's environment, the
+  // same value the server was booted with; never printed, never stored
+  // by this script). Unset here ⇒ fail loud before any request: a
+  // grant attempt with no key is refused by the route anyway, and the
+  // operator should hear it from the tool they ran, not a bare 404.
+  const grantSecret = process.env.PD_DEV_GRANT_SECRET ?? "";
+  if (!grantSecret) {
+    console.error(
+      "owner-grant (dev): FAILED — PD_DEV_GRANT_SECRET is not set in the environment. " +
+        "The dev grant route requires the grant key (Error Hunt F-2 fence): boot the dev " +
+        "server with PD_DEV_ROUTES=1 and PD_DEV_GRANT_SECRET=<key>, and run this script " +
+        "with the same PD_DEV_GRANT_SECRET. Nothing was granted.",
+    );
+    process.exit(1);
+  }
   const base = (arg("base") ?? "http://127.0.0.1:3000").replace(/\/$/, "");
   const res = await fetch(`${base}/api/dev/owner-grant`, {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", "x-pd-dev-grant-key": grantSecret },
     body: JSON.stringify({ email, grantedBy }),
   });
   const data = await res.json().catch(() => ({}));

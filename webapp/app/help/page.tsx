@@ -1,10 +1,23 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import RefundShortForm from "@/components/RefundShortForm";
 
 export const metadata: Metadata = {
   title: "Help & Contact — The Prevention Desk",
+  alternates: { canonical: "/help" },
+  openGraph: {
+    title: "Help & Contact — The Prevention Desk",
+    description: "Get help at The Prevention Desk: email support, account and access help, buying and refund answers, and doors to the FAQ — with the Mental Health Briefing kept clearly separate.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Help & Contact — The Prevention Desk" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Help & Contact — The Prevention Desk",
+    description: "Get help at The Prevention Desk: email support, account and access help, buying and refund answers, and doors to the FAQ — with the Mental Health Briefing kept clearly separate.",
+    images: ["/og-image.png"],
+  },
   description:
-    "Get help at The Prevention Desk: email support, account and access help, buying and refund answers, and doors to the FAQ — with the Mental Health Corner kept clearly separate.",
+    "Get help at The Prevention Desk: email support, account and access help, buying and refund answers, and doors to the FAQ — with the Mental Health Briefing kept clearly separate.",
 };
 
 /**
@@ -13,7 +26,7 @@ export const metadata: Metadata = {
  * only a footer mailto (panel task score 0/9). This page is the door:
  * support contact, account/access help, buying/refund doors, and FAQ
  * doors — synced with help.html (static) and the app shell's help page.
- * The Mental Health Corner is signposted as what it is — support for
+ * The Mental Health Briefing is signposted as what it is — support for
  * the person, not product support — and stays commerce-free.
  */
 export default function HelpPage() {
@@ -56,10 +69,8 @@ export default function HelpPage() {
             <h3 style={{ marginTop: 8 }}>🧾 Orders, access, refunds</h3>
             <p>
               Everything you buy lands in <Link href="/library">your library</Link> the
-              moment checkout completes — nothing is emailed as a file. Refunds, plainly:
-              full refund within 14 days if never accessed; once accessed, the sale is
-              final — except a broken file or an accidental double charge, which we always
-              fix or refund. The EMT Voucher Bundle carries one carve-out, printed on{" "}
+              moment checkout completes — nothing is emailed as a file. <RefundShortForm />{" "}
+              The EMT Voucher Bundle carries one carve-out, printed on{" "}
               <Link href="/legal">the Legal page</Link> and at its checkout. Refund requests
               go to the email at the top of this page.
             </p>
@@ -83,14 +94,14 @@ export default function HelpPage() {
       <section style={{ paddingTop: 0 }}>
         <div className="card" style={{ borderLeft: "6px solid var(--slate)" }}>
           <span className="status">A different kind of help</span>
-          <h3 style={{ marginTop: 8 }}>The Mental Health Corner is not product support</h3>
+          <h3 style={{ marginTop: 8 }}>The Mental Health Briefing is not product support</h3>
           <p>
-            If what you&apos;re carrying is heavier than a password — the Corner holds
+            If what you&apos;re carrying is heavier than a password — the Briefing holds
             first-responder mental-health resources, gathered for the person, not the
             purchase. In crisis, call or text <b>988</b> first, always.
           </p>
           <p style={{ marginTop: 8 }}>
-            <Link href="/profession/wellbeing">Mental Health Corner →</Link> ·{" "}
+            <Link href="/profession/wellbeing">Mental Health Briefing →</Link> ·{" "}
             <Link href="/profession/wellbeing/help-now">Help Now →</Link>
           </p>
         </div>

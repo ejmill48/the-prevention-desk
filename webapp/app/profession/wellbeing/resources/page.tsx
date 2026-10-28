@@ -1,10 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import WellbeingTabs from "@/components/WellbeingTabs";
 
 export const metadata: Metadata = {
   title: "Resource Directory \u2014 First Responder Mental Health",
+  alternates: { canonical: "/profession/wellbeing/resources" },
+  openGraph: {
+    title: "Resource Directory \\u2014 First Responder Mental Health",
+    description: "The verified directory: 988, Crisis Text Line, Veterans Crisis Line, SAMHSA, Safe Call Now, IAFF behavioral health, Code Green, FRCE, ResponderStrong, NVFC Share the Load, and NFFF.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Resource Directory \\u2014 First Responder Mental Health" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Resource Directory \\u2014 First Responder Mental Health",
+    description: "The verified directory: 988, Crisis Text Line, Veterans Crisis Line, SAMHSA, Safe Call Now, IAFF behavioral health, Code Green, FRCE, ResponderStrong, NVFC Share the Load, and NFFF.",
+    images: ["/og-image.png"],
+  },
   description:
-    "The verified directory: 988, Crisis Text Line, Veterans Crisis Line, SAMHSA, the Fire/EMS Helpline, Safe Call Now, IAFF behavioral health, Code Green, FRCE, ResponderStrong, and NFFF.",
+    "The verified directory: 988, Crisis Text Line, Veterans Crisis Line, SAMHSA, Safe Call Now, IAFF behavioral health, Code Green, FRCE, ResponderStrong, NVFC Share the Load, and NFFF.",
 };
 
 function Entry(props: { name: string; what: string; who: string; children: React.ReactNode }) {
@@ -28,13 +41,9 @@ export default function ResourcesPage() {
       <nav aria-label="Breadcrumb">
         <p style={{ color: "var(--slate)", fontSize: ".9rem" }}>
         <Link href="/profession">The Profession</Link> \u203a{" "}
-        <Link href="/profession/wellbeing">Mental Health Corner</Link> \u203a <span aria-current="page">Resource Directory</span></p>
+        <Link href="/profession/wellbeing">Mental Health Briefing</Link> \u203a <span aria-current="page">Resource Directory</span></p>
       </nav>
-      <nav className="tabs" aria-label="Mental Health Corner \u2014 pages">
-        <Link className="tab" href="/profession/wellbeing">Mental Health Corner</Link>
-        <Link className="tab" href="/profession/wellbeing/help-now">Help Now</Link>
-        <Link className="tab" href="/profession/wellbeing/resources">Resources</Link>
-      </nav>
+      <WellbeingTabs />
       <section>
         <h1 style={{ fontSize: "2.6rem", marginBottom: 10 }}>📚 Resource Directory</h1>
         <p className="lede">
@@ -63,9 +72,6 @@ export default function ResourcesPage() {
       <section style={{ paddingTop: 0 }}>
         <h2>Built for first responders</h2>
         <div className="cards">
-          <Entry name="Fire/EMS Helpline \u2014 NVFC Share the Load" what="The National Volunteer Fire Council\u2019s helpline for the fire and EMS community, part of its Share the Load support program." who="Firefighters, EMTs, and their families.">
-            <b>1-888-731-FIRE (3473)</b> \u00B7 <a href="https://www.nvfc.org/help">nvfc.org/help</a> \u2014 free, confidential, 24/7.
-          </Entry>
           <Entry name="Safe Call Now" what="A confidential crisis and referral line staffed by current and former first responders." who="First responders of every kind, and their families.">
             <b>(206) 459-3020</b> \u00B7 <a href="https://safecallnow.us">safecallnow.us</a> \u2014 confidential, 24/7/365.
           </Entry>
@@ -73,7 +79,7 @@ export default function ResourcesPage() {
             <a href="https://www.iaff.org/behavioral-health">iaff.org/behavioral-health</a>
           </Entry>
           <Entry name="IAFF Center of Excellence" what="A residential treatment center exclusively for IAFF members, for PTSD, addiction, and co-occurring disorders." who="IAFF members.">
-            Confidential screening: <b>855-999-9845</b> \u00B7 <a href="https://www.iaffrecoverycenter.com">iaffrecoverycenter.com</a>
+            Confidential screening: <b>833-723-1163</b> \u00B7 <a href="https://www.iaffrecoverycenter.com">iaffrecoverycenter.com</a>
           </Entry>
           <Entry name="Code Green Campaign" what="A first-responder-led advocacy and education organization working to end the silence around responder mental health." who="First responders, departments, and families looking for education and stories.">
             <a href="https://codegreencampaign.org">codegreencampaign.org</a>
@@ -83,6 +89,9 @@ export default function ResourcesPage() {
           </Entry>
           <Entry name="ResponderStrong" what="A mental-health initiative of the All Clear Foundation, built with responders since 2016, gathering resources for responders and families." who="Emergency responders and their families.">
             <a href="https://responderstrong.org">responderstrong.org</a>
+          </Entry>
+          <Entry name="NVFC Share the Load" what="The National Volunteer Fire Council\u2019s behavioral-health program for the volunteer and combination fire service \u2014 awareness materials and resources for firefighters, officers, and families." who="Volunteer and combination-department firefighters, their officers, and their families.">
+            <a href="https://www.nvfc.org/help">nvfc.org/help</a>
           </Entry>
           <Entry name="National Fallen Firefighters Foundation" what="Supports the families and colleagues of fallen firefighters, and works to prevent line-of-duty deaths \u2014 including behavioral-health and peer-support work." who="Fire service families, departments, and survivors.">
             <a href="https://www.firehero.org">firehero.org</a>

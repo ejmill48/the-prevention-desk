@@ -64,7 +64,7 @@ export default function MissionSlot() {
         </ul>
         <p className="cite" style={{ marginTop: 10 }}>
           Members get the full Mission composed for them every day: the daily question, a drill
-          in their weakest Desk Check domain, and their flashcards that are due — one card, one
+          in their weakest Tool Roll domain, and their flashcards that are due — one card, one
           tap, about 10 minutes.
         </p>
         <p style={{ marginTop: 12 }}>

@@ -12,7 +12,7 @@ import {
 import { useAuth } from "@/lib/auth";
 
 /**
- * Question of the Day — free content, answered client-side. The server picks
+ * The Daily Size-Up — free content, answered client-side. The server picks
  * the day's question deterministically (lib/questions.qotdFor) and passes the
  * full question in; feedback + citation appear after the pick.
  *

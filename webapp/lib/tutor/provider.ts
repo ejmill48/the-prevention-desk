@@ -138,7 +138,7 @@ async function anthropicCall(args: {
   throw lastError instanceof Error ? lastError : new Error("Anthropic call failed");
 }
 
-const EXPLAIN_SYSTEM = `You are "Ask the Desk", the Prevention Desk's tutor, writing the ONE canonical explanation for a practice question — it will be cached and shown to every student who asks about this question.
+const EXPLAIN_SYSTEM = `You are "Talk to Dispatch", the Prevention Desk's tutor, writing the ONE canonical explanation for a practice question — it will be cached and shown to every student who asks about this question.
 
 Write a short teaching explanation (2 short paragraphs at most):
 - Open with why the correct answer is correct, using the question's own rationale from the material provided.
@@ -186,7 +186,7 @@ class AnthropicProvider implements TutorProvider {
     const r = input.readiness;
     const material = [
       `Build a study plan for ${input.certName}.`,
-      `Desk Check verdict: ${r.verdict}. Last-3 average ${r.last3Avg}%; ${r.measuredRuns} measured runs.`,
+      `Tool Roll verdict: ${r.verdict}. Last-3 average ${r.last3Avg}%; ${r.measuredRuns} measured runs.`,
       r.domains.length
         ? `Domains (weakest first): ${r.domains.map((d) => `${d.domain} ${d.pct}%`).join("; ")}.`
         : "No graded runs yet.",
@@ -251,8 +251,8 @@ export class MockProvider implements TutorProvider {
 
   async chat(input: ChatInput): Promise<ProviderResult> {
     const block = input.groundingBlock;
-    const readinessLine = block.match(/Desk Check readiness[^\n]*/)?.[0];
-    const verdictLine = block.match(/Desk Check detail: [^\n]*/)?.[0]?.replace("Desk Check detail: ", "");
+    const readinessLine = block.match(/Tool Roll readiness[^\n]*/)?.[0];
+    const verdictLine = block.match(/Tool Roll detail: [^\n]*/)?.[0]?.replace("Tool Roll detail: ", "");
     const materialMatch = block.match(/Desk material \(the ONLY sources you may teach from\):\n([\s\S]*)$/);
     let text: string;
     if (/\b(readiness|desk check|how am i doing|progress|weakest|standing)\b/i.test(input.message) && readinessLine) {
@@ -264,7 +264,7 @@ export class MockProvider implements TutorProvider {
     } else {
       // The route refuses ungrounded chats before calling the provider, so
       // reaching here means grounding existed but parsed oddly; stay safe.
-      text = "Let me answer from your record: " + (verdictLine ?? "run a practice set and I'll read your Desk Check with you.");
+      text = "Let me answer from your record: " + (verdictLine ?? "run a practice set and I'll read your Tool Roll with you.");
     }
     if (/\b(building|property|inspection|facility)\b/i.test(input.message) && /\bmy\b/i.test(input.message)) {
       text +=
@@ -277,11 +277,11 @@ export class MockProvider implements TutorProvider {
     const r = input.readiness;
     const weakest = r.weakest;
     const lines = [
-      `Your ${input.certName} study plan — built from your Desk Check, not a template.`,
+      `Your ${input.certName} study plan — built from your Tool Roll, not a template.`,
       `Where you stand: ${r.verdict}. Last-3 average ${r.last3Avg}% across ${r.measuredRuns} measured run${r.measuredRuns === 1 ? "" : "s"}.`,
       weakest
         ? `This week: drill ${weakest.domain} first — it's at ${weakest.pct}% across your runs. Short timed sets on that domain, then one mixed run to close the week.`
-        : "This week: run one full practice set so the Desk Check has something to read — the plan sharpens once your domains are on the board.",
+        : "This week: run one full practice set so the Tool Roll has something to read — the plan sharpens once your domains are on the board.",
       r.domains.length > 1
         ? `Then: rotate through ${r.domains.slice(1, 3).map((d) => `${d.domain} (${d.pct}%)`).join(" and ") || "your remaining domains"}, one domain per session, weakest first each week.`
         : "",

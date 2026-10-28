@@ -10,12 +10,25 @@ import {
   refreshDevStoreIfFileChanged,
 } from "./store.server";
 import { getTutorStore, refreshDevTutorDbIfFileChanged } from "./tutor/store";
+import { deleteAllMemberFiles, listStoredPaths } from "./member-files.server";
+import { deleteAllRecordings, listRecordingPaths } from "./recordings.server";
+import { recordDeletionAudit } from "./observability.server";
 import type { SessionUser } from "./types";
 import {
   grantKeyFor,
   prepareVouchersForAccountDeletion,
   refreshDevVoucherStoreIfFileChanged,
 } from "./vouchers.server";
+import {
+  prepareComponentCodesForAccountDeletion,
+  refreshDevComponentCodeStoreIfFileChanged,
+} from "./component-codes.server";
+import {
+  prepareDiscountCodesForAccountDeletion,
+  refreshDevRegisterIfFileChanged,
+} from "./discount-codes.server";
+import { prepareMobileTokensForAccountDeletion } from "./mobile-tokens.server";
+import { closeConsentsForAccount } from "./kids-consent.server";
 
 /**
  * SERVER-ONLY — self-serve account deletion (POST /api/account/delete).
@@ -34,6 +47,20 @@ import {
  *  - Voucher codes: an UNREVEALED code returns to inventory (the buyer
  *    never received it); a REVEALED code was delivered — it stays
  *    revealed as its delivery record, detached from the user.
+ *  - Component codes (migration 0029): an UNREVEALED code returns to
+ *    inventory; a REVEALED-unredeemed code is VOIDED (its value was
+ *    seen; it must never redeem for anyone) and detached; a REDEEMED
+ *    code stays redeemed as its delivery record, detached.
+ *  - Discount codes (migration 0038; audit S-1 cure, Oct 26, 2026):
+ *    a still-ISSUED PLUS10 code is VOIDED (+ LS archive) — a live
+ *    discount never outlives its account; EVERY bound row is
+ *    anonymized in place (bound_user_id detached, bound_email
+ *    scrubbed) and kept as the code's ledger entry; the events
+ *    ledger survives anonymized (the member's own emails nulled
+ *    out of held_binding details). Without this prep the register's
+ *    no-cascade FK would block the profile delete for every member
+ *    who ever held a code; 0038's ON DELETE SET NULL is the
+ *    backstop, this prep is the act.
  *  - Orders: RETAINED as business / tax records with the buyer identity
  *    detached (user_id nulled; the buyer email scrubbed from `raw`).
  *    Lemon Squeezy, as merchant of record, holds the payment record;
@@ -41,6 +68,17 @@ import {
  *    identity serves the books without keeping the person.
  *  - The shared tutor explanation cache is keyed by question, not by
  *    user — it is not user data and is never touched.
+ *  - Stored files (P3, migration 0028): the member's photo + vault
+ *    objects are removed EXPLICITLY from the bucket listing and the
+ *    removal is proven from that listing before the identity delete
+ *    — storage objects do not cascade; only their metadata rows do.
+ *
+ * DELETION PROOF (S-11, Remediation, Oct 22, 2026): on success,
+ * deleteOwnAccount writes a counters-only deletion_audit row through
+ * lib/observability.server.ts (POST-SITTING migration; the table has
+ * NO user FK/cascade, no email column — verified in the migration
+ * file). A failed proof write logs loudly but never fails the
+ * deletion, and no line in this module logs the account's email.
  *
  * NO migration was needed for 0001–0006: every user-owned table in
  * that set already cascades from profiles/auth.users. The exceptions
@@ -57,10 +95,65 @@ export interface AccountDeletionOutcome {
   ordersRetainedAnonymized: number;
   vouchersReleased: number;
   vouchersRevealedDetached: number;
+  /** P3 (migration 0028): stored file objects removed explicitly
+   *  before the account delete — storage objects do not cascade.
+   *  The count is tallied from the bucket/directory listing the
+   *  removal enumerated, never from a metadata-row count. */
+  objectsRemoved: number;
+  /** Discount register (migration 0038; audit S-1): bound rows
+   *  anonymized in place, and of those, the still-live codes that
+   *  were voided (+ archived) so no discount outlives the account. */
+  discountCodesAnonymized: number;
+  discountCodesVoided: number;
+  /** Mobile bearer tokens (bridge, Oct 27, 2026; migration 0046):
+   *  live tokens REVOKED in the prep phase, so no mobile transport
+   *  outlives the account — in dev mode this revocation is the only
+   *  mechanism (no FK); in production it precedes the cascade. */
+  mobileTokensRevoked: number;
 }
 
 export async function deleteOwnAccount(user: SessionUser): Promise<AccountDeletionOutcome> {
-  return supabaseConfigured() ? deleteSupabaseAccount(user) : deleteDevAccount(user);
+  // Junior Fire Academy consent closure (Stage 2, Oct 26, 2026;
+  // design §3.4): deleting a parent account closes its consent
+  // records through the DP-9 schedule — an account deletion never
+  // strands an orphan consent. This runs BEFORE either face
+  // deletes anything, and it is fail-closed like the rest of this
+  // module: if the closure cannot be written, the deletion aborts
+  // with the account still intact rather than leaving a live
+  // consent pointing at a deleted parent.
+  const consentsClosed = await closeConsentsForAccount(user.id);
+  if (consentsClosed > 0) {
+    console.log(`[account] closed ${consentsClosed} Junior Fire Academy consent record(s) for the deleting account`);
+  }
+  const outcome = await (supabaseConfigured()
+    ? deleteSupabaseAccount(user)
+    : deleteDevAccount(user));
+  // S-11 deletion proof (Remediation, Oct 22, 2026): the deletion is
+  // DONE at this point — now leave its durable proof. The
+  // deletion_audit row carries counters ONLY (mode + the three
+  // outcome counts): no user id, no email, and the table has no
+  // foreign key to any member table (verified in
+  // supabase/migrations/POST-SITTING_remediation_observability.sql),
+  // so the proof survives the account it proves gone and can never
+  // become a path back to it. recordDeletionAudit never throws; a
+  // false return logs loudly here but must NOT fail the deletion —
+  // the account is already deleted, and reporting otherwise would be
+  // a lie the route would send as a 502.
+  const recorded = await recordDeletionAudit({
+    mode: outcome.mode,
+    ordersRetainedAnonymized: outcome.ordersRetainedAnonymized,
+    vouchersReleased: outcome.vouchersReleased,
+    vouchersRevealedDetached: outcome.vouchersRevealedDetached,
+  });
+  if (!recorded) {
+    console.error(
+      `[account] deletion-audit proof write FAILED for a completed ${outcome.mode} deletion ` +
+        `(orders retained ${outcome.ordersRetainedAnonymized}, vouchers released ` +
+        `${outcome.vouchersReleased}, revealed detached ${outcome.vouchersRevealedDetached}) — ` +
+        `the deletion itself stands; the missing proof row needs ops follow-up`,
+    );
+  }
+  return outcome;
 }
 
 // ---------------------------------------------------------------------------
@@ -79,30 +172,94 @@ async function deleteDevAccount(user: SessionUser): Promise<AccountDeletionOutco
   // from mutations applied to the committed state itself.
   await refreshDevStoreIfFileChanged();
   await refreshDevVoucherStoreIfFileChanged();
+  await refreshDevComponentCodeStoreIfFileChanged();
+  await refreshDevRegisterIfFileChanged();
   await refreshDevTutorDbIfFileChanged();
   // Phase 1 (read-only): the session id + the webhook mirror id are two
   // rows for one person — both must go, or the survivor resurrects data.
   const targets = await collectDevDeletionTargets(user);
-  // Phase 2: vouchers (unrevealed → stock; revealed → detached).
+  // Phase 2: vouchers (unrevealed → stock; revealed → detached) and
+  // component codes (unrevealed → stock; revealed → voided; redeemed →
+  // detached delivery records — migration 0029).
   const vouchers = await prepareVouchersForAccountDeletion(targets.userIds, targets.grantKeys);
+  const componentCodes = await prepareComponentCodesForAccountDeletion(
+    targets.userIds,
+    targets.grantKeys,
+  );
+  // Discount codes (migration 0038; audit S-1): live code voided,
+  // every bound row anonymized in place, event details scrubbed of
+  // the account's emails — before any user row is deleted, exactly
+  // like the voucher/component preps above.
+  const discountCodes = await prepareDiscountCodesForAccountDeletion(targets.userIds, [user.email]);
+  // Mobile bearer tokens (bridge, Oct 27, 2026): every live token
+  // the account holds is revoked here, before any user row is
+  // deleted — in dev mode there is no FK to fall back on, so this
+  // revocation is what guarantees no mobile session outlives the
+  // account.
+  const mobileTokens = await prepareMobileTokensForAccountDeletion(targets.userIds);
   // Phase 3: tutor conversations / messages / usage.
   const tutor = getTutorStore();
   if (tutor) await tutor.deleteUserData(targets.userIds);
+  // Phase 3.5 (P3, migration 0028): the member's stored FILES.
+  // Storage objects do not cascade the way rows do, so the objects
+  // are removed explicitly, enumerated from the dev bucket's own
+  // directory listing — and the removal is PROVEN from that listing
+  // before the row purge runs: anything left aborts the deletion
+  // with the account still intact (fail-closed, as everywhere here).
+  const filesRemoved = await deleteAllMemberFiles(targets.userIds);
+  for (const id of targets.userIds) {
+    const remaining = await listStoredPaths(id);
+    if (remaining.length) {
+      throw new Error(
+        `[account] member-file removal incomplete for ${id}: ${remaining.length} object(s) still listed — nothing further deleted`,
+      );
+    }
+  }
+  // Phase 3.6 (Oral Board recordings, migration 0031): the member's
+  // recorded practice answers are R-5 data under the same discipline
+  // — objects enumerated from the recordings bucket's own listing,
+  // removal proven from that listing before the row purge, anything
+  // left aborts with the account intact. (The recordings metadata
+  // rows and consent stamps purge in applyDevDeletion.)
+  const recordingsRemoved = await deleteAllRecordings(targets.userIds);
+  for (const id of targets.userIds) {
+    const remaining = await listRecordingPaths(id);
+    if (remaining.length) {
+      throw new Error(
+        `[account] recording removal incomplete for ${id}: ${remaining.length} object(s) still listed — nothing further deleted`,
+      );
+    }
+  }
   // Phase 4: users, profiles, entitlements, attempts out; orders kept,
-  // anonymized.
+  // anonymized. (member_files metadata rows purge here too.)
   const applied = await applyDevDeletion(targets.userIds);
+  // S-11: no email in this line (or anywhere in the deletion path) —
+  // the durable deletion_audit row written by deleteOwnAccount is
+  // counters-only by design, and the console line follows the same
+  // rule: ids and counts, never the deleted account's email.
   console.log(
-    `[account] deleted dev account ${user.email} (ids: ${targets.userIds.join(", ")}): ` +
+    `[account] deleted dev account (ids: ${targets.userIds.join(", ")}): ` +
       `${applied.usersRemoved} user row(s), ${applied.attemptsRemoved} attempt(s), ` +
       `${applied.questionFlagsRemoved} question flag(s), ` +
       `${applied.ordersAnonymized} order(s) retained anonymized, ` +
-      `${vouchers.released} voucher(s) released, ${vouchers.detachedRevealed} revealed detached`,
+      `${filesRemoved} stored file object(s) removed, ` +
+      `${recordingsRemoved} recording object(s) removed, ` +
+      `${vouchers.released} voucher(s) released, ${vouchers.detachedRevealed} revealed detached, ` +
+      `${componentCodes.released} component code(s) released, ${componentCodes.voided} voided, ` +
+      `${componentCodes.detachedDelivered} redeemed detached, ` +
+      `${discountCodes.anonymized} discount code row(s) anonymized, ${discountCodes.voidedLive} live voided, ` +
+      `${discountCodes.eventsScrubbed} register event(s) scrubbed, ` +
+      `${mobileTokens.revoked} mobile token(s) revoked`,
   );
   return {
     mode: "dev",
     ordersRetainedAnonymized: applied.ordersAnonymized,
     vouchersReleased: vouchers.released,
     vouchersRevealedDetached: vouchers.detachedRevealed,
+    objectsRemoved: filesRemoved,
+    discountCodesAnonymized: discountCodes.anonymized,
+    discountCodesVoided: discountCodes.voidedLive,
+    mobileTokensRevoked: mobileTokens.revoked,
   };
 }
 
@@ -141,9 +298,54 @@ async function deleteSupabaseAccount(user: SessionUser): Promise<AccountDeletion
     throw new Error(`[account] question_flags delete failed for ${user.id}: ${flagDel.error.message}`);
   }
   const vouchers = await prepareVouchersForAccountDeletion([user.id], grantKeys);
+  // Component codes (migration 0029): component_codes.assigned_user_id
+  // references profiles with no cascade — the same non-cascading class
+  // as the voucher rows above; prep runs before the profile delete.
+  const componentCodes = await prepareComponentCodesForAccountDeletion([user.id], grantKeys);
+  // Discount codes (migration 0038; audit S-1): discount_codes
+  // .bound_user_id references profiles with no cascade either, and
+  // bindings live on terminal rows by design — prep (void the live
+  // code, anonymize every bound row, scrub event emails) runs here,
+  // before the auth delete, or deletion fails for every member who
+  // ever held a PLUS10 code. No-ops cleanly until 0038 applies.
+  const discountCodes = await prepareDiscountCodesForAccountDeletion([user.id], [user.email]);
+  // Mobile bearer tokens (bridge, Oct 27, 2026; migration 0046):
+  // live tokens revoked before the auth delete, like the discount
+  // prep above — the table's ON DELETE CASCADE is the backstop,
+  // this revocation is the act of record. No-ops cleanly until
+  // 0046 applies.
+  const mobileTokens = await prepareMobileTokensForAccountDeletion([user.id]);
 
   const tutor = getTutorStore();
   if (tutor) await tutor.deleteUserData([user.id]);
+
+  // P3 (migration 0028): the member's stored FILES. Storage objects
+  // do NOT cascade from auth.users, so they are removed explicitly —
+  // enumerated from the bucket listing and proven gone from that
+  // listing before the auth delete. (The member_files metadata rows
+  // DO cascade with the auth delete below.) An incomplete removal
+  // aborts the deletion with the account intact.
+  const filesRemoved = await deleteAllMemberFiles([user.id]);
+  const filesRemaining = await listStoredPaths(user.id);
+  if (filesRemaining.length) {
+    throw new Error(
+      `[account] member-file removal incomplete for ${user.id}: ${filesRemaining.length} object(s) still listed — nothing further deleted`,
+    );
+  }
+
+  // Oral Board recordings (migration 0031): the member's recorded
+  // practice answers. Storage objects do NOT cascade from
+  // auth.users, so they are removed explicitly — enumerated from
+  // the recordings bucket listing and proven gone from that listing
+  // before the auth delete. (The career_interview_recordings rows
+  // and the consent stamp DO cascade with the auth delete below.)
+  const recordingsRemoved = await deleteAllRecordings([user.id]);
+  const recordingsRemaining = await listRecordingPaths(user.id);
+  if (recordingsRemaining.length) {
+    throw new Error(
+      `[account] recording removal incomplete for ${user.id}: ${recordingsRemaining.length} object(s) still listed — nothing further deleted`,
+    );
+  }
 
   const orderRows = await admin.from("orders").select("id, raw").eq("user_id", user.id);
   if (orderRows.error) {
@@ -173,15 +375,27 @@ async function deleteSupabaseAccount(user: SessionUser): Promise<AccountDeletion
   if (del.error) {
     throw new Error(`[account] auth delete failed for ${user.id}: ${del.error.message}`);
   }
+  // S-11: ids and counts only — no email (see the dev path's note).
   console.log(
-    `[account] deleted account ${user.email} (${user.id}): ${ordersAnonymized} order(s) ` +
-      `retained anonymized, ${vouchers.released} voucher(s) released, ` +
-      `${vouchers.detachedRevealed} revealed detached`,
+    `[account] deleted account (${user.id}): ${ordersAnonymized} order(s) ` +
+      `retained anonymized, ${filesRemoved} stored file object(s) removed, ` +
+      `${recordingsRemoved} recording object(s) removed, ` +
+      `${vouchers.released} voucher(s) released, ` +
+      `${vouchers.detachedRevealed} revealed detached, ` +
+      `${componentCodes.released} component code(s) released, ` +
+      `${componentCodes.voided} voided, ${componentCodes.detachedDelivered} redeemed detached, ` +
+      `${discountCodes.anonymized} discount code row(s) anonymized, ${discountCodes.voidedLive} live voided, ` +
+      `${discountCodes.eventsScrubbed} register event(s) scrubbed, ` +
+      `${mobileTokens.revoked} mobile token(s) revoked`,
   );
   return {
     mode: "supabase",
     ordersRetainedAnonymized: ordersAnonymized,
     vouchersReleased: vouchers.released,
     vouchersRevealedDetached: vouchers.detachedRevealed,
+    objectsRemoved: filesRemoved,
+    discountCodesAnonymized: discountCodes.anonymized,
+    discountCodesVoided: discountCodes.voidedLive,
+    mobileTokensRevoked: mobileTokens.revoked,
   };
 }

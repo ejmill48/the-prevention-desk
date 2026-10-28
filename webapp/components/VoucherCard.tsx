@@ -110,7 +110,7 @@ export default function VoucherCard() {
             code is revealed, the $104 voucher portion is non-refundable — NREMT sells
             vouchers as final purchases, so there is no refund for us to pass on. The
             remaining $125 of this bundle still follows the standard policy: a full refund
-            within 14 days if the packet was never accessed.
+            within 7 days if the packet was never accessed.
           </p>
           <div style={{ marginTop: 14 }}>
             <button type="button" className="gbtn" onClick={() => setConfirming(true)}>
@@ -154,8 +154,8 @@ export default function VoucherCard() {
               fontWeight: 700,
               letterSpacing: "0.06em",
               border: "1px solid var(--amber)",
-              background: "#FDF3E0",
-              color: "#22262A",
+              background: "#F7F4EE",
+              color: "var(--ink)",
               borderRadius: 10,
               padding: "12px 16px",
               marginTop: 10,

@@ -8,7 +8,7 @@ import { isCornerPath } from "@/lib/corner";
  * The layout's tab bar + certification bar (Doctrine Fix Pass, FIX-16 /
  * FIX-20). Client component so the current door carries
  * aria-current="page" (NAV-2): the tab or certbar entry for the page
- * you are on. The Question of the Day tab points at the real /qotd
+ * you are on. The Daily Size-Up (nav: QOTD) tab points at the real /qotd
  * page — anchor-tabs are banned (NAV-10) — and Get the App is a
  * utility door, never a primary tab (naming dictionary), so it no
  * longer sits in the tab bar.
@@ -32,12 +32,28 @@ import { isCornerPath } from "@/lib/corner";
  * hubs now; estate footer doors + the homepage door preserve 1-tap
  * parity.
  */
+/**
+ * D-02 emoji-chrome cure (Front 2 Design Remediation, Oct 21, 2026;
+ * lane O1-C): the tab labels carried emoji prefixes as their icon
+ * system (a pictographic prefix per tab). Those prefixes are
+ * removed — the tabs now carry the plain typeset pill treatment
+ * the certbar directly below them and the footer link row already
+ * use, and the header's icon language is the brand's own: the pair
+ * lockup (Logo), the emblem-tools cut (StationChip), and the
+ * inline SVG glyphs (AuthNav). No per-tab glyphs were invented:
+ * the locked small-duty emblem cuts (tools / pulse, LOCKED.md
+ * Amendment 3) are assigned to Desk Marks / station-chip duty,
+ * and no locked per-tab icon assets exist — inventing a new icon
+ * set was out of bounds for this cure. Label text itself is
+ * unchanged apart from the removed prefixes.
+ */
 const TABS: { href: string; label: string; app?: boolean }[] = [
-  { href: "/cadet", label: "🎓 Cadet" },
-  { href: "/products", label: "🛒 Products" },
-  { href: "/lab", label: "🧪 Training Lab" },
-  { href: "/qotd", label: "❓ The Daily Size-Up" },
-  { href: "/profile", label: "👤 My Career" },
+  { href: "/cadet", label: "Cadet" },
+  { href: "/get-hired", label: "Get Hired" },
+  { href: "/products", label: "Products" },
+  { href: "/lab", label: "Training Lab" },
+  { href: "/qotd", label: "QOTD" },
+  { href: "/profile", label: "My Career" },
 ];
 
 /**
@@ -45,7 +61,7 @@ const TABS: { href: string; label: string; app?: boolean }[] = [
  * LINK to the track's lead desk — the same targets as the homepage
  * track buttons (Firefighter → FF-I · Fire Inspector → CFI, Eric's
  * CFI-first order · EMT → EMT · HazMat → Awareness). The label keeps
- * its #a7b4c2 label color (7.23:1 measured) and gains the group's lead
+ * its #a7b0ba label color (7.23:1 measured) and gains the group's lead
  * cert accent as an inset underline, so it reads as the group's door,
  * not a ninth cert link.
  */
@@ -68,7 +84,7 @@ const CERT_GROUPS: {
     lead: { href: "/cert/cfi", cls: "gl-insp" },
     certs: [
       { href: "/cert/cfi", cls: "acc-cfi", label: "NFPA Certified Fire Inspector" },
-      { href: "/cert/fi1", cls: "acc-fi1", label: "ICC Fire Inspector 1" },
+      { href: "/cert/fi1", cls: "acc-fi1", label: "ICC Fire Inspector I" },
       { href: "/cert/fi2", cls: "acc-fi2", label: "ICC Fire Inspector 2" },
     ],
   },
@@ -98,6 +114,38 @@ function isCurrent(pathname: string | null, href: string) {
  * hook inside a Suspense boundary; the layout's fallback is null so
  * no route-blind chrome is ever baked into prerendered HTML).
  */
+/**
+ * The Certifications bar, hook-free. Lives in the chrome on every page
+ * EXCEPT the homepage, where Eric's swap (Oct 22, 2026) trades places
+ * with the credential tiles: the tiles lead the homepage from the top,
+ * and this bar renders in the page flow below the hero (app/page.tsx
+ * renders it there with pathname null — no cert is current at home).
+ */
+export function CertBarNav({ pathname }: { pathname: string | null }) {
+  return (
+    <nav className="certbar" aria-label="Certifications">
+      <span className="certbar-label">Certifications:</span>
+      {CERT_GROUPS.map((g) => (
+        <span key={g.group} className="cb-group" role="group" aria-label={g.group}>
+          <Link href={g.lead.href} className={`cb-tab cb-lead ${g.lead.cls}`}>
+            {g.group}
+          </Link>
+          {g.certs.map((c) => (
+            <Link
+              key={c.href}
+              href={c.href}
+              className={c.cls}
+              aria-current={isCurrent(pathname, c.href) ? "page" : undefined}
+            >
+              {c.label}
+            </Link>
+          ))}
+        </span>
+      ))}
+    </nav>
+  );
+}
+
 export function ChromeNavShell({ pathname }: { pathname: string | null }) {
   return (
     <>
@@ -113,26 +161,7 @@ export function ChromeNavShell({ pathname }: { pathname: string | null }) {
           </Link>
         ))}
       </nav>
-      <nav className="certbar" aria-label="Certifications">
-        <span className="certbar-label">Certifications:</span>
-        {CERT_GROUPS.map((g) => (
-          <span key={g.group} className="cb-group" role="group" aria-label={g.group}>
-            <Link href={g.lead.href} className={`cb-tab cb-lead ${g.lead.cls}`}>
-              {g.group}
-            </Link>
-            {g.certs.map((c) => (
-              <Link
-                key={c.href}
-                href={c.href}
-                className={c.cls}
-                aria-current={isCurrent(pathname, c.href) ? "page" : undefined}
-              >
-                {c.label}
-              </Link>
-            ))}
-          </span>
-        ))}
-      </nav>
+      {pathname !== "/" && <CertBarNav pathname={pathname} />}
     </>
   );
 }

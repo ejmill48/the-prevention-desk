@@ -5,7 +5,7 @@ import { CERT_ORDER, CERTS } from "@/lib/certs";
 import QotdSection, { QotdFallback } from "@/components/QotdSection";
 
 /**
- * Question of the Day — the tab's real page (Doctrine Fix Pass FIX-20 /
+ * The Daily Size-Up — the tab's real page (Doctrine Fix Pass FIX-20 /
  * NAV-10). The tab previously pointed at a homepage anchor (/#qotd);
  * anchor-tabs are banned, so the daily question gets its own route,
  * assembled from the same pieces the homepage and cert pages already
@@ -14,6 +14,18 @@ import QotdSection, { QotdFallback } from "@/components/QotdSection";
  */
 export const metadata: Metadata = {
   title: "The Daily Size-Up — The Prevention Desk",
+  alternates: { canonical: "/qotd" },
+  openGraph: {
+    title: "The Daily Size-Up — The Prevention Desk",
+    description: "One practice question a day for the whole Desk, drawn from any certification bank: Firefighter I & II, NREMT EMT, ICC Fire Inspector I & II, NFPA CFI.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "The Daily Size-Up — The Prevention Desk" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The Daily Size-Up — The Prevention Desk",
+    description: "One practice question a day for the whole Desk, drawn from any certification bank: Firefighter I & II, NREMT EMT, ICC Fire Inspector I & II, NFPA CFI.",
+    images: ["/og-image.png"],
+  },
   description:
     "One practice question a day for the whole Desk, drawn from any certification bank: Firefighter I & II, NREMT EMT, ICC Fire Inspector I & II, NFPA CFI.",
 };
@@ -38,11 +50,11 @@ export default function QotdPage() {
         <p className="lede" style={{ maxWidth: 680, marginTop: 20 }}>
           Missed a day? Every past Daily Size-Up — question, answer, explanation,
           and citation — is filed in the{" "}
-          <Link href="/qotd/archive">Size-Up Archive</Link>, a PLUS member shelf.
+          <Link href="/qotd/archive">The Daily Size-Up Archive</Link>, a PLUS member shelf.
         </p>
         <p className="lede" style={{ maxWidth: 680, marginTop: 20 }}>
           Prefer sorting to answering?{" "}
-          <Link href="/daily-board">The Daily Board</Link> is the Desk&apos;s daily
+          <Link href="/daily-board">The Daily Line-Up</Link> is the Desk&apos;s daily
           grouping puzzle — one board per certification per day: 16 confusable
           items, four groups of four, one right partition. No timer, no streak.
         </p>

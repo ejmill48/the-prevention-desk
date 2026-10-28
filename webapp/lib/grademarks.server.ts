@@ -100,7 +100,7 @@ const sleep = (ms: number): Promise<void> =>
 export async function claimGradeMark(
   user: SessionUser,
   cert: CertSlug,
-  mode: "system" | "sim",
+  mode: "system" | "sim" | "cite" | "inspection",
   submissionId: string,
   result: GradeResult,
 ): Promise<GradeMarkClaim> {
@@ -164,7 +164,7 @@ interface GradeMarkRecordInput {
   userId: string;
   submissionId: string;
   cert: CertSlug;
-  mode: "system" | "sim";
+  mode: "system" | "sim" | "cite" | "inspection";
   result: GradeResult;
   createdAt: string;
 }
@@ -172,7 +172,7 @@ interface GradeMarkRecordInput {
 export async function recordGradeMark(
   user: SessionUser,
   cert: CertSlug,
-  mode: "system" | "sim",
+  mode: "system" | "sim" | "cite" | "inspection",
   submissionId: string,
   result: GradeResult,
 ): Promise<void> {

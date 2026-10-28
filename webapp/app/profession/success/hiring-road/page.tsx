@@ -3,6 +3,18 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "The Road In — How Hiring Actually Works",
+  alternates: { canonical: "/profession/success/hiring-road" },
+  openGraph: {
+    title: "The Road In — How Hiring Actually Works",
+    description: "Fire-service hiring in plain language: eligibility lists, application waves, written testing, CPAT, backgrounds, the oral board — and what to do with the long waits between stages.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "The Road In — How Hiring Actually Works" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The Road In — How Hiring Actually Works",
+    description: "Fire-service hiring in plain language: eligibility lists, application waves, written testing, CPAT, backgrounds, the oral board — and what to do with the long waits between stages.",
+    images: ["/og-image.png"],
+  },
   description:
     "Fire-service hiring in plain language: eligibility lists, application waves, written testing, CPAT, backgrounds, the oral board — and what to do with the long waits between stages.",
 };

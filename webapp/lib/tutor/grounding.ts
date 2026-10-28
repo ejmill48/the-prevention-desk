@@ -234,6 +234,22 @@ function escapeRegExp(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+/** The Desk's study-plan document in the corpus (member doc label, as
+ *  baked into doc-chunk ids by scripts/build-tutor-corpus.mjs). */
+export const STUDY_PLAN_DOC_LABEL = "Study Schedule Templates";
+
+/** Study-plan chunks NEVER count as grounding for a substantive answer
+ *  (seat rule, Oct 25, 2026): corpus/content chunks ground answers;
+ *  study-plan material may orient navigation only ("here's where that
+ *  sits in your plan") and can never clear the grounding floor — a
+ *  wholly off-corpus question gets the scripted honest decline. Defect
+ *  of record: the IBC Dispatch acceptance harness's probe D, where a
+ *  Sprint plan chunk cleared MIN_GROUNDED_SCORE on token overlap and
+ *  an off-corpus FI-II ask was answered substantively from the plan. */
+export function isStudyPlanChunk(chunk: CorpusChunk): boolean {
+  return chunk.kind === "doc" && chunk.id.startsWith(`d:${STUDY_PLAN_DOC_LABEL}:`);
+}
+
 /** Does this chunk actually name the mentioned standard (and, when the
  *  asker named an edition, that edition of it)? Title, text, and the
  *  chunk's own citation all count — they are the material the tutor is
@@ -409,6 +425,60 @@ export function carriedEditions(
     }
   }
   return [...years].sort();
+}
+
+/** The code year a chunk's citation names, from its year-named code
+ *  pairing ("2021 IFC §…", "2024 IBC …") — the corpus's own naming, read
+ *  off the citation, never a parallel tag. Null when the citation pins
+ *  no code year (IFSTA-only, NFPA-standard, or uncited chunks): those
+ *  chunks are edition-neutral teaching and sit in every edition's
+ *  scope. */
+const CODE_YEAR_RE = /\b(20\d{2})\s+(IFC|IBC|NEC)\b/;
+export function chunkCodeEdition(chunk: CorpusChunk): string | null {
+  if (!chunk.citation) return null;
+  const m = chunk.citation.match(CODE_YEAR_RE);
+  return m ? m[1] : null;
+}
+
+/** Distinct year-named code pairings a chunk set actually cites
+ *  ("2021 IFC", "2021 IBC"), in code order — the honest name of the
+ *  basis a set of material answers from, composed from the corpus
+ *  itself, never a fixed string. */
+const CODE_ORDER = ["IFC", "IBC", "NEC"];
+export function carriedCodePairings(chunks: CorpusChunk[]): string[] {
+  const found = new Set<string>();
+  for (const c of chunks) {
+    if (!c.citation) continue;
+    for (const m of c.citation.matchAll(/\b(20\d{2})\s+(IFC|IBC|NEC)\b/g)) {
+      found.add(`${m[1]} ${m[2]}`);
+    }
+  }
+  return [...found].sort((a, b) => {
+    const [ay, ac] = a.split(" ");
+    const [by, bc] = b.split(" ");
+    return ay.localeCompare(by) || CODE_ORDER.indexOf(ac) - CODE_ORDER.indexOf(bc);
+  });
+}
+
+/**
+ * Edition steering (FORK-1, Eric's ruling, Oct 21, 2026): narrow a
+ * candidate set to the declared exam edition — but only when the
+ * corpus actually carries that edition for the desk. Chunks bearing a
+ * DIFFERENT code year drop; the declared year's chunks and every
+ * edition-neutral chunk stay. When no chunk bears the declared year
+ * (today's state for 2024: the corpus is the 2021 editions only), the
+ * set returns unchanged — steering is wired and dormant, and it
+ * activates the day a second-edition corpus lands, with no rebuild.
+ */
+export function selectEditionScope(
+  chunks: CorpusChunk[],
+  declared: string,
+): CorpusChunk[] {
+  if (!chunks.some((c) => chunkCodeEdition(c) === declared)) return chunks;
+  return chunks.filter((c) => {
+    const e = chunkCodeEdition(c);
+    return e === null || e === declared;
+  });
 }
 
 /** The chapters of a code that a set of chunks actually name, in

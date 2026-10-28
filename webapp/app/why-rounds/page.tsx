@@ -18,6 +18,18 @@ import QuizEngine from "@/components/QuizEngine";
  */
 export const metadata: Metadata = {
   title: "The Why Round — EMT study set — The Prevention Desk",
+  alternates: { canonical: "/why-rounds" },
+  openGraph: {
+    title: "The Why Round — EMT study set — The Prevention Desk",
+    description: "Twelve EMT questions with a second step: build the causal chain from tiles and name why the runner-up fails, before the reveal. Solo study.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "The Why Round — EMT study set — The Prevention Desk" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The Why Round — EMT study set — The Prevention Desk",
+    description: "Twelve EMT questions with a second step: build the causal chain from tiles and name why the runner-up fails, before the reveal. Solo study.",
+    images: ["/og-image.png"],
+  },
   description:
     "Twelve EMT questions with a second step: build the causal chain from tiles and name why the runner-up fails, before the reveal. Solo study.",
 };

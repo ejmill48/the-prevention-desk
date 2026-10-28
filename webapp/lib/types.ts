@@ -1,6 +1,8 @@
 // Shared domain types. Shapes mirror supabase/migrations/0001_init.sql —
 // the database is the production source of truth; these are its TypeScript face.
 
+import type { InspectionHotspotVerdict } from "./inspection";
+
 export type CertSlug = "fi1" | "fi2" | "cfi" | "ff1" | "ff2" | "emt";
 
 /** A code-year exam edition a member can declare (Exam-Edition Tab,
@@ -89,6 +91,23 @@ export interface Profile {
    *  verified live exam editions may appear (lib/memberdata.ts
    *  EDITIONS_BY_CERT is the fence — today FI-I alone). */
   examEditions: ExamEditions;
+  /** Professional record story + snapshots (Package 5 P2, migration
+   *  0025): member-declared plain text on the member's own row —
+   *  PRIVATE row data under ED-10 separation, never read by any
+   *  entitlement gate. Optional: rows written before 0025 carry none. */
+  storyStarted?: string | null;
+  storyNow?: string | null;
+  storyHeaded?: string | null;
+  storyWhy?: string | null;
+  serviceType?: string | null;
+  serviceYearsBand?: string | null;
+  /** The member's one structured goal (E3, migration 0025) — declared
+   *  by the member, labeled as declared, never a Desk measurement. */
+  goalType?: string | null;
+  goalCert?: string | null;
+  goalStatement?: string | null;
+  goalDate?: string | null;
+  goalState?: string | null;
   createdAt: string; // ISO
   updatedAt: string; // ISO
 }
@@ -118,7 +137,7 @@ export interface Entitlement {
  */
 export interface GrantRecord {
   id: string;
-  kind: "owner-comp";
+  kind: "owner-comp" | "reviewer-comp";
   userId: string | null;
   email: string | null;
   grantedBy: string;
@@ -129,7 +148,7 @@ export interface GrantRecord {
   slugsAlreadyActive: string[];
 }
 
-export type ProductKind = "packet" | "bundle" | "plus_term" | "crew" | "sprint" | "tool";
+export type ProductKind = "packet" | "bundle" | "plus_term" | "crew" | "sprint" | "tool" | "diagnostic" | "field-mode";
 
 export interface Product {
   slug: string;
@@ -153,8 +172,12 @@ export interface Product {
   refundNote?: string;
   /** Launch gate: the product exists in the catalog (the webhook can grant
    *  it, LS can carry its variant) but renders NOWHERE until its gate opens.
-   *  "emt-line" = renders with the EMT desk when Assembly A ships. */
-  gated?: "emt-line";
+   *  "emt-line" = renders with the EMT desk when Assembly A ships.
+   *  "shirt-bundle" = the material + shirt bundles (Ruling Sheet, Oct 21,
+   *  2026; Option A adopted at the seat Oct 22, 2026): renders only when
+   *  the EMT-1 garment gates open (§7 design approval + sample order +
+   *  physical proof + the issued-and-redeemed-in-test mechanic proof). */
+  gated?: "emt-line" | "shirt-bundle" | "pilot-path";
   blurb: string;
   includes: string[];
 }
@@ -173,6 +196,67 @@ export interface OrderRecord {
    *  account-deletion anonymization never sets it — a deleted account's
    *  orders stay unclaimable. */
   userEmail?: string | null;
+  /** Gift metadata (the narrow gift exception, Oct 24, 2026 —
+   *  lib/gifts.ts): present on orders bought as gifts. The row's
+   *  userId/userEmail always name the RECIPIENT (the account the
+   *  access is born in / the email a pending gift waits under);
+   *  the purchaser is recorded here, for the ledger and for
+   *  reconciliation of held gift orders. Supabase rows carry the
+   *  same facts in raw (gift / recipient_* / purchaser_*). */
+  gift?: {
+    recipientName: string;
+    recipientEmail: string;
+    purchaserEmail: string;
+  } | null;
+  /** Discount-register reconciliation detail (PLUS10 pool & binding
+   *  register, Oct 26, 2026 — lib/discount-codes.server.ts): present
+   *  only on orders the webhook's discount reconciliation touched.
+   *  state "unknown_code": the order redeemed a code string the
+   *  register never minted — the amount/fence path decided the grant,
+   *  and this is the order's reconciliation record of the string
+   *  (design §3.2.3). state "held_binding": the order redeemed a code
+   *  bound to a different account (or a pooled, never-issued code)
+   *  and was recorded held_discount_binding, granting nothing;
+   *  boundEmail is the binding of record (null for a pooled code) —
+   *  ops detail, mirrored in Supabase rows' raw (discount_code /
+   *  discount_bound_email / discount_hold). */
+  discount?: {
+    code: string;
+    boundEmail: string | null;
+    /** "reconciled_grant" / "reconciled_refund": a held_binding
+     *  order after the human closure act (audit S-4 cure, Oct 26,
+     *  2026 — lib/store.server.ts closeDiscountBindingHold); the
+     *  row's status carries the matching granted/refunded state. */
+    state: "unknown_code" | "held_binding" | "reconciled_grant" | "reconciled_refund";
+  } | null;
+  /** BYOB provisioning (lib/byob.ts, Oct 27, 2026): the VALIDATED
+   *  pick a Build Your Own Bundle order provisioned from — present
+   *  on granted BYOB orders and on unmatched BYOB orders waiting for
+   *  the A3 claim-heal (the heal re-validates and grants exactly
+   *  these components). The order row is the provenance record: the
+   *  component entitlement rows carry the picks themselves, each
+   *  bound to this order's id. Supabase rows carry the same list in
+   *  raw (byob_picks). Held BYOB orders record the raw claim in raw
+   *  (byob_picks_raw) instead — an unvalidated string is never
+   *  stored in this field's shape. */
+  byob?: {
+    picks: string[];
+  } | null;
+  /** BYOB held-claim detail (Oct 27, 2026 — provisioning verify
+   *  F-1 cure): present only on dev rows recorded under
+   *  held_byob_pick. reason/detail are the ByobPickFailure class +
+   *  its sentence (lib/byob.ts); picksRaw is the pick string
+   *  EXACTLY as the checkout carried it (null when the order
+   *  carried none) — the claim the human reconciliation works
+   *  from. This is the dev-face twin of what the Supabase face
+   *  carries in raw (byob_held / byob_picks_raw); the unvalidated
+   *  claim never rides `byob` above, whose shape is validated
+   *  picks only. */
+  byobHeld?: {
+    reason: string;
+    detail: string;
+    picksRaw: string | null;
+  } | null;
 }
 
 export interface SessionUser {
@@ -187,17 +271,81 @@ export interface DomainScore {
   pct: number; // 0–100
 }
 
+/**
+ * By-book split of a graded run (IBC module): the run's scored items
+ * divided by source book — 2021 IBC vs IFC/other, lib/ibc.ts's bookOf
+ * labels. Present only when the run actually carried IBC items; null
+ * otherwise. One vocabulary across the grade result, the attempt
+ * record, and the autopsy snapshot (lib/missdeck.ts).
+ */
+export interface BookSplit {
+  ibc: { total: number; correct: number };
+  other: { total: number; correct: number };
+}
+
 export interface GradeResult {
   cert: CertSlug;
   mode: GradeMode;
   total: number;
   correct: number;
   pct: number; // 0–100 raw
+  /**
+   * Fork 2 Q1 (ruled Oct 25, 2026): the by-book split, computed at
+   * grade time and recorded as an additive attempt field — never
+   * reconstructed later from per-answer rows.
+   */
+  bookSplit: BookSplit | null;
   /** Sim mode only: raw % reported on the scaled readout whose pass line is 75. */
   scaledScore: number | null;
   passed: boolean | null; // sim mode only
   domains: DomainScore[];
   review: GradeReviewItem[];
+  /**
+   * Inspection mode only (Walk the Inspection, Oct 27, 2026): the
+   * scenario report's own readout — points against the maximum, the
+   * found/cited/false-alarm counts, the verdict band, and the
+   * per-hotspot verdicts the report renders. Additive: absent on
+   * every bank mode, whose responses stay byte-identical. It rides
+   * the GradeResult so the TDOC-2 grade mark stores the whole report:
+   * a retry is answered with the recorded report verbatim, exactly
+   * like a bank grade. The attempts table does not persist this
+   * field (recordAttempt maps its known columns); the attempt's
+   * domainScores carry the Desk Check feed.
+   */
+  inspection?: {
+    scenarioId: string;
+    points: number;
+    maxPoints: number;
+    findingsTotal: number;
+    findingsFound: number;
+    citationsCorrect: number;
+    falseAlarms: number;
+    bandKey: string;
+    bandLabel: string;
+    bandNote: string;
+    verdicts: InspectionHotspotVerdict[];
+  } | null;
+  /**
+   * EMT Exam System only (seat ruling, Oct 27, 2026): the run's
+   * unscored field-test (pilot) items — presented mixed into the run
+   * unidentified, graded APART from the score (lib/pilots.server.ts),
+   * and rendered in the debrief as bonus intel under their own
+   * heading, the one place a pilot item is ever identified. Additive
+   * exactly like `inspection` above: ABSENT whenever the pilot pool
+   * draw is empty (the pool ships unseeded — see the module), and on
+   * every other cert and mode, so those responses stay byte-identical
+   * to the pre-pilot contract. The attempts table does not persist
+   * this field; pilot responses persist in their own store
+   * (lib/pilot-stats.server.ts), keyed by the items' true pool ids —
+   * the review rows here carry the run's presentation ids, like
+   * every other review row carries the id the run presented.
+   */
+  pilot?: {
+    presented: number;
+    answered: number;
+    correct: number;
+    review: GradeReviewItem[];
+  } | null;
 }
 
 export interface GradeReviewItem {
@@ -225,11 +373,11 @@ export interface GradeReviewItem {
   correctOrder?: number[];
 }
 
-export type GradeMode = "sample" | "system" | "sim";
+export type GradeMode = "sample" | "system" | "sim" | "simtaste" | "cite" | "inspection";
 
 /** One graded run, persisted server-side (public.attempts in production,
  *  the dev file store locally) so the profile can show real diagnostics —
- *  the Desk Check history — instead of a browser-local flag. Mirrors the
+ *  the Tool Roll history — instead of a browser-local flag. Mirrors the
  *  attempts table; domainScores is the GradeResult.domains array stored
  *  as jsonb. */
 export interface AttemptRecord {
@@ -242,6 +390,9 @@ export interface AttemptRecord {
   pct: number; // 0–100 raw
   scaledScore: number | null;
   domainScores: DomainScore[];
+  /** Fork 2 Q1 (ruled Oct 25, 2026): recorded at grade time; absent on
+   *  attempts graded before the field existed, until they age out. */
+  bookSplit?: BookSplit | null;
   createdAt: string; // ISO — when the run was graded
   /** VDOC-1 (migration 0009): the run's measured practice time in
    *  seconds — the sum of the engine's per-question dwell, computed
@@ -250,6 +401,32 @@ export interface AttemptRecord {
    *  profile's practice-time figure sums only non-null rows and
    *  never estimates. */
   durationSeconds: number | null;
+  /** Bureau Console Stage 1 (migration 0042): the entitlement-source
+   *  tag written ONCE at grade time by the tagging firewall
+   *  (lib/bureau.ts resolveAttemptTag, S0-1 F-1). Absent/null on every
+   *  run graded before tagging existed — pre-tagging history is
+   *  aggregate-only in named reporting FOREVER, never retro-attributed. */
+  entitlementSource?: AttemptEntitlementSource | null;
+  seatId?: string | null;
+  orgId?: string | null;
+  orderRef?: string | null;
+}
+
+/**
+ * Which world paid for a measured run (Bureau Console firewall,
+ * Scope of Record §4.1): "seat" = a live org seat's grant covered it;
+ * "personal" = the member's own entitlements (purchases, PLUS, comps)
+ * covered it; "ambiguous" = both covered and no entry stamp decided —
+ * cohort aggregates only, never a named-row source.
+ */
+export type AttemptEntitlementSource = "seat" | "personal" | "ambiguous";
+
+/** The tag stamped on an attempt / diagnostic enrolment at creation. */
+export interface AttemptTag {
+  source: AttemptEntitlementSource;
+  seatId: string | null;
+  orgId: string | null;
+  orderRef: string | null;
 }
 
 /** One member-entered career date (MDOC-8, migration 0009): a
@@ -262,8 +439,40 @@ export interface MemberDateEntry {
   id: string;
   name: string;
   kind: "certification" | "training";
-  /** YYYY-MM-DD. */
+  /** YYYY-MM-DD. For a wallet entry this is the expiry / renewal date. */
   date: string;
+  /** Cert Wallet fields (E6, migration 0025) — present only on
+   *  certification entries the member logged through the wallet.
+   *  All self-reported, like the date itself. */
+  issuer?: string | null;
+  credentialNumber?: string | null;
+  /** YYYY-MM-DD the credential was issued, when the member gave it. */
+  issuedDate?: string | null;
+  /** Key into lib/career-record.ts KNOWN_CREDENTIALS, or "other". */
+  credentialKey?: string | null;
+}
+
+/** One application-tracker row (E7(a), migration 0025): a private
+ *  career log entry — department, position, the member's applied
+ *  date, a status from the real process vocabulary, next step, and
+ *  private notes. Member-declared throughout; never visible to any
+ *  department, officer, Bridge, or entitlement gate (ED-10). */
+export interface MemberApplicationEntry {
+  id: string;
+  department: string;
+  position: string;
+  /** YYYY-MM-DD, or null when the member hasn't applied (watching). */
+  appliedDate: string | null;
+  status: string;
+  nextStep: string;
+  notes: string;
+  createdAt: string; // ISO
+  updatedAt: string; // ISO
+}
+
+/** MemberApplicationEntry as stored in the dev file store. */
+export interface MemberApplicationRecord extends MemberApplicationEntry {
+  userId: string;
 }
 
 /** MemberDateEntry as stored in the dev file store (the dev face of
@@ -272,7 +481,87 @@ export interface MemberDateRecord extends MemberDateEntry {
   userId: string;
 }
 
-/** One IN-PROGRESS paid run (Exam System / Exam Sim), persisted so it
+/** One stored member file (E1 photo / E4 vault / E7(b) kinds;
+ *  migration 0028): the metadata face of an object in the private
+ *  member-files bucket. contentType and sizeBytes describe the
+ *  STORED object (post re-encode for photos), never the raw upload.
+ *  The bytes are never parsed in v1. */
+export interface MemberFileEntry {
+  id: string;
+  kind: "photo" | "resume" | "cover-letter" | "certificate-copy" | "other";
+  contentType: string;
+  sizeBytes: number;
+  originalName: string;
+  createdAt: string; // ISO
+}
+
+/** MemberFileEntry as stored (the dev face of public.member_files):
+ *  the entry plus its owner and its per-user storage path. */
+export interface MemberFileRecord extends MemberFileEntry {
+  userId: string;
+  storagePath: string;
+}
+
+/** One interview recording (AI Oral Board, practice door; migration
+ *  0031): the metadata face of an object in the private
+ *  career-recordings bucket. contentType is the SNIFFED container,
+ *  never the claimed one; durationSec is client-reported and stored
+ *  labeled as reported (design §3.3). The transcript is the
+ *  member-corrected final (or null when declined); coaching is the
+ *  labeled AI block (lib/recordings.ts Coaching), or null — absent
+ *  until criteria Eric has passed operate (D-OB-2). */
+export interface RecordingEntry {
+  id: string;
+  context: string; // 'practice' in v1 ('game_run:<run id>' is Door 2's shape, unbuilt)
+  runId: string | null;
+  interviewId: string | null;
+  questionId: string | null;
+  questionPrompt: string | null;
+  contentType: string;
+  sizeBytes: number;
+  durationSec: number | null;
+  transcriptText: string | null;
+  transcriptSource: "on_device" | "cloud_opt_in" | "none" | null;
+  transcriptState: "corrected" | "declined" | "pending" | null;
+  coaching: import("./recordings").Coaching | null;
+  consentVersion: string;
+  createdAt: string; // ISO
+}
+
+/** RecordingEntry as stored (the dev face of
+ *  public.career_interview_recordings): the entry plus its owner
+ *  and its per-user storage path. */
+export interface RecordingRecord extends RecordingEntry {
+  userId: string;
+  storagePath: string;
+}
+
+/** The member's recording-consent stamp (migration 0031's consent
+ *  store): which consent-text version the member stamped, and when.
+ *  A stamp of a retired version keeps old recordings valid and
+ *  gates NEW ones (design §3.3/§6.1). */
+export interface RecordingConsentRecord {
+  userId: string;
+  consentVersion: string;
+  consentedAt: string; // ISO
+}
+
+/** One own-data export REQUEST (Phase 2 Lane C; migration 0021's dev
+ *  face). The Oct 20, 2026 boundary: own-data exit export is a
+ *  by-request right — in-product, a member can only START the request;
+ *  the data itself is fulfilled by hand through the HereToHelp path
+ *  and never downloads from a product surface. A request record is
+ *  therefore just who asked and when — it carries NO member data
+ *  payload of any kind. */
+export interface ExportRequestRecord {
+  id: string;
+  userId: string;
+  email: string;
+  requestedAt: string;
+  status: "requested" | "fulfilled";
+}
+
+/** One IN-PROGRESS paid run (Exam System / Timed Run), persisted so it
  *  survives sessions and devices — RR-L15-02 (the webapp half of CP-1;
  *  F-GAME S2-3's run shape). The state carries ONLY the student's own
  *  work: the run seed (which reproduces the shuffled run exactly —
@@ -339,9 +628,40 @@ export interface GradeMarkRecord {
   userId: string;
   submissionId: string;
   cert: CertSlug;
-  mode: "system" | "sim";
+  mode: "system" | "sim" | "cite" | "inspection";
   result: GradeResult;
   createdAt: string; // ISO — when the grade was recorded
+}
+
+/** The accumulated field-test evidence for ONE pilot item (seat
+ *  ruling, Oct 27, 2026, limb 4): every scored EMT run that presented
+ *  the item adds one `presented`; an answered presentation adds one
+ *  `answered`; a correct answer adds one `correct`. Difficulty reads
+ *  off correct/answered; the per-response rows (PilotResponseRecord)
+ *  carry the respondent's scored pct so discrimination can be
+ *  derived at promotion time. Keyed by the item's TRUE pool id —
+ *  never a presentation id. Production face: public.pilot_item_stats
+ *  (migration 0050), accumulated by trigger from the response rows. */
+export interface PilotItemStat {
+  presented: number;
+  answered: number;
+  correct: number;
+  updatedAt: string; // ISO — last response recorded
+}
+
+/** One member's response to one pilot item in one scored run (the
+ *  dev face of public.pilot_responses, migration 0050). chosen is
+ *  the option index in bank index space, null when the item was
+ *  presented but left unanswered. scoredPct is the run's SCORED
+ *  percentage (pilots excluded) — the discrimination covariate,
+ *  recorded at grade time from the same result. */
+export interface PilotResponseRecord {
+  questionId: string; // the item's TRUE pool id
+  userId: string;
+  scoredPct: number;
+  chosen: number | null;
+  correct: boolean;
+  createdAt: string; // ISO
 }
 
 /** One member-raised question flag (Learning Loop, migration 0007): the
@@ -377,3 +697,38 @@ export type VoucherStateView =
   | { state: "preparing" }
   | { state: "ready" }
   | { state: "revealed"; code: string; revealedAt: string };
+
+/** A physical-component kind delivered as a pre-generated single-use
+ *  Shopify discount code through the component-code system (migration
+ *  0029; lib/component-codes.server.ts) — the voucher pattern generalized
+ *  per the Material + Shirt Bundle ruling (Option A, seat, Oct 22, 2026).
+ *  The code's fixed amount equals the garment's shelf anchor, so the
+ *  buyer pays exactly the labeled size step + shipping at the store. */
+export type ComponentKind = "emt-shirt-tee" | "emt-shirt-crew";
+
+/** The library-facing view of one owned component code. `code` is present
+ *  ONLY in the "revealed" / "redeemed" states, for its owner — pre-reveal
+ *  responses never carry a code value (the voucher discipline, unchanged).
+ *  The shirt leg's point of no return is REDEMPTION (the store order),
+ *  not reveal: a revealed-but-unredeemed code is voided on refund and the
+ *  full bundle refund still applies (Ruling Sheet §2). */
+export type ComponentCodeStateView =
+  | { state: "none"; component: ComponentKind }
+  | { state: "preparing"; component: ComponentKind }
+  | { state: "ready"; component: ComponentKind; amountCents: number; expiresAt: string | null }
+  | {
+      state: "revealed";
+      component: ComponentKind;
+      code: string;
+      revealedAt: string;
+      amountCents: number;
+      expiresAt: string | null;
+    }
+  | {
+      state: "redeemed";
+      component: ComponentKind;
+      code: string;
+      revealedAt: string;
+      redeemedAt: string;
+      amountCents: number;
+    };

@@ -32,6 +32,12 @@ export interface TutorStore {
   listConversations(userId: string, limit: number): Promise<ConversationRow[]>;
   addMessage(row: Omit<MessageRow, "id" | "createdAt">): Promise<MessageRow>;
   listMessages(conversationId: string, limit: number): Promise<MessageRow[]>;
+  /** Has any assistant message to this user ever contained the fragment
+   *  (case-insensitive)? The durable "already asked" fact behind the
+   *  FORK-1 edition ask: the ask rides a logged reply, so its marker in
+   *  the user's own message history is the once-only record — no new
+   *  table, no new profile field. */
+  hasAssistantMessageContaining(userId: string, fragment: string): Promise<boolean>;
   /** Atomic: returns the new count, or null when the cap is already hit. */
   tryConsumeChat(userId: string, day: string, cap: number): Promise<number | null>;
   tryConsumePlan(userId: string, day: string, cap: number): Promise<number | null>;
@@ -40,6 +46,14 @@ export interface TutorStore {
   usageToday(userId: string, day: string): Promise<UsageRow>;
   /** Sum of cost_microcents over assistant messages in [fromIso, toIso). */
   sumCostBetween(fromIso: string, toIso: string): Promise<number>;
+  /** Sum of cost_microcents over messages in [fromIso, toIso) owned by
+   *  the given users (Tutor Gate F-3, Oct 26, 2026): the per-profile
+   *  cost read. Cost lives only on assistant rows (user rows meter 0),
+   *  so summing a user's rows is summing their spend. Same S-5 meter
+   *  discipline as sumCostBetween: any failed read throws
+   *  TutorMeterError — never a silent partial total. An empty userIds
+   *  list is 0 without a query. */
+  sumCostBetweenForUsers(fromIso: string, toIso: string, userIds: string[]): Promise<number>;
   /** Account deletion: remove every conversation, message, and usage row
    *  belonging to the given users. The shared explanation cache is NOT
    *  user data (it is keyed by question, generated once for everyone) and
@@ -47,6 +61,22 @@ export interface TutorStore {
   deleteUserData(
     userIds: string[],
   ): Promise<{ conversations: number; messages: number; usageDays: number }>;
+}
+
+/**
+ * Meter-integrity failure (Remediation S-5, Oct 22, 2026). Thrown by
+ * sumCostBetween when the cost read fails: a budget decision must NEVER
+ * be made from a silent partial total, so the read fails loud instead
+ * of returning a smaller number. budgetExceeded (lib/tutor/usage.ts)
+ * deliberately lets this propagate; service call sites catch it, log,
+ * and fail CLOSED (unavailable / no generation) — spend is blocked,
+ * never waved through on a broken meter.
+ */
+export class TutorMeterError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "TutorMeterError";
+  }
 }
 
 export function getTutorStore(): TutorStore | null {
@@ -224,6 +254,25 @@ class SupabaseTutorStore implements TutorStore {
     }));
   }
 
+  async hasAssistantMessageContaining(userId: string, fragment: string): Promise<boolean> {
+    // The fragment is a fixed in-code constant (the edition-ask marker) —
+    // no user input reaches this pattern. LIKE metacharacters are escaped
+    // anyway so the match stays a plain substring search.
+    const pattern = `%${fragment.replace(/[%_\\]/g, "\\$&")}%`;
+    const { data, error } = await supabaseAdmin()
+      .from("tutor_messages")
+      .select("id")
+      .eq("user_id", userId)
+      .eq("role", "assistant")
+      .ilike("content", pattern)
+      .limit(1);
+    if (error) {
+      console.error(`[tutor] ask-marker read failed: ${error.message}`);
+      return false;
+    }
+    return (data ?? []).length > 0;
+  }
+
   async tryConsumeChat(userId: string, day: string, cap: number): Promise<number | null> {
     const { data, error } = await supabaseAdmin().rpc("tutor_consume_chat", {
       uid: userId,
@@ -250,12 +299,38 @@ class SupabaseTutorStore implements TutorStore {
     return typeof data === "number" ? data : null;
   }
 
+  // Remediation S-5: a refund RPC result is INSPECTED, never ignored.
+  // A failed refund is logged with context (operation, user id, day —
+  // ids only, no content) and THROWN, so the failure is visible to the
+  // caller instead of silently leaving the student's slot consumed.
+  // Service call sites wrap refunds so a refund failure never masks
+  // the provider-failure outcome they are already returning.
   async refundChat(userId: string, day: string): Promise<void> {
-    await supabaseAdmin().rpc("tutor_refund_chat", { uid: userId, p_day: day });
+    // A client-level rejection (network down) takes the same
+    // logged + thrown path as an error result — never silent either.
+    let error: { message: string } | null = null;
+    try {
+      ({ error } = await supabaseAdmin().rpc("tutor_refund_chat", { uid: userId, p_day: day }));
+    } catch (e) {
+      error = { message: e instanceof Error ? e.message : String(e) };
+    }
+    if (error) {
+      console.error(`[tutor] refundChat failed (user=${userId}, day=${day}): ${error.message}`);
+      throw new Error(`refundChat failed for user ${userId} on ${day}: ${error.message}`);
+    }
   }
 
   async refundPlan(userId: string, day: string): Promise<void> {
-    await supabaseAdmin().rpc("tutor_refund_plan", { uid: userId, p_day: day });
+    let error: { message: string } | null = null;
+    try {
+      ({ error } = await supabaseAdmin().rpc("tutor_refund_plan", { uid: userId, p_day: day }));
+    } catch (e) {
+      error = { message: e instanceof Error ? e.message : String(e) };
+    }
+    if (error) {
+      console.error(`[tutor] refundPlan failed (user=${userId}, day=${day}): ${error.message}`);
+      throw new Error(`refundPlan failed for user ${userId} on ${day}: ${error.message}`);
+    }
   }
 
   async usageToday(userId: string, day: string): Promise<UsageRow> {
@@ -271,16 +346,83 @@ class SupabaseTutorStore implements TutorStore {
   }
 
   async sumCostBetween(fromIso: string, toIso: string): Promise<number> {
+    // Remediation S-5 cure (Oct 22, 2026): a failed page read must NEVER
+    // fold into a smaller "partial" total — a budget decision made from
+    // one would wave spend through on a broken meter. Any error or
+    // missing page throws TutorMeterError with the range + page offset;
+    // budgetExceeded lets it propagate and service call sites fail
+    // CLOSED. The happy path (full pages of 1000 until a short page) is
+    // unchanged.
     let total = 0;
     let from = 0;
     for (;;) {
-      const { data, error } = await supabaseAdmin()
-        .from("tutor_messages")
-        .select("cost_microcents")
-        .gte("created_at", fromIso)
-        .lt("created_at", toIso)
-        .range(from, from + 999);
-      if (error || !data) break;
+      // A client-level rejection (network down) is converted to the
+      // same TutorMeterError as an error result / missing page.
+      let data: { cost_microcents: number }[] | null = null;
+      let error: { message: string } | null = null;
+      try {
+        const res = await supabaseAdmin()
+          .from("tutor_messages")
+          .select("cost_microcents")
+          .gte("created_at", fromIso)
+          .lt("created_at", toIso)
+          .range(from, from + 999);
+        data = res.data as { cost_microcents: number }[] | null;
+        error = res.error;
+      } catch (e) {
+        error = { message: e instanceof Error ? e.message : String(e) };
+      }
+      if (error || !data) {
+        const detail = error ? error.message : "query returned no data";
+        console.error(
+          `[tutor] sumCostBetween failed (range=[${fromIso}, ${toIso}), page offset=${from}): ${detail}`,
+        );
+        throw new TutorMeterError(
+          `sumCostBetween failed for range [${fromIso}, ${toIso}) at page offset ${from}: ${detail}`,
+        );
+      }
+      for (const r of data as { cost_microcents: number }[]) total += r.cost_microcents;
+      if (data.length < 1000) break;
+      from += 1000;
+    }
+    return total;
+  }
+
+  async sumCostBetweenForUsers(fromIso: string, toIso: string, userIds: string[]): Promise<number> {
+    // F-3 (Oct 26, 2026): the per-profile twin of sumCostBetween — the
+    // same paging loop and the same S-5 discipline (any error or
+    // missing page throws TutorMeterError with range + page offset;
+    // never a silent partial). Ownership is the message row's own
+    // user_id column (addMessage writes it), so the filter is a
+    // single-table .in() — no join through conversations is needed.
+    if (userIds.length === 0) return 0;
+    let total = 0;
+    let from = 0;
+    for (;;) {
+      let data: { cost_microcents: number }[] | null = null;
+      let error: { message: string } | null = null;
+      try {
+        const res = await supabaseAdmin()
+          .from("tutor_messages")
+          .select("cost_microcents")
+          .gte("created_at", fromIso)
+          .lt("created_at", toIso)
+          .in("user_id", userIds)
+          .range(from, from + 999);
+        data = res.data as { cost_microcents: number }[] | null;
+        error = res.error;
+      } catch (e) {
+        error = { message: e instanceof Error ? e.message : String(e) };
+      }
+      if (error || !data) {
+        const detail = error ? error.message : "query returned no data";
+        console.error(
+          `[tutor] sumCostBetweenForUsers failed (range=[${fromIso}, ${toIso}), users=${userIds.length}, page offset=${from}): ${detail}`,
+        );
+        throw new TutorMeterError(
+          `sumCostBetweenForUsers failed for range [${fromIso}, ${toIso}) over ${userIds.length} users at page offset ${from}: ${detail}`,
+        );
+      }
       for (const r of data as { cost_microcents: number }[]) total += r.cost_microcents;
       if (data.length < 1000) break;
       from += 1000;
@@ -360,16 +502,62 @@ const NO_FILE = "no-file";
 function fingerprint(raw: string | null): string {
   return raw === null ? NO_FILE : createHash("sha256").update(raw).digest("hex");
 }
+function describeTutorDbValue(value: unknown): string {
+  if (value === null) return "null";
+  if (Array.isArray(value)) return "array";
+  return typeof value;
+}
+
+function isPlainTutorDbObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
 function parseTutorDb(raw: string): TutorDbShape {
-  const parsed = JSON.parse(raw) as Partial<TutorDbShape>;
+  const parsed: unknown = JSON.parse(raw);
+  // Remediation S-5 shape validation (Oct 22, 2026): valid JSON with
+  // the wrong shape is corruption, not an empty store. The top level
+  // must be a plain object, and each of the four fields, WHEN PRESENT
+  // with the wrong type, throws TutorMeterError instead of coercing
+  // to a default — the old lenient coercion silently emptied the
+  // database, so sumCostBetween summed $0 against a store that was
+  // never really read. Absent fields may still default: a partially-
+  // written older dev DB with a missing field is a legitimate shape;
+  // a present-but-wrong-typed field is not. Keep that distinction.
+  if (!isPlainTutorDbObject(parsed)) {
+    throw new TutorMeterError(
+      `tutor dev DB has invalid shape: top level must be a plain object, got ${describeTutorDbValue(parsed)}`,
+    );
+  }
+  const has = (field: string) => Object.prototype.hasOwnProperty.call(parsed, field);
+  if (
+    has("explanations") &&
+    !isPlainTutorDbObject(parsed.explanations)
+  ) {
+    throw new TutorMeterError(
+      `tutor dev DB has invalid shape: field "explanations" must be a plain object, got ${describeTutorDbValue(parsed.explanations)}`,
+    );
+  }
+  if (has("conversations") && !Array.isArray(parsed.conversations)) {
+    throw new TutorMeterError(
+      `tutor dev DB has invalid shape: field "conversations" must be an array, got ${describeTutorDbValue(parsed.conversations)}`,
+    );
+  }
+  if (has("messages") && !Array.isArray(parsed.messages)) {
+    throw new TutorMeterError(
+      `tutor dev DB has invalid shape: field "messages" must be an array, got ${describeTutorDbValue(parsed.messages)}`,
+    );
+  }
+  if (has("usage") && !isPlainTutorDbObject(parsed.usage)) {
+    throw new TutorMeterError(
+      `tutor dev DB has invalid shape: field "usage" must be a plain object, got ${describeTutorDbValue(parsed.usage)}`,
+    );
+  }
+  const shape = parsed as Partial<TutorDbShape>;
   return {
-    explanations:
-      typeof parsed.explanations === "object" && parsed.explanations !== null
-        ? parsed.explanations
-        : {},
-    conversations: Array.isArray(parsed.conversations) ? parsed.conversations : [],
-    messages: Array.isArray(parsed.messages) ? parsed.messages : [],
-    usage: typeof parsed.usage === "object" && parsed.usage !== null ? parsed.usage : {},
+    explanations: shape.explanations ?? {},
+    conversations: shape.conversations ?? [],
+    messages: shape.messages ?? [],
+    usage: shape.usage ?? {},
   };
 }
 
@@ -377,14 +565,39 @@ function loadTutorDb(): Promise<TutorDbShape> {
   if (tutorCache) return Promise.resolve(tutorCache);
   if (!tutorLoadPromise) {
     tutorLoadPromise = (async () => {
+      // Remediation S-5 (Oct 22, 2026): a MISSING file is the one
+      // legitimate empty store (first run, before the first write).
+      // Every other load failure — an unreadable file, a corrupt /
+      // unparseable document, or valid JSON with the wrong shape
+      // (see parseTutorDb: top level not a plain object, or a field
+      // present with the wrong type; absent fields may still
+      // default) — fails LOUD as a TutorMeterError instead of
+      // silently substituting an empty database: the old catch-all
+      // made sumCostBetween report $0 spent against a store it never
+      // actually read, the dev twin of the production silent-partial
+      // bug. (The rejected promise stays cached, so the failure keeps
+      // surfacing instead of degrading to empty on a later call.)
+      let raw: string;
       try {
-        const raw = await fs.readFile(TUTOR_DB_PATH, "utf8");
-        tutorCache = parseTutorDb(raw);
-        tutorFingerprint = fingerprint(raw);
-      } catch {
-        tutorCache = { ...EMPTY_DB };
-        tutorFingerprint = fingerprint(null);
+        raw = await fs.readFile(TUTOR_DB_PATH, "utf8");
+      } catch (e) {
+        if ((e as NodeJS.ErrnoException | null)?.code === "ENOENT") {
+          tutorCache = { ...EMPTY_DB };
+          tutorFingerprint = fingerprint(null);
+          return tutorCache;
+        }
+        throw new TutorMeterError(
+          `tutor dev DB read failed (${TUTOR_DB_PATH}): ${e instanceof Error ? e.message : e}`,
+        );
       }
+      try {
+        tutorCache = parseTutorDb(raw);
+      } catch (e) {
+        throw new TutorMeterError(
+          `tutor dev DB parse failed (${TUTOR_DB_PATH}): ${e instanceof Error ? e.message : e}`,
+        );
+      }
+      tutorFingerprint = fingerprint(raw);
       return tutorCache;
     })();
   }
@@ -514,6 +727,17 @@ class DevTutorStore implements TutorStore {
       .slice(0, limit);
   }
 
+  async hasAssistantMessageContaining(userId: string, fragment: string): Promise<boolean> {
+    const db = await loadTutorDb();
+    const needle = fragment.toLowerCase();
+    return db.messages.some(
+      (m) =>
+        m.userId === userId &&
+        m.role === "assistant" &&
+        m.content.toLowerCase().includes(needle),
+    );
+  }
+
   async tryConsumeChat(userId: string, day: string, cap: number): Promise<number | null> {
     const db = await loadTutorDb();
     // Synchronous critical section from here — no awaits until the count
@@ -560,9 +784,41 @@ class DevTutorStore implements TutorStore {
   }
 
   async sumCostBetween(fromIso: string, toIso: string): Promise<number> {
-    const db = await loadTutorDb();
+    // S-5: the load fails loud (loadTutorDb throws TutorMeterError on
+    // any non-ENOENT failure); re-wrap anything else so this method's
+    // contract — a number, or a TutorMeterError, never a silent
+    // partial — holds at the seam itself.
+    let db: TutorDbShape;
+    try {
+      db = await loadTutorDb();
+    } catch (e) {
+      if (e instanceof TutorMeterError) throw e;
+      throw new TutorMeterError(
+        `dev sumCostBetween load failed for range [${fromIso}, ${toIso}): ${e instanceof Error ? e.message : e}`,
+      );
+    }
     return db.messages
       .filter((m) => m.createdAt >= fromIso && m.createdAt < toIso)
+      .reduce((a, m) => a + m.costMicrocents, 0);
+  }
+
+  async sumCostBetweenForUsers(fromIso: string, toIso: string, userIds: string[]): Promise<number> {
+    // F-3 (Oct 26, 2026): the per-profile twin of sumCostBetween above —
+    // same contract (a number, or a TutorMeterError, never a silent
+    // partial), same loud load.
+    if (userIds.length === 0) return 0;
+    let db: TutorDbShape;
+    try {
+      db = await loadTutorDb();
+    } catch (e) {
+      if (e instanceof TutorMeterError) throw e;
+      throw new TutorMeterError(
+        `dev sumCostBetweenForUsers load failed for range [${fromIso}, ${toIso}): ${e instanceof Error ? e.message : e}`,
+      );
+    }
+    const users = new Set(userIds);
+    return db.messages
+      .filter((m) => users.has(m.userId) && m.createdAt >= fromIso && m.createdAt < toIso)
       .reduce((a, m) => a + m.costMicrocents, 0);
   }
 

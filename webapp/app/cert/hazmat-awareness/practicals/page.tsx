@@ -8,6 +8,18 @@ import SkillSheetCard from "@/components/SkillSheetCard";
 
 export const metadata: Metadata = {
   title: "HazMat Awareness Practicals — The Prevention Desk",
+  alternates: { canonical: "/cert/hazmat-awareness/practicals" },
+  openGraph: {
+    title: "HazMat Awareness Practicals — The Prevention Desk",
+    description: "Desk Skill Sheets for HazMat Awareness: both stations, self-scored reps, and the ERG Lookup Drill.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "HazMat Awareness Practicals — The Prevention Desk" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "HazMat Awareness Practicals — The Prevention Desk",
+    description: "Desk Skill Sheets for HazMat Awareness: both stations, self-scored reps, and the ERG Lookup Drill.",
+    images: ["/og-image.png"],
+  },
   description:
     "Desk Skill Sheets for HazMat Awareness: both stations, self-scored reps, and the ERG Lookup Drill.",
 };

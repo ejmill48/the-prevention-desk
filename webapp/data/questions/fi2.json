@@ -229,7 +229,7 @@
   ],
   "answerIndex": 1,
   "explanation": "The exit-count steps are 1–500 occupants = 2 exits; 501–1,000 = 3 exits; more than 1,000 = 4 exits. Sprinkler protection does not reduce the number of exits required from a story at this occupant load.",
-  "citation": "2021 IBC Table 1006.3.2",
+  "citation": "2021 IBC §1006.3.3, Table 1006.3.3 (minimum number of exits or access to exits per story)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -265,7 +265,7 @@
   ],
   "answerIndex": 2,
   "explanation": "Once a corridor serves more than 50 occupants, the minimum width steps up from 36 inches to 44 inches. The width calculated from occupant load under the egress-sizing rules must also be checked — the greater of the two governs.",
-  "citation": "2021 IBC Table 1020.2",
+  "citation": "2021 IBC §1020.3, Table 1020.3 (minimum corridor width)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -313,9 +313,9 @@
   "stem": "During a repair, a required automatic sprinkler system will be out of service for several hours. After notifying the fire department, the fire code official requires the building to be evacuated or:",
   "options": [
    "Provided with an approved fire watch until the system is returned to service",
-   "Permanently closed until a new permit is issued",
-   "Provided with double the normal number of fire extinguishers",
-   "Operated with the fire alarm system disconnected"
+   "Permanently closed and its occupancy terminated until a new sprinkler permit is applied for and issued",
+   "Provided with double the normal number of portable fire extinguishers, distributed through the building for the duration of the repair",
+   "Operated for the duration with the fire alarm system disconnected, so the impaired sprinkler work does not trigger false alarms"
   ],
   "answerIndex": 0,
   "explanation": "When a required fire protection system is out of service, the code's two options are evacuation or an approved fire watch maintained until the system is back in service. Extra extinguishers are not an accepted substitute for a required system.",
@@ -330,9 +330,9 @@
   "subsection": "Occupancy classification",
   "stem": "A 40-person training room is provided as an accessory space inside a large office building. With an occupant load of less than 50, this assembly use is classified as:",
   "options": [
-   "Group A-3",
-   "Group A-2",
-   "Group E",
+   "Group A-3 (assembly — worship, recreation, and similar uses)",
+   "Group A-2 (assembly — food and drink consumption)",
+   "Group E (educational)",
    "Group B, or as part of the primary occupancy"
   ],
   "answerIndex": 3,
@@ -439,13 +439,13 @@
   "stem": "A boiler room in which the largest piece of fuel-fired equipment has an input rating over 400,000 Btu per hour is an incidental use. Table 509 requires it to be protected by:",
   "options": [
    "A 1-hour fire-resistance-rated separation, or protection with an automatic sprinkler system",
-   "A 2-hour fire barrier",
-   "Smoke partitions only",
-   "No separation or protection"
+   "A 2-hour fire barrier separating the boiler room from the rest of the building on every side, with no sprinkler alternative",
+   "Smoke partitions only, limiting the passage of smoke without any fire-resistance rating or sprinkler protection",
+   "No separation and no protection of any kind, because incidental uses are exempt from Table 509's protection requirements"
   ],
   "answerIndex": 0,
   "explanation": "Most Table 509 incidental uses (boiler and furnace rooms over the Btu threshold, storage rooms over 100 square feet, laundry rooms, waste collection rooms) offer the same either/or: 1-hour separation or sprinkler protection. Read the table entry itself — a few entries require the rating without the sprinkler option.",
-  "citation": "2021 IBC Table 509",
+  "citation": "2021 IBC Table 509.1 (incidental uses)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -492,10 +492,10 @@
   "subsection": "Construction types",
   "stem": "Type III construction is correctly described as construction in which:",
   "options": [
-   "All building elements are of noncombustible materials",
-   "The exterior walls are of wood and the interior elements are noncombustible",
+   "All building elements — exterior walls, interior walls, floors, and roof — are of noncombustible materials throughout",
+   "The exterior walls are of wood construction and the interior building elements are of noncombustible materials",
    "The exterior walls are of noncombustible materials, and the interior building elements are of any material permitted by the code",
-   "The building elements are heavy timber throughout"
+   "The building elements are heavy timber throughout, with minimum member sizes substituted for fire-resistance ratings"
   ],
   "answerIndex": 2,
   "explanation": "Type III is the \"ordinary construction\" pattern: noncombustible (or fire-retardant-treated) exterior walls with combustible interior elements allowed. Type I is the all-noncombustible answer, and heavy timber describes Type IV.",
@@ -619,9 +619,9 @@
   "stem": "An inspector finds compressed gas cylinders stored upright but leaning loosely against a wall with nothing restraining them. The deficiency is that compressed gas containers and cylinders must be:",
   "options": [
    "Secured to prevent falling due to accidental contact, vibration, or shaking",
-   "Painted to identify their contents",
-   "Stored outdoors in all cases",
-   "Fitted with pressure gauges at all times"
+   "Painted in the color code for their contents, so the gas in each cylinder can be identified from a distance",
+   "Stored outdoors in all cases, on a rack in a fenced area, whatever the gas and whatever the building",
+   "Fitted with pressure gauges at all times, so the contents remaining in each cylinder can be read at a glance"
   ],
   "answerIndex": 0,
   "explanation": "Physical protection and restraint of cylinders is a core compressed-gas requirement — an unsecured cylinder that falls and shears its valve becomes a projectile. Color coding and gauges are industry practice topics, not the cited deficiency here.",
@@ -672,9 +672,9 @@
   "subsection": "Material-specific requirements",
   "stem": "Fireworks classified as 1.3G are:",
   "options": [
-   "Consumer fireworks that may be sold at retail stands",
-   "Novelty items exempt from the fire code",
-   "Prohibited in all occupancies without exception",
+   "Consumer fireworks that may be sold to the public at retail stands during the fireworks season",
+   "Novelty items — snaps, sparklers, and similar small devices — exempt from the fire code's fireworks chapter",
+   "Prohibited in all occupancies and all jurisdictions without exception, including permitted public displays",
    "Display fireworks, whose storage and use for a public display require a permit"
   ],
   "answerIndex": 3,
@@ -726,9 +726,9 @@
   "subsection": null,
   "stem": "The owner of a commercial occupancy refuses to allow the fire code official to enter and inspect the premises. The official's proper course of action is to:",
   "options": [
-   "Enter with a police escort without further process",
-   "Condemn the building on the spot",
-   "Take no action, since inspections require consent in all cases",
+   "Enter the premises with a police escort and conduct the inspection without further process, since the right of entry is absolute",
+   "Condemn the building on the spot and placard it, since refusal of entry is itself an unsafe condition under the code",
+   "Take no action of any kind, since fire inspections require the owner's consent in all cases and a refusal ends the matter permanently",
    "Seek recourse through the legal remedies available, such as obtaining an inspection warrant"
   ],
   "answerIndex": 3,
@@ -745,9 +745,9 @@
   "stem": "Where construction work is subject to inspection by the fire code official, the work must not proceed beyond the point indicated in each successive inspection without:",
   "options": [
    "First obtaining the approval of the fire code official",
-   "The owner's verbal permission",
-   "Posting a performance bond",
-   "Notifying the project architect"
+   "The property owner's verbal permission to proceed, given to the contractor on site",
+   "Posting a performance bond with the jurisdiction, in the amount the permit specifies",
+   "Notifying the project architect of record that the work is ready to be covered up"
   ],
   "answerIndex": 0,
   "explanation": "Approval gates the work: each successive inspection point must be approved before the work it covers is concealed or the project moves past it. Approvals also do not authorize violating the code — an inspector's sign-off on a violation does not make it legal.",
@@ -762,10 +762,10 @@
   "subsection": null,
   "stem": "Under Chapter 1 of the fire code, the fire code official is authorized to:",
   "options": [
-   "Prosecute arson suspects in court",
-   "Establish insurance rates for properties in the jurisdiction",
+   "Prosecute arson suspects in criminal court on behalf of the jurisdiction",
+   "Establish the insurance rates and premiums for properties located in the jurisdiction, based on their inspection records",
    "Investigate the cause, origin, and circumstances of fires, explosions, and other hazardous conditions",
-   "Issue building permits for new construction"
+   "Issue building permits for new construction and for additions to existing buildings in the jurisdiction"
   ],
   "answerIndex": 2,
   "explanation": "Cause-and-origin investigation authority sits with the fire code official in the administrative chapter — it is an investigative and documentation function. Prosecution belongs to law enforcement and prosecutors; building permits belong to the building official.",
@@ -834,10 +834,10 @@
   "subsection": null,
   "stem": "Where work is being performed contrary to the fire code or in a dangerous or unsafe manner, the fire code official may issue a stop work order. The order must be:",
   "options": [
-   "Delivered verbally to any person on site",
+   "Delivered verbally to any person found on the site, including a laborer or a delivery driver",
    "In writing, and served on the person performing the work or the person in charge of the work",
-   "Posted only at the offices of the jurisdiction",
-   "Issued by the board of appeals after a hearing"
+   "Posted only at the offices of the jurisdiction, on the public notice board in the lobby",
+   "Issued by the board of appeals after a hearing on the merits of the work being performed"
   ],
   "answerIndex": 1,
   "explanation": "Stop work orders are written instruments: they identify the work, state the code basis, and are served on the person doing or directing the work. Work covered by the order must stop and may not resume until the official authorizes it.",
@@ -852,10 +852,10 @@
   "subsection": null,
   "stem": "An inspector finds a structure in an unsafe condition that presents an imminent danger to occupants. Under the unsafe-buildings provisions, the fire code official may require:",
   "options": [
-   "Cosmetic repairs within one year",
-   "Transfer of the property to a new owner",
+   "Cosmetic repairs to the structure within one year, prioritized at the owner's convenience",
+   "Transfer of the property to a new owner, who assumes responsibility for correcting the condition",
    "The occupants to vacate the structure, with the structure placarded against occupancy until the danger is corrected",
-   "No action until the next scheduled inspection cycle"
+   "No action of any kind until the structure's next regularly scheduled inspection cycle comes around"
   ],
   "answerIndex": 2,
   "explanation": "Imminent danger is the condition that justifies the strongest administrative tool short of demolition: ordering the structure vacated and placarded. Using it requires the condition to be genuinely dangerous — and the documentation to prove it.",
@@ -889,14 +889,128 @@
   "stem": "A citizen complains that exit doors at a restaurant are chained shut during business hours. Following sound inspection procedure, the inspector verifies the complaint in person and confirms the violation. The correct enforcement step is to:",
   "options": [
    "Issue a written notice identifying the deficiency, the code basis, the correction required, and a compliance date, and then schedule a reinspection",
-   "Order the business permanently closed with no written record",
-   "Post the complaint and the owner's name on social media",
-   "Take no action unless an injury has occurred"
+   "Order the restaurant permanently closed on the spot, with no written notice or record of the violation, the complaint, or the inspector's verification",
+   "Post the citizen's complaint, the restaurant's name, and photographs of the chained doors on the department's social media accounts to warn the public",
+   "Take no enforcement action unless and until an injury or a fire has occurred at the restaurant that can be traced to the chained exit doors"
   ],
   "answerIndex": 0,
   "explanation": "Complaint handling runs on the same documentation discipline as a routine inspection: verify the condition yourself, put the deficiency and its code basis in writing, set a compliance date proportionate to the hazard (a chained exit is an imminent life-safety item, not a 30-day courtesy item), and reinspect. The written record is what survives an appeal.",
   "citation": "IFSTA, Fire Inspection and Code Enforcement, 9th ed. (inspection procedures and documentation)",
   "flagged": false,
   "reviewStatus": "verified"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "fi2",
+  "citation": "2021 IBC §307.1; 2021 IFC §5003.1",
+  "domain": "Regulated Materials and Processes",
+  "explanation": "Quantities of hazardous materials exceeding the maximum allowable quantity per control area drive the classification: the area is a Group H occupancy, with the construction, protection, and operational requirements that follow — a permit alone does not cure an exceedance.",
+  "flagged": false,
+  "id": "fi2-draft-001",
+  "options": [
+   "It may remain in its current occupancy if a hazardous materials operational permit is obtained",
+   "It is permitted as long as the total building inventory stays below the aggregate limits for the occupancy",
+   "It must be classified as a Group H occupancy and comply with the requirements for that occupancy",
+   "It must be reclassified as an incidental use and separated by a 1-hour fire barrier"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "A tenant's control area stores and uses flammable liquids in quantities above the maximum allowable quantity per control area, and none of the code's exceptions or increases apply. How must that portion of the building be treated?",
+  "subsection": "Hazardous materials fundamentals",
+  "passProvenance": "Session 1 (Oct 24, 2026): delegation-ruled, lane-verified per item; Eric check-off standing, reversible at his word"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "fi2",
+  "citation": "2021 IFC Table 5003.1.1(1), footnotes a and b",
+  "domain": "Regulated Materials and Processes",
+  "explanation": "The MAQ table's footnotes allow the tabulated quantities to be increased 100 percent for full sprinkler protection and by another 100 percent for liquids in approved storage cabinets or day boxes — the two increases stack, which is the calculation reviewers most often have to walk a designer through.",
+  "flagged": false,
+  "id": "fi2-draft-002",
+  "options": [
+   "The tabulated quantities may be increased 100 percent where the building is sprinklered throughout, and by a further 100 percent for liquids stored in approved storage cabinets or day boxes",
+   "The tabulated quantities may be doubled exactly once, for sprinkler protection only; storing liquids in approved cabinets or day boxes, however listed, does not change the allowance in any amount",
+   "The footnotes allow a 50 percent increase where the building is sprinklered throughout and a further 25 percent increase for liquids in approved cabinets, so the two increases together reach 75 percent",
+   "No increases of any kind are permitted under the table's footnotes; the tabulated quantity for a control area is an absolute ceiling in every case, sprinklered or not, cabinet or not"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "A designer is working out how much flammable liquid a sprinklered control area may hold and asks you about the increases built into the maximum allowable quantity table's footnotes. Which statement is correct?",
+  "subsection": "Hazardous materials fundamentals",
+  "passProvenance": "Session 1 (Oct 24, 2026): delegation-ruled, lane-verified per item; Eric check-off standing, reversible at his word"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "fi2",
+  "citation": "2021 IFC §5003.9.8",
+  "domain": "Regulated Materials and Processes",
+  "explanation": "Incompatible materials in storage and use must be segregated so an incident involving one cannot draw in the other — accomplished by a noncombustible partition, by the prescribed horizontal separation distance (20 feet), or by storing them in separate approved cabinets or rooms.",
+  "flagged": false,
+  "id": "fi2-draft-003",
+  "options": [
+   "They may share the area freely, in direct contact, provided each material individually stays below its own maximum allowable quantity for the control area",
+   "They must be segregated — by a noncombustible barrier, by the prescribed separation distance, or in separate approved cabinets or rooms",
+   "They must be separated only by open aisle space — at least 4 feet of it, kept clear at all times — between the two groups of drums, with nothing else required",
+   "They must be relocated out of the room into entirely separate buildings; no arrangement of barriers, distances, or cabinets inside one room is ever permitted for incompatible materials"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "Inside a storage room you find drums of an oxidizer staged directly against drums of a flammable liquid. Beyond citing the quantities, what arrangement does the code require for incompatible materials stored in the same area?",
+  "subsection": "Hazardous materials fundamentals",
+  "passProvenance": "Session 1 (Oct 24, 2026): delegation-ruled, lane-verified per item; Eric check-off standing, reversible at his word"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "fi2",
+  "citation": "2021 IFC §202 (definition of oxidizer classes)",
+  "domain": "Regulated Materials and Processes",
+  "explanation": "The oxidizer classes run by severity: Class 1 increases burning rates, Class 2 adds spontaneous-ignition potential, Class 3 adds self-sustained decomposition, and Class 4 can undergo an explosive reaction due to contamination or exposure to heat or confinement — the class drives the material's MAQ and storage requirements.",
+  "flagged": false,
+  "id": "fi2-draft-004",
+  "options": [
+   "Class 1 — it increases the burning rate of combustible materials but is stable in its pure form",
+   "Class 2 — it increases burning rates and can cause spontaneous ignition of combustibles",
+   "Class 3 — it causes a severe increase in burning rates and can undergo vigorous self-sustained decomposition",
+   "Class 4 — it can undergo an explosive reaction, which drives the most restrictive storage and quantity limits"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "A safety data sheet describes a material as an oxidizer that, in its pure form or when contaminated, can undergo an explosive reaction when exposed to heat or confinement. Which oxidizer class is being described, and why does the classification matter to the inspector?",
+  "subsection": "Hazardous materials fundamentals",
+  "passProvenance": "Session 1 (Oct 24, 2026): delegation-ruled, lane-verified per item; Eric check-off standing, reversible at his word"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "fi2",
+  "citation": "2021 IFC §202 (definitions of toxic and highly toxic materials)",
+  "domain": "Regulated Materials and Processes",
+  "explanation": "The toxic/highly toxic line is drawn on acute lethality data: a material with an oral LD50 of 50 mg/kg or less (or the parallel dermal and inhalation thresholds) is highly toxic, which carries far smaller allowable quantities and added safeguards than the toxic category.",
+  "flagged": false,
+  "id": "fi2-draft-005",
+  "options": [
+   "As a toxic material, because its LD50 falls between 50 and 500 mg/kg",
+   "As a highly toxic material, because its oral LD50 is 50 mg/kg or less",
+   "As a health hazard only if it is also a compressed gas",
+   "As an unstable material, because acute lethality is measured by reactivity"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "Reviewing an inventory statement, you see a solid chemical whose reported oral LD50 is 40 milligrams per kilogram of body weight. How is this material categorized for code purposes?",
+  "subsection": "Hazardous materials fundamentals",
+  "passProvenance": "Session 1 (Oct 24, 2026): delegation-ruled, lane-verified per item; Eric check-off standing, reversible at his word"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "fi2",
+  "citation": "2021 IFC §5001.5 (hazardous materials management plan and inventory statement)",
+  "domain": "Regulated Materials and Processes",
+  "explanation": "The HMIS is data — each material, its hazard class, where it is stored and used, and in what quantity. The HMMP is the operating plan the fire code official may additionally require for a facility: the management, handling, training, and emergency procedures that show the inventory will be run safely.",
+  "flagged": false,
+  "id": "fi2-draft-006",
+  "options": [
+   "It is the same document as the inventory statement under a second name — one filing carrying two titles — so filing either one with the code official satisfies both requirements, and facilities use the terms interchangeably",
+   "It replaces the inventory statement whenever the facility's quantities of any material exceed the maximum allowable quantity, so that above the threshold only the management plan is filed — and kept current — and the inventory statement falls away",
+   "It is a separate plan the code official may require, setting out how the materials will be stored, handled, and managed — procedures, training, and emergency arrangements — while the inventory statement reports what is on site, where, and how much",
+   "It is a federal EPA filing under the emergency planning statutes that the fire code official merely collects — and forwards — on the agency's behalf, and its contents are set by federal form rather than by the fire code"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "A facility manager has filed the hazardous materials inventory statement and asks what else the code official can require for a complex operation. What is the hazardous materials management plan, and how does it differ from the inventory statement?",
+  "subsection": "Hazardous materials fundamentals",
+  "passProvenance": "Session 1 (Oct 24, 2026): delegation-ruled, lane-verified per item; Eric check-off standing, reversible at his word"
  }
 ]

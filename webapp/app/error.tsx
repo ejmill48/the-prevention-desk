@@ -1,18 +1,54 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
 
 /**
  * P-02 (Full-Team Site Review, Oct 18, 2026): a branded error surface —
  * plain about what happened, with the two doors that matter (retry,
  * home). No framework text reaches a candidate.
+ *
+ * S-3 (Remediation package, Oct 22, 2026): the boundary now REPORTS
+ * what it caught — message + stack + digest + pathname — to
+ * /api/client-errors on mount, so a crash a candidate hits is a
+ * durable record, not a lost one. The rendered surface is unchanged.
+ * Reporting is fire-and-forget and failure-silent: it can never
+ * break the fallback the candidate is looking at. Next 16 narrows
+ * the error prop to `unknown` (docs: error.md) — it is narrowed
+ * below before anything is read off it.
  */
 export default function Error({
+  error,
   reset,
 }: {
-  error: Error & { digest?: string };
+  error: unknown;
   reset: () => void;
 }) {
+  useEffect(() => {
+    try {
+      const err = error instanceof globalThis.Error ? error : null;
+      const digest =
+        error !== null && typeof error === "object" && "digest" in error
+          ? (error as { digest?: unknown }).digest
+          : undefined;
+      void fetch("/api/client-errors", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          message: (err?.message ?? "Route error boundary caught an unknown error").slice(0, 2000),
+          stack: err?.stack ? err.stack.slice(0, 8000) : null,
+          route: window.location.pathname || "/",
+          buildId: null,
+          digest: typeof digest === "string" ? digest : null,
+          source: "boundary",
+        }),
+        keepalive: true,
+      }).catch(() => undefined);
+    } catch {
+      /* reporting never breaks the boundary */
+    }
+  }, [error]);
+
   return (
     <section>
       <p className="eyebrow">Something broke</p>

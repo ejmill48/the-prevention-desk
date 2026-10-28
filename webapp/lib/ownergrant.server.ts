@@ -1,4 +1,5 @@
 import { supabaseConfigured } from "./auth.supabase";
+import { isByobSlug } from "./byob";
 import { isActive } from "./entitlements";
 import { PRODUCTS } from "./products";
 import { DevFileStore } from "./store.server";
@@ -15,6 +16,11 @@ import type { GrantRecord } from "./types";
  * never a hardcoded list that can drift — with no expiry (PLUS terms
  * included: a plus_term row with expires_at null is active forever, so
  * the tutor resolves its top "plus" tier from it like any PLUS row).
+ * One exclusion, by the same token: the BYOB tiers (byob-2…byob-6)
+ * are skipped with a logged skip — a byob-N slug is a count, not
+ * contents; a comp carries no pick, so a bare row would confer
+ * nothing (BYOB has no COVERS entry) and invent nothing. The owner
+ * still reaches every packet through its own slug.
  *
  * How it stays honest:
  *  - It writes ORDINARY entitlement rows (source "admin", orderId null)
@@ -73,6 +79,15 @@ export async function grantOwnerComp(input: {
   const grantedNow: string[] = [];
   const alreadyActive: string[] = [];
   for (const product of PRODUCTS) {
+    // BYOB tiers are never comp-granted (BYOB provisioning conform,
+    // Oct 27, 2026): a comp carries no pick, and a bare byob-N row
+    // confers nothing and invents nothing. Skip, and say so.
+    if (isByobSlug(product.slug)) {
+      console.log(
+        `[owner-grant] skipped ${product.slug} for ${email} — BYOB slugs are never comp-granted (a comp carries no pick; a bare byob row confers nothing and invents nothing)`,
+      );
+      continue;
+    }
     const covered = existing.some(
       (e) => e.productSlug === product.slug && isActive(e, now),
     );

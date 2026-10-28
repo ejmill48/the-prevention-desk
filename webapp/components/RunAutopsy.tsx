@@ -1,5 +1,6 @@
 "use client";
 
+import { CitationLinks, CodebookNote, codebookLandings, hasCodebookLinks } from "@/components/CitationLinks";
 import ProfileDoorLink from "@/components/ProfileDoorLink";
 
 import {
@@ -20,9 +21,15 @@ import {
  * autopsy (GF-2 tier line for unsaved sample runs): per-domain miss
  * counts + classes + fixes, without the question-by-question read.
  * The artifact carries NO paid pointer — the end screen's own packet
- * pointer (funnel law) stays the only one. Print runs through the
- * designed print system (body.printing-autopsy shows only the
- * artifact; see globals.css).
+ * pointer (funnel law) stays the only one.
+ *
+ * BOUNDARY (Eric, Oct 20, 2026; Phase 2 Lane C): the autopsy is an
+ * in-portal artifact ONLY. It renders in full on screen — every miss
+ * with its stem, answers, and SOURCE CHECK rationale — and it has NO
+ * print/save affordance: bank content never leaves through a profile
+ * or run surface. The former "Print / save this autopsy" path was
+ * removed under that ruling (reversible on Eric's word; see the Lane C
+ * build record).
  */
 export default function RunAutopsy({
   snap,
@@ -40,23 +47,12 @@ export default function RunAutopsy({
   const classLine = CLASS_ORDER.filter((c) => counts[c])
     .map((c) => `${CLASS_META[c as keyof typeof CLASS_META].label} × ${counts[c]}`)
     .join(" · ");
-
-  function print() {
-    document.body.classList.add("printing-autopsy");
-    const done = () => {
-      document.body.classList.remove("printing-autopsy");
-      window.removeEventListener("afterprint", done);
-    };
-    window.addEventListener("afterprint", done);
-    window.print();
-    setTimeout(done, 1000);
-  }
+  // F4 family flag: this family's dark misses explain themselves only
+  // when a sibling miss carries a chip.
+  const familyLinks = snap.misses.some((mm) => hasCodebookLinks(mm.citation));
 
   return (
     <div className="autopsy-artifact">
-      <p className="print-masthead">
-        THE PREVENTION DESK — BUILT BY PROFESSIONALS. BACKED BY THE CODE.
-      </p>
       <h3>🩺 Run Autopsy — your weak-spot report</h3>
       <p style={{ color: "var(--slate)" }}>
         {snap.certName} · {snap.runLabel} · {snap.dateStr} · {snap.score} of {snap.total}
@@ -71,6 +67,13 @@ export default function RunAutopsy({
           <b>Miss read:</b> {classLine}
         </p>
       )}
+      {snap.bookSplit && (
+        <p>
+          <b>By book:</b> 2021 IBC — {snap.bookSplit.ibc.correct} of {snap.bookSplit.ibc.total}{" "}
+          correct · IFC/other — {snap.bookSplit.other.correct} of {snap.bookSplit.other.total}{" "}
+          correct
+        </p>
+      )}
       {snap.fixes.length > 0 && (
         <>
           <h4>Your highest-leverage fixes (max three)</h4>
@@ -82,6 +85,7 @@ export default function RunAutopsy({
           ))}
         </>
       )}
+      {full && snap.misses.some((mm) => hasCodebookLinks(mm.citation)) ? <CodebookNote landings={codebookLandings(snap.misses.map((mm) => mm.citation))} /> : null}
       {full ? (
         groupByDomain(snap.misses).map((g) => (
           <div key={g.domain}>
@@ -119,6 +123,7 @@ export default function RunAutopsy({
                     {m.why}
                     {m.citation && !m.why.includes(m.citation) ? <i> ({m.citation})</i> : null}
                   </p>
+                  {m.citation ? <CitationLinks citation={m.citation} accentCert={cert} familyHasLinks={familyLinks} /> : null}
                 </div>
               );
             })}
@@ -148,15 +153,12 @@ export default function RunAutopsy({
         </>
       )}
       <p className="autopsy-actions">
-        <button type="button" className="gbtn" onClick={print}>
-          🖨️ Print / save this autopsy
-        </button>{" "}
         <ProfileDoorLink
           className="gbtn alt"
           href={tutorHref}
           onClick={() => seedTutor(cert, tutorSeedText(snap))}
         >
-          🎓 Ask the Desk about this run
+          🎓 Talk to Dispatch about this run
         </ProfileDoorLink>
       </p>
     </div>

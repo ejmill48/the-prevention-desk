@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useAuth } from "@/lib/auth";
-import { buyAction, plusDiscountCode } from "@/lib/checkout";
+import { buyAction, checkoutConfigProblem } from "@/lib/checkout";
 import { isPlus, priceFor } from "@/lib/entitlements";
 import { purchaseGate } from "@/lib/library";
 import { pdEvent } from "@/lib/analytics";
@@ -31,8 +31,17 @@ import type { Product } from "@/lib/types";
  *  - "note" (not configured) → the honest launch state, no fake checkout.
  * PLUS members see their 10%-off packet price when one applies.
  */
-export default function BuyButton({ product }: { product: Product }) {
-  const { user, entitlements, mode, ready, simulatePurchase } = useAuth();
+export default function BuyButton({
+  product,
+  byobPicks,
+}: {
+  product: Product;
+  /** BYOB only (lib/byob.ts): the picker's live selection, carried
+   *  into the checkout URL as custom data so the webhook provisions
+   *  the picked components. Ignored for every other product. */
+  byobPicks?: string[];
+}) {
+  const { user, entitlements, mode, ready, simulatePurchase, plusCode } = useAuth();
   const [showNote, setShowNote] = useState(false);
   const [simulated, setSimulated] = useState(false);
 
@@ -84,21 +93,34 @@ export default function BuyButton({ product }: { product: Product }) {
 
   // L1-05: the displayed price must never diverge from what the checkout
   // URL will actually charge. priceFor serves the PLUS price on scope
-  // alone, but checkout.ts can only apply that price when the PLUS
-  // discount code is configured in the env — with no code configured the
-  // checkout charges the shelf price, so this render falls back to the
-  // shelf price and makes no PLUS-price claim. When the code IS
-  // configured, behavior is exactly as before.
-  const plusCodeConfigured = plusDiscountCode() !== null;
+  // alone, but checkout.ts can only apply that price when a code rides
+  // the URL — since the pool & binding register (Oct 26, 2026), the
+  // code that rides is the signed-in account's ONE issued code
+  // (auth.plusCode, resolved server-side), NOT the retired shared env
+  // code. A PLUS member WITHOUT an issued code (pool draw pending)
+  // falls back to the shelf price for display AND charge, exactly as
+  // the unconfigured-code render did before — shown and charged never
+  // diverge.
+  const hasIssuedCode = plusCode !== null;
   const shelfPrice = product.price;
   const priceForRender = priceFor(product, entitlements);
   const price =
-    priceForRender !== shelfPrice && !plusCodeConfigured ? shelfPrice : priceForRender;
-  const plusApplied = price !== product.price && plusCodeConfigured;
+    priceForRender !== shelfPrice && !hasIssuedCode ? shelfPrice : priceForRender;
+  const plusApplied = price !== product.price && hasIssuedCode;
   // plusApplied is true only when priceFor served the PLUS price, which
   // happens only for PLUS members on in-scope items (Guides, Exam Systems,
-  // Career Track) — exactly the population the LS discount code exists for.
-  const action = buyAction(product.slug, user, { plusDiscount: plusApplied });
+  // Career Track) — exactly the population the issued code exists for.
+  const action = buyAction(product.slug, user, {
+    plusDiscount: plusApplied,
+    issuedCode: plusCode,
+    byobPicks: byobPicks ?? null,
+  });
+  // F-W2 (Oct 22, 2026): a PRESENT-but-malformed checkout env must not
+  // masquerade as the deliberate unconfigured launch state. When the
+  // action is "note" AND checkoutConfigProblem() reports a problem, the
+  // note below renders a distinct misconfiguration alert instead of
+  // the launch copy. Configured and unconfigured renders are unchanged.
+  const configProblem = action.kind === "note" ? checkoutConfigProblem() : null;
   // Return intent for the account gate: this page, so signup/login land
   // the buyer right back on this buy surface.
   const here = typeof window !== "undefined" ? window.location.pathname : null;
@@ -148,10 +170,17 @@ export default function BuyButton({ product }: { product: Product }) {
         </button>
       )}
       {plusApplied && <span className="plusprice">Your PLUS price — 10% off applied</span>}
-      {!plusApplied && plusCodeConfigured && isPlus(entitlements) && product.plusPrice !== undefined && (
+      {!plusApplied && hasIssuedCode && isPlus(entitlements) && product.plusPrice !== undefined && (
         <span className="plusprice">PLUS price applied at checkout</span>
       )}
-      {showNote && action.kind === "note" && (
+      {showNote && action.kind === "note" && configProblem && (
+        <span className="checkout-alert" role="alert" data-checkout-config="misconfigured">
+          Checkout is not intentionally closed — the store configuration is broken:{" "}
+          {configProblem}. This problem has been logged; checkout returns as soon as the
+          configuration is fixed.
+        </span>
+      )}
+      {showNote && action.kind === "note" && !configProblem && (
         <span className="checkout-note" role="note">
           Checkout opens the day the store launches — payments activate at the launch sitting and
           purchases land on your account automatically.{" "}
@@ -170,7 +199,9 @@ export default function BuyButton({ product }: { product: Product }) {
           type="button"
           className="dev-sim"
           onClick={() => {
-            void simulatePurchase(product.slug).then(() => setSimulated(true));
+            // BYOB: the picker's live selection rides the simulation
+            // too, so it runs lib/byob.ts's verdict (verify F-2 cure).
+            void simulatePurchase(product.slug, byobPicks).then(() => setSimulated(true));
           }}
         >
           {simulated ? "✓ Simulated — check your profile" : "DEV ONLY: simulate this purchase"}

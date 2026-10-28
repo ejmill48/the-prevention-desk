@@ -1,30 +1,25 @@
-/** The Prevention Desk mark — C4 "Shield + Bay Door" (adopted by Eric,
- *  Oct 19, 2026; Logo Rollout): ember shield, small window, and the arched
- *  bay door with its three ember slats. Geometry mirrors
- *  files/brand/logo-primary.svg. Below 48 px the system mandates the
- *  simplified small-size cut (LogoCompact) instead — shield + arch only. */
-export default function Logo({ size = 52 }: { size?: number }) {
+/**
+ * The header mark — the L6 badge, per Mark Law Amendment 6 (LOCKED.md;
+ * seat adoption Oct 22, 2026, 17:12 PDT): L6-FULL is THE logo for all
+ * purposes and headers take L6 (Q1); R-1 retires and the C4 shield
+ * leaves serving duty entirely. The header ground is ink, so the dark
+ * strike of the badge serves; the wordmark stays typeset in the layout
+ * beside it (this component is the badge-only state — the prepared
+ * lockup files carry the badge + wordmark where a surface has no
+ * typeset wordmark of its own). Asset: the prepared wave strike
+ * files/brand/amendment-4-wave-2026-10-22/site/header-badge-dark-96.png,
+ * copied verbatim into public/brand/.
+ */
+export default function Logo({ height = 48 }: { height?: number }) {
   return (
-    <svg
-      viewBox="0 0 240 240"
-      width={size}
-      height={size}
-      className="mark"
+    /* eslint-disable-next-line @next/next/no-img-element -- prepared L6 badge strike, header device */
+    <img
+      src="/brand/header-badge-dark-96.png"
+      width={height}
+      height={height}
+      className="brand-shield"
+      alt=""
       aria-hidden="true"
-      role="presentation"
-    >
-      <path
-        d="M120 10 C157 10 191 24 204 42 L204 115 C204 171 168 207 120 226 C72 207 36 171 36 115 L36 42 C49 24 83 10 120 10 Z"
-        fill="#B3271E"
-      />
-      <rect x={106} y={48} width={28} height={22} rx={4} fill="#F7F4EE" />
-      <path
-        d="M84 196 V134 C84 108 100 94 120 94 C140 94 156 108 156 134 V196 Z"
-        fill="#F7F4EE"
-      />
-      <rect x={90} y={140} width={60} height={5} fill="#B3271E" />
-      <rect x={90} y={158} width={60} height={5} fill="#B3271E" />
-      <rect x={90} y={176} width={60} height={5} fill="#B3271E" />
-    </svg>
+    />
   );
 }

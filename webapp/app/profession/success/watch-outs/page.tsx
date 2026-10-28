@@ -3,6 +3,18 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Watch-Outs — The Quiet Candidacy-Enders",
+  alternates: { canonical: "/profession/success/watch-outs" },
+  openGraph: {
+    title: "Watch-Outs — The Quiet Candidacy-Enders",
+    description: "Social media, driving record, money, substances, appearance, application-period traps, and references — the patterns that quietly end fire-service candidacies.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Watch-Outs — The Quiet Candidacy-Enders" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Watch-Outs — The Quiet Candidacy-Enders",
+    description: "Social media, driving record, money, substances, appearance, application-period traps, and references — the patterns that quietly end fire-service candidacies.",
+    images: ["/og-image.png"],
+  },
   description:
     "Social media, driving record, money, substances, appearance, application-period traps, and references — the patterns that quietly end fire-service candidacies.",
 };

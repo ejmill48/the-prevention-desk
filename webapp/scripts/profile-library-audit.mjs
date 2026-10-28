@@ -21,21 +21,24 @@
  *
  *  2. END-TO-END — boots `next start` on the DEV store and proves the
  *     account contract over HTTP:
- *       · signed-out favorites/dates/export → 401, nothing written;
+ *       · signed-out favorites/dates/export-request → 401, nothing written;
  *       · favorites persist across a fresh session, are owner-private
  *         (a second member sees none and cannot remove the owner's),
  *         bogus keys are refused, delete works;
  *       · member dates CRUD with the same isolation (cross-member
  *         delete is a 404 and the owner's row survives);
  *       · a graded run WITH a dwell map lands its measured duration
- *         on the attempt; a run WITHOUT dwell stays unmeasured; the
- *         profile's practice-time figure (via the export payload)
- *         recomputes exactly from the stored attempts;
- *       · the export contains the requester's own profile, favorites,
- *         dates, and attempts — and a byte census finds NO bank
- *         content: no sampled stem, explanation, or key-shaped field
- *         anywhere in the payload; the second member's export holds
- *         none of the first member's data;
+ *         on the attempt; a run WITHOUT dwell stays unmeasured;
+ *       · export is BY-REQUEST only (Phase 2 Lane C repoint, Oct 22,
+ *         2026): the former GET /api/member/export download payload was
+ *         abolished by the Oct 20 boundary (export is a by-request
+ *         right, fulfilled by hand through HereToHelp — Account
+ *         Deletion Spec §4, B-X2). The export-request route records a
+ *         request and reads back the member's own latest, and NEVER
+ *         returns member data — proven by a byte census over its
+ *         responses (no sampled stem, explanation, or key-shaped
+ *         field, and no data payload keys), and by isolation (the
+ *         second member's latest request is null, then their own);
  *       · /library renders its address + account pitch signed-out and
  *         leaks zero bank stems;
  *       · account deletion purges the member's favorites and dates
@@ -260,7 +263,7 @@ console.log("== Phase 1: memberdata / reviewed / library unit ==");
 // ---------------------------------------------------------------------------
 // Phase 2 — HTTP end-to-end
 // ---------------------------------------------------------------------------
-console.log("== Phase 2: /api/member/* + grade dwell + export over HTTP (dev store) ==");
+console.log("== Phase 2: /api/member/* + grade dwell + export-request over HTTP (dev store) ==");
 
 const CLEAN_ENV = {
   NEXT_PUBLIC_SUPABASE_URL: "",
@@ -394,7 +397,8 @@ try {
   check((await put(BASE, "/api/member/favorites", { body: { key: "sample:emt" } })).status === 401, "signed-out favorites PUT → 401");
   check((await get(BASE, "/api/member/dates")).status === 401, "signed-out dates GET → 401");
   check((await post(BASE, "/api/member/dates", { body: { name: "X", kind: "training", date: "2027-01-01" } })).status === 401, "signed-out dates POST → 401");
-  check((await get(BASE, "/api/member/export")).status === 401, "signed-out export → 401");
+  check((await get(BASE, "/api/member/export-request")).status === 401, "signed-out export-request GET → 401");
+  check((await post(BASE, "/api/member/export-request", { body: {} })).status === 401, "signed-out export-request POST → 401");
 
   const a = await makeUser(BASE, `plib-a-${stamp}@example.com`, ["fi2-system"]);
   const b = await makeUser(BASE, `plib-b-${stamp}@example.com`, []);
@@ -459,33 +463,51 @@ try {
     "a dwell-less run stays UNMEASURED (null, never zero-filled)",
   );
 
-  // --- export: the requester's data, and nothing of the bank
-  const exp = await get(BASE, "/api/member/export", asUser(a));
-  check(exp.status === 200, "owner export builds");
-  check(exp.data.account?.email === a.email, "export names the requester's own account");
-  check(exp.data.practiceTime?.totalSeconds === 3780 && exp.data.practiceTime?.timedRuns === 1, "export practice time recomputes from stored attempts");
-  const recomputed = (exp.data.attempts ?? []).reduce((s, x) => s + (x.durationSeconds ?? 0), 0);
-  check(recomputed === exp.data.practiceTime.totalSeconds, "practice-time figure equals the sum over exported attempts (recomputed in the proof)");
-  check(exp.data.favorites?.includes("product:fi2-guide"), "export carries the owner's favorites");
-  check((exp.data.memberDates ?? []).some((d) => d.id === aDateId), "export carries the owner's dates");
-  check((exp.data.attempts ?? []).length >= 2, "export carries the graded-run history");
-  const expText = JSON.stringify(exp.data);
+  // --- export: BY-REQUEST only (Phase 2 Lane C repoint, Oct 22, 2026).
+  // The former GET /api/member/export download payload was abolished by
+  // the Oct 20 boundary: own-data export is a by-request right, fulfilled
+  // by hand through the HereToHelp path — the export-request route
+  // records the request and reads back the member's own latest, and
+  // NEVER returns member data. (The fulfillment-side seams are exercised
+  // by the professional-record and member-files audits.) What this block
+  // proves now: the request files under the requester's own identity,
+  // reads back as theirs, is invisible to a second member, and the
+  // route's responses carry no data payload and no bank content.
+  const expPost = await post(BASE, "/api/member/export-request", { ...asUser(a), body: {} });
+  check(expPost.status === 200 && expPost.data.ok === true && !!expPost.data.request?.id, "owner files an export request");
+  check(
+    expPost.data.request?.email === a.email && expPost.data.request?.userId === a.userId,
+    "export request names the requester's own account",
+  );
+  const expGet = await get(BASE, "/api/member/export-request", asUser(a));
+  check(expGet.data.request?.id === expPost.data.request.id, "owner reads back their own latest export request");
+  check(
+    !("attempts" in (expPost.data ?? {})) &&
+      !("favorites" in (expPost.data ?? {})) &&
+      !("memberDates" in (expPost.data ?? {})) &&
+      !("practiceTime" in (expPost.data ?? {})) &&
+      !("attempts" in (expGet.data ?? {})) &&
+      !("practiceTime" in (expGet.data ?? {})),
+    "export-request responses carry NO member data payload (by-request route, by construction)",
+  );
+  const expText = JSON.stringify([expPost.data, expGet.data]);
   const stemLeaks = emtBank.slice(0, 40).filter((q) => expText.includes(q.stem.slice(0, 40)));
-  check(stemLeaks.length === 0, "export byte census: zero bank stems", stemLeaks.map((q) => q.id).join(","));
+  check(stemLeaks.length === 0, "export-request byte census: zero bank stems", stemLeaks.map((q) => q.id).join(","));
   const whyLeaks = emtBank.slice(0, 40).filter((q) => q.explanation && expText.includes(q.explanation.slice(0, 40)));
-  check(whyLeaks.length === 0, "export byte census: zero rationales");
+  check(whyLeaks.length === 0, "export-request byte census: zero rationales");
   check(
     !/"stem"|"answerIndex"|"answerIndices"|"correctOrder"|"correctIndices"|"explanation"/.test(expText),
-    "export byte census: no key-shaped fields anywhere in the payload",
+    "export-request byte census: no key-shaped fields anywhere in the responses",
   );
-  const bExp = await get(BASE, "/api/member/export", asUser(b));
+  const bExp = await get(BASE, "/api/member/export-request", asUser(b));
+  check(bExp.data.request === null, "second member's latest export request is null — none of the first member's (isolation)");
+  const bPost = await post(BASE, "/api/member/export-request", { ...asUser(b), body: {} });
   check(
-    bExp.data.account?.email === b.email &&
-      (bExp.data.attempts ?? []).length === 0 &&
-      (bExp.data.favorites ?? []).length === 0 &&
-      (bExp.data.memberDates ?? []).length === 0,
-    "second member's export holds NONE of the first member's data",
+    bPost.status === 200 && bPost.data.request?.userId === b.userId && bPost.data.request?.email === b.email,
+    "second member files their OWN export request",
   );
+  const aExpAfter = await get(BASE, "/api/member/export-request", asUser(a));
+  check(aExpAfter.data.request?.id === expPost.data.request.id, "first member's latest request is untouched by the second member's filing");
 
   // --- /library: an address, an honest signed-out state, no bank leak
   const libRes = await fetch(`${BASE}/library`);

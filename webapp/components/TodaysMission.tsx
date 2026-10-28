@@ -19,7 +19,7 @@ import {
 /**
  * RD-1 — Today's Mission: one card that composes the day's session
  * (~10 minutes) from state that already exists — today's QOTD, the
- * weakest Desk Check domain, the exam-date distance, and (PLUS, exam
+ * weakest Tool Roll domain, the exam-date distance, and (PLUS, exam
  * near) a timed Sim block. One primary button starts the sequence;
  * each segment checks off as it's completed.
  *

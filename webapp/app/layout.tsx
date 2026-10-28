@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo, Inter } from "next/font/google";
+import { Archivo, Inter, Saira_Condensed } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
 import { AuthProvider } from "@/lib/auth";
@@ -14,6 +14,9 @@ import DevRibbon from "@/components/DevRibbon";
 import SkipLink from "@/components/SkipLink";
 import AnalyticsLoader from "@/components/AnalyticsLoader";
 import HeaderCompact from "@/components/HeaderCompact";
+import HoverTutor from "@/components/HoverTutor";
+import SignInFilmPopup from "@/components/SignInFilmPopup";
+import SwRegister from "@/components/SwRegister";
 
 const archivo = Archivo({
   variable: "--font-archivo",
@@ -27,11 +30,31 @@ const inter = Inter({
   weight: ["400", "500", "600", "700"],
 });
 
+/* Saira Condensed (SIL OFL) — display face for the one-pager "What it
+   costs" Carbon Ember block only (Eric's V4 ruling, Oct 21, 2026);
+   loaded house-style via next/font (self-hosted, display swap). */
+const sairaCondensed = Saira_Condensed({
+  variable: "--font-saira",
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   // Absolute base for OG/Twitter image resolution — without it the build
   // warns and share cards resolve against localhost. The production origin
   // is the launch domain (README launch step 7 confirms it at cutover).
   metadataBase: new URL("https://thepreventiondesk.com"),
+  // Install identity (Eric's ruling, Oct 23, 2026): the installed app is
+  // named exactly "The Prevention Desk" with the L6 badge — the manifest
+  // in public/ carries it. Without this link the webapp origin had NO
+  // manifest and Chrome improvised an install from the page title and
+  // the old favicon.
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: "/icon-512.png",
+    apple: "/apple-touch-icon.png",
+  },
   title: "The Prevention Desk — Fire Inspector & Firefighter Exam Prep",
   description:
     "Original practice questions, study guides, and timed exam systems for ICC Fire Inspector, NFPA CFI, Firefighter I/II, and NREMT EMT. Find it fast. Know why. Walk in ready.",
@@ -55,10 +78,45 @@ export const metadata: Metadata = {
   },
 };
 
+/* Structured data (SEO census, Oct 23, 2026) — Organization + WebSite,
+   facts the site itself states only: the name, the production origin,
+   the L6 logo of record, the tagline the chrome carries, and the
+   contact email the footer prints. No ratings, reviews, or offers —
+   the estate fabricates none of those anywhere, including here. */
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: "The Prevention Desk",
+      url: "https://thepreventiondesk.com",
+      logo: "https://thepreventiondesk.com/brand/gate-hero-l6-upload-1024.png",
+      slogan: "Find it fast. Know why. Walk in ready.",
+      email: "HereToHelp@thepreventiondesk.com",
+      contactPoint: {
+        "@type": "ContactPoint",
+        email: "HereToHelp@thepreventiondesk.com",
+        contactType: "customer support",
+      },
+    },
+    {
+      "@type": "WebSite",
+      name: "The Prevention Desk",
+      url: "https://thepreventiondesk.com",
+    },
+  ],
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${archivo.variable} ${inter.variable}`}>
+    <html lang="en" className={`${archivo.variable} ${inter.variable} ${sairaCondensed.variable}`}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <SkipLink />
         <Suspense fallback={null}>
           <AnalyticsLoader />
@@ -93,7 +151,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main id="main-content">{children}</main>
           <footer className="site-footer">
             <p className="tag">THE PREVENTION DESK</p>
-            <p>Find it fast. Know why. Walk in ready.</p>
+            <p>Built by professionals. Backed by the code.</p>
             <p>
               Questions?{" "}
               <a href="mailto:HereToHelp@thepreventiondesk.com">HereToHelp@thepreventiondesk.com</a>
@@ -101,7 +159,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </p>
             <p>
               <Link href="/profession/wellbeing">
-                First responder mental health resources — Mental Health Corner →
+                First responder mental health resources — Mental Health Briefing →
               </Link>{" "}
               · <Link href="/profession/wellbeing/help-now">Help Now →</Link>
             </p>
@@ -109,6 +167,31 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <FooterChrome />
             <p className="fine">© 2026 The Prevention Desk.</p>
           </footer>
+          {/* The Hovering Tutor Tab (Order 1 named cure, Oct 21, 2026):
+              a sibling of <main>, never a wrapper around it — opening
+              its drawer cannot unmount, remount, or re-render away
+              the page's study state. Fallback null + render-code
+              suppression inside the component (Corner routes, auth
+              routes, /profile's own embed) follow the ChromeNav
+              standard above. */}
+          <Suspense fallback={null}>
+            <HoverTutor />
+          </Suspense>
+          {/* Sign-in film popup (OVERNIGHT ORDER 4(b), Oct 21, 2026):
+              a sibling of <main>, mounted inside AuthProvider — it
+              renders only for a signed-in member, exactly once per
+              member per device (the rule lives in lib/film.ts).
+              Suspense fallback null is REQUIRED, not decorative (the
+              HoverTutor standard above): the popup reads useAuth +
+              usePathname, and un-suspended it bails the prerender of
+              dynamic pages with CLIENT_HOOK_DYNAMIC (found by this
+              lane's build exercise, Oct 21, 2026). */}
+          <Suspense fallback={null}>
+            <SignInFilmPopup />
+          </Suspense>
+          {/* Root service-worker registration (install cure packet,
+              Oct 23, 2026): renders nothing, production only. */}
+          <SwRegister />
         </AuthProvider>
       </body>
     </html>

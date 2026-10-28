@@ -128,6 +128,13 @@ const CLEAN_ENV = {
   NEXT_PUBLIC_SUPABASE_URL: "",
   NEXT_PUBLIC_SUPABASE_ANON_KEY: "",
   SUPABASE_SERVICE_ROLE_KEY: "",
+  // Battery env parity (Oct 22, 2026): the dev-routes fence
+  // (PD_DEV_ROUTES=1, Error Hunt F-2 cure) and the site gate
+  // (GATE_ENABLED=0) both postdate this battery's env block; every
+  // sibling battery carries the pair. Without them the boot's
+  // /api/dev/register answers 404/401 before any voucher check runs.
+  PD_DEV_ROUTES: "1",
+  GATE_ENABLED: "0",
   PD_DEVDB_DIR: STORE_DIR,
 };
 

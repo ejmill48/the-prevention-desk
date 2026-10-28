@@ -75,7 +75,7 @@ function factLine(script: WmScript, f: Fact): string {
 }
 
 const boxStyle: React.CSSProperties = {
-  border: "2px solid var(--ink, #22262A)", borderRadius: 10, padding: 14, marginTop: 12, background: "#fff",
+  border: "2px solid var(--ink, #0d0e11)", borderRadius: 10, padding: 14, marginTop: 12, background: "#fff",
 };
 const optStyle: React.CSSProperties = {
   display: "block", width: "100%", minHeight: 48, textAlign: "left", margin: "8px 0",
@@ -131,7 +131,7 @@ export default function WatchMeFirst({ data }: { data: WatchMeData }) {
         <p style={{ fontWeight: 800, fontSize: "1.25rem" }}>{script.title}</p>
         <p>{script.blurb}</p>
         <p style={{ fontWeight: 800 }}>Source basis</p>
-        <p style={{ border: "2px dashed #9aa3ab", borderRadius: 10, padding: "10px 12px", background: "#F7F4EE" }}>
+        <p style={{ border: "2px dashed #a7b0ba", borderRadius: 10, padding: "10px 12px", background: "#F7F4EE" }}>
           {script.sourceBasis}
         </p>
         <p style={{ color: "var(--slate)" }}>

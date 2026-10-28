@@ -2,11 +2,11 @@
  * COMP2-4 half 1 — the score-interpretation block (Oct 18, 2026).
  *
  * Every graded run ends with a short plain-language read: what this
- * score means against the published Desk Check standard, what to do
+ * score means against the published Tool Roll standard, what to do
  * next, ending at the weakest-domain door. Adapted from Limmer's
  * "what your score means" instinct, minus the black box — the anti-
  * Predictive-Scoring™: the standard is named, and its math is the
- * published Desk Check cut logic (lib/readiness.server.ts): measured
+ * published Tool Roll cut logic (lib/readiness.server.ts): measured
  * runs, last-three average at 75%+, every domain at 60%+.
  *
  * Composition law (with GF-2 / rank 4): the Run Autopsy classifies
@@ -19,7 +19,7 @@
  * probability, no readiness estimate, no prediction language — the
  * audit censuses every string this builder can emit. A single run is
  * a "reading," never a "verdict" (the verdict belongs to the
- * three-run Desk Check). Honest weakest (F-GAME S2-1): a perfect run
+ * three-run Tool Roll). Honest weakest (F-GAME S2-1): a perfect run
  * has NO weakest domain, and domains tied for lowest are named as a
  * tie — never one fabricated name.
  *
@@ -96,15 +96,15 @@ export function buildInterpretation(input: InterpInput): InterpResult {
   /* L1 — the standing: this run read against the published standard. */
   if (input.kind === "sample") {
     lines.push(
-      `A ${total}-question sample is a snapshot, not a verdict — the Desk Check verdict comes from measured runs: your last three timed runs averaging ${DESK_CHECK_LINE}% or better, with every domain at ${DOMAIN_FLOOR}% or better. Read this snapshot against that standard.`,
+      `A ${total}-question sample is a snapshot, not a verdict — the Tool Roll verdict comes from measured runs: your last three timed runs averaging ${DESK_CHECK_LINE}% or better, with every domain at ${DOMAIN_FLOOR}% or better. Read this snapshot against that standard.`,
     );
   } else if (pct >= DESK_CHECK_LINE) {
     lines.push(
-      `This run: ${pct}% — at or above the Desk Check line of ${DESK_CHECK_LINE}%. One run is a reading, not a standing: the standard reads your last three measured runs, and this one now counts toward them.`,
+      `This run: ${pct}% — at or above the Tool Roll line of ${DESK_CHECK_LINE}%. One run is a reading, not a standing: the standard reads your last three measured runs, and this one now counts toward them.`,
     );
   } else {
     lines.push(
-      `This run: ${pct}% — below the Desk Check line of ${DESK_CHECK_LINE}%. One run is a reading, not a standing: the standard reads your last three measured runs, and this run is the map for the next one.`,
+      `This run: ${pct}% — below the Tool Roll line of ${DESK_CHECK_LINE}%. One run is a reading, not a standing: the standard reads your last three measured runs, and this run is the map for the next one.`,
     );
   }
 

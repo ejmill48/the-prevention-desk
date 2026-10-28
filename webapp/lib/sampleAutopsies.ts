@@ -2,7 +2,7 @@
  * Published SAMPLE Run Autopsy artifacts (COMP2-2, Oct 18, 2026) — the
  * webapp mirror of tmp-build/autopsy_sample.py. A real Run Autopsy from
  * a real recorded run of the free sample — the same runs behind the
- * published sample Desk Check reports (lib/sampleReports.ts). Data
+ * published sample Tool Roll reports (lib/sampleReports.ts). Data
  * transcribed from the dated run records in the goal's hidden_files/
  * (see each entry's `record`), replayed against the bank JSON and
  * classified by the shipped missdeck rules (untimed, answered,

@@ -33,7 +33,7 @@ export function ReadinessRing({
   return (
     <div className="readout-ring" role="img" aria-label={`${caption}: ${clamped}%`}>
       <svg viewBox="0 0 92 92" width="92" height="92" aria-hidden="true">
-        <circle cx="46" cy="46" r={RING_R} fill="none" stroke="#efe9dc" strokeWidth="9" />
+        <circle cx="46" cy="46" r={RING_R} fill="none" stroke="#f7f4ee" strokeWidth="9" />
         <circle
           cx="46"
           cy="46"

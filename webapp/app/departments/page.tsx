@@ -1,8 +1,30 @@
+/**
+ * G-11 STANDING DUTY (Eric, Oct 24, 2026): no Bureau console/reporting
+ * feature may be claimed in copy without Eric's pass first — the
+ * console is on HOLD. Bureau copy here frames reporting as team-run
+ * until the Bureau Plan ships; keep it that way. Record:
+ * files/G-11 Bureau Copy Duty - Registered - 2026-10-24.md.
+ */
 import type { Metadata } from "next";
 import Link from "next/link";
+import DoorRow from "@/components/DoorRow";
+import RefundShortForm from "@/components/RefundShortForm";
+import { ScenicBand } from "@/components/ScenicBand";
 
 export const metadata: Metadata = {
   title: "For Departments & Training Officers",
+  alternates: { canonical: "/departments" },
+  openGraph: {
+    title: "For Departments & Training Officers",
+    description: "For departments & training officers: crew Exam System seats, team-run cohort setup, a published progress-report field list, department purchasing with a quote promise, and a verified training-resources directory.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "For Departments & Training Officers" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "For Departments & Training Officers",
+    description: "For departments & training officers: crew Exam System seats, team-run cohort setup, a published progress-report field list, department purchasing with a quote promise, and a verified training-resources directory.",
+    images: ["/og-image.png"],
+  },
   description:
     "For departments & training officers: crew Exam System seats, team-run cohort setup, a published progress-report field list, department purchasing with a quote promise, and a verified training-resources directory.",
 };
@@ -51,16 +73,38 @@ export default function DepartmentsPage() {
           <p>
             <b>Seats:</b> one seat per named person — seats are assigned to individual
             accounts, never shared, and an unactivated seat can be reassigned.{" "}
-            <b>Refunds:</b> full refund within 14 days for any seat never accessed; once a
-            seat is accessed, its sale is final. <b>Quotes:</b> acknowledged in one business
-            day, written within two, price held 30 days. The full policy lives on{" "}
-            <Link href="/legal">the Legal page</Link>; anything else,{" "}
+            <RefundShortForm /> <b>Quotes:</b> acknowledged in one business
+            day, written within two, price held 30 days. Anything else,{" "}
             <Link href="/help">Help &amp; Contact</Link>.
           </p>
         </div>
       </section>
 
-      <section>
+      {/* DoorRow (Organization Pass, Oct 21, 2026): the P9 departments
+          index in the Sales order — Crew Readiness and Department
+          Purchasing lead (it is a B2B money page), then page order. */}
+      <DoorRow
+        label="For departments"
+        doors={[
+          { href: "#crew-readiness", label: "Crew Readiness" },
+          { href: "#purchasing", label: "Department Purchasing" },
+          { href: "#why-departments-buy", label: "Why departments buy" },
+          { href: "#bureau-plan", label: "The Bureau Plan" },
+          { href: "#training-resources", label: "Training-resources directory" },
+          { href: "#inspectors-ladder", label: "The Inspector's Ladder" },
+        ]}
+      />
+
+      {/* GEN-12 scenic band (placement of record, Oct 25, 2026): the
+          accountability board faces the department before anything is
+          sold — the register is documentary by design. */}
+      <ScenicBand
+        plate="g12-02-accountability-board"
+        alt="A fire apparatus accountability board: rows of blank brushed-metal tags on rings and hooks, one deep-red tag among them, under a single amber dome light."
+        caption="The accountability board. Every tag accounted for — the system that brings everyone home."
+      />
+
+      <section id="why-departments-buy">
         <h2>Why departments buy</h2>
         <div className="cards">
           <div className="card">
@@ -96,7 +140,7 @@ export default function DepartmentsPage() {
         </div>
       </section>
 
-      <section>
+      <section id="crew-readiness">
         <h2>Crew Readiness — Exam System seats</h2>
         <p style={{ maxWidth: 680, color: "var(--slate)" }}>
           Crew packs are <b>Exam System</b> seats — the full exam room — for a named
@@ -164,9 +208,11 @@ export default function DepartmentsPage() {
         <div className="facts">
           <div className="fact">
             <b>Shows</b>
-            Seat bound to a named member · seat activated (date) · practice attempts
-            completed · sims run, with score · readiness %, with its trend · domains
-            flagged.
+            The member&apos;s name and the title their seat covers · whether the seat
+            has activated, and the date · measured runs completed in the period
+            (scored practice exams and completed diagnostics) · the date they were
+            last active · Desk Check standing — a verdict in words, never a
+            percentage · their weakest domain, once a measured run supports one.
           </div>
           <div className="fact">
             <b>Never shows</b>
@@ -183,7 +229,7 @@ export default function DepartmentsPage() {
         </p>
       </section>
 
-      <section>
+      <section id="purchasing">
         <h2>Department purchasing</h2>
         <div className="cards">
           <div className="card">
@@ -223,6 +269,31 @@ export default function DepartmentsPage() {
         </div>
       </section>
 
+      <section id="class-pass">
+        <h2>Class Pass — for academy cohorts</h2>
+        <div className="card" style={{ marginBottom: 16 }}>
+          <span className="status">In build</span>
+          <p style={{ marginTop: 8 }}>
+            Per-head EMT Guide access for academy cohorts — one roster, one invoice.{" "}
+            <b>$29 per head, minimum 10.</b> Not orderable yet; departments on the Desk
+            List hear when it opens.
+          </p>
+        </div>
+      </section>
+
+      <p style={{ maxWidth: 680, marginBottom: 4 }}>
+        <b>First-Due Pricing</b>
+      </p>
+      <p style={{ maxWidth: 680, color: "var(--slate)" }}>
+        Founding prices — for the founders who join now and grow with us. When prices step up, founders keep theirs.
+      </p>
+      <p style={{ maxWidth: 680, color: "var(--slate)" }}>
+        A founder is a customer whose first completed purchase lands in the founding
+        window. The window opens at launch and closes at the earlier of 30 calendar
+        days after launch or the 150th completed order in the window. Founder status
+        is permanent once earned.
+      </p>
+
       <section id="bureau-plan">
         <h2>The Bureau Plan &amp; the officer library</h2>
         <p style={{ maxWidth: 680, color: "var(--slate)" }}>
@@ -232,19 +303,25 @@ export default function DepartmentsPage() {
         <div className="card" style={{ marginBottom: 16 }}>
           <span className="status">In development</span>
           <h3 style={{ marginTop: 8 }}>The Bureau Plan</h3>
+          <p style={{ marginBottom: 10 }}>
+            <b>$119 per seat per year.</b>
+          </p>
           <p>
             <b>After you buy, in order:</b> you send the roster — one name and one Exam
             System title per seat; seats activate when payment clears; you receive an
             activation confirmation, then a cohort report monthly; unused seats refund
-            under the standard 14-day rule. The full story:{" "}
+            under the standard 7-day rule (a partial refund reprices the seats kept to
+            what they would have cost bought straight — the Legal page has the worked
+            example). The full story:{" "}
             <Link href="/seat-assignment">how crew seats are assigned</Link>.
           </p>
           <p style={{ marginTop: 10 }}>
             Founding departments start on crew packs today — cohort setup and progress
             reports are done by the team until the Bureau Plan (department roster,
             movable seats, training-officer reporting) ships, and founding departments
-            get first access. No dashboard dates, no annual price quoted before it
-            exists — when it builds, it builds on the fields we already publish.
+            get first access. The price is the one printed above; no dashboard
+            dates are promised before it exists — when it builds, it builds on
+            the fields we already publish.
           </p>
           <p style={{ marginTop: 10 }}>
             The seat mechanics in full:{" "}
@@ -299,11 +376,11 @@ export default function DepartmentsPage() {
           <Link href="/profession/success/inspector-career">Inspector Careers</Link>{" "}
           page maps the prevention ladder, and the pathways map every desk. And for
           the person behind the rank — the{" "}
-          <Link href="/profession/wellbeing">Mental Health Corner</Link> is yours too.
+          <Link href="/profession/wellbeing">Mental Health Briefing</Link> is yours too.
         </p>
       </section>
 
-      <section>
+      <section id="training-resources">
         <h2>Training-resources directory</h2>
         <p style={{ maxWidth: 680, color: "var(--slate)" }}>
           The free, authoritative channels — listed because they&apos;re worth your
@@ -393,7 +470,7 @@ export default function DepartmentsPage() {
         </div>
       </section>
 
-      <section>
+      <section id="inspectors-ladder">
         <h2>The Inspector&apos;s Ladder</h2>
         <p style={{ maxWidth: 680, color: "var(--slate)" }}>
           Officer development as a training line: command, instruction, and inspection

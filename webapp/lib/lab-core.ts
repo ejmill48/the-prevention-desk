@@ -3,10 +3,10 @@
  * TypeScript port of the static engine's PDLabCore (files/site/lab.js):
  * identical semantics — deterministic scoring, the earned-mode ship gates,
  * clean-vs-assisted clears, two-distinct-days mastery. No DOM, no storage:
- * components own those. Desk Check language only (pace, never prediction);
+ * components own those. Tool Roll language only (pace, never prediction);
  * nothing here produces a pass/fail or a percentage-as-grade.
  */
-import type { LabBottle, LabBottleCard, LabCircuit, LabCloser, LabPack, LabRadio, LabStep } from "./lab-data";
+import type { LabBottle, LabBottleCard, LabCircuit, LabCloser, LabKit, LabPack, LabRadio, LabStep } from "./lab-data";
 
 export function shuffle<T>(a: T[], rnd?: () => number): T[] {
   const out = a.slice();
@@ -20,7 +20,7 @@ export function dayStr(d?: Date): string {
   return (d || new Date()).toISOString().slice(0, 10);
 }
 
-/* Desk Check verdict language (Lab design §2): coverage, never a score. */
+/* Tool Roll verdict language (Lab design §2): coverage, never a score. */
 export function verdict(hit: number, total: number): string {
   if (hit === total) return "Covers the ground.";
   if (total - hit === 1) return "One element missing.";
@@ -127,6 +127,31 @@ export function scoreRadio(sc: LabRadio, ans: RadioAnswers) {
       if (v === undefined || v === null) els.push({ name: f.element, state: "missed" });
       else if (v === f.truth) els.push({ name: f.element, state: "hit" });
       else els.push({ name: f.element, state: "wrong" });
+    }
+  }
+  const hit = els.filter((e) => e.state === "hit").length;
+  return { elements: els, hit, total: els.length, verdict: verdict(hit, els.length) };
+}
+
+/* ---- The Jump Kit (FG-23): decision rounds ----
+   TypeScript port of the static engine's scoreKit — identical
+   semantics. The call is graded on every round; the dose is graded
+   on rounds that carry dose options (the dose step is framed
+   conditionally and the call locks first, so it never leaks the
+   key). Tool Roll language only — elements named, never a
+   percentage, never pass/fail. */
+export interface KitAnswers { [roundId: string]: { call: number | null; dose: number | null } }
+export function scoreKit(kit: LabKit, answers: KitAnswers) {
+  const els: { round: string; name: string; state: "hit" | "wrong" | "missed" }[] = [];
+  for (const r of kit.rounds) {
+    const a = answers[r.id] || { call: null, dose: null };
+    const card = (kit.cards || []).find((c) => c.id === r.drug);
+    const nm = card ? card.name : r.drug;
+    if (a.call === undefined || a.call === null) els.push({ round: r.id, name: nm + " — the call", state: "missed" });
+    else els.push({ round: r.id, name: nm + " — the call", state: a.call === r.truth ? "hit" : "wrong" });
+    if (r.dose) {
+      if (a.dose === undefined || a.dose === null) els.push({ round: r.id, name: nm + " — the dose", state: "missed" });
+      else els.push({ round: r.id, name: nm + " — the dose", state: a.dose === r.doseTruth ? "hit" : "wrong" });
     }
   }
   const hit = els.filter((e) => e.state === "hit").length;
@@ -375,3 +400,76 @@ export function bottleVerdict(b: LabBottle, ro: BottleReadout): { head: string; 
       (ro.pivotal ? " The decision that spent the air you needed: " + ro.pivotal + " — after it, the gauge no longer covered the way out from where you stood." : "") +
       " Read the ledger below: every line is a choice, and the air went where the choices sent it." };
 }
+
+/* ---- Wave L2/L3 cores (Oct 19, 2026): identical semantics to the
+   static engine's PDLabCore additions. Exact-set rule preserved from
+   the forensic sweep cure: extras are wrong. ---- */
+import type { LabFindEl, LabMayday, LabPlan, LabRadioField, LabSizeup, LabTriage } from "./lab-data";
+
+export function triageScore(patients: LabTriage["patients"], picks: (string | null | undefined)[]) {
+  let right = 0;
+  const rows = patients.map((p, i) => {
+    const ok = picks[i] === p.cat;
+    if (ok) right++;
+    return { id: p.id, ok, cat: p.cat, picked: picks[i] || null, step: p.step, why: p.why };
+  });
+  return { right, total: patients.length, rows };
+}
+
+export function findScore(plan: LabPlan, tappedIds: string[]) {
+  const tapped = new Set(tappedIds);
+  const found = plan.parts.filter((e) => e.violation && tapped.has(e.id));
+  const missed = plan.parts.filter((e) => e.violation && !tapped.has(e.id));
+  const falseTaps = plan.parts.filter((e) => !e.violation && tapped.has(e.id));
+  return { found, missed, falseTaps, totalViolations: plan.parts.filter((e) => e.violation).length };
+}
+
+export function scoreTransmission(fields: LabRadioField[], fieldAns: Record<string, number | number[] | null>) {
+  const els: { name: string; state: "hit" | "wrong" | "missed"; unscored?: boolean }[] = [];
+  for (const f of fields) {
+    if (f.id === "format") { els.push({ name: f.element, state: "hit", unscored: true }); continue; }
+    const v = fieldAns ? fieldAns[f.id] : undefined;
+    if (f.multi) {
+      const picked = Array.isArray(v) ? v : [];
+      const truth = f.truth as number[];
+      if (!picked.length) els.push({ name: f.element, state: "missed" });
+      else if (truth.length === picked.length && truth.every((t) => picked.includes(t))) els.push({ name: f.element, state: "hit" });
+      else els.push({ name: f.element, state: "wrong" });
+    } else {
+      if (v === undefined || v === null) els.push({ name: f.element, state: "missed" });
+      else if (v === f.truth) els.push({ name: f.element, state: "hit" });
+      else els.push({ name: f.element, state: "wrong" });
+    }
+  }
+  const scored = els.filter((e) => !e.unscored);
+  const hit = scored.filter((e) => e.state === "hit").length;
+  return { elements: els, hit, total: scored.length, verdict: verdict(hit, scored.length) };
+}
+
+const CODE_ALPHA = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+export function studioEncode(base: number, smoke: number, cond: number): string {
+  const n = (base * 9 + smoke) * 4 + cond;
+  let a = n, out = "";
+  do { out = CODE_ALPHA[a % CODE_ALPHA.length] + out; a = Math.floor(a / CODE_ALPHA.length); } while (a > 0);
+  while (out.length < 3) out = "A" + out;
+  const tail = CODE_ALPHA[(n * 7 + 11) % CODE_ALPHA.length] + CODE_ALPHA[(n * 13 + 5) % CODE_ALPHA.length] + CODE_ALPHA[(n * 29 + 3) % CODE_ALPHA.length];
+  return out + "-" + tail;
+}
+export function studioDecode(code: string, nBases: number): { base: number; smoke: number; cond: number } | null {
+  if (!code) return null;
+  const c = String(code).toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (c.length < 4) return null;
+  const head = c.slice(0, c.length - 3), tail = c.slice(c.length - 3);
+  let n = 0;
+  for (const ch of head) { const k = CODE_ALPHA.indexOf(ch); if (k < 0) return null; n = n * CODE_ALPHA.length + k; }
+  const expect = CODE_ALPHA[(n * 7 + 11) % CODE_ALPHA.length] + CODE_ALPHA[(n * 13 + 5) % CODE_ALPHA.length] + CODE_ALPHA[(n * 29 + 3) % CODE_ALPHA.length];
+  if (tail !== expect) return null;
+  const cond = n % 4, smoke = Math.floor(n / 4) % 9, base = Math.floor(n / 36);
+  if (base >= nBases || smoke >= 9) return null;
+  return { base, smoke, cond };
+}
+export function studioDaily(nBases: number, d?: Date) {
+  const day = Math.floor((d || new Date()).getTime() / 86400000);
+  return { base: day % nBases, smoke: Math.floor(day / nBases) % 9, cond: Math.floor(day / (nBases * 9)) % 4 };
+}
+export type { LabFindEl, LabMayday, LabSizeup };

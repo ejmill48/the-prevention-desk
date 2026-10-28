@@ -6,6 +6,15 @@ import { qotdArchive, QOTD_EPOCH } from "@/lib/questions";
 import { cleanCitation, stripFlagText } from "@/lib/citation";
 import { CERTS, CERT_ORDER, bankLabel, isCertSlug } from "@/lib/certs";
 import type { CertSlug } from "@/lib/types";
+import type { Metadata } from "next";
+
+/* Member/utility surface — noindex by class (SEO census, Oct 23, 2026;
+   the estate standard the /source/[questionId] page already sets). */
+export const metadata: Metadata = {
+  title: "Daily The Daily Size-Up Archive — The Prevention Desk",
+  robots: { index: false, follow: false },
+};
+
 
 /**
  * The QOTD archive — a PLUS perk. Past daily questions from the system's
@@ -23,7 +32,7 @@ export default function QotdArchivePage({
   return (
     <section>
       <p className="eyebrow">PLUS archive</p>
-      <h1 style={{ fontSize: "2.2rem", margin: "8px 0 10px" }}>Size-Up Archive</h1>
+      <h1 style={{ fontSize: "2.2rem", margin: "8px 0 10px" }}>The Daily Size-Up Archive</h1>
       <p className="lede" style={{ marginBottom: 20 }}>
         Every daily question since the Desk opened its Daily Size-Up on October 16, 2026 — one question a
         day for the whole Desk, drawn from any of the six certification banks.
@@ -55,12 +64,14 @@ async function ArchiveGate({
   const filter: CertSlug | null = cert && isCertSlug(cert) ? cert : null;
   const access = await getServerAccess();
 
-  if (!access.isPlus) {
+  // Archive gate: PLUS or All-Access (U-2 ruling, Oct 21, 2026 —
+  // canAccessArchives is the predicate of record). Copy untouched.
+  if (!access.canArchives()) {
     return (
       <div className="locknote">
         🔒 The QOTD archive is PLUS content — every daily question since the archive opened
         on October 16, 2026, with its answer, explanation, and its source citation. PLUS is the paid practice membership, on top of a free
-        member account: 3 months $39 · 6 months $65 · 1 year $89, rate locked for your term.
+        member account: 3 months $39 · 6 months $65 · 1 year $99, rate locked for your term.
         <br />
         <Link className="btn" href="/products" style={{ marginTop: 12 }}>
           See PLUS + products

@@ -1,0 +1,297 @@
+{
+  "accessTier": "member",
+  "cert": "fi1",
+  "citationPool": [
+    "2021 IFC §705.2",
+    "2021 IFC §1003.6",
+    "2021 IFC/IBC §1008.3.4",
+    "2021 IFC §1013.6.1",
+    "2021 IFC §304.3.3",
+    "2021 IFC §315.3.1",
+    "2021 IFC §507.5.5",
+    "2021 IFC §906.2",
+    "2021 IFC §906.9.1",
+    "2021 IFC §907.4.2.1"
+  ],
+  "id": "scenario-1",
+  "intro": "You are walking a small retail tenant in a strip mall — a routine periodic inspection. Move through the four areas. Where you see something you would write up, flag it and pick the citation you would write it under. Some of what you see is compliant on purpose: an inspector's restraint is a skill, and flagging a compliant item costs you. When your walk is done, file the report and it grades — findings found, citations right, false alarms counted.",
+  "level": "Beginner",
+  "occupancy": "Mercantile tenant (Group M) in a strip mall",
+  "title": "Strip-Mall Retail — Mercantile",
+  "zones": [
+    {
+      "hotspots": [
+        {
+          "finding": {
+            "bankRef": "fi1-018",
+            "citation": {
+              "code": "2021 IFC",
+              "label": "2021 IFC §907.4.2.1",
+              "section": "§907.4.2.1"
+            },
+            "correctOption": 1,
+            "rationale": "Pull stations live at the exits because that is the path people take to escape: a person discovering a fire activates the alarm on the way out. The code places each box conspicuously, unobstructed and accessible — a box nobody can see or reach fails that placement rule even though the box itself works.",
+            "statement": "The manual pull station by the exit is hidden behind a display rack the staff rolled in front of it."
+          },
+          "id": "sf-pull-station",
+          "label": "Manual pull station behind the display rack",
+          "options": [
+            "2021 IFC §907.2 — where manual fire alarm systems are required",
+            "2021 IFC §907.4.2.1 — manual box location: conspicuous, unobstructed, accessible",
+            "2021 IFC §907.4.2.2 — manual box mounting height and proximity to exits",
+            "2021 IFC §907.5.2 — occupant notification appliance locations"
+          ]
+        },
+        {
+          "finding": {
+            "bankRef": "fi1-017",
+            "citation": {
+              "code": "2021 IFC",
+              "label": "2021 IFC §906.2",
+              "section": "§906.2"
+            },
+            "correctOption": 0,
+            "rationale": "Two different service rhythms apply and candidates routinely merge them: a quick visual inspection — in place, accessible, gauge in range, no damage — at least monthly, recorded on the tag; and a thorough annual maintenance by qualified service personnel. Eight blank months is a maintenance-program deficiency for the owner.",
+            "statement": "The extinguisher tag by the checkout is blank for the last 8 months — the monthly inspections were missed."
+          },
+          "id": "sf-extinguisher-tag",
+          "label": "Extinguisher by the checkout — check the tag",
+          "options": [
+            "2021 IFC §906.2 — extinguisher inspection and maintenance (NFPA 10 intervals)",
+            "2021 IFC §906.1 — where portable extinguishers are required",
+            "2021 IFC §906.3 — extinguisher size and placement limitations",
+            "2021 IFC §906.9.1 — extinguisher mounting height"
+          ]
+        },
+        {
+          "finding": {
+            "bankRef": "fi1-016",
+            "citation": {
+              "code": "2021 IFC",
+              "label": "2021 IFC §906.9.1",
+              "section": "§906.9.1"
+            },
+            "correctOption": 3,
+            "rationale": "Extinguishers weighing 40 pounds or less mount with the top no higher than 5 feet; heavier units drop to 3½ feet so they can still be lifted off the bracket safely. In all cases the bottom of the extinguisher stays at least 4 inches above the floor.",
+            "statement": "A 30-lb extinguisher is mounted with its top above the permitted height for its weight."
+          },
+          "id": "sf-extinguisher-height",
+          "label": "The 30-lb extinguisher on the sales-floor wall",
+          "options": [
+            "2021 IFC §906.2 — extinguisher inspection and maintenance",
+            "2021 IFC §906.5 — extinguisher conspicuous location",
+            "2021 IFC §906.6 — extinguishers not obstructed or obscured",
+            "2021 IFC §906.9.1 — extinguisher mounting height by weight"
+          ]
+        },
+        {
+          "compliantNote": "Address numbers are present, legible, and contrast with the storefront — this one is compliant. Flagging it is a false alarm.",
+          "id": "sf-address-numbers",
+          "label": "Address numbers over the storefront",
+          "observe": "Address numbers over the storefront: 6-inch white numerals on the dark fascia, readable from the street.",
+          "options": [
+            "2021 IFC §505.1 — address identification characters and stroke",
+            "2021 IFC §505.2 — address contrast with background",
+            "2021 IFC §506.1 — address number placement",
+            "2021 IFC §507.5.5 — clear space around hydrants"
+          ]
+        },
+        {
+          "compliantNote": "The display run holds a 44-inch clear aisle — compliant. Flagging it is a false alarm.",
+          "id": "sf-aisle-width",
+          "label": "The main display-run aisle",
+          "observe": "The main display-run aisle measures 44 inches, clear end to end.",
+          "options": [
+            "2021 IFC §1004.5 — means of egress width and capacity",
+            "2021 IFC §1018.2 — minimum aisle width in mercantile",
+            "2021 IFC §1003.6 — means of egress continuity",
+            "2021 IFC §1020.3 — corridor fire-resistance rating"
+          ]
+        }
+      ],
+      "id": "sales-floor",
+      "name": "Sales Floor",
+      "sceneNote": "Display runs, a checkout counter, and the public floor. Aisles are laid out for the weekend crowd."
+    },
+    {
+      "hotspots": [
+        {
+          "finding": {
+            "bankRef": "fi1-013",
+            "citation": {
+              "code": "2021 IFC",
+              "label": "2021 IFC §315.3.1",
+              "section": "§315.3.1"
+            },
+            "correctOption": 1,
+            "rationale": "Eighteen inches below the deflector is the clearance that lets the sprinkler's spray pattern develop and distribute water over the fire. Storage pushed up into the pattern shadows the area below it — the system is present, but it cannot perform. (In nonsprinklered areas the companion rule keeps storage at least 2 feet below the ceiling.)",
+            "statement": "Cartons are stacked to within about 12 inches of the sprinkler deflectors."
+          },
+          "id": "st-cartons-sprinkler",
+          "label": "Cartons stacked high on the top shelf",
+          "options": [
+            "2021 IFC §315.2.1 — storage 2 feet below the ceiling (nonsprinklered areas)",
+            "2021 IFC §315.3.1 — storage clearance below sprinkler deflectors",
+            "2021 IFC §903.2 — where sprinkler systems are required",
+            "2021 IFC §304.3.3 — dumpster placement at exterior walls"
+          ]
+        },
+        {
+          "finding": {
+            "bankRef": "fi1-growth-024",
+            "citation": {
+              "code": "2021 IFC",
+              "label": "2021 IFC §705.2",
+              "section": "§705.2"
+            },
+            "correctOption": 2,
+            "rationale": "Opening protectives are inspected and maintained under §705.2 (in accordance with NFPA 80), and fire doors shall not be blocked, obstructed, or otherwise made inoperable. A wedged fire door is an open hole in the fire separation exactly when the separation is needed. Approved hold-open devices exist for this convenience need — they release on alarm; a wedge never does.",
+            "statement": "The fire door between the stockroom and the rear corridor is propped open with a wooden wedge."
+          },
+          "id": "st-fire-door",
+          "label": "The stockroom fire door",
+          "options": [
+            "2021 IBC Table 716.1(2) — opening fire protection ratings",
+            "2021 IFC §703.1 — firestopping and penetration maintenance",
+            "2021 IFC §705.2 — opening protectives: inspection and maintenance; doors not blocked or made inoperable",
+            "2021 IFC §1010.1.9 — door operation and latching hardware"
+          ]
+        },
+        {
+          "compliantNote": "The sprinkler control valve is open and supervised — compliant. Flagging it is a false alarm.",
+          "id": "st-sprinkler-valve",
+          "label": "Sprinkler control valve at the riser",
+          "observe": "The sprinkler control valve stands open, with a supervisory switch fitted and its cover in place.",
+          "options": [
+            "2021 IFC §903.4 — sprinkler system monitoring and alarms",
+            "2021 IFC §903.3.1 — sprinkler design standards",
+            "2021 IFC §905.4 — standpipe system location",
+            "2021 IFC §907.2.13 — sprinkler system supervision signals"
+          ]
+        }
+      ],
+      "id": "stockroom",
+      "name": "Stockroom",
+      "sceneNote": "Back of house: shelving to the ceiling, the sprinkler riser in the corner, and the fire door to the rear corridor."
+    },
+    {
+      "hotspots": [
+        {
+          "finding": {
+            "bankRef": "fi1-027",
+            "citation": {
+              "code": "2021 IFC",
+              "label": "2021 IFC §1003.6",
+              "section": "§1003.6"
+            },
+            "correctOption": 2,
+            "rationale": "Egress is a maintained condition, not a construction feature that is checked once. Corridors, exit enclosures, and exit passageways must stay clear and usable for their full required width at all times the building is occupied — any storage, of anything, violates that.",
+            "statement": "Boxes, a cart, and a high chair are stored in the exit corridor."
+          },
+          "id": "rc-corridor-storage",
+          "label": "What's stored along the rear corridor",
+          "options": [
+            "2021 IFC §1004.5 — means of egress width and capacity",
+            "2021 IFC §1010.1.1 — egress door clear opening width",
+            "2021 IFC §1003.6 — means of egress continuity: storage prohibited",
+            "2021 IFC §315.2 — combustible storage locations"
+          ]
+        },
+        {
+          "finding": {
+            "bankRef": "fi1-020",
+            "citation": {
+              "code": "2021 IFC",
+              "label": "2021 IFC §1013.6.1",
+              "section": "§1013.6.1"
+            },
+            "correctOption": 2,
+            "rationale": "Exit signs are required to be illuminated — a dark sign over an exit fails the illumination rule §1013.6.1 carries. Undersized, unlit, or burned-out exit signs are among the most frequently cited — and most easily verified — deficiencies on any inspection.",
+            "statement": "The exit sign over the rear door is dark — the lamp is out."
+          },
+          "id": "rc-exit-sign",
+          "label": "Exit sign over the rear door",
+          "options": [
+            "2021 IFC §1008.2 — means of egress illumination level",
+            "2021 IFC §1013.1 — where exit signs are required",
+            "2021 IFC §1013.6.1 — exit sign illumination",
+            "2021 IFC §1008.3.4 — emergency lighting duration"
+          ]
+        },
+        {
+          "finding": {
+            "bankRef": "fi1-021",
+            "citation": {
+              "code": "2021 IFC/IBC",
+              "label": "2021 IFC/IBC §1008.3.4",
+              "section": "§1008.3.4"
+            },
+            "correctOption": 1,
+            "rationale": "Ninety minutes is the required endurance for emergency egress illumination (and exit sign power) — long enough to evacuate and to hold the egress path during the early stages of an incident on battery or generator power. A unit that cannot hold its duration fails its test even if it lights.",
+            "statement": "The emergency light unit over the rear door is dead — its battery failed the test."
+          },
+          "id": "rc-emergency-light",
+          "label": "Emergency light unit over the rear door",
+          "options": [
+            "2021 IFC §1008.2 — means of egress illumination level",
+            "2021 IFC/IBC §1008.3.4 — emergency lighting: 90-minute duration",
+            "2021 IFC §1013.6.1 — exit sign illumination",
+            "2021 IFC §1008.3.2 — emergency lighting systems and circuits"
+          ]
+        }
+      ],
+      "id": "rear-corridor-exit",
+      "name": "Rear Corridor & Exit",
+      "sceneNote": "The corridor to the rear exit, the exit door, and the emergency light over it."
+    },
+    {
+      "hotspots": [
+        {
+          "finding": {
+            "bankRef": "fi1-030",
+            "citation": {
+              "code": "2021 IFC",
+              "label": "2021 IFC §304.3.3",
+              "section": "§304.3.3"
+            },
+            "correctOption": 0,
+            "rationale": "Dumpster fires set against buildings are a classic exposure fire: the 5-foot separation applies to containers with an individual capacity over 1.5 cubic yards. Smaller refuse containers are regulated by a separate rule for storage inside buildings.",
+            "statement": "A 2-cubic-yard dumpster sits against the rear wall, directly under openings."
+          },
+          "id": "ex-dumpster",
+          "label": "The 2-yard dumpster at the rear wall",
+          "options": [
+            "2021 IFC §304.3.3 — dumpster separation from buildings and openings",
+            "2021 IFC §304.1 — waste material accumulation prohibited",
+            "2021 IFC §304.3.1 — dumpster and container lids",
+            "2021 IFC §315.3.1 — storage clearance below sprinkler deflectors"
+          ]
+        },
+        {
+          "finding": {
+            "bankRef": "fi1-010",
+            "citation": {
+              "code": "2021 IFC",
+              "label": "2021 IFC §507.5.5",
+              "section": "§507.5.5"
+            },
+            "correctOption": 3,
+            "rationale": "A 3-foot clear space must be maintained all the way around a hydrant so firefighters can connect hose and operate the hydrant without moving vehicles or cutting vegetation first. Material and planting that obstruct access get written up under the same access principle.",
+            "statement": "A delivery van and overgrown shrubs are crowding the fire hydrant at the curb."
+          },
+          "id": "ex-hydrant",
+          "label": "The hydrant at the curb",
+          "options": [
+            "2021 IFC §507.5.1 — where fire protection water supply is required",
+            "2021 IFC §507.5.4 — hydrant and valve identification",
+            "2021 IFC §912.4 — fire department connection access",
+            "2021 IFC §507.5.5 — clear space around hydrants"
+          ]
+        }
+      ],
+      "id": "exterior-front",
+      "name": "Exterior & Front",
+      "sceneNote": "Around the back wall and out front: the dumpster pad, the fire lane, and the hydrant at the curb."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+:: StoryTitle
+Farm Proof Fixture C — malformed test input (published nowhere)
+
+:: StoryData
+{
+  "ifid": "FARM-FIXTURE-C-0000-0000-000000000003",
+  "start": "s0",
+
+:: s0
+This story never becomes a package: its StoryData is not valid JSON,
+so the intake refuses it whole — no partial scenario is emitted.

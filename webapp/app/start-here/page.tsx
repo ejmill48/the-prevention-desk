@@ -3,6 +3,18 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Start Here — Free Credentials & Readiness",
+  alternates: { canonical: "/start-here" },
+  openGraph: {
+    title: "Start Here — Free Credentials & Readiness",
+    description: "Start Here: the Fire Prevention Division of The Prevention Desk — free pathways to FEMA Independent Study, CERT, CPR, Stop The Bleed, and extinguisher education. Pointers, not promises: the Desk issues no credential here.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Start Here — Free Credentials & Readiness" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Start Here — Free Credentials & Readiness",
+    description: "Start Here: the Fire Prevention Division of The Prevention Desk — free pathways to FEMA Independent Study, CERT, CPR, Stop The Bleed, and extinguisher education. Pointers, not promises: the Desk issues no credential here.",
+    images: ["/og-image.png"],
+  },
   description:
     "Start Here: the Fire Prevention Division of The Prevention Desk — free pathways to FEMA Independent Study, CERT, CPR, Stop The Bleed, and extinguisher education. Pointers, not promises: the Desk issues no credential here.",
 };
@@ -125,16 +137,23 @@ export default function StartHerePage() {
       <section>
         <h2>For families</h2>
         <div className="card" id="kids-corner">
-          <span className="status">In preparation</span>
+          {/* LAUNCH STATE (Gate-Off Readiness Ledger, Oct 26, 2026;
+              census item 8): this card carried an "In preparation"
+              state long after the room opened. The Corner is open;
+              the card now says so. */}
+          <span className="status">Open now</span>
           <h3>Kids Corner — and Junior Firefighter</h3>
           <p>
             Kids Corner is the Division&apos;s family room, and <b>Junior Firefighter</b> is
-            the track inside it for young people drawn to the fire service. It is being built
-            the slow way on purpose: every line written for a child passes review before it
-            prints, and nothing on a kids&apos; page will ever be sold. One honesty line
+            the track inside it for young people drawn to the fire service. It was built
+            the slow way on purpose: every line written for a child passed review before it
+            printed, and nothing on a kids&apos; page will ever be sold. One honesty line
             travels with it from the first day: <b>we don&apos;t run a junior firefighter
-            program and can&apos;t enroll you — your local fire department does.</b> When the
-            Corner opens, this page will say so.
+            program and can&apos;t enroll you — your local fire department does.</b> The
+            Corner is open — the door is below.
+          </p>
+          <p style={{ marginTop: 10 }}>
+            <Link href="/start-here/kids-corner">Enter Kids Corner — the family room →</Link>
           </p>
         </div>
         <p style={{ marginTop: 14 }}>

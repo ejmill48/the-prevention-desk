@@ -1,0 +1,64 @@
+-- 0027_get_hired_profile_tag_unique.sql
+-- PORT NOTE (Get Hired Entrance port, 2026-10-22): this file is the
+-- branch migration 0020_get_hired_profile_tag_unique.sql from the
+-- gethired-build tree (~/workspace/tmp-build/gethired, branch
+-- gethired-build), renumbered 0020 -> 0027 for the canonical tree
+-- (canonical 0020 is 0020_launch_list.sql). Content is equivalent to
+-- the branch source below this note; the branch's own header follows.
+-- Numbering inside the branch header (0018 / 0019 / 0020) maps to
+-- canonical as: 0018 -> 0026 (this file's predecessor), branch 0019
+-- (the Run Pack products-table seed) was NOT ported — canonical
+-- already carries the products in lib/products.ts — and 0020 -> 0027
+-- (this file). Run order in canonical: 0026, then 0027.
+-- STAGED — named, not applied: this file does NOT join the sitting
+-- §5a set and has not been applied to any database.
+--
+-- Get Hired profile-completion Passport Tag — the database backstop
+-- for the once-per-account invariant (Oct 19, 2026).
+--
+-- THE INVARIANT IT GUARDS: at most ONE "profile"-source row may ever
+-- exist per user in public.career_get_hired_unlocks, in ANY state —
+-- unspent, consumed, or revoked. That row's EXISTENCE is the
+-- once-per-account marker for the profile-completion Passport Tag
+-- (migration 0018, profile delta; ratification package Addendum B
+-- §B1.4): lib/gethired.server.ts's ensureProfileTag grants the tag
+-- only when no profile row exists, and a spent or revoked row still
+-- proves the grant happened, so no separate completion flag exists
+-- and the ledger and the marker can never disagree.
+--
+-- WHY A CONSTRAINT, NOT JUST THE CHECK: ensureProfileTag's flow is
+-- check-then-grant (read the marker, then insert). Two concurrent
+-- dashboard reads for a just-completed member can both pass the
+-- check before either insert lands, and both would mint the tag —
+-- the once-per-account rule would rest on winning a race in route
+-- code. This partial unique index makes the invariant a property of
+-- the database itself: the second insert fails with a unique
+-- violation (23505), which ensureProfileTag treats as "already
+-- granted" (earned, not an error). Only 'profile' rows are
+-- constrained — run_pack / grant / ai_review tokens are legitimately
+-- many-per-user and are untouched by the predicate.
+--
+-- PRE-FLIGHT NOTE FOR THE SITTING: if a database somehow already
+-- holds duplicate profile rows for one user, creating this index
+-- will FAIL rather than silently delete ledger rows. Reconcile any
+-- such duplicates by hand first (keep the earliest row; the others
+-- are double-mints of a banked/spendable token, so their removal is
+-- a ledger decision for Eric, never an automatic migration step).
+--
+-- IDEMPOTENT: create unique index if not exists — re-running this
+-- file, or running it on a database that already carries the index,
+-- changes nothing.
+--
+-- SITTING: FILE ONLY — not applied to any Supabase project by this
+-- lane. It joins the launch sitting's pre-deploy migration block
+-- AFTER 0019 (run order: …0018, 0019, then 0020, before the dashboard
+-- can serve a live profile-completion grant). DEV rehearsal is
+-- sitting-week work, in the pattern of 0018's rehearsal: apply to
+-- the DEV project only, then prove read-back of the index predicate
+-- plus a functional double-insert rejection (a second 'profile' row
+-- for one user rejected; a second run_pack row still accepted).
+-- Production is never touched outside the sitting.
+
+create unique index if not exists career_get_hired_unlocks_one_profile_per_user_idx
+  on public.career_get_hired_unlocks (user_id)
+  where source = 'profile';

@@ -41,11 +41,55 @@ function subscribeClosed(onChange: () => void): () => void {
  * exact-wording approval gates publish (standing claims gate).
  * Renders only for the emt desk.
  */
+/**
+ * QA Fork 2 (Oct 26, 2026, seat settlement B by delegation — banner up
+ * top, full text lower): the EMT desk OPENS with this banner — the
+ * closure fact in the note's own ruled sentences, on the same dual
+ * date states — while the complete note keeps its place lower on the
+ * desk. Nothing of the note is cut; the banner carries the fact to
+ * the first screen and doors down to the full text.
+ */
+export function GuardianWelcomeBanner({ cert }: { cert: CertSlug }) {
+  const closed = useSyncExternalStore(subscribeClosed, readClosed, () => false);
+  if (cert !== "emt") return null;
+  return (
+    <div
+      className="card"
+      style={{ borderLeft: "6px solid var(--c-emt)", marginTop: 16, marginBottom: 16 }}
+    >
+      <span className="badge">FOR GUARDIAN TEST PREP STUDENTS</span>
+      <h3 style={{ marginTop: 8 }}>
+        🚑{" "}
+        {closed
+          ? "Your prep closed. This desk is open."
+          : "Your prep is closing. This desk is open."}
+      </h3>
+      <p>
+        {closed ? (
+          <>
+            Guardian Test Prep closed for good on <b>October 31, 2026</b>. It announced the
+            closing ahead of time, and stopped billing its monthly subscribers back on
+            September 30.
+          </>
+        ) : (
+          <>
+            Guardian Test Prep has announced it is closing: its site closes for good on{" "}
+            <b>October 31, 2026</b>, and it stopped billing its monthly subscribers back on
+            September 30.
+          </>
+        )}{" "}
+        <Link href="#guardian-note">Read the full note below ↓</Link>
+      </p>
+    </div>
+  );
+}
+
 export default function GuardianWelcomeNote({ cert }: { cert: CertSlug }) {
   const closed = useSyncExternalStore(subscribeClosed, readClosed, () => false);
   if (cert !== "emt") return null;
   return (
     <div
+      id="guardian-note"
       className="card"
       style={{ borderLeft: "6px solid var(--c-emt)", marginTop: 16, marginBottom: 16 }}
     >
@@ -85,7 +129,7 @@ export default function GuardianWelcomeNote({ cert }: { cert: CertSlug }) {
         harder, and we won&apos;t dress it up. Guardian&apos;s announcement says you
         won&apos;t be charged again and that they&apos;ll reach out by email — but it offers
         no refund and no way to move what you paid for, and we can&apos;t recover it for you.
-        What we can hand you is a free restart: the sample and Desk Check below, and a free
+        What we can hand you is a free restart: the sample and Tool Roll below, and a free
         account to keep them in — no card, starting today.
       </p>
       <p>
@@ -98,7 +142,7 @@ export default function GuardianWelcomeNote({ cert }: { cert: CertSlug }) {
       <p>
         Start again free, today. The{" "}
         <Link href="/practice/emt">15-question EMT sample</Link> is this desk&apos;s
-        diagnostic — play it and you get a Desk Check report: your score by domain and your
+        diagnostic — play it and you get a Tool Roll report: your score by domain and your
         weakest domain, named plainly. <Link href="/signup">Create a free account</Link> (no
         card) and your report saves to your library, alongside the member games, flashcards,
         and the miss deck that brings your misses back until you own them. And if you want a

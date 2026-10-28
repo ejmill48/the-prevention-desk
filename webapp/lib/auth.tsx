@@ -13,6 +13,8 @@ import type { CertSlug, Entitlement, ExamEditions, Profile, SessionUser } from "
 import { EDITIONS_BY_CERT, editionStorageKey, sanitizeExamEditions } from "./memberdata";
 import { DevLocalStore, newId } from "./store";
 import { SB_TOKEN_COOKIE } from "./cookies";
+import { clearDeviceProgressStores } from "./device-stores";
+import { attemptSessionLoad } from "./session-load";
 
 /**
  * The Supabase backend (and its SDK, ~260 KB of client JS) is loaded LAZILY:
@@ -65,9 +67,34 @@ export interface SignUpResult {
   alreadyRegistered?: boolean;
 }
 
+/** Reviewer-comp hint (Comp Review Program, Oct 26, 2026): present
+ *  when the signed-in account is one of the Desk-issued Test profiles.
+ *  Carried from the /api/dev/entitlements sync (the dev face's
+ *  first-sign-on seam, where the grant arms); null for everyone else.
+ *  Surfaces use it only for honest labeling and the persona tools. */
+export interface CompHint {
+  seat: string;
+  state: string;
+  expiresAt: string | null;
+}
+
 export interface AuthContextValue extends AuthState {
   mode: AuthMode;
   ready: boolean;
+  comp: CompHint | null;
+  /** The account's ONE issued PLUS10 code from the discount register
+   *  (Oct 26, 2026 — lib/discount-codes.server.ts), resolved
+   *  server-side via /api/plus-code at session load and sign-in;
+   *  null for everyone without a live issued code. BuyButton rides
+   *  it into the member's checkout URL in place of the retired
+   *  shared env code (register design §4). */
+  plusCode: string | null;
+  /** F-W1 (Error Hunt, Oct 22, 2026): true when the last session load
+   *  FAILED and the provider degraded to the signed-out posture. The
+   *  provider renders the session-load notice (with retry) while this
+   *  is set; a successful refresh() clears it. Distinct from "signed
+   *  out": a member who simply has no session has sessionError false. */
+  sessionError: boolean;
   signUp(
     email: string,
     password: string,
@@ -110,8 +137,13 @@ export interface AuthContextValue extends AuthState {
    *  response); in dev mode this browser's store copy is purged too.
    *  Either way the local session ends signed-out. */
   deleteAccount(confirmEmail: string): Promise<{ error?: string }>;
-  /** DEV ONLY: grant a product without payment, to demo the paid tier. */
-  simulatePurchase(productSlug: string): Promise<void>;
+  /** DEV ONLY: grant a product without payment, to demo the paid tier.
+   *  For a BYOB tier the caller passes the picker's live selection
+   *  (byobPicks); the simulation runs lib/byob.ts's verdict on it —
+   *  a valid pick grants the components, an unsuppliable or invalid
+   *  one records held_byob_pick and grants nothing (verify F-2
+   *  cure: the simulator never writes a bare byob-N row). */
+  simulatePurchase(productSlug: string, byobPicks?: readonly string[] | null): Promise<void>;
   clearEntitlements(): Promise<void>;
   refresh(): Promise<void>;
 }
@@ -170,6 +202,131 @@ async function mirrorRegister(email: string, displayName: string): Promise<void>
 }
 
 /**
+ * S-6/S-7 auth-event trail (Remediation, Oct 22, 2026): report a
+ * completed auth operation to POST /api/auth-events, which writes the
+ * durable auth_events row SERVER-side (lib/observability.server.ts).
+ * Auth operations are client-side Supabase/dev calls, so this report is
+ * the trustworthy seam: the route allowlists event/outcome/reason,
+ * derives any user id from the verified session itself (a user id is
+ * NEVER sent from here), and downgrades uncorroborated success claims.
+ * What is sent is exactly { event, outcome, reason?, tier? } — reason
+ * is a GoTrue error CODE or a fixed class, never a password, an email,
+ * or a message. Fire-and-forget by design: recording must never break
+ * or delay the auth flow it observes, so every failure is swallowed.
+ */
+type AuthEventReport = {
+  event:
+    | "sign-in"
+    | "sign-up"
+    | "sign-out"
+    | "failed-login"
+    | "password-reset-requested"
+    | "password-reset-completed";
+  outcome: "success" | "failure" | "refused";
+  reason?: string;
+};
+
+function reportAuthEvent(report: AuthEventReport): void {
+  try {
+    void fetch("/api/auth-events", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(report),
+      // A report fired during sign-out / navigation must still land.
+      keepalive: true,
+    }).catch(() => {
+      // fire-and-forget — see header
+    });
+  } catch {
+    // fire-and-forget — see header
+  }
+}
+
+/**
+ * SF-1 conform (Mobile Bearer-Token Session Bridge, Oct 27, 2026):
+ * signing out of the web ends the account's sessions on EVERY
+ * transport — including the mobile bearer tokens the native app
+ * holds (lib/mobile-tokens.server.ts). A DELETE to
+ * /api/mobile/session with the cookie session still live and no
+ * bearer presented is the token store's revoke-all: the route
+ * derives the account from the verified session itself (a user id
+ * is NEVER sent from here) and revokes every live mobile token the
+ * account holds, in whichever store face is live (the Supabase
+ * table in production, the dev JSON store locally).
+ *
+ * A revocation failure must never strand the member signed IN —
+ * but the conform's first shape pursued that by fire-and-forget,
+ * and the SF-1 re-verify caught what that costs (BLOCKER B-1,
+ * Oct 27, 2026): the DELETE was initiated microseconds before the
+ * same handler destroyed the session cookie the DELETE names its
+ * account by, and Chrome attaches cookies in the network service
+ * at request START — so the dispatch could slip past the
+ * synchronous cookie clear and leave cookieless → generic 401,
+ * swallowed without a trace (measured: 4 delivered / 3 silently
+ * missed in seven real-door sign-outs, proven at CDP level).
+ *
+ * The cure is ordering, not hope: signOut AWAITS this call —
+ * bounded — before any teardown touches the session cookie. The
+ * request therefore dispatches AND completes while the cookie it
+ * rides still exists; clearing the cookie afterwards cannot
+ * un-send it. The never-strand posture is preserved BY THE BOUND,
+ * not by the race: teardown proceeds on settlement (success or
+ * failure) or on timeout, whichever comes first, so even a hung
+ * store cannot trap the member signed in.
+ *
+ * The bound is 2 s. A healthy revocation is a single store write —
+ * tens of milliseconds against the local dev store, a few hundred
+ * against the Supabase table — so the bound sits an order of
+ * magnitude above a healthy settle: in practice the await ends on
+ * settlement and sign-out gains no perceptible delay. The bound
+ * only ever ends the wait when the store is hung past 2 s, and
+ * even then the request has long since dispatched with its cookie
+ * attached (keepalive: a later cookie clear does not recall an
+ * in-flight request), so it may yet land. The honest residue is
+ * the narrower case where the write itself never completes — a
+ * failed or cancelled request: any token it missed stays bounded
+ * by the 30-day absolute expiry and reachable by every other
+ * revocation path (mobile sign-out, a later revoke-all, account
+ * deletion). A store failure the route does reach surfaces in the
+ * server log as an error class and counts only: token values ride
+ * in neither this request nor any log line.
+ */
+const MOBILE_TOKEN_REVOKE_TIMEOUT_MS = 2_000;
+
+async function revokeMobileTokensOnSignOut(): Promise<void> {
+  let bound: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const settled = fetch("/api/mobile/session", {
+      method: "DELETE",
+      // The revocation names its account by the session that is
+      // about to end; keepalive so a navigation hard on teardown's
+      // heels cannot cancel a request that already dispatched.
+      keepalive: true,
+    }).then(
+      () => undefined,
+      // a failed revocation is bounded residue — see header
+      () => undefined,
+    );
+    const timeout = new Promise<void>((resolve) => {
+      bound = setTimeout(resolve, MOBILE_TOKEN_REVOKE_TIMEOUT_MS);
+    });
+    await Promise.race([settled, timeout]);
+  } catch {
+    // Teardown proceeds regardless — see header.
+  } finally {
+    if (bound !== undefined) clearTimeout(bound);
+  }
+}
+
+/** The GoTrue error code an auth failure carried, if any. Codes only —
+ *  AuthApiError (lib/auth.supabase.ts) sets .code; dev-store failures
+ *  have none and report the caller's fixed class instead. */
+function authErrorCode(e: unknown): string | null {
+  const code = (e as { code?: unknown } | null)?.code;
+  return typeof code === "string" && code ? code : null;
+}
+
+/**
  * Exam-Edition Tab (Oct 19, 2026): the visitor's edition picks live in
  * localStorage (one key per fenced cert, shared by the static site,
  * the app, and the webapp). At signup they ride along — as Supabase
@@ -207,21 +364,73 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const mode: AuthMode = supabaseConfigured() ? "supabase" : "dev";
 
   const [state, setState] = useState<AuthState>({ user: null, profile: null, entitlements: [] });
+  const [comp, setComp] = useState<CompHint | null>(null);
+  const [plusCode, setPlusCode] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
+  const [sessionError, setSessionError] = useState(false);
 
   const apply = useCallback((next: AuthState) => {
     setState(next);
+    if (!next.user) setComp(null);
+    if (!next.user) setPlusCode(null);
     if (mode === "dev") syncCookies(next);
   }, [mode]);
 
+  /** Resolve the session account's issued PLUS10 code (server read,
+   *  /api/plus-code — the register's only client-facing read). Runs
+   *  after apply() so the session cookie/token the route verifies is
+   *  in place. Fail-soft: any failure leaves plusCode null, and the
+   *  buy path then shows/charges shelf price (L1-05 intact). */
+  const syncPlusCode = useCallback(async (user: SessionUser | null) => {
+    if (!user) {
+      setPlusCode(null);
+      return;
+    }
+    try {
+      const res = await fetch("/api/plus-code");
+      if (!res.ok) {
+        setPlusCode(null);
+        return;
+      }
+      const data = (await res.json()) as { code?: string | null };
+      setPlusCode(data.code ?? null);
+    } catch {
+      setPlusCode(null);
+    }
+  }, []);
+
   const refresh = useCallback(async () => {
     if (mode === "supabase") {
-      const session = await (await loadSupabaseBackend()).getSession();
+      // F-W1 cure (Error Hunt, Oct 22, 2026): the load runs through
+      // the attemptSessionLoad envelope (lib/session-load.ts) — the
+      // dynamic import AND getSession() both inside it — and can no
+      // longer reject out of here. On failure the provider degrades
+      // to the signed-out posture and raises sessionError, which is
+      // what renders the visible notice + retry; `ready` is set by
+      // the mount effect regardless. On success the flag clears, so
+      // the notice's Try Again is a real recovery path, not a reload
+      // in disguise. Only the error's class name is logged — never a
+      // message (it can carry a URL), never session material.
+      const outcome = await attemptSessionLoad(async () => {
+        const backend = await loadSupabaseBackend();
+        return backend.getSession();
+      });
+      if (!outcome.ok) {
+        console.error(
+          `[auth] session load failed (${outcome.errorName}) — showing the signed-out view with a retry notice; the account itself is untouched.`,
+        );
+        apply({ user: null, profile: null, entitlements: [] });
+        setSessionError(true);
+        return;
+      }
+      const session = outcome.value;
+      setSessionError(false);
       apply(
         session
           ? { user: session.user, profile: session.profile, entitlements: session.entitlements }
           : { user: null, profile: null, entitlements: [] },
       );
+      void syncPlusCode(session?.user ?? null);
       return;
     }
     const store = devStore();
@@ -247,7 +456,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       try {
         const res = await fetch("/api/dev/entitlements");
         if (res.ok) {
-          const data = (await res.json()) as { entitlements?: Entitlement[] };
+          const data = (await res.json()) as { entitlements?: Entitlement[]; comp?: CompHint | null };
+          setComp(data.comp ?? null);
           if (Array.isArray(data.entitlements) && data.entitlements.length) {
             entitlements = await store.importEntitlements(user.id, data.entitlements);
           }
@@ -256,15 +466,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         // sync is best-effort — local state stands
       }
       apply({ user, profile, entitlements });
+      void syncPlusCode(user);
     } catch {
       apply({ user: null, profile: null, entitlements: [] });
     }
-  }, [apply, mode]);
+  }, [apply, mode, syncPlusCode]);
 
   useEffect(() => {
     let cancelled = false;
     void (async () => {
-      await refresh();
+      // F-W1 backstop (Error Hunt, Oct 22, 2026): refresh() envelopes
+      // its own session load and does not throw — but `ready` must
+      // not depend on that holding forever. Any unexpected throw
+      // lands here, raises the same session-error posture, and
+      // setReady(true) below still runs: surfaces settle to the
+      // degraded signed-out state instead of a permanent blank.
+      try {
+        await refresh();
+      } catch {
+        setSessionError(true);
+      }
       if (cancelled) return;
       setReady(true);
       // pd_sb_token refresh-retry (audit §1.4): if the mirrored Supabase
@@ -320,6 +541,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             // the already-have-an-account state with login/reset
             // actions instead of the confirmation promise.
             apply({ user: null, profile: null, entitlements: [] });
+            reportAuthEvent({ event: "sign-up", outcome: "refused", reason: "already_registered" });
             return { alreadyRegistered: true };
           }
           if (s.needsConfirmation || !s.session) {
@@ -327,6 +549,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             // phantom session (the old bug: /profile until first reload,
             // then gone). The signup page shows the confirm state.
             apply({ user: null, profile: null, entitlements: [] });
+            reportAuthEvent({
+              event: "sign-up",
+              outcome: "success",
+              reason: "confirmation_required",
+            });
             return { needsConfirmation: true };
           }
           apply({
@@ -334,6 +561,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             profile: s.session.profile,
             entitlements: s.session.entitlements,
           });
+          void syncPlusCode(s.session.user);
+          reportAuthEvent({ event: "sign-up", outcome: "success" });
           return {};
         }
         const store = devStore();
@@ -343,15 +572,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         await mirrorRegister(user.email, displayName);
         const profile = await store.getProfile(user.id);
         apply({ user: sessionUser, profile, entitlements: [] });
+        void syncPlusCode(sessionUser);
+        // Reported AFTER apply(): in dev mode apply() is what writes
+        // the session cookie the report route derives the user id from.
+        reportAuthEvent({ event: "sign-up", outcome: "success" });
         // The session cookie is set by apply() — mirror the carried
         // editions into the server dev store too (best-effort).
         if (Object.keys(editions).length) void mirrorEditions(editions);
         return {};
       } catch (e) {
+        // S-6/S-7: a failed sign-up attempt is recorded with its
+        // GoTrue code when it carries one (never the password).
+        const code = authErrorCode(e);
+        if (code) reportAuthEvent({ event: "sign-up", outcome: "failure", reason: code });
         return { error: e instanceof Error ? e.message : "Sign-up failed. Try again." };
       }
     },
-    [apply, mode],
+    [apply, mode, syncPlusCode],
   );
 
   const signIn = useCallback(
@@ -360,11 +597,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (mode === "supabase") {
           const s = await (await loadSupabaseBackend()).signIn(email, password);
           apply({ user: s.user, profile: s.profile, entitlements: s.entitlements });
+          void syncPlusCode(s.user);
+          reportAuthEvent({ event: "sign-in", outcome: "success" });
           return {};
         }
         const store = devStore();
         const user = await store.verifyUser(email, password);
-        if (!user) return { error: "Email or password didn't match. Check both and try again." };
+        if (!user) {
+          reportAuthEvent({ event: "failed-login", outcome: "failure", reason: "dev_no_match" });
+          return { error: "Email or password didn't match. Check both and try again." };
+        }
         const sessionUser: SessionUser = { id: user.id, email: user.email };
         localStorage.setItem(SESSION_KEY, JSON.stringify(sessionUser));
         await mirrorRegister(user.email, "");
@@ -373,6 +615,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           store.listEntitlements(user.id),
         ]);
         apply({ user: sessionUser, profile, entitlements });
+        void syncPlusCode(sessionUser);
+        // After apply() — the dev session cookie it writes is what the
+        // report route derives the user id from.
+        reportAuthEvent({ event: "sign-in", outcome: "success" });
         return {};
       } catch (e) {
         // TS-L3-02: Supabase auth failures arrive as AuthApiError —
@@ -385,6 +631,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         // the generic line.
         const code = (e as { code?: unknown } | null)?.code;
         if (typeof code === "string" && e instanceof Error) {
+          // S-6/S-7: the failed login is recorded with the GoTrue
+          // CODE as its reason — never the password, never the email.
+          reportAuthEvent({ event: "failed-login", outcome: "failure", reason: code });
           if (code === "email_not_confirmed") {
             return { error: e.message, unconfirmedEmail: email.trim().toLowerCase() };
           }
@@ -393,7 +642,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return { error: "Sign-in failed. Try again." };
       }
     },
-    [apply, mode],
+    [apply, mode, syncPlusCode],
   );
 
   const resendConfirmation = useCallback(
@@ -424,6 +673,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   const signOut = useCallback(async () => {
+    // S-6/S-7: report the sign-out FIRST, while the session still
+    // exists, so the report route can derive the departing user's id
+    // from it. Fire-and-forget with keepalive — teardown proceeds
+    // regardless of the report's fate.
+    reportAuthEvent({ event: "sign-out", outcome: "success" });
+    // SF-1 + B-1 cure: revoke the account's mobile bearer tokens
+    // while the session still exists to name the account — and
+    // AWAIT the revocation (bounded) before any teardown touches
+    // the session cookie, so the cookie provably still exists when
+    // the revocation dispatches (helper above). Signing out ends
+    // the account's sessions on every transport.
+    await revokeMobileTokensOnSignOut();
+    // Device-store sweep (Games Panel P2-1 cure, Oct 22, 2026): on a
+    // shared firehouse computer the next person must inherit NOTHING
+    // of this member's game/progress state, so sign-out clears every
+    // device store (lib/device-stores.ts enumerates them, and names
+    // what is deliberately kept and why). Runs for both backends,
+    // before the session state flips, so a store written by the
+    // teardown itself (there are none by design) could not survive.
+    clearDeviceProgressStores();
     if (mode === "supabase") {
       await (await loadSupabaseBackend()).signOut();
       // The backend's auth listener clears this too; clear here as well so
@@ -465,6 +734,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       try {
         if (mode === "supabase") {
           await (await loadSupabaseBackend()).requestPasswordReset(normalized);
+          reportAuthEvent({ event: "password-reset-requested", outcome: "success" });
           return {};
         }
         // Dev stand-in for the reset email: a one-time token in local
@@ -474,16 +744,30 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         // exists.
         const store = devStore();
         const user = await store.findUserByEmail(normalized);
-        if (!user) return {};
+        if (!user) {
+          // Same quiet success, same recorded outcome — the trail
+          // must not become an account-existence oracle either.
+          reportAuthEvent({ event: "password-reset-requested", outcome: "success" });
+          return {};
+        }
         const token = newId("rst");
         localStorage.setItem(
           "pd_dev_reset",
           JSON.stringify({ email: normalized, token, exp: Date.now() + 30 * 60_000 }),
         );
+        reportAuthEvent({ event: "password-reset-requested", outcome: "success" });
         return {
           devLink: `/reset-password?email=${encodeURIComponent(normalized)}&token=${encodeURIComponent(token)}`,
         };
       } catch (e) {
+        const code = authErrorCode(e);
+        if (code) {
+          reportAuthEvent({
+            event: "password-reset-requested",
+            outcome: "failure",
+            reason: code,
+          });
+        }
         return { error: e instanceof Error ? e.message : "Couldn't send the reset email. Try again." };
       }
     },
@@ -498,8 +782,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
         await (await loadSupabaseBackend()).updatePassword(newPassword);
         await refresh();
+        // The recovery session is live here, so the report route can
+        // corroborate this success against it (S-6/S-7).
+        reportAuthEvent({ event: "password-reset-completed", outcome: "success" });
         return {};
       } catch (e) {
+        const code = authErrorCode(e);
+        if (code) {
+          reportAuthEvent({
+            event: "password-reset-completed",
+            outcome: "failure",
+            reason: code,
+          });
+        }
         return { error: e instanceof Error ? e.message : "Couldn't set the new password. Try again." };
       }
     },
@@ -526,6 +821,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const ok = await devStore().setPassword(email, newPassword);
         if (!ok) return { error: "No account with that email exists in this browser." };
         localStorage.removeItem("pd_dev_reset");
+        // Anonymous row by design: the dev reset flow holds no
+        // session to corroborate against, so the route records the
+        // completion without a user id.
+        reportAuthEvent({ event: "password-reset-completed", outcome: "success" });
         return {};
       } catch {
         return { error: "Couldn't set the new password. Try again." };
@@ -568,7 +867,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   const simulatePurchase = useCallback(
-    async (productSlug: string) => {
+    async (productSlug: string, byobPicks?: readonly string[] | null) => {
       if (mode !== "dev" || !state.user) return;
       // Lazy: the catalog data shouldn't ride in the shared layout bundle
       // just for this dev-only helper.
@@ -576,10 +875,60 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const product = productBySlug(productSlug);
       if (!product) return;
       const store = devStore();
-      await store.grantEntitlement(state.user.id, productSlug, "promo", "dev-simulated", product.termDays ?? null);
+      const user = state.user;
+      // BYOB (lib/byob.ts — provisioning verify F-2 cure): a bundle-
+      // pick product has no single-row fulfillment — a bare byob-N
+      // entitlement covers NOTHING (no COVERS entry), so the pre-
+      // cure shortcut silently simulated a purchase of nothing. The
+      // simulation now runs the SAME verdict the webhook's grant
+      // path applies (validateByobPicks — the one implementation,
+      // consumed here, never forked): a valid pick grants one
+      // component row per picked packet, bound to the simulated
+      // order; an unsuppliable or invalid pick records the order
+      // held_byob_pick with the claim on it (the F-1 byobHeld
+      // fields) and grants nothing. Surfaces that cannot supply a
+      // pick (the profile's grant buttons) land in the same hold —
+      // fail-closed, exactly as a pick-less checkout does.
+      const { isByobSlug, validateByobPicks, BYOB_HELD_STATUS } = await import("./byob");
+      if (isByobSlug(productSlug)) {
+        const verdict = validateByobPicks(byobPicks ?? [], productSlug);
+        const orderId = `dev_${Date.now()}`;
+        if (!verdict.ok) {
+          await store.recordOrder({
+            id: orderId,
+            userId: user.id,
+            productSlug,
+            amountCents: product.price * 100,
+            status: BYOB_HELD_STATUS,
+            byobHeld: {
+              reason: verdict.reason,
+              detail: verdict.detail,
+              picksRaw: byobPicks?.length ? byobPicks.join(",") : null,
+            },
+            createdAt: new Date().toISOString(),
+          });
+          await refresh();
+          return;
+        }
+        for (const slug of verdict.picks) {
+          await store.grantEntitlement(user.id, slug, "promo", orderId, null);
+        }
+        await store.recordOrder({
+          id: orderId,
+          userId: user.id,
+          productSlug,
+          amountCents: product.price * 100,
+          status: "paid (simulated)",
+          byob: { picks: verdict.picks },
+          createdAt: new Date().toISOString(),
+        });
+        await refresh();
+        return;
+      }
+      await store.grantEntitlement(user.id, productSlug, "promo", "dev-simulated", product.termDays ?? null);
       await store.recordOrder({
         id: `dev_${Date.now()}`,
-        userId: state.user.id,
+        userId: user.id,
         productSlug,
         amountCents: product.price * 100,
         status: "paid (simulated)",
@@ -607,6 +956,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       ...state,
       mode,
       ready,
+      comp,
+      plusCode,
+      sessionError,
       signUp,
       signIn,
       resendConfirmation,
@@ -624,6 +976,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       state,
       mode,
       ready,
+      comp,
+      plusCode,
+      sessionError,
       signUp,
       signIn,
       resendConfirmation,
@@ -639,7 +994,58 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     ],
   );
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={value}>
+      <SessionLoadNotice />
+      {children}
+    </AuthContext.Provider>
+  );
+}
+
+/**
+ * F-W1 visible degraded state (Error Hunt, Oct 22, 2026). Renders
+ * ONLY while the provider's sessionError is set (and ready — before
+ * ready there is nothing to degrade FROM yet): a signed-in payer
+ * whose session load failed sees this notice over the signed-out
+ * view, in the estate's plain honesty voice, with a working retry —
+ * never an eternal spinner, never a silent blank. The retry calls
+ * the provider's own refresh(): success clears sessionError and the
+ * member's real session (with its entitlements) replaces the
+ * degraded posture; failure re-raises it and the notice stays.
+ */
+function SessionLoadNotice() {
+  const { ready, sessionError, refresh } = useAuth();
+  const [retrying, setRetrying] = useState(false);
+  if (!ready || !sessionError) return null;
+  return (
+    <div className="session-load-notice" role="alert">
+      <div className="session-load-notice-inner">
+        <p className="session-load-notice-title">
+          We couldn&rsquo;t load your account just now.
+        </p>
+        <p className="session-load-notice-body">
+          You&rsquo;re seeing the signed-out view until it loads. Your account,
+          purchases, and progress are unchanged — this is usually a connection
+          hiccup, or a stale page right after an update.
+        </p>
+        <button
+          type="button"
+          className="session-load-notice-btn"
+          disabled={retrying}
+          onClick={() => {
+            setRetrying(true);
+            void refresh().finally(() => setRetrying(false));
+          }}
+        >
+          {retrying ? "Trying again…" : "Try again"}
+        </button>
+        <p className="session-load-notice-alt">
+          Still stuck? Reload the page — or write us at
+          HereToHelp@thepreventiondesk.com and we&rsquo;ll sort it out.
+        </p>
+      </div>
+    </div>
+  );
 }
 
 export function useAuth(): AuthContextValue {

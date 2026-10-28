@@ -7,7 +7,7 @@ import type { AttemptRecord, CertSlug } from "./types";
  * Profiles have collected target certs + exam date since migration
  * 0003 and the profile counts the days down; this builder renders the
  * member's study plan as a DATED, day-by-day countdown built from the
- * Desk Check published pace standard — the mechanic MedicTests runs
+ * Tool Roll published pace standard — the mechanic MedicTests runs
  * as a black box, done here with the math on the page:
  *
  *   · Coverage days rotate the cert's blueprint domains (bank order,
@@ -16,7 +16,7 @@ import type { AttemptRecord, CertSlug } from "./types";
  *     the cert, the rotation STARTS at their weakest measured domain
  *     and cycles the blueprint from there.
  *   · The last three study days before exam eve are MEASURED-RUN
- *     days — exactly the three runs the Desk Check standard reads
+ *     days — exactly the three runs the Tool Roll standard reads
  *     (last-three average at 75%+, every domain at 60%+).
  *   · Exam eve is light review only; exam day is exam day.
  *   · A short runway says so in numbers: how many of the domains the
@@ -32,7 +32,7 @@ import type { AttemptRecord, CertSlug } from "./types";
  */
 
 export const PACE_STANDARD_LINE =
-  "The Desk Check standard this plan paces to: your last three measured runs averaging 75% or better, with every domain at 60% or better. Pace, not a promise — the plan schedules the work; it never predicts a score.";
+  "The Tool Roll standard this plan paces to: your last three measured runs averaging 75% or better, with every domain at 60% or better. Pace, not a promise — the plan schedules the work; it never predicts a score.";
 
 export const PLAN_HOW_LINE =
   "How a domain day works: study that domain (the Study Guide if you own it; the free sample, games, and flashcards if you don't), then take the day's reps — the Daily Size-Up and any Second Look cards that are due. A missed day doesn't break the plan: the next day picks up the next domain in the rotation.";

@@ -1,11 +1,21 @@
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import type { Entitlement, SessionUser } from "./types";
-import { canAccessSim, canAccessSystem, isPlus } from "./entitlements";
+import {
+  canAccessArchives,
+  canAccessDiagnostic,
+  canAccessInspectionScenario,
+  canAccessSim,
+  canAccessSystem,
+  canFieldMode,
+  isPlus,
+} from "./entitlements";
+import type { DiagnosticEdition } from "./entitlements";
 import type { CertSlug } from "./types";
 import { ENTITLEMENTS_COOKIE, SB_TOKEN_COOKIE, SESSION_COOKIE } from "./cookies";
 import { supabaseConfigured } from "./auth.supabase";
-import { claimUnmatchedOrders } from "./store.server";
+import { claimUnmatchedOrders, DevFileStore } from "./store.server";
 import { listEntitlementsAdmin, verifySupabaseAccessToken } from "./supabase.server";
+import { parseBearerToken, resolveMobileToken } from "./mobile-tokens.server";
 
 /**
  * THE server-side access seam. Paid pages call getServerAccess() and refuse
@@ -20,16 +30,55 @@ import { listEntitlementsAdmin, verifySupabaseAccessToken } from "./supabase.ser
  * The dev cookies are NOT read in this mode — a hand-forged pd_ent grants
  * nothing (GO-LIVE HARD GATE item 3). The return shape is identical either
  * way, so no caller changes.
+ *
+ * Mobile bearer transport (Mobile Bearer-Token Session Bridge,
+ * Oct 27, 2026): when — and only when — the cookie path yields no
+ * user, the seam also accepts an opaque mobile bearer token
+ * (`Authorization: Bearer pdmt_…`, minted at /api/mobile/session
+ * against an existing session; lib/mobile-tokens.server.ts). The
+ * token resolves to the same identity and the SAME entitlement
+ * source the cookie path reads (Postgres in production; the dev
+ * file store in dev mode — never the pd_ent cookie, which is a
+ * client-written mirror no bearer request carries), so both
+ * transports derive the identical access shape. Because the bearer
+ * branch runs only after the cookie path has produced nobody, a
+ * request with a valid cookie session is answered by the cookie
+ * path exactly as before. The token is accepted HERE only: it is
+ * not a cookie (the decoders above and the Supabase verifier reject
+ * its shape), and no other seam reads it.
  */
 
 export { ENTITLEMENTS_COOKIE, SESSION_COOKIE };
 
 export interface ServerAccess {
   user: SessionUser | null;
+  /** Which transport established the identity: the cookie session,
+   *  the mobile bearer token, or null when signed out. The access
+   *  predicates never read it — it exists so the one surface that
+   *  must distinguish transports (the token exchange, which a
+   *  bearer may not use to mint) can. */
+  transport: "cookie" | "bearer" | null;
   entitlements: Entitlement[];
   isPlus: boolean;
   canSystem: (cert: CertSlug) => boolean;
   canSim: () => boolean;
+  /** PLUS archives (QOTD + Daily Board) — PLUS or All-Access (U-2). */
+  canArchives: () => boolean;
+  /** The Diagnostic (Fire Inspector I Readiness Check — 66 Sprint) —
+   *  pilot-path enrolment ONLY, route-level (Diagnostic Code
+   *  Enforcement, Oct 26, 2026): no argument = any route's grant;
+   *  an edition = that route's grant specifically. No bundle, PLUS
+   *  term, or packet implies it. */
+  canDiagnostic: (edition?: DiagnosticEdition) => boolean;
+  /** Field Mode (Run #5, Oct 27, 2026) — an issued field-mode grant
+   *  ONLY: no bundle, PLUS term, packet, or diagnostic grant implies
+   *  it (lib/entitlements.ts canFieldMode). */
+  canFieldMode: () => boolean;
+  /** Walk the Inspection (Oct 27, 2026): the scenario tier check —
+   *  "member" scenarios are free to any signed-in account; further
+   *  scenarios require PLUS or an inspector packet (lib/entitlements.ts
+   *  canAccessInspectionScenario). */
+  canInspection: (tier: "member" | "plus-or-owner") => boolean;
 }
 
 function decodeCookie<T>(raw: string | undefined): T | null {
@@ -67,13 +116,22 @@ function decodeEntitlements(raw: string | undefined): Entitlement[] {
   );
 }
 
-function buildAccess(user: SessionUser | null, entitlements: Entitlement[]): ServerAccess {
+function buildAccess(
+  user: SessionUser | null,
+  entitlements: Entitlement[],
+  transport: "cookie" | "bearer" | null = user ? "cookie" : null,
+): ServerAccess {
   return {
     user,
+    transport,
     entitlements,
     isPlus: isPlus(entitlements),
     canSystem: (cert) => canAccessSystem(entitlements, cert),
     canSim: () => canAccessSim(entitlements),
+    canArchives: () => canAccessArchives(entitlements),
+    canDiagnostic: (edition) => canAccessDiagnostic(entitlements, edition),
+    canFieldMode: () => canFieldMode(entitlements),
+    canInspection: (tier) => canAccessInspectionScenario(entitlements, tier),
   };
 }
 
@@ -100,6 +158,22 @@ async function maybeClaimUnmatched(user: SessionUser): Promise<void> {
   }
 }
 
+/**
+ * The mobile bearer branch's identity step: the Authorization
+ * header's mobile token (exact minted shape only — a Supabase JWT
+ * or any other bearer string parses to nothing here) resolved
+ * against the token store. Any failure is a signed-out visitor.
+ */
+async function userFromMobileBearer(): Promise<SessionUser | null> {
+  try {
+    const token = parseBearerToken((await headers()).get("authorization"));
+    if (!token) return null;
+    return await resolveMobileToken(token);
+  } catch {
+    return null;
+  }
+}
+
 export async function getServerAccess(): Promise<ServerAccess> {
   const jar = await cookies();
 
@@ -109,12 +183,22 @@ export async function getServerAccess(): Promise<ServerAccess> {
     // cookie, expired or forged token — is a signed-out visitor, and the
     // dev cookies below are never consulted in this mode.
     const token = jar.get(SB_TOKEN_COOKIE)?.value;
-    if (!token) return buildAccess(null, []);
-    const user = await verifySupabaseAccessToken(token);
-    if (!user) return buildAccess(null, []);
-    await maybeClaimUnmatched(user);
-    const entitlements = await listEntitlementsAdmin(user.id);
-    return buildAccess(user, entitlements);
+    if (token) {
+      const user = await verifySupabaseAccessToken(token);
+      if (user) {
+        await maybeClaimUnmatched(user);
+        const entitlements = await listEntitlementsAdmin(user.id);
+        return buildAccess(user, entitlements);
+      }
+    }
+    // Mobile bearer transport: only when the cookie path produced
+    // nobody. Same identity source, same entitlement read — the
+    // access shape is the cookie session's, by construction.
+    const bearerUser = await userFromMobileBearer();
+    if (!bearerUser) return buildAccess(null, []);
+    await maybeClaimUnmatched(bearerUser);
+    const entitlements = await listEntitlementsAdmin(bearerUser.id);
+    return buildAccess(bearerUser, entitlements, "bearer");
   }
 
   const user = decodeUser(jar.get(SESSION_COOKIE)?.value);
@@ -122,7 +206,23 @@ export async function getServerAccess(): Promise<ServerAccess> {
   // against the server file store (the mirror the webhook resolves
   // against), so an unmatched dev order attaches on the buyer's first
   // signed-in access check — the rehearsal of the production behavior.
-  if (user) await maybeClaimUnmatched(user);
+  if (user) {
+    await maybeClaimUnmatched(user);
+    const entitlements = decodeEntitlements(jar.get(ENTITLEMENTS_COOKIE)?.value);
+    return buildAccess(user, entitlements);
+  }
+  // Mobile bearer transport (dev face): only when the cookie path
+  // produced nobody. Entitlements come from the server file store —
+  // the same rows the webhook grants into — never from a
+  // client-written cookie, so the shape matches the cookie
+  // transport's wherever the pd_ent mirror is faithful (in
+  // production both transports read the one Postgres source).
+  const bearerUser = await userFromMobileBearer();
+  if (bearerUser) {
+    await maybeClaimUnmatched(bearerUser);
+    const entitlements = await new DevFileStore().listEntitlements(bearerUser.id);
+    return buildAccess(bearerUser, entitlements, "bearer");
+  }
   const entitlements = decodeEntitlements(jar.get(ENTITLEMENTS_COOKIE)?.value);
-  return buildAccess(user, entitlements);
+  return buildAccess(null, entitlements);
 }

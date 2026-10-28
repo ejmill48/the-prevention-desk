@@ -60,11 +60,11 @@ jobs:
       - name: Install dependencies (lockfile-exact)
         run: npm ci
 
+      - name: Production build (assemble + next build)
+        run: npm run build
+
       - name: Type-check
         run: npx tsc --noEmit
 
       - name: Lint
         run: npm run lint
-
-      - name: Production build (assemble + next build)
-        run: npm run build

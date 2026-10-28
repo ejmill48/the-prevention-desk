@@ -1,7 +1,9 @@
-import type { AnswerInput, CertSlug, DomainScore, GradeMode, GradeResult } from "./types";
+import type { AnswerInput, CertSlug, DomainScore, GradeResult } from "./types";
 import { cleanCitation } from "./citation";
 import { bankForMode } from "./questions";
 import { gradeQuestionAnswer } from "./tei";
+import { isIBCItem } from "./ibc";
+import { gradePilots } from "./pilots.server";
 
 /**
  * Server-side grading. The banks (with answer keys) live here, on the server;
@@ -14,20 +16,51 @@ import { gradeQuestionAnswer } from "./tei";
  * in exactly one place. For single-answer items its review item is the
  * pre-TEI shape byte-for-byte.
  */
-export function gradeAttempt(cert: CertSlug, mode: GradeMode, answers: AnswerInput[]): GradeResult {
+export function gradeAttempt(
+  cert: CertSlug,
+  mode: Parameters<typeof bankForMode>[1],
+  answers: AnswerInput[],
+): GradeResult {
   const bank = bankForMode(cert, mode);
   const byId = new Map(answers.map((a) => [a.questionId, a]));
 
+  // F-1 fence (Oct 25, 2026): a Timed Run DRAWS 50 of the 102-item
+  // timed bank, and the engine submits one answer entry per RUN
+  // question (unanswered entries carry chosen: null) — so for "sim"
+  // the submitted set IS the run, and grading fences to it: total,
+  // correct, domains, pct, scaled score, and passed all read on the
+  // 50 the candidate actually ran. Before the fence, grading mapped
+  // the whole bank: total was 102, the scaled score capped at 49,
+  // and the scaled-75 pass line was unreachable — passed could never
+  // be true. The other modes present their full mode bank (system =
+  // the cert bank, sample = its exact 15, simtaste = its exact 10),
+  // so their submissions already map 1:1 to the bank and grade as
+  // before. Same byId fence the Run Autopsy applies to its splits.
+  const submitted = new Set(answers.map((a) => a.questionId));
+  // Run #33 (Oct 26, 2026): the Code-Lookup Timed Run draws 10 of its
+  // pool the same way the Sim draws 50 of 102 — the submitted set IS
+  // the run, so it grades under the same F-1 fence.
+  const runBank =
+    mode === "sim" || mode === "cite" ? bank.filter((q) => submitted.has(q.id)) : bank;
+
   const domainMap = new Map<string, { total: number; correct: number }>();
+  const book = { ibc: { total: 0, correct: 0 }, other: { total: 0, correct: 0 } };
   let correct = 0;
 
-  const review = bank.map((q) => {
+  const review = runBank.map((q) => {
     const item = gradeQuestionAnswer(q, byId.get(q.id));
     if (item.correct) correct += 1;
     const d = domainMap.get(q.domain) ?? { total: 0, correct: 0 };
     d.total += 1;
     if (item.correct) d.correct += 1;
     domainMap.set(q.domain, d);
+    // Fork 2 Q1 (ruled Oct 25, 2026): the by-book split is computed
+    // HERE, at grade time, from the run's own scored set (post-fence),
+    // and recorded on the attempt — the snapshot's presence rule: the
+    // split exists only when the run actually carried IBC items.
+    const bucket = isIBCItem(q) ? book.ibc : book.other;
+    bucket.total += 1;
+    if (item.correct) bucket.correct += 1;
     return { ...item, citation: cleanCitation(item.citation) };
   });
 
@@ -38,22 +71,40 @@ export function gradeAttempt(cert: CertSlug, mode: GradeMode, answers: AnswerInp
     pct: d.total > 0 ? Math.round((d.correct / d.total) * 100) : 0,
   }));
 
-  const total = bank.length;
+  const total = runBank.length;
   const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
 
-  // Exam Sim readout: raw % is reported on the scaled scale whose pass line
+  // Timed Run readout: raw % is reported on the scaled scale whose pass line
   // is 75 — mirroring Exam 67's scaled-75 reporting for practice purposes.
-  const scaledScore = mode === "sim" ? pct : null;
+  const scaledScore = mode === "sim" || mode === "simtaste" ? pct : null;
 
-  return {
+  const result: GradeResult = {
     cert,
     mode,
     total,
     correct,
     pct,
     scaledScore,
-    passed: mode === "sim" ? pct >= 75 : null,
+    passed: mode === "sim" || mode === "simtaste" ? pct >= 75 : null,
     domains,
+    bookSplit: book.ibc.total > 0 ? book : null,
     review,
   };
+
+  // EMT pilot items (seat ruling, Oct 27, 2026): an EMT Exam System
+  // run presents the scored 150 above PLUS the pilot draw, mixed in
+  // unidentified. The score is the 150's alone — the graded set,
+  // totals, domains, and pct computed above never see a pilot. The
+  // pilot answers grade apart (lib/pilots.server.ts) and ride the
+  // result as debrief bonus intel; the grade route records the
+  // responses in the pilot stats store at the same claim-winner
+  // moment it records the attempt. When the pool draw is empty,
+  // gradePilots returns null and the result is exactly the pre-pilot
+  // shape.
+  if (cert === "emt" && mode === "system") {
+    const pilot = gradePilots(answers);
+    if (pilot) result.pilot = pilot;
+  }
+
+  return result;
 }

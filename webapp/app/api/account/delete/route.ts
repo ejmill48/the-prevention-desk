@@ -44,8 +44,11 @@ export async function POST(request: Request) {
     }
     return res;
   } catch (e) {
+    // P2-8 (Website Audit Phase 25): the failure log carries the error
+    // only — never the account email (the success path was already
+    // email-free; this path now matches it).
     console.error(
-      `[account] deletion failed for ${access.user.email}: ${e instanceof Error ? e.message : String(e)}`,
+      `[account] deletion failed: ${e instanceof Error ? e.message : String(e)}`,
     );
     return NextResponse.json(
       {

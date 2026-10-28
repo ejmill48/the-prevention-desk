@@ -3,6 +3,18 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "HazMat Awareness Test Day — The Prevention Desk",
+  alternates: { canonical: "/cert/hazmat-awareness/test-day" },
+  openGraph: {
+    title: "HazMat Awareness Test Day — The Prevention Desk",
+    description: "How HazMat Awareness test day runs: two stations, both tested, per-step scoring, safety stops, and the ERG as a working tool.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "HazMat Awareness Test Day — The Prevention Desk" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "HazMat Awareness Test Day — The Prevention Desk",
+    description: "How HazMat Awareness test day runs: two stations, both tested, per-step scoring, safety stops, and the ERG as a working tool.",
+    images: ["/og-image.png"],
+  },
   description:
     "How HazMat Awareness test day runs: two stations, both tested, per-step scoring, safety stops, and the ERG as a working tool.",
 };

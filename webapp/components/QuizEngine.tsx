@@ -9,6 +9,7 @@ import type {
   ExamRunState,
   GradeMode,
   GradeResult,
+  GradeReviewItem,
   PublicQuestion,
   Question,
   QuestionType,
@@ -31,6 +32,8 @@ import FlagQuestion from "@/components/FlagQuestion";
 import { pdEvent } from "@/lib/analytics";
 import { InstructorLine, ReadinessRing, ReadoutBars } from "@/components/Readout";
 import { cleanCitation } from "@/lib/citation";
+import { CitationLinks, codebookLandings, hasCodebookLinks } from "@/components/CitationLinks";
+import DeltaMarkChip from "@/components/DeltaMarkChip";
 import { CERTS } from "@/lib/certs";
 import { money, productBySlug } from "@/lib/products";
 import {
@@ -48,8 +51,10 @@ import {
 import ShotControl from "@/components/ShotControl";
 import WhyRoundPanel, { WhyReadout, type WhyResult } from "@/components/WhyRound";
 import type { WhyEntry } from "@/lib/whyround-data";
+import { isIBCItem } from "@/lib/ibc";
 import RunAutopsy from "@/components/RunAutopsy";
 import ScoreInterpretation from "@/components/ScoreInterpretation";
+import DispatchDoor from "@/components/DispatchDoor";
 
 type Props =
   | {
@@ -141,6 +146,7 @@ export default function QuizEngine(props: Props) {
   // TEI answer state, both in ORIGINAL bank index space like `answers`:
   // multi = the selected set; order = the student's current sequence.
   const [multiAnswers, setMultiAnswers] = useState<Record<string, number[]>>({});
+
   const [orderAnswers, setOrderAnswers] = useState<Record<string, number[]>>({});
   // Order-item engagement (F-GAME S3-7): an order item counts as
   // answered only once the student has actually re-placed a row. The
@@ -167,7 +173,7 @@ export default function QuizEngine(props: Props) {
   // mark is asked for — the check no longer reveals by itself.
   const [teiArmed, setTeiArmed] = useState<Record<string, boolean>>({});
   const [result, setResult] = useState<GradeResult | null>(null);
-  const { user, ready } = useAuth();
+  const { user, profile, ready } = useAuth();
   // Sample diagnostic save gate — the same contract as the static site's
   // end screen (pd_diag_<cert> / pd_lib_<cert> in localStorage): the weakest
   // domain is named openly, per-domain SCORES stay masked until the report
@@ -218,8 +224,14 @@ export default function QuizEngine(props: Props) {
   // a genuinely new run. Client-graded samples are out of scope by
   // design (15 questions, instant feedback, and the static/app tiers'
   // local device saves are their persistence).
+  // Run-state shapes are system + sim ONLY. The Code-Lookup Timed Run
+  // (mode "cite", Run #33, Oct 26, 2026) grades on the server through
+  // this same engine but deliberately carries NO saved run: a 10-item
+  // drill is one sitting, like the free sample's scoping — so it must
+  // never enter the runMode machinery (autosave, resume, deadline
+  // anchoring all key on this value).
   const runMode: "system" | "sim" | null =
-    props.grading === "server" ? (mode as "system" | "sim") : null;
+    props.grading === "server" && (mode === "system" || mode === "sim") ? mode : null;
   const [activeSeed, setActiveSeed] = useState<number | undefined>(runSeed);
   const [gate, setGate] = useState<"loading" | "prompt" | "live" | "held">(
     runMode ? "loading" : "live",
@@ -744,6 +756,10 @@ export default function QuizEngine(props: Props) {
       addMisses(
         items.filter((it) => it.type === "single"),
         localDay(),
+        // R-7: the member's declared exam date sets the retention
+        // target these misses are scheduled under (standing 0.90,
+        // 0.93 inside the final 21 days — lib/retention-target.ts).
+        { examDate: profile?.examDate ?? null },
       );
       const weakestD = res.domains.reduce<(typeof res.domains)[number] | null>(
         (acc, d) => (acc === null || d.correct / d.total < acc.correct / acc.total ? d : acc),
@@ -754,11 +770,23 @@ export default function QuizEngine(props: Props) {
         : 1;
       const honestWeak = minRate >= 1 ? null : (weakestD?.domain ?? null);
       const runLabel =
-        mode === "sample" ? "Sample diagnostic" : mode === "sim" ? "Exam Sim" : "Exam System run";
+        mode === "sample"
+          ? "Sample diagnostic"
+          : mode === "sim"
+            ? "Timed Run"
+            : mode === "cite"
+              ? "Code-Lookup Timed Run"
+              : "Exam System run";
       const fixes = fixesFor(
         items,
         {
-          pacing: { href: `/practice/${cert}/sim`, label: "Run the Exam Sim" },
+          // A cite run's pacing fix is the drill itself — and for FI-1
+          // /practice/fi1/sim doesn't exist, so the generic door would
+          // 404 (Run #33, Oct 26, 2026).
+          pacing:
+            mode === "cite"
+              ? { href: `/practice/${cert}/cite`, label: "Run the Code-Lookup Timed Run again" }
+              : { href: `/practice/${cert}/sim`, label: "Run the Timed Run" },
           lookup: OPEN_BOOK_CERTS.has(cert)
             ? { href: `/practice/${cert}/system`, label: "Drill the find in a system run" }
             : null,
@@ -766,6 +794,30 @@ export default function QuizEngine(props: Props) {
         },
         honestWeak,
       );
+      // By-book split (IBC Module remains, Oct 25, 2026): on the two
+      // module tracks, divide the run's scored items by source book
+      // with lib/ibc.ts's own labeling (pool id or an IBC citation).
+      // Membership is this run's question set (the same byId fence the
+      // miss loop above uses — a server-graded review can carry the
+      // wider mode bank). The split rides the snapshot only when the
+      // run actually carried IBC items — a run with none has no split
+      // to report.
+      const bookSplit = (() => {
+        if (cert !== "fi1" && cert !== "fi2") return null;
+        const split = {
+          ibc: { total: 0, correct: 0 },
+          other: { total: 0, correct: 0 },
+        };
+        for (const r of res.review) {
+          if (!byId.has(r.questionId)) continue;
+          const bucket = isIBCItem({ id: r.questionId, citation: r.citation })
+            ? split.ibc
+            : split.other;
+          bucket.total += 1;
+          if (r.correct) bucket.correct += 1;
+        }
+        return split.ibc.total > 0 ? split : null;
+      })();
       const snap: AutopsySnapshot = {
         certName: CERTS[cert].name,
         runLabel,
@@ -788,6 +840,7 @@ export default function QuizEngine(props: Props) {
           shot: it.shot ?? null,
         })),
         fixes,
+        bookSplit,
       };
       saveSnapshot(cert, snap);
       setAutopsySnap(snap);
@@ -979,6 +1032,7 @@ export default function QuizEngine(props: Props) {
     let correct = 0;
     // Same per-item grader the server runs (lib/tei.ts) — one scoring
     // rule for single, multi, and order, on every surface.
+    const book = { ibc: { total: 0, correct: 0 }, other: { total: 0, correct: 0 } };
     const review: GradeResult["review"] = qs.map((q) => {
       const item = gradeQuestionAnswer(q, inputFor(q.id, questionType(q)));
       if (item.correct) correct += 1;
@@ -986,6 +1040,12 @@ export default function QuizEngine(props: Props) {
       d.total += 1;
       if (item.correct) d.correct += 1;
       byDomain.set(q.domain, d);
+      // Fork 2 Q1: same grade-time split as the server grader — one
+      // vocabulary on every grading surface (client samples included;
+      // their snapshots already carry the field).
+      const bucket = isIBCItem(q) ? book.ibc : book.other;
+      bucket.total += 1;
+      if (item.correct) bucket.correct += 1;
       return { ...item, citation: cleanCitation(item.citation) };
     });
     const finalResult: GradeResult = {
@@ -1002,6 +1062,7 @@ export default function QuizEngine(props: Props) {
         correct: d.correct,
         pct: Math.round((d.correct / d.total) * 100),
       })),
+      bookSplit: book.ibc.total > 0 ? book : null,
       review,
     };
     buildAutopsy(finalResult);
@@ -1029,8 +1090,10 @@ export default function QuizEngine(props: Props) {
           dwell: { ...dwellRef.current },
           // TDOC-2: one submission identity per run, reused by every
           // retry of this finish — the server records the attempt
-          // once, however many times the POST lands.
-          ...(runMode
+          // once, however many times the POST lands. The cite drill
+          // (Run #33) carries no saved run but keeps the same
+          // one-attempt-per-submission guarantee.
+          ...(runMode || mode === "cite"
             ? { submissionId: `${stateRef.current.activeSeed ?? 0}|${startedAt()}` }
             : {}),
         }),
@@ -1132,30 +1195,55 @@ export default function QuizEngine(props: Props) {
       }
     }
     const reviewById = new Map(result.review.map((r) => [r.questionId, r]));
-    const localReview: LocalReview[] = questions.map((q) => {
-      const r = reviewById.get(q.id)!;
-      return {
-        question: q as PublicQuestion,
-        type: r.type ?? typeOf(q),
-        chosen: r.chosen,
-        correctIndex: r.correctIndex,
-        selected: r.selected,
-        correctIndices: r.correctIndices,
-        order: r.order,
-        correctOrder: r.correctOrder,
-        correct: r.correct,
-        explanation: r.explanation,
-        citation: r.citation,
-        shot: shots[q.id] ?? null,
-      };
-    });
+    // The scored review covers the scored set. An EMT Exam System run
+    // also presented pilot items (seat ruling, Oct 27, 2026): they are
+    // in `questions` but deliberately NOT in result.review — their
+    // grades ride result.pilot and render under their own heading
+    // below. For every pre-pilot run shape the filter is a no-op:
+    // the review already covers every question in the run.
+    const localReview: LocalReview[] = questions
+      .filter((q) => reviewById.has(q.id))
+      .map((q) => {
+        const r = reviewById.get(q.id)!;
+        return {
+          question: q as PublicQuestion,
+          type: r.type ?? typeOf(q),
+          chosen: r.chosen,
+          correctIndex: r.correctIndex,
+          selected: r.selected,
+          correctIndices: r.correctIndices,
+          order: r.order,
+          correctOrder: r.correctOrder,
+          correct: r.correct,
+          explanation: r.explanation,
+          citation: r.citation,
+          shot: shots[q.id] ?? null,
+        };
+      });
+    // The pilot limb's debrief rows: the pilot grades joined back to
+    // the run's own question set (presentation ids — the join key the
+    // run itself carried). Rendered separately below, post-run, the
+    // one place a pilot item is ever identified as one.
+    const pilotLocal: { review: GradeReviewItem; question: PublicQuestion }[] = (
+      result.pilot?.review ?? []
+    )
+      .map((r) => ({
+        review: r,
+        question: questions.find((q) => q.id === r.questionId) as PublicQuestion | undefined,
+      }))
+      .filter(
+        (x): x is { review: GradeReviewItem; question: PublicQuestion } => !!x.question,
+      );
+    // The review family's chip landings (F2 settlement) — the standing
+    // note names where this family's doors actually land.
+    const reviewLandings = codebookLandings(localReview.map((x) => x.citation));
     return (
       <div className="game">
         <h3>{title} — results</h3>
         {result.mode === "sample" ? (
           <div className="diag-report">
             <p>
-              <b>📊 Your Desk Check — diagnostic report</b>
+              <b>📊 Your Tool Roll — diagnostic report</b>
             </p>
             <div className="readout-head">
               <ReadinessRing pct={result.pct} accent={CERTS[cert].accent} caption="this sample" />
@@ -1204,36 +1292,39 @@ export default function QuizEngine(props: Props) {
               </>
             ) : (
               <>
+                {/* TASTE F-4 (Phase 2 Lane E2, Oct 21, 2026): every domain bar
+                    renders UNBLURRED on the end screen — the diagnostic payoff
+                    is the taste, not the meter. The account ask is what saving
+                    honestly buys: the saved report, streaks, and the MissDeck.
+                    (This replaces the designed closer's blurred middle; the
+                    change is recorded in the Lane E2 record, not silent.) */}
+                <ReadoutBars domains={result.domains} />
                 {strongestDomain && (
                   <p>
                     Strongest domain: <b>{strongestDomain.domain}</b> ({strongestDomain.correct} /{" "}
                     {strongestDomain.total})
                   </p>
                 )}
-                {result.domains
-                  .filter((d) => d.domain !== strongestDomain?.domain)
-                  .map((d) =>
-                    !perfectRun && lowDomains.some((l) => l.domain === d.domain) ? (
-                      <p key={d.domain}>
-                        {lowDomains.length > 1 ? "Lowest domain" : "Weakest domain"}:{" "}
-                        <b>{d.domain}</b>:{" "}
-                        <span aria-hidden="true" style={{ filter: "blur(4px)" }}>
-                          {d.correct} / {d.total}
-                        </span>{" "}
-                        <span className="vh">(score hidden until you save the report)</span>
-                      </p>
-                    ) : (
-                      <p key={d.domain} aria-hidden="true" style={{ filter: "blur(4px)" }}>
-                        {d.domain}: {d.correct} / {d.total}
-                      </p>
-                    ),
-                  )}
-                {perfectRun && (
+                {perfectRun ? (
                   <p>No weak domain in this sample — every domain came back at 100%.</p>
+                ) : lowDomains.length > 1 ? (
+                  <p>
+                    Lowest domains, level:{" "}
+                    <b>{lowDomains.map((d) => d.domain).join(" and ")}</b> — that is where the
+                    next study hour goes.
+                  </p>
+                ) : (
+                  weakestDomain && (
+                    <p>
+                      Weakest domain: <b>{weakestDomain.domain}</b> — that is where the next study
+                      hour goes.
+                    </p>
+                  )
                 )}
                 <p style={{ color: "var(--slate)" }}>
-                  The full per-domain report — every score, and where to study next — saves to your
-                  library with a free account.
+                  Every score above is yours, saved or not. A free account saves this report to
+                  your library, starts your streak, and builds your MissDeck from the questions you
+                  missed.
                 </p>
                 <p>
                   <button type="button" className="gbtn" onClick={persistDiagnostic}>
@@ -1262,12 +1353,64 @@ export default function QuizEngine(props: Props) {
             </div>
             {result.mode === "sim" && result.scaledScore !== null && (
               <p className={result.passed ? "pass-line pass" : "pass-line fail"}>
-                Desk Check — scaled score: <b>{result.scaledScore}</b> —{" "}
+                Tool Roll — scaled score: <b>{result.scaledScore}</b> —{" "}
                 {result.passed
                   ? "that's pass pace (75 is the line). Keep the reps coming."
                   : "below the scaled-75 pass line. The domain bars below show where the points are."}
               </p>
             )}
+            {result.mode === "cite" &&
+              (() => {
+                // Run #33 (Oct 26, 2026): the drill's score is the
+                // TIME-TO-CITE. Each item's pin is the bank's citation
+                // of record — the same verified record the review below
+                // prints — and the time is the engine's own dwell for
+                // that item, the same dwell the grade POST carried.
+                const rows = result.review.map((r, i) => ({
+                  n: i + 1,
+                  correct: r.correct,
+                  citation: r.citation,
+                  sec: dwellRef.current[r.questionId] ?? null,
+                }));
+                const cited = rows
+                  .filter((t) => t.correct && t.sec !== null)
+                  .map((t) => Math.round(t.sec as number))
+                  .sort((a, b) => a - b);
+                const median =
+                  cited.length === 0
+                    ? null
+                    : cited.length % 2 === 1
+                      ? cited[(cited.length - 1) / 2]
+                      : Math.round((cited[cited.length / 2 - 1] + cited[cited.length / 2]) / 2);
+                return (
+                  <div style={{ marginTop: 16 }}>
+                    <h3 style={{ margin: "0 0 6px" }}>Time to cite</h3>
+                    <p style={{ margin: "0 0 8px" }}>
+                      You found and cited <b>{result.correct} of {result.total}</b>.
+                      {median !== null && (
+                        <>
+                          {" "}
+                          Median time-to-cite on the ones you nailed: <b>{median}s</b> — the
+                          budget is 60s a question.
+                        </>
+                      )}
+                    </p>
+                    <ol style={{ margin: 0, paddingLeft: 20 }}>
+                      {rows.map((t) => (
+                        <li key={t.n} style={{ marginBottom: 4 }}>
+                          {t.correct ? "✓ Cited" : "✗ Missed"}
+                          {t.sec !== null && <> in {Math.round(t.sec)}s</>}
+                          {t.citation && (
+                            <>
+                              {" "}— <span className="cite">{t.citation}</span>
+                            </>
+                          )}
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                );
+              })()}
             <ReadoutBars domains={result.domains} />
           </>
         )}
@@ -1275,7 +1418,7 @@ export default function QuizEngine(props: Props) {
           <p style={{ marginTop: 12 }}>
             Come back tomorrow — the Desk posts one Daily Size-Up for the whole Desk, and
             the <Link href="/qotd">Daily Size-Up page</Link> keeps your daily
-            streak. Training never stops.
+            streak.
           </p>
         )}
         {mode !== "sample" && <TutorCoach cert={cert} />}
@@ -1328,7 +1471,18 @@ export default function QuizEngine(props: Props) {
             cert={cert}
           />
         )}
+        {/* FORK-7 W-3: results-screen door, at the head of the
+            per-question review (brief: files/FORK-7 Dispatch Doors -
+            Build Brief - 2026-10-21.md). */}
+        <DispatchDoor />
         <h4 className="review-h">Review</h4>
+        {result.mode === "sample" && ready && !user && (
+          <p className="tutor-note">
+            🎓 <a href="/login">Sign in</a> to get the tutor&apos;s walk-through of any question
+            below — free members included. One prompt, at the head of the review, on purpose
+            (TASTE F-8).
+          </p>
+        )}
         <ol className="review-list">
           {localReview.map((r, i) => (
             <li key={r.question.id} className={r.correct ? "rev right" : "rev wrong"}>
@@ -1355,11 +1509,47 @@ export default function QuizEngine(props: Props) {
                 </p>
               )}
               {r.citation && <p className="cite">Reference: {r.citation}</p>}
-              <TutorExplain questionId={r.question.id} />
+              {props.grading === "server" && result.mode !== "sample" && (
+                <CitationLinks
+                  citation={r.citation}
+                  accentCert={cert}
+                  familyHasLinks={reviewLandings.section + reviewLandings.chapter > 0}
+                  noteLandings={localReview.find((x) => hasCodebookLinks(x.citation)) === r ? reviewLandings : null}
+                />
+              )}
+              <DeltaMarkChip questionId={r.question.id} />
+              {!(result.mode === "sample" && !user) && (
+                <TutorExplain questionId={r.question.id} />
+              )}
               <FlagQuestion questionId={r.question.id} />
             </li>
           ))}
         </ol>
+        {result.pilot && pilotLocal.length > 0 && (
+          <>
+            <h4 className="review-h">Field-test questions — unscored</h4>
+            <p className="tutor-note">
+              🧪 Like the real exam, this run mixed {result.pilot.presented} field-test
+              questions in with the scored set. They did <b>not</b> count toward your
+              score above — this is bonus intel from the field test: you answered{" "}
+              {result.pilot.correct} of {result.pilot.presented} correctly.
+            </p>
+            <ol className="review-list">
+              {pilotLocal.map(({ review: r, question: q }) => (
+                <li key={r.questionId} className={r.correct ? "rev right" : "rev wrong"}>
+                  <p className="rev-stem">{q.stem}</p>
+                  <p className="rev-answer">
+                    {r.correct
+                      ? `✓ Correct — ${q.options[r.correctIndex]}`
+                      : `✗ You picked ${r.chosen !== null ? q.options[r.chosen] : "(no answer)"} · Correct: ${q.options[r.correctIndex]}`}
+                  </p>
+                  <p className="rev-why">{r.explanation}</p>
+                  {r.citation && <p className="cite">Reference: {r.citation}</p>}
+                </li>
+              ))}
+            </ol>
+          </>
+        )}
         <button type="button" className="gbtn" onClick={() => window.location.reload()}>
           Run it again
         </button>
@@ -1402,7 +1592,7 @@ export default function QuizEngine(props: Props) {
         <h3>{title}</h3>
         {simExpired ? (
           <p>
-            <b>⏱ Time ran out on this Exam Sim while you were away</b> — {left} of{" "}
+            <b>⏱ Time ran out on this Timed Run while you were away</b> — {left} of{" "}
             {questions.length} answered. The Sim runs on a hard deadline, like the real
             exam: the clock kept running. Submit it as it stands and the answers you gave
             are graded — nothing more can be added.
@@ -1425,6 +1615,10 @@ export default function QuizEngine(props: Props) {
             ↻ Start over — throw this run away
           </button>
         </p>
+        {/* FORK-7 W-2: the pause boundary — a Dispatch door at the
+            pick-it-back-up decision point (brief: files/FORK-7
+            Dispatch Doors - Build Brief - 2026-10-21.md). */}
+        <DispatchDoor />
       </div>
     );
   }
@@ -1490,7 +1684,7 @@ export default function QuizEngine(props: Props) {
           {gate === "loading"
             ? "Checking for a saved run…"
             : !user && ready
-              ? "⚠ You're not signed in on this device — your progress is kept in this browser only."
+              ? "⚠ You're not signed in on this device — your progress is kept in this browser only, where anyone using this browser can see and change it."
               : syncState === "saved"
                 ? runMode === "sim"
                   ? "✓ Progress saved to your account — the run will be waiting here, on any device. The clock won't: this Sim is on a hard deadline, and it keeps running while you're away."
@@ -1714,6 +1908,7 @@ export default function QuizEngine(props: Props) {
               />
             )}
           {cleanCitation(clientQuestion.citation) && (<p className="cite">Reference: {cleanCitation(clientQuestion.citation)}</p>)}
+          <DeltaMarkChip questionId={current.id} />
         </div>
       )}
       <div className="quiz-nav">
@@ -1758,6 +1953,11 @@ export default function QuizEngine(props: Props) {
         </p>
       )}
       {submitError && <p className="form-error">{submitError}</p>}
+      {/* FORK-7 W-1: the session-foot door — present from question 1
+          at the foot of the session card, below the work, never over
+          it (brief: files/FORK-7 Dispatch Doors - Build Brief -
+          2026-10-21.md). */}
+      <DispatchDoor />
     </div>
   );
 }

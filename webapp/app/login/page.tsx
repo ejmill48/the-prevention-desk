@@ -1,109 +1,34 @@
-"use client";
+import { connection } from "next/server";
+import LoginForm from "./LoginForm";
+import type { Metadata } from "next";
 
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
-import ResendConfirmation from "@/components/ResendConfirmation";
-import { useAuth } from "@/lib/auth";
-import { authHref, safeNext } from "@/lib/returnTo";
+/* Member/utility surface — noindex by class (SEO census, Oct 23, 2026;
+   the estate standard the /source/[questionId] page already sets). */
+export const metadata: Metadata = {
+  title: "Log In — The Prevention Desk",
+  robots: { index: false, follow: false },
+};
 
-export default function LoginPage() {
-  return (
-    <Suspense fallback={<p className="lede">Loading…</p>}>
-      <LoginForm />
-    </Suspense>
-  );
+
+/**
+ * Served-HTML cure (Site Panel Defect 3, Oct 22, 2026): this page used
+ * to be a client component whose useSearchParams Suspense fallback —
+ * a bare "Loading…" line — was the entire served HTML (0 forms, 0
+ * inputs). The /forgot-password page proved the estate standard: the
+ * real form ships in the served HTML and hydration enhances it.
+ * Awaiting connection() plus `export const instant = false` (below)
+ * makes this route render fully at request time — Cache Components
+ * otherwise refuses to prerender a runtime access outside Suspense —
+ * so the client form below server-renders in full (the Next docs'
+ * dynamic-rendering pattern for useSearchParams): labels, inputs,
+ * and submit are in the first paint on every device, JS or not.
+ */
+export default async function LoginPage() {
+  await connection();
+  return <LoginForm />;
 }
 
-function LoginForm() {
-  const { signIn, mode } = useAuth();
-  const router = useRouter();
-  const params = useSearchParams();
-  // Return intent (Tier Funnel A1): a buy surface's account gate lands
-  // here with ?next=<buy page>; a successful login resumes there, where
-  // the Buy button renders the live checkout. safeNext keeps it on-site.
-  const next = safeNext(params.get("next"));
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  // TS-L3-02: set when sign-in failed only because the email was never
-  // confirmed — the form then offers a confirmation resend for the
-  // address instead of leaving the user in an unexplained loop.
-  const [unconfirmedEmail, setUnconfirmedEmail] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-
-  async function onSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setBusy(true);
-    setError(null);
-    setUnconfirmedEmail(null);
-    const res = await signIn(email, password);
-    setBusy(false);
-    if (res.error) {
-      setError(res.error);
-      if (res.unconfirmedEmail) setUnconfirmedEmail(res.unconfirmedEmail);
-    } else {
-      router.push(next ?? "/profile");
-    }
-  }
-
-  return (
-    <section>
-      <form className="form-card" onSubmit={onSubmit}>
-        <h1>Log in</h1>
-        <p className="lede" style={{ fontSize: "1rem" }}>
-          Your library, your streaks, your scores — welcome back.
-        </p>
-        <div className="field">
-          <label htmlFor="email">Email</label>
-          <input
-            id="email"
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            autoComplete="email"
-            placeholder="you@example.com"
-          />
-        </div>
-        <div className="field">
-          <label htmlFor="password">Password</label>
-          <input
-            id="password"
-            type="password"
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            autoComplete="current-password"
-            placeholder="Your password"
-          />
-        </div>
-        {error && <p className="form-error">{error}</p>}
-        {unconfirmedEmail && <ResendConfirmation email={unconfirmedEmail} />}
-        <div style={{ marginTop: 20 }}>
-          <button type="submit" className="btn" disabled={busy}>
-            {busy ? "Logging in…" : "Log in"}
-          </button>
-        </div>
-        <p className="cite" style={{ marginTop: 16 }}>
-          Forgot it? <Link href="/forgot-password">Reset your password</Link>.
-        </p>
-        <p className="cite" style={{ marginTop: 8 }}>
-          New here? <Link href={authHref("/signup", next)}>Create a free account</Link> — it takes
-          an email and a password.
-          {next && " You'll come right back to what you were buying."}
-        </p>
-        <p className="cite" style={{ marginTop: 8 }}>
-          Already signed in, but the site is showing you as signed out? Reload the page once —
-          sessions refresh themselves, and one reload reconnects everything. No need to log in
-          again.
-        </p>
-        {mode === "dev" && (
-          <p className="cite">
-            Dev mode: accounts live in this browser only, until accounts activate at launch.
-          </p>
-        )}
-      </form>
-    </section>
-  );
-}
+// Cache Components: this route renders fully at request time
+// (blocking) so the form below server-renders in the first paint
+// instead of falling out of the prerender into a shell.
+export const instant = false;

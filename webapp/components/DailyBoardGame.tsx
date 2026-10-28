@@ -86,8 +86,8 @@ interface Props {
 
 const chip = (on: boolean): React.CSSProperties => ({
   minHeight: 48, padding: "10px 14px", borderRadius: 10, fontWeight: 600, cursor: "pointer",
-  border: "2px solid #22262A", background: on ? "#B3271E" : "#fff", color: on ? "#fff" : "inherit",
-  borderColor: on ? "#B3271E" : "#22262A",
+  border: "2px solid var(--ink)", background: on ? "#B3271E" : "#fff", color: on ? "#fff" : "inherit",
+  borderColor: on ? "#B3271E" : "var(--ink)",
 });
 
 export default function DailyBoardGame({ certOrder, certNames, todayDay, todayBoards, starters, archive }: Props) {
@@ -124,12 +124,12 @@ export default function DailyBoardGame({ certOrder, certNames, todayDay, todayBo
       {view === "archive" && archiveDay === null && (
         !archive ? (
           <div className="locknote">
-            🔒 The Daily Board archive is a PLUS shelf: every past board for your certification, playable,
+            🔒 The Daily Line-Up archive is a PLUS shelf: every past board for your certification, playable,
             from the launch day (October 20, 2026) forward. Today&apos;s board and the starter board stay free to members.
           </div>
         ) : (
           <div>
-            <p className="lede">Every board day since the launch epoch, newest first. Marks show only on this device.</p>
+            <p className="lede">Every board day since the launch epoch, newest first. Marks show only on this device — anyone who uses this browser can see and change them, and signing out clears them.</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 8, margin: "14px 0" }}>
               {(archive[cert] || []).map(({ day }) => {
                 const m = marks[`${cert}_d${day}`];
@@ -255,7 +255,7 @@ function BoardPlayInner({ board, cert, bk, title, onMark, saved, boardSig }: {
     for (let r = solveOrder.length; r < board.groups.length; r++) rows.push(BLANK.repeat(4));
     const date = bk === "starter" ? "Starter board" : dayStr(parseInt(bk.slice(1), 10));
     const certName = title.split(" — ")[0];
-    return `🧩 The Daily Board — ${certName} — ${date}\n${rows.join("\n")}${mistakes > 0 ? `\n${"✖".repeat(mistakes)}` : ""}`;
+    return `🧩 The Daily Line-Up — ${certName} — ${date}\n${rows.join("\n")}${mistakes > 0 ? `\n${"✖".repeat(mistakes)}` : ""}`;
   }
 
   return (
@@ -266,7 +266,7 @@ function BoardPlayInner({ board, cert, bk, title, onMark, saved, boardSig }: {
         prints its rule. Four mistakes end the board. No clock — the board waits for you.
       </p>
       {solveOrder.map((gi, i) => (
-        <div key={gi} style={{ border: "2px solid #22262A", borderRadius: 10, padding: "12px 14px", margin: "10px 0", background: "#F7F4EE" }}>
+        <div key={gi} style={{ border: "2px solid var(--ink)", borderRadius: 10, padding: "12px 14px", margin: "10px 0", background: "#F7F4EE" }}>
           <p>{COLORS[i % 4].repeat(4)} <b>{board.groups[gi].t}</b></p>
           <p>{board.groups[gi].items.join(" · ")}</p>
           <p>{board.groups[gi].r} <span style={{ color: "var(--slate)", fontSize: ".88em" }}>{board.groups[gi].cite}</span></p>
@@ -274,7 +274,7 @@ function BoardPlayInner({ board, cert, bk, title, onMark, saved, boardSig }: {
       ))}
       {status === "lost" && board.groups.map((g, gi) => (
         locked.includes(gi) ? null : (
-          <div key={gi} style={{ border: "2px solid #22262A", borderRadius: 10, padding: "12px 14px", margin: "10px 0", background: "#F7F4EE" }}>
+          <div key={gi} style={{ border: "2px solid var(--ink)", borderRadius: 10, padding: "12px 14px", margin: "10px 0", background: "#F7F4EE" }}>
             <p>{BLANK.repeat(4)} <b>{g.t}</b></p>
             <p>{g.items.join(" · ")}</p>
             <p>{g.r} <span style={{ color: "var(--slate)", fontSize: ".88em" }}>{g.cite}</span></p>
@@ -289,7 +289,7 @@ function BoardPlayInner({ board, cert, bk, title, onMark, saved, boardSig }: {
               return (
                 <button key={it} aria-pressed={on} onClick={() => {
                   setSel((s) => (s.includes(it) ? s.filter((x) => x !== it) : s.length < board.groups[0].items.length ? [...s, it] : s));
-                }} style={{ minHeight: 52, padding: 12, borderRadius: 10, border: "2px solid #22262A", fontWeight: 600, cursor: "pointer", background: on ? "#22262A" : "#fff", color: on ? "#F7F4EE" : "inherit" }}>
+                }} style={{ minHeight: 52, padding: 12, borderRadius: 10, border: "2px solid var(--ink)", fontWeight: 600, cursor: "pointer", background: on ? "var(--ink)" : "#fff", color: on ? "#F7F4EE" : "inherit" }}>
                   {it}
                 </button>
               );

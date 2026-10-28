@@ -83,8 +83,12 @@ export default function LabSequencer({ pack }: { pack: LabPack }) {
     }
   }
   function answerOrder(sid: string) {
-    if (!st) return;
-    const draft: OrderState = { i: st.i, misses: st.misses.slice() };
+    /* Compose from stRef (kept synchronously current by every write), not
+     * the render-scope st: two picks inside one JS task must compose the
+     * way two member picks do (stale-closure cure, census S-2). */
+    const cur = stRef.current;
+    if (!cur) return;
+    const draft: OrderState = { i: cur.i, misses: cur.misses.slice() };
     const res = orderAnswer(draft, steps, sid);
     stRef.current = draft; setSt(draft);
     lsSet(LS_RUN + ":" + pack.id, { order: draft });
@@ -107,7 +111,7 @@ export default function LabSequencer({ pack }: { pack: LabPack }) {
     if (!expired && modeRef.current === "timed") r.timedBest = steps.length;
     if (!expired) { recSet(pack.id, r); setRec(r); }
     setSummary({
-      title: expired ? "Time. The clock is part of the drill — pace is a Desk Check habit, not a verdict."
+      title: expired ? "Time. The clock is part of the drill — pace is a Tool Roll habit, not a verdict."
         : clean ? "Sequence clean — every step in order, first try." : "Sequence complete.",
       body: expired ? "You placed " + (s ? s.i : 0) + " of " + steps.length + " steps. "
         : s && s.misses.length ? s.misses.length + " step" + (s.misses.length === 1 ? "" : "s") + " needed a second look — those are in your review queue for tomorrow. "

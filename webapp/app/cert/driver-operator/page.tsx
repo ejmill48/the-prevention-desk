@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import ProfileDoorLink from "@/components/ProfileDoorLink";
 import Link from "next/link";
+import TrackCoin from "@/components/TrackCoin";
+import CertCover, { coverFor } from "@/components/CertCover";
+import DoorRow from "@/components/DoorRow";
+import { ScenicBand } from "@/components/ScenicBand";
+import PathwayDevice from "@/components/PathwayDevice";
 
 /**
  * Driver/Operator desk — IN DEVELOPMENT (Eric's ruling, Oct 17, 2026).
@@ -21,16 +26,29 @@ import Link from "next/link";
  */
 export const metadata: Metadata = {
   title: "Driver/Operator — The Prevention Desk",
+  alternates: { canonical: "/cert/driver-operator" },
+  openGraph: {
+    title: "Driver/Operator — The Prevention Desk",
+    description: "Driver/Operator under NFPA 1010 — the apparatus-operator credential: what it is, who tests for it, and how certification actually happens. The desk is open and its Lab packs are live.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Driver/Operator — The Prevention Desk" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Driver/Operator — The Prevention Desk",
+    description: "Driver/Operator under NFPA 1010 — the apparatus-operator credential: what it is, who tests for it, and how certification actually happens. The desk is open and its Lab packs are live.",
+    images: ["/og-image.png"],
+  },
   description:
-    "Driver/Operator under NFPA 1010 — the apparatus-operator credential: what it is, who tests for it, and how certification actually happens. The desk is open and its Lab packs are live; its written bank is in development.",
+    "Driver/Operator under NFPA 1010 — the apparatus-operator credential: what it is, who tests for it, and how certification actually happens. The desk is open and its Lab packs are live.",
 };
 
 export default function DriverOperatorPage() {
   return (
     <>
       <div className="hero">
+        <PathwayDevice pathway="firefighter" />
         <p className="qotd-domain" style={{ color: "#ffd9a0" }}>
-          NFPA 1010 · Certification desk — written bank in development
+          NFPA 1010 · Certification desk
         </p>
         <h1>Driver/Operator</h1>
         <p className="lede">
@@ -38,6 +56,10 @@ export default function DriverOperatorPage() {
           flowing water from it. Driver/Operator is the promotion-track rung of the
           firefighter ladder — and the Desk is building it Pumper-first.
         </p>
+        {/* S-4 (Family Law 5): roadmap cert — no adopted emblem cover
+            exists yet, so the fire coin is its track mark in the hero
+            until its roadmap emblem exists. */}
+        {coverFor("driver-operator") ? <CertCover slug="driver-operator" /> : <TrackCoin slug="driver-operator" />}
       </div>
 
       <div className="strip" aria-label="Desk facts">
@@ -48,7 +70,26 @@ export default function DriverOperatorPage() {
         <span>Certification runs through your state / AHJ process</span>
       </div>
 
-      <section>
+      {/* DoorRow (Organization Pass, Oct 21, 2026): the desk door-index
+          strip (Oct 19 P2 pattern) for the standalone desks. */}
+      <DoorRow
+        label="On this desk"
+        doors={[
+          { href: "#certification", label: "The certification" },
+          { href: "#practicals", label: "Practicals" },
+          { href: "#lab", label: "Training Lab" },
+          { href: "#dispatch", label: "Ask the Desk" },
+          { href: "#next", label: "Next on your pathway" },
+        ]}
+      />
+      {/* GEN-12 scenic band (placement of record, Oct 25, 2026): the
+          pump panel is this desk's instrument wall. */}
+      <ScenicBand
+        plate="g12-01-pump-panel"
+        alt="Close-up of a fire engine pump panel: three round pressure gauges with chrome bezels and cream faces, brass valve bodies, and a deep-red valve wheel, wet with droplets in warm work light."
+        caption="The pump panel — pressures, valves, and intakes. The driver/operator's whole job, at a glance."
+      />
+      <section id="certification">
         <h2>What this certification is</h2>
         <p className="lede" style={{ maxWidth: 680 }}>
           Driver/Operator is the apparatus-operator credential family — and it has two
@@ -118,7 +159,7 @@ export default function DriverOperatorPage() {
         </p>
       </section>
 
-      <section style={{ paddingTop: 0 }}>
+      <section id="practicals" style={{ paddingTop: 0 }}>
         <h2>Practicals</h2>
         <p className="lede" style={{ maxWidth: 680 }}>
           Driver/Operator carries the most physical practical the Desk covers — three skill
@@ -133,8 +174,7 @@ export default function DriverOperatorPage() {
           evaluator at each station, with Candidate/Equipment Stop Safety fields on every
           sheet. In Washington, skills are evaluated inside the course and host-entity
           model the packet serves; your state&apos;s construction may differ — the shape,
-          demonstrate it on the apparatus, does not. The Desk&apos;s Skill Sheets for this
-          desk are in development.
+          demonstrate it on the apparatus, does not.
         </p>
         <p style={{ marginTop: 14 }}>
           Every desk&apos;s hands-on half, gathered in one place:{" "}
@@ -142,7 +182,7 @@ export default function DriverOperatorPage() {
         </p>
       </section>
 
-      <section style={{ paddingTop: 0 }}>
+      <section id="lab" style={{ paddingTop: 0 }}>
         <h2>🧪 Training Lab — apparatus labeling, live now</h2>
         <article className="card acc-do">
           <h3>Label the apparatus you&apos;ll be examined on</h3>
@@ -151,8 +191,8 @@ export default function DriverOperatorPage() {
             packets (LAB-K pairings): <b>pump-panel labeling</b> (Pumper packet, form
             3000-420-113), <b>aerial-device labeling</b> (form 3000-420-231, sheets 9–12),{" "}
             <b>mobile water supply labeling</b> (form 3000-420-227, sheets 7–11), and the{" "}
-            <b>water-shuttle sequencer</b> (sheets 9–11). They live in the PLUS library
-            while the full D/O desk — banks and packets — builds; structured practice for
+            <b>water-shuttle sequencer</b> (sheets 9–11). They live in the PLUS library;
+            structured practice for
             the named sheets, never an evaluation, sign-off, or readiness verdict.
           </p>
           <p style={{ marginTop: 12 }}>
@@ -161,48 +201,33 @@ export default function DriverOperatorPage() {
         </article>
       </section>
 
-      <section style={{ paddingTop: 0 }}>
-        <h2>🎓 Ask the Desk — the Desk&apos;s tutor</h2>
+      <section id="dispatch" style={{ paddingTop: 0 }}>
+        <h2>🎓 Talk to Dispatch — the Desk&apos;s tutor</h2>
         <div className="card" style={{ marginTop: 16 }}>
           <h3>Stuck on why an answer is right?</h3>
           <p>
-            <b>Ask the Desk</b> teaches only from the Desk&apos;s own questions, guides, and
-            glossary, shows the code section behind every answer, and re-reads your Desk
-            Check after each run. Free members get a taste; packet owners get a tutor for
-            their exam; PLUS gets the full coach.
+            <b>Talk to Dispatch</b> teaches only from the Desk&apos;s own questions, guides, and
+            glossary, shows the code section behind every answer wherever a code section governs, and re-reads your Desk
+            Check after each run. Free members get a taste on the six banked desks; packet
+            owners get a tutor for their exam; PLUS gets the full coach. Dispatch teaches
+            from the Desk&rsquo;s question banks; this desk&rsquo;s practice lives in the
+            Lab packs above.
           </p>
           <p>
             <ProfileDoorLink className="btn" href="/profile#ask-the-desk">
-              Ask the Desk →
+              Talk to Dispatch →
             </ProfileDoorLink>
           </p>
         </div>
       </section>
 
-      <section style={{ paddingTop: 0 }}>
-        <h2>The written bank is in development</h2>
-        <article className="card acc-do">
-          <span className="status">Written bank in development</span>
-          <h3>Driver/Operator study guide &amp; practice bank — in development</h3>
-          <p>
-            This desk&apos;s written bank is in development; there is nothing to buy here yet —
-            the Lab packs above are live today. The General +
-            Pumper study guide and practice bank are being written to the same standard as
-            our live banks — original questions, the standard cited on every rationale,
-            worked hydraulics solved step by step, accuracy-reviewed before a single one
-            ships. Joining the Desk List gets you the launch notice the day the bank
-            opens and first access when the banks ship — plus the free Daily Size-Up
-            from the live desks in the meantime. The Desk&apos;s Driver/Operator build
-            order: General + Pumper first — the pair Washington examines together — then
-            Aerial.
-          </p>
-          <p style={{ marginTop: 12 }}>
-            <Link className="btn" href="/signup">
-              Join the Desk List
-            </Link>
-          </p>
-        </article>
-      </section>
+      {/* LAUNCH STATE (Gate-Off Readiness Ledger, Oct 26, 2026;
+          census item 13): the "written bank is in development"
+          section stood here — a promise of a bank that doesn't exist
+          yet. It is REMOVED at gate-off under the Completeness Law;
+          the desk presents its Lab packs and practicals, which are
+          real. The bank build is a post-launch program; the section
+          returns when a bank exists to sell. */}
 
       <section style={{ paddingTop: 0 }}>
         <h2>⏱ Ten minutes or less — a complete session</h2>
@@ -232,7 +257,7 @@ export default function DriverOperatorPage() {
         </div>
       </section>
 
-      <section style={{ paddingTop: 0 }}>
+      <section id="next" style={{ paddingTop: 0 }}>
         <h2>Next on your pathway</h2>
         <p className="lede" style={{ maxWidth: 680 }}>
           Driver/Operator stands after <Link href="/cert/ff2">Firefighter 2</Link> on the

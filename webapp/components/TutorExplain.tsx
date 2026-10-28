@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { SourceChips } from "@/components/AskTheDesk";
+import type { AnswerSource } from "@/lib/tutor/scope-line";
 
 /**
  * Explain-this (spec §3 Step 6): the tutor's deeper teaching pass on one
@@ -12,7 +14,13 @@ import { useState } from "react";
 type State =
   | { kind: "idle" }
   | { kind: "loading" }
-  | { kind: "shown"; text: string; citation: string | null }
+  | {
+      kind: "shown";
+      text: string;
+      citation: string | null;
+      scopeLine?: string;
+      sources?: AnswerSource[];
+    }
   | { kind: "signin" }
   | { kind: "locked"; text: string }
   | { kind: "unavailable"; text: string };
@@ -32,9 +40,17 @@ export default function TutorExplain({ questionId }: { questionId: string }) {
         explanation?: string;
         citation?: string | null;
         error?: string;
+        scopeLine?: string;
+        sources?: AnswerSource[];
       };
       if (res.status === 200 && data.explanation) {
-        setState({ kind: "shown", text: data.explanation, citation: data.citation ?? null });
+        setState({
+          kind: "shown",
+          text: data.explanation,
+          citation: data.citation ?? null,
+          scopeLine: data.scopeLine,
+          sources: data.sources,
+        });
       } else if (res.status === 401) {
         setState({ kind: "signin" });
       } else if (res.status === 403) {
@@ -59,11 +75,13 @@ export default function TutorExplain({ questionId }: { questionId: string }) {
   if (state.kind === "shown") {
     return (
       <div className="tutor-explain" aria-live="polite">
-        <p className="tutor-tag">🎓 Ask the Desk — tutor explanation</p>
+        <p className="tutor-tag">🎓 Talk to Dispatch — tutor explanation</p>
         {state.text.split("\n\n").map((para, i) => (
           <p key={i}>{para}</p>
         ))}
         {state.citation && <p className="cite">Reference: {state.citation}</p>}
+        {state.sources && <SourceChips sources={state.sources} />}
+        {state.scopeLine && <p className="tutor-scope">{state.scopeLine}</p>}
       </div>
     );
   }
@@ -85,7 +103,7 @@ export default function TutorExplain({ questionId }: { questionId: string }) {
       onClick={() => void ask()}
       disabled={state.kind === "loading"}
     >
-      {state.kind === "loading" ? "Asking the Desk…" : "🎓 Explain this — Ask the Desk"}
+      {state.kind === "loading" ? "Asking Dispatch…" : "🎓 Explain this — Talk to Dispatch"}
     </button>
   );
 }

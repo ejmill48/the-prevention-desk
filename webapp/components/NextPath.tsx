@@ -34,7 +34,7 @@ const BODIES: Record<CertSlug, ReactNode> = {
       <Link href="/cert/hazmat-operations">Hazmat Operations</Link> (desks open — paid
       packets in development) and <Link href="/cert/emt">NREMT EMT</Link>. Prevention-bound
       after this? The Inspector Pathway opens at{" "}
-      <Link href="/cert/fi1">ICC Fire Inspector 1</Link>. Its first step is free: the
+      <Link href="/cert/fi1">ICC Fire Inspector I</Link>. Its first step is free: the
       15-question FI-I sample — then the $59 Guide when you are ready.
     </p>
   ),
@@ -45,7 +45,7 @@ const BODIES: Record<CertSlug, ReactNode> = {
       <Link href="/cert/hazmat-awareness">Hazmat Awareness</Link> and{" "}
       <Link href="/cert/hazmat-operations">Hazmat Operations</Link> (desks open — paid
       packets in development). Prevention-bound? The Inspector Pathway opens at{" "}
-      <Link href="/cert/fi1">ICC Fire Inspector 1</Link> — free sample first, Guide $59 when
+      <Link href="/cert/fi1">ICC Fire Inspector I</Link> — free sample first, Guide $59 when
       you climb.
     </p>
   ),
@@ -78,7 +78,7 @@ const BODIES: Record<CertSlug, ReactNode> = {
       The Certified Fire Inspector (NFPA 1030) is NFPA&apos;s inspector credential — a
       separate credential from the ICC rungs, not the top of their ladder: you can sit it on a
       high-school diploma. Newer inspectors often build the ICC foundation first:{" "}
-      <Link className="doorlink" href="/cert/fi1">ICC Fire Inspector 1 →</Link>{" "}
+      <Link className="doorlink" href="/cert/fi1">ICC Fire Inspector I →</Link>{" "}
       <Link className="doorlink" href="/cert/fi2">ICC Fire Inspector 2 →</Link> Start with
       one packet: the FI-I sample is free and its Study Guide is $59.
     </p>

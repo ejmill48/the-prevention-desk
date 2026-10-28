@@ -8,9 +8,9 @@
  * the cross-session spaced queue; runs autosave and resume. Same
  * localStorage keys as the site/app engines, so progress carries across
  * the Desk's surfaces on one device. Scoring via lib/lab-core —
- * deterministic, Desk Check language only, never pass/fail.
+ * deterministic, Tool Roll language only, never pass/fail.
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import type { LabPack, LabPart } from "@/lib/lab-data";
 import {
   drillAnswer, drillStart, mastered, scoreCloser, scoreNameRun, shuffle,
@@ -176,9 +176,10 @@ export default function LabLabeling({ pack }: { pack: LabPack }) {
 
   function onHot(partId: string) {
     const p = partById[partId];
-    if (mode === "learn") { setLearnSel(partId); setSummary(null); return; }
-    if ((mode === "drill" || mode === "timed") && run) {
-      const draft: DrillState = { queue: run.queue.slice(), requeued: { ...run.requeued }, misses: run.misses.slice(), found: run.found.slice() };
+    if (modeRef.current === "learn") { setLearnSel(partId); setSummary(null); return; }
+    const cur = runRef.current;
+    if ((modeRef.current === "drill" || modeRef.current === "timed") && cur) {
+      const draft: DrillState = { queue: cur.queue.slice(), requeued: { ...cur.requeued }, misses: cur.misses.slice(), found: cur.found.slice() };
       const res = drillAnswer(draft, partId);
       if (res.correct) {
         setFeed("✓ " + p.name + " — " + p.fn);
@@ -191,6 +192,39 @@ export default function LabLabeling({ pack }: { pack: LabPack }) {
       saveRun();
       if (res.finished) finishDrill(false);
     }
+  }
+  /* L-1 cure (coordinate-input census, 2026-10-27): the hotspot hitboxes
+   * (11% of stage width, 44px floor) overlap on dense diagrams, so the
+   * button that receives a press at a part's center can be a NEIGHBOR
+   * whose hitbox covers that center — the pressed part is then
+   * unselectable at its own center. A coordinate-bearing press (mouse /
+   * touch: detail > 0) is resolved here to the part whose anchor is
+   * nearest the press point, mapped into viewBox space through the
+   * stage's own rect (segment zoom included), guarded to the receiving
+   * button's hit radius — a press on a part's center therefore selects
+   * THAT part at any viewport. Coordinate-less activation (keyboard
+   * Enter/Space, synthetic .click()) carries detail 0 and no point: the
+   * receiving button's own part stands, exactly as before. */
+  function onHotPress(partId: string, e: ReactMouseEvent<HTMLButtonElement>) {
+    if (e.detail > 0) {
+      const inner = e.currentTarget.closest(".labinner");
+      if (inner) {
+        const ir = inner.getBoundingClientRect();
+        const br = e.currentTarget.getBoundingClientRect();
+        if (ir.width > 0 && ir.height > 0) {
+          const vx = ((e.clientX - ir.left) / ir.width) * vb[2];
+          const vy = ((e.clientY - ir.top) / ir.height) * vb[3];
+          let best = partId, bestD = Infinity;
+          for (const q of parts) {
+            const d = Math.max(Math.abs(q.x - vx), Math.abs(q.y - vy));
+            if (d < bestD) { bestD = d; best = q.id; }
+          }
+          const half = (br.width / 2 / ir.width) * vb[2];
+          if (bestD <= half) { onHot(best); return; }
+        }
+      }
+    }
+    onHot(partId);
   }
   function finishDrill(expired: boolean) {
     stopTimer(); setTimedLeft(null);
@@ -205,7 +239,7 @@ export default function LabLabeling({ pack }: { pack: LabPack }) {
         r.timedBest = found; r.timedMisses = misses; recSet(pack.id, r); setRec(r);
       }
       setSummary({
-        title: expired ? "Time. The clock is part of the drill — pace is a Desk Check habit, not a verdict." : "Timed run complete.",
+        title: expired ? "Time. The clock is part of the drill — pace is a Tool Roll habit, not a verdict." : "Timed run complete.",
         body: found + " parts found, " + misses + " miss" + (misses === 1 ? "" : "es") + ". Personal bests only — this never leaves your device as a ranking.",
       });
     } else {
@@ -291,7 +325,7 @@ export default function LabLabeling({ pack }: { pack: LabPack }) {
             <button key={p.id} type="button" className="labhot"
               style={{ left: `${(p.x / vb[2]) * 100}%`, top: `${(p.y / vb[3]) * 100}%` }}
               aria-label={mode === "learn" ? p.name : mode === "drill" || mode === "timed" ? "Part marker" : "Highlighted part"}
-              onClick={() => onHot(p.id)}>
+              onClick={(e) => onHotPress(p.id, e)}>
               <span className={"labdot" + (run && run.found.includes(p.id) ? " found" : "") + (targetId === p.id ? " target" : "")} />
             </button>
           ))}

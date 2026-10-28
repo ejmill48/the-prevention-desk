@@ -7,6 +7,18 @@ import { getServerAccess } from "@/lib/entitlements.server";
 
 export const metadata: Metadata = {
   title: "Code Calculators — The Prevention Desk",
+  alternates: { canonical: "/calculators" },
+  openGraph: {
+    title: "Code Calculators — The Prevention Desk",
+    description: "Occupant load & exits, extinguisher sizing, and sprinkler coverage — the code math the exams love, worked step by step with citations. A study tool: verify against the current code.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Code Calculators — The Prevention Desk" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Code Calculators — The Prevention Desk",
+    description: "Occupant load & exits, extinguisher sizing, and sprinkler coverage — the code math the exams love, worked step by step with citations. A study tool: verify against the current code.",
+    images: ["/og-image.png"],
+  },
   description:
     "Occupant load & exits, extinguisher sizing, and sprinkler coverage — the code math the exams love, worked step by step with citations. A study tool: verify against the current code.",
 };

@@ -41,7 +41,7 @@ export default function CountdownPlan({
         <h3>🗓️ Set your exam date — we&apos;ll build your day-by-day countdown</h3>
         <p>
           The plan builds from the day you set: the blueprint domains in rotation at the
-          published Desk Check pace, measured runs across the last three study days, exam
+          published Tool Roll pace, measured runs across the last three study days, exam
           eve kept light — every study day dated and counted down to the exam. No date
           yet, no plan — the countdown starts when the day is real.
         </p>
@@ -107,7 +107,7 @@ export default function CountdownPlan({
         {plan.startDomain
           ? `The rotation starts at ${plan.startDomain} — your weakest measured domain — and cycles the blueprint from there.`
           : "The rotation takes the blueprint domains in order."}{" "}
-        The last three study days before exam eve are measured runs — the runs the Desk Check
+        The last three study days before exam eve are measured runs — the runs the Tool Roll
         reads.
       </p>
       {plan.shortRunway && plan.studyDays > 0 && (

@@ -1,8 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import DoorRow from "@/components/DoorRow";
+import OralBoardRecorder from "@/components/OralBoardRecorder";
 
 export const metadata: Metadata = {
   title: "Interviews — The Oral Board",
+  alternates: { canonical: "/profession/success/interviews" },
+  openGraph: {
+    title: "Interviews — The Oral Board",
+    description: "The oral board, prepared like an exam: what panels score, an answer structure that works, question families with an original worked example, and a 12-prompt practice set with a self-scoring rubric.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Interviews — The Oral Board" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Interviews — The Oral Board",
+    description: "The oral board, prepared like an exam: what panels score, an answer structure that works, question families with an original worked example, and a 12-prompt practice set with a self-scoring rubric.",
+    images: ["/og-image.png"],
+  },
   description:
     "The oral board, prepared like an exam: what panels score, an answer structure that works, question families with an original worked example, and a 12-prompt practice set with a self-scoring rubric.",
 };
@@ -32,7 +46,21 @@ export default function InterviewsPage() {
           with a knowable pattern, and it rewards preparation exactly like an exam does.
         </p>
       </section>
-      <section style={{ paddingTop: 0 }}>
+      {/* DoorRow (Organization Pass, Oct 21, 2026): the oral-board page's rooms get named doors (P12 pattern). */}
+      <DoorRow
+        label="On this page"
+        doors={[
+          { href: "#what-it-is", label: "What an oral board is" },
+          { href: "#scoring", label: "What panels actually score" },
+          { href: "#answer-structure", label: "An answer structure that works" },
+          { href: "#question-families", label: "Question families" },
+          { href: "#prepare", label: "Prepare like it matters" },
+          { href: "#day-of", label: "Day of, and after" },
+          { href: "#record", label: "Record an answer" },
+          { href: "#practice-set", label: "The practice set" },
+        ]}
+      />
+      <section id="what-it-is" style={{ paddingTop: 0 }}>
         <h2>What an oral board is</h2>
         <p>
           In the common pattern, you sit before a panel — typically officers from the
@@ -45,7 +73,7 @@ export default function InterviewsPage() {
           criteria, not to a feeling.
         </p>
       </section>
-      <section style={{ paddingTop: 0 }}>
+      <section id="scoring" style={{ paddingTop: 0 }}>
         <h2>What panels actually score</h2>
         <div className="cards">
           <article className="card"><h3>Communication</h3><p>Can you say a clear thing in order, at a length that respects the clock? Rambling reads as unclear thinking; one-word answers read as nothing to score.</p></article>
@@ -55,7 +83,7 @@ export default function InterviewsPage() {
           <article className="card"><h3>Composure</h3><p>The board is mildly stressful on purpose. Steady, organized, and human beats polished and brittle.</p></article>
         </div>
       </section>
-      <section style={{ paddingTop: 0 }}>
+      <section id="answer-structure" style={{ paddingTop: 0 }}>
         <h2>An answer structure that works</h2>
         <p>
           For experience and scenario questions, build every answer the same way:{" "}
@@ -87,7 +115,7 @@ export default function InterviewsPage() {
           </p>
         </article>
       </section>
-      <section style={{ paddingTop: 0 }}>
+      <section id="question-families" style={{ paddingTop: 0 }}>
         <h2>Question families</h2>
         <p>
           Departments write their own questions, and no honest page can give you theirs —
@@ -98,7 +126,7 @@ export default function InterviewsPage() {
           is written to the families, in the Desk&apos;s own words.
         </p>
       </section>
-      <section style={{ paddingTop: 0 }}>
+      <section id="prepare" style={{ paddingTop: 0 }}>
         <h2>Prepare like it matters</h2>
         <p>
           Research the department the way you&apos;d want a candidate to research yours: its
@@ -110,7 +138,7 @@ export default function InterviewsPage() {
           re-reads.
         </p>
       </section>
-      <section style={{ paddingTop: 0 }}>
+      <section id="day-of" style={{ paddingTop: 0 }}>
         <h2>Day of, and after</h2>
         <p>
           Arrive early, dressed to the standard the department models, with copies of your
@@ -122,7 +150,26 @@ export default function InterviewsPage() {
           position is information, not a verdict on your worth.
         </p>
       </section>
-      <section style={{ paddingTop: 0 }}>
+      {/* Recorded practice (AI Oral Board, practice door; D-OB-1,
+          Oct 27, 2026): the recorded mode beside the text practice
+          set. The component carries the whole flow — consent gate
+          before the microphone exists, the question spoken and
+          shown, in-browser recording, hear-yourself-first playback,
+          on-device transcription, the correction step, and the
+          save to the Interview History shelf in My Career. */}
+      <section id="record" style={{ paddingTop: 0 }}>
+        <h2>Record an answer — hear yourself, in your own words</h2>
+        <p>
+          The page above says it plainly: record yourself; the first honest playback teaches
+          more than ten silent re-reads. This is that recorder, inside your portal. Your
+          recordings live on your Interview History shelf in{" "}
+          <Link href="/profile#professional-record">My Career</Link> — playback there is
+          in-portal only, and coaching, when it runs, reads the transcript you correct: the
+          words, never the voice.
+        </p>
+        <OralBoardRecorder />
+      </section>
+      <section id="practice-set" style={{ paddingTop: 0 }}>
         <h2>The practice set — original prompts, scored by you</h2>
         <p>
           Work these out loud, timed, on the structure above. These are the Desk&apos;s

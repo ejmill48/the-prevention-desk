@@ -12,6 +12,7 @@ import {
   type LibraryItemType,
 } from "@/lib/library";
 import { formatReviewDate } from "@/lib/reviewed";
+import { LoadingShape } from "@/components/LoadingDoor";
 import type { CertSlug } from "@/lib/types";
 
 /**
@@ -91,7 +92,9 @@ export default function LibraryClient({ items }: { items: LibraryItem[] }) {
     }
   }
 
-  if (!ready) return <p className="lede">Stand by — loading your library…</p>;
+  // AV-8 / O1-20: shaped skeleton under the page's own header (search
+  // field + shelf cards), not a bare loading line.
+  if (!ready) return <LoadingShape shape="library" note="Stand by — loading your library…" />;
 
   if (!user) {
     return (
@@ -193,7 +196,7 @@ export default function LibraryClient({ items }: { items: LibraryItem[] }) {
       ) : (
         <div className="cards">
           {shown.map((item) => {
-            const access = itemAccess(item, ownedSlugs, plus);
+            const access = itemAccess(item, ownedSlugs, plus, entitlements);
             const isFav = favorites.has(item.key);
             const reviewDate = item.bankReview ? formatReviewDate(item.bankReview.date) : null;
             return (

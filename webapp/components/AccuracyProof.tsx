@@ -108,9 +108,11 @@ export default function AccuracyProof({ evidence }: { evidence: AccuracyEvidence
         <span className="status">Accuracy</span>
         <h3>Checked against the 2021 editions.</h3>
         <p>
-          Every rationale in this bank carries its citation — the code section or standard
-          behind the answer — and every citation was verified against the 2021 IFC and 2021
-          IBC before this bank shipped. Sitting the 2024 code-year Exam 66 instead? See{" "}
+          Every rationale in this bank carries its citation wherever a code section governs
+          — the code section or standard behind the answer — and every citation was verified
+          against the 2021 IFC and 2021 IBC before this bank shipped. The handful that test
+          practice and terminology carry none, rather than one we couldn&apos;t stand behind.
+          Sitting the 2024 code-year Exam 66 instead? See{" "}
           <Link href="#edition-tab">which code year to book</Link> before you buy.
         </p>
         {line && <p style={{ marginTop: 8 }}>{line}</p>}
@@ -122,9 +124,11 @@ export default function AccuracyProof({ evidence }: { evidence: AccuracyEvidence
       <span className="status">Accuracy</span>
       <h3>Checked against the current standard.</h3>
       <p>
-        Every rationale in this bank carries its citation — the code section, the standard, or
-        the clinical guideline behind the answer — and every citation was verified against the
-        current edition before this bank shipped.
+        Every rationale in this bank carries its citation wherever a code section governs —
+        the code section, the standard, or the clinical guideline behind the answer — and
+        every citation was verified against the current edition before this bank shipped.
+        The handful that test practice and terminology carry none, rather than one we
+        couldn&apos;t stand behind.
       </p>
       {line && <p style={{ marginTop: 8 }}>{line}</p>}
     </div>

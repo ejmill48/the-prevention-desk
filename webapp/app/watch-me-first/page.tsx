@@ -17,6 +17,18 @@ import WatchMeFirst from "@/components/WatchMeFirst";
  */
 export const metadata: Metadata = {
   title: "Watch Me First — The Prevention Desk",
+  alternates: { canonical: "/watch-me-first" },
+  openGraph: {
+    title: "Watch Me First — The Prevention Desk",
+    description: "Watch an expert work the call, thinking out loud — predict at the freezes, then supply the reasoning, then the actions, then run it alone.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Watch Me First — The Prevention Desk" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Watch Me First — The Prevention Desk",
+    description: "Watch an expert work the call, thinking out loud — predict at the freezes, then supply the reasoning, then the actions, then run it alone.",
+    images: ["/og-image.png"],
+  },
   description:
     "Watch an expert work the call, thinking out loud — predict at the freezes, then supply the reasoning, then the actions, then run it alone.",
 };

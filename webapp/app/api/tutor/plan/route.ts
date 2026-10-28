@@ -8,7 +8,7 @@ import { makePlan, tutorRuntime } from "@/lib/tutor/service";
 export async function POST(req: Request) {
   const rt = await tutorRuntime();
   if (!rt.access.user) {
-    return NextResponse.json({ error: "Sign in to ask the Desk." }, { status: 401 });
+    return NextResponse.json({ error: "Sign in to talk to Dispatch." }, { status: 401 });
   }
   let body: { cert?: unknown };
   try {

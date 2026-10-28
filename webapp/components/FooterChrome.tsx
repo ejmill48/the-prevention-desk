@@ -4,13 +4,14 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { usePathname } from "next/navigation";
 import FooterJoinLink from "@/components/FooterJoinLink";
+import RefundShortForm from "@/components/RefundShortForm";
 import { isCornerPath } from "@/lib/corner";
 
 /**
  * The footer's commerce block: the product/cert link row and the
  * refund-policy fine line. Isolated as a client component so the
  * Corner stand-down happens in RENDER CODE (Sweep #2 L6-01, the FC-08
- * standard): on Mental Health Corner routes none of this is rendered
+ * standard): on Mental Health Briefing routes none of this is rendered
  * — not the links, not the join link, not the refund line — and the
  * layout's Suspense fallback is null, so prerendered Corner HTML
  * ships none of it either. The footer's non-commerce lines (brand,
@@ -58,9 +59,7 @@ function FooterCommerce() {
       <p className="fine">
         Original practice questions written to the official exam blueprints — never copied
         from live exams, and no result is guaranteed. Exam names and marks belong to ICC,
-        NFPA, and NREMT. Refund policy: full refund within 14 days if never
-        accessed; once accessed, sales are final — except a broken file or an
-        accidental double charge, which we always fix or refund.
+        NFPA, and NREMT. <RefundShortForm />
       </p>
     </>
   );

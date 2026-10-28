@@ -10,10 +10,39 @@ export function generateStaticParams() {
   return CERT_ORDER.map((cert) => ({ cert }));
 }
 
+/* The free sample door is a public, sitemap-listed surface — it carries
+   its own title/description/canonical per cert (SEO census, Oct 23,
+   2026); the member system behind it (sim, ibc, system…) noindexes
+   itself page by page. */
+export async function generateMetadata(props: PageProps<"/practice/[cert]">) {
+  const { cert } = await props.params;
+  if (!isCertSlug(cert)) return {};
+  const info = CERTS[cert];
+  const pName = info.productName ?? info.name;
+  return {
+    title: `${pName} — Free Sample Practice — The Prevention Desk`,
+    description: `The free sample for ${info.name}: 15 original practice questions drawn from the Desk's bank, graded on the spot with the source citation and why each wrong answer is wrong. No account needed.`,
+    alternates: { canonical: `/practice/${cert}` },
+    openGraph: {
+      title: `${pName} — Free Sample Practice — The Prevention Desk`,
+      description: `The free sample for ${info.name}: 15 original practice questions drawn from the Desk's bank, graded on the spot with the source citation and why each wrong answer is wrong. No account needed.`,
+      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: `${pName} — Free Sample Practice — The Prevention Desk` }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${pName} — Free Sample Practice — The Prevention Desk`,
+      description: `The free sample for ${info.name}: 15 original practice questions drawn from the Desk's bank, graded on the spot with the source citation and why each wrong answer is wrong. No account needed.`,
+      images: ["/og-image.png"],
+    },
+  };
+}
+
 /**
- * The free sample: 15 questions drawn proportionally from the cert's bank.
- * Free content grades client-side with immediate feedback — the answers for
- * these 15 are public by design (they're the lead magnet).
+ * The free sample: the cert's pinned 15-question pack (SAMPLE_PACK_IDS
+ * in lib/questions.ts — the delivered set of record, identical on every
+ * surface; Eric's fixed-pack ruling, Oct 23, 2026). Free content grades
+ * client-side with immediate feedback — the answers for these 15 are
+ * public by design (they're the lead magnet).
  */
 export default async function SamplePracticePage(props: PageProps<"/practice/[cert]">) {
   const { cert } = await props.params;
@@ -29,8 +58,8 @@ export default async function SamplePracticePage(props: PageProps<"/practice/[ce
     citation: cleanCitation(q.citation),
   }));
   // The Why Round (NGR-04): why-data rides along ONLY for covered items
-  // in this sample (four of the EMT fifteen in v1); every other cert's
-  // payload is byte-identical to before.
+  // in this sample (two of the pinned EMT fifteen — emt-002, emt-003);
+  // every other cert's payload is byte-identical to before.
   const whyData = Object.fromEntries(
     sample
       .filter((q) => WHYROUND_DATA.items[q.id])
@@ -45,8 +74,20 @@ export default async function SamplePracticePage(props: PageProps<"/practice/[ce
       </h1>
       <p className="lede">
         {info.sampleNote} Answer, get the explanation and the citation on the spot, and see your
-        per-domain score at the end. Want the full 50 with timed modes? That&apos;s the{" "}
+        per-domain score at the end. Want the full {info.bankSize} with timed modes? That&apos;s the{" "}
         <Link href={`/practice/${cert}/system`}>Exam System</Link>.
+      </p>
+      {/* Worked-sample door (Proof-Artifact Wave 1, Artifact C,
+          Oct 26, 2026): this door is the worked surface's NAMED
+          HOME — the same fixed pack, printed whole with keyed
+          answers, explanations, and citations, for the reader who
+          wants to read the proof before answering anything. */}
+      <p style={{ marginTop: 10 }}>
+        Rather read the whole pack first — every question worked, answers and
+        citations shown?{" "}
+        <Link className="doorlink" href={`/practice/${cert}/worked`}>
+          The free sample, worked in full →
+        </Link>
       </p>
       <QuizEngine
         cert={cert}
@@ -94,6 +135,35 @@ export default async function SamplePracticePage(props: PageProps<"/practice/[ce
             until the run is yours.{" "}
             <Link href="/watch-me-first">
               <b>Watch it first →</b>
+            </Link>
+          </p>
+        </div>
+      )}
+      {(cert === "fi1" || cert === "fi2") && (
+        <div className="card" style={{ marginTop: 20 }}>
+          <span className="status">{pShort} · Inside the Exam System</span>
+          <h3 style={{ marginTop: 8 }}>🏛️ The 2021 IBC Module — the building-code half of your exam</h3>
+          <p>
+            Eleven companion sections — classification, height and area, construction types, rated assemblies,
+            egress design — each with its own quiz drawn from the module pool, plus a timed end-of-module test
+            weighted the way the real exam weights the territory.{" "}
+            <Link href={`/practice/${cert}/ibc`}>
+              <b>Open the IBC module →</b>
+            </Link>
+          </p>
+        </div>
+      )}
+      {cert === "fi2" && (
+        <div className="card" style={{ marginTop: 20 }}>
+          <span className="status">{pShort} · Study plan</span>
+          <h3 style={{ marginTop: 8 }}>🗓️ The 8-Week Tour — the FI-II study plan</h3>
+          <p>
+            Exam 67 in the order that passes: eight weeks of chapters, drills, flashcards, and timed
+            exams, checked off as you finish — progress saves on this device, where anyone who uses
+            this browser can see and change it; signing out clears it. Week 1 is open to
+            everyone; the full plan is member content.{" "}
+            <Link href={`/practice/${cert}/study-plan`}>
+              <b>Open the study plan →</b>
             </Link>
           </p>
         </div>

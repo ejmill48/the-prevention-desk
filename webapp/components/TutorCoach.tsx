@@ -1,19 +1,27 @@
 "use client";
 
 import { useState } from "react";
+import { SourceChips } from "@/components/AskTheDesk";
+import type { AnswerSource } from "@/lib/tutor/scope-line";
 import type { CertSlug } from "@/lib/types";
 
 /**
  * The re-evaluation coaching card (spec §2.5): after a graded run, PLUS
  * members (any cert) and packet owners (owned certs) can ask the Desk to
- * re-read their Desk Check and name the next drill. The verdict quoted is
- * the server's computed Desk Check — pace, never a prediction. Members
+ * re-read their Tool Roll and name the next drill. The verdict quoted is
+ * the server's computed Tool Roll — pace, never a prediction. Members
  * outside the eligible tiers get the honest tier line, not a dead button.
  */
 type State =
   | { kind: "idle" }
   | { kind: "loading" }
-  | { kind: "shown"; text: string; verdict: string | null }
+  | {
+      kind: "shown";
+      text: string;
+      verdict: string | null;
+      scopeLine?: string;
+      sources?: AnswerSource[];
+    }
   | { kind: "note"; text: string };
 
 export default function TutorCoach({ cert }: { cert: CertSlug }) {
@@ -31,53 +39,63 @@ export default function TutorCoach({ cert }: { cert: CertSlug }) {
         reply?: string;
         verdict?: string;
         error?: string;
+        scopeLine?: string;
+        sources?: AnswerSource[];
       };
       if (res.status === 200 && data.reply) {
-        setState({ kind: "shown", text: data.reply, verdict: data.verdict ?? null });
+        setState({
+          kind: "shown",
+          text: data.reply,
+          verdict: data.verdict ?? null,
+          scopeLine: data.scopeLine,
+          sources: data.sources,
+        });
       } else if (res.status === 401) {
         setState({
           kind: "note",
-          text: "Sign in and the Desk's tutor will re-read your Desk Check after every run.",
+          text: "Sign in and the Desk's tutor will re-read your Tool Roll after every run.",
         });
       } else if (res.status === 403) {
         setState({
           kind: "note",
-          text: "Re-evaluation coaching rides with the packet for this desk — and with PLUS on every desk. Your Desk Check above is computed from this run either way.",
+          text: "Re-evaluation coaching rides with the packet for this desk — and with PLUS on every desk. Your Tool Roll above is computed from this run either way.",
         });
       } else {
         setState({
           kind: "note",
-          text: data.error ?? "The tutor is unavailable right now — your Desk Check above is current.",
+          text: data.error ?? "The tutor is unavailable right now — your Tool Roll above is current.",
         });
       }
     } catch {
       setState({
         kind: "note",
-        text: "The tutor is unavailable right now — your Desk Check above is current.",
+        text: "The tutor is unavailable right now — your Tool Roll above is current.",
       });
     }
   }
 
   return (
     <div className="tutor-coach">
-      <p className="tutor-tag">🎓 Ask the Desk — re-evaluation</p>
+      <p className="tutor-tag">🎓 Talk to Dispatch — re-evaluation</p>
       {state.kind === "shown" ? (
         <>
           {state.verdict && (
             <p>
-              Desk Check: <b>{state.verdict}</b>
+              Tool Roll: <b>{state.verdict}</b>
             </p>
           )}
           {state.text.split("\n\n").map((para, i) => (
             <p key={i}>{para}</p>
           ))}
+          {state.sources && <SourceChips sources={state.sources} />}
+          {state.scopeLine && <p className="tutor-scope">{state.scopeLine}</p>}
         </>
       ) : state.kind === "note" ? (
         <p>{state.text}</p>
       ) : (
         <>
           <p>
-            Want the tutor to re-read your Desk Check with this run in it and name the next drill?
+            Want the tutor to re-read your Tool Roll with this run in it and name the next drill?
             It counts as one tutor message for the day.
           </p>
           <button
@@ -86,7 +104,7 @@ export default function TutorCoach({ cert }: { cert: CertSlug }) {
             onClick={() => void ask()}
             disabled={state.kind === "loading"}
           >
-            {state.kind === "loading" ? "Reading your record…" : "🎓 Re-evaluate my Desk Check"}
+            {state.kind === "loading" ? "Reading your record…" : "🎓 Re-evaluate my Tool Roll"}
           </button>
         </>
       )}

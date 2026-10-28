@@ -11,7 +11,7 @@ export async function POST(req: Request) {
   const rt = await tutorRuntime();
   if (!rt.access.user) {
     return NextResponse.json(
-      { error: "Sign in to ask the Desk about a question." },
+      { error: "Sign in to talk to Dispatch about a question." },
       { status: 401 },
     );
   }

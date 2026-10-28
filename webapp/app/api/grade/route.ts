@@ -3,8 +3,11 @@ import { isCertSlug } from "@/lib/certs";
 import { gradeAttempt } from "@/lib/grading";
 import { getServerAccess } from "@/lib/entitlements.server";
 import { recordAttempt } from "@/lib/attempts.server";
+import { recordPilotResponses } from "@/lib/pilot-stats.server";
 import { durationFromDwell } from "@/lib/memberdata";
 import { sanitizeAnswerInput } from "@/lib/tei";
+import { gradeInspection, type InspectionFlag } from "@/lib/inspection";
+import { scenarioById } from "@/lib/inspection.server";
 import { clearRunState, getRunState } from "@/lib/runstate.server";
 import { claimGradeMark, getGradeMark } from "@/lib/grademarks.server";
 import {
@@ -13,16 +16,24 @@ import {
   answerInputsFromState,
   deadlineOf,
 } from "@/lib/runstate";
-import type { AnswerInput, GradeMode, GradeResult } from "@/lib/types";
+import type { AnswerInput, GradeResult } from "@/lib/types";
 
 /**
- * Server-side grading for paid sets (Exam System + Exam Sim) — and the free
+ * Server-side grading for paid sets (Exam System + Timed Run) — and the free
  * sample, for a uniform result shape. The bank, including every answer key,
  * never leaves the server; the client submits choices and receives scores,
  * a per-domain breakdown, and a post-attempt review.
  *
  * POST { cert, mode: "sample" | "system" | "sim",
  *        answers: [{ questionId, chosen }] }
+ * Inspection mode (Walk the Inspection, Oct 27, 2026) rides the same
+ * seam with its own payload:
+ *        POST { cert: "fi1", mode: "inspection", scenarioId,
+ *               answers: [{ questionId: hotspotId, chosen: pickIndex }],
+ *               submissionId }
+ * Only FLAGGED hotspots are submitted; an absent hotspot was left
+ * alone. Grading is lib/inspection.ts gradeInspection — deterministic,
+ * server-authoritative; the scenario's key never leaves the server.
  * TEI items submit their shape instead of `chosen`:
  *        answers: [{ questionId, selected: number[] }]   (multi)
  *        answers: [{ questionId, order: number[] }]      (order)
@@ -38,22 +49,28 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
   }
 
-  const { cert, mode, answers, dwell, submissionId } = (body ?? {}) as {
+  const { cert, mode, answers, dwell, submissionId, scenarioId } = (body ?? {}) as {
     cert?: unknown;
     mode?: unknown;
     answers?: unknown;
     dwell?: unknown;
     submissionId?: unknown;
+    scenarioId?: unknown;
   };
 
   if (typeof cert !== "string" || !isCertSlug(cert)) {
     return NextResponse.json({ error: "Unknown certification." }, { status: 400 });
   }
-  if (mode !== "sample" && mode !== "system" && mode !== "sim") {
+  if (mode !== "sample" && mode !== "system" && mode !== "sim" && mode !== "simtaste" && mode !== "cite" && mode !== "inspection") {
     return NextResponse.json({ error: "Unknown grading mode." }, { status: 400 });
   }
-  if (mode === "sim" && cert !== "fi2") {
-    return NextResponse.json({ error: "The Exam Sim exists for Fire Inspector II only." }, { status: 400 });
+  if ((mode === "sim" || mode === "simtaste") && cert !== "fi2") {
+    return NextResponse.json({ error: "The Timed Run exists for Fire Inspector II only." }, { status: 400 });
+  }
+  // Run #33 (Oct 26, 2026): the Code-Lookup Timed Run exists for the
+  // two ICC inspector certs only — the drills train IFC/IBC lookup.
+  if (mode === "cite" && cert !== "fi1" && cert !== "fi2") {
+    return NextResponse.json({ error: "The Code-Lookup Timed Run exists for Fire Inspector I and II only." }, { status: 400 });
   }
   if (!Array.isArray(answers)) {
     return NextResponse.json({ error: "answers must be an array." }, { status: 400 });
@@ -63,6 +80,133 @@ export async function POST(request: Request) {
   // should never scale with it.
   if (answers.length > 200) {
     return NextResponse.json({ error: "Too many answers." }, { status: 400 });
+  }
+
+  /* Walk the Inspection branch (Oct 27, 2026). Its own payload, its
+   * own engine, its own access rule — it shares this seam, the access
+   * read, the TDOC-2 grade-mark discipline, and attempt persistence
+   * with the bank modes, and nothing else. Scenario 1 is free to
+   * members: signed-out → 401 (the simtaste precedent — the surface
+   * is member-only by construction); a scenario whose tier the
+   * account does not hold → 403. */
+  if (mode === "inspection") {
+    if (typeof scenarioId !== "string" || !scenarioId) {
+      return NextResponse.json({ error: "Unknown scenario." }, { status: 400 });
+    }
+    const scenario = scenarioById(scenarioId);
+    if (!scenario || scenario.cert !== cert) {
+      return NextResponse.json({ error: "Unknown scenario." }, { status: 400 });
+    }
+    const access = await getServerAccess();
+    if (!access.user) {
+      return NextResponse.json(
+        { error: "Walk the Inspection is for members — join free to walk it." },
+        { status: 401 },
+      );
+    }
+    if (!access.canInspection(scenario.accessTier)) {
+      return NextResponse.json(
+        { error: "This scenario requires PLUS or an inspector packet." },
+        { status: 403 },
+      );
+    }
+    const flags: InspectionFlag[] = answers
+      .map((a) => sanitizeAnswerInput(a))
+      .filter((a): a is AnswerInput => a !== null)
+      .filter((a) => a.chosen !== null)
+      .map((a) => ({ hotspotId: a.questionId, pickIndex: a.chosen as number }));
+
+    const grade = gradeInspection(scenario, flags);
+    const zoneDomains = scenario.zones.map((z) => {
+      const inZone = grade.verdicts.filter((v) => v.zoneName === z.name);
+      const total = inZone.filter((v) => v.correctLabel !== null).length;
+      const correct = inZone.filter((v) => v.outcome === "cited").length;
+      return {
+        domain: z.name,
+        total,
+        correct,
+        pct: total > 0 ? Math.round((correct / total) * 100) : 0,
+      };
+    });
+    const result: GradeResult = {
+      cert: scenario.cert,
+      mode: "inspection",
+      total: grade.findingsTotal,
+      correct: grade.citationsCorrect,
+      pct: grade.pct,
+      bookSplit: null,
+      scaledScore: null,
+      passed: null,
+      domains: [
+        {
+          domain: "Field Inspection",
+          total: grade.findingsTotal,
+          correct: grade.citationsCorrect,
+          pct: grade.pct,
+        },
+        ...zoneDomains,
+      ],
+      review: grade.verdicts.map((v) => {
+        const hotspot = scenario.zones
+          .flatMap((z) => z.hotspots)
+          .find((h) => h.id === v.hotspotId);
+        return {
+          questionId: v.hotspotId,
+          chosen:
+            v.pickedLabel !== null && hotspot
+              ? hotspot.options.indexOf(v.pickedLabel)
+              : null,
+          correctIndex: hotspot?.finding ? hotspot.finding.correctOption : -1,
+          correct: v.outcome === "cited" || v.outcome === "left-alone",
+          explanation: v.note,
+          citation: v.correctLabel,
+        };
+      }),
+      inspection: {
+        scenarioId: grade.scenarioId,
+        points: grade.points,
+        maxPoints: grade.maxPoints,
+        findingsTotal: grade.findingsTotal,
+        findingsFound: grade.findingsFound,
+        citationsCorrect: grade.citationsCorrect,
+        falseAlarms: grade.falseAlarms,
+        bandKey: grade.band.key,
+        bandLabel: grade.band.label,
+        bandNote: grade.band.note,
+        verdicts: grade.verdicts,
+      },
+    };
+
+    // TDOC-2, same discipline as the paid bank runs: one submission
+    // identity per filed report; the first grade is claimed in the
+    // grade-mark store and a retry is answered from the record.
+    const subId =
+      typeof submissionId === "string" && submissionId.length > 0 && submissionId.length <= 120
+        ? submissionId
+        : null;
+    let finalResult = result;
+    let shouldRecord = true;
+    if (subId) {
+      const recorded = await getGradeMark(access.user, subId);
+      if (recorded) {
+        finalResult = recorded;
+        shouldRecord = false;
+      } else {
+        const claim = await claimGradeMark(access.user, scenario.cert, "inspection", subId, result);
+        if (claim.status === "existing") {
+          finalResult = claim.result;
+          shouldRecord = false;
+        } else if (claim.status === "unavailable") {
+          shouldRecord = false;
+        }
+      }
+    }
+    if (shouldRecord) {
+      await recordAttempt(access.user, finalResult, null, {
+        entitlements: access.entitlements,
+      });
+    }
+    return NextResponse.json(finalResult);
   }
 
   // The paid banks' answer keys live behind this route: gradeAttempt returns
@@ -76,8 +220,21 @@ export async function POST(request: Request) {
   // recorded so the profile can show real diagnostics and the tutor has a
   // record to read).
   const access = await getServerAccess();
-  if (mode === "system" || mode === "sim") {
-    const allowed = mode === "sim" ? access.canSim() : access.canSystem(cert);
+  // The Sim taste (TASTE F-1 / SALES-01, Phase 2 Lane E2): 10 of the
+  // Sim's 50, free to signed-in members. Grading runs ONLY against the
+  // taste subset (bankForMode "simtaste"), so its review can never
+  // reach the other 40 items' keys. Signed-out → 401: the taste is a
+  // member surface, and its payload is member-only by construction.
+  if (mode === "simtaste" && !access.user) {
+    return NextResponse.json(
+      { error: "The Timed Run taste is for members — join free to run it." },
+      { status: 401 },
+    );
+  }
+  if (mode === "system" || mode === "sim" || mode === "cite") {
+    // The cite drill rides the Timed Runs' PLUS gate (canSim) — it is
+    // a Timed Runs family surface, not an Exam System surface.
+    const allowed = mode === "system" ? access.canSystem(cert) : access.canSim();
     if (!allowed) {
       return NextResponse.json(
         { error: "This practice set requires the matching purchase or PLUS." },
@@ -124,7 +281,7 @@ export async function POST(request: Request) {
     typeof submissionId === "string" && submissionId.length > 0 && submissionId.length <= 120
       ? submissionId
       : null;
-  const paidRun = access.user && (mode === "system" || mode === "sim");
+  const paidRun = access.user && (mode === "system" || mode === "sim" || mode === "cite");
   let duplicate = false;
   let recordedResult: GradeResult | null = null;
   let effectiveAnswers = clean;
@@ -150,7 +307,10 @@ export async function POST(request: Request) {
     }
   }
 
-  let result = recordedResult ?? gradeAttempt(cert, mode as GradeMode, effectiveAnswers);
+  // The inspection mode returned in its branch above, so the mode
+  // reaching the bank grader is always a bank mode.
+  let result =
+    recordedResult ?? gradeAttempt(cert, mode as Parameters<typeof gradeAttempt>[1], effectiveAnswers);
   // Persist for the signed-in user (anonymous sample grading stays
   // unpersisted — there is no one to attach the row to). Best-effort:
   // recordAttempt logs its own failures and never throws, so the grade
@@ -170,7 +330,7 @@ export async function POST(request: Request) {
       const claim = await claimGradeMark(
         access.user,
         result.cert,
-        mode as "system" | "sim",
+        mode as "system" | "sim" | "cite",
         subId,
         result,
       );
@@ -189,7 +349,22 @@ export async function POST(request: Request) {
       }
     }
     if (shouldRecordAttempt) {
-      await recordAttempt(access.user, result, durationSeconds);
+      // Bureau Console Stage 1: the claim winner's call is the ONE
+      // tagging moment (S0-1) — the winner's entitlement list resolves
+      // the run's source inside recordAttempt. Retries and claim
+      // losers never reach this line, so a run is tagged exactly
+      // once. No org surface exists yet to stamp entry context, so
+      // unstamped both-cover runs resolve "ambiguous" by law.
+      await recordAttempt(access.user, result, durationSeconds, {
+        entitlements: access.entitlements,
+      });
+      // EMT pilot items (seat ruling, Oct 27, 2026, limb 4): the
+      // claim winner's call is also the ONE pilot-response write —
+      // it sits inside the same shouldRecordAttempt block, so
+      // retries and claim losers never reach it and a run's pilot
+      // responses are recorded exactly once, beside its attempt.
+      // No-ops unless the result carries a pilot limb.
+      await recordPilotResponses(access.user, result);
       if (anchored) {
         // The anchored grade consumed the run: its save is spent, so
         // nothing about it can be resumed or re-graded later.

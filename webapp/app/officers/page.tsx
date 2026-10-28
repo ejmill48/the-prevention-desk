@@ -21,6 +21,18 @@ import Link from "next/link";
  */
 export const metadata: Metadata = {
   title: "For Officers & Departments — The Prevention Desk",
+  alternates: { canonical: "/officers" },
+  openGraph: {
+    title: "For Officers & Departments — The Prevention Desk",
+    description: "The officer side of the Desk lives on the Departments page: crew readiness and cohort reports, department purchasing, the Officer Development library, and the Bureau Plan.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "For Officers & Departments — The Prevention Desk" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "For Officers & Departments — The Prevention Desk",
+    description: "The officer side of the Desk lives on the Departments page: crew readiness and cohort reports, department purchasing, the Officer Development library, and the Bureau Plan.",
+    images: ["/og-image.png"],
+  },
   description:
     "The officer side of the Desk lives on the Departments page: crew readiness and cohort reports, department purchasing, the Officer Development library, and the Bureau Plan.",
 };

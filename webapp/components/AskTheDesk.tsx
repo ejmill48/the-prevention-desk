@@ -1,10 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/lib/auth";
 import { CERT_ORDER, CERTS } from "@/lib/certs";
-import { isPlus } from "@/lib/entitlements";
-import type { CertSlug } from "@/lib/types";
+import { isPaidMember, isPlus } from "@/lib/entitlements";
+import { editionStorageKey } from "@/lib/memberdata";
+import { AHJ_DISCLAIMER } from "@/lib/tutor/guard";
+import type { AnswerSource } from "@/lib/tutor/scope-line";
+import type { CertSlug, ExamEdition } from "@/lib/types";
 
 /**
  * Ask the Desk — the library chat panel (spec §3 Step 6). The tutor
@@ -13,20 +16,81 @@ import type { CertSlug } from "@/lib/types";
  * server-side; this panel renders what the routes return, including the
  * fixed refusal and cap messages, verbatim.
  *
- * Tier copy follows the ruling: free members get a taste (5/day), owners
- * get a tutor for their exam (25/day, owned desks), PLUS gets the full
- * coach (150/day, study plans, history).
+ * THE TWO SCOPES (Eric's ruling, Oct 21, 2026, 15:14 PDT, door amended
+ * 15:17 PDT): Dispatch carries a STUDY scope and a labeled SITE-HELP
+ * scope, kept visibly separate — separate turn lists, separate
+ * conversations, and every site-help answer rendered under its own
+ * "🧭 Site help" label with the site-map scope line. Site help (where
+ * things live, answered from the site map only) is open to every
+ * signed-in member; study help is members-only — packet owners get a
+ * tutor for their exam (25/day, owned desks), PLUS gets the full coach
+ * (150/day, study plans, history). A free member is GREETED, not
+ * refused, and the greeting itself varies by member status (15:21
+ * PDT amendment): GET /api/tutor/welcome composes the caller's own
+ * variant server-side — free · packet owner · PLUS · crew seat ·
+ * crew pack — and it opens the caller's default thread below. If a
+ * free member asks a study question anyway, the server declines
+ * with the greeting's framing — a door with a welcome, not a wall.
+ * This panel only mirrors the boundary (toggle default + copy);
+ * enforcement is server-side.
  */
+type DispatchScope = "study" | "site-help";
+
 interface Turn {
   role: "user" | "assistant";
   content: string;
+  /** FORK-2 chrome: the composed scope line + citation chips the
+   *  server resolved for this answer (live turns only — history rows
+   *  don't carry them). */
+  scopeLine?: string;
+  sources?: AnswerSource[];
+  /** "site-help" when the server answered in the site-help scope —
+   *  rendered under the 🧭 Site help label, never as a study answer. */
+  answerKind?: "site-help";
+}
+
+/** The NFPA LiNK entry point — the chips' SECONDARY link, plainly
+ *  labelled, rendered under the Desk chip, never primary (FORK-2
+ *  item 3, D-3). No section deep-link is fabricated: none exists
+ *  outside LiNK itself. */
+const NFPA_LINK_HOME = "https://link.nfpa.org";
+
+/**
+ * FORK-2 item (3): citation chips. The Desk's own source item is the
+ * primary route; under an NFPA chip only, a subordinate line offers
+ * the LiNK entry point, labelled with its access requirement.
+ */
+export function SourceChips({ sources }: { sources: AnswerSource[] }) {
+  if (sources.length === 0) return null;
+  return (
+    <div className="tutor-sources">
+      {sources.map((s) => (
+        <span key={s.questionId} className="tutor-source">
+          <a className="tutor-chip" href={`/source/${s.questionId}`}>
+            📖 Desk source{s.citation ? <> · {s.citation}</> : null}
+            {s.edition ? <> · {s.edition}</> : null}
+          </a>
+          {s.nfpa && (
+            <a
+              className="tutor-linknote"
+              href={NFPA_LINK_HOME}
+              target="_blank"
+              rel="noreferrer"
+            >
+              or verify in NFPA LiNK — requires NFPA LiNK access
+            </a>
+          )}
+        </span>
+      ))}
+    </div>
+  );
 }
 
 interface HistoryConvo {
   id: string;
   certScope: CertSlug | null;
   createdAt: string;
-  messages: { role: string; content: string }[];
+  messages: { role: string; kind?: string; content: string }[];
 }
 
 /**
@@ -55,24 +119,140 @@ function readAutopsySeed(): { cert: string; text: string } | null {
   return autopsySeedCache;
 }
 
+/**
+ * The Dispatch welcome, STRUCTURED (design pass, Eric, Oct 23, 2026).
+ * The welcome texts are Eric's ruled words, composed server-side in
+ * lib/tutor/welcome.ts — this renderer changes NO words. It gives the
+ * text shape: sentences become short paragraphs, and a " · "-separated
+ * feature run becomes a real list (a colon lead-in stays a lead-in).
+ * The guard against false positives is deliberate: a run only becomes
+ * a list with 3+ segments whose tail is mostly long segments — a desk
+ * list ("Firefighter I · NREMT EMT · …") is short-segment prose and
+ * renders as the sentence it is.
+ */
+function WelcomeBody({ text }: { text: string }) {
+  const sentences = text.split(/(?<=[.!?])\s+/).filter(Boolean);
+  return (
+    <>
+      {sentences.map((sentence, i) => {
+        if (sentence.includes(" · ")) {
+          const parts = sentence.split(" · ").map((p) => p.trim()).filter(Boolean);
+          const tail = parts.slice(1);
+          const longTail = tail.filter((p) => p.length >= 35).length;
+          if (parts.length >= 3 && longTail >= Math.ceil(tail.length / 2)) {
+            const colonAt = parts[0].indexOf(": ");
+            const lead = colonAt >= 0 ? parts[0].slice(0, colonAt + 1) : null;
+            const items =
+              colonAt >= 0 ? [parts[0].slice(colonAt + 2), ...tail] : parts;
+            return (
+              <Fragment key={i}>
+                {lead && <p>{lead}</p>}
+                <ul className="tutor-list">
+                  {items.map((item, j) => (
+                    <li key={j}>{item}</li>
+                  ))}
+                </ul>
+              </Fragment>
+            );
+          }
+        }
+        return <p key={i}>{sentence}</p>;
+      })}
+    </>
+  );
+}
+
 export default function AskTheDesk() {
   const { user, entitlements } = useAuth();
   const plus = isPlus(entitlements);
+  /** Mirror of the server's study entitlement (owners + PLUS) — used
+   *  only for the toggle default and copy; the server enforces. */
+  const paid = isPaidMember(entitlements);
+  const [scopeChoice, setScopeChoice] = useState<DispatchScope | null>(null);
+  /** The caller's Dispatch welcome — composed SERVER-side from their
+   *  actual member status (GET /api/tutor/welcome; one variant per
+   *  real status — free · owner · PLUS · crew seat · crew pack).
+   *  The panel renders it verbatim as the opening word of the
+   *  caller's default thread; it never invents a status locally. */
+  const [welcome, setWelcome] = useState<{
+    status: string;
+    text: string;
+    defaultScope: DispatchScope;
+  } | null>(null);
+  const scope: DispatchScope =
+    scopeChoice ?? welcome?.defaultScope ?? (paid ? "study" : "site-help");
+  /** F-7 seam cure (Strand F, Oct 23, 2026): for a free member the
+   *  study scope is LOCKED — the tier strip above already says so,
+   *  and the composer now agrees with it: the desk picker, the input
+   *  and Ask all disable in that state, and the reason renders
+   *  inline where the member would type, instead of the composer
+   *  silently accepting a question the tier refuses (whose only
+   *  answer then read as a backend failure). The server still
+   *  enforces the tier on its side; this is the face agreeing with
+   *  the rule. */
+  const studyLocked = scope === "study" && !paid;
   const [cert, setCert] = useState<CertSlug | "">(
     () => (readAutopsySeed()?.cert as CertSlug | "") ?? "",
   );
-  const [turns, setTurns] = useState<Turn[]>([]);
+  // The two scopes keep separate turn lists and separate server
+  // conversations — separation is structural here, not cosmetic.
+  const [turnsByScope, setTurnsByScope] = useState<Record<DispatchScope, Turn[]>>({
+    study: [],
+    "site-help": [],
+  });
+  const turns = turnsByScope[scope];
+  const pushTurn = (s: DispatchScope, t: Turn) =>
+    setTurnsByScope((prev) => ({ ...prev, [s]: [...prev[s], t] }));
   const [draft, setDraft] = useState(() => readAutopsySeed()?.text ?? "");
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<string | null>(() =>
     readAutopsySeed() ? "Loaded from your Run Autopsy — edit it or just press send." : null,
   );
   const [usage, setUsage] = useState<{ used: number; cap: number } | null>(null);
-  const [conversationId, setConversationId] = useState<string | null>(null);
+  // FORK-1 (Oct 21, 2026): Dispatch's edition ask, when the last reply
+  // carried one — rendered as year buttons under the log. The ask text
+  // itself is in the reply; these are just the one-tap answers.
+  const [editionAsk, setEditionAsk] = useState<{
+    cert: CertSlug;
+    options: ExamEdition[];
+  } | null>(null);
+  const [convoByScope, setConvoByScope] = useState<Record<DispatchScope, string | null>>({
+    study: null,
+    "site-help": null,
+  });
   const [history, setHistory] = useState<HistoryConvo[] | null>(null);
-  const [plan, setPlan] = useState<string | null>(null);
+  const [plan, setPlan] = useState<{ text: string; scopeLine?: string } | null>(null);
   const [planBusy, setPlanBusy] = useState(false);
   const logRef = useRef<HTMLDivElement>(null);
+
+  const userId = user?.id ?? null;
+  useEffect(() => {
+    if (!userId) return;
+    let live = true;
+    void (async () => {
+      try {
+        const res = await fetch("/api/tutor/welcome");
+        if (res.ok && live) {
+          const data = (await res.json()) as {
+            status: string;
+            welcome: string;
+            defaultScope: DispatchScope;
+          };
+          setWelcome({
+            status: data.status,
+            text: data.welcome,
+            defaultScope: data.defaultScope,
+          });
+        }
+      } catch {
+        // the welcome is Dispatch's opening courtesy — failing to
+        // load it never blocks the panel or either scope
+      }
+    })();
+    return () => {
+      live = false;
+    };
+  }, [userId]);
 
   useEffect(() => {
     if (!plus) return;
@@ -99,12 +279,16 @@ export default function AskTheDesk() {
 
   if (!user) return null;
 
-  async function send() {
-    const message = draft.trim();
+  async function send(text?: string) {
+    const message = (text ?? draft).trim();
     if (!message || busy) return;
+    // F-7: a locked study scope never sends (the composer disables
+    // in that state; this guard keeps the state honest in code).
+    if (scope === "study" && !paid) return;
+    const sentScope = scope;
     setBusy(true);
     setNote(null);
-    setTurns((t) => [...t, { role: "user", content: message }]);
+    pushTurn(sentScope, { role: "user", content: message });
     setDraft("");
     try {
       const res = await fetch("/api/tutor/chat", {
@@ -112,8 +296,9 @@ export default function AskTheDesk() {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           message,
-          cert: cert || undefined,
-          conversationId: conversationId ?? undefined,
+          scope: sentScope,
+          cert: sentScope === "study" ? cert || undefined : undefined,
+          conversationId: convoByScope[sentScope] ?? undefined,
         }),
       });
       const data = (await res.json().catch(() => ({}))) as {
@@ -121,11 +306,40 @@ export default function AskTheDesk() {
         error?: string;
         conversationId?: string;
         usage?: { used: number; cap: number };
+        editionAsk?: { cert: CertSlug; options: ExamEdition[] };
+        editionDeclared?: { cert: CertSlug; edition: ExamEdition };
+        scopeLine?: string;
+        sources?: AnswerSource[];
+        answerKind?: "site-help";
       };
-      if (data.conversationId) setConversationId(data.conversationId);
+      if (data.conversationId) {
+        const cid = data.conversationId;
+        setConvoByScope((prev) => ({ ...prev, [sentScope]: cid }));
+      }
       if (data.usage) setUsage(data.usage);
+      setEditionAsk(data.editionAsk ?? null);
+      if (data.editionDeclared) {
+        // Mirror the capture into the device pick, the way the
+        // Exam-Edition Tab's own chooser does, so every surface on this
+        // device reads the same declaration.
+        try {
+          localStorage.setItem(
+            editionStorageKey(data.editionDeclared.cert),
+            data.editionDeclared.edition,
+          );
+        } catch {
+          // a device that refuses storage never blocks the chat
+        }
+        setEditionAsk(null);
+      }
       if (res.status === 200 && data.reply) {
-        setTurns((t) => [...t, { role: "assistant", content: data.reply! }]);
+        pushTurn(sentScope, {
+          role: "assistant",
+          content: data.reply!,
+          scopeLine: data.scopeLine,
+          sources: data.sources,
+          answerKind: data.answerKind,
+        });
       } else {
         setNote(data.error ?? "The tutor is unavailable right now — your results are saved.");
       }
@@ -146,8 +360,13 @@ export default function AskTheDesk() {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ cert }),
       });
-      const data = (await res.json().catch(() => ({}))) as { plan?: string; error?: string };
-      if (res.status === 200 && data.plan) setPlan(data.plan);
+      const data = (await res.json().catch(() => ({}))) as {
+        plan?: string;
+        error?: string;
+        scopeLine?: string;
+      };
+      if (res.status === 200 && data.plan)
+        setPlan({ text: data.plan, scopeLine: data.scopeLine });
       else setNote(data.error ?? "The study-plan desk is unavailable right now.");
     } catch {
       setNote("The study-plan desk is unavailable right now.");
@@ -157,47 +376,113 @@ export default function AskTheDesk() {
   }
 
   function openConvo(c: HistoryConvo) {
-    setConversationId(c.id);
+    // A history thread belongs to the scope its messages were logged
+    // under — a site-help thread reopens in the site-help scope,
+    // under its own labels, never poured into the study list.
+    const isSite = c.messages.some((m) => m.kind === "sitehelp");
+    const target: DispatchScope = isSite ? "site-help" : "study";
+    setScopeChoice(target);
+    setConvoByScope((prev) => ({ ...prev, [target]: c.id }));
+    setEditionAsk(null);
     setCert(c.certScope ?? "");
-    setTurns(
-      c.messages
+    setTurnsByScope((prev) => ({
+      ...prev,
+      [target]: c.messages
         .filter((m) => m.role === "user" || m.role === "assistant")
-        .map((m) => ({ role: m.role as "user" | "assistant", content: m.content })),
-    );
+        .map((m) => ({
+          role: m.role as "user" | "assistant",
+          content: m.content,
+          answerKind:
+            m.kind === "sitehelp" ? ("site-help" as const) : undefined,
+        })),
+    }));
   }
 
   return (
     <div className="card tutor-panel" style={{ marginTop: 24 }}>
-      <span className="status">Ask the Desk</span>
+      <span className="status">Talk to Dispatch</span>
       <h3>🎓 Your tutor — grounded in the Desk&apos;s own material</h3>
-      <p>
-        Ask about a question you missed, a code section you&apos;re hunting, or your Desk Check.
-        The tutor teaches from the Desk&apos;s questions, guides, and glossary only — it shows its
-        citations, it never predicts your result, and it isn&apos;t an authority having
-        jurisdiction.{" "}
+      {/* Structured header (design pass, Eric, Oct 23, 2026): the same
+          words, given shape — a one-line lede, the four ground rules
+          as a scannable checklist, and the caller's tier line as its
+          own callout strip, instead of one unbroken paragraph. */}
+      <p className="tutor-lede">
+        Ask about a question you missed, a code section you&apos;re hunting, or your Tool Roll.
+      </p>
+      <ul className="tutor-rules" aria-label="How Dispatch works">
+        <li>Teaches from the Desk&apos;s questions, guides, and glossary only</li>
+        <li>Shows its citations</li>
+        <li>Never predicts your result</li>
+        <li>Isn&apos;t an authority having jurisdiction</li>
+      </ul>
+      <p className="tutor-tier">
         {plus
           ? "PLUS coach: 150 messages a day, a fresh study plan daily, and your history below."
-          : "Free members get a taste. Owners get a tutor for their exam. PLUS gets the full coach."}
+          : paid
+            ? "Packet owner: study help for your exam on the desks you own — and site help for anything with a door."
+            : "Free member: Dispatch can help you navigate the site — ask where anything lives. Study help unlocks when you promote."}
+      </p>
+      {/* The two scopes, labeled at the door — switching scopes
+          switches the thread AND the server conversation; the two
+          never share a list. */}
+      <div
+        role="group"
+        aria-label="Dispatch scope"
+        style={{ display: "flex", gap: 8, marginTop: 10, flexWrap: "wrap" }}
+      >
+        <button
+          type="button"
+          className={scope === "study" ? "gbtn" : "gbtn alt"}
+          aria-pressed={scope === "study"}
+          onClick={() => {
+            setScopeChoice("study");
+            setEditionAsk(null);
+          }}
+        >
+          🎓 Study help
+        </button>
+        <button
+          type="button"
+          className={scope === "site-help" ? "gbtn" : "gbtn alt"}
+          aria-pressed={scope === "site-help"}
+          onClick={() => {
+            setScopeChoice("site-help");
+            setEditionAsk(null);
+          }}
+        >
+          🧭 Site help
+        </button>
+      </div>
+      <p className="tutor-scope-note">
+        {scope === "site-help"
+          ? "Site help answers from the Desk's site map — where things live, never study material."
+          : studyLocked
+            ? "Study help teaches from the Desk's own material, with citations — locked on a free account; it unlocks when you promote."
+            : "Study help teaches from the Desk's own material, with citations."}
       </p>
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 10 }}>
-        <label>
-          Desk{" "}
-          <select
-            value={cert}
-            onChange={(e) => {
-              setCert(e.target.value as CertSlug | "");
-              setConversationId(null);
-              setTurns([]);
-            }}
-          >
-            <option value="">Any desk</option>
-            {CERT_ORDER.map((c) => (
-              <option key={c} value={c}>
-                {CERTS[c].name}
-              </option>
-            ))}
-          </select>
-        </label>
+        {scope === "study" && (
+          <label>
+            Desk{" "}
+            <select
+              disabled={studyLocked}
+              value={cert}
+              onChange={(e) => {
+                setCert(e.target.value as CertSlug | "");
+                setConvoByScope((prev) => ({ ...prev, study: null }));
+                setEditionAsk(null);
+                setTurnsByScope((prev) => ({ ...prev, study: [] }));
+              }}
+            >
+              <option value="">Any desk</option>
+              {CERT_ORDER.map((c) => (
+                <option key={c} value={c}>
+                  {CERTS[c].name}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
         {usage && (
           <span className="cite" aria-live="polite">
             Tutor messages today: {usage.used} / {usage.cap} (resets midnight Pacific)
@@ -206,22 +491,73 @@ export default function AskTheDesk() {
       </div>
 
       <div className="tutor-log" ref={logRef} aria-live="polite">
-        {turns.length === 0 && (
-          <p style={{ color: "var(--slate)" }}>
-            Try: “Why did I miss the question on standpipe hose connections?” or “How is my Desk
-            Check looking?”
-          </p>
+        {/* The Dispatch welcome — the caller's own status variant,
+            served by /api/tutor/welcome, opening their default
+            thread: site help for a free member (Eric's greeting),
+            study help for member statuses. */}
+        {welcome && scope === welcome.defaultScope && (
+          <div className="tutor-turn desk">
+            <p className="tutor-who">
+              {welcome.defaultScope === "site-help"
+                ? "🧭 Site help — Talk to Dispatch"
+                : "🎓 Talk to Dispatch"}
+            </p>
+            <WelcomeBody text={welcome.text} />
+          </div>
         )}
+        {turns.length === 0 &&
+          (studyLocked ? (
+            <p className="tutor-locknote">
+              🔒 Study help is locked on a free account — it unlocks when you promote (own a
+              packet or join PLUS). Site help is open: ask where anything lives.{" "}
+              <a href="/products">See the packets and PLUS →</a>
+            </p>
+          ) : (
+            <p style={{ color: "var(--slate)" }}>
+              {scope === "site-help"
+                ? "Try: “Where is my Tool Roll?” or “Where do the flashcards live?”"
+                : "Try: “Why did I miss the question on standpipe hose connections?” or “How is my Tool Roll looking?”"}
+            </p>
+          ))}
         {turns.map((t, i) => (
           <div key={i} className={t.role === "user" ? "tutor-turn user" : "tutor-turn desk"}>
-            <p className="tutor-who">{t.role === "user" ? "You" : "🎓 Ask the Desk"}</p>
+            <p className="tutor-who">
+              {t.role === "user"
+                ? "You"
+                : t.answerKind === "site-help"
+                  ? "🧭 Site help — Talk to Dispatch"
+                  : "🎓 Talk to Dispatch"}
+            </p>
             {t.content.split("\n\n").map((para, j) => (
               <p key={j}>{para}</p>
             ))}
+            {t.role === "assistant" && t.sources && <SourceChips sources={t.sources} />}
+            {t.role === "assistant" && t.scopeLine && (
+              <p className="tutor-scope">{t.scopeLine}</p>
+            )}
           </div>
         ))}
       </div>
       {note && <p className="form-error">{note}</p>}
+      {editionAsk && (
+        <div
+          role="group"
+          aria-label="Which edition are you working off of?"
+          style={{ display: "flex", gap: 8, marginTop: 10, flexWrap: "wrap" }}
+        >
+          {editionAsk.options.map((edition) => (
+            <button
+              key={edition}
+              type="button"
+              className="gbtn alt"
+              disabled={busy}
+              onClick={() => void send(`${edition} edition`)}
+            >
+              {edition} edition
+            </button>
+          ))}
+        </div>
+      )}
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -233,15 +569,20 @@ export default function AskTheDesk() {
           type="text"
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
-          placeholder="Ask the Desk…"
+          placeholder={studyLocked ? "Study help unlocks when you promote" : "Talk to Dispatch…"}
           maxLength={2000}
-          aria-label="Ask the Desk"
+          aria-label="Talk to Dispatch"
+          disabled={studyLocked}
           style={{ flex: 1 }}
         />
-        <button type="submit" className="gbtn" disabled={busy || !draft.trim()}>
+        <button type="submit" className="gbtn" disabled={busy || !draft.trim() || studyLocked}>
           {busy ? "Thinking…" : "Ask"}
         </button>
       </form>
+      {/* FORK-2 item (2), D-5/H-9: the AHJ disclaimer, PINNED under the
+          input — always visible while the panel is open, not attached
+          to answers conditionally. */}
+      <p className="tutor-disclaimer">{AHJ_DISCLAIMER}</p>
 
       {plus && (
         <div style={{ marginTop: 16 }}>
@@ -253,12 +594,13 @@ export default function AskTheDesk() {
           >
             {planBusy ? "Building your plan…" : "🗓 Build today's study plan"}
           </button>{" "}
-          <span className="cite">{cert ? "One fresh plan per day, from your Desk Check." : "Pick a desk first."}</span>
+          <span className="cite">{cert ? "One fresh plan per day, from your Tool Roll." : "Pick a desk first."}</span>
           {plan && (
             <div className="tutor-plan">
-              {plan.split("\n\n").map((para, i) => (
+              {plan.text.split("\n\n").map((para, i) => (
                 <p key={i}>{para}</p>
               ))}
+              {plan.scopeLine && <p className="tutor-scope">{plan.scopeLine}</p>}
             </div>
           )}
           {history !== null && history.length > 0 && (

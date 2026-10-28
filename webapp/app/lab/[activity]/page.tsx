@@ -9,6 +9,12 @@ import LabSequencer from "@/components/LabSequencer";
 import GateCircuit from "@/components/GateCircuit";
 import RadioReport from "@/components/RadioReport";
 import BottleGame from "@/components/BottleGame";
+import TriageSort from "@/components/TriageSort";
+import PlanFind from "@/components/PlanFind";
+import Mayday from "@/components/Mayday";
+import MaydayScenario from "@/components/MaydayScenario";
+import SizeUp from "@/components/SizeUp";
+import JumpKitGame from "@/components/JumpKitGame";
 
 /**
  * One Training Lab activity (Wave L1, Oct 18, 2026). The entitlement check
@@ -27,6 +33,16 @@ import BottleGame from "@/components/BottleGame";
 // already flushed, so every bogus /lab/<anything> soft-404'd.)
 export function generateStaticParams() {
   return LAB_CARDS.map((c) => ({ activity: c.id }));
+}
+
+/* LS-2 title cure (Oct 23, 2026): activity-specific title instead of
+   the site-wide default. The segment layout keeps the noindex
+   posture; an unknown slug returns {} and the page 404s below. */
+export async function generateMetadata(props: PageProps<"/lab/[activity]">) {
+  const { activity } = await props.params;
+  const found = findActivity(activity);
+  if (!found) return {};
+  return { title: `${activityCopy(found).title} — Training Lab — The Prevention Desk` };
 }
 
 export default async function LabActivityPage(props: PageProps<"/lab/[activity]">) {
@@ -91,6 +107,8 @@ async function LabGate({ params }: { params: Promise<{ activity: string }> }) {
       <p className="lede">{blurb}</p>
       <p className="pairline">{pairline}</p>
       {found.kind === "pack" && found.data.kind === "label" && <LabLabeling pack={found.data} />}
+      {found.kind === "pack" && found.data.jobskillsline && <p className="pairline">{found.data.jobskillsline}</p>}
+      {found.kind === "plan" && found.data.jobskillsline && <p className="pairline">{found.data.jobskillsline}</p>}
       {found.kind === "pack" && found.data.kind === "order" && <LabSequencer pack={found.data} />}
       {found.kind === "pack" && found.data.kind !== "label" && found.data.kind !== "order" && (
         <p className="lede">This trainer opens with its stage of the Lab build.</p>
@@ -98,6 +116,12 @@ async function LabGate({ params }: { params: Promise<{ activity: string }> }) {
       {found.kind === "circuit" && <GateCircuit circuit={found.data} />}
       {found.kind === "radio" && <RadioReport scenario={found.data} />}
       {found.kind === "bottle" && <BottleGame bottle={found.data} />}
+      {found.kind === "triage" && <TriageSort set={found.data} />}
+      {found.kind === "plan" && <PlanFind plan={found.data} />}
+      {found.kind === "mayday" && <Mayday scenario={found.data} />}
+      {found.kind === "maydaybatch" && <MaydayScenario scenario={found.data} />}
+      {found.kind === "sizeup" && <SizeUp scenario={found.data} />}
+      {found.kind === "kit" && <JumpKitGame kit={found.data} />}
       <p style={{ marginTop: 20 }}>
         <Link className="btn alt" href="/lab">← Back to the Training Lab</Link>
       </p>

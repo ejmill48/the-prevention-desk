@@ -2,16 +2,30 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import BuyButton from "@/components/BuyButton";
+import RefundShortForm from "@/components/RefundShortForm";
+import DoorRow from "@/components/DoorRow";
 import { productBySlug } from "@/lib/products";
 
 export const metadata: Metadata = {
-  title: "Inside the Exam Room Kit — Firefighter I — The Prevention Desk",
+  title: "Inside The Jump Bag — Firefighter I — The Prevention Desk",
+  alternates: { canonical: "/kit/ff1" },
+  openGraph: {
+    title: "Inside The Jump Bag — Firefighter I — The Prevention Desk",
+    description: "The full contents of the Firefighter I Jump Bag: the exact-edition materials, the Find-your-testing-authority walkthrough, the JPR study map, and the written + skills-day checklist.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Inside The Jump Bag — Firefighter I — The Prevention Desk" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Inside The Jump Bag — Firefighter I — The Prevention Desk",
+    description: "The full contents of the Firefighter I Jump Bag: the exact-edition materials, the Find-your-testing-authority walkthrough, the JPR study map, and the written + skills-day checklist.",
+    images: ["/og-image.png"],
+  },
   description:
-    "The full contents of the Firefighter I Exam Room Kit: the exact-edition materials, the Find-your-testing-authority walkthrough, the JPR study map, and the written + skills-day checklist.",
+    "The full contents of the Firefighter I Jump Bag: the exact-edition materials, the Find-your-testing-authority walkthrough, the JPR study map, and the written + skills-day checklist.",
 };
 
 /**
- * The Exam Room Kit's concierge layer (FF-I) — the deliverable itself,
+ * The Jump Bag's concierge layer (FF-I) — the deliverable itself,
  * shown in full before purchase ("the Desk sells nothing you can't inspect
  * first") and delivered in the buyer's library on purchase. Mirrors the
  * static kit-ff1.html section for section. The Amazon link is a title
@@ -29,37 +43,56 @@ export default function KitFf1Page() {
       <section>      <nav aria-label="Breadcrumb">
         <p style={{ color: "var(--slate)", fontSize: ".9rem" }}>
           <Link href="/products">Products</Link> ›{" "}
-        <span aria-current="page">Firefighter I Exam Room Kit</span>
+        <span aria-current="page">Firefighter I Jump Bag</span>
         </p>
       </nav>
 
-        <h1>🧰 Inside the Exam Room Kit — Firefighter I</h1>
+        <h1>🧰 Inside The Jump Bag — Firefighter I</h1>
         <p style={{ maxWidth: 680 }}>
-          The Kit is the FF-I <b>Study Guide + Flashcards</b> and the <b>Exam System</b>, plus
+          The Jump Bag is the FF-I <b>Study Guide + Flashcards</b> and the <b>Exam System</b>, plus
           this concierge layer. Everything on this page lands in your library when you buy,
           right next to the packets — we show it in full here because the Desk sells nothing you
           can&apos;t inspect first.
         </p>
         <p style={{ maxWidth: 680 }}>
-          <b>One desk, deep.</b> The Kit takes a single credential — Firefighter I — all the way
+          <b>One desk, deep.</b> The Jump Bag takes a single credential — Firefighter I — all the way
           from bookshelf to test day: the written exam and the skills stations. Reaching for the
           whole shelf instead? <Link href="/products">All-Access ($499)</Link> covers every desk.
-          The Kit is deeper on this one; the Pass is wider.
+          The Jump Bag is deeper on this one; the Pass is wider.
         </p>
         <div className="card acc-ff1" style={{ maxWidth: 760 }}>
-          <span className="status">Exam Room Kit</span>
-          <div className="price">$169</div>
+          <span className="status">Jump Bag</span>
+          <div className="price">$179</div>
           <p>
             One-time purchase — yours permanently. Bundle-class item: PLUS 10% packet pricing
-            doesn&apos;t stack on the Kit.
+            doesn&apos;t stack on the Jump Bag.
           </p>
           <div style={{ marginTop: 12 }}>
             <BuyButton product={kit} />
           </div>
+          <p style={{ marginTop: 12 }}>
+            Members drill the Kit&apos;s core mechanic free first: the{" "}
+            <a href="/library/starter-10">Timed Code-Lookup Drills — Members Starter 10</a>{" "}
+            are on the member shelf, with their door in your library. The Jump Bag is the whole
+            system; the Starter 10 is its taste.
+          </p>
+
         </div>
       </section>
 
-      <section>
+      {/* DoorRow (Organization Pass, Oct 21, 2026): the kit's
+          numbered rooms get named doors (P12 pattern). */}
+      <DoorRow
+        label="Inside the Kit"
+        doors={[
+          { href: "#materials", label: "1 · The exact materials" },
+          { href: "#authority", label: "2 · Find your testing authority" },
+          { href: "#study-map", label: "3 · The JPR study map" },
+          { href: "#test-day", label: "4 · Test day" },
+          { href: "#kit", label: "The Jump Bag" },
+        ]}
+      />
+      <section id="materials">
         <h2>📚 1 · The exact materials — edition is the whole point</h2>
         <p style={{ maxWidth: 680 }}>
           Firefighter I is taught from one academy text and one standard — and the standard has
@@ -152,7 +185,7 @@ export default function KitFf1Page() {
         </p>
       </section>
 
-      <section>
+      <section id="authority">
         <h2>🧭 2 · Find your testing authority — there is no national ticket</h2>
         <p style={{ maxWidth: 680 }}>
           <b>Read this first, because it saves you money:</b> there is{" "}
@@ -194,7 +227,7 @@ export default function KitFf1Page() {
         </ol>
       </section>
 
-      <section>
+      <section id="study-map">
         <h2>🗺️ 3 · The JPR study map — Essentials topics ↔ NFPA 1010 Chapter 6 ↔ this bank</h2>
         <p style={{ maxWidth: 680 }}>
           Thirteen areas, one map. The left column is the NFPA 1010 Chapter 6 area and how many
@@ -267,7 +300,7 @@ export default function KitFf1Page() {
         </div>
       </section>
 
-      <section>
+      <section id="test-day">
         <h2>✅ 4 · Test day — the written exam and the skills stations</h2>
         <p style={{ maxWidth: 680 }}>
           Two different tests on (usually) two different days, both run by your academy. The
@@ -304,21 +337,20 @@ export default function KitFf1Page() {
         </p>
       </section>
 
-      <section>
+      <section id="kit">
         <div className="card acc-ff1" style={{ maxWidth: 760 }}>
-          <h2>The Exam Room Kit — Firefighter I</h2>
-          <div className="price">$169</div>
+          <h2>The Jump Bag — Firefighter I</h2>
+          <div className="price">$179</div>
           <p>
             Study Guide + Flashcards · Exam System · this concierge layer — delivered in your
             account library. One-time purchase, yours permanently. PLUS 10% packet pricing
-            doesn&apos;t stack on the Kit.
+            doesn&apos;t stack on the Jump Bag.
           </p>
           <div style={{ marginTop: 12 }}>
             <BuyButton product={kit} />
           </div>
           <p style={{ color: "var(--slate)", fontSize: 14 }}>
-            Refund terms: full refund within 14 days of purchase if never accessed; once
-            accessed, the sale is final.
+            <RefundShortForm />
           </p>
           <p className="cite" style={{ marginTop: 12 }}>
             <b>Licensed to you alone.</b> Your purchase is for one person&apos;s study — it lands

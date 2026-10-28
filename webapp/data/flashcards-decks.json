@@ -1,0 +1,668 @@
+{
+  "fi2": {
+    "name": "ICC Fire Inspector II",
+    "color": "#B3271E",
+    "cards": [
+      {
+        "d": "General Provisions for Fire Safety",
+        "q": "Measured by an approved route around the exterior of the building, a fire apparatus access road must extend to within what distance of all portions of the facility and all portions of the exterior walls of the first story?",
+        "a": "150 feet",
+        "w": "The baseline rule is 150 feet. Candidates often miss that certain sprinklered buildings qualify for an approved increase — but 150 feet is the number the question is testing.",
+        "c": "2021 IFC §503.1.1"
+      },
+      {
+        "d": "General Provisions for Fire Safety",
+        "q": "Approved address numbers on a building must be plainly legible and visible from the street or road fronting the property. The minimum size is:",
+        "a": "4 inches high with a 1/2-inch stroke width",
+        "w": "Four-inch numbers with a half-inch stroke are the minimum. Undersized or missing address numbers are one of the most common — and most easily corrected — deficiencies an inspector writes up.",
+        "c": "2021 IFC §505.1"
+      },
+      {
+        "d": "General Provisions for Fire Safety",
+        "q": "An automatic sprinkler system is required in a Group A-2 (restaurant/banquet) fire area when the fire area exceeds ______ square feet, or when the occupant load is ______ or more.",
+        "a": "5,000 sq ft / 100 occupants",
+        "w": "Group A-2 has the lowest sprinkler trigger of the assembly groups: 5,000 square feet or 100 occupants (a fire area located on a floor other than the level of exit discharge is a third trigger). The 12,000/300 pair belongs to Groups A-1, A-3, and A-4 — the classic mix-up.",
+        "c": "2021 IFC §903.2.1.2"
+      },
+      {
+        "d": "General Provisions for Fire Safety",
+        "q": "Class I standpipe systems are required in a building where the floor level of the highest story is more than ______ above, or the floor level of the lowest story is more than ______ below, the lowest level of fire department vehicle access.",
+        "a": "30 feet / 30 feet",
+        "w": "Thirty feet in either direction from fire department vehicle access is the standpipe trigger. The rule protects firefighters from having to hand-lay hose up multiple floors or down into deep basements.",
+        "c": "2021 IFC §905.3.1"
+      },
+      {
+        "d": "General Provisions for Fire Safety",
+        "q": "A manual fire alarm system is required in Group A occupancies where the occupant load of the assembly occupancy is:",
+        "a": "300 or more",
+        "w": "Three hundred occupants is the Group A manual fire alarm trigger. (Group A occupancies with occupant loads of 1,000 or more additionally trigger emergency voice/alarm communication requirements.)",
+        "c": "2021 IFC §907.2.1"
+      },
+      {
+        "d": "General Provisions for Fire Safety",
+        "q": "Interior wall and ceiling finish materials are classified by flame spread index. A Class A finish has a flame spread index of:",
+        "a": "0–25",
+        "w": "Class A = 0–25, Class B = 26–75, Class C = 76–200 (all classes also carry a smoke-developed index limit of 450). Memorizing the three bands in order prevents the most common finish-classification error.",
+        "c": "2021 IFC §803.1.2"
+      },
+      {
+        "d": "Occupancies",
+        "q": "A 40-person training room is provided as an accessory space inside a large office building. With an occupant load of less than 50, this assembly use is classified as:",
+        "a": "Group B, or as part of the primary occupancy",
+        "w": "Small assembly spaces with an occupant load of less than 50 are not classified as Group A — they are classified as Group B or as part of the occupancy they serve. Classifying from the room's label (\"training = assembly\") instead of its occupant load is the standard error.",
+        "c": "2021 IBC §303.1.2"
+      },
+      {
+        "d": "Occupancies",
+        "q": "A motel provides sleeping accommodations for guests who are primarily transient. The motel is classified as:",
+        "a": "Group R-1",
+        "w": "The R subgroups turn on who sleeps there and how long: R-1 is transient (hotels, motels, boarding houses), R-2 is primarily permanent (apartments, dormitories), R-4 is residential care/assisted living for 6–16 persons.",
+        "c": "2021 IBC §310.2 (see also the Group R definitions in §202)"
+      },
+      {
+        "d": "Occupancies",
+        "q": "In a building sprinklered throughout, a separated mixed occupancy pairs a Group A-2 fire area with a Group B fire area. The required fire-resistance rating of the separation between them is:",
+        "a": "1 hour",
+        "w": "Table 508.4 gives two columns — sprinklered (S) and nonsprinklered (NS). A-2 to B is 1 hour sprinklered and 2 hours nonsprinklered. Candidates most often fail this item by reading the wrong column for the building in the stem.",
+        "c": "2021 IBC Table 508.4"
+      },
+      {
+        "d": "Regulated Materials and Processes",
+        "q": "A flammable liquid with a flash point below 73.4°F (22.8°C) and a boiling point at or below 100°F (37.8°C) is classified as:",
+        "a": "Class IA",
+        "w": "Class I liquids all flash below 100°F; flash point and boiling point together split them. Class IA flashes below 73.4°F and boils at or below 100°F (the most volatile), Class IB flashes below 73.4°F but boils above 100°F, and Class IC flashes between 73.4°F and 100°F.",
+        "c": "2021 IFC §202 (definitions of flammable liquid classes)"
+      },
+      {
+        "d": "Regulated Materials and Processes",
+        "q": "During welding operations under a hot work program, a trained fire watch must be posted for the duration of the work and must continue for at least ______ after the work is concluded.",
+        "a": "30 minutes",
+        "w": "The fire code's baseline post-work fire watch is 30 minutes, and the fire code official (or the responsible manager under a hot work program) may extend it based on the hazards. The 60-minute answer is the common field habit imported from NFPA 51B programs and some local amendments — the exam keys on the model code's 30 minutes.",
+        "c": "2021 IFC §3504.2.1"
+      },
+      {
+        "d": "Regulated Materials and Processes",
+        "q": "A tent or temporary membrane structure with an area in excess of ______ must not be erected, operated, or maintained without first obtaining approval and a permit from the fire code official.",
+        "a": "400 square feet",
+        "w": "Four hundred square feet is the approval threshold for tents and temporary membrane structures (small camping-type tents are among the exceptions). Approval also pulls in flame propagation performance documentation for the membrane material.",
+        "c": "2021 IFC §3103.2"
+      },
+      {
+        "d": "General Inspection Administration",
+        "q": "The owner of a commercial occupancy refuses to allow the fire code official to enter and inspect the premises. The official's proper course of action is to:",
+        "a": "Seek recourse through the legal remedies available, such as obtaining an inspection warrant",
+        "w": "Inspectors have a right of entry to inspect at reasonable times, but a refusal is not overcome by force — the code directs the official to the remedies provided by law, which in practice means an administrative inspection warrant. Documenting the refusal is part of the file.",
+        "c": "2021 IFC §104.3"
+      },
+      {
+        "d": "General Inspection Administration",
+        "q": "A written notice of violation issued to a responsible person must allow ______ for the person to comply before further enforcement action.",
+        "a": "A reasonable period of time",
+        "w": "The code requires the notice to allow a reasonable period for voluntary compliance; what is reasonable scales with the hazard (an imminent life-safety hazard justifies a much shorter fuse than a paperwork deficiency). It is unlawful to continue a violation beyond the period set in the notice.",
+        "c": "2021 IFC §112.3"
+      },
+      {
+        "d": "General Inspection Administration",
+        "q": "Where work is being performed contrary to the fire code or in a dangerous or unsafe manner, the fire code official may issue a stop work order. The order must be:",
+        "a": "In writing, and served on the person performing the work or the person in charge of the work",
+        "w": "Stop work orders are written instruments: they identify the work, state the code basis, and are served on the person doing or directing the work. Work covered by the order must stop and may not resume until the official authorizes it.",
+        "c": "2021 IFC §113.2"
+      }
+    ]
+  },
+  "fi1": {
+    "name": "ICC Fire Inspector I",
+    "color": "#E4572E",
+    "cards": [
+      {
+        "d": "General Inspection Administration",
+        "q": "An inspector arrives at a business to conduct a scheduled fire inspection. Following accepted inspection procedure, the inspector's first step on arrival is to:",
+        "a": "Meet the owner or responsible party, present identification, and explain the purpose and scope of the inspection",
+        "w": "Professional procedure starts with contact: identify yourself, show credentials, and tell the responsible party why you are there and what the inspection will cover. Walking in unannounced and starting the tour — or asking for signatures before looking at anything — poisons the working relationship the inspection depends on.",
+        "c": "IFSTA, Fire Inspection and Code Enforcement, 9th ed. (inspection procedures)"
+      },
+      {
+        "d": "General Inspection Administration",
+        "q": "A completed inspection report is legally useful only if it documents the inspection properly. Which set of items must the report contain?",
+        "a": "The property and occupant identification, date of inspection, each deficiency with its code reference, the correction required, and the inspector's identification",
+        "w": "The report is the record the whole enforcement process stands on. Every deficiency needs its code reference and required correction, tied to a specific property, occupant, date, and inspector — including deficiencies the owner disputes. Opinions and agreed-to-only lists have no place in it.",
+        "c": "IFSTA, Fire Inspection and Code Enforcement, 9th ed. (inspection reports and documentation)"
+      },
+      {
+        "d": "General Inspection Administration",
+        "q": "Which statement best distinguishes a *code* from a *standard*?",
+        "a": "A code states what must be done and becomes law when adopted; a standard states how it is to be done and is enforceable when referenced or adopted by the code",
+        "w": "Codes set the requirement (\"sprinklers shall be maintained\"); standards such as NFPA 25 supply the detailed method (\"inspect quarterly, test annually, in this manner\"). Inspectors work from both, but the legal hook is the adopted code and the standards it incorporates by reference.",
+        "c": "IFSTA, Fire Inspection and Code Enforcement, 9th ed. (codes and standards)"
+      },
+      {
+        "d": "General Provisions for Fire Safety",
+        "q": "An inspector finds shrubs and a parked delivery van crowding a fire hydrant so closely that a hose connection could not be made. Regardless of the other obstructions, the fire code requires a clear space around the circumference of a fire hydrant of at least:",
+        "a": "3 feet",
+        "w": "A 3-foot clear space must be maintained all the way around a hydrant so firefighters can connect hose and operate the hydrant without moving vehicles or cutting vegetation first. Material and planting that obstruct access get written up under the same access principle.",
+        "c": "2021 IFC §507.5.5"
+      },
+      {
+        "d": "General Provisions for Fire Safety",
+        "q": "In a sprinklered storage room, an inspector finds cartons stacked on high shelves until they nearly touch the sprinkler heads. Storage must be maintained below sprinkler head deflectors by a minimum clearance of:",
+        "a": "18 inches",
+        "w": "Eighteen inches below the deflector is the clearance that lets the sprinkler's spray pattern develop and distribute water over the fire. Storage pushed up into the pattern shadows the area below it — the system is present, but it cannot perform. (In nonsprinklered areas the companion rule keeps storage at least 2 feet below the ceiling.)",
+        "c": "2021 IFC §315.3.1"
+      },
+      {
+        "d": "General Provisions for Fire Safety",
+        "q": "A wall-mounted portable fire extinguisher has a gross weight of 30 pounds. It must be installed so that its top is not more than ______ above the floor.",
+        "a": "5 feet",
+        "w": "Extinguishers weighing 40 pounds or less mount with the top no higher than 5 feet; heavier units drop to 3½ feet so they can still be lifted off the bracket safely. In all cases the bottom of the extinguisher stays at least 4 inches above the floor.",
+        "c": "2021 IFC §906.9.1"
+      },
+      {
+        "d": "General Provisions for Fire Safety",
+        "q": "Exit signs are required to have letters of the word \"Exit\" that are not less than:",
+        "a": "6 inches high",
+        "w": "Six-inch letters with a ¾-inch stroke are the minimum that keeps the sign legible down a corridor in smoke conditions. Undersized, unlit, or burned-out exit signs are among the most frequently cited — and most easily verified — deficiencies on any inspection.",
+        "c": "2021 IFC §1013.6.1"
+      },
+      {
+        "d": "General Provisions for Fire Safety",
+        "q": "A side-hinged egress door serves a room with a calculated occupant load of 75. The door must swing:",
+        "a": "In the direction of egress travel",
+        "w": "At an occupant load of 50 or more (and in high-hazard occupancies at any load), egress doors must swing in the direction of travel, so crowd pressure pushes the door open instead of pinning it shut. Below the threshold, swing direction is generally unregulated for ordinary rooms.",
+        "c": "2021 IFC §1010.1.2.1"
+      },
+      {
+        "d": "General Provisions for Fire Safety",
+        "q": "An inspector finds boxes, a mop sink cart, and a spare high chair stored in the exit access corridor of a restaurant, narrowing it well below its required width. The violation is that:",
+        "a": "Means of egress components, including exit access corridors and exit enclosures, must be maintained free of obstructions and shall not be used for storage",
+        "w": "Egress is a maintained condition, not a construction feature that is checked once. Corridors, exit enclosures, and exit passageways must stay clear and usable for their full required width at all times the building is occupied — any storage, of anything, violates that.",
+        "c": "2021 IFC §1003.6"
+      },
+      {
+        "d": "General Provisions for Fire Safety",
+        "q": "A 2-cubic-yard dumpster is placed against the rear wall of a strip mall, directly under a combustible roof eave and beside a service door. A dumpster of that size must not be stored in a building or placed within ______ of combustible walls, openings, or combustible roof eave lines (unless the area is sprinklered or the placement is otherwise approved).",
+        "a": "5 feet",
+        "w": "Dumpster fires set against buildings are a classic exposure fire: the 5-foot separation applies to containers with an individual capacity over 1.5 cubic yards. Smaller refuse containers are regulated by a separate rule for storage inside buildings.",
+        "c": "2021 IFC §304.3.3"
+      },
+      {
+        "d": "Occupancies",
+        "q": "A retail clothing store occupies the ground floor of a shopping center. The store is classified as:",
+        "a": "Group M (mercantile)",
+        "w": "Group M covers occupancies used for the display and sale of merchandise — department stores, retail and wholesale stores, markets, and drug stores. Classify by what the space is used for, not by the building it sits in.",
+        "c": "2021 IBC §309.1"
+      },
+      {
+        "d": "Occupancies",
+        "q": "An assisted living facility provides 24-hour supervision and personal care to 24 residents, all of whom are capable of responding to an emergency and evacuating with minimal assistance (slow self-preservation). The facility is classified as:",
+        "a": "Group I-1",
+        "w": "The care occupancies turn on the residents' capability and the head count. More than 16 persons receiving care on a 24-hour basis who are capable of self-preservation = Group I-1. Sixteen or fewer in a residential-style setting points to R-4, and residents incapable of self-preservation point to I-2.",
+        "c": "2021 IBC §308.2"
+      },
+      {
+        "d": "Occupancies",
+        "q": "A four-story apartment building houses tenants who live in their units on a permanent, long-term basis. The building is classified as:",
+        "a": "Group R-2",
+        "w": "The R subgroups turn on transiency: R-1 is transient lodging (hotels and motels), R-2 is primarily permanent occupancy (apartment houses, dormitories, fraternities and sororities). Long-term tenants in apartment units = R-2.",
+        "c": "2021 IBC §310.4"
+      },
+      {
+        "d": "Regulated Materials and Processes",
+        "q": "A combustible liquid with a flash point at or above 100°F (38°C) and below 140°F (60°C) is classified as:",
+        "a": "Class II",
+        "w": "The liquid classes run on flash point: Class I liquids flash below 100°F, Class II covers 100°F up to (but not including) 140°F, Class IIIA covers 140°F to below 200°F, and Class IIIB is 200°F and above. Class II is the band for common liquids like kerosene and many paints and solvents.",
+        "c": "2021 IFC §202 (definitions of combustible and flammable liquid classes)"
+      },
+      {
+        "d": "Regulated Materials and Processes",
+        "q": "A \"safety can\" used for storing and handling flammable liquids is an approved closed container having a capacity of not more than:",
+        "a": "5 gallons",
+        "w": "Five gallons is the ceiling in the safety can definition — an approved container with a spring-closing lid, spout cover, and flame arrester design. Larger quantities belong in approved storage cabinets, rooms, or tanks, not in portable cans, however they are labeled.",
+        "c": "2021 IFC §202 (definition of \"safety can\")"
+      }
+    ]
+  },
+  "cfi": {
+    "name": "NFPA Certified Fire Inspector",
+    "color": "#2563EB",
+    "cards": [
+      {
+        "d": "Administration",
+        "q": "An inspection report prepared under the CFI-I job performance requirements must do which of the following?",
+        "a": "Clearly and concisely reflect the findings of the inspection, in accordance with the applicable codes and standards and the policies of the jurisdiction",
+        "w": "The report is the official record of the inspection. It must capture what was actually found — all of it, not just the items the owner accepted — tied to the adopted codes and the jurisdiction's procedures, because enforcement, reinspection, and any legal proceeding all stand on that document.",
+        "c": "NFPA 1031 (2014) §4.2.1; IFSTA, Fire Inspection and Code Enforcement, 8th ed. (inspection reports)"
+      },
+      {
+        "d": "Administration",
+        "q": "During a walkthrough, an inspector discovers that a tenant has converted a storage room into a spray-finishing operation. The inspector's correct administrative action is to:",
+        "a": "Recognize that the new operation requires a permit and communicate the permit requirements to the responsible party",
+        "w": "Recognizing when a condition or operation triggers a permit — and communicating that requirement accurately — is a core Inspector I duty. The inspector identifies and communicates; the permit itself is issued through the jurisdiction's process, and regulated operations like spray finishing are squarely fire-code territory.",
+        "c": "NFPA 1031 (2014) §4.2.2; NFPA 1 (2021) §1.12 (permits and approvals)"
+      },
+      {
+        "d": "Administration",
+        "q": "A question arises about how often a building's sprinkler system must be inspected, tested, and maintained. The inspector identifies the controlling document as:",
+        "a": "NFPA 25, the standard for inspection, testing, and maintenance of water-based fire protection systems",
+        "w": "Knowing *which* document controls an issue is itself a tested skill. NFPA 13 governs how sprinkler systems are designed and installed; NFPA 25 governs keeping an installed system in service — inspection, testing, and maintenance frequencies and procedures live there.",
+        "c": "NFPA 1031 (2014) §4.2.5; NFPA 25 (2020), Ch. 1 (scope)"
+      },
+      {
+        "d": "Administration",
+        "q": "A model code such as NFPA 1 becomes enforceable in a community when it is:",
+        "a": "Adopted by the authority having jurisdiction through the jurisdiction's legislative process",
+        "w": "Model codes and standards have no legal force on their own. They become law only when the jurisdiction adopts them — and the adopted edition (not necessarily the newest) is the one the inspector enforces.",
+        "c": "NFPA 1 (2021), Ch. 1 (administration and adoption); IFSTA, 8th ed. (code adoption)"
+      },
+      {
+        "d": "Fire Protection Systems & Equipment",
+        "q": "The standard that governs the inspection, testing, and maintenance of an *existing* sprinkler system is:",
+        "a": "NFPA 25",
+        "w": "NFPA 13 is the installation standard — it governs how a system is designed and put in. Once the system exists, its ongoing inspection, testing, and maintenance are governed by NFPA 25. Inspectors who cite the wrong one undermine their own findings.",
+        "c": "NFPA 25 (2020), Ch. 1; NFPA 1 (2021), Ch. 13"
+      },
+      {
+        "d": "Fire Protection Systems & Equipment",
+        "q": "The fire department connection (FDC) for a building's sprinkler system is found blocked by a parked dumpster. Why is this a violation?",
+        "a": "The FDC must remain visible and accessible so the fire department can supplement the system's water supply without delay",
+        "w": "The FDC is how responding crews boost pressure and volume to the sprinkler or standpipe system. If crews cannot find it or reach it in the first minutes of a fire, the connection might as well not exist. Access and visibility are inspection items, not housekeeping preferences.",
+        "c": "NFPA 1 (2021), Ch. 13 (fire department connections); NFPA 13 (2019)"
+      },
+      {
+        "d": "Fire Protection Systems & Equipment",
+        "q": "Smoke detectors that have drifted out of their listed sensitivity range will fail which NFPA 72 requirement?",
+        "a": "Sensitivity testing — detectors must be tested to verify they remain within their listed sensitivity range, and cleaned, recalibrated, or replaced when they do not",
+        "w": "A detector that no longer responds within its listed sensitivity is decoration, not detection. NFPA 72's testing chapter requires sensitivity to be verified on a recurring cycle so aging and contamination are caught before the alarm that doesn't sound.",
+        "c": "NFPA 72 (2019) §14.4.4.3 (smoke detector sensitivity testing; see also Table 14.4.3.2)"
+      },
+      {
+        "d": "Fire Protection Systems & Equipment",
+        "q": "The annual maintenance of portable fire extinguishers differs from the monthly inspection because annual maintenance:",
+        "a": "Is a more thorough examination of the extinguisher's mechanical parts, agent, and expelling means, performed by trained/certified personnel and documented with a tag",
+        "w": "Monthly checks catch access and obvious damage; annual maintenance is the mechanical once-over by someone qualified to do it, recorded on the extinguisher's tag. An inspector reads that tag — its absence or a lapsed date is a finding.",
+        "c": "NFPA 1 (2021) §13.6 (portable fire extinguishers); NFPA 10 (2018) §7.3 (maintenance)"
+      },
+      {
+        "d": "Fire Protection Systems & Equipment",
+        "q": "Building emergency lighting must be functionally tested at what intervals?",
+        "a": "Monthly (a brief functional test) and annually (a full-duration, 90-minute test)",
+        "w": "Emergency lighting is tested on two cycles: a short monthly functional test (30 seconds) and an annual test for the full required duration — 90 minutes. Missing test records are among the most common life-safety findings in existing buildings.",
+        "c": "NFPA 101 (2021) §7.9.3 (emergency lighting — periodic testing)"
+      },
+      {
+        "d": "Storage, Handling & Use of Hazardous Substances and Materials",
+        "q": "Under the NFPA system, a liquid with a flash point below 73°F (22.8°C) and a boiling point at or above 100°F (37.8°C) is classified as a:",
+        "a": "Class IB flammable liquid",
+        "w": "Flammable/combustible classification drives everything downstream — storage limits, container rules, dispensing controls. Class I liquids are flammables (flash point below 100°F); within Class I, the A/B/C split turns on flash point and boiling point together. Class IB is a flash point below 73°F (22.8°C) with a boiling point at or above 100°F (37.8°C).",
+        "c": "NFPA 30 (2021) §4.3 (classification of liquids), as carried in NFPA 1 (2021), Ch. 66"
+      },
+      {
+        "d": "Storage, Handling & Use of Hazardous Substances and Materials",
+        "q": "Oxidizing materials are found stored directly against containers of flammable liquids. The problem is:",
+        "a": "Incompatible materials must be separated — oxidizers can intensify a fire involving flammables and can react with incompatible materials, so code-required separation (distance, barriers, or separate cabinets/rooms) applies",
+        "w": "Incompatibility is a first-principles hazmat finding: materials that react with each other, or that make each other's fires worse, do not share space. Separation by distance, construction, or approved cabinets is the standard correction.",
+        "c": "NFPA 1 (2021), Ch. 60 (incompatible materials/separation)"
+      },
+      {
+        "d": "Occupancy Requirements",
+        "q": "Under NFPA 101, a store selling goods to walk-in customers, where the public comes and goes freely during business hours, is classified as a:",
+        "a": "Mercantile occupancy",
+        "w": "NFPA 101 classifies by use, and the mercantile/business line is a favorite exam distinction: mercantile means goods displayed and sold to the public; business means transactions and services (offices, professional services) where the public presence is incidental. The classification drives the egress and protection requirements that follow.",
+        "c": "NFPA 101 (2021), Ch. 6 (classification of occupancy) and Ch. 36/37 (mercantile)"
+      },
+      {
+        "d": "Occupancy Requirements",
+        "q": "An exit door serving an occupant load of 60 people is found swinging *against* the direction of egress travel. This is a deficiency because doors in a means of egress must swing in the direction of egress travel when they serve an occupant load of:",
+        "a": "50 or more",
+        "w": "Crowd pressure against a door that opens toward the crowd can make it impossible to open. NFPA 101 requires doors to swing in the direction of egress travel where the door serves 50 or more occupants (and in certain hazardous and high-hazard conditions regardless of load).",
+        "c": "NFPA 101 (2021) §7.2.1.4 (door swing)"
+      },
+      {
+        "d": "Occupancy Requirements",
+        "q": "Travel distance limits in NFPA 101 exist to control:",
+        "a": "The maximum distance an occupant must travel from any point in the building to reach an exit — a limit that generally increases when the building is sprinklered, because sprinklers control fire growth during egress",
+        "w": "Travel distance caps the occupant's exposure during escape. Because automatic sprinklers hold a fire in check, NFPA 101's occupancy chapters allow longer travel distances in sprinklered buildings — one of many places where protection systems and egress requirements interlock.",
+        "c": "NFPA 101 (2021), Ch. 7 and occupancy chapters (travel distance provisions)"
+      },
+      {
+        "d": "Occupancy Requirements",
+        "q": "Interior wall and ceiling finishes are regulated by flame-spread classification (such as Class A, B, or C) primarily because:",
+        "a": "Interior finish is a major driver of how fast fire grows and spreads through a space — finish classifications (based on flame spread and smoke development testing) limit that fire-growth potential, especially in exits and corridors",
+        "w": "Recognizing hazardous fire-growth potential — in finishes, contents, decorations, and furnishings — is an Inspector I duty. Flame-spread class (Class A: 0–25 flame spread index under the standard test) is the tool the code uses to keep surfaces from turning a small fire into a room flashover.",
+        "c": "NFPA 1031 (2014) §4.3.14; NFPA 101 (2021), Ch. 10 (interior finish)"
+      }
+    ]
+  },
+  "ff1": {
+    "name": "Firefighter I",
+    "color": "#E39B2D",
+    "cards": [
+      {
+        "d": "Area 1 — Fire Department Organization & Communication",
+        "q": "The recommended span of control for a supervisor at an emergency incident is:",
+        "a": "Three to seven people, with five considered optimal",
+        "w": "Incident management doctrine sets span of control at three to seven subordinates, five being the working optimum. Beyond that, a supervisor cannot track locations, assignments, and air status — which is how firefighters get lost in the system.",
+        "c": "NFPA 1010 §6.1 (incident management system fundamentals)"
+      },
+      {
+        "d": "Area 2 — Fire Behavior",
+        "q": "A room has been closed up and burning with limited ventilation: dense black smoke under pressure, little visible flame, smoke-stained windows, and air being pulled inward at small gaps. These are warning signs of:",
+        "a": "A backdraft when oxygen is suddenly introduced",
+        "w": "A ventilation-limited fire leaves the compartment full of heated, fuel-rich gases starved of oxygen. Opening the wrong door or breaking the wrong window feeds it air all at once, and the mixture can ignite explosively — a backdraft (smoke explosion). The correct response is coordinated ventilation and charged lines before or as openings are made, never a lone, unannounced entry.",
+        "c": "NFPA 1010 §6.3 (fire behavior — ventilation-limited fires)"
+      },
+      {
+        "d": "Area 2 — Fire Behavior",
+        "q": "Pyrolysis is best defined as:",
+        "a": "The chemical decomposition of a fuel by heat, releasing the combustible gases that actually burn",
+        "w": "Solid fuels do not burn as solids — heat first has to pyrolyze them, breaking them down into gases, and it is those gases that flame. That is why cooling the fuel surface stops a fire at its source: stop pyrolysis and you stop gas production. Option D describes autoignition temperature; option C is convection; option A is the flame itself, the end of the process rather than the decomposition that feeds it.",
+        "c": "NFPA 1010 §6.3 (fire behavior fundamentals — pyrolysis)"
+      },
+      {
+        "d": "Area 3 — Building Construction",
+        "q": "In balloon-frame construction, the feature that most changes fire behavior compared with modern platform framing is:",
+        "a": "Wall studs that run continuously from the foundation to the roof, leaving open channels that let fire travel vertically inside walls",
+        "w": "Balloon framing (common in older homes) has no built-in firestopping at each floor: fire in a first-floor wall can run the open stud channel straight to the attic, appearing two floors away from where it started. Platform framing builds one floor at a time, and the top and bottom plates act as natural firestops. Finding balloon framing changes the overhaul priority — check walls on every floor and the attic.",
+        "c": "NFPA 1010 §6.3 (wood-frame construction)"
+      },
+      {
+        "d": "Area 4 — PPE & SCBA",
+        "q": "The structural firefighting protective ensemble includes all of the following EXCEPT:",
+        "a": "A standard-issue dust mask in place of respiratory protection",
+        "w": "The ensemble is a system: helmet, hood, coat, pants, boots, gloves, SCBA, and PASS. A dust mask filters particles and provides zero protection against the gases and oxygen-deficient atmosphere of a structure fire — respiratory protection at Firefighter I means the SCBA, every time the atmosphere is or may be hazardous.",
+        "c": "NFPA 1010 §6.3 (personal protective equipment)"
+      },
+      {
+        "d": "Area 5 — Ladders",
+        "q": "On a wood or metal ground ladder, the rope used to raise the fly section of an extension ladder is called the:",
+        "a": "Halyard",
+        "w": "Ladder vocabulary is tested directly: beams are the side rails, rungs are the crosspieces, the fly section slides inside the bed section, and the halyard is the rope that raises and lowers the fly — after which the pawls (dogs) lock it. Knowing the parts is what makes ladder commands unambiguous.",
+        "c": "NFPA 1010 §6.3 (ladder components)"
+      },
+      {
+        "d": "Area 6 — Hose, Water Supply & Fire Streams",
+        "q": "Water hammer — the damaging pressure surge in a hose line or water system — is most often caused by:",
+        "a": "Closing a nozzle or valve too quickly",
+        "w": "Moving water has momentum; slamming a nozzle or gate shut converts it into a shock wave that can burst hose, break fittings, and injure firefighters on the line. The prevention is procedural and is a Firefighter I skill point: open and close nozzles and valves slowly and deliberately.",
+        "c": "NFPA 1010 §6.3.10 (fire streams — water hammer)"
+      },
+      {
+        "d": "Area 6 — Hose, Water Supply & Fire Streams",
+        "q": "Friction loss in a hose line follows a predictable rule: if the flow through the line is doubled, friction loss will:",
+        "a": "Increase roughly four times — friction loss rises with the square of the flow",
+        "w": "Friction loss is proportional to flow squared (and to length, and inversely to hose diameter) — double the gallons and the line eats about four times the pressure. That square law is why small increases in flow demand big jumps in pump pressure, and why stepping up to a larger-diameter line buys flow so cheaply: diameter attacks the loss that flow creates.",
+        "c": "NFPA 1010 §6.3 (water supply — friction loss principles)"
+      },
+      {
+        "d": "Area 7 — Ventilation",
+        "q": "The primary purposes of fireground ventilation are to:",
+        "a": "Remove heat and smoke, improve visibility and tenability for search, and help control the fire's path in coordination with suppression",
+        "w": "Ventilation is atmosphere management: lift the smoke and heat so victims can survive longer and crews can see to search and find the fire — and do it where and when the incident commander wants it. Ventilation that is not coordinated with the attack line can instead pull fire across a building and over a search crew.",
+        "c": "NFPA 1010 §6.3 (ventilation objectives)"
+      },
+      {
+        "d": "Area 8 — Search & Rescue",
+        "q": "The primary search is best described as:",
+        "a": "A rapid search of the areas where victims are most likely to be found, conducted during fire operations, often under hazardous conditions",
+        "w": "Primary search trades thoroughness for speed and life: likely locations first (bedrooms, paths of egress, behind the fire door), frequently in smoke to the floor, while suppression is still underway. The secondary search — slower, methodical, ideally by a different crew after conditions improve — is the one that must find everyone the primary missed, and its completion is reported, room by room.",
+        "c": "NFPA 1010 §6.3 (search and rescue)"
+      },
+      {
+        "d": "Area 9 — Fire Suppression, Overhaul & Salvage",
+        "q": "A direct attack applies water:",
+        "a": "Directly onto the burning fuel to cool it below its ignition temperature",
+        "w": "Direct attack is fuel-focused: the stream reaches the seat of the fire and cools the fuel itself, which is the fastest way to stop pyrolysis and gas production. It contrasts with an indirect attack, which steams a sealed, unoccupied compartment from an opening, and a combination attack that uses both — and choosing wrongly (steaming a room with savable victims or searchable space) is the classic error.",
+        "c": "NFPA 1010 §6.3.10 (fire attack methods)"
+      },
+      {
+        "d": "Area 10 — Forcible Entry Basics",
+        "q": "The paired hand tools known on the fireground as \"the irons\" are:",
+        "a": "A Halligan bar and a flat-head axe",
+        "w": "The Halligan's fork, adze, and pick married to a flat-head axe (used as a striking tool and wedge partner) is the conventional forcible-entry set carried to nearly every door. One firefighter holds and works the Halligan; the other strikes on command — a choreographed pair, not two individuals swinging.",
+        "c": "NFPA 1010 §6.3 (forcible entry tools)"
+      },
+      {
+        "d": "Area 11 — Ropes & Knots",
+        "q": "The knot most commonly taught for tying a rescue loop around a victim — a strong loop that will not slip or tighten under load — is the:",
+        "a": "Bowline",
+        "w": "The bowline forms a fixed loop that holds under load yet unties afterward, even after bearing weight — which is why it anchors victim-packaging and hoisting evolutions. A square knot slips under load and is a bandage knot, not a life-safety knot; confusing the two is exactly the exam trap.",
+        "c": "NFPA 1010 §6.3 (knots)"
+      },
+      {
+        "d": "Area 12 — Hazardous Materials Awareness Interface",
+        "q": "A firefighter qualified only to the hazardous materials Awareness level is expected to:",
+        "a": "Recognize a hazardous material, isolate the area and deny entry, and notify the proper authorities — without taking action to stop the release",
+        "w": "Awareness is the first rung of the hazmat ladder (NFPA 1010 references the awareness competencies of NFPA 470): recognize, protect, call for help, and secure the area — from uphill, upwind, and at ERG distances. Plugging leaks is technician work; the awareness firefighter who attempts it becomes the second victim.",
+        "c": "NFPA 1010 §6.3 (hazmat awareness interface); NFPA 470 awareness-level competencies"
+      },
+      {
+        "d": "Area 13 — Fire & Life-Safety Basics",
+        "q": "For a home safety visit, the standard guidance on smoke alarm placement is alarms:",
+        "a": "On every level of the home, inside every bedroom, and outside each sleeping area — tested monthly and replaced per the manufacturer's date",
+        "w": "Working smoke alarms are the single most effective life-safety device a prevention visit can leave behind: coverage on every level and at every sleeping area, monthly push-button tests, and whole-unit replacement at the manufacturer's service life (commonly 10 years). The kitchen-only and garage placements are the classic wrong answers — nuisance alarms get disabled, and garages are not where people sleep.",
+        "c": "NFPA 1010 §6.3 (fire and life safety education basics)"
+      }
+    ]
+  },
+  "ff2": {
+    "name": "Firefighter II",
+    "color": "#3E5C7A",
+    "cards": [
+      {
+        "d": "Area 1 — Incident Management & Acting Officer Basics",
+        "q": "Your engine arrives first at a working fire in a two-story house, and you are the senior firefighter — your officer is delayed at another call. As acting officer, your first actions are to:",
+        "a": "Transmit an arrival and size-up report, announce that you are assuming command, and begin assigning arriving crews",
+        "w": "The first-arriving officer — including an acting officer — establishes the incident management structure: size-up, arrival report, strategy, and supervised assignments. Transferring command later is routine and handled by briefing. Interior crews working without command, accountability, or a water supply plan are how firefighters get lost.",
+        "c": "NFPA 1010 §7.1/§7.3 (general requirements; incident management)"
+      },
+      {
+        "d": "Area 1 — Incident Management & Acting Officer Basics",
+        "q": "At any incident, the priorities that drive every tactical decision, in order, are:",
+        "a": "Life safety, incident stabilization, property conservation",
+        "w": "The sequence never changes: protect life first, then stop the incident from growing, then save property. Property conservation is real work — it is simply never allowed to outrank stabilization, and nothing outranks life safety.",
+        "c": "NFPA 1010 §7.3 (incident priorities)"
+      },
+      {
+        "d": "Area 2 — Flammable Liquids & Gases Fire Control",
+        "q": "A gasoline spill in a parking lot is burning, and a firefighter directs a straight stream into the pool from close range. The most likely result is:",
+        "a": "The burning fuel floats on the water and is splashed and pushed outward, spreading the fire",
+        "w": "Gasoline does not mix with water and is lighter than water, so it floats and travels wherever the water carries it — including out of the original pool. Class B pools are foam work (or dry chemical on small fires), not straight-stream work.",
+        "c": "NFPA 1010 §7.3 (flammable liquids fire control)"
+      },
+      {
+        "d": "Area 2 — Flammable Liquids & Gases Fire Control",
+        "q": "Burning diesel fuel is flowing downhill from a ruptured tank truck toward a storm drain and an exposure building. Beyond extinguishment, your immediate tactical priorities are to:",
+        "a": "Dike or dam the flow to contain the fuel, protect the drain and exposures, and keep burning fuel out of waterways",
+        "w": "Containment is a first-order tactic on a fuel spill: diking keeps fuel out of drains and waterways, protects exposures, and keeps a containable problem from becoming an environmental incident. Flushing fuel into a drain is precisely the wrong answer, on every exam and every fireground.",
+        "c": "NFPA 1010 §7.3 (flammable liquids spills and control)"
+      },
+      {
+        "d": "Area 3 — Foam Operations",
+        "q": "Your foam concentrate is rated at 3 percent. Proportioned correctly, a 100-gallon batch of finished foam solution contains:",
+        "a": "3 gallons of concentrate and 97 gallons of water",
+        "w": "The percentage is concentrate per total finished solution: 3% means 3 parts concentrate to 97 parts water. Reversing it wastes concentrate, exhausts the tank in minutes, and still may not build a blanket that holds.",
+        "c": "NFPA 11 (foam proportioning); NFPA 1010 §7.3 (foam operations)"
+      },
+      {
+        "d": "Area 3 — Foam Operations",
+        "q": "An inline eductor is in place, but the nozzle crew reports thin, watery foam. The most likely cause is:",
+        "a": "The eductor and nozzle flows are mismatched, or there is excessive back pressure downstream of the eductor, so the eductor cannot pick up concentrate at its rated percentage",
+        "w": "An eductor is a matched device: it needs its rated inlet pressure (commonly taught as about 200 psi) and a nozzle of the same rated flow, with limited hose and elevation downstream. When the match is wrong, pickup falls off or stops — and watery foam at the nozzle is the symptom.",
+        "c": "NFPA 1010 §7.3 (foam proportioning equipment)"
+      },
+      {
+        "d": "Area 4 — Vehicle Extrication & Technical Rescue Support",
+        "q": "You arrive first at a two-car crash with entrapment. Before extrication work begins, the scene hazards that must be identified and controlled include traffic, fuel leaks, undeployed airbags, and:",
+        "a": "Stored and live energy — vehicle electrical systems, hybrid/EV high-voltage systems, and fuel systems that can energize or ignite during cutting",
+        "w": "Rescuers get hurt by the vehicle itself: stored energy in restraint systems, high-voltage cabling, and fuel under pressure. Hazard recognition and control — at the awareness level every firefighter is trained to — come before tools touch the car, and this pack's questions test that judgment, not hands-on tool certification.",
+        "c": "NFPA 1010 Ch. 7 (vehicle rescue operations); NFPA 1006 (awareness-level vehicle rescue support)"
+      },
+      {
+        "d": "Area 4 — Vehicle Extrication & Technical Rescue Support",
+        "q": "During extrication on a hybrid vehicle, you find thick orange cabling running under the rocker panel exactly where you planned to cut. You should:",
+        "a": "Treat the orange cabling as the high-voltage system — do not cut it; move the cut and follow the vehicle's emergency response guidance",
+        "w": "Orange identifies high-voltage cabling across manufacturers, and structural gloves are not electrical protective equipment. The high-voltage system gets disabled by procedure, never by a cutter — reroute the cut and keep the system intact.",
+        "c": "NFPA 1010 Ch. 7 (extrication hazards); NFPA 1006 (awareness-level support)"
+      },
+      {
+        "d": "Area 5 — Pre-incident Planning & Surveys",
+        "q": "The primary reason a department conducts pre-incident surveys of target hazards is to:",
+        "a": "Learn the building before the emergency — construction, hazards, access, protection systems, and water supply — so the first-due plan starts from knowledge instead of discovery",
+        "w": "A pre-incident plan converts a 3 a.m. unknown into a known: where the fire department connection is, what is stored inside, where the water is, and how the building is built. Surveys support the inspection program; they do not replace it, and they promise nothing about whether a fire will happen.",
+        "c": "NFPA 1010 Ch. 7 (pre-incident planning)"
+      },
+      {
+        "d": "Area 5 — Pre-incident Planning & Surveys",
+        "q": "On a survey you examine a building of protected steel and concrete — frame, floors, and roof assemblies all carrying significant fire-resistance ratings. This construction is classified as:",
+        "a": "Type I (fire resistive)",
+        "w": "Type I is the most protected construction class, with structural members and assemblies fire-resistance rated. Construction classification drives fire-behavior expectations — how the building will hold up and where it will fail — which is why it belongs in every pre-incident plan.",
+        "c": "NFPA 220 (types of building construction); NFPA 1010 Ch. 7 (pre-incident planning)"
+      },
+      {
+        "d": "Area 6 — Fire Cause & Origin Awareness",
+        "q": "During overhaul in a room you believe is the area of origin, the fire investigator has not yet arrived. As the senior firefighter on the crew, you should:",
+        "a": "Limit overhaul in the suspected area, preserve evidence in place where possible, and note and report what your crew observed and anything that had to be moved",
+        "w": "Firefighter II does not determine cause — but firefighters can easily destroy it. Minimal disturbance in the suspected area, documentation of what was moved and why, and scene protection until the investigator releases the area are the firefighter's part of the investigation.",
+        "c": "NFPA 1010 Ch. 7 (fire cause awareness and evidence preservation)"
+      },
+      {
+        "d": "Area 7 — Hose Testing & Maintenance Records",
+        "q": "Under the fire hose service-testing standard, in-service fire hose is service tested:",
+        "a": "At least annually — and before new hose is placed in service, and after repairs",
+        "w": "Annual service testing is the standard's baseline for hose in service, with additional testing when hose is new and after it is repaired. Hose that is not tested on schedule is a burst waiting for a fireground to happen on.",
+        "c": "NFPA 1930 (hose service testing); NFPA 1010 Ch. 7 (hose testing)"
+      },
+      {
+        "d": "Area 8 — Fire Safety Inspections & Public Education Support",
+        "q": "On a company-level fire safety inspection of a small retail store — your crew assisting the department's inspection program — you find stock stacked in front of an exit door. The correct handling is to:",
+        "a": "Bring it to the occupant's attention as an education-first correction, document the condition and the correction, and report it through your officer and the inspection program per policy",
+        "w": "Company inspections run on education and documentation: correct on the spot what can be corrected, write down what was found and what was done, and route anything beyond the company's authority up the chain. A blocked exit is never ignored — and company crews support the inspection program, which is not the same as being the fire code official.",
+        "c": "NFPA 1010 Ch. 7 (fire safety inspections)"
+      },
+      {
+        "d": "Area 9 — Water Supply & Hydraulics Basics",
+        "q": "Two hose lays of the same diameter and length supply identical nozzles. Lay B flows twice as much water as Lay A. Compared with Lay A, the friction loss in Lay B is approximately:",
+        "a": "Four times as much — friction loss rises with the square of the flow",
+        "w": "This is the rule that runs pump panels: in the same hose, doubling the flow roughly quadruples the friction loss. It is why moving big water takes big hose or shorter lays, not simply more throttle.",
+        "c": "NFPA 1010 Ch. 7 (water supply and hydraulics)"
+      },
+      {
+        "d": "Area 10 — Communications, Reports & Documentation",
+        "q": "The incident report for a working fire is due, and the call was complicated. The rule for that report is that it must be:",
+        "a": "Complete, factual, and finished within the department's required timeframe — incident reports are official records that investigators, insurers, and courts may read",
+        "w": "The report is the incident's permanent record: times, conditions found, actions taken, and observations — complete and factual, including the parts that did not go well. An edited memory poisons investigations and after-action reviews alike.",
+        "c": "NFPA 1010 Ch. 7 (incident reporting)"
+      }
+    ]
+  },
+  "emt": {
+    "name": "NREMT EMT",
+    "color": "#0E7C7B",
+    "cards": [
+      {
+        "d": "Primary Assessment",
+        "q": "A 67-year-old man with COPD is sitting on the edge of his bed, leaning forward with his hands on his knees. He speaks in two-word sentences. His respiratory rate is 26, his skin is pale and sweaty, and his SpO₂ reads 88% on room air. Your first treatment action is to:",
+        "a": "Apply oxygen by nonrebreather mask at 15 L/min",
+        "w": "He is in respiratory distress but still ventilating — moving air with increased work. The move is high-concentration oxygen and transport; sitting upright also helps him breathe. Laying him flat and coaching his rate down both delay oxygen to a hypoxic patient, and he does not need assisted ventilations while his own breathing is adequate.",
+        "c": "National EMS Education Standards — Airway, Respiration & Ventilation."
+      },
+      {
+        "d": "Primary Assessment",
+        "q": "You find an unresponsive 40-year-old man on his couch. He is breathing slowly with loud snoring sounds and has no history of trauma. The snoring most likely indicates:",
+        "a": "His tongue has fallen back and is partially blocking his airway",
+        "w": "In an unresponsive patient without muscle tone, the tongue falls against the back of the throat and produces snoring respirations. The fix is mechanical: open the airway with a head tilt–chin lift and keep it open, with an adjunct as needed. Fluids produce gurgling; a complete obstruction is silent.",
+        "c": "National EMS Education Standards — Airway management."
+      },
+      {
+        "d": "Primary Assessment",
+        "q": "During transport of an unconscious patient, you hear gurgling with each breath and see vomit pooling in his mouth. You should suction his airway in bursts of no more than:",
+        "a": "15 seconds at a time",
+        "w": "Gurgling means liquid in the airway: suction it. For an adult, limit each pass to 15 seconds — suctioning also pulls oxygen out of the airway, so clear the obstruction in short bursts, re-oxygenate, and repeat as needed. (Children get 10 seconds, infants 5.)",
+        "c": "National EMS Education Standards — Suctioning."
+      },
+      {
+        "d": "Primary Assessment",
+        "q": "A 3-year-old girl has a barky, seal-like cough and high-pitched inspiratory stridor that started tonight. She is clinging to her mother and drooling slightly. Fever is low-grade. Your management should be to:",
+        "a": "Keep her calm with her parent, give oxygen if she tolerates it, and transport promptly",
+        "w": "This is the classic picture of croup — a swollen upper airway in a young child. Agitating her (throat exams, forced separation, lying flat) can close a marginal airway completely. Calm, upright, with the parent, oxygen as tolerated, and transport is the play. Abdominal thrusts are for a foreign body, which does not fit the fever-and-bark picture.",
+        "c": "National EMS Education Standards — Pediatric respiratory emergencies."
+      },
+      {
+        "d": "Primary Assessment",
+        "q": "You begin CPR on an adult in cardiac arrest. High-quality compressions for an adult require a rate and depth of:",
+        "a": "100–120 per minute; 2 to 2.4 inches deep",
+        "w": "AHA adult standards: compress 100–120 times per minute, 2 to 2.4 inches deep, allow full chest recoil, and keep interruptions under 10 seconds. Too slow or shallow starves the brain; too deep or fast injures the patient and wrecks recoil.",
+        "c": "AHA Guidelines for CPR & ECC (2025) — Adult basic life support."
+      },
+      {
+        "d": "Primary Assessment",
+        "q": "Of the following patients, which one most needs high-flow oxygen by nonrebreather mask right now?",
+        "a": "A man sitting in a tripod position, respiratory rate 30, SpO₂ 89% on room air",
+        "w": "Tripod positioning, a rate of 30, and an SpO₂ of 89% is significant hypoxemia with increased work of breathing — that is the high-flow patient. Option B's mild symptoms with 95% call for low-flow titration, not a mask at 15 liters. Options A and D have no hypoxemia to treat at all — D's problem is breathing *too much*, and adding high-flow oxygen to a 100% saturation treats a number that is already perfect.",
+        "c": "National EMS Education Standards — Oxygen therapy; respiratory assessment."
+      },
+      {
+        "d": "Patient Treatment & Transport",
+        "q": "A 58-year-old man complains of crushing substernal chest pressure radiating to his jaw, with nausea and sweating. His blood pressure is 128/82 and he has no allergies. Along with oxygen as needed and rapid transport, the EMT-level medication you should give (per protocol) is:",
+        "a": "Chewable aspirin, 162–325 mg",
+        "w": "This is a textbook acute coronary syndrome presentation. Chewed aspirin — given early, if he is not allergic and hasn't just taken it — is the EMT intervention that changes outcomes, because it limits clot growth. Nitroglycerin may follow under protocol, glucose is for a diabetic emergency he isn't having, and epinephrine belongs to anaphylaxis.",
+        "c": "AHA Guidelines (2025) — Acute coronary syndromes."
+      },
+      {
+        "d": "Patient Treatment & Transport",
+        "q": "A 35-year-old man who has been told to leave a shelter is agitated and tells you, \"Everyone would be better off if I just ended it tonight.\" He has a bag of his belongings and says he has a plan. The correct approach is to:",
+        "a": "Take his statements seriously, ensure scene and personal safety, do not leave him alone, and transport for evaluation per protocol (involving law enforcement if needed)",
+        "w": "A stated plan with intent is a high-risk suicidal presentation. He is not left alone, his statements are believed rather than debated, and he is transported for evaluation — using law enforcement support where safety or refusal requires it. Promising secrecy you cannot keep destroys trust and can violate mandatory processes.",
+        "c": "National EMS Education Standards — Behavioral emergencies."
+      },
+      {
+        "d": "Patient Treatment & Transport",
+        "q": "A 30-year-old fell from a roof onto his side. His left thigh is swollen and the leg appears shortened; the injury is an isolated closed midshaft femur fracture. His foot has a strong pulse, and there are no signs of hip, pelvis, or knee injury and no open wound near the groin. The indicated splinting device is:",
+        "a": "A traction splint, applied per protocol",
+        "w": "The isolated closed midshaft femur fracture is the traction splint's one classic indication: steady traction reduces pain, bleeding into the thigh, and bone-end damage during transport. Its contraindications are the injuries this stem deliberately excludes — hip/pelvis/knee involvement, an open fracture near the groin, partial amputation. A present distal pulse (C) is something you protect and recheck, not a reason to withhold the device, and a splint that lets a femur move freely (D) is not splinting.",
+        "c": "National EMS Education Standards — Musculoskeletal trauma; traction splinting."
+      },
+      {
+        "d": "Operations",
+        "q": "At a nursing home, staff hand you a signed, valid do-not-resuscitate (DNR) order for an 80-year-old resident who has just been found pulseless and apneic. Per standard practice you should:",
+        "a": "Withhold CPR in accordance with the valid DNR and follow local protocol for documentation and notification",
+        "w": "A valid DNR order is a physician's order that travels with the patient and is honored in the field — the whole point is that it applies exactly here, outside the hospital. When a document is genuinely questionable or cannot be verified, standard practice is to begin resuscitation while it is sorted out; a clearly valid order is honored as written.",
+        "c": "National EMS Education Standards — Medical/legal; end-of-life care."
+      },
+      {
+        "d": "Operations",
+        "q": "You find an unresponsive overdose patient who is barely breathing. You begin ventilating him and transport him, though he never agreed to any of it. The legal basis for treating and transporting him is:",
+        "a": "Implied consent — a reasonable person in his condition would consent to life-saving care, and the law presumes it",
+        "w": "Implied consent exists for exactly this patient: unresponsive or otherwise unable to decide, facing a life threat, where a reasonable person would want the care. Expressed and informed consent (A, B) both require a patient who can communicate a decision — he cannot. And \"no doctrine applies\" (D) is the dangerous version: consent law never switches off in an emergency; implied consent is the mechanism that keeps emergency care lawful.",
+        "c": "National EMS Education Standards — Medical/legal; consent."
+      },
+      {
+        "d": "Secondary Assessment",
+        "q": "An adult patient was burned when a grill flared. The burns cover his entire chest and abdomen (the full front of his torso) and his entire right arm. Using the rule of nines, the burned body surface area is approximately:",
+        "a": "27%",
+        "w": "Adult rule of nines: the anterior trunk is 18% (the full trunk front and back is 36%), and one entire arm is 9%. Front of torso 18 + right arm 9 = 27% TBSA — a major burn that belongs at a burn center.",
+        "c": "National EMS Education Standards — Burns; rule of nines."
+      },
+      {
+        "d": "Scene Size-Up & Safety",
+        "q": "You arrive first at a car-versus-pole crash. A power line is down across the hood of the car, and the driver is waving at you to hurry. The correct action is to:",
+        "a": "Keep everyone back, stay clear of the vehicle and line, and request the power company and additional resources",
+        "w": "A downed line can energize the car and the ground around it. Scene safety outranks speed: stage back, keep bystanders away, coach the driver to stay inside the vehicle if it is not on fire, and let the utility company make the scene safe. Gloves and wooden handles are not rated protection against distribution lines.",
+        "c": "National EMS Education Standards — Scene safety; EMS operations."
+      },
+      {
+        "d": "Scene Size-Up & Safety",
+        "q": "A car rolled over on a rural road. A restrained 4-year-old in a child seat is alert and crying, with no visible injuries. Your size-up determination should be:",
+        "a": "This is a significant mechanism for a child — anticipate injuries that may not be visible, request appropriate resources, and transport to a trauma center per protocol",
+        "w": "A rollover is a high-energy mechanism, and children hide serious injury behind an alert, crying presentation better than adults do. Size-up treats the *mechanism*, not the first impression: significant mechanism in a child earns resources and a trauma-center trip. No field assessment — primary or secondary — can rule out internal bleeding in a 4-year-old.",
+        "c": "National EMS Education Standards — Scene size-up; pediatric mechanism of injury."
+      },
+      {
+        "d": "Scene Size-Up & Safety",
+        "q": "You arrive at a nighttime car crash. Gasoline is pooling under the wrecked car, the belted driver is alert inside, and two bystanders are standing in the fuel smoking. Your first size-up action is to:",
+        "a": "Move the bystanders well back, keep every ignition source away from the fuel, and request the fire department",
+        "w": "A leaking fuel pool plus a lit cigarette is a fire that has not happened yet — the scene-safety decision comes before any patient contact. Removing people and ignition sources and getting the fire department coming (A) controls the hazard; road flares (C) are themselves an ignition source in fuel vapor; extrication (B) and window triage (D) put rescuers inside the hazard zone the size-up exists to keep them out of.",
+        "c": "National EMS Education Standards — Scene safety; hazardous conditions."
+      }
+    ]
+  }
+}

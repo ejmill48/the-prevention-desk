@@ -5,7 +5,7 @@ import { buildInterpretation, type InterpDomain, type InterpDoor } from "@/lib/i
  * COMP2-4 half 1 — the score-interpretation block, rendered on every
  * graded run's end screen immediately before the Run Autopsy. The
  * autopsy classifies the misses; this block reads the score: standing
- * vs. the published Desk Check standard (75% line, 60% domain floor),
+ * vs. the published Tool Roll standard (75% line, 60% domain floor),
  * what to do next, ending at the weakest-domain door. All copy comes
  * from lib/interpretation.ts — the claim-censused pure builder — so
  * the block can never drift into prediction language. On sample

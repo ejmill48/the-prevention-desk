@@ -3,19 +3,39 @@
    per-track accents. Archivo display, Inter body. */
 
 :root {
-  color-scheme: light;
+  /* CARBON EMBER HOUSE (Oct 21, 2026 — Eric: "I love the new website
+     color. Do it for the website and app."): the token VALUES below are
+     the carbon scheme of the beefed V4 pricing block. --ink keeps its
+     dark-chrome role (header/footer/tab grounds) deepened to plate;
+     text roles moved to --ink-hi / --body / --slate's new lit values.
+     The full treatment is the CARBON EMBER HOUSE block at the end of
+     this file; the map is files/Design Exploration - Pricing Block -
+     2026-10-21/Palette Map - Carbon Ember House - 2026-10-21.md. */
+  color-scheme: dark;
   --ember: #b3271e;
   --ember-d: #8c1d15;
   --flame: #e4572e;
   --flame-text: #C1411E;
-  --ink: #20262d;
-  --body: #3e4854;
-  --surface: #ffffff;
+  --ink: #0d0e11;
+  --ink-hi: #ece9e2;
+  --body: #cfcbc2;
+  --ink-soft: #cfcbc2;
+  --surface: #14151a;
   --linklt: #f0765b;
-  --slate: #4e5a66;
-  --paper: #e8ecf0;
+  --ember-lit: #f0765b;
+  --slate: #9ba1ac;
+  --paper: #0a0a0c;
+  --plate: #0c0c0f;
+  --plate-hi: #23252c;
+  --field: #101116;
   --amber: #e39b2d;
-  --line: #c9d2db;
+  --amber-lit: #f2b544;
+  --price: #ffbe55;
+  --green-lit: #7fbf7a;
+  --line: #2b2d34;
+  --pocket: linear-gradient(180deg, rgba(24, 25, 31, 0.93), rgba(17, 18, 22, 0.945));
+  --weave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cdefs%3E%3ClinearGradient id='gv' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%230b0c0f'/%3E%3Cstop offset='.3' stop-color='%2322242a'/%3E%3Cstop offset='.52' stop-color='%232b2d33'/%3E%3Cstop offset='.74' stop-color='%2318191d'/%3E%3Cstop offset='1' stop-color='%230a0a0c'/%3E%3C/linearGradient%3E%3ClinearGradient id='gv2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%230a0a0c'/%3E%3Cstop offset='.26' stop-color='%2318191d'/%3E%3Cstop offset='.48' stop-color='%232b2d33'/%3E%3Cstop offset='.78' stop-color='%23222429'/%3E%3Cstop offset='1' stop-color='%230b0c0f'/%3E%3C/linearGradient%3E%3ClinearGradient id='gh' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%230b0c0f'/%3E%3Cstop offset='.3' stop-color='%2322242a'/%3E%3Cstop offset='.52' stop-color='%232b2d33'/%3E%3Cstop offset='.74' stop-color='%2318191d'/%3E%3Cstop offset='1' stop-color='%230a0a0c'/%3E%3C/linearGradient%3E%3ClinearGradient id='gh2' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%230a0a0c'/%3E%3Cstop offset='.26' stop-color='%2318191d'/%3E%3Cstop offset='.48' stop-color='%232b2d33'/%3E%3Cstop offset='.78' stop-color='%23222429'/%3E%3Cstop offset='1' stop-color='%230b0c0f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='18' height='18' fill='%23101215'/%3E%3Crect x='0' y='0' width='9' height='9' fill='url(%23gv)'/%3E%3Crect x='9' y='0' width='9' height='9' fill='url(%23gh)'/%3E%3Crect x='0' y='9' width='9' height='9' fill='url(%23gh2)'/%3E%3Crect x='9' y='9' width='9' height='9' fill='url(%23gv2)'/%3E%3Cpath d='M0 .4H18M0 9.4H18M.4 0V18M9.4 0V18' stroke='%23000000' stroke-opacity='.30' stroke-width='.8' fill='none'/%3E%3C/svg%3E");
+  --font-stamp: var(--font-saira), "Saira Condensed", "Archivo", Arial, sans-serif;
   /* Fresh-Eyes #2 V-04: every stop passes WCAG AA for white label text
      (white on the stops: 9.12 / 6.51 / 4.83 / 5.04 — the old #e4572e and
      #e39b2d stops measured 3.68 and 2.34). */
@@ -23,13 +43,26 @@
   --heat-text: linear-gradient(100deg, var(--ember-d), var(--flame-text));
   --c-fi2: #b3271e;
   --c-fi1: #e4572e;
-  --c-cfi: #2563eb;
+  --c-cfi: #B7A848;
   --c-ff1: #e39b2d;
   --c-ff2: #3e5c7a;
   --c-emt: #0e7c7b;
   --c-hazaw: #6c4ab0;
   --c-hazop: #4c7a34;
   --c-do: #8c5a00;
+  /* Pathway primaries (Pathway Theming Spec, adopted Oct 24, 2026): the
+     pathway layer above the nine cert shades. Primaries dress SHARED
+     surfaces only (pathway doors, hub headers, products-grid chips);
+     cert shades keep cert-owned surfaces. D-2/D-3/D-4 of record. */
+  --pw-firefighter: var(--c-ff1);
+  --pw-inspector: var(--c-cfi);
+  --pw-emt: var(--c-emt);
+  --pw-hazmat: var(--c-hazop);
+  /* Text tint of the EMT primary for the pathway NAME on dark grounds:
+     the primary itself measures 4.0:1 on the hero ground (AA needs
+     4.5:1 at this size; the compose panel called it dim besides). The
+     tint measures ~8:1. Device strokes keep the primary. */
+  --pw-emt-ink: #4FB3AF;
   --font-display: var(--font-archivo), "Archivo", Arial, sans-serif;
   --font-body: var(--font-inter), "Inter", Arial, sans-serif;
 }
@@ -93,6 +126,13 @@ section h2 {
   margin-top: 8px;
 }
 
+/* FORK-6 change-marks — presentation only (Exam 66 2024 Delta Audit).
+   M = citation moved in 2024 · N = new in 2024 · unmarked = verified identical. */
+.dmarks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.dmark { display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.03em; padding: 2px 9px; border: 1px solid var(--line, #2B2D34); border-radius: 999px; background: var(--surface, #14151A); color: var(--price, #FFBE55); white-space: nowrap; }
+.dmark b { font-weight: 800; }
+.dlegend { font-size: 0.8rem; color: var(--slate, #9BA1AC); margin-top: 8px; }
+
 /* ---------- dev ribbon ---------- */
 .dev-ribbon {
   background: var(--ink);
@@ -110,7 +150,7 @@ section h2 {
   top: 0;
   z-index: 60;
   background: var(--ink);
-  color: #eef1f4;
+  color: #e9edf1;
   box-shadow: 0 2px 12px rgba(16, 19, 22, 0.35);
 }
 .site-header::after {
@@ -148,7 +188,7 @@ section h2 {
      never microcopy (was 0.6rem / 9.6px). */
   font-size: 0.7rem;
   letter-spacing: 3px;
-  color: #b9bec6;
+  color: #c9d2db;
   font-weight: 600;
 }
 /* E3 three-zone brand row (Cadet/Header digestion, Oct 19, 2026):
@@ -175,7 +215,7 @@ section h2 {
   padding: 6px 12px 6px 8px;
   border: 1px solid rgba(233, 237, 241, 0.35);
   border-radius: 10px;
-  color: #eef1f4;
+  color: #e9edf1;
   text-decoration: none;
   font-weight: 700;
   font-size: 0.92rem;
@@ -200,7 +240,7 @@ section h2 {
   padding: 8px 14px;
   border: 1px solid rgba(233, 237, 241, 0.35);
   border-radius: 999px;
-  color: #eef1f4;
+  color: #e9edf1;
   text-decoration: none;
   font-weight: 700;
   font-size: 0.95rem;
@@ -245,7 +285,7 @@ section h2 {
 }
 .nav-user {
   font-weight: 700;
-  color: #b9bec6;
+  color: #c9d2db;
   max-width: 180px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -261,7 +301,7 @@ section h2 {
   padding: 0;
 }
 .nav-linklike:hover {
-  color: var(--ember);
+  color: var(--linklt);
 }
 
 .vh {
@@ -272,6 +312,16 @@ section h2 {
   clip: rect(0 0 0 0);
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* Honeypot wrapper (launch-list forms): off-screen, mirrors the gate
+   page's .hp rule in proxy.ts — the field is a bot trap, never shown. */
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 
 /* ---------- tabs + cert bar ---------- */
@@ -288,7 +338,7 @@ section h2 {
   font-weight: 700;
   padding: 11px 18px;
   border-radius: 999px;
-  box-shadow: 0 2px 8px rgba(34, 38, 42, 0.25);
+  box-shadow: 0 2px 8px rgba(13, 14, 17, 0.25);
   font-size: 0.93rem;
 }
 .tabs .tab:hover {
@@ -300,11 +350,11 @@ section h2 {
 /* Current-location cue (Doctrine Fix Pass FIX-16 / NAV-2). */
 .tabs .tab[aria-current="page"] {
   background: var(--ember);
-  box-shadow: 0 0 0 2px var(--amber), 0 2px 8px rgba(34, 38, 42, 0.25);
+  box-shadow: 0 0 0 2px var(--amber), 0 2px 8px rgba(13, 14, 17, 0.25);
 }
 .certbar a[aria-current="page"] {
   color: var(--ember);
-  background: #fdf3e0;
+  background: #f7f4ee;
   border-radius: 6px;
   padding-left: 6px;
   padding-right: 6px;
@@ -323,14 +373,14 @@ nav[aria-label="Breadcrumb"] [aria-current="page"] {
 }
 /* Fresh-Eyes #2 V-01: the certbar lives on the ink header — its text is
    the light-on-ink set. Measured on #20262d: links #e9edf1 = 12.97:1,
-   label/group tabs #a7b4c2 = 7.23:1, hover #f0765b = 5.41:1 — all AA.
+   label/group tabs #a7b0ba = 7.23:1, hover #f0765b = 5.41:1 — all AA.
    (The old ink/slate values measured 1.00:1 and 2.16:1 here.) The
    aria-current chip below keeps its own amber-tint ground + ember text. */
 .certbar .certbar-label {
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #a7b4c2;
+  color: #a7b0ba;
   font-size: 0.76rem;
 }
 .certbar a {
@@ -362,7 +412,7 @@ nav[aria-label="Breadcrumb"] [aria-current="page"] {
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #a7b4c2;
+  color: #a7b0ba;
   font-size: 0.72rem;
 }
 /* E2 (Oct 19, 2026): the group label as a link to the track's lead
@@ -370,6 +420,19 @@ nav[aria-label="Breadcrumb"] [aria-current="page"] {
    the lead cert's accent as its door underline. */
 .certbar a.cb-lead { text-decoration: none; }
 .certbar a.cb-lead:hover { color: var(--linklt); }
+/* DoorRow (Organization Pass, Oct 21, 2026): the one in-page door-index
+   pattern — named door chips under a page's H1/intro, each a fragment
+   door to a section id on the same page. House tokens only; the chip is
+   the static tree's proven .doorindex form carried into the webapp. */
+.doorrow { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 4px; }
+.doorchip {
+  display: inline-flex; align-items: center; min-height: var(--tap);
+  padding: 8px 16px; background: var(--surface); border: 1px solid var(--line);
+  border-top: 3px solid var(--ember); border-radius: 999px; color: var(--ink-hi);
+  font-weight: 600; text-decoration: none;
+}
+.doorchip:hover { border-color: var(--ember); color: var(--linklt); }
+.doorchip:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
 .certbar a.gl-ff { box-shadow: inset 0 -3px 0 var(--c-ff1); }
 .certbar a.gl-insp { box-shadow: inset 0 -3px 0 var(--c-cfi); }
 .certbar a.gl-emt { box-shadow: inset 0 -3px 0 var(--c-emt); }
@@ -413,7 +476,7 @@ nav[aria-label="Breadcrumb"] [aria-current="page"] {
 .hero {
   background:
     radial-gradient(640px 320px at 85% 15%, rgba(227, 155, 45, 0.14), transparent 60%),
-    linear-gradient(150deg, #262b31 0%, #22262a 55%, #181b1f 100%);
+    linear-gradient(150deg, #262b31 0%, var(--ink) 55%, #181b1f 100%);
   color: #fff;
   border-radius: 14px;
   padding: 44px 40px 40px;
@@ -430,7 +493,7 @@ nav[aria-label="Breadcrumb"] [aria-current="page"] {
   color: #f0765b;
 }
 .hero .lede {
-  color: #c9cdd4;
+  color: #c9d2db;
 }
 .hero .station-line {
   font-weight: 700;
@@ -445,10 +508,36 @@ nav[aria-label="Breadcrumb"] [aria-current="page"] {
   margin-top: 26px;
 }
 .hero .cta-note {
-  color: #b9bec6;
+  color: #c9d2db;
   font-size: 0.9rem;
   margin-top: 12px;
 }
+/* Hero proof block (Oct 22, 2026 redesign): credential stats, career-arc
+   steps, keyed-to-source band, free-offer card — organized + eye-catching
+   in place of the single lede paragraph. */
+.hero .lede b { color: #fff; }
+.hero-creds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 680px; margin-top: 18px; }
+.hcred { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); border-top: 3px solid #e79b2d; border-radius: 10px; padding: 12px 14px; }
+.hcred b { display: block; font-family: var(--font-display); font-size: 1.5rem; color: #ffd9a0; line-height: 1.05; }
+.hcred span { font-size: 0.8rem; color: #c9d2db; }
+@media (max-width: 560px) {
+  .hero-creds { grid-template-columns: 1fr 1fr; }
+  .hcred:last-child { grid-column: 1 / -1; }
+}
+.hero-arc { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; max-width: 680px; }
+.harc-step { background: #1b2129; border: 1px solid rgba(255, 255, 255, 0.14); color: #f5f2ec; font-weight: 600; font-size: 0.85rem; padding: 6px 12px; border-radius: 999px; }
+.harc-arrow { color: #e79b2d; font-weight: 800; }
+.harc-now { color: #c9d2db; font-size: 0.88rem; }
+.hero-proof { margin-top: 18px; max-width: 680px; background: linear-gradient(120deg, rgba(140, 29, 21, 0.22), rgba(255, 255, 255, 0.03)); border: 1px solid rgba(255, 255, 255, 0.12); border-left: 4px solid #8c1d15; border-radius: 10px; padding: 14px 16px; }
+.hproof-h { font-weight: 700; color: #fff; margin: 0; }
+.hproof-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.hproof-row span { font-size: 0.78rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #ffd9a0; border: 1px solid rgba(255, 217, 160, 0.4); padding: 5px 10px; border-radius: 6px; }
+.hero-free { margin-top: 18px; max-width: 680px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 10px; padding: 14px 16px; }
+.hfree-h { font-weight: 800; color: #fff; margin: 0 0 8px; font-size: 1rem; }
+.hero-free ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.hero-free li { color: #c9d2db; font-size: 0.92rem; padding-left: 24px; position: relative; }
+.hero-free li::before { content: "✓"; position: absolute; left: 0; color: #8fce6e; font-weight: 800; }
+.hfree-p { color: #c9d2db; font-size: 0.88rem; margin: 10px 0 0; }
 .strip {
   background: linear-gradient(100deg, #571307, #8c1d15 55%, #b3271e);
   color: #fff;
@@ -456,9 +545,15 @@ nav[aria-label="Breadcrumb"] [aria-current="page"] {
   display: flex;
   gap: 34px;
   flex-wrap: wrap;
+  align-items: center;
   font-weight: 600;
   font-size: 0.95rem;
   margin-top: 26px;
+}
+.strip-seal {
+  width: 112px;
+  height: 112px;
+  flex: none;
 }
 .strip b {
   color: #ffd9a0;
@@ -485,7 +580,7 @@ nav[aria-label="Breadcrumb"] [aria-current="page"] {
 }
 .btn.alt {
   background: var(--ink);
-  box-shadow: 0 3px 10px rgba(34, 38, 42, 0.3);
+  box-shadow: 0 3px 10px rgba(13, 14, 17, 0.3);
 }
 .btn.light {
   background: #fff;
@@ -536,7 +631,7 @@ nav[aria-label="Breadcrumb"] [aria-current="page"] {
   border-radius: 10px;
   padding: 24px;
   cursor: default;
-  box-shadow: 0 1px 3px rgba(34, 38, 42, 0.05);
+  box-shadow: 0 1px 3px rgba(13, 14, 17, 0.05);
 }
 a.card, .card.linkcard {
   cursor: pointer;
@@ -546,17 +641,13 @@ a.card, .card.linkcard {
 }
 a.card:hover, .card.linkcard:hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 26px rgba(34, 38, 42, 0.12);
+  box-shadow: 0 12px 26px rgba(13, 14, 17, 0.12);
 }
-.card.acc-fi2 { border-top-color: var(--c-fi2); }
-.card.acc-fi1 { border-top-color: var(--c-fi1); }
-.card.acc-cfi { border-top-color: var(--c-cfi); }
-.card.acc-ff1 { border-top-color: var(--c-ff1); }
-.card.acc-ff2 { border-top-color: var(--c-ff2); }
-.card.acc-emt { border-top-color: var(--c-emt); }
-.card.acc-hazaw { border-top-color: var(--c-hazaw); }
-.card.acc-hazop { border-top-color: var(--c-hazop); }
-.card.acc-do { border-top-color: var(--c-do); }
+/* Pathway Theming build (Oct 24, 2026): the duplicate .card.acc-* border-top
+   set that stood here is REMOVED — the single definition of record is the
+   Designer Round 2 per-track set (left edge · status underline · badge ring)
+   further down this file. Spec discipline rule 7: one definition per
+   treatment. (An acc card's top border now takes the base .card color.) */
 .card h3 {
   margin-bottom: 6px;
   font-size: 1.22rem;
@@ -608,7 +699,12 @@ a.card:hover, .card.linkcard:hover {
   text-transform: uppercase;
 }
 .badge.free { background: var(--ember); }
-.badge.plus { background: var(--heat-text); }
+/* QA-05 F-3: the badge's --ink-hi label measures 4.28:1 on
+   --heat-text's light stop (--flame-text #C1411E) — the badge takes
+   the AA-derived flame stop #B53D1C (4.75:1), derived from #C1411E
+   the way --heat's stops were derived from theirs. --heat-text
+   itself is unchanged (white on its stops passes: 9.12 / 5.19). */
+.badge.plus { background: linear-gradient(100deg, var(--ember-d), #B53D1C); }
 .badge.paid { background: #2f6b2f; }
 
 /* ---------- QOTD + quiz ---------- */
@@ -619,7 +715,7 @@ a.card:hover, .card.linkcard:hover {
   background: linear-gradient(180deg, var(--surface), var(--paper));
   border-radius: 10px;
   padding: 20px 22px;
-  box-shadow: 0 2px 10px rgba(34, 38, 42, 0.06);
+  box-shadow: 0 2px 10px rgba(13, 14, 17, 0.06);
 }
 .qotd-label {
   font-family: var(--font-display);
@@ -660,6 +756,12 @@ a.card:hover, .card.linkcard:hover {
   margin: 14px 0;
 }
 .optbtn {
+  /* Layout-integrity cure (Oct 26, 2026): an answer option is a
+     full-width row of a single vertical stack BY ITSELF, not only
+     when a parent remembers .opts — display/width live on the
+     component so no consumer can render the wrapped row again. */
+  display: block;
+  width: 100%;
   background: #fff;
   border: 1.5px solid #c9d2db;
   border-radius: 8px;
@@ -668,6 +770,14 @@ a.card:hover, .card.linkcard:hover {
   font: inherit;
   cursor: pointer;
   transition: border-color 0.12s, transform 0.12s;
+}
+/* Chip pickers are NOT answer options: .optbtn.labchip inside the
+   .labchips rows keeps its shrink-to-fit chip geometry (the cure
+   above must never turn a name/preset chip row into full-width
+   rows). */
+.optbtn.labchip {
+  display: inline-block;
+  width: auto;
 }
 .optbtn:hover:not(:disabled) {
   border-color: var(--flame);
@@ -680,7 +790,7 @@ a.card:hover, .card.linkcard:hover {
 }
 .optbtn.right {
   background: #e3f2e1;
-  border-color: #4c9a4c;
+  border-color: #2f6b2f;
 }
 .optbtn.wrong {
   background: #fbe3e0;
@@ -756,7 +866,7 @@ label.optbtn.tei-check input[type="checkbox"]:disabled {
 }
 .tei-order-row.right {
   background: #e3f2e1;
-  border-color: #4c9a4c;
+  border-color: #2f6b2f;
 }
 .tei-order-row.wrong {
   background: #fbe3e0;
@@ -796,7 +906,7 @@ label.optbtn.tei-check input[type="checkbox"]:disabled {
   border-radius: 12px;
   padding: 24px;
   margin: 22px 0;
-  box-shadow: 0 12px 32px rgba(34, 38, 42, 0.13);
+  box-shadow: 0 12px 32px rgba(13, 14, 17, 0.13);
 }
 .game h3 {
   color: var(--ink);
@@ -814,7 +924,7 @@ label.optbtn.tei-check input[type="checkbox"]:disabled {
   font-family: var(--font-display);
   color: var(--ember-d);
 }
-.timer.done { color: var(--ember); }
+.timer.done { color: var(--ember-lit); }
 .timerbar {
   height: 8px;
   background: #dce2e9;
@@ -867,7 +977,7 @@ label.optbtn.tei-check input[type="checkbox"]:disabled {
   cursor: pointer;
 }
 .runmap-cell.done {
-  background: #d8dee5;
+  background: #dce2e9;
   border-color: var(--amber);
   color: var(--ink);
 }
@@ -916,7 +1026,7 @@ label.optbtn.tei-check input[type="checkbox"]:disabled {
   border-radius: 6px;
   padding: 12px 16px;
 }
-.rev.right { border-left-color: #4c9a4c; }
+.rev.right { border-left-color: #2f6b2f; }
 .rev-stem { font-weight: 600; }
 .rev-answer { margin-top: 4px; font-weight: 600; }
 .rev-why { color: var(--slate); margin-top: 4px; }
@@ -933,7 +1043,23 @@ label.optbtn.tei-check input[type="checkbox"]:disabled {
 .checkout-note {
   display: block;
   margin-top: 10px;
-  background: #fdf3e0;
+  background: #f7f4ee;
+  border: 1px solid var(--amber);
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: var(--ink);
+  font-size: 0.92rem;
+  max-width: 420px;
+}
+/* P3-2 (Website Audit Phase 25): the F-W2 misconfiguration alert gets
+   its own class instead of borrowing .checkout-note. Declarations are
+   deliberately identical to .checkout-note today — this is a code-
+   hygiene split, not a visual change; a future visual pass may restyle
+   the alert without touching every checkout note. */
+.checkout-alert {
+  display: block;
+  margin-top: 10px;
+  background: #f7f4ee;
   border: 1px solid var(--amber);
   border-radius: 8px;
   padding: 10px 14px;
@@ -955,7 +1081,7 @@ label.optbtn.tei-check input[type="checkbox"]:disabled {
   font-weight: 700;
   cursor: pointer;
 }
-.dev-sim:hover { border-color: var(--ember); color: var(--ember); }
+.dev-sim:hover { border-color: var(--ember); color: var(--linklt); }
 
 /* ---------- forms + profile ---------- */
 .form-card {
@@ -1000,7 +1126,7 @@ label.optbtn.tei-check input[type="checkbox"]:disabled {
 }
 .form-ok {
   background: #e3f2e1;
-  border: 1px solid #4c9a4c;
+  border: 1px solid #2f6b2f;
   color: #2f6b2f;
   border-radius: 8px;
   padding: 10px 14px;
@@ -1048,7 +1174,7 @@ label.optbtn.tei-check input[type="checkbox"]:disabled {
 }
 .tierline {
   font-size: 1.02rem;
-  background: #fdf3e0;
+  background: #f7f4ee;
   border: 1px solid var(--amber);
   border-radius: 8px;
   padding: 10px 14px;
@@ -1056,7 +1182,7 @@ label.optbtn.tei-check input[type="checkbox"]:disabled {
 }
 .locknote {
   margin-top: 12px;
-  background: #fdf3e0;
+  background: #f7f4ee;
   border: 1px solid var(--amber);
   border-radius: 8px;
   padding: 12px 16px;
@@ -1076,12 +1202,12 @@ label.optbtn.tei-check input[type="checkbox"]:disabled {
 .site-footer .tag { color: var(--amber); font-weight: 700; font-family: var(--font-display); }
 .site-footer a { color: var(--paper); }
 .site-footer .foot-links { display: flex; gap: 20px; flex-wrap: wrap; margin: 10px 0; }
-.site-footer .fine { color: #aab3bb; margin-top: 8px; max-width: 760px; }
+.site-footer .fine { color: #a7b0ba; margin-top: 8px; max-width: 760px; }
 .site-footer .cb-tab {
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #aab3bb;
+  color: #a7b0ba;
   font-size: 0.72rem;
 }
 
@@ -1096,9 +1222,9 @@ label.optbtn.tei-check input[type="checkbox"]:disabled {
 
 /* ================= design system v2 (Oct 16 rebuild) ================= */
 :root {
-  --shadow-sm: 0 1px 3px rgba(34, 38, 42, 0.06);
-  --shadow-md: 0 8px 22px rgba(34, 38, 42, 0.1);
-  --shadow-lg: 0 16px 38px rgba(34, 38, 42, 0.14);
+  --shadow-sm: 0 1px 3px rgba(13, 14, 17, 0.06);
+  --shadow-md: 0 8px 22px rgba(13, 14, 17, 0.1);
+  --shadow-lg: 0 16px 38px rgba(13, 14, 17, 0.14);
   --radius: 12px;
 }
 section.alt {
@@ -1132,10 +1258,10 @@ section.tight { padding-top: 30px; padding-bottom: 30px; }
   backdrop-filter: blur(2px);
 }
 .hero-card h3 { color: #fff; font-size: 1.1rem; margin-bottom: 8px; }
-.hero-card p { color: #c9cdd4; font-size: 0.95rem; }
+.hero-card p { color: #c9d2db; font-size: 0.95rem; }
 .hero-card .stat-row { display: flex; gap: 22px; margin-top: 14px; flex-wrap: wrap; }
-.hero-card .stat b { display: block; font-family: var(--font-display); font-size: 1.5rem; color: #ffc46b; }
-.hero-card .stat span { font-size: 0.8rem; color: #b9bec6; }
+.hero-card .stat b { display: block; font-family: var(--font-display); font-size: 1.5rem; color: #ffbe55; }
+.hero-card .stat span { font-size: 0.8rem; color: #c9d2db; }
 @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
 .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; counter-reset: step; }
 .step { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-sm); }
@@ -1169,7 +1295,7 @@ section.tight { padding-top: 30px; padding-bottom: 30px; }
 .tier .spacer { flex: 1; }
 .faq { display: grid; gap: 12px; max-width: 820px; }
 .faq details { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; }
-.faq summary { font-family: var(--font-display); font-weight: 700; cursor: pointer; font-size: 1.02rem; }
+.faq summary { font-family: var(--font-display); font-weight: 700; cursor: pointer; font-size: 1.02rem; display: flex; align-items: center; min-height: 48px; /* Homepage v2 port (W-H5): the summary is a full-row 48px target, not text-only. */ }
 .faq details p { color: var(--slate); margin-top: 8px; }
 .cta-band {
   background: linear-gradient(120deg, #571307, #8c1d15 55%, #b3271e);
@@ -1179,7 +1305,7 @@ section.tight { padding-top: 30px; padding-bottom: 30px; }
 .cta-band h2 { border: 0; padding: 0; color: #fff; }
 .cta-band p { color: #ffe9d6; max-width: 560px; margin: 8px auto 20px; }
 .join-band {
-  background: #fdf3e0; border: 1px solid var(--amber); border-left: 6px solid var(--amber);
+  background: #f7f4ee; border: 1px solid var(--amber); border-left: 6px solid var(--amber);
   border-radius: 12px; padding: 22px 26px; margin: 22px 0; color: var(--ink);
 }
 .join-band h2 { border: 0; padding: 0; margin-top: 0; }
@@ -1209,7 +1335,7 @@ section.tight { padding-top: 30px; padding-bottom: 30px; }
 .byob-bar .figures { color: #ffd9a0; font-weight: 700; }
 .byob-bar .btn { margin-left: auto; }
 /* calculators */
-.calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
 .calc-out {
   margin-top: 14px; background: var(--surface); border: 1px solid var(--line);
   border-radius: 10px; padding: 14px 16px; font-weight: 600;
@@ -1223,7 +1349,7 @@ section.tight { padding-top: 30px; padding-bottom: 30px; }
 }
 select:focus, input[type="number"]:focus { outline: 2px solid var(--ember-d); border-color: var(--ember-d); }
 .citechip {
-  display: inline-block; background: #fdf3e0; border: 1px solid var(--amber); color: var(--ink);
+  display: inline-block; background: #f7f4ee; border: 1px solid var(--amber); color: var(--ink);
   border-radius: 999px; padding: 2px 10px; font-size: 0.8rem; font-weight: 700; margin-top: 8px;
 }
 
@@ -1244,7 +1370,7 @@ select:focus, input[type="number"]:focus { outline: 2px solid var(--ember-d); bo
     display: flex; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
     padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
     background: var(--surface); border-top: 1px solid var(--line);
-    box-shadow: 0 -6px 18px rgba(34, 38, 42, 0.12);
+    box-shadow: 0 -6px 18px rgba(13, 14, 17, 0.12);
   }
   .stickycta .btn { flex: 1; text-align: center; }
   .stickycta-spacer { display: block; height: 76px; }
@@ -1281,6 +1407,8 @@ a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: .7; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
 .optbtn:focus-visible, .byob-item:focus-within, .certbar a:focus-visible, .tabs .tab:focus-visible { outline: 3px solid var(--ember-d); outline-offset: 2px; }
 .tei-check:focus-within, .tei-move:focus-visible { outline: 3px solid var(--ember-d); outline-offset: 2px; }
+/* A11Y 2026-10-23: on light chips/docs the global amber outline measures 2.12-2.34:1 (< SC 1.4.11 3:1); light contexts take the ember-d outline (8.35-9.19:1), mirroring the dark-context --focus-ondark pattern. */
+.tutor-qotd :focus-visible, .tutor-coach :focus-visible, .tutor-explain :focus-visible, .resume-doc :focus-visible, .autopsy-artifact :focus-visible { outline-color: var(--ember-d); }
 /* Card discipline: unify on the v2 shadow/radius tokens */
 .card { border-radius: var(--radius); box-shadow: var(--shadow-sm); }
 .tier, .step, .form-card { border-radius: var(--radius); }
@@ -1302,7 +1430,7 @@ a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
 /* Print: one-pager + study materials (webapp previously had NO print rules) */
 @media print {
   .site-header, .site-footer, .tabs, .certbar, .dev-ribbon, .stickycta, .stickycta-spacer,
-  .byob-bar, .btn, .gbtn, .dev-sim, .authnav { display: none !important; }
+  .byob-bar, .btn, .gbtn, .dev-sim, .authnav, .no-print { display: none !important; }
   body { background: #fff !important; color: #000; }
   section { padding: 18px 0; max-width: none; }
   .hero, .strip, .cta-band { background: #fff !important; color: #000 !important; border: 1px solid #999; border-radius: 0; margin-left: 0; margin-right: 0; }
@@ -1326,6 +1454,7 @@ a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .card.acc-cfi { border-left: 6px solid var(--c-cfi); } .card.acc-ff1 { border-left: 6px solid var(--c-ff1); }
 .card.acc-ff2 { border-left: 6px solid var(--c-ff2); } .card.acc-emt { border-left: 6px solid var(--c-emt); }
 .card.acc-hazaw { border-left: 6px solid var(--c-hazaw); } .card.acc-hazop { border-left: 6px solid var(--c-hazop); } .card.acc-do { border-left: 6px solid var(--c-do); }
+.card.acc-plus { border-left: 6px solid var(--heat-text); }
 .card.acc-fi2 .status { border-bottom: 2px solid var(--c-fi2); padding-bottom: 2px; } .card.acc-fi1 .status { border-bottom: 2px solid var(--c-fi1); padding-bottom: 2px; }
 .card.acc-cfi .status { border-bottom: 2px solid var(--c-cfi); padding-bottom: 2px; } .card.acc-ff1 .status { border-bottom: 2px solid var(--c-ff1); padding-bottom: 2px; }
 .card.acc-ff2 .status { border-bottom: 2px solid var(--c-ff2); padding-bottom: 2px; } .card.acc-emt .status { border-bottom: 2px solid var(--c-emt); padding-bottom: 2px; }
@@ -1378,7 +1507,7 @@ a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .tutor-tag { font-weight: 700; color: var(--ember); margin-bottom: 6px; }
 .tutor-qotd, .tutor-coach, .tutor-explain {
   border: 1px solid var(--amber, #e39b2d);
-  background: #fdf3e0;
+  background: #f7f4ee;
   border-radius: 10px;
   padding: 14px 16px;
   margin-top: 14px;
@@ -1391,6 +1520,61 @@ a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
   border-radius: 10px;
   padding: 12px 14px;
   margin-top: 12px;
+}
+/* Dispatch panel structure (design pass, Eric, Oct 23, 2026): the
+   header's lede / ground-rules checklist / tier callout, the scope
+   caption under the toggles, and the welcome's structured list —
+   crisp blocks with air between them instead of one prose wall. */
+.tutor-lede { font-size: 1.02rem; line-height: 1.5; margin: 6px 0 10px; }
+.tutor-rules {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px 18px;
+  border: 1px solid var(--line, #ddd);
+  border-radius: 10px;
+}
+.tutor-rules li {
+  position: relative;
+  padding-left: 19px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--slate);
+}
+.tutor-rules li::before {
+  content: "✓";
+  position: absolute;
+  left: 1px;
+  color: var(--amber, #e39b2d);
+  font-weight: 700;
+}
+@media (max-width: 560px) {
+  .tutor-rules { grid-template-columns: 1fr; }
+}
+.tutor-tier {
+  border-left: 3px solid var(--amber, #e39b2d);
+  border-radius: 0 8px 8px 0;
+  padding: 8px 12px;
+  margin: 0 0 4px;
+  line-height: 1.5;
+}
+.tutor-scope-note { margin: 8px 0 0; font-size: 0.88rem; color: var(--slate); line-height: 1.45; }
+.tutor-turn.desk p { line-height: 1.55; margin: 6px 0; }
+.tutor-list { list-style: none; margin: 4px 0 10px; padding: 0; }
+.tutor-list li {
+  position: relative;
+  padding-left: 18px;
+  margin: 6px 0;
+  line-height: 1.5;
+}
+.tutor-list li::before {
+  content: "•";
+  position: absolute;
+  left: 2px;
+  color: var(--amber, #e39b2d);
+  font-weight: 700;
 }
 .tutor-turn { margin: 10px 0; }
 .tutor-turn .tutor-who { font-weight: 700; font-size: 0.85rem; margin-bottom: 2px; }
@@ -1409,6 +1593,40 @@ a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
 }
 .tutor-history { list-style: none; padding: 0; }
 .tutor-history li { margin: 6px 0; }
+/* FORK-2 Dispatch chrome (Oct 21, 2026): the composed scope line, the
+   citation chips (Desk source PRIMARY; the LiNK line subordinate), and
+   the pinned AHJ disclaimer under the input. */
+.tutor-scope {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: var(--slate);
+  border-top: 1px dashed var(--line, #ddd);
+  padding-top: 6px;
+}
+.tutor-sources { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.tutor-source { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
+.tutor-chip {
+  display: inline-block;
+  border: 1px solid var(--amber, #e39b2d);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.tutor-linknote {
+  font-size: 0.78rem;
+  color: var(--slate);
+  margin-left: 12px;
+}
+.tutor-disclaimer {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: var(--slate);
+}
+.source-options { max-width: 720px; padding-left: 22px; }
+.source-options li { margin: 6px 0; }
+.source-options li.source-correct { font-weight: 600; }
 
 /* === RETENTION & DELIGHT — RD-1..RD-5 (Oct 17, 2026) ===
    Mission card, Desk Marks strip, Readout ring/bars, instructor line,
@@ -1419,10 +1637,10 @@ a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .mission-count { font-weight: 700; margin-top: 4px; }
 .mission-segs { list-style: none; display: grid; gap: 8px; margin-top: 10px; }
 .mission-segs .seg { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
-.mission-segs .seg-box { font-weight: 800; color: var(--ember); }
+.mission-segs .seg-box { font-weight: 800; color: var(--ember-lit); }
 .mission-segs .seg.done { color: var(--slate); }
-.mission-segs .seg.done .seg-box { color: #2f6b2f; }
-.mission-done { margin-top: 12px; font-weight: 700; color: #2f6b2f; }
+.mission-segs .seg.done .seg-box { color: var(--green-lit); }
+.mission-done { margin-top: 12px; font-weight: 700; color: var(--green-lit); }
 .freezeline { color: var(--slate); font-size: 0.92rem; margin-top: 2px; }
 .readout-head { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin: 8px 0 4px; }
 .readout-ring { position: relative; width: 92px; height: 92px; flex: 0 0 auto; }
@@ -1439,7 +1657,7 @@ a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .readout-fill { transition: width 0.7s var(--ease, ease); }
 .instr-line { margin-top: 10px; font-size: 1.02rem; }
 .instr-tag {
-  display: inline-block; background: #fdf3e0; border: 1px solid var(--amber); color: var(--ink);
+  display: inline-block; background: #f7f4ee; border: 1px solid var(--amber); color: var(--ink);
   border-radius: 999px; padding: 1px 9px; font-size: 0.72rem; font-weight: 700;
   letter-spacing: 0.4px; text-transform: uppercase; margin-right: 9px; vertical-align: 2px;
 }
@@ -1449,11 +1667,32 @@ a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
    when the marks items shared the name, the cascade pinned every item
    to that square and its text overflowed across the grid rows below. */
 .marks-strip { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin-top: 14px; }
-.dmark { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
-.dmark .mark-name { font-weight: 700; font-size: 0.95rem; }
-.dmark .mark-cap { color: var(--slate); font-size: 0.82rem; line-height: 1.35; }
-.dmark:not(.earned) { opacity: 0.62; }
-.dmark.earned .mark-cap { color: #2f6b2f; font-weight: 600; }
+/* F-3 cure (Oct 25, 2026): the strip's items share the .dmark name with
+   the small inline pill chips (the .dmark rule in the header block) —
+   equal specificity meant the pill's non-conflicting properties leaked
+   into the strip: white-space: nowrap above all, which pinned titles
+   and captions to one line and struck them through their neighbours
+   across the grid (panel evidence v2-deck-card-back.png), plus pill
+   padding/border/radius/background/color/size. The strip's rules are
+   therefore scoped to .marks-strip and reset every leaked property to
+   this block's own design. The pill family is untouched. */
+.marks-strip .dmark { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; white-space: normal; padding: 0; border: none; border-radius: 0; background: none; color: inherit; font-size: inherit; font-weight: inherit; letter-spacing: normal; }
+.marks-strip .dmark .mark-name { font-weight: 700; font-size: 0.95rem; }
+.marks-strip .dmark .mark-cap { color: var(--slate); font-size: 0.82rem; line-height: 1.35; }
+.marks-strip .dmark:not(.earned) { opacity: 0.62; }
+.marks-strip .dmark.earned .mark-cap { color: #2f6b2f; font-weight: 600; }
+
+/* Social follow chips (SocialFollow.tsx — footer + My Career section).
+   F-4 cure (Oct 25, 2026): these classes were styled ONLY inside the
+   gate page's inline stylesheet (lib/gate-page.ts), so on every app
+   page the chips rendered unstyled and their inline SVGs ballooned to
+   full column width in the footer (panel evidence, IBC flashcard
+   pages). The rules below port the gate face's own chip design — the
+   design of record — into the app stylesheet unchanged. */
+.social-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.social-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 10px 16px; border: 1px solid #3e4854; border-radius: 999px; background: rgba(255,255,255,.04); color: #f7f4ee; text-decoration: none; font-weight: 600; font-size: .95rem; }
+.social-chip svg { width: 20px; height: 20px; fill: #f7f4ee; display: block; flex: none; }
+.social-chip:hover { border-color: #b3271e; background: rgba(179,39,30,.22); }
 
 /* Fix Loop C (H13), reconciled by Fresh-Eyes #2 / Sweep #2 L1-05: at
    phone widths the certbar is ONE scrollable row (the FE-8 block at the
@@ -1466,7 +1705,7 @@ a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
 }
 
 /* ---------- Corner Quiet Mode (F-DESIGN S1-1) ----------
-   The Mental Health Corner is not the sales floor. While a Corner page
+   The Mental Health Briefing is not the sales floor. While a Corner page
    is mounted (body.quiet, set by the wellbeing layout), the commerce
    chrome stands down: the pill tab bar, the certifications bar, the
    header heat bar, and the footer's commerce link rows. Corner content
@@ -1492,23 +1731,23 @@ body.quiet .site-header .authnav .nav-cta { display: none; }
 .labseg{background:#fff;border:1px solid #C9D2DB;border-radius:999px;padding:6px 12px;min-height:44px;display:inline-flex;align-items:center;font:inherit;font-size:.9rem;cursor:pointer}
 .labseg.on{border-color:var(--ember);color:var(--ember);font-weight:700}
 .labrec{color:var(--slate);font-size:.9rem}
-.labstage{position:relative;width:100%;max-width:640px;aspect-ratio:4/3;background:#fff;border:1px solid #C9D2DB;border-radius:10px;overflow:hidden;margin:10px 0}
+.labstage{position:relative;width:100%;max-width:640px;min-height:240px;aspect-ratio:4/3;background:#fff;border:1px solid #C9D2DB;border-radius:10px;overflow:hidden;margin:10px 0}
 .labinner{position:absolute;inset:0;transition:transform .45s ease}
 .labinner svg{width:100%;height:100%;display:block}
 .labhot{position:absolute;transform:translate(-50%,-50%);width:11%;min-width:44px;min-height:44px;aspect-ratio:1;border-radius:50%;background:transparent;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;z-index:2}
 .labdot{width:15px;height:15px;border-radius:50%;background:var(--ember);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);display:block;pointer-events:none}
-.labdot.found{background:#4C9A4C}
+.labdot.found{background:#2F6B2F}
 .labdot.target{background:var(--amber);animation:labpulse 1.1s infinite}
 @keyframes labpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
 .labtoken{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--ember);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4);transform:translate(-50%,-50%);transition:left .6s ease,top .6s ease;pointer-events:none;z-index:3}
 
 /* The Bottle (FG-1) — air gauge, alarm, floor-plan zones */
 .bgauge-wrap{margin:10px 0 4px}
-.bgauge{position:relative;height:26px;border:2px solid #22303C;border-radius:8px;background:#D8DEE5;overflow:hidden}
-.bgauge-fill{position:absolute;top:0;bottom:0;left:0;background:#2E7D4F;transition:width .2s linear}
+.bgauge{position:relative;height:26px;border:2px solid #22303C;border-radius:8px;background:#DCE2E9;overflow:hidden}
+.bgauge-fill{position:absolute;top:0;bottom:0;left:0;background:#2F6B2F;transition:width .2s linear}
 .bgauge.low .bgauge-fill{background:var(--ember,#B3271E)}
 .bgauge-tick{position:absolute;top:0;bottom:0;width:2px;background:rgba(20,28,36,.55)}
-.bgauge-scale{display:flex;justify-content:space-between;gap:6px;font-size:.78rem;color:var(--slate,#5A6570);margin-top:3px}
+.bgauge-scale{display:flex;justify-content:space-between;gap:6px;font-size:.78rem;color:var(--slate,#9BA1AC);margin-top:3px}
 .bstatus{font-weight:600;margin:4px 0 0}
 .balarm{background:var(--ember,#B3271E);color:#fff;font-weight:700;padding:10px 12px;border-radius:8px;margin:10px 0;animation:balarmflash 1s steps(2,start) infinite}
 @keyframes balarmflash{50%{background:#7E1B14}}
@@ -1540,8 +1779,9 @@ body.quiet .site-header .authnav .nav-cta { display: none; }
 
 /* === RUN AUTOPSY + MISS DECK (IBS-5 / GF-2 / COMP2-2, Oct 18, 2026) ===
    The titled weak-spot artifact on run end screens + the profile.
-   Print: body.printing-autopsy shows ONLY the artifact (masthead at
-   its head) through the designed print system. */
+   In-portal only (Oct 20, 2026 boundary; Phase 2 Lane C): the former
+   body.printing-autopsy print system was removed with the print/save
+   affordance — the artifact renders on screen and nowhere else. */
 /* COMP2-4 half 1: the score-interpretation block sits immediately
    before the autopsy on every graded end screen — a lighter card than
    the artifact (the plain-language read, not the titled document). */
@@ -1557,15 +1797,28 @@ body.quiet .site-header .authnav .nav-cta { display: none; }
 .autopsy-artifact h4 { margin: 16px 0 6px; }
 .autopsy-miss { border-top: 1px solid #C9D2DB; padding: 10px 0; }
 .autopsy-class { display: inline-block; font-weight: 700; border: 1.5px solid var(--ink); border-radius: 20px; padding: 2px 10px; font-size: .85rem; }
-.autopsy-artifact .print-masthead { display: none; }
 @media print {
-  body.printing-autopsy main section, body.printing-autopsy main .game, body.printing-autopsy main .card { visibility: hidden; }
-  body.printing-autopsy .autopsy-artifact { visibility: visible; position: absolute; left: 0; top: 0; width: 100%; border: 0; }
-  body.printing-autopsy .autopsy-artifact * { visibility: visible; }
-  body.printing-autopsy .autopsy-artifact .print-masthead { display: block; font-weight: 700; letter-spacing: .06em; border-bottom: 3px solid #B3271E; padding-bottom: 6px; margin-bottom: 12px; }
-  body.printing-autopsy .autopsy-actions { display: none !important; }
   .autopsy-artifact { break-inside: avoid-page; }
   .autopsy-miss { break-inside: avoid; }
+}
+
+/* === RESUME EXPORT (Phase 2 Lane C, Oct 20 boundary) ===
+   The ONE sanctioned in-product export: the member-built resume
+   document at /profile/resume/export. body.printing-resume shows
+   ONLY the document, PDF-grade, through the designed print system. */
+.resume-doc { max-width: 760px; margin: 0 auto; background: #FFFFFF; border: 1px solid var(--line, #C9D2DB); padding: 36px 42px; }
+.resume-doc h1 { font-size: 1.7rem; margin: 0 0 4px; }
+.resume-doc .resume-contact { color: #57606a; margin: 0 0 18px; }
+.resume-doc h2 { font-size: 1rem; letter-spacing: .08em; text-transform: uppercase; border-bottom: 2px solid var(--ink); padding-bottom: 4px; margin: 22px 0 10px; }
+.resume-doc p, .resume-doc li { font-size: .98rem; line-height: 1.5; }
+.resume-doc ul { margin: 6px 0 6px 18px; }
+.resume-doc .resume-job { margin-top: 12px; }
+.resume-doc pre { white-space: pre-wrap; font: inherit; }
+@media print {
+  body.printing-resume main section, body.printing-resume main .card { visibility: hidden; }
+  body.printing-resume .resume-doc { visibility: visible; position: absolute; left: 0; top: 0; width: 100%; border: 0; padding: 0; }
+  body.printing-resume .resume-doc * { visibility: visible; }
+  body.printing-resume .resume-actions { display: none !important; }
 }
 
 /* Homepage proof figure (ported from the static styles, Homepage Build Oct 18, 2026) */
@@ -1581,11 +1834,27 @@ body.quiet .site-header .authnav .nav-cta { display: none; }
 .trackbtn { display: block; text-decoration: none; border-radius: 12px; padding: 12px 14px; min-height: 64px; color: #fff; }
 .trackbtn b { display: block; font-family: var(--font-display); font-size: 1.02rem; letter-spacing: 0.05em; color: #fff; }
 .trackbtn span { display: block; font-size: 0.74rem; margin-top: 2px; color: #fff; line-height: 1.35; }
-.t-ff { background: #e39b2d; color: var(--ink); }
-.t-ff b, .t-ff span { color: var(--ink); }
+.t-ff { background: #3e5c7a; color: #fff; }
+.t-ff b, .t-ff span { color: #fff; }
 .t-emt { background: #0e7c7b; }
 .t-haz { background: #6c4ab0; }
-.t-insp { background: #2563eb; }
+.t-insp { background: #b3271e; }
+/* FORK-8 scenario door layer (Oct 21, 2026): sits directly beneath the trackbar.
+   Pocket-ground doors with the track's own accent as a left rail — kin to the
+   track buttons above, quieter than them: the tabs keep the lead. */
+.scenbar { display: block; padding: 14px 6vw 2px; max-width: 1100px; margin: 0 auto; }
+.scenbar .eyebrow { margin: 0 0 6px; }
+.scenintro { color: var(--slate); font-size: 0.9rem; line-height: 1.45; max-width: 680px; margin: 0 0 10px; }
+.scenarios { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+@media (min-width: 820px) { .scenarios { grid-template-columns: repeat(4, 1fr); } }
+.scendoor { display: block; text-decoration: none; background: var(--surface); border: 1px solid var(--plate-hi); border-left: 5px solid var(--slate); border-radius: 12px; padding: 12px 14px; color: var(--body); }
+.scendoor b { display: block; font-family: var(--font-display); font-size: 0.98rem; line-height: 1.3; color: var(--ink-hi); }
+.scendoor span { display: block; font-size: 0.74rem; margin-top: 4px; color: var(--slate); line-height: 1.35; }
+.scendoor.s-ff { border-left-color: #3e5c7a; }
+.scendoor.s-emt { border-left-color: #0e7c7b; }
+.scendoor.s-haz { border-left-color: #6c4ab0; }
+.scendoor.s-insp { border-left-color: #b3271e; }
+.scendoor.s-career { border-left-color: var(--amber); }
 .missionband { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
 .m1 { font-size: 1.06rem; font-weight: 600; line-height: 1.55; max-width: 680px; color: var(--ink); }
 .doorgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 8px; }
@@ -1593,9 +1862,9 @@ body.quiet .site-header .authnav .nav-cta { display: none; }
 .door b { display: block; font-family: var(--font-display); font-size: 0.98rem; color: var(--ink); }
 .door span { display: block; font-size: 0.84rem; color: var(--slate); margin-top: 2px; line-height: 1.4; }
 .door.quiet { border-style: dashed; background: transparent; }
-.funband { background: var(--ink); color: #eef1f4; border-radius: 14px; padding: 26px 24px; }
+.funband { background: var(--ink); color: #e9edf1; border-radius: 14px; padding: 26px 24px; }
 .funband h2 { color: #fff; }
-.funband p { color: #c9cdd4; max-width: 680px; }
+.funband p { color: #c9d2db; max-width: 680px; }
 .finalband { padding: 10px 0 4px; }
 
 /* === FE-8 stack compression (Oct 19, 2026): one-row scrollable bars on small screens === */
@@ -1693,3 +1962,1739 @@ body.quiet .site-header .authnav .nav-cta { display: none; }
 .byob-bar :focus-visible, .dev-ribbon :focus-visible { outline-color: var(--focus-ondark); }
 .site-header .tabs .tab:focus-visible, .site-header .certbar a:focus-visible,
 .site-header .nav-cta:focus-visible, .site-header .authnav :focus-visible { outline-color: var(--focus-ondark); }
+
+/* ---------- Lane E1 emblem placements + AM3 mark swap (Phase 2, Oct 20, 2026) ---------- */
+/* Header (Wave-2 R-1, Eric's seat ruling Oct 21, 2026): the C4 shield carries
+   the header — inline SVG in Logo.tsx / LogoCompact.tsx. The coin pair flies
+   at display size or not at all. The .brand-pair rules below are inert after
+   R-1 (no header element carries them); kept named, not silently deleted. */
+.brand-shield { display: block; }
+.brand-pair { height: 56px; width: auto; display: block; }
+.brand-pair-c { height: 46px; width: auto; }
+/* Homepage hero: master emblem as first visual, tagline beneath (P01). */
+.hero-emblem { text-align: center; margin-bottom: 30px; }
+.hero-emblem img { width: min(880px, 100%); height: auto; border-radius: 10px; }
+/* Hero film slot (Eric, Oct 22, 2026): his line above the player, the
+   player at the retired emblem picture's measure. */
+.hero-ready {
+  font-family: var(--font-display); font-weight: 800; color: #f5f2ec;
+  font-size: clamp(1.35rem, 3.6vw, 2.1rem); line-height: 1.2; margin: 0 0 16px;
+}
+.hero-emblem .hero-film { width: min(880px, 100%); margin: 0 auto; text-align: center; }
+.hero-emblem .hero-film img { width: 100%; }
+.hero-tagline {
+  margin-top: 14px; font-family: var(--font-display); font-weight: 700;
+  letter-spacing: 2.5px; color: #ffd9a0; font-size: clamp(0.85rem, 2.2vw, 1.05rem);
+}
+/* Cert covers at page head (P03/P04) — display art, ≤880px, dark tile. */
+.cert-cover { width: min(880px, 100%); height: auto; display: block; margin: 22px auto 6px; border-radius: 10px; }
+/* The Seal (CFI cover, Oct 24, 2026 adoption) is a 3:4 portrait
+   plaque — it takes a narrower hero measure so the desk's first
+   screen keeps its balance; the art itself is never cropped. */
+.cert-cover--seal { width: min(520px, 100%); }
+/* Catalog wall (P02): dark tiles, cover ≥240px, attribution in template. */
+.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+.wall-tile {
+  background: #14151a; color: #e9edf1; border-radius: 12px; padding: 16px;
+  display: flex; flex-direction: column; gap: 8px; text-decoration: none;
+  border: 1px solid rgba(233, 237, 241, 0.14);
+}
+.wall-tile:hover { border-color: var(--amber); }
+.wall-cover { width: 100%; height: auto; border-radius: 8px; display: block; }
+.wall-name { font-family: var(--font-display); font-weight: 800; font-size: 1.12rem; color: #fff; }
+.wall-price { font-weight: 700; color: #ffbe55; }
+.wall-proof { color: #c9d2db; font-size: 0.9rem; }
+.wall-attr { margin-top: auto; font-size: 0.68rem; letter-spacing: 2.5px; color: #9ba1ac; font-weight: 700; }
+/* Cadet header art (P05) + Passport in-app cover visual (P06): dark grounds only. */
+.cadet-art { background: #101214; border-radius: 12px; padding: 18px; margin: 18px 0 6px; text-align: center; }
+.cadet-art img { width: min(720px, 100%); height: auto; }
+.passport-art { background: #101214; border-radius: 12px; padding: 18px; margin: 18px 0 6px; text-align: center; max-width: 640px; }
+.passport-art img { width: min(560px, 100%); height: auto; }
+
+/* === LOADING SKELETONS — O1-20 / AV-8 / D-15 cure (2026-10-21) ===
+   Content-shaped holding skeletons (components/LoadingDoor.tsx) for
+   the career doors' loading states: inert bars in the surface's own
+   shape, pulsing gently; the reduced-motion rule above stills them. */
+.skel { margin-top: 18px; }
+.skel-bar {
+  background: var(--line);
+  border-radius: 6px;
+  animation: skel-pulse 1.5s ease-in-out infinite;
+}
+.skel-field {
+  height: 44px;
+  margin-top: 6px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  animation: skel-pulse 1.5s ease-in-out infinite;
+}
+.skel-btn {
+  width: 190px;
+  max-width: 100%;
+  height: 46px;
+  border-radius: 10px;
+  background: var(--line);
+  animation: skel-pulse 1.5s ease-in-out infinite;
+}
+@keyframes skel-pulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.9; }
+}
+
+/* === HOVERING TUTOR TAB — Order 1 named cure (2026-10-21, lane O1-T) ===
+   components/HoverTutor.tsx: the persistent Ask-the-Desk tab + the
+   in-place drawer it opens. Appended last so it wins on equal
+   specificity (the standing convention of this file).
+   No-cover maths (mobile): study text/controls start >=39px in from
+   the viewport edge (6vw section gutter >=19px at 320px + >=20px
+   internal padding on .game/.card/.qotd); the closed tab is 32px
+   wide at <=640px, so it occupies only that outer band. */
+.tutor-tab {
+  position: fixed; right: 0; top: 50%; transform: translateY(-50%);
+  z-index: 70;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  width: 44px; min-height: 176px; padding: 14px 6px;
+  background: var(--ember); color: #fff;
+  border: 1px solid var(--ember-d); border-right: 0;
+  border-radius: 12px 0 0 12px;
+  box-shadow: -4px 4px 16px rgba(16, 19, 22, 0.3);
+  font: inherit; font-weight: 700; cursor: pointer; text-decoration: none;
+}
+.tutor-tab:hover { background: var(--ember-d); }
+.tutor-tab-glyph { font-size: 1.05rem; line-height: 1; }
+.tutor-tab-label {
+  writing-mode: vertical-rl; white-space: nowrap;
+  font-size: 0.92rem; letter-spacing: 0.4px; line-height: 1.15;
+}
+.tutor-scrim {
+  position: fixed; inset: 0; z-index: 80;
+  background: rgba(32, 38, 45, 0.38);
+}
+.tutor-scrim[hidden], .tutor-drawer[hidden] { display: none !important; }
+.tutor-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 90;
+  width: min(460px, 100vw);
+  background: var(--paper); color: var(--body);
+  border-left: 1px solid var(--line);
+  box-shadow: -12px 0 34px rgba(16, 19, 22, 0.28);
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
+}
+.tutor-drawer-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+}
+.tutor-drawer-head h2 { font-size: 1.3rem; }
+.tutor-drawer-sub { font-weight: 600; color: var(--slate); font-size: 1rem; }
+.tutor-drawer-close { flex: none; min-height: var(--tap); }
+/* The reused tutor reads as drawer content, not a card in a card:
+   its own card chrome (inline margin-top excepted — !important is
+   what overrides an inline style) flattens against the sheet. */
+.tutor-drawer .tutor-panel { margin-top: 14px !important; box-shadow: none; }
+.tutor-drawer .tutor-log { background: var(--surface); max-height: 46vh; }
+.tutor-door { margin-top: 14px; }
+.tutor-door-actions { margin-top: 14px; }
+/* The reused public demo face is a full page section on the landing;
+   inside the sheet it takes the sheet's width and rhythm instead. */
+.tutor-drawer section { padding: 18px 0 0; max-width: none; margin: 0; }
+.tutor-drawer section h2 { font-size: 1.3rem; border-left: 0; padding-left: 0; }
+@media (max-width: 640px) {
+  .tutor-tab {
+    width: 32px; min-height: 152px; padding: 10px 3px; gap: 8px;
+    border-radius: 10px 0 0 10px;
+  }
+  .tutor-tab-label { font-size: 0.85rem; }
+  .tutor-tab-glyph { font-size: 0.95rem; }
+  .tutor-drawer { width: 100vw; border-left: 0; padding: 16px 14px calc(16px + env(safe-area-inset-bottom)); }
+}
+@media print {
+  .tutor-tab, .tutor-drawer, .tutor-scrim { display: none !important; }
+}
+
+/* "What it costs" — Variant 4 "Carbon Ember" BEEFED build, presentation of
+   record (Eric's V4 ruling, Oct 21, 2026, CEO chat; beefed build cleared its
+   fresh panel and rides the wave IN PLACE OF the ruled exploration build
+   under the seat's sequencing order, Oct 21, 2026, 09:19 PDT — see
+   files/Design Exploration - Pricing Block - 2026-10-21/Ruling -
+   Variant 4 Adopted - 2026-10-21.md). Source of truth:
+   Variant 4 - Carbon Ember - Beefed.html in that folder, applied exactly:
+   procedurally authored 2x2 twill SVG weave (no image asset) on the card
+   only, near-solid machined-pocket group panels, ember->amber reserved to
+   the title bar, the prices, and the base glow; Saira Condensed (SIL OFL,
+   display swap, system fallback) 800 title/prices, 700 subheads; prices
+   #FFBE55 at 19px stamped. Scoped to .costs-carbon; values verbatim. */
+.costs-carbon {
+  --cx-ember: #B3271E; --cx-amber: #E39B2D; --cx-amber-lit: #F2B544;
+  --cx-price: #FFBE55; --cx-ink: #ECE9E2; --cx-ink-soft: #CFCBC2;
+  --cx-card: #0C0C0F;
+  --cx-weave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cdefs%3E%3ClinearGradient id='gv' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%230b0c0f'/%3E%3Cstop offset='.3' stop-color='%2322242a'/%3E%3Cstop offset='.52' stop-color='%232b2d33'/%3E%3Cstop offset='.74' stop-color='%2318191d'/%3E%3Cstop offset='1' stop-color='%230a0a0c'/%3E%3C/linearGradient%3E%3ClinearGradient id='gv2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%230a0a0c'/%3E%3Cstop offset='.26' stop-color='%2318191d'/%3E%3Cstop offset='.48' stop-color='%232b2d33'/%3E%3Cstop offset='.78' stop-color='%23222429'/%3E%3Cstop offset='1' stop-color='%230b0c0f'/%3E%3C/linearGradient%3E%3ClinearGradient id='gh' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%230b0c0f'/%3E%3Cstop offset='.3' stop-color='%2322242a'/%3E%3Cstop offset='.52' stop-color='%232b2d33'/%3E%3Cstop offset='.74' stop-color='%2318191d'/%3E%3Cstop offset='1' stop-color='%230a0a0c'/%3E%3C/linearGradient%3E%3ClinearGradient id='gh2' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%230a0a0c'/%3E%3Cstop offset='.26' stop-color='%2318191d'/%3E%3Cstop offset='.48' stop-color='%232b2d33'/%3E%3Cstop offset='.78' stop-color='%23222429'/%3E%3Cstop offset='1' stop-color='%230b0c0f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='18' height='18' fill='%23101215'/%3E%3Crect x='0' y='0' width='9' height='9' fill='url(%23gv)'/%3E%3Crect x='9' y='0' width='9' height='9' fill='url(%23gh)'/%3E%3Crect x='0' y='9' width='9' height='9' fill='url(%23gh2)'/%3E%3Crect x='9' y='9' width='9' height='9' fill='url(%23gv2)'/%3E%3Cpath d='M0 .4H18M0 9.4H18M.4 0V18M9.4 0V18' stroke='%23000000' stroke-opacity='.30' stroke-width='.8' fill='none'/%3E%3C/svg%3E");
+  --cx-font: var(--font-saira), "Saira Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  position: relative;
+  background: var(--cx-card);
+  border: 1px solid rgba(255,255,255,.08);
+  border-top: 1px solid rgba(255,255,255,.08);
+  border-radius: 10px;
+  padding: 22px 16px 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 14px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.05);
+  color: var(--cx-ink);
+}
+.costs-carbon::before { content: ""; position: absolute; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(112deg, rgba(255,255,255,.042) 0%, rgba(255,255,255,0) 34%, rgba(255,255,255,.024) 58%, rgba(255,255,255,0) 84%),
+    var(--cx-weave);
+  background-size: auto, 18px 18px; }
+.costs-carbon::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(125% 52% at 50% 110%, rgba(179,39,30,.34), rgba(227,155,45,.11) 45%, rgba(12,12,15,0) 72%),
+    radial-gradient(130% 95% at 50% 0%, rgba(12,12,15,0) 58%, rgba(0,0,0,.34) 100%); }
+.costs-carbon > * { position: relative; z-index: 1; }
+.costs-carbon h3 { font-family: var(--cx-font); font-weight: 800; font-size: 30px;
+  letter-spacing: .045em; text-transform: uppercase; margin: 0 0 20px; color: #F7F4EE;
+  text-shadow: 0 1px 0 rgba(0,0,0,.65), 0 -1px 1px rgba(255,255,255,.07); }
+.costs-carbon h3::after { content: ""; display: block; width: 72px; height: 3px; margin-top: 10px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--cx-ember), var(--cx-amber)); }
+.costs-carbon .cost-group { position: relative;
+  background: linear-gradient(180deg, rgba(24,25,31,.93), rgba(17,18,22,.945));
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 6px; padding: 14px 15px 7px; margin: 0 0 12px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05), inset 0 -1px 0 rgba(0,0,0,.45), 0 1px 3px rgba(0,0,0,.4); }
+.costs-carbon .cost-group h4 { font-family: var(--cx-font); font-weight: 700; font-size: 17px;
+  letter-spacing: .13em; text-transform: uppercase; color: #F7F4EE;
+  margin: 0 0 9px; display: flex; align-items: center; gap: 10px;
+  text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+.costs-carbon .cost-group h4 .num { display: inline-flex; align-items: center; justify-content: center;
+  min-width: 27px; height: 21px; padding: 0 5px; border-radius: 3px;
+  background: linear-gradient(180deg, #0A0B0E, #14151A);
+  border: 1px solid rgba(255,255,255,.07);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.8), inset 0 -1px 0 rgba(255,255,255,.05);
+  font-weight: 800; font-size: 12px; letter-spacing: .07em; color: var(--cx-amber-lit); }
+.costs-carbon .cost-note { font-size: 13.5px; font-style: italic; color: var(--cx-ink-soft); margin: -2px 0 8px;
+  text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+.costs-carbon .cost-list { list-style: none; margin: 0; padding: 0; display: block; }
+.costs-carbon .cost-list li { display: flex; gap: 6px; padding: 9px 0; font-size: 15.5px; line-height: 1.55;
+  color: var(--cx-ink); text-shadow: 0 1px 2px rgba(0,0,0,.5);
+  border-top: 1px solid rgba(236,233,226,.07); align-items: flex-start; }
+.costs-carbon .cost-list li:first-child { border-top: none; padding-top: 3px; }
+.costs-carbon .cost-list .fx { flex: 0 0 24px; font-size: 14px; line-height: 1.55; }
+.costs-carbon .cost-list b { font-family: var(--cx-font); font-weight: 800; font-size: 19px;
+  letter-spacing: .015em; color: var(--cx-price); white-space: nowrap;
+  text-shadow: 0 1px 0 rgba(0,0,0,.6), 0 -1px 1px rgba(255,214,140,.16); }
+/* The card's trailing Membership / Crews paragraphs ride the same dark
+   ground (they share this card in the webapp tree only) — kept legible
+   in the variant's ink tones; their prices stay prose, not price chips. */
+.costs-carbon > p { color: var(--cx-ink-soft); }
+.costs-carbon > p b { color: var(--cx-ink); }
+.costs-carbon > p a { color: var(--cx-amber-lit); }
+
+
+/* === CARBON EMBER HOUSE — Oct 21, 2026 =================================
+   Eric's palette extension ("I love the new website color. Do it for
+   the website and app."): the beefed V4 Carbon Ember scheme becomes the
+   house. Token values flipped in :root above; this block carries the
+   treatment — grounds, plates, pockets, the stamp layer, feedback and
+   note families — per surface. Map + rationale:
+   files/Design Exploration - Pricing Block - 2026-10-21/
+   Palette Map - Carbon Ember House - 2026-10-21.md
+   Restraint law: the weave lives only on plates (header, hero,
+   footer, the pricing card); panels are near-solid pockets; body copy
+   never sits on the weave; ember is a FILL on carbon, never text
+   (2.85:1) — its lit form #F0765B is the text ember (7.02:1).
+   All pairs computed AA: heads 15.31–16.31, body 11.47–12.22,
+   muted 7.15–7.62, links 6.58–7.02, price 11.27–12.01. */
+
+/* --- grounds: the V4 sheet treatment (ember base glow, faint amber
+   top glow, carbon base). Glows sized in px so they behave like the
+   card's at any page length. No weave on the body. */
+body {
+  background:
+    radial-gradient(1000px 460px at 50% calc(100% + 140px), rgba(179, 39, 30, 0.30), rgba(227, 155, 45, 0.09) 46%, rgba(10, 10, 12, 0) 72%),
+    radial-gradient(900px 320px at 50% -120px, rgba(227, 155, 45, 0.08), rgba(10, 10, 12, 0) 70%),
+    var(--paper);
+}
+
+/* --- text roles: heads to ink-hi; ember-lit is the text ember;
+   the resume document is content, not a ground — it stays paper. */
+h1, h2, h3, h4 { color: var(--ink-hi); }
+.resume-doc, .resume-doc h1, .resume-doc h2, .resume-doc p, .resume-doc li { color: #20262d; }
+a { color: var(--ember-lit); }
+.cta-band a, .strip a { color: #ffe9d6; }
+.nav-linklike, .chip, .m1, .door b, .readout-ring-num,
+.plan-days .plan-day.today, .game h3, .pvfig figcaption b,
+nav[aria-label="Breadcrumb"] [aria-current="page"] { color: var(--ink-hi); }
+
+/* --- the stamp layer: Saira Condensed where the house stamps data —
+   hero + section heads, prices, figures, track labels, eyebrows. */
+.hero h1, section h2 { font-family: var(--font-stamp); font-weight: 800; letter-spacing: 0.02em; }
+.card .price, .tier .tierprice, .calc-out .big, .byob-item .amt, .score-big {
+  font-family: var(--font-stamp); color: var(--price);
+}
+.timer { font-family: var(--font-stamp); color: var(--amber-lit); }
+.trackbtn b { font-family: var(--font-stamp); font-weight: 700; letter-spacing: 0.06em; }
+.strip b, .wall-price, .hero-card .stat b, .byob-bar .figures { color: var(--price); }
+.eyebrow { color: var(--ember-lit); font-family: var(--font-stamp); font-size: 0.95rem; letter-spacing: 0.14em; }
+
+/* --- chrome plates: the footer carries the weave under one
+   diagonal light pass, exactly as the V4 card does. The header
+   carried it until Oct 21, 2026 — its band is solid black now
+   (see the rule below). */
+.site-header {
+  /* HEADER BLACK BOX (Eric, Oct 21, 2026): the whole header band —
+     Station chip, brand pair, Log in, the tab row, the certbar —
+     sits on solid black; no weave behind the header elements. The
+     weave stays on the footer and the plates. */
+  background-color: #000000;
+  background-image: none;
+}
+.site-footer {
+  background-color: var(--plate);
+  background-image:
+    linear-gradient(112deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 40%),
+    var(--weave);
+  background-size: auto, 18px 18px;
+  color: var(--ink-soft);
+}
+.site-footer a { color: var(--ink-hi); }
+.site-footer .fine, .site-footer .cb-tab { color: var(--slate); }
+
+/* --- hero: a carbon plate like the V4 card (weave + light pass +
+   ember base glow + vignette), replacing the grey gradient. */
+.hero {
+  background:
+    radial-gradient(125% 52% at 50% 110%, rgba(179, 39, 30, 0.34), rgba(227, 155, 45, 0.11) 45%, rgba(12, 12, 15, 0) 72%),
+    radial-gradient(130% 95% at 50% 0%, rgba(12, 12, 15, 0) 58%, rgba(0, 0, 0, 0.34) 100%),
+    linear-gradient(112deg, rgba(255, 255, 255, 0.042) 0%, rgba(255, 255, 255, 0) 34%, rgba(255, 255, 255, 0.024) 58%, rgba(255, 255, 255, 0) 84%),
+    var(--weave),
+    var(--plate);
+  background-size: auto, auto, auto, 18px 18px, auto;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* --- pockets: panels are machined pockets — near-solid gradient,
+   inset light + seat, deep soft shadow. Accent top/left bars keep
+   their ruled colors (border tokens already flipped via --line). */
+.card, .step, .tier, .faq details, .founder, .form-card, .game, .qotd,
+.interp-block, .labcard, .missionband, .door {
+  background: var(--pocket);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), inset 0 -1px 0 rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+.game { border-color: var(--line); }
+.labmodel { background: var(--pocket); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), inset 0 -1px 0 rgba(0, 0, 0, 0.45); }
+.autopsy-artifact { background: var(--pocket); border-color: #3a3d45; }
+.autopsy-class { border-color: #3a3d45; }
+section.alt { background: var(--plate); border-top-color: var(--line); border-bottom-color: var(--line); }
+
+/* --- fields & controls: milled one step deeper than the pockets. */
+.chip, .optbtn, .shotbtn, .tei-order-row, .runmap-cell, .cert-check,
+.byob-item, .labseg, .labmode,
+.field input[type="text"], .field input[type="email"],
+.field input[type="password"], .field input[type="date"],
+.field input[type="number"], .field select,
+.labfield input[type="text"], .labfield textarea {
+  background: var(--field); border-color: var(--line); color: var(--ink-hi);
+}
+.chip[aria-current="page"], .optbtn.picked, .byob-item:has(input:checked) {
+  background: rgba(240, 118, 91, 0.10); border-color: var(--ember-lit); color: var(--ink-hi);
+}
+.labseg.on { border-color: var(--ember-lit); color: var(--ink-hi); }
+.runmap-cell.done { background: var(--plate-hi); border-color: var(--amber); color: var(--ink-hi); }
+.runmap-cell.current { border-color: var(--ember-lit); color: var(--ember-lit); }
+.timerbar, .domain-track { background: #23252c; }
+
+/* --- feedback: dark tints under ink text; lit text forms. */
+.optbtn.right, .tei-order-row.right { background: rgba(47, 107, 47, 0.16); border-color: #2f6b2f; }
+.optbtn.wrong, .tei-order-row.wrong { background: rgba(179, 39, 30, 0.16); border-color: var(--ember-lit); }
+.form-ok { background: rgba(47, 107, 47, 0.16); border-color: #2f6b2f; color: var(--green-lit); }
+.form-error { background: rgba(179, 39, 30, 0.16); border-color: var(--ember-lit); color: var(--ember-lit); }
+.fb-right, .pass-line.pass, .mission-done, .owned-line, .plusprice,
+.card .save, .dmark.earned .mark-cap { color: var(--green-lit); }
+.fb-wrong, .pass-line.fail { color: var(--ember-lit); }
+.tei-order-num { color: var(--amber-lit); }
+
+/* --- the amber-note family: cream washes become amber-tint pockets. */
+.checkout-note, .checkout-alert, .tierline, .locknote, .citechip, .instr-tag,
+.tutor-qotd, .tutor-coach, .tutor-explain, .join-band {
+  background: linear-gradient(180deg, rgba(227, 155, 45, 0.10), rgba(227, 155, 45, 0.05));
+  border-color: rgba(227, 155, 45, 0.45);
+  color: var(--ink-soft);
+}
+.citechip, .instr-tag { color: var(--ink-hi); }
+.certbar a[aria-current="page"] { background: rgba(227, 155, 45, 0.14); color: var(--amber-lit); }
+.feature .iconchip { background: rgba(240, 118, 91, 0.10); border-color: rgba(240, 118, 91, 0.35); }
+.tutor-tag { color: var(--ember-lit); }
+.qotd-label { color: var(--amber-lit); font-family: var(--font-stamp); letter-spacing: 0.06em; }
+.streakline { color: var(--amber-lit); }
+
+/* --- badges: machined plate pills (free/plus/paid keep their fills). */
+.badge { background: var(--plate-hi); color: var(--ink-hi); }
+
+/* --- track buttons: ruled fills untouched (Direction C + signal
+   colors); they take plate definition only. */
+.trackbtn { border: 1px solid rgba(255, 255, 255, 0.10); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 1px 3px rgba(0, 0, 0, 0.4); }
+
+/* --- tutor drawer: its log becomes a pocket on the carbon sheet
+   (the tab itself is the palette's ember and does not change). */
+.tutor-drawer .tutor-log { background: var(--pocket); }
+
+/* --- Mental Health Briefing: the stand-down stands (no weave, no
+   glows, no ember); its flat ground becomes a flat carbon pocket. */
+body.quiet { background-image: none; }
+body.quiet .site-header { border-bottom-color: var(--line); }
+.quiet-corner .card { background: #101116; box-shadow: none; }
+
+/* --- focus + scrollbars on carbon: ember-d measured 2.17:1 on the
+   ground; amber is the house ring (8.47:1). The white on-dark ring
+   inside dark chrome (P5 block above) outranks this and stands. */
+:focus-visible { outline-color: var(--amber); }
+html { scrollbar-color: #3a3d45 transparent; }
+::-webkit-scrollbar-thumb { background: #3a3d45; border-color: var(--paper); }
+
+/* --- print stays print: converted components print on paper. */
+@media print {
+  body { background: #fff !important; }
+  .card, .step, .tier, .faq details, .founder, .form-card, .game,
+  .qotd, .interp-block, .autopsy-artifact, .labcard, .missionband,
+  .door, .tutor-drawer {
+    background: #fff !important; background-image: none !important;
+    color: #000 !important; box-shadow: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Site-Tree Migration folds (Oct 21, 2026)                            */
+/*                                                                     */
+/* The flashcards flip + plan + table rules below are the baked site   */
+/* tree's own rules (files/site/styles.css: .fc-* L195–214 incl. the   */
+/* estate's only true 3D flip at L203–206; .plan-* L218–225), carried  */
+/* with the migration and re-tokened to this sheet's carbon scheme     */
+/* (the site's own dark scheme made the same moves: .fc-face/.fc-pick  */
+/* grounds to var(--pocket), borders to var(--line)). Under            */
+/* prefers-reduced-motion the global rule above collapses the flip     */
+/* transition and the card simply changes state, as on the site.       */
+/* ------------------------------------------------------------------ */
+
+.fc-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin: 18px 0; }
+.fc-pick { display: block; width: 100%; text-align: left; cursor: pointer; background: var(--pocket); border: 1px solid var(--line); border-top: 6px solid var(--ember); border-radius: 12px; padding: 14px 16px; color: var(--ink-hi); font: inherit; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 3px rgba(0, 0, 0, 0.4); }
+.fc-pick b { display: block; font-size: 1.02rem; margin-bottom: 4px; }
+.fc-pick span { color: var(--slate); font-size: 0.9rem; }
+.fc-pick:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45); }
+.fc-pick:focus-visible { outline: 3px solid var(--ember-d); outline-offset: 2px; }
+.fc-meta { font-weight: 700; color: var(--slate); }
+.fc-card { perspective: 1200px; max-width: 680px; margin: 10px 0 16px; cursor: pointer; }
+.fc-card:focus-visible { outline: 3px solid var(--ember-d); outline-offset: 3px; border-radius: 14px; }
+.fc-inner { position: relative; transform-style: preserve-3d; transition: transform .45s; min-height: 300px; }
+.fc-inner.flipped { transform: rotateY(180deg); }
+.fc-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--pocket); border: 1px solid var(--line); border-top: 8px solid var(--ember); border-radius: 14px; padding: 26px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 14px 34px rgba(0, 0, 0, 0.45); overflow: auto; }
+.fc-back { transform: rotateY(180deg); border-top-color: var(--amber); }
+.fc-domain { display: inline-block; background: var(--ink); color: #fff; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 20px; padding: 4px 10px; margin-bottom: 14px; }
+.fc-q { font-size: 1.22rem; font-weight: 600; line-height: 1.45; }
+.fc-hint { color: var(--slate); font-size: 0.9rem; margin-top: 18px; }
+.fc-a { font-size: 1.25rem; font-weight: 800; color: var(--ember-lit); line-height: 1.4; }
+.fc-w { line-height: 1.55; margin-top: 10px; }
+.fc-c { color: var(--slate); font-style: italic; margin-top: 10px; }
+.fc-controls { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0; }
+.fc-score { font-weight: 700; color: var(--slate); }
+
+.plan-progress { max-width: 680px; margin: 14px 0 4px; }
+.plan-bar { height: 14px; background: var(--line); border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+.plan-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--ember), var(--amber)); transition: width .3s; }
+.plan-text { font-weight: 700; color: var(--slate); margin-top: 6px; font-variant-numeric: tabular-nums; }
+.planlist { list-style: none; padding: 0; margin: 10px 0; }
+.planlist li { padding: 7px 0; border-bottom: 1px dashed var(--line); }
+.planlist label { cursor: pointer; line-height: 1.5; }
+.planlist input { margin-right: 9px; transform: scale(1.15); }
+
+.mig-table { border-collapse: collapse; width: 100%; }
+.mig-table th, .mig-table td { padding: 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; line-height: 1.5; }
+.mig-table th { font-weight: 700; }
+
+/* Word Games (Crossword + Word Search migration, Oct 22, 2026) — the
+   source engines' table styles (files/site/styles.css .xw/.ws), ported
+   and scoped to the /lab/word-games player. */
+.xw { border-collapse: collapse; margin: 10px 0; }
+.xw td { width: 30px; height: 30px; border: 1px solid var(--line); text-align: center; position: relative; background: var(--pocket); }
+.xw td.block { background: var(--ink); border-color: var(--ink); }
+.xw input { width: 100%; height: 100%; border: 0; text-align: center; font: inherit; font-weight: 700; text-transform: uppercase; background: transparent; color: inherit; }
+.xw input.bad { background: #fbe3e0; color: #7a1f16; }
+.xw input.good { background: #e3f2e1; color: #2f6b2f; }
+.xw .num { position: absolute; top: 0; left: 2px; font-size: 9px; color: var(--slate); }
+.xw-clues { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 14px; max-width: 860px; }
+.xw-clues > div { flex: 1 1 260px; }
+.xw-clues p { margin: 6px 0; line-height: 1.45; }
+.ws { border-collapse: collapse; margin: 10px 0; }
+.ws td { width: 30px; height: 30px; text-align: center; border: 1px solid var(--line); font-weight: 700; cursor: pointer; background: var(--pocket); }
+.ws td.sel { background: #ffe9d6; color: #7a4a00; }
+.ws td.found { background: #e3f2e1; color: #2f6b2f; }
+.ws-struck { text-decoration: line-through; color: var(--slate); }
+@media (max-width: 560px) { .xw td, .ws td { width: 6vw; height: 6vw; min-width: 24px; min-height: 24px; max-width: 30px; max-height: 30px; } .xw, .ws { display: block; overflow-x: auto; max-width: 100%; } .xw input { font-size: 16px; } }
+
+/* F-W1 session-load notice (Error Hunt cure, Oct 22, 2026): the
+   visible degraded state when the auth session load fails — a fixed
+   banner above the signed-out view, amber-ruled so it reads as a
+   status, not an ad. Rendered by lib/auth.tsx's SessionLoadNotice
+   only while the provider's sessionError is set. */
+.session-load-notice {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--surface);
+  border-bottom: 3px solid var(--amber);
+  color: var(--body);
+}
+.session-load-notice-inner {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 14px 20px 16px;
+}
+.session-load-notice-title {
+  margin: 0 0 4px;
+  font-weight: 700;
+  color: var(--ink-hi);
+}
+.session-load-notice-body { margin: 0 0 10px; }
+.session-load-notice-btn {
+  background: var(--ember);
+  color: #fff;
+  border: 1px solid var(--ember-d);
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.session-load-notice-btn:disabled { opacity: 0.6; cursor: default; }
+.session-load-notice-alt { margin: 10px 0 0; color: var(--slate); font-size: 0.92em; }
+
+/* ================================================================== */
+/* Kids Corner — Junior Fire Academy (Dev Tranche 1, 2026-10-22).      */
+/* A bright room inside the dark station: every rule is scoped under   */
+/* .kids so nothing here touches the member estate. Palette is the     */
+/* prompt's Phase 2 set (firefighter red · friendly yellow/orange ·    */
+/* sky blue · white · soft charcoal). Large rounded controls, big      */
+/* readable text. Reduced motion is a designed state, not an           */
+/* afterthought: the header truck drives only when the visitor's       */
+/* system permits motion, and the OS setting stills it.                */
+/* ================================================================== */
+.kids {
+  --k-red: #d7263d;
+  --k-red-dark: #a41630;
+  --k-yellow: #ffd23f;
+  --k-orange: #ff8c42;
+  --k-sky: #bde7ff;
+  --k-sky-deep: #4aa8dd;
+  --k-grass: #58b368;
+  --k-grass-deep: #2e9e4f;
+  --k-ink: #2f3542;
+  --k-paper: #fffdf7;
+  --k-card: #ffffff;
+  --k-line: #2f3542;
+  /* Design Tranche 3: polka dots ride the sky band (white dots fade
+     out on their own as the gradient reaches paper below). */
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.55) 5px, transparent 6.5px) 0 0 / 46px 46px,
+    linear-gradient(180deg, var(--k-sky) 0, #eaf7ff 260px, var(--k-paper) 560px);
+  color: var(--k-ink);
+  border-radius: 26px;
+  padding: 6px clamp(14px, 3vw, 34px) 40px;
+  margin-top: 10px;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+.kids h1, .kids h2, .kids h3 { color: var(--k-ink); }
+.kids a { color: #0b5fa5; }
+.kids-crumb { font-size: 0.95rem; padding: 10px 2px 0; }
+.kids-crumb a { font-weight: 700; }
+.kids-hero {
+  background: var(--k-card);
+  border: 3px solid var(--k-line);
+  border-radius: 22px;
+  overflow: hidden;
+  margin-top: 12px;
+  box-shadow: 0 6px 0 rgba(47, 53, 66, 0.15);
+}
+.kids-station-scene { display: block; width: 100%; height: auto; max-height: 300px; }
+.kids-truck-drive { animation: kids-truck-glide 9s ease-in-out infinite alternate; }
+@keyframes kids-truck-glide {
+  from { transform: translateX(0); }
+  to { transform: translateX(560px); }
+}
+.kids-hero-text { padding: 20px clamp(16px, 4vw, 36px) 28px; text-align: center; }
+.kids-program {
+  display: inline-block;
+  background: var(--k-red);
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 16px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  margin: 0;
+}
+.kids-hero h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); margin: 10px 0 2px; }
+.kids-tagline { font-size: clamp(1.15rem, 3vw, 1.5rem); font-weight: 700; color: var(--k-red-dark); margin: 2px 0 8px; }
+.kids-welcome { max-width: 620px; margin: 0 auto; font-size: 1.12rem; }
+.kids-hero-controls { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 18px; }
+.kids-btn {
+  display: inline-block;
+  background: var(--k-red);
+  color: #fff !important;
+  font-weight: 800;
+  font-size: 1.08rem;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: 3px solid var(--k-line);
+  box-shadow: 0 4px 0 rgba(47, 53, 66, 0.35);
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 52px;
+}
+.kids-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(47, 53, 66, 0.35); }
+.kids-btn:focus-visible, .kids-nav-card:focus-visible, .kids-hotspot:focus-visible,
+.kids-room-btn:focus-visible, .kids-crew-chip:focus-visible {
+  outline: 4px solid var(--k-sky-deep);
+  outline-offset: 3px;
+}
+.kids-btn-back { background: var(--k-sky-deep); }
+.kids-btn-plain { background: #fff; color: var(--k-ink) !important; }
+.kids-btn-listen { background: var(--k-orange); color: var(--k-ink) !important; }
+.kids-btn-sound { background: var(--k-yellow); color: var(--k-ink) !important; }
+/* the estate PrintButton rides the room's button language here */
+.kids .btn {
+  background: var(--k-red);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.08rem;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: 3px solid var(--k-line);
+  min-height: 52px;
+  cursor: pointer;
+}
+
+.kids-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+.kids-nav-card {
+  background: var(--k-card);
+  border: 3px solid var(--k-line);
+  border-radius: 20px;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--k-ink) !important;
+  box-shadow: 0 4px 0 rgba(47, 53, 66, 0.15);
+}
+.kids-nav-card:hover { transform: translateY(-2px); }
+.kids-nav-card-pending { opacity: 0.82; border-style: dashed; }
+.kids-nav-emoji { font-size: 2.4rem; line-height: 1; }
+.kids-nav-title { font-size: 1.38rem; font-weight: 800; }
+.kids-nav-blurb { font-size: 1rem; }
+.kids-status {
+  align-self: flex-start;
+  background: var(--k-yellow);
+  color: var(--k-ink);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-top: 4px;
+}
+
+.kids-subhead { text-align: center; padding: 22px 10px 4px; }
+.kids-subhead h1 { font-size: clamp(2rem, 5.4vw, 3rem); margin: 0 0 6px; }
+
+.kids-crew-strip, .kids-play-shelf, .kids-grownups {
+  background: var(--k-card);
+  border: 3px solid var(--k-line);
+  border-radius: 20px;
+  padding: 20px clamp(14px, 3vw, 28px);
+  margin-top: 22px;
+}
+.kids-crew-row { display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0 16px; }
+.kids-crew-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  text-decoration: none;
+  color: var(--k-ink) !important;
+}
+.kids-crew-icon {
+  width: 88px; height: 88px;
+  border-radius: 50%;
+  border: 3px solid var(--k-line);
+  object-fit: cover;
+  background: var(--k-sky);
+}
+.kids-feature-card {
+  background: #fff7e0;
+  border: 3px solid var(--k-line);
+  border-radius: 18px;
+  padding: 18px;
+}
+.kids-pending-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.kids-pending-card {
+  border: 3px dashed var(--k-line);
+  border-radius: 18px;
+  padding: 14px 16px;
+  background: #fff;
+  opacity: 0.88;
+}
+.kids-pending-card h3 { margin: 0 0 4px; font-size: 1.1rem; }
+.kids-pending-card p { margin: 0 0 8px; }
+.kids-grownups p { max-width: 72ch; }
+.kids-fineprint, .kids-game-fineprint { font-size: 0.92rem; color: #57606a; }
+.kids-foot { margin-top: 26px; text-align: center; }
+
+/* ---- Spot the Fire Hazard ---- */
+.kids-game { margin-top: 18px; }
+.kids-game-card {
+  background: var(--k-card);
+  border: 3px solid var(--k-line);
+  border-radius: 20px;
+  padding: 20px clamp(14px, 3vw, 28px) 24px;
+  box-shadow: 0 4px 0 rgba(47, 53, 66, 0.15);
+}
+.kids-game-emoji { font-size: 3rem; text-align: center; margin: 0; }
+.kids-game-card h2 { text-align: center; font-size: clamp(1.6rem, 4.4vw, 2.3rem); margin: 4px 0 10px; }
+.kids-game-text { max-width: 62ch; margin: 8px auto; text-align: center; font-size: 1.1rem; }
+.kids-game-controls { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 14px 0; }
+.kids-game-subhead { text-align: center; margin: 18px 0 8px; }
+.kids-room-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.kids-room-btn {
+  background: #fff7e0;
+  border: 3px solid var(--k-line);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  font: inherit;
+  color: var(--k-ink);
+  text-align: left;
+}
+.kids-room-btn:hover { background: var(--k-yellow); }
+.kids-room-btn-pending { opacity: 0.75; border-style: dashed; cursor: default; margin: 0; }
+.kids-room-btn-name { font-weight: 800; font-size: 1.15rem; }
+.kids-room-btn-state { font-size: 0.95rem; }
+.kids-game-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.kids-game-topbar h2 { text-align: left; margin: 0; }
+.kids-game-topbar .kids-game-controls { margin: 0; }
+.kids-game-progress { font-weight: 800; font-size: 1.1rem; margin: 10px 0; }
+.kids-scene-box {
+  position: relative;
+  border: 3px solid var(--k-line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+}
+.kids-room-scene { display: block; width: 100%; height: auto; }
+.kids-hotspot {
+  position: absolute;
+  background: transparent;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  padding: 0;
+  min-width: 44px;
+  min-height: 44px;
+}
+.kids-hotspot:hover { background: rgba(255, 210, 63, 0.28); }
+.kids-hotspot.is-found { background: rgba(123, 201, 111, 0.25); box-shadow: inset 0 0 0 3px #2e9e4f; }
+.kids-hotspot-check {
+  position: absolute;
+  top: 2px; right: 4px;
+  background: #2e9e4f;
+  color: #fff;
+  font-weight: 900;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid #fff;
+  font-size: 1rem;
+}
+.kids-feedback {
+  background: #eef9e8;
+  border: 3px solid #2e9e4f;
+  border-radius: 16px;
+  padding: 14px 18px;
+  margin-top: 14px;
+  min-height: 96px;
+}
+.kids-feedback h3 { margin: 0 0 4px; font-size: 1.25rem; }
+.kids-feedback p { margin: 4px 0; max-width: 68ch; }
+.kids-feedback-action { font-weight: 800; }
+.kids-feedback .kids-btn { margin-top: 8px; padding: 9px 20px; min-height: 46px; font-size: 1rem; }
+.kids-game-done { text-align: center; }
+.kids-ready-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+/* ---- Gear Match + Escape Plan Challenge (Dev Tranche 2) ---- */
+.kids-gear-target {
+  background: #fff7e0;
+  border: 3px solid var(--k-line);
+  border-radius: 18px;
+  padding: 14px;
+  text-align: center;
+  max-width: 430px;
+  margin: 0 auto;
+}
+.kids-gear-target p { margin: 4px 0 0; font-weight: 800; }
+.kids-gear-art { display: block; width: 100%; height: auto; max-height: 190px; }
+.kids-gear-word {
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin: 18px 0 8px !important;
+}
+.kids-gear-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.kids-gear-choice {
+  position: relative;
+  background: #fff;
+  border: 3px solid var(--k-line);
+  border-radius: 18px;
+  padding: 12px;
+  cursor: pointer;
+  min-height: 150px;
+  color: var(--k-ink);
+}
+.kids-gear-choice:hover { background: #fff7e0; }
+.kids-gear-choice.is-checked { border-style: dashed; opacity: 0.78; }
+.kids-gear-choice.is-matched { background: #eef9e8; box-shadow: inset 0 0 0 3px #2e9e4f; }
+.kids-gear-check {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #2e9e4f;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  border: 2px solid #fff;
+}
+.kids-gear-try {
+  display: block;
+  font-weight: 800;
+  margin-top: 4px;
+}
+.kids-escape-prompt {
+  text-align: center;
+  font-size: clamp(1.25rem, 3.4vw, 1.7rem);
+  margin: 18px auto 12px;
+  max-width: 720px;
+}
+.kids-choice-list {
+  display: grid;
+  gap: 12px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.kids-choice-btn {
+  background: #fff;
+  border: 3px solid var(--k-line);
+  border-radius: 16px;
+  padding: 15px 18px;
+  font: inherit;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  color: var(--k-ink);
+  min-height: 56px;
+}
+.kids-choice-btn:hover { background: var(--k-yellow); }
+.kids-choice-btn.is-correct { background: #eef9e8; box-shadow: inset 0 0 0 3px #2e9e4f; }
+.kids-gear-choice:focus-visible, .kids-choice-btn:focus-visible,
+.kids-certificate-input:focus-visible {
+  outline: 4px solid var(--k-sky-deep);
+  outline-offset: 3px;
+}
+
+/* ---- Completion certificate (Dev Tranche 2) ---- */
+.kids-certificate-controls {
+  background: var(--k-card);
+  border: 3px dashed var(--k-line);
+  border-radius: 20px;
+  padding: 18px clamp(14px, 3vw, 28px);
+  margin-top: 18px;
+}
+.kids-certificate-label { display: block; font-weight: 900; margin-top: 12px; }
+.kids-certificate-fieldrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 8px;
+}
+.kids-certificate-input {
+  flex: 1 1 260px;
+  border: 3px solid var(--k-line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 1.15rem;
+  background: #fff;
+  color: var(--k-ink);
+  min-height: 54px;
+}
+.kids-certificate-sheet { padding: 14px; }
+.kids-certificate-border {
+  border: 5px double var(--k-red);
+  border-radius: 14px;
+  padding: clamp(18px, 4vw, 42px);
+  background: #fffdf7;
+}
+.kids-certificate-kicker { font-weight: 900; margin: 8px 0 0; }
+.kids-certificate-sheet h1 {
+  font-size: clamp(2rem, 6vw, 3.6rem);
+  line-height: 1.05;
+  margin: 6px 0 12px;
+  text-transform: uppercase;
+}
+.kids-certificate-presented { font-size: 1.15rem; margin: 12px 0 0; }
+.kids-certificate-name {
+  font-size: clamp(1.7rem, 5vw, 3rem);
+  font-weight: 900;
+  color: var(--k-red-dark);
+  margin: 4px 0 12px;
+  overflow-wrap: anywhere;
+}
+.kids-certificate-wording { max-width: 680px; margin: 0 auto; font-size: 1.14rem; }
+.kids-certificate-tagline { font-weight: 900; color: var(--k-red-dark); font-size: 1.2rem; }
+.kids-certificate-crew {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+}
+.kids-certificate-crew-icon {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--k-line);
+  background: var(--k-sky);
+}
+.kids-certificate-signatures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 22px;
+  max-width: 700px;
+  margin: 22px auto 8px;
+  text-align: center;
+}
+.kids-certificate-signatures p { margin: 0; }
+.kids-certificate-signatures span { display: block; }
+.kids-certificate-line {
+  min-height: 2rem;
+  border-bottom: 2px solid var(--k-line);
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+.kids-certificate-disclaimer { font-weight: 900; margin-top: 18px; }
+
+/* ---- Dev Tranche 3: tour · drive · inspector · passport · builder · lessons ---- */
+.kids-tour-area { margin-top: 10px; }
+
+/* Drive the Fire Truck — the town grid */
+.kids-drive-grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 4px;
+  max-width: 620px;
+  margin: 14px auto 6px;
+}
+.kids-drive-cell {
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1.1rem, 3.6vw, 1.8rem);
+  border: 2px solid rgba(47, 53, 66, 0.25);
+}
+.kids-drive-cell.is-wall { background: #bfe3c8; }
+.kids-drive-cell.is-road { background: #6b7280; }
+.kids-drive-cell.is-crosswalk {
+  background: repeating-linear-gradient(90deg, #6b7280 0 8px, #e8e8e8 8px 16px);
+}
+.kids-drive-cell.is-station { background: var(--k-red); }
+.kids-drive-truck { font-size: clamp(1.5rem, 5vw, 2.4rem); filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45)); }
+.kids-drive-position { text-align: center; font-size: 0.95rem; color: #57606a; margin: 4px 0 0; }
+.kids-drive-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 76px);
+  gap: 8px;
+  justify-content: center;
+  margin: 16px auto 6px;
+}
+.kids-drive-btn {
+  min-height: 64px;
+  font-size: 1.7rem;
+  background: var(--k-yellow);
+  border: 3px solid var(--k-line);
+  border-radius: 16px;
+  cursor: pointer;
+  color: var(--k-ink);
+}
+.kids-drive-btn:hover { background: #fff0b3; }
+.kids-drive-btn:active { transform: translateY(2px); }
+
+/* Junior Fire Inspector — the checklist */
+.kids-inspector-checklist {
+  background: #fff;
+  border: 3px solid var(--k-line);
+  border-radius: 18px;
+  padding: 14px 18px;
+  margin-top: 16px;
+  text-align: left;
+}
+.kids-inspector-checklist h3 { margin: 0 0 8px; }
+.kids-inspector-checklist ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.kids-inspector-checklist li { font-size: 1.08rem; }
+.kids-inspector-checklist li.is-checked { font-weight: 800; }
+.kids-checklist-found { font-weight: 600; }
+
+/* Passport — the badge grid */
+.kids-badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+/* Junior Fire Academy Stage 1 — the age framework (bands). The
+   selector is grown-up furniture; the shelf leads the room only
+   when a grown-up has chosen a band on this device. */
+.kids-band-selector {
+  background: var(--k-card);
+  border: 3px solid var(--k-line);
+  border-radius: 18px;
+  padding: 18px;
+  margin: 18px 0;
+  text-align: left;
+}
+.kids-band-selector h3 { margin: 0 0 8px; font-size: 1.25rem; }
+.kids-band-selector p { margin: 0 0 12px; max-width: 72ch; }
+.kids-band-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+.kids-band-option {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  background: var(--k-paper);
+  border: 3px solid var(--k-line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font: inherit;
+  color: var(--k-ink);
+  cursor: pointer;
+}
+.kids-band-option:hover { transform: translateY(-2px); }
+.kids-band-option:focus-visible { outline: 4px solid var(--k-sky-deep); outline-offset: 2px; }
+.kids-band-option.is-active { background: #eef9e8; box-shadow: inset 0 0 0 3px var(--k-grass-deep); }
+.kids-band-option-ages { font-size: 0.9rem; font-weight: 700; color: var(--k-red-dark); }
+.kids-band-option-name { font-size: 1.1rem; font-weight: 800; }
+.kids-band-option-blurb { font-size: 0.95rem; }
+.kids-band-option-state { font-weight: 800; color: #1d7031; }
+.kids-band-current { margin-top: 14px !important; }
+.kids-band-clear {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--k-red-dark);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.kids-band-note-inline {
+  background: #fff6d8;
+  border: 2px dashed var(--k-orange);
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+.kids-band-bridge {
+  margin-top: 14px;
+  background: var(--k-sky);
+  border: 3px solid var(--k-line);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.kids-band-bridge h4 { margin: 0 0 8px; font-size: 1.1rem; }
+.kids-band-shelf { margin: 8px 0 4px; }
+.kids-band-shelf h2 { text-align: center; font-size: clamp(1.5rem, 4vw, 2.1rem); }
+.kids-band-shelf-intro { text-align: center; max-width: 62ch; margin: 0 auto 14px; }
+.kids-band-note { background: #fff6d8; }
+.kids-band-gate { text-align: center; }
+.kids-badge-card {
+  background: var(--k-card);
+  border: 3px solid var(--k-line);
+  border-radius: 18px;
+  padding: 16px;
+  text-align: center;
+}
+.kids-badge-card h3 { margin: 4px 0 6px; font-size: 1.2rem; }
+.kids-badge-card p { margin: 0 0 10px; }
+.kids-badge-card:not(.is-earned) { opacity: 0.86; }
+.kids-badge-card:not(.is-earned) .kids-badge-emoji { filter: grayscale(0.85); }
+.kids-badge-card.is-earned { background: #eef9e8; box-shadow: inset 0 0 0 3px #2e9e4f; }
+.kids-badge-emoji { font-size: 2.6rem; margin: 0; line-height: 1.1; }
+.kids-badge-stamp {
+  display: inline-block;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #1d7031;
+  border: 3px solid #2e9e4f;
+  border-radius: 10px;
+  padding: 3px 12px;
+  transform: rotate(-3deg);
+  margin: 0;
+}
+
+/* Lessons — draft banner, script, rehearsal, questions */
+.kids-draft-banner {
+  background: #fff3cd;
+  border: 3px dashed #b8860b;
+  border-radius: 16px;
+  padding: 12px 16px;
+  font-weight: 700;
+  margin: 16px auto 0;
+  max-width: 860px;
+  text-align: center;
+}
+.kids-lesson-script { text-align: left; max-width: 68ch; margin: 10px auto 0; font-size: 1.12rem; }
+.kids-lesson-script p { margin: 0 0 12px; }
+.kids-lesson-rehearsal {
+  background: #fff7e0;
+  border: 3px solid var(--k-line);
+  border-radius: 18px;
+  padding: 14px 18px;
+  max-width: 720px;
+  margin: 16px auto 0;
+  text-align: left;
+}
+.kids-lesson-rehearsal h3 { margin: 0 0 8px; }
+.kids-lesson-rehearsal p { margin: 0 0 8px; }
+.kids-lesson-question { max-width: 760px; margin: 22px auto 0; text-align: left; }
+.kids-lesson-question h3 { text-align: left; }
+.kids-lesson-feedback { font-weight: 800; margin-top: 10px; }
+.kids-lesson-activity {
+  background: #eef9e8;
+  border: 3px solid #2e9e4f;
+  border-radius: 18px;
+  padding: 14px 18px;
+  max-width: 760px;
+  margin: 22px auto 0;
+  text-align: left;
+}
+.kids-lesson-activity h3 { margin: 0 0 6px; }
+.kids-lesson-activity p { margin: 0; }
+
+/* Escape Plan Builder — tools + tap grid */
+.kids-tool-palette { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 14px 0; }
+.kids-tool-btn {
+  background: #fff;
+  border: 3px solid var(--k-line);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  color: var(--k-ink);
+  min-height: 52px;
+}
+.kids-tool-btn.is-active { background: var(--k-yellow); box-shadow: inset 0 0 0 3px var(--k-red); }
+.kids-plan-sheet {
+  background: #fff;
+  border: 3px solid var(--k-line);
+  border-radius: 18px;
+  padding: 16px;
+  margin-top: 10px;
+}
+.kids-plan-title { font-weight: 900; text-align: center; margin: 0 0 12px; }
+.kids-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.kids-plan-cell {
+  aspect-ratio: 1 / 1;
+  border: 2px solid rgba(47, 53, 66, 0.3);
+  border-radius: 6px;
+  background: #fdfdf8;
+  font-size: clamp(0.85rem, 2.6vw, 1.45rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.kids-plan-cell:hover { background: #fff7e0; }
+.kids-plan-cell.is-room { background: #d9c7a7; }
+.kids-plan-cell.is-door { background: #ffe1a8; }
+.kids-plan-cell.is-window { background: #bde7ff; }
+.kids-plan-cell.is-alarm { background: #ffd9d9; }
+.kids-plan-cell.is-exit { background: #cdeffd; }
+.kids-plan-cell.is-meeting { background: #fff3a0; }
+.kids-plan-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  justify-content: center;
+  margin-top: 12px;
+  font-weight: 700;
+}
+.kids-plan-practice { text-align: center; max-width: 64ch; margin: 10px auto 0; }
+.kids-tool-btn:focus-visible, .kids-drive-btn:focus-visible, .kids-plan-cell:focus-visible {
+  outline: 4px solid var(--k-sky-deep);
+  outline-offset: 3px;
+}
+@media print {
+  .kids-plan-cell, .kids-badge-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .kids-plan-grid { gap: 2px; }
+}
+
+/* ---- Coloring station ---- */
+.kids-sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.kids-sheet-card {
+  background: var(--k-card);
+  border: 3px solid var(--k-line);
+  border-radius: 18px;
+  padding: 14px;
+  text-align: center;
+}
+.kids-sheet-card h2 { margin: 8px 0 2px; font-size: 1.35rem; }
+.kids-sheet-card p { margin: 0 0 12px; }
+.kids-coloring-art { display: block; width: 100%; height: auto; background: #fff; }
+.kids-print-sheet {
+  background: #fff;
+  border: 3px solid var(--k-line);
+  border-radius: 18px;
+  padding: 18px clamp(12px, 3vw, 30px);
+  margin-top: 16px;
+  text-align: center;
+}
+.kids-print-sheet h1 { margin: 2px 0 8px; font-size: 2rem; }
+.kids-sheet-credit { font-size: 0.85rem; color: #57606a; margin-top: 10px; }
+.kids-sheet-actions { margin-top: 16px; text-align: center; }
+
+/* ---- Meet the crew ---- */
+.kids-crew-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.kids-crew-card {
+  background: var(--k-card);
+  border: 3px solid var(--k-line);
+  border-radius: 18px;
+  padding: 16px;
+  text-align: center;
+}
+.kids-crew-art { width: 100%; height: auto; border-radius: 14px; background: var(--k-sky); }
+.kids-crew-card h2 { margin: 10px 0 0; font-size: 1.4rem; }
+.kids-crew-role { font-weight: 800; color: var(--k-red-dark); margin: 2px 0 6px; }
+
+/* ---- reduced motion: a designed state (Phase 2 / Phase 15) ---- */
+@media (prefers-reduced-motion: reduce) {
+  .kids-truck-drive { animation: none; }
+  .kids-nav-card:hover { transform: none; }
+  .kids-btn:active { transform: none; }
+  .kids * { scroll-behavior: auto !important; }
+}
+
+/* ---- small screens: one column, controls stay thumb-sized ---- */
+@media (max-width: 560px) {
+  .kids { font-size: 1.06rem; padding-bottom: 30px; }
+  .kids-nav-grid, .kids-sheet-grid, .kids-crew-grid { grid-template-columns: 1fr 1fr; }
+  .kids-btn { width: 100%; text-align: center; }
+  .kids-hero-controls .kids-btn { width: auto; }
+  .kids-game-topbar .kids-btn { width: auto; }
+}
+
+/* ---- print: a coloring sheet page prints as the sheet only ---- */
+@media print {
+  .kids { background: #fff; border-radius: 0; padding: 0; margin: 0; }
+  .kids-noprint, .kids-crumb, .kids-foot { display: none !important; }
+  .kids-print-sheet { border: none; border-radius: 0; padding: 0; margin: 0; }
+  .kids-coloring-art { width: 100%; max-height: 8.6in; }
+}
+.kids-crew-traits { font-weight: 800; letter-spacing: 0.04em; color: var(--k-ink); background: var(--k-yellow); border-radius: 999px; padding: 2px 10px; display: inline-block; margin: 0 0 6px; font-size: 0.92rem; }
+.kids-category-frame { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 16px; }
+.kids-category-chip { background: #fff; border: 3px solid var(--k-line); border-radius: 16px; padding: 12px 14px; }
+.kids-category-chip h3 { margin: 0 0 2px; font-size: 1.08rem; }
+.kids-category-chip p { margin: 0; font-size: 0.95rem; }
+.kids-category-group { margin-top: 22px; }
+.kids-category-group > h2 { margin-bottom: 4px; }
+
+/* ---- Online Coloring Station (Kids Tranche 4, Oct 23, 2026) ----
+   The stage stacks the sheet's own line art and the free-draw crayon
+   layer in the same 800×600 box. The toolbar and crayon bar are
+   screen furniture (hidden in print by .kids-noprint); the stage
+   itself prints through the room's sheet print rules, colors kept. */
+.kids-color-stage { position: relative; background: #fff; border-radius: 10px; }
+.kids-color-stage .kids-coloring-art { display: block; width: 100%; height: auto; }
+.kids-color-draw { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.kids-color-stage.is-fill { cursor: pointer; }
+.kids-color-stage.is-fill [data-fill-idx]:hover { stroke: var(--k-sky-deep); }
+.kids-crayon-bar { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 6px; }
+.kids-crayon {
+  width: 52px; height: 52px; border-radius: 14px; cursor: pointer;
+  border: 3px solid var(--k-line); padding: 0;
+}
+.kids-crayon.is-selected { outline: 4px solid var(--k-ink); outline-offset: 2px; transform: scale(1.07); }
+.kids-color-status { font-weight: 700; font-size: 1.05rem; margin: 8px 0 4px; }
+.kids-btn.is-active { background: var(--k-yellow); color: var(--k-ink); }
+@media print {
+  .kids-color-stage { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+/* ---- Stage 4: stories shelf + grown-up libraries (Oct 23, 2026) ----
+   The printables render through .kids-print-sheet (room print rules
+   already drop chrome in print). Below are the pieces the
+   worksheet, checklist, vocabulary, bingo, and tour sheets need:
+   handwriting blanks (printed lines a pencil fills — never inputs),
+   checklists with their sources, and the bingo grid. */
+.kids-worksheet-statement { font-size: 1.12rem; font-weight: 600; text-align: left; }
+.kids-worksheet-fields { margin: 18px 0; text-align: left; }
+.kids-worksheet-field { margin: 0 0 20px; font-size: 1.05rem; }
+.kids-write-line {
+  display: inline-block; min-width: min(320px, 55vw);
+  border-bottom: 2px solid var(--k-ink); height: 1em; vertical-align: baseline;
+}
+.kids-checklist { text-align: left; margin-top: 10px; }
+.kids-check-item { margin: 0 0 12px; break-inside: avoid; }
+.kids-check-line { margin: 0; font-size: 1.05rem; }
+.kids-check-source { margin: 2px 0 0 1.6em; font-size: 0.85rem; color: #57606a; }
+.kids-vocab-list { text-align: left; }
+.kids-vocab-item { margin: 0 0 10px; font-size: 1.08rem; }
+.kids-bingo-sheet { margin-top: 22px; }
+.kids-bingo-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 12px auto 4px;
+}
+.kids-bingo-cell {
+  border: 2px solid var(--k-line); border-radius: 12px; background: #fff;
+  padding: 8px 2px 6px; display: flex; flex-direction: column; align-items: center;
+  break-inside: avoid;
+}
+.kids-bingo-emoji { font-size: 1.7rem; line-height: 1.15; }
+.kids-bingo-label { font-size: 0.78rem; font-weight: 700; text-align: center; }
+.kids-bingo-free { background: var(--k-yellow); }
+.kids-bingo-caller { text-align: left; columns: 2; column-gap: 28px; }
+.kids-bingo-caller li { margin: 0 0 4px; break-inside: avoid; }
+@media print {
+  .kids-bingo-sheet { page-break-before: always; }
+  .kids-bingo-cell, .kids-check-item { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+@media (max-width: 560px) {
+  .kids-bingo-emoji { font-size: 1.25rem; }
+  .kids-bingo-label { font-size: 0.62rem; }
+  .kids-bingo-caller { columns: 1; }
+}
+
+/* ---- D-5 word searches (teacher-library printable, Oct 23, 2026) ----
+   The letter grid is a pencil surface printed through
+   .kids-print-sheet; screen chrome drops by the room's print rules.
+   Answer keys are separate sheets after the puzzles (bingo's
+   caller-sheet treatment), found words lit in the room's yellow. */
+.kids-ws-sheet { margin-top: 22px; }
+.kids-ws-ages { margin: 2px 0 4px; font-weight: 600; }
+.kids-ws-grid { display: grid; gap: 3px; margin: 12px auto 4px; width: 100%; }
+.kids-ws-cell {
+  border: 2px solid var(--k-line); border-radius: 8px; background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  aspect-ratio: 1; font-weight: 800; line-height: 1;
+  font-size: clamp(0.72rem, 2.4vw, 1.08rem); break-inside: avoid;
+}
+.kids-ws-cell-found { background: var(--k-yellow); }
+.kids-ws-findhead { margin: 14px 0 4px; font-size: 1.05rem; }
+.kids-ws-words {
+  list-style: none; margin: 6px auto 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 4px 18px; justify-content: center;
+  font-weight: 700; font-size: 1.02rem;
+}
+.kids-ws-keys-intro { margin-top: 26px; text-align: center; }
+@media print {
+  .kids-ws-sheet { page-break-before: always; }
+  .kids-ws-cell { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+/* ---- Design Tranche 3: a more colorful room (Oct 23, 2026) ----
+   Eric's word: "Make kids corner more colorful and fun." Every rule
+   stays inside the .kids scope and the Phase 2 palette family (red ·
+   orange · yellow · sky + the grass green the room already grows in
+   its success states and park grass). No new art, no new hue family:
+   color moves INTO the surfaces — section tints, accent bands, emoji
+   discs, host portraits — instead of living only at the edges. The
+   certificate and the DRAFT banners are deliberately NOT in this
+   block: one is a formal document, the other is a status signal. */
+
+/* Rainbow bunting along the hero's bottom edge (the station door). */
+.kids-hero {
+  background:
+    linear-gradient(90deg, var(--k-red) 0 20%, var(--k-orange) 20% 40%, var(--k-yellow) 40% 60%, var(--k-grass) 60% 80%, var(--k-sky-deep) 80% 100%)
+      bottom / 100% 10px no-repeat,
+    var(--k-card);
+}
+
+/* Section panels get identities: sunny crew strip, sky play shelves,
+   a calm slate ribbon for the grown-ups' adult frame. */
+.kids-crew-strip {
+  background: linear-gradient(180deg, #fff6cf, var(--k-paper));
+  border-top: 12px solid var(--k-yellow);
+}
+.kids-play-shelf {
+  background: linear-gradient(180deg, #e8f6ff, #ffffff);
+  border-top: 12px solid var(--k-sky-deep);
+}
+.kids-grownups { border-top: 12px solid #7a8699; }
+.kids-crew-chip { font-size: 1.05rem; }
+
+/* Homepage door cards go rainbow: a thick accent top band cycling the
+   five accents, the emoji in a matching soft-tint disc, and a playful
+   half-degree tilt on hover (stilled by the reduced-motion block). */
+.kids-nav-card { border-top-width: 12px; }
+.kids-nav-grid > :nth-child(5n + 1) { border-top-color: var(--k-red); }
+.kids-nav-grid > :nth-child(5n + 2) { border-top-color: var(--k-orange); }
+.kids-nav-grid > :nth-child(5n + 3) { border-top-color: #e0a800; }
+.kids-nav-grid > :nth-child(5n + 4) { border-top-color: var(--k-grass-deep); }
+.kids-nav-grid > :nth-child(5n + 5) { border-top-color: var(--k-sky-deep); }
+.kids-nav-grid > :nth-child(5n + 1) .kids-nav-emoji { background: #ffe3e8; }
+.kids-nav-grid > :nth-child(5n + 2) .kids-nav-emoji { background: #ffe8d6; }
+.kids-nav-grid > :nth-child(5n + 3) .kids-nav-emoji { background: #fff3c4; }
+.kids-nav-grid > :nth-child(5n + 4) .kids-nav-emoji { background: #e2f4dc; }
+.kids-nav-grid > :nth-child(5n + 5) .kids-nav-emoji { background: #e3f4ff; }
+.kids-nav-emoji {
+  align-self: center;
+  width: 84px; height: 84px;
+  border: 3px solid var(--k-line);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.6rem;
+}
+.kids-nav-card:hover { transform: translateY(-4px) rotate(-0.6deg); box-shadow: 0 8px 0 rgba(47, 53, 66, 0.15); }
+.kids-nav-grid > :nth-child(even):hover { transform: translateY(-4px) rotate(0.6deg); }
+
+/* Candy sheen on every pill button; text contrast unchanged. */
+.kids-btn, .kids .btn {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 55%);
+}
+
+/* One signal for a play/learn surface: the orange band. */
+.kids-game-card { border-top: 12px solid var(--k-orange); }
+
+/* Host portraits — the passed crew set, referenced as-is. The host's
+   face rides beside the "With {host}" line in both readers and on
+   the lesson/story index cards; a whole-crew host shows all five. */
+.kids-host {
+  display: flex; align-items: center; justify-content: center;
+  gap: 12px; margin: 6px 0 2px;
+}
+.kids-host .kids-game-text { margin: 0; text-align: left; }
+.kids-host-portrait {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  border: 3px solid var(--k-line);
+  object-fit: cover;
+  background: var(--k-sky);
+  flex: none;
+}
+.kids-host-crew { display: inline-flex; gap: 6px; }
+.kids-host-crew .kids-host-portrait { width: 48px; height: 48px; }
+.kids-badge-card .kids-host { margin-top: 2px; }
+.kids-badge-card .kids-host-portrait { width: 76px; height: 76px; }
+.kids-host-line { font-weight: 800; margin: 4px 0 0; }
+
+/* Badge cards (Passport + lesson/story indexes): a warm wash and a
+   yellow band join the room's rainbow. */
+.kids-badge-card {
+  background: linear-gradient(180deg, #fffdf7, #ffffff);
+  border-top: 10px solid var(--k-yellow);
+}
+.kids-badge-card.is-earned {
+  background: linear-gradient(180deg, #f2fbef, #eef9e8);
+  border-top-color: var(--k-grass-deep);
+}
+
+/* Coloring category chips cycle soft tints; the room picker takes
+   cycling accent bands to match the homepage doors. */
+.kids-category-frame > :nth-child(4n + 1) { background: #ffe9e4; }
+.kids-category-frame > :nth-child(4n + 2) { background: #fff3c4; }
+.kids-category-frame > :nth-child(4n + 3) { background: #e2f4dc; }
+.kids-category-frame > :nth-child(4n + 4) { background: #e3f4ff; }
+.kids-room-picker > :nth-child(5n + 1) { border-top: 8px solid var(--k-red); }
+.kids-room-picker > :nth-child(5n + 2) { border-top: 8px solid var(--k-orange); }
+.kids-room-picker > :nth-child(5n + 3) { border-top: 8px solid #e0a800; }
+.kids-room-picker > :nth-child(5n + 4) { border-top: 8px solid var(--k-grass-deep); }
+.kids-room-picker > :nth-child(5n + 5) { border-top: 8px solid var(--k-sky-deep); }
+
+/* Sheet cards: a red top band — coloring is the room's create door. */
+.kids-sheet-card { border-top: 10px solid var(--k-red); }
+
+@media (max-width: 560px) {
+  .kids-host-portrait { width: 56px; height: 56px; }
+  .kids-badge-card .kids-host-portrait { width: 64px; height: 64px; }
+  .kids-host-crew .kids-host-portrait { width: 40px; height: 40px; }
+  .kids-nav-emoji { width: 72px; height: 72px; font-size: 2.2rem; }
+}
+
+/* Tranche 3 reduced-motion stilling: the hover tilts above are later
+   in the file than the room's original reduce block, so they are
+   stilled here, at the end, with matching specificity. */
+@media (prefers-reduced-motion: reduce) {
+  .kids-nav-card:hover,
+  .kids-nav-grid > :nth-child(even):hover { transform: none; }
+}
+
+/* === PATHWAY HEADER DEVICES + CHIP (Pathway Theming build, Oct 24, 2026) ===
+   The four devices of the adopted Pathway Theming Spec, drawn + paneled
+   under the W-B7 gate (panel record, Oct 24, 2026): heat rule · code rule ·
+   pulse rule · placard rule. Discipline: accents never on the mark, never
+   on money chrome, never travel alone (the pathway NAME is set in the band
+   by the markup — these classes carry color and geometry only); pathway
+   color lives only inside pathway territory. The pathway is selected with
+   a .pw--* modifier, which sets --pw; cert-owned edges use --pw-edge. */
+/* Band-text treatment (QA-05 F-2): a band's name takes the ink role
+   on the LIGHT pathway grounds — white measures 2.34:1 on the
+   firefighter amber and 2.41:1 on the inspector gold (--c-cfi as it
+   stands today); --ink measures 8.27 / 8.00 there. Dark grounds keep
+   white (hazmat 5.07 · emt 5.01). Same pattern as --pw-emt-ink: a
+   text tint of record beside the primary, which keeps the device
+   strokes. Any future light --pw assignment (a flame ground
+   included) carries a --pw-ink assignment with it. */
+.pw--firefighter { --pw: var(--pw-firefighter); --pw-ink: var(--ink); }
+.pw--inspector { --pw: var(--pw-inspector); --pw-ink: var(--ink); }
+.pw--emt { --pw: var(--pw-emt); }
+.pw--hazmat { --pw: var(--pw-hazmat); }
+.pw-edge-fi2 { --pw-edge: var(--c-fi2); }
+.pw-edge-fi1 { --pw-edge: var(--c-fi1); }
+.pw-edge-cfi { --pw-edge: var(--c-cfi); }
+.pw-edge-hazaw { --pw-edge: var(--c-hazaw); }
+.pw-edge-hazop { --pw-edge: var(--c-hazop); }
+
+/* Heat rule (Firefighter): the --heat gradient as the header's top rule. */
+.pw-dev-heat { position: relative; }
+.pw-dev-heat::before {
+  content: ""; display: block; height: 7px; background: var(--heat);
+  border-radius: 12px 12px 0 0;
+}
+
+/* Code rule (Fire Inspector) + placard rule (HazMat): the filled primary
+   band. The code rule's bottom edge takes the owning cert's shade via
+   --pw-edge; the placard band lays its diamond + name out in a row (the
+   diamond itself is markup — an inline SVG in the domain's 704 language). */
+.pw-dev-band {
+  background: var(--pw); color: var(--pw-ink, #fff);
+  border-bottom: 4px solid var(--pw-edge, transparent);
+  padding: 10px 16px; border-radius: 12px 12px 0 0;
+}
+.pw-dev-band .pw-name { color: var(--pw-ink, #fff); }
+.pw-dev-placard { display: flex; align-items: center; gap: 11px; }
+
+/* Pulse rule (EMT): a primary top rule; the pulse line itself is markup
+   (an inline SVG heartbeat — never a Star of Life) laid beside the name. */
+.pw-dev-pulse {
+  border-top: 3px solid var(--pw);
+  display: flex; align-items: center; gap: 12px; padding: 10px 16px 2px;
+}
+.pw-dev-pulse .pw-pulse-line { color: var(--pw); flex: none; }
+
+/* Pathway chip (products grid, Q5 — rides the first theming wave): the
+   pathway named in words, in the pathway primary. W-B5 dominance rule:
+   edge = cert shade (the card's .acc-*), chip = pathway primary, name in
+   the band — the chip never asks color to carry identity alone (D-5). */
+.pw-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.66rem; font-weight: 700; letter-spacing: 0.9px;
+  color: var(--pw); border: 1px solid var(--pw); border-radius: 999px;
+  padding: 2px 8px; white-space: nowrap; margin-top: 8px;
+}
+
+/* === HOMEPAGE V2 PORT (Oct 24, 2026) ===
+   W-H2 help-now band: the crisis numbers on the page, untapped — amber
+   border (the estate's attention color), numbers in the band's bold. The
+   band is cross-pathway chrome: house colors only, no pathway accent. */
+.helpnow {
+  border: 1px solid var(--amber); border-radius: 12px;
+  padding: 14px 18px; color: var(--ink-hi); line-height: 1.6;
+}
+.helpnow b { color: var(--amber); }
+.helpnow a { color: var(--ink-hi); font-weight: 600; }
+
+/* W-H4 slim CTA band: a quiet way forward after the pricing zone. */
+.ctaband-slim {
+  display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+  justify-content: space-between; margin-top: 14px;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 12px; padding: 16px 18px;
+}
+.ctaband-slim p { margin: 0; color: var(--ink-hi); font-weight: 600; }
+@media (max-width: 640px) {
+  .ctaband-slim { flex-direction: column; align-items: stretch; text-align: center; }
+}
+
+/* Pathway device name (compose, Oct 24, 2026): the name set in every
+   device (D-5). The heat device's name takes padding under its rule;
+   band and pulse layouts live with their device definitions above —
+   one definition per treatment. */
+.pw-name {
+  font-family: var(--font-display); font-weight: 800;
+  letter-spacing: 0.9px; font-size: 0.82rem; margin: 0;
+}
+.pw-dev-heat .pw-name { padding: 10px 16px 2px; }
+
+/* Code-book chips (wiring stage, Oct 25, 2026): small label-only links —
+   the URL never displays; the citation carries the section detail. */
+.cb-row { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 6px 0 2px; align-items: center; }
+.cb-lead { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; color: var(--slate, #6b675f); }
+.cb-inline { white-space: nowrap; }
+.cb-chipwrap { display: inline-flex; align-items: baseline; gap: 6px; }
+.cb-chip {
+  font-size: 0.78rem; font-weight: 600; line-height: 1.5;
+  padding: 1px 9px; border: 1px solid var(--line, #d8d2c4); border-radius: 999px;
+  border-left: 2px solid var(--cb-accent, var(--line, #d8d2c4));
+  color: var(--ink, #1c1a17); background: transparent; text-decoration: none;
+  white-space: nowrap;
+}
+.cb-chip:hover { border-color: var(--amber, #b07d2b); color: var(--amber, #b07d2b); }
+.cb-restructured { font-size: 0.74rem; color: var(--slate, #6b675f); }
+.cb-note { font-size: 0.78rem; color: var(--slate, #6b675f); margin: 4px 0 2px; }
+.cb-darknote { font-size: 0.78rem; color: var(--slate, #6b675f); margin: 6px 0 2px; max-width: 62ch; }
+
+/* GEN-12 scenic bands (Oct 25, 2026): one photographic plate per
+   assigned surface, riding the page rhythm (the section system's 5vw
+   inset, plate capped at the 1180px content width), documentary
+   caption aligned to the plate. */
+.scenic { margin: 26px 0 6px; padding: 0 5vw; }
+.scenic img {
+  display: block; width: 100%; max-width: 1180px; margin: 0 auto;
+  aspect-ratio: 3 / 2; object-fit: cover;
+  border-radius: 12px; border: 1px solid var(--line, #d8d2c4);
+}
+.scenic figcaption {
+  font-size: 0.82rem; color: var(--slate, #6b675f); margin: 8px auto 0; max-width: 1180px;
+}
+.scenic-portrait { text-align: center; }
+.scenic-portrait img {
+  width: min(340px, 78vw); aspect-ratio: 3 / 4; margin: 0 auto;
+}
+
+/* === LAYOUT INTEGRITY (Oct 26, 2026) ===
+   One appended block carrying the estate's layout-integrity cures
+   (panel + seat record: files/Options Stack Cure - Census and
+   Re-Proof - 2026-10-26.md). Three shell facts live here:
+   (1) THE DISPATCH TAB BAND IS RESERVED. The fixed Talk-to-Dispatch
+   tab (44px desktop, 32px at <=640px, right:0) may only ever float
+   over page background — the layout's <main> and the footer carry
+   a right padding of exactly the tab's width, so no text line,
+   card, or control on any surface can run beneath it. (Print drops
+   the tab, so print drops the reservation too.)
+   (2) THE PHONE HEADER COMPOSES IN TWO ROWS. At <=640px the old
+   1fr/auto/1fr brand row squeezed the wordmark's track to ~174px —
+   narrower than the wordmark itself — so the name wrapped inside
+   its track toward the account door. The row is now two rows:
+   Station chip + account door on row one, the brand pair centered
+   on its own full-width row two. Nothing truncates, nothing
+   collides, every door stays visible (D9 stands).
+   (3) THE ERG/PHOTO-ID OPTIONS STACK EXISTS. PhotoIdDeck renders
+   its options in .erg-options, a class that carried no rule at
+   all, so its buttons flowed inline and wrapped like the
+   diagnostic's did. It is the same stack as .opts. */
+main { padding-right: 44px; }
+.site-footer { padding-right: calc(6vw + 44px); }
+.erg-options { display: grid; gap: 8px; margin: 14px 0; }
+.erg-options .erg-opt { display: block; width: 100%; text-align: left; }
+/* The diagnostic route picker (SF-1, Sprint 2024 verify): the edition
+   SELECT sizes intrinsically to its longest option (~460px) and set the
+   document width on a 390px phone (scrollWidth 501). Cap the control at
+   its column — the label goes block so the cap resolves against the
+   card; the options, order, and route semantics are untouched, and at
+   desktop widths the control keeps its intrinsic size. */
+.route-picker { display: block; }
+.route-picker select { max-width: 100%; }
+@media (max-width: 640px) {
+  main { padding-right: 32px; }
+  .site-footer { padding-right: calc(6vw + 32px); }
+  html { scroll-padding-top: 220px; }
+  .header-row {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "station auth" "brand brand";
+    row-gap: 2px;
+  }
+  .header-row .station-chip { grid-area: station; }
+  .header-row .brand-center { grid-area: brand; justify-self: center; }
+  .header-row .mainnav.authnav { grid-area: auth; }
+  .brand-center .wordmark { white-space: nowrap; }
+}
+@media print {
+  main { padding-right: 0; }
+  .site-footer { padding-right: 6vw; }
+}
+
+/* (4) UNBROKEN TOKENS NEVER SET THE PAGE WIDTH. A heading or line
+   whose longest word is wider than its column (the profile H1 is
+   the member's own email address) used to stretch the document
+   past the viewport on phones. break-word only ever breaks as a
+   last resort — ordinary word wrapping is untouched. */
+h1, h2, h3, h4, p, li { overflow-wrap: anywhere; }
+
+/* Tab Map sheet print fit (Idea Run #2, Oct 26, 2026): in print the
+   sheet compacts to a tight two pages at readable size — tighter
+   type and spacing, and the sheet card flows (the base print rule's
+   break-inside: avoid on .card would strand it across four pages
+   with gaps). The door copy promises exactly what the bytes do
+   ("a clean two-page field guide"); the draft's one-page framing
+   was not carried into member copy. Screen rendering is untouched. */
+@media print {
+  .tabmap-sheet { break-inside: auto; font-size: 9.5pt; line-height: 1.35; }
+  .tabmap-sheet h2 { font-size: 12pt; margin: 8pt 0 3pt; }
+  .tabmap-sheet h3 { font-size: 10pt; margin: 6pt 0 2pt; }
+  .tabmap-sheet p, .tabmap-sheet li { margin: 2pt 0; }
+  .tabmap-sheet ul { margin: 2pt 0 4pt; padding-left: 14pt; }
+  .tabmap-sheet blockquote { margin: 4pt 0; }
+}

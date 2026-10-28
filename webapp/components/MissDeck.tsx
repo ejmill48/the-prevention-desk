@@ -3,6 +3,7 @@
 import { useState, useSyncExternalStore } from "react";
 
 import RunAutopsy from "@/components/RunAutopsy";
+import { CitationLinks, CodebookNote, codebookLandings, hasCodebookLinks } from "@/components/CitationLinks";
 import ShotControl from "@/components/ShotControl";
 import {
   MISS_STORE_KEY,
@@ -21,11 +22,14 @@ import {
   type MissStore,
   type Shot,
 } from "@/lib/missdeck";
+import { ANKI_EXPORT_FILENAME, buildAnkiExportText } from "@/lib/anki-export";
+import { useAuth } from "@/lib/auth";
 
 /**
  * Due at the Desk — missed questions (IBS-5 home on the webapp):
  * the miss pile with its review run, plus the saved Run Autopsy
- * snapshots (COMP2-2) with their print view. Device-local state, the
+ * snapshots (COMP2-2), read in-portal only (Oct 20 boundary — no
+ * print/save path). Device-local state, the
  * house pattern (the pile lives in pd_missdeck_v1 on this device,
  * shared with the static site on this origin). Storage reads ride
  * useSyncExternalStore with a raw-string cache, the DeskMarks shape.
@@ -75,6 +79,11 @@ function notifyMiss() {
 }
 
 export default function MissDeck() {
+  // R-7: the member's declared exam date drives the retention
+  // target for every scheduling event this surface serves
+  // (lib/retention-target.ts). Absent a profile/date, the deck
+  // schedules at the standing target — the pre-fusion behavior.
+  const { profile } = useAuth();
   const { store, snaps } = useSyncExternalStore(
     subscribeMiss,
     readMissView,
@@ -109,7 +118,9 @@ export default function MissDeck() {
   function commitDrillShot(shot: Shot) {
     if (!current || fb || pendingPick === null) return;
     const correct = pendingPick === current.answerIndex;
-    const outcome = reviewAnswer(loadMissStore(), current._key, correct, today);
+    const outcome = reviewAnswer(loadMissStore(), current._key, correct, today, {
+      examDate: profile?.examDate ?? null,
+    });
     if (!correct) {
       // A wrong drill re-answer re-arms the entry; the mark made on
       // this attempt rides the entry from here.
@@ -129,10 +140,19 @@ export default function MissDeck() {
         <span className="status">Due at the Desk</span>
         <h3>↻ Missed questions — your miss pile</h3>
         <p style={{ color: "var(--slate)" }}>
-          Every miss from every graded run lands here automatically (IBS-5), with its SOURCE CHECK
-          rationale, on the spaced-repetition ladder: due tomorrow, then +3 days, then +7 — a
-          question graduates only on a correct re-answer at its due day.
+          Every miss from every graded run lands here automatically, with its SOURCE CHECK
+          rationale. The pile is scheduled by FSRS-6, the spaced-repetition model that spaces
+          each question from your own answer history: a correct re-answer pushes it further
+          out, a miss brings it back sooner, and a question leaves the pile when your answers
+          have spaced it a month or more out.
         </p>
+        {/* D-3 (discoverability, passed at the seat Oct 25, 2026): the
+            standing note anchors the family's head — the explanation
+            precedes the encounters, as on the other wired surfaces. It
+            replaces the answer-time note this deck carried before. */}
+        {all.some((e) => hasCodebookLinks(e.citation)) ? (
+          <CodebookNote landings={codebookLandings(all.map((e) => e.citation))} />
+        ) : null}
         {all.length === 0 ? (
           <p style={{ color: "var(--slate)" }}>
             No missed questions yet. Finish any graded run — a sample, a system run, a sim — and
@@ -145,8 +165,7 @@ export default function MissDeck() {
                 Review {run!.i + 1} of {run!.queue.length} · {current.domain}
               </b>{" "}
               <span style={{ color: "var(--slate)" }}>
-                (missed {current.misses} {current.misses === 1 ? "time" : "times"} · stage{" "}
-                {current.stage + 1} of 3)
+                (missed {current.misses} {current.misses === 1 ? "time" : "times"})
               </span>
             </p>
             <p>{current.stem}</p>
@@ -183,17 +202,20 @@ export default function MissDeck() {
                     <i> ({current.citation})</i>
                   ) : null}
                 </p>
+                {current.citation ? (
+                  <CitationLinks citation={current.citation} accentCert={current.cert} familyHasLinks={all.some((e) => hasCodebookLinks(e.citation))} />
+                ) : null}
                 <p>
                   You said: <b>{SHOT_LABELS[fb.shot]}</b>
                 </p>
                 <p style={{ color: "var(--slate)" }}>
                   {fb.outcome === "graduated"
-                    ? "That one graduates — three clean re-answers at the due intervals and it leaves the pile."
+                    ? "That one leaves the pile — your answers have spaced it a month or more out."
                     : fb.outcome === "advanced"
-                      ? "Advanced on the ladder — it comes back once more, further out."
+                      ? "Spaced further out — the scheduler sets its next due day from that answer; the pile below shows it."
                       : fb.outcome === "rearmed"
-                        ? "Back on the ladder for tomorrow — a miss re-arms the question, by design."
-                        : "Noted — the ladder only moves on a correct answer at the due day."}
+                        ? "Back soon — a miss brings the question back, and the scheduler re-spaces it from here."
+                        : "Noted."}
                 </p>
                 <p>
                   <button
@@ -217,8 +239,8 @@ export default function MissDeck() {
               <p role="status">
                 <b>Review run complete.</b>{" "}
                 {dueCount(store, today)
-                  ? `${dueCount(store, today)} missed ${dueCount(store, today) === 1 ? "question is" : "questions are"} still due — run them again, or let the ladder space them.`
-                  : "The miss pile is clear for today — correct re-answers at the due interval are what graduate a question out."}
+                  ? `${dueCount(store, today)} missed ${dueCount(store, today) === 1 ? "question is" : "questions are"} still due — run them again, or let the scheduler space them.`
+                  : "The miss pile is clear for today — correct answers are what space a question out of the pile."}
               </p>
             )}
             <p>
@@ -251,13 +273,39 @@ export default function MissDeck() {
                   <p key={e._key}>
                     · {e.stem.length > 110 ? e.stem.slice(0, 110) + "…" : e.stem}{" "}
                     <span style={{ color: "var(--slate)" }}>
-                      — {e.due <= today ? <b>due now</b> : `back ${e.due}`} · stage{" "}
-                      {e.stage + 1}/3
+                      — {e.due <= today ? <b>due now</b> : `back ${e.due}`}
                     </span>
                   </p>
                 ))}
               </div>
             ))}
+            {/* Rail #45 (Oct 27, 2026): the one-way Anki export of the
+                member's own pile. Built from the pile on this device
+                at click time — nothing leaves through a server, and
+                the scheduling stays at the Desk. */}
+            <p style={{ marginTop: 14 }}>
+              <button
+                type="button"
+                className="gbtn"
+                onClick={() => {
+                  const text = buildAnkiExportText(loadMissStore());
+                  const url = URL.createObjectURL(
+                    new Blob([text], { type: "text/plain;charset=utf-8" }),
+                  );
+                  const a = document.createElement("a");
+                  a.href = url;
+                  a.download = ANKI_EXPORT_FILENAME;
+                  a.click();
+                  URL.revokeObjectURL(url);
+                }}
+              >
+                ⬇ Export the pile for Anki (.txt)
+              </button>{" "}
+              <span style={{ color: "var(--slate)" }}>
+                One-way: your missed questions with their SOURCE CHECK citations, for Anki's
+                text import. The scheduling stays here.
+              </span>
+            </p>
           </div>
         )}
       </div>
@@ -267,7 +315,8 @@ export default function MissDeck() {
         <h3>🩺 My run autopsies</h3>
         {snaps.length === 0 ? (
           <p style={{ color: "var(--slate)" }}>
-            No autopsies yet — finish any graded run and its Run Autopsy saves here, printable.
+            No autopsies yet — finish any graded run and its Run Autopsy saves here, to read
+            in your account.
           </p>
         ) : (
           snaps.map((sl) => {

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import RefundShortForm from "@/components/RefundShortForm";
 
 /**
  * How crew seats are assigned (CP-6) — the post-purchase seat mechanics
@@ -13,6 +14,18 @@ import Link from "next/link";
  */
 export const metadata: Metadata = {
   title: "How Crew Seats Are Assigned — The Prevention Desk",
+  alternates: { canonical: "/seat-assignment" },
+  openGraph: {
+    title: "How Crew Seats Are Assigned — The Prevention Desk",
+    description: "How Prevention Desk crew seats are assigned after purchase: the roster, activation on cleared payment, what the officer sees, what members see, and the unused-seat refund terms.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "How Crew Seats Are Assigned — The Prevention Desk" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "How Crew Seats Are Assigned — The Prevention Desk",
+    description: "How Prevention Desk crew seats are assigned after purchase: the roster, activation on cleared payment, what the officer sees, what members see, and the unused-seat refund terms.",
+    images: ["/og-image.png"],
+  },
   description:
     "How Prevention Desk crew seats are assigned after purchase: the roster, activation on cleared payment, what the officer sees, what members see, and the unused-seat refund terms.",
 };
@@ -22,7 +35,7 @@ export default function SeatAssignmentPage() {
     <section>
       <nav aria-label="Breadcrumb">
         <p style={{ color: "var(--slate)", fontSize: ".9rem" }}>
-          <Link href="/officers">For Departments & Training Officers</Link> ›{" "}
+          <Link href="/officers">For Officers & Departments</Link> ›{" "}
           <span aria-current="page">How crew seats are assigned</span>
         </p>
       </nav>
@@ -110,12 +123,11 @@ export default function SeatAssignmentPage() {
         </p>
         <p style={{ margin: "0 0 4px" }}>· the date they were last active</p>
         <p style={{ margin: "0 0 4px" }}>
-          · their standing against Desk Check, our published readiness standard, in the same
-          words their own account shows them
+          · their standing against Tool Roll, our published readiness standard
         </p>
         <p style={{ margin: 0 }}>· their weakest study domain, once a measured run supports one</p>
         <p style={{ marginTop: 10, color: "var(--slate)" }}>
-          Desk Check describes pace against the real exam&apos;s structure — it is not a
+          Tool Roll describes pace against the real exam&apos;s structure — it is not a
           prediction or a promise of any exam outcome.
         </p>
       </div>
@@ -152,11 +164,7 @@ export default function SeatAssignmentPage() {
       <div className="card" style={{ marginBottom: 20 }}>
         <h3>Unused seats and refunds</h3>
         <p>
-          A seat that was never activated and never accessed is refundable on the standard
-          terms — a full refund within 14 days of purchase. Once a seat has been accessed,
-          it is that person&apos;s, and the sale is final for that seat: the material
-          can&apos;t be un-seen. The full policy is on the{" "}
-          <Link href="/legal">Privacy, Terms &amp; Refunds</Link> page.
+          <RefundShortForm />
         </p>
       </div>
 

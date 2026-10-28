@@ -7,7 +7,7 @@ import type { CertSlug, ExamRunState } from "@/lib/types";
 
 /**
  * In-progress paid-run persistence (RR-L15-02) — the autosave behind
- * the webapp Exam System / Exam Sim's save-and-resume promise.
+ * the webapp Exam System / Timed Run's save-and-resume promise.
  *
  *   GET    ?cert=&mode=  → { state: ExamRunState | null }
  *   PUT    { cert, mode, state } → { ok: true, updatedAt }

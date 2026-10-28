@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth";
+import LoadingDoor from "@/components/LoadingDoor";
 import {
   EMPTY_RESUME_DOC,
   RESUME_RUBRIC,
@@ -28,6 +29,16 @@ import {
 export default function ResumeBuilderPage() {
   const { user, ready } = useAuth();
   const [doc, setDoc] = useState<ResumeDoc | null>(null);
+  // F-W3 cure (Error Hunt Lane 3, Oct 22, 2026): a FAILED load is a
+  // distinct state from "no resume yet" — the API returns 200 with
+  // the empty document for a member who never saved, so a non-OK
+  // response or a thrown fetch means the saved document could not be
+  // read. The old code rendered the empty document on any failure and
+  // a later save overwrote the stored resume with the blank one. Now
+  // the editor (and every save path inside it) stays unreachable
+  // until a load succeeds; the failure renders its own panel + retry.
+  const [loadError, setLoadError] = useState(false);
+  const [loadRound, setLoadRound] = useState(0);
   const [reviews, setReviews] = useState<CareerReviewRecord[]>([]);
   const [busy, setBusy] = useState(false);
   const [reviewBusy, setReviewBusy] = useState(false);
@@ -46,28 +57,75 @@ export default function ResumeBuilderPage() {
         ]);
         if (docRes.ok) {
           const data = (await docRes.json()) as { doc: ResumeDoc };
-          if (!cancelled) setDoc(data.doc);
+          if (!cancelled) {
+            setDoc(data.doc);
+            setLoadError(false);
+          }
         }
         if (revRes.ok) {
           const data = (await revRes.json()) as { reviews: CareerReviewRecord[] };
           if (!cancelled) setReviews(data.reviews);
         }
-        if (!cancelled && !docRes.ok) setDoc(EMPTY_RESUME_DOC);
+        if (!cancelled && !docRes.ok) setLoadError(true);
       } catch {
-        if (!cancelled) setDoc(EMPTY_RESUME_DOC);
+        if (!cancelled) setLoadError(true);
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [user]);
+  }, [user, loadRound]);
 
   if (!ready) {
+    // O1-20: holding skeleton of this door (title, what the Builder
+    // is, the document's shape), not a bare loading line. The
+    // signed-out door below is unchanged.
+    //
+    // R-3 cure (Button-Up Wave 2, Workstream A, 2026-10-21): same
+    // defect class as N-02 — this first paint IS the signed-out
+    // visitor's door. The page is a client component, so the
+    // server-rendered HTML is this branch alone — a visitor whose
+    // session check never resolves was stranded on the skeleton: no
+    // explanation beyond the lede, no sign-in route, no guidance
+    // links. The skeleton therefore carries the same door the
+    // resolved signed-out branch below renders — the Builder
+    // explained in that branch's own fuller words, the sign-in
+    // route, and the public-guidance card — every line copied
+    // verbatim from that branch; no new copy. Once auth resolves,
+    // members pass through to the branches below exactly as
+    // before; no resolved branch changes.
     return (
-      <section>
-        <h1>📄 Resume Builder</h1>
-        <p className="lede">Stand by — loading your account…</p>
-      </section>
+      <>
+        <LoadingDoor
+          title="📄 Resume Builder"
+          lede="Build your fire-service resume on the published rubric, turn it in to your own private account space, and get tips and advice back. Free for members; the document is yours alone."
+          note="Stand by — loading your account…"
+          shape="document"
+        />
+        <section style={{ paddingTop: 0 }}>
+          <div className="form-card">
+            <p style={{ fontSize: "1.02rem" }}>
+              Build your fire-service resume on the published rubric, turn it in to your own
+              private account space, and get tips and advice back — a structured self-check,
+              plus an AI review when you ask for one. Free for members; the document is yours
+              alone.
+            </p>
+            <p style={{ marginTop: 18 }}>
+              <Link className="btn" href="/signup">Create your free account</Link>{" "}
+              <Link className="btn alt" href="/login">Log in</Link>
+            </p>
+          </div>
+          <div className="card" style={{ marginTop: 24 }}>
+            <h3>The guidance is public today</h3>
+            <p className="sample-cta">
+              <Link href="/profession/success/resume">📄 Resume &amp; the Application Packet →</Link>
+            </p>
+            <p className="sample-cta">
+              <Link href="/profession/success/hiring-road">🛣️ The Road In →</Link>
+            </p>
+          </div>
+        </section>
+      </>
     );
   }
 
@@ -100,12 +158,47 @@ export default function ResumeBuilderPage() {
     );
   }
 
-  if (!doc) {
+  if (!doc && loadError) {
+    // F-W3 cure: the load FAILED — say so, and never present the
+    // empty document in its place. Nothing here can save, so the
+    // stored resume cannot be overwritten from this state.
     return (
       <section>
-        <h1>📄 Resume Builder</h1>
-        <p className="lede">Loading your document…</p>
+        <div className="form-card">
+          <h1>📄 Resume Builder</h1>
+          <p className="lede" style={{ fontSize: "1.02rem" }}>
+            Your saved resume couldn&apos;t be loaded just now — a connection or server
+            hiccup, not an empty resume. Your document is still saved in your account;
+            nothing here has changed it.
+          </p>
+          <p style={{ marginTop: 18 }}>
+            <button
+              type="button"
+              className="btn"
+              onClick={() => {
+                setLoadError(false);
+                setLoadRound((r) => r + 1);
+              }}
+            >
+              Try loading it again
+            </button>{" "}
+            <Link className="btn alt" href="/profile">Back to My Career</Link>
+          </p>
+        </div>
       </section>
+    );
+  }
+
+  if (!doc) {
+    // O1-20, second state: same holding skeleton while the member's
+    // saved document loads.
+    return (
+      <LoadingDoor
+        title="📄 Resume Builder"
+        lede="Build your fire-service resume on the published rubric, turn it in to your own private account space, and get tips and advice back. Free for members; the document is yours alone."
+        note="Loading your document…"
+        shape="document"
+      />
     );
   }
 
@@ -373,10 +466,18 @@ export default function ResumeBuilderPage() {
             )}
           </p>
           {msg && (
-            <p role="status" style={{ color: msg.ok ? "var(--ok, #256029)" : "var(--bad, #8c2b1d)" }}>
+            <p role="status" style={{ color: msg.ok ? "var(--ok, #2F6B2F)" : "var(--bad, #8c2b1d)" }}>
               {msg.text}
             </p>
           )}
+          <p>
+            <Link className="gbtn" href="/profile/resume/export">
+              📄 Export my resume — print / save as PDF →
+            </Link>{" "}
+            <span className="cite">
+              The one document that leaves the Desk: the assembled resume, as a clean document.
+            </span>
+          </p>
           <p>
             {!confirmDelete ? (
               <button type="button" className="gbtn alt" onClick={() => setConfirmDelete(true)}>
@@ -477,7 +578,7 @@ export default function ResumeBuilderPage() {
             </button>
           </p>
           {reviewMsg && (
-            <p role="status" style={{ color: reviewMsg.ok ? "var(--ok, #256029)" : "var(--bad, #8c2b1d)" }}>
+            <p role="status" style={{ color: reviewMsg.ok ? "var(--ok, #2F6B2F)" : "var(--bad, #8c2b1d)" }}>
               {reviewMsg.text}
             </p>
           )}

@@ -1,8 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import DoorRow from "@/components/DoorRow";
 
 export const metadata: Metadata = {
   title: "Inspector Careers — The Prevention Track",
+  alternates: { canonical: "/profession/success/inspector-career" },
+  openGraph: {
+    title: "Inspector Careers — The Prevention Track",
+    description: "The prevention track: two roads into the bureau, the ladder from inspector to fire marshal and the certifications that gate it, what bureaus hire for, and the day job.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Inspector Careers — The Prevention Track" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Inspector Careers — The Prevention Track",
+    description: "The prevention track: two roads into the bureau, the ladder from inspector to fire marshal and the certifications that gate it, what bureaus hire for, and the day job.",
+    images: ["/og-image.png"],
+  },
   description:
     "The prevention track: two roads into the bureau, the ladder from inspector to fire marshal and the certifications that gate it, what bureaus hire for, and the day job.",
 };
@@ -31,7 +44,18 @@ export default function InspectorCareerPage() {
           lives here now, where candidates looking at the prevention track will find it.
         </p>
       </section>
-      <section style={{ paddingTop: 0 }}>
+      {/* DoorRow (Organization Pass, Oct 21, 2026): the inspector-career page's rooms get named doors (P12 pattern). */}
+      <DoorRow
+        label="On this page"
+        doors={[
+          { href: "#two-roads", label: "Two roads into prevention" },
+          { href: "#ladder", label: "The ladder" },
+          { href: "#hire-for", label: "What bureaus hire for" },
+          { href: "#day-job", label: "The day job" },
+          { href: "#advice", label: "Advice that survives" },
+        ]}
+      />
+      <section id="two-roads" style={{ paddingTop: 0 }}>
         <h2>Two roads into prevention</h2>
         <p>
           <b>The operations road:</b> most inspectors start on the line — firefighter,
@@ -45,7 +69,7 @@ export default function InspectorCareerPage() {
           they require, and the ladder below is how the field organizes them.
         </p>
       </section>
-      <section style={{ paddingTop: 0 }}>
+      <section id="ladder" style={{ paddingTop: 0 }}>
         <h2>The ladder</h2>
         <p>Inspector → senior inspector → plans examiner → fire marshal is the common shape — titles and steps vary by bureau — and certifications gate the climb:</p>
         <div className="cards">
@@ -55,7 +79,7 @@ export default function InspectorCareerPage() {
           <article className="card"><span className="status">Beyond</span><h3>CFPS &amp; plans work</h3><p>Plans examiner roles and the Certified Fire Protection Specialist (CFPS) sit beyond the inspector rungs — the direction senior inspectors grow. The Desk&apos;s CFPS desk is decided; it builds after launch, and the Desk List hears when it opens.</p></article>
         </div>
       </section>
-      <section style={{ paddingTop: 0 }}>
+      <section id="hire-for" style={{ paddingTop: 0 }}>
         <h2>What bureaus hire for</h2>
         <p>
           Read actual postings and a pattern repeats: the named certification (or eligibility
@@ -67,7 +91,7 @@ export default function InspectorCareerPage() {
           field hires people whose next rung is already visible.
         </p>
       </section>
-      <section style={{ paddingTop: 0 }}>
+      <section id="day-job" style={{ paddingTop: 0 }}>
         <h2>The day job</h2>
         <p>
           An inspector&apos;s week is a rotation: scheduled inspections of existing
@@ -78,7 +102,7 @@ export default function InspectorCareerPage() {
           with a public face — the code, applied one building at a time.
         </p>
       </section>
-      <section style={{ paddingTop: 0 }}>
+      <section id="advice" style={{ paddingTop: 0 }}>
         <h2>Advice that survives from the old page</h2>
         <div className="cards">
           <article className="card"><h3>Climb in order</h3><p>Inspector I, then II, then plan review or CFPS — each rung&apos;s code knowledge compounds into the next, whether or not a rule requires the order. It is also how the Desk&apos;s owner pricing works: holding one packet cuts the price of the next.</p></article>

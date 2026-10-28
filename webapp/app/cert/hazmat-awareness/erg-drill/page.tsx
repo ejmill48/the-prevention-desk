@@ -8,6 +8,18 @@ import ErgDrill from "@/components/ErgDrill";
 
 export const metadata: Metadata = {
   title: "ERG Lookup Drill — The Prevention Desk",
+  alternates: { canonical: "/cert/hazmat-awareness/erg-drill" },
+  openGraph: {
+    title: "ERG Lookup Drill — The Prevention Desk",
+    description: "The HazMat Awareness ERG game: number, name, or placard to the right guide — and the three-figure Table 1 read. Train the lookup, never the number.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "ERG Lookup Drill — The Prevention Desk" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ERG Lookup Drill — The Prevention Desk",
+    description: "The HazMat Awareness ERG game: number, name, or placard to the right guide — and the three-figure Table 1 read. Train the lookup, never the number.",
+    images: ["/og-image.png"],
+  },
   description:
     "The HazMat Awareness ERG game: number, name, or placard to the right guide — and the three-figure Table 1 read. Train the lookup, never the number.",
 };
@@ -84,7 +96,8 @@ async function DrillGate() {
         The stations it serves:{" "}
         <Link href="/cert/hazmat-awareness/practicals">HazMat Awareness Skill Sheets</Link> · how
         test day runs: <Link href="/cert/hazmat-awareness/test-day">Test Day</Link> · the desk:{" "}
-        <Link href="/cert/hazmat-awareness">HazMat Awareness</Link>.
+        <Link href="/cert/hazmat-awareness">HazMat Awareness</Link> · the read before the book:{" "}
+        <Link href="/cert/hazmat-awareness/photo-id">Photo ID Deck</Link>.
       </p>
     </>
   );

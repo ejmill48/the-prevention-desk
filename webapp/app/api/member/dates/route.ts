@@ -2,14 +2,18 @@ import { NextResponse } from "next/server";
 import { getServerAccess } from "@/lib/entitlements.server";
 import { addMemberDate, deleteMemberDate, listMemberDates } from "@/lib/memberdata.server";
 import { sanitizeMemberDateInput } from "@/lib/memberdata";
+import { sanitizeCredentialInput } from "@/lib/career-record";
 
 /**
  * Member-entered career dates (MDOC-8, rank 8) — certifications held
  * + renewal dates, and training dates, for the Training Calendar
  * view (VDOC-5).
  *
- *   GET            → { dates: MemberDateEntry[] }
+ *   GET            → { dates: MemberDateEntry[] } (wallet fields ride along)
  *   POST { name, kind, date } → { ok: true, entry }
+ *   POST wallet form { credentialKey, name?, issuer?, credentialNumber?,
+ *     issuedDate?, date } → { ok: true, entry } (Cert Wallet, E6 —
+ *     a certification entry carrying the 0025 wallet fields)
  *   DELETE ?id=    → { ok: true }
  *
  * Identity comes ONLY from the server access seam; signed-out gets
@@ -38,7 +42,17 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
   }
-  const input = sanitizeMemberDateInput(body);
+  // Wallet form: a payload carrying any wallet field is a Cert
+  // Wallet entry and sanitizes through the credential shape; plain
+  // dates keep the original member-date shape exactly.
+  const hasWalletField =
+    !!body &&
+    typeof body === "object" &&
+    !Array.isArray(body) &&
+    ["credentialKey", "issuer", "credentialNumber", "issuedDate"].some(
+      (k) => (body as Record<string, unknown>)[k] !== undefined,
+    );
+  const input = hasWalletField ? sanitizeCredentialInput(body) : sanitizeMemberDateInput(body);
   if (!input) {
     return NextResponse.json(
       { error: "Give the date a name, a kind, and a valid day." },

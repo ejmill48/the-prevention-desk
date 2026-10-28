@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { money, productBySlug } from "@/lib/products";
@@ -6,18 +7,42 @@ import TutorDemo from "@/components/TutorDemo";
 import ProfileDoorLink from "@/components/ProfileDoorLink";
 import TutorQotd from "@/components/TutorQotd";
 import BuyButton from "@/components/BuyButton";
+import RefundShortForm from "@/components/RefundShortForm";
 import JoinFreeBand from "@/components/JoinFreeBand";
 import MissionSlot from "@/components/MissionSlot";
+import HeroFilm from "@/components/HeroFilm";
+import { ScenicBand } from "@/components/ScenicBand";
+import { CertBarNav } from "@/components/ChromeNav";
+
+/* The homepage inherits its title/description/share cards from the root
+   layout; the one thing it must declare itself is its canonical — the
+   root of the site (SEO census, Oct 23, 2026). */
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   const track = productBySlug("career-track")!;
   const allAccess = productBySlug("all-access")!;
   const plus = productBySlug("plus-3mo")!;
+  /* Homepage v2 port (Oct 24, 2026): the full ruled price set in the
+     pricing zone (W-H6) — bound from the catalog so figures can't drift. */
+  const guide = productBySlug("fi1-guide")!;
+  const system = productBySlug("fi1-system")!;
+  const guidesBundle = productBySlug("guides-bundle")!;
+  const systemsBundle = productBySlug("systems-bundle")!;
+  const plus6 = productBySlug("plus-6mo")!;
+  const plusYr = productBySlug("plus-1yr")!;
 
   return (
     <>
+      {/* The swap (Eric, Oct 22, 2026): the credential tiles lead the page
+          from the top — the slot the Certifications bar held — under his
+          heading "Choose a credential to explore!". The Certifications
+          bar renders below the hero, in the tiles' old slot (and the
+          chrome suppresses its own certbar on "/" — see ChromeNav). */}
       <nav className="trackbar" id="tracks" aria-label="Pick your credential">
-        <p className="eyebrow">Start with your credential</p>
+        <p className="eyebrow">Choose a credential to explore!</p>
         <div className="tracks">
           <Link className="trackbtn t-ff" href="/cert/ff1"><b>FIREFIGHTER</b><span>FF-I &amp; FF-II — IFSTA, keyed to NFPA 1010</span></Link>
           <Link className="trackbtn t-emt" href="/cert/emt"><b>EMT</b><span>NREMT EMT — Guide + Exam System</span></Link>
@@ -27,15 +52,34 @@ export default function Home() {
       </nav>
 
       <div className="hero">
+        {/* First visual (Placement Design §1, as amended by Eric Oct 22,
+            2026): the FILM takes the hero slot where the master-emblem
+            picture stood — his words: "right where this picture is
+            instead" — under his line, verbatim. The standing tagline
+            stays beneath the player; the four track doors stay in the
+            same viewport (the trackbar above). */}
+        <div className="hero-emblem">
+          <p className="hero-ready">Ready to respond? Click here and you are enroute.</p>
+          <HeroFilm />
+          <p className="hero-tagline">Find it fast. Know why. Walk in ready.</p>
+        </div>
         <div className="hero-grid">
           <div>
             <p className="eyebrow" style={{ color: "#f0765b" }}>
               ICC · NFPA · NREMT exam prep
             </p>
+            {/* K-1 RULED (Eric, Oct 24, 2026, seat, his own words): the
+                front-door headline block — headline, subhead, and the
+                NOW GO TRAIN sign-off — installs as a set, verbatim.
+                The inside tagline above the film stands unchanged; the
+                braid is deliberate. The retired H1 ("Pass the exam.
+                Work the code.") is superseded by this ruling. */}
             <h1>
-              Pass the exam. <span className="accent">Work the code.</span>
+              Don&apos;t Just Know the Answer. <span className="accent">Know Why.</span>
             </h1>
-            <p className="station-line">This is the Station — the Desk&apos;s home page. Every run rolls out from here, and every page brings you back.</p>
+            <p style={{ fontSize: "1.12rem", lineHeight: 1.55, maxWidth: "36em", margin: "14px 0 4px" }}>
+              Firefighter, EMT &amp; Fire Inspector exam prep that goes beyond memorization. Practice, play, learn the reasoning, and walk in ready.
+            </p>
             <div className="cta-row">
               <Link className="btn light" href="#start">
                 Start free — pick your certification
@@ -44,18 +88,59 @@ export default function Home() {
                 See products &amp; prices
               </Link>
             </div>
+            <p style={{ fontWeight: 800, letterSpacing: "0.14em", color: "#f0765b", margin: "26px 0 0", paddingTop: "16px", borderTop: "1px solid rgba(240,118,91,0.35)", fontSize: "1.18rem" }}>
+              NOW GO TRAIN
+            </p>
+            {/* Hero proof block (redesigned Oct 22, 2026, Eric: "Make this
+                more visually appealing. Organized and eye catching."):
+                the lede's claims, organized — short lede, credential
+                stats, the career arc as steps, the keyed-to-source band,
+                and the free offer as a card. Every claim below is the
+                lede's own; nothing added. */}
             <p className="lede">
-              Exam prep, hands-on training, and career support — built by fire-service professionals — NFPA and ICC certified fire inspectors and instructors with 18+ years in
-              the fire service and 14 years teaching it — who started as Firefighter/EMTs, worked
-              up through Driver/Operator and Acting Captain, and still work Operations as
-              Firefighter/EMTs. Original questions keyed to the source your exam actually tests — the code section, the standard, or the clinical guideline.
+              Exam prep, hands-on training, and career support — <b>built by fire-service professionals.</b>
             </p>
-            <p className="cta-note">
-              Free account, no card: your first 15-question pack and a domain-by-domain report. Packets are one-time purchases from $59 — no subscription.
+            <div className="hero-creds">
+              <div className="hcred">
+                <b>18+</b>
+                <span>years in the fire service</span>
+              </div>
+              <div className="hcred">
+                <b>14</b>
+                <span>years teaching it</span>
+              </div>
+              <div className="hcred">
+                <b>NFPA · ICC</b>
+                <span>certified fire inspectors &amp; instructors</span>
+              </div>
+            </div>
+            <p className="hero-arc">
+              <span className="harc-step">Firefighter/EMT</span>
+              <span className="harc-arrow" aria-hidden="true">→</span>
+              <span className="harc-step">Driver/Operator</span>
+              <span className="harc-arrow" aria-hidden="true">→</span>
+              <span className="harc-step">Acting Captain</span>
+              <span className="harc-now">— and still working Operations as Firefighter/EMTs.</span>
             </p>
+            <div className="hero-proof">
+              <p className="hproof-h">Original questions, keyed to the source your exam actually tests</p>
+              <div className="hproof-row">
+                <span>The code section</span>
+                <span>The standard</span>
+                <span>The clinical guideline</span>
+              </div>
+            </div>
+            <div className="hero-free">
+              <p className="hfree-h">Free account — no card</p>
+              <ul>
+                <li>Your first 15-question pack</li>
+                <li>A domain-by-domain report</li>
+              </ul>
+              <p className="hfree-p">Packets are one-time purchases from $59 — no subscription.</p>
+            </div>
           </div>
           <div className="hero-card">
-            <h3>The Desk Check standard</h3>
+            <h3>The Tool Roll standard</h3>
             <p>
               The Desk tells you the truth before the exam fee does: your last three measured
               runs averaging 75% or better, with every domain at 60% or better. Pace, not a
@@ -63,21 +148,53 @@ export default function Home() {
             </p>
             <div className="stat-row">
               <div className="stat">
-                <b>550</b>
-                <span>original questions</span>
+                <b>644 + 102</b>
+                <span>original questions — 644 in the banks, plus the separate 102-question FI-II timed sim set</span>
               </div>
               <div className="stat">
                 <b>6</b>
                 <span>certifications with full banks — 9 desks in all</span>
               </div>
               <div className="stat">
-                <b>100%</b>
-                <span>answers cited</span>
+                <b>Cited</b>
+                <span>answers carry their citation wherever a code section governs — the handful that test practice and terminology carry none, rather than one we couldn&apos;t stand behind</span>
               </div>
             </div>
           </div>
         </div>
       </div>
+
+      {/* The Certifications bar, swapped into the tiles' old slot below
+          the hero (Eric, Oct 22, 2026). On every other page it stays in
+          the chrome; here the chrome suppresses it and the page renders
+          it in flow. */}
+      <CertBarNav pathname={null} />
+
+      {/* FORK-8 scenario door layer (ruled at the seat under Eric's delegation,
+          Oct 21, 2026): situation-first entry below the bar — since the
+          Oct 22, 2026 swap the credential tiles lead the page from the
+          top; these doors are the second way in. Every door lands on a
+          real, live run (Lab activity, Walk the Path, ERG Drill, Oral Board);
+          no door exists without substance behind it. Door map + inventory:
+          hidden_files/fork8-scenario-doors-2026-10-21/INVENTORY AND DOOR MAP.md */}
+      <section className="scenbar" aria-label="Start from a situation">
+        <p className="eyebrow">Or start from the situation</p>
+        <p className="scenintro">
+          Real training from the Training Lab and the desks — pick the situation that looks
+          like your next call. Every door carries its price on its face — free for members,
+          PLUS, or free outright — and every door lands on the real thing, not a brochure.
+        </p>
+        <div className="scenarios">
+          <Link className="scendoor s-ff" href="/lab/sizeup1"><b>First due at a ranch house — fire showing from the kitchen.</b><span>Size-Up Studio · Free for members · Walk all four sides, then read the model size-up.</span></Link>
+          <Link className="scendoor s-ff" href="/lab/mayday1"><b>You&apos;re lost inside, and the low-air alarm starts.</b><span>MAYDAY Transmitter · PLUS · Build the call early, debrief, run it clean.</span></Link>
+          <Link className="scendoor s-emt" href="/lab/oxygen"><b>Your patient&apos;s oxygen starts at the tank — and has to survive every gate between there and the lungs.</b><span>Gate Circuit: The Oxygen Path · Free for members · Name every gate to pass it — then prove it on a different layout.</span></Link>
+          <Link className="scendoor s-emt" href="/lab/triage1"><b>Thirty patients, one crew — the first minutes do the sorting.</b><span>Triage Sort · Free for members · Work the field the START way, card by card.</span></Link>
+          <Link className="scendoor s-insp" href="/lab/plan2"><b>A strip-mall unit&apos;s plans land on your desk, with violations planted in them.</b><span>Plan Review Lab · PLUS · Hunt them room by room — every tap resolves with its citation.</span></Link>
+          <Link className="scendoor s-insp" href="/walk-the-path"><b>A customer starts at the store&apos;s far corner. Walk the way out they&apos;d actually take.</b><span>Walk the Path · Free for members · Trace the egress route and measure it against the code&apos;s limits.</span></Link>
+          <Link className="scendoor s-haz" href="/cert/hazmat-awareness/erg-drill"><b>A drum is hissing behind a placard you don&apos;t recognize.</b><span>ERG Drill · Free for members · Read the placard, pull the guide page, set the isolation distance — every answer out of your own ERG.</span></Link>
+          <Link className="scendoor s-career" href="/profession/success/interviews"><b>The panel calls your name, and the room goes quiet.</b><span>The Oral Board · Free, no account · What panels actually score — and an answer structure that holds up.</span></Link>
+        </div>
+      </section>
 
       <div className="strip" aria-label="Why The Prevention Desk">
         <span>
@@ -87,14 +204,14 @@ export default function Home() {
           <b>Built by</b> fire-service professionals — NFPA and ICC certified fire inspectors and instructors
         </span>
         <span>
-          <b>Every answer</b> carries its source citation
+          <b>Citations</b> wherever a code section governs
         </span>
         <span>
           <b>No dumps.</b> No guaranteed-pass promises.
         </span>
       </div>
 
-      <p className="lede" style={{ maxWidth: 820, margin: "18px auto 0", textAlign: "center", padding: "0 20px" }}>
+      <p className="lede lede-band" style={{ maxWidth: 820, margin: "18px auto 0", textAlign: "center" }}>
         Beyond the front doors: the HazMat desks are open —{" "}
         <Link href="/cert/hazmat-awareness">Awareness</Link>, with Practicals, its Test Day
         page, and the Emergency Response Guidebook (ERG) drill live, and{" "}
@@ -108,16 +225,14 @@ export default function Home() {
 
       <section style={{ paddingTop: 26, paddingBottom: 0 }}>
         <p className="lede" style={{ textAlign: "center", maxWidth: 820, margin: "0 auto" }}>
-          Welcome to The Prevention Desk. We are here to train, advance, and learn — because
-          training never stops.
+          Welcome to The Prevention Desk. We are here to train, advance, and learn.
         </p>
         <div className="missionband" style={{ maxWidth: 820, margin: "18px auto 0", textAlign: "left" }}>
           <p className="eyebrow" style={{ marginBottom: 6 }}>Our mission</p>
           <p className="m1" style={{ margin: 0 }}>
             The Prevention Desk helps the fire service train, advance, and learn — exam prep,
             hands-on training, and career support built by working professionals and grounded
-            in the code — because training never stops, and looking out for each other is
-            part of the job.
+            in the code — because looking out for each other is part of the job.
           </p>
         </div>
       </section>
@@ -140,7 +255,7 @@ export default function Home() {
         </Suspense>
         <JoinFreeBand
           heading="Keep the streak — join free."
-          text="A free Desk List account keeps your Daily Size-Up streak, saves your sample results and Desk Check reports, and opens the member games and your library. No card, ever."
+          text="A free Desk List account keeps your Daily Size-Up streak, saves your sample results and Tool Roll reports, and opens the member games and your library. No card, ever."
         />
         <p style={{ marginTop: 14 }}>
           <Link href="/qotd/archive">PLUS members: browse the archive of past questions →</Link>
@@ -155,30 +270,33 @@ export default function Home() {
           systems, the games, and the doors out to the rest of the Station.
         </p>
         <div className="doorgrid">
-          <Link className="door" href="/qotd"><b>❓ Daily Size-Up</b><span>One real exam question a day, with the code citation.</span></Link>
+          <Link className="door" href="/qotd"><b>❓ Daily Size-Up</b><span>One original exam-style question a day, with the code citation.</span></Link>
           <Link className="door" href="/products#samples"><b>📦 First-Due Samples</b><span>Free samples on every desk — then the whole pack, free inside.</span></Link>
           <Link className="door" href="/products"><b>🎓 Guides &amp; Exam Systems</b><span>The packets themselves — every desk, priced plainly.</span></Link>
           <Link className="door" href="/app/"><b>🎮 Play &amp; Practice — in the Desk app</b><span>Scenario games and drills for every desk — the fun way in.</span></Link>
           <Link className="door" href="/lab"><b>🧪 Training Lab</b><span>Hands-on drills — SCBA (self-contained breathing apparatus), hose, ladders, and the size-up trainer.</span></Link>
-          <Link className="door" href="/library"><b>🃏 Flashcards</b><span>Your decks live in the library — flip them in the app.</span></Link>
+          <Link className="door" href="/flashcards"><b>🃏 Flashcards</b><span>Six starter decks, one per track — flip them right here.</span></Link>
           <Link className="door" href="/calculators"><b>🧮 Run the Numbers</b><span>Code calculators for the math the exams actually test.</span></Link>
-          <ProfileDoorLink className="door" href="/profile#ask-the-desk"><b>💬 Ask the Desk</b><span>The tutor — grounded in the Desk&apos;s own reviewed material.</span></ProfileDoorLink>
+          <ProfileDoorLink className="door" href="/profile#ask-the-desk"><b>💬 Talk to Dispatch</b><span>The tutor — grounded in the Desk&apos;s own reviewed material.</span></ProfileDoorLink>
           <Link className="door" href="/practicals"><b>🧰 Practicals</b><span>Skill sheets for the hands-on stations, station by station.</span></Link>
           <Link className="door" href="/app/"><b>📱 Get the App</b><span>The Desk in your pocket — works offline.</span></Link>
         </div>
       </section>
 
+      {/* QA Fork 3 surgical merge (Oct 26, 2026, seat ruling B): the
+          "Learn by playing" funband and the "Play & Practice" feature
+          section are ONE section under ONE H2 — "Play & Practice", the
+          surface name of record. Every line of copy from both halves
+          stands. The Premium Redesign inherits this merged section by
+          name — see files/Homepage Tail Merges (QA Fork 3) - Build
+          Record - 2026-10-26.md, "Redesign inheritance". */}
       <section>
         <div className="funband">
-          <h2>Learn by playing</h2>
+          <h2>Play &amp; Practice</h2>
           <p>Get bored with reading books? Try our fun way of learning.</p>
           <Link className="btn" href="/app/">🎮 Play a round</Link>{" "}
           <Link className="btn alt" href="/lab" style={{ background: "rgba(255,255,255,.14)", border: "1px solid rgba(255,255,255,.55)", color: "#fff" }}>🧪 Open the Training Lab</Link>
         </div>
-      </section>
-
-      <section>
-        <h2>Play &amp; Practice</h2>
         <p className="lede" style={{ marginBottom: 20 }}>
           Exams aren&apos;t won by reading — they&apos;re won by reps.
         </p>
@@ -197,8 +315,8 @@ export default function Home() {
             <h3>Games</h3>
             <p>
               Track games for every certification, Spot the Violation, the Mini-Exam — and
-              the PLUS Lookup Racer, crossword + word search. The games live in the Desk
-              app.{" "}
+              the PLUS Lookup Racer. The PLUS games run on the
+              same site and PLUS account — Lookup Racer in the Desk app.{" "}
               <a href="/app/">Play &amp; Practice — in the Desk app →</a>
             </p>
           </div>
@@ -206,11 +324,10 @@ export default function Home() {
             <span className="iconchip">🃏</span>
             <h3>Flashcards</h3>
             <p>
-              Flashcard decks, named in your library — the limited decks free with the
-              Desk List, full 50-card decks with PLUS, and a full deck inside every Study
-              Guide. The decks flip in the Desk app; the library shelf names each one and
-              doors you to it.{" "}
-              <Link href="/library">Open your flashcard decks →</Link>
+              Flashcard decks for every track — the six starter decks flip right here on
+              the site, the full FI-II Exam Bank flashcard deck comes with PLUS, and a 15-card deck rides inside every Study
+              Guide. Your library shelf names each deck you own.{" "}
+              <Link href="/flashcards">Open the flashcards →</Link>
             </p>
           </div>
 <div className="feature">
@@ -240,11 +357,14 @@ export default function Home() {
               <Link href="/cadet">Start at the Cadet hub →</Link>
             </p>
             <p className="sample-cta">
+              <Link href="/get-hired">Get Hired — the hiring run, door by door →</Link>
+            </p>
+            <p className="sample-cta">
               <Link href="/profession/success/hiring-road">The Road In — how hiring actually works →</Link>
             </p>
           </article>
           <article className="card acc-ff1">
-            <span className="status">🚒 Firefighter track</span>
+            <span className="status">🚒 Fire Cadet track</span>
             <h3 style={{ marginTop: 8 }}>Headed to the academy?</h3>
             <p style={{ marginTop: 6, color: "var(--slate)" }}>
               The academy is hands-on — the written exams are where cadets quietly fall behind.
@@ -256,7 +376,7 @@ export default function Home() {
             </p>
           </article>
           <article className="card acc-emt">
-            <span className="status">🚑 EMT track</span>
+            <span className="status">🚑 EMT Student track</span>
             <h3 style={{ marginTop: 8 }}>EMT class coming up?</h3>
             <p style={{ marginTop: 6, color: "var(--slate)" }}>
               Nervous is normal — and fixable. Fifteen free scenario questions, written the way
@@ -329,11 +449,11 @@ export default function Home() {
           </article>
           <article className="card">
             <span
-              style={{ display: "inline-block", background: "#FDF3E0", border: "1px solid var(--amber)", color: "var(--ink)", borderRadius: 999, padding: "2px 10px", fontSize: "0.8rem", fontWeight: 700 }}
+              style={{ display: "inline-block", background: "rgba(227,155,45,.12)", border: "1px solid rgba(227,155,45,.45)", color: "var(--ink-hi)", borderRadius: 999, padding: "2px 10px", fontSize: "0.8rem", fontWeight: 700 }}
             >
               SAMPLE REPORT
             </span>
-            <h3>📊 Desk Check — Firefighter I sample</h3>
+            <h3>📊 Tool Roll — Firefighter I sample</h3>
             <p>
               <b>Sample complete: 10 of 15.</b> Verdict: <b>Close — one domain is dragging.</b>
             </p>
@@ -362,32 +482,32 @@ export default function Home() {
             <text x="33" y="181" fontFamily="Inter, Arial, sans-serif" fontSize="11" fontWeight="700" fill="#22262A">B</text>
             <text x="52" y="181" fontFamily="Inter, Arial, sans-serif" fontSize="10.5" fill="#22262A">Leave the building first and report in person at the</text>
             <text x="52" y="195" fontFamily="Inter, Arial, sans-serif" fontSize="10.5" fill="#22262A">command post</text>
-            <rect x="20" y="212" width="320" height="43" rx="7" fill="#e8f5e9" stroke="#2e7d32" strokeWidth="1.5"/>
+            <rect x="20" y="212" width="320" height="43" rx="7" fill="#e8f5e9" stroke="#2f6b2f" strokeWidth="1.5"/>
             <text x="33" y="231" fontFamily="Inter, Arial, sans-serif" fontSize="11" fontWeight="700" fill="#22262A">C</text>
             <text x="52" y="231" fontFamily="Inter, Arial, sans-serif" fontSize="10.5" fill="#22262A">Transmit a &quot;mayday,&quot; then give location, unit, name,</text>
             <text x="52" y="245" fontFamily="Inter, Arial, sans-serif" fontSize="10.5" fill="#22262A">assignment/air status, and what is needed</text>
-            <text x="315" y="231" fontFamily="Inter, Arial, sans-serif" fontSize="13" fontWeight="700" fill="#2e7d32">✓</text>
+            <text x="315" y="231" fontFamily="Inter, Arial, sans-serif" fontSize="13" fontWeight="700" fill="#2f6b2f">✓</text>
             <rect x="20" y="262" width="320" height="43" rx="7" fill="#ffffff" stroke="#c9d2db" strokeWidth="1.5"/>
             <text x="33" y="281" fontFamily="Inter, Arial, sans-serif" fontSize="11" fontWeight="700" fill="#22262A">D</text>
             <text x="52" y="281" fontFamily="Inter, Arial, sans-serif" fontSize="10.5" fill="#22262A">Wait quietly to conserve air until the company officer</text>
             <text x="52" y="295" fontFamily="Inter, Arial, sans-serif" fontSize="10.5" fill="#22262A">calls</text>
-            <rect x="20" y="314" width="200" height="22" rx="11" fill="#fdf3e0"/>
+            <rect x="20" y="314" width="200" height="22" rx="11" fill="#f7f4ee"/>
             <text x="30" y="329" fontFamily="Inter, Arial, sans-serif" fontSize="10" fontWeight="700" letterSpacing="0.5" fill="#7a5b16">SOURCE CHECK · NFPA 1010 §6.2</text>
             </svg>
             <figcaption>
               <b>Preview</b> — a real Firefighter I sample question, exactly as it plays: the
-              correct answer marked, and the SOURCE CHECK source citation on every answer.
+              correct answer marked, and the SOURCE CHECK source citation on every answer wherever a code section governs.
             </figcaption>
           </figure>
         </div>
       </section>
 
-      <section>
+      <section id="samples">
         <h2>The two front doors</h2>
         <p style={{ maxWidth: 680, color: "var(--slate)" }}>
           Most candidates meet this Desk through one of two doors: the fire academy, or the EMT
           classroom. These are the two doors we lead with — a free sample on each, and a
-          Desk Check report that names your weakest area before you spend a dollar.
+          Tool Roll report that names your weakest area before you spend a dollar.
         </p>
         <div className="cards">
           <article className="card acc-ff1">
@@ -411,7 +531,7 @@ export default function Home() {
             <div className="price">$59</div>
             <p>
               The academy core taught chapter by chapter — all 13 JPR areas of NFPA 1010 Chapter
-              6 in instructor language, plus a full flashcard deck.
+              6 in instructor language, plus a 15-card flashcard deck.
             </p>
             <div style={{ marginTop: 12 }}>
               <BuyButton product={productBySlug("ff1-guide")!} />
@@ -428,6 +548,21 @@ export default function Home() {
             <div style={{ marginTop: 12 }}>
               <BuyButton product={productBySlug("ff1-system")!} />
             </div>
+          </article>
+          <article className="card acc-emt">
+            <span className="badge free">FREE</span>
+            <h3>The First Read — How to Read an NREMT Question</h3>
+            <div className="price">$0</div>
+            <p>
+              The Desk&apos;s question-reading method, free: find the ask, strip the
+              scene, answer before the options. No questions on the page — the method
+              you bring to every question, including the pack beside this card.
+            </p>
+            <p style={{ marginTop: 12 }}>
+              <Link className="btn" href="/emt/first-read">
+                Read the method
+              </Link>
+            </p>
           </article>
           <article className="card acc-emt">
             <span className="badge free">FREE</span>
@@ -451,7 +586,7 @@ export default function Home() {
             <div className="price">$59</div>
             <p>
               Scenario-led teaching in the current test plan&apos;s domains, reviewed by an
-              instructor who taught EMT students for 14 years, plus a full flashcard deck.
+              instructor who taught EMT students for 14 years, plus a 15-card flashcard deck.
             </p>
             <div style={{ marginTop: 12 }}>
               <BuyButton product={productBySlug("emt-guide")!} />
@@ -474,7 +609,7 @@ export default function Home() {
         <article className="card" style={{ marginTop: 16 }}>
           <h3>🏢 Buying for a crew?</h3>
           <p>
-            Crew packs from $69.00 a seat — departments &amp; academies.{" "}
+            Crew packs from $58.90 a seat — departments &amp; academies.{" "}
             <Link href="/products#crew">See crew packs →</Link>
           </p>
         </article>
@@ -524,7 +659,7 @@ export default function Home() {
             <span className="status">Inspector pathway</span>
             <h3><span aria-hidden="true">🔍</span> The prevention ladder</h3>
             <p>
-              <Link href="/cert/fi1">ICC Fire Inspector 1</Link> →{" "}
+              <Link href="/cert/fi1">ICC Fire Inspector I</Link> →{" "}
               <Link href="/cert/fi2">ICC Fire Inspector 2</Link> →{" "}
               <Link href="/cert/cfi">NFPA Certified Fire Inspector</Link> — climbed in order by
               most candidates: Fire Inspector II requires Fire Inspector I certification, while
@@ -547,10 +682,10 @@ export default function Home() {
             </p>
           </article>
           <article className="card">
-            <h3><span aria-hidden="true">💚</span> <Link href="/profession/wellbeing">Mental Health Corner</Link></h3>
+            <h3><span aria-hidden="true">💚</span> <Link href="/profession/wellbeing">Mental Health Briefing</Link></h3>
             <p>
               Support and resources for first responders and the people who love them.
-              Nothing sold, ever, in the Corner.
+              Nothing sold, ever, in the Briefing.
             </p>
           </article>
           <article className="card">
@@ -563,15 +698,19 @@ export default function Home() {
           <article className="card">
             <h3><span aria-hidden="true">🏛️</span> <Link href="/departments">For Departments</Link></h3>
             <p>
-              Crew Exam System seats from $69/seat, department purchasing with a quote
+              Crew Exam System seats from $58.90/seat, department purchasing with a quote
               promise, and the training-resources directory.
             </p>
           </article>
         </div>
-        <p style={{ marginTop: 12 }}>
-          Need help right now?{" "}
-          <Link href="/profession/wellbeing/help-now">Help Now — the crisis lines, one tap →</Link>
-        </p>
+        {/* Homepage v2 port (W-H2): the crisis numbers stand ON the page,
+            never behind a tap — the Help Now door stays for the full page. */}
+        <div className="helpnow" style={{ marginTop: 14 }}>
+          <b>Help right now:</b> if someone is in immediate danger, call <b>911</b> first.
+          Suicide &amp; Crisis Lifeline — call or text <b>988</b>. Crisis Text Line — text
+          HOME to <b>741741</b>.{" "}
+          <Link href="/profession/wellbeing/help-now">All the crisis lines →</Link>
+        </div>
       </section>
       <section>
         <h2>Your career, on the record</h2>
@@ -580,7 +719,8 @@ export default function Home() {
           walk in with it ready.
         </p>
         <div className="doorgrid">
-          <Link className="door" href="/profile"><b>👤 Your profile</b><span>Track your certifications, your packets, and your Daily Size-Up streak in one place.</span></Link>
+          <Link className="door" href="/get-hired"><b>🚪 Get Hired</b><span>The hiring run, door by door: a full practice application judged and corrected, the Resume Builder, and the Background Packet Builder.</span></Link>
+          <Link className="door" href="/profile"><b>👤 My Career</b><span>Track your certifications, your packets, and your Daily Size-Up streak in one place.</span></Link>
           <Link className="door" href="/profession/success/resume"><b>📄 Resume help</b><span>The fire-service resume by stage — certifications first, dates you can defend line by line.</span></Link>
           <Link className="door" href="/profession/success/interviews"><b>🎤 Application help &amp; interviews</b><span>The packet, the process, and the oral board — what each one is actually for.</span></Link>
         </div>
@@ -588,7 +728,7 @@ export default function Home() {
       <section>
         <h2>For the whole family</h2>
         <div className="doorgrid">
-          <Link className="door" href="/start-here#kids-corner"><b>🧒 Kids Corner</b><span>The Fire Prevention Division of The Prevention Desk — the free public shelf: Start Here pathways for adults, and the family room in preparation. Nothing there is ever sold.</span></Link>
+          <Link className="door" href="/start-here/kids-corner"><b>🧒 Kids Corner</b><span>The Fire Prevention Division of The Prevention Desk — the free public shelf: Start Here pathways for adults, and the Kids Corner family room — lessons, stories, games and the library, free for families. Nothing there is ever sold.</span></Link>
         </div>
       </section>
 
@@ -611,10 +751,13 @@ export default function Home() {
         <div className="features">
           <div className="feature">
             <span className="iconchip">📖</span>
-            <h3>A source citation on every answer</h3>
+            <h3>A source citation wherever a code section governs</h3>
             <p>
-              Every rationale names the exact code section and explains why each wrong answer is
-              wrong. You don&apos;t just learn the answer — you learn where it lives: the code, the standard, or the guideline your own exam is written from.
+              Where a code section governs, the rationale names it exactly and explains why each
+              wrong answer is wrong. The handful of practice and terminology items carry no
+              citation, rather than one we couldn&apos;t stand behind. You don&apos;t just learn
+              the answer — you learn where it lives: the code, the standard, or the guideline
+              your own exam is written from.
             </p>
           </div>
           <div className="feature">
@@ -656,7 +799,7 @@ export default function Home() {
             <ul>
               <li>The 15-question pack for every certification, in your library</li>
               <li>The limited games: <a href="/app/">track games, Spot the Violation, Mini-Exam</a> (in the Desk app)</li>
-              <li><Link href="/library">Flashcard decks</Link>, code calculators, Member Sprint</li>
+              <li><Link href="/flashcards">Flashcard decks</Link>, code calculators, and the Member Sprint — the app demo&apos;s 25-question timed run (an app game — not the 66 Sprint diagnostic, and not the Sprint Challenge cohort)</li>
               <li>Your diagnostics + saved worksheets</li>
             </ul>
             <div className="spacer" />
@@ -670,11 +813,11 @@ export default function Home() {
             <p className="tierprice">{money(plus.price)} / 3 months</p>
             <ul>
               <li>Everything members get, plus:</li>
-              <li><a href="/app/">Lookup Racer, crossword + word search</a> (in the Desk app)</li>
-              <li>The 50-question Exam Sim — Fire Inspector II, at real Exam 67 pace</li>
-              <li><Link href="/library">Full 50-card decks</Link> + archives</li>
+              <li><a href="/app/">Lookup Racer</a> (in the Desk app — same PLUS account)</li>
+              <li>The 50-question Timed Run — Fire Inspector II, at real Exam 67 pace</li>
+              <li><a href="/app/">The full FI-II Exam Bank flashcard deck</a> + archives</li>
               <li>10% off Guides, Exam Systems &amp; the Career Track while a member</li>
-              <li>One exam cycle — $39. Longer terms: 6 months $65 · 1 year $89</li>
+              <li>One exam cycle — $39. Longer terms: 6 months $65 · 1 year $99</li>
               <li>Exam in the next few weeks? Skip PLUS — go straight to the System or Track for your desk</li>
             </ul>
             <div className="spacer" />
@@ -703,15 +846,16 @@ export default function Home() {
           </article>
           <article className="card acc-ff1">
             <span className="status">Build your own</span>
-            <h3>Any 2 for $119 · Any 6 for $319</h3>
+            <h3>Build Your Own Bundle — any 2 packets</h3>
             <p>
               Mix any Study Guides and Exam Systems across certifications at one flat price
-              per pick count — the more you pick, the more you save, and the picker on the
-              Products page does the math live.
+              per pick count — any 2 for $119, and the ladder runs to any 6 for $319: the
+              more you pick, the more you save, and the picker on the Products page does
+              the math live.
             </p>
             <p style={{ marginTop: 10 }}>
-              <span className="price">$119 – $319</span>{" "}
-              <span className="save">Save up to $275</span>
+              <span className="price">$119</span>{" "}
+              <span className="save">Save up to $275 across the ladder</span>
             </p>
             <div style={{ marginTop: 14 }}>
               <Link className="btn" href="/products#byob">
@@ -735,6 +879,41 @@ export default function Home() {
             </div>
           </article>
         </div>
+        {/* Homepage v2 port (W-H6): the rest of the ruled price set, in the
+            pricing zone — per-credential Guides and Systems, both bundles,
+            and the PLUS terms. Figures bind from the catalog. */}
+        <div className="cards" style={{ marginTop: 12 }}>
+          <article className="card">
+            <h3>Study Guides</h3>
+            <p><span className="price">{money(guide.price)}</span></p>
+            <p>Per credential. The guide + flashcards, yours to keep.</p>
+          </article>
+          <article className="card">
+            <h3>Exam Systems</h3>
+            <p><span className="price">{money(system.price)}</span></p>
+            <p>Per credential. The full timed, scored practice system.</p>
+          </article>
+          <article className="card">
+            <h3>{guidesBundle.name.split(" — ")[0]}</h3>
+            <p><span className="price">{money(guidesBundle.price)}</span></p>
+            <p>{guidesBundle.blurb}</p>
+          </article>
+          <article className="card">
+            <h3>{systemsBundle.name.split(" — ")[0]}</h3>
+            <p><span className="price">{money(systemsBundle.price)}</span></p>
+            <p>{systemsBundle.blurb}</p>
+          </article>
+          <article className="card">
+            <h3>PLUS</h3>
+            <p><span className="price">{money(plus.price)} / {money(plus6.price)} / {money(plusYr.price)}</span></p>
+            <p>3 / 6 / 12 months. One payment per term — it never renews on its own.</p>
+          </article>
+        </div>
+        {/* Homepage v2 port (W-H4): a slim way forward right after pricing. */}
+        <div className="ctaband-slim">
+          <p>Start free — the first pack is on us.</p>
+          <Link className="btn" href="#samples">Try the free sample</Link>
+        </div>
       </section>
 
       <section>
@@ -755,7 +934,7 @@ export default function Home() {
               <b>Our mission:</b> The Prevention Desk helps the fire service train,
               advance, and learn — exam prep, hands-on training, and career support
               built by working professionals and grounded in the code — because
-              training never stops, and looking out for each other is part of the job.
+              looking out for each other is part of the job.
             </p>
           </div>
         </div>
@@ -828,9 +1007,7 @@ export default function Home() {
           <details>
             <summary>What&apos;s the refund policy?</summary>
             <p>
-              Full refund within 14 days if never accessed. Once it&apos;s been
-              opened, the sale is final — the material is already in your hands. Broken files
-              and accidental double charges are always fixed or refunded.
+              <RefundShortForm />
             </p>
           </details>
           <details>
@@ -843,16 +1020,33 @@ export default function Home() {
         </div>
       </section>
 
+      {/* QA Fork 3 surgical merge (Oct 26, 2026, seat ruling B): ONE
+          closing band ends the page — the cta-band below. The GEN-12
+          station bell (placement of record, Oct 25, 2026) still crowns
+          the closing band from this finalband plate section; the plate
+          carries no heading and no ask of its own. The former finalband
+          H2 ("Walk in ready.") and the cta-band H2 were the same closing
+          ask twice; the band's first paragraph is the finalband's own
+          counsel, verbatim. The Premium Redesign inherits this single
+          closing by name — see files/Homepage Tail Merges (QA Fork 3) -
+          Build Record - 2026-10-26.md, "Redesign inheritance". */}
       <section className="finalband">
-        <h2>Walk in ready. Training never stops.</h2>
-        <p style={{ maxWidth: 680, color: "var(--slate)" }}>
-          Start with the free sample and the Daily Size-Up. Upgrade when you&apos;re ready —
-          never before.
-        </p>
+        {/* GEN-12 brand plate (placement of record, Oct 25, 2026): the
+            station bell — the set's one lettered lockup — crowns the
+            closing band. It carries its own lettering; no caption. */}
+        <ScenicBand
+          plate="g12-04-station-bell"
+          alt="A polished brass station bell on a black iron wall bracket, lettered The Prevention Desk in an arc above and Go Train beneath."
+          portrait
+        />
       </section>
 
       <div className="cta-band" id="app">
         <h2>Start free. Upgrade when you&apos;re ready.</h2>
+        <p>
+          Start with the free sample and the Daily Size-Up. Upgrade when you&apos;re ready —
+          never before.
+        </p>
         <p>
           Join the Desk List, save your first 15-question pack, and see exactly where you stand
           — strongest domain, weakest domain, no card required. Then come back daily: a new
@@ -870,9 +1064,16 @@ export default function Home() {
       {/* Sticky phone CTA (P1 finding, Eric-approved): on small screens the
           two first-visit actions stay in thumb reach for the whole landing.
           Home page only — practice pages keep their own focused controls.
-          The spacer keeps the bar from covering the footer on mobile. */}
+          The spacer keeps the bar from covering the footer on mobile.
+          Sample-button target fix (Oct 21, 2026, Eric-reported defect): the
+          button pointed at #tracks — the credential nav strip in the first
+          screen — so a tap scrolled to a picker (or nowhere visible when it
+          was already on screen) and never reached a sample. It now targets
+          #samples, the front-doors section whose cards start the free
+          15-question samples (/practice/ff1, /practice/emt) in one more tap —
+          the same hub-then-play pattern as the baked site's sample-pack.html. */}
       <div className="stickycta" role="navigation" aria-label="Quick actions">
-        <Link className="btn" href="#tracks">
+        <Link className="btn" href="#samples">
           Try the free sample
         </Link>
         <Link className="btn alt" href="/signup">

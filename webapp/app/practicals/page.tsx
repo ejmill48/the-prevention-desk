@@ -3,6 +3,18 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Practicals — The Prevention Desk",
+  alternates: { canonical: "/practicals" },
+  openGraph: {
+    title: "Practicals — The Prevention Desk",
+    description: "The hands-on half of certification: which desks test skills, how the stations run, and the Desk's own Skill Sheets — self-scored, written to the JPRs.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Practicals — The Prevention Desk" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Practicals — The Prevention Desk",
+    description: "The hands-on half of certification: which desks test skills, how the stations run, and the Desk's own Skill Sheets — self-scored, written to the JPRs.",
+    images: ["/og-image.png"],
+  },
   description:
     "The hands-on half of certification: which desks test skills, how the stations run, and the Desk's own Skill Sheets — self-scored, written to the JPRs.",
 };

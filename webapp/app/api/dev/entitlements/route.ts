@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import { SESSION_COOKIE } from "@/lib/cookies";
 import { DevFileStore } from "@/lib/store.server";
+import { devRoutesEnabled } from "@/lib/devroutes";
+import { FENCE_CLOSED_DETAIL, refuseDevRoute } from "@/lib/devroutes.server";
+import { armCompIfDormant, compStatusFor } from "@/lib/comp.server";
 import type { SessionUser } from "@/lib/types";
 
 /**
@@ -29,6 +32,12 @@ import type { SessionUser } from "@/lib/types";
  * In Supabase mode it refuses (409), same as /api/dev/register.
  */
 export async function GET(request: Request) {
+  // FENCE (Error Hunt F-2 cure, Oct 22, 2026): reachable only when the
+  // dev-routes fence is explicitly open (PD_DEV_ROUTES=1). Otherwise
+  // 404, attempt logged. See lib/devroutes.ts.
+  if (!devRoutesEnabled()) {
+    return refuseDevRoute("dev/entitlements", FENCE_CLOSED_DETAIL);
+  }
   if (process.env.NEXT_PUBLIC_SUPABASE_URL) {
     return NextResponse.json({ ok: false, reason: "supabase mode" }, { status: 409 });
   }
@@ -58,6 +67,19 @@ export async function GET(request: Request) {
   if (!mirror) {
     return NextResponse.json({ ok: true, entitlements: [] });
   }
+  // Reviewer-comp ARMING (Comp Review Program, Oct 26, 2026): this
+  // sync is the dev face's first-authentication moment — a signed-in
+  // session loading its entitlements. If the account is a DORMANT
+  // comp profile, its 7-day grant arms HERE, at first sign-on, and
+  // the rows written flow back in this same response. Fail-soft like
+  // the claim-heal: an arming error logs and the sync proceeds with
+  // whatever rows exist rather than locking the session out.
+  try {
+    await armCompIfDormant(session.email);
+  } catch (e) {
+    console.error("[comp] arming failed:", e);
+  }
   const entitlements = await store.listEntitlements(mirror.id);
-  return NextResponse.json({ ok: true, entitlements });
+  const comp = await compStatusFor(session.email).catch(() => null);
+  return NextResponse.json({ ok: true, entitlements, comp });
 }

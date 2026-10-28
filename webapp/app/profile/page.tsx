@@ -9,15 +9,27 @@ import { money, productBySlug } from "@/lib/products";
 import type { AttemptRecord, CertSlug } from "@/lib/types";
 import BuyButton from "@/components/BuyButton";
 import AskTheDesk from "@/components/AskTheDesk";
+import SocialFollow from "@/components/SocialFollow";
 import MissDeck from "@/components/MissDeck";
-import MemberDates from "@/components/MemberDates";
+import ProfessionalRecord from "@/components/ProfessionalRecord";
+import ProfilePhoto from "@/components/ProfilePhoto";
+import ResumeVault from "@/components/ResumeVault";
+import InterviewHistory from "@/components/InterviewHistory";
 import DataExport from "@/components/DataExport";
 import VoucherCard from "@/components/VoucherCard";
+import ShirtCodeCard from "@/components/ShirtCodeCard";
+import { COMPONENT_KINDS, COMPONENT_SPECS, VOUCHER_GRANT_SLUGS } from "@/lib/components";
 import TodaysMission from "@/components/TodaysMission";
+import NextRepRail from "@/components/NextRepRail";
+import CompPersonas from "@/components/CompPersonas";
+import ReviewerSection from "@/components/ReviewerSection";
+import PlusCodeCard from "@/components/PlusCodeCard";
+import ProfileDoor from "@/components/kids-consent/ProfileDoor";
 import CountdownPlan from "@/components/CountdownPlan";
 import { localDayStr } from "@/lib/retention";
 import DeskMarks from "@/components/DeskMarks";
 import DeleteAccount from "@/components/DeleteAccount";
+import LoadingDoor, { LoadingShape } from "@/components/LoadingDoor";
 import { studyLinksFor } from "@/lib/library";
 import { formatDuration, practiceTimeSummary } from "@/lib/memberdata";
 
@@ -26,7 +38,10 @@ const DEV_GRANTS = ["fi2-guide", "fi2-system", "career-track", "plus-1yr", "all-
 const MODE_LABEL: Record<AttemptRecord["mode"], string> = {
   sample: "Sample",
   system: "Exam System",
-  sim: "Exam Sim",
+  sim: "Timed Run",
+  simtaste: "Timed Run — taste (10 of 50)",
+  cite: "Code-Lookup Timed Run",
+  inspection: "Walk the Inspection",
 };
 
 function weakestDomain(a: AttemptRecord): string | null {
@@ -128,12 +143,95 @@ export default function ProfilePage() {
     };
   }, []);
 
+  // F-2 (Tutor Fault Diagnostic, Oct 21, 2026): the /profile#ask-the-desk
+  // deep link cannot land on first load. This page renders its
+  // LoadingDoor skeleton while auth resolves (the !ready branch below),
+  // and the <div id="ask-the-desk"> exists only in the signed-in branch,
+  // so the browser's load-time fragment scroll finds no target, lands at
+  // the top, and stays there. Once auth is ready AND a signed-in member
+  // is the branch rendering, this effect runs after that commit — the
+  // target now exists — and scrolls to the fragment itself. Keyed on
+  // userId (not the user object) so a later auth-object refresh cannot
+  // yank a member who has scrolled elsewhere back down the page. The
+  // hashchange listener (the StudioClient pattern) covers the fragment
+  // being set while this page is already open. Any other fragment, no
+  // fragment, and the visitor door (no userId — the section does not
+  // exist in that branch) change nothing; the skeleton still paints
+  // first, exactly as the O1-A LoadingDoor cure left it.
+  useEffect(() => {
+    if (!ready || !userId) return;
+    const scrollToAskTheDesk = () => {
+      if (window.location.hash !== "#ask-the-desk") return;
+      document.getElementById("ask-the-desk")?.scrollIntoView();
+    };
+    scrollToAskTheDesk();
+    window.addEventListener("hashchange", scrollToAskTheDesk);
+    return () => window.removeEventListener("hashchange", scrollToAskTheDesk);
+  }, [ready, userId]);
+
   if (!ready) {
+    // O1-20: holding skeleton of the career home (title, what the
+    // hub is, the profile head + door-card shape), not a bare
+    // loading line. The signed-out door below is unchanged.
+    //
+    // R-3 cure (Button-Up Wave 2, Workstream A, 2026-10-21): same
+    // defect class as N-02 — this first paint IS the signed-out
+    // visitor's door. The page is a client component, so the
+    // server-rendered HTML is this branch alone — a visitor whose
+    // session check never resolves was stranded on the skeleton: no
+    // explanation beyond the lede, no sign-in route, no link onward.
+    // The skeleton therefore carries the same door the resolved
+    // signed-out branch below renders — the visitor explanation,
+    // the tutor note, the sign-in route, and the career-support
+    // card with its public guidance links — every line copied
+    // verbatim from that branch; no new copy. Once auth resolves,
+    // members pass through to the branches below exactly as
+    // before; no resolved branch changes.
     return (
-      <section>
-        <h1>👤 My Career</h1>
-        <p className="lede">Stand by — loading your profile…</p>
-      </section>
+      <>
+        <LoadingDoor
+          title="👤 My Career"
+          lede="Your record home at the Desk — your profile, your library, the career tools, your dates, and your diagnostics, kept in one place."
+          note="Stand by — loading your profile…"
+          shape="hub"
+        />
+        <section style={{ paddingTop: 0 }}>
+          <div className="form-card">
+            <p className="lede" style={{ fontSize: "1.02rem" }}>
+              You&apos;re browsing as a visitor. A free account saves your progress, opens the member
+              starter library, and keeps everything you buy in one library — labeled clearly, free
+              or paid.
+            </p>
+            <p style={{ marginTop: 12 }}>
+              🎓 Talk to Dispatch — the Desk&apos;s tutor — appears on this page after you log in.
+              While you&apos;re browsing as a visitor, it isn&apos;t here at all.
+            </p>
+            <p style={{ marginTop: 18 }}>
+              <Link className="btn" href="/signup">
+                Create your free account
+              </Link>{" "}
+              <Link className="btn alt" href="/login">
+                Log in
+              </Link>
+            </p>
+          </div>
+          <div className="card" style={{ marginTop: 24 }}>
+            <h3>📄 Career support lives here</h3>
+            <p style={{ marginTop: 6 }}>
+              Resume Builder and Application Support live in this hub for members — build
+              your resume on the published rubric, turn it in, and ask for a review; run a
+              full practice application and get it judged and corrected. The guidance pages
+              are public today:
+            </p>
+            <p className="sample-cta">
+              <Link href="/profession/success/resume">📄 Resume &amp; the Application Packet →</Link>
+            </p>
+            <p className="sample-cta">
+              <Link href="/profession/success/interviews">🎤 Interviews — the Oral Board →</Link>
+            </p>
+          </div>
+        </section>
+      </>
     );
   }
 
@@ -146,6 +244,10 @@ export default function ProfilePage() {
             You&apos;re browsing as a visitor. A free account saves your progress, opens the member
             starter library, and keeps everything you buy in one library — labeled clearly, free
             or paid.
+          </p>
+          <p style={{ marginTop: 12 }}>
+            🎓 Talk to Dispatch — the Desk&apos;s tutor — appears on this page after you log in.
+            While you&apos;re browsing as a visitor, it isn&apos;t here at all.
           </p>
           <p style={{ marginTop: 18 }}>
             <Link className="btn" href="/signup">
@@ -208,9 +310,7 @@ export default function ProfilePage() {
   return (
     <section>
       <div className="profile-head">
-        <span className="avatar" aria-hidden="true">
-          {initials}
-        </span>
+        <ProfilePhoto initials={initials} />
         <div>
           <h1 style={{ fontSize: "2.1rem" }}>{profile?.displayName || user.email}</h1>
           <p className="cite" style={{ marginTop: 2 }}>
@@ -243,7 +343,7 @@ export default function ProfilePage() {
         ) : label === "PAID MEMBER" ? (
           <>
             🔓 Member status: <b>PAID MEMBER</b> — you own training packets. Add PLUS for the Exam
-            Sim, the full game suite, and 10% off Guides, Exam Systems, and the Career Track.
+            Sim, the PLUS games in the Desk app, and 10% off Guides, Exam Systems, and the Career Track.
           </>
         ) : (
           <>
@@ -252,6 +352,18 @@ export default function ProfilePage() {
           </>
         )}
       </p>
+
+      {/* PLUS10 reveal (register design §2.2, Oct 26, 2026): the
+          account's one issued code, in the PLUS area beside the
+          member status. Renders only for a member holding a live
+          code — the component reads /api/plus-code itself. */}
+      <PlusCodeCard />
+
+      {/* Junior Fire Academy parent consent (Stage 2, Oct 26, 2026):
+          the account-surface door of design §3.2 step 7 — a signed-in
+          parent reaches their consent record from their account. The
+          door is static; the record lives on /junior-fire-academy. */}
+      <ProfileDoor />
 
       {profile?.examDate &&
         todayMs !== null &&
@@ -271,7 +383,7 @@ export default function ProfilePage() {
               </b>{" "}
               ·{" "}
               {days > 1
-                ? `${days} days out. The Desk Check below shows where the next study hour goes.`
+                ? `${days} days out. The Tool Roll below shows where the next study hour goes.`
                 : days === 1
                   ? "tomorrow. One light review pass, then rest — the work is done."
                   : days === 0
@@ -309,12 +421,22 @@ export default function ProfilePage() {
         <Link className="chip" href="#my-study">
           📊 My Study
         </Link>
+        <Link className="chip" href="#professional-record">
+          💼 Your professional record
+        </Link>
         <Link className="chip" href="#my-dates">
           🗓️ Dates &amp; my data
+        </Link>
+        <Link className="chip" href="#ask-the-desk">
+          🎓 Talk to Dispatch
         </Link>
       </nav>
 
       <TodaysMission attempts={attempts} examDate={profile?.examDate ?? null} plus={plus} />
+      {/* Next-Rep Rail (Block 4 mount): the book's "dashboard" surface
+          is this page — the member's career home. The rail renders at
+          most one guarded recommendation and stays silent otherwise. */}
+      <NextRepRail surface="dashboard" />
       <section id="my-library">
         <h2>📚 My Library</h2>
         <div className="card">
@@ -342,11 +464,15 @@ export default function ProfilePage() {
                     <b>{p?.name ?? e.productSlug}</b>
                     <br />
                     <span className="cite">
+                      {`Granted ${new Date(e.startsAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })} · `}
                       {e.expiresAt
                         ? `Active through ${new Date(e.expiresAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}`
                         : "Owned — never expires"}
                       {e.source === "promo" && " · granted in dev mode"}
-                      {e.source === "admin" && " · owner grant — comp ($0, no charge)"}
+                      {e.source === "admin" &&
+                        (auth.comp
+                          ? " · reviewer grant — comp ($0, no charge)"
+                          : " · owner grant — comp ($0, no charge)")}
                     </span>
                     {studyLinksFor(e.productSlug).map((l) => (
                       <span key={l.href + l.label}>
@@ -362,8 +488,8 @@ export default function ProfilePage() {
           {(plus || ownsProduct(owned, "all-access")) && (
             <p style={{ marginTop: 12 }}>
               ⭐ <b>Your PLUS Bay:</b>{" "}
-              <Link href="/practice/fi2/sim">Exam Sim</Link> ·{" "}
-              <Link href="/qotd/archive">QOTD archive</Link>
+              <Link href="/practice/fi2/sim">Timed Run</Link> ·{" "}
+              <Link href="/qotd/archive">Daily Size-Up archive</Link>
             </p>
           )}
           <p style={{ marginTop: 12 }}>
@@ -374,6 +500,14 @@ export default function ProfilePage() {
             <Link href="/products">Browse the catalog →</Link>
           </p>
         </div>
+        {/* Reviewer-comp profiles only (renders null for everyone
+            else): the fake-persona tools live with the library they
+            walk, under the same honest comp label. */}
+        <CompPersonas />
+        {/* Reviewer-comp profiles only: the First Seven reviewer desk
+            — consent first, then the lifecycle instruments, the
+            public review, and the bug-note channel. */}
+        <ReviewerSection />
       </section>
 
       <div className="cards" style={{ marginTop: 24 }}>
@@ -384,9 +518,10 @@ export default function ProfilePage() {
             Build your fire-service resume on the Desk&apos;s published rubric — a guided
             outline, turned in to your own private account space — then work the
             structured self-check and ask for a review: tips and advice grounded in the
-            rubric and your own words, never a hiring prediction. (Packet-file storage —
-            the resume vault — is a later wave; the outline and a pasted draft are the
-            working documents today.)
+            rubric and your own words, never a hiring prediction. (The resume vault is
+            live in Your professional record below: store the finished resume file —
+            PDF or DOCX — with your cover letters and certificate copies. Your papers,
+            held privately; the Desk doesn&apos;t read them.)
           </p>
           <p className="sample-cta">
             <Link href="/profile/resume">📄 Open the Resume Builder →</Link>
@@ -403,8 +538,11 @@ export default function ProfilePage() {
             The practice application is live: a full fire-service application, judged and
             corrected field by field, with a practice verdict — missed the list, on the
             waitlist, or you got an interview. Your private application tracker —
-            department, stage, dates, next step — is still in preparation for a later
-            wave of this hub. The process guidance is live today:
+            department, stage, dates, next step — is live in Your professional record
+            below. The process guidance is live today:
+          </p>
+          <p className="sample-cta">
+            <Link href="/get-hired">🚪 Get Hired — the whole hiring run, door by door →</Link>
           </p>
           <p className="sample-cta">
             <Link href="/profile/practice-application">📝 Practice application — judged &amp; corrected →</Link>
@@ -421,9 +559,17 @@ export default function ProfilePage() {
         </section>
       </div>
 
-      {ownsProduct(owned, "emt-voucher-bundle") && (
+      {VOUCHER_GRANT_SLUGS.some((slug) => ownsProduct(owned, slug)) && (
         <div style={{ marginTop: 24 }}>
           <VoucherCard />
+        </div>
+      )}
+
+      {COMPONENT_KINDS.some((kind) =>
+        COMPONENT_SPECS[kind].grantingSlugs.some((slug) => ownsProduct(owned, slug)),
+      ) && (
+        <div style={{ marginTop: 24 }}>
+          <ShirtCodeCard />
         </div>
       )}
 
@@ -454,9 +600,9 @@ export default function ProfilePage() {
 
         <div className="card">
           <span className="status">Diagnostics</span>
-          <h3>My diagnostics — Desk Check history</h3>
+          <h3>My diagnostics — Tool Roll history</h3>
           {attempts === null ? (
-            <p>Stand by — loading your graded runs…</p>
+            <LoadingShape shape="lines" note="Stand by — loading your graded runs…" />
           ) : attempts.length === 0 && localDiags.length === 0 ? (
             <p>
               No diagnostics saved yet — finish any free sample above and save the report, or run
@@ -528,7 +674,7 @@ export default function ProfilePage() {
                 <>
                   <p style={{ marginTop: 12 }}>
                     <b>Saved sample reports</b>{" "}
-                    <span className="cite">(kept on this device)</span>
+                    <span className="cite">(kept on this device — anyone using this browser can see it; signing out clears it)</span>
                   </p>
                   <ul className="includes" style={{ marginLeft: 18 }}>
                     {localDiags.map((d) => (
@@ -559,6 +705,18 @@ export default function ProfilePage() {
         <DeskMarks attempts={attempts} plus={plus} />
 
         <MissDeck />
+      </section>
+
+      <section id="professional-record">
+        <h2>💼 Your professional record</h2>
+        <ProfessionalRecord />
+        <ResumeVault />
+        {/* Interview History (AI Oral Board; D-OB-1, Oct 27, 2026):
+            the recordings shelf — beside the resume vault, inside
+            the professional record, the design's one home for a
+            recording (design §1). The component self-hides when
+            signed out. */}
+        <InterviewHistory />
       </section>
 
       <section id="my-record">
@@ -617,8 +775,7 @@ export default function ProfilePage() {
       <section id="my-dates">
         <h2>🗓️ Dates &amp; my data</h2>
       <div className="cards" style={{ marginTop: 24 }}>
-        <MemberDates examDate={profile?.examDate ?? null} />
-        <DataExport attempts={attempts} />
+        <DataExport />
       </div>
       </section>
 
@@ -626,13 +783,15 @@ export default function ProfilePage() {
         <AskTheDesk />
       </div>
 
+      <SocialFollow variant="section" />
+
       {!plus && (
         <div className="card" style={{ borderTop: "8px solid var(--amber)", marginTop: 24 }}>
           <span className="status">Upgrade</span>
           <h3>You&apos;re a {label === "PAID MEMBER" ? "packet owner" : "Free Member"} — go PLUS</h3>
           <p>
-            PLUS unlocks the full game suite, the
-            puzzle and <Link href="/qotd/archive">QOTD archives</Link>, and the full flashcard decks — and takes 10% off Guides, Exam Systems, and the Career Track while you&apos;re a member.
+            PLUS unlocks the PLUS games (Lookup Racer in the Desk app, plus the Training Lab&apos;s word games — two fire-code crosswords and a daily word search — same PLUS account), the
+            puzzle and <Link href="/qotd/archive">Daily Size-Up archives</Link>, and the full FI-II Exam Bank flashcard deck — and takes 10% off Guides, Exam Systems, and the Career Track while you&apos;re a member.
             Pick a term; the rate is locked for the whole term.
           </p>
           <div className="cards" style={{ marginTop: 16 }}>

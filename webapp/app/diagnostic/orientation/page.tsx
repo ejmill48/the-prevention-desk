@@ -1,0 +1,222 @@
+import Link from "next/link";
+import { connection } from "next/server";
+import { Suspense } from "react";
+import type { Metadata } from "next";
+import { getServerAccess } from "@/lib/entitlements.server";
+import OrientationStamp from "@/components/OrientationStamp";
+import IdentificationPractice from "@/components/IdentificationPractice";
+
+/**
+ * Early Training — the book-orientation module (Stage 1, Build 5;
+ * package §5). Before any drill stack: how the book is set up and
+ * how it is navigated, the IFC's structure first, navigation from
+ * fundamentals. Structure and accuracy first; speed layers on after.
+ *
+ * Day 1 order of record (Eric, Oct 26, 2026; Day 1 Sequence conform
+ * 2026-10-26): (1) the class — lessons 1–4 · (2) practice identifying
+ * sections · (3) how the book should be laid out · (4) the exam and
+ * what to expect on test day · (5) only then the reps.
+ */
+export const metadata: Metadata = { robots: { index: false, follow: false } };
+
+export default function OrientationPage() {
+  return (
+    <section>
+      <h1>Early Training — Know the Book Before You Race It</h1>
+      <p>
+        Every fast inspector you have ever watched works from the same advantage: they know
+        how the book is built, so the search starts halfway home. This module builds that
+        map first — the IFC's structure, then the habits that make it usable under time.
+        Drills come after; a sprinter who doesn't know the track is just running.
+      </p>
+      <p>
+        Day 1 runs in a fixed order: the class first, then practice naming where things
+        live, then your book's layout, then the exam itself — what it is and what test
+        day holds — and only then the reps.
+      </p>
+      <Suspense fallback={<p>Checking your sign-in…</p>}>
+        <OrientationGate />
+      </Suspense>
+    </section>
+  );
+}
+
+async function OrientationGate() {
+  await connection();
+  const access = await getServerAccess();
+  if (!access.user) {
+    return (
+      <div className="card">
+        <h2>Sign in for Early Training</h2>
+        <p>
+          The module is part of the sprint and lives under your account.{" "}
+          <Link href="/login">Sign in</Link> · <Link href="/signup">Create an account</Link>
+        </p>
+      </div>
+    );
+  }
+  // Enrolment gate (Diagnostic Code Enforcement, Oct 26, 2026): this
+  // is the 2021 route's Early Training — it requires the 2021 route
+  // grant specifically (the grant is route-level; a 2024-only
+  // enrolment does not open the 2021 module, and vice versa).
+  if (!access.canDiagnostic(2021)) {
+    return (
+      <div className="card">
+        <h2>The Readiness Check is an enrolled program</h2>
+        <p>
+          Early Training is part of the Fire Inspector I Readiness Check — 66 Sprint,
+          which enrols through the pilot path: department cohorts and individual seats
+          are issued by the Desk, and each enrolment opens one route — this module is
+          the 2021 route&rsquo;s. This account doesn&rsquo;t hold a 2021-route diagnostic
+          enrolment.
+        </p>
+        <p>
+          If your cohort or seat was issued to a different email, sign in with that
+          account. If you believe a seat was issued to this one, contact the Desk at{" "}
+          <a href="mailto:HereToHelp@thepreventiondesk.com">HereToHelp@thepreventiondesk.com</a>.
+        </p>
+      </div>
+    );
+  }
+  return (
+    <>
+      <div className="card">
+        <h2>1 · How the book is set up</h2>
+        <p>
+          The IFC is not a pile of chapters; it is an argument in a fixed order. The front
+          administers — scope, enforcement, permits, and the definitions everything else
+          leans on. The middle protects — general precautions, fire service features, the
+          systems chapters, and means of egress. The back regulates — materials and
+          processes, chapter by chapter, each with its own requirements. Sections are
+          numbered by their chapter, so a citation is an address: §907 lives in Chapter 9,
+          and Chapter 9 is fire protection and life safety systems.
+        </p>
+        <p>
+          The IBC is built in parallel for the design side of the same world — occupancy
+          classification, construction types, height and area, and its own Chapter 10 on
+          egress design. Inspector questions cross between them constantly; knowing which
+          book a question lives in is the first lookup skill, and it is decided before any
+          page turns.
+        </p>
+      </div>
+      <div className="card">
+        <h2>2 · Build your chapter skeleton</h2>
+        <p>
+          Open your book's table of contents and write — by hand, once — a one-page skeleton:
+          each chapter's number and its subject, for both books. Anchor the ones you will
+          use daily until they are reflexes: Chapter 1 administers, Chapter 2 defines,
+          Chapter 9 protects (systems), Chapter 10 moves people out (egress). Then learn
+          the neighbourhoods: which chapters cover the occupancies you inspect, which cover
+          the materials you regulate.
+        </p>
+        <p>
+          The skeleton is what turns a lookup from a search into a walk. Every rep you run
+          in this sprint starts from it — chapter hypothesis first, index second.
+        </p>
+      </div>
+      <div className="card">
+        <h2>3 · Definitions live in Chapter 2</h2>
+        <p>
+          When a question turns on a term, the term is defined — in Chapter 2 of each book —
+          and the definition governs, even when the trade uses the word more loosely. Build
+          the habit early: a defined term in a stem sends you to Chapter 2 before it sends
+          you anywhere else. More exam questions are lost to colloquial meanings than to
+          missing knowledge.
+        </p>
+      </div>
+      <div className="card">
+        <h2>4 · Read a table the way it was written</h2>
+        <p>
+          Tables are where the values live, and they punish casual reading. The order that
+          works: the title first — what, exactly, does this table govern? Then the column
+          logic — which column is your condition (sprinklered or not, which occupancy,
+          which construction type)? Then the row. Then, before you use the number, every
+          footnote attached to your cell — footnotes change values and add conditions.
+          Title, columns, footnotes: in that order, every time.
+        </p>
+      </div>
+      <div className="card">
+        <h2>Practice · Name the book, name the chapter</h2>
+        <IdentificationPractice />
+      </div>
+      <div className="card">
+        <h2>Book layout · Tab the skeleton — and audit the book</h2>
+        <p>
+          Tab chapters, the tables you actually open, and the appendices your exam pulls —
+          roughly thirty to forty tabs a book, every one earnable: a tab exists because a
+          rep sent you there. The room's rules are strict and they are part of the training:
+          <strong> permanent tabs only</strong>, your own pre-existing ink and highlighting
+          are fine, and nothing gets written in the book during the exam. Movable tabs and
+          loose sheets can cost you the sitting.
+        </p>
+        <p>
+          Layout includes what you mark. Highlight like you'll search: numbers,
+          thresholds, and conditions — the things your eye will hunt for mid-exam. A page
+          that glows everywhere tells you nothing; every highlight should be paired with
+          a rep that sent you to that page.
+        </p>
+        <p>
+          The last drill of the sprint, the night before your exam, is the book audit:
+          bound and intact, permanent tabs only, no loose sheets, nothing to write with
+          that the room forbids. Run it on Day 13, not in the parking lot.
+        </p>
+      </div>
+      <div className="card">
+        <h2>Test day · The exam and what to expect</h2>
+        <p>
+          Exam 66 is sixty multiple-choice questions, two hours, open book, delivered on
+          screen through PRONTO. The books in the room are the ones you trained with —
+          the 2021 IFC and IBC, tabbed the way the layout lesson set them. Nothing about
+          the sitting rewards a new trick; it pays the habits this sprint builds.
+        </p>
+        <p>
+          <strong>Your two clocks.</strong> The exam runs at 2:00 a question. Work in
+          checkpoints: question 15 by 30:00, question 30 by 60:00, question 45 by 90:00.
+          If a checkpoint finds you behind, you learn it with three quarters of the exam
+          left to fix — and the fix is a script, not a spiral: shrink the lookup budget,
+          go recall-only for the next five, re-check at the next checkpoint.
+        </p>
+        <p>
+          <strong>Working the sitting.</strong> At your per-question budget, pick the
+          best answer you have, flag it, and move — no question may eat two questions'
+          time. The second pass then works the flags in triage order: knew-but-unverified
+          first, then table lookups, then exception-chases, and true unknowns last —
+          guessed, never blank.
+        </p>
+        <p>
+          <strong>The screen.</strong> On-screen delivery is chapter-scoped: choose the
+          chapter first, then find within it — the DC-for-Exams mode the drill stack
+          practises. Exam day should hold no first touches, so the reps work the screen
+          the same way the room will.
+        </p>
+        <p>
+          <strong>The room and your book.</strong> Your book's room rules are the layout
+          lesson's, above: permanent tabs only, nothing written in the book during the
+          exam, no loose sheets — and the night before is the Day 13 book audit, run
+          before you sleep, not in the parking lot.
+        </p>
+        <p>
+          One piece of advice, offered as advice: read your scheduling confirmation the
+          night before, alongside the book audit — it is the authority on when to arrive
+          and what identification to bring — and arrive with time to spare. After that,
+          the only job left is the one you trained: book first, chapter hypothesis, work
+          the checkpoints.
+        </p>
+      </div>
+      <div className="card">
+        <h2>Then the reps</h2>
+        <OrientationStamp edition={2021} />
+        <p>
+          With the map built, the drill stack opens: stacked reps against your diagnostic's
+          weakest domain, pace layering on progressively — structure and accuracy first,
+          speed earned on top of them.
+        </p>
+        <p>
+          <Link href="/diagnostic/reps">Open the Rep Loop</Link> ·{" "}
+          <Link href="/diagnostic">Back to the diagnostic</Link> ·{" "}
+          <Link href="/diagnostic/orientation-2024">The 2024 route's Early Training</Link>
+        </p>
+      </div>
+    </>
+  );
+}

@@ -3,6 +3,18 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Set Yourself Up for Success",
+  alternates: { canonical: "/profession/success" },
+  openGraph: {
+    title: "Set Yourself Up for Success",
+    description: "The whole road in, in order: hiring lists, the oral board, the resume and packet, watch-outs, and inspector careers — plain-language career guidance for fire-service candidates.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Set Yourself Up for Success" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Set Yourself Up for Success",
+    description: "The whole road in, in order: hiring lists, the oral board, the resume and packet, watch-outs, and inspector careers — plain-language career guidance for fire-service candidates.",
+    images: ["/og-image.png"],
+  },
   description:
     "The whole road in, in order: hiring lists, the oral board, the resume and packet, watch-outs, and inspector careers — plain-language career guidance for fire-service candidates.",
 };
@@ -86,6 +98,11 @@ export default function SuccessPage() {
       <section style={{ paddingTop: 0 }}>
         <h2>The pages</h2>
         <div className="cards">
+          <article className="card">
+            <h3>🚪 Get Hired</h3>
+            <p>The hiring run itself: a full practice application judged and corrected field by field, with the Resume Builder and the Background Packet Builder around it.</p>
+            <p><Link href="/get-hired">Enter Get Hired →</Link></p>
+          </article>
           <article className="card">
             <h3>🛣️ The Road In</h3>
             <p>Lists, civil-service exams, application waves, and what each stage of hiring is actually testing — plus the long middle nobody warns you about.</p>

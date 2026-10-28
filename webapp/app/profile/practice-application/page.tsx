@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth";
+import LoadingDoor from "@/components/LoadingDoor";
 import {
   EMPTY_PRACTICE,
   type PracticeAnswers,
@@ -67,11 +68,17 @@ export default function PracticeApplicationPage() {
   }, [user]);
 
   if (!ready) {
+    // O1-20: the loading state is a holding skeleton of this door —
+    // ruled label, title, what the run is, and the form's shape —
+    // not a bare loading line. The signed-out door below is unchanged.
     return (
-      <section>
-        <h1>📝 Practice Application</h1>
-        <p className="lede">Stand by — loading your account…</p>
-      </section>
+      <LoadingDoor
+        eyebrow="ENTRY LEVEL APPLICATION"
+        title="📝 Practice Application"
+        lede="A full practice fire-service application, judged and corrected field by field — with a practice verdict on the ladder that matters: missed the list, on the waitlist, or you got an interview. Free for members, private to your account."
+        note="Stand by — loading your account…"
+        shape="form"
+      />
     );
   }
 
@@ -79,7 +86,8 @@ export default function PracticeApplicationPage() {
     return (
       <section>
         <div className="form-card">
-          <h1>📝 Practice Application</h1>
+          <span className="status">ENTRY LEVEL APPLICATION</span>
+          <h1 style={{ marginTop: 8 }}>📝 Practice Application</h1>
           <p className="lede" style={{ fontSize: "1.02rem" }}>
             A full practice fire-service application, judged and corrected field by field —
             with a practice verdict on the ladder that matters: missed the list, on the
@@ -173,7 +181,8 @@ export default function PracticeApplicationPage() {
         </p>
       </nav>
       <section>
-        <h1 style={{ fontSize: "2.4rem", marginBottom: 10 }}>📝 Practice Application</h1>
+        <span className="status">ENTRY LEVEL APPLICATION</span>
+        <h1 style={{ fontSize: "2.4rem", margin: "8px 0 10px" }}>📝 Practice Application</h1>
         <p className="lede">
           Fill it in like the real one. It gets judged and corrected — field by field — with a
           practice verdict: <b>Missed the list · On the waitlist · You got an interview.</b>
@@ -346,7 +355,7 @@ export default function PracticeApplicationPage() {
             </button>
           </p>
           {msg && (
-            <p role="status" style={{ color: msg.ok ? "var(--ok, #256029)" : "var(--bad, #8c2b1d)" }}>
+            <p role="status" style={{ color: msg.ok ? "var(--ok, #2F6B2F)" : "var(--bad, #8c2b1d)" }}>
               {msg.text}
             </p>
           )}

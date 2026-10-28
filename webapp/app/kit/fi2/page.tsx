@@ -2,16 +2,31 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import BuyButton from "@/components/BuyButton";
+import RefundShortForm from "@/components/RefundShortForm";
+import DoorRow from "@/components/DoorRow";
+import CertCover from "@/components/CertCover";
 import { productBySlug } from "@/lib/products";
 
 export const metadata: Metadata = {
-  title: "Inside the Exam Room Kit — Fire Inspector II — The Prevention Desk",
+  title: "Inside The Jump Bag — Fire Inspector II — The Prevention Desk",
+  alternates: { canonical: "/kit/fi2" },
+  openGraph: {
+    title: "Inside The Jump Bag — Fire Inspector II — The Prevention Desk",
+    description: "The full contents of the Fire Inspector II Jump Bag: the exact-edition books, the Tab & Find plan, the scheduling walkthrough, and the exam-day checklist.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Inside The Jump Bag — Fire Inspector II — The Prevention Desk" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Inside The Jump Bag — Fire Inspector II — The Prevention Desk",
+    description: "The full contents of the Fire Inspector II Jump Bag: the exact-edition books, the Tab & Find plan, the scheduling walkthrough, and the exam-day checklist.",
+    images: ["/og-image.png"],
+  },
   description:
-    "The full contents of the Fire Inspector II Exam Room Kit: the exact-edition books, the Tab & Find plan, the scheduling walkthrough, and the exam-day checklist.",
+    "The full contents of the Fire Inspector II Jump Bag: the exact-edition books, the Tab & Find plan, the scheduling walkthrough, and the exam-day checklist.",
 };
 
 /**
- * The Exam Room Kit's concierge layer (FI-II) — the deliverable itself,
+ * The Jump Bag's concierge layer (FI-II) — the deliverable itself,
  * shown in full before purchase ("the Desk sells nothing you can't inspect
  * first") and delivered in the buyer's library on purchase. Mirrors the
  * static kit-fi2.html section for section. Amazon links are plain ISBN
@@ -27,38 +42,60 @@ export default function KitFi2Page() {
       <section>      <nav aria-label="Breadcrumb">
         <p style={{ color: "var(--slate)", fontSize: ".9rem" }}>
           <Link href="/products">Products</Link> ›{" "}
-        <span aria-current="page">Fire Inspector II Exam Room Kit</span>
+        <span aria-current="page">Fire Inspector II Jump Bag</span>
         </p>
       </nav>
 
-        <h1>🧰 Inside the Exam Room Kit — Fire Inspector II</h1>
+        <h1>🧰 Inside The Jump Bag — Fire Inspector II</h1>
+        {/* Emblem placement P04 (Placement Design §2 map): the Jump Bag tile
+            shares the FI-II cover — the production strike, full size. */}
+        <CertCover slug="fi2" />
         <p style={{ maxWidth: 680 }}>
-          The Kit is the FI-II <b>Study Guide + Flashcards</b> and the <b>Exam System</b>, plus
+          The Jump Bag is the FI-II <b>Study Guide + Flashcards</b> and the <b>Exam System</b>, plus
           this concierge layer. Everything on this page lands in your library when you buy,
           right next to the packets — we show it in full here because the Desk sells nothing you
           can&apos;t inspect first.
         </p>
         <p style={{ maxWidth: 680 }}>
-          <b>One desk, deep.</b> The Kit takes a single exam — Exam 67 — all the way from
+          <b>One desk, deep.</b> The Jump Bag takes a single exam — Exam 67 — all the way from
           bookshelf to exam room. Reaching for two inspector desks instead? The{" "}
           <Link href="/products">Career Track ($187)</Link> covers the FI-I + FI-II packets. The
           Kit is deeper; the Track is wider. <b>Exam booked? Kit. Still climbing? Track.</b>{" "}
           PLUS members: your Career Track price is $168.30 — check it before the Kit.
         </p>
         <div className="card acc-fi2" style={{ maxWidth: 760 }}>
-          <span className="status">Exam Room Kit</span>
-          <div className="price">$169</div>
+          <span className="status">Jump Bag</span>
+          <div className="price">$179</div>
           <p>
             One-time purchase — yours permanently. Bundle-class item: PLUS 10% packet pricing
-            doesn&apos;t stack on the Kit.
+            doesn&apos;t stack on the Jump Bag.
           </p>
           <div style={{ marginTop: 12 }}>
             <BuyButton product={kit} />
           </div>
+          <p style={{ marginTop: 12 }}>
+            Members drill the Kit&apos;s core mechanic free first: the{" "}
+            <a href="/library/starter-10">Timed Code-Lookup Drills — Members Starter 10</a>{" "}
+            are on the member shelf, with their door in your library. The Jump Bag is the whole
+            system; the Starter 10 is its taste.
+          </p>
+
         </div>
       </section>
 
-      <section>
+      {/* DoorRow (Organization Pass, Oct 21, 2026): the kit's
+          numbered rooms get named doors (P12 pattern). */}
+      <DoorRow
+        label="Inside the Kit"
+        doors={[
+          { href: "#books", label: "1 · The exact books" },
+          { href: "#tab-find", label: "2 · The Tab & Find plan" },
+          { href: "#scheduling", label: "3 · The scheduling walkthrough" },
+          { href: "#exam-day", label: "4 · The exam-day checklist" },
+          { href: "#kit", label: "The Jump Bag" },
+        ]}
+      />
+      <section id="books">
         <h2>📚 1 · The exact books — and only the exact books</h2>
         <p style={{ maxWidth: 680 }}>
           Exam 67 is open book, keyed to the <b>2021 IFC</b> and <b>2021 IBC</b>. Bring a
@@ -159,7 +196,7 @@ export default function KitFi2Page() {
         </p>
       </section>
 
-      <section>
+      <section id="tab-find">
         <h2>🔖 2 · The Tab &amp; Find plan</h2>
         <p style={{ maxWidth: 680 }}>
           Open book doesn&apos;t mean easy — it means the exam is a race to the right section. Two
@@ -258,7 +295,7 @@ export default function KitFi2Page() {
         </p>
       </section>
 
-      <section>
+      <section id="scheduling">
         <h2>🗓️ 3 · The scheduling walkthrough — myICC → Pearson VUE / PRONTO</h2>
         <ol style={{ maxWidth: 680 }}>
           <li>
@@ -295,7 +332,7 @@ export default function KitFi2Page() {
         </p>
       </section>
 
-      <section>
+      <section id="exam-day">
         <h2>✅ 4 · The exam-day checklist</h2>
         <p style={{ maxWidth: 680 }}>
           Built from ICC&apos;s published test-site rules — the same rules summarized in the
@@ -322,25 +359,24 @@ export default function KitFi2Page() {
         </ul>
         <p style={{ maxWidth: 680 }}>
           And the number that makes this checklist worth reading: if the day goes wrong,{" "}
-          <b>the retake costs the same $320 again</b>. Preparation is the cheap part.
+          <b>the retake costs the same $320 again</b>. Preparation is how you pay the $320 once.
         </p>
       </section>
 
-      <section>
+      <section id="kit">
         <div className="card acc-fi2" style={{ maxWidth: 760 }}>
-          <h2>The Exam Room Kit — Fire Inspector II</h2>
-          <div className="price">$169</div>
+          <h2>The Jump Bag — Fire Inspector II</h2>
+          <div className="price">$179</div>
           <p>
             Study Guide + Flashcards · Exam System · this concierge layer — delivered in your
             account library. One-time purchase, yours permanently. PLUS 10% packet pricing
-            doesn&apos;t stack on the Kit.
+            doesn&apos;t stack on the Jump Bag.
           </p>
           <div style={{ marginTop: 12 }}>
             <BuyButton product={kit} />
           </div>
           <p style={{ color: "var(--slate)", fontSize: 14, marginTop: 12 }}>
-            Refund terms: full refund within 14 days of purchase if never accessed; once
-            accessed, the sale is final.
+            <RefundShortForm />
           </p>
           <p className="cite" style={{ marginTop: 12 }}>
             <b>Licensed to you alone.</b> Your purchase is for one person&apos;s study — it lands

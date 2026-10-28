@@ -73,6 +73,9 @@ export default function DeleteAccount() {
         </div>
       ) : (
         <form onSubmit={onDelete} style={{ marginTop: 14 }}>
+          <p style={{ fontWeight: 700, fontSize: "1.05rem" }}>
+            Are you sure you want to give up on your career and goals?
+          </p>
           <div className="field">
             <label htmlFor="delete-confirm-email">
               Type your account email — {user.email} — to confirm

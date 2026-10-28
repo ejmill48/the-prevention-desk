@@ -12,7 +12,7 @@ import type { CSSProperties } from "react";
  * carries no .skip-link rule yet. DESIGNER HANDOFF: port these to
  * globals.css as —
  *   .skip-link{position:absolute;left:12px;top:-64px;z-index:300;
- *     background:var(--ink,#22262A);color:#fff;padding:10px 18px;
+ *     background:var(--ink,#0d0e11);color:#fff;padding:10px 18px;
  *     border-radius:0 0 10px 10px;font-weight:700;text-decoration:none;
  *     transition:top .18s ease}
  *   .skip-link:focus{top:0;color:#fff}
@@ -23,7 +23,7 @@ const HIDDEN: CSSProperties = {
   left: 12,
   top: -64,
   zIndex: 300,
-  background: "var(--ink, #22262A)",
+  background: "var(--ink, #0d0e11)",
   color: "#fff",
   padding: "10px 18px",
   borderRadius: "0 0 10px 10px",

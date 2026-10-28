@@ -105,7 +105,7 @@ function loadRun(id: string): RunSave | null {
 }
 
 const boxStyle: React.CSSProperties = {
-  border: "2px solid var(--ink, #22262A)", borderRadius: 10, padding: 14, marginTop: 12, background: "#fff",
+  border: "2px solid var(--ink, #0d0e11)", borderRadius: 10, padding: 14, marginTop: 12, background: "#fff",
 };
 const optStyle: React.CSSProperties = { display: "block", width: "100%", minHeight: 52, textAlign: "left", margin: "8px 0" };
 
@@ -123,10 +123,10 @@ function Diagram({ sc, traced, avail, guide, crow, onSeg }: {
   const en = "nearExit" in sc ? sc.nodes[(sc as WpScenario).nearExit] : null;
   return (
     <svg viewBox={`${x0} ${y0} ${x1 - x0} ${y1 - y0}`} role="img" aria-label="Floor diagram"
-      style={{ width: "100%", height: "auto", display: "block", background: "#fff", border: "2px solid var(--ink, #22262A)", borderRadius: 10 }}>
+      style={{ width: "100%", height: "auto", display: "block", background: "#fff", border: "2px solid var(--ink, #0d0e11)", borderRadius: 10 }}>
       {(sc.rooms || []).map((r, i) => (
         <g key={i}>
-          <rect x={r.x} y={r.y} width={r.w} height={r.h} fill="#F7F4EE" stroke="#9aa3ab" strokeWidth={2} />
+          <rect x={r.x} y={r.y} width={r.w} height={r.h} fill="#F7F4EE" stroke="#a7b0ba" strokeWidth={2} />
           <text x={r.x + 8} y={r.y + 18} fontSize={11} fill="#5A6570">{r.label}</text>
         </g>
       ))}
@@ -160,14 +160,14 @@ function Diagram({ sc, traced, avail, guide, crow, onSeg }: {
       {Object.entries(sc.nodes).map(([k, n]) => (
         <g key={k}>
           {n.exit ? (
-            <rect x={n.x - 9} y={n.y - 9} width={18} height={18} fill="#2e7d32" />
+            <rect x={n.x - 9} y={n.y - 9} width={18} height={18} fill="#2f6b2f" />
           ) : n.remote ? (
             <circle cx={n.x} cy={n.y} r={8} fill="#B3271E" />
           ) : (
-            <circle cx={n.x} cy={n.y} r={4} fill="#22262A" />
+            <circle cx={n.x} cy={n.y} r={4} fill="#0D0E11" />
           )}
           {n.label && (
-            <text x={n.x} y={n.y + 26} fontSize={11} fontWeight={700} fill="#22262A" textAnchor="middle">{n.label}</text>
+            <text x={n.x} y={n.y + 26} fontSize={11} fontWeight={700} fill="#0D0E11" textAnchor="middle">{n.label}</text>
           )}
         </g>
       ))}
@@ -263,7 +263,7 @@ export default function WalkThePath({ data }: { data: WalkPathData }) {
         <p style={{ fontWeight: 800, margin: "0 0 4px" }}>🚪 {cur.title}</p>
         <p style={{ color: "var(--slate)", margin: "0 0 6px" }}>{cur.occupancy}</p>
         <p>{cur.stem}</p>
-        <div style={{ border: "2px dashed #9aa3ab", borderRadius: 10, padding: "10px 12px", background: "#F7F4EE", margin: "10px 0" }}>
+        <div style={{ border: "2px dashed #a7b0ba", borderRadius: 10, padding: "10px 12px", background: "#F7F4EE", margin: "10px 0" }}>
           <p style={{ margin: "6px 0" }}>{cur.travelForm.replace("{n}", String(cur.travelLimit))}</p>
           <p style={{ margin: "6px 0" }}>{cur.commonForm.replace("{n}", String(cur.commonLimit))}</p>
           <p style={{ margin: "6px 0" }}>Citations: {cur.cites}.</p>

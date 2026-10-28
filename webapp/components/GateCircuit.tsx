@@ -9,7 +9,7 @@
  * round on a DIFFERENT layout, then the 5-question bank closer. Same
  * localStorage keys as the site/app engines.
  */
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { LabCircuit } from "@/lib/lab-data";
 import {
   circuitAnswer, circuitMastered, circuitStart, scoreCloser, scoreNameRun,
@@ -47,6 +47,12 @@ export default function GateCircuit({ circuit }: { circuit: LabCircuit }) {
   const [recall, setRecall] = useState<Recall | null>(null);
   const [closer, setCloser] = useState<CloserState | null>(null);
   const [closerDone, setCloserDone] = useState<{ right: number; total: number; misses: number } | null>(null);
+  /* stRef mirrors the circuit state synchronously on every write, so
+   * handlers compose from the CURRENT run state even when several picks
+   * land inside one JS task (stale-closure cure, census S-3 — the estate
+   * pattern from LabLabeling's runRef / LabSequencer's stRef). */
+  const stRef = useRef<CircuitState | null>(null);
+  function setStSync(next: CircuitState | null) { stRef.current = next; setSt(next); }
   const gates = circuit.gates;
   const gateByName: Record<string, (typeof gates)[number]> = {};
   gates.forEach((g) => { gateByName[g.name] = g; });
@@ -63,33 +69,35 @@ export default function GateCircuit({ circuit }: { circuit: LabCircuit }) {
       s = saved.st;
       setFeed("Resumed at gate " + (s.i + 1) + " — runs autosave on this device.");
     } else setFeed("");
-    setSt(s);
+    setStSync(s);
     setNames(shuffle(gates.map((g) => g.name)));
     setRecall(null); setCloser(null); setCloserDone(null);
     setPhase("run");
   }
   function answerGate(n: string) {
-    if (!st) return;
-    const draft: CircuitState = { i: st.i, gateMisses: { ...st.gateMisses }, hints: { ...st.hints }, assisted: st.assisted, done: st.done };
+    const cur = stRef.current;
+    if (!cur) return;
+    const draft: CircuitState = { i: cur.i, gateMisses: { ...cur.gateMisses }, hints: { ...cur.hints }, assisted: cur.assisted, done: cur.done };
     const res = circuitAnswer(draft, circuit, n);
     lsSet(LS_RUN + ":" + circuit.id, { st: draft });
     if (res.correct) {
       setFeed("✓ Gate open — " + res.gate.name + ": " + res.gate.fn);
       queueClear(circuit.id + ":" + res.gate.id);
-      setSt(draft);
+      setStSync(draft);
       if (res.done) finishRun(draft);
       else setNames(shuffle(gates.map((g) => g.name)));
     } else {
       queueAdd(circuit.id + ":" + res.gate.id, circuit.domain);
-      setSt(draft);
+      setStSync(draft);
       setFeed("That's the " + n + " — " + gateByName[n].fn + " The gate stays shut; wrong names are never crossed off here.");
     }
   }
   function hint() {
-    if (!st) return;
-    const g = gates[st.i];
-    const draft: CircuitState = { ...st, gateMisses: { ...st.gateMisses }, hints: { ...st.hints, [g.id]: 1 }, assisted: true };
-    setSt(draft);
+    const cur = stRef.current;
+    if (!cur) return;
+    const g = gates[cur.i];
+    const draft: CircuitState = { ...cur, gateMisses: { ...cur.gateMisses }, hints: { ...cur.hints, [g.id]: 1 }, assisted: true };
+    setStSync(draft);
     lsSet(LS_RUN + ":" + circuit.id, { st: draft });
     setFeed("Hint: " + g.fn);
   }
@@ -172,11 +180,10 @@ export default function GateCircuit({ circuit }: { circuit: LabCircuit }) {
             <path d={pathD} fill="none" stroke="#5A6570" strokeWidth="3" strokeDasharray="7 6" />
           </svg>
           {gates.map((g, i) => (
-            <button key={g.id} type="button" className="labhot labgate"
-              style={{ left: `${(pts[i][0] / 400) * 100}%`, top: `${(pts[i][1] / 260) * 100}%` }}
-              aria-label={"Gate " + (i + 1)}>
+            <span key={g.id} className="labhot labgate" aria-hidden="true"
+              style={{ left: `${(pts[i][0] / 400) * 100}%`, top: `${(pts[i][1] / 260) * 100}%` }}>
               <span className={"labdot" + (litIds.includes(g.id) ? " found" : "") + (i === activeIdx ? " target" : "")} />
-            </button>
+            </span>
           ))}
           {activeIdx >= 0 && (
             <div className="labtoken" style={{ left: `${(pts[activeIdx][0] / 400) * 100}%`, top: `${(pts[activeIdx][1] / 260) * 100}%` }} />

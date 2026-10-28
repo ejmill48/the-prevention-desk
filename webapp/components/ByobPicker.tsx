@@ -86,7 +86,7 @@ export default function ByobPicker({
     let msg = `Flat price unlocked: any ${chosen.length} packets for ${money(flat!)}.`;
     if (isGuidesPair) {
       msg +=
-        " Heads-up: those two Guides are the Guides Bundle — $82 there beats this $119 flat price, and the $118 singles total too.";
+        " Heads-up: those two Guides are the Guides Bundle — $98 there beats this $119 flat price, and the $118 singles total too.";
     } else if (isSystemsPair) {
       msg +=
         " Heads-up: those two Exam Systems are the Systems Bundle — the same $119 there, packaged as one purchase.";
@@ -140,7 +140,7 @@ export default function ByobPicker({
             Start over
           </button>
         )}
-        {product && <BuyButton product={product} />}
+        {product && <BuyButton product={product} byobPicks={picked} />}
       </div>
     </div>
   );

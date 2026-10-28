@@ -19,6 +19,18 @@ import WalkThePath from "@/components/WalkThePath";
  */
 export const metadata: Metadata = {
   title: "Walk the Path — The Egress Path, Measurement Mode — The Prevention Desk",
+  alternates: { canonical: "/walk-the-path" },
+  openGraph: {
+    title: "Walk the Path — The Egress Path, Measurement Mode — The Prevention Desk",
+    description: "Trace the real egress path on a floor diagram, segment by segment, and call travel distance and common path against the limits the stem gives you.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Walk the Path — The Egress Path, Measurement Mode — The Prevention Desk" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Walk the Path — The Egress Path, Measurement Mode — The Prevention Desk",
+    description: "Trace the real egress path on a floor diagram, segment by segment, and call travel distance and common path against the limits the stem gives you.",
+    images: ["/og-image.png"],
+  },
   description:
     "Trace the real egress path on a floor diagram, segment by segment, and call travel distance and common path against the limits the stem gives you.",
 };

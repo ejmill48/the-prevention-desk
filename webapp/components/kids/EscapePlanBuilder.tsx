@@ -264,7 +264,7 @@ export default function EscapePlanBuilder() {
           <button type="button" className="kids-btn" onClick={() => window.print()}>
             🖨️ Print our plan
           </button>
-          <Link className="kids-btn kids-btn-plain" href="/start-here/kids-corner/passport">
+          <Link className="kids-btn kids-btn-plain" href="/kids-corner/passport">
             📕 See your Passport
           </Link>
         </div>

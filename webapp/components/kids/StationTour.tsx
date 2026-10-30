@@ -401,7 +401,7 @@ export default function StationTour() {
 
         {allVisited && (
           <div className="kids-game-controls">
-            <Link className="kids-btn" href="/start-here/kids-corner/passport">
+            <Link className="kids-btn" href="/kids-corner/passport">
               📕 See your Passport stamp
             </Link>
           </div>

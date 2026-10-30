@@ -6,6 +6,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -82,13 +83,6 @@ export interface AuthContextValue extends AuthState {
   mode: AuthMode;
   ready: boolean;
   comp: CompHint | null;
-  /** The account's ONE issued PLUS10 code from the discount register
-   *  (Oct 26, 2026 — lib/discount-codes.server.ts), resolved
-   *  server-side via /api/plus-code at session load and sign-in;
-   *  null for everyone without a live issued code. BuyButton rides
-   *  it into the member's checkout URL in place of the retired
-   *  shared env code (register design §4). */
-  plusCode: string | null;
   /** F-W1 (Error Hunt, Oct 22, 2026): true when the last session load
    *  FAILED and the provider degraded to the signed-out posture. The
    *  provider renders the session-load notice (with retry) while this
@@ -157,6 +151,37 @@ function devStore(): DevLocalStore {
 }
 
 const SESSION_KEY = "pd_session_user";
+
+/**
+ * Prevention Limb 4 (Tester Access Standard / Prevention Program
+ * limb 4, ruled Oct 27, 2026) — focus/visibility re-read tuning, for
+ * the AuthProvider scheduler further down:
+ *  - FOCUS_REREAD_FLOOR_MS: the minimum gap between state reads for
+ *    NON-genuine focus events (rapid alt-tab flapping, focus noise).
+ *    5 s caps a flapping tab at ~12 reads a minute; a read is a local
+ *    getSession plus two indexed selects (Supabase mode) or one sync
+ *    fetch (dev mode), so even the capped rate is cheap — the floor
+ *    exists so flapping can never stampede the endpoint, not because
+ *    a single read is dear.
+ *  - FOCUS_REREAD_GENUINE_HIDDEN_MS: a tab hidden at least this long
+ *    counts as a genuine switch-away-and-back (checking the inbox a
+ *    grant email landed in, another app, another window) and re-reads
+ *    IMMEDIATELY on return, floor or no floor. 1.5 s sits far above
+ *    the millisecond hidden-blips of focus flapping and far below
+ *    any real grant-checking detour, so the member's returning tab
+ *    is never the thing left waiting on the throttle.
+ */
+const FOCUS_REREAD_FLOOR_MS = 5_000;
+const FOCUS_REREAD_GENUINE_HIDDEN_MS = 1_500;
+
+/** Value-equality for auth states: both sides are built by the same
+ *  mappers (toProfile / toEntitlement, the dev store's JSON rows), so
+ *  a serialized comparison is a sound "nothing changed" verdict —
+ *  and it is the verdict that keeps an unchanged focus re-read from
+ *  re-rendering every face in the app. */
+function authStatesEqual(a: AuthState, b: AuthState): boolean {
+  return JSON.stringify(a) === JSON.stringify(b);
+}
 
 function encode(value: unknown): string {
   const bytes = new TextEncoder().encode(JSON.stringify(value));
@@ -365,38 +390,128 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const [state, setState] = useState<AuthState>({ user: null, profile: null, entitlements: [] });
   const [comp, setComp] = useState<CompHint | null>(null);
-  const [plusCode, setPlusCode] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const [sessionError, setSessionError] = useState(false);
 
-  const apply = useCallback((next: AuthState) => {
-    setState(next);
-    if (!next.user) setComp(null);
-    if (!next.user) setPlusCode(null);
-    if (mode === "dev") syncCookies(next);
-  }, [mode]);
+  // Prevention Limb 4 bookkeeping: mirrors of the applied state, so
+  // the focus re-read can compare a fresh load against what the faces
+  // already show (an unchanged load is never applied — no re-render
+  // churn), plus the throttle / single-flight state its scheduler
+  // runs on. apply() below is the ONLY writer of the auth state, so
+  // the mirrors are maintained there and in applyComp.
+  const stateRef = useRef<AuthState>(state);
+  const compRef = useRef<CompHint | null>(null);
+  const lastFocusReadAtRef = useRef(0);
+  const focusReadInFlightRef = useRef(false);
 
-  /** Resolve the session account's issued PLUS10 code (server read,
-   *  /api/plus-code — the register's only client-facing read). Runs
-   *  after apply() so the session cookie/token the route verifies is
-   *  in place. Fail-soft: any failure leaves plusCode null, and the
-   *  buy path then shows/charges shelf price (L1-05 intact). */
-  const syncPlusCode = useCallback(async (user: SessionUser | null) => {
-    if (!user) {
-      setPlusCode(null);
+  const applyComp = useCallback((next: CompHint | null) => {
+    compRef.current = next;
+    setComp(next);
+  }, []);
+
+  // Welcome creation signal (Welcome Architecture conform, Oct
+  // 28, 2026; lib/creation-signal.server.ts): insertion point C —
+  // the member's first session load. apply() below is the ONLY
+  // writer of the auth state, so a ping keyed on its applications
+  // covers every door (mount load · sign-in · sign-up · focus
+  // re-read) with one seam, exactly as syncCookies rides it in dev
+  // mode. The ping is a bare POST: the route derives the account
+  // from the verified session, and the exactly-once guarantee is
+  // the SERVER's marker (migration 0054), never this client's
+  // care. These refs are only politeness — at most one in-flight
+  // ping per account in this page session, and an account whose
+  // ping the server adjudicated (any 200: signaled, already,
+  // excluded, no-profile) is not pinged again here. A ping that
+  // fails (401 while a cookie sync lags, a network drop) leaves
+  // the account unmarked, so a later application retries — and if
+  // none comes, the next page load does, because the marker was
+  // never claimed and nothing was lost.
+  const creationSignaledRef = useRef<Set<string>>(new Set());
+  const creationSignalInFlightRef = useRef<Set<string>>(new Set());
+  const syncCreationSignal = useCallback((user: SessionUser | null) => {
+    if (!user) return;
+    if (
+      creationSignaledRef.current.has(user.id) ||
+      creationSignalInFlightRef.current.has(user.id)
+    ) {
       return;
     }
-    try {
-      const res = await fetch("/api/plus-code");
-      if (!res.ok) {
-        setPlusCode(null);
-        return;
+    creationSignalInFlightRef.current.add(user.id);
+    void (async () => {
+      try {
+        const res = await fetch("/api/welcome/creation-signal", { method: "POST" });
+        if (res.ok) creationSignaledRef.current.add(user.id);
+      } catch {
+        // fail-quiet — the member's session never waits on this;
+        // the retry posture is the ref discipline above.
+      } finally {
+        creationSignalInFlightRef.current.delete(user.id);
       }
-      const data = (await res.json()) as { code?: string | null };
-      setPlusCode(data.code ?? null);
+    })();
+  }, []);
+
+  const apply = useCallback((next: AuthState) => {
+    stateRef.current = next;
+    // Every application IS the freshest known state — the focus
+    // re-read's throttle clock runs from here as well as from its
+    // own read attempts.
+    lastFocusReadAtRef.current = Date.now();
+    setState(next);
+    if (!next.user) applyComp(null);
+    if (mode === "dev") syncCookies(next);
+    // The creation-signal ping rides the same application, AFTER
+    // the dev session cookie is written (syncCookies above) — the
+    // route derives the account from that cookie (or, in Supabase
+    // mode, from the token cookie the auth listener mirrors).
+    if (next.user) syncCreationSignal(next.user);
+  }, [mode, applyComp, syncCreationSignal]);
+
+  /**
+   * The dev-mode session load, extracted from refresh() so the focus
+   * re-read (Prevention Limb 4, below) runs the SAME load — local
+   * store + the server→browser entitlement sync — instead of a
+   * second, drifting copy of it. Returns null when this browser
+   * holds no dev session; THROWS on a load failure and lets the
+   * caller choose the posture (refresh() degrades to signed-out with
+   * its notice; the focus re-read fails soft and keeps the state on
+   * the faces). `comp` comes back undefined when the sync never
+   * produced one (fetch failed / not ok) — the caller then leaves
+   * the current hint standing, exactly as refresh() always has.
+   */
+  const loadDevState = useCallback(async (): Promise<{
+    state: AuthState;
+    comp: CompHint | null | undefined;
+  } | null> => {
+    const store = devStore();
+    const raw = localStorage.getItem(SESSION_KEY);
+    const user = raw ? (JSON.parse(raw) as SessionUser) : null;
+    if (!user) return null;
+    const [profile, localEntitlements] = await Promise.all([
+      store.getProfile(user.id),
+      store.listEntitlements(user.id),
+    ]);
+    // Dev entitlement sync (Oct 19, 2026): server-side grants (the
+    // webhook's, the owner comp's) land in the server file store
+    // against the mirror account and never flowed back — a granted
+    // account's browser session stayed locked in dev. Pull the
+    // mirror's rows and merge them in (idempotent; lib/devsync.ts).
+    // Best-effort like mirrorRegister: a failed pull keeps the local
+    // state rather than locking the session out of what it holds.
+    let entitlements = localEntitlements;
+    let comp: CompHint | null | undefined;
+    try {
+      const res = await fetch("/api/dev/entitlements");
+      if (res.ok) {
+        const data = (await res.json()) as { entitlements?: Entitlement[]; comp?: CompHint | null };
+        comp = data.comp ?? null;
+        if (Array.isArray(data.entitlements) && data.entitlements.length) {
+          entitlements = await store.importEntitlements(user.id, data.entitlements);
+        }
+      }
     } catch {
-      setPlusCode(null);
+      // sync is best-effort — local state stands
     }
+    return { state: { user, profile, entitlements }, comp };
   }, []);
 
   const refresh = useCallback(async () => {
@@ -430,47 +545,158 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           ? { user: session.user, profile: session.profile, entitlements: session.entitlements }
           : { user: null, profile: null, entitlements: [] },
       );
-      void syncPlusCode(session?.user ?? null);
       return;
     }
-    const store = devStore();
     try {
-      const raw = localStorage.getItem(SESSION_KEY);
-      const user = raw ? (JSON.parse(raw) as SessionUser) : null;
-      if (!user) {
+      const loaded = await loadDevState();
+      if (!loaded) {
         apply({ user: null, profile: null, entitlements: [] });
         return;
       }
-      const [profile, localEntitlements] = await Promise.all([
-        store.getProfile(user.id),
-        store.listEntitlements(user.id),
-      ]);
-      // Dev entitlement sync (Oct 19, 2026): server-side grants (the
-      // webhook's, the owner comp's) land in the server file store
-      // against the mirror account and never flowed back — a granted
-      // account's browser session stayed locked in dev. Pull the
-      // mirror's rows and merge them in (idempotent; lib/devsync.ts).
-      // Best-effort like mirrorRegister: a failed pull keeps the local
-      // state rather than locking the session out of what it holds.
-      let entitlements = localEntitlements;
-      try {
-        const res = await fetch("/api/dev/entitlements");
-        if (res.ok) {
-          const data = (await res.json()) as { entitlements?: Entitlement[]; comp?: CompHint | null };
-          setComp(data.comp ?? null);
-          if (Array.isArray(data.entitlements) && data.entitlements.length) {
-            entitlements = await store.importEntitlements(user.id, data.entitlements);
-          }
-        }
-      } catch {
-        // sync is best-effort — local state stands
-      }
-      apply({ user, profile, entitlements });
-      void syncPlusCode(user);
+      if (loaded.comp !== undefined) applyComp(loaded.comp);
+      apply(loaded.state);
     } catch {
       apply({ user: null, profile: null, entitlements: [] });
     }
-  }, [apply, mode, syncPlusCode]);
+  }, [apply, applyComp, loadDevState, mode]);
+
+  /**
+   * Prevention Limb 4 (Tester Access Standard / Prevention Program
+   * limb 4, ruled by Eric Oct 27, 2026 — "Both"): the client auth
+   * state RE-READS entitlements when the tab regains focus or
+   * visibility, so a grant that lands mid-session becomes visible
+   * WITHOUT a manual reload. This is prevention against the Lucas
+   * staleness class — a grant written server-side while the member's
+   * tab sat open on the pre-grant read. It is expressly NOT a cure
+   * claim for Lucas's live reroute: that cure was the service-key
+   * conform + redeploy, of record in the Lucas Fix record.
+   *
+   * Postures, all deliberate:
+   *  - Signed-out tabs are left alone: a focus re-read never CREATES
+   *    a session (no resurrection). A fresh sign-in arrives by
+   *    navigation or an explicit act, and the mount load covers it.
+   *  - A load that FAILS (either backend) fails soft to the state
+   *    already on the faces: no apply, no sessionError, no sign-out,
+   *    nothing blanked. refresh() keeps its degraded-with-notice
+   *    posture for explicit loads; a background read must never log
+   *    a member out over a hiccup (the estate's fail-soft history —
+   *    Census 1's anatomy — is exactly why this is a named posture
+   *    here and not an assumption).
+   *  - A load that answers NO session while one is on the faces is
+   *    kept the same way (state stands, the event is logged by class
+   *    only): focus re-reads never END a session. Sign-out stays the
+   *    member's explicit act or a fresh page load's verdict.
+   *  - A load whose state EQUALS what the faces already show is not
+   *    applied at all — no setState, no re-render churn.
+   *  - A load with NEW state (a grant landed, a term lapsed, a
+   *    profile edit saved in another tab) is applied whole, and the
+   *    PLUS-code seam re-resolves with it.
+   */
+  const focusRefresh = useCallback(async () => {
+    const current = stateRef.current;
+    if (!current.user) return;
+    if (focusReadInFlightRef.current) return;
+    focusReadInFlightRef.current = true;
+    lastFocusReadAtRef.current = Date.now();
+    try {
+      if (mode === "supabase") {
+        const outcome = await attemptSessionLoad(async () => {
+          const backend = await loadSupabaseBackend();
+          return backend.getSession();
+        });
+        if (!outcome.ok) {
+          // Only the error's class name is logged — never a message
+          // (it can carry a URL), never session material (F-W1 rule).
+          console.error(
+            `[auth] focus re-read failed (${outcome.errorName}) — keeping the session already on screen; the account itself is untouched.`,
+          );
+          return;
+        }
+        const session = outcome.value;
+        if (!session) {
+          console.warn(
+            "[auth] focus re-read found no session while one is on screen — keeping the on-screen session; focus re-reads never end a session.",
+          );
+          return;
+        }
+        const next: AuthState = {
+          user: session.user,
+          profile: session.profile,
+          entitlements: session.entitlements,
+        };
+        if (!authStatesEqual(next, current)) {
+          apply(next);
+        }
+        return;
+      }
+      const loaded = await attemptSessionLoad(loadDevState);
+      if (!loaded.ok) {
+        console.error(
+          `[auth] focus re-read failed (${loaded.errorName}) — keeping the session already on screen; the account itself is untouched.`,
+        );
+        return;
+      }
+      if (!loaded.value) {
+        console.warn(
+          "[auth] focus re-read found no session while one is on screen — keeping the on-screen session; focus re-reads never end a session.",
+        );
+        return;
+      }
+      const compChanged =
+        loaded.value.comp !== undefined &&
+        JSON.stringify(loaded.value.comp) !== JSON.stringify(compRef.current);
+      if (!authStatesEqual(loaded.value.state, current) || compChanged) {
+        if (loaded.value.comp !== undefined) applyComp(loaded.value.comp);
+        apply(loaded.value.state);
+      }
+    } finally {
+      focusReadInFlightRef.current = false;
+    }
+  }, [apply, applyComp, loadDevState, mode]);
+
+  /**
+   * The focus/visibility scheduler for the re-read above. Two event
+   * sources, one funnel: `visibilitychange` (the tab was actually
+   * backgrounded and returned — the mid-session grant case itself)
+   * and window `focus` (the window regained focus while the tab
+   * stayed visible). Anti-stampede, by construction:
+   *  - Single-flight: a read already running absorbs later events.
+   *  - A GENUINE return — hidden at least
+   *    FOCUS_REREAD_GENUINE_HIDDEN_MS — reads immediately, whatever
+   *    the throttle clock says.
+   *  - Anything else (rapid alt-tab flapping, focus noise) is
+   *    floored at FOCUS_REREAD_FLOOR_MS since the last application
+   *    or read attempt.
+   */
+  useEffect(() => {
+    if (!ready) return;
+    let hiddenAt: number | null = null;
+    const maybeReread = (genuineReturn: boolean) => {
+      if (
+        !genuineReturn &&
+        Date.now() - lastFocusReadAtRef.current < FOCUS_REREAD_FLOOR_MS
+      ) {
+        return;
+      }
+      void focusRefresh();
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") {
+        hiddenAt = Date.now();
+        return;
+      }
+      const hiddenFor = hiddenAt === null ? 0 : Date.now() - hiddenAt;
+      hiddenAt = null;
+      maybeReread(hiddenFor >= FOCUS_REREAD_GENUINE_HIDDEN_MS);
+    };
+    const onFocus = () => maybeReread(false);
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("focus", onFocus);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("focus", onFocus);
+    };
+  }, [ready, focusRefresh]);
 
   useEffect(() => {
     let cancelled = false;
@@ -561,7 +787,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             profile: s.session.profile,
             entitlements: s.session.entitlements,
           });
-          void syncPlusCode(s.session.user);
           reportAuthEvent({ event: "sign-up", outcome: "success" });
           return {};
         }
@@ -572,7 +797,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         await mirrorRegister(user.email, displayName);
         const profile = await store.getProfile(user.id);
         apply({ user: sessionUser, profile, entitlements: [] });
-        void syncPlusCode(sessionUser);
         // Reported AFTER apply(): in dev mode apply() is what writes
         // the session cookie the report route derives the user id from.
         reportAuthEvent({ event: "sign-up", outcome: "success" });
@@ -588,7 +812,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return { error: e instanceof Error ? e.message : "Sign-up failed. Try again." };
       }
     },
-    [apply, mode, syncPlusCode],
+    [apply, mode],
   );
 
   const signIn = useCallback(
@@ -597,7 +821,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (mode === "supabase") {
           const s = await (await loadSupabaseBackend()).signIn(email, password);
           apply({ user: s.user, profile: s.profile, entitlements: s.entitlements });
-          void syncPlusCode(s.user);
           reportAuthEvent({ event: "sign-in", outcome: "success" });
           return {};
         }
@@ -615,7 +838,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           store.listEntitlements(user.id),
         ]);
         apply({ user: sessionUser, profile, entitlements });
-        void syncPlusCode(sessionUser);
         // After apply() — the dev session cookie it writes is what the
         // report route derives the user id from.
         reportAuthEvent({ event: "sign-in", outcome: "success" });
@@ -642,7 +864,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return { error: "Sign-in failed. Try again." };
       }
     },
-    [apply, mode, syncPlusCode],
+    [apply, mode],
   );
 
   const resendConfirmation = useCallback(
@@ -957,7 +1179,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       mode,
       ready,
       comp,
-      plusCode,
       sessionError,
       signUp,
       signIn,
@@ -977,7 +1198,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       mode,
       ready,
       comp,
-      plusCode,
       sessionError,
       signUp,
       signIn,

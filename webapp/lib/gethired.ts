@@ -1488,7 +1488,7 @@ function mergeCompoundNumbersSpans(toks: NumberTokenSpan[]): NumberTokenSpan[] {
       if (scale === "hundred" || scale === "hundredth") {
         const base = v * 100;
         if (scale === "hundredth") return { v: base, end: i + 2, closed: true, literal: false };
-        let j = i + 2;
+        const j = i + 2;
         if (filtered[j]?.t === "and") {
           const tail = parseTail(j + 1, true);
           if (tail) return { v: base + tail.v, end: tail.end, closed: false, literal: false };
@@ -1607,42 +1607,6 @@ function employerWordTokens(employer: string): string[] {
   );
 }
 
-/* Lane G (RT6-MED-2 — "the digit is the name"): tokenize() matches
- * letters only, so at the segment grain every district number was
- * destroyed before any identity test ran — naming District 7
- * disarmed concealment of District 5, and the distinguishing
- * acronym "SCFD7" could never be present in a field segment.
- * Identity work (F6 naming, F2 attribution, distinctive sets)
- * reads at THIS grain: alphanumeric runs stay whole ("scfd7" is
- * one token), digit tokens are kept at any length, and alphabetic
- * tokens keep tokenize()'s ≥ 3 floor. */
-function tokenizeIdentity(text: string): string[] {
-  // Lane J (RT9-HIGH-1): the identity grain SPLITS on apostrophes,
-  // exactly as employerWordTokens and normText already did —
-  // "O'Brien" is the tokens o + brien on every side of every
-  // identity match. Previously this tokenizer (and the F6 chunker)
-  // kept "o'brien" whole, a third grain that could never see the
-  // employer's own string written verbatim. (The dropped-apostrophe
-  // form "OBrien" still names in F6 through the DL ≤ 1 distinctive
-  // span — obrien ~ brien — and in F2 through the fuzzy distinctive
-  // hit in matchJobOnLine; the spaced form "O Brien" tokenizes to
-  // the verbatim grain in both engines.)
-  const raw = (text ?? "").toLowerCase().match(/[a-z0-9]+/g) ?? [];
-  return mergeCompoundNumbers(
-    raw
-      .map((t) => normIdentityToken(t))
-      .filter(
-        (t) =>
-          /\d/.test(t) || t.length >= 3 || MOUNT_FORM_TOKENS.has(t) ||
-          // Lane K (RT10-LOW-2): two-letter canonical roman tokens
-          // ("iv", "vi") are kept past the floor, the mount-class
-          // precedent — single letters stay below it (see the
-          // fieldTokenChunks note).
-          (t.length === 2 && romanNumeralValue(t) !== null),
-      ),
-  );
-}
-
 /** Employer distinctive tokens at the identity grain: the
  *  word-level distinctive set, PLUS the employer's digit tokens —
  *  a district number is distinctive by definition in this
@@ -1702,10 +1666,6 @@ export function distinctiveTokens(text: string): string[] {
   const long = usable(4);
   return long.length > 0 ? [...new Set(long)] : [...new Set(usable(3))];
 }
-
-/** Whole-token, case-insensitive presence of any token in a field. */
-const fieldNamesToken = (fieldLowerTokens: Set<string>, tokens: string[]): boolean =>
-  tokens.some((t) => fieldLowerTokens.has(t));
 
 /* ------------------------------------------------------------------ */
 /* SEGMENT IDENTITY (Lane E, re-attack 4's evolution idea) — ONE      */
@@ -1828,13 +1788,6 @@ function tokenFuzzyEq(a: string, b: string, minLen = 4, allowRoman = true): bool
   if (allowRoman && romanDigitPairEq(a, b)) return true;
   if (Math.min(a.length, b.length) < minLen) return false;
   return damerauLevenshtein(a, b) <= 1;
-}
-
-/** Split a field into segments and tokenize each (empty dropped).
- *  `identity` reads at the digit-preserving grain (Lane G). */
-function fieldSegments(text: string, prose = false, identity = false): string[][] {
-  const parts = (text ?? "").split(prose ? /[,;.!?\n]/ : /[,;\n]/);
-  return parts.map((p) => (identity ? tokenizeIdentity(p) : tokenize(p))).filter((t) => t.length > 0);
 }
 
 /* Lane I (RT8-HIGH-1 — round-trip parity for written names): F6
@@ -3846,7 +3799,6 @@ export function fabricationFindings(
             }
             return 0;
           };
-          const ofAccounted = (t: string): boolean => divisionHeadClass(t);
           /* Lane I (RT8-HIGH-2): the of-phrase tail is a LIST of
            * accounted items, and a conjunction between list items
            * is part of the span: the run continues over "and"

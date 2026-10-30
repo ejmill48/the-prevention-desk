@@ -8,7 +8,6 @@ import {
   readDeviceReceipt,
   saveDeviceReceipt,
   type DeviceReceipt,
-  type ReceiptValidation,
 } from "@/lib/kids-consent";
 import {
   AFFIRMATION_STATEMENT,
@@ -512,7 +511,7 @@ export default function ConsentFlow({ manageToken }: { manageToken: string | nul
             note="When profile creation opens in Kids Corner's grown-up gate, this is the device that can create one."
           />
           <p style={{ marginTop: 14 }}>
-            <Link className="btn" href="/start-here/kids-corner">
+            <Link className="btn" href="/kids-corner">
               Back to Kids Corner
             </Link>
           </p>

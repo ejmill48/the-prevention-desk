@@ -104,10 +104,13 @@ function labelFor(day: string): string {
 
 /**
  * The member's weakest measured domain for one cert, aggregated across
- * every graded run on file — the readiness aggregation's rule
- * (lib/readiness.server.ts): per-domain mastery over all runs, lowest
- * rate wins, and a domain at 100% is never named as a drag
- * (F-GAME S2-1). Null when the member has no measured run for the cert.
+ * their measured runs for the cert — the readiness aggregation's rule
+ * (lib/readiness.server.ts), mode fence included (Scenario 1 audit
+ * F-1 / F-1a): inspection walks are practice, not measurements, and
+ * are skipped exactly as the readiness pool skips them. Per-domain
+ * mastery over the measured runs, lowest rate wins, and a domain at
+ * 100% is never named as a drag (F-GAME S2-1). Null when the member
+ * has no measured run for the cert.
  */
 export function weakestDomainForCert(
   attempts: AttemptRecord[] | null,
@@ -117,6 +120,7 @@ export function weakestDomainForCert(
   const agg = new Map<string, { correct: number; total: number }>();
   for (const a of attempts) {
     if (a.cert !== cert) continue;
+    if (a.mode === "inspection") continue;
     for (const d of a.domainScores) {
       const v = agg.get(d.domain) ?? { correct: 0, total: 0 };
       v.correct += d.correct;

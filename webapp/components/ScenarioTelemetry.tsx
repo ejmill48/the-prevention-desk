@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * The scenario-run beacon (data build, Oct 24, 2026): emits the start
@@ -13,17 +13,19 @@ import { useEffect, useRef } from "react";
  * data (it counts as a start with no pair).
  */
 export function useScenarioTelemetry(scenarioId: string, opts?: { station?: boolean }) {
-  const runId = useRef<string>("");
+  /* One id per mounted run, minted once by the state initializer
+   * (the lazy-ref write during render is the shape the hooks rules
+   * exist to catch; the initializer carries the same semantics). */
+  const [runId] = useState<string>(() =>
+    typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : "",
+  );
   const done = useRef(false);
-  if (!runId.current && typeof crypto !== "undefined" && "randomUUID" in crypto) {
-    runId.current = crypto.randomUUID();
-  }
   const post = (phase: "start" | "complete") => {
     try {
       void fetch("/api/lab/telemetry", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ scenarioId, phase, runId: runId.current, station: opts?.station === true }),
+        body: JSON.stringify({ scenarioId, phase, runId, station: opts?.station === true }),
         keepalive: true,
       });
     } catch {

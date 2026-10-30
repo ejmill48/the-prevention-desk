@@ -285,7 +285,19 @@ async function deleteSupabaseAccount(user: SessionUser): Promise<AccountDeletion
     );
   }
 
-  const entitlements = await listEntitlementsAdmin(user.id);
+  // QA-42 cure (Oct 27, 2026): the entitlement read is discriminated
+  // — a DEGRADED read must abort the deletion, never proceed on an
+  // unverified empty set: grantKeys drive the voucher prep below,
+  // and keys computed from a false empty would mis-release or
+  // mis-detach live vouchers. Fail closed, account intact, exactly
+  // like this function's other preflight failures.
+  const entitlementRead = await listEntitlementsAdmin(user.id);
+  if (entitlementRead.status === "degraded") {
+    throw new Error(
+      `[account] entitlement read degraded for ${user.id} (${entitlementRead.errorClass}: ${entitlementRead.errorMessage}) — nothing deleted`,
+    );
+  }
+  const entitlements = entitlementRead.entitlements;
   const grantKeys = entitlements.map(grantKeyFor);
 
   // Handle the non-cascading references first — each would block the

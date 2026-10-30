@@ -1,12 +1,6 @@
 import type { SessionUser } from "./types";
 import { isGiftableProduct, validateGiftRecipient } from "./gifts";
 import { isCfiSaleFenced, productBySlug } from "./products";
-import {
-  BYOB_PICKS_CUSTOM_KEY,
-  byobPickCount,
-  parseByobPicks,
-  serializeByobPicks,
-} from "./byob";
 
 /**
  * Lemon Squeezy checkout wiring. LS is merchant of record (collects payment,
@@ -29,14 +23,6 @@ import {
  *                               Hosted checkout URLs address a variant by
  *                               UUID, never by numeric id (Sweep #2 L5-01:
  *                               numeric-id buy URLs 404 at LS).
- *   NEXT_PUBLIC_LEMONSQUEEZY_PLUS_DISCOUNT_CODE — the LS discount code that
- *                               carries the PLUS 10% packet price (created
- *                               in the LS dashboard at the sitting). A
- *                               discount code is public by design — it ships
- *                               in checkout URLs — so the NEXT_PUBLIC_ form
- *                               is the operative one; the unprefixed
- *                               LEMONSQUEEZY_PLUS_DISCOUNT_CODE is honored
- *                               as a fallback where the environment allows.
  * Until the store id + variant map exist, checkoutUrl() returns null and
  * every Buy button falls back to the honest "checkout opens at launch"
  * state.
@@ -183,18 +169,21 @@ export function isCheckoutConfigured(): boolean {
   return Boolean(lsStoreId()) && Object.keys(variantMap()).length > 0;
 }
 
-/** The shared LS discount code that carried the PLUS members' 10%
- *  packet price before the pool & binding register (Oct 26, 2026).
- *  RETIRED for members (register design §4): the buy path now rides
- *  the signed-in account's ONE issued code (opts.issuedCode, resolved
- *  server-side via /api/plus-code into the auth context) instead of
- *  this shared string. The export stays for compatibility with any
- *  surface still reading it; nothing in the member checkout path
- *  consults it anymore. */
-export function plusDiscountCode(): string | null {
+/** The LS discount code carrying the Training Division member seat
+ *  price — 15% off department seat (crew) purchases for accounts
+ *  holding an active membership (Commerce Wiring Batch, Oct 28,
+ *  2026; the determination law is lib/entitlements.ts
+ *  tdSeatDiscountFence / tdSeatPriceFor). The TD member price is proven at GRANT time
+ *  against the buyer's own membership row, so a single configured
+ *  code is safe to ride the URL — a non-member who somehow paid the
+ *  member price is held at grant (held_td_seat_discount), never
+ *  granted. The code itself is created in the LS dashboard as a
+ *  launch-sitting act; until it is configured this returns null and
+ *  the buy surface falls back to the shelf display (L1-05). */
+export function tdMemberDiscountCode(): string | null {
   return (
-    process.env.NEXT_PUBLIC_LEMONSQUEEZY_PLUS_DISCOUNT_CODE ||
-    process.env.LEMONSQUEEZY_PLUS_DISCOUNT_CODE ||
+    process.env.NEXT_PUBLIC_LEMONSQUEEZY_TD_MEMBER_CODE ||
+    process.env.LEMONSQUEEZY_TD_MEMBER_CODE ||
     null
   );
 }
@@ -203,30 +192,28 @@ export function plusDiscountCode(): string | null {
  *  email and carrying the product slug + user id as custom data so the
  *  webhook can grant the right entitlement to the right account.
  *
- *  opts.plusDiscount: the buyer is PLUS and the item is in PLUS scope
- *  (callers derive this from priceFor — the displayed PLUS price).
- *  opts.issuedCode: the buyer's ONE issued code from the discount
- *  register (design §4 — resolved server-side for the signed-in
- *  account; the buy path never constructs or guesses it). When
- *  plusDiscount is set AND an issued code is present, THAT code
- *  rides the URL as checkout[discount_code] so LS charges the
- *  displayed price. No issued code → no code rides, and BuyButton
- *  falls back to displaying the shelf price for that render
- *  (L1-05), so the displayed price and the charged price can never
- *  diverge. The shared env code is retired on this path.
- *  opts.byobPicks: a Build Your Own Bundle pick (lib/byob.ts), named
- *  in the picker and carried as checkout[custom][byob_picks] so the
- *  webhook can provision the order's components. Attached ONLY when
- *  the pick validates against the tier's law at construction —
- *  a malformed pick mints no field at all, and the webhook's own
- *  validation is the backstop that decides the grant either way. */
+ *  (Build Your Own Bundle RETIRED Oct 28, 2026 — Pricing
+ *  Simplification Move 3: the byobPicks construction limb is gone
+ *  with the picker; no checkout URL can carry a bundle pick. The
+ *  webhook's pick-validation machinery in lib/byob.ts stands as
+ *  record, inert.)
+ *  opts.tdDiscount / opts.tdCode: the Training Division member seat
+ *  price (Commerce Wiring Batch, Oct 28, 2026) — the buyer actively
+ *  holds the membership and the item is a department seat (crew)
+ *  product, so the configured TD member code (tdMemberDiscountCode)
+ *  rides as checkout[discount_code] and LS charges the member price
+ *  the surface displayed. The TD code is the ONLY code that can ride
+ *  a checkout URL (the PLUS member packet price and its code retired
+ *  Oct 28, 2026 — Pricing Simplification Move 1): LS carries ONE
+ *  discount_code slot and this composition fills it or leaves it
+ *  empty. The grant fence (tdSeatDiscountFence) is the backstop:
+ *  a seat paid at any price but shelf or the member price is held. */
 export function checkoutUrl(
   productSlug: string,
   user: SessionUser | null,
   opts?: {
-    plusDiscount?: boolean;
-    issuedCode?: string | null;
-    byobPicks?: readonly string[] | null;
+    tdDiscount?: boolean;
+    tdCode?: string | null;
   },
 ): string | null {
   if (!isCheckoutConfigured()) return null;
@@ -254,6 +241,17 @@ export function checkoutUrl(
   // duty, so the new kind is fenced here in the same act that
   // creates it, exactly as the diagnostic kind is fenced above.
   if (fencedProduct && fencedProduct.kind === "field-mode") return null;
+  // RETAKE RESET FENCE (U10 Rescue Door, Oct 27, 2026): kind
+  // "retake-reset" is sold ONLY inside the member flow at
+  // /second-attempt, against an entered result on file, at a price
+  // the access layer computes from verified packet ownership ($59
+  // standalone / $29 packet owner — lib/second-attempt.ts). A
+  // generic checkout URL could neither require the result nor bind
+  // the computed price, so checkoutUrl refuses by kind — Carry C-2
+  // discharged at the kind's birth, the diagnostic/field-mode
+  // reasoning exactly. The gifts and reviewer-comp fences carry the
+  // same refusal (lib/gifts.ts, lib/comp.server.ts).
+  if (fencedProduct && fencedProduct.kind === "retake-reset") return null;
   const storeSlug = lsStoreSlug();
   const variantUuid = variantUuidMap()[productSlug];
   // A buy link needs the store subdomain AND the variant's UUID. Without
@@ -266,25 +264,10 @@ export function checkoutUrl(
   if (user?.email) url.searchParams.set("checkout[email]", user.email);
   url.searchParams.set("checkout[custom][product_slug]", productSlug);
   if (user?.id) url.searchParams.set("checkout[custom][user_id]", user.id);
-  if (opts?.plusDiscount && opts.issuedCode) {
-    url.searchParams.set("checkout[discount_code]", opts.issuedCode);
-  }
-  // BYOB: the pick rides as custom data beside the slug (lib/byob.ts
-  // carries the law). Only a pick that validates against the tier —
-  // right count, distinct, eligible — is serialized; anything else
-  // attaches nothing, and the order (if one somehow completes) holds
-  // fail-closed at the webhook instead of granting a guessed bundle.
-  if (opts?.byobPicks && byobPickCount(productSlug) !== null) {
-    const parsed = parseByobPicks(
-      serializeByobPicks(opts.byobPicks),
-      productSlug,
-    );
-    if (parsed.ok) {
-      url.searchParams.set(
-        `checkout[custom][${BYOB_PICKS_CUSTOM_KEY}]`,
-        serializeByobPicks(parsed.picks),
-      );
-    }
+  if (opts?.tdDiscount && opts.tdCode) {
+    // TD member seat price: the member code takes the single
+    // discount_code slot (see the opts note above — never stacked).
+    url.searchParams.set("checkout[discount_code]", opts.tdCode);
   }
   return url.toString();
 }
@@ -311,9 +294,8 @@ export function buyAction(
   productSlug: string,
   user: SessionUser | null,
   opts?: {
-    plusDiscount?: boolean;
-    issuedCode?: string | null;
-    byobPicks?: readonly string[] | null;
+    tdDiscount?: boolean;
+    tdCode?: string | null;
   },
 ): BuyAction {
   const url = checkoutUrl(productSlug, user, opts);
@@ -334,7 +316,7 @@ export function buyAction(
  *    purchaser's own email — no URL exists for an unnamed,
  *    invalid, or self- recipient;
  *  - the URL NEVER carries a discount code: there is deliberately
- *    no plusDiscount option here. Gifts are full price; the
+ *    no discount option here. Gifts are full price; the
  *    webhook's held_gift_price fence is the backstop if a code is
  *    typed into the hosted checkout anyway.
  * The custom data names the purchaser as the buyer (user_id — the

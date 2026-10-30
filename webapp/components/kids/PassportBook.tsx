@@ -135,7 +135,7 @@ export default function PassportBook() {
               certificate to celebrate — and keep practicing your safety
               skills with your family.
             </p>
-            <Link className="kids-btn" href="/start-here/kids-corner/certificate">
+            <Link className="kids-btn" href="/kids-corner/certificate">
               🎓 Make your certificate
             </Link>
           </div>
@@ -170,7 +170,7 @@ export default function PassportBook() {
         <button type="button" className="kids-btn" onClick={() => window.print()}>
           🖨️ Print my badge sheet
         </button>
-        <Link className="kids-btn kids-btn-plain" href="/start-here/kids-corner">
+        <Link className="kids-btn kids-btn-plain" href="/kids-corner">
           Back to Kids Corner
         </Link>
       </div>

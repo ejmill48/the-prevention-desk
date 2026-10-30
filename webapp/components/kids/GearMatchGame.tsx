@@ -368,7 +368,7 @@ export default function GearMatchGame() {
             <button type="button" className="kids-btn kids-btn-plain" onClick={() => begin(mode === "picture" ? "word" : "picture")}>
               Try the other mode
             </button>
-            <Link className="kids-btn kids-btn-plain" href="/start-here/kids-corner">
+            <Link className="kids-btn kids-btn-plain" href="/kids-corner">
               Back to Kids Corner
             </Link>
           </div>

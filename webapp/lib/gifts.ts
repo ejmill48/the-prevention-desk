@@ -72,6 +72,12 @@ export function isGiftableProduct(slug: string): boolean {
   // would be a purchasable public surface for a product that
   // carries none.
   if (product.kind === "field-mode") return false;
+  // The Retake Reset is an engagement against the BUYER'S OWN
+  // entered result (U10 Rescue Door, Oct 27, 2026) — there is
+  // nothing to gift: the recipient has no result on file in the
+  // giver's act, and the price binds to the buyer's own verified
+  // packet ownership. Never giftable.
+  if (product.kind === "retake-reset") return false;
   // The CFI packets are non-orderable until the NFPA 1030 (2024)
   // re-base flip (Review 002 Decision 1, Oct 26, 2026) — a gift is a
   // sale into the recipient's account, so the bar reaches it exactly

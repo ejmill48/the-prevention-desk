@@ -216,6 +216,13 @@ export async function armCompIfDormant(email: string): Promise<CompProfileRecord
       );
       continue;
     }
+    // The Retake Reset is never blanket-armed either (U10 Rescue
+    // Door, Oct 27, 2026): it is an engagement against an entered
+    // result in the holder's own account — a comp seat holds no
+    // entered result, so arming the slug would mint engagements
+    // with nothing behind them, and its price binds to verified
+    // packet ownership a blanket grant does not speak to.
+    if (product.kind === "retake-reset") continue;
     const covered = existing.some((e) => e.productSlug === product.slug && isActive(e, now));
     if (covered) {
       alreadyActive.push(product.slug);

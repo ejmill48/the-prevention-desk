@@ -186,7 +186,7 @@ export interface KidsContentBand {
 }
 
 const ALL: KidsRoomBandId[] = ["A", "B", "C"];
-const R = "/start-here/kids-corner";
+const R = "/kids-corner";
 
 export const CONTENT_BANDS: KidsContentBand[] = [
   /* The room itself and its hubs */

@@ -403,10 +403,10 @@ export default function OnlineColoring({
               fridge.
             </p>
             <p>
-              <Link className="kids-btn kids-btn-plain" href="/start-here/kids-corner/passport">
+              <Link className="kids-btn kids-btn-plain" href="/kids-corner/passport">
                 📕 See your Passport
               </Link>{" "}
-              <Link className="kids-btn kids-btn-plain" href="/start-here/kids-corner/coloring">
+              <Link className="kids-btn kids-btn-plain" href="/kids-corner/coloring">
                 🖍️ Pick another sheet
               </Link>
             </p>

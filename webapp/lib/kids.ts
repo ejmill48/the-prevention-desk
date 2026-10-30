@@ -29,7 +29,7 @@
  */
 
 export const KIDS_TAGLINE = "Little Learners. Big Safety Skills.";
-export const KIDS_ROOM_PATH = "/start-here/kids-corner";
+export const KIDS_ROOM_PATH = "/kids-corner";
 
 /* ------------------------------------------------------------------ */
 /* Phase 2 homepage — the ten navigation cards                          */
@@ -105,14 +105,14 @@ export const KIDS_NAV_CARDS: KidsNavCard[] = [
     title: "Safety Stories",
     blurb: "Stories about the crew and the safety ideas they practice.",
     emoji: "📖",
-    href: "/start-here/kids-corner/stories",
+    href: "/kids-corner/stories",
   },
   {
     id: "parents-teachers",
     title: "Parents & Teachers",
     blurb: "For grown-ups: worksheets, checklists, lesson plans, and printable classroom resources.",
     emoji: "🧑‍🏫",
-    href: "/start-here/kids-corner/library",
+    href: "/kids-corner/library",
     grownUp: true,
   },
   {
@@ -120,7 +120,7 @@ export const KIDS_NAV_CARDS: KidsNavCard[] = [
     title: "Fire Department Resources",
     blurb: "For grown-ups: the Fire Department Educator Toolkit — school-visit plans, tour sheets, and open-house materials.",
     emoji: "🏛️",
-    href: "/start-here/kids-corner/educators",
+    href: "/kids-corner/educators",
     grownUp: true,
   },
 ];
@@ -472,7 +472,7 @@ export const COLORING_PAGES: KidsColoringPage[] = [
 
 export const COLORING_BRAND_LINE = "Junior Fire Academy · The Prevention Desk";
 export const COLORING_VERSION_LINE =
-  "Version Oct 2026 · © The Prevention Desk · Check for the current sheet at thepreventiondesk.com/start-here/kids-corner/coloring";
+  "Version Oct 2026 · © The Prevention Desk · Check for the current sheet at thepreventiondesk.com/kids-corner/coloring";
 
 /* ------------------------------------------------------------------ */
 /* Phase 3 — the character system                                      */

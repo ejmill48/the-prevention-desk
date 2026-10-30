@@ -42,7 +42,7 @@ export const LIBRARY_META = {
  * sheets keep their own line, untouched.
  */
 export const LIBRARY_VERSION_LINE =
-  "Version Oct 2026 · © The Prevention Desk · Check for the current sheet at thepreventiondesk.com/start-here/kids-corner/library";
+  "Version Oct 2026 · © The Prevention Desk · Check for the current sheet at thepreventiondesk.com/kids-corner/library";
 
 /* ------------------------------------------------------------------ */
 /* Safety bingo (teacher-library printable; Gate Block G D-4 lean)     */

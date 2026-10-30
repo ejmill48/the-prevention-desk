@@ -212,16 +212,16 @@ export default function LessonReader({ lesson }: { lesson: KidsLesson }) {
 
         <div className="kids-game-controls">
           {prev && (
-            <Link className="kids-btn kids-btn-plain" href={`/start-here/kids-corner/lessons/${prev.id}`}>
+            <Link className="kids-btn kids-btn-plain" href={`/kids-corner/lessons/${prev.id}`}>
               ← Lesson {prev.number}: {prev.title}
             </Link>
           )}
           {next && (
-            <Link className="kids-btn kids-btn-plain" href={`/start-here/kids-corner/lessons/${next.id}`}>
+            <Link className="kids-btn kids-btn-plain" href={`/kids-corner/lessons/${next.id}`}>
               Lesson {next.number}: {next.title} →
             </Link>
           )}
-          <Link className="kids-btn kids-btn-plain" href="/start-here/kids-corner/passport">
+          <Link className="kids-btn kids-btn-plain" href="/kids-corner/passport">
             📕 My Passport
           </Link>
         </div>

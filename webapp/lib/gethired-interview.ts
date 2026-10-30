@@ -30,7 +30,7 @@
  * ZERO questions with the open practice pool. Census taken Oct 19,
  * 2026 from:
  *   · files/site/interviews.html — 12 practice prompts
- *   · webapp/app/profession/success/interviews/page.tsx — the same
+ *   · webapp/app/profile/success/interviews/page.tsx — the same
  *     12 prompts (webapp rendering of the same pool, not 12 more)
  *   · files/app/*.html — 0 interview prompts found (door links only)
  * Distinct open-pool prompts censused: 12 (listed verbatim in
@@ -83,7 +83,6 @@ export interface InterviewQuestion {
  * full InterviewQuestion objects below so the bank stays readable in
  * the GH-3 pass (Eric reads prompts, not plumbing). */
 type Row = [string, string, string, ConsistencyAnchorKind[]];
-const A_CERT: ConsistencyAnchorKind[] = ["cert_claims", "dates"];
 const A_DEPT: ConsistencyAnchorKind[] = ["department"];
 const A_ALL: ConsistencyAnchorKind[] = ["cert_claims", "dates", "department"];
 const A_DATE: ConsistencyAnchorKind[] = ["dates"];

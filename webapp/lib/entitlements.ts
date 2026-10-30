@@ -1,5 +1,5 @@
 import { productBySlug } from "./products";
-import type { CertSlug, Entitlement } from "./types";
+import type { CertSlug, Entitlement, ProductKind } from "./types";
 
 /**
  * Pure entitlement logic — the same rules the Supabase RLS policies enforce in
@@ -22,11 +22,34 @@ export function ownsProduct(list: Entitlement[], slug: string, now: Date = new D
   return list.some((e) => e.productSlug === slug && isActive(e, now));
 }
 
-/** PLUS member: an unexpired PLUS term entitlement. */
+/** PLUS-CARRYING slugs (Commerce Wiring Batch, Oct 28, 2026): the
+ *  slugs whose ACTIVE entitlement row carries PLUS access for its
+ *  term. The PLUS terms themselves (kind "plus_term") — and, since
+ *  the seat's ruling (Money's Terms Posture, adopted Oct 28, 2026),
+ *  the Training Division membership: the membership CONTAINS PLUS
+ *  itself (charter A-13), so a membership row carries PLUS for the
+ *  membership's own term. The composition lives HERE, in the
+ *  entitlement layer, as one named read — every PLUS gate (isPlus,
+ *  the grant paths' term handling) consults this predicate, so the
+ *  composition can never drift between readers. A holder WITH a
+ *  personal PLUS term runs TWO INDEPENDENT TERMS: the membership
+ *  row is its own row with its own startsAt/expiresAt; nothing here
+ *  merges, extends, or converts either row, and when one term
+ *  lapses the other still carries PLUS on its own dates. PLUS alone
+ *  never implies the membership (hasTrainingDivisionMembership
+ *  below reads the membership slug only). */
+export function isPlusCarryingSlug(slug: string): boolean {
+  const p = productBySlug(slug);
+  if (!p) return false;
+  return p.kind === "plus_term" || p.kind === "td_membership";
+}
+
+/** PLUS member: an unexpired PLUS-carrying term entitlement (a PLUS
+ *  term, or a Training Division membership — which contains PLUS). */
 export function isPlus(list: Entitlement[], now: Date = new Date()): boolean {
   return list.some((e) => {
     if (!isActive(e, now)) return false;
-    return productBySlug(e.productSlug)?.kind === "plus_term";
+    return isPlusCarryingSlug(e.productSlug);
   });
 }
 
@@ -93,6 +116,16 @@ export function canAccessSystem(list: Entitlement[], cert: CertSlug, now: Date =
   // in lib/store.server.ts) — this predicate only states what an
   // entitlement in hand means.
   if (ownsProduct(list, `${cert}-system-upgrade`, now)) return true;
+  // The Gauge Owner Completion IS the cert's Exam System, bought at
+  // the completion price (The Gauge, adopted Oct 29, 2026): a
+  // gauge-upgrade entitlement opens the system exactly as the
+  // system-upgrade entitlement above does. Eligibility to RECEIVE
+  // the completion grant is the ladder fence's question
+  // (LADDER_RUNGS below + lib/store.server.ts) — this predicate
+  // only states what an entitlement in hand means. The mirrored
+  // RLS clause is the sitting's scoping work, as with the clauses
+  // above; this predicate is the governing seam meanwhile.
+  if (ownsProduct(list, `${cert}-gauge-upgrade`, now)) return true;
   // The Jump Bags and the EMT Voucher Bundle include their cert's Exam
   // System (Packet Integration catch, Oct 17, 2026: the profile already
   // handed those buyers an "Open the Exam System" link this predicate —
@@ -194,6 +227,110 @@ export function canFieldMode(list: Entitlement[], now = new Date()): boolean {
   return list.some((e) => e.productSlug === FIELD_MODE_SLUG && isActive(e, now));
 }
 
+/** Field Mode's Training Division section carry (Placement Batch FM,
+ *  Oct 28, 2026 — seat ruling Q-A2). Field Mode is its own section
+ *  inside the Training Division tab, and the access held by existing
+ *  Field Mode holders carries into that section. The carrying class
+ *  is stated positively and exhaustively: an ACTIVE entitlement row
+ *  on the field-mode slug — the same single class canFieldMode has
+ *  always read. No packet, bundle, PLUS term, Crew, diagnostic
+ *  grant, officer grant, Training Officer add-on, or Studio
+ *  grandfather class is a carrying class, and an expired or
+ *  not-yet-started field-mode row carries nothing. This predicate
+ *  is deliberately a named read of canFieldMode rather than a
+ *  second enumeration, so the carry cannot drift from Field Mode's
+ *  own access definition. The carry opens the Field Mode section
+ *  only: it does not open the Training Division tab face, any other
+ *  section of that tab, or any Bureau surface. Conversely, tab
+ *  access by itself never satisfies this predicate and never opens
+ *  a built overlay or drill — those still require canFieldMode. */
+export function hasFieldModeSectionCarry(
+  list: Entitlement[],
+  now: Date = new Date(),
+): boolean {
+  return canFieldMode(list, now);
+}
+
+/** The Training Division tab's individual path (seat ruling, Oct 28,
+ *  2026; the membership construct ruled the same day): alongside the
+ *  department officer-grant chain, the TRAINING DIVISION membership
+ *  opens the tab to certified and working firefighters individually
+ *  — the tab is the practice home, and the membership is how a
+ *  firefighter without a department grant reaches it. The membership
+ *  is a separate SKU containing PLUS itself (Money's Terms Posture
+ *  of record): it supersedes the PLUS add-on concept this seam was
+ *  first reserved under, and it is not stacked on a PLUS term.
+ *  PLUS alone does NOT imply it (the membership is its own grant),
+ *  and it never implies the department surfaces: Plan & Run and
+ *  Records read the officer grant, not this predicate.
+ *
+ *  DISPOSITION — EXECUTED (Commerce Wiring Batch, Oct 28, 2026, the
+ *  disposition the Rename Batch reserved to this slice): the legacy
+ *  seam is RETIRED and the SKU stands in its place. The legacy slug
+ *  "training-officer-addon" named a superseded construct twice over
+ *  (the retired tab name + the superseded add-on concept), the
+ *  estate census for this batch found NO row in any store, no
+ *  harness, no SQL, and no seed binding it — the seam was
+ *  unexercisable by construction (no grant, comp, admin, or
+ *  checkout path ever wrote it) — so retirement re-keys nothing:
+ *  the membership registers under its own ruled slug,
+ *  "training-division-membership", as a priced catalog product
+ *  (kind "td_membership", $199, 365-day term — lib/products.ts),
+ *  and grants flow through the normal paths. Field Mode's carry
+ *  reads are untouched: the carry predicates (canFieldMode /
+ *  hasFieldModeSectionCarry above) never read this seam — the
+ *  legacy slug was cited in their NEIGHBORHOOD only as the tab's
+ *  membership class name — and their behavior is byte-unchanged. */
+export const TRAINING_DIVISION_MEMBERSHIP_SLUG = "training-division-membership";
+
+export function hasTrainingDivisionMembership(
+  list: Entitlement[],
+  now: Date = new Date(),
+): boolean {
+  return list.some((e) => e.productSlug === TRAINING_DIVISION_MEMBERSHIP_SLUG && isActive(e, now));
+}
+
+/** The Size-Up Studio TO Configurator's GRANDFATHER predicate
+ *  (Placement Batch 1, Oct 28, 2026 — seat ruling Q-A1). The
+ *  Configurator re-homed from the Lab (/lab/studio) to the Training
+ *  Officer tab (/bureau/training-officer/studio): from the move, the
+ *  tab's access law governs it — an officer grant or the Training
+ *  Division membership (the reserved seam above) — and EXISTING
+ *  member holders are grandfathered: their
+ *  access carries by grant, and nobody loses access they already
+ *  hold. This predicate is that carry, stated as a POSITIVE
+ *  enumeration of the entitlement classes that opened the
+ *  Configurator's PLUS base under the pre-move gate (lib/lab-lookup
+ *  labAllowed's plus branch over the ff1-pathway Studio bases — the
+ *  classes the old face's own copy named: "PLUS or a Firefighter
+ *  packet"). It is exactly canAccessSystem's ff1 read, whose clauses
+ *  enumerate the classes in grant terms:
+ *    (i)  an ACTIVE PLUS term — any plus_term product (plus-3mo ·
+ *         plus-6mo · plus-1yr), via canAccessSystem's PLUS clause;
+ *    (ii) Firefighter I Exam System ownership — an active row on
+ *         ff1-system, ff1-system-upgrade, or ff1-exam-room-kit
+ *         (the Jump Bag carries its cert's System), or all-access.
+ *  The Systems Bundle and Career Track do NOT reach ff1 in
+ *  canAccessSystem (their clauses are FI-I/FI-II-scoped), so they
+ *  are not carrying classes. The predicate is a single read of the
+ *  one ff1-System definition — never a second copy of its clauses,
+ *  so the enumeration cannot drift from the definition. Expiry is
+ *  the entitlement layer's own (isActive inside every clause): a
+ *  lapsed PLUS term or system row carries nothing, exactly as it
+ *  opened nothing the day it lapsed. The free member base (the
+ *  member-tier Studio scenario) is NOT a carrying class: that
+ *  scenario's run stays in the Lab as a member activity, untouched
+ *  by the move; what carries is the Configurator face, for the
+ *  classes above. New access to the Configurator runs on the tab's
+ *  law only — this predicate reads pre-move entitlement classes and
+ *  creates none. */
+export function hasStudioConfiguratorGrandfather(
+  list: Entitlement[],
+  now: Date = new Date(),
+): boolean {
+  return canAccessSystem(list, "ff1", now);
+}
+
 /**
  * Walk the Inspection access (Inspection Simulator v1, Oct 27, 2026 —
  * the access tier Eric's accuracy pass confirmed): Scenario 1, the
@@ -244,6 +381,21 @@ export function diagnosticSlugForEdition(edition: DiagnosticEdition): string {
   return DIAGNOSTIC_SLUGS[edition];
 }
 
+/**
+ * THE GAUGE (adopted Oct 29, 2026): the $29 self-serve diagnostic
+ * door opens for the account that holds the track's Gauge — the
+ * door entitlement itself, or the completion rung (a completer
+ * keeps the run they proved themselves on). Nothing else implies
+ * it: no bundle, PLUS term, or packet opens a Gauge, and a Gauge
+ * opens no packet — the Exam System a completer reaches arrives
+ * through canAccessSystem's gauge-upgrade clause, not this one.
+ */
+export function canAccessGauge(list: Entitlement[], cert: CertSlug, now: Date = new Date()): boolean {
+  return (
+    ownsProduct(list, `${cert}-gauge`, now) || ownsProduct(list, `${cert}-gauge-upgrade`, now)
+  );
+}
+
 export function canAccessDiagnostic(
   list: Entitlement[],
   edition?: DiagnosticEdition,
@@ -287,6 +439,15 @@ export const LADDER_RUNGS: Record<string, LadderRung> = {
   "fi2-system-upgrade": { prerequisite: "fi2-guide", delivers: "fi2-system" },
   "cfi-system-upgrade": { prerequisite: "cfi-guide", delivers: "cfi-system" },
   "fi2-guide-upgrade": { prerequisite: "fi1-guide", delivers: "fi2-guide" },
+  // The Gauge completions (adopted Oct 29, 2026): a Gauge owner
+  // completes to the track's full Exam System at $70 — door +
+  // completion is exactly the $99 shelf price; no discount is
+  // claimed or given. The prerequisite is the track's Gauge itself.
+  "ff1-gauge-upgrade": { prerequisite: "ff1-gauge", delivers: "ff1-system" },
+  "emt-gauge-upgrade": { prerequisite: "emt-gauge", delivers: "emt-system" },
+  "ff2-gauge-upgrade": { prerequisite: "ff2-gauge", delivers: "ff2-system" },
+  "fi1-gauge-upgrade": { prerequisite: "fi1-gauge", delivers: "fi1-system" },
+  "fi2-gauge-upgrade": { prerequisite: "fi2-gauge", delivers: "fi2-system" },
 };
 
 /** The ladder rung a slug is, or null when the slug is not a ladder SKU. */
@@ -294,102 +455,181 @@ export function ladderRung(slug: string): LadderRung | null {
   return LADDER_RUNGS[slug] ?? null;
 }
 
-/** PLUS price for a packet while PLUS is active; otherwise the shelf price.
- *  Ladder/bundle items carry no plusPrice, so they never stack. */
+/** The shelf price — the only packet price in the estate. PLUS is
+ *  the practice layer; it confers no packet price (the PLUS member
+ *  packet price retired Oct 28, 2026 — Pricing Simplification
+ *  Move 1). The signature keeps the entitlement list so callers
+ *  written against the member-price era compile unchanged; the
+ *  Training Division member seat price (tdSeatPriceFor below) is
+ *  the estate's sole member price and composes beside this, never
+ *  through it. */
 export function priceFor(
-  product: { price: number; plusPrice?: number },
-  list: Entitlement[],
-  now: Date = new Date(),
+  product: { price: number },
+  _list: Entitlement[],
+  _now: Date = new Date(),
 ): number {
-  if (product.plusPrice !== undefined && isPlus(list, now)) return product.plusPrice;
+  void _list;
+  void _now;
   return product.price;
 }
 
 /**
- * The PLUS10 grant fence (Discount & Group-Seat Integrity Audit,
- * Oct 20, 2026). The PLUS discount code is a bearer string by design —
- * it ships in checkout URLs (lib/checkout.ts) — so the code itself can
- * never prove membership. Until this fence, the grant path's only price
- * control was the webhook's amount check, which accepts the catalog
- * PLUS-member price from ANY buyer: a non-member holding the leaked
- * code (or a lapsed member reusing it) was granted at the member price.
- * The fence states the two ruled conditions a PLUS-priced grant must
- * meet, checked against the buyer's own account at grant time:
- *
- *  1. MEMBERSHIP — the buyer actively holds a PLUS term. The PLUS
- *     price is a member price (Eric's scope ruling, Oct 16, 2026);
- *     nobody else may be granted at it.
- *  2. THE PER-TERM CAP — cumulative PLUS10 savings inside one term
- *     never exceed that term's price (Eric's adoption, Oct 20, 2026 —
- *     Pricing & Forecast Audit fix F-4). Savings are counted from the
- *     buyer's own granted discounted orders inside the term window.
- *
- * An order is "PLUS-priced" when its paid amount equals the product's
- * catalog plusPrice (and the product carries one). Full-price orders,
- * products without a plusPrice, and orders with no recorded amount
- * never trip the fence. Enforcement lives in the grant paths
- * (lib/store.server.ts — webhook grant + claim-heal, both stores),
- * mirroring the H4-02 ladder fence: a refused grant is recorded held
- * and reconciled by a human — grant by hand, or refund.
+ * The RETIRED PLUS10 fence (Pricing Simplification Move 1, Oct 28,
+ * 2026 — PLUS10 + the PLUS member packet price RETIRED at the seat).
+ * This block replaces the PLUS10 grant fence (Discount & Group-Seat
+ * Integrity Audit, Oct 20, 2026), whose full text stands in the
+ * pre-edit snapshot of record. The mechanic is gone: the catalog
+ * carries no member packet price, checkout composes no code, and the
+ * discount register issues nothing. What remains is the refusal: an
+ * order whose paid amount equals the RETIRED member price — exactly
+ * 90% of shelf — for a formerly in-scope product is the retired
+ * code's charge signature (a leaked or replayed PLUS10 checkout, or
+ * a stale LS-side discount), and it is refused BY NAME
+ * ("plus10_retired"), never granted and never folded into the
+ * generic amount mismatch — the Coordinator's term for this batch:
+ * a retired code REFUSES CLEANLY as a named state. Nothing had sold
+ * when the mechanic retired (Money's fact), so no buyer holds it
+ * and no honor obligation exists. Enforcement lives in the grant
+ * paths (the webhook's amount check + lib/store.server.ts
+ * claim-heal, both stores): a refused order is recorded held under
+ * held_plus10_retired and reconciled by a human — refund, never a
+ * member-price grant. Full-price orders, out-of-scope products, and
+ * orders with no recorded amount never trip this fence.
  */
-export interface PlusDiscountOrder {
-  productSlug: string | null;
-  amountCents: number;
-  status: string;
-  createdAt: string; // ISO
-}
 
-/** Order statuses that represent a completed payment (the webhook's
- *  payment gate) — only these count toward the term's savings. */
-const PLUS_SAVINGS_COUNTED_STATUSES = new Set(["paid", "active"]);
+/** The 13 slugs the retired PLUS10 scoped to — the scope of record
+ *  (the discount register's former PLUS10_SCOPE_SLUGS, which retires
+ *  with the register's issuing side). */
+export const RETIRED_PLUS10_SCOPE_SLUGS: ReadonlySet<string> = new Set([
+  "ff1-guide",
+  "ff1-system",
+  "emt-guide",
+  "emt-system",
+  "ff2-guide",
+  "ff2-system",
+  "fi1-guide",
+  "fi1-system",
+  "fi2-guide",
+  "fi2-system",
+  "cfi-guide",
+  "cfi-system",
+  "career-track",
+]);
 
-/** The PLUS10 savings a single order represents, in cents: the gap
- *  between shelf price and PLUS price when the order actually paid the
- *  PLUS price for an in-scope product; 0 for anything else. */
-export function plusSavingsCents(productSlug: string | null, amountCents: number): number {
-  if (!productSlug) return 0;
+/** The retired member-price total for a product, in cents: exactly
+ *  90% of shelf, rounded to the cent — the charge the retired code
+ *  produced. Undefined for products outside the retired scope. */
+export function retiredPlus10TotalCents(productSlug: string): number | undefined {
+  if (!RETIRED_PLUS10_SCOPE_SLUGS.has(productSlug)) return undefined;
   const p = productBySlug(productSlug);
-  if (!p || p.plusPrice === undefined) return 0;
-  if (amountCents !== Math.round(p.plusPrice * 100)) return 0;
-  return Math.round((p.price - p.plusPrice) * 100);
+  if (!p) return undefined;
+  return Math.round(p.price * 100 * 0.9);
 }
 
-export type PlusDiscountFence =
-  | { ok: true }
-  | { ok: false; reason: "not_plus_member" }
-  | { ok: false; reason: "cap_exceeded"; savedCents: number; capCents: number };
+export type RetiredPlus10Fence = { ok: true } | { ok: false; reason: "plus10_retired" };
 
-export function plusDiscountFence(
+/** The retired-amount predicate at the old fence's call shape:
+ *  ok for every order EXCEPT one paid at exactly the retired member
+ *  total for an in-scope product. Membership is irrelevant now —
+ *  the price itself no longer exists, so member and non-member
+ *  alike are refused. */
+export function retiredPlus10Fence(
+  productSlug: string,
+  amountCents: number | null | undefined,
+): RetiredPlus10Fence {
+  if (amountCents === null || amountCents === undefined) return { ok: true };
+  const retired = retiredPlus10TotalCents(productSlug);
+  if (retired !== undefined && amountCents === retired) {
+    return { ok: false, reason: "plus10_retired" };
+  }
+  return { ok: true };
+}
+
+/**
+ * TRAINING DIVISION MEMBER SEAT DISCOUNT (Commerce Wiring Batch,
+ * Oct 28, 2026 — Money's Terms Posture, charter A-14): a purchasing
+ * account holding an ACTIVE Training Division membership at purchase
+ * time pays 15% under shelf on DEPARTMENT SEAT purchases. The seat
+ * products are the catalog's crew kind (the Crew/Bureau seat
+ * machinery); the discount rides the MEMBER-OF-RECORD account only
+ * (the officer's own account — never a rostered student's, never a
+ * department record), and it is the ONLY member price in the
+ * estate (the PLUS member packet price retired Oct 28, 2026 —
+ * Pricing Simplification Move 1): the grant fence below recognizes
+ * NO discounted seat price
+ * other than the TD member price — a seat order paid at any other
+ * discount is held, not granted.
+ * D-7 gate credits count the DISCOUNTED paid figure, which is
+ * exactly what the order records — no separate accounting exists.
+ * The determination here is pure and shared: the checkout
+ * composition (lib/checkout.ts), the buy button's displayed price,
+ * and the grant fence all read these functions, so display,
+ * charge, and grant can never disagree. The Bureau invoice path
+ * composes department orders from the same catalog prices at
+ * import; when an invoice is composed for a member-of-record
+ * officer account it reads tdSeatPriceFor identically.
+ */
+export const TD_MEMBER_SEAT_DISCOUNT_RATE = 0.15;
+
+/** The TD member price for a seat product, in cents: shelf less
+ *  15%, rounded to the cent. Non-seat products carry no TD member
+ *  price (undefined). */
+export function tdMemberSeatPriceCents(product: { price: number; kind: ProductKind }): number | undefined {
+  if (product.kind !== "crew") return undefined;
+  return Math.round(product.price * 100 * (1 - TD_MEMBER_SEAT_DISCOUNT_RATE));
+}
+
+/** The price the purchasing account pays for a product, in whole
+ *  dollars where the price is whole: the TD member seat price when
+ *  the buyer actively holds the membership and the product is a
+ *  department seat product; otherwise the shelf price
+ *  (priceFor — every account pays shelf on everything else). */
+export function tdSeatPriceFor(
+  product: { price: number; kind: ProductKind },
+  list: Entitlement[],
+  now: Date = new Date(),
+): number {
+  if (product.kind === "crew" && hasTrainingDivisionMembership(list, now)) {
+    const cents = tdMemberSeatPriceCents(product);
+    if (cents !== undefined) return cents / 100;
+  }
+  return priceFor(product, list, now);
+}
+
+export type TdSeatDiscountFence =
+  | { ok: true }
+  | { ok: false; reason: "not_td_member" }
+  | { ok: false; reason: "unrecognized_amount" };
+
+/** The TD member seat-discount grant fence — the mirror of the
+ *  retired-PLUS10 fence for seat products (same audit's discipline: a
+ *  discount code is a bearer artifact, so the grant path re-proves
+ *  the discount against the buyer's own account at grant time).
+ *  For a crew product's order: full shelf price always grants; the
+ *  TD member price grants ONLY while an active membership row
+ *  stands on the buyer's account; ANY other amount is unrecognized
+ *  and held — no other seat discount exists in the estate.
+ *  Non-crew products and orders with
+ *  no recorded amount never trip this fence. Enforcement lives in
+ *  the grant paths (lib/store.server.ts — webhook grant +
+ *  claim-heal, both stores), where a refusal is recorded held
+ *  (held_td_seat_discount) and reconciled by a human, exactly as
+ *  the retired-PLUS10 fence's refusals are. */
+export function tdSeatDiscountFence(
   entitlements: Entitlement[],
-  orders: PlusDiscountOrder[],
   productSlug: string,
   amountCents: number | null | undefined,
   now: Date = new Date(),
-): PlusDiscountFence {
+): TdSeatDiscountFence {
   const product = productBySlug(productSlug);
-  if (!product || product.plusPrice === undefined) return { ok: true };
+  if (!product || product.kind !== "crew") return { ok: true };
   if (amountCents === null || amountCents === undefined) return { ok: true };
-  const discount = plusSavingsCents(productSlug, amountCents);
-  if (discount <= 0) return { ok: true }; // not a PLUS-priced order
-
-  // The buyer's current PLUS term (the latest-started active one).
-  const terms = activeEntitlements(entitlements, now)
-    .filter((e) => productBySlug(e.productSlug)?.kind === "plus_term")
-    .sort((a, b) => a.startsAt.localeCompare(b.startsAt));
-  const term = terms[terms.length - 1];
-  if (!term) return { ok: false, reason: "not_plus_member" };
-
-  const termProduct = productBySlug(term.productSlug);
-  const capCents = Math.round((termProduct?.price ?? 0) * 100);
-  let savedCents = 0;
-  for (const o of orders) {
-    if (!PLUS_SAVINGS_COUNTED_STATUSES.has(o.status)) continue;
-    if (o.createdAt < term.startsAt) continue;
-    if (term.expiresAt && o.createdAt >= term.expiresAt) continue;
-    savedCents += plusSavingsCents(o.productSlug, o.amountCents);
+  if (amountCents === Math.round(product.price * 100)) return { ok: true };
+  const memberCents = tdMemberSeatPriceCents(product);
+  if (memberCents !== undefined && amountCents === memberCents) {
+    return hasTrainingDivisionMembership(entitlements, now)
+      ? { ok: true }
+      : { ok: false, reason: "not_td_member" };
   }
-  if (savedCents + discount > capCents) {
-    return { ok: false, reason: "cap_exceeded", savedCents, capCents };
-  }
-  return { ok: true };
+  return { ok: false, reason: "unrecognized_amount" };
 }

@@ -1,6 +1,13 @@
-import type { AnswerInput, CertSlug, DomainScore, GradeResult } from "./types";
+import type {
+  AnswerInput,
+  CertSlug,
+  DomainScore,
+  GradeResult,
+  HazmatDesk,
+  HazmatGradeResult,
+} from "./types";
 import { cleanCitation } from "./citation";
-import { bankForMode } from "./questions";
+import { bankForMode, hazmatBankFor } from "./questions";
 import { gradeQuestionAnswer } from "./tei";
 import { isIBCItem } from "./ibc";
 import { gradePilots } from "./pilots.server";
@@ -107,4 +114,49 @@ export function gradeAttempt(
   }
 
   return result;
+}
+
+/**
+ * HazMat practice grading (Q-4 corpus load, Oct 29, 2026). The HazMat
+ * banks live server-side here like every bank; a practice run submits
+ * its drawn set and grading fences to exactly that set (the F-1 fence
+ * discipline gradeAttempt applies to its drawn modes): totals,
+ * domains, and pct read on the questions the student actually ran,
+ * and keys return only for submitted items, only after the attempt.
+ * Per-item correctness is gradeQuestionAnswer — the one rule, shared
+ * with every other grader.
+ */
+export function gradeHazmatAttempt(
+  desk: HazmatDesk,
+  answers: AnswerInput[],
+): HazmatGradeResult {
+  const bank = hazmatBankFor(desk);
+  const byId = new Map(answers.map((a) => [a.questionId, a]));
+  const submitted = new Set(answers.map((a) => a.questionId));
+  const runBank = bank.filter((q) => submitted.has(q.id));
+
+  const domainMap = new Map<string, { total: number; correct: number }>();
+  let correct = 0;
+
+  const review = runBank.map((q) => {
+    const item = gradeQuestionAnswer(q, byId.get(q.id));
+    if (item.correct) correct += 1;
+    const d = domainMap.get(q.domain) ?? { total: 0, correct: 0 };
+    d.total += 1;
+    if (item.correct) d.correct += 1;
+    domainMap.set(q.domain, d);
+    return { ...item, citation: cleanCitation(item.citation) };
+  });
+
+  const domains: DomainScore[] = [...domainMap.entries()].map(([domain, d]) => ({
+    domain,
+    total: d.total,
+    correct: d.correct,
+    pct: d.total > 0 ? Math.round((d.correct / d.total) * 100) : 0,
+  }));
+
+  const total = runBank.length;
+  const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+  return { desk, mode: "hazmat", total, correct, pct, domains, review };
 }

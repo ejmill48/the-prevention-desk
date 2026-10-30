@@ -115,6 +115,15 @@ export const GATE_PUBLIC_PATHS: readonly string[] = [
   "/privacy",
   "/refund",
   "/pricing",
+  /* DEAD-1 cure (Structure Alignment Batch S-2, Oct 28, 2026): the
+     gate face's DEPARTMENTS door (lib/gate-page.ts, the N-02 crew
+     door) points at the public departments brief — the baked free
+     face, files/app/departments.html — and this exact name is exempt
+     so a signed-out visitor can TRAVERSE the door and land on the
+     brief instead of meeting the 401 holding face again. Exact name
+     only: no other /app path joins this set, and the member page
+     /departments stays gated exactly as it stands. */
+  "/app/departments.html",
   /* Mini-check free door (Eric's ruling, Oct 26, 2026 — Idea Run #1):
      the 10-question mini-diagnostic is a designed FREE DOOR, so its
      page and its three anonymous API paths are public; the rest of

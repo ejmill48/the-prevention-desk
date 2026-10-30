@@ -368,10 +368,10 @@ export default function EscapePlanGame() {
             <button type="button" className="kids-btn" onClick={begin}>
               🔁 Practice the route again
             </button>
-            <Link className="kids-btn kids-btn-plain" href="/start-here/kids-corner/certificate">
+            <Link className="kids-btn kids-btn-plain" href="/kids-corner/certificate">
               🎓 Make a completion certificate
             </Link>
-            <Link className="kids-btn kids-btn-plain" href="/start-here/kids-corner">
+            <Link className="kids-btn kids-btn-plain" href="/kids-corner">
               Back to Kids Corner
             </Link>
           </div>

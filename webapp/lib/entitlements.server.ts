@@ -1,8 +1,10 @@
 import { cookies, headers } from "next/headers";
+import { NextResponse } from "next/server";
 import type { Entitlement, SessionUser } from "./types";
 import {
   canAccessArchives,
   canAccessDiagnostic,
+  canAccessGauge,
   canAccessInspectionScenario,
   canAccessSim,
   canAccessSystem,
@@ -14,7 +16,11 @@ import type { CertSlug } from "./types";
 import { ENTITLEMENTS_COOKIE, SB_TOKEN_COOKIE, SESSION_COOKIE } from "./cookies";
 import { supabaseConfigured } from "./auth.supabase";
 import { claimUnmatchedOrders, DevFileStore } from "./store.server";
-import { listEntitlementsAdmin, verifySupabaseAccessToken } from "./supabase.server";
+import {
+  listEntitlementsAdmin,
+  verifySupabaseAccessToken,
+  type EntitlementRead,
+} from "./supabase.server";
 import { parseBearerToken, resolveMobileToken } from "./mobile-tokens.server";
 
 /**
@@ -50,6 +56,30 @@ import { parseBearerToken, resolveMobileToken } from "./mobile-tokens.server";
 
 export { ENTITLEMENTS_COOKIE, SESSION_COOKIE };
 
+/**
+ * The distinct refusal for entitlement-gated API work while the
+ * entitlement read is degraded (QA-42 cure, Oct 27, 2026): a 503
+ * with the stable machine-readable error "entitlements_degraded",
+ * never the route's not-entitled shape — the member HAS standing;
+ * the Desk cannot verify it right now. Returns null when the read
+ * is healthy, so a route's guard is one line:
+ *   const degraded = entitlementsDegradedResponse(access);
+ *   if (degraded) return degraded;
+ * placed where the route's entitlement gate is decided (free and
+ * identity-only work never passes through it).
+ */
+export function entitlementsDegradedResponse(access: ServerAccess): NextResponse | null {
+  if (access.entitlementRead.status !== "degraded") return null;
+  return NextResponse.json(
+    {
+      error: "entitlements_degraded",
+      message:
+        "We can't verify what your account holds right now — our side hit a snag reading it. Nothing about your account changed; give it a minute and try again.",
+    },
+    { status: 503 },
+  );
+}
+
 export interface ServerAccess {
   user: SessionUser | null;
   /** Which transport established the identity: the cookie session,
@@ -59,6 +89,20 @@ export interface ServerAccess {
    *  bearer may not use to mint) can. */
   transport: "cookie" | "bearer" | null;
   entitlements: Entitlement[];
+  /** QA-42 cure (Oct 27, 2026): the entitlement read's health, from
+   *  the discriminated EntitlementRead (lib/supabase.server.ts).
+   *  "ok" — entitlements above are the member's true set (possibly a
+   *  true empty). "degraded" — the read FAILED and the set above is
+   *  an unverified empty: predicates fail closed on it (nobody gains
+   *  access), but member faces must print the degraded posture
+   *  (components/EntitlementsDegradedNotice) instead of presenting
+   *  the empty as the member's holdings, and entitlement-gated API
+   *  refusals answer 503 entitlements_degraded rather than their
+   *  not-entitled shape. Dev-mode reads (cookie / file store) are
+   *  local and always "ok". */
+  entitlementRead:
+    | { status: "ok" }
+    | { status: "degraded"; errorClass: string };
   isPlus: boolean;
   canSystem: (cert: CertSlug) => boolean;
   canSim: () => boolean;
@@ -70,6 +114,11 @@ export interface ServerAccess {
    *  an edition = that route's grant specifically. No bundle, PLUS
    *  term, or packet implies it. */
   canDiagnostic: (edition?: DiagnosticEdition) => boolean;
+  /** The Gauge (adopted Oct 29, 2026) — the $29 self-serve
+   *  diagnostic door for one exam track: the track's Gauge or its
+   *  completion rung in hand, nothing else (lib/entitlements.ts
+   *  canAccessGauge). */
+  canGauge: (cert: CertSlug) => boolean;
   /** Field Mode (Run #5, Oct 27, 2026) — an issued field-mode grant
    *  ONLY: no bundle, PLUS term, packet, or diagnostic grant implies
    *  it (lib/entitlements.ts canFieldMode). */
@@ -116,20 +165,32 @@ function decodeEntitlements(raw: string | undefined): Entitlement[] {
   );
 }
 
+/** The read's health, projected onto ServerAccess: the full
+ *  EntitlementRead stays the read's contract; faces and routes need
+ *  only the state + the failure class. */
+function entitlementReadState(read: EntitlementRead): ServerAccess["entitlementRead"] {
+  return read.status === "degraded"
+    ? { status: "degraded", errorClass: read.errorClass }
+    : { status: "ok" };
+}
+
 function buildAccess(
   user: SessionUser | null,
   entitlements: Entitlement[],
   transport: "cookie" | "bearer" | null = user ? "cookie" : null,
+  entitlementRead: ServerAccess["entitlementRead"] = { status: "ok" },
 ): ServerAccess {
   return {
     user,
     transport,
     entitlements,
+    entitlementRead,
     isPlus: isPlus(entitlements),
     canSystem: (cert) => canAccessSystem(entitlements, cert),
     canSim: () => canAccessSim(entitlements),
     canArchives: () => canAccessArchives(entitlements),
     canDiagnostic: (edition) => canAccessDiagnostic(entitlements, edition),
+    canGauge: (cert) => canAccessGauge(entitlements, cert),
     canFieldMode: () => canFieldMode(entitlements),
     canInspection: (tier) => canAccessInspectionScenario(entitlements, tier),
   };
@@ -187,8 +248,8 @@ export async function getServerAccess(): Promise<ServerAccess> {
       const user = await verifySupabaseAccessToken(token);
       if (user) {
         await maybeClaimUnmatched(user);
-        const entitlements = await listEntitlementsAdmin(user.id);
-        return buildAccess(user, entitlements);
+        const read = await listEntitlementsAdmin(user.id);
+        return buildAccess(user, read.entitlements, "cookie", entitlementReadState(read));
       }
     }
     // Mobile bearer transport: only when the cookie path produced
@@ -197,8 +258,8 @@ export async function getServerAccess(): Promise<ServerAccess> {
     const bearerUser = await userFromMobileBearer();
     if (!bearerUser) return buildAccess(null, []);
     await maybeClaimUnmatched(bearerUser);
-    const entitlements = await listEntitlementsAdmin(bearerUser.id);
-    return buildAccess(bearerUser, entitlements, "bearer");
+    const read = await listEntitlementsAdmin(bearerUser.id);
+    return buildAccess(bearerUser, read.entitlements, "bearer", entitlementReadState(read));
   }
 
   const user = decodeUser(jar.get(SESSION_COOKIE)?.value);

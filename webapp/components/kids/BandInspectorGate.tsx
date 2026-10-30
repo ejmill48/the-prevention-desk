@@ -41,10 +41,10 @@ export default function BandInspectorGate({ children }: { children: ReactNode })
           is ready for Little Explorers with a grown-up right now.
         </p>
         <div className="kids-game-controls">
-          <Link className="kids-btn" href="/start-here/kids-corner/games/spot-the-fire-hazard">
+          <Link className="kids-btn" href="/kids-corner/games/spot-the-fire-hazard">
             🔎 Play Spot the Fire Hazard
           </Link>
-          <Link className="kids-btn kids-btn-plain" href="/start-here/kids-corner/library">
+          <Link className="kids-btn kids-btn-plain" href="/kids-corner/library">
             📚 Parents &amp; Teachers — choose a band
           </Link>
         </div>

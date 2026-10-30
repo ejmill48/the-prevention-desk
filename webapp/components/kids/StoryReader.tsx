@@ -87,12 +87,12 @@ export default function StoryReader({ story }: { story: KidsStory }) {
 
         <div className="kids-game-controls">
           {prev && (
-            <Link className="kids-btn kids-btn-plain" href={`/start-here/kids-corner/stories/${prev.id}`}>
+            <Link className="kids-btn kids-btn-plain" href={`/kids-corner/stories/${prev.id}`}>
               ⬅ Story {prev.number}: {prev.title}
             </Link>
           )}
           {next && (
-            <Link className="kids-btn kids-btn-plain" href={`/start-here/kids-corner/stories/${next.id}`}>
+            <Link className="kids-btn kids-btn-plain" href={`/kids-corner/stories/${next.id}`}>
               Story {next.number}: {next.title} ➡
             </Link>
           )}

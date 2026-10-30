@@ -37,6 +37,10 @@
  * product-line seal); on the Oct 26 ruling it serves as the
  * hero nowhere, so no door/hero wiring references it (the
  * placement-pass checker enforces it).
+ * G-14 supersession (Oct 29, 2026): Candidate B — the shield
+ * (/brand/nfpa-cfi-emblem.png) — is the CFI emblem of record;
+ * The Seal is superseded and serves nowhere. This door slot is
+ * unchanged: the dedicated cover holds it.
  *
  * FLOOR (standing display law): door art is DISPLAY duty only —
  * never render under 96 px wide; never in chrome, nav, footer,
@@ -55,6 +59,7 @@ const DOORS: Record<
   "hazmat-awareness": { src: "/brand/coin-fire.png", track: "HazMat Awareness", kind: "coin" },
   "hazmat-operations": { src: "/brand/coin-fire.png", track: "HazMat Operations", kind: "coin" },
   "driver-operator": { src: "/brand/coin-fire.png", track: "Driver/Operator", kind: "coin" },
+  "fire-officer-1": { src: "/brand/coin-fire.png", track: "Fire Officer I", kind: "coin" },
 };
 
 export function coinFor(slug: string) {

@@ -40,15 +40,15 @@
   "cert": "ff2",
   "domain": "Area 1 — Incident Management & Acting Officer Basics",
   "subsection": "Incident priorities, organization, and accountability",
-  "stem": "At any incident, the priorities that drive every tactical decision, in order, are:",
+  "stem": "You are the acting officer on the first-arriving engine at a working house fire. A neighbor tells you the elderly resident is probably home — her car is in the driveway and the house is dark. Fire is showing from the kitchen and extending into the hallway, and the attached garage is threatened but not yet involved. With two crews available, your first assignments are:",
   "options": [
-   "Property conservation, life safety, incident stabilization",
-   "Incident stabilization, property conservation, life safety",
-   "Life safety, incident stabilization, property conservation",
-   "Life safety, property conservation, incident stabilization"
+   "The first crew makes a primary search of the sleeping areas while the second crew stretches a line to the kitchen fire and cuts off the hallway extension",
+   "The first crew stretches a line to the kitchen fire and knocks it down while the second crew waits to search the sleeping areas until the fire is darkened",
+   "The first crew protects the attached garage and the property stored in it while the second crew stretches a line to the kitchen fire before any search is made",
+   "The first crew makes a primary search of the sleeping areas while the second crew begins salvage in the uninvolved rooms and covers the furnishings against water damage"
   ],
-  "answerIndex": 2,
-  "explanation": "The sequence never changes: protect life first, then stop the incident from growing, then save property. Property conservation is real work — it is simply never allowed to outrank stabilization, and nothing outranks life safety.",
+  "answerIndex": 0,
+  "explanation": "The priorities assign the crews: with a resident unaccounted for, life safety takes the first crew — the search cannot wait for knockdown, because the survivable window inside is measured in minutes. The extending fire is the stabilization problem, so the second crew's line goes on the fire and cuts off the hallway, which also protects the search already underway. The garage is property conservation — real work, but third in order; it gets a crew when the first two priorities are staffed, not before. Knocking the fire down first and searching second (option B) puts stabilization ahead of life, and sending the second crew to salvage (option D) spends it on the third priority while the second is still unaddressed.",
   "citation": "NFPA 1010 §7.3 (incident priorities)",
   "flagged": false,
   "reviewStatus": "verified"
@@ -1660,15 +1660,15 @@
   "cert": "ff2",
   "domain": "Area 9 — Water Supply & Hydraulics Basics",
   "subsection": "Supply testing and pump behavior",
-  "stem": "When drafting from a static source, the primer's job is to:",
+  "stem": "Your engine must draft from a pond for a working fire that will need sustained high flow. The only position on the bank puts the pump about 20 feet above the water. As the acting officer, your soundest water-supply decision is to:",
   "options": [
-   "Remove air from the pump and hard suction hose so atmospheric pressure can push water up the suction and into the pump",
-   "Pressurize the water source so it flows uphill on its own",
-   "Add air to the suction hose to make it buoyant",
-   "Spin the impeller fast enough to pull water up a dry hose by friction"
+   "Reposition the engine to a lower drafting point or bring the water up to it in portable tanks — at a 20-foot lift the pump can prime, but it will deliver only about 60 percent of its rated capacity",
+   "Draft from the high position and flow the planned attack — a pump in good condition can lift water the full theoretical 34 feet and still deliver its rated capacity through the lines",
+   "Draft from the high position and keep the primer running throughout the operation — continuous priming holds the vacuum against the extra lift so the pump can maintain its full rated flow",
+   "Draft from the high position using a soft suction hose in place of hard suction — the flexible hose seals more tightly at its couplings and lets the pump pull harder against the lift"
   ],
   "answerIndex": 0,
-  "explanation": "A centrifugal pump cannot pump air effectively; priming evacuates the air and lets the atmosphere do the lifting. That is also why a suction leak defeats drafting no matter how long the primer runs.",
+  "explanation": "Pump capacity is not a fixed number — it is rated at a 10-foot lift through 20 feet of hard suction hose, and it falls as lift grows: about 70 percent of rated capacity at a 15-foot lift and about 60 percent at 20 feet, before strainer submergence and hose losses take their share. The 34-foot figure is the theoretical ceiling the atmosphere allows at sea level, not a working lift, and the primer changes none of this — it evacuates air to establish the draft, is not built for continuous running, and adds no lifting power. The cure is geometric: get the pump lower, shorten the lift, or bring the water to the pump. That is an officer's positioning decision, and it has to be made before the attack lines are committed to a supply that cannot feed them.",
   "citation": "NFPA 1010 Ch. 7 (drafting operations)",
   "flagged": false,
   "reviewStatus": "verified"

@@ -7,6 +7,11 @@
  * the crew gets, and a grouped scenario code + link. Bases are the
  * authored Studio scenarios this account is entitled to (the server
  * page filters them); unbuilt archetypes show their §6 gate note.
+ * Placement Batch 1 (Oct 28, 2026): the Configurator re-homed from
+ * /lab/studio to the Training Division tab
+ * (/bureau/training-officer/studio — seat ruling Q-A1: the tab's law
+ * governs, existing member holders grandfathered); this component is
+ * unchanged machinery — only its self-link below names the new home.
  */
 import { useEffect, useState } from "react";
 import type { LabSizeup, LabStudio } from "@/lib/lab-data";
@@ -82,8 +87,8 @@ export default function StudioClient({ studio, bases }: { studio: LabStudio; bas
           <p>Hand it to the crew as a tappable link first, QR second, typed code (grouped 3-3) as fallback. On the website and in the app the run opens instantly — no account, no install — and reveals fully (A-5c).</p>
           {/* F-4 cure (Oct 21, 2026): the old absolute URL pointed at a
               static lab page that exists neither at the site root nor
-              under /app. The webapp's real studio surface is this route,
-              /lab/studio; it takes no code param and does not read the
+              under /app. The webapp's real studio surface is this route;
+              it takes no code param and does not read the
               fragment, so the link lands on the configurator with the
               scenario code preserved in the URL fragment (and printed
               above) for the typed-code fallback — the coded auto-load
@@ -93,8 +98,13 @@ export default function StudioClient({ studio, bases }: { studio: LabStudio; bas
               on hashchange and decodes it via studioDecode (see the
               effect above), so the link below auto-loads its scenario
               here too; an invalid/absent code still lands on the plain
-              configurator exactly as the F-4 cure left it. */}
-          <p><a className="btn alt" href={`/lab/studio#studio-${code}`}>Open this scenario →</a></p>
+              configurator exactly as the F-4 cure left it.
+              Placement Batch 1 (Oct 28, 2026): the surface the comment
+              above calls "this route" was /lab/studio until today; the
+              Configurator now lives in the Training Division tab, the
+              old route answers with a permanent redirect here, and the
+              link below names the new home directly. */}
+          <p><a className="btn alt" href={`/bureau/training-officer/studio#studio-${code}`}>Open this scenario →</a></p>
         </div>
         <button type="button" className="gbtn alt" onClick={() => { const d = studioDaily(bases.length); setBaseIdx(d.base); setSmoke(d.smoke); setCond(d.cond); }}>Scenario of the day</button>{" "}
         <button type="button" className="gbtn alt" onClick={() => { setBaseIdx(Math.floor(Math.random() * bases.length)); setSmoke(Math.floor(Math.random() * studio.smokes.length)); setCond(Math.floor(Math.random() * studio.conditions.length)); }}>🎲 One-tap randomize</button>

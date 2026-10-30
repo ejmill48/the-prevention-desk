@@ -33,6 +33,8 @@ export type LibraryItemType =
   | "Sample"
   | "Desk"
   | "Tool"
+  | "Membership"
+  | "Diagnostic"
   | "Archive";
 
 export interface LibraryItem {
@@ -75,6 +77,15 @@ export function studyLinksFor(slug: string): { href: string; label: string }[] {
   if (cert && (slug === `${cert}-system` || slug === `${cert}-system-upgrade`)) {
     return [systemLink(cert)];
   }
+  // The Gauge (adopted Oct 29, 2026): the door's library home is
+  // the run itself; the completion rung delivers the Exam System,
+  // so its door is the system's, like the system-upgrade's.
+  if (cert && slug === `${cert}-gauge`) {
+    return [{ href: `/gauge/${cert}`, label: `Run the ${CERTS[cert].short} Gauge →` }];
+  }
+  if (cert && slug === `${cert}-gauge-upgrade`) {
+    return [systemLink(cert)];
+  }
   switch (slug) {
     case "fi2-guide-upgrade":
       return [deskLink("fi2")];
@@ -103,13 +114,24 @@ export function studyLinksFor(slug: string): { href: string; label: string }[] {
       // seam would refuse.
       return [
         { href: "/seat-assignment", label: "How your crew seats are assigned →" },
-        { href: "/officers", label: "For Officers & Departments →" },
+        { href: "/officers", label: "Officers & Departments →" },
       ];
     case "sprint":
       return [deskLink("fi2")];
     case "background-packet-builder":
       return [{ href: "/profile/background-packet", label: "Open your Background Packet Builder →" }];
     default:
+      if (p?.kind === "td_membership") {
+        // The membership's own door (Commerce Wiring Batch, Oct 28,
+        // 2026): the membership lives in the Training Division tab —
+        // its library links open the tab and the PLUS faces it
+        // contains, never a product shelf.
+        return [
+          { href: "/bureau/training-officer", label: "Open the Training Division →" },
+          { href: "/practice/fi2/sim", label: "Open the Timed Run →" },
+          { href: "/qotd/archive", label: "Open the QOTD archive →" },
+        ];
+      }
       if (p?.kind === "plus_term") {
         return [
           { href: "/practice/fi2/sim", label: "Open the Timed Run →" },
@@ -127,6 +149,8 @@ const KIND_TYPE: Record<string, LibraryItemType> = {
   crew: "Crew pack",
   sprint: "Cohort",
   tool: "Tool",
+  td_membership: "Membership",
+  gauge: "Diagnostic",
 };
 
 /**

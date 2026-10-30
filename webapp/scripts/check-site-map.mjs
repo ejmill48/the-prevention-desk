@@ -273,7 +273,6 @@ const unitSet = new Set(units);
 const disposition = new Map(); // unit -> "RULE detail" | "EXCLUDED class" | null
 function cover(unit) {
   if (disposition.has(unit)) return disposition.get(unit);
-  let result = null;
   const finish = (v) => {
     disposition.set(unit, v);
     return v;

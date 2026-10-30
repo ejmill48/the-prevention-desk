@@ -115,7 +115,7 @@ check(
   "gift fence regression: a normal packet stays giftable",
   G.isGiftableProduct("fi1-guide") === true,
 );
-check("catalog size = 45 (42 pre-existing + 2 diagnostic + 1 field-mode entry)", P.PRODUCTS.length === 45, `(${P.PRODUCTS.length})`);
+check("catalog size = 42 (47 − the 5 retired BYOB entries — Pricing Simplification Move 3, Oct 28, 2026)", P.PRODUCTS.length === 42, `(${P.PRODUCTS.length})`);
 
 console.log(`\ndiagnostic-enforcement harness: ${pass} pass / ${fail} fail`);
 process.exit(fail ? 1 : 0);

@@ -179,6 +179,40 @@ export async function budgetExceeded(
   return spent - evalSpent >= budgetMicro;
 }
 
+/**
+ * F-3 per-user cost read (Oct 29, 2026 — the build limb Review 002's
+ * F-4 metering finding named, carried as the stand-up sequence's
+ * per-user limb): what the tutor has spent on ONE named user this PT
+ * month, in cost_microcents. budgetExceeded above answers "what did
+ * everyone cost" against the pool; this answers "what did THIS
+ * profile cost" — the read the eval and oversight surfaces were
+ * missing (per-profile run accounting, the eval $15 line's eventual
+ * cap check, any single student's cost question).
+ *
+ * Placement: here, beside the pool read, because this module owns the
+ * budget window (ptMonthRange) and every budget consumer already
+ * reads through this seam. The ledger query beneath it is the
+ * store's per-profile read (store.ts sumCostBetweenForUser, the
+ * singular form of the F-3 set read). Meter discipline is S-5's,
+ * unchanged: a failing read throws TutorMeterError and propagates —
+ * no caller ever sees a partial figure presented as a total.
+ *
+ * This read moves no cap and no gate behavior: the $50 shared pool
+ * stands as the test-phase cap (seat adjudication, Oct 29, 2026),
+ * and F-2's eval-side $15 cap CHECK remains the sitting's activation
+ * act — this is the read that check will stand on.
+ */
+export async function userCostMicrocents(
+  store: {
+    sumCostBetweenForUser(fromIso: string, toIso: string, userId: string): Promise<number>;
+  },
+  userId: string,
+  now: Date = new Date(),
+): Promise<number> {
+  const { fromIso, toIso } = ptMonthRange(now);
+  return store.sumCostBetweenForUser(fromIso, toIso, userId);
+}
+
 // ---------- The Desk's day: America/Los_Angeles (spec §2.6) ----------
 
 const ptDayFmt = new Intl.DateTimeFormat("en-CA", {

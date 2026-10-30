@@ -78,6 +78,14 @@ export interface Profile {
   email: string;
   displayName: string;
   targetCerts: CertSlug[];
+  /** Welcome-flow creation-signal marker (migration 0054): the
+   *  instant the profile's one `Created Account` Klaviyo event was
+   *  claimed (lib/creation-signal.server.ts). SERVER BOOKKEEPING
+   *  ONLY — optional because rows written before the signal carry
+   *  none, and the browser-facing profile load does not select it;
+   *  the dev store round-trips it on its profile records so the
+   *  dev face's claim can persist it. Never a member surface. */
+  creationSignalAt?: string | null;
   /** In-development desk interest captured at signup (e.g.
    *  "hazmat-awareness") — a demand signal for desks with no products
    *  yet, distinct from cert targets. Null when none was given. */
@@ -148,7 +156,7 @@ export interface GrantRecord {
   slugsAlreadyActive: string[];
 }
 
-export type ProductKind = "packet" | "bundle" | "plus_term" | "crew" | "sprint" | "tool" | "diagnostic" | "field-mode";
+export type ProductKind = "packet" | "bundle" | "plus_term" | "crew" | "sprint" | "tool" | "diagnostic" | "field-mode" | "retake-reset" | "td_membership" | "gauge";
 
 export interface Product {
   slug: string;
@@ -158,8 +166,6 @@ export interface Product {
   price: number;
   /** Undiscounted comparison price in whole dollars, when the item is a deal. */
   list?: number;
-  /** PLUS-member price (10% off packets) in whole dollars, when applicable. */
-  plusPrice?: number;
   /** Cert this product belongs to, for per-cert items. */
   cert?: CertSlug;
   /** PLUS terms only: length of the term in days. */
@@ -256,6 +262,23 @@ export interface OrderRecord {
     reason: string;
     detail: string;
     picksRaw: string | null;
+  } | null;
+  /** Founding reservation detail (R-01 deposit test, Oct 28, 2026 —
+   *  lib/reservations.ts): present only on dev rows recorded under
+   *  the reservation statuses. slug is the RESERVATION slug
+   *  (reserve-<catalog slug>) — the deposit's own identity; the
+   *  row's productSlug stays the RESERVED catalog slug (the
+   *  orders.product_slug FK target, and the product the gate-off
+   *  balance act converts against). depositCents is the amount the
+   *  reservation arm verified; fullPriceCents is the founding price
+   *  held for the buyer (spec §1.2 — proof-step increases never
+   *  apply to a reservation honored at gate-off). Supabase rows
+   *  carry the same facts in raw (reservation /
+   *  reservation_slug / deposit_cents / full_price_cents). */
+  reservation?: {
+    slug: string;
+    depositCents: number;
+    fullPriceCents: number;
   } | null;
 }
 
@@ -374,6 +397,33 @@ export interface GradeReviewItem {
 }
 
 export type GradeMode = "sample" | "system" | "sim" | "simtaste" | "cite" | "inspection";
+
+/**
+ * The two HazMat desks (Q-4 corpus load, Oct 29, 2026). HazMat is NOT a
+ * CertSlug: the six-cert registry carries ruled surfaces a HazMat desk
+ * does not have (pinned sample packs, products, desk roads, worked
+ * samples), and extending the union would force content onto all of
+ * them. The HazMat banks live in lib/questions.ts under these desk keys
+ * — the same keys the desk routes, career record, and skill sheets use.
+ */
+export type HazmatDesk = "hazmat-awareness" | "hazmat-operations";
+
+/**
+ * The HazMat practice grade wire shape (POST /api/grade, mode "hazmat"
+ * — the inspection branch's precedent: its own payload, its own access
+ * rule, its own engine). Mirrors GradeResult's bank-mode fields; the
+ * run is member-free content, graded apart from the attempts store,
+ * whose records are CertSlug-typed.
+ */
+export interface HazmatGradeResult {
+  desk: HazmatDesk;
+  mode: "hazmat";
+  total: number;
+  correct: number;
+  pct: number; // 0–100 raw
+  domains: DomainScore[];
+  review: GradeReviewItem[];
+}
 
 /** One graded run, persisted server-side (public.attempts in production,
  *  the dev file store locally) so the profile can show real diagnostics —

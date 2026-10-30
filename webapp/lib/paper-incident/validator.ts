@@ -42,17 +42,66 @@ export interface ValidationReport {
   verdict: "CLEAN" | "FAILED" | "CLEAN_WITH_FLAGS";
 }
 
-type Pkg = Record<string, any>;
+/**
+ * The package shape the checks read. A package is untrusted input, so
+ * the CONTAINERS are typed (the arrays and nested objects the checks
+ * walk) while every LEAF stays `unknown`: the checks never trust a leaf
+ * — each is blank-tested, coerced with String(), compared against a
+ * set, or typeof-checked before use, exactly as the code below does.
+ * The one field typed at its format shape is governsConsiderationIds:
+ * V-5 iterates it undefensively (the code carries it as a string list,
+ * and a malformed value fails the run, as it always has).
+ * Fields a check reads defensively (optional chaining over possibly
+ * absent data) are optional here for the same reason.
+ */
+interface PkgFact { id?: unknown; text?: unknown }
+interface PkgTraffic {
+  line?: unknown; factIds?: unknown; trigger?: unknown;
+  delaySec?: unknown; mayday?: unknown; choiceId?: unknown;
+}
+interface PkgState { id?: unknown; kind?: unknown; traffic?: PkgTraffic[] }
+interface PkgEdge { from?: unknown; to?: unknown; via?: { choiceId?: unknown } | null }
+interface PkgConsideration { id?: unknown; text?: unknown; factIds?: unknown; floor?: unknown }
+interface PkgHook {
+  id?: unknown; standard?: unknown; pinpoint?: unknown;
+  absentByDesign?: unknown; governsConsiderationIds?: string[];
+}
+interface PkgElement { key?: unknown; id?: unknown; prompt?: unknown }
+interface PkgVariantElement { key?: unknown; additive?: unknown }
+interface PkgSurface { template?: unknown }
+interface Pkg {
+  id?: unknown; version?: unknown; class?: unknown; level?: unknown;
+  scene?: { factSheet?: PkgFact[] };
+  scaffold?: { elements?: PkgElement[] };
+  scaffoldVariants?: Array<{ elements?: PkgVariantElement[] }>;
+  states?: PkgState[];
+  edges?: PkgEdge[];
+  considerations?: PkgConsideration[];
+  hooks?: PkgHook[];
+  artifact?: { template?: unknown };
+  surfaces?: Record<string, PkgSurface | string>;
+  meta?: {
+    author?: unknown; doorId?: unknown;
+    imagery?: {
+      source?: unknown; rightsId?: unknown; sensitivityReviewer?: unknown;
+      makersLicense?: unknown; personsReleases?: unknown; marksLocationPermission?: unknown;
+    };
+    humanClearances?: Array<{ hitId?: unknown }>;
+    label?: { telemetryRuns?: unknown };
+    smePassRecordId?: unknown; validatorManifestId?: unknown;
+  };
+}
 
-function canonical(value: any): string {
+function canonical(value: unknown): string {
   if (value === null || typeof value !== "object") return JSON.stringify(value);
   if (Array.isArray(value)) return "[" + value.map(canonical).join(",") + "]";
-  const keys = Object.keys(value).sort();
-  return "{" + keys.map((k) => JSON.stringify(k) + ":" + canonical(value[k])).join(",") + "}";
+  const rec = value as Record<string, unknown>;
+  const keys = Object.keys(rec).sort();
+  return "{" + keys.map((k) => JSON.stringify(k) + ":" + canonical(rec[k])).join(",") + "}";
 }
 
 export function contentHash(pkg: Pkg): string {
-  const clone = JSON.parse(JSON.stringify(pkg));
+  const clone: Pkg = JSON.parse(JSON.stringify(pkg));
   if (clone.meta) {
     delete clone.meta.smePassRecordId;
     delete clone.meta.validatorManifestId;
@@ -60,13 +109,13 @@ export function contentHash(pkg: Pkg): string {
   return createHash("sha256").update(canonical(clone)).digest("hex");
 }
 
-const isBlank = (v: any) =>
+const isBlank = (v: unknown) =>
   v === undefined || v === null || (typeof v === "string" && v.trim() === "") ||
   (Array.isArray(v) && v.length === 0);
 
 /* ---------------- V-1 Completeness ---------------- */
 function v1(pkg: Pkg, out: Finding[]) {
-  const req: Array<[string, any]> = [
+  const req: Array<[string, unknown]> = [
     ["id", pkg.id], ["version", pkg.version], ["class", pkg.class], ["level", pkg.level],
     ["scene.factSheet", pkg.scene?.factSheet], ["scaffold.elements", pkg.scaffold?.elements],
     ["states", pkg.states], ["considerations", pkg.considerations],
@@ -86,7 +135,7 @@ function v1(pkg: Pkg, out: Finding[]) {
   if (!Array.isArray(pkg.edges)) {
     out.push({ check: "V-1", level: "FAIL", path: "edges", message: "edges list absent" });
   }
-  (pkg.scene?.factSheet ?? []).forEach((f: any, i: number) => {
+  (pkg.scene?.factSheet ?? []).forEach((f, i) => {
     if (isBlank(f?.id) || isBlank(f?.text))
       out.push({ check: "V-1", level: "FAIL", path: `scene.factSheet[${i}]`, message: "fact entry needs id + text" });
   });
@@ -95,16 +144,16 @@ function v1(pkg: Pkg, out: Finding[]) {
 /* ---------------- V-2 Fact + citation integrity ---------------- */
 function learnerTexts(pkg: Pkg): Array<[string, string]> {
   const texts: Array<[string, string]> = [];
-  (pkg.considerations ?? []).forEach((c: any, i: number) => texts.push([`considerations[${i}].text`, String(c?.text ?? "")]));
-  (pkg.states ?? []).forEach((s: any, i: number) =>
-    (s?.traffic ?? []).forEach((t: any, j: number) => texts.push([`states[${i}].traffic[${j}].line`, String(t?.line ?? "")])));
-  (pkg.scaffold?.elements ?? []).forEach((e: any, i: number) => texts.push([`scaffold.elements[${i}].prompt`, String(e?.prompt ?? "")]));
+  (pkg.considerations ?? []).forEach((c, i) => texts.push([`considerations[${i}].text`, String(c?.text ?? "")]));
+  (pkg.states ?? []).forEach((s, i) =>
+    (s?.traffic ?? []).forEach((t, j) => texts.push([`states[${i}].traffic[${j}].line`, String(t?.line ?? "")])));
+  (pkg.scaffold?.elements ?? []).forEach((e, i) => texts.push([`scaffold.elements[${i}].prompt`, String(e?.prompt ?? "")]));
   return texts;
 }
 
 function v2(pkg: Pkg, out: Finding[]) {
-  const factIds = new Set((pkg.scene?.factSheet ?? []).map((f: any) => f.id));
-  const citeFact = (ids: any, path: string) => {
+  const factIds = new Set((pkg.scene?.factSheet ?? []).map((f) => f.id));
+  const citeFact = (ids: unknown, path: string) => {
     if (!Array.isArray(ids) || ids.length === 0) {
       out.push({ check: "V-2", level: "FAIL", path, message: "structured learner-facing claim carries no fact-sheet trace (factIds)" });
       return;
@@ -113,11 +162,11 @@ function v2(pkg: Pkg, out: Finding[]) {
       if (!factIds.has(id)) out.push({ check: "V-2", level: "FAIL", path, message: `factId "${id}" not in the fact sheet` });
     }
   };
-  (pkg.considerations ?? []).forEach((c: any, i: number) => citeFact(c?.factIds, `considerations[${i}].factIds`));
-  (pkg.states ?? []).forEach((s: any, i: number) =>
-    (s?.traffic ?? []).forEach((t: any, j: number) => citeFact(t?.factIds, `states[${i}].traffic[${j}].factIds`)));
+  (pkg.considerations ?? []).forEach((c, i) => citeFact(c?.factIds, `considerations[${i}].factIds`));
+  (pkg.states ?? []).forEach((s, i) =>
+    (s?.traffic ?? []).forEach((t, j) => citeFact(t?.factIds, `states[${i}].traffic[${j}].factIds`)));
   const hookStandards = new Set<string>();
-  (pkg.hooks ?? []).forEach((h: any, i: number) => {
+  (pkg.hooks ?? []).forEach((h, i) => {
     const hasPin = !isBlank(h?.pinpoint);
     if (!hasPin && h?.absentByDesign !== true) {
       out.push({ check: "V-2", level: "FAIL", path: `hooks[${i}]`, message: "hook carries neither a pinpoint nor the absent-by-design marker (the Registry Rule: pinpoint or absent, never decorative)" });
@@ -137,30 +186,30 @@ function v2(pkg: Pkg, out: Finding[]) {
 
 /* ---------------- V-3 State machine + level shape ---------------- */
 function v3(pkg: Pkg, out: Finding[]) {
-  const states: any[] = pkg.states ?? [];
-  const edges: any[] = pkg.edges ?? [];
-  const ids = new Set(states.map((s) => s.id));
+  const states: PkgState[] = pkg.states ?? [];
+  const edges: PkgEdge[] = pkg.edges ?? [];
+  const ids = new Set<unknown>(states.map((s) => s.id));
   const initials = states.filter((s) => s.kind === "initial");
   if (initials.length !== 1) {
     out.push({ check: "V-3", level: "FAIL", path: "states", message: `exactly one initial state required; found ${initials.length}` });
     return;
   }
   if (states.length > 12) out.push({ check: "V-3", level: "FAIL", path: "states", message: `v1 bound is 12 states; found ${states.length}` });
-  const adj = new Map<string, string[]>();
-  edges.forEach((e: any, i: number) => {
+  const adj = new Map<unknown, unknown[]>();
+  edges.forEach((e, i) => {
     if (!ids.has(e?.from) || !ids.has(e?.to)) {
       out.push({ check: "V-3", level: "FAIL", path: `edges[${i}]`, message: "edge references an unknown state" });
       return;
     }
     adj.set(e.from, [...(adj.get(e.from) ?? []), e.to]);
   });
-  const seen = new Set<string>([initials[0].id]);
-  const queue = [initials[0].id];
+  const seen = new Set<unknown>([initials[0].id]);
+  const queue: unknown[] = [initials[0].id];
   while (queue.length) {
     const cur = queue.shift()!;
     for (const nxt of adj.get(cur) ?? []) if (!seen.has(nxt)) { seen.add(nxt); queue.push(nxt); }
   }
-  states.forEach((s: any, i: number) => {
+  states.forEach((s, i) => {
     if (!seen.has(s.id)) out.push({ check: "V-3", level: "FAIL", path: `states[${i}]`, message: `state "${s.id}" unreachable from the initial state` });
     if (s.kind !== "debrief" && !(adj.get(s.id)?.length)) {
       out.push({ check: "V-3", level: "FAIL", path: `states[${i}]`, message: `state "${s.id}" lacks an exit and is not a debrief state` });
@@ -169,22 +218,22 @@ function v3(pkg: Pkg, out: Finding[]) {
   // every state can reach a debrief state (reverse reachability)
   const debriefs = states.filter((s) => s.kind === "debrief").map((s) => s.id);
   if (debriefs.length === 0) out.push({ check: "V-3", level: "FAIL", path: "states", message: "no debrief state — every path must terminate in debrief" });
-  const radj = new Map<string, string[]>();
-  edges.forEach((e: any) => { if (ids.has(e?.from) && ids.has(e?.to)) radj.set(e.to, [...(radj.get(e.to) ?? []), e.from]); });
-  const canDebrief = new Set<string>(debriefs);
-  const q2 = [...debriefs];
+  const radj = new Map<unknown, unknown[]>();
+  edges.forEach((e) => { if (ids.has(e?.from) && ids.has(e?.to)) radj.set(e.to, [...(radj.get(e.to) ?? []), e.from]); });
+  const canDebrief = new Set<unknown>(debriefs);
+  const q2: unknown[] = [...debriefs];
   while (q2.length) { const cur = q2.shift()!; for (const prev of radj.get(cur) ?? []) if (!canDebrief.has(prev)) { canDebrief.add(prev); q2.push(prev); } }
-  states.forEach((s: any, i: number) => {
+  states.forEach((s, i) => {
     if (!canDebrief.has(s.id)) out.push({ check: "V-3", level: "FAIL", path: `states[${i}]`, message: `no path from "${s.id}" reaches a debrief state` });
   });
   // traffic triggers (§3.9)
   let trafficCount = 0; let mayday = false;
-  const choiceIds = new Set(edges.map((e: any) => e?.via?.choiceId).filter(Boolean));
-  states.forEach((s: any, i: number) => (s?.traffic ?? []).forEach((t: any, j: number) => {
+  const choiceIds = new Set(edges.map((e) => e?.via?.choiceId).filter(Boolean));
+  states.forEach((s, i) => (s?.traffic ?? []).forEach((t, j) => {
     trafficCount++;
     if (t?.mayday === true) mayday = true;
     const path = `states[${i}].traffic[${j}]`;
-    if (!["on-entry", "after-delay", "on-decision"].includes(t?.trigger)) {
+    if (!([ "on-entry", "after-delay", "on-decision" ] as unknown[]).includes(t?.trigger)) {
       out.push({ check: "V-3", level: "FAIL", path, message: "traffic line declares no §3.9 trigger (on-entry · after-delay · on-decision)" });
     } else if (t.trigger === "after-delay" && !(typeof t.delaySec === "number" && t.delaySec > 0)) {
       out.push({ check: "V-3", level: "FAIL", path, message: "after-delay trigger requires a positive delaySec" });
@@ -223,7 +272,7 @@ function v4(pkg: Pkg, out: Finding[]) {
   const texts = learnerTexts(pkg);
   texts.push(["artifact.template", String(pkg.artifact?.template ?? "")]);
   (pkg.surfaces ? Object.entries(pkg.surfaces) : []).forEach(([k, v]) =>
-    texts.push([`surfaces.${k}`, String((v as any)?.template ?? v ?? "")]));
+    texts.push([`surfaces.${k}`, String((typeof v === "object" ? v?.template : undefined) ?? v ?? "")]));
   for (const [path, raw] of texts) {
     // The §1 boundary sentence is REQUIRED text and itself says "not a
     // qualification" — it is exempt from the claim scan, verbatim only.
@@ -238,25 +287,27 @@ function v4(pkg: Pkg, out: Finding[]) {
   }
   if (pkg.surfaces) {
     for (const face of ["header", "traffic", "scaffold", "reveal"]) {
-      const t = String(pkg.surfaces[face]?.template ?? pkg.surfaces[face] ?? "");
+      const faceVal = pkg.surfaces[face];
+      const t = String((typeof faceVal === "object" ? faceVal?.template : undefined) ?? faceVal ?? "");
       if (!t.includes(BOUNDARY_MARKER)) {
         out.push({ check: "V-4", level: "FAIL", path: `surfaces.${face}`, message: "session-surface template lacks the boundary statement" });
       }
     }
-    const reveal = String(pkg.surfaces.reveal?.template ?? pkg.surfaces.reveal ?? "");
+    const revealVal = pkg.surfaces.reveal;
+    const reveal = String((typeof revealVal === "object" ? revealVal?.template : undefined) ?? revealVal ?? "");
     if (!/standards basis/i.test(reveal)) {
       out.push({ check: "V-4", level: "FAIL", path: "surfaces.reveal", message: "reveal template lacks its standards-basis block" });
     }
   }
-  const logicBlob = JSON.stringify({ edges: pkg.edges ?? [], states: (pkg.states ?? []).map((s: any) => ({ id: s.id, kind: s.kind })) });
+  const logicBlob = JSON.stringify({ edges: pkg.edges ?? [], states: (pkg.states ?? []).map((s) => ({ id: s.id, kind: s.kind })) });
   if (VOICE_GRADING.test(logicBlob)) out.push({ check: "V-4", level: "FAIL", path: "package logic", message: "package logic references voice/accent/speech grading" });
 }
 
 /* ---------------- V-5 Balance lint (FLAG only) ---------------- */
 function v5(pkg: Pkg, out: Finding[]) {
-  const governed = new Map<string, string>();
-  (pkg.hooks ?? []).forEach((h: any) => (h?.governsConsiderationIds ?? []).forEach((cid: string) => governed.set(cid, h.id)));
-  (pkg.considerations ?? []).forEach((c: any, i: number) => {
+  const governed = new Map<unknown, unknown>();
+  (pkg.hooks ?? []).forEach((h) => (h?.governsConsiderationIds ?? []).forEach((cid: string) => governed.set(cid, h.id)));
+  (pkg.considerations ?? []).forEach((c, i) => {
     if (c?.id && governed.has(c.id) && c.floor !== true) {
       out.push({ check: "V-5", level: "FLAG", path: `considerations[${i}]`, message: `consideration governed by hook "${governed.get(c.id)}" carries no floor marker — flagged for the SME pass (the validator flags; only the pass judges balance)` });
     }
@@ -270,13 +321,13 @@ const IDENTIFIER_PATTERNS: Array<[RegExp, string]> = [
 ];
 function v6(pkg: Pkg, out: Finding[]) {
   const img = pkg.meta?.imagery ?? {};
-  for (const field of ["source", "makersLicense", "personsReleases", "marksLocationPermission", "sensitivityReviewer"]) {
+  for (const field of ["source", "makersLicense", "personsReleases", "marksLocationPermission", "sensitivityReviewer"] as const) {
     if (isBlank(img[field])) out.push({ check: "V-6", level: "FAIL", path: `meta.imagery.${field}`, message: "imagery rights enumeration incomplete (§5: documented rights means the full enumeration on EVERY route)" });
   }
   if (!isBlank(img.sensitivityReviewer) && img.sensitivityReviewer === pkg.meta?.author) {
     out.push({ check: "V-6", level: "FAIL", path: "meta.imagery.sensitivityReviewer", message: "sensitivity reviewer must differ from the package's author (§5 gate)" });
   }
-  const cleared = new Set<string>((pkg.meta?.humanClearances ?? []).map((c: any) => c?.hitId));
+  const cleared = new Set<unknown>((pkg.meta?.humanClearances ?? []).map((c) => c?.hitId));
   for (const [path, text] of learnerTexts(pkg)) {
     for (const [re, label] of IDENTIFIER_PATTERNS) {
       const m = text.match(re);
@@ -299,9 +350,9 @@ function v7(pkg: Pkg, out: Finding[]) {
 
 /* ---------------- V-8 Scaffold-variant mapping (§9.1) ---------------- */
 function v8(pkg: Pkg, out: Finding[]) {
-  const canonical = new Set((pkg.scaffold?.elements ?? []).map((e: any) => e.key ?? e.id));
-  (pkg.scaffoldVariants ?? []).forEach((v: any, i: number) => {
-    (v?.elements ?? []).forEach((el: any, j: number) => {
+  const canonical = new Set((pkg.scaffold?.elements ?? []).map((e) => e.key ?? e.id));
+  (pkg.scaffoldVariants ?? []).forEach((v, i) => {
+    (v?.elements ?? []).forEach((el, j) => {
       const key = el?.key;
       if (!key) { out.push({ check: "V-8", level: "FAIL", path: `scaffoldVariants[${i}].elements[${j}]`, message: "variant element carries no key" }); return; }
       if (!canonical.has(key) && el.additive !== true) {

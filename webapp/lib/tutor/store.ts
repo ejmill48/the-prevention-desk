@@ -54,6 +54,12 @@ export interface TutorStore {
    *  TutorMeterError — never a silent partial total. An empty userIds
    *  list is 0 without a query. */
   sumCostBetweenForUsers(fromIso: string, toIso: string, userIds: string[]): Promise<number>;
+  /** Singular twin of sumCostBetweenForUsers (F-3 per-user read,
+   *  Oct 29, 2026): the named profile's own cost_microcents sum over
+   *  [fromIso, toIso) — the read the eval + oversight surfaces ask
+   *  for one profile at a time. Same S-5 discipline as the set read:
+   *  a failed read throws TutorMeterError, never a silent partial. */
+  sumCostBetweenForUser(fromIso: string, toIso: string, userId: string): Promise<number>;
   /** Account deletion: remove every conversation, message, and usage row
    *  belonging to the given users. The shared explanation cache is NOT
    *  user data (it is keyed by question, generated once for everyone) and
@@ -428,6 +434,14 @@ class SupabaseTutorStore implements TutorStore {
       from += 1000;
     }
     return total;
+  }
+
+  async sumCostBetweenForUser(fromIso: string, toIso: string, userId: string): Promise<number> {
+    // F-3 per-user read (Oct 29, 2026): the singular form delegates to
+    // the set read above so the paging loop and its S-5 fail-loud
+    // discipline (TutorMeterError on any failed page, never a silent
+    // partial) exist in exactly one place.
+    return this.sumCostBetweenForUsers(fromIso, toIso, [userId]);
   }
 
   async deleteUserData(
@@ -820,6 +834,13 @@ class DevTutorStore implements TutorStore {
     return db.messages
       .filter((m) => users.has(m.userId) && m.createdAt >= fromIso && m.createdAt < toIso)
       .reduce((a, m) => a + m.costMicrocents, 0);
+  }
+
+  async sumCostBetweenForUser(fromIso: string, toIso: string, userId: string): Promise<number> {
+    // F-3 per-user read (Oct 29, 2026): the singular form delegates to
+    // the set read above — same loud load, same contract (a number,
+    // or a TutorMeterError, never a silent partial).
+    return this.sumCostBetweenForUsers(fromIso, toIso, [userId]);
   }
 
   async deleteUserData(

@@ -31,8 +31,10 @@
  *      coaching = 0; coaching carries NO score/band/verdict keys
  *      at any depth; every note quote is a verbatim substring of
  *      the corrected transcript; coaching labeled "AI coaching"
- *      with the FIXTURE criteria version (rig-only seam); coaching
- *      absent for a declined transcript (state no_transcript);
+ *      with the PASSED criteria version (ob-criteria-1 — the
+ *      installed set precedes the rig-only fixture seam, even in
+ *      the seam-on boot); coaching absent for a declined
+ *      transcript (state no_transcript);
  *      DETERMINISM PAIR — the same transcript + question yields
  *      byte-identical coaching blocks modulo generatedAt.
  *   7. Consent gate: upload refused (403) without a stamp and
@@ -45,10 +47,12 @@
  *      source always renders the question as text and every
  *      control is a native button. (DOM half: the drive.)
  *
- *   Reservation 2 proof: a third boot WITHOUT the fixture-criteria
- *   seam answers coaching requests with state "awaiting_criteria"
- *   — no member-reachable path scores against unapproved criteria.
- *   ACTIVE_COACHING_CRITERIA ships null (unit phase).
+ *   D-OB-2 activation conformance (the Reservation 2 machinery,
+ *   activated Oct 28, 2026): ACTIVE_COACHING_CRITERIA carries the
+ *   PASSED set (unit phase); a third boot WITHOUT the
+ *   fixture-criteria seam generates coaching under that set alone
+ *   — no member-reachable path scores against unapproved criteria,
+ *   because the passed set is the only criteria that operate.
  *
  * Prereq: `npm run build` has run. Usage:
  *   TMPDIR=<on-disk> node scripts/recordings-audit.mjs
@@ -160,7 +164,17 @@ console.log("== Phase 1: recordings pure unit ==");
       rec.PRACTICE_QUESTIONS[0].id === "obp-01" && rec.PRACTICE_QUESTIONS[11].id === "obp-12",
       "unit: practice ids minted obp-01…obp-12 over pool order",
     );
-    check(rec.ACTIVE_COACHING_CRITERIA === null, "unit: ACTIVE_COACHING_CRITERIA ships null (Reservation 2)");
+    check(
+      rec.ACTIVE_COACHING_CRITERIA !== null && typeof rec.ACTIVE_COACHING_CRITERIA === "object",
+      "unit: ACTIVE_COACHING_CRITERIA carries the passed set (D-OB-2 activated)",
+    );
+    check(rec.ACTIVE_COACHING_CRITERIA.version === "ob-criteria-1", "unit: active criteria version is ob-criteria-1");
+    check(rec.ACTIVE_COACHING_CRITERIA.status === "passed", "unit: active criteria status is passed");
+    check(
+      rec.ACTIVE_COACHING_CRITERIA.blocks === rec.COACHING_CRITERIA_PROPOSED.blocks &&
+        rec.ACTIVE_COACHING_CRITERIA.listenFor === rec.COACHING_CRITERIA_PROPOSED.listenFor,
+      "unit: active set's blocks + listenFor ARE the proposed set's own arrays (byte-identical by reference)",
+    );
     check(
       rec.COACHING_CRITERIA_PROPOSED.status === "proposed" && rec.COACHING_CRITERIA_PROPOSED.blocks.length === 3,
       "unit: proposed criteria present as data, status proposed",
@@ -505,14 +519,15 @@ try {
   const listB = await call("GET", "/api/member/recordings", asUser(b));
   check(listB.data.recordings.length === 0, "isolation: B's shelf is empty (A's recordings invisible)");
 
-  // Coaching (battery 6) under the FIXTURE criteria seam
+  // Coaching (battery 6) — fixture seam ON, but the installed
+  // passed set precedes it (resolveActiveCriteria order)
   const coach1 = await call("POST", `/api/member/recordings/${rec1}/coaching`, asUser(a));
-  check(coach1.status === 200 && coach1.data.state === "generated", "coaching generates under fixture criteria (rig seam)");
+  check(coach1.status === 200 && coach1.data.state === "generated", "coaching generates under the passed criteria (fixture seam shadowed)");
   const coaching = coach1.data.coaching;
   check(coaching && coaching.label === "AI coaching", "coaching block labeled 'AI coaching'");
   check(
-    coaching && coaching.criteriaVersion === "fixture-ob-criteria-0",
-    "coaching brands the FIXTURE criteria version (never mistaken for passed criteria)",
+    coaching && coaching.criteriaVersion === "ob-criteria-1",
+    "coaching brands the PASSED criteria version — the installed set precedes the fixture seam, even with the seam on",
   );
   const noteTexts = (coaching?.blocks || []).flatMap((bl) => bl.notes.map((n) => n.text));
   check(noteTexts.length > 0, "coaching carries notes");
@@ -698,7 +713,7 @@ try {
   const reUp = await call("POST", "/api/member/recordings", { ...asUser(c), form: takeForm(webmBytes()) });
   check(reUp.status === 200, "battery 7: re-stamping the current version re-opens uploads");
 
-  /* ---- Boot 3: fixture seam OFF — Reservation 2's member-reachable proof ---- */
+  /* ---- Boot 3: fixture seam OFF — the passed set is the only criteria road ---- */
   await stopServer(server);
   server = null;
   await assertPortSilent(PORT, "recordings boot 2");
@@ -706,10 +721,15 @@ try {
   const up3boot = await waitReady(BASE);
   check(up3boot, "boot 3: server reboots without the fixture-criteria seam");
   assertBootIdentity(server, up3boot, "recordings boot 3");
-  const awaiting = await call("POST", `/api/member/recordings/${rec1}/coaching`, asUser(a));
+  const seamOff = await call("POST", `/api/member/recordings/${rec1}/coaching`, asUser(a));
   check(
-    awaiting.status === 200 && awaiting.data.state === "awaiting_criteria",
-    "Reservation 2: with no passed criteria, coaching answers awaiting_criteria — nothing is scored",
+    seamOff.status === 200 && seamOff.data.state === "generated" &&
+      seamOff.data.coaching?.criteriaVersion === "ob-criteria-1",
+    "D-OB-2 activated: with the fixture seam off, coaching generates under the passed set (ob-criteria-1) — the only criteria that operate",
+  );
+  check(
+    seamOff.data.state !== "awaiting_criteria",
+    "no awaiting_criteria on the seam-off path — the passed set answers",
   );
 
   /* ---- Account deletion (battery 4, second half) ---- */

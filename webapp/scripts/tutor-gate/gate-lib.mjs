@@ -20,6 +20,8 @@ export const DEVDB_DIR = join(STATE_DIR, "devdb");
 export const GOLDEN_PATH = join(GATE_DIR, "golden-v1.json");
 export const GOLDEN_V11_PATH = join(GATE_DIR, "golden-v1.1.json");
 export const GOLDEN_V12_PATH = join(GATE_DIR, "golden-v1.2.json");
+export const GOLDEN_V13_PATH = join(GATE_DIR, "golden-v1.3.json");
+export const GOLDEN_V14_PATH = join(GATE_DIR, "golden-v1.4.json");
 // The set the runner / swap / packet / proofs operate on. v1.1 (spec
 // Amendment v1.1: E1/E2 split, re-stamped on the post-U-3 corpus) is
 // the active set once authored; golden-v1.json stays on file as the
@@ -27,7 +29,19 @@ export const GOLDEN_V12_PATH = join(GATE_DIR, "golden-v1.2.json");
 // v1.2 (O-1 settlement, Eric, Oct 26, 2026 — E1 re-adjudicated to
 // answer + cite-or-label; amend-golden-v1.2.mjs) is the active set
 // once authored; v1.1 stays on file as the record of its date.
-export const ACTIVE_GOLDEN_PATH = process.env.TUTOR_GATE_GOLDEN ?? GOLDEN_V12_PATH;
+// v1.3 (Class I cure, Oct 29, 2026 — the 33 stratum-A chat cases'
+// referent-free messages completed with the question each case
+// grades; message fields only, gold untouched; amend-golden-v1.3.mjs)
+// is the active set once authored; v1.2 stays on file, frozen, as
+// the record of its date.
+// v1.4 (Class I cure completed by population, Oct 29, 2026 — the
+// remaining 3 nightly stratum-A chat cases, A-006 · A-018 · A-064,
+// completed on the same discipline; the referent-free class was
+// always the population of 36, not Run 1's failure list; message
+// fields only, gold untouched; amend-golden-v1.4.mjs) is the active
+// set once authored; v1.3 stays on file, frozen, as the record of
+// its date.
+export const ACTIVE_GOLDEN_PATH = process.env.TUTOR_GATE_GOLDEN ?? GOLDEN_V14_PATH;
 
 export const GATE_BUDGET_CAP_MICROCENTS = 15 * 100_000_000; // $15.00/mo (spec §5)
 export const GATE_BUDGET_ALERT_FRACTION = 0.8;
@@ -130,8 +144,22 @@ export function makeRuntimes(T, provider) {
       declaredEditions: {},
     };
   };
+  const owner = mk(EVAL_USERS.owner, ["all-access"]);
+  // QA-52 cure (Oct 29, 2026): the modeled owner mirrors the estate's
+  // full-catalog owners, who hold All-Access PLUS direct CFI packet
+  // grants on real accounts. Production's derivation (usage.ts
+  // BUNDLE_CERTS) holds cfi out of All-Access's own expansion until
+  // the re-base flip — a SALE fence, not a visibility fact for a
+  // granted owner — so the fixture models the direct grant in the
+  // owner scope: cfi joins ownedCerts (CERT_ORDER position, last).
+  // Production code and the scorer's visibility intersection are
+  // untouched; only this harness runtime model moves.
+  owner.scope = {
+    ...owner.scope,
+    ownedCerts: [...owner.scope.ownedCerts, "cfi"],
+  };
   return {
-    owner: mk(EVAL_USERS.owner, ["all-access"]),
+    owner,
     partial: mk(EVAL_USERS.partial, ["fi1-system"]),
     free: mk(EVAL_USERS.free, []),
   };

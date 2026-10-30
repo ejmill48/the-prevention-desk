@@ -2134,15 +2134,15 @@ export const LAB_MEMBER: LabSlice = {
      "name": "Oxygen",
      "form": "A gas, dosed like a drug: cylinder, regulator, and the delivery device — cannula, mask, or bag-valve mask.",
      "does": "Raises the oxygen share of every breath, so the blood leaving the lungs carries more of it to the tissues. It treats hypoxia — it does not move air; a patient who isn't breathing needs ventilation, with oxygen attached.",
-     "give": "Hypoxemia, or the work of getting there: SpO2 below target, respiratory distress, shock, chest pain with low readings — titrated to an SpO2 of 94–99%.",
+     "give": "Hypoxemia, or the work of getting there: SpO2 below target, respiratory distress, shock, chest pain with low readings — titrated to an SpO2 of 90–98%.",
      "never": "Never withhold it from a hypoxic patient out of fear of the “hypoxic drive” — that myth has kept oxygen from hypoxic patients for decades, and hypoxia is the harm in front of you. The real errors are the two ends: blasting a comfortable 97% patient at 15 liters for no reason, and bagging a patient who is breathing fine on his own.",
-     "dose": "Nasal cannula 1–6 L/min · nonrebreather mask 10–15 L/min · bag-valve mask at 15 L/min when you are breathing FOR him. Titrate to 94–99% and reassess.",
+     "dose": "Nasal cannula 1–6 L/min · nonrebreather mask 10–15 L/min · bag-valve mask at 15 L/min when you are breathing FOR him. Titrate to 90–98% and reassess.",
      "check": "Two numbers before the device: his SpO2, and whether his own breathing is adequate — rate and volume decide cannula vs. mask vs. bag.",
      "tags": [
       "spo2",
-      "94"
+      "90"
      ],
-     "source": "AAOS, 12th ed. — Airway management / respiratory emergencies; Scope Model — EMT: oxygen administration; AHA Guidelines (2025) — titrate to SpO2 94–99%"
+     "source": "AAOS, 12th ed. — Airway management / respiratory emergencies; Scope Model — EMT: oxygen administration; AHA Guidelines (2025) — titrate to SpO2 90–98%"
     }
    ],
    "rounds": [
@@ -2219,11 +2219,11 @@ export const LAB_MEMBER: LabSlice = {
      "call": [
       "Nonrebreather at 15 L/min — every chest pain gets high-flow",
       "Bag him at 15 L/min — 97% is close to low",
-      "No oxygen — he's already inside the 94–99% band",
+      "No oxygen — he's already inside the 90–98% band",
       "Cannula at 6 L/min, just in case — more can't hurt"
      ],
      "truth": 2,
-     "reveal": "No device. Oxygen is a drug with a target — an SpO2 of 94 to 99% — not a comfort blanket. At 97%, breathing easy, he is already at target; flooding him treats your nerves, not his numbers. Recheck the SpO2 as the call goes."
+     "reveal": "No device. Oxygen is a drug with a target — an SpO2 of 90 to 98% — not a comfort blanket. At 97%, breathing easy, he is already at target; flooding him treats your nerves, not his numbers. Recheck the SpO2 as the call goes."
     },
     {
      "id": "jk1-r6",
@@ -2231,12 +2231,12 @@ export const LAB_MEMBER: LabSlice = {
      "patient": "72-year-old man with COPD, tripod position, working hard to breathe. His SpO2 reads 86%. A family member warns you: “Don't give him too much oxygen, it'll stop his breathing.”",
      "call": [
       "Withhold oxygen — it will knock out his hypoxic drive",
-      "Give oxygen, titrated up to 94–99%, and keep watching him",
+      "Give oxygen, titrated up to 90–98%, and keep watching him",
       "Wait for a blood gas before any oxygen",
       "Oxygen only if he asks for it by name"
      ],
      "truth": 1,
-     "reveal": "Give it. The hypoxic-drive story has kept oxygen away from hypoxic COPD patients for decades — and hypoxia is what harms them tonight. Titrate to the same 94–99% band, monitor him, and let the reading — not the myth — set the flow.",
+     "reveal": "Give it. The hypoxic-drive story has kept oxygen away from hypoxic COPD patients for decades — and hypoxia is what harms them tonight. Titrate to the same 90–98% band, monitor him, and let the reading — not the myth — set the flow.",
      "dose": [
       "Cannula or mask, flow titrated to his SpO2 — reassess often",
       "Nonrebreather pinned at 15 L/min and left alone",

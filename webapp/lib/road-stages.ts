@@ -71,8 +71,8 @@ export const ROAD_STAGES: RoadStage[] = [
     ],
     doors: [
       { href: "/profile/practice-application", label: "📝 Practice application — get judged & corrected →" },
-      { href: "/profession/success/resume", label: "📄 Resume & the Application Packet →" },
-      { href: "/profession/success/watch-outs", label: "⚠️ Watch-Outs →" },
+      { href: "/profile/success/resume", label: "📄 Resume & the Application Packet →" },
+      { href: "/profile/success/watch-outs", label: "⚠️ Watch-Outs →" },
     ],
   },
   {
@@ -108,8 +108,8 @@ export const ROAD_STAGES: RoadStage[] = [
       "Where a testing service is used, test once and send your score to every department you're serious about.",
     ],
     doors: [
-      { href: "/profession/success/hiring-road/physical", label: "Next stage: Physical (CPAT/PAT) →" },
-      { href: "/profession/success/hiring-road", label: "🛣️ Back to The Road In →" },
+      { href: "/profile/success/hiring-road/physical", label: "Next stage: Physical (CPAT/PAT) →" },
+      { href: "/profile/success/hiring-road", label: "🛣️ Back to The Road In →" },
     ],
   },
   {
@@ -146,7 +146,7 @@ export const ROAD_STAGES: RoadStage[] = [
     ],
     doors: [
       { href: "/cadet/academy", label: "🎓 Going to the Academy? →" },
-      { href: "/profession/success/hiring-road/background-investigation", label: "Next stage: Background investigation →" },
+      { href: "/profile/success/hiring-road/background-investigation", label: "Next stage: Background investigation →" },
     ],
   },
   {
@@ -183,8 +183,8 @@ export const ROAD_STAGES: RoadStage[] = [
     ],
     doors: [
       { href: "/profile/practice-application", label: "📝 Practice application — the disclosure questions, judged →" },
-      { href: "/profession/success/resume", label: "📄 Resume & the Application Packet →" },
-      { href: "/profession/success/hiring-road/oral-board", label: "Next stage: Oral board →" },
+      { href: "/profile/success/resume", label: "📄 Resume & the Application Packet →" },
+      { href: "/profile/success/hiring-road/oral-board", label: "Next stage: Oral board →" },
       { href: "/profile/background-packet", label: "🗂️ Background Packet Builder ($45) — organize the real packet in your private record →" },
     ],
   },
@@ -221,8 +221,8 @@ export const ROAD_STAGES: RoadStage[] = [
       "Research this department specifically: its stations, its call mix, its community.",
     ],
     doors: [
-      { href: "/profession/success/interviews", label: "🎤 Interviews — the Oral Board (prep home) →" },
-      { href: "/profession/success/hiring-road/conditional-offer", label: "Next stage: Conditional offer → academy → probation →" },
+      { href: "/profile/success/interviews", label: "🎤 Interviews — the Oral Board (prep home) →" },
+      { href: "/profile/success/hiring-road/conditional-offer", label: "Next stage: Conditional offer → academy → probation →" },
     ],
   },
   {
@@ -259,7 +259,7 @@ export const ROAD_STAGES: RoadStage[] = [
     doors: [
       { href: "/cadet/academy", label: "🎓 Going to the Academy? →" },
       { href: "/cadet/emt-class", label: "🚑 EMT Class Coming Up? →" },
-      { href: "/profession/success/hiring-road/long-middle", label: "Next: The long middle →" },
+      { href: "/profile/success/hiring-road/long-middle", label: "Next: The long middle →" },
     ],
   },
   {
@@ -295,7 +295,7 @@ export const ROAD_STAGES: RoadStage[] = [
     ],
     doors: [
       { href: "/profile/practice-application", label: "📝 Practice application — run it again →" },
-      { href: "/profession/success", label: "Set Yourself Up for Success — home →" },
+      { href: "/profile/success", label: "Set Yourself Up for Success — home →" },
     ],
   },
 ];

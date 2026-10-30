@@ -8,10 +8,6 @@
  *             (the *-system-upgrade SKUs at $69 · fi2-guide-upgrade at
  *             $39), else the composed price of the unowned remainder
  *             for bundle targets (Track / All-Access), else absent.
- *  - PLUS   = the catalogue plusPrice where the SKU carries one; the
- *             member-facing PLUS figures (discount % / window months)
- *             derive from the member's own PLUS state at payload time
- *             and are attached by the payload builder, not here.
  */
 import { PRODUCTS } from "./products";
 
@@ -24,7 +20,6 @@ export interface PriceFigure {
 export interface ResolvedSkuPrice {
   base?: PriceFigure;
   ladder?: PriceFigure;
-  plusUnitCents?: number;
 }
 
 const cents = (dollars: number) => Math.round(dollars * 100);
@@ -64,7 +59,6 @@ export function resolveSkuPrice(
   const target = bySlug.get(targetSku);
   if (target) {
     out.base = { totalCents: cents(target.price), termLabel: null };
-    if (typeof target.plusPrice === "number") out.plusUnitCents = cents(target.plusPrice);
   }
   // Ladder via a ruled upgrade SKU the member qualifies for by owning
   // the paired base.

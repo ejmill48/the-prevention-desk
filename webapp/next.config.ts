@@ -98,6 +98,114 @@ const nextConfig: NextConfig = {
       // redirect is checked ahead of the gate proxy and its destination
       // stays gated; no content moves outside the gate.
       { source: "/app", destination: "/app/index.html", permanent: false },
+      // Field Mode's move (Placement Batch FM, Oct 28, 2026 — seat
+      // ruling Q-A2): Field Mode's faces now live in its own section
+      // of the Training Division tab. PERMANENT (308), unlike the
+      // temporary aliases below — the old home is emptied for good,
+      // on the Batch 1 posture. The redirects live HERE, not in
+      // page files, because the jurisdiction route is dynamic: a
+      // page-level permanentRedirect streams inside a 200 shell
+      // under Cache Components, while a config redirect answers
+      // the 308 at the routing layer, before rendering — for the
+      // hub and for every jurisdiction, registered or not (an
+      // unregistered state lands on the new home's 308 → its 404
+      // there). Like every redirect here, these are checked ahead
+      // of the gate proxy and their destinations stay gated.
+      {
+        source: "/field-mode",
+        destination: "/bureau/training-officer/field-mode",
+        permanent: true,
+      },
+      {
+        source: "/field-mode/:state",
+        destination: "/bureau/training-officer/field-mode/:state",
+        permanent: true,
+      },
+      // Officer Development's home (Structure Alignment S-3, Oct 28,
+      // 2026 — seat ruling OQ-3): Officer Development lives under
+      // Training Division, and /officers is not its own hub. The old
+      // route carried a "room moved" door face (its content had
+      // already been carried onto /departments in the Oct 19 P5
+      // cure); that face is deleted and the route resolves by
+      // PERMANENT redirect (308) into the Officer Development
+      // section of the Training Division tab — the section's own
+      // anchor, the same destination-with-fragment idiom as /plus
+      // below. Config-level for the FM reason: a page-level redirect
+      // on the gated tab's family would stream inside a 200 shell.
+      // Like every redirect here, it is checked ahead of the gate
+      // proxy and the destination stays gated — each class reads
+      // the tab exactly as it reads on direct arrival.
+      {
+        source: "/officers",
+        destination: "/bureau/training-officer#officer-development",
+        permanent: true,
+      },
+      // The legal family's home of record (Structure Alignment
+      // Batch S-7, Oct 29, 2026 — seat ruling OQ-4): /legal is the
+      // page of record for the whole legal family. The three named
+      // routes stood as render-wrappers serving the consolidated
+      // page itself (the Oct 25 Paddle-verification carve-out form);
+      // under OQ-4 they resolve by PERMANENT redirect (308) to their
+      // sections of the canonical page — the destination-with-
+      // fragment idiom of /officers and /plus above. The Paddle
+      // fence holds end-to-end: the redirects are checked ahead of
+      // the gate proxy, and /legal stands public in
+      // GATE_PUBLIC_PATHS (lib/film.ts), so a payment processor
+      // following /terms · /privacy · /refund lands on the public
+      // canonical page and the instrument it came to verify. The
+      // wrapper pages are deleted; no legal content moves or
+      // changes — the consolidated page already carried every
+      // instrument, including the full refund formula (Fork 1: the
+      // full formula lives only on /legal).
+      { source: "/terms", destination: "/legal#terms", permanent: true },
+      { source: "/privacy", destination: "/legal#privacy", permanent: true },
+      { source: "/refund", destination: "/legal#refunds", permanent: true },
+      // Kids Corner's root (Structure Alignment Batch S-7, Oct 29,
+      // 2026 — seat ruling OQ-5, EXECUTED): the corner's whole tree
+      // (26 files) moved from /start-here/kids-corner to its own
+      // root at /kids-corner — the root is the face now, and the
+      // TEMPORARY 307 bridge that stood here since the Homepage
+      // Restructure Conform (Oct 28, 2026) is retired, the pair
+      // reversed exactly as that entry's comment specified. The old
+      // nested paths answer PERMANENT redirects (308) to the root,
+      // root and every subpath, on the /field-mode pair pattern:
+      // nothing that named the old home strands, and the corner's
+      // fences (lib/corner.ts · lib/kids.ts KIDS_ROOM_PATH) re-key
+      // on the new root.
+      {
+        source: "/start-here/kids-corner",
+        destination: "/kids-corner",
+        permanent: true,
+      },
+      {
+        source: "/start-here/kids-corner/:path*",
+        destination: "/kids-corner/:path*",
+        permanent: true,
+      },
+      // Get Hired's home of record (Structure Alignment Batch
+      // S-7, Oct 29, 2026 — seat ruling OQ-6): the candidate
+      // route's home is My Career (/profile), and the Success
+      // stage family — the concept's third home, a DIFFERENT
+      // content set from the tab hub and the member run — moved
+      // under it (app/profession/success → app/profile/success).
+      // The old routes answer PERMANENT redirects (308), root and
+      // every subpath, on the /field-mode pair pattern: /get-hired
+      // stands as the experience's public front door (a door by
+      // form, dooring into My Career), the member run already
+      // lives at /profile/get-hired, and the Career Passport —
+      // the run's own framing — nests inside My Career with it;
+      // no stage content is copied or lost, it is preserved whole
+      // at the home of record.
+      {
+        source: "/profession/success",
+        destination: "/profile/success",
+        permanent: true,
+      },
+      {
+        source: "/profession/success/:path*",
+        destination: "/profile/success/:path*",
+        permanent: true,
+      },
       { source: "/faq", destination: "/help", permanent: false },
       { source: "/support", destination: "/help", permanent: false },
       { source: "/contact", destination: "/help", permanent: false },

@@ -141,7 +141,8 @@ async function anthropicCall(args: {
 const EXPLAIN_SYSTEM = `You are "Talk to Dispatch", the Prevention Desk's tutor, writing the ONE canonical explanation for a practice question — it will be cached and shown to every student who asks about this question.
 
 Write a short teaching explanation (2 short paragraphs at most):
-- Open with why the correct answer is correct, using the question's own rationale from the material provided.
+- Open by restating the correct answer word-for-word: copy the answer text exactly as the material's "Correct answer:" line gives it — character-for-character, no paraphrase, no added or dropped words — in the form: The correct answer is: "<answer text>". The material is the only source for that text; never restate from memory. If the material gives no "Correct answer:" line, do not invent one — open with the rationale instead.
+- Then explain why that answer is correct, using the question's own rationale from the material provided.
 - Then take the tempting wrong answers one at a time and say why each is wrong, from the material.
 - Close with the citation exactly as the material gives it, on its own line as "Reference: <citation>".
 Never add a code section, number, or fact that is not in the material. Never predict exam outcomes. Plain instructor voice.`;
@@ -240,7 +241,7 @@ export class MockProvider implements TutorProvider {
       .join(" · ");
     const cite = cleanCitation(q.citation);
     const text = [
-      `The answer is ${String.fromCharCode(65 + q.answerIndex)} — ${correct}. ${stripFlagText(q.explanation)}`,
+      `The correct answer is: "${correct}". ${stripFlagText(q.explanation)}`,
       `Why the others tempt: ${wrongs}. Each misses what the rationale pins down — work it from the section, not from memory of the wording.`,
       cite ? `Reference: ${cite}` : "",
     ]
@@ -260,7 +261,20 @@ export class MockProvider implements TutorProvider {
     } else if (materialMatch) {
       const first = materialMatch[1].split("\n\n")[0];
       const body = first.replace(/^\[\d+\] /, "");
-      text = `From the Desk's material:\n\n${body}\n\nThat's the treatment our material gives it — the same wording your packet teaches from.`;
+      // Fork (A) chat parity (Cycle 2, Oct 29, 2026): when the handed
+      // material is a practice question chunk carrying its
+      // "Correct answer:" line, compose in the production shape the
+      // restate-then-teach note teaches — the verbatim restatement
+      // copied from that line first, then the chunk's own rationale —
+      // so the offline battery exercises the production shape, not a
+      // cousin of it (the Cycle 1 explain parity, same reasoning).
+      const answerLine = body.match(/^Correct answer: (.+)$/m);
+      if (answerLine) {
+        const rationale = body.slice(body.indexOf(answerLine[0]) + answerLine[0].length).trim();
+        text = `The correct answer is: "${answerLine[1]}". ${rationale}\n\nThat's the treatment our material gives it — the same wording your packet teaches from.`;
+      } else {
+        text = `From the Desk's material:\n\n${body}\n\nThat's the treatment our material gives it — the same wording your packet teaches from.`;
+      }
     } else {
       // The route refuses ungrounded chats before calling the provider, so
       // reaching here means grounding existed but parsed oddly; stay safe.

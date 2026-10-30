@@ -243,7 +243,7 @@ try {
 
   // --- R1. honest order grants + granted row, scrubbed -----------------
   const email1 = `rem-wh-1-${stamp}@example.com`;
-  const buyer1 = await register(email1);
+  await register(email1);
   const honestOrder = `rem-honest-${stamp}`;
   const honest = await webhook({
     email: email1,

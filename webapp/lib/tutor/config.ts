@@ -37,8 +37,35 @@ import { supabaseConfigured } from "../auth.supabase";
  * effect is that fingerprint/drift reset; no stale content can
  * result, because the explain path's prompt is byte-identical
  * across the bump.)
+ *
+ * v3 (Oct 29, 2026): Fork A of the Tutor Cure Cycle 1 — the explain
+ * prompt's own text changes. EXPLAIN_SYSTEM now opens every
+ * explanation by restating the correct answer word-for-word from
+ * the material's "Correct answer:" line before explaining why
+ * (restate-then-explain, Eric's tap at the seat executing QA's
+ * Class II adjudication of the first scored run: the gate's
+ * verbatim key-fact leg stands, so the prompt learns the verbatim
+ * restatement). Unlike the v2 bump, the explain path's prompt is
+ * NOT byte-identical across this one; the version moves for the
+ * same reason it exists — the fingerprint catches the new prompt
+ * configuration and the drift hook resets the streak on it.
+ *
+ * v4 (Oct 29, 2026): Fork (A) extended to the chat path — Tutor
+ * Cure Cycle 2, Eric's tap via the seat executing QA's Class IV
+ * adjudication of scored Run 2 (21 chat replies substantively
+ * exact, failing the exact-sequence key-fact leg because the
+ * restatement contract reached explain only). The grounded chat
+ * system prompt (service.ts CHAT_SYSTEM) now carries the
+ * restate-then-teach note (guard.ts RESTATE_THEN_TEACH_NOTE):
+ * when the conversation works a specific practice question whose
+ * material gives its "Correct answer:" line, the chat reply opens
+ * with the verbatim restatement, then teaches — one tutor, one
+ * discipline. The below-floor answer-and-label system is
+ * unchanged. As with v3, this bump's prompt text genuinely
+ * changes; the version moves for the same reason it exists —
+ * the fingerprint catches the new prompt configuration.
  */
-export const PROMPT_VERSION = 2;
+export const PROMPT_VERSION = 4;
 
 export function tutorEnabled(): boolean {
   const v = (process.env.TUTOR_ENABLED ?? "").toLowerCase();

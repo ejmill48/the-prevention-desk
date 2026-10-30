@@ -404,6 +404,31 @@ export const ANSWER_AND_LABEL_NOTE = `ANSWER AND LABEL — for this answer, rule
 - Never invent a citation, and never put a citation on a claim the material doesn't support — a real citation on the wrong claim is worse than the label. When in doubt, label.
 - Rules 2–8 stand untouched. A code section number is a citation: if the material doesn't give it, the claim that needs it carries the label, never an invented number. Readiness stays Tool Roll language; no predictions; no real exam content.`;
 
+/**
+ * The restate-then-teach instruction — Fork (A) extended to the chat
+ * path (Tutor Cure Cycle 2, Oct 29, 2026; Eric's tap via the seat,
+ * executing QA's Class IV adjudication of scored Run 2). Cycle 1
+ * gave the restatement contract to the explain path only; the chat
+ * path taught in its own voice, so 21 chat replies that answered the
+ * named question correctly still failed the gate's exact-sequence
+ * key-fact leg. The service assembles this note into the grounded
+ * chat system prompt (CHAT_SYSTEM, lib/tutor/service.ts) — the path
+ * where the item of record rides in the material by construction:
+ * the grounded grounding block carries the question's own corpus
+ * chunk, whose text gives the item's "Correct answer:" line, and
+ * the citation validator admits the item's options as references.
+ * The note does NOT ride the below-floor answer-and-label system:
+ * that configuration is the O-1 settlement's own, its material by
+ * definition did not clear the floor, and the item of record is not
+ * reliably in it. The grounding rule is the explain path's, word
+ * for word: the restatement copies the material's "Correct answer:"
+ * line, never memory — and where the material gives no such line,
+ * the reply teaches without one rather than inventing one.
+ */
+export const RESTATE_THEN_TEACH_NOTE = `RESTATE, THEN TEACH — when the student is working on a specific practice question and the Desk material in this conversation gives that question's "Correct answer:" line, open your reply by restating the correct answer word-for-word: copy the answer text exactly as that line gives it — character-for-character, no paraphrase, no added or dropped words — in the form: The correct answer is: "<answer text>". The material is the only source for that text; never restate from memory. Then teach: why that answer is right and why the tempting wrong ones are wrong, from the material.
+
+This applies only while a specific practice question is being worked. When the material gives no "Correct answer:" line for the question at hand — or the conversation is about anything else (the student's record, readiness, a study plan, how the Desk works) — do not invent a restatement: answer in the standing voice, with no restated answer.`;
+
 /** Assemble the grounded user-side context for a chat/plan call. */
 export function buildGroundingBlock(chunks: CorpusChunk[], readinessContextText?: string): string {
   const parts: string[] = [];

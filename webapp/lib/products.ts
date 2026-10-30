@@ -4,16 +4,18 @@ import type { CertSlug, Product } from "./types";
 /**
  * The catalog. Prices are hard business facts (Eric, Oct 15, 2026) — change
  * them here and nowhere else. Rules baked into the data:
- *  - PLUS members get 10% off Guides, Exam Systems, and the Career Track
- *    (plusPrice — Eric's scope ruling, Oct 16, 2026). Never stacked with
- *    other bundles, BYOB, crew, or owner-ladder prices: those carry no
- *    plusPrice. All-Access is already the deepest deal on the Desk.
- *  - Build Your Own Bundle: BYOB flat prices by pick count — any 2 packets
- *    $119, any 3 $169, any 4 $219, any 5 $269, any 6 $319 (slugs byob-2 …
- *    byob-6; tiered extension Oct 17, 2026 — Eric's "the more you buy, the
- *    more you save": per-packet price strictly falls as picks rise, BYOB-4
- *    stays above the Career Track's $187 as a flexibility premium, and 7+
- *    picks are refused toward All-Access).
+ *  - PLUS is the practice layer only: every packet sells at the one
+ *    shelf price to everyone. The PLUS member packet price (PLUS10)
+ *    RETIRED Oct 28, 2026 (Pricing Simplification Move 1) — the
+ *    catalog carries no member packet price; the Training Division
+ *    15% member seat price is the estate's only member price.
+ *  - Build Your Own Bundle (BYOB) RETIRED Oct 28, 2026 (Pricing
+ *    Simplification Move 3): the byob-2 … byob-6 entries are gone from
+ *    the catalog and no surface sells a build-your-own path; the bundle
+ *    story is the fixed bundles (Guides Bundle · Systems Bundle ·
+ *    Career Track · All-Access). The pick-law module (lib/byob.ts)
+ *    stands as provisioning machinery of record, inert without a
+ *    catalog slug to order.
  *  - Owner ladder: a guide owner adds that title's Exam System for $69
  *    (the *-system-upgrade items), and FI-I guide owners get the FI-II
  *    guide for $39 (fi2-guide-upgrade — RATIFIED into the ruled price
@@ -31,7 +33,7 @@ const CERT_LIST: CertSlug[] = ["ff1", "emt", "ff2", "fi1", "fi2", "cfi"];
  * labeling flip itself). This predicate is the one definition every
  * sale path consults: checkout URL construction (lib/checkout.ts),
  * the gift exception (lib/gifts.ts), the grant path's held fence
- * (lib/store.server.ts), and the BYOB pick list (app/products).
+ * (lib/store.server.ts).
  * Scope, deliberately: the three CFI packet SKUs only. All-Access is
  * NOT fenced as a product — its CFI coverage is fenced where coverage
  * is computed (lib/entitlements.ts canAccessSystem,
@@ -70,7 +72,6 @@ function certProducts(cert: CertSlug): Product[] {
       kind: "packet",
       cert,
       price: 59,
-      plusPrice: 53.1,
       blurb:
         `The full study guide for ${pShort}, organized by exam domain, with the flashcard deck for daily reps.` +
         editionNote +
@@ -84,7 +85,7 @@ function certProducts(cert: CertSlug): Product[] {
       ...(cert === "fi1"
         ? {
             deliveryNote:
-              "Climbing the whole inspector ladder one packet at a time? $236 all-in staged, or $187 today on the Track — committing saves $49.",
+              "Climbing the whole inspector ladder one packet at a time? The Full Career Track covers both inspector desks today for $187 — one purchase instead of four.",
           }
         : {}),
     },
@@ -94,11 +95,10 @@ function certProducts(cert: CertSlug): Product[] {
       kind: "packet",
       cert,
       price: 99,
-      plusPrice: 89.1,
       blurb:
-        `The complete practice engine for ${pShort}: the full ${info.bankSize}-question bank, timed modes, and per-domain scoring that shows you exactly where you're weak.` +
+        `The complete practice engine for ${pShort}: the full question bank, timed modes, and per-domain scoring that shows you exactly where you're weak.` +
         (cert === "emt"
-          ? " Twenty of the 150 questions are the newer item types the real exam now uses — multi-select and ordering — graded all-or-nothing, the way the real exam grades them."
+          ? " The newer item types the real exam now uses — multi-select and ordering — are in the bank, graded all-or-nothing, the way the real exam grades them."
           : "") +
         editionNote +
         cfiNote,
@@ -125,8 +125,71 @@ function certProducts(cert: CertSlug): Product[] {
   ];
 }
 
+/**
+ * THE GAUGE (adopted at the seat, Oct 29, 2026, on Money's scoping —
+ * Offer 2 of files/New-Product Scoping - Two Fresh Shelf Offers -
+ * Money - 2026-10-29.md, price of record in the Oct 29 addendum on
+ * the price-of-record reference): a $29 self-serve diagnostic door,
+ * one per live exam track (FF-I · FF-II · EMT · FI-I · FI-II — CFI
+ * carries none: the line is fenced pre-flip, and Money proposed no
+ * CFI interest offer). Each Gauge is a timed 50-question diagnostic
+ * drawn from the track's live bank, an automated score report mapped
+ * to the exam's domains, and the track's study map. Its own kind
+ * ("gauge"): it grants the Gauge run (lib/entitlements.ts
+ * canAccessGauge) and no bank access — it is a measurement door,
+ * not a packet. The products-table kind widening for "gauge" is
+ * staged-not-applied as migration 0057, on the 0055 pattern.
+ *
+ * Completion rides the owner ladder's own form: the
+ * `{cert}-gauge-upgrade` rung ($70, list $99) belongs to Gauge
+ * owners and delivers the track's Exam System — $29 + $70 is the
+ * $99 shelf price exactly. No discount is claimed or given anywhere:
+ * what is sold is sequencing (proof before commitment) plus the
+ * report as standalone value (Money's arithmetic of record: $27.05
+ * at the door · $66.00 on completion · $93.05 across both — $0.40
+ * under the single purchase on the second transaction's fixed fee,
+ * stated rather than rounded away). The rung's grant fence is the
+ * ladder's (lib/entitlements.ts LADDER_RUNGS + lib/store.server.ts).
+ */
+const GAUGE_TRACKS: CertSlug[] = ["ff1", "ff2", "emt", "fi1", "fi2"];
+
+function gaugeProducts(cert: CertSlug): Product[] {
+  const info = CERTS[cert];
+  const pName = info.productName ?? info.name;
+  const pShort = info.productShort ?? info.short;
+  return [
+    {
+      slug: `${cert}-gauge`,
+      name: `${pName} — The Gauge`,
+      kind: "gauge",
+      cert,
+      price: 29,
+      blurb:
+        `Fifty timed questions drawn from the live ${pShort} bank, an automated score report mapped to the exam's domains, and the track's study map. The proof before the commitment: see exactly where you stand, domain by domain, before you buy the full Exam System. Self-serve end to end, no SME time.`,
+      includes: [
+        "Timed 50-question diagnostic drawn from the live bank",
+        "Automated score report mapped to the exam's domains",
+        "Your study map — weakest domains first, with the doors to the material that trains them",
+        "Owners complete to the full Exam System at the Gauge owner completion price — the two together cost exactly the Exam System's shelf price",
+      ],
+    },
+    {
+      slug: `${cert}-gauge-upgrade`,
+      name: `${pName} — Exam System (Gauge Owner Completion)`,
+      kind: "packet",
+      cert,
+      price: 70,
+      list: 99,
+      blurb:
+        `You ran the ${pShort} Gauge. Complete it into the full Exam System for $70 — with the $29 Gauge, that is the $99 shelf price exactly. Owner pricing — no coupon needed.`,
+      includes: ["Everything in the Exam System", "Unlocks automatically on your account"],
+    },
+  ];
+}
+
 export const PRODUCTS: Product[] = [
   ...CERT_LIST.flatMap(certProducts),
+  ...GAUGE_TRACKS.flatMap(gaugeProducts),
   {
     // RATIFIED (Eric, Oct 24, 2026): the $39 FI-1→FI-2 Guide owner
     // step-up stands in the ruled price table.
@@ -155,7 +218,7 @@ export const PRODUCTS: Product[] = [
     kind: "bundle",
     price: 119,
     list: 198,
-    blurb: "Both ICC inspector Exam Systems: 189 questions of timed, scored practice across the two exams.",
+    blurb: "Both ICC inspector Exam Systems: timed, scored practice across the two exams.",
     includes: ["Fire Inspector I Exam System", "Fire Inspector II Exam System"],
   },
   {
@@ -164,7 +227,6 @@ export const PRODUCTS: Product[] = [
     kind: "bundle",
     price: 187,
     list: 316,
-    plusPrice: 168.3,
     blurb: "The complete ICC inspector path: both guides, both systems, nothing held back. Our best per-dollar way up the ladder.",
     includes: [
       "Fire Inspector I Guide + Exam System",
@@ -191,12 +253,11 @@ export const PRODUCTS: Product[] = [
       "Every desk, both shelves: all six certifications' Study Guides and Exam Systems — 12 packets at the full shelf. " +
       CFI_PRE_REBASE_LABEL +
       " Until the flip lands, All-Access confers the other 10 packets; the CFI pair joins every holder automatically at the flip, at no added charge.",
-    includes: ["6 Study Guides + 6 Exam Systems at the full shelf", "Firefighter I & II, NREMT EMT, Fire Inspector I & II — guides and exam systems confer at purchase", "NFPA CFI-I Guide + Exam System — held out until the NFPA 1030 (2024) re-base flip, then added to every holder automatically", "All-Access is already the deepest deal on the Desk — PLUS packet pricing doesn't stack on it"],
+    includes: ["6 Study Guides + 6 Exam Systems at the full shelf", "Firefighter I & II, NREMT EMT, Fire Inspector I & II — guides and exam systems confer at purchase", "NFPA CFI-I Guide + Exam System — held out until the NFPA 1030 (2024) re-base flip, then added to every holder automatically", "All-Access is already the deepest deal on the Desk — every packet at the one shelf price"],
   },
   {
     // The Jump Bag (ruled Oct 17, 2026): FI-II Guide + System + the
-    // concierge layer at /kit/fi2. Bundle-class — NO plusPrice, so PLUS 10%
-    // packet pricing structurally cannot stack on it.
+    // concierge layer at /kit/fi2. Bundle-class.
     slug: "fi2-exam-room-kit",
     name: "ICC Fire Inspector II — The Jump Bag",
     kind: "bundle",
@@ -211,14 +272,13 @@ export const PRODUCTS: Product[] = [
       "Tab & Find plan: the chapter and section tabs that turn those books into exam tools",
       "Scheduling walkthrough: myICC → Exam 67 purchase → Pearson VUE or PRONTO",
       "Exam-day checklist from ICC's published test-site rules",
-      "Bundle-class item: PLUS 10% packet pricing does not stack on the Kit",
+      "Bundle-class item — one shelf price for everyone",
     ],
   },
   {
     // The FF-I Jump Bag (ruled Oct 17, 2026 — the C10 mirror of the
     // FI-II Kit): FF-I Guide + System + the concierge layer at /kit/ff1.
-    // Bundle-class — NO plusPrice, so PLUS 10% packet pricing structurally
-    // cannot stack on it.
+    // Bundle-class.
     slug: "ff1-exam-room-kit",
     name: "Firefighter I — The Jump Bag",
     kind: "bundle",
@@ -233,13 +293,13 @@ export const PRODUCTS: Product[] = [
       "Find your testing authority: academy / state fire marshal / IFSAC — who tests you, and the five questions to ask them",
       "JPR study map: all 13 NFPA 1010 Chapter 6 areas paired with the Essentials topics and the bank drills that cover them",
       "Written + skills-day checklist for academy test day",
-      "Bundle-class item: PLUS 10% packet pricing does not stack on the Kit",
+      "Bundle-class item — one shelf price for everyone",
     ],
   },
   {
     // The EMT Voucher Bundle (ruled Oct 17, 2026): Guide + System + a
-    // genuine NREMT exam voucher ($104, never expires). Bundle-class — NO
-    // plusPrice. The Assembly A gate OPENED Oct 17, 2026 (Eric adopted the
+    // genuine NREMT exam voucher ($104, never expires). Bundle-class.
+    // The Assembly A gate OPENED Oct 17, 2026 (Eric adopted the
     // Desk Packet), so the bundle renders with the EMT line; its LS variant
     // is still created inactive at the sitting and activates only when the
     // store goes live — checkout posture is unchanged until then.
@@ -268,7 +328,7 @@ export const PRODUCTS: Product[] = [
     // 2026): EMT Guide + System + the EMT-1 EMT STUDENT tee, delivered as
     // a fixed-amount ($29.99 = the tee's anchor) single-use Shopify code
     // revealed in the buyer's library (migration 0029 component codes).
-    // Bundle-class — NO plusPrice. GATED "shirt-bundle": renders nowhere
+    // Bundle-class. GATED "shirt-bundle": renders nowhere
     // until the EMT-1 gates open (§7 design approval + sample order +
     // Sport Grey physical proof + issued-and-redeemed-in-test). The LS
     // variant is a sitting act; checkout posture is unchanged until then.
@@ -295,7 +355,7 @@ export const PRODUCTS: Product[] = [
   {
     // Material + Shirt Bundle A1, crewneck form (the EMT-1 hero form) —
     // same ruling as the tee form above; the code's fixed amount is the
-    // crewneck's $39.99 anchor. Bundle-class — NO plusPrice. GATED.
+    // crewneck's $39.99 anchor. Bundle-class. GATED.
     slug: "emt-material-crew-bundle",
     name: "NREMT EMT — Material + Student Crewneck Bundle (Guide + Exam System + EMT-1 Crewneck)",
     kind: "bundle",
@@ -322,7 +382,7 @@ export const PRODUCTS: Product[] = [
     // two inventories: the voucher leg reuses the 0005 voucher system
     // (its SQL guard is widened to this slug by migration 0029), the
     // shirt leg draws an emt-shirt-tee component code (migration 0029).
-    // Bundle-class — NO plusPrice. GATED "shirt-bundle".
+    // Bundle-class. GATED "shirt-bundle".
     slug: "emt-full-boat-bundle",
     name: "NREMT EMT — Full Boat Bundle (Guide + Exam System + Exam Voucher + Student Tee)",
     kind: "bundle",
@@ -345,46 +405,6 @@ export const PRODUCTS: Product[] = [
       "Bundle terms — read before you pay: this bundle is whole-only, and each leg has its own point of no return, printed here first. Voucher: if the packet was never accessed AND the voucher code was never revealed, the standard policy applies in full; once the voucher code is revealed, the $104 voucher portion is non-refundable (NREMT sells vouchers as final purchases) — and the code never expires, so it stays yours for any future attempt. Shirt: revealing the shirt code changes nothing; redeeming it (placing the shirt order) keeps the shirt leg at its straight $29.99 price. With both legs triggered and the packet never accessed, a refund within 7 days returns $115.01. A redeemed shirt follows the store's policy — defects and wrong items are covered; no size or remorse returns — and any size step or shipping paid at the store checkout is store-side under that policy.",
   },
   {
-    slug: "byob-2",
-    name: "Build Your Own Bundle — any 2 packets",
-    kind: "bundle",
-    price: 119,
-    blurb: "Your pick of any two packets on the desk at one flat price — up to $198 of list value (two Exam Systems) for $119.",
-    includes: ["Any 2 packets — Study Guides and Exam Systems both eligible", "You name the certifications at checkout", "One pricing path per order — does not stack with fixed bundles, owner upgrades, or PLUS packet prices"],
-  },
-  {
-    slug: "byob-3",
-    name: "Build Your Own Bundle — any 3 packets",
-    kind: "bundle",
-    price: 169,
-    blurb: "Your pick of any three packets on the desk at one flat price — up to $297 of list value (three Exam Systems) for $169.",
-    includes: ["Any 3 packets — Study Guides and Exam Systems both eligible", "You name the certifications at checkout", "One pricing path per order — does not stack with fixed bundles, owner upgrades, or PLUS packet prices"],
-  },
-  {
-    slug: "byob-4",
-    name: "Build Your Own Bundle — any 4 packets",
-    kind: "bundle",
-    price: 219,
-    blurb: "Your pick of any four packets on the desk at one flat price — up to $396 of list value (four Exam Systems) for $219. Chasing the inspector ladder specifically? The Career Track bundles the FI-I + FI-II four for $187 — BYOB-4 is the flexibility premium for mixing desks.",
-    includes: ["Any 4 packets — Study Guides and Exam Systems both eligible", "You name the certifications at checkout", "One pricing path per order — does not stack with fixed bundles, owner upgrades, or PLUS packet prices"],
-  },
-  {
-    slug: "byob-5",
-    name: "Build Your Own Bundle — any 5 packets",
-    kind: "bundle",
-    price: 269,
-    blurb: "Your pick of any five packets on the desk at one flat price — up to $495 of list value (five Exam Systems) for $269.",
-    includes: ["Any 5 packets — Study Guides and Exam Systems both eligible", "You name the certifications at checkout", "One pricing path per order — does not stack with fixed bundles, owner upgrades, or PLUS packet prices"],
-  },
-  {
-    slug: "byob-6",
-    name: "Build Your Own Bundle — any 6 packets",
-    kind: "bundle",
-    price: 319,
-    blurb: "Your pick of any six packets on the desk at one flat price — up to $594 of list value (six Exam Systems) for $319. Want the whole shelf instead? All-Access covers all 12 packets for $499.",
-    includes: ["Any 6 packets — Study Guides and Exam Systems both eligible", "You name the certifications at checkout", "One pricing path per order — does not stack with fixed bundles, owner upgrades, or PLUS packet prices"],
-  },
-  {
     slug: "plus-3mo",
     name: "Prevention Desk PLUS — 3 months",
     kind: "plus_term",
@@ -396,7 +416,6 @@ export const PRODUCTS: Product[] = [
       "The full FI-II Exam Bank flashcard deck — in the Desk app",
       "The PLUS games — Lookup Racer in the Desk app, plus the Training Lab's word games — two fire-code crosswords and a daily word search — plus the puzzle and QOTD archives, all on the same PLUS account",
       "Tool Roll readiness verdict on every run — per-domain scores and your weakest domain, named",
-      "10% off Guides, Exam Systems, and the Career Track while you're a member",
     ],
   },
   {
@@ -412,7 +431,6 @@ export const PRODUCTS: Product[] = [
       "50-question Timed Run — Fire Inspector II, at real Exam 67 pace",
       "The full FI-II Exam Bank flashcard deck — in the Desk app",
       "Tool Roll readiness verdict on every run — per-domain scores and your weakest domain, named",
-      "10% off Guides, Exam Systems, and the Career Track while you're a member",
     ],
   },
   {
@@ -428,7 +446,41 @@ export const PRODUCTS: Product[] = [
       "50-question Timed Run — Fire Inspector II, at real Exam 67 pace",
       "The full FI-II Exam Bank flashcard deck — in the Desk app",
       "Tool Roll readiness verdict on every run — per-domain scores and your weakest domain, named",
-      "10% off Guides, Exam Systems, and the Career Track while you're a member",
+    ],
+  },
+  {
+    // Training Division Membership (Commerce Wiring Batch, Oct 28,
+    // 2026 — Money's Terms Posture adopted whole by the seat's tap,
+    // charter A-13/A-14/A-17/A-18): a SEPARATE priced SKU at $199 for
+    // one annual term (one payment, no auto-renew) that CONTAINS PLUS
+    // itself — the contains-PLUS composition is expressed in the
+    // entitlement layer (lib/entitlements.ts isPlusCarryingSlug), not
+    // in this copy alone. It is its own kind ("td_membership", a
+    // term-family kind beside plus_term) and its own slug
+    // ("training-division-membership"); the legacy reserved seam slug
+    // "training-officer-addon" is RETIRED by this batch (see the
+    // disposition block in lib/entitlements.ts). The membership
+    // supersedes the PLUS add-on concept: a holder with a personal
+    // PLUS term runs two independent terms, and PLUS alone never
+    // includes the membership. The member seat discount (15% on
+    // department seat purchases) is computed price-side in
+    // lib/entitlements.ts (tdSeatPriceFor), never as a catalog
+    // member-price field. The
+    // products-table kind CHECK widening for "td_membership" is
+    // staged-not-applied as migration 0055 (the seed act that inserts
+    // this row rides the launch sitting, as every priced product's
+    // does).
+    slug: "training-division-membership",
+    name: "Training Division Membership",
+    kind: "td_membership",
+    price: 199,
+    termDays: 365,
+    blurb: "The Training Division, for one officer's own account — the department training officer's practice home, with PLUS itself inside it. One payment of $199 for a full year — no auto-renewal.",
+    includes: [
+      "PLUS itself, for the whole membership term — the PLUS games and the timed runs",
+      "The Training Division practice home — Find Training, Table Talk, Crew Training, Officer Development, Field Mode, Plan & Run, and Records",
+      "15% off department seat purchases while your membership is active (member-of-record accounts)",
+      "One founding-rate renewal when founding pricing applies",
     ],
   },
   {
@@ -461,7 +513,7 @@ export const PRODUCTS: Product[] = [
     // kind stays valid ('bundle' is in the 0001 CHECK), and the owner
     // comp grant will include its slug like every other catalog slug.
     // A true "consumable" kind would need a types + DB CHECK migration.
-    // NO plusPrice by design (T-1): PLUS10 never applies to the Run Pack.
+    // NO member price by design (T-1): one shelf price on the Run Pack.
     // PORT NOTE (Get Hired Entrance port, 2026-10-22): ported verbatim
     // from the gethired-build branch's lib/products.ts. No `orderable`
     // field exists on the Product type in either tree, so there is no
@@ -482,7 +534,7 @@ export const PRODUCTS: Product[] = [
       "1 AI Deep Resume Review token — a separate token for one deep review; it never buys a loop",
       "A fresh draw every loop — never a re-roll of the same posting, never a re-grade of a submitted run",
       "Loops work for hiring runs and, when promotion loops ship, promotion runs at par — no promotion surcharge",
-      "No PLUS discount on the Run Pack — $29 for everyone",
+      "One price on the Run Pack — $29 for everyone",
     ],
     refundNote:
       "Run Pack refund terms: refundable within 7 days only while 0 of its loops are used. A partially used pack is handled at the Desk's discretion under the standard refund policy, printed here before you pay.",
@@ -503,9 +555,8 @@ export const PRODUCTS: Product[] = [
   {
     // The Background Packet Builder (ruled Oct 19, 2026): a career TOOL,
     // not exam prep — a private organizer for the member's real
-    // personal-history packet. Tool-class — NO plusPrice: PLUS 10%
-    // covers Guides/Systems/Track only (Eric's scope ruling); support
-    // tools sit outside it, like crew and sprint.
+    // personal-history packet. Tool-class: one shelf price — support
+    // tools were never member-priced, like crew and sprint.
     slug: "background-packet-builder",
     name: "Background Packet Builder — Your Personal-History Packet, Organized",
     kind: "tool",
@@ -602,6 +653,46 @@ export const PRODUCTS: Product[] = [
       "Jurisdiction overlays as each registers built (WA first, then OH, GA, MN)",
       "Timed lookup drills keyed to (state, edition, section)",
       "Link-outs to the publisher's and the state's own free readers — Field Mode carries no code text",
+    ],
+  },
+  {
+    // U10 RESCUE DOOR (Second Attempt) — the Retake Reset (Oct 27,
+    // 2026; build record: files/U10 Rescue Door - Build Record -
+    // Re-Spec - 2026-10-27.md). A staffed engagement sold ONLY inside
+    // the member flow at /second-attempt, against an entered result
+    // on file: the readout, the diagnosis, the dated retake plan, and
+    // the drill set, assembled from instruments that already exist.
+    // price = the STANDALONE price ($59). The $29 owner price is NOT
+    // a second SKU and never a shelf price: it is computed by the
+    // access layer (lib/second-attempt.ts resetOfferFor) from
+    // verified packet ownership, so it can only ever be quoted to an
+    // account the mechanism has verified owns the packet — the $30
+    // delta is the drill access the owner already paid for, and the
+    // copy says exactly that (a decomposition, never a "failure
+    // discount"). The retired PLUS10 never scoped to this product
+    // (the sheet's §4.1 fence), and it carries no member price. The
+    // kind is fenced at birth on every
+    // minting path — checkout refuse-by-kind (lib/checkout.ts), gifts
+    // (lib/gifts.ts), reviewer comp (lib/comp.server.ts) — the
+    // grant-gating Carry C-2 duty: a generic checkout URL could
+    // neither require the entered result nor bind the computed price.
+    // gated "pilot-path" like the diagnostic + field-mode entries:
+    // the library catalog skips it, no cert claims it, and it renders
+    // on no public shelf in this build — the door's copy returns
+    // through the pipeline for Eric's pass before any sale posture
+    // opens.
+    slug: "retake-reset",
+    name: "Retake Reset",
+    kind: "retake-reset",
+    price: 59,
+    gated: "pilot-path",
+    blurb:
+      "The road back, staffed: your entered result read back as distance and diagnosis, a dated retake plan, and drills from the packet. The Desk guarantees its response — never the outcome.",
+    includes: [
+      "The readout: your result rendered as distance from the standard and the retake clock your regulator runs",
+      "The diagnosis: where the marks went, from the Desk's own measurement — your report says how far, the diagnostic says where",
+      "A dated, day-by-day retake plan built on the retake date you choose",
+      "Targeted drills drawn from the packet, worked through your Miss Deck",
     ],
   },
 ];

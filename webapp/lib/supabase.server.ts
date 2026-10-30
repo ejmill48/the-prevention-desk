@@ -75,18 +75,137 @@ export async function verifySupabaseAccessToken(token: string): Promise<SessionU
   return { id: data.user.id, email: data.user.email ?? "" };
 }
 
-/** All entitlement rows for a user (the access predicates filter by
- *  activity window, so expired/revoked rows are harmless to include). */
-export async function listEntitlementsAdmin(userId: string): Promise<Entitlement[]> {
-  const { data, error } = await supabaseAdmin()
-    .from("entitlements")
-    .select("*")
-    .eq("user_id", userId);
-  if (error) {
-    console.error(`[supabase] entitlement read failed for ${userId}: ${error.message}`);
-    return [];
+/**
+ * The entitlement read's result — DISCRIMINATED (QA-42 Break Test #1
+ * cure, Oct 27, 2026). Before this cure the read failed soft: on any
+ * query error it returned a bare `[]`, indistinguishable at every
+ * face from a genuinely empty account — the mask that hid the
+ * Oct 21–27 service-key failure for six days while every payer read
+ * as owning nothing. The union makes the three states mechanically
+ * distinguishable to every caller:
+ *
+ *   "ok"       — the read SUCCEEDED; `entitlements` is the true set
+ *                (non-empty = ok-with-rows, empty = a TRUE empty —
+ *                faces may print their true-empty shapes unchanged).
+ *   "degraded" — the read FAILED (key rejected, table missing,
+ *                upstream unreachable, admin unconfigured, throw).
+ *                `entitlements` is an UNVERIFIED empty: callers must
+ *                never present it as the member's holdings. Member
+ *                faces print the degraded posture (lib/
+ *                entitlements.server.ts ServerAccess.entitlementRead
+ *                → components/EntitlementsDegradedNotice); data-
+ *                bearing callers (account deletion, seat grants,
+ *                reconciliation, the discount fence) refuse to act
+ *                on it. `counted` reports whether the durable ops
+ *                record landed (recordOpsError → ops_errors, via
+ *                lib/observability.server.ts): it lands for every
+ *                failure class where the service key itself still
+ *                writes; when the key is the failure (the Lucas
+ *                class) no service-role write can land anywhere and
+ *                `counted` is false — that class is covered
+ *                externally by QA-40's daily env-drift check, which
+ *                this runtime counter complements, never replaces.
+ *
+ * THE SEAM: this function is the one place the degraded state is
+ * decided. If the seat ever prefers the throw-loud shape instead,
+ * the flip is local to this function (throw on the degraded branch)
+ * plus the flag's consumers becoming unreachable — no other file's
+ * contract changes.
+ */
+export type EntitlementRead =
+  | { status: "ok"; entitlements: Entitlement[] }
+  | {
+      status: "degraded";
+      entitlements: [];
+      errorClass: string;
+      errorMessage: string;
+      counted: boolean;
+    };
+
+/** Named failure classes for a degraded entitlement read. The Lucas
+ *  class (the Oct 21–27 incident) is "service_key_rejected". */
+export function classifyEntitlementReadError(error: {
+  message?: unknown;
+  code?: unknown;
+}): string {
+  const message =
+    typeof error?.message === "string" ? error.message : String(error?.message ?? "");
+  const code = typeof error?.code === "string" ? error.code : "";
+  const lower = message.toLowerCase();
+  if (/invalid api key|invalid jwt|jwt expired|jwt malformed|api key/.test(lower)) {
+    return "service_key_rejected";
   }
-  return ((data ?? []) as EntitlementRow[]).map(entitlementFromRow);
+  if (code === "42P01" || (/does not exist/.test(lower) && /relation|table/.test(lower))) {
+    return "relation_missing";
+  }
+  if (/fetch failed|network|econnrefused|econnreset|etimedout|timeout|timed out|socket/.test(lower)) {
+    return "upstream_unreachable";
+  }
+  if (code) return `postgrest_${code}`;
+  return "read_error";
+}
+
+/** The countable limb: one durable ops record per degraded read,
+ *  through the estate's observability seam (NEVER a console line
+ *  alone — that was the finding). Lazy import: lib/observability
+ *  .server.ts imports this module's admin client, so a static import
+ *  here would close a cycle; the record functions are only ever
+ *  invoked at call time. Recording failures never escape — the
+ *  seam itself never throws, and the wrapper honors that. */
+async function recordEntitlementReadDegraded(
+  userId: string,
+  errorClass: string,
+  errorMessage: string,
+): Promise<boolean> {
+  try {
+    const { recordOpsError } = await import("./observability.server");
+    return await recordOpsError({
+      scope: "entitlements",
+      operation: "read_degraded",
+      detail: `${errorClass}: ${errorMessage}`,
+      userId,
+    });
+  } catch {
+    return false;
+  }
+}
+
+/** All entitlement rows for a user (the access predicates filter by
+ *  activity window, so expired/revoked rows are harmless to include).
+ *  Returns the DISCRIMINATED EntitlementRead — see the type above.
+ *  This function never throws and never fails soft to a bare []:
+ *  failure is a first-class, countable, caller-visible state. */
+export async function listEntitlementsAdmin(userId: string): Promise<EntitlementRead> {
+  let data: unknown;
+  let error: { message?: unknown; code?: unknown } | null;
+  try {
+    const res = await supabaseAdmin()
+      .from("entitlements")
+      .select("*")
+      .eq("user_id", userId);
+    data = res.data;
+    error = res.error;
+  } catch (e) {
+    // supabaseAdmin() throws when the service key is unset; a query
+    // builder throw lands here too. Both are degraded, never empty.
+    const errorClass = supabaseAdminConfigured() ? "read_threw" : "admin_not_configured";
+    const errorMessage = e instanceof Error ? e.message : String(e);
+    console.error(`[supabase] entitlement read failed for ${userId}: ${errorMessage}`);
+    const counted = await recordEntitlementReadDegraded(userId, errorClass, errorMessage);
+    return { status: "degraded", entitlements: [], errorClass, errorMessage, counted };
+  }
+  if (error) {
+    const errorClass = classifyEntitlementReadError(error);
+    const errorMessage =
+      typeof error.message === "string" ? error.message : String(error.message ?? "unknown error");
+    console.error(`[supabase] entitlement read failed for ${userId}: ${errorMessage}`);
+    const counted = await recordEntitlementReadDegraded(userId, errorClass, errorMessage);
+    return { status: "degraded", entitlements: [], errorClass, errorMessage, counted };
+  }
+  return {
+    status: "ok",
+    entitlements: ((data ?? []) as EntitlementRow[]).map(entitlementFromRow),
+  };
 }
 
 /** The account's display name from its profiles row (blank/missing -> null).

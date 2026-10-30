@@ -204,7 +204,7 @@ markerHits === 0 ? ok("zero code-language markers in registry + overlay data") :
 
 // ── (h) catalog + entitlements ──────────────────────────────────
 console.log("(h) catalog + entitlements");
-products.PRODUCTS.length === 45 ? ok("catalog count 45 (44 + field-mode)") : fail(`catalog count ${products.PRODUCTS.length}`);
+products.PRODUCTS.length === 42 ? ok("catalog count 42 (47 − the 5 retired BYOB entries — Pricing Simplification Move 3, Oct 28, 2026; the pin moves with the ruled catalog delta, per the Catalog Pin Rule)") : fail(`catalog count ${products.PRODUCTS.length}`);
 const fmp = products.productBySlug("field-mode");
 fmp?.kind === "field-mode" && fmp.price === 0 && fmp.gated === "pilot-path"
   ? ok("field-mode entry: kind field-mode, price-0 sentinel, pilot-path gated")

@@ -54,7 +54,7 @@
  *   anyone outside the crew and whose client renders its
  *   not-available face — existence stays exactly as hidden as
  *   the API keeps it.
- * - /profession/success/hiring-road/[stage] (Error Hunt Lane 1
+ * - /profile/success/hiring-road/[stage] (Error Hunt Lane 1
  *   F-05, Oct 22, 2026): the Hiring Road stage rooms were the one
  *   dynamic family this guard did not cover, so a bogus stage
  *   answered the Lane B disease in its original form — HTTP 200
@@ -66,10 +66,35 @@
  *   completion exercise re-derives the slugs from lib/road-stages
  *   and fails on drift. The index page (no fourth segment) and
  *   the page's own notFound() second line are untouched.
+ * - /bureau/training-officer/field-mode/[state] (SF-1 RE-SPEC,
+ *   Eric's ruling, Oct 27, 2026; Master List §1 item 9): the
+ *   Field Mode state face's own notFound() fires inside its
+ *   Suspense child, after the shell streams — the same soft-200
+ *   disease in its last unguarded family. The named page-level
+ *   cure (dynamicParams = false + generateStaticParams) is
+ *   framework-rejected under Cache Components (isolated build
+ *   EXIT 1, Re-Fire Record §7) and STAYS rejected; the ruled
+ *   re-spec is this proxy-layer check, against the jurisdiction
+ *   registry. The valid set DERIVES from the registry of record
+ *   (FIELD_MODE_JURISDICTIONS, lib/fieldmode-registry.ts —
+ *   imported live like the cert set; no parallel hardcoded
+ *   list), so a jurisdiction joins this guard by being
+ *   registered — G-4's Ohio registration is the worked example.
+ *   Registered states pass untouched (WA built · OH/GA/MN the
+ *   honest not-built face); an unregistered state hard-404s
+ *   here. Segment case is judged as the registry's own lookup
+ *   judges it (fieldModeJurisdiction lowercases). The legacy
+ *   /field-mode/[state] prefix is judged by the same set:
+ *   next.config.ts 308s it to the canonical path, and the guard
+ *   refuses an unregistered state at whichever hop it is seen.
+ *   The signed-out gate posture is untouched — like every family
+ *   here, this check runs only where the gate lets the request
+ *   through (see proxy.ts).
  */
 
 import { CERT_ORDER } from "./certs";
 import { IBC_SECTIONS } from "./ibc";
+import { FIELD_MODE_JURISDICTIONS } from "./fieldmode-registry";
 import sourceQuestionIds from "../data/source-question-ids.json";
 
 const CERTS = new Set<string>(CERT_ORDER);
@@ -85,8 +110,8 @@ const IBC_SECTION_IDS = new Set(IBC_SECTIONS.map((s) => s.id));
 
 /** Two-segment static pages that share the dynamic families' prefixes. */
 const STATIC_SIBLINGS: Record<string, Set<string>> = {
-  cert: new Set(["driver-operator", "hazmat-awareness", "hazmat-operations"]),
-  lab: new Set(["casebook", "clear-path", "fix-the-work", "mark-stem", "name-that-knot", "right-hospital", "studio", "word-games"]),
+  cert: new Set(["driver-operator", "fire-officer-1", "hazmat-awareness", "hazmat-operations"]),
+  lab: new Set(["casebook", "clear-path", "fix-the-work", "game-deposits", "mark-stem", "name-that-knot", "right-hospital", "studio", "word-games"]),
 };
 
 /** LAB_CARDS ids (lib/lab-lookup) — see the sync note in the header. */
@@ -112,6 +137,16 @@ const ROAD_STAGE_IDS = new Set([
 /** questionById()'s id set — GENERATED ids only, never bank content
  *  (scripts/build-source-question-ids.mjs; see the header note). */
 const SOURCE_QUESTION_IDS = new Set<string>(sourceQuestionIds);
+
+/** Field Mode's registered [state] set — DERIVED from the
+ *  registry of record (SF-1 re-spec, see the header note): a
+ *  jurisdiction is valid here exactly when lib/fieldmode-registry
+ *  registers it. The registry module is import-light by design
+ *  (no imports), so the proxy bundle takes the derivation live
+ *  and no parallel list exists to drift. */
+const FIELD_MODE_STATE_IDS = new Set(
+  FIELD_MODE_JURISDICTIONS.map((j) => j.id),
+);
 
 /** The minted collection-id format: newId("col") = `col_` + a
  *  crypto.randomUUID() (lib/store.ts). See the header note for why
@@ -184,6 +219,24 @@ export function isInvalidDynamicSlug(pathname: string): boolean {
   if (seg[0] === "library" && seg[1] === "collections") {
     if (seg.length !== 3) return false; // the bare prefix has no route
     return !COLLECTION_ID_RE.test(seg[2]);
+  }
+
+  if (
+    seg[0] === "bureau" &&
+    seg[1] === "training-officer" &&
+    seg[2] === "field-mode"
+  ) {
+    if (seg.length !== 4) return false; // the section hub has no state segment
+    return !FIELD_MODE_STATE_IDS.has(seg[3].toLowerCase());
+  }
+
+  if (seg[0] === "field-mode") {
+    // The legacy prefix (next.config.ts 308s it to the canonical
+    // section path above) — judged by the same registry-derived
+    // set, so an unregistered state is refused at this layer
+    // whichever hop the request is seen at.
+    if (seg.length !== 2) return false; // the bare prefix has no state segment
+    return !FIELD_MODE_STATE_IDS.has(seg[1].toLowerCase());
   }
 
   return false;

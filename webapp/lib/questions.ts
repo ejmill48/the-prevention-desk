@@ -1,4 +1,4 @@
-import type { CertSlug, PublicQuestion, Question } from "./types";
+import type { CertSlug, HazmatDesk, PublicQuestion, Question } from "./types";
 import { stripFlagText } from "./citation";
 import { seededRandom } from "./quizrun";
 import { questionType } from "./tei";
@@ -13,6 +13,8 @@ import fi2TimedData from "@/data/questions/fi2-timed.json";
 import qotdPoolIds from "@/data/qotd-pool.json";
 import ibcFi1Data from "@/data/questions/ibc-fi1.json";
 import ibcFi2Data from "@/data/questions/ibc-fi2.json";
+import hazmatAwarenessData from "@/data/questions/hazmat-awareness.json";
+import hazmatOperationsData from "@/data/questions/hazmat-operations.json";
 
 const BANKS: Record<CertSlug, Question[]> = {
   fi1: fi1Data as unknown as Question[],
@@ -24,6 +26,51 @@ const BANKS: Record<CertSlug, Question[]> = {
 };
 
 const TIMED_FI2: Question[] = fi2TimedData as unknown as Question[];
+
+/**
+ * THE HAZMAT BANKS (Q-4 cleared-corpus load, Oct 29, 2026 — Phase U
+ * item U-5, the census's plug route: the staged corpus loaded into
+ * lib/questions under the HazMat slugs in the existing bank shape).
+ *
+ * The load set is the CLEARED corpus only, by ID, from the accuracy
+ * packets of record as settled by the HazMat Recount of Record
+ * (Oct 26, 2026): Operations 50/50 cleared (hazops-001 + hazops-011
+ * approved individually by Eric, Oct 25, 2026; the other 48 under his
+ * express delegation) and Awareness 66 delegation-discharged
+ * (hazaw-001…036 · 038…045 · 048…050 + hazaware-001…008 · 010…020).
+ * The 4 Awareness holds NEVER load — hazaw-037 · hazaw-046 ·
+ * hazaw-047 · hazaware-009 — and everything else in the staged 1,383
+ * stays staged. Item fields ride verbatim from the packet drafts
+ * (stamps and pinpoint states as authored — the emt-pilots landing
+ * precedent; the hazaw set's pinpoint state is UNRECORDED and stays
+ * unrecorded: no field was invented for it).
+ *
+ * HazMat is deliberately NOT in BANKS / CertSlug: the six-cert
+ * registry carries ruled surfaces these desks do not have (pinned
+ * sample packs, products, desk roads), the QOTD pool pin does not
+ * move, and no HazMat product or SKU exists. Server use only, like
+ * bankFor: these records include answerIndex — never serialize a
+ * HazMat bank to the client; use toPublic().
+ */
+const HAZMAT_BANKS: Record<HazmatDesk, Question[]> = {
+  "hazmat-awareness": hazmatAwarenessData as unknown as Question[],
+  "hazmat-operations": hazmatOperationsData as unknown as Question[],
+};
+
+export function isHazmatDesk(value: string): value is HazmatDesk {
+  return value === "hazmat-awareness" || value === "hazmat-operations";
+}
+
+/** The full loaded bank for a HazMat desk (Awareness 66 · Operations
+ *  50 — the cleared sets of record). Server use only. */
+export function hazmatBankFor(desk: HazmatDesk): Question[] {
+  return HAZMAT_BANKS[desk];
+}
+
+/** Domains present in a HazMat bank, in bank order. */
+export function hazmatDomainsFor(desk: HazmatDesk): string[] {
+  return [...new Set(HAZMAT_BANKS[desk].map((q) => q.domain))];
+}
 
 /** The full master bank for a cert (ff1 150 · emt 150 · the rest 50 as of
  *  Oct 18, 2026). Server use: this includes

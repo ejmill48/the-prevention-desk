@@ -63,7 +63,16 @@ import type { TutorScope } from "./usage";
  * logged or metered.
  */
 
-export type DispatchStatus = "free" | "owner" | "plus" | "crew-seat" | "crew-buyer" | "tool-buyer";
+export type DispatchStatus =
+  | "free"
+  | "owner"
+  | "plus"
+  | "crew-seat"
+  | "crew-buyer"
+  | "tool-buyer"
+  /** QA-42 cure (Oct 27, 2026): the entitlement read is DEGRADED —
+   *  the member's standing is UNVERIFIED, never "free". */
+  | "unverified";
 
 /** A seat grant is the model's own identity for a crew seat: an
  *  admin grant carrying the crew's ledger order ref (0022 /
@@ -90,6 +99,13 @@ function holdsOnlyTools(access: ServerAccess): boolean {
 }
 
 export function resolveDispatchStatus(access: ServerAccess, scope: TutorScope): DispatchStatus {
+  // QA-42 cure (Oct 27, 2026): a degraded entitlement read resolves
+  // BEFORE every tier — on an unverified set a payer would otherwise
+  // be greeted as a "free member" (the Lucas incident's tutor line,
+  // verbatim). The scope beneath stays fail-closed (sample depth,
+  // free cap) until the read recovers; the greeting just stops
+  // lying about why.
+  if (access.user && access.entitlementRead.status === "degraded") return "unverified";
   if (scope.isPlus) return "plus";
   if (activeEntitlements(access.entitlements).some(isCrewSeatGrant)) return "crew-seat";
   if (holdsCrewPack(access)) return "crew-buyer";
@@ -146,8 +162,18 @@ const WELCOME_CREW_BUYER =
 export const WELCOME_TOOL_BUYER_DRAFT =
   "Message from Dispatch — I'm your AI dispatch. You hold the Background Packet Builder — the career tool that organizes your personal-history packet — and that puts you at owner standing here: study help is open to you, and site help too. One limit, stated plain: the Builder is a tool, not a packet, so I read every desk at sample depth — the open taste every member gets — and no desk's full bank is yours yet. The day a packet lands on your account, its desk opens to me at full depth, every answer with the code citation behind it wherever a code section governs. Ask me where anything lives, or start on a desk and I'll walk it at the depth I have.";
 
+/** The unverified member's welcome (QA-42 cure): Dispatch cannot
+ *  read the account's holdings on this load, so it says exactly
+ *  that — site help is fully open (it never depended on the read),
+ *  study depth follows the verification, and no tier is claimed in
+ *  either direction. */
+const WELCOME_UNVERIFIED =
+  "Message from Dispatch — I'm your AI dispatch. Straight with you: I can't verify your membership on this load — our side hit a snag reading what your account holds, so I won't guess at your tier. Nothing about your account changed, and what you own is still yours. Site help is fully yours right now — finding your Library, the practice doors, your Tool Roll, any door on the Desk. Study help runs at the open sample depth until your standing verifies; give it a minute and reopen me, and if it keeps happening, write to HereToHelp@thepreventiondesk.com and we'll sort it out.";
+
 export function welcomeTextFor(status: DispatchStatus, scope: TutorScope): string {
   switch (status) {
+    case "unverified":
+      return WELCOME_UNVERIFIED;
     case "plus":
       return WELCOME_PLUS;
     case "crew-seat":
@@ -165,7 +191,9 @@ export function welcomeTextFor(status: DispatchStatus, scope: TutorScope): strin
 }
 
 /** The thread the welcome opens: a free member's door is site help;
- *  every member status opens on study help, where their scope lives. */
+ *  every member status opens on study help, where their scope lives.
+ *  The unverified member opens on site help too — it is the scope
+ *  that is fully theirs while the read is down (QA-42 cure). */
 export function welcomeDefaultScope(status: DispatchStatus): "study" | "site-help" {
-  return status === "free" ? "site-help" : "study";
+  return status === "free" || status === "unverified" ? "site-help" : "study";
 }

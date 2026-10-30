@@ -199,19 +199,19 @@ export const SITE_MAP: SiteMapEntry[] = [
   {
     id: "field-mode",
     name: "Field Mode — the on-the-job lookup trainer",
-    path: "/field-mode",
+    path: "/bureau/training-officer/field-mode",
     surface: "web",
     blurb:
-      "Field Mode is the Desk's second product, aimed at the working inspector: the Readiness Check's navigation engine pointed at the job — which book, which layer, which number, how fast — organised as model code plus a jurisdiction's own amendment overlay. The program face renders openly behind the site gate; the overlays themselves open only to enrolled Field Mode seats. Field Mode never carries code text: every stop links out to the publisher's and the state's own readers.",
-    keywords: "field mode on the job lookup trainer ahj overlay jurisdiction amendments which book field reference",
+      "Field Mode is the Desk's second product, aimed at the working inspector: the Readiness Check's navigation engine pointed at the job — which book, which layer, which number, how fast — organised as model code plus a jurisdiction's own amendment overlay. It is its own section of the Training Officer tab: the section opens on the tab's officer or add-on path, or to an existing Field Mode holder whose issued grant carries into the section — and the overlays themselves open only to enrolled Field Mode seats. Field Mode never carries code text: every stop links out to the publisher's and the state's own readers.",
+    keywords: "field mode on the job lookup trainer ahj overlay jurisdiction amendments which book field reference training officer",
   },
   {
     id: "field-mode-state",
     name: "Field Mode — a state's overlay page",
-    path: "/field-mode/<state>",
+    path: "/bureau/training-officer/field-mode/<state>",
     surface: "web",
     blurb:
-      "A state's Field Mode overlay lives at /field-mode/<state>: Washington's overlay is the built one, at /field-mode/wa, and Ohio, Georgia, and Minnesota are registered — their pages say plainly what their builds still take, with nothing borrowed from Washington's. A state that is not registered has no page at all. An overlay opens only to enrolled Field Mode seats.",
+      "A state's Field Mode overlay lives at /bureau/training-officer/field-mode/<state>, inside Field Mode's section of the Training Officer tab: Washington's overlay is the built one, at /bureau/training-officer/field-mode/wa, and Ohio, Georgia, and Minnesota are registered — their pages say plainly what their builds still take, with nothing borrowed from Washington's. A state that is not registered has no page at all. An overlay opens only to enrolled Field Mode seats.",
     keywords: "field mode state overlay washington wa ohio georgia minnesota my state jurisdiction page",
   },
 
@@ -231,7 +231,7 @@ export const SITE_MAP: SiteMapEntry[] = [
     path: "/practice/<cert>/sim",
     surface: "web",
     blurb:
-      "The Timed Run lives at /practice/fi2/sim — Fire Inspector II only: a full 50-question timed simulation of Exam 67, drawn from the 102-question timed bank. The Sim is a PLUS feature (All-Access includes it). A 10-of-50 mini-Sim taste sits beside it at /practice/fi2/sim/taste — free for members: sign in with a free account and the taste opens.",
+      "The Timed Run lives at /practice/fi2/sim — Fire Inspector II only: a full 50-question timed simulation of Exam 67, drawn from the timed bank. The Sim is a PLUS feature (All-Access includes it). A 10-of-50 mini-Sim taste sits beside it at /practice/fi2/sim/taste — free for members: sign in with a free account and the taste opens.",
     keywords: "exam sim simulation mock exam timed test practice exam where is the sim",
   },
   {
@@ -513,7 +513,7 @@ export const SITE_MAP: SiteMapEntry[] = [
     path: "/profession",
     surface: "web",
     blurb:
-      "The Profession is the career corner's hub — getting in, and staying in. Its Success doors hang off /profession/success: the Hiring Road, interview practice, Inspector Careers at /profession/success/inspector-career, Resume & the Application Packet at /profession/success/resume, and Watch-Outs at /profession/success/watch-outs. The Wellbeing corner hangs off it too, at /profession/wellbeing.",
+      "The Profession — getting in, and staying in. The Success doors live in My Career, hanging off /profile/success: the Hiring Road, interview practice, Inspector Careers at /profile/success/inspector-career, Resume & the Application Packet at /profile/success/resume, and Watch-Outs at /profile/success/watch-outs. The Wellbeing corner hangs off The Profession, at /profession/wellbeing.",
     keywords: "profession career corner getting in staying in success hub career doors",
   },
   {
@@ -528,10 +528,10 @@ export const SITE_MAP: SiteMapEntry[] = [
   {
     id: "hiring-road",
     name: "The Hiring Road",
-    path: "/profession/success/hiring-road",
+    path: "/profile/success/hiring-road",
     surface: "web",
     blurb:
-      "The Hiring Road walks the hiring process stage by stage — written testing, physical, oral board, background, conditional offer, and the long middle each have their own door off it. The stage rooms: /profession/success/hiring-road/application, /profession/success/hiring-road/written-testing, /profession/success/hiring-road/physical, /profession/success/hiring-road/background-investigation, /profession/success/hiring-road/oral-board, /profession/success/hiring-road/conditional-offer, and /profession/success/hiring-road/long-middle.",
+      "The Hiring Road walks the hiring process stage by stage — written testing, physical, oral board, background, conditional offer, and the long middle each have their own door off it. The stage rooms: /profile/success/hiring-road/application, /profile/success/hiring-road/written-testing, /profile/success/hiring-road/physical, /profile/success/hiring-road/background-investigation, /profile/success/hiring-road/oral-board, /profile/success/hiring-road/conditional-offer, and /profile/success/hiring-road/long-middle.",
     keywords: "hiring road stages process application road oral board background",
   },
   {
@@ -573,7 +573,7 @@ export const SITE_MAP: SiteMapEntry[] = [
   {
     id: "interviews",
     name: "Interview practice (Oral Board)",
-    path: "/profession/success/interviews",
+    path: "/profile/success/interviews",
     surface: "web",
     blurb:
       "Oral-board interview practice — the prompt set and rubric — lives on the Interviews page under Profession → Success.",
@@ -647,10 +647,10 @@ export const SITE_MAP: SiteMapEntry[] = [
   {
     id: "kids-corner",
     name: "Kids Corner",
-    path: "/start-here/kids-corner",
+    path: "/kids-corner",
     surface: "web",
     blurb:
-      "Kids Corner hangs off Start Here at /start-here/kids-corner — an honestly-labeled room for the youngest visitors. Its doors: the lessons at /start-here/kids-corner/lessons and the stories at /start-here/kids-corner/stories; five games — Drive the Fire Truck at /start-here/kids-corner/games/drive-the-fire-truck, the Escape Plan Challenge at /start-here/kids-corner/games/escape-plan-challenge, Firefighter Gear Match at /start-here/kids-corner/games/firefighter-gear-match, Junior Fire Inspector at /start-here/kids-corner/games/junior-fire-inspector, and Spot the Fire Hazard at /start-here/kids-corner/games/spot-the-fire-hazard; coloring at /start-here/kids-corner/coloring; the kids' library at /start-here/kids-corner/library, with its bingo at /start-here/kids-corner/library/bingo, home-safety checklist at /start-here/kids-corner/library/home-safety-checklist, meeting-place worksheet at /start-here/kids-corner/library/meeting-place-worksheet, vocabulary at /start-here/kids-corner/library/vocabulary, and word search at /start-here/kids-corner/library/word-search; Meet the Crew at /start-here/kids-corner/meet-the-crew; the station tour at /start-here/kids-corner/station-tour; the home escape plan at /start-here/kids-corner/escape-plan; the passport at /start-here/kids-corner/passport; the certificate at /start-here/kids-corner/certificate; and the educators' corner at /start-here/kids-corner/educators, with its tour activity sheet at /start-here/kids-corner/educators/tour-activity-sheet.",
+      "Kids Corner hangs off Start Here at /kids-corner — an honestly-labeled room for the youngest visitors. Its doors: the lessons at /kids-corner/lessons and the stories at /kids-corner/stories; five games — Drive the Fire Truck at /kids-corner/games/drive-the-fire-truck, the Escape Plan Challenge at /kids-corner/games/escape-plan-challenge, Firefighter Gear Match at /kids-corner/games/firefighter-gear-match, Junior Fire Inspector at /kids-corner/games/junior-fire-inspector, and Spot the Fire Hazard at /kids-corner/games/spot-the-fire-hazard; coloring at /kids-corner/coloring; the kids' library at /kids-corner/library, with its bingo at /kids-corner/library/bingo, home-safety checklist at /kids-corner/library/home-safety-checklist, meeting-place worksheet at /kids-corner/library/meeting-place-worksheet, vocabulary at /kids-corner/library/vocabulary, and word search at /kids-corner/library/word-search; Meet the Crew at /kids-corner/meet-the-crew; the station tour at /kids-corner/station-tour; the home escape plan at /kids-corner/escape-plan; the passport at /kids-corner/passport; the certificate at /kids-corner/certificate; and the educators' corner at /kids-corner/educators, with its tour activity sheet at /kids-corner/educators/tour-activity-sheet.",
     keywords: "kids corner children family",
   },
   {
@@ -677,7 +677,7 @@ export const SITE_MAP: SiteMapEntry[] = [
     path: "/departments",
     surface: "web",
     blurb:
-      "The Departments page covers crew and department seats — how a crew trains together on the Desk. The older officers' door at /officers points here now — everything officer- and department-facing lives on this page.",
+      "The Departments page covers crew and department seats — how a crew trains together on the Desk. The older officers' door at /officers points to the Training Division tab's Officer Development section now — officer-facing training lives there; this page carries the department and crew side.",
     keywords: "departments crews seats team bureau class",
   },
   {

@@ -55,6 +55,7 @@ import {
   labelUncitedClaims,
   parseEditionAnswer,
   REFUSALS,
+  RESTATE_THEN_TEACH_NOTE,
   TUTOR_SYSTEM_PROMPT,
   UNAVAILABLE_MESSAGE,
   validateCitations,
@@ -144,7 +145,16 @@ const unavailable = (): ServiceResult => ({
  *  guarantee, this note is the model's own compliance. The cached-
  *  explanation path never re-prompts, so its dual units come from the
  *  converter alone — by design (see units.ts). */
-const CHAT_SYSTEM = `${TUTOR_SYSTEM_PROMPT}\n\n${DUAL_UNIT_STYLE_NOTE}`;
+/** Cycle 2 (Oct 29, 2026): the restate-then-teach note rides the
+ *  grounded chat system — Fork (A) extended to the chat path (see
+ *  guard.ts RESTATE_THEN_TEACH_NOTE). Its condition is the item of
+ *  record's presence in the call's material, so on this prompt's
+ *  other surfaces (plan synthesis, re-evaluation) it stays inert:
+ *  neither works a specific practice question. The below-floor
+ *  LABEL_SYSTEM below is assembled from the standing prompt
+ *  directly and does NOT carry the note — that configuration is
+ *  the O-1 settlement's own (see the note's header in guard.ts). */
+const CHAT_SYSTEM = `${TUTOR_SYSTEM_PROMPT}\n\n${DUAL_UNIT_STYLE_NOTE}\n\n${RESTATE_THEN_TEACH_NOTE}`;
 
 /** N-2 — the O-1 settlement's runtime conform (Oct 27, 2026): the
  *  system prompt for a below-floor study turn — the standing prompt,

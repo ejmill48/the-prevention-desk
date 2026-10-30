@@ -5,6 +5,10 @@ webapp/.next/
 webapp/.devdb.json
 webapp/out/
 
+# Generated deploy-payload output (.build/ chunk dirs) — reproducible from
+# source; never commit (GitHub catch-up cure, Oct 29, 2026).
+**/.build/
+
 # Secrets — env files are created at the launch sitting, on the host only.
 **/.env
 **/.env.*

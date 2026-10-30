@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { CERTS, isCertSlug } from "@/lib/certs";
 import { getServerAccess } from "@/lib/entitlements.server";
+import { EntitlementsDegradedGate } from "@/components/EntitlementsDegradedNotice";
 import { isSystemMembershipFenced } from "@/lib/entitlements";
 import { bankFor, toPublicSet } from "@/lib/questions";
 import { emtSystemRunQuestions, pilotRunCount } from "@/lib/pilots.server";
@@ -39,6 +40,9 @@ export async function generateMetadata(
 export default function SystemPracticePage(props: PageProps<"/practice/[cert]/system">) {
   return (
     <section>
+      <Suspense fallback={null}>
+        <EntitlementsDegradedGate />
+      </Suspense>
       <Suspense fallback={<p className="lede">Hold on — you are being dispatched. Checking your access; your run opens next.</p>}>
         <SystemGate params={props.params} />
       </Suspense>
@@ -75,13 +79,13 @@ async function SystemGate({ params }: { params: Promise<{ cert: string }> }) {
         <p className="lede">
           {membershipFenced ? (
             <>
-              The full {info.bankSize}-question bank with timed practice and per-domain scoring
+              The full question bank with timed practice and per-domain scoring
               lives here — and opens when the NFPA 1030 (2024) re-base lands. Until then, this
               bank stays closed.
             </>
           ) : (
             <>
-              The full {info.bankSize}-question bank with timed practice and per-domain scoring
+              The full question bank with timed practice and per-domain scoring
               lives here — for Exam System owners and PLUS members.
             </>
           )}
@@ -135,7 +139,7 @@ async function SystemGate({ params }: { params: Promise<{ cert: string }> }) {
         {pShort} Exam System — full bank
       </h1>
       <p className="lede">
-        All {info.bankSize} questions. Answers are graded on the server when you submit — work
+        The whole bank. Answers are graded on the server when you submit — work
         through at your own pace, then get the full breakdown by domain. Leave whenever you
         need to: your run saves as you go and waits for you here — saved to your account, on
         any device — until you submit. Nothing is graded until then.
@@ -143,7 +147,7 @@ async function SystemGate({ params }: { params: Promise<{ cert: string }> }) {
       {pilots > 0 && (
         <p className="lede">
           Like the real NREMT exam, this run also includes {pilots} unscored field-test
-          questions mixed in — {info.bankSize + pilots} questions in all. Field-test
+          questions mixed in — the full bank plus the field-test pilot questions. Field-test
           questions don&apos;t count toward your score, and there&apos;s no way to tell
           which ones they are.
         </p>

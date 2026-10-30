@@ -1,9 +1,11 @@
 import { createHmac, timingSafeEqual } from "crypto";
 import { NextResponse } from "next/server";
 import { productSlugForVariant } from "@/lib/checkout";
+import { reservationBySlug, reservationSlugForVariant } from "@/lib/reservations";
 import { productBySlug } from "@/lib/products";
+import { isPlusCarryingSlug, retiredPlus10TotalCents, tdMemberSeatPriceCents } from "@/lib/entitlements";
 import { freezeUnspentPackTokens, grantUnlocks, revokeRunPackOnRefund } from "@/lib/gethired.server";
-import { entitlementForOrder, fenceInputsForUser, grantForOrder, orderStatusFor, recordByobHold, recordDiscountBindingHold, recordGiftHold, resolveGrantBuyer, resolvePackBuyer, revokeForOrder, userForOrder } from "@/lib/store.server";
+import { entitlementForOrder, grantForOrder, orderStatusFor, recordByobHold, recordDiscountBindingHold, recordGiftHold, recordReservation, reservationStatusFor, resolveGrantBuyer, resolvePackBuyer, revokeForOrder, revokeReservationForOrder, userForOrder } from "@/lib/store.server";
 import { BYOB_PICKS_CUSTOM_KEY, isByobSlug, parseByobPicks } from "@/lib/byob";
 import { GIFT_PRICE_HELD_STATUS, GIFT_PRODUCT_HELD_STATUS, GIFT_RECIPIENT_HELD_STATUS, isGiftableProduct, parseGiftCustomData } from "@/lib/gifts";
 import type { SessionUser } from "@/lib/types";
@@ -14,7 +16,6 @@ import {
   burnMismatch,
   burnRedeemed,
   codeByString,
-  rotateAfterBurn,
   type DiscountCodeRow,
 } from "@/lib/discount-codes.server";
 
@@ -50,19 +51,20 @@ import {
  * logged as a mismatch (advisory only) and the variant's product is
  * still the only one granted. Unknown variant id → no grant. The paid
  * amount is verified the same way: when attrs.total is present it must
- * equal the derived product's price (catalog price, or the catalog
- * PLUS-member price where one exists — the only two amounts LS can
+ * equal the derived product's price (the catalog shelf price — and,
+ * for a crew variant, the Training Division member seat price,
+ * Commerce Wiring Batch, Oct 28, 2026 — the amounts LS can
  * legitimately charge for that variant), or nothing is granted and
  * nothing is written, matching the payment-gate hold convention.
- * Passing this amount check is NOT the whole grant decision: the
- * PLUS-member price is additionally fenced in the grant path
- * (lib/store.server.ts — plusDiscountFence, lib/entitlements.ts)
- * because the discount code is a public bearer string: a PLUS-priced
- * total grants only to a buyer whose account actively holds PLUS,
- * and only while the term's cumulative PLUS10 savings stay under the
- * term price (the adopted per-term cap). A refused grant is recorded
- * held (held_plus_membership / held_plus_savings_cap) and reconciled
- * by a human — the amount check here never sees membership.
+ * The member seat price is additionally fenced in the grant path
+ * (tdSeatDiscountFence): the amount check never sees membership.
+ * Passing this amount check is NOT the whole grant decision: an
+ * order paid at the RETIRED PLUS10 member price (90% of shelf —
+ * Pricing Simplification Move 1, Oct 28, 2026) is refused BY NAME
+ * at this check (reason "plus10_retired") and again in the grant
+ * path (retiredPlus10Fence, recorded held_plus10_retired), because
+ * that price no longer exists for any buyer; reconciliation is a
+ * refund under the universal refund law.
  *
  * WEBHOOK RECORD + FAILURE SEMANTICS (S-1/S-2, Remediation,
  * Oct 22, 2026; rehearsed in the Sitting-Readiness design): EVERY
@@ -129,8 +131,8 @@ import {
  * and applies three fences before the grant: the recipient must be
  * validly named and not the purchaser (held_gift_recipient), the
  * product must be giftable (held_gift_product), and the paid total
- * must equal the catalog price EXACTLY — for gifts the PLUS price
- * leaves the legitimate set, and an absent total fails closed
+ * must equal the catalog price EXACTLY — for gifts every member
+ * price leaves the legitimate set, and an absent total fails closed
  * (held_gift_price). A passing gift grants through grantForOrder
  * aimed at the recipient's email with userId null (the store's
  * id-first resolution must never see the purchaser's id); a
@@ -176,7 +178,7 @@ import {
  * (entitlementForOrder) and mints nothing twice. Derivation is the
  * cured discipline unchanged: the PAID VARIANT's mapped slug + the
  * amount actually paid vs the $29 shelf price (the pack carries no
- * plusPrice, so $29.00 is the only legitimate total).
+ * member price, so $29.00 is the only legitimate total).
  *
  * ORDER GRAIN (RT-04/RT-10 re-attack, Oct 19, 2026): every minted
  * token is stamped with its order id (purchase_id), and refunds /
@@ -206,6 +208,23 @@ import {
  * refunds/disputes follow canonical's revoke path exactly, and the
  * branch's Lane D single-order-resolution flow applies to Run Pack
  * ledger events only.
+ *
+ * FOUNDING RESERVATIONS (R-01 deposit test — Instrument Spec,
+ * files/Deposit Test - Instrument Spec - 2026-10-25.md; intake
+ * built Oct 28, 2026): reservation variants live in their OWN env
+ * maps (lib/reservations.ts) and resolve ONLY there. On the grant
+ * path, a reservation arm sits after the payment gate and before
+ * the ordinary derivation: it verifies the paid total equals the
+ * line's ruled deposit exactly, records the deposit as a
+ * reservation (lib/store.server.ts recordReservation), and returns
+ * — a reservation variant never reaches productSlugForVariant,
+ * the gift/BYOB/Run Pack arms, the discount reconciliation, or
+ * grantForOrder, and grants NOTHING. On the revoke path, an
+ * intercept routes reservation orders (variant-resolved or
+ * stored-row-resolved) to revokeReservationForOrder — a row flip
+ * with zero grant-side effects and the F-5 classification capture
+ * carried inside it; the generic revoke tiers below never see a
+ * reservation order.
  */
 
 const REVOKE_EVENTS: Record<string, "refunded" | "disputed"> = {
@@ -446,6 +465,62 @@ export async function POST(request: Request) {
   const revokeStatus = REVOKE_EVENTS[event];
   if (revokeStatus) {
     const attrs = payload.data?.attributes ?? {};
+    // FOUNDING RESERVATIONS (R-01, Oct 28, 2026): a refund /
+    // dispute for a RESERVATION order flips the reservation row
+    // and NOTHING else. Detection is two-legged: the event's
+    // variant resolves in the RESERVATION map, or the stored order
+    // row stands in a reservation status (the stored record is the
+    // authority — RT-04 — and covers invoice-shaped events whose
+    // payload carries no mappable variant). The generic revoke
+    // below must never see a reservation order: with zero
+    // entitlements revoked (always true for a deposit — none
+    // exist) its fallback tiers would expire the buyer's
+    // entitlement for the named product, or ALL their term
+    // entitlements — and a deposit buyer may hold real purchases
+    // this event has no business touching. A reservation order
+    // also carries no Run Pack tokens and no discount-binding
+    // hold, so nothing below this arm applies to it.
+    // revokeReservationForOrder carries the F-5 classification
+    // capture inside the act, exactly as the generic dispatcher
+    // does. A flip that finds no reservation row (the order was
+    // held at intake for an amount mismatch and never recorded)
+    // is logged for human reconciliation — LS has refunded at
+    // its side either way.
+    {
+      const reservationOrderId =
+        attrs.identifier ?? String(payload.data?.id ?? "");
+      const reservationVariantSlug = reservationSlugForVariant(
+        attrs.first_order_item?.variant_id ?? attrs.variant_id,
+      );
+      if (
+        reservationVariantSlug ||
+        (await reservationStatusFor(reservationOrderId)) !== null
+      ) {
+        const flipped = await revokeReservationForOrder({
+          orderId: reservationOrderId,
+          status: revokeStatus,
+          refundActRef: event,
+        });
+        if (!flipped) {
+          console.log(
+            `[webhook] ${event} for reservation order ${reservationOrderId} found no recorded ` +
+              `reservation row to flip (held at intake, or already terminal) — reconciling by hand`,
+          );
+        }
+        await recordWebhookEvent({
+          eventId,
+          eventType: event,
+          orderRef,
+          outcome: "revoked",
+          reason: revokeStatus,
+        });
+        return NextResponse.json({
+          received: true,
+          revoked: 0,
+          reserved: true,
+        });
+      }
+    }
     // Run Pack ledger events (branch port): the refund's product is
     // derived from the PAID VARIANT, exactly as grants are (a
     // custom_data claim alone never triggers a ledger revoke; it is
@@ -501,6 +576,9 @@ export async function POST(request: Request) {
           payload.meta?.custom_data?.product_slug ??
           productSlugForVariant(attrs.first_order_item?.variant_id ?? attrs.variant_id),
         status: revokeStatus,
+        // F-5: the classification capture inside revokeForOrder
+        // carries this event as its act reference.
+        refundActRef: event,
       });
       if (isRunPackLedgerEvent && orderBuyer) {
         const orderKey = attrs.identifier ?? String(payload.data?.id ?? "");
@@ -604,6 +682,140 @@ export async function POST(request: Request) {
     });
   }
 
+  // FOUNDING RESERVATION ARM (R-01, Oct 28, 2026 — lib/reservations.ts
+  // carries the catalog and the law; the Instrument Spec governs).
+  // Runs after the payment gate and BEFORE the ordinary product
+  // derivation: a variant that resolves in the RESERVATION map is a
+  // deposit, and a deposit is recorded as a reservation and grants
+  // NOTHING — it never reaches productSlugForVariant, the gift /
+  // BYOB / Run Pack arms, the discount reconciliation, or
+  // grantForOrder, on any path. Derivation is from the paid variant
+  // SOLELY (L1-01): a custom_data product_slug naming a reservation
+  // is advisory only, and one that disagrees is logged exactly like
+  // the ordinary mismatch below. The amount law is the Run Pack's
+  // fail-closed shape: the total must be PRESENT and equal the
+  // line's ruled deposit exactly — the reservation variant's price
+  // IS the deposit, so no other total is legitimate; a mismatch or
+  // an absent total holds (outcome "held", reason
+  // "amount_mismatch"), writes no store row, and reconciles by
+  // hand. PLUS reservations arrive as subscription_created (a PLUS
+  // term is a subscription product at LS; the deposit itself is a
+  // one-time payment) — the subscription's later lifecycle events
+  // carry their own names and fall to the ignored path above.
+  const reservationVariantId =
+    attrs.first_order_item?.variant_id ?? attrs.variant_id;
+  const reservationSlug = reservationSlugForVariant(reservationVariantId);
+  if (reservationSlug) {
+    const reservationOrderId =
+      attrs.identifier ?? String(payload.data?.id ?? "");
+    const claimedReservation =
+      payload.meta?.custom_data?.product_slug ?? null;
+    if (claimedReservation && claimedReservation !== reservationSlug) {
+      console.log(
+        `[webhook] custom_data product_slug mismatch — reservation order ${reservationOrderId} claims ${claimedReservation} ` +
+          `but paid variant ${reservationVariantId ?? "(absent)"} maps to ${reservationSlug}; ` +
+          `recording the variant's reservation only`,
+      );
+    }
+    const reservationLine = reservationBySlug(reservationSlug);
+    if (!reservationLine) {
+      // The env map names a slug the catalog does not carry — a
+      // configuration error at the sitting, never a buyer's fault.
+      // Fail closed like an unknown product: held, rowed, nothing
+      // written.
+      console.error(
+        `[webhook] reservation variant ${reservationVariantId ?? "(absent)"} maps to ${reservationSlug}, ` +
+          `which the reservation catalog does not carry (order ${reservationOrderId}); nothing recorded`,
+      );
+      await recordWebhookEvent({
+        eventId,
+        eventType: event,
+        orderRef,
+        outcome: "held",
+        reason: "unknown_reservation",
+      });
+      return NextResponse.json({
+        received: true,
+        granted: false,
+        reason: "unknown reservation",
+      });
+    }
+    const reservationEmail = attrs.user_email;
+    if (!reservationEmail) {
+      console.log("[webhook] reservation event missing email", {
+        event,
+        variantId: reservationVariantId,
+      });
+      await recordWebhookEvent({
+        eventId,
+        eventType: event,
+        orderRef,
+        outcome: "held",
+        reason: "unmapped",
+      });
+      return NextResponse.json({
+        received: true,
+        granted: false,
+        reason: "unmapped",
+      });
+    }
+    if (
+      typeof attrs.total !== "number" ||
+      attrs.total !== reservationLine.depositCents
+    ) {
+      console.log(
+        `[webhook] ${event} held — reservation order ${reservationOrderId} (${reservationSlug}) paid ` +
+          `${typeof attrs.total === "number" ? attrs.total : "(absent total)"} but the ruled deposit is ` +
+          `${reservationLine.depositCents} cents; nothing recorded, nothing granted`,
+      );
+      await recordWebhookEvent({
+        eventId,
+        eventType: event,
+        orderRef,
+        outcome: "held",
+        reason: "amount_mismatch",
+      });
+      return NextResponse.json({
+        received: true,
+        granted: false,
+        reason: "amount_mismatch",
+      });
+    }
+    // Buyer resolution is the grant path's own (resolveGrantBuyer —
+    // id hint first, then email); it names the account for the
+    // RECORD only. A null buyer is the expected shape for a
+    // stranger reservation: the row records under the checkout
+    // email and reconciles at gate-off by email (spec §4).
+    const reservationBuyer = await resolveGrantBuyer({
+      userEmail: reservationEmail,
+      userIdHint: payload.meta?.custom_data?.user_id ?? null,
+    });
+    await recordReservation({
+      orderId: reservationOrderId,
+      reservationSlug,
+      reservedProductSlug: reservationLine.reservedSlug,
+      amountCents: attrs.total,
+      fullPriceCents: reservationLine.fullPriceCents,
+      buyerEmail: reservationEmail,
+      buyerUserId: reservationBuyer?.id ?? null,
+    });
+    console.log(
+      `[webhook] ${event} reservation recorded — order ${reservationOrderId} (${reservationSlug}) ` +
+        `deposit ${attrs.total} cents from ${reservationEmail}; NO entitlement granted`,
+    );
+    await recordWebhookEvent({
+      eventId,
+      eventType: event,
+      orderRef,
+      outcome: "reserved",
+    });
+    return NextResponse.json({
+      received: true,
+      reserved: true,
+      granted: false,
+    });
+  }
+
   const email = attrs.user_email;
   const orderId = attrs.identifier ?? String(payload.data?.id ?? "");
   const variantId = attrs.first_order_item?.variant_id ?? attrs.variant_id;
@@ -696,9 +908,11 @@ export async function POST(request: Request) {
   }
 
   // Amount verification (L1-01 cure): a present total must equal the
-  // derived product's price — the catalog price, or the catalog
-  // PLUS-member price where the product carries one (the PLUS discount
-  // code is the only legitimate way LS charges less for this variant).
+  // derived product's price — the catalog shelf price, or the
+  // Training Division member seat price on a crew variant (below).
+  // A total equal to the RETIRED PLUS10 member price (90% of shelf,
+  // in-scope slugs) is refused BY NAME (reason "plus10_retired") —
+  // never folded into the generic mismatch (Move 1, Oct 28, 2026).
   // A mismatch grants NOTHING and writes NOTHING to the grant store
   // (the payment-gate hold convention: a written row would trip the
   // grant dedupe check if a corrected event follows); the hold is
@@ -706,18 +920,45 @@ export async function POST(request: Request) {
   // webhook_events (which is not the grant store and trips nothing).
   if (typeof attrs.total === "number") {
     // Gift orders (the arm above): the legitimate set is exactly
-    // ONE amount — the catalog price. A gift paid at the PLUS price
-    // (the code is a public bearer string; a purchaser could type
-    // it into the hosted checkout) is a discounted gift, which the
+    // ONE amount — the catalog price. A gift paid at a member price
+    // (a purchaser could type a code into the hosted checkout) is a discounted gift, which the
     // exception does not open: held_gift_price, recorded, granted
     // nothing, reconciled by a human.
-    const expectedCents = (
-      giftRecipient
-        ? [product.price]
-        : [product.price, ...(product.plusPrice ? [product.plusPrice] : [])]
-    ).map((p) => Math.round(p * 100));
+    const expectedCents = [product.price].map((p) => Math.round(p * 100));
+    // TD member seat price (Commerce Wiring Batch, Oct 28, 2026): a
+    // crew variant carries a third legitimate charge — the Training
+    // Division member price (15% under shelf). This check admits the
+    // arithmetic only; membership itself is proven in the grant path
+    // (tdSeatDiscountFence, lib/store.server.ts), where a member
+    // price paid without an active membership is held
+    // (held_td_seat_discount), never granted. Gifts never see it:
+    // crew products are not giftable (lib/gifts.ts).
+    if (!giftRecipient) {
+      const tdCents = tdMemberSeatPriceCents(product);
+      if (tdCents !== undefined && !expectedCents.includes(tdCents)) expectedCents.push(tdCents);
+    }
     if (!expectedCents.includes(attrs.total)) {
       if (giftRecipient) return holdGift(GIFT_PRICE_HELD_STATUS, "gift_price");
+      // RETIRED PLUS10 (Move 1, Oct 28, 2026): the retired code's
+      // charge signature refuses by name — a leaked or replayed
+      // PLUS10 checkout, or a stale LS-side discount. Same hold
+      // convention as the mismatch (no grant, no grant-store row,
+      // durably rowed in webhook_events), a distinct reason.
+      const retiredTotal = retiredPlus10TotalCents(productSlug);
+      if (retiredTotal !== undefined && attrs.total === retiredTotal) {
+        console.log(
+          `[webhook] ${event} held — paid amount ${attrs.total} is the RETIRED PLUS10 member price of ` +
+            `${productSlug} (retired Oct 28, 2026, Pricing Simplification Move 1; order ${orderId}); nothing granted`,
+        );
+        await recordWebhookEvent({
+          eventId,
+          eventType: event,
+          orderRef,
+          outcome: "held",
+          reason: "plus10_retired",
+        });
+        return NextResponse.json({ received: true, granted: false, reason: "plus10_retired" });
+      }
       console.log(
         `[webhook] ${event} held — paid amount ${attrs.total} does not equal the price of ` +
           `${productSlug} (${expectedCents.join(" or ")} cents; order ${orderId}); nothing granted`,
@@ -816,7 +1057,7 @@ export async function POST(request: Request) {
 
   // RUN PACK: the consumable grant (branch port). The amount check
   // above has already proven the paid total equals the $29 shelf
-  // price (no plusPrice exists for this slug), and the slug came
+  // price (no member price exists for this slug), and the slug came
   // from the paid variant alone. grantForOrder writes the order row
   // + the marker entitlement; the unlock tokens mint ONLY when this
   // delivery is the fresh grant. Failure handling follows canonical's
@@ -929,8 +1170,10 @@ export async function POST(request: Request) {
   }
 
   // Subscriptions carry their own expiry (renews_at / ends_at); packet orders
-  // are permanent. PLUS terms bought as one-time orders use the catalog term.
-  let termDays: number | null = product.kind === "plus_term" ? (product.termDays ?? null) : null;
+  // are permanent. PLUS-carrying terms bought as one-time orders use the
+  // catalog term (plus_term, and the Training Division membership — which
+  // contains PLUS — since the Commerce Wiring Batch, Oct 28, 2026).
+  let termDays: number | null = isPlusCarryingSlug(product.slug) ? (product.termDays ?? null) : null;
   if (event === "subscription_created" && (attrs.ends_at || attrs.renews_at)) {
     const end = new Date(attrs.ends_at ?? attrs.renews_at!).getTime();
     termDays = Math.max(1, Math.ceil((end - Date.now()) / 86_400_000));
@@ -954,12 +1197,13 @@ export async function POST(request: Request) {
   // legitimately, and the Run Pack (handled above) is outside the
   // discount's scope. Outcomes:
   //   MATCH (code issued to the resolved buyer) → grant normally
-  //     below; the burn + rotation run after the grant decides.
+  //     below; the burn runs after the grant decides (the §3.4
+  //     rotation retired with PLUS10 — Move 1, Oct 28, 2026).
   //   MISMATCH (issued to another account, or still pooled — never
   //     issued) → the order is recorded held_discount_binding on
-  //     the buyer's account, NOTHING is granted, the code burns in
-  //     the register, and the legitimate holder is re-issued from
-  //     the pool (design §3.3). Answered 200 like every deliberate
+  //     the buyer's account, NOTHING is granted, and the code burns in
+  //     the register (design §3.3; the holder re-issue retired with
+  //     PLUS10 — Move 1, Oct 28, 2026). Answered 200 like every deliberate
   //     hold; there is no auto-grant or auto-refund past it.
   //   UNKNOWN (a string the register never minted) → today's
   //     amount/fence path decides; the string rides the grant input
@@ -970,34 +1214,25 @@ export async function POST(request: Request) {
   //   READ DRIFT (audit S-3 cure: a 200 whose payload fails the
   //     documented shape) → treated as unavailable, never as
   //     "none", and recorded LOUDLY under its own ops operation.
-  //   READ, NONE at a PLUS-priced total → a recorded contradiction
+  //   READ, NONE at a retired-PLUS10 total → a recorded contradiction
   //     (ops finding); the fence path still decides the grant.
   // All register writes are idempotent under LS redelivery: a code
   // already redeemed against THIS order is a no-op read here, and
   // the grant below dedupes as it always has.
   let matchedCode: DiscountCodeRow | null = null;
   let unknownDiscount: { code: string; state: "unknown_code" } | null = null;
-  const burnAndRotateMatched = async (buyerUserId: string) => {
+  const burnMatched = async () => {
     if (!matchedCode) return;
     try {
       await burnRedeemed({ code: matchedCode, orderId, actor: "webhook" });
-      const inputs = await fenceInputsForUser(buyerUserId);
-      await rotateAfterBurn({
-        userId: buyerUserId,
-        email,
-        entitlements: inputs.entitlements,
-        orders: inputs.orders,
-        actor: "webhook",
-      });
     } catch (e) {
       console.error(
-        `[webhook] discount burn/rotate failed for order ${orderId}: ${e instanceof Error ? e.message : String(e)} — the grant stands; the burn reconciles from the register + LS read-backs.`,
+        `[webhook] discount burn failed for order ${orderId}: ${e instanceof Error ? e.message : String(e)} — the grant stands; the burn reconciles from the register + LS read-backs.`,
       );
       await recordOpsError({
         scope: "discount-codes",
-        operation: "burn-rotate",
+        operation: "burn",
         detail: e instanceof Error ? e.message : String(e),
-        userId: buyerUserId,
       });
     }
   };
@@ -1035,24 +1270,25 @@ export async function POST(request: Request) {
     } else if (!read.redemption) {
       // READ, NONE — the payload validated and LS recorded no
       // redemption for this order. When the paid total is the
-      // catalog PLUS price, that pair is a CONTRADICTION (audit
+      // retired PLUS10 price, that pair is a CONTRADICTION (audit
       // S-3(a)): the buyer paid the discounted price but no
       // redemption read-backs — either the shape is subtly wrong
       // or LS recorded the redemption elsewhere. Recorded as an
       // ops finding; the fence path below decides the grant
       // exactly as before (the register takes no act on a none).
+      const retiredTotal = retiredPlus10TotalCents(productSlug);
       if (
-        product.plusPrice &&
+        retiredTotal !== undefined &&
         typeof attrs.total === "number" &&
-        attrs.total === Math.round(product.plusPrice * 100)
+        attrs.total === retiredTotal
       ) {
         console.error(
-          `[webhook] discount CONTRADICTION for order ${orderId}: paid the PLUS price (${attrs.total}) for ${productSlug} but the LS redemption read found none — recorded for reconciliation; the fence path decides.`,
+          `[webhook] discount CONTRADICTION for order ${orderId}: paid the retired PLUS10 price (${attrs.total}) for ${productSlug} but the LS redemption read found none — recorded for reconciliation; the fence path decides.`,
         );
         await recordOpsError({
           scope: "discount-codes",
           operation: "redemption-read-contradiction",
-          detail: `order ${orderId} (${productSlug}) paid PLUS-priced total ${attrs.total} but LS recorded no redemption for it`,
+          detail: `order ${orderId} (${productSlug}) paid retired-PLUS10 total ${attrs.total} but LS recorded no redemption for it`,
         });
       }
     } else if (read.redemption) {
@@ -1060,7 +1296,7 @@ export async function POST(request: Request) {
       const reg = await codeByString(redeemedCode);
       if (reg && reg.state === "redeemed" && reg.redeemedOrderId === orderId) {
         // Redelivery of an already-reconciled redemption: no second
-        // burn, no second rotation. A MISMATCH burn's order sits
+        // burn. A MISMATCH burn's order sits
         // held_discount_binding and can never grant — the delivery
         // must answer AS the hold it is (audit N-1 cure): 200 held,
         // rowed held in webhook_events. Pre-cure it fell through to
@@ -1113,16 +1349,6 @@ export async function POST(request: Request) {
           });
           try {
             await burnMismatch({ code: reg, orderId, buyerEmail: email, actor: "webhook" });
-            if (reg.boundUserId) {
-              const holderInputs = await fenceInputsForUser(reg.boundUserId);
-              await rotateAfterBurn({
-                userId: reg.boundUserId,
-                email: reg.boundEmail ?? "",
-                entitlements: holderInputs.entitlements,
-                orders: holderInputs.orders,
-                actor: "webhook",
-              });
-            }
           } catch (e) {
             console.error(
               `[webhook] mismatch burn failed for order ${orderId}: ${e instanceof Error ? e.message : String(e)} — the hold stands; the burn reconciles from the register + LS read-backs.`,
@@ -1170,7 +1396,7 @@ export async function POST(request: Request) {
             // — the store resolves id-first, and the only id this
             // checkout carries is the PURCHASER's, who must receive
             // nothing. The fences inside judge the recipient's own
-            // holdings (ladder, PLUS cap) exactly as a buyer's.
+            // holdings (ladder) exactly as a buyer's.
             userEmail: giftRecipient.email,
             userId: null,
             productSlug,
@@ -1212,16 +1438,13 @@ export async function POST(request: Request) {
 
   if (!entitlement) {
     // A MATCHED code is still spent even when the fence refused the
-    // grant — burn it and restore the holder's live position (§3.4
-    // rotation) so a fence hold never strands the member codeless
-    // inside a term they hold. Redelivery re-enters cleanly: the
-    // register read above already shows the burn as reconciled.
+    // grant — burn it. (The §3.4 rotation that once restored the
+    // holder's live position retired with PLUS10 — Move 1, Oct 28,
+    // 2026: nothing issues, so there is no position to restore.)
+    // Redelivery re-enters cleanly: the register read above already
+    // shows the burn as reconciled.
     if (matchedCode) {
-      const buyer = await resolveGrantBuyer({
-        userEmail: email,
-        userIdHint: payload.meta?.custom_data?.user_id ?? null,
-      });
-      if (buyer) await burnAndRotateMatched(buyer.id);
+      await burnMatched();
     }
     if (giftRecipient && !giftTarget) {
       // The recipient has no account yet: grantForOrder recorded
@@ -1265,10 +1488,8 @@ export async function POST(request: Request) {
     );
   }
 
-  // Matched redemption: burn the code and fire the §3.4 rotation
-  // now that the grant has landed (the buyer's own cap-room math
-  // reads the just-granted order).
-  if (matchedCode) await burnAndRotateMatched(entitlement.userId);
+  // Matched redemption: burn the code now that the grant has landed.
+  if (matchedCode) await burnMatched();
   await recordWebhookEvent({
     eventId,
     eventType: event,

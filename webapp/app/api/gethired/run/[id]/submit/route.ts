@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getServerAccess } from "@/lib/entitlements.server";
+import { entitlementsDegradedResponse, getServerAccess } from "@/lib/entitlements.server";
 import {
   claimRunStep,
   createLetter,
@@ -60,6 +60,8 @@ export async function POST(_request: Request, ctx: Ctx) {
   }
   const user = access.user;
   const { id } = await ctx.params;
+  const degraded = entitlementsDegradedResponse(access);
+  if (degraded) return degraded;
   const run = await getRun(user, id);
   if (!run) {
     return NextResponse.json({ ok: false, error: "That run isn't in your record." }, { status: 404 });

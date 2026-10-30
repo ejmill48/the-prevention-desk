@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { getServerAccess } from "@/lib/entitlements.server";
+import { EntitlementsDegradedGate } from "@/components/EntitlementsDegradedNotice";
 import { activityCopy, findActivity, labAllowed, LAB_CARDS } from "@/lib/lab-lookup";
 import LabLabeling from "@/components/LabLabeling";
 import LabSequencer from "@/components/LabSequencer";
@@ -50,6 +51,9 @@ export default async function LabActivityPage(props: PageProps<"/lab/[activity]"
   if (!findActivity(activity)) notFound();
   return (
     <section>
+      <Suspense fallback={null}>
+        <EntitlementsDegradedGate />
+      </Suspense>
       <Suspense fallback={<p className="lede">Hold on — checking your access…</p>}>
         <LabGate params={props.params} />
       </Suspense>

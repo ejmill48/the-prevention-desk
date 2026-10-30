@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ProfileDoorLink from "@/components/ProfileDoorLink";
-import PracticalsCta from "@/components/PracticalsCta";
 import { HazmatMappingNote } from "@/components/HazmatMappingNote";
 import TrackCoin from "@/components/TrackCoin";
 import CertCover, { coverFor } from "@/components/CertCover";
 import DoorRow from "@/components/DoorRow";
 import { ScenicBand } from "@/components/ScenicBand";
 import PathwayDevice from "@/components/PathwayDevice";
+import { hazmatBankFor } from "@/lib/questions";
 
 /**
  * HazMat Operations desk — IN DEVELOPMENT (Eric's ruling, Oct 17, 2026).
@@ -17,6 +17,14 @@ import PathwayDevice from "@/components/PathwayDevice";
  * the verified record: Operations = operations core competencies plus
  * mission-specific competencies (NFPA 470) — Chapter 7 lineage, the
  * former NFPA 1072 operations content.
+ *
+ * Q-4 UPDATE (Oct 29, 2026): the desk's cleared question bank has
+ * landed in lib/questions (50 items — the cleared set of record), and
+ * the desk now carries a practice section + the member practice face
+ * it doors to. The Oct 17 posture otherwise stands exactly: still no
+ * prices, no buy buttons, no products — practice is member-free
+ * content, and the count the practice section prints is the loaded
+ * bank's own length, read from the bank, never hardcoded.
  */
 export const metadata: Metadata = {
   title: "HazMat Operations — The Prevention Desk",
@@ -68,6 +76,7 @@ export default function HazmatOperationsPage() {
         label="On this desk"
         doors={[
           { href: "#certification", label: "The certification" },
+          { href: "#practice", label: "Practice questions" },
           { href: "#practicals", label: "Practicals" },
           { href: "#lab", label: "Training Lab" },
           { href: "#dispatch", label: "Ask the Desk" },
@@ -137,7 +146,7 @@ export default function HazmatOperationsPage() {
         <h2>Who needs it</h2>
         <p className="lede" style={{ maxWidth: 680 }}>
           Responders moving past the Awareness rung — the firefighter pathway expects it.
-          Operations is part of the recruit stack alongside Firefighter 1, Firefighter 2,
+          Operations is part of the recruit stack alongside Firefighter I, Firefighter II,
           and EMT, and it is the level most departments require of firefighters who will
           actually work a HazMat scene rather than hold its perimeter.
         </p>
@@ -183,6 +192,23 @@ export default function HazmatOperationsPage() {
         </p>
       </section>
 
+      <section id="practice" style={{ paddingTop: 0 }}>
+        <h2>❓ Practice questions — the desk&apos;s bank, live</h2>
+        <p className="lede" style={{ maxWidth: 680 }}>
+          The Operations question bank is built and loaded:{" "}
+          <b>{hazmatBankFor("hazmat-operations").length} questions</b> written to the NFPA 470
+          operations core and mission-specific competencies — every one with a worked
+          explanation and the citation behind the answer. Practice runs draw a fresh set
+          from the bank, grade on the server, and walk every answer afterward.
+        </p>
+        <p style={{ marginTop: 14 }}>
+          <Link className="btn" href="/cert/hazmat-operations/practice">
+            Start a practice run
+          </Link>{" "}
+          — free with a Desk account.
+        </p>
+      </section>
+
       <section id="lab" style={{ paddingTop: 0 }}>
         <h2>🧪 Training Lab — hands-on practice</h2>
         <div className="card" style={{ marginTop: 16 }}>
@@ -208,8 +234,9 @@ export default function HazmatOperationsPage() {
             <b>Talk to Dispatch</b> teaches only from the Desk&apos;s own questions, guides, and
             glossary, shows the code section behind every answer wherever a code section governs, and re-reads your Desk
             Check after each run. Free members get a taste on the six banked desks; packet
-            owners get a tutor for their exam; PLUS gets the full coach. This desk has no
-            bank yet, so it has no tutor scope yet — the tutor arrives with the bank.
+            owners get a tutor for their exam; PLUS gets the full coach. This desk&apos;s
+            bank is live (practice above); Dispatch&apos;s tutor scope for this desk joins
+            with the tutor corpus&apos;s next re-pin.
           </p>
           <p>
             <ProfileDoorLink className="btn" href="/profile#ask-the-desk">
@@ -264,11 +291,11 @@ export default function HazmatOperationsPage() {
         <h2>Next on your pathway</h2>
         <p className="lede" style={{ maxWidth: 680 }}>
           Operations completes the HazMat rungs of the recruit stack. It stands beside{" "}
-          <Link href="/cert/ff1">Firefighter 1</Link> and{" "}
-          <Link href="/cert/ff2">Firefighter 2</Link> on the Firefighter Pathway — and
+          <Link href="/cert/ff1">Firefighter I</Link> and{" "}
+          <Link href="/cert/ff2">Firefighter II</Link> on the Firefighter Pathway — and
           behind it, <Link href="/cert/hazmat-awareness">HazMat Awareness</Link> is the
           rung it builds on. While these packets build, the recruit stack&apos;s live rungs
-          are open today — Firefighter 1 and Firefighter 2 are the places to start.
+          are open today — Firefighter I and Firefighter II are the places to start.
         </p>
       </section>
     </>

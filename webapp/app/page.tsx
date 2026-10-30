@@ -1,18 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { money, productBySlug } from "@/lib/products";
-import QotdSection, { QotdFallback } from "@/components/QotdSection";
-import TutorDemo from "@/components/TutorDemo";
+import { qotdToday, sampleFor } from "@/lib/questions";
 import ProfileDoorLink from "@/components/ProfileDoorLink";
-import TutorQotd from "@/components/TutorQotd";
-import BuyButton from "@/components/BuyButton";
-import RefundShortForm from "@/components/RefundShortForm";
-import JoinFreeBand from "@/components/JoinFreeBand";
-import MissionSlot from "@/components/MissionSlot";
-import HeroFilm from "@/components/HeroFilm";
+import TutorDemo from "@/components/TutorDemo";
+import B1VideoSlot from "@/components/B1VideoSlot";
+import { deskSixtyStatus } from "@/lib/desk-sixty.server";
 import { ScenicBand } from "@/components/ScenicBand";
-import { CertBarNav } from "@/components/ChromeNav";
 
 /* The homepage inherits its title/description/share cards from the root
    layout; the one thing it must declare itself is its canonical — the
@@ -21,1002 +17,617 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+/* OWNER HOMEPAGE CURE (Oct 28, 2026 — Eric's dictated critique +
+   Addenda 1–4) built to the homepage DESIGN BASE OF RECORD: the
+   ORIGINAL E-1 strike (files/brand/merch/homepage-imagery-2026-10-28/
+   Homepage Concept Mockup - E-1 Hero of Record - 2026-10-28.png,
+   read first-hand by this lane) with ONLY the night's ruled
+   corrections applied: Q1 · LIST-ALL as finally ruled 22:36 (the
+   original's eyebrow, NFPA · ICC · IFSTA · NREMT · DOT ERG,
+   conforms through the 22:05 five — IFSTA · NFPA · ICC · DOT ·
+   NREMT — to the six of record: IFSTA · NFPA · ICC · NREMT ·
+   FEMA · DOT) · label ruling 22:06 ·
+   no-repeat direction 22:08 · phrase placement 22:10 · CERTBAR 1–3
+   · fifth door 22:20 · mid-page placement 22:21 · fifth label as
+   finally ruled 22:27 (below). SUPERSEDING CORRECTION (Oct 28,
+   2026, 22:27 EDT): NOT the NREMT-conformed strike (its top
+   certifications bar is REJECTED — no such bar stands in this
+   build; the estate's certbar chrome stays suppressed on this
+   route per OQ-2) and NOT the dark redesign ("…E-1 APPROVED Strike
+   of Record…", REJECTED whole by Eric as a different page). This
+   lane built to the rejected redesign for one pass; its divergent
+   elements (different journey cards · rewritten sample copy · an
+   added "Built on the Books" section) are named built-to-rejected
+   in the cure record and conformed back, in the open. FIFTH LABEL
+   (22:27 EDT, superseding 22:22): the fifth door reads TRAINING
+   DIVISION — Eric's words: "This one with the corrections and
+   training officer say training division." The 22:22 TRAINING
+   OFFICER door-label direction is WITHDRAWN; the label-vs-name
+   split retires — door, pathway card, and tab all read Training
+   Division, and no "Training Officer" label stands on this page.
+   REFERENCE ADOPTED (Oct 28, 2026, 22:30 EDT settlement): CD's
+   re-issued strike — Homepage Concept Mockup - E-1 APPROVED
+   Strike - Superseding Cure - 2026-10-28.png, struck from the
+   original E-1 base — is this build's reference of record, read
+   first-hand and conformed element by element; the reference
+   conflict (seat's 22:27 form vs CD's earlier cured strike) is
+   SETTLED for Side A, Eric's own latest word, with its reasoning
+   of record in his PERSON vs PLACE naming doctrine (22:31 EDT:
+   "Im a training officer. Make that Training division." — the
+   person is the Training Officer; the place is Training
+   Division). Side B stands as superseded history.
+   STRIKE OF RECORD, FINAL (Oct 28, 2026): Homepage Concept
+   Mockup - E-1 CONFIRMED Strike - My Career Header - 2026-10-28.png
+   (the confirmed superseding-cure strike + the six-name hero line
+   of 22:36 EDT + the restored top track bar of 22:38 EDT + the
+   MY CAREER header of 22:39–22:40 EDT), read first-hand by this
+   lane and conformed element by element. The restored bar stands
+   in the header chrome (components/ChromeNav.tsx, HomeTrackBar —
+   CERTIFICATIONS · Firefighter · EMT · HazMat · Fire Inspector,
+   EMT spelled as Eric wrote it on this bar) carrying the CS-5 /
+   CS-6 grouped presentations; it supersedes the 22:21 "no row at
+   the top" carry for the track bar only — the five journey doors
+   stay mid-page. The header's top-right element reads MY CAREER
+   in both states (components/AuthNav.tsx: signed-out → the
+   sign-in / create-account flow · signed-in → the career
+   profile), per the 22:39–22:40 rulings.
+   Full dispositions: files/Homepage Cure - Owner Critique Spec -
+   Record - 2026-10-28.md. The page is a guided hub (Addendum 4):
+   hero → journey (phrase · the five doors · the six pathway cards)
+   → the Dispatch band → B-1 (the sample shown · the one Dispatch
+   click) → crews → the tutor's recorded demo → pricing door → the
+   headline of record signing the close (Q1).
+   RESTRUCTURE CONFORM (Oct 28, 2026, 23:03–23:31 EDT — Eric's
+   restructure via the seat). REFERENCE OF RECORD, in the seat's
+   settled formulation: the RESTRUCTURED composition (journey
+   directly under the hero · proof band deleted · tab row out ·
+   boxes · B-1 bottom) PLUS the post-v3 rulings (the 23:16
+   Dispatch move · the QOTD box · Eric's 23:21 Station Store
+   name · the 23:27 bottom conform) — carried in one file:
+   Homepage Concept Mockup - E-1 STRIKE OF RECORD FINAL v3 -
+   Daily Dispatch - 2026-10-28.png (sha256 ceda8098…). Reference
+   chain: … → STRIKE OF RECORD FINAL (8b3c4c27…) → FINAL v2 -
+   Station Store (5403de2d…) → FINAL v3 - Daily Dispatch
+   (governing). The FINAL COMPOSED strike is lineage only
+   (composition source for the tab-row-out + hero-up moves; its
+   proof band and doorless bottom do not govern). The journey
+   stands DIRECTLY under the hero (no proof band stands in this
+   build — the strike carries one; Eric's 23:03 ruling deletes it
+   and the build never carried it) · the hero's proportions conform
+   to the final strike (the block rides up; content pixel-identical)
+   · the grouped cert enumeration under the phrase comes OUT via
+   the tiles' sublabel tier (the certs settlement: Eric's tap
+   "Out — remove the tab row under the phrase," narrowed for the
+   build — the tiles' doors and labels stand, their sublabel
+   enumerations stripped; the grouped presentations stand on the
+   header track bar, untouched) · a BOXES zone stands with the
+   Dispatch band between the journey and B-1: Kids Corner ·
+   Mental Health Debriefing · Store, each its own box (the 23:03
+   three-box composition's Dispatch box was corrected out at
+   23:04 — Talk to Dispatch stayed as the band + B-1's button
+   under the one-Dispatch-click settlement of 22:57; the
+   two-click accounting that composition implied closed RESOLVED
+   BY THE OWNER'S CORRECTION — dissolved, not carried open. That
+   state was then itself superseded by the seat relay of Eric's
+   23:16 word, executed in this same pass: the band element
+   moves to the very bottom of the page and becomes the ONE
+   Dispatch click; B-1's button is removed).
+   Order as conformed: hero → journey → boxes → B-1 → crews →
+   demo → pricing → help-now → bell plate → closing band →
+   Mental Health Briefing link → Talk to Dispatch (the bottom
+   element, the one click) → sticky chrome. */
+/* The DAILY DISPATCH box's sample matter (STRIKE OF RECORD
+   FINAL v3, Oct 28, 2026): today's question, drawn LIVE from
+   the QOTD pool (qotdToday — the same draw the Daily Size-Up
+   surface serves), never hardcoded to any strike's question.
+   Runtime data, so it rides the estate's pattern: an async
+   child behind Suspense, awaited on connection(), streaming
+   into the static shell. The answer is NOT shown — the box
+   doors to /qotd to answer it. */
+async function QotdBoxQuestion() {
+  await connection();
+  const q = qotdToday();
+  return (
+    <>
+      <p style={{ fontWeight: 600, margin: 0 }}>{q.stem}</p>
+      <div style={{ marginTop: 8 }}>
+        {q.options.map((o, i) => (
+          <p key={i} style={{ margin: "2px 0" }}>
+            {String.fromCharCode(65 + i)}) {o}
+          </p>
+        ))}
+      </div>
+    </>
+  );
+}
+
 export default function Home() {
-  const track = productBySlug("career-track")!;
-  const allAccess = productBySlug("all-access")!;
-  const plus = productBySlug("plus-3mo")!;
-  /* Homepage v2 port (Oct 24, 2026): the full ruled price set in the
-     pricing zone (W-H6) — bound from the catalog so figures can't drift. */
-  const guide = productBySlug("fi1-guide")!;
-  const system = productBySlug("fi1-system")!;
-  const guidesBundle = productBySlug("guides-bundle")!;
-  const systemsBundle = productBySlug("systems-bundle")!;
-  const plus6 = productBySlug("plus-6mo")!;
-  const plusYr = productBySlug("plus-1yr")!;
+  const crew5 = productBySlug("crew-5")!;
+  const crew10 = productBySlug("crew-10")!;
+  /* B-1's exhibit card shows the Firefighter I Sample Pack's first
+     question OF RECORD — drawn live from the pack (sampleFor), so
+     the exhibit is always a real pack question with its real
+     worked answer and citation, never a mockup stand-in. The why
+     line carries the explanation's first sentence + the citation,
+     in the strike card's one-line form. */
+  const sampleQ = sampleFor("ff1")[0];
+  const sampleWhy = sampleQ.explanation.split(". ")[0] + ".";
+  /* B-1 VIDEO SLOT (Eric's ruling, Oct 28, 2026, 23:42 EDT): the
+     exhibit box becomes a 60-second Desk video; the slot's render is
+     gated on the named media inputs having landed (checked here, at
+     build time — lib/desk-sixty.server.ts). Absent the media, the
+     slot renders the honest exhibit below, untouched. */
+  const deskSixty = deskSixtyStatus();
 
   return (
     <>
-      {/* The swap (Eric, Oct 22, 2026): the credential tiles lead the page
-          from the top — the slot the Certifications bar held — under his
-          heading "Choose a credential to explore!". The Certifications
-          bar renders below the hero, in the tiles' old slot (and the
-          chrome suppresses its own certbar on "/" — see ChromeNav). */}
-      <nav className="trackbar" id="tracks" aria-label="Pick your credential">
-        <p className="eyebrow">Choose a credential to explore!</p>
-        <div className="tracks">
-          <Link className="trackbtn t-ff" href="/cert/ff1"><b>FIREFIGHTER</b><span>FF-I &amp; FF-II — IFSTA, keyed to NFPA 1010</span></Link>
-          <Link className="trackbtn t-emt" href="/cert/emt"><b>EMT</b><span>NREMT EMT — Guide + Exam System</span></Link>
-          <Link className="trackbtn t-haz" href="/cert/hazmat-awareness"><b>HAZMAT</b><span>Awareness &amp; Operations — Paid packets in development</span></Link>
-          <Link className="trackbtn t-insp" href="/cert/cfi"><b>FIRE INSPECTOR</b><span>NFPA CFI · ICC FI-I &amp; FI-II</span></Link>
+      {/* HERO — E-1, THE HERO OF RECORD (the confirmed strike):
+          the authority line OF RECORD (Eric, Oct 28, 2026, 22:36
+          EDT — exactly IFSTA · NFPA · ICC · NREMT · FEMA · DOT,
+          six names, his order, plain forms), SUPERSEDING the
+          five-name line ruled at 22:05 EDT (IFSTA · NFPA · ICC ·
+          DOT · NREMT): FEMA joins the line by Eric's own new word,
+          reversing the earlier section-level read; OSHA · AHA stay
+          section-level → the IS-lead in the big type →
+          the strike's subline → the strike's two doors. The badge
+          stands at sane scale in the masthead chrome; the headline
+          of record signs the page at its close (Q1); neither
+          rejected lead candidate ("YOUR JOURNEY STARTS HERE" · the
+          brief tagline) appears anywhere on this page.
+          HERO PHOTOGRAPHY SLOT — FILLED (Oct 29, 2026): the slot
+          is filled from the master CD delivered — DVIDS photo
+          2143511 (structural live-fire training, JBSA-Randolph,
+          Jun 12, 2014; U.S. Air Force photo by Melissa Peterson;
+          public domain), placed byte-exact at /brand/hero-e1.jpg
+          (sha256 1b5a7199…). The framing is CSS, never baked
+          into the file: cover + background-position 68% 58%
+          gives the strike of record's tight door-crew framing
+          (the crew at the door, right of frame; sky reduced per
+          the ruled compressions — 190px out, then 110px more —
+          with the type stack riding over the picture's lower
+          field); two dark gradient layers stand between the
+          photograph and the type for legibility, as the strike
+          darkens its picture. The credit line at the band's foot
+          is the caption of record. PROPORTIONS (RESTRUCTURE
+          CONFORM, Oct 28, 2026): the FINAL COMPOSED strike rides
+          the whole content block UP (eyebrow · headline · hook ·
+          buttons pixel-identical); the conform is this band's
+          own geometry — the inline padding below shortens the
+          band and starts the block higher (class padding 44/40
+          → 26/30 here, this page only — the estate's .hero rule
+          is untouched). */}
+      <div
+        className="hero"
+        style={{
+          paddingTop: 26,
+          paddingBottom: 30,
+          backgroundImage:
+            "linear-gradient(100deg, rgba(16,20,25,0.84) 0%, rgba(16,20,25,0.58) 46%, rgba(16,20,25,0.30) 78%), linear-gradient(to top, rgba(16,20,25,0.74), rgba(16,20,25,0.10) 58%), url(/brand/hero-e1.jpg)",
+          backgroundSize: "cover, cover, cover",
+          backgroundPosition: "center, center, 68% 58%",
+          backgroundRepeat: "no-repeat",
+        }}
+      >
+        <p
+          className="eyebrow"
+          style={{ color: "#f0765b", letterSpacing: "0.18em", fontWeight: 800 }}
+        >
+          IFSTA · NFPA · ICC · NREMT · FEMA · DOT
+        </p>
+        <h1 style={{ textTransform: "uppercase" }}>
+          Exam Prep for the Whole Fire Service.
+        </h1>
+        <p style={{ fontSize: "1.12rem", lineHeight: 1.55, maxWidth: "38em", margin: "14px 0 4px" }}>
+          Firefighter, EMT, Inspector, HazMat — every answer explained, every rationale
+          cited to the code.
+        </p>
+        <div className="cta-row">
+          <Link className="btn light" href="#tracks">
+            Explore Your Path
+          </Link>
+          {/* F-3 CONFORM (Oct 29, 2026; Eric ruled at the seat):
+              the hero sample door doors STRAIGHT TO THE PLAYABLE
+              SAMPLE — /practice/ff1, the one sample door of record,
+              on the sticky phone CTA's pattern. Its former target
+              (#sample, the B-1 exhibit section below) is no longer
+              any door's sample target; the exhibit stands as a
+              look-inside only. */}
+          <Link className="btn alt" href="/practice/ff1">
+            Try the Free Sample
+          </Link>
         </div>
-      </nav>
-
-      <div className="hero">
-        {/* First visual (Placement Design §1, as amended by Eric Oct 22,
-            2026): the FILM takes the hero slot where the master-emblem
-            picture stood — his words: "right where this picture is
-            instead" — under his line, verbatim. The standing tagline
-            stays beneath the player; the four track doors stay in the
-            same viewport (the trackbar above). */}
-        <div className="hero-emblem">
-          <p className="hero-ready">Ready to respond? Click here and you are enroute.</p>
-          <HeroFilm />
-          <p className="hero-tagline">Find it fast. Know why. Walk in ready.</p>
-        </div>
-        <div className="hero-grid">
-          <div>
-            <p className="eyebrow" style={{ color: "#f0765b" }}>
-              ICC · NFPA · NREMT exam prep
-            </p>
-            {/* K-1 RULED (Eric, Oct 24, 2026, seat, his own words): the
-                front-door headline block — headline, subhead, and the
-                NOW GO TRAIN sign-off — installs as a set, verbatim.
-                The inside tagline above the film stands unchanged; the
-                braid is deliberate. The retired H1 ("Pass the exam.
-                Work the code.") is superseded by this ruling. */}
-            <h1>
-              Don&apos;t Just Know the Answer. <span className="accent">Know Why.</span>
-            </h1>
-            <p style={{ fontSize: "1.12rem", lineHeight: 1.55, maxWidth: "36em", margin: "14px 0 4px" }}>
-              Firefighter, EMT &amp; Fire Inspector exam prep that goes beyond memorization. Practice, play, learn the reasoning, and walk in ready.
-            </p>
-            <div className="cta-row">
-              <Link className="btn light" href="#start">
-                Start free — pick your certification
-              </Link>
-              <Link className="btn alt" href="/products">
-                See products &amp; prices
-              </Link>
-            </div>
-            <p style={{ fontWeight: 800, letterSpacing: "0.14em", color: "#f0765b", margin: "26px 0 0", paddingTop: "16px", borderTop: "1px solid rgba(240,118,91,0.35)", fontSize: "1.18rem" }}>
-              NOW GO TRAIN
-            </p>
-            {/* Hero proof block (redesigned Oct 22, 2026, Eric: "Make this
-                more visually appealing. Organized and eye catching."):
-                the lede's claims, organized — short lede, credential
-                stats, the career arc as steps, the keyed-to-source band,
-                and the free offer as a card. Every claim below is the
-                lede's own; nothing added. */}
-            <p className="lede">
-              Exam prep, hands-on training, and career support — <b>built by fire-service professionals.</b>
-            </p>
-            <div className="hero-creds">
-              <div className="hcred">
-                <b>18+</b>
-                <span>years in the fire service</span>
-              </div>
-              <div className="hcred">
-                <b>14</b>
-                <span>years teaching it</span>
-              </div>
-              <div className="hcred">
-                <b>NFPA · ICC</b>
-                <span>certified fire inspectors &amp; instructors</span>
-              </div>
-            </div>
-            <p className="hero-arc">
-              <span className="harc-step">Firefighter/EMT</span>
-              <span className="harc-arrow" aria-hidden="true">→</span>
-              <span className="harc-step">Driver/Operator</span>
-              <span className="harc-arrow" aria-hidden="true">→</span>
-              <span className="harc-step">Acting Captain</span>
-              <span className="harc-now">— and still working Operations as Firefighter/EMTs.</span>
-            </p>
-            <div className="hero-proof">
-              <p className="hproof-h">Original questions, keyed to the source your exam actually tests</p>
-              <div className="hproof-row">
-                <span>The code section</span>
-                <span>The standard</span>
-                <span>The clinical guideline</span>
-              </div>
-            </div>
-            <div className="hero-free">
-              <p className="hfree-h">Free account — no card</p>
-              <ul>
-                <li>Your first 15-question pack</li>
-                <li>A domain-by-domain report</li>
-              </ul>
-              <p className="hfree-p">Packets are one-time purchases from $59 — no subscription.</p>
-            </div>
-          </div>
-          <div className="hero-card">
-            <h3>The Tool Roll standard</h3>
-            <p>
-              The Desk tells you the truth before the exam fee does: your last three measured
-              runs averaging 75% or better, with every domain at 60% or better. Pace, not a
-              promise.
-            </p>
-            <div className="stat-row">
-              <div className="stat">
-                <b>644 + 102</b>
-                <span>original questions — 644 in the banks, plus the separate 102-question FI-II timed sim set</span>
-              </div>
-              <div className="stat">
-                <b>6</b>
-                <span>certifications with full banks — 9 desks in all</span>
-              </div>
-              <div className="stat">
-                <b>Cited</b>
-                <span>answers carry their citation wherever a code section governs — the handful that test practice and terminology carry none, rather than one we couldn&apos;t stand behind</span>
-              </div>
-            </div>
-          </div>
-        </div>
+        <p
+          style={{
+            marginTop: 20,
+            marginBottom: 0,
+            fontSize: "0.72rem",
+            letterSpacing: "0.04em",
+            color: "rgba(233,238,242,0.66)",
+          }}
+        >
+          Photo: U.S. Air Force photo by Melissa Peterson / DVIDS
+        </p>
       </div>
 
-      {/* The Certifications bar, swapped into the tiles' old slot below
-          the hero (Eric, Oct 22, 2026). On every other page it stays in
-          the chrome; here the chrome suppresses it and the page renders
-          it in flow. */}
-      <CertBarNav pathname={null} />
-
-      {/* FORK-8 scenario door layer (ruled at the seat under Eric's delegation,
-          Oct 21, 2026): situation-first entry below the bar — since the
-          Oct 22, 2026 swap the credential tiles lead the page from the
-          top; these doors are the second way in. Every door lands on a
-          real, live run (Lab activity, Walk the Path, ERG Drill, Oral Board);
-          no door exists without substance behind it. Door map + inventory:
-          hidden_files/fork8-scenario-doors-2026-10-21/INVENTORY AND DOOR MAP.md */}
-      <section className="scenbar" aria-label="Start from a situation">
-        <p className="eyebrow">Or start from the situation</p>
-        <p className="scenintro">
-          Real training from the Training Lab and the desks — pick the situation that looks
-          like your next call. Every door carries its price on its face — free for members,
-          PLUS, or free outright — and every door lands on the real thing, not a brochure.
-        </p>
-        <div className="scenarios">
-          <Link className="scendoor s-ff" href="/lab/sizeup1"><b>First due at a ranch house — fire showing from the kitchen.</b><span>Size-Up Studio · Free for members · Walk all four sides, then read the model size-up.</span></Link>
-          <Link className="scendoor s-ff" href="/lab/mayday1"><b>You&apos;re lost inside, and the low-air alarm starts.</b><span>MAYDAY Transmitter · PLUS · Build the call early, debrief, run it clean.</span></Link>
-          <Link className="scendoor s-emt" href="/lab/oxygen"><b>Your patient&apos;s oxygen starts at the tank — and has to survive every gate between there and the lungs.</b><span>Gate Circuit: The Oxygen Path · Free for members · Name every gate to pass it — then prove it on a different layout.</span></Link>
-          <Link className="scendoor s-emt" href="/lab/triage1"><b>Thirty patients, one crew — the first minutes do the sorting.</b><span>Triage Sort · Free for members · Work the field the START way, card by card.</span></Link>
-          <Link className="scendoor s-insp" href="/lab/plan2"><b>A strip-mall unit&apos;s plans land on your desk, with violations planted in them.</b><span>Plan Review Lab · PLUS · Hunt them room by room — every tap resolves with its citation.</span></Link>
-          <Link className="scendoor s-insp" href="/walk-the-path"><b>A customer starts at the store&apos;s far corner. Walk the way out they&apos;d actually take.</b><span>Walk the Path · Free for members · Trace the egress route and measure it against the code&apos;s limits.</span></Link>
-          <Link className="scendoor s-haz" href="/cert/hazmat-awareness/erg-drill"><b>A drum is hissing behind a placard you don&apos;t recognize.</b><span>ERG Drill · Free for members · Read the placard, pull the guide page, set the isolation distance — every answer out of your own ERG.</span></Link>
-          <Link className="scendoor s-career" href="/profession/success/interviews"><b>The panel calls your name, and the room goes quiet.</b><span>The Oral Board · Free, no account · What panels actually score — and an answer structure that holds up.</span></Link>
-        </div>
-      </section>
-
-      <div className="strip" aria-label="Why The Prevention Desk">
-        <span>
-          <b>18+ years</b> in the fire service
-        </span>
-        <span>
-          <b>Built by</b> fire-service professionals — NFPA and ICC certified fire inspectors and instructors
-        </span>
-        <span>
-          <b>Citations</b> wherever a code section governs
-        </span>
-        <span>
-          <b>No dumps.</b> No guaranteed-pass promises.
-        </span>
-      </div>
-
-      <p className="lede lede-band" style={{ maxWidth: 820, margin: "18px auto 0", textAlign: "center" }}>
-        Beyond the front doors: the HazMat desks are open —{" "}
-        <Link href="/cert/hazmat-awareness">Awareness</Link>, with Practicals, its Test Day
-        page, and the Emergency Response Guidebook (ERG) drill live, and{" "}
-        <Link href="/cert/hazmat-operations">Operations</Link>, whose practicals and test-day
-        support are still in development (both desks&apos; paid packets are in development, and
-        pricing is not set yet); the{" "}
-        <Link href="/cert/driver-operator">Driver/Operator</Link> desk is open while its
-        written bank is in development. Honestly labeled on their pages and mapped in the
-        pathways below.
-      </p>
-
-      <section style={{ paddingTop: 26, paddingBottom: 0 }}>
-        <p className="lede" style={{ textAlign: "center", maxWidth: 820, margin: "0 auto" }}>
-          Welcome to The Prevention Desk. We are here to train, advance, and learn.
-        </p>
-        <div className="missionband" style={{ maxWidth: 820, margin: "18px auto 0", textAlign: "left" }}>
-          <p className="eyebrow" style={{ marginBottom: 6 }}>Our mission</p>
-          <p className="m1" style={{ margin: 0 }}>
-            The Prevention Desk helps the fire service train, advance, and learn — exam prep,
-            hands-on training, and career support built by working professionals and grounded
-            in the code — because looking out for each other is part of the job.
-          </p>
-        </div>
-      </section>
-
-      <section id="qotd">
-        <p className="eyebrow">Daily reps</p>
-        <h2>The Daily Size-Up</h2>
-        <p className="lede" style={{ marginBottom: 16 }}>
-          One question a day for the whole Desk — drawn from any of the six certification
-          banks, the same question everywhere, labeled with its home bank. Answer daily and
-          the question card keeps your streak. And this is the product, inspectable before you
-          spend a cent: an original question, the full explanation, the code section — the same
-          standard as every paid bank.
-        </p>
-        <Suspense fallback={<QotdFallback />}>
-          <QotdSection />
-        </Suspense>
-        <Suspense fallback={null}>
-          <TutorQotd />
-        </Suspense>
-        <JoinFreeBand
-          heading="Keep the streak — join free."
-          text="A free Desk List account keeps your Daily Size-Up streak, saves your sample results and Tool Roll reports, and opens the member games and your library. No card, ever."
-        />
-        <p style={{ marginTop: 14 }}>
-          <Link href="/qotd/archive">PLUS members: browse the archive of past questions →</Link>
-        </p>
-        <MissionSlot />
-      </section>
+      {/* THE JOURNEY SECTION (the approved strike, as conformed by
+          the RESTRUCTURE CONFORM, Oct 28, 2026): it stands DIRECTLY
+          under the hero — nothing between the hero and the journey
+          (the proof band the final strike carries is DELETED by
+          Eric's 23:03 ruling and never stood in this build). The
+          five doors stand MID-PAGE here as the journey tiles — not
+          in the header, not at the top (placement correction, Oct
+          28, 2026, 22:21 EDT) — with the pathway cards beneath
+          them; the tiles' sublabel enumerations are stripped per
+          the certs settlement (below). */}
       <section>
-        <p className="eyebrow">The whole Station</p>
-        <h2>Everything at the Station</h2>
-        <p style={{ maxWidth: 680, color: "var(--slate)" }}>
-          Everything the Desk runs, one tap away — the daily habit, the samples, the
-          systems, the games, and the doors out to the rest of the Station.
+        <h2 style={{ textTransform: "uppercase" }}>Where are you in your journey?</h2>
+        {/* PHRASE SLOT — centered, in the middle, directly above the
+            tabs (placement, Oct 28, 2026, 22:10 EDT). Standing in
+            the slot until Eric picks: P-1 from CD's candidate sheet
+            (Band Phrase Candidates — Sheet, Oct 28, 2026). The
+            approval is NOT a phrase pick: the slot stays swappable,
+            one line, and it is never backfilled with the cert list
+            (which prints once, in the hero eyebrow). */}
+        <p
+          style={{
+            textAlign: "center",
+            color: "var(--ember, #e8641e)",
+            fontWeight: 800,
+            fontSize: "1.25rem",
+            margin: "10px 0 18px",
+          }}
+        >
+          Worked answers, not just answer keys.
         </p>
-        <div className="doorgrid">
-          <Link className="door" href="/qotd"><b>❓ Daily Size-Up</b><span>One original exam-style question a day, with the code citation.</span></Link>
-          <Link className="door" href="/products#samples"><b>📦 First-Due Samples</b><span>Free samples on every desk — then the whole pack, free inside.</span></Link>
-          <Link className="door" href="/products"><b>🎓 Guides &amp; Exam Systems</b><span>The packets themselves — every desk, priced plainly.</span></Link>
-          <Link className="door" href="/app/"><b>🎮 Play &amp; Practice — in the Desk app</b><span>Scenario games and drills for every desk — the fun way in.</span></Link>
-          <Link className="door" href="/lab"><b>🧪 Training Lab</b><span>Hands-on drills — SCBA (self-contained breathing apparatus), hose, ladders, and the size-up trainer.</span></Link>
-          <Link className="door" href="/flashcards"><b>🃏 Flashcards</b><span>Six starter decks, one per track — flip them right here.</span></Link>
-          <Link className="door" href="/calculators"><b>🧮 Run the Numbers</b><span>Code calculators for the math the exams actually test.</span></Link>
-          <ProfileDoorLink className="door" href="/profile#ask-the-desk"><b>💬 Talk to Dispatch</b><span>The tutor — grounded in the Desk&apos;s own reviewed material.</span></ProfileDoorLink>
-          <Link className="door" href="/practicals"><b>🧰 Practicals</b><span>Skill sheets for the hands-on stations, station by station.</span></Link>
-          <Link className="door" href="/app/"><b>📱 Get the App</b><span>The Desk in your pocket — works offline.</span></Link>
-        </div>
-      </section>
 
-      {/* QA Fork 3 surgical merge (Oct 26, 2026, seat ruling B): the
-          "Learn by playing" funband and the "Play & Practice" feature
-          section are ONE section under ONE H2 — "Play & Practice", the
-          surface name of record. Every line of copy from both halves
-          stands. The Premium Redesign inherits this merged section by
-          name — see files/Homepage Tail Merges (QA Fork 3) - Build
-          Record - 2026-10-26.md, "Redesign inheritance". */}
-      <section>
-        <div className="funband">
-          <h2>Play &amp; Practice</h2>
-          <p>Get bored with reading books? Try our fun way of learning.</p>
-          <Link className="btn" href="/app/">🎮 Play a round</Link>{" "}
-          <Link className="btn alt" href="/lab" style={{ background: "rgba(255,255,255,.14)", border: "1px solid rgba(255,255,255,.55)", color: "#fff" }}>🧪 Open the Training Lab</Link>
-        </div>
-        <p className="lede" style={{ marginBottom: 20 }}>
-          Exams aren&apos;t won by reading — they&apos;re won by reps.
-        </p>
-        <div className="features">
-          <div className="feature">
-            <span className="iconchip">🧪</span>
-            <h3>Interactive Training Lab</h3>
-            <p>
-              Interactive training, not just questions: labeling games, the Gate Circuit,
-              radio reports, and the Anatomy Lab — keyed to the certification you are
-              studying for. <Link href="/lab">Open the Training Lab →</Link>
-            </p>
+        {/* The pathway row: five doors (door set as ruled Oct 28,
+            2026 — CERTBAR 1–3 + the fifth door). Door labels carry
+            CREDENTIAL NAMES at the top (label ruling, 22:06 EDT:
+            "Just have NREMT at top not /emt"). CERTS SETTLEMENT
+            (RESTRUCTURE CONFORM, Oct 28, 2026 — Eric's question
+            under "Worked answers": "Why did you add the certs
+            again?", tapped "Out — remove the tab row under the
+            phrase" 23:03 EDT, narrowed for the build by the seat's
+            settlement): the grouped cert enumeration comes out of
+            THIS row via the tiles' sublabel tier — the doors and
+            the top labels stand; no tile's sublabel enumerates
+            certs (the cert list prints once, in the hero eyebrow).
+            The grouped tiles (HAZMAT · FIRE INSPECTOR) stand as
+            single doors to their first desks; CERTBAR 1–2's grouped
+            presentations stand untouched on the header track bar
+            (components/ChromeNav.tsx, HomeTrackBar), where the
+            certbar rulings live. FIREFIGHTER stands as-is. Display
+            order as built under OQ-1, the fifth door appended. */}
+        <nav className="trackbar" id="tracks" aria-label="Pick your credential">
+          <div className="tracks">
+            <Link className="trackbtn t-ff" href="/cert/ff1"><b>FIREFIGHTER</b><span>Guide + Exam System</span></Link>
+            <Link className="trackbtn t-emt" href="/cert/emt"><b>NREMT</b><span>EMT — Guide + Exam System</span></Link>
+            <Link className="trackbtn t-haz" href="/cert/hazmat-awareness"><b>HAZMAT</b><span>Paid packets in build</span></Link>
+            <Link className="trackbtn t-insp" href="/cert/fi1"><b>FIRE INSPECTOR</b><span>Guide + Exam System</span></Link>
+            {/* FIFTH DOOR (22:20 EDT; CS-4) — DOOR LABEL: TRAINING
+                DIVISION, as finally ruled Oct 28, 2026, 22:27 EDT.
+                The 22:22 direction (label TRAINING OFFICER) is
+                WITHDRAWN as superseded — door, pathway card, and
+                tab all read Training Division; no "Training
+                Officer" label stands on this page. Destination:
+                the Training Division tab, unchanged. */}
+            <Link className="trackbtn t-td" href="/bureau/training-officer"><b>TRAINING DIVISION</b><span>Officer Development — department training &amp; classes</span></Link>
           </div>
-          <div className="feature">
-            <span className="iconchip">🎮</span>
-            <h3>Games</h3>
-            <p>
-              Track games for every certification, Spot the Violation, the Mini-Exam — and
-              the PLUS Lookup Racer. The PLUS games run on the
-              same site and PLUS account — Lookup Racer in the Desk app.{" "}
-              <a href="/app/">Play &amp; Practice — in the Desk app →</a>
-            </p>
-          </div>
-          <div className="feature">
-            <span className="iconchip">🃏</span>
-            <h3>Flashcards</h3>
-            <p>
-              Flashcard decks for every track — the six starter decks flip right here on
-              the site, the full FI-II Exam Bank flashcard deck comes with PLUS, and a 15-card deck rides inside every Study
-              Guide. Your library shelf names each deck you own.{" "}
-              <Link href="/flashcards">Open the flashcards →</Link>
-            </p>
-          </div>
-<div className="feature">
-            <span className="iconchip">🧮</span>
-            <h3>Code calculators</h3>
-            <p>
-              Occupant load &amp; exits, extinguisher sizing, sprinkler coverage — the math the
-              exams love, worked step by step. <Link href="/calculators">Open the calculators →</Link>
-            </p>
-          </div>
-        </div>
-      </section>
+        </nav>
 
-      <section id="start" style={{ paddingTop: 28 }}>
-        <h2 style={{ textAlign: "center" }}>Start where you are</h2>
-        <div className="cards" style={{ marginTop: 18 }}>
+        {/* THE PATHWAY CARDS — the ORIGINAL E-1 strike's six, copy
+            verbatim (design base of record; the rejected redesign's
+            different six cards are named built-to-rejected in the
+            cure record). Each card is a whole-card door; routings
+            per the Per-Tab Pass cure specs (CS-1 · CS-2 · CS-3) and
+            the faces that own each path, named in the record. The
+            officer card's heading conforms to TRAINING DIVISION
+            (the approval's one change); its body stands as the
+            original strike's ("Tools for teaching crews."). */}
+        <div className="cards" style={{ marginTop: 22 }}>
           <article className="card">
-            <span className="status">🧭 Exploring the job</span>
-            <h3 style={{ marginTop: 8 }}>No cert yet — just looking?</h3>
-            <p style={{ marginTop: 6, color: "var(--slate)" }}>
-              Start before the start — at Cadet, the Desk&apos;s door for the road before
-              the certifications: how hiring actually works, what each stage of the road
-              in is for, and the traps that end candidacies early — the pages for the
-              person who hasn&apos;t picked a class yet.
-            </p>
-            <p className="sample-cta">
-              <Link href="/cadet">Start at the Cadet hub →</Link>
-            </p>
-            <p className="sample-cta">
-              <Link href="/get-hired">Get Hired — the hiring run, door by door →</Link>
-            </p>
-            <p className="sample-cta">
-              <Link href="/profession/success/hiring-road">The Road In — how hiring actually works →</Link>
-            </p>
-          </article>
-          <article className="card acc-ff1">
-            <span className="status">🚒 Fire Cadet track</span>
-            <h3 style={{ marginTop: 8 }}>Headed to the academy?</h3>
-            <p style={{ marginTop: 6, color: "var(--slate)" }}>
-              The academy is hands-on — the written exams are where cadets quietly fall behind.
-              The Firefighter I desk drills the NFPA 1010 knowledge side until it&apos;s reflex,
-              so class time goes to skills, not catch-up.
-            </p>
-            <p className="sample-cta">
-              <Link href="/cert/ff1">Start at the Firefighter I desk →</Link>
-            </p>
-          </article>
-          <article className="card acc-emt">
-            <span className="status">🚑 EMT Student track</span>
-            <h3 style={{ marginTop: 8 }}>EMT class coming up?</h3>
-            <p style={{ marginTop: 6, color: "var(--slate)" }}>
-              Nervous is normal — and fixable. Fifteen free scenario questions, written the way
-              the adaptive exam thinks, show you your weak topics before class even starts, so
-              you walk in knowing what to study.
-            </p>
-            <p className="sample-cta">
-              <Link href="/cert/emt">Start at the EMT desk →</Link>
-            </p>
-          </article>
-          <article className="card acc-fi1">
-            <span className="status">🔍 Prevention track</span>
-            <h3 style={{ marginTop: 8 }}>Switching to prevention?</h3>
-            <p style={{ marginTop: 6, color: "var(--slate)" }}>
-              Your field years count here. The new skill is the code book: Inspector I is the
-              on-ramp, Inspector II is the destination — and both desks map the ladder, the exam
-              facts, and the study system for working firefighters making the move.
-            </p>
-            <p className="sample-cta">
-              <Link href="/cert/fi1">Start at the Inspector I desk →</Link>
-            </p>
-          </article>
-        </div>
-      </section>
-
-<section style={{ paddingTop: 6 }}>
-        <p className="eyebrow">How it works</p>
-        <h2>Find it fast. Know why. Walk in ready.</h2>
-        <div className="steps">
-          <div className="step">
-            <span className="num">1</span>
-            <h3>Take the free diagnostic</h3>
-            <p>
-              Fifteen questions drawn from the Desk&apos;s own bank for your certification, weighted to the
-              official blueprint. Play it right on the certification page.
-            </p>
-          </div>
-          <div className="step">
-            <span className="num">2</span>
-            <h3>See exactly where you stand</h3>
-            <p>
-              Save it to your free library and the full report unlocks: score by domain, your
-              weakest domain named, and what to study next. A snapshot, not a prediction.
-            </p>
-          </div>
-          <div className="step">
-            <span className="num">3</span>
-            <h3>Train the system</h3>
-            <p>
-              Study guides that teach by domain, timed exam systems that score like the real
-              thing, games that drill lookup speed — and the code calculators for the math.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <h2>The math, and the proof — up front</h2>
-        <div className="cards">
-          <article className="card">
-            <span className="status">The cost contrast</span>
-            <h3>Failing costs more than prep</h3>
-            <p>
-              One failed attempt at ICC Fire Inspector II costs another <b>$320 exam fee</b>.
-              Guides are <b>$59 once</b>. Pocket Prep premium runs $15.99 a month, every
-              month — a guide pays for itself in about 3.7 months and stays yours. No monthly
-              bill, ever. Studying for the EMT exam instead? A failed NREMT attempt costs the
-              $104 application fee again — every attempt.
-            </p>
+            <Link href="/kids-corner" style={{ display: "block", color: "inherit", textDecoration: "none" }}>
+              <h3>I&apos;m Just Exploring</h3>
+              <p>Curiosity first — look around.</p>
+            </Link>
           </article>
           <article className="card">
-            <span
-              style={{ display: "inline-block", background: "rgba(227,155,45,.12)", border: "1px solid rgba(227,155,45,.45)", color: "var(--ink-hi)", borderRadius: 999, padding: "2px 10px", fontSize: "0.8rem", fontWeight: 700 }}
+            <Link href="/cadet" style={{ display: "block", color: "inherit", textDecoration: "none" }}>
+              <h3>I Want to Join the Fire Service</h3>
+              <p>Careers, hiring, first steps.</p>
+            </Link>
+          </article>
+          <article className="card">
+            <Link href="#tracks" style={{ display: "block", color: "inherit", textDecoration: "none" }}>
+              <h3>I&apos;m Studying for an Exam</h3>
+              <p>Pick your credential. Start free.</p>
+            </Link>
+          </article>
+          <article className="card">
+            <Link href="/profile/success" style={{ display: "block", color: "inherit", textDecoration: "none" }}>
+              <h3>I&apos;m Already in the Field</h3>
+              <p>Keep sharp. Move up.</p>
+            </Link>
+          </article>
+          <article className="card">
+            <Link href="/bureau/training-officer" style={{ display: "block", color: "inherit", textDecoration: "none" }}>
+              <h3>Training Division</h3>
+              <p>Tools for teaching crews.</p>
+            </Link>
+          </article>
+          <article className="card">
+            <Link href="/departments" style={{ display: "block", color: "inherit", textDecoration: "none" }}>
+              <h3>I Represent a Department</h3>
+              <p>Training for the whole house.</p>
+            </Link>
+          </article>
+        </div>
+      </section>
+
+      {/* THE BOXES ZONE (RESTRUCTURE CONFORM, Oct 28, 2026 — Eric
+          via the seat: the 23:03 boxes charge as corrected 23:04
+          and completed 23:09; membership as finally conformed by
+          the 23:27 relay): the zone stands between the journey
+          and the B-1 bottom, in TWO COLUMNS — left: KIDS CORNER
+          over STATION STORE · right: one tall DAILY DISPATCH box
+          (STRIKE OF RECORD FINAL v3). There is NO Dispatch box.
+          The units: KIDS CORNER → /kids-corner (OQ-5's root; an
+          interim config redirect lands it on the face that stands
+          today until Batch S-7 moves the root — next.config.ts) ·
+          STATION STORE → the Desk's Shopify store (its phrase S-1
+          "Wear the standard." stands in LABELED as a stand-in,
+          pending Eric's pick among S-1…S-5) · DAILY DISPATCH →
+          /qotd (the merged Mental Health + QOTD box; the QOTD box
+          joined the zone on Eric's 23:12 ruling and merged under
+          the 23:27 relay — its "QOTD — The Daily Size-Up" label
+          retires with the standalone box, and the Mental Health
+          box leaves the zone for the bottom link, below).
+          Kids + Debriefing copy is CD's composed copy for this
+          zone (the RESTRUCTURED Strike v2, the zone's strike of
+          record, read first-hand; the v1 three-box strike that
+          carried a Dispatch box was a crossed, superseded filing
+          — quarantined, not acted on). Door accounting of record
+          after this conform: the top bar's four · the six journey
+          cards · the five journey tiles (labels + doors standing,
+          sublabels stripped) · the four boxes · the B-1 bottom ·
+          the ONE Dispatch click at the page's very bottom.
+          DISPATCH (seat relay of Eric's 23:16 word, executed in
+          this pass): the element that headed this zone as a
+          doorless band now stands at the very bottom of the page
+          as the page's one Dispatch click, and B-1's button is
+          removed — the limbs this zone's earlier draft carried
+          under a hold are conformed at the bottom element's own
+          comment, below. */}
+      <section aria-label="More of the Desk" style={{ background: "#0b0c0e" }}>
+        <div className="cards-boxes">
+          <div style={{ display: "grid", gap: 20, alignContent: "start" }}>
+            <article className="card">
+              <h3>Kids Corner</h3>
+              <p>Fire-safety lessons and stories with Blaze, Rescue, Ember, Medic Max, and Rookie.</p>
+              <p style={{ marginTop: 10 }}>
+                <Link href="/kids-corner">Visit Kids Corner →</Link>
+              </p>
+            </article>
+            <article className="card">
+              <h3>Station Store</h3>
+              {/* Phrase S-1 "Wear the standard." stands in as the
+                  LABELED STAND-IN (STRIKE OF RECORD FINAL v2/v3):
+                  Eric's pick among S-1…S-5 at the seat is still
+                  open — the phrase is NOT settled and the box
+                  claims nothing more than the stand-in. Sub-line +
+                  foot are the strike's, verbatim; the foot stands
+                  as struck (flagged at the seat, unruled). */}
+              <p style={{ fontWeight: 700, color: "#14161a" }}>Wear the standard.</p>
+              <p>Desk gear — tees, hoodies, headwear, and more.</p>
+              <p style={{ marginTop: 10 }}>
+                <a href="/station-store">Shop the Store →</a>
+              </p>
+            </article>
+          </div>
+          {/* DAILY DISPATCH — the merged box (seat relay, Oct 28,
+              2026, 23:27 EDT; STRIKE OF RECORD FINAL v3): the
+              Mental Health and QOTD boxes merge into this ONE tall
+              box in the zone's right column — the day's question,
+              live-drawn from the QOTD pool (QotdBoxQuestion, never
+              hardcoded), dooring to /qotd. NAMED OPEN, NOT BUILT
+              ON: whether the /qotd surface itself takes the Daily
+              Dispatch name is Eric's unsettled word — the surface
+              stands as The Daily Size-Up, its route and faces
+              unchanged; only this box carries the title. The
+              standalone QOTD box and the Mental Health box retire
+              from the zone under the same relay (Mental Health
+              stands at the page bottom as a link — below). */}
+          <article className="card">
+            <h3 style={{ textTransform: "uppercase" }}>Daily Dispatch</h3>
+            <p style={{ color: "#e8641e", fontWeight: 800, letterSpacing: "0.12em", fontSize: "0.8rem", margin: "0 0 10px" }}>
+              QUESTION OF THE DAY
+            </p>
+            <Suspense
+              fallback={<p>Today&apos;s question — drawn fresh every day.</p>}
             >
-              SAMPLE REPORT
-            </span>
-            <h3>📊 Tool Roll — Firefighter I sample</h3>
-            <p>
-              <b>Sample complete: 10 of 15.</b> Verdict: <b>Close — one domain is dragging.</b>
-            </p>
-            <p>
-              Strongest: Area 1 — Fire Department Organization &amp; Communication, <b>1 / 1</b>.
-              <br />
-              Weakest: <b>Area 6 — Hose, Water Supply &amp; Fire Streams, 0 / 2</b> — that is
-              where the next study hour goes.
-            </p>
-            <p>
-              <Link href="/cert/ff1">See the full sample report on the Firefighter I desk →</Link>
+              <QotdBoxQuestion />
+            </Suspense>
+            <p style={{ marginTop: 12 }}>A new question every day — answered, and cited to the book.</p>
+            <p style={{ marginTop: 10 }}>
+              <Link href="/qotd">Answer Today&apos;s Question →</Link>
             </p>
           </article>
-          <figure className="card pvfig" role="img" aria-label="Preview illustration of a Firefighter I practice question: 'A firefighter working inside a structure becomes disoriented and low on air. The correct radio transmission is to:' with the correct answer 'Transmit a mayday, then give location, unit, name, assignment/air status, and what is needed' marked, and a SOURCE CHECK citation to NFPA 1010 section 6.2.">
-            <svg viewBox="0 0 360 346" aria-hidden="true" focusable="false">
-            <rect width="360" height="346" fill="#ffffff"/>
-            <rect width="360" height="6" fill="#B3271E"/>
-            <text x="20" y="34" fontFamily="Inter, Arial, sans-serif" fontSize="10.5" fontWeight="700" letterSpacing="1.5" fill="#B3271E">FIREFIGHTER I · SAMPLE QUESTION</text>
-            <text x="20" y="60" fontFamily="Inter, Arial, sans-serif" fontSize="13" fontWeight="600" fill="#22262A">A firefighter working inside a structure</text>
-            <text x="20" y="80" fontFamily="Inter, Arial, sans-serif" fontSize="13" fontWeight="600" fill="#22262A">becomes disoriented and low on air. The</text>
-            <text x="20" y="100" fontFamily="Inter, Arial, sans-serif" fontSize="13" fontWeight="600" fill="#22262A">correct radio transmission is to:</text>
-            <rect x="20" y="126" width="320" height="29" rx="7" fill="#ffffff" stroke="#c9d2db" strokeWidth="1.5"/>
-            <text x="33" y="145" fontFamily="Inter, Arial, sans-serif" fontSize="11" fontWeight="700" fill="#22262A">A</text>
-            <text x="52" y="145" fontFamily="Inter, Arial, sans-serif" fontSize="10.5" fill="#22262A">Activate the PASS device and stop communicating</text>
-            <rect x="20" y="162" width="320" height="43" rx="7" fill="#ffffff" stroke="#c9d2db" strokeWidth="1.5"/>
-            <text x="33" y="181" fontFamily="Inter, Arial, sans-serif" fontSize="11" fontWeight="700" fill="#22262A">B</text>
-            <text x="52" y="181" fontFamily="Inter, Arial, sans-serif" fontSize="10.5" fill="#22262A">Leave the building first and report in person at the</text>
-            <text x="52" y="195" fontFamily="Inter, Arial, sans-serif" fontSize="10.5" fill="#22262A">command post</text>
-            <rect x="20" y="212" width="320" height="43" rx="7" fill="#e8f5e9" stroke="#2f6b2f" strokeWidth="1.5"/>
-            <text x="33" y="231" fontFamily="Inter, Arial, sans-serif" fontSize="11" fontWeight="700" fill="#22262A">C</text>
-            <text x="52" y="231" fontFamily="Inter, Arial, sans-serif" fontSize="10.5" fill="#22262A">Transmit a &quot;mayday,&quot; then give location, unit, name,</text>
-            <text x="52" y="245" fontFamily="Inter, Arial, sans-serif" fontSize="10.5" fill="#22262A">assignment/air status, and what is needed</text>
-            <text x="315" y="231" fontFamily="Inter, Arial, sans-serif" fontSize="13" fontWeight="700" fill="#2f6b2f">✓</text>
-            <rect x="20" y="262" width="320" height="43" rx="7" fill="#ffffff" stroke="#c9d2db" strokeWidth="1.5"/>
-            <text x="33" y="281" fontFamily="Inter, Arial, sans-serif" fontSize="11" fontWeight="700" fill="#22262A">D</text>
-            <text x="52" y="281" fontFamily="Inter, Arial, sans-serif" fontSize="10.5" fill="#22262A">Wait quietly to conserve air until the company officer</text>
-            <text x="52" y="295" fontFamily="Inter, Arial, sans-serif" fontSize="10.5" fill="#22262A">calls</text>
-            <rect x="20" y="314" width="200" height="22" rx="11" fill="#f7f4ee"/>
-            <text x="30" y="329" fontFamily="Inter, Arial, sans-serif" fontSize="10" fontWeight="700" letterSpacing="0.5" fill="#7a5b16">SOURCE CHECK · NFPA 1010 §6.2</text>
-            </svg>
-            <figcaption>
-              <b>Preview</b> — a real Firefighter I sample question, exactly as it plays: the
-              correct answer marked, and the SOURCE CHECK source citation on every answer wherever a code section governs.
-            </figcaption>
-          </figure>
         </div>
       </section>
 
-      <section id="samples">
-        <h2>The two front doors</h2>
-        <p style={{ maxWidth: 680, color: "var(--slate)" }}>
-          Most candidates meet this Desk through one of two doors: the fire academy, or the EMT
-          classroom. These are the two doors we lead with — a free sample on each, and a
-          Tool Roll report that names your weakest area before you spend a dollar.
-        </p>
-        <div className="cards">
-          <article className="card acc-ff1">
-            <span className="badge free">FREE</span>
-            <h3>Firefighter I Sample Pack</h3>
-            <div className="price">$0</div>
-            <p>
-              15 original academy-level questions across the NFPA 1010 Chapter 6 job performance requirements (JPR) areas —
-              every answer carries the standard behind it.
+      {/* B-1 — "START WITH THE WORK" (bottom of record, Oct 28,
+          2026, 22:53 EDT; the ONE DOOR IN section's passed
+          replacement, un-held on the composed strike). DOOR
+          ACCOUNTING: the sample exists on this homepage exactly
+          once — SHOWN here as B-1's exhibit card (the pack's real
+          first question, drawn from sampleFor; the card carries
+          NO door as composed) · no other sample door or sample
+          offer stands in this unit. DISPATCH: B-1's "Talk to
+          Dispatch" button is REMOVED (seat relay of Eric's word,
+          Oct 28, 2026, 23:16 EDT — "Get rid of the other dispatch
+          button"): this section now carries NO Dispatch click;
+          the page's ONE Dispatch click is the Talk to Dispatch
+          element at the very bottom of the page (the moved band,
+          below the closing band). The 22:57 one-click settlement
+          that placed the click here is superseded by that relay,
+          in the open.
+          FLAGS: (1) settled 22:57, superseded 23:16 (above).
+          (2) OPEN and unruled — the sample's door status (the
+          card can carry the door on Eric's word); nothing is
+          built on it and the card stands shown, not doored.
+          The sticky phone CTA's sample button predates B-1 and
+          stands untouched under the same hold; its status rides
+          flag (2)'s settlement and is named in the cure record.
+          F-3 SETTLEMENT (Oct 29, 2026; Eric ruled at the seat):
+          flag (2) is SETTLED as to doors — the hero's "Try the
+          Free Sample" door doors straight to the playable sample
+          (/practice/ff1), and this exhibit is no longer any
+          door's sample target. The card itself still carries NO
+          door, exactly as composed; the exhibit stands as a
+          look-inside (and carries the B-1 video slot when its
+          named media lands). The sticky phone CTA already doors
+          to /practice/ff1 and stands untouched — now the pattern
+          of record, not an exception under hold. Cure record:
+          files/F-3 Conform - Hero Sample Door to Playable Sample
+          - Build Record - 2026-10-29.md.
+          FLAGGED DIVERGENCE: the composed strike's card showed a
+          Class A / NFPA 10 question that does not exist in the
+          Sample Pack — the exhibit here is the pack's real first
+          question (ff1-002), per the no-invented-content rule;
+          named in the cure record for the chair.
+          EXHIBIT SETTLEMENT (Oct 28, 2026, 23:42 EDT, superseding
+          the HELD state above): the exhibit box is SETTLED IN KIND
+          as a 60-second video about the Desk ("THE PREVENTION DESK
+          IN 60 SECONDS" — hype + quick tour), treatment conformed
+          to STRIKE OF RECORD FINAL v4 - The Video. The player slot
+          stands built in the exhibit position (B1VideoSlot). The
+          NAMED INPUTS: composed poster /media/desk-in-60-poster.png
+          — PRESENT (CD-supplied from FINAL v4, placed byte-exact)
+          · video /media/desk-in-60.mp4 — ABSENT · captions
+          /media/desk-in-60.en.vtt — ABSENT. The slot keys on the
+          VIDEO file alone (poster presence never activates it),
+          and until the video lands the slot renders the honest
+          exhibit below EXACTLY as it stood — no player, no poster
+          request, no video claim. The R-set
+          and N-set exhibit ballots stand as history (declined /
+          superseded unpicked by Eric's own idea). PRODUCTION
+          GATE: the script packet (files/brand/merch/Video - 60
+          Second Tour - Script and Storyboard Packet - 2026-10-28.md)
+          sits at Eric's pass via the seat — no media is produced
+          or embedded as final until he passes it. */}
+      <section id="sample" style={{ background: "#101216", color: "#e9edf1" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 40, alignItems: "center" }}>
+          {/* The exhibit position carries the B-1 VIDEO SLOT: until
+              the video lands at its named path, the slot renders the
+              honest exhibit card below exactly as it stood. */}
+          <B1VideoSlot ready={deskSixty.ready} captions={deskSixty.captions}>
+          <article style={{ background: "#f7f4ee", color: "#14161a", borderRadius: 12, padding: "20px 22px" }}>
+            <p style={{ color: "#e8641e", fontWeight: 800, letterSpacing: "0.12em", fontSize: "0.8rem", margin: "0 0 10px" }}>
+              FROM THE FREE SAMPLE
             </p>
-            <p style={{ marginTop: 12 }}>
-              <Link className="btn" href="/practice/ff1">
-                Play the free sample pack
-              </Link>{" "}
-              <Link href="/products">See products &amp; prices</Link>
+            <p style={{ fontWeight: 700, fontSize: "1.05rem", lineHeight: 1.45, margin: "0 0 12px" }}>
+              {sampleQ.stem}
             </p>
-          </article>
-          <article className="card acc-ff1">
-            <span className="badge">GUIDE</span>
-            <h3>Firefighter I Study Guide + Flashcards</h3>
-            <div className="price">$59</div>
-            <p>
-              The academy core taught chapter by chapter — all 13 JPR areas of NFPA 1010 Chapter
-              6 in instructor language, plus a 15-card flashcard deck.
-            </p>
-            <div style={{ marginTop: 12 }}>
-              <BuyButton product={productBySlug("ff1-guide")!} />
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px 18px" }}>
+              {sampleQ.options.map((o, i) => (
+                <p key={i} style={{ margin: 0, ...(i === sampleQ.answerIndex ? { color: "#c24e12", fontWeight: 700 } : {}) }}>
+                  {String.fromCharCode(65 + i)} — {o}
+                  {i === sampleQ.answerIndex ? " ✓" : ""}
+                </p>
+              ))}
             </div>
-          </article>
-          <article className="card acc-ff1">
-            <span className="badge">EXAM SYSTEM</span>
-            <h3>Firefighter I Exam System</h3>
-            <div className="price">$99</div>
-            <p>
-              The full 150-question bank in timed practice exams, scored by JPR area with a
-              weak-spot report — so you know exactly what to drill next.
-            </p>
-            <div style={{ marginTop: 12 }}>
-              <BuyButton product={productBySlug("ff1-system")!} />
-            </div>
-          </article>
-          <article className="card acc-emt">
-            <span className="badge free">FREE</span>
-            <h3>The First Read — How to Read an NREMT Question</h3>
-            <div className="price">$0</div>
-            <p>
-              The Desk&apos;s question-reading method, free: find the ask, strip the
-              scene, answer before the options. No questions on the page — the method
-              you bring to every question, including the pack beside this card.
-            </p>
-            <p style={{ marginTop: 12 }}>
-              <Link className="btn" href="/emt/first-read">
-                Read the method
-              </Link>
+            <p style={{ color: "#5a626c", margin: "12px 0 0", fontSize: "0.92rem" }}>
+              Why: {sampleWhy} — {sampleQ.citation}
             </p>
           </article>
-          <article className="card acc-emt">
-            <span className="badge free">FREE</span>
-            <h3>NREMT EMT Sample Pack</h3>
-            <div className="price">$0</div>
-            <p>
-              15 original scenario questions from the bank re-mapped to the current NREMT test
-              plan&apos;s domains — scene size-up, assessment, treatment, transport, operations
-              — each with the reasoning worked out loud.
+          </B1VideoSlot>
+          <div>
+            <h2 style={{ textTransform: "uppercase", marginTop: 0 }}>Start With the Work.</h2>
+            <p className="lede" style={{ color: "#c9d2db" }}>
+              Fifteen questions from the real banks — the same free sample for everyone,
+              because it&apos;s a standard, not a teaser.
             </p>
-            <p style={{ marginTop: 12 }}>
-              <Link className="btn" href="/practice/emt">
-                Play the free sample pack
-              </Link>{" "}
-              <Link href="/products">See products &amp; prices</Link>
-            </p>
-          </article>
-          <article className="card acc-emt">
-            <span className="badge">GUIDE</span>
-            <h3>NREMT EMT Study Guide + Flashcards</h3>
-            <div className="price">$59</div>
-            <p>
-              Scenario-led teaching in the current test plan&apos;s domains, reviewed by an
-              instructor who taught EMT students for 14 years, plus a 15-card flashcard deck.
-            </p>
-            <div style={{ marginTop: 12 }}>
-              <BuyButton product={productBySlug("emt-guide")!} />
-            </div>
-          </article>
-          <article className="card acc-emt">
-            <span className="badge">EXAM SYSTEM</span>
-            <h3>NREMT EMT Exam System</h3>
-            <div className="price">$99</div>
-            <p>
-              Timed practice exams drawn from the full 150-question bank, scored by domain with a
-              weak-spot report — rehearsing the adaptive exam&apos;s rhythm: question, decision,
-              move on.
-            </p>
-            <div style={{ marginTop: 12 }}>
-              <BuyButton product={productBySlug("emt-system")!} />
-            </div>
-          </article>
+          </div>
         </div>
-        <article className="card" style={{ marginTop: 16 }}>
-          <h3>🏢 Buying for a crew?</h3>
-          <p>
-            Crew packs from $58.90 a seat — departments &amp; academies.{" "}
-            <Link href="/products#crew">See crew packs →</Link>
-          </p>
-        </article>
-        <p style={{ maxWidth: 680, color: "var(--slate)", marginTop: 16 }}>
-          <b>🚑 EMT students:</b> The subscription math: Pocket Prep premium runs $15.99 a
-          month, every month. The EMT Guide is $59 once — it breaks even in about 3.7 months,
-          and it&apos;s yours permanently. No monthly bill, ever.
+      </section>
+
+      {/* CREWS DOOR (point 7): the homepage's departments section —
+          headline "Buying for a crew?", the frame widened past
+          departments, then head counts and prices. Full detail lives
+          behind the door at /departments. Crew figures bind from the
+          catalog; the Bureau and Class Pass figures print as they
+          stand of record on /departments. */}
+      <section>
+        <p className="eyebrow">Groups &amp; crews</p>
+        <h2>Buying for a crew?</h2>
+        <p className="lede">
+          For a department, a classroom, a study group, or a crew of friends — anyone
+          buying for more than one seat, the Desk sells seats, not just packets: crew
+          packs, seat math, a published progress-report field list, and department
+          purchasing with a quote promise.
         </p>
-        <p className="cite" style={{ marginTop: 14 }}>
-          <b>Licensed to you alone.</b> Your purchase is for one person&apos;s study — it lands
-          in your account library for online study only. No downloads, no sharing, no shared
-          logins. (Crew packs: one seat per person, as labeled.)
+        <p style={{ maxWidth: 680 }}>
+          Crew packs — 5 seats {money(crew5.price)} · 10 seats {money(crew10.price)}.
+          Bureau Plan $119 per seat per year · Class Pass $29 per head (minimum 10).
+        </p>
+        <p style={{ maxWidth: 680, marginTop: 14, marginBottom: 0 }}>
+          <b>First-Due Pricing</b>
+        </p>
+        <p style={{ maxWidth: 680, marginTop: 4 }}>
+          <b>
+            Founding prices — for the founders who join now and grow with us. When
+            prices step up, founders keep theirs.
+          </b>
+        </p>
+        <p style={{ maxWidth: 680, marginTop: 8, color: "var(--slate)" }}>
+          A founder is a customer whose first completed purchase lands in the founding
+          window. The window opens at launch and closes at the earlier of 30 calendar
+          days after launch or the 150th completed order in the window. Founder status
+          is permanent once earned.
+        </p>
+        <p style={{ marginTop: 12 }}>
+          <Link className="btn" href="/departments">
+            See crew &amp; department options →
+          </Link>
         </p>
       </section>
 
+      {/* THE TUTOR'S DEMONSTRATION — the Dispatch doors' dark-state
+          exhibit (bottom of record, Oct 28, 2026): the recorded
+          demo stands in the Dispatch unit as the honest gated
+          presence while the tutor is DARK (posture of record until
+          the Launch Sitting). It is the signed-out knock's landing
+          (ProfileDoorLink's visitor mapping sends the Ask-the-Desk
+          knock to /#tutor-demo — Sweep #2 L3-02): a labeled
+          recording ("a sample exchange, not a live chat"), never
+          a live tutor door, never a dead end. The old standalone Dispatch
+          doorgrid section retired into the composed unit above
+          (band + B-1's button); Point 9's name and door stand —
+          the button in B-1 reads "Talk to Dispatch" and doors to
+          /profile#ask-the-desk exactly as the old door did. */}
       <TutorDemo />
 
-      
-
-      
-
-      <section>
-        <p className="eyebrow">Pathways</p>
-        <h2>Two ladders, one Desk</h2>
-        <p className="lede" style={{ marginBottom: 20 }}>
-          Nobody takes one exam. Careers run on ladders — here is how the desks stack, rung
-          by rung.
+      {/* PRICING DOOR (Addendum 4): prices live on /pricing — C-1's one
+          full restatement (Form A). The hub doors to it and prints no
+          figures of its own here. */}
+      <div className="ctaband-slim">
+        <p>
+          <b>Pricing, plainly —</b> every packet a one-time purchase, yours permanently;
+          PLUS is one payment per term, never a renewal.
         </p>
-        <div className="cards">
-          <article className="card acc-ff2">
-            <span className="status">Firefighter pathway</span>
-            <h3><span aria-hidden="true">🚒</span> The recruit stack</h3>
-            <p>
-              <Link href="/cert/ff1">Firefighter 1</Link> →{" "}
-              <Link href="/cert/ff2">Firefighter 2</Link> →{" "}
-              <Link href="/cert/driver-operator">Driver/Operator</Link>{" "}
-              <span className="badge">In development</span> ⚒ — with the rungs academies expect
-              alongside them: <Link href="/cert/hazmat-awareness">HazMat Awareness</Link>{" "}
-              <span className="badge">In development</span>,{" "}
-              <Link href="/cert/hazmat-operations">HazMat Operations</Link>{" "}
-              <span className="badge">In development</span>, and{" "}
-              <Link href="/cert/emt">NREMT EMT</Link>.
-            </p>
-            <p>Free sample · Guide $59 · System $99 on every live rung. ⚒ marks a hands-on practical exam — Driver/Operator&apos;s is a driving course and pumping evolutions.</p>
-          </article>
-          <article className="card acc-cfi">
-            <span className="status">Inspector pathway</span>
-            <h3><span aria-hidden="true">🔍</span> The prevention ladder</h3>
-            <p>
-              <Link href="/cert/fi1">ICC Fire Inspector I</Link> →{" "}
-              <Link href="/cert/fi2">ICC Fire Inspector 2</Link> →{" "}
-              <Link href="/cert/cfi">NFPA Certified Fire Inspector</Link> — climbed in order by
-              most candidates: Fire Inspector II requires Fire Inspector I certification, while
-              the CFI (NFPA 1030) is a separate credential you can sit on a high-school diploma.
-            </p>
-            <p>Free sample · Guide $59 · System $99 on every live rung.</p>
-          </article>
-        </div>
-      </section>
+        <Link className="btn" href="/pricing">
+          See pricing &amp; products
+        </Link>
+      </div>
 
+      {/* Homepage v2 port (W-H2): the crisis numbers stand ON the page,
+          never behind a tap — the Help Now door stays for the full page. */}
       <section>
-        <p className="eyebrow">The Profession</p>
-        <h2>More than the exam</h2>
-        <div className="cards" style={{ marginTop: 18 }}>
-          <article className="card">
-            <h3><span aria-hidden="true">🎯</span> <Link href="/profession/success">Set Yourself Up for Success</Link></h3>
-            <p>
-              The road in, walked in order — hiring, interviews, the packet, and the traps
-              that end candidacies early.
-            </p>
-          </article>
-          <article className="card">
-            <h3><span aria-hidden="true">💚</span> <Link href="/profession/wellbeing">Mental Health Briefing</Link></h3>
-            <p>
-              Support and resources for first responders and the people who love them.
-              Nothing sold, ever, in the Briefing.
-            </p>
-          </article>
-          <article className="card">
-            <h3><span aria-hidden="true">🏢</span> <Link href="/officers">Officers &amp; Departments</Link></h3>
-            <p>
-              Crew seats, cohort reports, and the training-resources shelf — the officer
-              door.
-            </p>
-          </article>
-          <article className="card">
-            <h3><span aria-hidden="true">🏛️</span> <Link href="/departments">For Departments</Link></h3>
-            <p>
-              Crew Exam System seats from $58.90/seat, department purchasing with a quote
-              promise, and the training-resources directory.
-            </p>
-          </article>
-        </div>
-        {/* Homepage v2 port (W-H2): the crisis numbers stand ON the page,
-            never behind a tap — the Help Now door stays for the full page. */}
-        <div className="helpnow" style={{ marginTop: 14 }}>
+        <div className="helpnow">
           <b>Help right now:</b> if someone is in immediate danger, call <b>911</b> first.
           Suicide &amp; Crisis Lifeline — call or text <b>988</b>. Crisis Text Line — text
           HOME to <b>741741</b>.{" "}
           <Link href="/profession/wellbeing/help-now">All the crisis lines →</Link>
-        </div>
-      </section>
-      <section>
-        <h2>Your career, on the record</h2>
-        <p style={{ maxWidth: 680, color: "var(--slate)" }}>
-          Promotion runs on paper as much as on the fireground. Keep yours straight — then
-          walk in with it ready.
-        </p>
-        <div className="doorgrid">
-          <Link className="door" href="/get-hired"><b>🚪 Get Hired</b><span>The hiring run, door by door: a full practice application judged and corrected, the Resume Builder, and the Background Packet Builder.</span></Link>
-          <Link className="door" href="/profile"><b>👤 My Career</b><span>Track your certifications, your packets, and your Daily Size-Up streak in one place.</span></Link>
-          <Link className="door" href="/profession/success/resume"><b>📄 Resume help</b><span>The fire-service resume by stage — certifications first, dates you can defend line by line.</span></Link>
-          <Link className="door" href="/profession/success/interviews"><b>🎤 Application help &amp; interviews</b><span>The packet, the process, and the oral board — what each one is actually for.</span></Link>
-        </div>
-      </section>
-      <section>
-        <h2>For the whole family</h2>
-        <div className="doorgrid">
-          <Link className="door" href="/start-here/kids-corner"><b>🧒 Kids Corner</b><span>The Fire Prevention Division of The Prevention Desk — the free public shelf: Start Here pathways for adults, and the Kids Corner family room — lessons, stories, games and the library, free for families. Nothing there is ever sold.</span></Link>
-        </div>
-      </section>
-
-      <section>
-        <p className="eyebrow">Practicals</p>
-        <h2>Practicals — the hands-on half</h2>
-        <p style={{ maxWidth: 680, color: "var(--slate)" }}>
-              Half of this work is hands-on, and every cert page carries a Practicals
-              section: the skills stations and how they are scored, the CFI&apos;s
-              17-activity practicum, and — stated plainly where it is true — the desks
-              whose exam has no practical at all. The Desk&apos;s own Skill Sheets are in
-              development, honestly labeled.{" "}
-              <Link href="/cert/ff1">Start at the Firefighter I Practicals →</Link>
-        </p>
-      </section>
-
-      <section className="alt">
-        <p className="eyebrow">Why it works</p>
-        <h2>Built different, on purpose</h2>
-        <div className="features">
-          <div className="feature">
-            <span className="iconchip">📖</span>
-            <h3>A source citation wherever a code section governs</h3>
-            <p>
-              Where a code section governs, the rationale names it exactly and explains why each
-              wrong answer is wrong. The handful of practice and terminology items carry no
-              citation, rather than one we couldn&apos;t stand behind. You don&apos;t just learn
-              the answer — you learn where it lives: the code, the standard, or the guideline
-              your own exam is written from.
-            </p>
-          </div>
-          <div className="feature">
-            <span className="iconchip">🏁</span>
-            <h3>Tab &amp; Find</h3>
-            <p>
-              These are open-book exams. The Desk trains the lookup itself — tabs, index craft,
-              and speed drills aimed at the right section in 90 seconds or less.
-            </p>
-          </div>
-          
-          
-        </div>
-      </section>
-
-
-      <section>
-        <p className="eyebrow">Access</p>
-        <h2>What&apos;s in the House</h2>
-        <div className="tiergrid">
-          <div className="tier">
-            <span className="status">Visitors</span>
-            <h3>The basics</h3>
-            <p className="tierprice">Free to look</p>
-            <ul>
-              <li>Every certification page + exam facts</li>
-              <li>The Daily Size-Up, free tips</li>
-              <li>A playable taste of each 15-question sample</li>
-            </ul>
-            <div className="spacer" />
-            <Link className="btn alt" href="#tracks">
-              Browse the desks
-            </Link>
-          </div>
-          <div className="tier">
-            <span className="status">Free members</span>
-            <h3>The Desk List</h3>
-            <p className="tierprice">Free — email only</p>
-            <ul>
-              <li>The 15-question pack for every certification, in your library</li>
-              <li>The limited games: <a href="/app/">track games, Spot the Violation, Mini-Exam</a> (in the Desk app)</li>
-              <li><Link href="/flashcards">Flashcard decks</Link>, code calculators, and the Member Sprint — the app demo&apos;s 25-question timed run (an app game — not the 66 Sprint diagnostic, and not the Sprint Challenge cohort)</li>
-              <li>Your diagnostics + saved worksheets</li>
-            </ul>
-            <div className="spacer" />
-            <Link className="btn" href="/signup">
-              Become a member — free
-            </Link>
-          </div>
-          <div className="tier featured">
-            <span className="status">PLUS</span>
-            <h3>The full practice layer</h3>
-            <p className="tierprice">{money(plus.price)} / 3 months</p>
-            <ul>
-              <li>Everything members get, plus:</li>
-              <li><a href="/app/">Lookup Racer</a> (in the Desk app — same PLUS account)</li>
-              <li>The 50-question Timed Run — Fire Inspector II, at real Exam 67 pace</li>
-              <li><a href="/app/">The full FI-II Exam Bank flashcard deck</a> + archives</li>
-              <li>10% off Guides, Exam Systems &amp; the Career Track while a member</li>
-              <li>One exam cycle — $39. Longer terms: 6 months $65 · 1 year $99</li>
-              <li>Exam in the next few weeks? Skip PLUS — go straight to the System or Track for your desk</li>
-            </ul>
-            <div className="spacer" />
-            <BuyButton product={plus} />
-          </div>
-        </div>
-      </section>
-
-      <section className="alt">
-        <p className="eyebrow">Pricing</p>
-        <h2>Pricing, plainly</h2>
-        <p className="lede" style={{ marginBottom: 20 }}>Every packet is a one-time purchase — yours permanently. PLUS too: pay once for a 3-, 6-, or 12-month term — it never renews on its own.</p>
-        <div className="cards">
-          <article className="card acc-fi2">
-            <span className="badge free">Lowest total for the full inspector ladder — $187 vs $236 staged</span>
-            <h3>{track.name}</h3>
-            <p>{track.blurb}</p>
-            <p style={{ marginTop: 10 }}>
-              {track.list && <span className="listprice">{money(track.list)}</span>}
-              <span className="price">{money(track.price)}</span>{" "}
-              {track.list && <span className="save">Save {money(track.list - track.price)}</span>}
-            </p>
-            <div style={{ marginTop: 14 }}>
-              <BuyButton product={track} />
-            </div>
-          </article>
-          <article className="card acc-ff1">
-            <span className="status">Build your own</span>
-            <h3>Build Your Own Bundle — any 2 packets</h3>
-            <p>
-              Mix any Study Guides and Exam Systems across certifications at one flat price
-              per pick count — any 2 for $119, and the ladder runs to any 6 for $319: the
-              more you pick, the more you save, and the picker on the Products page does
-              the math live.
-            </p>
-            <p style={{ marginTop: 10 }}>
-              <span className="price">$119</span>{" "}
-              <span className="save">Save up to $275 across the ladder</span>
-            </p>
-            <div style={{ marginTop: 14 }}>
-              <Link className="btn" href="/products#byob">
-                Build your bundle
-              </Link>
-            </div>
-          </article>
-          <article className="card acc-cfi">
-            <span className="status">Everything</span>
-            <h3>{allAccess.name}</h3>
-            <p>{allAccess.blurb}</p>
-            <p style={{ marginTop: 10 }}>
-              {allAccess.list && <span className="listprice">{money(allAccess.list)}</span>}
-              <span className="price">{money(allAccess.price)}</span>{" "}
-              {allAccess.list && (
-                <span className="save">Save {money(allAccess.list - allAccess.price)}</span>
-              )}
-            </p>
-            <div style={{ marginTop: 14 }}>
-              <BuyButton product={allAccess} />
-            </div>
-          </article>
-        </div>
-        {/* Homepage v2 port (W-H6): the rest of the ruled price set, in the
-            pricing zone — per-credential Guides and Systems, both bundles,
-            and the PLUS terms. Figures bind from the catalog. */}
-        <div className="cards" style={{ marginTop: 12 }}>
-          <article className="card">
-            <h3>Study Guides</h3>
-            <p><span className="price">{money(guide.price)}</span></p>
-            <p>Per credential. The guide + flashcards, yours to keep.</p>
-          </article>
-          <article className="card">
-            <h3>Exam Systems</h3>
-            <p><span className="price">{money(system.price)}</span></p>
-            <p>Per credential. The full timed, scored practice system.</p>
-          </article>
-          <article className="card">
-            <h3>{guidesBundle.name.split(" — ")[0]}</h3>
-            <p><span className="price">{money(guidesBundle.price)}</span></p>
-            <p>{guidesBundle.blurb}</p>
-          </article>
-          <article className="card">
-            <h3>{systemsBundle.name.split(" — ")[0]}</h3>
-            <p><span className="price">{money(systemsBundle.price)}</span></p>
-            <p>{systemsBundle.blurb}</p>
-          </article>
-          <article className="card">
-            <h3>PLUS</h3>
-            <p><span className="price">{money(plus.price)} / {money(plus6.price)} / {money(plusYr.price)}</span></p>
-            <p>3 / 6 / 12 months. One payment per term — it never renews on its own.</p>
-          </article>
-        </div>
-        {/* Homepage v2 port (W-H4): a slim way forward right after pricing. */}
-        <div className="ctaband-slim">
-          <p>Start free — the first pack is on us.</p>
-          <Link className="btn" href="#samples">Try the free sample</Link>
-        </div>
-      </section>
-
-      <section>
-        <div className="founder">
-          <span className="avatar">PD</span>
-          <div>
-            <p className="eyebrow">Who builds this</p>
-            <h3 style={{ fontSize: "1.35rem" }}>Written and reviewed by working professionals</h3>
-            <p>
-              Career firefighters, EMT instructors, and certified fire inspectors — the
-              career arc behind this desk runs Firefighter/EMT → Driver/Operator → Acting
-              Captain → Instructor → Inspector/Investigator, with 18+ years in the fire
-              service and fourteen teaching it, still working Operations. Every product
-              here is written or reviewed by a working professional, and every question
-              can show its code section.
-            </p>
-            <p>
-              <b>Our mission:</b> The Prevention Desk helps the fire service train,
-              advance, and learn — exam prep, hands-on training, and career support
-              built by working professionals and grounded in the code — because
-              looking out for each other is part of the job.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section style={{ paddingTop: 0 }}>
-        <p className="eyebrow">First review</p>
-        <h2>What the first reader said</h2>
-        <article className="card" style={{ maxWidth: 760 }}>
-          <p style={{ fontSize: "1.1rem" }}>
-            <b>⭐️⭐️⭐️⭐️⭐️ An Exceptional Study Resource</b>
-          </p>
-          <p>
-            Working in fire prevention, I understand the importance of having a strong
-            foundation in code knowledge. Preparing for an ICC certification is no small
-            undertaking, especially while balancing the responsibilities of an active fire
-            inspector.
-          </p>
-          <p>
-            What impressed me most about The Prevention Desk was its approach to learning.
-            Rather than focusing solely on memorizing questions and answers, the platform
-            emphasizes understanding the material, identifying areas for improvement, and
-            building confidence in navigating complex code concepts.
-          </p>
-          <p>
-            One of the biggest challenges with certification preparation is finding
-            resources that feel relevant to the actual exam and the work we do in the
-            field. The Prevention Desk bridges that gap by providing structured, practical
-            study tools that make the preparation process much easier to digest.
-          </p>
-          <p>
-            I successfully passed my ICC Fire Inspector I exam. And I genuinely appreciate
-            the effort that went into developing a resource specifically for our
-            profession. It’s encouraging to see people investing in the education and
-            professional development of the fire service community.
-          </p>
-          <p>
-            I would absolutely recommend The Prevention Desk to anyone preparing for an
-            ICC certification. An excellent resource, a worthwhile investment, and a
-            platform I’m happy to support.
-          </p>
-          <p style={{ color: "var(--slate)" }}>— Codie Harrington, preview tester</p>
-          <p style={{ color: "var(--slate)", fontSize: "0.85rem" }}>
-            Printed verbatim, with her permission. Codie prepped with a preview of the
-            Desk, then passed her ICC Fire Inspector I exam.
-          </p>
-        </article>
-      </section>
-
-      <section style={{ paddingTop: 0 }}>
-        <p className="eyebrow">Straight answers</p>
-        <h2>Before you ask</h2>
-        <div className="faq">
-          <details>
-            <summary>Are these real exam questions?</summary>
-            <p>
-              No — and be suspicious of anyone who says theirs are. Live exam questions are
-              secure, copyrighted material. Ours are original questions written to the official
-              exam blueprints at real exam difficulty, each one citing its source.
-            </p>
-          </details>
-          <details>
-            <summary>What do I get for free?</summary>
-            <p>
-              A free Desk List account (email only, no card) gets you the 15-question sample
-              pack for every certification in your library, the limited games, flashcard decks,
-              the code calculators, and your diagnostic reports.
-            </p>
-          </details>
-          <details>
-            <summary>What&apos;s the refund policy?</summary>
-            <p>
-              <RefundShortForm />
-            </p>
-          </details>
-          <details>
-            <summary>Do purchased packets expire?</summary>
-            <p>
-              No. Packets live in your library permanently for online study. PLUS is the only
-              term-based product, and its rate is locked for the whole term you buy.
-            </p>
-          </details>
         </div>
       </section>
 
@@ -1024,12 +635,7 @@ export default function Home() {
           closing band ends the page — the cta-band below. The GEN-12
           station bell (placement of record, Oct 25, 2026) still crowns
           the closing band from this finalband plate section; the plate
-          carries no heading and no ask of its own. The former finalband
-          H2 ("Walk in ready.") and the cta-band H2 were the same closing
-          ask twice; the band's first paragraph is the finalband's own
-          counsel, verbatim. The Premium Redesign inherits this single
-          closing by name — see files/Homepage Tail Merges (QA Fork 3) -
-          Build Record - 2026-10-26.md, "Redesign inheritance". */}
+          carries no heading and no ask of its own. */}
       <section className="finalband">
         {/* GEN-12 brand plate (placement of record, Oct 25, 2026): the
             station bell — the set's one lettered lockup — crowns the
@@ -1047,33 +653,95 @@ export default function Home() {
           Start with the free sample and the Daily Size-Up. Upgrade when you&apos;re ready —
           never before.
         </p>
-        <p>
-          Join the Desk List, save your first 15-question pack, and see exactly where you stand
-          — strongest domain, weakest domain, no card required. Then come back daily: a new
-          The Daily Size-Up, your streak on the card, your library and readiness in one
-          account. This site is also the app: add it to your home screen and it comes with you.
-        </p>
         <Link className="btn light" href="/signup">
           Create your free account
         </Link>{" "}
-        <Link className="btn alt" href="/products">
-          Browse products
+        <Link className="btn alt" href="#tracks">
+          Pick your course
+        </Link>
+        {/* Q1 (ruled at the seat, Oct 28, 2026): the headline of record
+            SIGNS the page — it stands here as the closing sign-off,
+            under the IS-lead hero above. Neither rejected lead
+            candidate appears anywhere on this page. */}
+        <p style={{ fontWeight: 800, letterSpacing: "0.06em", fontSize: "1.15rem", margin: "26px 0 0", color: "#f7f4ee" }}>
+          Dont Just Know the Answer. <span className="accent">Know Why.</span>
+        </p>
+      </div>
+
+      {/* MENTAL HEALTH BRIEFING — THE BOTTOM LINK (seat relay,
+          Oct 28, 2026, 23:27 EDT): Mental Health leaves the boxes
+          zone; at the bottom of the page it stands as this
+          CLICKABLE LINK under the feature's name of record —
+          "Mental Health Briefing" — directly above the Talk to
+          Dispatch element, dooring to the Briefing's home
+          (/profession/wellbeing). The strike label "Mental Health
+          Debriefing" retires from the homepage with the box. This
+          link is NOT a Dispatch click; the one-Dispatch-click
+          accounting is untouched. Neighbors as built: immediately
+          above, the closing band (the Q1 sign-off); immediately
+          below, the Talk to Dispatch band that closes the page. */}
+      <div style={{ background: "#0b0c0e", textAlign: "center", padding: "20px 6vw 4px" }}>
+        <Link
+          href="/profession/wellbeing"
+          style={{ color: "#e8641e", fontWeight: 700, fontSize: "1.05rem" }}
+        >
+          Mental Health Briefing →
         </Link>
       </div>
+
+      {/* TALK TO DISPATCH — THE BOTTOM ELEMENT (seat relay of
+          Eric's word, Oct 28, 2026, 23:16 EDT: "Move the talk to
+          dispatch above kids corner to the bottom of the page.
+          That 'talk to dispatch' needs to be clickable to take
+          you to dispatch. Get rid of the other dispatch button").
+          This element — glyph, name, and line, composed as the
+          Dispatch band at 22:53 EDT — stood doorless above the
+          boxes zone under flag 1's 22:57 settlement (the page's
+          one click then being B-1's button). Under the relay it
+          MOVES here, the final homepage section above the footer
+          chrome (immediately above: the closing band with the Q1
+          sign-off; immediately below: the sticky phone CTA
+          chrome), and it IS the page's one Dispatch click: the
+          whole element doors through ProfileDoorLink to
+          /profile#ask-the-desk — the same target B-1's removed
+          button carried — with the dark-state behavior attached
+          (the tutor is DARK until the Launch Sitting: a member
+          lands on the profile's Ask-the-Desk section; a signed-out
+          knock is mapped to the recorded demo at #tutor-demo on
+          this page — the honest gated presence, never a fake live
+          door, never a dead end). B-1's button is removed above;
+          exactly ONE Dispatch click stands on this page. */}
+      <section style={{ background: "#0b0c0e", color: "#e9edf1" }}>
+        <ProfileDoorLink className="dispatch-door" testId="dispatch-door" href="/profile#ask-the-desk">
+          <div style={{ display: "flex", gap: 22, alignItems: "center", flexWrap: "wrap" }}>
+            <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true" style={{ flex: "none" }}>
+              <circle cx="36" cy="36" r="30" fill="none" stroke="#e8641e" strokeWidth="3.5" />
+              <circle cx="36" cy="36" r="19" fill="none" stroke="#e8641e" strokeWidth="3.5" />
+              <circle cx="36" cy="36" r="7" fill="#e8641e" />
+            </svg>
+            <div style={{ flex: "1 1 320px" }}>
+              <h2 style={{ textTransform: "uppercase", margin: "0 0 8px" }}>Talk to Dispatch.</h2>
+              <p style={{ margin: 0, lineHeight: 1.55, maxWidth: "44em" }}>
+                The study partner that talks back. Ask any question on the bank and hear the
+                worked answer — explained out loud, cited to the book.
+              </p>
+            </div>
+          </div>
+        </ProfileDoorLink>
+      </section>
 
       {/* Sticky phone CTA (P1 finding, Eric-approved): on small screens the
           two first-visit actions stay in thumb reach for the whole landing.
           Home page only — practice pages keep their own focused controls.
           The spacer keeps the bar from covering the footer on mobile.
-          Sample-button target fix (Oct 21, 2026, Eric-reported defect): the
-          button pointed at #tracks — the credential nav strip in the first
-          screen — so a tap scrolled to a picker (or nowhere visible when it
-          was already on screen) and never reached a sample. It now targets
-          #samples, the front-doors section whose cards start the free
-          15-question samples (/practice/ff1, /practice/emt) in one more tap —
-          the same hub-then-play pattern as the baked site's sample-pack.html. */}
+          Sample-button targets of record: #tracks (retired Oct 21, 2026 —
+          it scrolled to a picker, never a sample) → #samples (the old
+          front-doors section) → the ONE sample door itself (Owner
+          Critique Addendum 2, Oct 28, 2026): the button now doors
+          straight to the Firefighter I sample pack, the same single
+          door the sample band above carries. */}
       <div className="stickycta" role="navigation" aria-label="Quick actions">
-        <Link className="btn" href="#samples">
+        <Link className="btn" href="/practice/ff1">
           Try the free sample
         </Link>
         <Link className="btn alt" href="/signup">

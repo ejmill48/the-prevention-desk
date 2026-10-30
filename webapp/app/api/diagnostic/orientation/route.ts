@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getServerAccess } from "@/lib/entitlements.server";
+import { entitlementsDegradedResponse, getServerAccess } from "@/lib/entitlements.server";
 import { listDiagnosticSessions, stampOrientation } from "@/lib/diagnostic.server";
 import { RouteNotClearedError, type SprintRouteEdition } from "@/lib/diagnostic";
 
@@ -27,6 +27,8 @@ export async function GET(request: Request) {
   // Enrolment gate (Diagnostic Code Enforcement, Oct 26, 2026): the
   // stamp is enrolment state — served only to a grant holder OF
   // THE ROUTE ASKED FOR.
+  const degraded = entitlementsDegradedResponse(access);
+  if (degraded) return degraded;
   if (!access.canDiagnostic(edition)) {
     return NextResponse.json(
       { error: `The diagnostic is an enrolled program — this account doesn't hold a diagnostic enrolment for the ${edition} route.` },
@@ -53,6 +55,8 @@ export async function POST(request: Request) {
   // stamping requires the ASKED route's grant — never another
   // route's. A non-holder can neither stamp nor begin an enrolment
   // here.
+  const degraded = entitlementsDegradedResponse(access);
+  if (degraded) return degraded;
   if (!access.canDiagnostic(edition)) {
     return NextResponse.json(
       {

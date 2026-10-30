@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getServerAccess } from "@/lib/entitlements.server";
+import { entitlementsDegradedResponse, getServerAccess } from "@/lib/entitlements.server";
 import { COMPONENT_KINDS } from "@/lib/components";
 import { ownedComponents, revealComponentCode } from "@/lib/component-codes.server";
 import type { ComponentKind } from "@/lib/types";
@@ -37,6 +37,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Unknown component." }, { status: 400 });
   }
   const kind = component as ComponentKind;
+  const degraded = entitlementsDegradedResponse(access);
+  if (degraded) return degraded;
   if (!ownedComponents(access.entitlements).includes(kind)) {
     return NextResponse.json(
       { error: "That shirt code belongs to a material + shirt bundle this account doesn't own." },

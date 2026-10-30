@@ -260,7 +260,7 @@ export default function DriverOperatorPage() {
       <section id="next" style={{ paddingTop: 0 }}>
         <h2>Next on your pathway</h2>
         <p className="lede" style={{ maxWidth: 680 }}>
-          Driver/Operator stands after <Link href="/cert/ff2">Firefighter 2</Link> on the
+          Driver/Operator stands after <Link href="/cert/ff2">Firefighter II</Link> on the
           operations ladder — and it looks both ways. Back down the ladder, the recruit
           stack — <Link href="/cert/hazmat-awareness">HazMat Awareness</Link>,{" "}
           <Link href="/cert/hazmat-operations">HazMat Operations</Link>, and{" "}

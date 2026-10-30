@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { getServerAccess } from "@/lib/entitlements.server";
+import { EntitlementsDegradedGate } from "@/components/EntitlementsDegradedNotice";
 import { CERT_ORDER, CERTS } from "@/lib/certs";
 import { DAILYBOARD_DATA, type DailyBoard } from "@/lib/dailyboard-data";
 import { dbArchiveDays, dbBoardForDay, dbDayNumber, dbStarter } from "@/lib/dailyboard";
@@ -49,6 +50,9 @@ export default function DailyBoardPage() {
         still teaches. <b>No timer. No streak.</b> New to the form? The 8-item starter board for
         your certification is the on-ramp.
       </p>
+      <Suspense fallback={null}>
+        <EntitlementsDegradedGate />
+      </Suspense>
       <Suspense fallback={<p className="lede">Hold on — checking your access…</p>}>
         <BoardGate />
       </Suspense>

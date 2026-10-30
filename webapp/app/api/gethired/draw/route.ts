@@ -1,6 +1,6 @@
 import { randomInt } from "node:crypto";
 import { NextResponse } from "next/server";
-import { getServerAccess } from "@/lib/entitlements.server";
+import { entitlementsDegradedResponse, getServerAccess } from "@/lib/entitlements.server";
 import { createRun, getLiveRun, listRuns } from "@/lib/gethired.server";
 import { accessFor } from "@/lib/gethired-access.server";
 import { GH_POSTINGS, postingPublic } from "@/lib/gethired-bank";
@@ -49,6 +49,8 @@ export async function POST() {
       { status: 409 },
     );
   }
+  const degraded = entitlementsDegradedResponse(access);
+  if (degraded) return degraded;
   const info = await accessFor(user, access);
   if (!info.eligible) {
     return NextResponse.json(

@@ -121,53 +121,9 @@ export default function OnePagerPage() {
             </li>
           </ul>
         </div>
-        <div className="cost-group">
-          <h4>
-            <span className="num">03</span>Build your own
-          </h4>
-          <p className="cost-note">the more you pick, the more you save</p>
-          <ul className="cost-list">
-            <li>
-              <span className="fx" aria-hidden="true">
-                🧯
-              </span>
-              <span>
-                Any 2 packets <b>$119</b>
-              </span>
-            </li>
-            <li>
-              <span className="fx" aria-hidden="true">
-                🧯</span>
-              <span>
-                3 for <b>$169</b>
-              </span>
-            </li>
-            <li>
-              <span className="fx" aria-hidden="true">
-                🧯
-              </span>
-              <span>
-                4 for <b>$219</b>
-              </span>
-            </li>
-            <li>
-              <span className="fx" aria-hidden="true">
-                🧯
-              </span>
-              <span>
-                5 for <b>$269</b>
-              </span>
-            </li>
-            <li>
-              <span className="fx" aria-hidden="true">
-                🧯
-              </span>
-              <span>
-                6 for <b>$319</b>
-              </span>
-            </li>
-          </ul>
-        </div>
+        {/* Cost group 03 ("Build your own") retired whole Oct 28, 2026
+            (Pricing Simplification Move 3 — BYOB retires). Groups are
+            not renumbered (the Move 2 group-05 precedent). */}
         <div className="cost-group">
           <h4>
             <span className="num">04</span>Also on the shelf
@@ -200,34 +156,14 @@ export default function OnePagerPage() {
             </li>
           </ul>
         </div>
-        <div className="cost-group">
-          <h4>
-            <span className="num">05</span>Owner prices
-          </h4>
-          <ul className="cost-list">
-            <li>
-              <span className="fx" aria-hidden="true">
-                🧯
-              </span>
-              <span>
-                Guide owners upgrade to their Exam System for <b>$69</b>
-              </span>
-            </li>
-            <li>
-              <span className="fx" aria-hidden="true">
-                🧯
-              </span>
-              <span>
-                Fire Inspector I Guide owners step up to the Fire Inspector II Guide for{" "}
-                <b>$39</b>
-              </span>
-            </li>
-          </ul>
-        </div>
+        {/* Pricing Simplification Move 2 (Oct 28, 2026): the former
+            "05 Owner prices" cost group is retired from this public
+            sheet — owner-ladder prices print on owner surfaces only.
+            Cost groups 01–04 stand as numbered. */}
         <p>
           <b>Membership.</b> Free member account (The Desk List) — free 15-question sample pack
           per certification, limited games, code calculators. Prevention Desk PLUS — the PLUS games
-          (Lookup Racer in the Desk app, plus the Training Lab&apos;s word games — two fire-code crosswords and a daily word search — same PLUS account), 50-question Timed Run (Fire Inspector II), archives, the full FI-II Exam Bank flashcard deck, 10% off Guides, Exam Systems, and the Career Track: 3 months
+          (Lookup Racer in the Desk app, plus the Training Lab&apos;s word games — two fire-code crosswords and a daily word search — same PLUS account), 50-question Timed Run (Fire Inspector II), archives, the full FI-II Exam Bank flashcard deck: 3 months
           $39 · 6 months $65 · 1 year $99, rate locked for the term.
         </p>
         <p>

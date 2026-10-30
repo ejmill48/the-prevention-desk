@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { notFound } from "next/navigation";
 
 import { getServerAccess } from "@/lib/entitlements.server";
+import { EntitlementsDegradedGate } from "@/components/EntitlementsDegradedNotice";
 import { CERTS, isCertSlug } from "@/lib/certs";
 import { simTasteBank, toPublicSet } from "@/lib/questions";
 import MiniSim from "@/components/MiniSim";
@@ -37,6 +38,9 @@ export async function generateMetadata(
 export default function SimTastePage(props: PageProps<"/practice/[cert]/sim/taste">) {
   return (
     <section>
+      <Suspense fallback={null}>
+        <EntitlementsDegradedGate />
+      </Suspense>
       <Suspense
         fallback={
           <p className="lede">Hold on — you are being dispatched. Checking your access.</p>

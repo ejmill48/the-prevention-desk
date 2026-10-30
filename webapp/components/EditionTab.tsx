@@ -42,9 +42,9 @@ import type { CertSlug, ExamEdition, ExamEditions } from "@/lib/types";
 const DELTA_BRIEF: { heading: string; carried: string; moved: string; added: string } = {
   heading: "Delta Brief — Exam 66, 2021 → 2024: what changed, what didn't",
   carried:
-    "This bank is carried from 2021 — not rebuilt for 2024. We walked the bank's original 50 items against the 2024 codes: 48 of 50 verified identical — same facts, same keys — with the 2 citation moves noted below. The bank has since grown to 139 items; the 89 items added after that walk have not been checked against the 2024 codes, and this brief claims nothing for them yet.",
+    "This bank is carried from 2021 — not rebuilt for 2024. We walked the bank's original items against the 2024 codes: verified identical — same facts, same keys — apart from the citation moves noted below. The bank has since grown; the items added after that walk have not been checked against the 2024 codes, and this brief claims nothing for them yet.",
   moved:
-    "Two items' citations moved in 2024, noted here: panic hardware, 2021 IFC §1010.2.9 → 2024 §1010.2.8 (the rule itself is unchanged), and the dumpster-clearance item, whose home section (§304.3) was reorganized — the 5-foot clearance fact is confirmed for 2024; its exact subsection pin is being confirmed against the 2024 text.",
+    "The items whose citations moved in 2024, noted here: panic hardware, 2021 IFC §1010.2.9 → 2024 §1010.2.8 (the rule itself is unchanged), and the dumpster-clearance item, whose home section (§304.3) was reorganized — the 5-foot clearance fact is confirmed for 2024; its exact subsection pin is being confirmed against the 2024 text.",
   added:
     "What 2024 adds — new material this bank doesn't teach yet: the restructured carbon-monoxide program (§915, with §1103.9 for existing buildings) · battery storage (§320) · micromobility devices (§322) · the rewritten §510 emergency responder communication enhancement systems (ERCES) · expanded FDC sign detail (§§912.5.1–.4).",
 };

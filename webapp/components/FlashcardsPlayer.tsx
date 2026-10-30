@@ -108,7 +108,10 @@ export default function FlashcardsPlayer({
   const [hydrated, setHydrated] = useState(false);
   const [session, setSession] = useState<Session | null>(null);
   const [finished, setFinished] = useState(false);
-  const todayRef = useRef<string>(localDayStr(new Date()));
+  /* The session's "today", minted once by the state initializer and
+   * read as a plain value everywhere (the ref it replaces was written
+   * only here, at mount, and read during render). */
+  const [today] = useState<string>(() => localDayStr(new Date()));
   const deepLinkedRef = useRef(false);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const doneRef = useRef<HTMLDivElement | null>(null);
@@ -120,7 +123,6 @@ export default function FlashcardsPlayer({
 
   const startDeck = useCallback(
     (slug: string, queue?: number[]) => {
-      const today = todayRef.current;
       const total = decks[slug].cards.length;
       let st = loadStore();
       const p = pilesOf(st, slug);
@@ -148,14 +150,13 @@ export default function FlashcardsPlayer({
         stageRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
       );
     },
-    [decks, commit],
+    [decks, commit, today],
   );
 
   // Hydrate: load piles, run the RD-2 migration the site picker ran on
   // every render (pre-change saves gain their schedule), honor the
   // ?deck= deep link once.
   useEffect(() => {
-    const today = todayRef.current;
     const st = loadStore();
     let changed = false;
     for (const slug of slugs) {
@@ -190,7 +191,6 @@ export default function FlashcardsPlayer({
   const mark = useCallback(
     (known: boolean) => {
       if (!session) return;
-      const today = todayRef.current;
       const idx = session.queue[session.i];
       const st = loadStore();
       const p = pilesOf(st, session.slug);
@@ -218,7 +218,7 @@ export default function FlashcardsPlayer({
         setSession({ ...session, i: session.i + 1, flipped: false });
       }
     },
-    [session, commit, finish],
+    [session, commit, finish, today],
   );
 
   const restart = useCallback(() => {
@@ -235,7 +235,6 @@ export default function FlashcardsPlayer({
     if (p.learn.length) startDeck(session.slug, shuffle(p.learn));
   }, [session, startDeck]);
 
-  const today = todayRef.current;
   const card =
     session && session.i < session.queue.length
       ? decks[session.slug].cards[session.queue[session.i]]

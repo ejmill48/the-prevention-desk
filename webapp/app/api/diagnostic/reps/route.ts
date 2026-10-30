@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getServerAccess } from "@/lib/entitlements.server";
+import { entitlementsDegradedResponse, getServerAccess } from "@/lib/entitlements.server";
 import { listDiagnosticSessions } from "@/lib/diagnostic.server";
 import {
   buildRepSet,
@@ -36,6 +36,8 @@ export async function GET(request: Request) {
   // are product surface — a non-holder is refused before the
   // diagnostic-first sequence answer below, and a session's reps
   // require that session's own route grant.
+  const degraded = entitlementsDegradedResponse(access);
+  if (degraded) return degraded;
   if (!access.canDiagnostic()) {
     return NextResponse.json(
       { error: "The diagnostic is an enrolled program — this account doesn't hold a diagnostic enrolment." },
@@ -102,6 +104,8 @@ export async function POST(request: Request) {
   }
   // Enrolment gate (Diagnostic Code Enforcement, Oct 26, 2026): same
   // fence as the GET — any-grant first, then the session's route.
+  const degraded = entitlementsDegradedResponse(access);
+  if (degraded) return degraded;
   if (!access.canDiagnostic()) {
     return NextResponse.json(
       { error: "The diagnostic is an enrolled program — this account doesn't hold a diagnostic enrolment." },

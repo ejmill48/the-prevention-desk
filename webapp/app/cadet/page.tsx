@@ -114,7 +114,7 @@ export default function CadetPage() {
               actually works — the lists, the stages, and the long waits between them.
             </p>
             <p className="sample-cta">
-              <Link href="/profession/success/hiring-road">The Road In →</Link>
+              <Link href="/profile/success/hiring-road">The Road In →</Link>
             </p>
           </article>
         </div>
@@ -163,27 +163,27 @@ export default function CadetPage() {
             <b>🧭 The Profession</b>
             <span>The hub for the career itself: hiring, packets, boards — and staying in once you&apos;re in.</span>
           </Link>
-          <Link className="door" href="/profession/success/hiring-road">
+          <Link className="door" href="/profile/success/hiring-road">
             <b>🛣️ The Road In</b>
             <span>How hiring actually works — the lists, the stages, and what each one is really for.</span>
           </Link>
-          <Link className="door" href="/profession/success">
+          <Link className="door" href="/profile/success">
             <b>🎯 Set Yourself Up for Success</b>
             <span>Your work. Your record. We bring the map.</span>
           </Link>
-          <Link className="door" href="/profession/success/resume">
+          <Link className="door" href="/profile/success/resume">
             <b>📄 Resume &amp; the Application Packet</b>
             <span>The resume that gets read, and the packet that gets you to the board.</span>
           </Link>
-          <Link className="door" href="/profession/success/interviews">
+          <Link className="door" href="/profile/success/interviews">
             <b>🎤 Interviews — the Oral Board</b>
             <span>What the board is scoring, and how to answer like it.</span>
           </Link>
-          <Link className="door" href="/profession/success/inspector-career">
+          <Link className="door" href="/profile/success/inspector-career">
             <b>🔍 Inspector Careers</b>
             <span>The prevention track: how inspectors are hired, and where the work goes.</span>
           </Link>
-          <Link className="door" href="/profession/success/watch-outs">
+          <Link className="door" href="/profile/success/watch-outs">
             <b>⚠️ The Watch-Outs</b>
             <span>The quiet candidacy-enders — and how to never hand one over.</span>
           </Link>

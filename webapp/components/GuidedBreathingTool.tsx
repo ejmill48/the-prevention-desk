@@ -56,8 +56,10 @@ export default function GuidedBreathingTool() {
     lastPhaseIdx: 0,
   });
   const audioCtx = useRef<AudioContext | null>(null);
+  /* The sound mirror is written in the setter path (the checkbox
+   * handler below), never during render — a discarded render can no
+   * longer leave the mirror ahead of the committed state. */
   const soundOnRef = useRef(false);
-  soundOnRef.current = soundOn;
 
   const pattern = PATTERNS.find((p) => p.id === patternId) ?? PATTERNS[0];
 
@@ -201,7 +203,10 @@ export default function GuidedBreathingTool() {
             <input
               type="checkbox"
               checked={soundOn}
-              onChange={(e) => setSoundOn(e.target.checked)}
+              onChange={(e) => {
+                setSoundOn(e.target.checked);
+                soundOnRef.current = e.target.checked;
+              }}
               style={{ width: 18, height: 18 }}
             />
             Soft sound cue at each change (optional — the visual pace is the guide)

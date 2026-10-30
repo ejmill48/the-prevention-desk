@@ -66,7 +66,7 @@ type Props =
       timeLimitSec?: number;
       /** The Why Round (NGR-04, Gold W3): authored why-data keyed by
        *  question id, passed ONLY by pages that serve covered items
-       *  (the EMT sample's covered subset; the Why Rounds set page).
+       *  (the EMT sample's covered subset; the Why Round set page).
        *  An item with an entry runs the why step after the shot commit,
        *  before the reveal. Absent = the pre-W3 flow, untouched. */
       whyData?: Record<string, WhyEntry>;
@@ -845,7 +845,10 @@ export default function QuizEngine(props: Props) {
       saveSnapshot(cert, snap);
       setAutopsySnap(snap);
     },
-    [cert, mode, questions, timeLimitSec],
+    // profile?.examDate is read inside (the R-7 retention target): it
+    // belongs in the deps — the profile can land after the run starts,
+    // and the snapshot must carry the date in force at the finish.
+    [cert, mode, questions, timeLimitSec, profile?.examDate],
   );
 
   useEffect(() => {

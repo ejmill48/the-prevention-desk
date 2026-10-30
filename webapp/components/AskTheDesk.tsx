@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/lib/auth";
 import { CERT_ORDER, CERTS } from "@/lib/certs";
@@ -33,6 +34,19 @@ import type { CertSlug, ExamEdition } from "@/lib/types";
  * with the greeting's framing — a door with a welcome, not a wall.
  * This panel only mirrors the boundary (toggle default + copy);
  * enforcement is server-side.
+ *
+ * STAND-UP POSTURE (Oct 29, 2026): until the Launch Sitting, the
+ * tutor stands present-but-disabled (lib/tutor/standup.ts). The
+ * welcome response carries the posture (`live`) from the same
+ * switch the model endpoints enforce; while it reads disabled this
+ * panel renders its real header — name, ground rules, the caller's
+ * tier line — over an honest still-completing state with doors to
+ * the recorded demo and today's explained question, and offers NO
+ * composer, NO scope doors, and makes NO model call: the full
+ * surface below (scopes, log, composer, plan, history) ships in
+ * the tree and renders the moment the sitting flips the switch.
+ * A welcome that fails to load fails CLOSED to the same state —
+ * the face and the endpoints can never disagree.
  */
 type DispatchScope = "study" | "site-help";
 
@@ -179,6 +193,12 @@ export default function AskTheDesk() {
     text: string;
     defaultScope: DispatchScope;
   } | null>(null);
+  /** The tutor's public posture, read off the welcome response —
+   *  the same switch the model endpoints enforce (lib/tutor/
+   *  standup.ts). null = not yet read; the panel holds at a stand-by
+   *  line until it resolves, and a failed read fails closed
+   *  (false): the disabled face is the honest pre-launch state. */
+  const [live, setLive] = useState<boolean | null>(null);
   const scope: DispatchScope =
     scopeChoice ?? welcome?.defaultScope ?? (paid ? "study" : "site-help");
   /** F-7 seam cure (Strand F, Oct 23, 2026): for a free member the
@@ -237,16 +257,24 @@ export default function AskTheDesk() {
             status: string;
             welcome: string;
             defaultScope: DispatchScope;
+            live?: boolean;
           };
           setWelcome({
             status: data.status,
             text: data.welcome,
             defaultScope: data.defaultScope,
           });
+          setLive(data.live === true);
+        } else if (live) {
+          // The posture rides this response; a non-OK read fails
+          // closed to the disabled face (stand-up posture note).
+          setLive(false);
         }
       } catch {
         // the welcome is Dispatch's opening courtesy — failing to
-        // load it never blocks the panel or either scope
+        // load it never blocks the panel or either scope; the
+        // posture read fails closed to the disabled face instead.
+        if (live) setLive(false);
       }
     })();
     return () => {
@@ -255,12 +283,15 @@ export default function AskTheDesk() {
   }, [userId]);
 
   useEffect(() => {
-    if (!plus) return;
-    let live = true;
+    // History is part of the live surface: while the stand-up
+    // posture holds (or is still resolving), the panel renders no
+    // history and makes no history call.
+    if (!plus || live !== true) return;
+    let mounted = true;
     void (async () => {
       try {
         const res = await fetch("/api/tutor/history");
-        if (res.ok && live) {
+        if (res.ok && mounted) {
           const data = (await res.json()) as { conversations: HistoryConvo[] };
           setHistory(data.conversations);
         }
@@ -269,9 +300,9 @@ export default function AskTheDesk() {
       }
     })();
     return () => {
-      live = false;
+      mounted = false;
     };
-  }, [plus]);
+  }, [plus, live]);
 
   useEffect(() => {
     logRef.current?.scrollTo({ top: logRef.current.scrollHeight });
@@ -422,6 +453,37 @@ export default function AskTheDesk() {
             ? "Packet owner: study help for your exam on the desks you own — and site help for anything with a door."
             : "Free member: Dispatch can help you navigate the site — ask where anything lives. Study help unlocks when you promote."}
       </p>
+      {live !== true ? (
+        live === false ? (
+          // THE STAND-UP FACE (Oct 29, 2026): the tutor's real
+          // header stands — name, ground rules, the caller's own
+          // tier line above — and under it the honest Presence-Law
+          // state, with the two public doors that stay open to
+          // everyone. No composer, no scope doors, no model call:
+          // a face that is present and clickable, and says plainly
+          // that it is still completing.
+          <div style={{ marginTop: 16 }}>
+            <p className="tutor-locknote">
+              🔒 <b>Still completing.</b> Talk to Dispatch stands here in its full
+              form — the teaching switches on at launch. Until then, the recorded
+              demo and today&apos;s explained question are open to everyone.
+            </p>
+            <p className="tutor-door-actions">
+              <Link className="btn" href="/#tutor-demo">
+                ▶ Hear the recorded demo
+              </Link>{" "}
+              <Link className="btn alt" href="/qotd">
+                Today&apos;s explained question →
+              </Link>
+            </p>
+          </div>
+        ) : (
+          <p className="cite" aria-live="polite" style={{ marginTop: 16 }}>
+            Stand by — Dispatch is checking in…
+          </p>
+        )
+      ) : (
+        <>
       {/* The two scopes, labeled at the door — switching scopes
           switches the thread AND the server conversation; the two
           never share a list. */}
@@ -619,6 +681,8 @@ export default function AskTheDesk() {
             </div>
           )}
         </div>
+      )}
+        </>
       )}
     </div>
   );

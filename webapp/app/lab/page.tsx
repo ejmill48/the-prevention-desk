@@ -2,6 +2,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { getServerAccess } from "@/lib/entitlements.server";
+import { EntitlementsDegradedGate } from "@/components/EntitlementsDegradedNotice";
 import { LAB_CARDS, labAllowed, type LabCard } from "@/lib/lab-lookup";
 import DoorRow from "@/components/DoorRow";
 
@@ -52,8 +53,8 @@ const SECTIONS: { id: string; title: string; intro: string; pick: (c: LabCard) =
   {
     id: "lab-studio",
     title: "🏠 Size-Up Studio + 🆘 MAYDAY Transmitter",
-    intro: "The flagship and the worst five minutes: walk all four sides before the report unlocks, then read the model size-up; and the MAYDAY branching trainer — call it early, build the transmission, debrief, re-run clean. Training officers build drills in the Studio Configurator.",
-    pick: (c) => c.kind === "sizeup" || c.kind === "mayday",
+    intro: "The flagship and the worst five minutes: walk all four sides before the report unlocks, then read the model size-up; and the MAYDAY branching trainer — call it early, build the transmission, debrief, re-run clean. Training officers build drills in the TO Configurator, over in the Training Officer tab.",
+    pick: (c) => c.kind === "sizeup" || c.kind === "mayday" || c.kind === "maydaybatch",
   },
   {
     id: "lab-bottle",
@@ -125,19 +126,30 @@ export default function LabHubPage() {
           { href: "#lab-anatomy", label: "Anatomy Lab" },
           { href: "#lab-word-games", label: "Word Games" },
           { href: "#lab-hazmat", label: "HazMat — Photo ID Deck" },
+          { href: "/lab/game-deposits", label: "Game deposits — placement index" },
           { href: "#lab-officers", label: "For training officers" },
         ]}
       />
+      <Suspense fallback={null}>
+        <EntitlementsDegradedGate />
+      </Suspense>
       <Suspense fallback={<p className="lede">Hold on — checking your access…</p>}>
         <LabSections />
       </Suspense>
+      {/* Placement Batch 1 (Oct 28, 2026; census row 50): this
+          section existed to point at the TO Configurator, and the
+          Configurator has re-homed to the Training Officer tab —
+          so the section conforms to what the census prescribed:
+          at most a one-line door, not an officer section. The
+          A-5c line that stood here (RUN FIRST, REVEAL FULLY,
+          REGISTER TO SAVE) is a property of the crew RUNS, which
+          stay in the Lab as activities; it never belonged to the
+          pointer. */}
       <h2 id="lab-officers">For training officers</h2>
       <p style={{ maxWidth: 680, color: "var(--slate)" }}>
-        The Size-Up Studio&apos;s configurator builds tonight&apos;s drill in four taps and hands
-        the crew a scenario code — <b>RUN FIRST, REVEAL FULLY, REGISTER TO SAVE</b>.
-      </p>
-      <p>
-        <Link className="btn alt" href="/lab/studio">Open the TO Configurator →</Link>
+        The TO Configurator — the drill leader&apos;s scenario builder — lives in the
+        Training Officer tab now:{" "}
+        <Link href="/bureau/training-officer/studio">Open the TO Configurator →</Link>
       </p>
       <h2>The Lab is the warm-up&apos;s next level</h2>
       <p style={{ maxWidth: 680, color: "var(--slate)" }}>
@@ -165,7 +177,7 @@ export default function LabHubPage() {
         It lives in Play &amp; Practice, not the Lab, and it is open now.
       </p>
       <p>
-        <Link className="btn alt" href="/why-rounds">Play the Why Rounds study set →</Link>
+        <Link className="btn alt" href="/why-rounds">Play the Why Round study set →</Link>
       </p>
       <h2>Watch it worked first</h2>
       <p style={{ maxWidth: 680, color: "var(--slate)" }}>
@@ -203,9 +215,30 @@ export default function LabHubPage() {
         glossary, a fresh board every day. Fill the grid from the clues, then check your work;
         the check runs at the Desk.
       </p>
-      <p>
-        <Link className="btn alt" href="/lab/word-games">Word Games →</Link>
-      </p>
+      {/* Journey Tabs cure (Oct 28, 2026; QA §9 item 8b + the per-tab
+          verification pass): this section's findability rode ONE
+          section anchor — a DoorRow chip and a text button, while
+          every other Lab activity stands as a door CARD in the
+          sections grid above. The card below gives Word Games the
+          Lab's own door grammar (status · title · blurb · door) so
+          the entrance reads as a door, not a rumor of one. The
+          section anchor and its DoorRow chip stand unchanged. */}
+      <div className="cards" style={{ maxWidth: 680 }}>
+        <div className="card">
+          <span className="status">PLUS</span>
+          <h3>🧩 Word Games — Crosswords &amp; Word Search</h3>
+          <p>
+            Two fire-code crosswords — prevention terms, and Chapter 9 systems — plus a
+            daily word search drawn from the Desk glossary. Fill the grid from the
+            clues, then check your work; the check runs at the Desk.
+          </p>
+          <p>
+            <Link className="btn alt" href="/lab/word-games">
+              Play Word Games →
+            </Link>
+          </p>
+        </div>
+      </div>
       <h2 id="lab-hazmat">🧪 HazMat — the Photo ID Deck</h2>
       <p style={{ maxWidth: 680, color: "var(--slate)" }}>
         <b>The Photo ID Deck</b> trains the read that comes before the book: placards drawn
@@ -217,6 +250,17 @@ export default function LabHubPage() {
       <p>
         <Link className="btn alt" href="/cert/hazmat-awareness/photo-id">Awareness deck →</Link>{" "}
         <Link className="btn alt" href="/cert/hazmat-operations/photo-id">Operations deck →</Link>
+      </p>
+      <h2>🎲 Game deposits — every idea has its spot</h2>
+      <p style={{ maxWidth: 680, color: "var(--slate)" }}>
+        The Lab also keeps the Desk&apos;s deposited game ideas organized: one
+        placement index names each deposit&apos;s Lab Room shelf, related desk
+        shelf, or host surface — and the game&apos;s true state. Built games
+        under a hold keep their hold; unbuilt games are named as build-owed,
+        never dressed as playable.
+      </p>
+      <p>
+        <Link className="btn alt" href="/lab/game-deposits">Open the game-deposit placement index →</Link>
       </p>
       <h2>🧑‍🔍 Fire Inspector — the Gate Circuit</h2>
       <p style={{ maxWidth: 680, color: "var(--slate)" }}>

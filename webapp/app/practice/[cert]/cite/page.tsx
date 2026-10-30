@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { CERTS, isCertSlug } from "@/lib/certs";
 import { getServerAccess } from "@/lib/entitlements.server";
+import { EntitlementsDegradedGate } from "@/components/EntitlementsDegradedNotice";
 import {
   assembleCiteDraw,
   bankForMode,
@@ -32,6 +33,9 @@ export const metadata: Metadata = { robots: { index: false, follow: false } };
 export default function CitePracticePage(props: PageProps<"/practice/[cert]/cite">) {
   return (
     <section>
+      <Suspense fallback={null}>
+        <EntitlementsDegradedGate />
+      </Suspense>
       <Suspense fallback={<p className="lede">Hold on — you are being dispatched. Checking your access; your run opens next.</p>}>
         <CiteGate params={props.params} />
       </Suspense>
@@ -60,11 +64,10 @@ async function CiteGate({ params }: { params: Promise<{ cert: string }> }) {
         </p>
         <div className="locknote">
           🔒 The Code-Lookup Timed Run is PLUS content, checked on the server. PLUS runs in
-          locked terms — 3 months $39 · 6 months $65 · 1 year $99 — and includes the full Timed
+          locked terms and includes the full Timed
           Run (Fire Inspector II), the PLUS games (Lookup Racer in the Desk app, plus the
           Training Lab&apos;s word games — two fire-code crosswords and a daily word search —
-          same PLUS account), the puzzle and Daily Size-Up archives, and 10% off Guides, Exam
-          Systems, and the Career Track.
+          same PLUS account), the puzzle and Daily Size-Up archives.
           <br />
           <Link className="btn" href="/products">
             See PLUS + products

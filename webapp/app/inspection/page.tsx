@@ -2,6 +2,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { getServerAccess } from "@/lib/entitlements.server";
+import { EntitlementsDegradedGate } from "@/components/EntitlementsDegradedNotice";
 import { allScenarios } from "@/lib/inspection.server";
 import type { Metadata } from "next";
 
@@ -20,6 +21,9 @@ export const metadata: Metadata = { robots: { index: false, follow: false } };
 export default function InspectionDoorPage() {
   return (
     <section>
+      <Suspense fallback={null}>
+        <EntitlementsDegradedGate />
+      </Suspense>
       <Suspense
         fallback={
           <p className="lede">Hold on — you are being dispatched. Checking your access; the door opens next.</p>

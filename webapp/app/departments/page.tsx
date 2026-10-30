@@ -10,6 +10,7 @@ import Link from "next/link";
 import DoorRow from "@/components/DoorRow";
 import RefundShortForm from "@/components/RefundShortForm";
 import { ScenicBand } from "@/components/ScenicBand";
+import { TD_MEMBER_SEAT_LINE } from "@/lib/td-member-seat";
 
 export const metadata: Metadata = {
   title: "For Departments & Training Officers",
@@ -57,6 +58,12 @@ export default function DepartmentsPage() {
             <p>
               Your own development library — command, instruction, and inspection — free to
               use, and your own ladder from company officer to fire marshal.
+            </p>
+            <p style={{ marginTop: 10 }}>
+              <a href="/app/departments.html">
+                Read the sample Tailboard Talk — “The extinguisher by the fryer” →
+              </a>{" "}
+              <span style={{ color: "var(--slate)" }}>(in the Desk app)</span>
             </p>
           </div>
           <div className="card">
@@ -111,8 +118,9 @@ export default function DepartmentsPage() {
             <h3>Know where your people stand</h3>
             <p>
               A crew pack gives your candidates the Exam System, and gives you a true
-              picture before test day — who&apos;s ready, who&apos;s close, and where the
-              gaps are. No more finding out at the results board.
+              picture before test day — each member&apos;s measured runs completed in the
+              period, their Desk Check standing in words, and the weakest domain the
+              runs support. No more finding out at the results board.
             </p>
           </div>
           <div className="card">
@@ -166,6 +174,15 @@ export default function DepartmentsPage() {
             </p>
           </div>
         </div>
+        {/* Pricing Simplification Move 7 (Oct 28, 2026): the TD 15%
+            prints one line on the crew/bureau faces — the verbatim
+            ruled sentence (lib/td-member-seat), once on this face,
+            under the per-seat pricing where seat purchases print.
+            A membership fact only: no claim on this page changes
+            (the C8 fence stands untouched). */}
+        <p style={{ maxWidth: 680, marginTop: 14 }}>
+          {TD_MEMBER_SEAT_LINE}
+        </p>
         <h3 style={{ fontFamily: "var(--font-display)", marginTop: 22 }}>Running a crew on the Desk</h3>
         <div className="cards">
           <div className="card">
@@ -190,8 +207,9 @@ export default function DepartmentsPage() {
           <div className="card">
             <h3>Every cohort gets a check-in</h3>
             <p>
-              Four weeks out from your test date, the Desk checks in with how the crew is
-              tracking — and on test day, we don&apos;t go quiet: the roster lead gets the
+              Four weeks out from your test date, the Desk checks in with the cohort
+              summary — measured runs completed in the period and Desk Check standing,
+              in words — and on test day, we don&apos;t go quiet: the roster lead gets the
               follow-up too.
             </p>
           </div>
@@ -301,7 +319,7 @@ export default function DepartmentsPage() {
           Officer Development library, and the training-material request desk.
         </p>
         <div className="card" style={{ marginBottom: 16 }}>
-          <span className="status">In development</span>
+          <span className="status">In build</span>
           <h3 style={{ marginTop: 8 }}>The Bureau Plan</h3>
           <p style={{ marginBottom: 10 }}>
             <b>$119 per seat per year.</b>
@@ -338,17 +356,18 @@ export default function DepartmentsPage() {
             <h3>
               <span aria-hidden="true">📚</span> The library — building
             </h3>
-            <p>
-              Tailboard Talks, Company Drills, LODD Lessons, Officer Skill-Sheet
-              Checklists, and Communication Support — the deep training shelf. Honest
-              state: <b>the Drill Library opens with the first post-launch wave</b>;
-              one sample Tailboard Talk runs today on the app&apos;s Departments page.
-            </p>
             <p style={{ marginTop: 10 }}>
               <a href="/app/departments.html">
                 Read the sample Tailboard Talk — “The extinguisher by the fryer” →
               </a>{" "}
               <span style={{ color: "var(--slate)" }}>(in the Desk app)</span>
+            </p>
+            <p style={{ marginTop: 10 }}>
+              <Link href="/bureau/training-officer">The Training Officer tab →</Link>{" "}
+              <span style={{ color: "var(--slate)" }}>
+                (the library&apos;s working face for department officers — in build;
+                department access opens with the department release)
+              </span>
             </p>
           </article>
           <article className="card">
@@ -371,9 +390,9 @@ export default function DepartmentsPage() {
         <p style={{ maxWidth: 680, color: "var(--slate)", marginTop: 16 }}>
           An officer growing their own career: the first rung is the seat under you —{" "}
           <Link href="/cert/driver-operator">Driver/Operator</Link>, the apparatus
-          credential your engineers test for (its written bank is in development,
+          credential your engineers test for (its written bank is in build,
           Pumper-first). Beyond it, the{" "}
-          <Link href="/profession/success/inspector-career">Inspector Careers</Link>{" "}
+          <Link href="/profile/success/inspector-career">Inspector Careers</Link>{" "}
           page maps the prevention ladder, and the pathways map every desk. And for
           the person behind the rank — the{" "}
           <Link href="/profession/wellbeing">Mental Health Briefing</Link> is yours too.
@@ -461,7 +480,7 @@ export default function DepartmentsPage() {
             <h3>WA State Fire Training Academy</h3>
             <p>
               The state academy at North Bend — recruit academies, live-fire, and
-              officer-level programs. We&apos;re a Washington desk; this is home ground.
+              officer-level programs.
             </p>
             <p>
               <a href="https://www.wsp.wa.gov/fire-training-academy">wsp.wa.gov →</a>

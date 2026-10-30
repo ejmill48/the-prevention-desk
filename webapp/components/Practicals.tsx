@@ -60,10 +60,10 @@ function SkillsPracticals({ cert }: { cert: CertSlug }) {
         {SKILL_NUMBERS[cert]}
       </p>
       <article className="card" style={{ marginTop: 16 }}>
-        <span className="badge">In development</span>
-        <h3>Skill Sheets — in development</h3>
+        <span className="badge">In build</span>
+        <h3>Skill Sheets — in build</h3>
         <p>
-          The Desk&apos;s Skill Sheets are in development: station-by-station objectives, the
+          The Desk&apos;s Skill Sheets are in build: station-by-station objectives, the
           evaluator&apos;s steps in order, the critical-fail traps that end a station early,
           and a self-scoring sheet so you can rehearse the evaluation before it counts. They
           ship only after the same accuracy review as our question banks.
@@ -102,12 +102,12 @@ function PracticumPracticals() {
         proves you know the code; the practicum proves you can do the work.
       </p>
       <article className="card" style={{ marginTop: 16 }}>
-        <span className="badge">In development</span>
-        <h3>Practicum-portfolio support — in development</h3>
+        <span className="badge">In build</span>
+        <h3>Practicum-portfolio support — in build</h3>
         <p>
           The Desk&apos;s practicum-portfolio support — organizing, documenting, and
           presenting the 17 activities so the portfolio reads the way an evaluator scores
-          it — is in development.
+          it — is in build.
         </p>
         <PracticalsCta
           join={
@@ -199,12 +199,12 @@ export function PathwayNext({ cert }: { cert: CertSlug }) {
       <h2>Next on your pathway</h2>
       {cert === "ff1" && (
         <p className="lede" style={{ maxWidth: 680 }}>
-          Next rung: <Link href="/cert/ff2">Firefighter 2</Link> — the step up to senior
+          Next rung: <Link href="/cert/ff2">Firefighter II</Link> — the step up to senior
           firefighter. The recruit stack around this desk also includes{" "}
-          <Link href="/cert/hazmat-awareness">HazMat Awareness</Link> (paid packets in development),{" "}
-          <Link href="/cert/hazmat-operations">HazMat Operations</Link> (paid packets in development),
+          <Link href="/cert/hazmat-awareness">HazMat Awareness</Link> (paid packets in build),{" "}
+          <Link href="/cert/hazmat-operations">HazMat Operations</Link> (paid packets in build),
           and <Link href="/cert/emt">NREMT EMT</Link> — the credentials academies and
-          departments expect together. The next step has a price on it: the Firefighter 2
+          departments expect together. The next step has a price on it: the Firefighter II
           sample is free, its Study Guide is $59, its Exam System is $99 — start with
           one packet.
         </p>
@@ -213,12 +213,12 @@ export function PathwayNext({ cert }: { cert: CertSlug }) {
         <p className="lede" style={{ maxWidth: 680 }}>
           Next rung on the operations ladder:{" "}
           <Link href="/cert/driver-operator">Driver/Operator</Link> — the NFPA 1010
-          apparatus credential (written bank in development at the Desk). With Firefighter 2 in hand,
+          apparatus credential (written bank in build at the Desk). With Firefighter II in hand,
           the inspector ladder also opens at{" "}
           <Link href="/cert/fi1">ICC Fire Inspector I</Link> — the prevention path. And if
           the stack isn&apos;t complete yet:{" "}
-          <Link href="/cert/hazmat-awareness">HazMat Awareness</Link> (paid packets in development),{" "}
-          <Link href="/cert/hazmat-operations">HazMat Operations</Link> (paid packets in development),
+          <Link href="/cert/hazmat-awareness">HazMat Awareness</Link> (paid packets in build),{" "}
+          <Link href="/cert/hazmat-operations">HazMat Operations</Link> (paid packets in build),
           and <Link href="/cert/emt">NREMT EMT</Link> fill it out. The FI-I sample is
           free and its Guide is $59 — start with one packet.
         </p>
@@ -228,24 +228,19 @@ export function PathwayNext({ cert }: { cert: CertSlug }) {
           Headed for prevention? The next rung is{" "}
           <Link href="/cert/fi1">ICC Fire Inspector I</Link>. On the firefighter path, the
           HazMat rungs come next: <Link href="/cert/hazmat-awareness">HazMat Awareness</Link>{" "}
-          (paid packets in development) and{" "}
-          <Link href="/cert/hazmat-operations">HazMat Operations</Link> (paid packets in development).
+          (paid packets in build) and{" "}
+          <Link href="/cert/hazmat-operations">HazMat Operations</Link> (paid packets in build).
           The FI-I sample is free; its Guide is $59.
         </p>
       )}
       {cert === "fi1" && (
         <p className="lede" style={{ maxWidth: 680 }}>
-          Next rung: <Link href="/cert/fi2">ICC Fire Inspector 2</Link> — the senior ICC
+          Next rung: <Link href="/cert/fi2">ICC Fire Inspector II</Link> — the senior ICC
           inspector exam, and the required next step on this ladder. Beside that ladder
           stands a second credential: the{" "}
           <Link href="/cert/cfi">NFPA Certified Fire Inspector</Link> (NFPA 1030) —
           separate from the ICC rungs, and you can sit it on a high-school diploma. The
-          FI-II sample is free — and owners of this desk&apos;s Guide get the FI-II Guide
-          for $39 at the owner price. The FI-II Exam System is $69 once you own the FI-II
-          Guide — the owner upgrade attaches to the Guide for the same title. Price the
-          whole climb before you start: FI-I Guide $59 + FI-II Guide at the owner price
-          $39 + the FI-I Exam System upgrade $69 + the FI-II Exam System upgrade $69 =
-          $236 all-in on the owner path.
+          FI-II sample is free, and the FI-II Study Guide is $59 when you climb.
         </p>
       )}
       {cert === "fi2" && (

@@ -77,7 +77,7 @@ export default function PlanFind({ plan }: { plan: LabPlan }) {
               {!closerDone ? plan.closer.map((q, i) => (
                 <div key={i} className="labfield"><span className="labflabel">{q.q}</span>
                   <div className="labchips">{q.o.map((o, oi) => (
-                    <button key={oi} type="button" className={"optbtn labchip" + (closerPicks[i] === oi ? " picked" : "")} onClick={() => { const n = [...closerPicks]; n[i] = oi; setCloserPicks(n); }}>{o}</button>
+                    <button key={oi} type="button" className={"optbtn labchip" + (closerPicks[i] === oi ? " picked" : "")} onClick={() => setCloserPicks((prev) => { const n = [...prev]; n[i] = oi; return n; })}>{o}</button>
                   ))}</div>
                   {closerPicks[i] !== null && <p className="labnote">{closerPicks[i] === q.a ? "✓ " : "✗ "}{q.n}</p>}
                 </div>

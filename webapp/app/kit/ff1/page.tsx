@@ -60,12 +60,34 @@ export default function KitFf1Page() {
           whole shelf instead? <Link href="/products">All-Access ($499)</Link> covers every desk.
           The Jump Bag is deeper on this one; the Pass is wider.
         </p>
+        {/* Q-8 Products Family Conform (Oct 29, 2026; N-2 carried
+            from Q-7): the founding stack of record prints where
+            founding prices print — this face sells the Kit at its
+            founding price, so the stack stands ahead of its buy
+            card, verbatim as on /pricing and /membership (label ·
+            founding line · founder definition). Print conformance
+            of an already-ruled stack — no price figure, tier, or
+            term is created or changed here. */}
+        <p style={{ maxWidth: 680, marginTop: 14, marginBottom: 0 }}>
+          <b>First-Due Pricing</b>
+        </p>
+        <p style={{ maxWidth: 680, marginTop: 4 }}>
+          <b>
+            Founding prices — for the founders who join now and grow with us. When
+            prices step up, founders keep theirs.
+          </b>
+        </p>
+        <p style={{ maxWidth: 680, marginTop: 8, color: "var(--slate)" }}>
+          A founder is a customer whose first completed purchase lands in the founding
+          window. The window opens at launch and closes at the earlier of 30 calendar
+          days after launch or the 150th completed order in the window. Founder status
+          is permanent once earned.
+        </p>
         <div className="card acc-ff1" style={{ maxWidth: 760 }}>
           <span className="status">Jump Bag</span>
           <div className="price">$179</div>
           <p>
-            One-time purchase — yours permanently. Bundle-class item: PLUS 10% packet pricing
-            doesn&apos;t stack on the Jump Bag.
+            One-time purchase — yours permanently.
           </p>
           <div style={{ marginTop: 12 }}>
             <BuyButton product={kit} />
@@ -231,7 +253,7 @@ export default function KitFf1Page() {
         <h2>🗺️ 3 · The JPR study map — Essentials topics ↔ NFPA 1010 Chapter 6 ↔ this bank</h2>
         <p style={{ maxWidth: 680 }}>
           Thirteen areas, one map. The left column is the NFPA 1010 Chapter 6 area and how many
-          of this bank&apos;s 150 questions drill it; the right is where it lives in{" "}
+          of this bank&apos;s questions drill it; the right is where it lives in{" "}
           <i>Essentials of Fire Fighting</i> (8th ed.). Match by chapter title in your copy&apos;s
           table of contents — the 8th edition reorganized its chapters, and IFSTA keys each
           chapter to the JPRs it covers. The workflow: take an Exam System run, read the
@@ -240,61 +262,61 @@ export default function KitFf1Page() {
         </p>
         <div className="cards">
           <div className="card">
-            <h3>Area 1 — Organization &amp; Communication · 12 questions</h3>
+            <h3>Area 1 — Organization &amp; Communication</h3>
             <p>
               Essentials: the fire service orientation and fire department communications topics
               — the department, the incident command system, and how the radio stays disciplined.
             </p>
           </div>
           <div className="card">
-            <h3>Area 2 — Fire Behavior · 14 questions</h3>
+            <h3>Area 2 — Fire Behavior</h3>
             <p>Essentials: fire dynamics / fire behavior — how fire starts, grows, and moves through a compartment.</p>
           </div>
           <div className="card">
-            <h3>Area 3 — Building Construction · 12 questions</h3>
+            <h3>Area 3 — Building Construction</h3>
             <p>Essentials: building construction — the five types, structural members, and what fire does to each.</p>
           </div>
           <div className="card">
-            <h3>Area 4 — PPE &amp; SCBA · 14 questions</h3>
+            <h3>Area 4 — PPE &amp; SCBA</h3>
             <p>Essentials: firefighter personal protective equipment, including SCBA — donning, limitations, and air discipline.</p>
           </div>
           <div className="card">
-            <h3>Area 5 — Ladders · 12 questions</h3>
+            <h3>Area 5 — Ladders</h3>
             <p>Essentials: ground ladders — carries, raises, placement, and climbing.</p>
           </div>
           <div className="card">
-            <h3>Area 6 — Hose, Water Supply &amp; Fire Streams · 15 questions</h3>
+            <h3>Area 6 — Hose, Water Supply &amp; Fire Streams</h3>
             <p>
               Essentials: water supply, fire hose, and hose operations &amp; streams — the biggest
               single block of the bank, because it is the biggest block of the job.
             </p>
           </div>
           <div className="card">
-            <h3>Area 7 — Ventilation · 12 questions</h3>
+            <h3>Area 7 — Ventilation</h3>
             <p>Essentials: tactical ventilation — horizontal, vertical, and mechanical, coordinated with the attack.</p>
           </div>
           <div className="card">
-            <h3>Area 8 — Search &amp; Rescue · 12 questions</h3>
+            <h3>Area 8 — Search &amp; Rescue</h3>
             <p>Essentials: structural search and rescue — primary and secondary searches, victim removal, and rescuer survival.</p>
           </div>
           <div className="card">
-            <h3>Area 9 — Fire Suppression, Overhaul &amp; Salvage · 12 questions</h3>
+            <h3>Area 9 — Fire Suppression, Overhaul &amp; Salvage</h3>
             <p>Essentials: fire suppression / fire control, plus overhaul, property conservation (salvage), and scene preservation.</p>
           </div>
           <div className="card">
-            <h3>Area 10 — Forcible Entry Basics · 10 questions</h3>
+            <h3>Area 10 — Forcible Entry Basics</h3>
             <p>Essentials: forcible entry — tools, doors, locks, and through-the-lock technique.</p>
           </div>
           <div className="card">
-            <h3>Area 11 — Ropes &amp; Knots · 8 questions</h3>
+            <h3>Area 11 — Ropes &amp; Knots</h3>
             <p>Essentials: ropes and knots — the working knots, hoisting, and rope care.</p>
           </div>
           <div className="card">
-            <h3>Area 12 — Hazardous Materials Awareness Interface · 9 questions</h3>
+            <h3>Area 12 — Hazardous Materials Awareness Interface</h3>
             <p>Essentials: the hazardous materials awareness topics — recognizing the incident, protecting yourself, isolating, and notifying.</p>
           </div>
           <div className="card">
-            <h3>Area 13 — Fire &amp; Life-Safety Basics · 8 questions</h3>
+            <h3>Area 13 — Fire &amp; Life-Safety Basics</h3>
             <p>Essentials: fire prevention and public education (community risk reduction) and portable fire extinguishers.</p>
           </div>
         </div>
@@ -332,7 +354,7 @@ export default function KitFf1Page() {
         <p style={{ maxWidth: 680 }}>
           And the number that makes this Kit worth it: the Desk&apos;s half of the day — the
           written side — is the half you can rehearse to reflexes before you ever walk in. A
-          150-question bank, timed runs, and a weak-spot report that names the area to drill
+          full Firefighter I bank, timed runs, and a weak-spot report that names the area to drill
           next.
         </p>
       </section>
@@ -343,8 +365,7 @@ export default function KitFf1Page() {
           <div className="price">$179</div>
           <p>
             Study Guide + Flashcards · Exam System · this concierge layer — delivered in your
-            account library. One-time purchase, yours permanently. PLUS 10% packet pricing
-            doesn&apos;t stack on the Jump Bag.
+            account library. One-time purchase, yours permanently.
           </p>
           <div style={{ marginTop: 12 }}>
             <BuyButton product={kit} />

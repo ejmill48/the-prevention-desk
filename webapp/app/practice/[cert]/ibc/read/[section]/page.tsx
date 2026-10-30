@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { CERTS, isCertSlug } from "@/lib/certs";
 import { getServerAccess } from "@/lib/entitlements.server";
+import { EntitlementsDegradedGate } from "@/components/EntitlementsDegradedNotice";
 import { IBC_SECTIONS, sectionById, type IbcCert } from "@/lib/ibc";
 import { companionFor, companionSection } from "@/lib/ibc-reader-data";
 import { renderCompanionMarkdown, renderInlineText } from "@/lib/companion-render";
@@ -52,6 +53,9 @@ export default function IbcReaderPage(
 ) {
   return (
     <section>
+      <Suspense fallback={null}>
+        <EntitlementsDegradedGate />
+      </Suspense>
       <Suspense fallback={<p className="lede">Hold on — you are being dispatched. Checking your access; the companion opens next.</p>}>
         <ReaderGate params={props.params} />
       </Suspense>

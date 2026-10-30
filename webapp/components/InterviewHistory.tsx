@@ -205,7 +205,7 @@ function RecordingCard({
           )}
           {coachingState === "awaiting" && (
             <p className="cite" role="status">
-              Coaching arrives when the Desk's coaching criteria are passed — your recording and
+              Coaching arrives when the Desk&apos;s coaching criteria are passed — your recording and
               transcript are saved and waiting. Nothing is scored in the meantime.
             </p>
           )}
@@ -217,7 +217,7 @@ function RecordingCard({
           )}
           {coachingState === "unavailable" && (
             <p className="cite" role="status">
-              Coaching isn't available right now — your recording and transcript are saved.
+              Coaching isn&apos;t available right now — your recording and transcript are saved.
             </p>
           )}
           {notice && <p role="alert">{notice}</p>}
@@ -302,7 +302,7 @@ export default function InterviewHistory() {
       {recordings.length === 0 ? (
         <p>
           No recordings yet.{" "}
-          <Link href="/profession/success/interviews">Record your first answer</Link> in the
+          <Link href="/profile/success/interviews">Record your first answer</Link> in the
           Interviews room — you will hear yourself before anything is saved.
         </p>
       ) : (

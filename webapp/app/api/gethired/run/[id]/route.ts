@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getServerAccess } from "@/lib/entitlements.server";
+import { entitlementsDegradedResponse, getServerAccess } from "@/lib/entitlements.server";
 import { getInterview, getRun, listLetters, updateRun } from "@/lib/gethired.server";
 import { sanitizePracticeAnswers } from "@/lib/career";
 import { postingById, postingPublic } from "@/lib/gethired-bank";
@@ -33,6 +33,8 @@ export async function GET(_request: Request, ctx: Ctx) {
   const user = access.user;
   const { id } = await ctx.params;
   await reconcileRunStatuses(user);
+  const degraded = entitlementsDegradedResponse(access);
+  if (degraded) return degraded;
   let run = await getRun(user, id);
   if (!run) {
     return NextResponse.json({ ok: false, error: "That run isn't in your record." }, { status: 404 });

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getServerAccess } from "@/lib/entitlements.server";
+import { entitlementsDegradedResponse, getServerAccess } from "@/lib/entitlements.server";
 import { ownsVoucherGrant, revealVoucher } from "@/lib/vouchers.server";
 
 /**
@@ -20,6 +20,8 @@ export async function POST() {
   if (!access.user) {
     return NextResponse.json({ error: "Sign in to reveal your voucher." }, { status: 401 });
   }
+  const degraded = entitlementsDegradedResponse(access);
+  if (degraded) return degraded;
   if (!ownsVoucherGrant(access.entitlements)) {
     return NextResponse.json(
       { error: "That voucher belongs to the EMT Voucher Bundle, which this account doesn't own." },

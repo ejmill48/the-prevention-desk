@@ -5,8 +5,9 @@ import { useMemo, useState } from "react";
 import { useAuth } from "@/lib/auth";
 import { checkoutConfigProblem, giftBuyAction } from "@/lib/checkout";
 import { isGiftableProduct } from "@/lib/gifts";
+import { ladderRung } from "@/lib/entitlements";
 import { pdEvent } from "@/lib/analytics";
-import { PRODUCTS, money } from "@/lib/products";
+import { PRODUCTS } from "@/lib/products";
 import { authHref } from "@/lib/returnTo";
 
 /**
@@ -18,12 +19,23 @@ import { authHref } from "@/lib/returnTo";
  *  - "recipient" — the recipient gate: name + a valid email that
  *    isn't the purchaser's own; the reason shows in plain words.
  *  - "checkout" — the hosted checkout URL (which never carries a
- *    discount code; the price shown is the shelf price, always).
+ *    discount code). No price prints anywhere on this form (Eric's
+ *    ruling, Oct 29, 2026: "No reason to tell a price on a gift") —
+ *    the picker names products only, the buttons name the gift only,
+ *    and the amount is told only at the hosted checkout step itself.
  *  - "note" — checkout unconfigured: the honest launch state, the
  *    same one every buy surface shows until the sitting.
  * The purchaser's own library is never consulted here: owning a
  * product yourself doesn't change a gift of it, and a gift grants
  * the purchaser nothing.
+ *
+ * Pricing Simplification Move 2 (Oct 28, 2026): owner-ladder rungs
+ * are NOT offered on this public form — a rung's price is an owner
+ * price, and the recipient's ownership (what the ladder judges)
+ * cannot be proven at a public form. The rungs stay giftable in
+ * the grant machinery (lib/gifts.ts isGiftableProduct + the
+ * ladder fence judge a rung gift exactly as before); this form
+ * simply never prints or offers one.
  */
 const RECIPIENT_REASONS: Record<string, string> = {
   recipient_name_missing: "Add the recipient's name — a gift is named for one person.",
@@ -34,7 +46,10 @@ const RECIPIENT_REASONS: Record<string, string> = {
 
 export default function GiftForm() {
   const { user, ready } = useAuth();
-  const giftable = useMemo(() => PRODUCTS.filter((p) => isGiftableProduct(p.slug)), []);
+  const giftable = useMemo(
+    () => PRODUCTS.filter((p) => isGiftableProduct(p.slug) && !ladderRung(p.slug)),
+    [],
+  );
   const [slug, setSlug] = useState(giftable[0]?.slug ?? "");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -62,7 +77,7 @@ export default function GiftForm() {
         >
           {giftable.map((p) => (
             <option key={p.slug} value={p.slug}>
-              {p.name} — {money(p.price)}
+              {p.name}
             </option>
           ))}
         </select>
@@ -103,7 +118,7 @@ export default function GiftForm() {
             pdEvent("checkout-start", product.slug);
           }}
         >
-          Give {product.name} — {money(product.price)}
+          Give {product.name}
         </a>
       ) : action.kind === "account" ? (
         <>
@@ -129,7 +144,7 @@ export default function GiftForm() {
             setShowNote((s) => !s);
           }}
         >
-          Give {product.name} — {money(product.price)}
+          Give {product.name}
         </button>
       )}
       {showNote && action.kind === "note" && configProblem && (

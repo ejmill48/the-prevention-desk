@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { tutorRuntime } from "@/lib/tutor/service";
+import { tutorPublicLive } from "@/lib/tutor/standup";
 import { resolveDispatchStatus, welcomeDefaultScope, welcomeTextFor } from "@/lib/tutor/welcome";
 
 /**
@@ -12,6 +13,13 @@ import { resolveDispatchStatus, welcomeDefaultScope, welcomeTextFor } from "@/li
  * capability the caller doesn't hold. Visitors get 401: signed-out,
  * the panel shows the sign-in door + the recorded demo instead.
  * Chrome, not a message — nothing is logged or metered here.
+ *
+ * STAND-UP POSTURE (Oct 29, 2026): the response also carries the
+ * tutor's public posture (`live`, lib/tutor/standup.ts) from the
+ * same switch the model endpoints enforce, so the panel's face and
+ * the endpoints underneath can never disagree: while the posture
+ * is disabled the panel renders its honest still-completing state
+ * and makes no model call of any kind.
  */
 export async function GET() {
   const rt = await tutorRuntime();
@@ -26,5 +34,6 @@ export async function GET() {
     status,
     welcome: welcomeTextFor(status, rt.scope),
     defaultScope: welcomeDefaultScope(status),
+    live: tutorPublicLive(),
   });
 }

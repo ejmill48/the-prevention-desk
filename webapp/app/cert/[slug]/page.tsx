@@ -4,11 +4,14 @@ import { Fragment, Suspense } from "react";
 import { CERT_ORDER, CERTS, isCertSlug } from "@/lib/certs";
 import { STUDY_PLAN_LIVE } from "@/lib/launch-state";
 import { bankFor, domainsFor } from "@/lib/questions";
-import { money, productsForCert } from "@/lib/products";
+import { isGaugeTrack } from "@/lib/gauge";
+import { isCfiSaleFenced, money, productsForCert } from "@/lib/products";
+import { RESET_PRICE_LINE } from "@/lib/second-attempt";
 import ProfileDoorLink from "@/components/ProfileDoorLink";
 import RefundShortForm from "@/components/RefundShortForm";
 import QotdSection, { QotdFallback } from "@/components/QotdSection";
 import BuyButton from "@/components/BuyButton";
+import LadderGateServer from "@/components/LadderGateServer";
 import SampleReport from "@/components/SampleReport";
 import SampleAutopsy from "@/components/SampleAutopsy";
 import AccuracyProof, { evidenceForCert } from "@/components/AccuracyProof";
@@ -69,10 +72,6 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
   const products = productsForCert(slug);
   const domains = domainsFor(slug);
   const bank = bankFor(slug);
-  const domainCounts = domains.map((domain) => ({
-    domain,
-    count: bank.filter((q) => q.domain === domain).length,
-  }));
 
   return (
     <>
@@ -93,6 +92,20 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
           <Link className="btn alt" href={`/practice/${slug}/system`}>
             Exam System (owners + PLUS)
           </Link>
+          {/* The Gauge door (adopted Oct 29, 2026, on Money's
+              scoping): the $29 self-serve diagnostic door for this
+              track — fifty timed questions from the live bank, the
+              domain-mapped report, the study map. Its home face is
+              /gauge/[track]; the price prints on the door because
+              the Gauge door's one number is its price, of record.
+              The five live exam tracks carry it; CFI and
+              Driver/Operator carry none (CFI is fenced pre-flip and
+              Money proposed no interest offer for either). */}
+          {isGaugeTrack(slug) && (
+            <Link className="btn alt" href={`/gauge/${slug}`}>
+              The Gauge — $29 →
+            </Link>
+          )}
           {/* N-04 (Needs Register, ruled Oct 23, 2026): the FI-1 desk
               names the IBC throughout but doored nowhere to its module;
               one door in the practice row, straight to it. FI-1 only —
@@ -150,6 +163,50 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
           {(slug === "fi1" || slug === "fi2") && (
             <Link className="btn alt" href={`/practice/${slug}/cite`}>
               Code-Lookup Timed Run (PLUS) →
+            </Link>
+          )}
+          {/* Journey Tabs cure (Oct 28, 2026; QA §9 item 8a + the
+              per-tab verification pass): the Timed Run had NO door
+              card of its own — it was named in this desk's product
+              copy only, and drivers hunted it through three probes
+              in J3. Its home row is this practice row, beside its
+              Timed Runs family sibling (the cite drill, Run #33):
+              the Timed Run serves Fire Inspector II alone, so the
+              door stands on this desk alone. The label states the
+              surface's own facts (50 questions, Exam 67 pace, PLUS)
+              and nothing more. */}
+          {slug === "fi2" && (
+            <Link className="btn alt" href="/practice/fi2/sim">
+              Timed Run — 50 Questions at Exam 67 Pace (PLUS) →
+            </Link>
+          )}
+          {/* Training Placement Pass cure (Oct 28, 2026; Master Notes
+              Register row 22): Walk the Inspection — the Inspection
+              Simulator — had NO inbound door anywhere in the webapp
+              (grep-verified: no desk, page, sitemap, or tutor-map link;
+              the only /inspection anchor was the runner's own back-link).
+              A built home with no door is an orphan by the pass's
+              definition. Its audience is the inspector family (A5:
+              Inspection scenarios = fire inspectors, all three
+              credentials), so the door stands in this practice row on
+              the three inspector desks alone. The label states the
+              surface's own name and nothing more. */}
+          {(slug === "fi1" || slug === "fi2" || slug === "cfi") && (
+            <Link className="btn alt" href="/inspection">
+              Walk the Inspection — Inspection Simulator →
+            </Link>
+          )}
+          {/* The B1 probe door (G-23, Oct 29, 2026): a bonus taste on
+              the inspector side — fifteen IRC code-fact questions
+              keyed to the visitor's pick of the 2021 or 2024 IRC. A
+              bonus DOOR, not a desk: the probe has no desk, no
+              product, and no price; its door stands in this practice
+              row on the three inspector desks alone, beside its
+              inspector-family sibling above. The label states the
+              surface's own facts and nothing more. */}
+          {(slug === "fi1" || slug === "fi2" || slug === "cfi") && (
+            <Link className="btn alt" href="/diagnostic/b1-probe">
+              Bonus Taste — B1 Residential Inspector Probe →
             </Link>
           )}
         </div>
@@ -282,12 +339,9 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
           {cert.sampleNote} The full bank works these areas:
         </p>
         <div className="cards">
-          {domainCounts.map(({ domain, count }) => (
+          {domains.map((domain) => (
             <article key={domain} className={`card acc-${slug}`}>
               <h3 style={{ fontSize: "1.05rem" }}>{domain}</h3>
-              <p className="fine" style={{ marginTop: 4 }}>
-                {count} questions in the bank
-              </p>
             </article>
           ))}
         </div>
@@ -358,6 +412,29 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
                 </>
               )}
             </p>
+            {/* Lab Placement Law conform (Oct 28, 2026): every Lab family
+                on this pathway doors from this desk, not only from the
+                Lab hub — EMT's Anatomy Lab packs, the FF-I/II
+                Construction ID crossover, and (FF-I) the Radio Reports
+                and Size-Up Studio + MAYDAY families. */}
+            <p>
+              {slug === "emt" && (
+                <Link className="doorlink" href="/lab#lab-anatomy">Open the Anatomy Lab →</Link>
+              )}
+              {slug !== "emt" && (
+                <Link className="doorlink" href="/lab#lab-construction">Construction ID — the crossover packs →</Link>
+              )}
+              {slug === "ff1" && (
+                <>
+                  {"  "}
+                  <Link className="doorlink" href="/lab#lab-radio">Radio Reports →</Link>
+                  {"  "}
+                  <Link className="doorlink" href="/lab#lab-studio">Size-Up Studio + MAYDAY →</Link>
+                </>
+              )}
+              {"  "}
+              <Link className="doorlink" href="/flashcards">Flashcards — this desk&apos;s starter deck →</Link>
+            </p>
           </div>
         </section>
       )}
@@ -381,6 +458,28 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
             <p>
               <Link className="doorlink" href="/lab">Open the Training Lab →</Link>
             </p>
+            {/* Lab Placement Law conform (Oct 28, 2026): the inspector
+                pathways' own Lab families door from this desk — the
+                Plan Review Label Lab (FI-I pathway; CFI direct-partial,
+                ICC job-skills), the Construction ID crossover
+                (job-skills on ICC, substrate on CFI), Walk the Path's
+                egress measurement (ICC FI-I/II), and the desk's own
+                study tools. */}
+            <p>
+              <Link className="doorlink" href="/lab#lab-plan">Plan Review Label Lab →</Link>
+              {"  "}
+              <Link className="doorlink" href="/lab#lab-construction">Construction ID — the crossover packs →</Link>
+              {slug !== "cfi" && (
+                <>
+                  {"  "}
+                  <Link className="doorlink" href="/walk-the-path">Walk the Path — measure the egress route →</Link>
+                </>
+              )}
+              {"  "}
+              <Link className="doorlink" href="/calculators">Code Calculators →</Link>
+              {"  "}
+              <Link className="doorlink" href="/flashcards">Flashcards — this desk&apos;s starter deck →</Link>
+            </p>
           </div>
         </section>
       )}
@@ -391,6 +490,36 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
           takes the in-body slot PathwayNext held; the duplicate foot
           render is removed below. */}
       <NextPath slug={slug} />
+
+      {/* Second Attempt door (Structure Alignment Batch S-4, Oct 28,
+          2026 — ORP-9's inbound door): the U10 sheet §3.2 rules the
+          road-back door per main desk; the built hub at /second-attempt
+          is that door page for every desk this template serves (the
+          flow's CERT_FAMILY desks: ff1 · ff2 · cfi · fi1 · fi2 · emt),
+          and this card is its inbound door on the desk's own face.
+          Copy lifts the hub's own words; the copy rail binds — the
+          Desk guarantees its response to a failure, never the outcome. */}
+      <section style={{ paddingTop: 0 }}>
+        <article className="card" style={{ maxWidth: 760 }}>
+          <p className="eyebrow">Second Attempt</p>
+          <h3 style={{ marginTop: 8 }}>Already sat this exam — and didn&rsquo;t pass?</h3>
+          <p>
+            Bring the score report your regulator gave you; the Desk reads it back as
+            distance and diagnosis, builds a dated plan to your retake, and points your
+            drills at where the marks actually went.
+          </p>
+          {/* Pricing Simplification Move 5 (Oct 28, 2026): the
+              Reset's prices print on the door that routes to it —
+              RESET_PRICE_LINE is the shared line of record
+              (lib/second-attempt.ts), both figures with the unit
+              and the ownership condition in one line, decomposition
+              phrasing only. */}
+          <p>{RESET_PRICE_LINE}</p>
+          <p style={{ marginBottom: 0 }}>
+            <Link href="/second-attempt">Didn&rsquo;t pass? Here&rsquo;s the road back →</Link>
+          </p>
+        </article>
+      </section>
 
       {slug === "fi1" && (
         <section style={{ paddingTop: 0 }}>
@@ -443,6 +572,29 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
 
       <section id="products" style={{ paddingTop: 0 }}>
         <h2>{cert.short} products</h2>
+        {/* Q-8 Products Family Conform (Oct 29, 2026; N-2 carried
+            from Q-7): the founding stack of record prints where
+            founding prices print — this desk's packet cards carry
+            founding prices, so the stack stands at the head of the
+            desk's products section, verbatim as on /pricing and
+            /membership (label · founding line · founder definition).
+            Print conformance of an already-ruled stack — no price
+            figure, tier, or term is created or changed here. */}
+        <p style={{ maxWidth: 680, marginTop: 14, marginBottom: 0 }}>
+          <b>First-Due Pricing</b>
+        </p>
+        <p style={{ maxWidth: 680, marginTop: 4 }}>
+          <b>
+            Founding prices — for the founders who join now and grow with us. When
+            prices step up, founders keep theirs.
+          </b>
+        </p>
+        <p style={{ maxWidth: 680, marginTop: 8, color: "var(--slate)" }}>
+          A founder is a customer whose first completed purchase lands in the founding
+          window. The window opens at launch and closes at the earlier of 30 calendar
+          days after launch or the 150th completed order in the window. Founder status
+          is permanent once earned.
+        </p>
         {cert.productNote && (
           <p className="lede" style={{ marginBottom: 16 }}>
             {cert.productNote}
@@ -450,9 +602,9 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
         )}
         {slug === "ff2" && (
           <p className="lede" style={{ marginBottom: 16 }}>
-            <b>This bank is growing:</b> 99 questions today, on the Desk&apos;s standing
-            growth path — 150, then 300, 600, and 1,000 — thin spots first, and every added
-            question passes the same citation check as the first 50 before it ships.
+            <b>This bank is growing,</b> on the Desk&apos;s standing
+            growth path — thin spots first, and every added
+            question passes the same citation check as the first ones before it ships.
           </p>
         )}
         <AccuracyProof evidence={evidenceForCert(slug)} />
@@ -471,28 +623,58 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
               </Link>
             </div>
           </article>
-          {products.map((p) => (
-            <Fragment key={p.slug}>
+          {products.map((p) => {
+            // RSC Payload Cure, Option A (Oct 29, 2026): a rung's
+            // row key must not be its slug — React keys serialize
+            // into the flight payload, so a slug key would keep the
+            // rung's name in the page source the server gate just
+            // cleaned. Rungs key by their order among the desk's
+            // rungs instead; every public product keeps its slug.
+            const isRung =
+              p.slug.endsWith("upgrade") || p.slug === "fi2-guide-upgrade";
+            const rowKey = isRung
+              ? `ladder-rung-${products
+                  .filter(
+                    (q) => q.slug.endsWith("upgrade") || q.slug === "fi2-guide-upgrade",
+                  )
+                  .indexOf(p)}`
+              : p.slug;
+            const card = (
               <article className={`card acc-${slug}`}>
                 <span className="status">
-                  {p.slug.endsWith("upgrade") || p.slug === "fi2-guide-upgrade"
-                    ? "Owner price"
-                    : "Training packet"}
+                  {p.kind === "gauge"
+                    ? "The Gauge"
+                    : p.slug.endsWith("upgrade") || p.slug === "fi2-guide-upgrade"
+                      ? "Owner price"
+                      : "Training packet"}
                 </span>
                 <h3>{p.name}</h3>
                 <p>{p.blurb}</p>
+                {/* Pricing Simplification Move 4 (Oct 28, 2026): the
+                    includes print UNTRUNCATED on the cert faces — the
+                    full catalog statement, exactly as /products
+                    carries it (the slice(0, 3) cut dropped the
+                    Guide's updates line, the System's verdict +
+                    retakes lines, and most of each Kit's list). */}
                 <ul className="includes">
-                  {p.includes.slice(0, 3).map((i) => (
+                  {p.includes.map((i) => (
                     <li key={i}>{i}</li>
                   ))}
                 </ul>
-                <p>
-                  {p.list && <span className="listprice">{money(p.list)}</span>}
-                  <span className="price">{money(p.price)}</span>
-                  {p.plusPrice && (
-                    <span className="plusprice">PLUS members: {money(p.plusPrice)}</span>
-                  )}
-                </p>
+                {/* Ladder-confusion conform (Oct 29, 2026): a
+                    sale-fenced packet (the CFI pair, Review 002
+                    Decision 1) prints its fenced state PRICE-FREE on
+                    its own desk — neither the fence figures nor the
+                    post-flip pair print here; the fence predicate is
+                    the catalog's own (lib/products isCfiSaleFenced),
+                    and the card's control below renders the same
+                    fenced state with no figure. */}
+                {!isCfiSaleFenced(p) && (
+                  <p>
+                    {p.list && <span className="listprice">{money(p.list)}</span>}
+                    <span className="price">{money(p.price)}</span>
+                  </p>
+                )}
                 <div style={{ marginTop: 12 }}>
                   <BuyButton product={p} />
                 </div>
@@ -512,11 +694,60 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
                   </p>
                 )}
               </article>
-              {p.slug === `${slug}-system` && <SampleReport cert={slug} />}
-              {p.slug === `${slug}-system` && <SampleAutopsy cert={slug} />}
-            </Fragment>
-          ))}
+            );
+            return (
+              <Fragment key={rowKey}>
+                {/* Pricing Simplification Move 2 (Oct 28, 2026): a
+                    ladder rung's card renders only for the account
+                    the ladder belongs to — a non-owner meets no
+                    ladder price and no lock-note on this public
+                    face. RSC Payload Cure, Option A (Oct 29, 2026):
+                    the gate is now the SERVER wrapper
+                    (components/LadderGateServer) — a ladder-locked
+                    verdict on the server access seam renders
+                    nothing at all, so the rung's props never
+                    serialize into the payload a non-owner's
+                    browser receives; the client LadderGate still
+                    draws the final verdict for the account the
+                    ladder belongs to. */}
+                {isRung ? (
+                  <Suspense fallback={null}>
+                    <LadderGateServer slug={p.slug}>{card}</LadderGateServer>
+                  </Suspense>
+                ) : (
+                  card
+                )}
+                {/* Ladder-confusion conform (Oct 29, 2026): on the
+                    fenced CFI desk the sample report's CTA doors by
+                    name and states no price (priced={false}, the
+                    /products posture) — the fence figures print
+                    nowhere on this face. */}
+                {p.slug === `${slug}-system` && (
+                  <SampleReport cert={slug} priced={slug !== "cfi"} />
+                )}
+                {p.slug === `${slug}-system` && <SampleAutopsy cert={slug} />}
+              </Fragment>
+            );
+          })}
         </div>
+        {/* The Gauge ↔ Diagnostic distinction (adopted Oct 29,
+            2026): both offers live on this desk — the Gauge on the
+            shelf above, the Diagnostic through its practice-row
+            door — so the distinction prints here, in the adoption
+            addendum's own words: the Gauge is self-serve end to
+            end, no SME time; the Diagnostic is the enrolled
+            program with the Day 0 profile and the fourteen days of
+            Early Training plans. FI-1 only — the Diagnostic's two
+            tracks are FI-I and CFI, and this is the FI-I desk. */}
+        {slug === "fi1" && (
+          <p className="cite" style={{ marginTop: 14 }}>
+            Two different instruments live on this desk. The Gauge is self-serve end to end, no
+            SME time — you run it and read the automated report yourself. The{" "}
+            <Link href="/diagnostic">Inspector Readiness Diagnostic</Link> is an enrolled
+            program: a Day 0 profile, the same automated instrument, and fourteen days of Early
+            Training plans built from it.
+          </p>
+        )}
         {/* FI-1 v2 adoption (W-T6, Oct 24, 2026): the ruled refund line
             stands beside this desk's pricing. FI-1 only — the training
             proposal the ruling adopted is this desk's. QA Fork 1 (seat
@@ -538,9 +769,7 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
           {slug === "cfi" ? (
             <p>
               PLUS adds the puzzle and Daily Size-Up archives — and, because PLUS is one
-              membership across every desk, the full FI-II Exam Bank flashcard deck in the Desk app, whichever desk you study — and 10% off
-              this desk&apos;s Guide, Exam System, and the Career Track
-              while you are a member. The Lookup Racer is an ICC IFC/IBC drill and is not
+              membership across every desk, the full FI-II Exam Bank flashcard deck in the Desk app, whichever desk you study. The Lookup Racer is an ICC IFC/IBC drill and is not
               part of this desk&apos;s shelf — those books sit outside the CFI reference
               shelf. PLUS is the practice layer only; the packets above are
               bought separately. One payment per term — never a subscription, never
@@ -551,8 +780,7 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
               PLUS adds the full 50-question Timed Run — Fire Inspector II, at real Exam 67
               pace — and the 10-question Code-Lookup Timed Run, the PLUS games
               (Lookup Racer in the Desk app, plus the Training Lab&apos;s word games — two fire-code crosswords and a daily word search — same PLUS account), the puzzle and Daily Size-Up archives, and the
-              full FI-II Exam Bank flashcard deck — and 10% off this desk&apos;s Guide, Exam System,
-              and the Career Track while you are a member. PLUS is the practice layer only;
+              full FI-II Exam Bank flashcard deck. PLUS is the practice layer only;
               the packets above are bought separately. One payment per term — never a
               subscription, never auto-renews.
             </p>
@@ -561,9 +789,7 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
               PLUS adds the PLUS games (Lookup Racer in the Desk app, plus the Training Lab&apos;s word games — two fire-code crosswords and a daily word search — same PLUS account), the
               puzzle and Daily Size-Up archives — and, because PLUS is one membership across every
               desk, the full FI-II Exam Bank flashcard deck in the
-              Desk app, whichever desk you study — and 10% off
-              this desk&apos;s Guide, Exam System, and the Career Track
-              while you are a member. PLUS is the practice layer only; the packets above are
+              Desk app, whichever desk you study. PLUS is the practice layer only; the packets above are
               bought separately. One payment per term — never a subscription, never
               auto-renews.
             </p>
@@ -583,9 +809,9 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
           logins. (Crew packs: one seat per person, as labeled.)
         </p>
         <p className="cite" style={{ marginTop: 16 }}>
-          Chasing more than one cert? <Link href="/products">Bundles save up to 47.4%</Link> on
-          their own — and the PLUS 10% member price applies to Guides, Exam Systems, and the
-          Career Track bought separately; it never stacks on bundles, Kits, or All-Access.
+          Chasing more than one cert? <Link href="/products">Bundles</Link> price the same
+          packets lower than buying them one by one — every bundle states its own price on
+          its own card.
         </p>
       </section>
 
@@ -678,7 +904,7 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
             <b>Talk to Dispatch</b> teaches only from the Desk&apos;s own questions, guides, and
             glossary, shows the code section behind every answer wherever a code section governs, and re-reads your Desk
             Check after each run. Free members get a taste; packet owners get a tutor for
-            their exam; PLUS gets the full coach. The live tutor switches on at launch — until then, the recorded demo and today's explained question are open to everyone.
+            their exam; PLUS gets the full coach. The live tutor switches on at launch — until then, the recorded demo and today&apos;s explained question are open to everyone.
           </p>
           <p>
             <ProfileDoorLink className="btn" href="/profile#ask-the-desk">

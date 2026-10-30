@@ -732,7 +732,7 @@ export default function ProfessionalRecord() {
         {hasNotSelected && (
           <p className="cite" style={{ marginTop: 10 }}>
             A not-selected row closes that run — the road continues.{" "}
-            <Link href="/profession/success/hiring-road">The Road In — next steps →</Link>
+            <Link href="/profile/success/hiring-road">The Road In — next steps →</Link>
           </p>
         )}
         <form onSubmit={onSaveApplication} style={{ marginTop: 14 }}>

@@ -30,18 +30,20 @@ export function visitorDoorHref(memberHref: string): string {
 export default function ProfileDoorLink({
   href,
   className,
+  testId,
   onClick,
   children,
 }: {
   href: string;
   className?: string;
+  testId?: string;
   onClick?: MouseEventHandler<HTMLAnchorElement>;
   children: ReactNode;
 }) {
   const { user, ready } = useAuth();
   const target = ready && user ? href : visitorDoorHref(href);
   return (
-    <Link className={className} href={target} onClick={onClick}>
+    <Link className={className} href={target} onClick={onClick} data-testid={testId}>
       {children}
     </Link>
   );

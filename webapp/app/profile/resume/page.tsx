@@ -118,10 +118,10 @@ export default function ResumeBuilderPage() {
           <div className="card" style={{ marginTop: 24 }}>
             <h3>The guidance is public today</h3>
             <p className="sample-cta">
-              <Link href="/profession/success/resume">📄 Resume &amp; the Application Packet →</Link>
+              <Link href="/profile/success/resume">📄 Resume &amp; the Application Packet →</Link>
             </p>
             <p className="sample-cta">
-              <Link href="/profession/success/hiring-road">🛣️ The Road In →</Link>
+              <Link href="/profile/success/hiring-road">🛣️ The Road In →</Link>
             </p>
           </div>
         </section>
@@ -148,10 +148,10 @@ export default function ResumeBuilderPage() {
         <div className="card" style={{ marginTop: 24 }}>
           <h3>The guidance is public today</h3>
           <p className="sample-cta">
-            <Link href="/profession/success/resume">📄 Resume &amp; the Application Packet →</Link>
+            <Link href="/profile/success/resume">📄 Resume &amp; the Application Packet →</Link>
           </p>
           <p className="sample-cta">
-            <Link href="/profession/success/hiring-road">🛣️ The Road In →</Link>
+            <Link href="/profile/success/hiring-road">🛣️ The Road In →</Link>
           </p>
         </div>
       </section>
@@ -630,7 +630,7 @@ export default function ResumeBuilderPage() {
           <Link href="/profile/practice-application">📝 Practice application — judged &amp; corrected →</Link>
         </p>
         <p className="sample-cta">
-          <Link href="/profession/success/resume">📄 Resume &amp; the Application Packet →</Link>
+          <Link href="/profile/success/resume">📄 Resume &amp; the Application Packet →</Link>
         </p>
         <p className="sample-cta">
           <Link href="/profile">👤 Back to My Career →</Link>

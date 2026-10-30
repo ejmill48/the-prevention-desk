@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getServerAccess } from "@/lib/entitlements.server";
+import { EntitlementsDegradedGate } from "@/components/EntitlementsDegradedNotice";
 import DiagnosticReps from "@/components/DiagnosticReps";
 
 /**
@@ -24,6 +25,9 @@ export default function RepsPage() {
         for — and break one find down to the metal before the next set raises the
         difficulty.
       </p>
+      <Suspense fallback={null}>
+        <EntitlementsDegradedGate />
+      </Suspense>
       <Suspense fallback={<p>Checking your sign-in…</p>}>
         <RepsGate />
       </Suspense>

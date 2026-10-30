@@ -261,8 +261,10 @@ export default function SignupForm() {
           </p>
           <div className="cert-checks">
             {CERT_ORDER.map((slug) => (
-              <label key={slug} className="cert-check">
+              <label key={slug} className="cert-check" htmlFor={`target-${slug}`}>
                 <input
+                  id={`target-${slug}`}
+                  name="targets"
                   type="checkbox"
                   checked={targets.includes(slug)}
                   onChange={() => toggleTarget(slug)}
@@ -298,8 +300,10 @@ export default function SignupForm() {
           )}
           <div className="cert-checks">
             {DESK_INTERESTS.map((h) => (
-              <label key={h.slug} className="cert-check">
+              <label key={h.slug} className="cert-check" htmlFor={`interest-${h.slug}`}>
                 <input
+                  id={`interest-${h.slug}`}
+                  name="interests"
                   type="checkbox"
                   checked={interests.includes(h.slug)}
                   onChange={() => toggleInterest(h.slug)}
@@ -322,8 +326,10 @@ export default function SignupForm() {
             </p>
           )}
           <div className="cert-checks">
-            <label className="cert-check">
+            <label className="cert-check" htmlFor={`interest-${SPRINT_TOKEN}`}>
               <input
+                id={`interest-${SPRINT_TOKEN}`}
+                name="interests"
                 type="checkbox"
                 checked={interests.includes(SPRINT_TOKEN)}
                 onChange={() => toggleInterest(SPRINT_TOKEN)}
@@ -336,6 +342,32 @@ export default function SignupForm() {
             interest on your account, and cohort dates are announced to the waitlist and the
             Desk List first.
           </p>
+        </div>
+        {/* Sign-up membership option (Eric's ruling via the seat,
+            Oct 29, 2026): "When they sign up for an account there
+            will be an option to promote and be a paid member." The
+            option promotes PLUS under the Join The Team framing and
+            doors into the membership area (/membership), where PLUS
+            is explained and the membership sign-up completes. An
+            option, never a wall: no input, nothing required — the
+            free account below completes exactly as before whether
+            the member takes the detour or never looks at it. No
+            prices print here (the signup surface prints none);
+            prices live on /membership and /pricing. */}
+        <div className="field" data-testid="signup-membership-option">
+          <label>Join The Team</label>
+          <p className="cite" style={{ margin: "0 0 8px" }}>
+            Your account is free, and it stays free. When you want more, PLUS — the
+            Desk&apos;s paid membership — has its own area: what it carries, the terms, and
+            the sign-up, all explained in one place. Look any time; your free account is
+            complete either way.
+          </p>
+          <Link
+            href="/membership"
+            style={{ color: "var(--ember)", fontWeight: 700, textDecoration: "none" }}
+          >
+            Enter the Membership Area →
+          </Link>
         </div>
         {error && <p className="form-error">{error}</p>}
         <div style={{ marginTop: 20 }}>

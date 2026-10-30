@@ -146,10 +146,14 @@ export default function DiagnosticRunner() {
       live = false;
     };
   }, []);
-  const visibleSince = useRef<number>(Date.now());
+  /* The mount-time seed is minted by a state initializer (once), so
+   * no impure call is evaluated during render; the ref then carries
+   * it mutably, exactly as before. */
+  const [mountNow] = useState(() => Date.now());
+  const visibleSince = useRef<number>(mountNow);
   const interactedAt = useRef<number | null>(null);
 
-  const questions = start?.questions ?? [];
+  const questions = useMemo(() => start?.questions ?? [], [start]);
   const current = questions[idx];
   const item = current ? items[current.id] ?? blankItem() : blankItem();
 
@@ -536,7 +540,7 @@ export default function DiagnosticRunner() {
               ))}
               {item.route === "table" ? (
                 <div>
-                  <span>Did you read the table's footnotes before answering? </span>
+                  <span>Did you read the table&apos;s footnotes before answering? </span>
                   {([true, false] as const).map((v) => (
                     <button
                       key={String(v)}

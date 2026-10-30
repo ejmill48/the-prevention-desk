@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import FlashcardsPlayer, { type FlashDecks } from "@/components/FlashcardsPlayer";
 import MissDeck from "@/components/MissDeck";
 import { getServerAccess } from "@/lib/entitlements.server";
+import { EntitlementsDegradedGate } from "@/components/EntitlementsDegradedNotice";
 import decksJson from "@/data/flashcards-decks.json";
 
 export const metadata: Metadata = {
@@ -46,6 +47,9 @@ export const metadata: Metadata = {
 export default function FlashcardsPage() {
   return (
     <section>
+      <Suspense fallback={null}>
+        <EntitlementsDegradedGate />
+      </Suspense>
       <Suspense
         fallback={<p className="lede">Hold on — you are being dispatched. Checking your account; the decks open next.</p>}
       >

@@ -74,7 +74,7 @@ export default async function SamplePracticePage(props: PageProps<"/practice/[ce
       </h1>
       <p className="lede">
         {info.sampleNote} Answer, get the explanation and the citation on the spot, and see your
-        per-domain score at the end. Want the full {info.bankSize} with timed modes? That&apos;s the{" "}
+        per-domain score at the end. Want the full bank with timed modes? That&apos;s the{" "}
         <Link href={`/practice/${cert}/system`}>Exam System</Link>.
       </p>
       {/* Worked-sample door (Proof-Artifact Wave 1, Artifact C,
@@ -106,7 +106,7 @@ export default async function SamplePracticePage(props: PageProps<"/practice/[ce
             causal chain from tiles and name why the runner-up answer fails — before the reveal. Solo study, built
             from each question&apos;s own rationale.{" "}
             <Link href="/why-rounds">
-              <b>Play the Why Rounds study set →</b>
+              <b>Play the Why Round study set →</b>
             </Link>
           </p>
         </div>
@@ -149,6 +149,21 @@ export default async function SamplePracticePage(props: PageProps<"/practice/[ce
             weighted the way the real exam weights the territory.{" "}
             <Link href={`/practice/${cert}/ibc`}>
               <b>Open the IBC module →</b>
+            </Link>
+          </p>
+        </div>
+      )}
+      {cert === "fi2" && (
+        <div className="card" style={{ marginTop: 20 }}>
+          <span className="status">{pShort} · Timed Run (PLUS)</span>
+          <h3 style={{ marginTop: 8 }}>⏱️ The Timed Run — fifty questions at Exam 67 pace</h3>
+          <p>
+            The PLUS Timed Run: a 50-question draw from the timed bank at the real
+            exam&apos;s pace — two hours on the clock, graded on the server to a scaled
+            score with 75 as the pass line. A free 10-of-50 taste waits on the same
+            face for members.{" "}
+            <Link href="/practice/fi2/sim">
+              <b>Open the Timed Run →</b>
             </Link>
           </p>
         </div>

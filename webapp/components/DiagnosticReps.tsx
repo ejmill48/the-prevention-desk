@@ -80,7 +80,10 @@ export default function DiagnosticReps() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const times = useRef<Record<string, number>>({});
-  const visibleSince = useRef<number>(Date.now());
+  /* Mount-time seed via a state initializer (minted once), carried
+   * mutably by the ref thereafter — no impure call during render. */
+  const [mountNow] = useState(() => Date.now());
+  const visibleSince = useRef<number>(mountNow);
 
   const loadSet = useCallback(async (n: number) => {
     setBusy(true);
@@ -362,7 +365,7 @@ export default function DiagnosticReps() {
               ))}
               {cur.route === "table" ? (
                 <div>
-                  <span>Did you read the table's footnotes first? </span>
+                  <span>Did you read the table&apos;s footnotes first? </span>
                   {([true, false] as const).map((v) => (
                     <button
                       key={String(v)}

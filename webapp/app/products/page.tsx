@@ -1,13 +1,11 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { CERT_ORDER, CERTS } from "@/lib/certs";
-import { PRODUCTS, isCfiSaleFenced, money, productBySlug, productsForCert } from "@/lib/products";
+import { PRODUCTS, productsForCert } from "@/lib/products";
 import type { Product } from "@/lib/types";
-import BuyButton from "@/components/BuyButton";
-import RefundShortForm from "@/components/RefundShortForm";
-import ByobPicker, { type ByobPacket } from "@/components/ByobPicker";
-import CrewCalculator from "@/components/CrewCalculator";
+import LadderGateServer from "@/components/LadderGateServer";
 import SampleReport from "@/components/SampleReport";
 import SampleAutopsy from "@/components/SampleAutopsy";
 import AccuracyProof from "@/components/AccuracyProof";
@@ -19,7 +17,6 @@ import SprintWaitlistForm, {
 } from "@/components/SprintWaitlistForm";
 import CertCover, { coverFor } from "@/components/CertCover";
 import TrackCoin from "@/components/TrackCoin";
-import { bankFor } from "@/lib/questions";
 import { CERT_PATHWAY, PATHWAYS, pathwayForProduct } from "@/lib/pathways";
 import PathwayDevice from "@/components/PathwayDevice";
 
@@ -47,16 +44,31 @@ export const metadata: Metadata = {
 // falling out of the prerender into a shell.
 export const instant = false;
 
-function ProductCard({
+/* Pricing Simplification C-1 — RULED AS FORM A (Eric, Oct 28, 2026):
+   /pricing is the ONE full restatement of the shelf (prices + Move 4
+   includes + the founding line); this page is its INDEX — families
+   and tracks, what each is for, doors to the cert faces and to
+   /pricing — carrying NO price figures of its own (no $ amounts, no
+   struck prices, no deposit figures). The selling card (price block,
+   includes list, buy control) therefore no longer renders here: a
+   product presents as a DOOR card — status, name, its figure-free
+   purpose line, and the door. Prices live on /pricing, the cert
+   faces, and checkout (transaction surfaces, not restatements). */
+function doorFor(product: Product): { href: string; label: string } {
+  return product.cert
+    ? { href: `/cert/${product.cert}`, label: "Open the desk →" }
+    : { href: "/pricing", label: "See it on Pricing →" };
+}
+
+function DoorCard({
   product,
   accent,
-  sprintState,
   chip = true,
   anchor = true,
 }: {
   product: Product;
   accent?: string;
-  sprintState?: SprintListState;
+  chip?: boolean;
   /** Whether this card carries the product's slug as its element id.
    *  The Next-Rep Rail's "See it →" doors target /products#<slug>
    *  (Link Sweep F-4), so each product's canonical card carries the
@@ -69,12 +81,12 @@ function ProductCard({
    *  section banner + heading already carry the label, and the chip
    *  panel (Oct 24, 2026) ruled the third repetition wallpaper:
    *  KEEP-BUT-CHANGE — suppress in-section, keep everywhere else. */
-  chip?: boolean;
 }) {
+  const door = doorFor(product);
   return (
     <article
       className={`card ${accent ?? ""}`}
-      id={product.kind === "sprint" ? "sprint-waitlist" : anchor ? product.slug : undefined}
+      id={anchor ? product.slug : undefined}
     >
       <span className="status">{labelFor(product)}</span>
       {/* Pathway chip (Q5 — rides the first theming wave, Oct 24, 2026):
@@ -89,69 +101,76 @@ function ProductCard({
           ) : null;
         })()}
       <h3>{product.name}</h3>
-      <p>{product.blurb}</p>
-      <ul className="includes">
-        {product.includes.map((i) => (
-          <li key={i}>{i}</li>
-        ))}
-      </ul>
-      <p>
-        {product.list && <span className="listprice">{money(product.list)}</span>}
-        <span className="price">{money(product.price)}</span>
-        {product.list && (
-          <>
-            {" "}
-            <span className="save">Save {money(product.list - product.price)}</span>
-          </>
-        )}
-        {product.plusPrice && <span className="plusprice">PLUS members: {money(product.plusPrice)}</span>}
+      {/* The purpose line is the catalog blurb — printed only when it
+          carries no price figure. A blurb that states a figure (the
+          owner-rung and PLUS-term blurbs, the kits' cross-sell lines)
+          never prints on the index; the product presents by name and
+          door, and its figures live on its transaction surfaces. */}
+      {!product.blurb.includes("$") && <p>{product.blurb}</p>}
+      <p style={{ marginTop: 10 }}>
+        <Link href={door.href}>{door.label}</Link>
       </p>
-      <div style={{ marginTop: 12 }}>
-        {product.kind === "sprint" ? (
-          <>
-            <SprintWaitlistForm state={sprintState ?? null} />
-            <p className="cite" style={{ marginTop: 8 }}>
-              First cohort forms at 10 seats — the Sprint Challenge is not on sale yet, and nobody is
-              charged today. Joining adds the email you submit to the Sprint Challenge waitlist.
-              Cohort dates are announced to this list first.
-            </p>
-          </>
-        ) : (
-          <BuyButton product={product} />
-        )}
-      </div>
       {product.slug === "fi2-exam-room-kit" && (
         <p style={{ marginTop: 10 }}>
           <Link href="/kit/fi2">See everything inside the Kit →</Link>
         </p>
       )}
-      {product.slug === "fi2-exam-room-kit" && (
-        <p className="cite" style={{ marginTop: 8 }}>
-          Exam booked? Kit. Still climbing? Track. PLUS members: your Career Track price
-          is $168.30 — check it before the Kit.
-        </p>
-      )}
-      {product.deliveryNote && (
-        <p className="cite" style={{ marginTop: 10 }}>
-          {product.deliveryNote}
-        </p>
-      )}
-      {product.refundNote && (
-        <p className="cite" style={{ marginTop: 8 }}>
-          {product.refundNote}
+      {product.slug === "ff1-exam-room-kit" && (
+        <p style={{ marginTop: 10 }}>
+          <Link href="/kit/ff1">See everything inside the Kit →</Link>
         </p>
       )}
     </article>
   );
 }
 
+/* The Sprint Challenge's unit on the index: the waitlist itself (a
+   signup, not a transaction — nobody is charged from it), its honest
+   cite, and the door to its restatement. Its catalog blurb and
+   includes carry the seat figure, so neither prints here (C-1). */
+function SprintCard({
+  product,
+  sprintState,
+}: {
+  product: Product;
+  sprintState?: SprintListState;
+}) {
+  return (
+    <article className="card" id="sprint-waitlist">
+      <span className="status">{labelFor(product)}</span>
+      {(() => {
+        const pw = pathwayForProduct(product);
+        return pw ? (
+          <span className={`pw-chip pw--${pw}`}>{PATHWAYS[pw].name}</span>
+        ) : null;
+      })()}
+      <h3>{product.name}</h3>
+      <div style={{ marginTop: 12 }}>
+        <SprintWaitlistForm state={sprintState ?? null} />
+        <p className="cite" style={{ marginTop: 8 }}>
+          First cohort forms at 10 seats — the Sprint Challenge is not on sale yet, and nobody is
+          charged today. Joining adds the email you submit to the Sprint Challenge waitlist.
+          Cohort dates are announced to this list first.
+        </p>
+      </div>
+      <p style={{ marginTop: 10 }}>
+        <Link href="/pricing">See the Sprint Challenge on Pricing →</Link>
+      </p>
+    </article>
+  );
+}
+
 /* Track badges on the catalog wall — Eric's assignment (Oct 22, 2026):
    ff2 → Fire Track · fi1 → Training Track · cfi → Life Safety Track.
-   Every slug not listed here keeps its cover/coin art. */
+   Every slug not listed here keeps its cover/coin art.
+   G-14 CONFORM (Eric's ruling, Oct 29, 2026): the cfi tile's generic
+   Life Safety badge is superseded — the tile now carries the dedicated
+   CFI emblem of record, Candidate B (the shield), at
+   /brand/nfpa-cfi-emblem.png. The ff2/fi1 badge assignments stand. */
 const TILE_BADGES: Record<string, { src: string; alt: string }> = {
   ff2: { src: "/brand/badge-fire-track.png", alt: "Fire Track badge — Firefighter II, The Prevention Desk" },
   fi1: { src: "/brand/badge-training-track.png", alt: "Training Track badge — ICC Fire Inspector I, The Prevention Desk" },
-  cfi: { src: "/brand/badge-life-safety-track.png", alt: "Life Safety Track badge — NFPA Certified Fire Inspector, The Prevention Desk" },
+  cfi: { src: "/brand/nfpa-cfi-emblem.png", alt: "CFI shield emblem — NFPA Certified Fire Inspector, The Prevention Desk" },
 };
 
 function labelFor(p: Product): string {
@@ -180,6 +199,23 @@ function labelFor(p: Product): string {
       // kind "field-mode" — Run #5, Oct 27, 2026); the case exists
       // so the kind union stays exhaustive.
       return "Field program";
+    case "retake-reset":
+      // Unreachable on this page by construction (no shelf iterates
+      // kind "retake-reset" — U10 Rescue Door, Oct 27, 2026); the
+      // case exists so the kind union stays exhaustive.
+      return "Rescue engagement";
+    case "td_membership":
+      // Unreachable on this page by construction (no shelf iterates
+      // kind "td_membership" — the membership's storefront placement
+      // is a launch-sitting act, Commerce Wiring Batch, Oct 28,
+      // 2026); the case exists so the kind union stays exhaustive.
+      return "Training Division membership — annual term";
+    case "gauge":
+      // The Gauge (adopted Oct 29, 2026): the door renders on its
+      // track's section of this index as a door card (figure-free,
+      // per C-1); its completion rung is a "packet"-kind ladder
+      // SKU and labels with the ladder above.
+      return "The Gauge — diagnostic door";
   }
 }
 
@@ -199,28 +235,11 @@ export default async function ProductsPage({
           ? "error"
           : null;
   const bundles = PRODUCTS.filter(
-    (p) => p.kind === "bundle" && !p.slug.startsWith("byob") && !p.gated,
+    (p) => p.kind === "bundle" && !p.gated,
   );
-  const byobByCount: Record<number, Product> = Object.fromEntries(
-    [2, 3, 4, 5, 6].map((n) => [n, PRODUCTS.find((p) => p.slug === `byob-${n}`)!]),
-  );
-  // CFI packets are NOT BYOB picks while the sale fence stands
-  // (Review 002 Decision 1, Oct 26, 2026): BYOB carries no LS variant
-  // today, so this is the latent path fenced at its source — the
-  // picker simply offers no CFI pick until the flip restores it.
-  const byobPackets: ByobPacket[] = CERT_ORDER.flatMap((slug) =>
-    PRODUCTS.filter(
-      (p) =>
-        p.cert === slug &&
-        (p.slug === `${slug}-guide` || p.slug === `${slug}-system`) &&
-        !isCfiSaleFenced(p),
-    ).map((p) => ({
-      slug: p.slug,
-      certName: CERTS[slug].short,
-      kindLabel: p.slug.endsWith("-guide") ? "Study Guide + Flashcards" : "Exam System",
-      price: p.price,
-    })),
-  );
+  // Build Your Own Bundle RETIRED Oct 28, 2026 (Pricing Simplification
+  // Move 3): no picker, no pick list — the fixed bundles below are the
+  // bundle story.
   const plusTerms = PRODUCTS.filter((p) => p.kind === "plus_term");
   const crewAndSprint = PRODUCTS.filter((p) => p.kind === "crew" || p.kind === "sprint");
 
@@ -243,7 +262,7 @@ export default async function ProductsPage({
           <h1 style={{ fontSize: "2.6rem", marginBottom: 10 }}>Products</h1>
           <p className="lede" style={{ color: "var(--body)", maxWidth: 720 }}>
             Four shelves, stated plainly: free samples on every desk; training packets bought per
-            title; bundles that never stack with owner or PLUS prices; and PLUS, the paid practice
+            title; bundles that never stack with owner prices; and PLUS, the paid practice
             layer, sold in locked terms only. Everything is original, cited, and reviewed by
             working professionals.
           </p>
@@ -290,8 +309,10 @@ export default async function ProductsPage({
           a wall of badges, not a list of links. One dark tile per cert:
           the adopted cover where it exists (≥240px render), the cert's
           name in the tile template where the cover is still owed (D-06),
-          price line, one-line proof cue, and the company-name attribution
-          in every tile. The whole tile clicks to the cert's one home. */}
+          and the company-name attribution in every tile. The whole tile
+          clicks to the cert's one home. (C-1, Oct 28, 2026: the tiles'
+          price lines retired with the rest of this page's figures —
+          a tile now names the family's products, figure-free.) */}
       <section style={{ paddingTop: 44, borderTop: "1px solid var(--line)" }} aria-label="The catalog wall">
         <div className="wall">
           {CERT_ORDER.map((slug) => {
@@ -313,7 +334,12 @@ export default async function ProductsPage({
                     (the adopted fi2-cover strike is kept on file), the
                     fi1 tile badge above is untouched, and the ff1 tile's
                     fallback door art is the cadet emblem per Amendment 6
-                    Q4 — see the wave execution record. */}
+                    Q4 — see the wave execution record.
+                    G-14 (Oct 29, 2026): the cfi line of the carve-out
+                    above is superseded — TILE_BADGES.cfi serves the
+                    dedicated CFI shield (Candidate B) from this wave;
+                    the generic Life Safety badge stands for CFI
+                    nowhere on this wall. */}
                 {TILE_BADGES[slug] ? (
                   /* eslint-disable-next-line @next/next/no-img-element -- produced badge masters, display duty */
                   <img
@@ -331,12 +357,10 @@ export default async function ProductsPage({
                 )}
                 <span className="wall-name">{cert.name}</span>
                 <span className="wall-price">
-                  {guide && system
-                    ? `Guide ${money(guide.price)} · System ${money(system.price)}`
-                    : cert.org}
+                  {guide && system ? "Study Guide · Exam System" : cert.org}
                 </span>
                 <span className="wall-proof">
-                  {bankFor(slug).length} questions · {cert.org}
+                  {cert.org}
                 </span>
                 <span className="wall-attr">THE PREVENTION DESK</span>
               </Link>
@@ -405,7 +429,7 @@ export default async function ProductsPage({
             <span className="wall-proof">Lab packs live</span>
             <span className="wall-attr">THE PREVENTION DESK</span>
           </Link>
-          <Link href="#bundles" className="wall-tile">
+          <Link href="/pricing" className="wall-tile">
             <picture>
               <source
                 type="image/webp"
@@ -416,7 +440,7 @@ export default async function ProductsPage({
               <img src="/brand/master-emblem.png" alt="Master emblem — The Prevention Desk" className="wall-cover" loading="lazy" />
             </picture>
             <span className="wall-name">All-Access Pass</span>
-            <span className="wall-price">{money(productBySlug("all-access")!.price)} — all 12 packets</span>
+            <span className="wall-price">All 12 packets</span>
             <span className="wall-proof">Every desk, one pass</span>
             <span className="wall-attr">THE PREVENTION DESK</span>
           </Link>
@@ -425,9 +449,8 @@ export default async function ProductsPage({
 
       {/* DoorRow (Organization Pass, Oct 21, 2026): P1 Phase A for the
           webapp — the door index the Oct 19 panel adopted, naming every
-          category on the page. It sits directly below the catalog wall
-          so the page's first price (on the wall) does not move, and it
-          names only sections that always render (the conditional
+          category on the page. It sits directly below the catalog wall,
+          and it names only sections that always render (the conditional
           start-free band carries no door — P13). */}
       <DoorRow
         label="Product categories"
@@ -435,7 +458,6 @@ export default async function ProductsPage({
           { href: "#tracks", label: "Shop by track" },
           { href: "#track-ff1", label: "The packets, desk by desk" },
           { href: "#plus", label: "Prevention Desk PLUS" },
-          { href: "#byob", label: "Build your own bundle" },
           { href: "#bundles", label: "Bundles & the All-Access Pass" },
           { href: "#career-tools", label: "Career tools" },
           { href: "#crew", label: "Crews & cohorts" },
@@ -447,9 +469,10 @@ export default async function ProductsPage({
           <span className="status">Terms, plainly</span>
           <h3 style={{ marginTop: 8 }}>📜 The deal, before the shelf</h3>
           <p>
-            <RefundShortForm /> One carve-out: on the EMT Voucher Bundle, once the voucher
-            code is revealed its $104 is non-refundable (the remaining $125 follows the
-            standard rule). <b>Seats:</b> every purchase is licensed to one person — crew
+            The refund rule lives in full on the <Link href="/legal">Legal page</Link>. One
+            carve-out: on the EMT Voucher Bundle, once the voucher code is revealed its
+            voucher portion is non-refundable (the rest follows the standard rule).{" "}
+            <b>Seats:</b> every purchase is licensed to one person — crew
             packs are one seat per named person. <b>PLUS:</b> term-only, paid once, never
             auto-renews. Questions go to <Link href="/help">Help &amp; Contact</Link>.
           </p>
@@ -464,7 +487,7 @@ export default async function ProductsPage({
             <b>Step 1:</b> Play the free 15-question sample on your certification page — two
             minutes, no account to play it. <b>Step 2:</b> Save it and read your diagnostic — it
             names your weakest domain. <b>Step 3:</b> Buy the one packet that fixes it: the Study
-            Guide ($59) if you need the teaching, the Exam System ($99) if you learn by testing.
+            Guide if you need the teaching, the Exam System if you learn by testing.
             Start with one packet, not the whole shelf.
           </p>
         </div>
@@ -502,26 +525,28 @@ export default async function ProductsPage({
             <span className="status">Firefighter pathway</span>
             <h3><span aria-hidden="true">🚒</span> The recruit stack</h3>
             <p>
-              <Link href="/cert/ff1">Firefighter 1</Link> →{" "}
-              <Link href="/cert/ff2">Firefighter 2</Link> →{" "}
+              <Link href="/cert/ff1">Firefighter I</Link> →{" "}
+              <Link href="/cert/ff2">Firefighter II</Link> →{" "}
+              <Link href="/cert/fire-officer-1">Fire Officer I</Link> (its desk is
+              reserved — the bank is in build) →{" "}
               <Link href="/cert/driver-operator">Driver/Operator</Link> ⚒ — with the rungs academies expect
               alongside them: <Link href="/cert/hazmat-awareness">HazMat Awareness</Link>,{" "}
               <Link href="/cert/hazmat-operations">HazMat Operations</Link>, and{" "}
               <Link href="/cert/emt">NREMT EMT</Link>.
             </p>
-            <p>Free sample · Guide $59 · System $99 on every live rung. ⚒ marks a hands-on practical exam — Driver/Operator&apos;s is a driving course and pumping evolutions.</p>
+            <p>Free sample · Study Guide · Exam System on every live rung. ⚒ marks a hands-on practical exam — Driver/Operator&apos;s is a driving course and pumping evolutions.</p>
           </article>
           <article className="card acc-cfi">
             <span className="status">Inspector pathway</span>
             <h3><span aria-hidden="true">🔍</span> The prevention ladder</h3>
             <p>
               <Link href="/cert/fi1">ICC Fire Inspector I</Link> →{" "}
-              <Link href="/cert/fi2">ICC Fire Inspector 2</Link> →{" "}
+              <Link href="/cert/fi2">ICC Fire Inspector II</Link> →{" "}
               <Link href="/cert/cfi">NFPA Certified Fire Inspector</Link> — climbed in order by
               most candidates: Fire Inspector II requires Fire Inspector I certification, while
               the CFI (NFPA 1030) is a separate credential you can sit on a high-school diploma.
             </p>
-            <p>Free sample · Guide $59 · System $99 on every live rung.</p>
+            <p>Free sample · Study Guide · Exam System on every live rung.</p>
           </article>
         </div>
       </section>
@@ -538,20 +563,53 @@ export default async function ProductsPage({
           <CfiPipelineNote cert={slug} />
           {slug === "ff2" && (
             <p className="lede" style={{ maxWidth: 680, marginBottom: 16 }}>
-              <b>This bank is growing:</b> 99 questions today, on the Desk&apos;s standing
-              growth path — 150, then 300, 600, and 1,000 — thin spots first, and every
-              added question passes the same citation check as the first 50 before it ships.
+              <b>This bank is growing,</b> on the Desk&apos;s standing
+              growth path — thin spots first, and every
+              added question passes the same citation check as the first ones before it ships.
             </p>
           )}
           <div className="cards">
-            {productsForCert(slug).map((p) => (
-              // Bundle-kind cards here (the Exam Room Kits) render again
-              // on the bundles shelf, which carries their slug anchor
-              // (Link Sweep F-4) — suppress the duplicate id here.
-              <ProductCard key={p.slug} product={p} accent={`acc-${slug}`} chip={false} anchor={p.kind !== "bundle"} />
-            ))}
+            {productsForCert(slug).map((p) =>
+              // Pricing Simplification Move 2 (Oct 28, 2026): an
+              // owner-ladder rung's card renders only for the
+              // account the ladder belongs to (components/
+              // LadderGate) — a non-owner meets no ladder price
+              // and no lock-note on this public shelf. C-1 (same
+              // day): inside the gate the rung now renders as a
+              // door card like every other product on the index —
+              // no figure prints here even owner-side; the rung's
+              // price lives on the cert faces and owner surfaces.
+              p.slug.endsWith("upgrade") || p.slug === "fi2-guide-upgrade" ? (
+                // RSC Payload Cure, Option A (Oct 29, 2026): the
+                // gate is the SERVER wrapper (components/
+                // LadderGateServer) — a ladder-locked verdict on
+                // the server access seam renders nothing at all,
+                // so the rung's props never serialize into the
+                // payload a non-owner's browser receives. The
+                // Suspense key is the rung's order among the
+                // desk's rungs, never its slug: React keys
+                // serialize into the flight payload too.
+                <Suspense
+                  key={`ladder-rung-${productsForCert(slug)
+                    .filter(
+                      (q) => q.slug.endsWith("upgrade") || q.slug === "fi2-guide-upgrade",
+                    )
+                    .indexOf(p)}`}
+                  fallback={null}
+                >
+                  <LadderGateServer slug={p.slug}>
+                    <DoorCard product={p} accent={`acc-${slug}`} chip={false} anchor={p.kind !== "bundle"} />
+                  </LadderGateServer>
+                </Suspense>
+              ) : (
+                // Bundle-kind cards here (the Exam Room Kits) render again
+                // on the bundles shelf, which carries their slug anchor
+                // (Link Sweep F-4) — suppress the duplicate id here.
+                <DoorCard key={p.slug} product={p} accent={`acc-${slug}`} chip={false} anchor={p.kind !== "bundle"} />
+              ),
+            )}
           </div>
-          <SampleReport cert={slug} />
+          <SampleReport cert={slug} priced={false} />
           <SampleAutopsy cert={slug} />
         </section>
       ))}
@@ -561,10 +619,10 @@ export default async function ProductsPage({
         <p className="lede" style={{ marginBottom: 18 }}>
           The practice layer: the 50-question Timed Run — Fire Inspector II, at real Exam 67 pace — the PLUS
           games (Lookup Racer in the Desk app, and the Training Lab&apos;s word games — two fire-code crosswords and a daily word search — same PLUS account), the
-          puzzle and Daily Size-Up archives — plus 10% off Guides, Exam Systems, and the Career Track while you&apos;re a member. Terms
+          puzzle and Daily Size-Up archives. Terms
           only: pick a length, your rate is locked for the whole term. No monthly plan, no
-          auto-renew surprises. Start with the 3-month term — one exam cycle
-          for $39. Exam in the next few weeks? Skip PLUS — go straight to the System or
+          auto-renew surprises. Start with the 3-month term — one exam cycle.
+          Exam in the next few weeks? Skip PLUS — go straight to the System or
           Track for your desk.
         </p>
         <div className="cards">
@@ -573,7 +631,7 @@ export default async function ProductsPage({
             // wore acc-ff1 (Firefighter I's red) — a routed defect.
             // PLUS's own identity is the heat tone (.badge.plus), so
             // the cards now wear acc-plus.
-            <ProductCard key={p.slug} product={p} accent="acc-plus" />
+            <DoorCard key={p.slug} product={p} accent="acc-plus" />
           ))}
         </div>
         {/* U9 V5 pass-or-extend (PASSED AS DRAFTED Oct 26, 2026; headline
@@ -594,27 +652,11 @@ export default async function ProductsPage({
         </p>
       </section>
 
-      <section id="byob" style={{ paddingTop: 44, borderTop: "1px solid var(--line)" }}>
-        <p className="eyebrow">Mix &amp; match</p>
-        <h2>🧩 Build your own bundle</h2>
-        <p className="lede" style={{ marginBottom: 6 }}>
-          None of the fixed bundles fit? Pick your own — the more you pick, the more you
-          save: <b>any 2 packets for $119 flat</b>, <b>any 3 for $169</b>,{" "}
-          <b>any 4 for $219</b>, <b>any 5 for $269</b>, <b>any 6 for $319</b> — Study Guides
-          and Exam Systems both count, any certifications. One pricing path per order:
-          build-your-own doesn&apos;t stack with the fixed bundles, owner-upgrade prices,
-          or PLUS packet prices.
-        </p>
-        <ByobPicker packets={byobPackets} byCount={byobByCount} />
-      </section>
-
-
-
       <section id="bundles" style={{ paddingTop: 44, borderTop: "1px solid var(--line)" }}>
         <h2>Bundles &amp; the All-Access Pass</h2>
         <div className="cards">
           {bundles.map((p) => (
-            <ProductCard key={p.slug} product={p} />
+            <DoorCard key={p.slug} product={p} />
           ))}
         </div>
       </section>
@@ -626,7 +668,7 @@ export default async function ProductsPage({
         </p>
         <div className="cards">
           {PRODUCTS.filter((p) => p.kind === "tool" && !p.gated).map((p) => (
-            <ProductCard key={p.slug} product={p} />
+            <DoorCard key={p.slug} product={p} />
           ))}
         </div>
       </section>
@@ -635,9 +677,11 @@ export default async function ProductsPage({
         <h2 id="crew">Crews &amp; cohorts</h2>
         {/* Copy pass (Phases 3/20, Oct 23, 2026): this block shipped as one
             ~340-word paragraph — a wall a cold reader cannot scan. Split at
-            its own sentence boundaries into four short paragraphs; every
-            word, figure, and the email link are verbatim, in the same
-            order. Presentation only. */}
+            its own sentence boundaries into short paragraphs; presentation
+            only. (C-1, Oct 28, 2026: the seat-math paragraph retired
+            whole and the quote paragraph's per-seat figure clause with
+            it — every figure in both was a price figure, and this page
+            no longer carries any; crew prices restate on /pricing.) */}
         <p className="lede" style={{ marginBottom: 12 }}>
           One purchase covers the roster: each seat is one person&apos;s own Exam System access —
           any title — assigned by our team from your roster, and unused seats refund under the same 7-day
@@ -646,18 +690,11 @@ export default async function ProductsPage({
           on a smaller crew.
         </p>
         <p style={{ maxWidth: 680, color: "var(--body)", marginBottom: 12 }}>
-          The math: $69.00 a seat in the 5-pack, $58.90 a seat in the 10-pack,
-          against $99 solo. Training eight? The 10-pack at $589 beats a 5-pack plus three singles
-          ($642) — and the two spare seats cover the next hires. One purchase, one itemized
-          receipt — a single line for the expense file.
-        </p>
-        <p style={{ maxWidth: 680, color: "var(--body)", marginBottom: 12 }}>
           Crew 5 and Crew 10 sell right here
           through checkout; bigger rosters, Department All-Titles, Guide-only seats, and
           purchase-order or tax-exempt orders go through a quote instead — we acknowledge
           within 1 business day, send a written itemized quote within 2 business days (5 for
-          All-Titles and PO paperwork), and hold the quoted price for 30 days, with quoted
-          Exam System seats never worse than the 10-pack&apos;s $58.90 a seat.
+          All-Titles and PO paperwork), and hold the quoted price for 30 days.
         </p>
         <p style={{ maxWidth: 680, color: "var(--body)", marginBottom: 20 }}>
           After any
@@ -666,15 +703,14 @@ export default async function ProductsPage({
           buy:{" "}
           <a href="mailto:HereToHelp@thepreventiondesk.com">HereToHelp@thepreventiondesk.com</a>.
         </p>
-        <CrewCalculator />
         <div className="cards">
-          {crewAndSprint.map((p) => (
-            <ProductCard
-              key={p.slug}
-              product={p}
-              sprintState={p.kind === "sprint" ? sprintState : undefined}
-            />
-          ))}
+          {crewAndSprint.map((p) =>
+            p.kind === "sprint" ? (
+              <SprintCard key={p.slug} product={p} sprintState={sprintState} />
+            ) : (
+              <DoorCard key={p.slug} product={p} />
+            ),
+          )}
         </div>
         <div className="card" id="first-readers" style={{ marginBottom: 18 }}>
           <span className="status">Honest start</span>
@@ -697,7 +733,8 @@ export default async function ProductsPage({
           logins. (Crew packs: one seat per person, as labeled.)
         </p>
         <p className="cite" style={{ marginTop: 10 }}>
-          <RefundShortForm />
+          Refunds follow one rule for everything we sell — read it in full on the{" "}
+          <Link href="/legal">Legal page</Link>.
         </p>
         <div className="card" style={{ marginBottom: 18 }}>
           <span className="status">Requests</span>

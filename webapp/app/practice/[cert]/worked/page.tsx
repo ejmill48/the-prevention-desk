@@ -1,10 +1,9 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CERT_ORDER, CERTS, isCertSlug } from "@/lib/certs";
 import { sampleFor } from "@/lib/questions";
 import { cleanCitation, stripFlagText } from "@/lib/citation";
-import { APPLIED_CRITERION, APPLIED_SAMPLE_IDS, isAppliedSample } from "@/lib/worked-sample";
+import { APPLIED_CRITERION, isAppliedSample } from "@/lib/worked-sample";
 
 export function generateStaticParams() {
   return CERT_ORDER.map((cert) => ({ cert }));
@@ -140,7 +139,7 @@ export default async function WorkedSamplePage(props: PageProps<"/practice/[cert
         ))}
         <p style={{ maxWidth: 720, marginTop: 16 }}>
           That is the whole sample — nothing held back behind the answer button. The
-          full bank for {info.name} ({info.bankSize} questions, timed modes,
+          full bank for {info.name} (timed modes,
           per-domain scoring) is the Exam System on{" "}
           <Link className="doorlink" href={`/cert/${cert}`}>
             the {pShort} desk →

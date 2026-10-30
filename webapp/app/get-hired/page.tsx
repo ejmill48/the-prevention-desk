@@ -124,14 +124,14 @@ export default function GetHiredPage() {
               stored only in your private career record, never shared, never scored.
             </span>
           </Link>
-          <Link className="door" href="/profession/success/hiring-road">
+          <Link className="door" href="/profile/success/hiring-road">
             <b>🛣️ The Road In</b>
             <span>
               How hiring actually works — the lists, the stages, and what each one is
               really for, including the long waits between them.
             </span>
           </Link>
-          <Link className="door" href="/profession/success/interviews">
+          <Link className="door" href="/profile/success/interviews">
             <b>🎤 Interviews — the Oral Board</b>
             <span>What the board is scoring, and how to answer like it.</span>
           </Link>
@@ -161,7 +161,7 @@ export default function GetHiredPage() {
             Start before the start at the <Link href="/cadet">Cadet hub</Link> — what the
             academy asks of you, what an EMT class demands, and the free first steps. When
             the goal is the job itself, this door is the run;{" "}
-            <Link href="/profession/success">Set Yourself Up for Success</Link> is the map
+            <Link href="/profile/success">Set Yourself Up for Success</Link> is the map
             it walks.
           </p>
         </div>

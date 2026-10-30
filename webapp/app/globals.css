@@ -50,6 +50,11 @@
   --c-hazaw: #6c4ab0;
   --c-hazop: #4c7a34;
   --c-do: #8c5a00;
+  /* Fire Officer I desk shade (reserved desk, Oct 29, 2026): a deep
+     command maroon, distinct from FI-II's bright red and HazMat
+     Awareness's purple — the officer line's own token, following the
+     per-desk token pattern (--c-do's precedent). */
+  --c-fo1: #6d213c;
   /* Pathway primaries (Pathway Theming Spec, adopted Oct 24, 2026): the
      pathway layer above the nine cert shades. Primaries dress SHARED
      surfaces only (pathway doors, hub headers, products-grid chips);
@@ -249,6 +254,37 @@ section h2 {
 .mainnav a.career-door:hover { color: #fff; border-color: var(--amber); }
 .career-door .chip-glyph { width: 22px; height: 22px; flex: none; }
 .mainnav.authnav { margin-left: 0; justify-self: end; }
+/* Q-2 (Oct 29, 2026): the header's right zone — the Dispatch chrome
+   door beside the account door, one flex cell at the grid's right.
+   The account nav's own justify-self resolves inside the cell now;
+   its desktop geometry is unchanged (cell right edge = the row's
+   right edge, as before). */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: end;
+}
+/* The Dispatch chrome door: the career-door pill in the Dispatch
+   target's own accent — same family, distinct identity (its own
+   testid in markup; censuses count it apart from the homepage
+   closing-band element). */
+a.dispatch-chrome-door {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap);
+  padding: 8px 14px;
+  border: 1px solid rgba(232, 100, 30, 0.55);
+  border-radius: 999px;
+  color: #e9edf1;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+a.dispatch-chrome-door:hover { color: #fff; border-color: #e8641e; }
+.dispatch-chrome-door .chip-glyph { width: 22px; height: 22px; flex: none; }
 .mainnav {
   margin-left: auto;
   display: flex;
@@ -330,6 +366,15 @@ section h2 {
   gap: 10px;
   flex-wrap: wrap;
   padding: 12px 6vw 0;
+  /* Header cure (CD cold read, Oct 28, 2026; approved-strike header
+     composition): the six ruled tabs RIGHT-ANCHOR — the brand row
+     above already carries the badge + wordmark left and the account
+     door (Sign in) right (justify-self: end), and the left-anchored
+     tabs row overflowed at 1440px and collided with the row above.
+     The nav mass now sits right, as composed; the five homepage
+     DOORS are not chrome — they stand mid-page with the journey
+     section (placement correction, Oct 28, 2026). */
+  justify-content: flex-end;
 }
 .tabs .tab {
   background: var(--ink);
@@ -401,6 +446,7 @@ nav[aria-label="Breadcrumb"] [aria-current="page"] {
 .certbar a.acc-hazaw { box-shadow: inset 0 -3px 0 var(--c-hazaw); }
 .certbar a.acc-hazop { box-shadow: inset 0 -3px 0 var(--c-hazop); }
 .certbar a.acc-do { box-shadow: inset 0 -3px 0 var(--c-do); }
+.certbar a.acc-fo1 { box-shadow: inset 0 -3px 0 var(--c-fo1); }
 .certbar .cb-group {
   display: inline-flex;
   gap: 6px 12px;
@@ -511,6 +557,26 @@ nav[aria-label="Breadcrumb"] [aria-current="page"] {
   color: #c9d2db;
   font-size: 0.9rem;
   margin-top: 12px;
+}
+/* The bottom Talk to Dispatch element's door (Homepage Restructure
+   Conform, Oct 28, 2026): the whole band element is one block-level
+   door (ProfileDoorLink) — it inherits the band's colors and carries
+   no underline of its own. */
+.dispatch-door {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+/* The homepage boxes zone (Homepage Restructure Conform, Oct 28,
+   2026 — STRIKE OF RECORD FINAL v2): four wide cards, 2×2 on the
+   zone's dark ground (the .cards gap idiom, two columns). */
+.cards-boxes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 760px) {
+  .cards-boxes { grid-template-columns: 1fr 1fr; }
 }
 /* Hero proof block (Oct 22, 2026 redesign): credential stats, career-arc
    steps, keyed-to-source band, free-offer card — organized + eye-catching
@@ -1314,26 +1380,8 @@ section.tight { padding-top: 30px; padding-bottom: 30px; }
 .founder .avatar { width: 64px; height: 64px; font-size: 1.4rem; }
 .founder p { color: var(--slate); margin-top: 6px; }
 @media (max-width: 640px) { .founder { flex-direction: column; } .cta-band { padding: 30px 22px; } }
-/* BYOB picker */
-.byob-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-top: 16px; }
-.byob-item {
-  display: flex; gap: 10px; align-items: center; background: #fff;
-  border: 1.5px solid var(--line); border-radius: 10px; padding: 13px 15px;
-  font-weight: 600; cursor: pointer; transition: border-color 0.12s, background 0.12s;
-}
-.byob-item input { accent-color: var(--ember); width: 18px; height: 18px; flex: none; }
-.byob-item:has(input:checked) { border-color: var(--ember); background: #fdf0ec; }
-.byob-item .kind { display: block; font-size: 0.85rem; color: var(--slate); font-weight: 500; }
-.byob-item .amt { margin-left: auto; font-family: var(--font-display); font-weight: 800; color: var(--ember-d); }
-.byob-bar {
-  position: sticky; bottom: 14px; margin-top: 20px;
-  background: var(--ink); color: #fff; border-radius: var(--radius);
-  padding: 16px 20px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap;
-  box-shadow: var(--shadow-lg); z-index: 30;
-}
-.byob-bar .msg { font-weight: 600; }
-.byob-bar .figures { color: #ffd9a0; font-weight: 700; }
-.byob-bar .btn { margin-left: auto; }
+/* BYOB picker styles retired Oct 28, 2026 (Pricing Simplification
+   Move 3 — the picker component is deleted with the product). */
 /* calculators */
 .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
 .calc-out {
@@ -1398,14 +1446,14 @@ a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
 :focus-visible { outline: 3px solid var(--ember-d); outline-offset: 2px; }
 /* Tabular numbers wherever money, scores, timers or stats sit */
 .card .price, .tier .tierprice, .score-big, .timer, .strip b, .hero-card .stat b,
-.domain-pct, .byob-bar .figures, .calc-out .big, .plusprice {
+.domain-pct, .calc-out .big, .plusprice {
   font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1;
 }
 /* Button state completeness: press + disabled for .btn (gbtn already had disabled) */
 .btn, .gbtn { transition: transform .15s var(--ease), box-shadow .15s var(--ease), background-color .15s var(--ease); }
 .btn:active, .gbtn:active:not(:disabled) { transform: translateY(0) scale(.99); box-shadow: 0 1px 4px rgba(179,39,30,.35); }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: .7; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
-.optbtn:focus-visible, .byob-item:focus-within, .certbar a:focus-visible, .tabs .tab:focus-visible { outline: 3px solid var(--ember-d); outline-offset: 2px; }
+.optbtn:focus-visible, .certbar a:focus-visible, .tabs .tab:focus-visible { outline: 3px solid var(--ember-d); outline-offset: 2px; }
 .tei-check:focus-within, .tei-move:focus-visible { outline: 3px solid var(--ember-d); outline-offset: 2px; }
 /* A11Y 2026-10-23: on light chips/docs the global amber outline measures 2.12-2.34:1 (< SC 1.4.11 3:1); light contexts take the ember-d outline (8.35-9.19:1), mirroring the dark-context --focus-ondark pattern. */
 .tutor-qotd :focus-visible, .tutor-coach :focus-visible, .tutor-explain :focus-visible, .resume-doc :focus-visible, .autopsy-artifact :focus-visible { outline-color: var(--ember-d); }
@@ -1430,7 +1478,7 @@ a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
 /* Print: one-pager + study materials (webapp previously had NO print rules) */
 @media print {
   .site-header, .site-footer, .tabs, .certbar, .dev-ribbon, .stickycta, .stickycta-spacer,
-  .byob-bar, .btn, .gbtn, .dev-sim, .authnav, .no-print { display: none !important; }
+  .btn, .gbtn, .dev-sim, .authnav, .dispatch-chrome-door, .no-print { display: none !important; }
   body { background: #fff !important; color: #000; }
   section { padding: 18px 0; max-width: none; }
   .hero, .strip, .cta-band { background: #fff !important; color: #000 !important; border: 1px solid #999; border-radius: 0; margin-left: 0; margin-right: 0; }
@@ -1453,16 +1501,16 @@ a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .card.acc-fi2 { border-left: 6px solid var(--c-fi2); } .card.acc-fi1 { border-left: 6px solid var(--c-fi1); }
 .card.acc-cfi { border-left: 6px solid var(--c-cfi); } .card.acc-ff1 { border-left: 6px solid var(--c-ff1); }
 .card.acc-ff2 { border-left: 6px solid var(--c-ff2); } .card.acc-emt { border-left: 6px solid var(--c-emt); }
-.card.acc-hazaw { border-left: 6px solid var(--c-hazaw); } .card.acc-hazop { border-left: 6px solid var(--c-hazop); } .card.acc-do { border-left: 6px solid var(--c-do); }
+.card.acc-hazaw { border-left: 6px solid var(--c-hazaw); } .card.acc-hazop { border-left: 6px solid var(--c-hazop); } .card.acc-do { border-left: 6px solid var(--c-do); } .card.acc-fo1 { border-left: 6px solid var(--c-fo1); }
 .card.acc-plus { border-left: 6px solid var(--heat-text); }
 .card.acc-fi2 .status { border-bottom: 2px solid var(--c-fi2); padding-bottom: 2px; } .card.acc-fi1 .status { border-bottom: 2px solid var(--c-fi1); padding-bottom: 2px; }
 .card.acc-cfi .status { border-bottom: 2px solid var(--c-cfi); padding-bottom: 2px; } .card.acc-ff1 .status { border-bottom: 2px solid var(--c-ff1); padding-bottom: 2px; }
 .card.acc-ff2 .status { border-bottom: 2px solid var(--c-ff2); padding-bottom: 2px; } .card.acc-emt .status { border-bottom: 2px solid var(--c-emt); padding-bottom: 2px; }
-.card.acc-hazaw .status { border-bottom: 2px solid var(--c-hazaw); padding-bottom: 2px; } .card.acc-hazop .status { border-bottom: 2px solid var(--c-hazop); padding-bottom: 2px; } .card.acc-do .status { border-bottom: 2px solid var(--c-do); padding-bottom: 2px; }
+.card.acc-hazaw .status { border-bottom: 2px solid var(--c-hazaw); padding-bottom: 2px; } .card.acc-hazop .status { border-bottom: 2px solid var(--c-hazop); padding-bottom: 2px; } .card.acc-do .status { border-bottom: 2px solid var(--c-do); padding-bottom: 2px; } .card.acc-fo1 .status { border-bottom: 2px solid var(--c-fo1); padding-bottom: 2px; }
 .card.acc-fi2 .badge { border: 2px solid var(--c-fi2); } .card.acc-fi1 .badge { border: 2px solid var(--c-fi1); }
 .card.acc-cfi .badge { border: 2px solid var(--c-cfi); } .card.acc-ff1 .badge { border: 2px solid var(--c-ff1); }
 .card.acc-ff2 .badge { border: 2px solid var(--c-ff2); } .card.acc-emt .badge { border: 2px solid var(--c-emt); }
-.card.acc-hazaw .badge { border: 2px solid var(--c-hazaw); } .card.acc-hazop .badge { border: 2px solid var(--c-hazop); } .card.acc-do .badge { border: 2px solid var(--c-do); }
+.card.acc-hazaw .badge { border: 2px solid var(--c-hazaw); } .card.acc-hazop .badge { border: 2px solid var(--c-hazop); } .card.acc-do .badge { border: 2px solid var(--c-do); } .card.acc-fo1 .badge { border: 2px solid var(--c-fo1); }
 .certbar a.acc-fi2:hover { box-shadow: inset 0 -5px 0 var(--c-fi2); }
 .certbar a.acc-fi1:hover { box-shadow: inset 0 -5px 0 var(--c-fi1); }
 .certbar a.acc-cfi:hover { box-shadow: inset 0 -5px 0 var(--c-cfi); }
@@ -1472,6 +1520,7 @@ a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .certbar a.acc-hazaw:hover { box-shadow: inset 0 -5px 0 var(--c-hazaw); }
 .certbar a.acc-hazop:hover { box-shadow: inset 0 -5px 0 var(--c-hazop); }
 .certbar a.acc-do:hover { box-shadow: inset 0 -5px 0 var(--c-do); }
+.certbar a.acc-fo1:hover { box-shadow: inset 0 -5px 0 var(--c-fo1); }
 
 /* REMOVED Oct 19, 2026 — Preview Visual Fix Pass (Eric's phone captures): the OS-dark color-scheme media block that lived here is gone. Signal palette C (Eric's ruling, Oct 19) is the only customer face and renders identically in both OS schemes; :root pins color-scheme: light. The removed dark rules are recoverable from git history if an approved dark mode is ever built. */
 
@@ -1830,7 +1879,7 @@ body.quiet .site-header .authnav .nav-cta { display: none; }
 /* === Signal Colors homepage (Oct 19, 2026): track buttons, Station doors, games band === */
 .trackbar { display: block; padding: 18px 6vw 2px; max-width: 1100px; margin: 0 auto; }
 .tracks { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-@media (min-width: 820px) { .tracks { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 820px) { .tracks { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .trackbtn { display: block; text-decoration: none; border-radius: 12px; padding: 12px 14px; min-height: 64px; color: #fff; }
 .trackbtn b { display: block; font-family: var(--font-display); font-size: 1.02rem; letter-spacing: 0.05em; color: #fff; }
 .trackbtn span { display: block; font-size: 0.74rem; margin-top: 2px; color: #fff; line-height: 1.35; }
@@ -1839,6 +1888,8 @@ body.quiet .site-header .authnav .nav-cta { display: none; }
 .t-emt { background: #0e7c7b; }
 .t-haz { background: #6c4ab0; }
 .t-insp { background: #b3271e; }
+/* Fifth pathway door (Eric, Oct 28, 2026): TRAINING DIVISION. */
+.t-td { background: #2e5e3a; }
 /* FORK-8 scenario door layer (Oct 21, 2026): sits directly beneath the trackbar.
    Pocket-ground doors with the track's own accent as a left rail — kin to the
    track buttons above, quieter than them: the tabs keep the lead. */
@@ -1881,6 +1932,9 @@ body.quiet .site-header .authnav .nav-cta { display: none; }
 /* First-viewport trims (Oct 19, 2026): name-only track buttons on small screens */
 @media (max-width: 640px) {
   .tracks { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  /* The fifth door (TRAINING DIVISION) takes a full second row on
+     small screens rather than squeezing the four-across name row. */
+  .trackbtn.t-td { grid-column: 1 / -1; }
   .trackbtn { min-height: 56px; padding: 10px 3px; text-align: center; min-width: 0; overflow: hidden; }
   /* Fresh-Eyes #2 V-S3-1: whole-word only — the label never breaks
      mid-word (the old overflow-wrap:break-word split FIREFIGHTER).
@@ -1935,6 +1989,9 @@ body.quiet .site-header .authnav .nav-cta { display: none; }
   /* The door's word carries the meaning; its glyph yields first so the
      row never overflows at the narrowest phones. */
   .career-door .chip-glyph { display: none; }
+  /* Q-2: the Dispatch door's glyph yields on the same rule — two
+     doors share the phone header's right zone now. */
+  .dispatch-chrome-door .chip-glyph { display: none; }
 }
 @media (max-width: 380px) {
   .brand-center .wordmark { font-size: 0.88rem; }
@@ -1959,7 +2016,7 @@ body.quiet .site-header .authnav .nav-cta { display: none; }
 :root { --focus-ondark: #ffffff; }
 .site-header :focus-visible, .site-footer :focus-visible, .hero :focus-visible,
 .cta-band :focus-visible, .funband :focus-visible, .strip :focus-visible,
-.byob-bar :focus-visible, .dev-ribbon :focus-visible { outline-color: var(--focus-ondark); }
+.dev-ribbon :focus-visible { outline-color: var(--focus-ondark); }
 .site-header .tabs .tab:focus-visible, .site-header .certbar a:focus-visible,
 .site-header .nav-cta:focus-visible, .site-header .authnav :focus-visible { outline-color: var(--focus-ondark); }
 
@@ -2226,12 +2283,12 @@ nav[aria-label="Breadcrumb"] [aria-current="page"] { color: var(--ink-hi); }
 /* --- the stamp layer: Saira Condensed where the house stamps data —
    hero + section heads, prices, figures, track labels, eyebrows. */
 .hero h1, section h2 { font-family: var(--font-stamp); font-weight: 800; letter-spacing: 0.02em; }
-.card .price, .tier .tierprice, .calc-out .big, .byob-item .amt, .score-big {
+.card .price, .tier .tierprice, .calc-out .big, .score-big {
   font-family: var(--font-stamp); color: var(--price);
 }
 .timer { font-family: var(--font-stamp); color: var(--amber-lit); }
 .trackbtn b { font-family: var(--font-stamp); font-weight: 700; letter-spacing: 0.06em; }
-.strip b, .wall-price, .hero-card .stat b, .byob-bar .figures { color: var(--price); }
+.strip b, .wall-price, .hero-card .stat b { color: var(--price); }
 .eyebrow { color: var(--ember-lit); font-family: var(--font-stamp); font-size: 0.95rem; letter-spacing: 0.14em; }
 
 /* --- chrome plates: the footer carries the weave under one
@@ -2287,14 +2344,14 @@ section.alt { background: var(--plate); border-top-color: var(--line); border-bo
 
 /* --- fields & controls: milled one step deeper than the pockets. */
 .chip, .optbtn, .shotbtn, .tei-order-row, .runmap-cell, .cert-check,
-.byob-item, .labseg, .labmode,
+.labseg, .labmode,
 .field input[type="text"], .field input[type="email"],
 .field input[type="password"], .field input[type="date"],
 .field input[type="number"], .field select,
 .labfield input[type="text"], .labfield textarea {
   background: var(--field); border-color: var(--line); color: var(--ink-hi);
 }
-.chip[aria-current="page"], .optbtn.picked, .byob-item:has(input:checked) {
+.chip[aria-current="page"], .optbtn.picked {
   background: rgba(240, 118, 91, 0.10); border-color: var(--ember-lit); color: var(--ink-hi);
 }
 .labseg.on { border-color: var(--ember-lit); color: var(--ink-hi); }
@@ -3634,6 +3691,16 @@ html { scrollbar-color: #3a3d45 transparent; }
    a right padding of exactly the tab's width, so no text line,
    card, or control on any surface can run beneath it. (Print drops
    the tab, so print drops the reservation too.)
+   PHONE RELEASE (Shared Chrome Cure, Oct 29, 2026): the tab is
+   retired estate-wide (components/HoverTutor.tsx renders it
+   nowhere), so in the <=640px block below the pair releases to the
+   print values (main 0 · footer 6vw) — the phone frame carries no
+   band for an absent tenant. The reservation is a pair by this
+   block's own definition, so the footer's line releases with
+   main's; releasing one alone would leave the phone footer inset
+   32px deeper than the phone main. The desktop 44px pair above
+   stands untouched: a rule of record from the Oct 26 cure, whose
+   release is a separate census, not this cure's.
    (2) THE PHONE HEADER COMPOSES IN TWO ROWS. At <=640px the old
    1fr/auto/1fr brand row squeezed the wordmark's track to ~174px —
    narrower than the wordmark itself — so the name wrapped inside
@@ -3658,8 +3725,8 @@ main { padding-right: 44px; }
 .route-picker { display: block; }
 .route-picker select { max-width: 100%; }
 @media (max-width: 640px) {
-  main { padding-right: 32px; }
-  .site-footer { padding-right: calc(6vw + 32px); }
+  main { padding-right: 0; }
+  .site-footer { padding-right: 6vw; }
   html { scroll-padding-top: 220px; }
   .header-row {
     grid-template-columns: 1fr auto;
@@ -3669,6 +3736,11 @@ main { padding-right: 44px; }
   .header-row .station-chip { grid-area: station; }
   .header-row .brand-center { grid-area: brand; justify-self: center; }
   .header-row .mainnav.authnav { grid-area: auth; }
+  /* Q-2: the right zone (Dispatch door + account door) takes the
+     auth area as one cell; the doors step down together so the
+     station row fits the narrowest phones without truncation. */
+  .header-row .header-right { grid-area: auth; gap: 8px; }
+  a.dispatch-chrome-door { padding: 8px 10px; font-size: 0.9rem; }
   .brand-center .wordmark { white-space: nowrap; }
 }
 @media print {

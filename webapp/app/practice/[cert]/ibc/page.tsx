@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { CERTS, isCertSlug } from "@/lib/certs";
 import { getServerAccess } from "@/lib/entitlements.server";
+import { EntitlementsDegradedGate } from "@/components/EntitlementsDegradedNotice";
 import {
   IBC_SECTIONS,
   IBC_SHARE,
@@ -44,6 +45,9 @@ export async function generateMetadata(
 export default function IbcModulePage(props: PageProps<"/practice/[cert]/ibc">) {
   return (
     <section>
+      <Suspense fallback={null}>
+        <EntitlementsDegradedGate />
+      </Suspense>
       <Suspense fallback={<p className="lede">Hold on — you are being dispatched. Checking your access; the module opens next.</p>}>
         <IbcGate params={props.params} />
       </Suspense>

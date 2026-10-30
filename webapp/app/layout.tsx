@@ -7,12 +7,15 @@ import Logo from "@/components/Logo";
 import LogoCompact from "@/components/LogoCompact";
 import StationChip from "@/components/StationChip";
 import AuthNav from "@/components/AuthNav";
+import DispatchChromeDoor from "@/components/DispatchChromeDoor";
 import { Suspense } from "react";
 import ChromeNav from "@/components/ChromeNav";
 import FooterChrome from "@/components/FooterChrome";
 import DevRibbon from "@/components/DevRibbon";
 import SkipLink from "@/components/SkipLink";
 import AnalyticsLoader from "@/components/AnalyticsLoader";
+import ClarityLoader from "@/components/ClarityLoader";
+import { CLARITY_ID } from "@/lib/clarity";
 import HeaderCompact from "@/components/HeaderCompact";
 import HoverTutor from "@/components/HoverTutor";
 import SignInFilmPopup from "@/components/SignInFilmPopup";
@@ -110,7 +113,15 @@ const jsonLd = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${archivo.variable} ${inter.variable} ${sairaCondensed.variable}`}>
-      <body>
+      {/* Microsoft Clarity strict masking, enforced in code whenever
+          the tag is configured: data-clarity-mask="True" on <body>
+          masks every rendered node under it (Microsoft Learn,
+          "Masking content" — the attribute overrides the dashboard
+          masking mode), so no answer content, payment field, or
+          personal data reaches a recording in readable form. Absent
+          while NEXT_PUBLIC_CLARITY_ID is unset: zero Clarity
+          footprint in an unconfigured build. */}
+      <body {...(CLARITY_ID ? { "data-clarity-mask": "True" } : {})}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -120,6 +131,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SkipLink />
         <Suspense fallback={null}>
           <AnalyticsLoader />
+        </Suspense>
+        {/* Microsoft Clarity (Eric's adoption, Oct 29, 2026): dormant
+            until NEXT_PUBLIC_CLARITY_ID is set at the launch sitting;
+            suppresses itself in render code on Kids Corner and Junior
+            Fire Academy routes — see components/ClarityLoader.tsx. */}
+        <Suspense fallback={null}>
+          <ClarityLoader />
         </Suspense>
         <AuthProvider>
           <DevRibbon />
@@ -136,7 +154,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   <small>FIND IT FAST. KNOW WHY. WALK IN READY.</small>
                 </span>
               </Link>
-              <AuthNav />
+              {/* Q-2 (Oct 29, 2026): the header's right zone carries
+                  the Dispatch chrome door beside the account door —
+                  Eric's "The dispatch needs to go on every page."
+                  The wrapper is the grid's right cell (the authnav's
+                  own justify/grid-area rules now resolve through it);
+                  the door's component carries the full charge. */}
+              <div className="header-right">
+                <DispatchChromeDoor />
+                <AuthNav />
+              </div>
             </div>
             {/* Fallback null (Sweep #2 L6-01): a route-blind shell here
                 would bake the full commerce chrome into prerendered

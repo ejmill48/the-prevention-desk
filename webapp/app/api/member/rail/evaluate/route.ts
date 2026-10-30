@@ -9,7 +9,7 @@
  * written here; impressions/dismissals post to /api/member/rail.
  */
 import { NextResponse } from "next/server";
-import { getServerAccess } from "@/lib/entitlements.server";
+import { entitlementsDegradedResponse, getServerAccess } from "@/lib/entitlements.server";
 import { buildRailPayload } from "@/lib/rail-payload.server";
 import { evaluateRail } from "@/lib/next-rep-engine";
 import type { SurfaceContext } from "@/lib/next-rep";
@@ -30,6 +30,8 @@ export async function POST(req: Request) {
   const dueRaw = typeof body.missDueCount === "number" ? body.missDueCount : null;
   const dueCount = dueRaw != null && Number.isFinite(dueRaw) && dueRaw >= 0 ? Math.floor(dueRaw) : null;
 
+  const degraded = entitlementsDegradedResponse(access);
+  if (degraded) return degraded;
   const payload = await buildRailPayload(access.user, access.entitlements, surface);
   if (dueCount != null) payload.freeAlt = { dueCount, label: "MissDeck review" };
   const decision = evaluateRail(payload);

@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getServerAccess } from "@/lib/entitlements.server";
+import { EntitlementsDegradedGate } from "@/components/EntitlementsDegradedNotice";
 import { listDiagnosticSessions } from "@/lib/diagnostic.server";
 import DiagnosticRunner from "@/components/DiagnosticRunner";
 import DiagnosticReport from "@/components/DiagnosticReport";
@@ -26,7 +27,7 @@ export default function DiagnosticPage() {
       <h1>Fire Inspector I Readiness Check — 66 Sprint</h1>
       <p>
         Find it quick. That is the first rung, and this is where it gets measured: sixty
-        questions in Exam 66's shape, worked the way you will work them on exam day, with
+        questions in Exam 66&apos;s shape, worked the way you will work them on exam day, with
         every lookup timed. What comes back is a pace profile — your median time on the
         questions you got right, the sections where the minutes went, and the fix your own
         numbers prescribe.
@@ -53,6 +54,28 @@ export default function DiagnosticPage() {
           <Link href="/diagnostic/mini">The 10-Question Mini-Check</Link>.
         </p>
       </div>
+      {/* The Gauge (adopted Oct 29, 2026): the self-serve sibling
+          instrument doors here because both offers appear on this
+          page — its FI-I door plus the distinction line, in the
+          adoption addendum's own words. This is an added card: the
+          Diagnostic's own ruled faces are undisturbed, nothing on
+          this page edited or moved. */}
+      <div className="card">
+        <h2>Or run the self-serve Gauge</h2>
+        <p>
+          The Gauge is self-serve end to end, no SME time: fifty timed Fire Inspector I
+          questions drawn from the live bank, an automated score report mapped to the
+          exam&apos;s domains, and the track&apos;s study map — $29 for the FI-I track, and
+          Gauge owners complete to the full Exam System so the two together cost exactly its
+          shelf price.{" "}
+          <Link href="/gauge/fi1">The FI-I Gauge</Link>. The program above is the different
+          instrument: enrolled, with the Day 0 profile and fourteen days of Early Training
+          plans built from your numbers.
+        </p>
+      </div>
+      <Suspense fallback={null}>
+        <EntitlementsDegradedGate />
+      </Suspense>
       <Suspense fallback={<p>Checking your sign-in…</p>}>
         <DiagnosticGate />
       </Suspense>

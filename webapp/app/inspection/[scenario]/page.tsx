@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { getServerAccess } from "@/lib/entitlements.server";
+import { EntitlementsDegradedGate } from "@/components/EntitlementsDegradedNotice";
 import { publicScenario } from "@/lib/inspection";
 import { scenarioById } from "@/lib/inspection.server";
 import InspectionRunner from "@/components/InspectionRunner";
@@ -23,6 +24,9 @@ export const metadata: Metadata = { robots: { index: false, follow: false } };
 export default function InspectionRunPage(props: PageProps<"/inspection/[scenario]">) {
   return (
     <section>
+      <Suspense fallback={null}>
+        <EntitlementsDegradedGate />
+      </Suspense>
       <Suspense
         fallback={
           <p className="lede">Hold on — you are being dispatched. Checking your access; your walk opens next.</p>

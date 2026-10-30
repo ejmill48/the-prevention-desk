@@ -7,6 +7,7 @@ import TrackCoin from "@/components/TrackCoin";
 import CertCover, { coverFor } from "@/components/CertCover";
 import DoorRow from "@/components/DoorRow";
 import PathwayDevice from "@/components/PathwayDevice";
+import { hazmatBankFor } from "@/lib/questions";
 
 /**
  * HazMat Awareness desk (Eric's ruling, Oct 17, 2026).
@@ -16,6 +17,14 @@ import PathwayDevice from "@/components/PathwayDevice";
  * the verified record: Awareness = NFPA 470 Chapter 5 competencies
  * (§5.2), and the DOT Emergency Response Guidebook (ERG) is the
  * Awareness-level responder's reference tool.
+ *
+ * Q-4 UPDATE (Oct 29, 2026): the desk's cleared question bank has
+ * landed in lib/questions (66 items — the cleared set of record), and
+ * the desk now carries a practice section + the member practice face
+ * it doors to. The Oct 17 posture otherwise stands exactly: still no
+ * prices, no buy buttons, no products — practice is member-free
+ * content, and the count the practice section prints is the loaded
+ * bank's own length, read from the bank, never hardcoded.
  */
 export const metadata: Metadata = {
   title: "HazMat Awareness — The Prevention Desk",
@@ -67,6 +76,7 @@ export default function HazmatAwarenessPage() {
         label="On this desk"
         doors={[
           { href: "#certification", label: "The certification" },
+          { href: "#practice", label: "Practice questions" },
           { href: "#practicals", label: "Practicals" },
           { href: "#lab", label: "Training Lab" },
           { href: "#dispatch", label: "Ask the Desk" },
@@ -126,7 +136,7 @@ export default function HazmatAwarenessPage() {
         <h2>Who needs it</h2>
         <p className="lede" style={{ maxWidth: 680 }}>
           Everyone on the firefighter pathway. Awareness is a rung of the recruit stack
-          alongside Firefighter 1, Firefighter 2, and EMT — academies and departments expect
+          alongside Firefighter I, Firefighter II, and EMT — academies and departments expect
           it from the start, because any first-arriving crew can be the one that finds the
           placard. It also reaches into prevention: the awareness-level competencies at
           NFPA 470 §5.2 are an eligibility input for NFPA CFRI.
@@ -197,6 +207,23 @@ export default function HazmatAwarenessPage() {
         </p>
       </section>
 
+      <section id="practice" style={{ paddingTop: 0 }}>
+        <h2>❓ Practice questions — the desk&apos;s bank, live</h2>
+        <p className="lede" style={{ maxWidth: 680 }}>
+          The Awareness question bank is built and loaded:{" "}
+          <b>{hazmatBankFor("hazmat-awareness").length} questions</b> written to the NFPA 470
+          Chapter 5 competencies and the ERG — every one with a worked explanation and the
+          citation behind the answer. Practice runs draw a fresh set from the bank, grade on
+          the server, and walk every answer afterward.
+        </p>
+        <p style={{ marginTop: 14 }}>
+          <Link className="btn" href="/cert/hazmat-awareness/practice">
+            Start a practice run
+          </Link>{" "}
+          — free with a Desk account.
+        </p>
+      </section>
+
       <section id="lab" style={{ paddingTop: 0 }}>
         <h2>🧪 Training Lab — hands-on practice</h2>
         <div className="card" style={{ marginTop: 16 }}>
@@ -222,8 +249,9 @@ export default function HazmatAwarenessPage() {
             <b>Talk to Dispatch</b> teaches only from the Desk&apos;s own questions, guides, and
             glossary, shows the code section behind every answer wherever a code section governs, and re-reads your Desk
             Check after each run. Free members get a taste on the six banked desks; packet
-            owners get a tutor for their exam; PLUS gets the full coach. This desk has no
-            bank yet, so it has no tutor scope yet — the tutor arrives with the bank.
+            owners get a tutor for their exam; PLUS gets the full coach. This desk&apos;s
+            bank is live (practice above); Dispatch&apos;s tutor scope for this desk joins
+            with the tutor corpus&apos;s next re-pin.
           </p>
           <p>
             <ProfileDoorLink className="btn" href="/profile#ask-the-desk">
@@ -276,9 +304,9 @@ export default function HazmatAwarenessPage() {
           Awareness is the first HazMat rung. Next:{" "}
           <Link href="/cert/hazmat-operations">HazMat Operations</Link> — the hands-on
           level. On the firefighter ladder it stands beside{" "}
-          <Link href="/cert/ff1">Firefighter 1</Link> and <Link href="/cert/emt">NREMT EMT</Link>{" "}
+          <Link href="/cert/ff1">Firefighter I</Link> and <Link href="/cert/emt">NREMT EMT</Link>{" "}
           in the recruit stack. While these packets build, the recruit stack&apos;s live rungs
-          are open today — the Firefighter 1 desk is the place to start.
+          are open today — the Firefighter I desk is the place to start.
         </p>
       </section>
     </>

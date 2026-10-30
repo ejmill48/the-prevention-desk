@@ -73,7 +73,7 @@ export default function CadetAcademyPage() {
               not generic fitness. The Road In walks the stage and what it is for.
             </p>
             <p className="sample-cta">
-              <Link href="/profession/success/hiring-road">The Road In →</Link>
+              <Link href="/profile/success/hiring-road">The Road In →</Link>
             </p>
           </article>
           <article className="card">
@@ -84,7 +84,7 @@ export default function CadetAcademyPage() {
               the traps that end candidacies early.
             </p>
             <p className="sample-cta">
-              <Link href="/profession/success/watch-outs">The Watch-Outs →</Link>
+              <Link href="/profile/success/watch-outs">The Watch-Outs →</Link>
             </p>
           </article>
           <article className="card">
@@ -103,7 +103,7 @@ export default function CadetAcademyPage() {
         <p>
           The Firefighter I desk drills the NFPA 1010 knowledge side until it&apos;s
           reflex, so class time goes to skills, not catch-up. Start free: fifteen
-          questions from the full 150-question bank, written to the standard and
+          questions from the full Firefighter I bank, written to the standard and
           cited to it — the same questions the desk teaches from.
         </p>
         <p className="sample-cta" style={{ marginTop: 12 }}>

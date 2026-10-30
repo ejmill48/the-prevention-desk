@@ -126,10 +126,10 @@ export default function BackgroundPacketPage() {
               <Link href="/profile/background-packet/sample">🗂️ See a completed sample packet — the worked example →</Link>
             </p>
             <p className="sample-cta">
-              <Link href="/profession/success/hiring-road/background-investigation">🕵️ The Background room →</Link>
+              <Link href="/profile/success/hiring-road/background-investigation">🕵️ The Background room →</Link>
             </p>
             <p className="sample-cta">
-              <Link href="/profession/success/hiring-road">🛣️ The Road In →</Link>
+              <Link href="/profile/success/hiring-road">🛣️ The Road In →</Link>
             </p>
           </div>
         </section>
@@ -157,10 +157,10 @@ export default function BackgroundPacketPage() {
             <Link href="/profile/background-packet/sample">🗂️ See a completed sample packet — the worked example →</Link>
           </p>
           <p className="sample-cta">
-            <Link href="/profession/success/hiring-road/background-investigation">🕵️ The Background room →</Link>
+            <Link href="/profile/success/hiring-road/background-investigation">🕵️ The Background room →</Link>
           </p>
           <p className="sample-cta">
-            <Link href="/profession/success/hiring-road">🛣️ The Road In →</Link>
+            <Link href="/profile/success/hiring-road">🛣️ The Road In →</Link>
           </p>
         </div>
       </section>
@@ -218,6 +218,27 @@ export default function BackgroundPacketPage() {
             <p style={{ marginTop: 18 }}>
               <span className="price">$45</span>{" "}
               <Link className="btn" href="/products#career-tools">Get the Background Packet Builder →</Link>
+            </p>
+            {/* QA-17 founding-line scope conform (Eric's ruling,
+                Oct 29, 2026): the founding stack prints exactly
+                where buyer prices print — this face prints the
+                $45 buyer price, so the stack stands here, verbatim
+                as on /pricing (label · founding line · founder
+                definition). No price figure is created or changed. */}
+            <p style={{ maxWidth: 680, marginTop: 14, marginBottom: 0 }}>
+              <b>First-Due Pricing</b>
+            </p>
+            <p style={{ maxWidth: 680, marginTop: 4 }}>
+              <b>
+                Founding prices — for the founders who join now and grow with us. When
+                prices step up, founders keep theirs.
+              </b>
+            </p>
+            <p style={{ maxWidth: 680, marginTop: 8, color: "var(--slate)" }}>
+              A founder is a customer whose first completed purchase lands in the founding
+              window. The window opens at launch and closes at the earlier of 30 calendar
+              days after launch or the 150th completed order in the window. Founder status
+              is permanent once earned.
             </p>
           </div>
         </section>
@@ -718,7 +739,7 @@ export default function BackgroundPacketPage() {
           <Link href="/profile/practice-application">📝 Practice application — judged &amp; corrected →</Link>
         </p>
         <p className="sample-cta">
-          <Link href="/profession/success/hiring-road/background-investigation">🕵️ The Background room →</Link>
+          <Link href="/profile/success/hiring-road/background-investigation">🕵️ The Background room →</Link>
         </p>
         <p className="sample-cta">
           <Link href="/profile">👤 Back to My Career →</Link>

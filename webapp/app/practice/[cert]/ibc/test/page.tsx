@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { CERTS, isCertSlug } from "@/lib/certs";
 import { getServerAccess } from "@/lib/entitlements.server";
+import { EntitlementsDegradedGate } from "@/components/EntitlementsDegradedNotice";
 import { toPublicSet } from "@/lib/questions";
 import { assembleModuleTest, type IbcCert } from "@/lib/ibc";
 import { ibcPool } from "@/lib/ibc-data";
@@ -37,6 +38,9 @@ export async function generateMetadata(
 export default function IbcModuleTestPage(props: PageProps<"/practice/[cert]/ibc/test">) {
   return (
     <section>
+      <Suspense fallback={null}>
+        <EntitlementsDegradedGate />
+      </Suspense>
       <Suspense fallback={<p className="lede">Hold on — you are being dispatched. Checking your access; your test opens next.</p>}>
         <TestGate params={props.params} />
       </Suspense>

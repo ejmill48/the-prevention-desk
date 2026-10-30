@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { usePathname } from "next/navigation";
 import FooterJoinLink from "@/components/FooterJoinLink";
 import RefundShortForm from "@/components/RefundShortForm";
+import SocialFollow from "@/components/SocialFollow";
 import { isCornerPath } from "@/lib/corner";
 
 /**
@@ -37,13 +38,14 @@ function FooterCommerce() {
           <span className="cb-tab" aria-hidden="true">Firefighter</span>{" "}
           <Link href="/cert/ff1">Firefighter 1</Link>{" "}
           <Link href="/cert/ff2">Firefighter 2</Link>{" "}
+          <Link href="/cert/fire-officer-1">Fire Officer I</Link>{" "}
           <Link href="/cert/driver-operator">Driver/Operator</Link>
         </span>
         <span className="cb-group" role="group" aria-label="Fire Inspector">
           <span className="cb-tab" aria-hidden="true">Fire Inspector</span>{" "}
           <Link href="/cert/cfi">NFPA Certified Fire Inspector</Link>{" "}
           <Link href="/cert/fi1">ICC Fire Inspector 1</Link>{" "}
-          <Link href="/cert/fi2">ICC Fire Inspector 2</Link>
+          <Link href="/cert/fi2">ICC Fire Inspector II</Link>
         </span>
         <span className="cb-group" role="group" aria-label="EMT">
           <span className="cb-tab" aria-hidden="true">EMT</span>{" "}
@@ -51,8 +53,8 @@ function FooterCommerce() {
         </span>
         <span className="cb-group" role="group" aria-label="HazMat">
           <span className="cb-tab" aria-hidden="true">HazMat</span>{" "}
-          <Link href="/cert/hazmat-awareness">Hazmat Awareness</Link>{" "}
-          <Link href="/cert/hazmat-operations">Hazmat Operations</Link>
+          <Link href="/cert/hazmat-awareness">HazMat Awareness</Link>{" "}
+          <Link href="/cert/hazmat-operations">HazMat Operations</Link>
         </span>
         <FooterJoinLink />
       </div>
@@ -61,6 +63,19 @@ function FooterCommerce() {
         from live exams, and no result is guaranteed. Exam names and marks belong to ICC,
         NFPA, and NREMT. <RefundShortForm />
       </p>
+      {/* THE SOCIAL ROW — FOOTER, MAIN PAGE ONLY (the settlement:
+          Eric via the seat, Oct 29, 2026, 00:48 EDT — "The social
+          media is on footer only main page"). The row renders here
+          and only here: this mount fires solely when the pathname
+          is exactly "/", inside the commerce block (so the Corner
+          stand-down above still governs it), and nowhere else in
+          the footer, the site, or the homepage's closing band.
+          The row is a distinct element from any Dispatch door; the
+          two never merge. Set, order, and hrefs are the settled six
+          of record in lib/socials.ts (FOOTER_SOCIAL_LINKS), rendered
+          by SocialFollow; labels name their destinations in words,
+          no follower counts, no claims. */}
+      {pathname === "/" ? <SocialFollow variant="footer" /> : null}
     </>
   );
 }

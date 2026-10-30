@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { isCertSlug } from "@/lib/certs";
-import { getServerAccess } from "@/lib/entitlements.server";
+import { entitlementsDegradedResponse, getServerAccess } from "@/lib/entitlements.server";
 import { clearRunState, getRunState, saveRunState } from "@/lib/runstate.server";
 import { clampSimDeadline, sanitizeRunState } from "@/lib/runstate";
 import type { CertSlug, ExamRunState } from "@/lib/types";
@@ -43,6 +43,8 @@ export async function GET(request: Request) {
   if (!target) {
     return NextResponse.json({ error: "Unknown run target." }, { status: 400 });
   }
+  const degraded = entitlementsDegradedResponse(access);
+  if (degraded) return degraded;
   const allowed = target.mode === "sim" ? access.canSim() : access.canSystem(target.cert);
   if (!allowed) {
     return NextResponse.json(
@@ -77,6 +79,8 @@ export async function PUT(request: Request) {
   if (!target) {
     return NextResponse.json({ error: "Unknown run target." }, { status: 400 });
   }
+  const degraded = entitlementsDegradedResponse(access);
+  if (degraded) return degraded;
   const allowed = target.mode === "sim" ? access.canSim() : access.canSystem(target.cert);
   if (!allowed) {
     return NextResponse.json(

@@ -117,6 +117,22 @@ export default function LegalPage() {
           Study material is educational: it teaches the code, but your adopted code edition
           and your AHJ&apos;s amendments govern your work and your exam.
         </p>
+        <p>
+          <b>First-Due Pricing</b>
+          <br />
+          Founding prices — for the founders who join now and grow with us. When prices step
+          up, founders keep theirs.
+          <br />
+          A founder is a customer whose first completed purchase lands in the founding
+          window. The window opens at launch and closes at the earlier of 30 calendar days
+          after launch or the 150th completed order in the window; founder status attaches
+          to the customer and is permanent once earned. Founders keep the founding owner
+          prices for as long as they remain customers, and may renew PLUS once at the
+          founding rate for their term.
+          Crew and Bureau seats bought in the window hold the founding seat rate for the
+          initial term and the first renewal; from the second renewal those seats move to
+          the then-current list price, with notice before the renewal invoices.
+        </p>
       </section>
 
       <section id="refunds" style={{ paddingTop: 0 }}>
@@ -152,10 +168,7 @@ export default function LegalPage() {
           months) at a rate locked for that term, and are refundable within 7 days only if
           no member content has been accessed. PLUS is a one-time purchase — there is no
           auto-renewal and no renewal to cancel; access simply runs to the end of the
-          paid term. And if you have used your PLUS discount during a term, the PLUS10
-          savings you took come out of any term refund — the refund is the term price
-          minus the savings used during it, so the products you keep end up costing
-          their full price either way.
+          paid term.
         </p>
         <p>
           <b>Pass, or your access extends until you do.</b> PLUS is bought against an exam date,
@@ -172,10 +185,10 @@ export default function LegalPage() {
           Owner-priced upgrades are priced for owners. If you refund the product that
           qualified you for an owner price, anything you keep that was bought at that
           owner price is repriced to its full price, and the difference comes out of the
-          refund. Example: refund a Study Guide after adding its Exam System at the $69
+          refund. Example: refund a Study Guide after adding its Exam System at the
           owner price, and the System reprices to $99 — the refund is the guide&apos;s
-          $59 minus the $30 difference: $29. What you keep costs exactly what it costs
-          bought straight.
+          $59 minus the difference between the owner price paid and $99. What you keep
+          costs exactly what it costs bought straight.
         </p>
         <p>
           <b>If we retire a product and remove access to it.</b> Retiring a product is our

@@ -153,7 +153,7 @@ export default function FamiliesPage() {
             go quiet. What family programs publish comes down to a few steady things.
             Answer questions honestly at the level they were asked — a child who asks
             whether the job is dangerous is usually asking whether <i>you</i> are
-            worried, and a calm, truthful answer serves better than a flat "no" they
+            worried, and a calm, truthful answer serves better than a flat &quot;no&quot; they
             can hear through. Keep the household&apos;s routines as steady as the
             schedule allows; kids read steadiness as safety. And keep the worst
             details out of small ears — not by lying, but by letting the level of the

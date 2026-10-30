@@ -130,7 +130,7 @@ export default function StartHerePage() {
             the map.
           </p>
           <p>
-            <Link href="/profession/success">Set Yourself Up for Success →</Link>
+            <Link href="/profile/success">Set Yourself Up for Success →</Link>
           </p>
         </div>
       </section>
@@ -153,7 +153,7 @@ export default function StartHerePage() {
             Corner is open — the door is below.
           </p>
           <p style={{ marginTop: 10 }}>
-            <Link href="/start-here/kids-corner">Enter Kids Corner — the family room →</Link>
+            <Link href="/kids-corner">Enter Kids Corner — the family room →</Link>
           </p>
         </div>
         <p style={{ marginTop: 14 }}>

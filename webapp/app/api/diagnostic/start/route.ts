@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getServerAccess } from "@/lib/entitlements.server";
+import { entitlementsDegradedResponse, getServerAccess } from "@/lib/entitlements.server";
 import {
   createDiagnosticSession,
   listDiagnosticSessions,
@@ -55,6 +55,8 @@ export async function POST(request: Request) {
   const governingEdition: SprintRouteEdition = openSession
     ? (openSession.routeEdition ?? 2021)
     : routeEdition;
+  const degraded = entitlementsDegradedResponse(access);
+  if (degraded) return degraded;
   if (!access.canDiagnostic(governingEdition)) {
     return NextResponse.json(
       {

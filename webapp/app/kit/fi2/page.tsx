@@ -61,14 +61,37 @@ export default function KitFi2Page() {
           bookshelf to exam room. Reaching for two inspector desks instead? The{" "}
           <Link href="/products">Career Track ($187)</Link> covers the FI-I + FI-II packets. The
           Kit is deeper; the Track is wider. <b>Exam booked? Kit. Still climbing? Track.</b>{" "}
-          PLUS members: your Career Track price is $168.30 — check it before the Kit.
+          The Career Track is $187 for everyone — check it before the Kit.
+        </p>
+        {/* Q-8 Products Family Conform (Oct 29, 2026; N-2 carried
+            from Q-7): the founding stack of record prints where
+            founding prices print — this face sells the Kit at its
+            founding price, so the stack stands ahead of its buy
+            card, verbatim as on /pricing and /membership (label ·
+            founding line · founder definition). Print conformance
+            of an already-ruled stack — no price figure, tier, or
+            term is created or changed here. */}
+        <p style={{ maxWidth: 680, marginTop: 14, marginBottom: 0 }}>
+          <b>First-Due Pricing</b>
+        </p>
+        <p style={{ maxWidth: 680, marginTop: 4 }}>
+          <b>
+            Founding prices — for the founders who join now and grow with us. When
+            prices step up, founders keep theirs.
+          </b>
+        </p>
+        <p style={{ maxWidth: 680, marginTop: 8, color: "var(--slate)" }}>
+          A founder is a customer whose first completed purchase lands in the founding
+          window. The window opens at launch and closes at the earlier of 30 calendar
+          days after launch or the 150th completed order in the window. Founder status
+          is permanent once earned.
         </p>
         <div className="card acc-fi2" style={{ maxWidth: 760 }}>
           <span className="status">Jump Bag</span>
           <div className="price">$179</div>
           <p>
-            One-time purchase — yours permanently. Bundle-class item: PLUS 10% packet pricing
-            doesn&apos;t stack on the Jump Bag.
+            One-time purchase — yours permanently. Bundle-class item — one shelf price for
+            everyone.
           </p>
           <div style={{ marginTop: 12 }}>
             <BuyButton product={kit} />
@@ -369,8 +392,8 @@ export default function KitFi2Page() {
           <div className="price">$179</div>
           <p>
             Study Guide + Flashcards · Exam System · this concierge layer — delivered in your
-            account library. One-time purchase, yours permanently. PLUS 10% packet pricing
-            doesn&apos;t stack on the Jump Bag.
+            account library. One-time purchase, yours permanently — one shelf price for
+            everyone.
           </p>
           <div style={{ marginTop: 12 }}>
             <BuyButton product={kit} />

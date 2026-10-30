@@ -36,6 +36,11 @@
  *    emblem/mark duties only (packet emblem + product-line seal)
  *    and serves as the hero nowhere; the checker enforces that
  *    no hero/door wiring references it.
+ *    G-14 supersession (Oct 29, 2026): the CFI emblem of record
+ *    is now Candidate B — the shield (/brand/nfpa-cfi-emblem.png),
+ *    serving emblem duty on the /products wall tile. The Seal is
+ *    superseded as emblem of record; it serves nowhere. This
+ *    hero slot is unchanged — the dedicated cover holds it.
  *  - ff1 → "The Curb" (the wide curb/engine/house plaque; master:
  *    ff1-emblem-labeled.png, served byte-identical).
  *  - ff2 → "The Command Board" (the triangular command-board

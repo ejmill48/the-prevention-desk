@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getServerAccess } from "@/lib/entitlements.server";
+import { EntitlementsDegradedGate } from "@/components/EntitlementsDegradedNotice";
 import OrientationStamp from "@/components/OrientationStamp";
 import IdentificationPractice from "@/components/IdentificationPractice";
 
@@ -26,14 +27,17 @@ export default function OrientationPage() {
       <p>
         Every fast inspector you have ever watched works from the same advantage: they know
         how the book is built, so the search starts halfway home. This module builds that
-        map first — the IFC's structure, then the habits that make it usable under time.
-        Drills come after; a sprinter who doesn't know the track is just running.
+        map first — the IFC&apos;s structure, then the habits that make it usable under time.
+        Drills come after; a sprinter who doesn&apos;t know the track is just running.
       </p>
       <p>
         Day 1 runs in a fixed order: the class first, then practice naming where things
-        live, then your book's layout, then the exam itself — what it is and what test
+        live, then your book&apos;s layout, then the exam itself — what it is and what test
         day holds — and only then the reps.
       </p>
+      <Suspense fallback={null}>
+        <EntitlementsDegradedGate />
+      </Suspense>
       <Suspense fallback={<p>Checking your sign-in…</p>}>
         <OrientationGate />
       </Suspense>
@@ -102,8 +106,8 @@ async function OrientationGate() {
       <div className="card">
         <h2>2 · Build your chapter skeleton</h2>
         <p>
-          Open your book's table of contents and write — by hand, once — a one-page skeleton:
-          each chapter's number and its subject, for both books. Anchor the ones you will
+          Open your book&apos;s table of contents and write — by hand, once — a one-page skeleton:
+          each chapter&apos;s number and its subject, for both books. Anchor the ones you will
           use daily until they are reflexes: Chapter 1 administers, Chapter 2 defines,
           Chapter 9 protects (systems), Chapter 10 moves people out (egress). Then learn
           the neighbourhoods: which chapters cover the occupancies you inspect, which cover
@@ -144,13 +148,13 @@ async function OrientationGate() {
         <p>
           Tab chapters, the tables you actually open, and the appendices your exam pulls —
           roughly thirty to forty tabs a book, every one earnable: a tab exists because a
-          rep sent you there. The room's rules are strict and they are part of the training:
+          rep sent you there. The room&apos;s rules are strict and they are part of the training:
           <strong> permanent tabs only</strong>, your own pre-existing ink and highlighting
           are fine, and nothing gets written in the book during the exam. Movable tabs and
           loose sheets can cost you the sitting.
         </p>
         <p>
-          Layout includes what you mark. Highlight like you'll search: numbers,
+          Layout includes what you mark. Highlight like you&apos;ll search: numbers,
           thresholds, and conditions — the things your eye will hunt for mid-exam. A page
           that glows everywhere tells you nothing; every highlight should be paired with
           a rep that sent you to that page.
@@ -178,7 +182,7 @@ async function OrientationGate() {
         </p>
         <p>
           <strong>Working the sitting.</strong> At your per-question budget, pick the
-          best answer you have, flag it, and move — no question may eat two questions'
+          best answer you have, flag it, and move — no question may eat two questions&apos;
           time. The second pass then works the flags in triage order: knew-but-unverified
           first, then table lookups, then exception-chases, and true unknowns last —
           guessed, never blank.
@@ -190,8 +194,8 @@ async function OrientationGate() {
           the same way the room will.
         </p>
         <p>
-          <strong>The room and your book.</strong> Your book's room rules are the layout
-          lesson's, above: permanent tabs only, nothing written in the book during the
+          <strong>The room and your book.</strong> Your book&apos;s room rules are the layout
+          lesson&apos;s, above: permanent tabs only, nothing written in the book during the
           exam, no loose sheets — and the night before is the Day 13 book audit, run
           before you sleep, not in the parking lot.
         </p>
@@ -207,14 +211,14 @@ async function OrientationGate() {
         <h2>Then the reps</h2>
         <OrientationStamp edition={2021} />
         <p>
-          With the map built, the drill stack opens: stacked reps against your diagnostic's
+          With the map built, the drill stack opens: stacked reps against your diagnostic&apos;s
           weakest domain, pace layering on progressively — structure and accuracy first,
           speed earned on top of them.
         </p>
         <p>
           <Link href="/diagnostic/reps">Open the Rep Loop</Link> ·{" "}
           <Link href="/diagnostic">Back to the diagnostic</Link> ·{" "}
-          <Link href="/diagnostic/orientation-2024">The 2024 route's Early Training</Link>
+          <Link href="/diagnostic/orientation-2024">The 2024 route&apos;s Early Training</Link>
         </p>
       </div>
     </>

@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { isCertSlug } from "@/lib/certs";
-import { gradeAttempt } from "@/lib/grading";
-import { getServerAccess } from "@/lib/entitlements.server";
+import { gradeAttempt, gradeHazmatAttempt } from "@/lib/grading";
+import { isHazmatDesk } from "@/lib/questions";
+import { entitlementsDegradedResponse, getServerAccess } from "@/lib/entitlements.server";
 import { recordAttempt } from "@/lib/attempts.server";
 import { recordPilotResponses } from "@/lib/pilot-stats.server";
 import { durationFromDwell } from "@/lib/memberdata";
@@ -26,6 +27,14 @@ import type { AnswerInput, GradeResult } from "@/lib/types";
  *
  * POST { cert, mode: "sample" | "system" | "sim",
  *        answers: [{ questionId, chosen }] }
+ * HazMat practice mode (Q-4 corpus load, Oct 29, 2026) rides the same
+ * seam with its own payload, like Inspection below:
+ *        POST { mode: "hazmat", desk: "hazmat-awareness" |
+ *               "hazmat-operations", answers: [{ questionId, chosen }] }
+ * The HazMat banks are member-free content with no products: the
+ * branch's access rule is a signed-in member (signed-out → 401, the
+ * inspection precedent), and grading fences to the submitted draw, so
+ * keys return only for items the member actually attempted.
  * Inspection mode (Walk the Inspection, Oct 27, 2026) rides the same
  * seam with its own payload:
  *        POST { cert: "fi1", mode: "inspection", scenarioId,
@@ -49,14 +58,51 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
   }
 
-  const { cert, mode, answers, dwell, submissionId, scenarioId } = (body ?? {}) as {
+  const { cert, mode, answers, dwell, submissionId, scenarioId, desk } = (body ?? {}) as {
     cert?: unknown;
     mode?: unknown;
     answers?: unknown;
     dwell?: unknown;
     submissionId?: unknown;
     scenarioId?: unknown;
+    desk?: unknown;
   };
+
+  /* HazMat practice branch (Q-4, Oct 29, 2026). Its own payload, its
+   * own access rule, its own engine — it shares this seam and the
+   * access read with the bank modes, and nothing else: the HazMat
+   * desks are not CertSlugs, no HazMat entitlement exists (there are
+   * no HazMat products), and the attempts store is CertSlug-typed, so
+   * a HazMat practice grade is returned, never recorded there. Access:
+   * a signed-in member — signed-out → 401 (the inspection precedent:
+   * member-only by construction). Grading fences to the submitted
+   * draw (lib/grading.ts gradeHazmatAttempt), so this route hands
+   * back keys only for items the member actually attempted — never
+   * the bank. */
+  if (mode === "hazmat") {
+    if (typeof desk !== "string" || !isHazmatDesk(desk)) {
+      return NextResponse.json({ error: "Unknown HazMat desk." }, { status: 400 });
+    }
+    if (!Array.isArray(answers)) {
+      return NextResponse.json({ error: "answers must be an array." }, { status: 400 });
+    }
+    if (answers.length > 200) {
+      return NextResponse.json({ error: "Too many answers." }, { status: 400 });
+    }
+    const access = await getServerAccess();
+    if (!access.user) {
+      return NextResponse.json(
+        { error: "HazMat practice is for members — join free to practice." },
+        { status: 401 },
+      );
+    }
+    const degraded = entitlementsDegradedResponse(access);
+    if (degraded) return degraded;
+    const clean = answers
+      .map((a) => sanitizeAnswerInput(a))
+      .filter((a): a is AnswerInput => a !== null);
+    return NextResponse.json(gradeHazmatAttempt(desk, clean));
+  }
 
   if (typeof cert !== "string" || !isCertSlug(cert)) {
     return NextResponse.json({ error: "Unknown certification." }, { status: 400 });
@@ -104,6 +150,8 @@ export async function POST(request: Request) {
         { status: 401 },
       );
     }
+    const degraded = entitlementsDegradedResponse(access);
+    if (degraded) return degraded;
     if (!access.canInspection(scenario.accessTier)) {
       return NextResponse.json(
         { error: "This scenario requires PLUS or an inspector packet." },
@@ -234,6 +282,8 @@ export async function POST(request: Request) {
   if (mode === "system" || mode === "sim" || mode === "cite") {
     // The cite drill rides the Timed Runs' PLUS gate (canSim) — it is
     // a Timed Runs family surface, not an Exam System surface.
+    const degraded = entitlementsDegradedResponse(access);
+    if (degraded) return degraded;
     const allowed = mode === "system" ? access.canSystem(cert) : access.canSim();
     if (!allowed) {
       return NextResponse.json(

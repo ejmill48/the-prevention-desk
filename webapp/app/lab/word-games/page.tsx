@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import WordGames from "@/components/WordGames";
 import { getServerAccess } from "@/lib/entitlements.server";
+import { EntitlementsDegradedGate } from "@/components/EntitlementsDegradedNotice";
 import {
   CROSSWORD_1,
   CROSSWORD_2,
@@ -63,6 +64,9 @@ export default function WordGamesPage() {
         Desk until your grid is on the table. These are <b>PLUS games</b>: they ride with a PLUS
         membership in the Training Lab.
       </p>
+      <Suspense fallback={null}>
+        <EntitlementsDegradedGate />
+      </Suspense>
       <Suspense fallback={<p className="lede">Hold on — checking your access…</p>}>
         <WordGamesGate />
       </Suspense>

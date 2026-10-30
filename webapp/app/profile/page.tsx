@@ -9,7 +9,6 @@ import { money, productBySlug } from "@/lib/products";
 import type { AttemptRecord, CertSlug } from "@/lib/types";
 import BuyButton from "@/components/BuyButton";
 import AskTheDesk from "@/components/AskTheDesk";
-import SocialFollow from "@/components/SocialFollow";
 import MissDeck from "@/components/MissDeck";
 import ProfessionalRecord from "@/components/ProfessionalRecord";
 import ProfilePhoto from "@/components/ProfilePhoto";
@@ -23,7 +22,6 @@ import TodaysMission from "@/components/TodaysMission";
 import NextRepRail from "@/components/NextRepRail";
 import CompPersonas from "@/components/CompPersonas";
 import ReviewerSection from "@/components/ReviewerSection";
-import PlusCodeCard from "@/components/PlusCodeCard";
 import ProfileDoor from "@/components/kids-consent/ProfileDoor";
 import CountdownPlan from "@/components/CountdownPlan";
 import { localDayStr } from "@/lib/retention";
@@ -224,10 +222,10 @@ export default function ProfilePage() {
               are public today:
             </p>
             <p className="sample-cta">
-              <Link href="/profession/success/resume">📄 Resume &amp; the Application Packet →</Link>
+              <Link href="/profile/success/resume">📄 Resume &amp; the Application Packet →</Link>
             </p>
             <p className="sample-cta">
-              <Link href="/profession/success/interviews">🎤 Interviews — the Oral Board →</Link>
+              <Link href="/profile/success/interviews">🎤 Interviews — the Oral Board →</Link>
             </p>
           </div>
         </section>
@@ -267,10 +265,10 @@ export default function ProfilePage() {
             are public today:
           </p>
           <p className="sample-cta">
-            <Link href="/profession/success/resume">📄 Resume &amp; the Application Packet →</Link>
+            <Link href="/profile/success/resume">📄 Resume &amp; the Application Packet →</Link>
           </p>
           <p className="sample-cta">
-            <Link href="/profession/success/interviews">🎤 Interviews — the Oral Board →</Link>
+            <Link href="/profile/success/interviews">🎤 Interviews — the Oral Board →</Link>
           </p>
         </div>
       </section>
@@ -343,7 +341,7 @@ export default function ProfilePage() {
         ) : label === "PAID MEMBER" ? (
           <>
             🔓 Member status: <b>PAID MEMBER</b> — you own training packets. Add PLUS for the Exam
-            Sim, the PLUS games in the Desk app, and 10% off Guides, Exam Systems, and the Career Track.
+            Sim and the PLUS games in the Desk app.
           </>
         ) : (
           <>
@@ -352,12 +350,6 @@ export default function ProfilePage() {
           </>
         )}
       </p>
-
-      {/* PLUS10 reveal (register design §2.2, Oct 26, 2026): the
-          account's one issued code, in the PLUS area beside the
-          member status. Renders only for a member holding a live
-          code — the component reads /api/plus-code itself. */}
-      <PlusCodeCard />
 
       {/* Junior Fire Academy parent consent (Stage 2, Oct 26, 2026):
           the account-surface door of design §3.2 step 7 — a signed-in
@@ -404,6 +396,26 @@ export default function ProfilePage() {
         attempts={attempts}
         today={todayMs !== null ? localDayStr(new Date(todayMs)) : null}
       />
+
+      {/* CURE-04 (Oct 29, 2026): the Retaker Pathway's door — the
+          Panel design's declaration-free variant, adopted at the
+          seat: a quiet door on the profile, reachable at any time,
+          that asks for no result. The pathway builds its debrief
+          from the member's own measured work and re-aims the
+          countdown above at a date the member picks. */}
+      <div className="card" style={{ marginTop: 24 }}>
+        <span className="status">Second attempt — free for members</span>
+        <h3>🔁 Re-aim my plan</h3>
+        <p>
+          Sitting an exam again — or aiming the same plan at a new date? The retaker
+          pathway rebuilds it from your own measured work: a debrief read off your
+          practice record, and this countdown re-aimed at the day you pick. It asks for
+          no result: you pick the desk and the date.
+        </p>
+        <p className="sample-cta">
+          <Link href="/profile/retake">🔁 Re-aim my plan →</Link>
+        </p>
+      </div>
 
       <nav aria-label="My Career sections" className="pickrow" style={{ marginTop: 20 }}>
         <Link className="chip" href="#my-library">
@@ -527,7 +539,7 @@ export default function ProfilePage() {
             <Link href="/profile/resume">📄 Open the Resume Builder →</Link>
           </p>
           <p className="sample-cta">
-            <Link href="/profession/success/resume">📄 Resume &amp; the Application Packet →</Link>
+            <Link href="/profile/success/resume">📄 Resume &amp; the Application Packet →</Link>
           </p>
         </section>
 
@@ -551,10 +563,10 @@ export default function ProfilePage() {
             <Link href="/profile/background-packet">🗂️ Background Packet Builder — the real packet, organized →</Link>
           </p>
           <p className="sample-cta">
-            <Link href="/profession/success/interviews">🎤 Interviews — the Oral Board →</Link>
+            <Link href="/profile/success/interviews">🎤 Interviews — the Oral Board →</Link>
           </p>
           <p className="sample-cta">
-            <Link href="/profession/success/hiring-road">🛣️ The Road In →</Link>
+            <Link href="/profile/success/hiring-road">🛣️ The Road In →</Link>
           </p>
         </section>
       </div>
@@ -641,17 +653,33 @@ export default function ProfilePage() {
                   })}
                 </ul>
               )}
-              {attempts.length > 0 && (
-                <p className="cite" style={{ marginTop: 10 }}>
-                  {CERT_ORDER.filter((c) => attempts.some((a) => a.cert === c))
-                    .map((c) => {
-                      const last3 = attempts.filter((a) => a.cert === c).slice(0, 3);
-                      const avg = Math.round(last3.reduce((s, a) => s + a.pct, 0) / last3.length);
-                      return `${CERTS[c].short}: last ${last3.length} run${last3.length > 1 ? "s" : ""} average ${avg}%`;
-                    })
-                    .join(" · ")}
-                </p>
-              )}
+              {attempts.length > 0 &&
+                (() => {
+                  // The mode fence (Scenario 1 audit F-1a-V1): the
+                  // per-cert "last 3 runs average" is a measured
+                  // statistic, so its pool fences to measured attempts
+                  // BEFORE the slice — an inspection walk is field
+                  // practice, not a run, and supplies neither a window
+                  // slot nor a row (the canonical predicate of
+                  // lib/readiness.server.ts). A cert with no measured
+                  // run prints no average; its walks still list in the
+                  // Tool Roll history above, on their own surface.
+                  const lines = CERT_ORDER.filter((c) =>
+                    attempts.some((a) => a.cert === c && a.mode !== "inspection"),
+                  ).map((c) => {
+                    const last3 = attempts
+                      .filter((a) => a.cert === c && a.mode !== "inspection")
+                      .slice(0, 3);
+                    const avg = Math.round(last3.reduce((s, a) => s + a.pct, 0) / last3.length);
+                    return `${CERTS[c].short}: last ${last3.length} run${last3.length > 1 ? "s" : ""} average ${avg}%`;
+                  });
+                  if (lines.length === 0) return null;
+                  return (
+                    <p className="cite" style={{ marginTop: 10 }}>
+                      {lines.join(" · ")}
+                    </p>
+                  );
+                })()}
               {attempts.length > 0 &&
                 (() => {
                   // VDOC-1: practice time sums ONLY attempts carrying a
@@ -783,7 +811,14 @@ export default function ProfilePage() {
         <AskTheDesk />
       </div>
 
-      <SocialFollow variant="section" />
+      {/* The SocialFollow section that stood here is STOOD DOWN
+          (Oct 29, 2026) — a settlement-scope act: under Eric's
+          settlement via the seat (Oct 29, 2026, 00:48 EDT: "The
+          social media is on footer only main page"), the Desk's
+          social row lives in the footer on the main page only, and
+          renders on no other page. The component stays in the tree
+          (components/SocialFollow.tsx), mounted only by
+          FooterChrome on "/". */}
 
       {!plus && (
         <div className="card" style={{ borderTop: "8px solid var(--amber)", marginTop: 24 }}>
@@ -791,7 +826,7 @@ export default function ProfilePage() {
           <h3>You&apos;re a {label === "PAID MEMBER" ? "packet owner" : "Free Member"} — go PLUS</h3>
           <p>
             PLUS unlocks the PLUS games (Lookup Racer in the Desk app, plus the Training Lab&apos;s word games — two fire-code crosswords and a daily word search — same PLUS account), the
-            puzzle and <Link href="/qotd/archive">Daily Size-Up archives</Link>, and the full FI-II Exam Bank flashcard deck — and takes 10% off Guides, Exam Systems, and the Career Track while you&apos;re a member.
+            puzzle and <Link href="/qotd/archive">Daily Size-Up archives</Link>, and the full FI-II Exam Bank flashcard deck.
             Pick a term; the rate is locked for the whole term.
           </p>
           <div className="cards" style={{ marginTop: 16 }}>

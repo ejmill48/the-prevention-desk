@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { chatTurn, tutorRuntime } from "@/lib/tutor/service";
+import { tutorDisabledBody, tutorPublicLive } from "@/lib/tutor/standup";
 
 /**
  * POST /api/tutor/chat — Talk to Dispatch (spec §2.1). The full gate
@@ -14,8 +15,17 @@ import { chatTurn, tutorRuntime } from "@/lib/tutor/service";
  * members-only (packet owners + PLUS) — a free member's study ask is
  * declined server-side with the Dispatch greeting's framing (Eric's
  * ruling, Oct 21, 2026, 15:14 PDT, amended 15:17 PDT).
+ *
+ * STAND-UP POSTURE (Oct 29, 2026): until the Launch Sitting flips
+ * TUTOR_PUBLIC_ENABLED, this endpoint refuses every invocation at
+ * the API layer (503, state "disabled") before the runtime, the
+ * service, or any provider is reached — the tutor stands in
+ * production form, hard-disabled underneath (lib/tutor/standup.ts).
  */
 export async function POST(req: Request) {
+  if (!tutorPublicLive()) {
+    return NextResponse.json(tutorDisabledBody(), { status: 503 });
+  }
   const rt = await tutorRuntime();
   if (!rt.access.user) {
     return NextResponse.json(

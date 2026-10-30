@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import FlashcardsPlayer, { type FlashDecks } from "@/components/FlashcardsPlayer";
 import { CERTS, isCertSlug } from "@/lib/certs";
 import { getServerAccess } from "@/lib/entitlements.server";
+import { EntitlementsDegradedGate } from "@/components/EntitlementsDegradedNotice";
 import type { IbcCert } from "@/lib/ibc";
 import { ibcDeckSlug, ibcFlashDeck } from "@/lib/ibc-flashcards-data";
 import type { Metadata } from "next";
@@ -49,6 +50,9 @@ export default function IbcFlashcardsPage(
 ) {
   return (
     <section>
+      <Suspense fallback={null}>
+        <EntitlementsDegradedGate />
+      </Suspense>
       <Suspense
         fallback={
           <p className="lede">

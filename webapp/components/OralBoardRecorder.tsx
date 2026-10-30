@@ -60,6 +60,12 @@ export default function OralBoardRecorder() {
   const [draft, setDraft] = useState("");
   const [savedEntry, setSavedEntry] = useState<RecordingEntry | null>(null);
   const [denied, setDenied] = useState(false);
+  /* The held take's playback URL as state, mirrored at the only two
+   * write sites (finishTake sets it, discardTake clears it) alongside
+   * blobUrlRef, which keeps the revoke bookkeeping. Render reads this
+   * state, never the ref — a take set by any flow renders its panel
+   * because the URL and the phase change in the same act. */
+  const [blobUrl, setBlobUrl] = useState<string | null>(null);
 
   const recorderRef = useRef<MediaRecorder | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -161,6 +167,7 @@ export default function OralBoardRecorder() {
     blobRef.current = blob;
     if (blobUrlRef.current) URL.revokeObjectURL(blobUrlRef.current);
     blobUrlRef.current = URL.createObjectURL(blob);
+    setBlobUrl(blobUrlRef.current);
     setPhase(interruptedRef.current ? "interrupted" : "review");
   }, [currentElapsed, releaseMic, stopTimer]);
 
@@ -238,6 +245,7 @@ export default function OralBoardRecorder() {
       URL.revokeObjectURL(blobUrlRef.current);
       blobUrlRef.current = null;
     }
+    setBlobUrl(null);
     setDraft("");
     setTxStatus(null);
     setPhase("ready");
@@ -404,13 +412,13 @@ export default function OralBoardRecorder() {
         <button type="button" className="gbtn alt" onClick={hearQuestion}>
           🔊 Hear the question
         </button>{" "}
-        <span className="cite">The question is always shown as text — nothing is carried by audio alone. The spoken question uses your own device's voice — the Desk's recorded question audio isn't here yet.</span>
+        <span className="cite">The question is always shown as text — nothing is carried by audio alone. The spoken question uses your own device&apos;s voice — the Desk&apos;s recorded question audio isn&apos;t here yet.</span>
       </p>
 
       {denied && phase === "ready" && (
         <p role="alert">
           The microphone is off for this site. Nothing was recorded. To record, allow microphone
-          access in your browser's site settings, then press Record — or keep working the{" "}
+          access in your browser&apos;s site settings, then press Record — or keep working the{" "}
           <a href="#practice-set">text practice set</a> below; it is the same twelve questions.
         </p>
       )}
@@ -460,7 +468,7 @@ export default function OralBoardRecorder() {
         </div>
       )}
 
-      {(phase === "interrupted" || phase === "review" || phase === "transcribing") && blobUrlRef.current && (
+      {(phase === "interrupted" || phase === "review" || phase === "transcribing") && blobUrl && (
         <div aria-live="polite">
           {phase === "interrupted" && (
             <p role="alert">
@@ -472,7 +480,7 @@ export default function OralBoardRecorder() {
             <b>Hear yourself first</b> — this playback is on your device; nothing has left it.
           </p>
           {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
-          <audio controls src={blobUrlRef.current} style={{ width: "100%" }} />
+          <audio controls src={blobUrl} style={{ width: "100%" }} />
           {error && phase === "review" && <p role="alert">{error}</p>}
           {phase === "transcribing" ? (
             <p role="status">{txStatus ?? "Transcribing on your device…"}</p>

@@ -35,11 +35,11 @@ export default function SeatAssignmentPage() {
     <section>
       <nav aria-label="Breadcrumb">
         <p style={{ color: "var(--slate)", fontSize: ".9rem" }}>
-          <Link href="/officers">For Officers & Departments</Link> ›{" "}
+          <Link href="/officers">Officers &amp; Departments</Link> ›{" "}
           <span aria-current="page">How crew seats are assigned</span>
         </p>
       </nav>
-      <p className="eyebrow">👥 For Officers &amp; Departments</p>
+      <p className="eyebrow">👥 Officers &amp; Departments</p>
       <h1 style={{ fontSize: "2.2rem", margin: "8px 0 10px" }}>The Riding List</h1>
       <p className="lede" style={{ marginBottom: 20 }}>
         You bought seats for your crew. This page is the whole sequence in writing — how a

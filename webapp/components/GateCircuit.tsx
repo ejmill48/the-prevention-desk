@@ -53,6 +53,13 @@ export default function GateCircuit({ circuit }: { circuit: LabCircuit }) {
    * pattern from LabLabeling's runRef / LabSequencer's stRef). */
   const stRef = useRef<CircuitState | null>(null);
   function setStSync(next: CircuitState | null) { stRef.current = next; setSt(next); }
+  /* recallRef mirrors the exit-test state synchronously on every write
+   * (setRecallSync is the ONLY writer), so answerRecall composes from
+   * the CURRENT round even when two picks land inside one JS task —
+   * the second pick reads the first pick's write, not the render-scope
+   * snapshot (stale-closure cure, §6 register; same pattern as stRef). */
+  const recallRef = useRef<Recall | null>(null);
+  function setRecallSync(next: Recall | null) { recallRef.current = next; setRecall(next); }
   const gates = circuit.gates;
   const gateByName: Record<string, (typeof gates)[number]> = {};
   gates.forEach((g) => { gateByName[g.name] = g; });
@@ -71,7 +78,7 @@ export default function GateCircuit({ circuit }: { circuit: LabCircuit }) {
     } else setFeed("");
     setStSync(s);
     setNames(shuffle(gates.map((g) => g.name)));
-    setRecall(null); setCloser(null); setCloserDone(null);
+    setRecallSync(null); setCloser(null); setCloserDone(null);
     setPhase("run");
   }
   function answerGate(n: string) {
@@ -115,20 +122,21 @@ export default function GateCircuit({ circuit }: { circuit: LabCircuit }) {
     setPhase("done");
   }
   function startRecall() {
-    setRecall({ order: shuffle(gates.map((g) => g.id)), i: 0, entries: [], names: shuffle(gates.map((g) => g.name)) });
+    setRecallSync({ order: shuffle(gates.map((g) => g.id)), i: 0, entries: [], names: shuffle(gates.map((g) => g.name)) });
     setFeed("");
     setPhase("recall");
   }
   function answerRecall(n: string) {
-    if (!recall) return;
-    const gid = recall.order[recall.i];
+    const cur = recallRef.current;
+    if (!cur) return;
+    const gid = cur.order[cur.i];
     const gate = gates.find((g) => g.id === gid)!;
     const ok = n === gate.name;
     if (ok) queueClear(circuit.id + ":" + gid); else queueAdd(circuit.id + ":" + gid, circuit.domain);
     setFeed(ok ? "✓ " + n + " — " + gate.fn : "That's the " + n + ". The marked gate is the " + gate.name + " — " + gate.fn);
-    const entries = [...recall.entries, { id: gid, ok }];
-    if (recall.i + 1 >= recall.order.length) { setRecall({ ...recall, entries }); setPhase("recallDone"); }
-    else setRecall({ order: recall.order, i: recall.i + 1, entries, names: shuffle(gates.map((g) => g.name)) });
+    const entries = [...cur.entries, { id: gid, ok }];
+    if (cur.i + 1 >= cur.order.length) { setRecallSync({ ...cur, entries }); setPhase("recallDone"); }
+    else setRecallSync({ order: cur.order, i: cur.i + 1, entries, names: shuffle(gates.map((g) => g.name)) });
   }
   function startCloser() { setCloser({ picks: [], i: 0, locked: false }); setCloserDone(null); }
   function closerPick(i: number) {

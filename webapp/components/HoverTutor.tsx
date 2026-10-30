@@ -25,7 +25,10 @@ import { OPEN_DISPATCH_EVENT } from "@/lib/dispatch-door";
  * conditionally rendered by this component, and no scroll/form/quiz
  * state is touched — the page underneath is never unmounted or
  * remounted by opening or closing the panel, so the member returns
- * to precisely where they were.
+ * to precisely where they were. (The tab this paragraph created is
+ * retired estate-wide as of Oct 29, 2026 — see the RETIREMENT note
+ * at the foot of this header; the drawer it opened is the surviving
+ * mechanism, and everything below about the drawer stands.)
  *
  * REUSE, NOT A FORK: the signed-in face is the existing shared
  * <AskTheDesk /> — the same component /profile embeds, calling the
@@ -44,7 +47,7 @@ import { OPEN_DISPATCH_EVENT } from "@/lib/dispatch-door";
  * panel contents mount LAZILY on first open and then stay mounted
  * (hidden) for the rest of the session: an in-progress conversation,
  * its usage line, and an unsent state all survive close/reopen, and
- * a member who never opens the tab pays no tutor fetch at all.
+ * a member who never opens the drawer pays no tutor fetch at all.
  *
  * STATE PRESERVATION MECHANISM: open/closed is local useState in
  * this layout-level component only. Opening renders a fixed-position
@@ -52,27 +55,19 @@ import { OPEN_DISPATCH_EVENT } from "@/lib/dispatch-door";
  * for it. There is deliberately NO body scroll-lock, NO overflow
  * change, NO router call and NO hash change on open/close, so the
  * document's scroll position cannot move. Focus is the one thing
- * managed: it moves to the drawer's Close control on open and back
- * to the tab on close (Escape closes too).
+ * managed: it moves to the drawer's Close control on open (Escape
+ * closes too). While the tab stood, close also returned focus to
+ * it; since its retirement that return is a no-op — the state the
+ * phone form already carried under the Oct 29 conform.
  *
- * MOBILE NO-COVER DESIGN: the closed tab is a slim vertical edge
- * tab on the right edge — 44px wide on desktop, 32px at ≤640px.
- * Study content never reaches that strip: sections carry a
- * 6vw (≥19px at 320px) side gutter and every question/answer
- * surface (.game, .card, .qotd) adds ≥20px of internal padding, so
- * question text and answer controls start ≥39px in from the
- * viewport edge at the narrowest supported width — the 32px tab
- * sits entirely in that outer gutter/padding band and covers no
- * text, no answer control and no primary action. Bare section
- * prose (ledes, intros) has no internal padding of its own, so at
- * ≤640px the section right padding floors at 40px (tab + 8px
- * clearance) in globals.css — measured clear on /cert/fi1,
- * /products and /library (Strand B cure, Oct 23, 2026). It is anchored
- * mid-height, clear of the sticky header (top), the landing's
- * bottom sticky CTA bar, and the quiz navigation row, which lives
- * in flow at the foot of a question, not pinned to the screen edge.
- * The OPEN panel covering content is fine by the ruling — it is a
- * sheet the member consciously opened with a tap.
+ * THE TAB'S GEOMETRY (historical — the tab is retired, below):
+ * the closed tab was a slim vertical edge tab on the right edge —
+ * 44px wide on desktop, 32px at ≤640px — and the layout reserved
+ * exactly its width as a right band on <main> and the footer (the
+ * LAYOUT INTEGRITY block in globals.css) so it could only ever
+ * float over page background. The OPEN panel covering content was
+ * fine by the ruling — it is a sheet the member consciously opened
+ * with a tap — and the drawer keeps that form today.
  *
  * EXCLUSIONS (named reasons — everything else ships the tab):
  *  - Corner routes (lib/corner.ts): the commerce/member chrome
@@ -80,11 +75,8 @@ import { OPEN_DISPATCH_EVENT } from "@/lib/dispatch-door";
  *    loader all render nothing there, in render code; a tutor tab
  *    is member commerce chrome and stands down with them.
  *  - /profile (exact): the full embedded <AskTheDesk /> already IS
- *    the tutor on that page. Mounting a second live instance would
- *    split one conversation across two independent panels (separate
- *    turns, usage and history state). The tab therefore renders
- *    there as a plain in-page anchor to #ask-the-desk — same door,
- *    one instance, native anchor scroll, no panel.
+ *    the tutor on that page, and the header's chrome door navigates
+ *    to its anchor. This host creates no door of its own there.
  *  - Auth routes (/login, /signup, /forgot-password,
  *    /reset-password, /account-deleted, /auth/*): transient
  *    credential surfaces, not study pages. For a signed-out visitor
@@ -97,6 +89,25 @@ import { OPEN_DISPATCH_EVENT } from "@/lib/dispatch-door";
  * The pre-launch gate page is OUT OF SCOPE by the ruling: it is
  * proxy-rendered holding HTML (proxy.ts) that never reaches this
  * layout, and this component changes nothing about it.
+ *
+ * RETIREMENT OF THE TAB — ESTATE-WIDE (Shared Chrome Cure,
+ * Oct 29, 2026 — Main's Charge 1 on Eric's word over his phone
+ * capture of the deployed Talk to Dispatch page, "I thought we
+ * were going to clean all this up?"; QA's duplicated-chrome
+ * adjudication, estate-wide extension): since Q-2 the sticky
+ * header carries the ONE consistent Dispatch door (the chrome
+ * door) on every route, and the floating tab stood as the unruled
+ * second presence beside it — first gated out of the phone DOM by
+ * the Mobile Homepage Conform (same day), now REMOVED at the
+ * component: no route, no viewport renders it. This component is
+ * the drawer host only. The DRAWER is untouched: Dispatch doors
+ * (the header chrome door's event kin on the study surfaces —
+ * FORK-7) still open it in place at every width exactly as
+ * before, the lazy mount and conversation persistence above are
+ * unchanged, and the phone-width reservation the tab's band held
+ * in globals.css is released by the same cure (the desktop band
+ * stands as a rule of record, pending its own census). The tab's
+ * CSS rules in globals.css stand unused; nothing renders them.
  */
 
 const AUTH_ROUTES = ["/login", "/signup", "/forgot-password", "/reset-password", "/account-deleted", "/auth"];
@@ -111,7 +122,6 @@ export default function HoverTutor() {
   const { user, ready } = useAuth();
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
-  const tabRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
   // A navigation (e.g. a link followed from inside the panel) closes
@@ -146,7 +156,6 @@ export default function HoverTutor() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
-        tabRef.current?.focus();
       }
     };
     document.addEventListener("keydown", onKey);
@@ -159,29 +168,18 @@ export default function HoverTutor() {
 
   const close = () => {
     setOpen(false);
-    tabRef.current?.focus();
   };
 
   return (
     <>
-      <button
-        ref={tabRef}
-        type="button"
-        className="tutor-tab"
-        aria-expanded={open}
-        aria-controls="hover-tutor-panel"
-        aria-haspopup="dialog"
-        aria-label="Talk to Dispatch — open your tutor"
-        onClick={() => {
-          setMounted(true);
-          setOpen((o) => !o);
-        }}
-      >
-        <span className="tutor-tab-glyph" aria-hidden="true">
-          🎓
-        </span>
-        <span className="tutor-tab-label">Talk to Dispatch</span>
-      </button>
+      {/* The floating edge tab is RETIRED estate-wide (Shared
+          Chrome Cure, Oct 29, 2026 — see the header comment): it
+          renders nowhere, at no width. What remains of this
+          component is the drawer host — the scrim + drawer below,
+          mounted lazily on the first Dispatch door event and kept
+          mounted for the session, exactly as before. The header's
+          chrome door is the one Dispatch door in the header zone
+          on every route. */}
 
       {mounted && (
         <>

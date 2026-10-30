@@ -3,6 +3,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { getServerAccess } from "@/lib/entitlements.server";
+import { EntitlementsDegradedGate } from "@/components/EntitlementsDegradedNotice";
 import { HMA_SHEETS } from "@/lib/practicals-data";
 import SkillSheetCard from "@/components/SkillSheetCard";
 
@@ -34,6 +35,9 @@ export const metadata: Metadata = {
 export default function HazmatPracticalsPage() {
   return (
     <section>
+      <Suspense fallback={null}>
+        <EntitlementsDegradedGate />
+      </Suspense>
       <Suspense fallback={<p className="lede">Hold on — checking your access…</p>}>
         <PracticalsGate />
       </Suspense>

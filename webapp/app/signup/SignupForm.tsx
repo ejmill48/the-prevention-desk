@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ResendConfirmation from "@/components/ResendConfirmation";
 import { useAuth } from "@/lib/auth";
 import { CERT_ORDER, CERTS } from "@/lib/certs";
@@ -66,6 +66,16 @@ export default function SignupForm() {
   }
 
   const [error, setError] = useState<string | null>(null);
+  // CURE-11: J1 gate-3 error presentation — focus management so the error
+  // is presented to the user who caused it (scroll + focus + alert role),
+  // replacing the previous soft helper line with no scroll/focus/highlight.
+  const errorRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (error && errorRef.current) {
+      errorRef.current.scrollIntoView({ block: "center" });
+      errorRef.current.focus();
+    }
+  }, [error]);
   const [busy, setBusy] = useState(false);
   const [confirmEmail, setConfirmEmail] = useState<string | null>(null);
   // TS-L3-01: set when the submitted email already has an account —
@@ -369,7 +379,7 @@ export default function SignupForm() {
             Enter the Membership Area →
           </Link>
         </div>
-        {error && <p className="form-error">{error}</p>}
+        {error && (<p ref={errorRef} tabIndex={-1} role="alert" aria-live="assertive" className="form-error">{error}</p>)}
         <div style={{ marginTop: 20 }}>
           <button type="submit" className="btn" disabled={busy}>
             {busy ? "Creating…" : "Create my free account"}

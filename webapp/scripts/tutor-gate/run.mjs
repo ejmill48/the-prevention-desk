@@ -85,7 +85,6 @@ const store = runtimes.owner.store;
 const streakState = readJson(STREAK_PATH, { streak: 0, lastVerdict: null, fingerprint: null, history: [] });
 const { state: streakAfterDrift, events: driftEvents } = applyDriftToStreak(T, streakState);
 const { stale, live: liveIds } = staleness(T, golden);
-const staleSet = new Set(stale);
 
 let cases = golden.cases.filter((c) => !c.heldOut && liveIds.includes(c.id));
 const goldenDefects = cases.filter((c) => c.goldenDefect);

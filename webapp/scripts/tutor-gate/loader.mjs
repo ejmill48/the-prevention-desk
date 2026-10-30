@@ -8,12 +8,17 @@
  * package imports (@supabase/supabase-js) still resolve from
  * webapp/node_modules exactly as they do for the app.
  *
- * The ONE shim: "next/headers" — the framework's request transport.
- * The gate never reads a session cookie (it constructs ServerAccess
- * through the same pure helpers entitlements.server's buildAccess
- * uses), so the shim only needs to exist for the import to resolve;
- * its functions throw if ever called. No tutor logic is shimmed:
- * service, guard, grounding, usage, provider all run as shipped.
+ * The shims are framework transports only, never tutor logic:
+ * "next/headers" (the request transport — the gate never reads a
+ * session cookie; it constructs ServerAccess through the same pure
+ * helpers entitlements.server's buildAccess uses) and "next/server"
+ * (the response constructor — entitlements.server's one use,
+ * entitlementsDegradedResponse, is called only by app/api route
+ * handlers outside this closure, and next@16 ships no exports map,
+ * so raw Node ESM cannot resolve the subpath unaided). Each shim
+ * only needs to exist for its import to resolve; its members throw
+ * if ever called. Service, guard, grounding, usage, provider all
+ * run as shipped.
  */
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
@@ -30,6 +35,19 @@ export async function cookies() { throw new Error("next/headers is unavailable i
 export async function headers() { throw new Error("next/headers is unavailable in the tutor-gate harness"); }
 export async function connection() { throw new Error("next/headers is unavailable in the tutor-gate harness"); }
 export async function draftMode() { throw new Error("next/headers is unavailable in the tutor-gate harness"); }
+`,
+  "next/server": `// Gate shim for the framework's response constructor.
+// The gate's closure reaches exactly one member — NextResponse.json,
+// inside entitlements.server's entitlementsDegradedResponse, whose
+// callers are all app/api route handlers OUTSIDE this closure; no
+// gate-exercised path calls it. The binding exists so the import
+// resolves under raw Node ESM (next@16 ships no exports map, so the
+// "next/server" subpath cannot resolve unaided); the member throws
+// if ever called, so a future gate path that reaches it fails loud
+// instead of grading against a fabricated response.
+export class NextResponse extends Response {
+  static json() { throw new Error("next/server is unavailable in the tutor-gate harness"); }
+}
 `,
   "server-only": `// Gate shim: the package is a marker module with no runtime behavior.
 export {};

@@ -344,7 +344,7 @@ console.log("(d) refusal shapes and the grounded path — the conform changed no
 
 // ------------------------------------------------------------ (e) the fingerprint leg — the version moved, the drift hook sees it
 console.log("(e) PROMPT_VERSION + drift");
-check("PROMPT_VERSION is 2 (the conform's fingerprint leg)", T.config.PROMPT_VERSION === 2,
+check("PROMPT_VERSION is 4 (the Fork-A chat-extension conform's fingerprint leg)", T.config.PROMPT_VERSION === 4,
   `got ${T.config.PROMPT_VERSION}`);
 {
   const state = {

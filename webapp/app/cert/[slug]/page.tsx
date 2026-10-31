@@ -484,6 +484,35 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
         </section>
       )}
 
+      {/* O-T1 cross-track Lab per-desk doorlinks (Queue Item 3, Oct 31,
+          2026; S-1 §5, Phase 2 §1.13 RE-POINT class): Word Games, Mark
+          the Stem, and The Casebook are deliberately cross-track with
+          no single cert owner, so they gain direct doors from every
+          desk — 1 hop instead of desk → /lab hub → activity. Faces
+          unmoved; doors only. Mark the Stem's door lands on its own
+          launch-hidden state until the pass removes it from
+          LAUNCH_HIDDEN_LAB (lib/launch-state.ts); the door does not
+          bypass that gate. Word Games enforces its own PLUS gate on
+          its face. */}
+      <section style={{ paddingTop: 0 }}>
+        <article className="card" style={{ maxWidth: 760 }}>
+          <p className="eyebrow">Cross-track Lab</p>
+          <h3 style={{ marginTop: 8 }}>Three rooms with no single home</h3>
+          <p>
+            Word Games, Mark the Stem, and The Casebook are deliberately
+            cross-track — no single cert owns them — so they are doored
+            directly from every desk, instead of only from the Lab hub.
+          </p>
+          <p>
+            <Link className="doorlink" href="/lab/word-games">Word Games — fire-code crosswords and the Desk glossary word search →</Link>
+            {"  "}
+            <Link className="doorlink" href="/lab/mark-stem">Mark the Stem — question-stem reading across banks →</Link>
+            {"  "}
+            <Link className="doorlink" href="/lab/casebook">The Casebook — a personal field guide that fills with cases you solved →</Link>
+          </p>
+        </article>
+      </section>
+
       {/* Exactly ONE "Next on your pathway" block (Oct 19 P2 cure,
           completed Oct 21, 2026): NextPath — whose bodies carry both
           Eric's Oct 17 next-rung mapping and the F2-07 sibling doors —

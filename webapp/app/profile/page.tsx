@@ -436,6 +436,9 @@ export default function ProfilePage() {
         <Link className="chip" href="#professional-record">
           💼 Your professional record
         </Link>
+        <Link className="chip" href="#lifetime-arc">
+          🛤️ The Lifetime Arc
+        </Link>
         <Link className="chip" href="#my-dates">
           🗓️ Dates &amp; my data
         </Link>
@@ -745,6 +748,79 @@ export default function ProfilePage() {
             recording (design §1). The component self-hides when
             signed out. */}
         <InterviewHistory />
+      </section>
+
+      {/* Lifetime Arc (Queue Item 4, Oct 31, 2026; S-1 §7, placed state):
+          #lifetime-arc immediately after #professional-record — five
+          named cards in the TD "Named on This Shelf" posture (present
+          + named + honest state; unbuilt entries carry no link). No
+          face stands on this base for any of the five (zero
+          lifetime-arc files on catchup), so no card links anywhere;
+          at landing onto the current tree App decides linkage to the
+          Phase 3 faces there. ARC-8 is HELD, not buildable, and its
+          card carries its gate failure as its named held condition.
+          FR2-1 slogan excluded (internal-only coinage). ARC-10's
+          binding condition honored in copy: no percentage, no
+          fraction, no stage-count score renders in this section. */}
+      <section id="lifetime-arc">
+        <h2>🛤️ The Lifetime Arc</h2>
+        <p>
+          Five named limbs of the career arc, placed here in their honest
+          states.
+        </p>
+        <div style={{ display: "grid", gap: 10 }}>
+          <article className="card" style={{ maxWidth: 760 }}>
+            <h3 style={{ marginTop: 0 }}>Career Map (ARC-10)</h3>
+            <p style={{ marginBottom: 0 }}>
+              The arc as a view over your own record: stages behind you
+              filled with your record&apos;s facts, your current stage lit,
+              stages ahead shown as doors with their kits. This view never
+              renders a percentage, a fraction, or a stage-count score.
+            </p>
+          </article>
+          <article className="card" style={{ maxWidth: 760 }}>
+            <h3 style={{ marginTop: 0 }}>Stage-Transition Kits (ARC-5)</h3>
+            <p style={{ marginBottom: 0 }}>
+              A kit for every stage boundary: the boundary&apos;s honest
+              briefing, its task set, and the next stage&apos;s doors,
+              assembled from material the Desk already owns. Kits are free
+              to members. K-2 Candidate→Academy builds first; kits build
+              one per stage-wave, never as a slate.
+            </p>
+          </article>
+          <article className="card" style={{ maxWidth: 760 }}>
+            <h3 style={{ marginTop: 0 }}>Communication Line (ARC-9)</h3>
+            <p style={{ marginBottom: 0 }}>
+              The career-long communication skill, module by module, each
+              built from scored artifacts — a transmission, a report
+              paragraph, a panel answer — never vibes. The candidate module
+              builds first. The officer span belongs to Officer Development
+              and is handed there, not duplicated here.
+            </p>
+          </article>
+          <article className="card" style={{ maxWidth: 760 }}>
+            <h3 style={{ marginTop: 0 }}>Translation Studio (ARC-7)</h3>
+            <p style={{ marginBottom: 0 }}>
+              Second-career translation for the retirement stage: your own
+              record rendered into civilian language, plus a
+              benefits-literacy pointer page. Benefits content is pointers
+              only, forever — the Desk holds no license, gives no advice,
+              runs no numbers; it routes you to your pension board, union,
+              or authority with good questions. Builds last among these
+              limbs.
+            </p>
+          </article>
+          <article className="card" style={{ maxWidth: 760 }}>
+            <h3 style={{ marginTop: 0 }}>Mentor Loop (ARC-8) — HELD, not building</h3>
+            <p style={{ marginBottom: 0 }}>
+              Held, with its gate failure as its named condition: 0 of 4
+              triggers met — first revenue, not yet; a real cohort asking,
+              no evidence; named moderation capacity, nobody named; Eric
+              un-parks, not asked, not granted. No mentor loop builds
+              until the gate passes.
+            </p>
+          </article>
+        </div>
       </section>
 
       <section id="my-record">

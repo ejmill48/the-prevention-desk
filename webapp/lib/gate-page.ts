@@ -612,6 +612,13 @@ export function gatePage(
       ${captureBlock("", next, listState)}
     </section>
 ${tasteBlock()}
+    <!-- B-1a pack-window door: Quick 10 is the Free Sample Pack's public
+         window (first 10 of each track's fixed 15); the page stands
+         exempt in GATE_PUBLIC_PATHS so this door traverses. -->
+    <section class="capture" aria-label="Try Quick 10">
+      <h2>Try Quick 10.</h2>
+      <p class="capture-line">The first 10 questions of each track&rsquo;s fixed 15-question sample pack, free to play. No account, no email. <a href="/quick-10">Open the Quick 10 window &rarr;</a></p>
+    </section>
     <section class="strip" aria-label="At the Desk right now">
       <h2>At the Desk right now</h2>
       <ul>

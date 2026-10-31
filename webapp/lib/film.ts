@@ -132,6 +132,12 @@ export const GATE_PUBLIC_PATHS: readonly string[] = [
   "/api/diagnostic/mini/start",
   "/api/diagnostic/mini/submit",
   "/api/diagnostic/mini/consent",
+  /* B-1a pack-window free door (seat settlement B-1a, Oct 30, 2026):
+     Quick 10 is the Free Sample Pack's public window (the first 10
+     of each track's fixed 15), so its page is public while the pack
+     itself stays whole behind the gate; the last 5 of each pack are
+     never public. Exact name only. */
+  "/quick-10",
   ...FILM_PUBLIC_PATHS,
   SOCIAL_CUTS.examSequence,
   SOCIAL_CUTS.examPoster,

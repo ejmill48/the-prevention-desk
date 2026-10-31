@@ -230,13 +230,17 @@ export async function POST(request: Request) {
 
   const sourceRaw = String(form?.get("source") ?? "");
   // Source tags of record: "gate" (the gate page), "sprint" (the
-  // sprint door), and "tab-map" (the Tab Map free door, Idea Run #2,
-  // Oct 26, 2026 — that door rides THIS rail by its build charge:
+  // sprint door), "tab-map" (the Tab Map free door, Idea Run #2,
+  // Oct 26, 2026), and "quick10" (the Quick 10 free door, B-1a build,
+  // Oct 31, 2026 — that door rides THIS rail by its build charge:
   // same Supabase capture of record, same fail-quiet Klaviyo bridge,
   // the source tag is the only difference). Anything unrecognized
   // still falls back to "gate".
   const source =
-    sourceRaw === "sprint" || sourceRaw === "gate" || sourceRaw === "tab-map"
+    sourceRaw === "sprint" ||
+    sourceRaw === "gate" ||
+    sourceRaw === "tab-map" ||
+    sourceRaw === "quick10"
       ? sourceRaw
       : "gate";
 

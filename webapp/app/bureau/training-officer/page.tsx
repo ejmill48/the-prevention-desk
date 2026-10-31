@@ -618,6 +618,48 @@ function TabFace({
         </article>
       </section>
 
+      {/* Teach It Back, interim form (Queue Item 5, Oct 31, 2026; S-1 §3,
+          B-7 ruled form): a Training Division session form, seated with
+          the session family after #plan-run. RULED FORM: bank-keyed
+          self-check until the tutor's Launch Bar clears; tutor-mode
+          correction is barred before that, and peer correction is not
+          built. Host-surface note, named not chosen silently: the Panel
+          note raised TD session vs practice faces as the question; the
+          ruling text's own words name the host as "a Training Division
+          session form", and the chair note directs building the fenced
+          interim form on that naming — this section stands on that
+          naming. No interactive key-reveal, submission, or storage is
+          built here: no spec covers those mechanics, and they ride a
+          UI spec (tutor-mode correction separately rides the Launch
+          Bar clearance). */}
+      <section id="teach-it-back">
+        <h2>Teach It Back</h2>
+        <p style={{ maxWidth: 680, color: "var(--slate)" }}>
+          The session form for teaching it back: explain it in your own
+          words, then check yourself against the bank key — interim form,
+          until the tutor&apos;s Launch Bar clears.
+        </p>
+        <article className="card" style={{ maxWidth: 680 }}>
+          <h3 style={{ marginTop: 0 }}>The interim form — bank-keyed self-check</h3>
+          <p>
+            1. Explain — state the topic in your own words, as you would
+            teach it to the crew. 2. Check — against the bank key for the
+            item you taught back (its answer, its citation, its label),
+            compared by yourself. 3. Note the gap — what your explanation
+            missed or misstated, in your own record.
+          </p>
+          <p style={{ marginBottom: 0, color: "var(--slate)" }}>
+            Interim form: tutor-mode correction is barred until the
+            tutor&apos;s Launch Bar clears, and peer correction is not built
+            here. Recordings only with permission. SME spot-check as Eric
+            directs. Nothing here is graded, and no correction prints from
+            a tutor or a peer in this form. The interactive form on this
+            face builds on a UI spec; until then this section carries the
+            ruled steps and fences.
+          </p>
+        </article>
+      </section>
+
       <RecordsSection
         membershipOnly={membershipOnly}
         dashboardEntries={dashboardEntries}
@@ -1517,3 +1559,4 @@ function NamedItem({ item }: { item: TrainingItemDescriptor }) {
     </article>
   );
 }
+

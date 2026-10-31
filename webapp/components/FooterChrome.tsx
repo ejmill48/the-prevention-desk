@@ -44,7 +44,7 @@ function FooterCommerce() {
         <span className="cb-group" role="group" aria-label="Fire Inspector">
           <span className="cb-tab" aria-hidden="true">Fire Inspector</span>{" "}
           <Link href="/cert/cfi">NFPA Certified Fire Inspector</Link>{" "}
-          <Link href="/cert/fi1">ICC Fire Inspector 1</Link>{" "}
+          <Link href="/cert/fi1">ICC Fire Inspector I</Link>{" "}
           <Link href="/cert/fi2">ICC Fire Inspector II</Link>
         </span>
         <span className="cb-group" role="group" aria-label="EMT">

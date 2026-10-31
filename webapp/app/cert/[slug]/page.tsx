@@ -352,6 +352,51 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
         )}
       </section>
 
+      {/* TIC face, structure only (Queue Item 6, Oct 31, 2026; S-1 §8,
+          ruling Eric CEO seat Oct 29, 2026: TIC is ruled BUILD; Entry
+          640 sweep item 2.2 closes by construction): the FF-II thermal
+          imager JPR's structure on the FF-II desk. STRUCTURE ONLY —
+          no banked items are added here (the FF-II bank carries zero
+          §7.3.3-keyed items, verified first-hand on this base: 99 items,
+          zero "7.3.3" hits, zero "thermal" hits); authored TIC items
+          are GREY and go to Eric's accuracy pass before they ship.
+          Citations land at authoring time on the completion read
+          (§7.3.3's full requisite-knowledge + requisite-skills text from
+          LiNK; Essentials 8e FF2 TIC chapter pin + section loci + skill
+          sheets) — that text is NOT extracted here and no requisite
+          content is stated. FF-I TIC-in-search items are a different
+          JPR (Ch. 6 frame); keys stay distinct. */}
+      {slug === "ff2" && (
+        <section id="tic">
+          <h2>🔥 Thermal imager — NFPA 1010 §7.3.3</h2>
+          <p className="lede" style={{ marginBottom: 16 }}>
+            The Firefighter II thermal imager JPR, in its slot in §7.3
+            Fireground Operations — after coordinating the interior attack
+            (7.3.2), before the flammable gas cylinder (7.3.4).
+          </p>
+          <article className="card" style={{ maxWidth: 680 }}>
+            <h3 style={{ marginTop: 0 }}>Structure only — the set builds here</h3>
+            <p>
+              Firefighter II stands on Chapters 4, 6, and 7 (§7.1); this JPR
+              is §7.3.3, the thermal imager. Its ancestor is NFPA 1001
+              (2019) §5.3.3 — the same slot in the same sequence, the JPR
+              the Washington FF-II packet (3000-420-077, 1001-2019) carries.
+            </p>
+            <p style={{ marginBottom: 0, color: "var(--slate)" }}>
+              No items stand here yet: the bank carries zero rows keyed to
+              §7.3.3. Authored items for this set are grey until
+              Eric&apos;s accuracy pass, and their citations land at
+              authoring time on the completion read — the full
+              requisite-knowledge and requisite-skills text, the Essentials
+              8e chapter pin and loci, and the skill sheets. The
+              Firefighter I bank&apos;s thermal-imaging mentions are a
+              different JPR (Chapter 6 search frame), not this one; the
+              keys stay distinct.
+            </p>
+          </article>
+        </section>
+      )}
+
       {/* The plan door (Strand F cure F-4, Oct 23, 2026) — LAUNCH
           STATE (Gate-Off Readiness Ledger, Oct 26, 2026; census
           items 9–11): at gate-off a desk shows a study-plan section
@@ -948,3 +993,4 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
     </>
   );
 }
+

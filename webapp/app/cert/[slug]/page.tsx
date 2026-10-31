@@ -484,6 +484,41 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
         </section>
       )}
 
+      {/* Queue Item 1, Fold 1 (The Locked Floor → GEN2-1), structure-only
+          build, Oct 31, 2026, on App's spec supply (Game Folds - Spec
+          Supply for Slippy, 2026-10-31): the capstone window door on
+          the FI-I desk, seated with the #practicals / #lab family.
+          Doors/structure only pending authored content — the chain's
+          values are GREY until Eric's accuracy pass and nothing
+          playable renders here. The fold's law: an event, never a
+          shelf item, never a game line; no fail-timer; resumable;
+          re-keyed per cohort. No standalone page, no [activity]
+          entry, no hand edit to the generated lab slices. */}
+      {slug === "fi1" && (
+        <section id="capstone" style={{ paddingTop: 0 }}>
+          <article className="card" style={{ maxWidth: 760 }}>
+            <p className="eyebrow">Capstone event</p>
+            <h3 style={{ marginTop: 8 }}>The Locked Floor — a capstone window, not yet open</h3>
+            <p>
+              The Locked Floor is this desk&apos;s capstone event: one chained
+              inspection — the tag&apos;s arithmetic, the panel&apos;s zone list,
+              the paperwork discrepancy — performed in dependency order, in
+              a window on this desk. It is an event, not a game line: it is
+              never listed as a shelf item, carries no fail-timer, and is
+              resumable. Each cohort&apos;s window is re-keyed from the same
+              authored chain.
+            </p>
+            <p>
+              The window is not yet open. The chain itself is authored
+              content and stands behind Eric&apos;s accuracy pass; no link
+              renders as playable before that pass. This door stands here
+              so the window has its named seat on the desk when the chain
+              lands.
+            </p>
+          </article>
+        </section>
+      )}
+
       {/* Exactly ONE "Next on your pathway" block (Oct 19 P2 cure,
           completed Oct 21, 2026): NextPath — whose bodies carry both
           Eric's Oct 17 next-rung mapping and the F2-07 sibling doors —

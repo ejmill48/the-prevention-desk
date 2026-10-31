@@ -36,8 +36,8 @@ function FooterCommerce() {
         <Link href="/legal">Privacy, Terms &amp; Refunds</Link>
         <span className="cb-group" role="group" aria-label="Firefighter">
           <span className="cb-tab" aria-hidden="true">Firefighter</span>{" "}
-          <Link href="/cert/ff1">Firefighter 1</Link>{" "}
-          <Link href="/cert/ff2">Firefighter 2</Link>{" "}
+          <Link href="/cert/ff1">Firefighter I</Link>{" "}
+          <Link href="/cert/ff2">Firefighter II</Link>{" "}
           <Link href="/cert/fire-officer-1">Fire Officer I</Link>{" "}
           <Link href="/cert/driver-operator">Driver/Operator</Link>
         </span>

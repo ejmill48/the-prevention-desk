@@ -74,8 +74,8 @@ const CERT_GROUPS: {
     group: "Firefighter",
     lead: { href: "/cert/ff1", cls: "gl-ff" },
     certs: [
-      { href: "/cert/ff1", cls: "acc-ff1", label: "Firefighter 1" },
-      { href: "/cert/ff2", cls: "acc-ff2", label: "Firefighter 2" },
+      { href: "/cert/ff1", cls: "acc-ff1", label: "Firefighter I" },
+      { href: "/cert/ff2", cls: "acc-ff2", label: "Firefighter II" },
       { href: "/cert/fire-officer-1", cls: "acc-fo1", label: "Fire Officer I" },
       { href: "/cert/driver-operator", cls: "acc-do", label: "Driver/Operator" },
     ],

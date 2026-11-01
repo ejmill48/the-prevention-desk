@@ -378,9 +378,11 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
             <h3 style={{ marginTop: 0 }}>Structure only — the set builds here</h3>
             <p>
               Firefighter II stands on Chapters 4, 6, and 7 (§7.1); this JPR
-              is §7.3.3, the thermal imager. Its ancestor is NFPA 1001
-              (2019) §5.3.3 — the same slot in the same sequence, the JPR
-              the Washington FF-II packet (3000-420-077, 1001-2019) carries.
+              is §7.3.3, the thermal imager. The thermal-imager JPR is NEW in
+              NFPA 1010 (2024) — it has no NFPA 1001 ancestor (1001's §5.3.3
+              is the flammable gas cylinder, renumbered 1010 §7.3.4), and no
+              Washington FF-II packet sheet exists for it; no Desk copy
+              implies one does.
             </p>
             <p style={{ marginBottom: 0, color: "var(--slate)" }}>
               No items stand here yet: the bank carries zero rows keyed to

@@ -68,3 +68,31 @@ jobs:
 
       - name: Lint
         run: npm run lint
+
+  # Dependency audit (added Oct 31, 2026 — Eric's $0-limbs ruling at the seat:
+  # CodeQL DEFERRED, Pro $4/mo stands, the $0 limbs run now).
+  # Its own job, so the audit signal stands as its own check and never masks
+  # or interleaves with the build job's result. `npm audit` reads
+  # package.json + package-lock.json only, so no install step is needed.
+  # Threshold: --audit-level=high — the step prints the FULL audit table
+  # (every severity) to the job log, and exits non-zero only when a high or
+  # critical vulnerability is present, which fails this check. Moderate/low
+  # findings stay visible in the log without wedging every run on chronic
+  # transitive noise.
+  dependency-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: webapp
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Dependency audit (fails on high or critical)
+        run: npm audit --audit-level=high

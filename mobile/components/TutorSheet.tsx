@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Modal, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import * as SecureStore from "expo-secure-store";
 import {
   ApiError,
   fetchTutorWelcome,
@@ -19,8 +20,31 @@ import { Body, Eyebrow, GhostButton, Muted, PrimaryButton, palette } from "./ui"
  * refuses, the sheet shows the server's own words in its own
  * framing. Nothing here invents an answer, softens a refusal, or
  * caches a reply as if it were fresh.
+ *
+ * Push 1 addition (Line 1, Nov 1, 2026) — flag/report UX, built to
+ * the Stream 2 AI-content-controls proposal's defaults (its 10 seat
+ * decisions remain OPEN; rulings adjust this build):
+ * - On every tutor output (each dispatch turn bubble + the
+ *   explanation block), a quiet "Flag this answer" control. NOT on
+ *   the member's own turns, NOT a general feedback button.
+ * - Closed reason list (proposal §1, verbatim as proposed) + an
+ *   optional free-text note, capped at 280 characters (Push 1
+ *   default; the cap value itself is a seat decision).
+ * - One flag per output in this session; duplicates collapse (the
+ *   server-side intake deduplicates by conversation id + turn
+ *   reference when it lands — that dedupe rides the follow-up push).
+ * - The flagged output stays visible exactly as served; flagging
+ *   does not hide, edit, or delete it. Acknowledgment is plain
+ *   words only: "Your report is recorded for review." No outcome
+ *   promise, no timeline promise, no reply promise.
+ * - Push 1 records the flag LOCALLY in SecureStore (for the
+ *   follow-up transmission) and makes NO server call: the server
+ *   intake endpoint (Tier 0 intake-only · Tier 1 human
+ *   no-action-or-escalate · Tier 2 Eric SME + App service changes +
+ *   seat scope/policy) rides a follow-up push (webapp). A flag is
+ *   not a tutor turn, not a rating, not a ticket, and consumes no
+ *   tutor budget.
  */
-
 type SheetState =
   | { kind: "welcome-loading" }
   | { kind: "ready"; welcome: string }
@@ -32,6 +56,17 @@ interface Turn {
   from: "you" | "dispatch";
   text: string;
 }
+
+const FLAG_STORAGE_KEY = "pd.mobile.tutor-flags.v1";
+const FLAG_NOTE_MAX = 280;
+const FLAG_REASONS = [
+  "Wrong or misleading content",
+  "Unsafe or harmful advice",
+  "Off-topic / not exam prep",
+  "Inappropriate language or tone",
+  "Privacy concern (the output repeats personal data)",
+  "Other (free text explains)",
+];
 
 export default function TutorSheet({
   visible,
@@ -47,6 +82,11 @@ export default function TutorSheet({
   const [draft, setDraft] = useState("");
   const [conversationId, setConversationId] = useState<string | undefined>(undefined);
   const [sending, setSending] = useState(false);
+  const [flaggedKeys, setFlaggedKeys] = useState<string[]>([]);
+  const [flagFormKey, setFlagFormKey] = useState<string | null>(null);
+  const [flagReason, setFlagReason] = useState("");
+  const [flagNote, setFlagNote] = useState("");
+  const [flagError, setFlagError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!visible) return;
@@ -54,6 +94,11 @@ export default function TutorSheet({
     setState({ kind: "welcome-loading" });
     setTurns([]);
     setConversationId(undefined);
+    setFlaggedKeys([]);
+    setFlagFormKey(null);
+    setFlagReason("");
+    setFlagNote("");
+    setFlagError(null);
     (async () => {
       try {
         const w = await fetchTutorWelcome();
@@ -96,6 +141,94 @@ export default function TutorSheet({
     return "Talk to Dispatch is unavailable right now.";
   }
 
+  function flagKeyForTurn(i: number): string {
+    return `${questionId ?? "general"}:turn-${i}`;
+  }
+
+  function flagKeyForExplanation(): string {
+    return `${questionId ?? "general"}:explanation`;
+  }
+
+  async function submitFlag(outputKey: string) {
+    if (!flagReason) return;
+    setFlagError(null);
+    const record = {
+      outputKey,
+      reason: flagReason,
+      note: flagNote.trim() ? flagNote.trim() : null,
+      at: new Date().toISOString(),
+    };
+    try {
+      const raw = await SecureStore.getItemAsync(FLAG_STORAGE_KEY);
+      let list: unknown[] = [];
+      try {
+        list = raw ? (JSON.parse(raw) as unknown[]) : [];
+        if (!Array.isArray(list)) list = [];
+      } catch {
+        list = [];
+      }
+      // Collapse duplicates: same output key already recorded.
+      if (!list.some((r) => (r as { outputKey?: unknown }).outputKey === outputKey)) {
+        list.push(record);
+      }
+      // Cap the local queue; oldest drops first.
+      while (list.length > 100) list.shift();
+      await SecureStore.setItemAsync(FLAG_STORAGE_KEY, JSON.stringify(list));
+      setFlaggedKeys((prev) => (prev.includes(outputKey) ? prev : [...prev, outputKey]));
+      setFlagFormKey(null);
+      setFlagReason("");
+      setFlagNote("");
+    } catch {
+      setFlagError("Couldn't save your flag — try again.");
+    }
+  }
+
+  function renderFlagControl(outputKey: string) {
+    if (flaggedKeys.includes(outputKey)) {
+      return <Muted>Flagged — thanks. Your report is recorded for review.</Muted>;
+    }
+    if (flagFormKey === outputKey) {
+      return (
+        <View style={styles.flagForm}>
+          <Muted>Why are you flagging this answer?</Muted>
+          {FLAG_REASONS.map((r) => (
+            <View key={r}>
+              {flagReason === r ? (
+                <PrimaryButton label={r} onPress={() => setFlagReason(r)} />
+              ) : (
+                <GhostButton label={r} onPress={() => setFlagReason(r)} />
+              )}
+            </View>
+          ))}
+          <TextInput
+            style={styles.flagInput}
+            value={flagNote}
+            onChangeText={setFlagNote}
+            placeholder="Optional note (280 characters max)"
+            multiline
+            maxLength={FLAG_NOTE_MAX}
+          />
+          {flagError ? <Muted>{flagError}</Muted> : null}
+          <PrimaryButton
+            label="Submit flag"
+            onPress={() => void submitFlag(outputKey)}
+            disabled={!flagReason}
+          />
+          <GhostButton
+            label="Cancel"
+            onPress={() => {
+              setFlagFormKey(null);
+              setFlagReason("");
+              setFlagNote("");
+              setFlagError(null);
+            }}
+          />
+        </View>
+      );
+    }
+    return <GhostButton label="Flag this answer" onPress={() => setFlagFormKey(outputKey)} />;
+  }
+
   async function send() {
     const message = draft.trim();
     if (!message || sending) return;
@@ -136,6 +269,7 @@ export default function TutorSheet({
               ))}
               {state.citation && <Muted>Reference: {state.citation}</Muted>}
               {state.scopeLine && <Muted>{state.scopeLine}</Muted>}
+              {renderFlagControl(flagKeyForExplanation())}
             </View>
           )}
           {state.kind === "note" && <Body>{state.text}</Body>}
@@ -143,6 +277,7 @@ export default function TutorSheet({
             <View key={i} style={t.from === "you" ? styles.you : styles.dispatch}>
               <Text style={styles.turnLabel}>{t.from === "you" ? "You" : "Dispatch"}</Text>
               <Body>{t.text}</Body>
+              {t.from === "dispatch" && renderFlagControl(flagKeyForTurn(i))}
             </View>
           ))}
         </ScrollView>
@@ -194,5 +329,18 @@ const styles = StyleSheet.create({
     backgroundColor: "#fff",
     color: palette.ink,
     maxHeight: 110,
+  },
+  flagForm: { gap: 8, marginTop: 4 },
+  flagInput: {
+    borderColor: palette.line,
+    borderWidth: 1,
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 9,
+    fontSize: 15,
+    backgroundColor: "#fff",
+    color: palette.ink,
+    maxHeight: 110,
+    minHeight: 60,
   },
 });

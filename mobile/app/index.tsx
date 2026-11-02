@@ -14,6 +14,14 @@ import { Body, Card, Eyebrow, GhostButton, Muted, PrimaryButton, Screen, Title }
  * last graded attempt, its thinnest domain, the saved favorites,
  * the diagnostic posture. The full adaptive engine is Stage 2;
  * this embryo is honest about being the data path it will conduct.
+ *
+ * Push 1 additions (Line 1, Nov 1, 2026): a Station Mode door
+ * (shared content only, no sign-in) and — for a signed-in member —
+ * a targeted-session card: the spine's thinnest domain as the next
+ * focused run into Training. The targeted card implements the
+ * Stage 2 rule's middle limb only (weakest recent section); the
+ * full deterministic rule (due cards first → weakest → track door)
+ * rides Stage 2, whose build is not charged.
  */
 export default function HomeScreen() {
   const journey = useJourney();
@@ -70,6 +78,15 @@ export default function HomeScreen() {
         ) : (
           <Muted>{qotdError ?? "Loading today's question…"}</Muted>
         )}
+      </Card>
+
+      <Card>
+        <Eyebrow>Station Mode</Eyebrow>
+        <Body>
+          The crew-room display — shared content only, no sign-in, nothing saved, nothing
+          recorded. Open it on a station-house screen.
+        </Body>
+        <PrimaryButton label="Open Station Mode" onPress={() => router.push("/station")} />
       </Card>
 
       {journey.status === "booting" && (
@@ -130,6 +147,23 @@ export default function HomeScreen() {
               : "Diagnostic: not enrolled"}
           </Muted>
           <PrimaryButton label="Open Training" onPress={() => router.push("/training")} />
+        </Card>
+      )}
+
+      {spine && (
+        <Card>
+          <Eyebrow>Today&apos;s targeted session</Eyebrow>
+          {weakest ? (
+            <Body>
+              Thinnest domain: {weakest.domain} ({weakest.correct}/{weakest.total}). A focused
+              run through Training starts there.
+            </Body>
+          ) : (
+            <Body>
+              No misses on that run. Take a fresh sample run in Training.
+            </Body>
+          )}
+          <PrimaryButton label="Start in Training" onPress={() => router.push("/training")} />
         </Card>
       )}
     </Screen>

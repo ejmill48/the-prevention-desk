@@ -16,6 +16,11 @@ export default function RootLayout() {
         <Tabs.Screen name="simulations" options={{ title: 'Simulations' }} />
         <Tabs.Screen name="career" options={{ title: 'Career' }} />
         <Tabs.Screen name="profile" options={{ title: 'Profile' }} />
+        {/* Registered routes, no tabs: Station Mode + Voice drills are
+            modes entered by doors (Home/Training), not tabs. href: null
+            keeps the tab bar at exactly five tabs. (Push 1, Nov 1.) */}
+        <Tabs.Screen name="station" options={{ href: null, title: 'Station Mode' }} />
+        <Tabs.Screen name="voice" options={{ href: null, title: 'Voice drills' }} />
       </Tabs>
     </JourneyProvider>
   );

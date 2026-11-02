@@ -16,6 +16,9 @@ import { Body, Card, Eyebrow, GhostButton, Muted, PrimaryButton, Screen, Title, 
  * design). Read openly, no answering first: that is the worked
  * sample's purpose on every surface. The quiz lives in
  * Simulations and grades on the server.
+ *
+ * Push 1 addition (Line 1, Nov 1, 2026): doors to Station Mode
+ * (the crew-room display) and Voice drills (practice only).
  */
 export default function TrainingScreen() {
   const items = useMemo(() => lessonItems(), []);
@@ -80,6 +83,16 @@ export default function TrainingScreen() {
       <Pressable onPress={() => go(0)}>
         <Text style={styles.link}>Back to question 1</Text>
       </Pressable>
+
+      <Card>
+        <Eyebrow>Station Mode + Voice drills</Eyebrow>
+        <Body>
+          Station Mode is the crew-room display — shared content only, no sign-in, nothing
+          saved. Voice drills are practice only, never graded.
+        </Body>
+        <GhostButton label="Open Station Mode" onPress={() => router.push("/station")} />
+        <GhostButton label="Voice drills (practice only)" onPress={() => router.push("/voice")} />
+      </Card>
     </Screen>
   );
 }

@@ -13,7 +13,7 @@
       },
       "distribution": "internal",
       "env": {
-        "EXPO_PUBLIC_PD_API_BASE_URL": "@pd_api_base_url_preview"
+        "EXPO_PUBLIC_PD_API_BASE_URL": "https://thepreventiondesk.com"
       }
     },
     "production": {

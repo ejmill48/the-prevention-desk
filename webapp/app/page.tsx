@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -1017,6 +1018,17 @@ export default function Home() {
               term-based product, and its rate is locked for the whole term you buy.
             </p>
           </details>
+        </div>
+      </section>
+
+      {/* Doors branch 5 (Eric, Nov 2): Mental Health Debriefing named door at the
+          bottom of the front page, to the resources page. Explanation reuses the
+          existing Mental Health Briefing card copy verbatim; no new claim added.
+          The mid-page Briefing card and the on-page crisis block are untouched. */}
+      <section>
+        <h2>Mental Health Debriefing</h2>
+        <div className="doorgrid">
+          <Link className="door" href="/profession/wellbeing"><b>💚 Mental Health Debriefing</b><span>Support and resources for first responders and the people who love them. Nothing sold, ever, in the Briefing.</span></Link>
         </div>
       </section>
 

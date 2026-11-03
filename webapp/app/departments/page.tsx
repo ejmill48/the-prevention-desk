@@ -44,6 +44,21 @@ export default function DepartmentsPage() {
           For whoever carries the roster: training officers, academy coordinators, and
           anyone who has to stand in front of a chief and say the crew is ready.
         </p>
+        <section aria-label="Departments and Crews crew buying doors" style={{ marginTop: 16 }}>
+          <h2>Departments &amp; Crews — crew buying</h2>
+          <p style={{ maxWidth: 680, color: "var(--slate)" }}>
+            Crew buying lives behind this door. Start here, then follow the door for the part you need.
+          </p>
+          <ul>
+            <li><Link href="#crew-readiness">Crew packs — Crew Readiness</Link></li>
+            <li><Link href="#purchasing">Department purchasing and quotes</Link></li>
+            <li><Link href="#class-pass">Class Pass for academy cohorts, and founder terms</Link></li>
+            <li><Link href="#bureau-plan">The Bureau Plan &amp; the officer library</Link></li>
+          </ul>
+          <p style={{ maxWidth: 680, color: "var(--slate)" }}>
+            Checkout for Crew 5 and Crew 10 remains on the Products page, reached from Crew Readiness below.
+          </p>
+        </section>
         <div className="cards">
           <div className="card">
             <h3>🎓 The training officer</h3>

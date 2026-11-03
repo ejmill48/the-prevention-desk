@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { money, productBySlug } from "@/lib/products";
 import QotdSection, { QotdFallback } from "@/components/QotdSection";
-import TutorDemo from "@/components/TutorDemo";
 import ProfileDoorLink from "@/components/ProfileDoorLink";
 import TutorQotd from "@/components/TutorQotd";
 import BuyButton from "@/components/BuyButton";
@@ -625,7 +624,6 @@ export default function Home() {
         </p>
       </section>
 
-      <TutorDemo />
 
       
 

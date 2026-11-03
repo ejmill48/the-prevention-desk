@@ -8,7 +8,6 @@ import { getServerAccess } from "@/lib/entitlements.server";
 import { questionById } from "@/lib/questions";
 import { questionType } from "@/lib/tei";
 import { explainEntitled, type TutorRuntime } from "@/lib/tutor/service";
-import DispatchDoor from "@/components/DispatchDoor";
 import { editionOfCitation } from "@/lib/tutor/scope-line";
 import { resolveScope } from "@/lib/tutor/usage";
 
@@ -46,12 +45,6 @@ export default function SourceItemPage(props: {
       >
         <SourceGate params={props.params} />
       </Suspense>
-      {/* FORK-7 W-4: Library item page door — this page is where a
-          Dispatch citation chip lands; the door back into Dispatch
-          closes the loop (brief: files/FORK-7 Dispatch Doors - Build
-          Brief - 2026-10-21.md). One instance, foot of the page,
-          covering every branch the gate renders. */}
-      <DispatchDoor />
     </section>
   );
 }

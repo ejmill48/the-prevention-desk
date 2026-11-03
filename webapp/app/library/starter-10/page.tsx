@@ -3,7 +3,6 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 
 import MemberDoc from "@/components/MemberDoc";
-import DispatchDoor from "@/components/DispatchDoor";
 import { getServerAccess } from "@/lib/entitlements.server";
 import type { Metadata } from "next";
 
@@ -27,10 +26,6 @@ export default function Page() {
       <Suspense fallback={<p className="lede">Hold on — checking your access…</p>}>
         <Gate />
       </Suspense>
-      {/* FORK-7 W-5: Library item page door, foot of the page
-          (brief: files/FORK-7 Dispatch Doors - Build Brief -
-          2026-10-21.md). */}
-      <DispatchDoor />
     </section>
   );
 }

@@ -678,7 +678,7 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
             <b>Talk to Dispatch</b> teaches only from the Desk&apos;s own questions, guides, and
             glossary, shows the code section behind every answer wherever a code section governs, and re-reads your Desk
             Check after each run. Free members get a taste; packet owners get a tutor for
-            their exam; PLUS gets the full coach. The live tutor switches on at launch — until then, the recorded demo and today's explained question are open to everyone.
+            their exam; PLUS gets the full coach. The live tutor switches on at launch — until then, the recorded demo and today&apos;s explained question are open to everyone.
           </p>
           <p>
             <ProfileDoorLink className="btn" href="/profile#ask-the-desk">

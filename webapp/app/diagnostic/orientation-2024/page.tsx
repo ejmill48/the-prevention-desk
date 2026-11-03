@@ -32,13 +32,13 @@ export default function Orientation2024Page() {
       <p>
         This is Day 1 of the Fire Inspector I Readiness Check — 66 Sprint on the{" "}
         <strong>2024 route</strong>: the 2024 IFC and IBC, the books your exam entry
-        tests on. The module runs in the sprint's fixed order — the class first, then
-        practice naming where things live, then your book's layout, then the exam
+        tests on. The module runs in the sprint&apos;s fixed order — the class first, then
+        practice naming where things live, then your book&apos;s layout, then the exam
         itself — and only then the reps.
       </p>
       <p>
-        A note on this route's honesty: every 2024 statement in this module is one the
-        Desk has verified against the 2024 books' own record — the module's full Day 1
+        A note on this route&apos;s honesty: every 2024 statement in this module is one the
+        Desk has verified against the 2024 books&apos; own record — the module&apos;s full Day 1
         set now serves on verified anchors, and where a 2024 fact could not be verified
         the module said less rather than guessing. The drill stack opens when the route
         clears the same verification bar as the 2021 route.
@@ -111,8 +111,8 @@ async function Orientation2024Gate() {
       <div className="card">
         <h2>2 · Build your chapter skeleton</h2>
         <p>
-          Open your book's table of contents and write — by hand, once — a one-page skeleton:
-          each chapter's number and its subject, for both books. Anchor the ones verified
+          Open your book&apos;s table of contents and write — by hand, once — a one-page skeleton:
+          each chapter&apos;s number and its subject, for both books. Anchor the ones verified
           on this route until they are reflexes: Chapter 1 administers, Chapter 2 defines,
           Chapter 9 protects (systems), IBC Chapter 10 designs the way out (egress). Then
           learn the neighbourhoods: which chapters cover the occupancies you inspect, which
@@ -152,7 +152,7 @@ async function Orientation2024Gate() {
         <p>
           The 2024 editions are physically different instruments: single-column text, and
           QR codes in the margin where the old change bars stood — each code takes you to
-          the section's text and its change history. Know the moves that matter to this
+          the section&apos;s text and its change history. Know the moves that matter to this
           exam before they cost you a lookup: occupancy classification text moved out of
           the Chapter 2 definitions into its own Section 203, to line up with the IBC.
           Battery storage (§320) and powered micromobility devices (§322) are new
@@ -176,7 +176,7 @@ async function Orientation2024Gate() {
         <p>
           Tab chapters, the tables you actually open, and the appendices your exam pulls —
           roughly thirty to forty tabs a book, every one earnable: a tab exists because a
-          rep sent you there. The room's rules are strict and they are part of the training:
+          rep sent you there. The room&apos;s rules are strict and they are part of the training:
           <strong> permanent tabs only</strong>, your own pre-existing ink and highlighting
           are fine, and nothing gets written in the book during the exam. Movable tabs and
           loose sheets can cost you the sitting. On the 2024 books, work with the margin
@@ -184,7 +184,7 @@ async function Orientation2024Gate() {
           exactly where a route like this one earns its keep.
         </p>
         <p>
-          Layout includes what you mark. Highlight like you'll search: numbers,
+          Layout includes what you mark. Highlight like you&apos;ll search: numbers,
           thresholds, and conditions — the things your eye will hunt for mid-exam. A page
           that glows everywhere tells you nothing; every highlight should be paired with
           a rep that sent you to that page.
@@ -199,7 +199,7 @@ async function Orientation2024Gate() {
         <h2>Test day · The exam and what to expect</h2>
         <p>
           Exam 66 is sixty multiple-choice questions, two hours, open book, delivered on
-          screen through PRONTO — the same shape at the 2024 code year: ICC's catalog
+          screen through PRONTO — the same shape at the 2024 code year: ICC&apos;s catalog
           rule is that selecting the code year changes the references, not the question
           count or the time. The books in the room are the ones you trained with — the
           2024 IFC and IBC, tabbed the way the layout lesson set them. Nothing about
@@ -214,7 +214,7 @@ async function Orientation2024Gate() {
         </p>
         <p>
           <strong>Working the sitting.</strong> At your per-question budget, pick the
-          best answer you have, flag it, and move — no question may eat two questions'
+          best answer you have, flag it, and move — no question may eat two questions&apos;
           time. The second pass then works the flags in triage order: knew-but-unverified
           first, then table lookups, then exception-chases, and true unknowns last —
           guessed, never blank.
@@ -226,8 +226,8 @@ async function Orientation2024Gate() {
           the same way the room will.
         </p>
         <p>
-          <strong>The room and your book.</strong> Your book's room rules are the layout
-          lesson's, above: permanent tabs only, nothing written in the book during the
+          <strong>The room and your book.</strong> Your book&apos;s room rules are the layout
+          lesson&apos;s, above: permanent tabs only, nothing written in the book during the
           exam, no loose sheets — and the night before is the Day 13 book audit, run
           before you sleep, not in the parking lot.
         </p>
@@ -244,13 +244,13 @@ async function Orientation2024Gate() {
         <OrientationStamp edition={2024} />
         <p>
           With the map built, the drill stack opens — on this route, when the route
-          clears: stacked reps against your diagnostic's weakest domain, drawn only from
+          clears: stacked reps against your diagnostic&apos;s weakest domain, drawn only from
           items verified against the 2024 books, pace layering on progressively.
         </p>
         <p>
           <Link href="/diagnostic/reps">Open the Rep Loop</Link> ·{" "}
           <Link href="/diagnostic">Back to the diagnostic</Link> ·{" "}
-          <Link href="/diagnostic/orientation">The 2021 route's Early Training</Link>
+          <Link href="/diagnostic/orientation">The 2021 route&apos;s Early Training</Link>
         </p>
       </div>
     </>

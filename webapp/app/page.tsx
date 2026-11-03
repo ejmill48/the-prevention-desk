@@ -46,7 +46,6 @@ export default function Home() {
         <div className="tracks">
           <Link className="trackbtn t-ff" href="/cert/ff1"><b>FIREFIGHTER</b><span>FF-I &amp; FF-II — IFSTA, keyed to NFPA 1010</span></Link>
           <Link className="trackbtn t-emt" href="/cert/emt"><b>EMT</b><span>NREMT EMT — Guide + Exam System</span></Link>
-          <Link className="trackbtn t-haz" href="/cert/hazmat-awareness"><b>HAZMAT</b><span>Awareness &amp; Operations — Paid packets in development</span></Link>
           <Link className="trackbtn t-insp" href="/cert/cfi"><b>FIRE INSPECTOR</b><span>NFPA CFI · ICC FI-I &amp; FI-II</span></Link>
         </div>
       </nav>

@@ -14,7 +14,7 @@ import DevRibbon from "@/components/DevRibbon";
 import SkipLink from "@/components/SkipLink";
 import AnalyticsLoader from "@/components/AnalyticsLoader";
 import HeaderCompact from "@/components/HeaderCompact";
-import HoverTutor from "@/components/HoverTutor";
+import DispatchButton from "@/components/DispatchButton";
 import SignInFilmPopup from "@/components/SignInFilmPopup";
 import SwRegister from "@/components/SwRegister";
 
@@ -167,22 +167,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <FooterChrome />
             <p className="fine">© 2026 The Prevention Desk.</p>
           </footer>
-          {/* The Hovering Tutor Tab (Order 1 named cure, Oct 21, 2026):
-              a sibling of <main>, never a wrapper around it — opening
-              its drawer cannot unmount, remount, or re-render away
-              the page's study state. Fallback null + render-code
-              suppression inside the component (Corner routes, auth
-              routes, /profile's own embed) follow the ChromeNav
-              standard above. */}
+          {/* Change 2 (seat ruling, Nov 3, 2026): ONE circular DISPATCH
+              button, bottom right, fixed — the single Talk to Dispatch
+              entry point. A sibling of <main>, never a wrapper around
+              it — opening its pop-up cannot unmount, remount, or
+              re-render away the page's study state. Fallback null +
+              render-code suppression inside the component (Corner
+              routes, auth routes) follow the ChromeNav standard above.
+              Supersedes the HoverTutor floating tab and every inline
+              DispatchDoor button. */}
           <Suspense fallback={null}>
-            <HoverTutor />
+            <DispatchButton />
           </Suspense>
           {/* Sign-in film popup (OVERNIGHT ORDER 4(b), Oct 21, 2026):
               a sibling of <main>, mounted inside AuthProvider — it
               renders only for a signed-in member, exactly once per
               member per device (the rule lives in lib/film.ts).
               Suspense fallback null is REQUIRED, not decorative (the
-              HoverTutor standard above): the popup reads useAuth +
+              DispatchButton standard above): the popup reads useAuth +
               usePathname, and un-suspended it bails the prerender of
               dynamic pages with CLIENT_HOOK_DYNAMIC (found by this
               lane's build exercise, Oct 21, 2026). */}

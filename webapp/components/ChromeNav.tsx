@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import { isCornerPath } from "@/lib/corner";
 
 /**
@@ -146,9 +147,93 @@ export function CertBarNav({ pathname }: { pathname: string | null }) {
   );
 }
 
+
+/**
+ * Change 2 hamburger (seat ruling, Nov 3, 2026): a dropdown in the chrome
+ * with Certs as the MAIN topic + Stores as its sections. It ADDS to the
+ * existing tabs/certbar — nothing is removed. Certs list first, as the
+ * main group, reusing the CERT_GROUPS links (group door + cert desks,
+ * incl. the HazMat desks); Stores second (Station Store storefront +
+ * Etsy shop). The Etsy link is the shop's canonical URL; its listings
+ * were not verified from the page read (see build report).
+ */
+function HamburgerNav({ pathname }: { pathname: string | null }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div style={{ position: "relative", display: "inline-block" }}>
+      <button
+        type="button"
+        className="tab"
+        aria-expanded={open}
+        aria-controls="hamburger-menu"
+        aria-haspopup="true"
+        onClick={() => setOpen((o) => !o)}
+      >
+        ☰ Menu
+      </button>
+      {open && (
+        <div
+          id="hamburger-menu"
+          style={{
+            position: "absolute",
+            top: "100%",
+            left: 0,
+            zIndex: 80,
+            minWidth: 280,
+            background: "var(--paper)",
+            border: "1px solid var(--line)",
+            borderRadius: 12,
+            padding: "14px 16px",
+            boxShadow: "0 12px 34px rgba(16, 19, 22, 0.28)",
+          }}
+        >
+          <p className="eyebrow" style={{ margin: 0 }}>
+            Certs
+          </p>
+          {CERT_GROUPS.map((g) => (
+            <div key={g.group} style={{ marginTop: 10 }}>
+              <Link
+                href={g.lead.href}
+                className="doorlink"
+                aria-current={isCurrent(pathname, g.lead.href) ? "page" : undefined}
+              >
+                {g.group}
+              </Link>
+              <ul style={{ margin: "6px 0 0 16px" }}>
+                {g.certs.map((c) => (
+                  <li key={c.href}>
+                    <Link
+                      href={c.href}
+                      aria-current={isCurrent(pathname, c.href) ? "page" : undefined}
+                    >
+                      {c.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <p className="eyebrow" style={{ margin: "18px 0 0" }}>
+            Stores
+          </p>
+          <ul style={{ margin: "6px 0 0 16px" }}>
+            <li>
+              <a href="https://shop.thepreventiondesk.com">Station Store</a>
+            </li>
+            <li>
+              <a href="https://www.etsy.com/shop/ThePreventionDesk">Etsy shop</a>
+            </li>
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function ChromeNavShell({ pathname }: { pathname: string | null }) {
   return (
     <>
+      <HamburgerNav pathname={pathname} />
       <nav className="tabs" aria-label="Main">
         {TABS.map((t) => (
           <Link

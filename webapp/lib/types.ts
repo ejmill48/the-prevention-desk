@@ -162,6 +162,12 @@ export interface Product {
   plusPrice?: number;
   /** Cert this product belongs to, for per-cert items. */
   cert?: CertSlug;
+  /** Prerequisite, as STRUCTURE only: the door line a product's desk
+   *  prints when one applies (e.g. a HazMat rung's required prior
+   *  rung). Optional; no product data carries it today — no HazMat
+   *  products exist in the catalog — and nothing is priced or sold
+   *  by this field. */
+  prerequisite?: string;
   /** PLUS terms only: length of the term in days. */
   termDays?: number;
   /** Buy-decision delivery note, printed on the product card (e.g. the

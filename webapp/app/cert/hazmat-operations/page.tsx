@@ -263,7 +263,8 @@ export default function HazmatOperationsPage() {
       <section id="next" style={{ paddingTop: 0 }}>
         <h2>Next on your pathway</h2>
         <p className="lede" style={{ maxWidth: 680 }}>
-          Operations completes the HazMat rungs of the recruit stack. It stands beside{" "}
+          Operations builds on HazMat Awareness, and HazMat Technician follows it — the ladder
+          continues past Operations. It stands beside{" "}
           <Link href="/cert/ff1">Firefighter 1</Link> and{" "}
           <Link href="/cert/ff2">Firefighter 2</Link> on the Firefighter Pathway — and
           behind it, <Link href="/cert/hazmat-awareness">HazMat Awareness</Link> is the

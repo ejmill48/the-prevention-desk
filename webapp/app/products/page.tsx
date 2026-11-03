@@ -286,6 +286,160 @@ export default async function ProductsPage({
         </div>
       </section>
 
+      {/* Branch 6 doors (seat ruling, Nov 3, 2026): /products is TWO doors —
+          Merchandise and Digital Products. Framing only: no price, purchase
+          link, or product changes here — every card below reuses links and
+          prices the page already carries, except the store links, which point
+          at the live Station Store. */}
+      <section id="doors" style={{ paddingTop: 44, borderTop: "1px solid var(--line)" }}>
+        <p className="eyebrow">Two doors</p>
+        <h2>Merchandise · Digital Products</h2>
+        <p className="lede" style={{ maxWidth: 680 }}>
+          Two doors, one Desk. Merchandise is the Station Store&apos;s highlighted shelf, and
+          Digital Products is the study catalog — nine doors behind it.
+        </p>
+        <div className="cards">
+          <article className="card">
+            <span className="status">Door 1</span>
+            <h3>Merchandise</h3>
+            <p>Highlighted gear from the Station Store — tees, hoodies, and academy wear, made to order.</p>
+            <p>
+              <Link href="#merchandise">See the highlighted shelf →</Link>
+            </p>
+          </article>
+          <article className="card">
+            <span className="status">Door 2</span>
+            <h3>Digital Products</h3>
+            <p>Study guides, exam systems, bundles, and crew buying — nine doors, below.</p>
+            <p>
+              <Link href="#digital">See the nine digital doors →</Link>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="merchandise" style={{ paddingTop: 44, borderTop: "1px solid var(--line)" }}>
+        <p className="eyebrow">Door 1 · Merchandise</p>
+        <h2>Merchandise — the Station Store</h2>
+        <p className="lede" style={{ maxWidth: 680 }}>
+          Highlighted from the live Station Store catalog, read first-hand Nov 3, 2026 — every
+          item below is ACTIVE there under The Prevention Desk. The full store holds more; this
+          is the shelf, not the whole catalog.
+        </p>
+        <div className="cards">
+          <article className="card">
+            <span className="status">Station Store · Tee</span>
+            <h3>The Duty Form — Tee (Tools / Back A — Fire)</h3>
+            <p>The working line&apos;s anchor tee.</p>
+            <p>
+              <Link href="https://shop.thepreventiondesk.com/products/the-duty-form-tee-tools-back-a-fire">See it on the Station Store →</Link>
+            </p>
+          </article>
+          <article className="card">
+            <span className="status">Station Store · Hoodie</span>
+            <h3>The Duty Form — Hoodie (Extended-Size Fleece) (Tools / Back A — Fire)</h3>
+            <p>Same Duty Form, heavier cloth.</p>
+            <p>
+              <Link href="https://shop.thepreventiondesk.com/products/the-duty-form-hoodie-extended-size-fleece-tools-back-a-fire">See it on the Station Store →</Link>
+            </p>
+          </article>
+          <article className="card">
+            <span className="status">Station Store · Tee</span>
+            <h3>Academy — Tee (Black)</h3>
+            <p>For the ones in the academy right now.</p>
+            <p>
+              <Link href="https://shop.thepreventiondesk.com/products/academy-tee-black">See it on the Station Store →</Link>
+            </p>
+          </article>
+        </div>
+        <p style={{ marginTop: 16 }}>
+          <Link href="https://shop.thepreventiondesk.com">Visit the full Station Store →</Link> — everything there is made to order.
+        </p>
+      </section>
+
+      <section id="digital" style={{ paddingTop: 44, borderTop: "1px solid var(--line)" }}>
+        <p className="eyebrow">Door 2 · Digital Products</p>
+        <h2>Digital Products — nine doors</h2>
+        <p className="lede" style={{ maxWidth: 680 }}>
+          Twelve names, nine doors: Firefighter I and II share one family door, and the three
+          HazMat rungs share one family door. 12 - 1 - 2 = 9.
+        </p>
+        <div className="cards">
+          <article className="card">
+            <span className="status">Family door</span>
+            <h3>FIREFIGHTER</h3>
+            <p>Firefighter I · Firefighter II, adjacent inside the family.</p>
+            <p>
+              <Link href="#firefighter-family">Open the FIREFIGHTER door →</Link>
+            </p>
+          </article>
+          <article className="card">
+            <span className="status">Digital door</span>
+            <h3>EMT</h3>
+            <p>NREMT EMT — guide, exam system, and bundles.</p>
+            <p>
+              <Link href="#track-emt">Open the EMT door →</Link>
+            </p>
+          </article>
+          <article className="card">
+            <span className="status">Family door</span>
+            <h3>HAZMAT</h3>
+            <p>Awareness → Operations → Technician, in ladder order, adjacent inside the family.</p>
+            <p>
+              <Link href="#hazmat-family">Open the HAZMAT door →</Link>
+            </p>
+          </article>
+          <article className="card">
+            <span className="status">Digital door</span>
+            <h3>FIRE INSPECTOR 1</h3>
+            <p>ICC Fire Inspector I.</p>
+            <p>
+              <Link href="#track-fi1">Open the FIRE INSPECTOR 1 door →</Link>
+            </p>
+          </article>
+          <article className="card">
+            <span className="status">Digital door</span>
+            <h3>FIRE INSPECTOR 2</h3>
+            <p>ICC Fire Inspector II.</p>
+            <p>
+              <Link href="#track-fi2">Open the FIRE INSPECTOR 2 door →</Link>
+            </p>
+          </article>
+          <article className="card">
+            <span className="status">Digital door</span>
+            <h3>CFI</h3>
+            <p>NFPA Certified Fire Inspector.</p>
+            <p>
+              <Link href="#track-cfi">Open the CFI door →</Link>
+            </p>
+          </article>
+          <article className="card">
+            <span className="status">Digital door</span>
+            <h3>ALL ACCESS</h3>
+            <p>The All-Access Pass — the whole shelf.</p>
+            <p>
+              <Link href="#all-access">Open the ALL ACCESS door →</Link>
+            </p>
+          </article>
+          <article className="card">
+            <span className="status">Digital door</span>
+            <h3>BUNDLES</h3>
+            <p>Bundles of every shape — and EMT bundles cross-list here as well as under EMT.</p>
+            <p>
+              <Link href="#bundles">Open the BUNDLES door →</Link>
+            </p>
+          </article>
+          <article className="card">
+            <span className="status">Buyer / admin door</span>
+            <h3>DEPARTMENT</h3>
+            <p>Crew buying sits behind this door. The crew shelf below is not moved by this change.</p>
+            <p>
+              <Link href="#crew">Open the DEPARTMENT door →</Link>
+            </p>
+          </article>
+        </div>
+      </section>
+
       {/* Emblem placement P02 (Placement Design §2): the catalog wall —
           a wall of badges, not a list of links. One dark tile per cert:
           the adopted cover where it exists (≥240px render), the cert's
@@ -526,6 +680,61 @@ export default async function ProductsPage({
         </div>
       </section>
 
+      {/* Branch 6 family doors (seat ruling, Nov 3, 2026): the FIREFIGHTER and HAZMAT
+          families open here, ahead of the per-desk sections. The FF-I prerequisite line
+          lives in the family door ONLY — never in the shared cert template, which would
+          print it on every cert. */}
+      <section id="firefighter-family" style={{ paddingTop: 44, borderTop: "1px solid var(--line)" }}>
+        <p className="eyebrow">Digital door · Family</p>
+        <h2>FIREFIGHTER family</h2>
+        <p className="lede" style={{ maxWidth: 680 }}>
+          Firefighter I and Firefighter II, adjacent inside one family door. Their packets sit in
+          their own desk sections below.
+        </p>
+        <p>
+          <Link href="#track-ff1">Firefighter 1</Link> · <Link href="#track-ff2">Firefighter 2</Link>
+        </p>
+        <p className="lede" style={{ maxWidth: 680 }}>
+          Firefighter I: Requires HazMat Awareness and Operations — see your certifying body for
+          whether certification or completed training satisfies it.
+        </p>
+      </section>
+
+      <section id="hazmat-family" style={{ paddingTop: 44, borderTop: "1px solid var(--line)" }}>
+        <p className="eyebrow">Digital door · Family</p>
+        <h2>HAZMAT family</h2>
+        <p className="lede" style={{ maxWidth: 680 }}>
+          Awareness → Operations → Technician, in ladder order, adjacent inside one family door.
+        </p>
+        <div className="cards">
+          <article className="card">
+            <span className="status">Rung 1</span>
+            <h3>HazMat Awareness</h3>
+            <p>NFPA 470 Chapter 5.</p>
+            <p>
+              <Link href="/cert/hazmat-awareness">The Awareness desk →</Link>
+            </p>
+          </article>
+          <article className="card">
+            <span className="status">Rung 2</span>
+            <h3>HazMat Operations</h3>
+            <p>Requires HazMat Awareness.</p>
+            <p>
+              <Link href="/cert/hazmat-operations">The Operations desk →</Link>
+            </p>
+          </article>
+          <article className="card">
+            <span className="status">In development</span>
+            <h3>HazMat Technician</h3>
+            <p>Requires HazMat Awareness and Operations.</p>
+            <p>Named coming rung, in development — nothing is sold behind it.</p>
+          </article>
+        </div>
+        <p style={{ marginTop: 16 }}>
+          NFPA 470 Chapter 9 mission-specifics are an Operations branch, not Technician prerequisites.
+        </p>
+      </section>
+
       {CERT_ORDER.map((slug) => (
         <section key={slug} id={`track-${slug}`} style={{ paddingTop: 0 }}>
           {/* Pathway header device on the catalog's desk header (Pathway
@@ -612,6 +821,9 @@ export default async function ProductsPage({
 
       <section id="bundles" style={{ paddingTop: 44, borderTop: "1px solid var(--line)" }}>
         <h2>Bundles &amp; the All-Access Pass</h2>
+        <p className="lede" style={{ marginBottom: 20 }}>
+          EMT bundles cross-list here as well as under EMT.
+        </p>
         <div className="cards">
           {bundles.map((p) => (
             <ProductCard key={p.slug} product={p} />

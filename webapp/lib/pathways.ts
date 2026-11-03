@@ -37,8 +37,9 @@ export const CERT_PATHWAY: Record<CertSlug, PathwayKey> = {
 };
 
 /** Cert-shade keys a band edge can take — the six catalog certs plus the
- *  two HazMat shades (their desks live on their own routes). */
-export type ShadeKey = CertSlug | "hazaw" | "hazop";
+ *  three HazMat shades (their desks live on their own routes; the
+ *  Technician shade is structure ahead of any Technician desk). */
+export type ShadeKey = CertSlug | "hazaw" | "hazop" | "haztech";
 
 /** Bundles whose contents sit inside ONE pathway even though the bundle
  *  itself carries no single cert: the inspector ladder bundles. */

@@ -108,6 +108,10 @@ function isExempt(pathname: string): boolean {
     pathname.startsWith("/.well-known/") ||
     pathname === "/api/gate" ||
     pathname === "/api/launch-list" ||
+    // Build 7 ruling (Eric, Nov 2, 2026): exact-path exemption for
+    // /api/qotd/today only (Daily Size-Up). No other path is exempted
+    // by this ruling; this is an exact match, not a prefix.
+    pathname === "/api/qotd/today" ||
     INSTALL_PUBLIC_PATHS.includes(pathname) ||
     // ORDER 4: the standby page's film assets, by exact name only
     // (see the header note). A prefix would exempt whatever a future

@@ -286,6 +286,63 @@ export default async function ProductsPage({
         </div>
       </section>
 
+      {/* Change 2 Merchandise door (seat ruling, Nov 3, 2026): highlighted
+          products ON ITS FACE plus links out to BOTH stores — the Station
+          Store storefront and the Etsy shop. Merchandise is sold through
+          our stores, not through the digital catalog: no prices are printed
+          here and no purchase link is added to or removed from the digital
+          catalog. Highlighted items were re-read first-hand from the live
+          Station Store catalog (Shopify, Nov 3): all ACTIVE, vendor The
+          Prevention Desk. The Etsy link is a STORE link only — no Etsy
+          items are highlighted (the Etsy shop holds no products per the
+          Printful record, and its listings were not verified from the
+          page read). */}
+      <section id="merchandise" style={{ paddingTop: 44, borderTop: "1px solid var(--line)" }}>
+        <p className="eyebrow">Merchandise</p>
+        <h2>From our stores</h2>
+        <p className="lede" style={{ marginBottom: 20 }}>
+          Highlighted products from the Station Store. Merchandise lives in our stores —
+          follow a product to its store page, or visit a full store below.
+        </p>
+        <div className="cards">
+          <article className="card">
+            <span className="status">Station Store</span>
+            <h3>The Duty Form — Tee (Tools / Back A — Fire)</h3>
+            <p>
+              <Link className="doorlink" href="https://shop.thepreventiondesk.com/products/the-duty-form-tee-tools-back-a-fire">
+                See it in the Station Store →
+              </Link>
+            </p>
+          </article>
+          <article className="card">
+            <span className="status">Station Store</span>
+            <h3>The Duty Form — Hoodie (Extended-Size Fleece) (Tools / Back A — Fire)</h3>
+            <p>
+              <Link className="doorlink" href="https://shop.thepreventiondesk.com/products/the-duty-form-hoodie-extended-size-fleece-tools-back-a-fire">
+                See it in the Station Store →
+              </Link>
+            </p>
+          </article>
+          <article className="card">
+            <span className="status">Station Store</span>
+            <h3>Academy — Tee (Black)</h3>
+            <p>
+              <Link className="doorlink" href="https://shop.thepreventiondesk.com/products/academy-tee-black">
+                See it in the Station Store →
+              </Link>
+            </p>
+          </article>
+        </div>
+        <p style={{ marginTop: 18 }}>
+          <Link className="doorlink" href="https://shop.thepreventiondesk.com">
+            Visit the full Station Store →
+          </Link>{" "}
+          <Link className="doorlink" href="https://www.etsy.com/shop/ThePreventionDesk">
+            Visit the Etsy shop →
+          </Link>
+        </p>
+      </section>
+
       {/* Emblem placement P02 (Placement Design §2): the catalog wall —
           a wall of badges, not a list of links. One dark tile per cert:
           the adopted cover where it exists (≥240px render), the cert's

@@ -169,11 +169,11 @@ export default function InterviewClient({ runId }: { runId: string }) {
                 <label style={{ display: "block", marginTop: 8 }}>Timeframe <input value={draft.timeframe} onChange={(e) => setDraft({ timeframe: e.target.value })} placeholder="e.g. 2025" /></label>
                 {(data.runFacts?.certNames ?? []).map((cert) => (
                   <label key={cert} style={{ display: "block", marginTop: 8 }}>
-                    <input type="checkbox" checked={draft.certClaim === cert} onChange={(e) => setDraft({ certClaim: e.target.checked ? cert : undefined })} /> This answer claims the certification “{cert}” (held in this run's record)
+                    <input type="checkbox" checked={draft.certClaim === cert} onChange={(e) => setDraft({ certClaim: e.target.checked ? cert : undefined })} /> This answer claims the certification “{cert}” (held in this run&apos;s record)
                   </label>
                 ))}
                 {data.runFacts?.department && <p style={{ fontSize: ".9rem", marginTop: 8 }}>Department applied to in this run: {data.runFacts.department} — answers that name it are checked against it.</p>}
-                {(data.runFacts?.dates ?? []).length > 0 && <p style={{ fontSize: ".9rem" }}>Dates in this run's record: {data.runFacts?.dates.join(", ")}.</p>}
+                {(data.runFacts?.dates ?? []).length > 0 && <p style={{ fontSize: ".9rem" }}>Dates in this run&apos;s record: {data.runFacts?.dates.join(", ")}.</p>}
               </div>
               <p style={{ marginTop: 16 }}><button type="button" className="btn" onClick={() => setAssembled(true)}>Assemble my answer →</button></p>
             </>

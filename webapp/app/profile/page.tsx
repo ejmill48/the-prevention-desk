@@ -5,11 +5,10 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth";
 import { CERT_ORDER, CERTS } from "@/lib/certs";
 import { activeEntitlements, isPlus, memberLabel, ownsProduct } from "@/lib/entitlements";
-import { money, productBySlug } from "@/lib/products";
+import { productBySlug } from "@/lib/products";
 import type { AttemptRecord, CertSlug } from "@/lib/types";
-import BuyButton from "@/components/BuyButton";
-import AskTheDesk from "@/components/AskTheDesk";
 import SocialFollow from "@/components/SocialFollow";
+import DispatchDoor from "@/components/DispatchDoor";
 import MissDeck from "@/components/MissDeck";
 import ProfessionalRecord from "@/components/ProfessionalRecord";
 import ProfilePhoto from "@/components/ProfilePhoto";
@@ -30,7 +29,6 @@ import { localDayStr } from "@/lib/retention";
 import DeskMarks from "@/components/DeskMarks";
 import DeleteAccount from "@/components/DeleteAccount";
 import LoadingDoor, { LoadingShape } from "@/components/LoadingDoor";
-import { studyLinksFor } from "@/lib/library";
 import { formatDuration, practiceTimeSummary } from "@/lib/memberdata";
 
 const DEV_GRANTS = ["fi2-guide", "fi2-system", "career-track", "plus-1yr", "all-access"];
@@ -73,6 +71,10 @@ export default function ProfilePage() {
   const [saving, setSaving] = useState(false);
   const [attempts, setAttempts] = useState<AttemptRecord[] | null>(null);
   const [localDiags, setLocalDiags] = useState<LocalDiag[]>([]);
+  // Doors branch 1 (Nov 2, 2026): /profile is a doors-only index on first
+  // view. A room renders only when its door is opened; nothing else in
+  // this file's data logic changes. Link doors go to routes that exist.
+  const [openDoor, setOpenDoor] = useState<string | null>(null);
 
   // Sync the form from the loaded profile (React's adjust-during-render
   // pattern: keyed on the profile's id + updatedAt, so it re-syncs only
@@ -143,31 +145,12 @@ export default function ProfilePage() {
     };
   }, []);
 
-  // F-2 (Tutor Fault Diagnostic, Oct 21, 2026): the /profile#ask-the-desk
-  // deep link cannot land on first load. This page renders its
-  // LoadingDoor skeleton while auth resolves (the !ready branch below),
-  // and the <div id="ask-the-desk"> exists only in the signed-in branch,
-  // so the browser's load-time fragment scroll finds no target, lands at
-  // the top, and stays there. Once auth is ready AND a signed-in member
-  // is the branch rendering, this effect runs after that commit — the
-  // target now exists — and scrolls to the fragment itself. Keyed on
-  // userId (not the user object) so a later auth-object refresh cannot
-  // yank a member who has scrolled elsewhere back down the page. The
-  // hashchange listener (the StudioClient pattern) covers the fragment
-  // being set while this page is already open. Any other fragment, no
-  // fragment, and the visitor door (no userId — the section does not
-  // exist in that branch) change nothing; the skeleton still paints
-  // first, exactly as the O1-A LoadingDoor cure left it.
-  useEffect(() => {
-    if (!ready || !userId) return;
-    const scrollToAskTheDesk = () => {
-      if (window.location.hash !== "#ask-the-desk") return;
-      document.getElementById("ask-the-desk")?.scrollIntoView();
-    };
-    scrollToAskTheDesk();
-    window.addEventListener("hashchange", scrollToAskTheDesk);
-    return () => window.removeEventListener("hashchange", scrollToAskTheDesk);
-  }, [ready, userId]);
+  // Doors branch 1 (Nov 2, 2026): the embedded tutor panel and its
+  // #ask-the-desk anchor are removed from /profile. The F-2 fragment-scroll
+  // effect that targeted that anchor is therefore removed with them. A
+  // /profile#ask-the-desk deep link now lands at the top of the index;
+  // its new target is for branch 4 (Talk to Dispatch, one instance) to rule.
+
 
   if (!ready) {
     // O1-20: holding skeleton of the career home (title, what the
@@ -306,7 +289,6 @@ export default function ProfilePage() {
   function toggleTarget(slug: CertSlug) {
     setTargets((t) => (t.includes(slug) ? t.filter((s) => s !== slug) : [...t, slug]));
   }
-
   return (
     <section>
       <div className="profile-head">
@@ -353,225 +335,123 @@ export default function ProfilePage() {
         )}
       </p>
 
-      {/* PLUS10 reveal (register design §2.2, Oct 26, 2026): the
-          account's one issued code, in the PLUS area beside the
-          member status. Renders only for a member holding a live
-          code — the component reads /api/plus-code itself. */}
-      <PlusCodeCard />
 
-      {/* Junior Fire Academy parent consent (Stage 2, Oct 26, 2026):
-          the account-surface door of design §3.2 step 7 — a signed-in
-          parent reaches their consent record from their account. The
-          door is static; the record lives on /junior-fire-academy. */}
+      {/* Doors branch 1 (Nov 2, 2026): My Career is a doors-only index.
+          The first view is doors only. A room renders in place only
+          when its door is opened; link doors go to routes that exist.
+          No door prints a price, a question count, a pass rate, or a
+          readiness claim. */}
+      <nav aria-label="My Career doors" className="cards" style={{ marginTop: 20 }}>
+        <div className="card">
+          <h3>📚 My Library</h3>
+          <p>Your full library — search, filters, and favorites, plus everything you own, in one place.</p>
+          <p className="sample-cta">
+            <Link href="/library">Open your full library →</Link>
+          </p>
+        </div>
+        <div className="card">
+          <h3>📄 Resume Builder</h3>
+          <p>Build your fire-service resume on the Desk&apos;s published rubric — a guided outline, a structured self-check, and a review on request.</p>
+          <p className="sample-cta">
+            <Link href="/profile/resume">Open the Resume Builder →</Link>
+          </p>
+          <p className="sample-cta">
+            <Link href="/profession/success/resume">Resume &amp; the Application Packet →</Link>
+          </p>
+        </div>
+        <div className="card">
+          <h3>🎤 Application Support</h3>
+          <p>The practice application, judged and corrected, plus the background packet and the hiring guidance that goes with it.</p>
+          <p className="sample-cta">
+            <Link href="/profile/practice-application">Practice application — judged &amp; corrected →</Link>
+          </p>
+          <p className="sample-cta">
+            <Link href="/profile/background-packet">Background Packet Builder →</Link>
+          </p>
+          <p className="sample-cta">
+            <Link href="/get-hired">Get Hired — the whole hiring run, door by door →</Link>
+          </p>
+          <p className="sample-cta">
+            <Link href="/profession/success/interviews">Interviews — the Oral Board →</Link>
+          </p>
+          <p className="sample-cta">
+            <Link href="/profession/success/hiring-road">The Road In →</Link>
+          </p>
+        </div>
+        <div className="card">
+          <h3>📊 My Study</h3>
+          <p>Your study room — free samples, your diagnostics and study history, and your day-by-day plan, in one place.</p>
+          <p className="sample-cta">
+            <button type="button" className="gbtn" aria-expanded={openDoor === "study"} onClick={() => setOpenDoor(openDoor === "study" ? null : "study")}>
+              {openDoor === "study" ? "Close My Study" : "Open My Study →"}
+            </button>
+          </p>
+        </div>
+        <div className="card">
+          <h3>💼 Your Professional Record</h3>
+          <p>Your professional record, resume vault, and interview history, held privately in your own account space.</p>
+          <p className="sample-cta">
+            <button type="button" className="gbtn" aria-expanded={openDoor === "professional"} onClick={() => setOpenDoor(openDoor === "professional" ? null : "professional")}>
+              {openDoor === "professional" ? "Close Your Professional Record" : "Open Your Professional Record →"}
+            </button>
+          </p>
+        </div>
+        <div className="card">
+          <h3>👤 My Record</h3>
+          <p>Your details — your name, the certifications you&apos;re working toward, and your next exam date.</p>
+          <p className="sample-cta">
+            <button type="button" className="gbtn" aria-expanded={openDoor === "record"} onClick={() => setOpenDoor(openDoor === "record" ? null : "record")}>
+              {openDoor === "record" ? "Close My Record" : "Open My Record →"}
+            </button>
+          </p>
+        </div>
+        <div className="card">
+          <h3>🗓️ Dates &amp; My Data</h3>
+          <p>Export your data, and manage your account, including account deletion, from one place.</p>
+          <p className="sample-cta">
+            <button type="button" className="gbtn" aria-expanded={openDoor === "dates"} onClick={() => setOpenDoor(openDoor === "dates" ? null : "dates")}>
+              {openDoor === "dates" ? "Close Dates & My Data" : "Open Dates & My Data →"}
+            </button>
+          </p>
+        </div>
+        <div className="card">
+          <h3>⭐ Membership</h3>
+          <p>Your membership status, your PLUS code, and any grant cards you hold. PLUS terms themselves live in the catalog.</p>
+          <p className="sample-cta">
+            <button type="button" className="gbtn" aria-expanded={openDoor === "membership"} onClick={() => setOpenDoor(openDoor === "membership" ? null : "membership")}>
+              {openDoor === "membership" ? "Close Membership" : "Open Membership →"}
+            </button>
+          </p>
+          <p className="sample-cta">
+            <Link href="/products">Browse the catalog →</Link>
+          </p>
+        </div>
+        <div className="card">
+          <h3>🎓 Talk to Dispatch</h3>
+          <p>The tutor — grounded in the Desk&apos;s own reviewed material. One door, opening the shared tutor drawer.</p>
+          <DispatchDoor />
+        </div>
+      </nav>
+
+      {/* Junior Fire Academy parent consent door, as rendered on main:
+          a door component, not a My Career section. Kept in the index. */}
       <ProfileDoor />
 
-      {profile?.examDate &&
-        todayMs !== null &&
-        (() => {
-          const exam = new Date(`${profile.examDate}T12:00:00`);
-          const days = Math.ceil((exam.getTime() - todayMs) / 86_400_000);
-          const when = exam.toLocaleDateString("en-US", {
-            month: "long",
-            day: "numeric",
-            year: "numeric",
-          });
-          const targetName = targets[0] ? CERTS[targets[0]].short : "Your exam";
-          return (
-            <p className="tierline" style={{ marginTop: 12 }}>
-              ⏳ <b>
-                {targetName} — {when}
-              </b>{" "}
-              ·{" "}
-              {days > 1
-                ? `${days} days out. The Tool Roll below shows where the next study hour goes.`
-                : days === 1
-                  ? "tomorrow. One light review pass, then rest — the work is done."
-                  : days === 0
-                    ? "today. Walk in ready."
-                    : "that date has passed — set the next one below when you're ready."}
-            </p>
-          );
-        })()}
+      {openDoor === "study" && (
+        <>
+      <TodaysMission attempts={attempts} examDate={profile?.examDate ?? null} plus={plus} />
 
-      {/* COMP2-1 finish: the dated, day-by-day countdown plan — the
-          first thing under the countdown line, at join and at every
-          first run. Renders from the SAVED date + first target cert;
-          the builder (lib/countdownPlan) states what the published
-          pace covers by when, never a predicted score. */}
+      {/* Next-Rep Rail (Block 4 mount): the book's "dashboard" surface
+          is this page — the member's career home. The rail renders at
+          most one guarded recommendation and stays silent otherwise. */}
+      <NextRepRail surface="dashboard" />
+
       <CountdownPlan
         cert={targets[0] ?? null}
         examDate={profile?.examDate ?? null}
         attempts={attempts}
         today={todayMs !== null ? localDayStr(new Date(todayMs)) : null}
       />
-
-      <nav aria-label="My Career sections" className="pickrow" style={{ marginTop: 20 }}>
-        <Link className="chip" href="#my-library">
-          📚 My Library
-        </Link>
-        <Link className="chip" href="#resume-builder">
-          📄 Resume Builder
-        </Link>
-        <Link className="chip" href="#application-support">
-          🎤 Application Support
-        </Link>
-        <Link className="chip" href="#my-record">
-          👤 My Record
-        </Link>
-        <Link className="chip" href="#my-study">
-          📊 My Study
-        </Link>
-        <Link className="chip" href="#professional-record">
-          💼 Your professional record
-        </Link>
-        <Link className="chip" href="#my-dates">
-          🗓️ Dates &amp; my data
-        </Link>
-        <Link className="chip" href="#ask-the-desk">
-          🎓 Talk to Dispatch
-        </Link>
-      </nav>
-
-      <TodaysMission attempts={attempts} examDate={profile?.examDate ?? null} plus={plus} />
-      {/* Next-Rep Rail (Block 4 mount): the book's "dashboard" surface
-          is this page — the member's career home. The rail renders at
-          most one guarded recommendation and stays silent otherwise. */}
-      <NextRepRail surface="dashboard" />
-      <section id="my-library">
-        <h2>📚 My Library</h2>
-        <div className="card">
-          <span className="status">My Library</span>
-          <h3>
-            📚 My Library — licensed to{" "}
-            {profile?.displayName ? `${profile.displayName} (${user.email})` : user.email}
-          </h3>
-          <p className="cite" style={{ marginBottom: 10 }}>
-            Everything here opens only in your account, for your study alone.
-          </p>
-          {owned.length === 0 ? (
-            <p>
-              Nothing purchased yet — and that&apos;s fine. Your free shelf below is already
-              yours: every 15-question sample, the games, and the daily question. Anything you
-              buy lands here — packets permanently, PLUS for its term — with a door straight
-              into it.
-            </p>
-          ) : (
-            <ul className="includes" style={{ marginLeft: 18 }}>
-              {owned.map((e) => {
-                const p = productBySlug(e.productSlug);
-                return (
-                  <li key={e.id}>
-                    <b>{p?.name ?? e.productSlug}</b>
-                    <br />
-                    <span className="cite">
-                      {`Granted ${new Date(e.startsAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })} · `}
-                      {e.expiresAt
-                        ? `Active through ${new Date(e.expiresAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}`
-                        : "Owned — never expires"}
-                      {e.source === "promo" && " · granted in dev mode"}
-                      {e.source === "admin" &&
-                        (auth.comp
-                          ? " · reviewer grant — comp ($0, no charge)"
-                          : " · owner grant — comp ($0, no charge)")}
-                    </span>
-                    {studyLinksFor(e.productSlug).map((l) => (
-                      <span key={l.href + l.label}>
-                        <br />
-                        <Link href={l.href}>{l.label}</Link>
-                      </span>
-                    ))}
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-          {(plus || ownsProduct(owned, "all-access")) && (
-            <p style={{ marginTop: 12 }}>
-              ⭐ <b>Your PLUS Bay:</b>{" "}
-              <Link href="/practice/fi2/sim">Timed Run</Link> ·{" "}
-              <Link href="/qotd/archive">Daily Size-Up archive</Link>
-            </p>
-          )}
-          <p style={{ marginTop: 12 }}>
-            <Link href="/library">
-              Open your full library — search, filters, and favorites →
-            </Link>
-            <br />
-            <Link href="/products">Browse the catalog →</Link>
-          </p>
-        </div>
-        {/* Reviewer-comp profiles only (renders null for everyone
-            else): the fake-persona tools live with the library they
-            walk, under the same honest comp label. */}
-        <CompPersonas />
-        {/* Reviewer-comp profiles only: the First Seven reviewer desk
-            — consent first, then the lifecycle instruments, the
-            public review, and the bug-note channel. */}
-        <ReviewerSection />
-      </section>
-
-      <div className="cards" style={{ marginTop: 24 }}>
-        <section className="card" id="resume-builder">
-          <span className="status">Free for members — live</span>
-          <h3>📄 Resume Builder</h3>
-          <p>
-            Build your fire-service resume on the Desk&apos;s published rubric — a guided
-            outline, turned in to your own private account space — then work the
-            structured self-check and ask for a review: tips and advice grounded in the
-            rubric and your own words, never a hiring prediction. (The resume vault is
-            live in Your professional record below: store the finished resume file —
-            PDF or DOCX — with your cover letters and certificate copies. Your papers,
-            held privately; the Desk doesn&apos;t read them.)
-          </p>
-          <p className="sample-cta">
-            <Link href="/profile/resume">📄 Open the Resume Builder →</Link>
-          </p>
-          <p className="sample-cta">
-            <Link href="/profession/success/resume">📄 Resume &amp; the Application Packet →</Link>
-          </p>
-        </section>
-
-        <section className="card" id="application-support">
-          <span className="status">Free for members — live</span>
-          <h3>🎤 Application Support</h3>
-          <p>
-            The practice application is live: a full fire-service application, judged and
-            corrected field by field, with a practice verdict — missed the list, on the
-            waitlist, or you got an interview. Your private application tracker —
-            department, stage, dates, next step — is live in Your professional record
-            below. The process guidance is live today:
-          </p>
-          <p className="sample-cta">
-            <Link href="/get-hired">🚪 Get Hired — the whole hiring run, door by door →</Link>
-          </p>
-          <p className="sample-cta">
-            <Link href="/profile/practice-application">📝 Practice application — judged &amp; corrected →</Link>
-          </p>
-          <p className="sample-cta">
-            <Link href="/profile/background-packet">🗂️ Background Packet Builder — the real packet, organized →</Link>
-          </p>
-          <p className="sample-cta">
-            <Link href="/profession/success/interviews">🎤 Interviews — the Oral Board →</Link>
-          </p>
-          <p className="sample-cta">
-            <Link href="/profession/success/hiring-road">🛣️ The Road In →</Link>
-          </p>
-        </section>
-      </div>
-
-      {VOUCHER_GRANT_SLUGS.some((slug) => ownsProduct(owned, slug)) && (
-        <div style={{ marginTop: 24 }}>
-          <VoucherCard />
-        </div>
-      )}
-
-      {COMPONENT_KINDS.some((kind) =>
-        COMPONENT_SPECS[kind].grantingSlugs.some((slug) => ownsProduct(owned, slug)),
-      ) && (
-        <div style={{ marginTop: 24 }}>
-          <ShirtCodeCard />
-        </div>
-      )}
 
       <section id="my-study">
         <h2>📊 My Study</h2>
@@ -707,6 +587,11 @@ export default function ProfilePage() {
         <MissDeck />
       </section>
 
+
+        </>
+      )}
+      {openDoor === "professional" && (
+        <>
       <section id="professional-record">
         <h2>💼 Your professional record</h2>
         <ProfessionalRecord />
@@ -719,6 +604,11 @@ export default function ProfilePage() {
         <InterviewHistory />
       </section>
 
+
+        </>
+      )}
+      {openDoor === "record" && (
+        <>
       <section id="my-record">
         <h2>👤 My Record</h2>
         <form className="card" onSubmit={onSave}>
@@ -772,6 +662,11 @@ export default function ProfilePage() {
         </form>
       </section>
 
+
+        </>
+      )}
+      {openDoor === "dates" && (
+        <>
       <section id="my-dates">
         <h2>🗓️ Dates &amp; my data</h2>
       <div className="cards" style={{ marginTop: 24 }}>
@@ -779,44 +674,39 @@ export default function ProfilePage() {
       </div>
       </section>
 
-      <div id="ask-the-desk">
-        <AskTheDesk />
-      </div>
 
-      <SocialFollow variant="section" />
+      <DeleteAccount />
+        </>
+      )}
+      {openDoor === "membership" && (
+        <>
+      <PlusCodeCard />
 
-      {!plus && (
-        <div className="card" style={{ borderTop: "8px solid var(--amber)", marginTop: 24 }}>
-          <span className="status">Upgrade</span>
-          <h3>You&apos;re a {label === "PAID MEMBER" ? "packet owner" : "Free Member"} — go PLUS</h3>
-          <p>
-            PLUS unlocks the PLUS games (Lookup Racer in the Desk app, plus the Training Lab&apos;s word games — two fire-code crosswords and a daily word search — same PLUS account), the
-            puzzle and <Link href="/qotd/archive">Daily Size-Up archives</Link>, and the full FI-II Exam Bank flashcard deck — and takes 10% off Guides, Exam Systems, and the Career Track while you&apos;re a member.
-            Pick a term; the rate is locked for the whole term.
-          </p>
-          <div className="cards" style={{ marginTop: 16 }}>
-            {(["plus-3mo", "plus-6mo", "plus-1yr"] as const).map((slug) => {
-              const p = productBySlug(slug)!;
-              return (
-                <div key={slug} className="card acc-ff1">
-                  <h3 style={{ fontSize: "1.05rem" }}>{p.name.replace("Prevention Desk PLUS — ", "")}</h3>
-                  <p>
-                    <span className="price">{money(p.price)}</span>
-                  </p>
-                  <div style={{ marginTop: 10 }}>
-                    <BuyButton product={p} />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-          <p className="cite" style={{ marginTop: 14 }}>
-            <b>Licensed to you alone.</b> Your purchase is for one person&apos;s study — it lands
-          in your account library for online study only. No downloads, no sharing, no shared
-          logins. (Crew packs: one seat per person, as labeled.)
-          </p>
+      {VOUCHER_GRANT_SLUGS.some((slug) => ownsProduct(owned, slug)) && (
+        <div style={{ marginTop: 24 }}>
+          <VoucherCard />
         </div>
       )}
+
+
+      {COMPONENT_KINDS.some((kind) =>
+        COMPONENT_SPECS[kind].grantingSlugs.some((slug) => ownsProduct(owned, slug)),
+      ) && (
+        <div style={{ marginTop: 24 }}>
+          <ShirtCodeCard />
+        </div>
+      )}
+
+
+        </>
+      )}
+
+      {/* Reviewer-only surfaces, as on main: they render null for
+          everyone else, and live with the library they walk. */}
+      <CompPersonas />
+      <ReviewerSection />
+
+      <SocialFollow variant="section" />
 
       {mode === "dev" && (
         <div className="card" style={{ marginTop: 24, borderTopColor: "var(--slate)" }}>
@@ -845,7 +735,7 @@ export default function ProfilePage() {
         </div>
       )}
 
-      <DeleteAccount />
+
     </section>
   );
 }

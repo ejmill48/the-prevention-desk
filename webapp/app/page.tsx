@@ -610,7 +610,7 @@ export default function Home() {
           <h3>🏢 Buying for a crew?</h3>
           <p>
             Crew packs from $58.90 a seat — departments &amp; academies.{" "}
-            <Link href="/products#crew">See crew packs →</Link>
+            <Link href="/departments">See Departments &amp; Crews →</Link>
           </p>
         </article>
         <p style={{ maxWidth: 680, color: "var(--slate)", marginTop: 16 }}>

@@ -79,12 +79,22 @@ import { OPEN_DISPATCH_EVENT } from "@/lib/dispatch-door";
  *    stand-down (FC-08) — ChromeNav, FooterChrome and the analytics
  *    loader all render nothing there, in render code; a tutor tab
  *    is member commerce chrome and stands down with them.
- *  - /profile (exact): the full embedded <AskTheDesk /> already IS
- *    the tutor on that page. Mounting a second live instance would
- *    split one conversation across two independent panels (separate
- *    turns, usage and history state). The tab therefore renders
- *    there as a plain in-page anchor to #ask-the-desk — same door,
- *    one instance, native anchor scroll, no panel.
+ *  - /profile (exact): DOORS BRANCH 4 RULING (Nov 2, 2026) — the
+ *    floating tab STANDS DOWN here (its button is not rendered).
+ *    The tab's own render code never actually rendered an in-page
+ *    anchor on /profile despite the older comment above claiming
+ *    it did; it rendered the floating tab button. After Doors
+ *    branch 1, /profile's single Talk to Dispatch door is the
+ *    existing DispatchDoor, which opens this same drawer via the
+ *    pd:open-dispatch event. The listener and the drawer below
+ *    still render on /profile, so the door works and there is
+ *    exactly one door and one tutor instance on the page. On
+ *    main alone (embedded panel still on /profile), suppressing
+ *    the tab leaves the embedded panel as the tutor face and
+ *    the drawer is never opened there, so no conversation is
+ *    split. Subroutes (/profile/resume, etc.) still get the tab,
+ *    because the DispatchDoor door lives only on the /profile
+ *    index, not on the subroutes.
  *  - Auth routes (/login, /signup, /forgot-password,
  *    /reset-password, /account-deleted, /auth/*): transient
  *    credential surfaces, not study pages. For a signed-out visitor
@@ -162,8 +172,12 @@ export default function HoverTutor() {
     tabRef.current?.focus();
   };
 
+  // Doors branch 4: tab stands down on the /profile index only.
+  const isProfile = pathname === "/profile";
+
   return (
     <>
+      {!isProfile && (
       <button
         ref={tabRef}
         type="button"
@@ -182,6 +196,7 @@ export default function HoverTutor() {
         </span>
         <span className="tutor-tab-label">Talk to Dispatch</span>
       </button>
+      )}
 
       {mounted && (
         <>

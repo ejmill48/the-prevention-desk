@@ -144,6 +144,12 @@ export const PRODUCTS: Product[] = [
     slug: "guides-bundle",
     name: "Guides Bundle — Inspector I + II Study Guides",
     kind: "bundle",
+    // Change 3 proof case (Nov 3, 2026): this bundle's includes name the
+    // Fire Inspector I Study Guide + Flashcards first, so it also renders
+    // in the FI1 track section on /products. Its bundles-shelf placement
+    // is unchanged (kind shelf still lists it); the track card carries no
+    // slug anchor (bundle-kind rule), so the shelf card stays canonical.
+    attachTo: ["fi1"],
     price: 98,
     list: 118,
     blurb: "Both ICC inspector study guides together — the first rung and the senior ICC inspector credential, one price.",
@@ -619,6 +625,16 @@ export function productsForCert(cert: CertSlug): Product[] {
   // their launch gate opens — the catalog still resolves them by slug so
   // the webhook/checkout plumbing can be wired ahead of the gate.
   return PRODUCTS.filter((p) => p.cert === cert && !p.gated);
+}
+
+/** Change 3 (Nov 3, 2026): /products track-section set — the cert's own
+ *  products (productsForCert, unchanged) PLUS ungated products attached
+ *  to this cert via attachTo, in catalog order, each slug once. Cert
+ *  pages keep using productsForCert, so their sets do not change. */
+export function productsForTrackSection(cert: CertSlug): Product[] {
+  return PRODUCTS.filter(
+    (p) => !p.gated && (p.cert === cert || p.attachTo?.includes(cert)),
+  );
 }
 
 export function money(n: number): string {

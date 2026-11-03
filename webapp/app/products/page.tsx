@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { CERT_ORDER, CERTS } from "@/lib/certs";
-import { PRODUCTS, isCfiSaleFenced, money, productBySlug, productsForCert } from "@/lib/products";
+import { PRODUCTS, isCfiSaleFenced, money, productBySlug, productsForTrackSection } from "@/lib/products";
 import type { Product } from "@/lib/types";
 import BuyButton from "@/components/BuyButton";
 import RefundShortForm from "@/components/RefundShortForm";
@@ -544,10 +544,11 @@ export default async function ProductsPage({
             </p>
           )}
           <div className="cards">
-            {productsForCert(slug).map((p) => (
-              // Bundle-kind cards here (the Exam Room Kits) render again
-              // on the bundles shelf, which carries their slug anchor
-              // (Link Sweep F-4) — suppress the duplicate id here.
+            {productsForTrackSection(slug).map((p) => (
+              // Bundle-kind cards here (the Exam Room Kits, and any
+              // Change 3 attachment) render again on the bundles shelf,
+              // which carries their slug anchor (Link Sweep F-4) —
+              // suppress the duplicate id here.
               <ProductCard key={p.slug} product={p} accent={`acc-${slug}`} chip={false} anchor={p.kind !== "bundle"} />
             ))}
           </div>

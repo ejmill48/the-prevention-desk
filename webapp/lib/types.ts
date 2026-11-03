@@ -162,6 +162,13 @@ export interface Product {
   plusPrice?: number;
   /** Cert this product belongs to, for per-cert items. */
   cert?: CertSlug;
+  /** Change 3 (Nov 3, 2026): optional multi-attach — additional cert
+   *  track sections on /products where this product also renders, IN
+   *  ADDITION to its cert section (if any) and its kind shelf. Existing
+   *  placements are unchanged; the attachment renders with the existing
+   *  product card and BuyButton (same link destination as its canonical
+   *  placement). Gated products never render via attachment. */
+  attachTo?: CertSlug[];
   /** PLUS terms only: length of the term in days. */
   termDays?: number;
   /** Buy-decision delivery note, printed on the product card (e.g. the

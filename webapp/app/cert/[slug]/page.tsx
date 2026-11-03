@@ -241,6 +241,7 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
         label="On this desk"
         doors={[
           { href: "#bank", label: "Practice questions" },
+          { href: "#pretest", label: "Pre-test" },
           ...(bank.length > 0 && STUDY_PLAN_LIVE.has(slug) ? [{ href: "#plan", label: "Study plan" }] : []),
           { href: "#practicals", label: "Practicals" },
           { href: "#lab", label: "Lab on this pathway" },
@@ -294,6 +295,40 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
         {cert.blueprintNote && (
           <p className="cite" style={{ marginTop: 12, maxWidth: 680 }}>
             {cert.blueprintNote}
+          </p>
+        )}
+      </section>
+
+      {/* Doors branch 7 (Eric, Nov 2): pre-test beside the teaching
+          material — the bank above is what the desk teaches; this
+          door tests it before the study plan. It reuses the existing
+          free sample practice for this desk, which grades on the
+          spot and shows a per-domain score at the end. No new
+          scoring model is introduced here. */}
+      <section id="pretest">
+        <h2>🧠 Pre-test — try this desk first</h2>
+        <p className="lede">
+          Before the study plan, take the desk&apos;s free sample practice and see
+          your per-domain score at the end — the areas above, as you answered
+          them, not as a prediction of any exam result.
+        </p>
+        <p>
+          <Link className="doorlink" href={`/practice/${slug}`}>
+            Take the {cert.short} pre-test →
+          </Link>
+        </p>
+        {slug === "fi1" ? (
+          <p>
+            Fire Inspector I also has a diagnostic:{" "}
+            <Link className="doorlink" href="/diagnostic">
+              The Fire Inspector I Readiness Check
+            </Link>{" "}
+            (an enrolled program; the free mini-check runs for anyone).
+          </p>
+        ) : (
+          <p className="fine">
+            A dedicated diagnostic report for this desk, beyond the sample&apos;s
+            per-domain score, is still completing — it is not claimed here.
           </p>
         )}
       </section>

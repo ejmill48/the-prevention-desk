@@ -54,7 +54,6 @@ import type { WhyEntry } from "@/lib/whyround-data";
 import { isIBCItem } from "@/lib/ibc";
 import RunAutopsy from "@/components/RunAutopsy";
 import ScoreInterpretation from "@/components/ScoreInterpretation";
-import DispatchDoor from "@/components/DispatchDoor";
 
 type Props =
   | {
@@ -1471,10 +1470,6 @@ export default function QuizEngine(props: Props) {
             cert={cert}
           />
         )}
-        {/* FORK-7 W-3: results-screen door, at the head of the
-            per-question review (brief: files/FORK-7 Dispatch Doors -
-            Build Brief - 2026-10-21.md). */}
-        <DispatchDoor />
         <h4 className="review-h">Review</h4>
         {result.mode === "sample" && ready && !user && (
           <p className="tutor-note">
@@ -1615,10 +1610,6 @@ export default function QuizEngine(props: Props) {
             ↻ Start over — throw this run away
           </button>
         </p>
-        {/* FORK-7 W-2: the pause boundary — a Dispatch door at the
-            pick-it-back-up decision point (brief: files/FORK-7
-            Dispatch Doors - Build Brief - 2026-10-21.md). */}
-        <DispatchDoor />
       </div>
     );
   }
@@ -1953,11 +1944,6 @@ export default function QuizEngine(props: Props) {
         </p>
       )}
       {submitError && <p className="form-error">{submitError}</p>}
-      {/* FORK-7 W-1: the session-foot door — present from question 1
-          at the foot of the session card, below the work, never over
-          it (brief: files/FORK-7 Dispatch Doors - Build Brief -
-          2026-10-21.md). */}
-      <DispatchDoor />
     </div>
   );
 }

@@ -1488,7 +1488,7 @@ function mergeCompoundNumbersSpans(toks: NumberTokenSpan[]): NumberTokenSpan[] {
       if (scale === "hundred" || scale === "hundredth") {
         const base = v * 100;
         if (scale === "hundredth") return { v: base, end: i + 2, closed: true, literal: false };
-        let j = i + 2;
+        const j = i + 2;
         if (filtered[j]?.t === "and") {
           const tail = parseTail(j + 1, true);
           if (tail) return { v: base + tail.v, end: tail.end, closed: false, literal: false };

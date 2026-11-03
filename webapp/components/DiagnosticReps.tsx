@@ -362,7 +362,7 @@ export default function DiagnosticReps() {
               ))}
               {cur.route === "table" ? (
                 <div>
-                  <span>Did you read the table's footnotes first? </span>
+                  <span>Did you read the table&apos;s footnotes first? </span>
                   {([true, false] as const).map((v) => (
                     <button
                       key={String(v)}

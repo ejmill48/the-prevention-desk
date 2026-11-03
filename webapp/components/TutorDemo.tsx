@@ -14,7 +14,7 @@ export default function TutorDemo() {
         Every packet comes with a tutor that teaches only from the Desk&apos;s own questions,
         guides, and glossary — it shows the code section behind every answer wherever a code section governs, re-reads your Desk
         Check after each run, and speaks in pace, never promises. Free members get a taste.
-        Owners get a tutor for their exam. PLUS gets the full coach. The live tutor switches on at launch — until then, the recorded demo and today's explained question are open to everyone.
+        Owners get a tutor for their exam. PLUS gets the full coach. The live tutor switches on at launch — until then, the recorded demo and today&apos;s explained question are open to everyone.
       </p>
       <div className="tutor-demo" aria-label="Recorded example of a tutor conversation">
         <p className="tutor-tag">▶ Recording — a sample exchange, not a live chat</p>

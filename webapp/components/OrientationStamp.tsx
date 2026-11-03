@@ -56,7 +56,7 @@ export default function OrientationStamp({ edition }: { edition: 2021 | 2024 }) 
     return (
       <p>
         <strong>Recorded — Early Training complete</strong> (
-        {new Date(stampedAt).toLocaleDateString()}). That stamp is the sprint's first
+        {new Date(stampedAt).toLocaleDateString()}). That stamp is the sprint&apos;s first
         recorded event, and the drill stack reads it.
       </p>
     );
@@ -65,7 +65,7 @@ export default function OrientationStamp({ edition }: { edition: 2021 | 2024 }) 
     <div>
       <p>
         Worked through the whole module — the class, the practice, the layout, and
-        test day? Stamp it. The stamp is the sprint's first
+        test day? Stamp it. The stamp is the sprint&apos;s first
         recorded event — your own attestation that the map is built, and the drill stack
         reads it.
       </p>

@@ -91,21 +91,21 @@ export default function HelpingABrotherPage() {
           </p>
           <p>
             <i>
-              "You&apos;ve seemed different the last few shifts, and I wanted to ask how
-              you&apos;re actually doing."
+              &quot;You&apos;ve seemed different the last few shifts, and I wanted to ask how
+              you&apos;re actually doing.&quot;
             </i>
           </p>
           <p>
             <i>
-              "I&apos;ve noticed you&apos;ve gone quiet lately. I&apos;m not going
-              anywhere — what&apos;s been going on?"
+              &quot;I&apos;ve noticed you&apos;ve gone quiet lately. I&apos;m not going
+              anywhere — what&apos;s been going on?&quot;
             </i>
           </p>
           <p>
             What not to say, from the same guidance: don&apos;t debate the value of
-            life, don&apos;t minimize what they&apos;re carrying ("others have it
-            worse" has never once helped), don&apos;t use guilt — not "think of your
-            family" — and don&apos;t build judgment into the question. Let them talk.
+            life, don&apos;t minimize what they&apos;re carrying (&quot;others have it
+            worse&quot; has never once helped), don&apos;t use guilt — not &quot;think of your
+            family&quot; — and don&apos;t build judgment into the question. Let them talk.
             Let silences be silences. You are opening a door, not winning an argument.
           </p>
         </article>
@@ -116,14 +116,14 @@ export default function HelpingABrotherPage() {
           <h2>Asking the direct question</h2>
           <p>
             If what you&apos;re hearing worries you — if suicide is anywhere in the
-            picture — ask it directly and plainly: <b>"Are you thinking about
-            suicide?"</b> People hesitate because they fear putting the idea in
+            picture — ask it directly and plainly: <b>&quot;Are you thinking about
+            suicide?&quot;</b> People hesitate because they fear putting the idea in
             someone&apos;s head. That fear is answered in AFSP&apos;s published
             guidance, and the answer is no: asking directly will not put the idea in
             their head or push them into action — and often, they&apos;ll be relieved
             someone cares enough to hear about it, and that someone else said the word
-            first. Ask without a verdict folded into the wording — not "you&apos;re not
-            thinking of doing something stupid, are you?" — and then listen to the
+            first. Ask without a verdict folded into the wording — not &quot;you&apos;re not
+            thinking of doing something stupid, are you?&quot; — and then listen to the
             answer without flinching from it.
           </p>
           <p>

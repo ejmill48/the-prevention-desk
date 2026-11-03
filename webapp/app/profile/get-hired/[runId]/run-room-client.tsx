@@ -201,7 +201,7 @@ export default function RunRoomClient({ runId }: { runId: string }) {
             </ul>
             <p style={{ color: "var(--slate)", marginTop: 10 }}>
               Read first: departments disqualify people for skipping this block — so does the scale.
-              A gate you don't meet caps your final band at Band 2, whatever the points say.
+              A gate you don&apos;t meet caps your final band at Band 2, whatever the points say.
             </p>
           </div>
         </section>

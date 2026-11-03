@@ -404,13 +404,13 @@ export default function OralBoardRecorder() {
         <button type="button" className="gbtn alt" onClick={hearQuestion}>
           🔊 Hear the question
         </button>{" "}
-        <span className="cite">The question is always shown as text — nothing is carried by audio alone. The spoken question uses your own device's voice — the Desk's recorded question audio isn't here yet.</span>
+        <span className="cite">The question is always shown as text — nothing is carried by audio alone. The spoken question uses your own device&apos;s voice — the Desk&apos;s recorded question audio isn&apos;t here yet.</span>
       </p>
 
       {denied && phase === "ready" && (
         <p role="alert">
           The microphone is off for this site. Nothing was recorded. To record, allow microphone
-          access in your browser's site settings, then press Record — or keep working the{" "}
+          access in your browser&apos;s site settings, then press Record — or keep working the{" "}
           <a href="#practice-set">text practice set</a> below; it is the same twelve questions.
         </p>
       )}

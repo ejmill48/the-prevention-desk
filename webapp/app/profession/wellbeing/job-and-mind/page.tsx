@@ -57,7 +57,7 @@ export default function JobAndMindPage() {
           This page explains, in plain language, why this work weighs what it weighs. It
           teaches noticing — in yourself and in each other — and it points at the systems
           built for exactly this. It does not diagnose anything, and nothing on it is a
-          checklist for deciding what you or anyone else "has." A change you notice is
+          checklist for deciding what you or anyone else &quot;has.&quot; A change you notice is
           information, not a verdict.
         </p>
       </section>
@@ -75,7 +75,7 @@ export default function JobAndMindPage() {
             what a person actually carries.
           </p>
           <p>
-            That framing matters because it changes what "handling it" means. A single
+            That framing matters because it changes what &quot;handling it&quot; means. A single
             incident can be an event; a pile is a condition of the work itself — which is
             why the support systems on the{" "}
             <Link href="/profession/wellbeing/support-systems">Support Systems</Link> page

@@ -536,7 +536,7 @@ export default function DiagnosticRunner() {
               ))}
               {item.route === "table" ? (
                 <div>
-                  <span>Did you read the table's footnotes before answering? </span>
+                  <span>Did you read the table&apos;s footnotes before answering? </span>
                   {([true, false] as const).map((v) => (
                     <button
                       key={String(v)}

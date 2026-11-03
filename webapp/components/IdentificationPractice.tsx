@@ -185,14 +185,14 @@ export default function IdentificationPractice() {
           <strong>
             {correct} of {answered} named so far
           </strong>{" "}
-          ({PROMPTS.length} prompts). The misses are the map's thin spots — they are what
+          ({PROMPTS.length} prompts). The misses are the map&apos;s thin spots — they are what
           the drill stack is for.
         </p>
       ) : null}
       <h3>Chapter-Map Blank-Out</h3>
       <p>
-        The §6 drill, in its Day 1 form: say each chapter's subject from memory — out
-        loud or on paper — then reveal and mark yourself honestly. The Blank-Out's
+        The §6 drill, in its Day 1 form: say each chapter&apos;s subject from memory — out
+        loud or on paper — then reveal and mark yourself honestly. The Blank-Out&apos;s
         second half, timed lookups using only the map, runs in the Rep Loop, where every
         set starts from your chapter hypothesis.
       </p>

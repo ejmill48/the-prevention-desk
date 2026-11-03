@@ -302,7 +302,7 @@ export default function MissDeck() {
                 ⬇ Export the pile for Anki (.txt)
               </button>{" "}
               <span style={{ color: "var(--slate)" }}>
-                One-way: your missed questions with their SOURCE CHECK citations, for Anki's
+                One-way: your missed questions with their SOURCE CHECK citations, for Anki&apos;s
                 text import. The scheduling stays here.
               </span>
             </p>

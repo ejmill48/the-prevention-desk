@@ -26,7 +26,7 @@ export default function DiagnosticPage() {
       <h1>Fire Inspector I Readiness Check — 66 Sprint</h1>
       <p>
         Find it quick. That is the first rung, and this is where it gets measured: sixty
-        questions in Exam 66's shape, worked the way you will work them on exam day, with
+        questions in Exam 66&apos;s shape, worked the way you will work them on exam day, with
         every lookup timed. What comes back is a pace profile — your median time on the
         questions you got right, the sections where the minutes went, and the fix your own
         numbers prescribe.

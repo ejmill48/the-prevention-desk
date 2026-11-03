@@ -726,9 +726,9 @@ export default function Home() {
         </div>
       </section>
       <section>
-        <h2>For the whole family</h2>
+        <h2>Fire Education</h2>
         <div className="doorgrid">
-          <Link className="door" href="/start-here/kids-corner"><b>🧒 Kids Corner</b><span>The Fire Prevention Division of The Prevention Desk — the free public shelf: Start Here pathways for adults, and the Kids Corner family room — lessons, stories, games and the library, free for families. Nothing there is ever sold.</span></Link>
+          <Link className="door" href="/fire-education"><b>🔥 Fire Education</b><span>Kids Corner — its one home — plus Fire Prevention Week documents and hand-outs. The free public shelf for families. Nothing there is ever sold.</span></Link>
         </div>
       </section>
 

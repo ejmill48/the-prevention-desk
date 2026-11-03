@@ -633,6 +633,11 @@ export default async function ProductsPage({
 
       <section style={{ paddingTop: 44, borderTop: "1px solid var(--line)" }}>
         <h2 id="crew">Crews &amp; cohorts</h2>
+        <p className="lede" style={{ marginBottom: 12 }}>
+          Crew buying lives behind the Departments &amp; Crews door:{" "}
+          <Link href="/departments">Go to Departments &amp; Crews →</Link>{" "}
+          The crew packs below remain the checkout shelf reached from that door.
+        </p>
         {/* Copy pass (Phases 3/20, Oct 23, 2026): this block shipped as one
             ~340-word paragraph — a wall a cold reader cannot scan. Split at
             its own sentence boundaries into four short paragraphs; every

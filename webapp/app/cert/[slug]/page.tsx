@@ -243,6 +243,7 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
           { href: "#bank", label: "Practice questions" },
           ...(bank.length > 0 && STUDY_PLAN_LIVE.has(slug) ? [{ href: "#plan", label: "Study plan" }] : []),
           { href: "#practicals", label: "Practicals" },
+          ...(slug === "ff1" ? [{ href: "#hazmat", label: "HazMat" }] : []),
           { href: "#lab", label: "Lab on this pathway" },
           { href: "#dispatch", label: "Ask the Desk" },
           /* Homepage/FI-1 v2 adoption (Eric, Oct 24, 2026 — "chip out, as
@@ -275,6 +276,31 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
           📰 The Code Watch — exam and code changes, dated as they land →
         </Link>
       </p>
+
+      {slug === "ff1" && (
+        <section id="hazmat" style={{ paddingTop: 22 }}>
+          <h2>HazMat — under Firefighter I</h2>
+          <p>
+            HazMat lives here, under Firefighter I. The HazMat desks are
+            reached from this desk — not from a standalone homepage door.
+          </p>
+          <p>
+            <Link className="doorlink" href="/cert/hazmat-awareness">
+              HazMat Awareness →
+            </Link>
+            {", "}
+            <Link className="doorlink" href="/cert/hazmat-operations">
+              HazMat Operations →
+            </Link>
+          </p>
+          <p>
+            Awareness carries Practicals, its Test Day page, and the
+            Emergency Response Guidebook (ERG) drill. Operations
+            practicals and test-day support are still in development,
+            and both desks&apos; paid packets are in development.
+          </p>
+        </section>
+      )}
 
       <section id="bank">
         <h2>What the bank covers</h2>

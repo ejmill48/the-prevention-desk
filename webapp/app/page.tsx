@@ -277,6 +277,7 @@ export default function Home() {
           <Link className="door" href="/lab"><b>🧪 Training Lab</b><span>Hands-on drills — SCBA (self-contained breathing apparatus), hose, ladders, and the size-up trainer.</span></Link>
           <Link className="door" href="/flashcards"><b>🃏 Flashcards</b><span>Six starter decks, one per track — flip them right here.</span></Link>
           <Link className="door" href="/calculators"><b>🧮 Run the Numbers</b><span>Code calculators for the math the exams actually test.</span></Link>
+          <Link className="door" href="/test-your-knowledge"><b>🧠 TEST YOUR KNOWLEDGE</b><span>Practice, diagnostics, labs, and calculators — the tools, in one place.</span></Link>
           <ProfileDoorLink className="door" href="/profile#ask-the-desk"><b>💬 Talk to Dispatch</b><span>The tutor — grounded in the Desk&apos;s own reviewed material.</span></ProfileDoorLink>
           <Link className="door" href="/practicals"><b>🧰 Practicals</b><span>Skill sheets for the hands-on stations, station by station.</span></Link>
           <Link className="door" href="/app/"><b>📱 Get the App</b><span>The Desk in your pocket — works offline.</span></Link>

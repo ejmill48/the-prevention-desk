@@ -61,7 +61,30 @@ export default function GuidedBreathingTool() {
   });
   const audioCtx = useRef<AudioContext | null>(null);
   const soundOnRef = useRef(false);
-  soundOnRef.current = soundOn;
+  useEffect(() => {
+    soundOnRef.current = soundOn;
+  }, [soundOn]);
+
+  // Render reads the engine through this state mirror: every engine
+  // mutation below (pace loop, start, pause, reset, choosePattern) is
+  // paired with syncEngineView() in the same breath, and each of those
+  // paths already schedules a render, so a render always observes the
+  // engine exactly as of its last mutation.
+  const [engineView, setEngineView] = useState({
+    phaseIdx: 0,
+    phaseElapsedAtPause: 0,
+    startedAt: 0,
+    cycles: 0,
+  });
+  const syncEngineView = () => {
+    const e = engine.current;
+    setEngineView({
+      phaseIdx: e.phaseIdx,
+      phaseElapsedAtPause: e.phaseElapsedAtPause,
+      startedAt: e.startedAt,
+      cycles: e.cycles,
+    });
+  };
 
   const pattern = PATTERNS.find((p) => p.id === patternId) ?? PATTERNS[0];
 
@@ -99,8 +122,7 @@ export default function GuidedBreathingTool() {
   }
 
   function phaseElapsedMs(now: number): number {
-    const e = engine.current;
-    return e.phaseElapsedAtPause + (running ? now - e.startedAt : 0);
+    return engineView.phaseElapsedAtPause + (running ? now - engineView.startedAt : 0);
   }
 
   // The pace loop — advances phases while running. Runs always; acts only
@@ -131,6 +153,7 @@ export default function GuidedBreathingTool() {
         playCue(pat.phases[idx].kind);
       }
       firstTick = false;
+      syncEngineView();
       setNowMs(Date.now());
     }, 100);
     return () => window.clearInterval(iv);
@@ -141,6 +164,7 @@ export default function GuidedBreathingTool() {
     const e = engine.current;
     const now = Date.now();
     e.startedAt = now;
+    syncEngineView();
     setNowMs(now);
     setRunning(true);
   }
@@ -149,6 +173,7 @@ export default function GuidedBreathingTool() {
     const e = engine.current;
     const now = Date.now();
     e.phaseElapsedAtPause = e.phaseElapsedAtPause + (now - e.startedAt);
+    syncEngineView();
     setRunning(false);
   }
 
@@ -158,6 +183,7 @@ export default function GuidedBreathingTool() {
     e.phaseElapsedAtPause = 0;
     e.cycles = 0;
     e.startedAt = Date.now();
+    syncEngineView();
     setRunning(false);
     setTick((t) => t + 1);
   }
@@ -168,11 +194,12 @@ export default function GuidedBreathingTool() {
     e.phaseIdx = 0;
     e.phaseElapsedAtPause = 0;
     e.cycles = 0;
+    syncEngineView();
     setRunning(false);
     setTick((t) => t + 1);
   }
 
-  const phase = pattern.phases[engine.current.phaseIdx];
+  const phase = pattern.phases[engineView.phaseIdx];
   const elapsed = phaseElapsedMs(nowMs);
   const frac = Math.min(1, elapsed / (phase.seconds * 1000));
   const secondsLeft = Math.max(1, phase.seconds - Math.floor(elapsed / 1000));
@@ -249,13 +276,13 @@ export default function GuidedBreathingTool() {
             />
           </div>
           <p aria-live="polite" style={{ fontSize: "1.5rem", fontWeight: 700, margin: "8px 0 2px" }}>
-            {running || engine.current.phaseElapsedAtPause > 0 ? phase.label : "Ready when you are"}
+            {running || engineView.phaseElapsedAtPause > 0 ? phase.label : "Ready when you are"}
           </p>
           <p style={{ color: "var(--slate)", margin: "0 0 4px" }} aria-hidden="true">
-            {running || engine.current.phaseElapsedAtPause > 0 ? `${secondsLeft}` : pattern.phases.map((p) => p.seconds).join(" · ")}
+            {running || engineView.phaseElapsedAtPause > 0 ? `${secondsLeft}` : pattern.phases.map((p) => p.seconds).join(" · ")}
           </p>
           <p style={{ color: "var(--slate)", fontSize: ".9rem" }}>
-            Round {engine.current.cycles + (running || engine.current.phaseElapsedAtPause > 0 ? 1 : 0)} · go as long as
+            Round {engineView.cycles + (running || engineView.phaseElapsedAtPause > 0 ? 1 : 0)} · go as long as
             it&apos;s useful, stop whenever it isn&apos;t
           </p>
           <div
@@ -273,7 +300,7 @@ export default function GuidedBreathingTool() {
           </div>
           <div className="noprint" style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
             <button type="button" className="btn" onClick={running ? pause : start}>
-              {running ? "Pause" : engine.current.phaseElapsedAtPause > 0 ? "Keep going" : "Start"}
+              {running ? "Pause" : engineView.phaseElapsedAtPause > 0 ? "Keep going" : "Start"}
             </button>
             <button type="button" className="btn" onClick={reset}>
               Reset

@@ -7,7 +7,7 @@
   "stem": "Under the principle of unity of command, each firefighter:",
   "options": [
    "Reports to and receives assignments from one designated supervisor",
-   "Reports directly to the incident commander at all times",
+   "Reports directly to the incident commander at all times, bypassing the company officer",
    "May take assignments from any officer on the fireground",
    "Chooses assignments based on seniority"
   ],
@@ -26,7 +26,7 @@
   "options": [
    "Unlimited, provided radios are available",
    "One to two firefighters",
-   "Ten to fifteen people",
+   "Ten to fifteen people, which is manageable when the crew is experienced",
    "Three to seven people, with five considered optimal"
   ],
   "answerIndex": 3,
@@ -43,7 +43,7 @@
   "stem": "A firefighter working inside a structure becomes disoriented and low on air. The correct radio transmission is to:",
   "options": [
    "Activate the PASS device and stop communicating",
-   "Leave the building first and report in person at the command post",
+   "Leave the building first and report in person at the command post, conserving the radio channel for command traffic",
    "Transmit a \"mayday,\" then give location, unit, name, assignment/air status, and what is needed",
    "Wait quietly to conserve air until the company officer calls"
   ],
@@ -60,7 +60,7 @@
   "subsection": null,
   "stem": "A personnel accountability system at a working fire exists primarily so that:",
   "options": [
-   "Mutual-aid companies can be billed accurately",
+   "Mutual-aid companies can be billed accurately for their time on scene, which is why every company checks in on arrival at the fire that day",
    "The incident commander knows who is on scene, where they are assigned, and can verify everyone is out when conditions change",
    "Apparatus inventories can be completed",
    "Overtime hours can be calculated after the incident"
@@ -98,7 +98,7 @@
   "options": [
    "Ten-codes are prohibited by federal radio law",
    "Plain language is understood across agencies at mutual-aid incidents, where ten-code meanings differ from department to department",
-   "Radios transmit words more clearly than numbers",
+   "Radios transmit words more clearly than numbers, and a spoken word is harder to mishear than a spoken number on a noisy fireground channel",
    "Clear text allows firefighters to talk faster"
   ],
   "answerIndex": 1,
@@ -115,7 +115,7 @@
   "stem": "The first-arriving officer's initial radio report should include:",
   "options": [
    "Confirmation of the address, a brief description of the conditions found, the action being taken, and whether command is established",
-   "A complete list of every apparatus responding on the alarm",
+   "A complete list of every apparatus responding on the alarm, with the staffing of each company as it leaves its quarters for the scene",
    "The names of all occupants believed to be inside",
    "An estimated dollar loss for the incident"
   ],
@@ -133,7 +133,7 @@
   "stem": "Declaring \"emergency traffic\" on the radio means:",
   "options": [
    "The channel is being recorded for training",
-   "Only the incident commander may transmit for the rest of the incident",
+   "Only the incident commander may transmit for the rest of the incident, and all companies stay off the channel entirely",
    "All non-urgent transmissions stop so a priority safety message can be delivered and heard",
    "All companies must switch to a different tactical channel"
   ],
@@ -150,7 +150,7 @@
   "subsection": null,
   "stem": "A firefighter who is unclear about an assignment received at a working incident should get clarification by:",
   "options": [
-   "Going directly to the incident commander so nothing is lost in relay",
+   "Going directly to the incident commander so nothing is lost in relay, even if the officer is busy elsewhere",
    "Asking the company officer — the immediate supervisor who issued the assignment",
    "Asking whichever officer happens to be nearest",
    "Waiting until the assignment becomes obvious from watching other crews"
@@ -168,7 +168,7 @@
   "subsection": null,
   "stem": "Repeating an assignment back to the officer who gave it (\"Engine 2, copy — advancing the line to the second floor\") is a required communication habit because the repeat-back:",
   "options": [
-   "Fills radio airtime so no other crew transmits over the assignment",
+   "Fills radio airtime so no other crew transmits over the assignment, keeping the channel occupied until the work starts",
    "Is only a courtesy and may be skipped when the fireground is busy",
    "Transfers responsibility for the assignment to the officer",
    "Confirms the message was received and understood as intended, and exposes any misunderstanding before crews act on it"
@@ -207,7 +207,7 @@
    "A written incident action plan before any transfer can occur",
    "Only the number of apparatus on scene",
    "A briefing covering current conditions, actions taken and under way, and resources committed and still needed — and the transfer is announced so all companies know who commands",
-   "A verbal transfer only after the incident is fully stabilized"
+   "A verbal transfer only after the incident is fully stabilized, with the written plan to follow when the incident is over and the companies have gone back in service that day or the next"
   ],
   "answerIndex": 2,
   "explanation": "Transfer of command is a handoff of a moving incident: without the conditions-actions-needs picture, the incoming commander starts from zero while crews keep working on the old plan. The announcement matters as much as the briefing — companies must know whose orders govern and whose voice declares emergencies on the channel. Transfers happen mid-incident by design (D), and a formal written plan is a larger-incident tool, not the precondition for a working briefing (A).",
@@ -222,7 +222,7 @@
   "subsection": null,
   "stem": "The fire tetrahedron adds which element to the traditional fire triangle of heat, fuel, and oxygen?",
   "options": [
-   "A continuous water supply",
+   "A continuous water supply maintained at the fire for as long as it burns",
    "Smoke production",
    "The uninhibited chemical chain reaction",
    "Carbon dioxide"
@@ -240,7 +240,7 @@
   "subsection": null,
   "stem": "Flashover is best described as:",
   "options": [
-   "The ignition of a single piece of furniture by direct flame contact",
+   "The ignition of a single piece of furniture by direct flame contact, which then spreads fire to the rest of the room around it in time with the heat",
    "The moment a window fails and smoke ignites outside the building",
    "The rapid transition in a compartment when heated surfaces and gases cause all exposed combustible surfaces to ignite nearly simultaneously",
    "A fire that burns through the roof under its own power"
@@ -258,7 +258,7 @@
   "subsection": null,
   "stem": "A room has been closed up and burning with limited ventilation: dense black smoke under pressure, little visible flame, smoke-stained windows, and air being pulled inward at small gaps. These are warning signs of:",
   "options": [
-   "A Class D fire",
+   "A Class D fire involving combustible metals in the compartment",
    "A backdraft when oxygen is suddenly introduced",
    "Flashover",
    "A fully extinguished fire"
@@ -312,7 +312,7 @@
   "subsection": null,
   "stem": "A fire is in its incipient (ignition) stage when it is:",
   "options": [
-   "Fully developed and extending beyond the room of origin",
+   "Fully developed and extending beyond the room of origin into the rest of the structure and the floors above it",
    "Spreading from room to room through void spaces",
    "Ventilation-limited and producing heavy black smoke",
    "Still small and limited to the material first ignited, with near-normal oxygen levels and little heat buildup"
@@ -331,7 +331,7 @@
   "stem": "\"Rollover\" during a compartment fire refers to:",
   "options": [
    "Flames rolling across the ceiling within the hot gas layer — a warning sign that flashover may be near",
-   "Fire burning down through the floor into the level below",
+   "Fire burning down through the floor into the level below, weakening the floor as it goes underfoot in the room",
    "Smoke banking all the way down to the floor",
    "A hose stream pushing fire into the adjoining room"
   ],
@@ -351,7 +351,7 @@
    "The visible flame produced when gases burn",
    "The chemical decomposition of a fuel by heat, releasing the combustible gases that actually burn",
    "The transfer of heat through moving air currents",
-   "The temperature at which a fuel ignites with no pilot flame"
+   "The temperature at which a fuel ignites with no pilot flame — the point where heat alone sets it off"
   ],
   "answerIndex": 1,
   "explanation": "Solid fuels do not burn as solids — heat first has to pyrolyze them, breaking them down into gases, and it is those gases that flame. That is why cooling the fuel surface stops a fire at its source: stop pyrolysis and you stop gas production. Option D describes autoignition temperature; option C is convection; option A is the flame itself, the end of the process rather than the decomposition that feeds it.",
@@ -369,7 +369,7 @@
    "The layer of cool smoke resting at the ceiling",
    "The point where the fire started",
    "The boundary between the hot, rising gas layer above and the cooler air below — and a neutral plane that drops lower means conditions are worsening",
-   "The height at which sprinklers are expected to activate"
+   "The height at which sprinklers are expected to activate — the plane sits just below the ceiling, where the sprinkler heads are mounted in the room on fire"
   ],
   "answerIndex": 2,
   "explanation": "At a doorway or vent, hot gases leave above the neutral plane while fresh air enters below it. Firefighters read it constantly: a high neutral plane with a thin smoke layer means a manageable fire; a neutral plane sinking toward the floor means the compartment is filling with heat and fuel-rich gas and tenability is disappearing. It is a working gauge, read at every opening.",
@@ -384,7 +384,7 @@
   "subsection": null,
   "stem": "Normal air contains about 21% oxygen. As a compartment fire consumes oxygen and levels fall toward roughly 16% or below, the fire will typically:",
   "options": [
-   "Burn noticeably hotter and faster",
+   "Burn noticeably hotter and faster as the available oxygen is used up by the fire around it, flaming harder the lower the oxygen falls in the room",
    "Ignite the smoke layer immediately",
    "Turn its smoke white and thin",
    "Die down in open flaming — while still producing large amounts of toxic, fuel-rich smoke that can ignite if air is suddenly admitted"
@@ -420,7 +420,7 @@
   "subsection": null,
   "stem": "The flash point of a flammable liquid is the lowest temperature at which the liquid:",
   "options": [
-   "Ignites spontaneously with no ignition source present",
+   "Ignites spontaneously with no ignition source present, the moment it reaches that temperature in air alone on a hot day",
    "Boils and generates its maximum vapor pressure",
    "Gives off enough vapor to form an ignitable mixture with air near its surface — ignition still requires a source",
    "Decomposes chemically into flammable gases"
@@ -438,7 +438,7 @@
   "subsection": null,
   "stem": "Reading smoke from outside a burning building, the four attributes firefighters assess are volume, velocity (pressure), density, and color. Of these, smoke velocity — how fast and forcefully smoke is pushing from openings — is most useful because it indicates:",
   "options": [
-   "The exact room where the fire started",
+   "The exact room where the fire started — velocity names the room of origin outright, and the first crew can read it from the street before making entry at all",
    "The rate of heat release inside and helps locate the fire — fast, turbulent smoke under pressure signals a hot, well-involved fire close to that opening",
    "Whether the occupants have escaped",
    "The chemical identity of the burning fuel"
@@ -458,7 +458,7 @@
   "options": [
    "It first ignites a single fuel package",
    "Rollover begins in the hot gas layer",
-   "It becomes fully developed across the whole compartment",
+   "It becomes fully developed across the whole compartment, with every exposed surface in the room burning at once and temperatures at their peak for the incident that follows it",
    "Fuel is substantially consumed or oxygen runs short, so heat release and temperatures fall — though hot fuel and gases can still re-intensify the fire if conditions change"
   ],
   "answerIndex": 3,
@@ -494,7 +494,7 @@
   "options": [
    "The absence of a basement",
    "Wiring run through steel conduit",
-   "The use of brick veneer on the exterior",
+   "The use of brick veneer on the exterior, which changes how the walls carry heat and how the building is classified for the response plan",
    "Wall studs that run continuously from the foundation to the roof, leaving open channels that let fire travel vertically inside walls"
   ],
   "answerIndex": 3,
@@ -512,7 +512,7 @@
   "options": [
    "Cannot be penetrated by hose streams",
    "Are illegal in residential construction",
-   "Are always installed without building permits",
+   "Are always installed without building permits, so no record of them exists at the building department and no crew can learn of them before a fire",
    "Fail early under fire conditions — the metal gusset plates holding their chords together lose grip as the wood chars, often with little warning"
   ],
   "answerIndex": 3,
@@ -528,7 +528,7 @@
   "subsection": null,
   "stem": "Type III (ordinary) construction is characterized by:",
   "options": [
-   "A steel frame fully protected with spray-on fireproofing",
+   "A steel frame fully protected with spray-on fireproofing on every member, inside and out of the building",
    "Interior and exterior walls both of solid heavy timber",
    "Prefabricated metal panels over foam insulation",
    "Exterior walls of masonry (noncombustible) with interior structural members, floors, and roof of wood"
@@ -548,7 +548,7 @@
   "options": [
    "Loses strength as it heats — on the order of half its strength near 1,000°F — and lengthens and pushes against its connections as it expands",
    "Melts almost immediately at ordinary room-fire temperatures",
-   "Cannot be cooled or protected with hose streams",
+   "Cannot be cooled or protected with hose streams once it is heated, so crews must simply let it fail and fall back when it begins to move in the fire",
    "Burns like wood once its paint ignites"
   ],
   "answerIndex": 0,
@@ -601,7 +601,7 @@
   "stem": "Type IV (heavy timber) construction is built from:",
   "options": [
    "Unprotected lightweight wood trusses throughout",
-   "A fully protected steel frame with concrete floors",
+   "A fully protected steel frame with concrete floors, concrete walls, and a concrete roof deck over the whole of the building's structure and frame and its stairs and shafts too",
    "Large-dimension solid wood members that char slowly and predictably, traditionally with masonry exterior walls — the \"mill construction\" of older factories and warehouses",
    "Wood stud walls identical to a Type V house frame"
   ],
@@ -620,7 +620,7 @@
   "options": [
    "Let fire spread unseen past the room of origin and reappear in distant parts of the building, defeating crews who only open up where flame is visible",
    "Are required to be filled solid with concrete",
-   "Improve the building's fire resistance rating",
+   "Improve the building's fire resistance rating, because the voids are counted as protected space in the rating the building carries on file with the city today",
    "Are found only in Type I buildings"
   ],
   "answerIndex": 0,
@@ -636,7 +636,7 @@
   "subsection": null,
   "stem": "On the fireground, the building's contents — furniture, stock, stored materials — plus the occupants themselves are classified as:",
   "options": [
-   "Part of the dead load, because they are inside the structure",
+   "Part of the dead load, because they are inside the structure and the structure carries them permanently",
    "A load the building code ignores entirely",
    "Counterweights that stabilize the structure",
    "Live load — weight the structure carries in addition to its own permanent weight (the dead load)"
@@ -708,7 +708,7 @@
   "subsection": null,
   "stem": "The PASS device protects the firefighter by:",
   "options": [
-   "Automatically transmitting the firefighter's air pressure to the pump panel",
+   "Automatically transmitting the firefighter's air pressure to the pump panel so the engineer can watch it from outside",
    "Releasing a dye marker visible through smoke",
    "Cooling the firefighter when temperatures rise",
    "Sounding a loud audible alarm when the firefighter remains motionless for a set period, so rescuers can locate them"
@@ -726,7 +726,7 @@
   "subsection": null,
   "stem": "Under sound air-management practice, a firefighter working in an IDLH atmosphere should plan to exit:",
   "options": [
-   "Only when the company officer's cylinder reaches the same level",
+   "Only when the company officer's cylinder reaches the same level, so the crew exits together on one member's gauge",
    "Before the low-air warning activates, leaving the reserve air for escape if something goes wrong",
    "When the low-air alarm has sounded for at least two minutes",
    "When the cylinder is completely empty"
@@ -746,7 +746,7 @@
   "options": [
    "SCBA eliminates the need for a buddy system",
    "SCBA supplies breathing air for a limited duration and adds weight and reduced peripheral vision — it protects the respiratory tract, within those limits",
-   "SCBA protects the wearer from all chemical, biological, and radiological hazards",
+   "SCBA protects the wearer from all chemical, biological, and radiological hazards at a scene, in any concentration, for as long as the air supply lasts in the cylinder",
    "A firefighter can safely share a facepiece with a victim to lead them out"
   ],
   "answerIndex": 1,
@@ -765,7 +765,7 @@
    "Inspected, cleaned per the manufacturer's instructions, and removed from service if damage or contamination beyond field cleaning is found",
    "Washed once a year regardless of use",
    "Shared with the next crew to speed turnout",
-   "Hung in the apparatus bay to air out until the next shift"
+   "Hung in the apparatus bay to air out until the next shift — airing is all the care a set needs between working fires at the station or on the apparatus"
   ],
   "answerIndex": 0,
   "explanation": "Post-use inspection catches the cuts, charring, failed closures, and contaminated gear that turn the next fire into an injury — and modern practice treats smoke contamination itself as an exposure to be cleaned, not a badge of experience. Damaged or contaminated items are tagged out, not worn.",
@@ -780,7 +780,7 @@
   "subsection": null,
   "stem": "During the pre-use SCBA inspection, the firefighter verifies all of the following EXCEPT:",
   "options": [
-   "The cylinder is fully charged and the remote/console gauge agrees with the cylinder gauge",
+   "The cylinder is fully charged and the remote/console gauge agrees with the cylinder gauge reading taken at the start of the shift",
    "The PASS device arms and functions",
    "The low-air warning device activates as designed",
    "The facepiece is passed to the next crew without cleaning so the seal compound is not disturbed"
@@ -799,7 +799,7 @@
   "stem": "The \"two-in/two-out\" rule requires that, before and while firefighters work inside an IDLH atmosphere:",
   "options": [
    "At least two firefighters enter and work together in communication with each other, and at least two equipped firefighters remain outside, dedicated and ready to perform rescue",
-   "Two firefighters may enter alone whenever the fire appears small",
+   "Two firefighters may enter alone whenever the fire appears small, with the outside pair called only if conditions worsen and the inside crew asks for them by radio from inside the building itself",
    "Each firefighter inside carries two PASS devices",
    "The outside firefighters begin overhaul to save time while waiting"
   ],
@@ -817,7 +817,7 @@
   "stem": "The bypass (purge) valve on an SCBA regulator is used to:",
   "options": [
    "Refill the cylinder from a cascade system",
-   "Dump the cylinder's air quickly at the end of a shift",
+   "Dump the cylinder's air quickly at the end of a shift, so the cylinder can be stored empty in the rack until the next working fire calls for it",
    "Manually deliver air into the facepiece if the regulator malfunctions — an emergency function the firefighter must be able to find by feel",
    "Extend the cylinder's rated service time"
   ],
@@ -834,7 +834,7 @@
   "subsection": null,
   "stem": "In a structural turnout coat, the layer that provides most of the thermal insulation is the:",
   "options": [
-   "Outer shell",
+   "Outer shell — the tough outer layer that sheds water and resists abrasion and flame",
    "Thermal liner, working with the air spaces in the ensemble",
    "Moisture barrier",
    "Reflective trim"
@@ -853,7 +853,7 @@
   "stem": "A beard or heavy stubble in the sealing area of an SCBA facepiece is prohibited for interior firefighting because:",
   "options": [
    "It breaks the facepiece-to-skin seal, letting contaminated air leak inward past the mask with every breath",
-   "It interferes with the PASS device's audible alarm",
+   "It interferes with the PASS device's audible alarm by muffling the speaker under the coat collar at the neck of the ensemble",
    "It adds more than a minute to donning time",
    "It voids the cylinder's hydrostatic test"
   ],
@@ -873,7 +873,7 @@
    "Receive text messages from the incident commander",
    "Continuously monitor cylinder air status from lights in the facepiece, without stopping work to find and read a gauge",
    "See through smoke the way a thermal imaging camera does",
-   "Adjust the regulator's pressure from inside the mask"
+   "Adjust the regulator's pressure from inside the mask while working, turning the flow up or down as the work in the fire room demands"
   ],
   "answerIndex": 1,
   "explanation": "Air management (Q28) fails when checking air is a chore that interrupts work; the HUD makes the air supply a peripheral-vision habit — a glance that happens dozens of times an entry. It is an air gauge, nothing more exotic: it does not image heat (C — that is a TIC), carry messages (A), or control the regulator (D).",
@@ -888,7 +888,7 @@
   "subsection": null,
   "stem": "The drag rescue device (DRD) built into a structural firefighting coat is:",
   "options": [
-   "A reflective stripe pattern that makes the coat visible in smoke",
+   "A reflective stripe pattern that makes the coat visible in smoke to the crews searching the building for a downed firefighter, marking where the firefighter lies in the room",
    "A radio harness sewn into the chest",
    "A deployable handle and harness loop at the back of the neck that lets a rescuer grab and drag a downed firefighter without first rigging webbing or searching for straps",
    "A spare-air hose stored in the coat's bellows pocket"
@@ -924,7 +924,7 @@
   "subsection": null,
   "stem": "Before making entry, partners check each other's protective ensembles at the interfaces — hood to facepiece, collar, wrists, and coat-to-pant overlap — primarily because:",
   "options": [
-   "It is a uniform-appearance inspection for the department's image",
+   "It is a uniform-appearance inspection for the department's image, so the crew looks sharp when command sees them at the door of the building",
    "Burn injuries concentrate where the ensemble's layers gap or overlap incorrectly, and a wearer cannot see or feel all of their own gaps",
    "The officer must sign a form before any entry",
    "Interfaces only matter during overhaul, not entry"
@@ -948,7 +948,7 @@
    "Pawl line"
   ],
   "answerIndex": 2,
-  "explanation": "Ladder vocabulary is tested directly: beams are the side rails, rungs are the crosspieces, the fly section slides inside the bed section, and the halyard is the rope that raises and lowers the fly — after which the pawls (dogs) lock it. Knowing the parts is what makes ladder commands unambiguous.",
+  "explanation": "Ladder parts have one-word names because a ladder raise runs on shouted commands in noise and stress — 'take up the halyard' has to mean exactly one thing to everyone on the tip. The halyard is the rope that raises and lowers the fly section in a controlled climb; once the fly is at height, the pawls (dogs) drop in and lock it to the bed section. The vocabulary is the safety system: beams are the side rails, rungs the crosspieces — a crew that names parts loosely raises ladders loosely.",
   "citation": "NFPA 1010 §6.3 (ladder components)",
   "flagged": false,
   "reviewStatus": "verified"
@@ -960,7 +960,7 @@
   "subsection": null,
   "stem": "A ground ladder is set at the proper climbing angle when the horizontal distance from the building to the ladder butt is approximately:",
   "options": [
-   "Equal to the full length of the ladder",
+   "Equal to the full length of the ladder laid out along the ground beside the building",
    "Zero — the butt must touch the building",
    "One-quarter of the ladder's working length",
    "One-half of the ladder's working length"
@@ -979,7 +979,7 @@
   "stem": "When a ground ladder is raised for roof access, the tip should extend:",
   "options": [
    "To the peak of the roof",
-   "Below the eave so it cannot be seen from the street",
+   "Below the eave so it cannot be seen from the street or from the ground below",
    "Flush with the roof edge",
    "At least several rungs (about 3–5 feet) above the roofline or eave"
   ],
@@ -997,7 +997,7 @@
   "stem": "When climbing a ladder while carrying a tool, the firefighter should:",
   "options": [
    "Climb quickly to minimize time on the ladder",
-   "Carry the tool on the shoulder with both hands free to wave",
+   "Carry the tool on the shoulder with both hands free to wave at the officer on the ground below, signaling that the climb is going well so far today",
    "Climb with the tool held away from the ladder in one hand, three points of contact maintained where possible, and slide a hand along the beam",
    "Face outward for a better view of the fireground"
   ],
@@ -1032,7 +1032,7 @@
   "subsection": null,
   "stem": "Crews choose a flat raise rather than a beam raise primarily when:",
   "options": [
-   "Only one firefighter is available to raise the ladder",
+   "Only one firefighter is available to raise the ladder, and a flat raise is the one-person method taught for it",
    "The ladder must be carried through a doorway first",
    "Overhead obstructions — wires, eaves, tree limbs — limit the room to swing the ladder upright on one beam",
    "The ground under the ladder is frozen"
@@ -1053,7 +1053,7 @@
    "Several rungs above the top of the window frame",
    "At or just below the windowsill, so the sill becomes the step-off point and the opening stays clear for entry and victim removal",
    "Centered in the middle of the window opening",
-   "Against the wall a few feet to the side of the window"
+   "Against the wall a few feet to the side of the window, so the ladder does not block the opening at all for entry or exit by the crew inside"
   ],
   "answerIndex": 1,
   "explanation": "Window work reverses the roof rule: the firefighter or victim transitions through the opening, so the ladder must not block it. Tip at sill level gives a clean step from ladder to sill and lets a victim be brought straight out onto the ladder. A tip parked in the middle of the opening (C) turns the ladder into the obstacle at the exact moment of the rescue.",
@@ -1071,7 +1071,7 @@
    "Stands at the butt holding the beams, feet braced against the heels, keeping the ladder from sliding, shifting, or kicking out while it is raised and climbed",
    "Climbs ahead of a victim to guide them down",
    "Ties the ladder off to the building with webbing",
-   "Cleans mud and ice from the rungs before the raise"
+   "Cleans mud and ice from the rungs before the raise so climbers have a clean grip on every rung as they climb to the roof or the window above them in the building on fire"
   ],
   "answerIndex": 0,
   "explanation": "The heeler is the ladder's anchor: body weight and braced feet hold the butt in place against the two failures that hurt climbers — the butt kicking out on the raise and the ladder walking sideways under climbing loads. It is an assigned position, not a courtesy, and the climber does not start up until the heeler is set.",
@@ -1087,7 +1087,7 @@
   "stem": "A roof ladder is distinguished by hooks at its tip, and those hooks are used to:",
   "options": [
    "Hook over the ridge (peak) of a pitched roof so the ladder lies secured on the slope, giving firefighters a stable work platform instead of sliding on shingles",
-   "Snag the gutter so the ladder cannot be raised past the eave",
+   "Snag the gutter so the ladder cannot be raised past the eave, holding it at the roof's edge for the crew working there on the slope of the roof above the eave line",
    "Lock two extension ladders together end to end",
    "Anchor the ladder to a parapet for vertical ventilation only"
   ],
@@ -1125,7 +1125,7 @@
    "The halyard has been removed from the ladder",
    "The tip is touching the building along its whole width",
    "The pawls (dogs) are fully engaged over a rung and the halyard is secured, so the fly cannot drop or creep under a climber's load",
-   "Both beams are exactly level with each other on uneven ground"
+   "Both beams are exactly level with each other on uneven ground, checked with a level before the first climber steps on the ladder to climb"
   ],
   "answerIndex": 2,
   "explanation": "The fly section hangs on two small locking pawls; if they are resting on top of a rung instead of hooked under it, the section can slip the moment weight and vibration arrive. Q36 names the parts; this item keys the verification habit — pawls seated, halyard tied off — because a ladder that shortens itself under a climber fails at the worst possible second.",
@@ -1140,7 +1140,7 @@
   "subsection": null,
   "stem": "Tormentor poles (stay poles) are used with long pole (Bangor) extension ladders to:",
   "options": [
-   "Reach into a window ahead of the entry crew",
+   "Reach into a window ahead of the entry crew, opening the way into the room before the ladder is climbed by anyone on the crew that day at the fire",
    "Serve as the ladder's main load-bearing beams",
    "Replace the halyard for raising the fly section",
    "Stabilize the ladder from the sides during the raise and while it stands, keeping a long, flexible ladder from twisting or toppling sideways"
@@ -1178,7 +1178,7 @@
   "options": [
    "Greater reach and penetration, with a solid stream that holds together over distance",
    "Automatic pressure regulation",
-   "Higher flow at lower nozzle pressure in every case",
+   "Higher flow at lower nozzle pressure in every case, whatever the tip size fitted to it",
    "A wider heat shield for the crew"
   ],
   "answerIndex": 0,
@@ -1213,7 +1213,7 @@
   "stem": "A \"reverse lay\" describes hose deployment in which:",
   "options": [
    "The apparatus drives from the fire scene toward the water source, laying hose as it goes, so a second engine or the same engine can connect at the hydrant",
-   "Hose is laid from the water source toward the fire",
+   "Hose is laid from the water source toward the fire, which is the lay every reverse lay copies when the second engine connects at the hydrant behind it on the street",
    "Hose is loaded in reverse order on the apparatus",
    "The attack line is extended backward from the standpipe"
   ],
@@ -1233,7 +1233,7 @@
    "Remove all caps and drains simultaneously",
    "Briefly flow water to flush out debris, after confirming the caps and steamer connection are sound",
    "Connect first and flush through the hose bed",
-   "Open the hydrant fully and leave it open during hookup"
+   "Open the hydrant fully and leave it open during hookup so the system stays charged for the engine coming"
   ],
   "answerIndex": 1,
   "explanation": "Hydrants collect sediment and debris that will clog nozzles and damage pumps if sent down the line. A short flush before connecting clears the barrel — done carefully, with the hydrant opened slowly to avoid water hammer and with drainage and traffic in mind.",
@@ -1251,7 +1251,7 @@
    "It never requires maintenance",
    "Its main valve sits below the frost line and the barrel drains when shut, so no water remains in the barrel to freeze",
    "It can be operated without a hydrant wrench",
-   "It holds water at the top for faster first water"
+   "It holds water at the top for faster first water when the hydrant is opened at a fire, which is why the type is standard in cold country"
   ],
   "answerIndex": 1,
   "explanation": "A dry-barrel hydrant keeps the water below ground until opened; when shut, a drain lets the barrel empty. That is why a dry-barrel hydrant that is left partially open — or drains blocked — can freeze or undermine its own foundation, and why firefighters confirm full closure and drainage after use. (Wet-barrel hydrants, with water to the top, serve warm climates.)",
@@ -1266,7 +1266,7 @@
   "subsection": null,
   "stem": "A siamese appliance differs from a gated wye in that a siamese:",
   "options": [
-   "Divides one hose line into two smaller lines",
+   "Divides one hose line into two smaller lines that can be worked separately by two crews at opposite ends of the building on fire that day",
    "Always has individual shut-off valves on its outlets",
    "Is used only on standpipe outlets",
    "Combines two hose lines into one — the appliance used when two supply lines feed a single inlet, such as a fire department connection"
@@ -1287,7 +1287,7 @@
    "Stay the same",
    "Double",
    "Increase roughly four times — friction loss rises with the square of the flow",
-   "Drop by half because the water moves faster"
+   "Drop by half because the water moves faster and spends less time against the hose wall"
   ],
   "answerIndex": 2,
   "explanation": "Friction loss is proportional to flow squared (and to length, and inversely to hose diameter) — double the gallons and the line eats about four times the pressure. That square law is why small increases in flow demand big jumps in pump pressure, and why stepping up to a larger-diameter line buys flow so cheaply: diameter attacks the loss that flow creates.",
@@ -1339,7 +1339,7 @@
   "stem": "A reducer is used on the fireground to:",
   "options": [
    "Connect two male couplings end to end",
-   "Increase the hose size in the direction of flow",
+   "Increase the hose size in the direction of flow, stepping a line up to a larger coupling at the end of the lay for the standpipe",
    "Connect a larger hose line or outlet to a smaller one — reducing the coupling size in the direction of flow",
    "Cap and seal a burst section of hose"
   ],
@@ -1395,7 +1395,7 @@
    "1,700 cubic feet of steam — which is why a stream worked into a sealed, hot compartment can fill it with steam almost instantly",
    "17 cubic feet of steam",
    "Exactly 100 cubic feet of steam",
-   "Less steam than the water's original volume"
+   "Less steam than the water's original volume, because some of the water is absorbed by the fuel and the rest runs off onto the floor"
   ],
   "answerIndex": 0,
   "explanation": "The expansion ratio is the physics behind the indirect attack keyed elsewhere in the bank: water flashing to steam multiplies its volume roughly seventeen-hundred-fold, displacing air and smothering the compartment — and the same physics explains steam burns and zero visibility when a stream is misapplied into a space crews occupy. The distractors are decimal-place errors (B, C) of the kind this number is famous for.",
@@ -1410,7 +1410,7 @@
   "subsection": null,
   "stem": "A fog nozzle adjusted to its narrowest pattern produces a \"straight stream,\" which differs from a smooth-bore \"solid stream\" in that the straight stream:",
   "options": [
-   "Is actually identical to a solid stream in every respect",
+   "Is actually identical to a solid stream in every respect, including its reach, its penetration, and its behavior in the wind on the fireground and at the nozzle in use today",
    "Flows more water than any smooth-bore tip",
    "Is still a broken, hollow pattern of droplets — more compact than wide fog, but with less reach and penetration than a true solid stream from a smooth-bore tip",
    "Can only be produced at pressures above 150 psi"
@@ -1431,7 +1431,7 @@
    "Cool the exterior of the building for the investigation",
    "Remove heat and smoke, improve visibility and tenability for search, and help control the fire's path in coordination with suppression",
    "Replace the need for an interior attack",
-   "Feed the fire oxygen so it burns out faster"
+   "Feed the fire oxygen so it burns out faster and the incident ends sooner for the crews, which is the point of opening the building up early"
   ],
   "answerIndex": 1,
   "explanation": "Ventilation is atmosphere management: lift the smoke and heat so victims can survive longer and crews can see to search and find the fire — and do it where and when the incident commander wants it. Ventilation that is not coordinated with the attack line can instead pull fire across a building and over a search crew.",
@@ -1447,7 +1447,7 @@
   "stem": "Vertical ventilation means:",
   "options": [
    "Opening doors and windows on the fire floor",
-   "Using a fan to pressurize the stairwell from the lobby",
+   "Using a fan to pressurize the stairwell from the lobby and push air up the stairs to the fire floor above the lobby",
    "Cutting a trench strip in the floor",
    "Opening the building at or near the top — roof or highest point — so heated gases and smoke rise and escape"
   ],
@@ -1465,7 +1465,7 @@
   "stem": "In positive-pressure ventilation (PPV), the fan is placed:",
   "options": [
    "On the roof over the fire",
-   "Inside the fire room pointed at the seat of the fire",
+   "Inside the fire room pointed at the seat of the fire, blowing air directly onto the burning fuel to clear the room for the attack crew behind it in the hall",
    "Outside the entry opening, set back so its air cone seals the doorway, with an exhaust opening made so contaminated air has a controlled path out",
    "In the exhaust opening pulling smoke out"
   ],
@@ -1483,7 +1483,7 @@
   "stem": "Horizontal ventilation is accomplished by:",
   "options": [
    "Opening — or using existing openings — at the fire's level, such as doors and windows, so heat and smoke move laterally out of the structure",
-   "Cutting an opening in the roof over the fire",
+   "Cutting an opening in the roof over the fire so the heat can escape upward through it and clear the floor below for the crews inside the building too",
    "Pressurizing the stair tower from the lobby",
    "Flooding the floor below the fire with water"
   ],
@@ -1503,7 +1503,7 @@
    "A water curtain sprayed across the roof opening",
    "A fog stream directed out a window or door opening from inside, entraining smoke and pulling it out with the stream",
    "The building's built-in HVAC fans only",
-   "Hoselines played on the exterior walls to cool the siding"
+   "Hoselines played on the exterior walls to cool the siding and protect the exposures next door from the heat of the fire inside"
   ],
   "answerIndex": 1,
   "explanation": "A fog cone positioned a few feet inside an opening and aimed out of it drags the room's smoke with it — the stream entrains many times its own volume of air. Hydraulic ventilation needs no extra equipment and starts the moment a line is in the room, which is why it is the overhaul crew's standard tool for clearing a space; it also adds water to the room, so it is used after knockdown, not instead of attack.",
@@ -1537,7 +1537,7 @@
   "stem": "Until a charged attack line is in position and ready, a crew making entry should practice door control, meaning:",
   "options": [
    "Remove the door from its hinges for a faster exit",
-   "Wedge the door fully open so it cannot close on the hoseline",
+   "Wedge the door fully open so it cannot close on the hoseline, and leave it wedged for the whole interior operation until the fire is out and overhauled by the crew inside",
    "Open the door once, fully, and leave it open",
    "Keep the entry door as closed as possible — limiting the air track feeding the fire and slowing the flow path that an open door creates toward the crew's opening"
   ],
@@ -1609,7 +1609,7 @@
   "stem": "While cutting a roof vent opening, the saw operator works from a position that is:",
   "options": [
    "Between the vent hole and the means of escape (ladder or roof ladder path), with the wind at the operator's back so venting heat and smoke blow away from the crew",
-   "On the far side of the hole from the ladder, so the cut is finished quickly",
+   "On the far side of the hole from the ladder, so the cut is finished quickly and the operator steps back from the edge of the roof when the cut is done and clear of it",
    "Directly over the fire, straddling the cut line",
    "Wherever the roof feels coolest, regardless of the escape route"
   ],
@@ -1627,7 +1627,7 @@
   "stem": "Before cutting any new hole, a roof crew's first vertical-ventilation move is to:",
   "options": [
    "Open the building's existing roof features — scuttles, skylights, bulkhead doors, and monitors — because they vent immediately, cost no cutting time, and do no additional damage",
-   "Cut the largest possible hole regardless of existing features",
+   "Cut the largest possible hole regardless of existing features, since a bigger hole always vents the building better and faster than any scuttle or skylight can at the roof that day or any day",
    "Break every skylight from the ground with a ladder pipe",
    "Remove the entire roof deck over the fire floor"
   ],
@@ -1644,7 +1644,7 @@
   "subsection": null,
   "stem": "The primary search is best described as:",
   "options": [
-   "A slow, thorough search conducted after the fire is fully extinguished",
+   "A slow, thorough search conducted after the fire is fully extinguished and the building is cold and clear of smoke and heat throughout inside",
    "A paperwork review of the building's occupant list",
    "A search performed only by the incident commander",
    "A rapid search of the areas where victims are most likely to be found, conducted during fire operations, often under hazardous conditions"
@@ -1662,7 +1662,7 @@
   "subsection": null,
   "stem": "In the VEIS technique (vent, enter, isolate, search), the step that protects the searching firefighter most directly is:",
   "options": [
-   "Searching the closet before the bed",
+   "Searching the closet before the bed in every room, which is the step that keeps the searcher safe in the vented room at night on the search floor",
    "Isolating the room — closing its door to the rest of the structure — so the vented room does not become a flow path that draws fire into it",
    "Venting the window from the ladder before entry",
    "Entering with the hose line"
@@ -1683,7 +1683,7 @@
    "Measuring the exact air temperature of a room",
    "Displaying differences in surface heat as an image — useful for locating victims, the fire, and layout — while not replacing a physical, hands-on search",
    "Detecting carbon monoxide concentrations",
-   "Seeing through walls to locate victims in the next room"
+   "Seeing through walls to locate victims in the next room and guide the crew to them by voice from the doorway of the room being searched first by the crew inside it"
   ],
   "answerIndex": 1,
   "explanation": "A TIC reads surface-temperature contrast: a victim's body against a cooler floor, the outline of furniture, the seat of hidden fire. It cannot see through walls, its image can white-out in high heat or mislead with reflections, and victims under covers may not register at all — so the camera guides the search; hands still do it.",
@@ -1699,7 +1699,7 @@
   "stem": "An unconscious victim must be moved down a hallway with no other equipment available. The simplest effective method is the:",
   "options": [
    "Chair carry down the hall",
-   "Firefighter's carry over both shoulders for a long distance",
+   "Firefighter's carry over both shoulders for a long distance down the hall and out of the building to safety",
    "Blanket drag — victim rolled onto a blanket or coat, keeping the body low and in line, dragged head-first",
    "Two-handed wrist drag by one rescuer at a run"
   ],
@@ -1737,7 +1737,7 @@
    "That the building has been condemned",
    "A single slash for a search in progress in that room, completed to a full \"X\" when that room's search is finished",
    "That victims were found in the room",
-   "That only the incident commander may enter"
+   "That only the incident commander may enter the room until the incident is over and the building is released to the owner again"
   ],
   "answerIndex": 1,
   "explanation": "Marking systems keep multiple crews from re-searching cleared rooms while missing unsearched ones: the first slash goes on when a crew enters to search, and the X is closed when the room is done. The system only works if every crew uses it the same way and the completion is honest — an X on a half-searched room is worse than no mark at all.",
@@ -1827,7 +1827,7 @@
    "The crew can move faster than a free-ranging search",
    "The path in can be retraced exactly to get out — the wall is a continuous guide that works in zero visibility, and switching walls mid-room is how crews lose their exit",
    "Furniture is less likely to be knocked over",
-   "The thermal imaging camera reads the wall temperature as a reference"
+   "The thermal imaging camera reads the wall temperature as a reference, giving the crew a heat picture of the wall it follows through the room in the dark and the smoke inside"
   ],
   "answerIndex": 1,
   "explanation": "In blackout conditions the wall is the map: enter on one hand, keep that reference, and the doorway you came through stays findable by reversing the pattern. Q67 keys the oriented search's anchor member; this item keys the individual discipline underneath it — a consistent pattern rather than wandering coverage — because most \"lost in a room\" events start with a well-meant shortcut across the middle.",
@@ -1860,7 +1860,7 @@
   "subsection": null,
   "stem": "A direct attack applies water:",
   "options": [
-   "Into the hot gas layer at the ceiling from outside the room",
+   "Into the hot gas layer at the ceiling from outside the room, cooling the gases rather than the fuel itself",
    "Only from the floor below the fire",
    "Directly onto the burning fuel to cool it below its ignition temperature",
    "Onto the roof above the fire room"
@@ -1881,7 +1881,7 @@
    "Saponification — its wet-chemical agent reacts with the hot oil to form a soapy foam blanket that suppresses vapors and prevents re-ignition",
    "Freezing the oil below its flash point",
    "Smothering it with carbon dioxide gas",
-   "Blowing the oil out of the appliance with pressure"
+   "Blowing the oil out of the appliance with pressure until the fryer is empty and the oil is on the floor around the cooking line in the kitchen"
   ],
   "answerIndex": 0,
   "explanation": "Modern cooking oils burn hot enough to re-flash through ordinary agents. The Class K wet chemical cools and chemically converts the oil surface into a sealed, soapy layer — saponification — which is why deep fryers get a K extinguisher within travel distance and why water on a grease fire (violent steam spatter) is a never.",
@@ -1914,7 +1914,7 @@
   "subsection": null,
   "stem": "Salvage operations protect property at a fire primarily by:",
   "options": [
-   "Delaying ventilation until the investigator arrives",
+   "Delaying ventilation until the investigator arrives, holding the smoke in the building so the scene stays as the fire left it for the investigation that follows it there",
    "Removing all contents from the building in every case",
    "Throwing undamaged furniture out of windows to save time",
    "Covering contents with salvage covers, grouping belongings, removing water, and otherwise limiting damage from water, smoke, and weather after (or during) the fire"
@@ -1935,7 +1935,7 @@
    "Connect supply lines to the FDC and charge it to supplement the system's water supply and pressure, per department procedure",
    "Shut the sprinkler system down to save water",
    "Ignore the FDC unless the fire reaches the second floor",
-   "Use the FDC as a hydrant to fill the booster tank"
+   "Use the FDC as a hydrant to fill the booster tank before stretching any attack line into the building from the street outside"
   ],
   "answerIndex": 0,
   "explanation": "A working sprinkler is holding the fire; the engine's job is to make sure it keeps working — FDC charged at proper pressure, someone assigned to the control valve to confirm it is open and stays open. Shutting a sprinkler down before the fire is controlled by handlines trades a working system for hope.",
@@ -1969,7 +1969,7 @@
   "stem": "During overhaul, a firefighter uncovers what looks like evidence of an incendiary fire — for example, an accelerant container near an unusual burn pattern. The correct action is to:",
   "options": [
    "Stop disturbing that area, leave it as found, and notify the company officer or command so it can be protected and documented for investigators",
-   "Carry the container out to the street for safekeeping",
+   "Carry the container out to the street for safekeeping, where the investigator can collect it on arrival that day at the scene of the fire itself",
    "Wash the area down thoroughly to remove the hazard",
    "Photograph it and share the photo with the crew group chat"
   ],
@@ -2002,16 +2002,16 @@
   "cert": "ff1",
   "domain": "Area 9 — Fire Suppression, Overhaul & Salvage",
   "subsection": null,
-  "stem": "Attack crews are taught to advance from the unburned side of the structure when conditions allow, because attacking from the unburned side:",
+  "stem": "Modern fire attack teaching, based on UL fire research, holds that an attack crew's entry point and first water at a structure fire are governed by:",
   "options": [
-   "Keeps the apparatus parked closer to the hydrant",
-   "Pushes fire, heat, and steam away from unburned areas and occupants, instead of driving them deeper into the building and toward victims and egress paths",
-   "Always makes the hose lay shorter",
-   "Eliminates the need for ventilation"
+   "Advancing from the unburned side whenever possible, so the hose stream pushes fire, heat, and steam away from unburned areas and occupants",
+   "Applying water on the fire as quickly as possible, and choosing the entry point based on wind, size-up, and a 360° survey of conditions",
+   "Completing ventilation before any water is applied, so the stream does not push fire through the building",
+   "Advancing from the burned side in every case, so the crew never crosses in front of the fire"
   ],
   "answerIndex": 1,
-  "explanation": "A hose stream is a piston: it moves the fire's products in the direction it is pointed. Advancing from the burned side pushes heat and flame ahead of the crew into rooms not yet involved — possibly onto victims sheltering there and across their way out. From the unburned side, the same stream pushes the fire back into the already-burned area and out. Apparatus position (A) and line length (C) follow the building's geometry, not this rule, and ventilation is coordinated with either approach (D).",
-  "citation": "NFPA 1010 §6.3.10 (fire attack — attack positions)",
+  "explanation": "Essentials 8e (Ch. 14, Fire Suppression) retired the unburned-side rule. UL Firefighter Safety Research Institute studies found the old guideline ineffective and detrimental: positioning for an unburned-side advance delayed water while the fire grew, and properly applied water does not push fire through a building the way the old piston theory claimed. The current teaching is to get water on the fire as quickly as possible — an exterior application through an opening can reset conditions ahead of entry — and to choose the entry point from the conditions found: wind, size-up, and the 360° survey. (A) is the superseded guideline itself. (C) makes ventilation a precondition; it is coordinated with attack, never a reason to hold water. (D) swaps one fixed side for another; no entry side is correct in all conditions. Ch. 14 serves NFPA 1010 §6.3.10, the fire-attack JPR.",
+  "citation": "IFSTA Essentials 8e, Ch. 14, p. 696 (Fire Suppression — fire attack)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -2082,7 +2082,7 @@
    "A K-tool and a shove knife"
   ],
   "answerIndex": 0,
-  "explanation": "The Halligan's fork, adze, and pick married to a flat-head axe (used as a striking tool and wedge partner) is the conventional forcible-entry set carried to nearly every door. One firefighter holds and works the Halligan; the other strikes on command — a choreographed pair, not two individuals swinging.",
+  "explanation": "The irons are a system, not two tools that happen to travel together. The Halligan's fork, adze, and pick get into the door's gaps and gain mechanical advantage — but the advantage is unlocked by the flat-head axe, which works as the striking tool that drives the Halligan and as a wedge partner that holds progress. So the pair runs as a choreographed two-firefighter operation: one works the bar, the other strikes on command and stops on command. That's why this set, and no other pairing, is carried to nearly every door: most doors a crew meets yield to conventional forcible entry done this way.",
   "citation": "NFPA 1010 §6.3 (forcible entry tools)",
   "flagged": false,
   "reviewStatus": "verified"
@@ -2130,7 +2130,7 @@
   "subsection": null,
   "stem": "Tempered glass in a storefront door behaves, when broken, by:",
   "options": [
-   "Cracking into long, hanging shards that must be pulled out piece by piece",
+   "Cracking into long, hanging shards that must be pulled out piece by piece, one at a time, before anyone can pass through the doorway safely in turnout gear",
    "Shattering into many small, relatively blunt cubes — which is why a spring-loaded center punch applied at a corner is the standard way to take it",
    "Staying in one sheet regardless of what strikes it",
    "Melting before it can fracture"
@@ -2292,7 +2292,7 @@
   "subsection": null,
   "stem": "The handcuff knot is tied so that:",
   "options": [
-   "It can permanently join two rope ends of different sizes",
+   "It can permanently join two rope ends of different sizes so the joined rope can bear a working load safely in rescue work on the fireground",
    "Its two adjustable loops can be placed around a victim's wrists or ankles to assist in dragging the victim out of a hazard area",
    "It anchors a ladder to a parapet wall",
    "It ties a charged hoseline off to a stair rail"
@@ -2346,7 +2346,7 @@
   "subsection": null,
   "stem": "The sheet bend is the knot used to:",
   "options": [
-   "Tie a rescue loop around a victim's torso",
+   "Tie a rescue loop around a victim's torso so the victim can be lowered from a window above the ground to the street below",
    "Anchor a ladder to a parapet",
    "Finish the end of a rope so it cannot fray",
    "Join two ropes together — including ropes of different diameters — when a longer working length is needed"
@@ -2401,7 +2401,7 @@
   "stem": "A firefighter qualified only to the hazardous materials Awareness level is expected to:",
   "options": [
    "Recognize a hazardous material, isolate the area and deny entry, and notify the proper authorities — without taking action to stop the release",
-   "Plug and patch a leaking drum to stop the release",
+   "Plug and patch a leaking drum to stop the release, working in the protective clothing carried on the apparatus that day at the scene of the call",
    "Enter the hot zone to take air samples",
    "Apply foam to a flammable-liquid spill"
   ],
@@ -2419,7 +2419,7 @@
   "stem": "The Emergency Response Guidebook (ERG) is used at a hazmat incident to:",
   "options": [
    "Authorize entry into the hot zone",
-   "Determine the exact chemical formula of a spilled product",
+   "Determine the exact chemical formula of a spilled product from the guide pages of the book itself at the scene of the spill",
    "Identify a material by name, placard, or UN number and find its initial isolation and protective-action distances",
    "Replace the incident action plan"
   ],
@@ -2457,7 +2457,7 @@
    "The year the facility's permit was issued",
    "The number of firefighters required to respond",
    "A severity rating from 0 (minimal hazard) to 4 (severe hazard) for that category",
-   "The gallons of extinguishing agent required per square foot"
+   "The gallons of extinguishing agent required per square foot of the facility's floor area"
   ],
   "answerIndex": 2,
   "explanation": "The 704 diamond is a fixed-facility warning read in seconds: three numbered quadrants rank how badly the material hurts people, burns, and reacts — 4 is the worst in each — and the white quadrant carries symbols (such as W̶ for water-reactive) instead of a number. An awareness-level responder reads it from the fence line and lets it shape isolation distances and the call for the hazmat team; it never authorizes entry.",
@@ -2556,24 +2556,6 @@
   "reviewStatus": "verified"
  },
  {
-  "id": "ff1-143",
-  "cert": "ff1",
-  "domain": "Area 13 — Fire & Life-Safety Basics",
-  "subsection": null,
-  "stem": "For a home safety visit, the standard guidance on smoke alarm placement is alarms:",
-  "options": [
-   "In the garage, where vehicles are stored",
-   "Only in the kitchen, where fires start",
-   "Only in hallways of homes built after 2000",
-   "On every level of the home, inside every bedroom, and outside each sleeping area — tested monthly and replaced per the manufacturer's date"
-  ],
-  "answerIndex": 3,
-  "explanation": "Working smoke alarms are the single most effective life-safety device a prevention visit can leave behind: coverage on every level and at every sleeping area, monthly push-button tests, and whole-unit replacement at the manufacturer's service life (commonly 10 years). The kitchen-only and garage placements are the classic wrong answers — nuisance alarms get disabled, and garages are not where people sleep.",
-  "citation": "NFPA 1010 §6.3 (fire and life safety education basics)",
-  "flagged": false,
-  "reviewStatus": "verified"
- },
- {
   "id": "ff1-144",
   "cert": "ff1",
   "domain": "Area 13 — Fire & Life-Safety Basics",
@@ -2582,7 +2564,7 @@
   "options": [
    "Working in the travel lanes facing traffic to stay visible",
    "Removing the high-visibility vest once the patient is packaged",
-   "Directing traffic personally from the center of the intersection",
+   "Directing traffic personally from the center of the intersection for the whole time the crews are working at the scene of the crash on the roadway",
    "Apparatus positioned to shield the work area, high-visibility apparel worn, and all personnel working on the protected side of the apparatus"
   ],
   "answerIndex": 3,
@@ -2634,7 +2616,7 @@
   "subsection": null,
   "stem": "Teaching a homeowner to use a portable fire extinguisher, the firefighter teaches P.A.S.S. — and the conditions for trying at all:",
   "options": [
-   "Aim at the top of the flames and empty the extinguisher on any fire, whatever its size",
+   "Aim at the top of the flames and empty the extinguisher on any fire, whatever its size, until the extinguisher is empty and the fire is out or the room is fully involved with fire",
    "Pull, Aim at the middle of the smoke, Squeeze, Sweep — from as close as possible",
    "Practice on the fire first, Assess the damage, Stand in the doorway, Spray the ceiling",
    "Pull the pin, Aim at the base of the flames, Squeeze the handles, Sweep side to side — and only on a small, contained fire, with the exit at your back and someone calling 911"
@@ -2654,7 +2636,7 @@
   "options": [
    "Two ways out of every room, a designated outside meeting place where everyone gathers, and actually practicing the drill — including at night",
    "A list of valuables to carry out on the way to the door",
-   "Instructions to open windows and wait inside for the fire department",
+   "Instructions to open windows and wait inside for the fire department, staying by the window to signal the crews on arrival at the house that night",
    "A plan known only to the adults in the home"
   ],
   "answerIndex": 0,
@@ -2696,6 +2678,168 @@
   "answerIndex": 3,
   "explanation": "Every element works a known failure: belongings-gathering (A) spends the survivable minutes; open windows (B) feed and spread the fire the occupants are fleeing; hiding (C) is the child's instinct the alarm lesson exists to override — the bank's Q69 keys that behavior from the searcher's side. \"Stay out\" is absolute because re-entry — for pets, phones, papers — is a recurring line in fatal-fire reports, and it is said to the family in exactly that plain language.",
   "citation": "NFPA 1010 §6.3 (fire and life safety education basics — alarm response)",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "ff1-fe-001",
+  "cert": "ff1",
+  "domain": "Area 10 — Forcible Entry Basics",
+  "subsection": "Tools — the Halligan's working ends (Essentials Ch. 10, tools)",
+  "stem": "The forks of a Halligan bar — the two-prong end of the tool — are the members used to:",
+  "options": [
+   "Strike the Adz end home when the tool is paired with an axe",
+   "Pry and separate, working a gap between a door and its frame",
+   "Cut through the shackle of a padlock securing a hasp",
+   "Start a gap in material too tight for any other end to enter"
+  ],
+  "answerIndex": 1,
+  "explanation": "The forks are the Halligan's prying and pulling end — they take the gap and work the separation. Striking the Adz home is the flat-head axe's job in the irons pairing, and starting a tight gap is the Pick's work; each member has its own job, and naming them in the labels of record is the reading the tool is built on.",
+  "citation": "NFPA 1010 (2024) §6.3.4 (forcible entry — tools); IFSTA Essentials 8e Ch. 10, tools (pp. 391–405)",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "ff1-fe-002",
+  "cert": "ff1",
+  "domain": "Area 10 — Forcible Entry Basics",
+  "subsection": "Tools — the irons pairing (Essentials Ch. 10, tools)",
+  "stem": "The tool pairing firefighters call \"the irons\" consists of a Halligan bar and:",
+  "options": [
+   "A flat-head axe",
+   "A sledgehammer",
+   "A rotary saw",
+   "A pair of bolt cutters"
+  ],
+  "answerIndex": 0,
+  "explanation": "The irons are the Halligan and the flat-head axe carried as one pairing: the axe's flat poll strikes the Halligan's Adz end to set it, and the two tools cover the prying and striking work of conventional entry together. The other tools pair with the Halligan in other combinations, but they are not the irons.",
+  "citation": "NFPA 1010 (2024) §6.3.4 (forcible entry — tools); IFSTA Essentials 8e Ch. 10, tools (pp. 391–405)",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "ff1-fe-003",
+  "cert": "ff1",
+  "domain": "Area 10 — Forcible Entry Basics",
+  "subsection": "Doors — reading the swing (Essentials Ch. 10, doors)",
+  "stem": "Approaching a closed door, you can see the hinges on your side of the door. That read tells you the door:",
+  "options": [
+   "Is locked with a deadbolt rather than a latch",
+   "Opens inward, away from you, into the room",
+   "Swings outward, toward you, on your side",
+   "Is a hollow-core door rather than solid"
+  ],
+  "answerIndex": 2,
+  "explanation": "Hinges stand on the side the door swings toward: knuckles visible on the approach side mean the leaf opens out, toward the firefighter. The swing is read off the whole door — hinges, stop, and hardware — before any call is made, because the swing decides how the door will answer force.",
+  "citation": "NFPA 1010 (2024) §6.3.4 (forcible entry — door construction and operation); IFSTA Essentials 8e Ch. 10, Forcing Swinging Doors (p. 415)",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "ff1-fe-004",
+  "cert": "ff1",
+  "domain": "Area 10 — Forcible Entry Basics",
+  "subsection": "Doors — the first check (Essentials Ch. 10, doors)",
+  "stem": "Before any force is applied to a door believed to be locked, the first check is to:",
+  "options": [
+   "Force the door at the lock side with the irons",
+   "Pull the lock cylinder and work through the lock",
+   "Take any glass beside the lock to reach inside",
+   "Try the door — it may be unlocked"
+  ],
+  "answerIndex": 3,
+  "explanation": "Doors that look locked are sometimes only closed. Trying the door first costs seconds, does no damage, and — when it opens — removes the entry problem entirely. Every forcing method is the answer to a door that has first been read and tried.",
+  "citation": "NFPA 1010 (2024) §6.3.4 (forcible entry — door operation); IFSTA Essentials 8e Ch. 10, Basic Principles of Forcible Entry (p. 390)",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "ff1-fe-005",
+  "cert": "ff1",
+  "domain": "Area 10 — Forcible Entry Basics",
+  "subsection": "Locks — reading the lock set (Essentials Ch. 10, doors and locks)",
+  "stem": "A surface-mounted lock box on the inside face of a storefront door, with its cylinder showing on the outside, identifies the lock type as a:",
+  "options": [
+   "Rim lock",
+   "Mortise lock",
+   "Key-in-knob lock",
+   "Padlock on a hasp"
+  ],
+  "answerIndex": 0,
+  "explanation": "A rim lock mounts on the surface of the door's inside face — the box is the tell, and the cylinder through the door is what through-the-lock work engages. A mortise lock hides inside a pocket cut into the door's edge, and a key-in-knob carries its lock in the knob itself; the mounting is the read.",
+  "citation": "NFPA 1010 (2024) §6.3.4 (forcible entry — locks); IFSTA Essentials 8e Ch. 10, doors (p. 406)",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "ff1-fe-006",
+  "cert": "ff1",
+  "domain": "Area 10 — Forcible Entry Basics",
+  "subsection": "Through-the-lock — when the method fits (Essentials Ch. 10, through-the-lock)",
+  "stem": "Through-the-lock entry is the method of choice when the situation calls for:",
+  "options": [
+   "The fastest possible opening regardless of damage to the door",
+   "Defeating the lock itself while keeping damage to the door low",
+   "Forcing a door reinforced with a drop bar behind the leaf",
+   "Opening a door whose lock type cannot be identified at all"
+  ],
+  "answerIndex": 1,
+  "explanation": "Through-the-lock work attacks the locking mechanism instead of the door, so the door survives the entry — the reason it suits storefronts and occupancies where damage carries its own cost. It answers the lock, not added security behind the leaf: a drop bar holds a door no matter how cleanly its lock is defeated.",
+  "citation": "NFPA 1010 (2024) §6.3.4 (forcible entry — through-the-lock); IFSTA Essentials 8e Ch. 10, through-the-lock (p. 419)",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "ff1-fe-007",
+  "cert": "ff1",
+  "domain": "Area 10 — Forcible Entry Basics",
+  "subsection": "Through-the-lock — the lock-pull tools (Essentials Ch. 10, through-the-lock)",
+  "stem": "A K-tool is used in through-the-lock entry to:",
+  "options": [
+   "Cut the bolt of a deadbolt through the door frame gap",
+   "Spread the door away from its frame at the lock side",
+   "Pull the lock cylinder so the mechanism can be worked",
+   "Drive the Halligan's fork behind the lock's strike plate"
+  ],
+  "answerIndex": 2,
+  "explanation": "The K-tool's jaws take the cylinder and pull it from the door, exposing the locking mechanism to be worked from the cylinder hole — the defining move of through-the-lock entry. It neither cuts nor spreads; it removes the lock's heart so the lock can be defeated on its own terms.",
+  "citation": "NFPA 1010 (2024) §6.3.4 (forcible entry — through-the-lock tools); IFSTA Essentials 8e Ch. 10, through-the-lock (p. 419)",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "ff1-fe-008",
+  "cert": "ff1",
+  "domain": "Area 10 — Forcible Entry Basics",
+  "subsection": "Dangers of forcing entry — fire behavior (Essentials Ch. 10; §6.3.4 requisite knowledge)",
+  "stem": "An opening made during forcible entry can change fire conditions for crews inside primarily because it:",
+  "options": [
+   "Admits air and creates a flow path that can accelerate fire growth",
+   "Lowers the temperature in the fire room below the ignition point",
+   "Blocks the smoke layer from banking down to floor level",
+   "Vents heat directly upward out of the structure's roof line"
+  ],
+  "answerIndex": 0,
+  "explanation": "Every new opening is a change to the building's ventilation profile: air in and a path for heat and smoke out can grow the fire toward the opening and the crews beyond it. That is why the dangers of forcing entry sit in the standard's requisite knowledge — the entry call and the ventilation picture are the same decision, coordinated, not two separate ones.",
+  "citation": "NFPA 1010 (2024) §6.3.4 (forcible entry — dangers of forcing entry); IFSTA Essentials 8e Ch. 10 (p. 387 ff.)",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "ff1-fe-010",
+  "cert": "ff1",
+  "domain": "Area 10 — Forcible Entry Basics",
+  "subsection": "Walls — breaching considerations (Essentials Ch. 10, walls)",
+  "stem": "Before breaching a wall to make entry, the firefighter reads the wall for hidden hazards, which include:",
+  "options": [
+   "The paint color and the age of the interior finish",
+   "Electrical wiring, plumbing, and other utilities inside the wall",
+   "The direction the nearest exterior door swings open",
+   "The type of lock fitted to the room's interior door"
+  ],
+  "answerIndex": 1,
+  "explanation": "A wall is not empty: wiring, plumbing, ductwork, and structural members run inside it, and a breach made blind can cut a live conductor or a pressurized line while opening nothing useful. Reading the wall — what is likely inside it and what stands on the other side — is part of the breach call, and the standard carries wall construction in the same requisite knowledge as doors and locks.",
+  "citation": "NFPA 1010 (2024) §6.3.4 (forcible entry — wall construction); IFSTA Essentials 8e Ch. 10, walls (p. 428)",
   "flagged": false,
   "reviewStatus": "verified"
  }

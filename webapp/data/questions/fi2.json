@@ -30,7 +30,7 @@
    "200 feet"
   ],
   "answerIndex": 2,
-  "explanation": "The baseline rule is 150 feet. Candidates often miss that certain sprinklered buildings qualify for an approved increase — but 150 feet is the number the question is testing.",
+  "explanation": "150 feet is a reach number. An access road has to put apparatus close enough that crews can get hose lines and ladders to every exterior wall and work the whole building from where the engine sits — beyond about 150 feet, lays get long, friction loss climbs, and parts of the building are effectively out of reach. That's also why the code lets the fire code official approve an increase for fully sprinklered buildings: the sprinklers are doing the early fire control that the closer apparatus position would otherwise have to provide.",
   "citation": "2021 IFC §503.1.1",
   "flagged": false,
   "reviewStatus": "verified"
@@ -48,7 +48,7 @@
    "4 inches high with a 1/4-inch stroke width"
   ],
   "answerIndex": 0,
-  "explanation": "Four-inch numbers with a half-inch stroke are the minimum. Undersized or missing address numbers are one of the most common — and most easily corrected — deficiencies an inspector writes up.",
+  "explanation": "Address numbers aren't for the mail — they're for a crew reading them from a moving apparatus, at night, in rain or smoke, trying to stop at the right house the first time. Four inches with a half-inch stroke is the size that stays legible at street distance under those conditions; undersized numbers cost the one thing a working incident can't refund, which is time spent hunting for the address. That's why missing or undersized numbers are among the most common deficiencies an inspector writes — and among the easiest for an owner to fix.",
   "citation": "2021 IFC §505.1",
   "flagged": false,
   "reviewStatus": "verified"
@@ -174,7 +174,7 @@
    "500 or more"
   ],
   "answerIndex": 0,
-  "explanation": "Three hundred occupants is the Group A manual fire alarm trigger. (Group A occupancies with occupant loads of 1,000 or more additionally trigger emergency voice/alarm communication requirements.)",
+  "explanation": "Assembly occupancies change the problem: hundreds of people, most of them unfamiliar with the building and its exits, all needing to move at once. At 300 occupants the code stops relying on automatic detection alone and requires manual pull stations, so the person who first sees the fire can start notification for the whole building immediately — the minutes that buys are the minutes a crowd that size needs to get out. At 1,000 or more, the alarm adds voice instruction, because a crowd that large can't be managed by a bell alone.",
   "citation": "2021 IFC §907.2.1",
   "flagged": false,
   "reviewStatus": "verified"
@@ -282,7 +282,7 @@
    "0–25"
   ],
   "answerIndex": 3,
-  "explanation": "Class A = 0–25, Class B = 26–75, Class C = 76–200 (all classes also carry a smoke-developed index limit of 450). Memorizing the three bands in order prevents the most common finish-classification error.",
+  "explanation": "Interior finish is the fuel that's already spread over every wall and ceiling in the room — how fast flame races across it decides how fast the room becomes untenable. The flame spread index comes from the tunnel test (ASTM E84), scaled from 0 for cement board to 100 for red oak. Class A (0–25) is the slowest-spreading group, and it's what's required where occupants have the least time and fewest ways out. All three classes cap smoke-developed index at 450 for the same reason: it's the smoke, not the flame front, that incapacitates people first. Read the bands as speed limits on fire growth across a surface — A is the slowest traffic, C the fastest the code allows indoors.",
   "citation": "2021 IFC §803.1.2",
   "flagged": false,
   "reviewStatus": "verified"
@@ -660,7 +660,7 @@
    "1,000 square feet"
   ],
   "answerIndex": 2,
-  "explanation": "Four hundred square feet is the approval threshold for tents and temporary membrane structures (small camping-type tents are among the exceptions). Approval also pulls in flame propagation performance documentation for the membrane material.",
+  "explanation": "A tent puts a crowd under a combustible membrane with a handful of exits and ignition sources — cooking, heating, lighting — brought in for the day. Below 400 square feet the gathering is small enough to self-evacuate on a shout; above it, the fire code official reviews the setup *before* the event: the membrane's flame propagation documentation, exits, and separation, while there's still time to fix them. The threshold is where 'temporary' stops meaning 'low-risk' — approval moves the inspection ahead of the fire instead of after it.",
   "citation": "2021 IFC §3103.2",
   "flagged": false,
   "reviewStatus": "verified"
@@ -840,7 +840,7 @@
    "Issued by the board of appeals after a hearing on the merits of the work being performed"
   ],
   "answerIndex": 1,
-  "explanation": "Stop work orders are written instruments: they identify the work, state the code basis, and are served on the person doing or directing the work. Work covered by the order must stop and may not resume until the official authorizes it.",
+  "explanation": "A stop work order has to survive an argument. In writing, it fixes exactly which work stops and the code basis for stopping it — no 'he said' about scope — and served on the person doing or directing the work, it makes the order enforceable and starts that person's appeal rights running. A verbal order to whoever happens to be standing there evaporates the moment it's disputed. Work covered by the order stays stopped until the fire code official authorizes it to resume.",
   "citation": "2021 IFC §113.2",
   "flagged": false,
   "reviewStatus": "verified"

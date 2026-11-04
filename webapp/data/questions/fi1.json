@@ -840,7 +840,7 @@
    "1 gallon"
   ],
   "answerIndex": 0,
-  "explanation": "Five gallons is the ceiling in the safety can definition — an approved container with a spring-closing lid, spout cover, and flame arrester design. Larger quantities belong in approved storage cabinets, rooms, or tanks, not in portable cans, however they are labeled.",
+  "explanation": "A safety can is a set of protections built into one small container: a spring-closing lid and spout cover that keep vapor in, a flame arrester that stops a flash from traveling back inside, and a cap that relieves pressure instead of letting the can rupture. Those protections only scale so far — five gallons is about what one person can carry, tip, and control, and it's the largest single failure the design can make safe. Past that, the code stops trusting a portable can and moves the quantity into approved cabinets, cans in storage rooms, and separation — containment sized to the amount.",
   "citation": "2021 IFC §202 (definition of \"safety can\")",
   "flagged": false,
   "reviewStatus": "verified"
@@ -1056,8 +1056,8 @@
    "The property owner's own insurance company, which functions as the authority for the buildings it insures by approving installations and equipment through its underwriting inspections"
   ],
   "answerIndex": 1,
-  "explanation": "AHJ is the fire service's standard vocabulary for 'the enforcing authority here' — which, depending on the jurisdiction, may be a fire department, a marshal's office, or another body. This item tests terminology; it carries no code citation by design (see the manifest's honest-null census).",
-  "citation": null,
+  "explanation": "AHJ is the fire service's standard vocabulary for 'the enforcing authority here' — which, depending on the jurisdiction, may be a fire department, a marshal's office, or another body. This item tests terminology; the definition is NFPA's standing definition (see Reference).",
+  "citation": "NFPA 1 §3.2.2 (definition: Authority Having Jurisdiction)",
   "flagged": false,
   "reviewStatus": "verified"
  },

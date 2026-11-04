@@ -430,7 +430,7 @@
    "45%"
   ],
   "answerIndex": 0,
-  "explanation": "Adult rule of nines: the anterior trunk is 18% (the full trunk front and back is 36%), and one entire arm is 9%. Front of torso 18 + right arm 9 = 27% TBSA — a major burn that belongs at a burn center.",
+  "explanation": "The percentage isn't paperwork — it drives treatment. Burn size sets fluid resuscitation volumes, feeds the burn-center triage criteria, and tracks with mortality risk, so the field estimate has to be fast and close. The rule of nines makes it fast by cutting the adult body into 9% blocks: the front of the trunk is two blocks (18%), one whole arm is one block (9%) — 18 + 9 = 27%. At 27% this is a major burn: expect aggressive fluids and transport to a burn center, and say the number early, because the receiving team starts planning around it.",
   "citation": "National EMS Education Standards — Burns; rule of nines.",
   "flagged": false,
   "reviewStatus": "verified",

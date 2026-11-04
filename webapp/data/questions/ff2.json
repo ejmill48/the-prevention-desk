@@ -8,7 +8,7 @@
   "options": [
    "Transmit an arrival and size-up report, announce that you are assuming command, and begin assigning arriving crews",
    "Wait in the cab until the officer arrives so that command is never transferred twice",
-   "Send both firefighters inside to start a search, then organize command once the search is complete",
+   "Send both firefighters inside to start a search, then organize command once the search is complete and the crews come back out",
    "Drive to the nearest hydrant and establish water supply before sizing up"
   ],
   "answerIndex": 0,
@@ -40,15 +40,15 @@
   "cert": "ff2",
   "domain": "Area 1 — Incident Management & Acting Officer Basics",
   "subsection": "Incident priorities, organization, and accountability",
-  "stem": "At any incident, the priorities that drive every tactical decision, in order, are:",
+  "stem": "You are the acting officer on the first-arriving engine at a working house fire. A neighbor tells you the elderly resident is probably home — her car is in the driveway and the house is dark. Fire is showing from the kitchen and extending into the hallway, and the attached garage is threatened but not yet involved. With two crews available, your first assignments are:",
   "options": [
-   "Property conservation, life safety, incident stabilization",
-   "Incident stabilization, property conservation, life safety",
-   "Life safety, incident stabilization, property conservation",
-   "Life safety, property conservation, incident stabilization"
+   "The first crew makes a primary search of the sleeping areas while the second crew stretches a line to the kitchen fire and cuts off the hallway extension",
+   "The first crew stretches a line to the kitchen fire and knocks it down while the second crew waits to search the sleeping areas until the fire is darkened",
+   "The first crew protects the attached garage and the property stored in it while the second crew stretches a line to the kitchen fire before any search is made",
+   "The first crew makes a primary search of the sleeping areas while the second crew begins salvage in the uninvolved rooms and covers the furnishings against water damage"
   ],
-  "answerIndex": 2,
-  "explanation": "The sequence never changes: protect life first, then stop the incident from growing, then save property. Property conservation is real work — it is simply never allowed to outrank stabilization, and nothing outranks life safety.",
+  "answerIndex": 0,
+  "explanation": "The priorities assign the crews: with a resident unaccounted for, life safety takes the first crew — the search cannot wait for knockdown, because the survivable window inside is measured in minutes. The extending fire is the stabilization problem, so the second crew's line goes on the fire and cuts off the hallway, which also protects the search already underway. The garage is property conservation — real work, but third in order; it gets a crew when the first two priorities are staffed, not before. Knocking the fire down first and searching second (option B) puts stabilization ahead of life, and sending the second crew to salvage (option D) spends it on the third priority while the second is still unaddressed.",
   "citation": "NFPA 1010 §7.3 (incident priorities)",
   "flagged": false,
   "reviewStatus": "verified"
@@ -96,7 +96,7 @@
   "subsection": "Liquid fuels",
   "stem": "A gasoline spill in a parking lot is burning, and a firefighter directs a straight stream into the pool from close range. The most likely result is:",
   "options": [
-   "The fire goes out, because gasoline mixes readily with water",
+   "The fire goes out, because gasoline mixes readily with water and the diluted fuel can no longer sustain burning on the surface",
    "The gasoline sinks beneath the water and smothers itself",
    "The burning fuel floats on the water and is splashed and pushed outward, spreading the fire",
    "Nothing at all — gasoline cannot burn while it is on a surface"
@@ -117,7 +117,7 @@
    "An alcohol-resistant foam (AR-AFFF) formulated for polar solvents",
    "Plain water applied in a greater volume",
    "Regular AFFF applied in a blanket twice as thick",
-   "A straight stream to dilute the solvent below its flash point"
+   "A straight stream to dilute the solvent below its flash point and wash it off the fuel surface"
   ],
   "answerIndex": 0,
   "explanation": "Polar solvents — alcohols, ketones, and similar fuels — draw the water out of an ordinary foam blanket and destroy it; alcohol-resistant concentrates form a protective membrane on the fuel surface first. Matching the foam to the fuel is a pre-incident planning item, not a fireground guess.",
@@ -132,7 +132,7 @@
   "subsection": "Liquid fuels",
   "stem": "Burning diesel fuel is flowing downhill from a ruptured tank truck toward a storm drain and an exposure building. Beyond extinguishment, your immediate tactical priorities are to:",
   "options": [
-   "Flush the fuel into the drain with a fog stream so it leaves the scene",
+   "Flush the fuel into the drain with a fog stream so it leaves the scene quickly and the fire problem goes with it downstream",
    "Let it burn off in place — diesel is harmless once it is burning",
    "Cover the flow with salvage tarps to hide it from view",
    "Dike or dam the flow to contain the fuel, protect the drain and exposures, and keep burning fuel out of waterways"
@@ -150,7 +150,7 @@
   "subsection": "Fuel gases",
   "stem": "Flames are impinging directly on the upper, vapor-space portion of an LPG tank. Your priority cooling assignment is to:",
   "options": [
-   "Cool only the liquid level line — the vapor space does not matter",
+   "Cool only the liquid level line — the vapor space does not matter, because the liquid below the line keeps the upper shell cool enough on its own in a steel tank",
    "Apply water to the vapor space of the shell, from a protected or unmanned position, to keep the metal below failure temperature and reduce BLEVE risk",
    "Approach the tank and manually open the relief valve to vent it faster",
    "Stop all water application, because water makes LPG expand"
@@ -171,7 +171,7 @@
    "Operating every light switch to check which circuits still work",
    "Searching the kitchen for the leak with a lit flare",
    "Not operating electrical switches or appliances in the affected area, and notifying the gas utility",
-   "Closing all windows and doors tightly so the gas stays contained for the utility crew"
+   "Closing all windows and doors tightly so the gas stays contained for the utility crew, and keeping everyone inside away from the kitchen"
   ],
   "answerIndex": 2,
   "explanation": "A switch arc is an ignition source, and you do not create ignition sources inside a gas atmosphere. Evacuate, control ignition from outside the hazard area where possible, meter and ventilate per procedure, and hand the leak itself to the utility.",
@@ -205,7 +205,7 @@
   "stem": "Applying finished foam to a burning fuel pool, the technique that preserves the blanket is to:",
   "options": [
    "Bank the foam off a nearby surface, or rain it down gently, so it flows across the fuel without plunging into it",
-   "Plunge the stream directly into the center of the pool at full pressure",
+   "Plunge the stream directly into the center of the pool at full pressure so the foam is driven across the whole surface at once",
    "Sweep the stream back and forth through the flames as fast as possible",
    "Apply foam only to the far edges and let the center burn itself out"
   ],
@@ -240,7 +240,7 @@
   "subsection": "How foam works — and proving it",
   "stem": "A finished foam blanket extinguishes and secures a fuel fire primarily by:",
   "options": [
-   "Chemically converting the fuel into a nonflammable liquid",
+   "Chemically converting the fuel into a nonflammable liquid, so the fuel itself can never burn again even when exposed to air and heat afterward in the open",
    "Diluting the fuel until it can no longer burn",
    "Forming a vapor-tight blanket that separates the fuel surface from air and suppresses vapor release, with cooling as a supporting effect",
    "Electrically insulating the fuel from ignition sources"
@@ -261,7 +261,7 @@
    "Sample the solution and check it with a refractometer (or conductivity meter) against the concentrate's calibration curve",
    "Judge the percentage by the color of the finished blanket",
    "Taste a small amount of the solution",
-   "Measure only how much the concentrate tank level dropped"
+   "Measure only how much the concentrate tank level dropped, and divide by the water pumped to get the percentage at the nozzle"
   ],
   "answerIndex": 0,
   "explanation": "Refractometer and conductivity testing compare solution samples against known-good mixtures of the same concentrate — the standard verification method. Color, guesswork, and tank levels alone do not verify a percentage.",
@@ -283,7 +283,7 @@
   ],
   "answerIndex": 3,
   "explanation": "Rescuers get hurt by the vehicle itself: stored energy in restraint systems, high-voltage cabling, and fuel under pressure. Hazard recognition and control — at the awareness level every firefighter is trained to — come before tools touch the car, and this pack's questions test that judgment, not hands-on tool certification.",
-  "citation": "NFPA 1010 Ch. 7 (vehicle rescue operations); NFPA 1006 (awareness-level vehicle rescue support)",
+  "citation": "NFPA 1010 §7.4.1 (vehicle rescue operations); NFPA 1006 (awareness-level vehicle rescue support)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -294,7 +294,7 @@
   "subsection": "Scene hazards and stabilization",
   "stem": "A car rests on its side with a trapped occupant, and rescuers must enter the vehicle to package the patient. Before anyone goes inside:",
   "options": [
-   "Only the battery needs to be disconnected; nothing else is required",
+   "Only the battery needs to be disconnected; nothing else is required before rescuers climb inside to package the patient for removal from the car by the rescue crew",
    "The vehicle must be stabilized — cribbing and struts placed so it cannot shift — and stabilization must be rechecked as cutting and lifting change the load",
    "All four tires must be deflated first",
    "The engine must be restarted so the power windows work"
@@ -313,13 +313,13 @@
   "stem": "During extrication on a hybrid vehicle, you find thick orange cabling running under the rocker panel exactly where you planned to cut. You should:",
   "options": [
    "Treat the orange cabling as the high-voltage system — do not cut it; move the cut and follow the vehicle's emergency response guidance",
-   "Cut through it quickly while wearing structural firefighting gloves",
+   "Cut through it quickly while wearing structural firefighting gloves, keeping the cut short so the cable is barely exposed to the air and tools",
    "Spray the cable with water to discharge it before cutting",
    "Ignore it — hybrid vehicle batteries are low voltage"
   ],
   "answerIndex": 0,
   "explanation": "Orange identifies high-voltage cabling across manufacturers, and structural gloves are not electrical protective equipment. The high-voltage system gets disabled by procedure, never by a cutter — reroute the cut and keep the system intact.",
-  "citation": "NFPA 1010 Ch. 7 (extrication hazards); NFPA 1006 (awareness-level support)",
+  "citation": "NFPA 1010 §7.4.1 (extrication hazards); NFPA 1006 (awareness-level support)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -331,7 +331,7 @@
   "stem": "The driver-side airbag deployed in the crash, but the passenger airbag did not. While working through the passenger side, the rescuer's rule is to:",
   "options": [
    "Puncture the undeployed airbag to make it safe",
-   "Rely on battery disconnection — it disables the airbag instantly and completely",
+   "Rely on battery disconnection — it disables the airbag instantly and completely, so the passenger side is safe to work once the cables are off the battery",
    "Stay out of the undeployed airbag's deployment path — disconnecting the battery does not instantly drain the restraint system's reserve energy",
    "Cover the airbag with a turnout coat and lean against it to hold it down"
   ],
@@ -373,7 +373,7 @@
   ],
   "answerIndex": 1,
   "explanation": "A pre-incident plan converts a 3 a.m. unknown into a known: where the fire department connection is, what is stored inside, where the water is, and how the building is built. Surveys support the inspection program; they do not replace it, and they promise nothing about whether a fire will happen.",
-  "citation": "NFPA 1010 Ch. 7 (pre-incident planning)",
+  "citation": "NFPA 1010 §7.5.3 (pre-incident planning)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -385,7 +385,7 @@
   "stem": "During a survey of a warehouse, the finding that belongs at the top of the pre-incident plan — because it directly shapes the first engine's actions — is:",
   "options": [
    "The brand of the racking system",
-   "The names of the tenant's employees",
+   "The names of the tenant's employees who work in the warehouse on each shift of the week, with their vehicles and their usual parking places by the dock doors",
    "The location and condition of the fire department connection, the sprinkler control valves, and the nearest reliable hydrants",
    "The color of the building's roof"
   ],
@@ -409,7 +409,7 @@
   ],
   "answerIndex": 0,
   "explanation": "Type I is the most protected construction class, with structural members and assemblies fire-resistance rated. Construction classification drives fire-behavior expectations — how the building will hold up and where it will fail — which is why it belongs in every pre-incident plan.",
-  "citation": "NFPA 220 (types of building construction); NFPA 1010 Ch. 7 (pre-incident planning)",
+  "citation": "NFPA 220 (types of building construction); NFPA 1010 §7.5.3 (pre-incident planning)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -440,7 +440,7 @@
   "options": [
    "File it where only the crew that did the survey can see it",
    "Share and use it — brief the other shifts and companies that would respond to the occupancy, and flag the target hazards and changes the survey revealed",
-   "Wait for an incident at the address to find out whether the information was right",
+   "Wait for an incident at the address to find out whether the information was right, and correct the plan from what the incident teaches the crews on scene that day",
    "Discard the previous year's plan without comparing it"
   ],
   "answerIndex": 1,
@@ -457,13 +457,13 @@
   "stem": "During overhaul in a room you believe is the area of origin, the fire investigator has not yet arrived. As the senior firefighter on the crew, you should:",
   "options": [
    "Limit overhaul in the suspected area, preserve evidence in place where possible, and note and report what your crew observed and anything that had to be moved",
-   "Complete a thorough overhaul and wash the room down so the investigator starts with a clean scene",
+   "Complete a thorough overhaul and wash the room down so the investigator starts with a clean scene, free of the debris and water that would slow the examination of the room",
    "Carry the debris out to the yard so it can be sorted faster",
    "Allow crew members to keep unusual items as souvenirs"
   ],
   "answerIndex": 0,
   "explanation": "Firefighter II does not determine cause — but firefighters can easily destroy it. Minimal disturbance in the suspected area, documentation of what was moved and why, and scene protection until the investigator releases the area are the firefighter's part of the investigation.",
-  "citation": "NFPA 1010 Ch. 7 (fire cause awareness and evidence preservation)",
+  "citation": "NFPA 1010 §7.3.5 (fire cause awareness and evidence preservation)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -477,7 +477,7 @@
    "Smoke color alone identifies the exact point of origin",
    "The highest point of damage in a room is always the origin",
    "Patterns such as V-patterns point back toward their source, and the search generally works from the least damaged areas toward the most damaged",
-   "Fire patterns become meaningless as soon as any ventilation has occurred"
+   "Fire patterns become meaningless as soon as any ventilation has occurred, because moving air redraws every pattern the fire leaves behind it on scene"
   ],
   "answerIndex": 2,
   "explanation": "Full pattern interpretation is the investigator's discipline (systematized in NFPA 921). The firefighter's awareness level is this: a V-pattern's point aims back toward its heat source, damage gradients run least-to-most toward the origin, and an accurate report of what you saw is evidence in itself.",
@@ -493,7 +493,7 @@
   "stem": "At a house fire, a neighbor tells you she saw a man run from the side door just before the alarm sounded. Your correct action is to:",
   "options": [
    "Broadcast the description over the radio as a suspect alert",
-   "Question the neighbor in depth and take a signed statement yourself",
+   "Question the neighbor in depth and take a signed statement yourself, while the details are fresh and before she leaves the scene that night for her own home",
    "Ignore it — witness statements are not a firefighter's business",
    "Note the witness's information, pass it promptly to your officer or the investigator, and record your own first-arrival observations in the incident report"
   ],
@@ -510,7 +510,7 @@
   "subsection": "Witnesses, security, and indicators",
   "stem": "The fire is out, and the investigator will not arrive until morning, so the scene must be held overnight. Securing the scene means:",
   "options": [
-   "Leaving doors open so the building can air out overnight",
+   "Leaving doors open so the building can air out overnight, clearing the smoke and odor before the investigator walks it in the morning light",
    "Controlling access — the scene stays secured against re-entry and tampering, with any entry documented, until the investigator releases it",
    "Allowing the owner to remove valuables without any documentation",
    "Releasing the scene as soon as the last engine clears"
@@ -529,7 +529,7 @@
   "stem": "Which observation during size-up and fire attack most warrants an immediate note to your officer as a possible incendiary indicator?",
   "options": [
    "Two separate, unconnected fires in different parts of the building, with no natural fire path between them",
-   "Heavy fire showing on arrival at a kitchen fire",
+   "Heavy fire showing on arrival at a kitchen fire, which always means the fire was set deliberately in that room",
    "A dog barking in the yard next door",
    "Furniture arranged in the center of a living room"
   ],
@@ -547,13 +547,13 @@
   "stem": "Under the fire hose service-testing standard, in-service fire hose is service tested:",
   "options": [
    "Only after it fails a visual inspection",
-   "Every five years",
+   "Every five years, or whenever the department's budget allows a full test of the inventory",
    "At least annually — and before new hose is placed in service, and after repairs",
    "Only after it has been used at a working fire"
   ],
   "answerIndex": 2,
   "explanation": "Annual service testing is the standard's baseline for hose in service, with additional testing when hose is new and after it is repaired. Hose that is not tested on schedule is a burst waiting for a fireground to happen on.",
-  "citation": "NFPA 1930 (hose service testing); NFPA 1010 Ch. 7 (hose testing)",
+  "citation": "NFPA 1930 (hose service testing); NFPA 1010 §7.5.5 (hose testing)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -566,7 +566,7 @@
   "options": [
    "Re-couple the length and keep retesting it until it passes",
    "Remove the length from service, tag or mark it as failed, and record the failure in the hose records",
-   "Cut off the damaged end, re-couple it, and return it to the apparatus without a record",
+   "Cut off the damaged end, re-couple it, and return it to the apparatus without a record of the failure or the repair",
    "Lower the test pressure and retest the length until it holds"
   ],
   "answerIndex": 1,
@@ -618,7 +618,7 @@
   "subsection": "Records and inspection gates",
   "stem": "While laying hose out for the annual test, you find a length with a cut jacket and a bent coupling. Before any pressure is applied:",
   "options": [
-   "Test it anyway — the pressure test will find any real problem",
+   "Test it anyway — the pressure test will find any real problem, and a jacket cut rarely matters under pressure at all",
    "Wrap the cut with tape and proceed with the test",
    "Remove the length from service for inspection and repair — visibly damaged hose is not tested back into compliance",
    "Place it on the reserve rack without telling anyone"
@@ -643,7 +643,7 @@
   ],
   "answerIndex": 1,
   "explanation": "Company inspections run on education and documentation: correct on the spot what can be corrected, write down what was found and what was done, and route anything beyond the company's authority up the chain. A blocked exit is never ignored — and company crews support the inspection program, which is not the same as being the fire code official.",
-  "citation": "NFPA 1010 Ch. 7 (fire safety inspections)",
+  "citation": "NFPA 1010 §7.5.1 (fire safety inspections)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -657,7 +657,7 @@
    "Conspicuously located, readily accessible, and unobstructed along normal paths of travel",
    "Painted to match the wall color",
    "Mounted at least 8 feet above the floor",
-   "Replaced every year regardless of their condition"
+   "Replaced every year regardless of their condition, and dated with the year of replacement"
   ],
   "answerIndex": 0,
   "explanation": "An extinguisher that cannot be reached in the first moments of a fire is decoration, not protection. Accessibility along normal travel paths is the NFPA 10 placement principle, and it makes a clean education point for the occupant on the spot.",
@@ -672,7 +672,7 @@
   "subsection": "Public education and drills",
   "stem": "At a home safety visit, a resident's smoke alarms are chirping, and the units are dated twelve years old. The correct guidance is:",
   "options": [
-   "Replace only the batteries — alarm units themselves last indefinitely",
+   "Replace only the batteries — alarm units themselves last indefinitely, and a fresh battery restores a unit of any age to full service again",
    "Remove the alarms until the chirping stops",
    "Replace the alarms — smoke alarms are replaced per the manufacturer's instructions, commonly at ten years — and test the new units monthly",
    "Move the old alarms to the garage, where they will bother no one"
@@ -691,7 +691,7 @@
   "stem": "You are assigned to give a fire-safety presentation to senior citizens at a community center. The preparation that makes the presentation effective is to:",
   "options": [
    "Use the elementary-school program unchanged — fire safety is fire safety",
-   "Read the department's response statistics aloud for the full session",
+   "Read the department's response statistics aloud for the full session, so the seniors hear how often the department answers calls in their neighborhood and what those calls were",
    "Focus the hour on the department's apparatus specifications",
    "Tailor the message to the audience — for seniors, escape planning that accounts for mobility limits, cooking safety, and heating safety, with clear take-home materials"
   ],
@@ -708,7 +708,7 @@
   "subsection": "Public education and drills",
   "stem": "Your crew supports a fire drill at an elementary school. Your most valuable contribution to the drill is to:",
   "options": [
-   "Hide inside the building to test whether teachers check every room",
+   "Hide inside the building to test whether teachers check every room, counting the students as they pass and reporting any room the teachers missed to the principal afterward",
    "Observe the evacuation — routes used, doors and corridors clear, total evacuation time, and any problems — and report the findings so the school's plan improves",
    "Sound additional alarms midway through the drill for realism",
    "Time only the class that finishes first"
@@ -727,13 +727,13 @@
   "stem": "Two hose lays of the same diameter and length supply identical nozzles. Lay B flows twice as much water as Lay A. Compared with Lay A, the friction loss in Lay B is approximately:",
   "options": [
    "The same",
-   "Twice as much",
+   "Twice as much — friction loss doubles in direct proportion to the flow",
    "Three times as much",
    "Four times as much — friction loss rises with the square of the flow"
   ],
   "answerIndex": 3,
   "explanation": "This is the rule that runs pump panels: in the same hose, doubling the flow roughly quadruples the friction loss. It is why moving big water takes big hose or shorter lays, not simply more throttle.",
-  "citation": "NFPA 1010 Ch. 7 (water supply and hydraulics)",
+  "citation": "IFSTA Driver/Operator Handbook, 4th ed., Ch. 4/6",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -751,7 +751,7 @@
   ],
   "answerIndex": 2,
   "explanation": "Standard fog nozzles are rated at 100 psi nozzle pressure, while smooth-bore handline nozzles run lower, at 50 psi. Many departments now also issue low-pressure fog nozzles rated at 75 psi — a different rating, not a different rule — so the number that governs is the rating of the nozzle actually on the line. Either way, the operator has to know which nozzle is on the line before calculating what the pump must deliver.",
-  "citation": "NFPA 1010 Ch. 7 (fire streams and nozzle pressures)",
+  "citation": "IFSTA Driver/Operator Handbook, 4th ed., Ch. 5",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -764,12 +764,12 @@
   "options": [
    "5 psi total, regardless of height",
    "About 5 psi per floor — roughly 25 psi for five floors",
-   "50 psi per floor",
+   "50 psi per floor, the standard allowance used for standpipe calculations",
    "Zero — elevation does not affect pressure"
   ],
   "answerIndex": 1,
   "explanation": "Water costs about 0.434 psi per foot of elevation gain, which the field rounds to roughly 5 psi per story. Forget it and the fifth-floor line arrives weak; count it twice and the line is over-pressurized and hard to handle.",
-  "citation": "NFPA 1010 Ch. 7 (hydraulics; elevation pressure)",
+  "citation": "IFSTA Driver/Operator Handbook, 4th ed., Ch. 6",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -780,14 +780,14 @@
   "subsection": "Supply testing and pump behavior",
   "stem": "During a hydrant flow test, the gauge capping one hydrant outlet reads the pressure while a neighboring hydrant is flowing. That reading is the:",
   "options": [
-   "Static pressure",
+   "Static pressure — the pressure in the system before any water is flowing anywhere in it",
    "Pitot pressure",
    "Pump intake pressure",
    "Residual pressure — the pressure remaining in the system while water is flowing"
   ],
   "answerIndex": 3,
   "explanation": "Static pressure is the no-flow reading; residual pressure is what remains while the system is flowing. The static/residual pair, together with the amount flowed, is how available fire flow gets calculated — a pre-incident planning input, not just a drill.",
-  "citation": "NFPA 1010 Ch. 7 (water supply testing)",
+  "citation": "NFPA 291 §4.5",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -798,14 +798,14 @@
   "subsection": "Supply testing and pump behavior",
   "stem": "While pumping, your discharge pressure falls, engine RPM races upward without a matching rise in pressure, and the intake reading drops toward vacuum. The pump is most likely:",
   "options": [
-   "Operating normally — all three are healthy signs",
+   "Operating normally — all three are healthy signs that the pump is working hard and moving plenty of water now",
    "Suffering only from a hot primer",
    "Cavitating — running out of water — so throttle back and fix the water supply before the pump damages itself",
    "Building pressure in preparation for a surge"
   ],
   "answerIndex": 2,
   "explanation": "Cavitation is the pump outrunning its water supply: noise, vibration, racing RPM, and falling pressure. The cure is to throttle back and restore the supply — more throttle only makes the damage worse.",
-  "citation": "NFPA 1010 Ch. 7 (pump operations awareness; water supply)",
+  "citation": "IFSTA Driver/Operator Handbook, 4th ed., Ch. 9/10",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -818,12 +818,12 @@
   "options": [
    "Complete, factual, and finished within the department's required timeframe — incident reports are official records that investigators, insurers, and courts may read",
    "Written from memory sometime next month",
-   "Kept brief by leaving out anything that might reflect badly on the crew",
+   "Kept brief by leaving out anything that might reflect badly on the crew, so the report reads clean for anyone who reviews the incident later on file at the station or in court",
    "Delegated to the newest firefighter as writing practice"
   ],
   "answerIndex": 0,
   "explanation": "The report is the incident's permanent record: times, conditions found, actions taken, and observations — complete and factual, including the parts that did not go well. An edited memory poisons investigations and after-action reviews alike.",
-  "citation": "NFPA 1010 Ch. 7 (incident reporting)",
+  "citation": "NFPA 1010 §7.2.1 (incident reporting)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -832,16 +832,16 @@
   "cert": "ff2",
   "domain": "Area 10 — Communications, Reports & Documentation",
   "subsection": "Reports and progress reports",
-  "stem": "Command asks your crew, working inside, for a progress report. A useful interior report follows the CAN format:",
+  "stem": "Command asks your crew, working inside, for a progress report. A useful interior report follows the LCAN format:",
   "options": [
    "Guesses, assumptions, and neighbor comments",
    "Colors, apparatus numbers, and arrival times",
-   "Costs, attitudes, and news value",
-   "Conditions, Actions, Needs — what you are seeing, what you are doing, and what you need"
+   "Costs, attitudes, and news value — what the incident has cost, how the crews feel, and what the neighbors are saying about it",
+   "Location, Conditions, Actions, Needs — where you are, what you are seeing, what you are doing, and what you need"
   ],
   "answerIndex": 3,
-  "explanation": "A CAN report gives command decision-grade information in seconds: conditions found, actions underway, and the resources or relief needed. Clear, structured radio traffic is a team-leader skill, and Firefighter II is where it is tested.",
-  "citation": "NFPA 1010 §7.2 (communications)",
+  "explanation": "Essentials 8e (FF-II Ch. 1, Incident Scene Operations) teaches the progress report as LCAN — Location, Conditions, Actions, Needs. The CAN form drops the element command needs first: where the reporting crew is. An LCAN report gives command decision-grade information in seconds: location, conditions found, actions underway, and the resources or relief needed. Clear, structured radio traffic is a team-leader skill, and Firefighter II is where it is tested. FF-II Ch. 1 serves NFPA 1010 §7.2, the communications JPR.",
+  "citation": "IFSTA Essentials 8e, FF-II Ch. 1 (Incident Scene Operations — LCAN progress report)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -852,14 +852,14 @@
   "subsection": "Working inside the system",
   "stem": "A mutual-aid crew arrives at your working incident and checks in. Under the incident management system, they should be:",
   "options": [
-   "Sent straight to the fire floor by the first firefighter they meet",
+   "Sent straight to the fire floor by the first firefighter they meet, so no time is lost getting them to work inside",
    "Logged into the accountability system and given their assignment through the command structure — no freelancing",
    "Told to pick whichever job looks most interesting",
    "Held at their own station until the fire is out"
   ],
   "answerIndex": 1,
   "explanation": "Check-in and assignment through command is what makes mutual aid an asset instead of an accountability hole: command knows who they are, where they were sent, and who is supervising them.",
-  "citation": "NFPA 1010 Ch. 7 (incident management; accountability)",
+  "citation": "NFPA 1550 §17.7",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -871,13 +871,13 @@
   "stem": "A television reporter at a fatal fire asks you what caused it. The correct response is to:",
   "options": [
    "Share your best theory — the public deserves an answer",
-   "Give the suspected cause as long as you say it is unofficial",
+   "Give the suspected cause as long as you say it is unofficial, so the station understands it is only your opinion",
    "Decline to speculate and refer the reporter to the incident commander or the public information officer",
    "Escort the reporter through the scene so the station can get footage"
   ],
   "answerIndex": 2,
   "explanation": "Cause is the investigator's determination, made from evidence — and a firefighter's offhand theory on camera can compromise an investigation and wound a grieving family. Media inquiries route to the commander or PIO, every time.",
-  "citation": "NFPA 1010 Ch. 7 (communications; public information)",
+  "citation": "IFSTA Essentials 8e, Ch. 2",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -889,7 +889,7 @@
   "stem": "During cleanup you find a section of attack line with a cut jacket that nobody noticed during the fire. Before the apparatus goes back in service, you should:",
   "options": [
    "Report the damage, document it, and take the length out of service for testing or repair per department procedure",
-   "Roll it and put it back on the hose bed — it held during the fire",
+   "Roll it and put it back on the hose bed — it held during the fire, so it can go back in service until the next test",
    "Mention it to the next shift if you happen to see them",
    "Discard it quietly so no one gets in trouble"
   ],
@@ -907,7 +907,7 @@
   "stem": "Fire, law enforcement, and EMS all have lawful responsibilities at a major highway incident, and no single agency chief can direct the others. The command arrangement that fits this situation is:",
   "options": [
    "Unified command — the agency officers with jurisdiction set one set of objectives and one incident action plan together, while each agency keeps authority over its own personnel",
-   "A single incident commander from the first-arriving agency directs all agencies, including law enforcement",
+   "A single incident commander from the first-arriving agency directs all agencies, including law enforcement, until the incident is turned over at its end by agreement of the chiefs",
    "Each agency runs its own separate command post and its own objectives, coordinating by radio",
    "Command rotates to whichever agency chief most recently arrived"
   ],
@@ -924,7 +924,7 @@
   "subsection": "Incident priorities, organization, and accountability",
   "stem": "Resources are accumulating at a highway incident faster than command can assign them. The staging area manager's job is to:",
   "options": [
-   "Assign staged crews to whichever division asks first, without notifying command",
+   "Assign staged crews to whichever division asks first, without notifying command, so companies get to work without waiting for the assignment process",
    "Receive and track resources in staging, report their status to command or operations, and release them only when an assignment is given",
    "Send staged resources home if they have waited more than fifteen minutes",
    "Inspect each staged apparatus and place defective units out of service"
@@ -942,7 +942,7 @@
   "subsection": "Incident priorities, organization, and accountability",
   "stem": "Interior crews have just exited the building after a major strategy change from offensive to defensive operations. The incident commander's correct accountability action is to:",
   "options": [
-   "Assume the crews are complete because no one reported a problem",
+   "Assume the crews are complete because no one reported a problem — a missing member would have been called in by the crew itself",
    "Wait for the next scheduled radio check at the top of the hour",
    "Ask dispatch to roll-call every portable radio on the channel",
    "Call for a personnel accountability report — each division or crew leader confirms every member of the crew is accounted for"
@@ -960,7 +960,7 @@
   "subsection": "Assuming and transferring command",
   "stem": "A chief arrives at your incident, listens to your transfer briefing, and says she wants two more minutes of information before she decides. Until she accepts command, the incident is commanded by:",
   "options": [
-   "The chief, automatically, from the moment she arrived on scene",
+   "The chief, automatically, from the moment she arrived on scene — rank takes command on arrival whether or not a briefing has happened yet at all",
    "No one — command is vacant during any transfer discussion",
    "You — command transfers only when the incoming officer accepts it after the briefing; until then the original commander remains in command",
    "The senior firefighter of the first-arriving company"
@@ -996,7 +996,7 @@
   "subsection": "Liquid fuels",
   "stem": "Gasoline has leaked from a vehicle in a low parking area, but the visible pool is twenty feet from a running generator. Crews should still treat the generator as an ignition threat because:",
   "options": [
-   "Gasoline vapors rise rapidly and disperse straight upward",
+   "Gasoline vapors rise rapidly and disperse straight upward, so a low area twenty feet away is inside the vapor's path to the sky, and the generator at its edge is in that path",
    "Gasoline liquid itself flows uphill toward heat sources",
    "Generators cannot ignite gasoline vapor at any distance",
    "Gasoline vapors are heavier than air — they spread along the ground, collect in low areas, and can travel to a distant ignition source and flash back"
@@ -1014,7 +1014,7 @@
   "subsection": "Fuel gases",
   "stem": "An LPG cylinder is leaking and the escaping gas is burning steadily at the valve. Until the leak itself can be stopped, the correct tactic is generally to:",
   "options": [
-   "Extinguish the flame immediately with a dry chemical extinguisher, then look for the shutoff",
+   "Extinguish the flame immediately with a dry chemical extinguisher, then look for the shutoff — an open flame at a leak is the hazard to remove first, before anything else is done",
    "Let the gas burn under control, cool exposures, and shut the supply if it can be done safely — do not extinguish the flame while gas is still escaping",
    "Knock the cylinder over so the leak points at the ground",
    "Spray a straight stream into the valve to freeze the leak shut"
@@ -1035,7 +1035,7 @@
    "Straight to the meter from downwind to read the dial before calling the utility",
    "From upwind and uphill of the leak, in full protective equipment, establishing a hazard area, eliminating ignition sources, and notifying the gas utility",
    "Through the gas cloud with the apparatus to reach the shutoff fastest",
-   "From inside the nearest building, where the crew is sheltered from the plume"
+   "From inside the nearest building, where the crew is sheltered from the plume and can watch the meter through a window while waiting for the utility crew to arrive"
   ],
   "answerIndex": 1,
   "explanation": "Gas you cannot see the edges of is not a place to drive or walk through: approach from upwind, stay out of the plume, control ignition, and let the utility handle its own system. Reading the meter is never the first-arriving mission.",
@@ -1052,7 +1052,7 @@
   "options": [
    "A lower flash point, which makes its vapors too rich to burn",
    "No hydrocarbons, so it produces no flammable vapor at all",
-   "A flash point identical to gasoline; the difference is only its color",
+   "A flash point identical to gasoline; the difference is only its color and the additives refiners put in it for road use",
    "A higher flash point — it must be heated further before it gives off enough vapor to ignite"
   ],
   "answerIndex": 3,
@@ -1104,7 +1104,7 @@
   "subsection": "How foam works — and proving it",
   "stem": "Class A foam improves water's performance on a structure fire and on wildland fuels mainly by:",
   "options": [
-   "Turning the water into a vapor-proof blanket identical to Class B foam",
+   "Turning the water into a vapor-proof blanket identical to Class B foam, sealing the fuel surface the same way foam does",
    "Raising the water's boiling point so it cannot turn to steam",
    "Making the water electrically conductive so it grounds the fire",
    "Reducing water's surface tension so it soaks into the fuel instead of running off, improving penetration and cooling"
@@ -1142,7 +1142,7 @@
   "options": [
    "How much concentrate remains and how long it will last at the current flow — with resupply requested before the tank runs dry, not after",
    "The resale value of the concentrate being used",
-   "Whether the concentrate tank can be refilled while flowing foam without telling the nozzle crew",
+   "Whether the concentrate tank can be refilled while flowing foam without telling the nozzle crew, to keep the operation moving without a pause",
    "Nothing — foam operations end when the first tank is empty"
   ],
   "answerIndex": 0,
@@ -1178,7 +1178,7 @@
   "options": [
    "No part of any rescuer goes under a load supported only by air bags — cribbing is built up as the lift progresses so the load is captured if the bag fails",
    "A rescuer may slide under briefly if the bag is new",
-   "The bag must be inflated to its maximum rated pressure for stability",
+   "The bag must be inflated to its maximum rated pressure for stability, and left there while the patient is pulled free of the vehicle by the crew working at its side",
    "Cribbing is placed only after the patient is fully removed"
   ],
   "answerIndex": 0,
@@ -1212,7 +1212,7 @@
   "subsection": "Restraint systems and rescue roles",
   "stem": "Your cut plan calls for removing a roof pillar. Built into several pillars on modern vehicles are stored-gas inflators for curtain airbags. Before cutting any pillar, the rescuer should:",
   "options": [
-   "Cut quickly through the pillar's center, where inflators are never mounted",
+   "Cut quickly through the pillar's center, where inflators are never mounted, to save the time a check would take at a working rescue with a trapped patient",
    "Check the pillar for an inflator and, where one is present, expose and verify its location so the cut avoids the pressurized cylinder",
    "Assume only luxury vehicles have pillar inflators",
    "Puncture the inflator first to release its pressure safely"
@@ -1249,7 +1249,7 @@
   "stem": "On a pre-incident survey you note a warehouse roof supported by lightweight wood trusses. This finding matters to the plan because:",
   "options": [
    "Trusses make the building collapse-proof for the first hour of fire",
-   "Truss construction only affects the building's insurance rating",
+   "Truss construction only affects the building's insurance rating and the owner's premiums, not the fireground plan for the building itself in a fire or its outcome that day",
    "Lightweight truss assemblies can fail early and suddenly under fire exposure, so the plan must flag the construction for every responding officer's tactical decisions",
    "Trusses are relevant only to the ladder company's roof work"
   ],
@@ -1267,7 +1267,7 @@
   "stem": "A useful pre-incident plan sketch of a commercial building shows the building layout and access points, and also:",
   "options": [
    "Exposures, hydrant and fire department connection locations, utility shutoffs, and a north reference so the drawing can be oriented on scene",
-   "The owner's telephone number as the largest element on the page",
+   "The owner's telephone number as the largest element on the page, so command can reach the owner from the scene at any hour of the incident or after",
    "Only the rooms the survey crew personally entered",
    "A photograph of the building's sign in place of measurements"
   ],
@@ -1286,7 +1286,7 @@
   "options": [
    "The nearest hydrant in the next town, listed without comment",
    "A note that the building is 'too far from water to protect'",
-   "The property owner's private well as the assumed fire flow, untested",
+   "The property owner's private well as the assumed fire flow, untested — a well on the property is listed as the water supply for the plan as written",
    "The static water sources and drafting sites that can serve the property, and how a tender shuttle or relay would be established to use them"
   ],
   "answerIndex": 3,
@@ -1302,7 +1302,7 @@
   "subsection": "Water, findings, and follow-through",
   "stem": "Six months after a survey, your crew passes the building and notices a new locked gate across the rear access and a new tenant moving in. The pre-incident planning follow-through is to:",
   "options": [
-   "Wait for the next annual survey cycle to record the changes",
+   "Wait for the next annual survey cycle to record the changes, so the plan is updated on its regular schedule each year without exception",
    "Report and document the changes so the plan is updated and responding companies are not surprised by them at an incident",
    "Cut the new lock during a drill to test the access",
    "Assume the new tenant filed its own plan with dispatch"
@@ -1320,7 +1320,7 @@
   "subsection": "Running the survey",
   "stem": "Your department prioritizes its limited survey hours. Which property should be surveyed first?",
   "options": [
-   "A single-family house on the same street as the fire station",
+   "A single-family house on the same street as the fire station, because the crew can walk the survey between calls without the apparatus going out of the bay",
    "A nursing home — a high life-hazard occupancy where occupants cannot self-evacuate and the first-due plan must be built on knowledge, not discovery",
    "A vacant, fenced, single-story metal storage building",
    "Whichever owner returns the department's survey letter first"
@@ -1338,7 +1338,7 @@
   "subsection": "Protecting the origin",
   "stem": "During size-up of a house fire you notice clear footprints and a tire track in fresh mud leading to a rear door that stands open. Before crews cross that area, you should:",
   "options": [
-   "Walk the tracks yourself to see where they lead before they fade",
+   "Walk the tracks yourself to see where they lead before they fade, following them to the door so the path is documented firsthand by you",
    "Hose the mud flat during overhaul so the scene looks orderly",
    "Mention the tracks only if an investigator happens to ask",
    "Protect the area from traffic, keep apparatus and personnel out of it, and report the observation to your officer for the investigator"
@@ -1394,7 +1394,7 @@
   "options": [
    "Allow it freely — it is, after all, the owner's house",
    "Refuse all entry until the insurance company releases the property",
-   "Send the newest firefighter in alone to fetch the medication quickly",
+   "Send the newest firefighter in alone to fetch the medication quickly, so the scene stays held and the homeowner is not kept waiting outside in the cold",
    "Entry happens only with the approval of the officer or investigator controlling the scene, escorted if allowed, and the entry is documented"
   ],
   "answerIndex": 3,
@@ -1430,7 +1430,7 @@
   "options": [
    "Identified by its unique inventory number, so the test result is recorded against that specific length",
    "Identified only by the apparatus it came from",
-   "Tested anonymously; results are recorded for the inventory as a whole",
+   "Tested anonymously; results are recorded for the inventory as a whole, since individual lengths are interchangeable on the apparatus",
    "Marked with the name of the firefighter laying it out"
   ],
   "answerIndex": 0,
@@ -1483,7 +1483,7 @@
   "stem": "During hose inspection you find a coupling gasket that is cracked and partially missing. The correct action is to:",
   "options": [
    "Return the length to service; gaskets are cosmetic",
-   "Tighten the coupling harder to compensate for the missing gasket",
+   "Tighten the coupling harder to compensate for the missing gasket, forcing the faces together until the leak stops under pressure at the test bench during the annual test",
    "Replace the gasket before the length is returned to service — a failed gasket means leaks and pressure loss at exactly the couplings the crew depends on",
    "Swap the length to a less-used apparatus and say nothing"
   ],
@@ -1502,7 +1502,7 @@
   "options": [
    "Loaded immediately while wet so they stay flexible",
    "Cleaned and dried per department procedure — loading wet, dirty hose invites mildew and jacket deterioration that shorten the length's service life",
-   "Left coiled on the apparatus floor until the next call dries them",
+   "Left coiled on the apparatus floor until the next call dries them, since hose dries fastest in the warm station air of the bay through the winter months and spring",
    "Dragged through the station parking lot to shake the grit off"
   ],
   "answerIndex": 1,
@@ -1555,7 +1555,7 @@
   "stem": "At a home safety visit, a resident asks what to do when the carbon monoxide alarm sounds. The correct guidance is:",
   "options": [
    "Get everyone outside to fresh air and call 911 from outside the home — never stay inside to ventilate, investigate, or silence the alarm",
-   "Open all the windows, then search room by room for the source",
+   "Open all the windows, then search room by room for the source of the carbon monoxide, checking the furnace and the water heater yourself before calling anyone",
    "Unplug the alarm and call the utility company in the morning",
    "Run the furnace to see whether the alarm clears"
   ],
@@ -1572,7 +1572,7 @@
   "subsection": "Public education and drills",
   "stem": "A firefighter teaching a class of eight-year-olds includes 'stop, drop, and roll.' That technique is taught for the specific situation in which:",
   "options": [
-   "Smoke fills a hallway during an evacuation",
+   "Smoke fills a hallway during an evacuation and the class must get under it on their way out of the building at school",
    "A pan of cooking oil ignites on the stove",
    "The fire alarm sounds during a school drill",
    "A person's clothing catches fire — stop moving, drop to the ground, cover the face, and roll to smother the flames"
@@ -1608,14 +1608,14 @@
   "subsection": "Hydraulics rules",
   "stem": "A 200-foot hoselay is extended to 400 feet of the same diameter hose, flowing the same amount of water through the same nozzle. The friction loss in the longer lay is approximately:",
   "options": [
-   "The same; length does not affect friction loss",
+   "The same; length does not affect friction loss, which depends only on the flow and the hose diameter in the lay used",
    "Twice the original friction loss — at a given flow, friction loss increases in direct proportion to hose length",
    "Four times the original; length is squared like flow",
    "Half the original, because the pump works less hard"
   ],
   "answerIndex": 1,
   "explanation": "Two different rules run the pump panel and they must not be merged: flow is squared, length is linear. Double the flow quadruples loss; double the length merely doubles it.",
-  "citation": "NFPA 1010 Ch. 7 (water supply and hydraulics)",
+  "citation": "IFSTA Driver/Operator Handbook, 4th ed., Ch. 4",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -1626,14 +1626,14 @@
   "subsection": "Hydraulics rules",
   "stem": "A handline's fog nozzle is rated at 50 psi nozzle pressure. The calculated friction loss in the lay is 45 psi, and the nozzle works four floors above the pump — about 20 psi of elevation pressure. The pump discharge pressure should be approximately:",
   "options": [
-   "95 psi — nozzle pressure plus friction loss only",
+   "95 psi — nozzle pressure plus friction loss only, since elevation is already counted in the friction figure",
    "50 psi — the pump only needs to produce the nozzle pressure",
    "25 psi — elevation helps the pump on upper floors",
    "115 psi — nozzle pressure plus friction loss plus elevation pressure (50 + 45 + 20)"
   ],
   "answerIndex": 3,
   "explanation": "Pump discharge pressure is a sum: what the nozzle needs, plus what friction takes, plus what elevation takes. Leaving elevation out starves upper-floor lines; the four floors here cost about 5 psi each.",
-  "citation": "NFPA 1010 Ch. 7 (hydraulics; pump discharge pressure calculation)",
+  "citation": "IFSTA Driver/Operator Handbook, 4th ed., Ch. 6",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -1645,13 +1645,13 @@
   "stem": "A hydrant flow test's results are used to calculate the water available for firefighting at a standard residual pressure. That standard basis pressure is:",
   "options": [
    "0 psi residual; the system may be drained completely",
-   "The full static pressure, whatever the flow",
+   "The full static pressure, whatever the flow — available flow is expressed at the pressure the system shows at rest in the main on the day",
    "20 psi residual — available fire flow is expressed as the flow the system can deliver while still holding 20 psi in the mains",
    "100 psi residual in all systems"
   ],
   "answerIndex": 2,
   "explanation": "The 20 psi floor keeps the distribution system safe — below it, mains can be pulled into vacuum and contaminated. Available-flow figures that ignore the floor describe water the department may not actually take.",
-  "citation": "NFPA 291 (hydrant flow testing; available flow at 20 psi residual)",
+  "citation": "NFPA 291 §4.2.1",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -1660,16 +1660,16 @@
   "cert": "ff2",
   "domain": "Area 9 — Water Supply & Hydraulics Basics",
   "subsection": "Supply testing and pump behavior",
-  "stem": "When drafting from a static source, the primer's job is to:",
+  "stem": "Your engine must draft from a pond for a working fire that will need sustained high flow. The only position on the bank puts the pump about 20 feet above the water. As the acting officer, your soundest water-supply decision is to:",
   "options": [
-   "Remove air from the pump and hard suction hose so atmospheric pressure can push water up the suction and into the pump",
-   "Pressurize the water source so it flows uphill on its own",
-   "Add air to the suction hose to make it buoyant",
-   "Spin the impeller fast enough to pull water up a dry hose by friction"
+   "Reposition the engine to a lower drafting point or bring the water up to it in portable tanks — at a 20-foot lift the pump can prime, but it will deliver only about 60 percent of its rated capacity",
+   "Draft from the high position and flow the planned attack — a pump in good condition can lift water the full theoretical 34 feet and still deliver its rated capacity through the lines to the fire above",
+   "Draft from the high position and keep the primer running throughout the operation — continuous priming holds the vacuum against the extra lift so the pump can maintain its full rated flow",
+   "Draft from the high position using a soft suction hose in place of hard suction — the flexible hose seals more tightly at its couplings and lets the pump pull harder against the lift"
   ],
   "answerIndex": 0,
-  "explanation": "A centrifugal pump cannot pump air effectively; priming evacuates the air and lets the atmosphere do the lifting. That is also why a suction leak defeats drafting no matter how long the primer runs.",
-  "citation": "NFPA 1010 Ch. 7 (drafting operations)",
+  "explanation": "Pump capacity is not a fixed number — it is rated at a 10-foot lift through 20 feet of hard suction hose, and it falls as lift grows: about 70 percent of rated capacity at a 15-foot lift and about 60 percent at 20 feet, before strainer submergence and hose losses take their share. The 34-foot figure is the theoretical ceiling the atmosphere allows at sea level, not a working lift, and the primer changes none of this — it evacuates air to establish the draft, is not built for continuous running, and adds no lifting power. The cure is geometric: get the pump lower, shorten the lift, or bring the water to the pump. That is an officer's positioning decision, and it has to be made before the attack lines are committed to a supply that cannot feed them.",
+  "citation": "IFSTA Driver/Operator Handbook, 4th ed., Ch. 10",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -1687,7 +1687,7 @@
   ],
   "answerIndex": 3,
   "explanation": "Relay is a distance tool: each pumper in the chain hands pressure to the next. Hydrant pressure is fixed by the system, small hose multiplies friction loss, and a hydrant is a pressurized source — it is not drafted.",
-  "citation": "NFPA 1010 Ch. 7 (relay pumping and water supply)",
+  "citation": "IFSTA Driver/Operator Handbook, 4th ed., Ch. 11",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -1698,7 +1698,7 @@
   "subsection": "Reports and progress reports",
   "stem": "A week after an incident, you discover an error in a report you already submitted. The correct way to fix the official record is to:",
   "options": [
-   "Retrieve the original and quietly rewrite the incorrect section",
+   "Retrieve the original and quietly rewrite the incorrect section so the file reads correctly from the start for everyone",
    "File a supplement or addendum that identifies the error and states the correction, leaving the original report intact",
    "Delete the original report and submit a clean replacement",
    "Leave the error; submitted reports can never be corrected"
@@ -1717,7 +1717,7 @@
   "stem": "On a mutual-aid incident, crews from several departments share one radio channel. The communication practice that prevents dangerous misunderstandings is:",
   "options": [
    "Plain language — clear text for assignments and conditions, avoiding agency-specific ten-codes whose meanings differ between departments",
-   "Each department using its own ten-code set, translated by dispatch",
+   "Each department using its own ten-code set, translated by dispatch as the traffic passes, so every crew keeps the codes it trained on and nobody has to learn a new set",
    "Speaking faster to keep the channel clear for others",
    "Letting only the home department transmit; mutual-aid crews listen"
   ],
@@ -1736,12 +1736,12 @@
   "options": [
    "A full narrative of the incident from the first alarm",
    "The radio's battery level and signal strength",
-   "Who is calling (unit and name), where they are, and what has happened and what they need — the identity, location, and situation command must have to start a rescue",
-   "A request that all other units stop transmitting for five minutes"
+   "Where they are, who is calling (unit and name), and what has happened and what they need — the location, identity, and situation command must have to start a rescue",
+   "A request that all other units stop transmitting for five minutes so the trapped firefighter's own transmissions are the only ones on the channel until the rescue is complete"
   ],
   "answerIndex": 2,
-  "explanation": "Rescue starts from three facts: who, where, and what is wrong. A trapped firefighter who delivers them first gives command an actionable problem; narrative detail can follow once the rapid intervention effort is moving.",
-  "citation": null,
+  "explanation": "Essentials 8e teaches the MAYDAY report location-first: LUNAR (Location, Unit, Name, Assignment/Air, Resources) and LIPS (Location, Identification, Problem, Survival) both open with where the firefighter is (FF-I Ch. 11, Structural Search and Rescue). Rescue starts from three facts: where, who, and what is wrong. A trapped firefighter who delivers them first — location ahead of identity — gives command an actionable problem; narrative detail can follow once the rapid intervention effort is moving.",
+  "citation": "IFSTA Essentials 8e, Ch. 11 (Structural Search and Rescue — MAYDAY report)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -1759,7 +1759,7 @@
   ],
   "answerIndex": 0,
   "explanation": "Freelancing names an accountability failure, not a motivation failure: a firefighter command cannot locate, supervise, or protect. The term carries no judgment about effort — some of the hardest work on a fireground is still freelancing if nobody assigned it.",
-  "citation": null,
+  "citation": "NFPA 1550 §21.5",
   "flagged": false,
   "reviewStatus": "verified"
  },

@@ -8,15 +8,19 @@ import { Body, Card, Eyebrow, GhostButton, Muted, PrimaryButton, Screen, Title, 
  * Training — the Firefighter I lesson (Mobile One-Journey Build).
  *
  * The lesson is the Desk's free worked sample for FF-I: the same
- * fixed fourteen the app prints whole — ff1-143 held out of the
- * app pack per Eric's Nov 3, 2026 ruling (mirror the hold in the
- * app) — each question with its keyed answer, full explanation,
- * and the citation it was written from, APPLIED items tagged on
- * their face with the pack's own split stated honestly (2 of
- * these fourteen — the entry credential's sample is
- * fundamentals-weighted by design). Read openly, no answering
- * first: that is the worked sample's purpose on every surface.
- * The quiz lives in Simulations and grades on the server.
+ * fixed fourteen — ff1-143 held out of the app pack per Eric's
+ * Nov 3, 2026 ruling (mirror the hold in the app). Each question
+ * is answered by the reader first: the tap is marked right or
+ * wrong on that question, and only then do the keyed answer, the
+ * full explanation, and the citation it was written from show,
+ * on that question (the answer-first form, Eric's ruling,
+ * Nov 4, 2026). APPLIED items are tagged on their face with the
+ * pack's own split stated honestly (2 of these fourteen — the
+ * entry credential's sample is fundamentals-weighted by design).
+ * The pack is public by design and this lesson is practice,
+ * never graded: the marking happens on the reader's own device,
+ * nothing is recorded, and no score exists here. The quiz lives
+ * in Simulations and grades on the server.
  *
  * Push 1 addition (Line 1, Nov 1, 2026): doors to Station Mode
  * (the crew-room display) and Voice drills (practice only).
@@ -25,8 +29,12 @@ export default function TrainingScreen() {
   const items = useMemo(() => lessonItems(), []);
   const [index, setIndex] = useState(0);
   const [read, setRead] = useState<ReadonlySet<number>>(new Set([0]));
+  const [answers, setAnswers] = useState<ReadonlyMap<number, number>>(new Map());
   const router = useRouter();
   const item = items[index];
+  const chosen = answers.get(index);
+  const answered = chosen !== undefined;
+  const correct = answered && chosen === item.answerIndex;
 
   function go(next: number) {
     const clamped = Math.max(0, Math.min(items.length - 1, next));
@@ -34,13 +42,20 @@ export default function TrainingScreen() {
     setRead((prev) => new Set(prev).add(clamped));
   }
 
+  function answer(pick: number) {
+    if (answers.has(index)) return;
+    setAnswers((prev) => new Map(prev).set(index, pick));
+  }
+
   return (
     <Screen>
       <Title>Firefighter I — the worked sample</Title>
       <Muted>
         SAMPLE. The Desk&apos;s free sample pack for Firefighter I — the same fixed fourteen
-        questions every free viewer gets, worked in full. Of these fourteen, 2 are applied items,
-        tagged APPLIED on their face; the rest are the floor every candidate has to stand on.
+        questions every free viewer gets. Answer each question: you&apos;re told right or
+        wrong on the spot, and then the explanation and the source it was written from open
+        under the question. Of these fourteen, 2 are applied items, tagged APPLIED on their
+        face; the rest are the floor every candidate has to stand on.
       </Muted>
 
       <Card>
@@ -51,17 +66,40 @@ export default function TrainingScreen() {
         <Muted>{item.domain}</Muted>
         <Body>{item.stem}</Body>
         <View style={styles.options}>
-          {item.options.map((o, i) => (
-            <View key={i} style={[styles.option, i === item.answerIndex ? styles.optionKey : null]}>
-              <Text style={styles.optionText}>
-                {String.fromCharCode(65 + i)}. {o}
-                {i === item.answerIndex ? "  ✓ keyed answer" : ""}
-              </Text>
-            </View>
-          ))}
+          {item.options.map((o, i) => {
+            const isKey = i === item.answerIndex;
+            const isPick = answered && i === chosen;
+            return (
+              <Pressable
+                key={i}
+                onPress={() => answer(i)}
+                disabled={answered}
+                style={[
+                  styles.option,
+                  answered && isKey ? styles.optionKey : null,
+                  isPick && !isKey ? styles.optionMiss : null,
+                ]}
+              >
+                <Text style={styles.optionText}>
+                  {String.fromCharCode(65 + i)}. {o}
+                  {answered && isKey ? "  ✓ keyed answer" : ""}
+                  {isPick && !isKey ? "  ✗ your answer" : ""}
+                </Text>
+              </Pressable>
+            );
+          })}
         </View>
-        <Body>{item.explanation}</Body>
-        {item.citation ? <Muted>{item.citation}</Muted> : null}
+        {answered ? (
+          <>
+            <Text style={[styles.verdict, { color: correct ? palette.good : palette.ember }]}>
+              {correct ? "✓ Correct." : "✗ Missed — the ✓ marks the keyed answer."}
+            </Text>
+            <Body>{item.explanation}</Body>
+            {item.citation ? <Muted>{item.citation}</Muted> : null}
+          </>
+        ) : (
+          <Muted>Tap your answer — you&apos;re told right or wrong, then the explanation opens.</Muted>
+        )}
       </Card>
 
       <View style={styles.nav}>
@@ -107,7 +145,9 @@ const styles = StyleSheet.create({
     padding: 10,
   },
   optionKey: { borderColor: palette.good, backgroundColor: "#eef6f0" },
+  optionMiss: { borderColor: palette.ember, backgroundColor: "#f9eeec" },
   optionText: { fontSize: 15, lineHeight: 20, color: palette.ink },
+  verdict: { fontSize: 15, lineHeight: 20, fontWeight: "700" },
   nav: { flexDirection: "row", gap: 10 },
   navBtn: { flex: 1 },
   link: { color: palette.ember, fontSize: 14, fontWeight: "600", textAlign: "center" },

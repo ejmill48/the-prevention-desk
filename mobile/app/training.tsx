@@ -8,14 +8,15 @@ import { Body, Card, Eyebrow, GhostButton, Muted, PrimaryButton, Screen, Title, 
  * Training — the Firefighter I lesson (Mobile One-Journey Build).
  *
  * The lesson is the Desk's free worked sample for FF-I: the same
- * fixed fifteen the website prints whole at /practice/ff1/worked —
- * each question with its keyed answer, full explanation, and the
- * citation it was written from, APPLIED items tagged on their face
- * with the pack's own split stated honestly (2 of these fifteen —
- * the entry credential's sample is fundamentals-weighted by
- * design). Read openly, no answering first: that is the worked
- * sample's purpose on every surface. The quiz lives in
- * Simulations and grades on the server.
+ * fixed fourteen the app prints whole — ff1-143 held out of the
+ * app pack per Eric's Nov 3, 2026 ruling (mirror the hold in the
+ * app) — each question with its keyed answer, full explanation,
+ * and the citation it was written from, APPLIED items tagged on
+ * their face with the pack's own split stated honestly (2 of
+ * these fourteen — the entry credential's sample is
+ * fundamentals-weighted by design). Read openly, no answering
+ * first: that is the worked sample's purpose on every surface.
+ * The quiz lives in Simulations and grades on the server.
  *
  * Push 1 addition (Line 1, Nov 1, 2026): doors to Station Mode
  * (the crew-room display) and Voice drills (practice only).
@@ -37,8 +38,8 @@ export default function TrainingScreen() {
     <Screen>
       <Title>Firefighter I — the worked sample</Title>
       <Muted>
-        SAMPLE. The Desk&apos;s free sample pack for Firefighter I — the same fixed fifteen
-        questions every free viewer gets, worked in full. Of these fifteen, 2 are applied items,
+        SAMPLE. The Desk&apos;s free sample pack for Firefighter I — the same fixed fourteen
+        questions every free viewer gets, worked in full. Of these fourteen, 2 are applied items,
         tagged APPLIED on their face; the rest are the floor every candidate has to stand on.
       </Muted>
 

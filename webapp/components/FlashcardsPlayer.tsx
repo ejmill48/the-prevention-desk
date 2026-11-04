@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import {
   MARK_DEFS,
   dueCount,
@@ -51,12 +51,61 @@ const DUE_CLEARED_KEY = "pd_due_cleared_v1";
 
 type PileStore = Record<string, FlashcardPileEntry>;
 
-function loadStore(): PileStore {
+function parseStore(raw: string | null): PileStore {
   try {
-    return (JSON.parse(localStorage.getItem(LSKEY) ?? "{}") as PileStore) || {};
+    return (JSON.parse(raw ?? "{}") as PileStore) || {};
   } catch {
     return {};
   }
+}
+
+function loadStore(): PileStore {
+  try {
+    return parseStore(localStorage.getItem(LSKEY));
+  } catch {
+    return {};
+  }
+}
+
+function parseMarks(raw: string | null): Record<string, string> {
+  try {
+    return (JSON.parse(raw ?? "{}") as Record<string, string>) || {};
+  } catch {
+    return {};
+  }
+}
+
+/* The piles and marks records are outside systems the render mirrors:
+   their raw strings are read through useSyncExternalStore (empty on
+   the server and through hydration) and applied during the
+   post-hydration re-render — the same first paint the mount effects
+   produced. The subscriptions never fire; the snapshots are re-read
+   on every render, and the components' own writes (commit, the marks
+   persist) are recognized by their content, never re-applied.
+   Client-readiness rides the same mechanism: false through hydration,
+   true from that re-render on, where setHydrated(true) used to land. */
+function subscribeNever(): () => void {
+  return () => {};
+}
+function readFlashRaw(): string | null {
+  try {
+    return localStorage.getItem(LSKEY);
+  } catch {
+    return null;
+  }
+}
+function readMarksRaw(): string | null {
+  try {
+    return localStorage.getItem(MARKS_KEY);
+  } catch {
+    return null;
+  }
+}
+function readClientReady(): boolean {
+  return true;
+}
+function readServerNotReady(): boolean {
+  return false;
 }
 
 function saveStore(all: PileStore) {
@@ -105,7 +154,7 @@ export default function FlashcardsPlayer({
 }) {
   const slugs = useMemo(() => Object.keys(decks), [decks]);
   const [store, setStore] = useState<PileStore>({});
-  const [hydrated, setHydrated] = useState(false);
+  const hydrated = useSyncExternalStore(subscribeNever, readClientReady, readServerNotReady);
   const [session, setSession] = useState<Session | null>(null);
   const [finished, setFinished] = useState(false);
   const [today] = useState(() => localDayStr(new Date()));
@@ -150,27 +199,57 @@ export default function FlashcardsPlayer({
     [decks, commit, today],
   );
 
-  // Hydrate: load piles, run the RD-2 migration the site picker ran on
-  // every render (pre-change saves gain their schedule), honor the
-  // ?deck= deep link once.
+  // Hydrate: load piles and run the RD-2 migration the site picker
+  // ran on every render (pre-change saves gain their schedule),
+  // applied during render from the stored record's raw snapshot.
+  const storedRaw = useSyncExternalStore(subscribeNever, readFlashRaw, () => null);
+  const [appliedRaw, setAppliedRaw] = useState<string | null | undefined>(undefined);
+  if (appliedRaw !== storedRaw) {
+    setAppliedRaw(storedRaw);
+    if (storedRaw !== JSON.stringify(store)) {
+      const st = parseStore(storedRaw);
+      for (const slug of slugs) {
+        const p = pilesOf(st, slug);
+        if (ensureSchedule(p, today)) {
+          st[slug] = p;
+        }
+      }
+      setStore(st);
+    }
+  }
+
+  // The migration's write-back: when the stored record is exactly the
+  // pre-migration ancestor of the store now in state, persist the
+  // migrated store (the hydrate effect used to save it inline).
+  // commit()'s own writes never satisfy that test — their stored form
+  // already carries the schedule.
   useEffect(() => {
-    const st = loadStore();
+    const raw = readFlashRaw();
+    if (raw === null) return;
+    const parsed = parseStore(raw);
     let changed = false;
     for (const slug of slugs) {
-      const p = pilesOf(st, slug);
+      const p = pilesOf(parsed, slug);
       if (ensureSchedule(p, today)) {
-        st[slug] = p;
+        parsed[slug] = p;
         changed = true;
       }
     }
-    if (changed) saveStore(st);
-    setStore(st);
-    setHydrated(true);
-    if (!deepLinkedRef.current) {
-      deepLinkedRef.current = true;
-      const want = new URLSearchParams(window.location.search).get("deck");
-      if (want && decks[want]) startDeck(want);
+    if (changed && JSON.stringify(parsed) === JSON.stringify(store)) {
+      saveStore(store);
     }
+  }, [store, slugs, today]);
+
+  // Honor the ?deck= deep link once, a frame after mount: startDeck
+  // reads the store fresh and commits its own copy, exactly as it did
+  // from the hydrate effect, and its scroll already rides a frame.
+  useEffect(() => {
+    if (deepLinkedRef.current) return;
+    deepLinkedRef.current = true;
+    const want = new URLSearchParams(window.location.search).get("deck");
+    if (!want || !decks[want]) return;
+    const raf = requestAnimationFrame(() => startDeck(want));
+    return () => cancelAnimationFrame(raf);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slugs]);
 
@@ -348,7 +427,7 @@ export default function FlashcardsPlayer({
         </div>
       )}
 
-      <FlashcardsMarks store={store} plus={plus} decks={decks} hydrated={hydrated} />
+      <FlashcardsMarks store={store} plus={plus} decks={decks} hydrated={hydrated} today={today} />
     </>
   );
 }
@@ -366,23 +445,38 @@ function FlashcardsMarks({
   plus,
   decks,
   hydrated,
+  today,
 }: {
   store: PileStore;
   plus: boolean;
   decks: FlashDecks;
   hydrated: boolean;
+  /** The player's session day (its mount-constant `today` state). The
+   *  strip used to read the date fresh inside its effect; the two can
+   *  differ only for a session that crosses midnight mid-play. */
+  today: string;
 }) {
-  const [earned, setEarned] = useState<Record<string, string>>({});
-
-  useEffect(() => {
-    if (!hydrated) return;
-    const today = localDayStr(new Date());
-    let merged: Record<string, string> = {};
-    try {
-      merged = (JSON.parse(localStorage.getItem(MARKS_KEY) ?? "{}") as Record<string, string>) || {};
-    } catch {
-      merged = {};
+  // The persisted marks record, applied during render from its raw
+  // snapshot (empty on the server and through hydration).
+  const marksRaw = useSyncExternalStore(subscribeNever, readMarksRaw, () => null);
+  const [persisted, setPersisted] = useState<Record<string, string>>({});
+  const [appliedMarksRaw, setAppliedMarksRaw] = useState<string | null | undefined>(undefined);
+  if (appliedMarksRaw !== marksRaw) {
+    setAppliedMarksRaw(marksRaw);
+    if (marksRaw !== JSON.stringify(persisted)) {
+      setPersisted(parseMarks(marksRaw));
     }
+  }
+
+  // The earned set is derived during render: the persisted record
+  // merged with this device's static evidence, read where the old
+  // effect read it. Inert until the player is hydrated, as the
+  // effect's early return made it. Memoized on the old effect's own
+  // triggers (plus the persisted record it merges into), so the
+  // persist effect below keys on a stable value.
+  const earned = useMemo<Record<string, string>>(() => {
+    const merged: Record<string, string> = { ...persisted };
+    if (!hydrated) return merged;
     const diags: { date?: string }[] = [];
     for (const s of ["fi2", "fi1", "cfi", "ff1", "ff2", "emt"]) {
       try {
@@ -402,7 +496,6 @@ function FlashcardsMarks({
     const deckTotals = Object.fromEntries(
       Object.entries(decks).map(([slug, d]) => [slug, d.cards.length]),
     );
-    let changed = false;
     for (const mk of marksFromStaticEvidence({
       diags,
       streak,
@@ -412,19 +505,26 @@ function FlashcardsMarks({
     })) {
       if (!merged[mk.id]) {
         merged[mk.id] = mk.earnedOn;
-        changed = true;
       }
     }
-    if (changed) {
-      try {
-        localStorage.setItem(MARKS_KEY, JSON.stringify(merged));
-        window.dispatchEvent(new Event("pd-marks"));
-      } catch {
-        /* the strip still renders this session's view */
-      }
+    return merged;
+  }, [persisted, hydrated, store, decks, today]);
+
+  // Persisting a genuinely new mark is the strip's one side effect:
+  // when the derived set holds an id the stored record lacks, write
+  // the merged record and announce it — the old effect's `changed`
+  // branch, nothing more often.
+  useEffect(() => {
+    if (!hydrated) return;
+    const current = parseMarks(readMarksRaw());
+    if (!Object.keys(earned).some((k) => !(k in current))) return;
+    try {
+      localStorage.setItem(MARKS_KEY, JSON.stringify(earned));
+      window.dispatchEvent(new Event("pd-marks"));
+    } catch {
+      /* the strip still renders this session's view */
     }
-    setEarned(merged);
-  }, [store, decks, hydrated]);
+  }, [earned, hydrated]);
 
   return (
     <div className="card" style={{ marginTop: 18 }}>

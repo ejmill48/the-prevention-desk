@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 /**
  * Guided Breathing — no-data exercise (Mental Health Briefing §6 tool,
@@ -41,11 +41,35 @@ const PATTERNS: Pattern[] = [
   },
 ];
 
+// The reduced-motion preference is an outside system the render
+// mirrors, so it is read through useSyncExternalStore: the server (and
+// the hydration render) sees "motion allowed", and the client's real
+// value applies in the post-hydration re-render — the same first paint
+// the old mount-effect read produced. One addition over that read: the
+// tool now also follows the setting if it changes mid-session.
+function subscribeReducedMotion(onChange: () => void) {
+  try {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  } catch {
+    return () => {};
+  }
+}
+function readReducedMotion() {
+  try {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch {
+    /* default: motion allowed */
+    return false;
+  }
+}
+
 export default function GuidedBreathingTool() {
   const [patternId, setPatternId] = useState("box");
   const [running, setRunning] = useState(false);
   const [soundOn, setSoundOn] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const reducedMotion = useSyncExternalStore(subscribeReducedMotion, readReducedMotion, () => false);
   const [, setTick] = useState(0);
   // The render clock: while running, the pace loop refreshes this from the
   // wall clock every 100 ms, so render derives phase progress from state
@@ -87,14 +111,6 @@ export default function GuidedBreathingTool() {
   };
 
   const pattern = PATTERNS.find((p) => p.id === patternId) ?? PATTERNS[0];
-
-  useEffect(() => {
-    try {
-      setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    } catch {
-      /* default: motion allowed */
-    }
-  }, []);
 
   function playCue(kind: Phase["kind"]) {
     if (!soundOnRef.current) return;

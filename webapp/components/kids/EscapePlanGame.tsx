@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 
 /**
@@ -20,6 +20,21 @@ import Link from "next/link";
  */
 
 const STORE_KEY = "kids-escape-challenge-v1";
+
+/* Subscribing is a no-op: the flag changes only through this game's
+   own finish write, and the snapshot is re-read on every render —
+   useSyncExternalStore is used for its server/hydration snapshot
+   discipline, not for change events. */
+function subscribeNever(): () => void {
+  return () => {};
+}
+function readStoredRaw(): string | null {
+  try {
+    return window.localStorage.getItem(STORE_KEY);
+  } catch {
+    return null;
+  }
+}
 
 interface EscapeChoice {
   id: string;
@@ -235,17 +250,17 @@ export default function EscapePlanGame() {
   const [step, setStep] = useState(0);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [correct, setCorrect] = useState(false);
-  const [previouslyDone, setPreviouslyDone] = useState(false);
   const [soundOn, setSoundOn] = useState(true);
   const audioRef = useRef<AudioContext | null>(null);
 
-  useEffect(() => {
-    try {
-      setPreviouslyDone(window.localStorage.getItem(STORE_KEY) === "done");
-    } catch {
-      setPreviouslyDone(false);
-    }
-  }, []);
+  // "Played before" mirrors the stored flag directly: the raw record
+  // is read through useSyncExternalStore (empty on the server and
+  // through hydration) and the flag is derived during render, so it
+  // lands in the post-hydration re-render — the same first paint the
+  // mount effect produced. Finishing the game writes the flag in
+  // next(), and the derivation follows it in the same commit.
+  const storedRaw = useSyncExternalStore(subscribeNever, readStoredRaw, () => null);
+  const previouslyDone = storedRaw === "done";
 
   const current = ESCAPE_STEPS[step];
 
@@ -310,7 +325,6 @@ export default function EscapePlanGame() {
       } catch {
         /* completion still counts in this session */
       }
-      setPreviouslyDone(true);
       setScreen("done");
       return;
     }

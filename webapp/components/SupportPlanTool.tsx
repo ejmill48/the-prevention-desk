@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import PrintButton from "@/components/PrintButton";
 
 /**
@@ -54,9 +54,34 @@ const EMPTY: Plan = {
   firstMoves: "",
 };
 
-function loadPlan(): Plan {
+/* The saved plan is an outside system the render mirrors: the raw
+   record is read through useSyncExternalStore (empty on the server and
+   through hydration) and parsed/applied during the post-hydration
+   re-render — the same first paint the mount effect produced. The
+   subscription never fires; the snapshot is re-read on every render,
+   and the write-back effect's own writes are recognized by their
+   serialization, never re-applied. Client-readiness rides the same
+   mechanism: false through hydration, true from that re-render on,
+   where setLoaded(true) used to land. */
+function subscribeNever(): () => void {
+  return () => {};
+}
+function readStoredRaw(): string | null {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    return window.localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+function readClientReady(): boolean {
+  return true;
+}
+function readServerNotReady(): boolean {
+  return false;
+}
+
+function parsePlan(raw: string | null): Plan {
+  try {
     if (!raw) return EMPTY;
     const parsed = JSON.parse(raw) as Partial<Plan>;
     return {
@@ -146,13 +171,15 @@ function ContactRow({
 
 export default function SupportPlanTool() {
   const [plan, setPlan] = useState<Plan>(EMPTY);
-  const [loaded, setLoaded] = useState(false);
+  const loaded = useSyncExternalStore(subscribeNever, readClientReady, readServerNotReady);
   const [confirmingClear, setConfirmingClear] = useState(false);
 
-  useEffect(() => {
-    setPlan(loadPlan());
-    setLoaded(true);
-  }, []);
+  const storedRaw = useSyncExternalStore(subscribeNever, readStoredRaw, () => null);
+  const [appliedRaw, setAppliedRaw] = useState<string | null | undefined>(undefined);
+  if (appliedRaw !== storedRaw) {
+    setAppliedRaw(storedRaw);
+    if (storedRaw !== JSON.stringify(plan)) setPlan(parsePlan(storedRaw));
+  }
 
   useEffect(() => {
     if (!loaded) return;

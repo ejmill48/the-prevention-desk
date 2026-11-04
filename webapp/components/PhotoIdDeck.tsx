@@ -19,7 +19,7 @@
  * persisted per round, never session-only state.
  */
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { PhotoCard, PhotoDeck, PhotoRound } from "@/lib/photo-id-data";
 import { CardVisual } from "@/components/PlacardRender";
 
@@ -35,6 +35,14 @@ interface RoundStat {
 /* The sibling's Saved shape: per-round stats plus the deck-wide
    drillClean gate for Timed mode. */
 interface Store { rounds: Record<string, RoundStat>; drillClean: boolean }
+
+/* Subscribing is a no-op: the storage record changes only through
+   this component's own persist(), and the snapshot is re-read on every
+   render — useSyncExternalStore is used for its server/hydration
+   snapshot discipline, not for change events. */
+function subscribeNever(): () => void {
+  return () => {};
+}
 
 const EMPTY_STAT: RoundStat = {
   date: "", roundsDone: 0, streak: 0, cleared: false, bestStreak: 0,
@@ -80,19 +88,32 @@ export default function PhotoIdDeck({ deck }: { deck: PhotoDeck }) {
   const finishedRef = useRef(false);
   const resultsRef = useRef<Record<number, CardResult>>({});
 
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(storageKey);
-      if (!raw) return;
-      const parsed = JSON.parse(raw) as { rounds?: Record<string, RoundStat>; drillClean?: boolean };
-      if (parsed && typeof parsed === "object" && parsed.rounds && typeof parsed.rounds === "object") {
-        setStore({ rounds: parsed.rounds, drillClean: !!parsed.drillClean });
-      } else if (parsed && typeof parsed === "object") {
-        /* First-build shape: the bare per-round record, no gate flag. */
-        setStore({ rounds: parsed as Record<string, RoundStat>, drillClean: false });
-      }
-    } catch { /* private mode */ }
-  }, [storageKey]);
+  // The persisted store mirrors an outside system: the raw record is
+  // read through useSyncExternalStore (empty on the server and through
+  // hydration) and the parsed store applies during the post-hydration
+  // re-render — the same first paint the mount effect produced.
+  // persist() writes the record itself, so when the raw string is the
+  // current store's own serialization the apply is bookkeeping only.
+  const storeRaw = useSyncExternalStore(
+    subscribeNever,
+    () => { try { return localStorage.getItem(storageKey); } catch { return null; } },
+    () => null,
+  );
+  const [appliedStoreRaw, setAppliedStoreRaw] = useState<string | null | undefined>(undefined);
+  if (appliedStoreRaw !== storeRaw) {
+    setAppliedStoreRaw(storeRaw);
+    if (storeRaw && storeRaw !== JSON.stringify(store)) {
+      try {
+        const parsed = JSON.parse(storeRaw) as { rounds?: Record<string, RoundStat>; drillClean?: boolean };
+        if (parsed && typeof parsed === "object" && parsed.rounds && typeof parsed.rounds === "object") {
+          setStore({ rounds: parsed.rounds, drillClean: !!parsed.drillClean });
+        } else if (parsed && typeof parsed === "object") {
+          /* First-build shape: the bare per-round record, no gate flag. */
+          setStore({ rounds: parsed as Record<string, RoundStat>, drillClean: false });
+        }
+      } catch { /* private mode */ }
+    }
+  }
 
   useEffect(() => { resultsRef.current = results; });
 
@@ -151,11 +172,21 @@ export default function PhotoIdDeck({ deck }: { deck: PhotoDeck }) {
     setPhase("round-done");
   }
 
+  // The drill clock's per-card start value is applied during render,
+  // keyed on the same tuple the interval effect below watches: a newly
+  // dealt card never paints with the previous card's countdown (the
+  // effect form set the value one commit later).
+  const clockKey = `${phase}|${mode}|${pos}|${round.id}|${round.targetSec}`;
+  const [seenClockKey, setSeenClockKey] = useState<string | null>(null);
+  if (seenClockKey !== clockKey) {
+    setSeenClockKey(clockKey);
+    if (phase === "deal" && mode === "drill") setSecondsLeft(round.targetSec);
+  }
+
   /* Timed-mode whole-round clock + Drill-mode per-card clock. */
   useEffect(() => {
     if (phase !== "deal") return;
     if (mode === "drill") {
-      setSecondsLeft(round.targetSec);
       const iv = setInterval(() => {
         setSecondsLeft((s) => {
           if (s === null) return s;

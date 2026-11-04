@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { KIDS_BADGES, KIDS_KEYS, type KidsBadge } from "@/lib/kids-progress";
 import { SPOT_HAZARD_ROOMS } from "@/lib/kids";
@@ -97,12 +97,48 @@ function isEarned(badge: KidsBadge, p: Progress, earnedCount: number): boolean {
   }
 }
 
+/* Progress is an outside system the render mirrors: loadProgress
+   reads eight storage keys, so the snapshot is their raw values
+   joined, read through useSyncExternalStore (empty on the server and
+   through hydration), and the aggregate applies during the
+   post-hydration re-render — the same first paint the mount effect
+   produced. The subscription never fires; the snapshot is re-read on
+   every render. */
+const PROGRESS_KEYS = [
+  KIDS_KEYS.spotHazard,
+  KIDS_KEYS.lessons,
+  KIDS_KEYS.tour,
+  KIDS_KEYS.escapePlan,
+  KIDS_KEYS.escapeChallenge,
+  KIDS_KEYS.gearMatch,
+  KIDS_KEYS.driveTruck,
+  KIDS_KEYS.juniorInspector,
+];
+function subscribeNever(): () => void {
+  return () => {};
+}
+function readProgressRaw(): string {
+  return PROGRESS_KEYS.map((key) => {
+    try {
+      return window.localStorage.getItem(key) ?? "";
+    } catch {
+      return "";
+    }
+  }).join("\u0001");
+}
+
 export default function PassportBook() {
   const [progress, setProgress] = useState<Progress>(EMPTY);
 
-  useEffect(() => {
-    setProgress(loadProgress());
-  }, []);
+  const progressRaw = useSyncExternalStore(subscribeNever, readProgressRaw, () => "");
+  const [appliedRaw, setAppliedRaw] = useState<string | null>(null);
+  if (appliedRaw !== progressRaw) {
+    setAppliedRaw(progressRaw);
+    // The empty string is the server snapshot alone; the client's
+    // composite is never empty (eight values, joined), so this apply
+    // runs exactly when a client snapshot is in hand.
+    if (progressRaw) setProgress(loadProgress());
+  }
 
   const others = KIDS_BADGES.filter((b) => b.signal !== "all-others");
   const earnedOthers = others.filter((b) => isEarned(b, progress, 0)).length;

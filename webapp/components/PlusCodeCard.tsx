@@ -33,7 +33,9 @@ export default function PlusCodeCard() {
   }, []);
 
   useEffect(() => {
-    if (auth.user) void load();
+    // The async IIFE is the effect's fetch-trigger shape: the loader is
+    // invoked at this same instant, and its own body carries the awaits.
+    if (auth.user) void (async () => { await load(); })();
   }, [auth.user, load]);
 
   if (!auth.user || !code) return null;

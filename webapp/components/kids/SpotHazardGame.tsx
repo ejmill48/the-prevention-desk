@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { RoomScene } from "@/components/kids/KidsArt";
 import {
@@ -43,14 +43,30 @@ interface Feedback {
   action?: string;
 }
 
-function loadProgress(): Record<string, string[]> {
+function parseProgress(raw: string | null): Record<string, string[]> {
   try {
-    const raw = window.localStorage.getItem(STORE_KEY);
     if (!raw) return {};
     const parsed = JSON.parse(raw) as Record<string, string[]>;
     return parsed && typeof parsed === "object" ? parsed : {};
   } catch {
     return {};
+  }
+}
+
+/* The saved finds are an outside system the render mirrors: the raw
+   record is read through useSyncExternalStore (empty on the server and
+   through hydration) and applied during the post-hydration re-render —
+   the same first paint the mount effect produced. The subscription
+   never fires; the snapshot is re-read on every render, and persist()'s
+   own writes are recognized by their serialization, never re-applied. */
+function subscribeNever(): () => void {
+  return () => {};
+}
+function readStoredRaw(): string | null {
+  try {
+    return window.localStorage.getItem(STORE_KEY);
+  } catch {
+    return null;
   }
 }
 
@@ -62,9 +78,14 @@ export default function SpotHazardGame() {
   const [soundOn, setSoundOn] = useState(true);
   const audioRef = useRef<AudioContext | null>(null);
 
-  useEffect(() => {
-    setFound(loadProgress());
-  }, []);
+  const storedRaw = useSyncExternalStore(subscribeNever, readStoredRaw, () => null);
+  const [appliedRaw, setAppliedRaw] = useState<string | null | undefined>(undefined);
+  if (appliedRaw !== storedRaw) {
+    setAppliedRaw(storedRaw);
+    if (storedRaw !== null && storedRaw !== JSON.stringify(found)) {
+      setFound(parseProgress(storedRaw));
+    }
+  }
 
   const room: KidsRoom = SPOT_HAZARD_ROOMS[roomIdx];
   const foundHere = found[room.id] ?? [];

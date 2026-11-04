@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ColoringArt } from "@/components/kids/ColoringArt";
 import { KIDS_KEYS } from "@/lib/kids-progress";
@@ -66,9 +66,8 @@ interface ColoringStore {
 
 const EMPTY_WORK: SheetWork = { fills: {}, strokes: [] };
 
-function loadStore(): ColoringStore {
+function parseStore(raw: string | null): ColoringStore {
   try {
-    const raw = window.localStorage.getItem(KIDS_KEYS.coloring);
     if (!raw) return { sheets: {}, done: [] };
     const parsed = JSON.parse(raw) as Partial<ColoringStore>;
     return {
@@ -79,6 +78,40 @@ function loadStore(): ColoringStore {
   } catch {
     return { sheets: {}, done: [] };
   }
+}
+
+function loadStore(): ColoringStore {
+  try {
+    return parseStore(window.localStorage.getItem(KIDS_KEYS.coloring));
+  } catch {
+    return { sheets: {}, done: [] };
+  }
+}
+
+/* The coloring store is an outside system the render mirrors: the raw
+   record is read through useSyncExternalStore (empty on the server and
+   through hydration) and this sheet's saved work applies during the
+   post-hydration re-render — the same first paint the mount effect
+   produced. The subscription never fires; the snapshot is re-read on
+   every render, and persist()'s own writes parse back to exactly the
+   work already on screen, so the apply leaves them alone.
+   Client-readiness rides the same mechanism: false through hydration,
+   true from that re-render on, where setLoaded(true) used to land. */
+function subscribeNever(): () => void {
+  return () => {};
+}
+function readColoringRaw(): string | null {
+  try {
+    return window.localStorage.getItem(KIDS_KEYS.coloring);
+  } catch {
+    return null;
+  }
+}
+function readClientReady(): boolean {
+  return true;
+}
+function readServerNotReady(): boolean {
+  return false;
 }
 
 function strokePath(points: [number, number][]): string {
@@ -101,7 +134,7 @@ export default function OnlineColoring({
   const historyRef = useRef<SheetWork[]>([]);
   const liveRef = useRef<Stroke | null>(null);
 
-  const [loaded, setLoaded] = useState(false);
+  const loaded = useSyncExternalStore(subscribeNever, readClientReady, readServerNotReady);
   const [work, setWork] = useState<SheetWork>(EMPTY_WORK);
   const [done, setDone] = useState(false);
   const [tool, setTool] = useState<"fill" | "draw">("fill");
@@ -127,20 +160,30 @@ export default function OnlineColoring({
     [sheetId],
   );
 
-  /* Load this device's saved work for the sheet, once. */
+  /* The store ref — persist()'s working copy — still syncs from
+   * storage in an effect (a ref write is not state). The saved work
+   * itself applies during render, below. */
   useEffect(() => {
-    const store = loadStore();
-    storeRef.current = store;
-    const saved = store.sheets[sheetId];
-    if (saved && typeof saved === "object") {
-      setWork({
-        fills: saved.fills && typeof saved.fills === "object" ? saved.fills : {},
-        strokes: Array.isArray(saved.strokes) ? saved.strokes : [],
-      });
-    }
-    setDone(store.done.includes(sheetId));
-    setLoaded(true);
+    storeRef.current = loadStore();
   }, [sheetId]);
+
+  const storedRaw = useSyncExternalStore(subscribeNever, readColoringRaw, () => null);
+  const [appliedFor, setAppliedFor] = useState<{ sheet: string; raw: string | null } | null>(null);
+  if (!appliedFor || appliedFor.sheet !== sheetId || appliedFor.raw !== storedRaw) {
+    setAppliedFor({ sheet: sheetId, raw: storedRaw });
+    if (storedRaw !== null) {
+      const store = parseStore(storedRaw);
+      const saved = store.sheets[sheetId];
+      if (saved && typeof saved === "object") {
+        const savedWork: SheetWork = {
+          fills: saved.fills && typeof saved.fills === "object" ? saved.fills : {},
+          strokes: Array.isArray(saved.strokes) ? saved.strokes : [],
+        };
+        if (JSON.stringify(savedWork) !== JSON.stringify(work)) setWork(savedWork);
+      }
+      setDone(store.done.includes(sheetId));
+    }
+  }
 
   /* Find the sheet's coloring parts and paint the saved fills
    * back onto them. A part is a closed shape a crayon can stay

@@ -205,11 +205,12 @@ export default function DiagnosticRunner() {
     return () => clearInterval(t);
   }, [phase]);
 
-  // Deadline: at zero the form moves to review (submit from there).
+  // Deadline: at zero the form moves to review (submit from there). The
+  // flip is derived during render — the run face never commits at or
+  // past the deadline, and re-entering "run" at/past it flips back in
+  // the same commit, as the effect form did one commit later.
   const totalSec = start?.totalSec ?? 7200;
-  useEffect(() => {
-    if (phase === "run" && elapsed >= totalSec) setPhase("review");
-  }, [elapsed, phase, totalSec]);
+  if (phase === "run" && elapsed >= totalSec) setPhase("review");
 
   async function begin() {
     setBusy(true);

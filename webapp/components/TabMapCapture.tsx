@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { TAB_MAP_SOURCE } from "@/lib/tab-map";
 
 /**
@@ -18,17 +18,28 @@ import { TAB_MAP_SOURCE } from "@/lib/tab-map";
  * email-wall doctrine: the email buys the printable sheet in
  * your inbox-ready form, never the method.
  */
-export default function TabMapCapture() {
-  const [state, setState] = useState<"idle" | "ok" | "bad-email" | "error">(
-    "idle",
-  );
+/* The URL is the outside system here: its query string is read
+   through useSyncExternalStore (empty on the server and through
+   hydration), and the result state is derived from it during render —
+   so a redirect landing (?l=1 / ?le=1 / ?le=2) shows its outcome from
+   the post-hydration re-render on, the same first paint the mount
+   effect produced. The subscription never fires; the snapshot is
+   re-read on every render. */
+function subscribeNever(): () => void {
+  return () => {};
+}
 
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("l") === "1") setState("ok");
-    else if (params.get("le") === "1") setState("bad-email");
-    else if (params.get("le") === "2") setState("error");
-  }, []);
+export default function TabMapCapture() {
+  const query = useSyncExternalStore(subscribeNever, () => window.location.search, () => "");
+  const params = new URLSearchParams(query);
+  const state: "idle" | "ok" | "bad-email" | "error" =
+    params.get("l") === "1"
+      ? "ok"
+      : params.get("le") === "1"
+        ? "bad-email"
+        : params.get("le") === "2"
+          ? "error"
+          : "idle";
 
   if (state === "ok") {
     return (

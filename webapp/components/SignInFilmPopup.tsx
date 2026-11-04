@@ -144,11 +144,10 @@ export default function SignInFilmPopup() {
   // overlay carries pointer-events: none (see the render below), so
   // input in the mount window reaches the page it was aimed at.
   useEffect(() => {
-    if (!open) {
-      setFadedIn(false);
-      setArmed(false);
-      return;
-    }
+    // The close-side reset (fadedIn/armed back to false) lives in
+    // dismiss() — the only path that closes the popup — so this effect
+    // carries only the presentation sequence.
+    if (!open) return;
     let raf2 = 0;
     let fallback: ReturnType<typeof setTimeout> | undefined;
     const raf1 = requestAnimationFrame(() => {
@@ -182,6 +181,11 @@ export default function SignInFilmPopup() {
   function dismiss() {
     writeState(email as string, "dismissed");
     setOpen(false);
+    // The next presentation starts unfaded and unarmed. The overlay
+    // unmounts on this same commit, so resetting here — rather than in
+    // an effect watching `open` — is invisible at close and exact.
+    setFadedIn(false);
+    setArmed(false);
   }
 
   return (

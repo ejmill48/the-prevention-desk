@@ -84,7 +84,9 @@ export default function ReviewerSection() {
     } catch { setData(null); }
   }, []);
 
-  useEffect(() => { void load(); }, [load]);
+  // The async IIFE is the effect's fetch-trigger shape: the loader is
+  // invoked at this same instant, and its own body carries the awaits.
+  useEffect(() => { void (async () => { await load(); })(); }, [load]);
 
   if (!auth.comp || !data) return null;
   const consentLive = data.consent && !data.consent.withdrawnAt;

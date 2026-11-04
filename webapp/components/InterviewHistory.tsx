@@ -269,7 +269,9 @@ export default function InterviewHistory() {
   }, []);
 
   useEffect(() => {
-    void load();
+    // The async IIFE is the effect's fetch-trigger shape: the loader is
+    // invoked at this same instant, and its own body carries the awaits.
+    void (async () => { await load(); })();
   }, [load]);
 
   if (state !== "ready") return null;

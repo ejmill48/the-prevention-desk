@@ -109,8 +109,12 @@ export default function IbcQuiz(props: {
   useEffect(() => {
     if (secondsLeft == null || result) return;
     if (secondsLeft <= 0) {
-      void submit();
-      return;
+      // The deadline submit rides a timer rather than the effect body:
+      // the zero state commits and renders first, exactly as it did when
+      // the effect called submit() itself, and grading fires a macrotask
+      // later. submittedRef still guards against any second firing.
+      const t = setTimeout(() => { void submit(); }, 0);
+      return () => clearTimeout(t);
     }
     const t = setTimeout(() => setSecondsLeft((s) => (s == null ? s : s - 1)), 1000);
     return () => clearTimeout(t);

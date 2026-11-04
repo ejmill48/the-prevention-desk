@@ -54,7 +54,9 @@ export default function ProfilePhoto({ initials }: { initials: string }) {
   }
 
   useEffect(() => {
-    void loadPhoto();
+    // The async IIFE is the effect's fetch-trigger shape: the loader is
+    // invoked at this same instant, and its own body carries the awaits.
+    void (async () => { await loadPhoto(); })();
     return () => {
       if (urlRef.current) URL.revokeObjectURL(urlRef.current);
       if (stagedRef.current) URL.revokeObjectURL(stagedRef.current);

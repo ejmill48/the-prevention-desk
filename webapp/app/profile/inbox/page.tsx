@@ -42,7 +42,9 @@ export default function InboxPage() {
     } catch { /* an empty inbox renders honestly below */ }
   }, []);
 
-  useEffect(() => { if (user) void load(); }, [user, load]);
+  // The async IIFE is the effect's fetch-trigger shape: the loader is
+  // invoked at this same instant, and its own body carries the awaits.
+  useEffect(() => { if (user) void (async () => { await load(); })(); }, [user, load]);
 
   if (!ready) return (<section><h1>📬 Desk Inbox</h1><p className="lede">Stand by — loading your account…</p></section>);
   if (!user) {

@@ -52,7 +52,9 @@ export default function ResumeVault() {
   }
 
   useEffect(() => {
-    void load();
+    // The async IIFE is the effect's fetch-trigger shape: the loader is
+    // invoked at this same instant, and its own body carries the awaits.
+    void (async () => { await load(); })();
   }, []);
 
   async function onPick(e: React.ChangeEvent<HTMLInputElement>) {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { TourScene } from "@/components/kids/TourArt";
 import { KIDS_KEYS } from "@/lib/kids-progress";
@@ -236,13 +236,30 @@ export const TOUR_AREAS: TourArea[] = [
 
 export const TOUR_AREA_IDS = TOUR_AREAS.map((a) => a.id);
 
-function loadVisited(): string[] {
+function parseVisited(raw: string | null): string[] {
   try {
-    const raw = window.localStorage.getItem(KIDS_KEYS.tour);
     const parsed = raw ? (JSON.parse(raw) as string[]) : [];
     return Array.isArray(parsed) ? parsed.filter((id) => TOUR_AREA_IDS.includes(id)) : [];
   } catch {
     return [];
+  }
+}
+
+/* The visited-areas note is an outside system the render mirrors: the
+   raw record is read through useSyncExternalStore (empty on the server
+   and through hydration) and applied during the post-hydration
+   re-render — the same first paint the mount effect produced. The
+   subscription never fires; the snapshot is re-read on every render,
+   and openArea's own writes are recognized by their serialization,
+   never re-applied. */
+function subscribeNever(): () => void {
+  return () => {};
+}
+function readStoredRaw(): string | null {
+  try {
+    return window.localStorage.getItem(KIDS_KEYS.tour);
+  } catch {
+    return null;
   }
 }
 
@@ -253,9 +270,14 @@ export default function StationTour() {
   const [soundOn, setSoundOn] = useState(true);
   const audioRef = useRef<AudioContext | null>(null);
 
-  useEffect(() => {
-    setVisited(loadVisited());
-  }, []);
+  const storedRaw = useSyncExternalStore(subscribeNever, readStoredRaw, () => null);
+  const [appliedRaw, setAppliedRaw] = useState<string | null | undefined>(undefined);
+  if (appliedRaw !== storedRaw) {
+    setAppliedRaw(storedRaw);
+    if (storedRaw !== null && storedRaw !== JSON.stringify(visited)) {
+      setVisited(parseVisited(storedRaw));
+    }
+  }
 
   const speak = useCallback((text: string) => {
     try {

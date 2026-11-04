@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import PrintButton from "@/components/PrintButton";
 
 /**
@@ -15,6 +15,31 @@ import PrintButton from "@/components/PrintButton";
  */
 
 const STORAGE_KEY = "pd_shift_recovery_v1";
+
+/* The saved plan is an outside system the render mirrors: the raw
+   record is read through useSyncExternalStore (empty on the server and
+   through hydration) and applied during the post-hydration re-render —
+   the same first paint the mount effect produced. The subscription
+   never fires; the snapshot is re-read on every render, and the tool's
+   own saves are recognized by their serialization, never re-applied.
+   Client-readiness rides the same mechanism: false through hydration,
+   true from that re-render on, where setLoaded(true) used to land. */
+function subscribeNever(): () => void {
+  return () => {};
+}
+function readStoredRaw(): string | null {
+  try {
+    return window.localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+function readClientReady(): boolean {
+  return true;
+}
+function readServerNotReady(): boolean {
+  return false;
+}
 
 const BLOCKS: { id: string; title: string; prompt: string; whenHint: string; moveHint: string }[] = [
   {
@@ -102,26 +127,27 @@ const hintStyle: React.CSSProperties = {
 
 export default function ShiftRecoveryTool() {
   const [state, setState] = useState<PlanState>(EMPTY);
-  const [loaded, setLoaded] = useState(false);
+  const loaded = useSyncExternalStore(subscribeNever, readClientReady, readServerNotReady);
   const [confirmingClear, setConfirmingClear] = useState(false);
   const [cleared, setCleared] = useState(false);
 
-  useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as Record<string, unknown>;
+  const storedRaw = useSyncExternalStore(subscribeNever, readStoredRaw, () => null);
+  const [appliedRaw, setAppliedRaw] = useState<string | null | undefined>(undefined);
+  if (appliedRaw !== storedRaw) {
+    setAppliedRaw(storedRaw);
+    if (storedRaw && storedRaw !== JSON.stringify(state)) {
+      try {
+        const parsed = JSON.parse(storedRaw) as Record<string, unknown>;
         const next: PlanState = { notes: "" };
         for (const key of Object.keys(EMPTY)) {
           next[key] = typeof parsed[key] === "string" ? (parsed[key] as string) : "";
         }
         setState(next);
+      } catch {
+        /* private mode / storage unavailable — the tool still works for this visit */
       }
-    } catch {
-      /* private mode / storage unavailable — the tool still works for this visit */
     }
-    setLoaded(true);
-  }, []);
+  }
 
   function save(next: PlanState) {
     setState(next);

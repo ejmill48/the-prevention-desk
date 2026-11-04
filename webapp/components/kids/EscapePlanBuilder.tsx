@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { KIDS_KEYS } from "@/lib/kids-progress";
 
@@ -85,9 +85,8 @@ function simpleHome(): Cells {
   return cells;
 }
 
-function loadCells(): Cells {
+function loadCells(raw: string | null): Cells {
   try {
-    const raw = window.localStorage.getItem(KIDS_KEYS.escapePlan);
     if (!raw) return {};
     const parsed = JSON.parse(raw) as { cells?: Cells };
     return parsed && typeof parsed.cells === "object" && parsed.cells ? parsed.cells : {};
@@ -96,16 +95,47 @@ function loadCells(): Cells {
   }
 }
 
+/* The saved plan is an outside system the render mirrors: the raw
+   record is read through useSyncExternalStore (empty on the server and
+   through hydration) and applied during the post-hydration re-render —
+   the same first paint the mount effect produced. The subscription
+   never fires; the snapshot is re-read on every render, and the
+   write-back effect's own writes are recognized by their
+   serialization, never re-applied. Client-readiness rides the same
+   mechanism: false through hydration, true from that re-render on,
+   where setLoaded(true) used to land — so the write-back still never
+   fires before the saved cells are in. */
+function subscribeNever(): () => void {
+  return () => {};
+}
+function readStoredRaw(): string | null {
+  try {
+    return window.localStorage.getItem(KIDS_KEYS.escapePlan);
+  } catch {
+    return null;
+  }
+}
+function readClientReady(): boolean {
+  return true;
+}
+function readServerNotReady(): boolean {
+  return false;
+}
+
 export default function EscapePlanBuilder() {
   const [cells, setCells] = useState<Cells>({});
   const [tool, setTool] = useState<CellType | "erase">("room");
-  const [loaded, setLoaded] = useState(false);
+  const loaded = useSyncExternalStore(subscribeNever, readClientReady, readServerNotReady);
   const [clearArmed, setClearArmed] = useState(false);
 
-  useEffect(() => {
-    setCells(loadCells());
-    setLoaded(true);
-  }, []);
+  const storedRaw = useSyncExternalStore(subscribeNever, readStoredRaw, () => null);
+  const [appliedRaw, setAppliedRaw] = useState<string | null | undefined>(undefined);
+  if (appliedRaw !== storedRaw) {
+    setAppliedRaw(storedRaw);
+    if (storedRaw !== null && storedRaw !== JSON.stringify({ cells })) {
+      setCells(loadCells(storedRaw));
+    }
+  }
 
   useEffect(() => {
     if (!loaded) return;

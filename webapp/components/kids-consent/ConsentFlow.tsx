@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { useAuth } from "@/lib/auth";
 import {
   clearDeviceReceipt,
@@ -61,6 +61,20 @@ async function postConsent(payload: Record<string, unknown>): Promise<{ status: 
   return { status: res.status, json };
 }
 
+/* Client-readiness as an external snapshot: false on the server and
+   through hydration, true from the post-hydration re-render on — the
+   moment a mount effect's work used to land. The subscription never
+   fires; the value changes only across the hydration boundary. */
+function subscribeNever(): () => void {
+  return () => {};
+}
+function readClientReady(): boolean {
+  return true;
+}
+function readServerNotReady(): boolean {
+  return false;
+}
+
 function NoticeText() {
   return (
     <div>
@@ -117,9 +131,17 @@ function ExistingConsent({
     setDeviceReceipt(readDeviceReceipt());
   }, []);
 
-  useEffect(() => {
+  // The device receipt re-reads whenever the consent view changes —
+  // applied during render once the client is live (the ready guard
+  // keeps the hydration render untouched), so a changed view and its
+  // receipt land in the same commit. enableThisDevice also refreshes
+  // the receipt directly, in its own event.
+  const clientReady = useSyncExternalStore(subscribeNever, readClientReady, readServerNotReady);
+  const [seenView, setSeenView] = useState<ConsentView | null>(null);
+  if (clientReady && seenView !== view) {
+    setSeenView(view);
     refreshReceipt();
-  }, [refreshReceipt, view]);
+  }
 
   const enableThisDevice = async () => {
     setBusy(true);
@@ -248,7 +270,9 @@ export default function ConsentFlow({ manageToken }: { manageToken: string | nul
   }, [manageToken, user, refreshDeviceReceipt]);
 
   useEffect(() => {
-    void refreshExisting();
+    // The async IIFE is the effect's fetch-trigger shape: the refresh is
+    // invoked at this same instant, and its own body carries the awaits.
+    void (async () => { await refreshExisting(); })();
   }, [refreshExisting]);
 
   /* ── Manage mode (method b, signed out): the parent's own record

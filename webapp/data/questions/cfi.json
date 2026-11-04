@@ -7,13 +7,13 @@
   "stem": "An inspection report prepared under the CFI-I job performance requirements must do which of the following?",
   "options": [
    "Record only the violations the property owner agreed to correct, leaving the disputed findings out of the official report entirely",
-   "Substitute for the owner's own maintenance records, so the owner may discard their own inspection and testing documentation",
+   "Substitute for the owner's own maintenance records, so the owner may discard their own inspection and testing documentation once the inspector's report is on file",
    "Be written only when a citation will be issued, with routine inspections documented by a verbal summary given to the owner",
    "Clearly and concisely reflect the findings of the inspection, in accordance with the applicable codes and standards and the policies of the jurisdiction"
   ],
   "answerIndex": 3,
   "explanation": "The report is the official record of the inspection. It must capture what was actually found — all of it, not just the items the owner accepted — tied to the adopted codes and the jurisdiction's procedures, because enforcement, reinspection, and any legal proceeding all stand on that document.",
-  "citation": "NFPA 1031 (2014) §4.2.1; IFSTA, Fire Inspection and Code Enforcement, 8th ed. (inspection reports)",
+  "citation": "NFPA 1030 (2024) §7.2.2; IFSTA, Fire Inspection and Code Enforcement, 8th ed. (inspection reports)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -31,7 +31,7 @@
   ],
   "answerIndex": 2,
   "explanation": "Recognizing when a condition or operation triggers a permit — and communicating that requirement accurately — is a core Inspector I duty. The inspector identifies and communicates; the permit itself is issued through the jurisdiction's process, and regulated operations like spray finishing are squarely fire-code territory.",
-  "citation": "NFPA 1031 (2014) §4.2.2; NFPA 1 (2021) §1.12 (permits and approvals)",
+  "citation": "NFPA 1030 (2024) §7.2.4; NFPA 1 (2021) §1.12 (permits and approvals)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -49,7 +49,7 @@
   ],
   "answerIndex": 0,
   "explanation": "Part of the Inspector I role is recognizing when a situation requires plan review and communicating that requirement up front. Review before installation is the entire point — it is far cheaper to catch a noncompliant design on paper than to order a finished system torn out.",
-  "citation": "NFPA 1031 (2014) §4.2.3",
+  "citation": "NFPA 1030 (2024) §7.2.3",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -63,11 +63,11 @@
    "Complaint investigation — the information is recorded, the AHJ-approved process is initiated, and the complaint is worked to resolution",
    "Plan review — the submitted drawings and specifications are checked against the adopted code before any construction begins",
    "New-construction acceptance test — the finished systems are witnessed in operation before the building is occupied",
-   "Practicum activity — a hands-on skills evaluation performed for a certification file, unrelated to a reported field condition"
+   "Practicum activity — a hands-on skills evaluation performed for a certification file, unrelated to any reported field condition at the property"
   ],
   "answerIndex": 0,
   "explanation": "Investigating common complaints is an assigned Inspector I function: record the reported condition, follow the jurisdiction's approved process, inspect, and resolve the complaint. Life-safety complaints get priority because the reported condition may be an active hazard.",
-  "citation": "NFPA 1031 (2014) §4.2.4",
+  "citation": "NFPA 1030 (2024) §7.2.6",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -85,7 +85,7 @@
   ],
   "answerIndex": 2,
   "explanation": "Knowing which document controls an issue is itself a tested skill. NFPA 13 governs how sprinkler systems are designed and installed; NFPA 25 governs keeping an installed system in service — inspection, testing, and maintenance frequencies and procedures live there.",
-  "citation": "NFPA 1031 (2014) §4.2.5; NFPA 25 (2020), Ch. 1 (scope)",
+  "citation": "NFPA 1030 (2024) §7.2.1; NFPA 25 (2020), Ch. 1 (scope)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -96,14 +96,14 @@
   "subsection": "Reports, permits, and the inspector's authority",
   "stem": "An inspector is called to testify in a hearing about a cited violation. The inspector's testimony should:",
   "options": [
-   "Offer opinions about the owner's character and motives, explaining why the owner let the violation occur",
+   "Offer opinions about the owner's character and motives, explaining in the inspector's own judgment why the owner let the violation occur",
    "Rely on memory rather than the inspection report, describing conditions as they are best remembered",
    "Argue the jurisdiction's legal case on its behalf, presenting the evidence as persuasively as possible",
    "Present the documented facts of the inspection, distinguish facts from opinions, and maintain a professional demeanor"
   ],
   "answerIndex": 3,
   "explanation": "Participating in legal proceedings is an Inspector I duty, and its currency is credibility: testify to what was observed and documented, keep fact and opinion separate, and stay professional. The written report — not memory — is what the testimony stands on.",
-  "citation": "NFPA 1031 (2014) §4.2.6",
+  "citation": "NFPA 1030 (2024) §7.3.1",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -114,14 +114,14 @@
   "subsection": "Reports, permits, and the inspector's authority",
   "stem": "A model code such as NFPA 1 becomes enforceable in a community when it is:",
   "options": [
-   "Published by NFPA and offered for sale to any jurisdiction that wants to use it",
+   "Published by NFPA and offered for sale to any jurisdiction that wants to use it in its inspections",
    "Sold in the jurisdiction's bookstores and stocked by its public libraries",
    "Adopted by the authority having jurisdiction through the jurisdiction's legislative process",
    "Referenced in a magazine article read by the jurisdiction's fire officials"
   ],
   "answerIndex": 2,
   "explanation": "Model codes and standards have no legal force on their own. They become law only when the jurisdiction adopts them — and the adopted edition (not necessarily the newest) is the one the inspector enforces.",
-  "citation": "NFPA 1 (2021), Ch. 1 (administration and adoption); IFSTA, 8th ed. (code adoption)",
+  "citation": "NFPA 1030 (2024) §7.2; NFPA 1 (2021), Ch. 1 (administration and adoption); IFSTA, 8th ed. (code adoption)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -132,7 +132,7 @@
   "subsection": "Reports, permits, and the inspector's authority",
   "stem": "NFPA allows CFI-I candidates to test against either the 2018 or the 2021 code set. A candidate's correct move before the exam is to:",
   "options": [
-   "Always use the newest set, regardless of jurisdiction, because the newest edition is always the one that is enforced",
+   "Always use the newest set, regardless of jurisdiction, because the newest edition is always the one that is enforced everywhere by law",
    "Verify with their jurisdiction or certification partnership agency which code set they require, and study and test with that set",
    "Mix editions freely between references, using whichever edition of each document happens to be closest at hand",
    "Bring whichever single book is lightest, and rely on it for every reference that the exam requires them to use"
@@ -151,7 +151,7 @@
   "stem": "Eligibility to sit for the CFI-I exam requires, at minimum:",
   "options": [
    "A bachelor's degree in fire protection",
-   "Five years of inspection experience",
+   "Five years of full-time inspection experience in a career fire department",
    "A high school diploma or the equivalent",
    "Sponsorship by an NFPA member"
   ],
@@ -169,13 +169,13 @@
   "stem": "On arriving for a scheduled inspection, the inspector's first steps are to:",
   "options": [
    "Introduce themselves to the owner or responsible party, present identification, and explain the purpose and scope of the inspection",
-   "Begin photographing deficiencies from the parking lot, before announcing the inspection to anyone inside the building",
+   "Begin photographing deficiencies from the parking lot, before announcing the inspection to anyone inside the building or at the office",
    "Ask the owner to assemble all employees for questioning about the building's fire protection systems and records",
    "Start with the areas most likely to produce violations, and introduce themselves to the owner only if challenged"
   ],
   "answerIndex": 0,
   "explanation": "Professional procedure starts with contact: identify yourself, show credentials, and explain why you are there and what the inspection covers. It establishes authority, reduces friction, and produces better inspections than walking in unannounced.",
-  "citation": "NFPA 1031 (2014) §4.3 (Field Inspection duty); IFSTA, Fire Inspection and Code Enforcement, 8th ed. (inspection procedures)",
+  "citation": "NFPA 1030 (2024) §7.4 (Field Inspection duty); IFSTA, Fire Inspection and Code Enforcement, 8th ed. (inspection procedures)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -193,7 +193,7 @@
   ],
   "answerIndex": 0,
   "explanation": "A reinspection verifies corrections of specific, documented deficiencies. Arriving without the file turns it into a brand-new inspection and lets previously cited items slip. File review is what makes the follow-up an enforcement step instead of a tour.",
-  "citation": "NFPA 1031 (2014) §4.2.1 (inspection reports); IFSTA, Fire Inspection and Code Enforcement, 8th ed. (inspection preparation)",
+  "citation": "NFPA 1030 (2024) §7.2.2 (inspection reports); IFSTA, Fire Inspection and Code Enforcement, 8th ed. (inspection preparation)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -205,13 +205,13 @@
   "stem": "A business owner offers an inspector free services \"for taking such good care of the building.\" The inspector should:",
   "options": [
    "Accept if the value is small — a token gift cannot influence an inspector's enforcement judgment",
-   "Accept only when no violations were found, so the gift cannot be tied to any enforcement decision",
+   "Accept only when no violations were found, so the gift cannot be tied to any particular enforcement decision the inspector made",
    "Politely decline — accepting anything of value can compromise, or appear to compromise, impartial enforcement",
    "Accept and donate the value to charity, which removes any personal benefit from the transaction"
   ],
   "answerIndex": 2,
   "explanation": "An inspector's working capital is impartiality. Gifts and favors — even small, even well-meant — create the appearance that enforcement is for sale, and most jurisdictions prohibit them. Decline politely, and report the offer where policy requires.",
-  "citation": "NFPA 1031 (2014) §4.2 (Administration duty); IFSTA, Fire Inspection and Code Enforcement, 8th ed. (professional conduct and ethics)",
+  "citation": "NFPA 1030 (2024) §7.2 (Administration duty); IFSTA, Fire Inspection and Code Enforcement, 8th ed. (professional conduct and ethics)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -224,7 +224,7 @@
   "options": [
    "It is earned by passing the written exam alone, with no practical component required for certification",
    "It is issued by the candidate's state fire marshal once the written exam score is reported",
-   "Once earned, it never expires and requires no maintenance, renewal, or continuing education to keep",
+   "Once earned, it never expires and requires no maintenance, renewal, or continuing education of any kind to keep in good standing",
    "It requires both the written exam and successful completion of a practicum, within 12 months of application approval"
   ],
   "answerIndex": 3,
@@ -247,7 +247,7 @@
   ],
   "answerIndex": 0,
   "explanation": "NFPA 13 is the installation standard — it governs how a system is designed and put in. Once the system exists, its ongoing inspection, testing, and maintenance are governed by NFPA 25. Inspectors who cite the wrong one undermine their own findings.",
-  "citation": "NFPA 25 (2020), Ch. 1; NFPA 1 (2021), Ch. 13",
+  "citation": "NFPA 1030 (2024) §7.2.1; NFPA 25 (2020), Ch. 1; NFPA 1 (2021), Ch. 13",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -260,12 +260,12 @@
   "options": [
    "A closed valve is acceptable if the building is occupied, because staff can reopen it when an alarm sounds and restore water to the system before the fire grows",
    "The system can be credited as operational if the gauges read pressure — pressure showing at the riser proves water will reach the sprinklers when they open",
-   "Valves are the owner's concern only — the inspector documents the condition only when the owner cannot explain why the valve was closed, and otherwise moves on with the inspection",
+   "Valves are the owner's concern only — the inspector documents the condition only when the owner cannot explain why the valve was closed, and otherwise moves on with the inspection to the remaining systems",
    "A sprinkler system with a closed control valve is impaired — it cannot deliver water — and the condition must be documented, reported, and corrected through the jurisdiction's impairment procedures"
   ],
   "answerIndex": 3,
   "explanation": "Determining operational readiness means checking that the system can actually work. A closed control valve defeats the entire system no matter what the gauges show; impairment handling — notification, documentation, and interim measures — is exactly the process NFPA 25 prescribes.",
-  "citation": "NFPA 1031 (2014) §4.3.5; NFPA 25 (2020), Ch. 15 (impairments)",
+  "citation": "NFPA 1030 (2024) §7.4.4; NFPA 25 (2020), Ch. 15 (impairments)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -301,7 +301,7 @@
   ],
   "answerIndex": 3,
   "explanation": "The FDC is how responding crews boost pressure and volume to the sprinkler or standpipe system. If crews cannot find it or reach it in the first minutes of a fire, the connection might as well not exist. Access and visibility are inspection items, not housekeeping preferences.",
-  "citation": "NFPA 1 (2021), Ch. 13 (fire department connections); NFPA 13 (2019)",
+  "citation": "NFPA 1030 (2024) §7.4.15; NFPA 1 (2021), Ch. 13 (fire department connections); NFPA 13 (2019)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -319,7 +319,7 @@
   ],
   "answerIndex": 0,
   "explanation": "NFPA 72 covers the application, installation, performance — and the inspection, testing, and maintenance — of fire alarm and signaling systems. Determining an alarm system's operational readiness means comparing its condition and test records against NFPA 72.",
-  "citation": "NFPA 72 (2019), Ch. 14 (inspection, testing, and maintenance); NFPA 1031 (2014) §4.3.6",
+  "citation": "NFPA 72 (2019), Ch. 14 (inspection, testing, and maintenance); NFPA 1030 (2024) §7.4.4",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -331,7 +331,7 @@
   "stem": "A fire alarm control panel is displaying a supervisory signal. The inspector understands this to mean:",
   "options": [
    "A fire has been detected — an initiating device has operated in the building, the alarm signal must sound, and occupants must begin evacuation",
-   "The system itself has a wiring fault — a supervised circuit is open, shorted, or grounded, and the panel is reporting its own trouble condition",
+   "The system itself has a wiring fault — a supervised circuit is open, shorted, or grounded, and the panel is reporting its own trouble condition for a technician to repair",
    "A condition related to the operation of a fire protection system needs attention — such as a sprinkler control valve closed or a low air pressure condition",
    "The system is in a test mode — a technician has placed the panel in test for scheduled work and the signal is only a reminder of that state"
   ],
@@ -349,7 +349,7 @@
   "stem": "Smoke detectors that have drifted out of their listed sensitivity range will fail which NFPA 72 requirement?",
   "options": [
    "Sensitivity testing — detectors must be tested to verify they remain within their listed sensitivity range, and cleaned, recalibrated, or replaced when they do not",
-   "There is no sensitivity requirement for smoke detectors — any detector that still responds to a functional test is acceptable to leave in service indefinitely",
+   "There is no sensitivity requirement for smoke detectors — any detector that still responds to a functional test is acceptable to leave in service indefinitely, however old it is",
    "Sensitivity applies only to heat detectors — their fixed temperature ratings are checked at installation instead of any smoke detector response measurement",
    "Sensitivity is checked only at installation — while the detector is new and clean — and never needs to be verified again during the system's service life"
   ],
@@ -368,12 +368,12 @@
   "options": [
    "Accept the change if the ceiling layout looks symmetrical — relocated sprinklers in a regular pattern usually still cover the space adequately",
    "Note it only if a fire occurs in the space — and compare the installation against the approved plans during the investigation that follows",
-   "Require the system removed entirely — and leave the space unprotected until a brand-new system is designed, approved, and installed in its place",
+   "Require the system removed entirely — and leave the space unprotected until a brand-new system is designed, approved, and installed in its place and the space is reinspected and reoccupied",
    "Identify and document the modification and report it — field installations must match the approved plans, and unapproved changes must go back through the jurisdiction's process"
   ],
   "answerIndex": 3,
   "explanation": "Comparing the approved plan to the system in the field is an explicit Inspector I skill. A relocated sprinkler changes the system's designed coverage; documenting the discrepancy and routing it through plan review is how the approval stays meaningful.",
-  "citation": "NFPA 1031 (2014) §4.3.9",
+  "citation": "NFPA 1030 (2024) §7.5.4",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -405,7 +405,7 @@
    "Is a more thorough examination of the extinguisher's mechanical parts, agent, and expelling means, performed by trained/certified personnel and documented with a tag",
    "Is optional for businesses, which may choose between arranging annual maintenance and relying on the monthly checks their own staff perform",
    "Replaces the need for monthly inspections, since the annual examination by certified personnel covers everything a monthly check would find",
-   "Consists only of weighing the extinguisher, recording the weight on its inspection tag, and returning it to its bracket or cabinet by the door"
+   "Consists only of weighing the extinguisher, recording the weight on its inspection tag, and returning it to its bracket or cabinet by the door — nothing more is examined"
   ],
   "answerIndex": 0,
   "explanation": "Monthly checks catch access and obvious damage; annual maintenance is the mechanical once-over by someone qualified to do it, recorded on the extinguisher's tag. An inspector reads that tag — its absence or a lapsed date is a finding.",
@@ -462,7 +462,7 @@
    "Only when a bulb fails (as reported by the occupants using the space)"
   ],
   "answerIndex": 1,
-  "explanation": "Emergency lighting is tested on two cycles: a short monthly functional test (30 seconds) and an annual test for the full required duration — 90 minutes. Missing test records are among the most common life-safety findings in existing buildings.",
+  "explanation": "Emergency lighting fails silently. Batteries age, chargers die, lamps burn out — and nothing announces it, because the system only matters in the one moment the building goes dark with people in it. The two cycles hunt two different failures: the monthly 30-second test proves the unit wakes up and transfers to battery at all; the annual 90-minute test proves the battery can actually carry the load for the full duration the egress plan assumes. A unit can pass the first and fail the second an hour in — which is why missing test records are among the most common life-safety findings in existing buildings.",
   "citation": "NFPA 101 (2021) §7.9.3 (emergency lighting — periodic testing)",
   "flagged": false,
   "reviewStatus": "verified"
@@ -475,7 +475,7 @@
   "stem": "A sprinkler system will be out of service for eight hours for repairs. Under impairment procedures, the building owner must:",
   "options": [
    "Follow the impairment program: notify the fire department/AHJ and affected parties as required, tag the impairment, and provide interim measures such as a fire watch where required",
-   "Do nothing at all — repairs are exempt from impairment procedures, and the system may stay out of service until the work is finished without any notification",
+   "Do nothing at all — repairs are exempt from impairment procedures, and the system may stay out of service until the work is finished without any notification to anyone at any point in the process",
    "Evacuate the building for a full week, beginning before the repairs start and lasting until the system has been back in service for several days",
    "Disconnect the fire alarm as well, so that occupants are not disturbed by supervisory signals while the sprinkler repair work is underway in the building"
   ],
@@ -499,7 +499,7 @@
   ],
   "answerIndex": 3,
   "explanation": "Operational readiness is determined from both test documentation and field observation — that pairing is written into the Inspector I job performance requirements. Paper without observation misses field defects; observation without records misses lapsed testing.",
-  "citation": "NFPA 1031 (2014) §§4.3.5–4.3.7; NFPA 72 (2019), Ch. 14 (records)",
+  "citation": "NFPA 1030 (2024) §7.4.4; NFPA 72 (2019), Ch. 14 (records)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -528,7 +528,7 @@
   "subsection": "Classification, quantities, and incidental use",
   "stem": "The \"maximum allowable quantity\" (MAQ) concept in hazardous materials regulation means:",
   "options": [
-   "The most material a delivery truck may carry on a single trip (the vehicle's placarded load limit under the shipping rules)",
+   "The most material a delivery truck may carry on a single trip (the vehicle's placarded load limit under the federal shipping rules for that material)",
    "The maximum quantity of a hazardous material permitted in storage or use within a single control area before additional requirements apply",
    "A suggested inventory guideline with no code effect (a planning figure the facility may exceed without consequence)",
    "The quantity listed on a safety data sheet for the material (the amount the manufacturer used in its hazard testing)"
@@ -546,7 +546,7 @@
   "subsection": "Classification, quantities, and incidental use",
   "stem": "Safety data sheets (SDS) matter to the inspector because they:",
   "options": [
-   "Are advertising material (prepared by manufacturers to promote their products — kept in a sales binder, not a compliance file)",
+   "Are advertising material (prepared by manufacturers to promote their products — kept in a sales binder, not a compliance file, and never read by inspectors)",
    "Are required only for materials in transit (carried with the shipping papers — they stay with the truck, not the facility)",
    "Replace container labels (the sheet governs — once the SDS is on file, labels on individual containers are unnecessary)",
    "Identify each hazardous material's hazards, required precautions, and emergency information, and must be available for the materials present on site"
@@ -564,14 +564,14 @@
   "subsection": "Classification, quantities, and incidental use",
   "stem": "Oxidizing materials are found stored directly against containers of flammable liquids. The problem is:",
   "options": [
-   "None — oxidizers are stable in storage (they release oxygen only when heated in a fire, so keeping them against flammables creates no added problem)",
+   "None — oxidizers are stable in storage (they release oxygen only when heated in a fire, so keeping them against flammables creates no added problem worth citing on an inspection)",
    "Incompatible materials must be separated — oxidizers can intensify a fire involving flammables and can react with incompatible materials, so code-required separation applies",
    "Only the colors of the containers matter (matching labels, caps, and markings show the storage area was organized, inspected, and kept in order)",
    "Flammables must always be stored outdoors (the code allows no flammable liquid to be kept inside any building, whatever the storage arrangement)"
   ],
   "answerIndex": 1,
   "explanation": "Incompatibility is a first-principles hazmat finding: materials that react with each other, or that make each other's fires worse, do not share space. Separation by distance, construction, or approved cabinets is the standard correction.",
-  "citation": "NFPA 1 (2021), Ch. 60 (incompatible materials/separation)",
+  "citation": "NFPA 1030 (2024) §7.4.11; NFPA 1 (2021), Ch. 60 (incompatible materials/separation)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -583,7 +583,7 @@
   "stem": "Compressed gas cylinders stored in a warehouse are found lying loose on the floor with valve protection caps removed. The deficiencies are:",
   "options": [
    "Cylinders must be secured against falling and valve protection caps must be in place when the cylinder is not in use — an unsecured cylinder with a damaged valve can become a projectile",
-   "None — cylinders are rugged steel vessels built for rough transport, and a loose cylinder lying on a warehouse floor presents no hazard worth citing on an inspection report",
+   "None — cylinders are rugged steel vessels built for rough transport, and a loose cylinder lying on a warehouse floor presents no hazard worth citing on an inspection report or mentioning to the owner",
    "Cylinders may never be stored indoors at all, so every cylinder found inside the warehouse must be removed at once to a fenced outdoor storage area away from the building",
    "Only the caps matter — a missing valve protection cap is a deficiency worth citing, but an unsecured cylinder lying loose on the floor is acceptable storage practice"
   ],
@@ -600,14 +600,14 @@
   "subsection": "Classification, quantities, and incidental use",
   "stem": "A small auto shop keeps a few gallons of flammable liquids for incidental use in the work area. The inspector's approach under the CFI-I requirements is to:",
   "options": [
-   "Treat any quantity as a major violation — cite the shop under the bulk-storage rules, order every container removed at once, and post the work area closed until it is reinspected",
+   "Treat any quantity as a major violation — cite the shop under the bulk-storage rules, order every container removed at once, and post the work area closed until it is reinspected and released in writing by the AHJ",
    "Verify compliance for incidental storage, handling, and use — approved containers, quantity limits for the use involved, ignition-source control, and housekeeping — rather than applying bulk-storage rules",
    "Ignore small quantities entirely — incidental amounts in a work area are beneath the code's notice, and the inspector verifies nothing about how they are kept or used",
    "Require a hazardous occupancy reclassification in all cases — the presence of flammable liquids in use converts the work area into a hazardous occupancy with its requirements"
   ],
   "answerIndex": 1,
   "explanation": "The Inspector I blueprint singles out incidental amounts: small quantities in actual use are regulated, but proportionately — safety cans, limits tied to the operation, ignition control. Both extremes — ignoring them or citing them as bulk storage — are wrong.",
-  "citation": "NFPA 1031 (2014) §4.3.12; NFPA 1 (2021), Ch. 66",
+  "citation": "NFPA 1030 (2024) §7.4.10; NFPA 1 (2021), Ch. 66",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -618,14 +618,14 @@
   "subsection": "Classification, quantities, and incidental use",
   "stem": "During a hazmat walkthrough, the inspector finds oily rags in an open plastic trash can and solvent containers stored beside a gas-fired water heater. The unifying deficiency is:",
   "options": [
-   "Poor decorating — the arrangement offends the inspector's sense of order, but an untidy work area by itself violates no code requirement at all",
+   "Poor decorating — the arrangement offends the inspector's sense of order, but an untidy work area by itself violates no code requirement at all, however it looks to a visitor",
    "Excessive water heating — the gas-fired water heater is oversized for the building's needs and wastes energy every time it fires to heat water",
    "Hazardous conditions involving equipment, processes, and operations — ignition sources and unsafe housekeeping where flammable vapors and combustible waste are present",
    "Nothing at all — oily rags dry out on their own, and solvent stored beside the heater is safe as long as its container stays closed"
   ],
   "answerIndex": 2,
   "explanation": "Recognizing hazardous conditions in ordinary operations is the daily work of this domain: oily rags can self-heat and ignite, and flammable vapors plus an open-flame appliance is the oldest ignition equation in the fire service. Listed self-closing metal cans for oily waste and separation from ignition sources are the standard corrections.",
-  "citation": "NFPA 1031 (2014) §4.3.8; NFPA 1 (2021), Ch. 60/Ch. 66",
+  "citation": "NFPA 1030 (2024) §7.4.7; NFPA 1 (2021), Ch. 60/Ch. 66",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -643,7 +643,7 @@
   ],
   "answerIndex": 3,
   "explanation": "NFPA 101 classifies by use, and the mercantile/business line is a favorite exam distinction: mercantile means goods displayed and sold to the public; business means transactions and services (offices, professional services) where the public presence is incidental. The classification drives the egress and protection requirements that follow.",
-  "citation": "NFPA 101 (2021), Ch. 6 (classification of occupancy) and Ch. 36/37 (mercantile)",
+  "citation": "NFPA 1030 (2024) §7.4.2; NFPA 101 (2021), Ch. 6 (classification of occupancy) and Ch. 36/37 (mercantile)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -726,7 +726,7 @@
   "subsection": "Classification, occupant load, egress, and occupancy-specific duties",
   "stem": "Merchandise displays and storage are found narrowing the required width of a store's exit access corridor and partially blocking an exit door. The governing principle is:",
   "options": [
-   "Temporary displays are exempt from the width requirement — seasonal merchandise may narrow a corridor for as long as the display stays up",
+   "Temporary displays are exempt from the width requirement — seasonal merchandise may narrow a corridor for as long as the display stays up, through the whole selling season",
    "The means of egress must be continuously maintained free of obstructions — required width and access to exits may not be reduced by storage or displays",
    "Only the fire department may use the corridor — it is kept clear for hose lines, and shoppers must find another way out",
    "Blocking is allowed during business hours — the required width must be restored only when the store closes for the night"
@@ -769,7 +769,7 @@
   ],
   "answerIndex": 1,
   "explanation": "Travel distance caps the occupant's exposure during escape. Because automatic sprinklers hold a fire in check, NFPA 101's occupancy chapters allow longer travel distances in sprinklered buildings — one of many places where protection systems and egress requirements interlock.",
-  "citation": "NFPA 101 (2021), Ch. 7 and occupancy chapters (travel distance provisions)",
+  "citation": "NFPA 1030 (2024) §7.4.6; NFPA 101 (2021), Ch. 7 and occupancy chapters (travel distance provisions)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -800,12 +800,12 @@
   "options": [
    "A plan exists on paper somewhere in the building — a written plan kept in a binder satisfies the requirement by itself",
    "An emergency plan appropriate to the occupancy is in place and has been practiced — drills conducted and documented as the occupancy's requirements demand",
-   "Drills are held only after an actual fire — the evacuation response is practiced for the first time once a real incident shows what went wrong",
+   "Drills are held only after an actual fire — the evacuation response is practiced for the first time once a real incident shows what went wrong at the building",
    "Only management needs to know the plan — other staff and the occupants learn their assigned roles if an emergency occurs"
   ],
   "answerIndex": 1,
   "explanation": "The Inspector I duty is to verify both halves: plans prepared and exercises performed. An unpracticed plan fails in the first real alarm; drill records are the evidence the inspector asks for.",
-  "citation": "NFPA 1031 (2014) §4.3.10; NFPA 101 (2021), occupancy chapters (drill requirements)",
+  "citation": "NFPA 1030 (2024) §7.4.8; NFPA 101 (2021), occupancy chapters (drill requirements)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -823,7 +823,7 @@
   ],
   "answerIndex": 0,
   "explanation": "Verifying construction type for an addition or remodel is an assigned Inspector I task: the materials and assemblies in the field must match what the use requires. Combustible construction hiding inside a supposedly noncombustible building is exactly the kind of mismatch field verification catches.",
-  "citation": "NFPA 1031 (2014) §4.3.4; NFPA 101 (2021), Ch. 8 (construction) / NFPA 220",
+  "citation": "NFPA 1030 (2024) §7.4.3; NFPA 101 (2021), Ch. 8 (construction) / NFPA 220",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -841,7 +841,7 @@
   ],
   "answerIndex": 1,
   "explanation": "Recognizing hazardous fire-growth potential — in finishes, contents, decorations, and furnishings — is an Inspector I duty. Flame-spread class (Class A: 0–25 flame spread index under the standard test) is the tool the code uses to keep surfaces from turning a small fire into a room flashover.",
-  "citation": "NFPA 1031 (2014) §4.3.14; NFPA 101 (2021), Ch. 10 (interior finish)",
+  "citation": "NFPA 1030 (2024) §7.4; NFPA 101 (2021), Ch. 10 (interior finish)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -859,7 +859,7 @@
   ],
   "answerIndex": 2,
   "explanation": "Inspecting emergency access for an existing site is an explicit Inspector I function. The best-protected building still fails if crews cannot get to it; access is measured and verified in the field, not assumed from the site plan.",
-  "citation": "NFPA 1031 (2014) §4.3.11; NFPA 1 (2021), Ch. 18 (fire department access)",
+  "citation": "NFPA 1030 (2024) §7.4.15; NFPA 1 (2021), Ch. 18 (fire department access)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -889,13 +889,13 @@
   "stem": "At the end of an inspection of an existing building, the inspector determines overall code compliance by:",
   "options": [
    "Whether the owner seemed cooperative during the visit — an agreeable, helpful owner is presumed to be running a compliant building",
-   "The building's age alone — an older building is held only to the code in force at the time it was originally built and approved",
+   "The building's age alone — an older building is held only to the code in force at the time it was originally built and approved, whatever has changed in it since then",
    "Comparing the building to the one next door — similar buildings on the same street should receive similar compliance findings",
    "Identifying the applicable codes, standards, and jurisdiction policies for each fire protection issue found, and determining compliance against those documents"
   ],
   "answerIndex": 3,
   "explanation": "Determining compliance is the capstone Inspector I skill: every finding ties to a specific adopted document and section, applied to the condition actually observed. Cooperation, comparisons, and age are not criteria — the adopted code is.",
-  "citation": "NFPA 1031 (2014) §4.3.15",
+  "citation": "NFPA 1030 (2024) §7.4",
   "flagged": false,
   "reviewStatus": "verified"
  }

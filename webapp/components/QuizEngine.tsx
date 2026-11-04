@@ -194,6 +194,11 @@ export default function QuizEngine(props: Props) {
   // across visits (Back/Next included) — the pacing signal the Run
   // Autopsy classifies from. Presentation-only; grading never sees it.
   const dwellRef = useRef<Record<string, number>>({});
+  // The result screen's copy of the dwell map, snapshotted by the finish
+  // paths in the same breath as closeDwell() — render reads this state,
+  // never the live ref. Both finishes close the current dwell before
+  // snapshotting, so the snapshot is the same map the grade POST carries.
+  const [dwellSnap, setDwellSnap] = useState<Record<string, number>>({});
   const dwellCurRef = useRef<{ id: string; since: number } | null>(null);
   const [autopsySnap, setAutopsySnap] = useState<AutopsySnapshot | null>(null);
   const autopsyFedRef = useRef(false);
@@ -1027,6 +1032,7 @@ export default function QuizEngine(props: Props) {
   function finishClient() {
     if (runLocked()) return;
     closeDwell();
+    setDwellSnap({ ...dwellRef.current });
     const qs = (props as Extract<Props, { grading: "client" }>).questions;
     const byDomain = new Map<string, { total: number; correct: number }>();
     let correct = 0;
@@ -1072,6 +1078,7 @@ export default function QuizEngine(props: Props) {
   const finishServer = useCallback(async () => {
     if (gateRef.current !== "live") return;
     closeDwell();
+    setDwellSnap({ ...dwellRef.current });
     setSubmitting(true);
     setSubmitError(null);
     try {
@@ -1370,7 +1377,7 @@ export default function QuizEngine(props: Props) {
                   n: i + 1,
                   correct: r.correct,
                   citation: r.citation,
-                  sec: dwellRef.current[r.questionId] ?? null,
+                  sec: dwellSnap[r.questionId] ?? null,
                 }));
                 const cited = rows
                   .filter((t) => t.correct && t.sec !== null)

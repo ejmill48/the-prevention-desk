@@ -60,6 +60,11 @@ export default function OralBoardRecorder() {
   const [draft, setDraft] = useState("");
   const [savedEntry, setSavedEntry] = useState<RecordingEntry | null>(null);
   const [denied, setDenied] = useState(false);
+  // Render mirror of blobUrlRef: the ref keeps the revoke bookkeeping;
+  // this state carries the same value to the playback block's render.
+  // The two write points (finishTake, discardTake) set both in the same
+  // breath, alongside the phase change that renders the block.
+  const [blobUrl, setBlobUrl] = useState<string | null>(null);
 
   const recorderRef = useRef<MediaRecorder | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -161,6 +166,7 @@ export default function OralBoardRecorder() {
     blobRef.current = blob;
     if (blobUrlRef.current) URL.revokeObjectURL(blobUrlRef.current);
     blobUrlRef.current = URL.createObjectURL(blob);
+    setBlobUrl(blobUrlRef.current);
     setPhase(interruptedRef.current ? "interrupted" : "review");
   }, [currentElapsed, releaseMic, stopTimer]);
 
@@ -238,6 +244,7 @@ export default function OralBoardRecorder() {
       URL.revokeObjectURL(blobUrlRef.current);
       blobUrlRef.current = null;
     }
+    setBlobUrl(null);
     setDraft("");
     setTxStatus(null);
     setPhase("ready");
@@ -460,7 +467,7 @@ export default function OralBoardRecorder() {
         </div>
       )}
 
-      {(phase === "interrupted" || phase === "review" || phase === "transcribing") && blobUrlRef.current && (
+      {(phase === "interrupted" || phase === "review" || phase === "transcribing") && blobUrl && (
         <div aria-live="polite">
           {phase === "interrupted" && (
             <p role="alert">
@@ -472,7 +479,7 @@ export default function OralBoardRecorder() {
             <b>Hear yourself first</b> — this playback is on your device; nothing has left it.
           </p>
           {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
-          <audio controls src={blobUrlRef.current} style={{ width: "100%" }} />
+          <audio controls src={blobUrl} style={{ width: "100%" }} />
           {error && phase === "review" && <p role="alert">{error}</p>}
           {phase === "transcribing" ? (
             <p role="status">{txStatus ?? "Transcribing on your device…"}</p>

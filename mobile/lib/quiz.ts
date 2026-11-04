@@ -11,9 +11,14 @@
  * POST /api/grade, and the result the screen shows is the server's
  * response object, verbatim.
  *
- * The lesson reader does NOT pass through this module: it reads
- * the worked form openly, which is the worked sample's whole point
- * ("read all of it before paying anything").
+ * The lesson does NOT pass through this module either: it reads
+ * the pack directly and runs the answer-first form on the reader's
+ * own device (Eric's ruling, Nov 4, 2026) — the reader answers each
+ * question, is told right or wrong on that question, and only then
+ * sees the keyed answer, the explanation, and its citation. That
+ * marking is practice feedback over a public pack, not grading:
+ * nothing is recorded, no score exists, and the quiz path above
+ * remains the only grading door.
  */
 
 import pack from "../data/ff1-sample.json";

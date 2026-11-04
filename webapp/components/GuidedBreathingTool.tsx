@@ -47,6 +47,10 @@ export default function GuidedBreathingTool() {
   const [soundOn, setSoundOn] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [, setTick] = useState(0);
+  // The render clock: while running, the pace loop refreshes this from the
+  // wall clock every 100 ms, so render derives phase progress from state
+  // instead of reading the impure clock itself.
+  const [nowMs, setNowMs] = useState(0);
 
   const engine = useRef({
     phaseIdx: 0,
@@ -94,15 +98,16 @@ export default function GuidedBreathingTool() {
     }
   }
 
-  function phaseElapsedMs(): number {
+  function phaseElapsedMs(now: number): number {
     const e = engine.current;
-    return e.phaseElapsedAtPause + (running ? Date.now() - e.startedAt : 0);
+    return e.phaseElapsedAtPause + (running ? now - e.startedAt : 0);
   }
 
   // The pace loop — advances phases while running. Runs always; acts only
   // when the engine is running.
   useEffect(() => {
     if (!running) return;
+    let firstTick = true;
     const iv = window.setInterval(() => {
       const e = engine.current;
       const pat = PATTERNS.find((p) => p.id === patternId) ?? PATTERNS[0];
@@ -119,23 +124,32 @@ export default function GuidedBreathingTool() {
         e.phaseElapsedAtPause = elapsed;
         e.startedAt = Date.now();
         playCue(pat.phases[idx].kind);
+      } else if (firstTick) {
+        // The start/resume cue: the start click used to play it; the
+        // loop's first tick plays it now — same phase tone, at most
+        // one pace tick (100 ms) later.
+        playCue(pat.phases[idx].kind);
       }
-      setTick((t) => t + 1);
+      firstTick = false;
+      setNowMs(Date.now());
     }, 100);
     return () => window.clearInterval(iv);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [running, patternId]);
 
-  function startPause() {
+  function start() {
     const e = engine.current;
-    if (running) {
-      e.phaseElapsedAtPause = phaseElapsedMs();
-      setRunning(false);
-    } else {
-      e.startedAt = Date.now();
-      setRunning(true);
-      playCue(pattern.phases[e.phaseIdx].kind);
-    }
+    const now = Date.now();
+    e.startedAt = now;
+    setNowMs(now);
+    setRunning(true);
+  }
+
+  function pause() {
+    const e = engine.current;
+    const now = Date.now();
+    e.phaseElapsedAtPause = e.phaseElapsedAtPause + (now - e.startedAt);
+    setRunning(false);
   }
 
   function reset() {
@@ -154,13 +168,12 @@ export default function GuidedBreathingTool() {
     e.phaseIdx = 0;
     e.phaseElapsedAtPause = 0;
     e.cycles = 0;
-    e.startedAt = Date.now();
     setRunning(false);
     setTick((t) => t + 1);
   }
 
   const phase = pattern.phases[engine.current.phaseIdx];
-  const elapsed = phaseElapsedMs();
+  const elapsed = phaseElapsedMs(nowMs);
   const frac = Math.min(1, elapsed / (phase.seconds * 1000));
   const secondsLeft = Math.max(1, phase.seconds - Math.floor(elapsed / 1000));
   const scale = reducedMotion
@@ -259,7 +272,7 @@ export default function GuidedBreathingTool() {
             />
           </div>
           <div className="noprint" style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-            <button type="button" className="btn" onClick={startPause}>
+            <button type="button" className="btn" onClick={running ? pause : start}>
               {running ? "Pause" : engine.current.phaseElapsedAtPause > 0 ? "Keep going" : "Start"}
             </button>
             <button type="button" className="btn" onClick={reset}>

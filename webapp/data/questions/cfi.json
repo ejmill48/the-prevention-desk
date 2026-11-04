@@ -517,7 +517,7 @@
   ],
   "answerIndex": 0,
   "explanation": "Flammable/combustible classification drives everything downstream — storage limits, container rules, dispensing controls. Class I liquids are flammables (flash point below 100°F); within Class I, the A/B/C split turns on flash point and boiling point together. Class IB is a flash point below 73°F (22.8°C) with a boiling point at or above 100°F (37.8°C).",
-  "citation": "NFPA 30 (2021) §4.3 (classification of liquids), as carried in NFPA 1 (2021), Ch. 66",
+  "citation": "NFPA 1 (2024) Ch. 66 \"Flammable and Combustible Liquids\", §§66.1–66.28",
   "flagged": false,
   "reviewStatus": "verified"
  },

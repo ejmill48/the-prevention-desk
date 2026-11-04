@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import type { PublicDrill } from "@/lib/fieldmode";
 
 /**
@@ -91,6 +91,10 @@ export default function FieldModeDrills({
     }
   }
 
+  function handleChoice(e: ReactMouseEvent<HTMLButtonElement>) {
+    void answer(Number(e.currentTarget.dataset.choice));
+  }
+
   if (done) {
     const correct = answered.filter((a) => a.grade.correct).length;
     const times = answered.map((a) => a.seconds).sort((a, b) => a - b);
@@ -142,7 +146,8 @@ export default function FieldModeDrills({
             <button
               type="button"
               disabled={busy || current !== null}
-              onClick={() => answer(i)}
+              data-choice={i}
+              onClick={handleChoice}
             >
               {option}
             </button>

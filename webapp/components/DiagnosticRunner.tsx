@@ -146,7 +146,10 @@ export default function DiagnosticRunner() {
       live = false;
     };
   }, []);
-  const visibleSince = useRef<number>(Date.now());
+  // The mount stamp is captured in a state initializer — the pure-render
+  // home for a clock read — and handed to the ref the handlers re-stamp.
+  const [mountMs] = useState(() => Date.now());
+  const visibleSince = useRef<number>(mountMs);
   const interactedAt = useRef<number | null>(null);
 
   const questions = start?.questions ?? [];

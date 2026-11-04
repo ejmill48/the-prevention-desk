@@ -15,6 +15,12 @@
  *   "offline"         — the Desk could not be reached. Any spine
  *                       on screen is labeled last-confirmed, never
  *                       live, and no action is offered off it.
+ *   "server-error"    — the Desk WAS reached, but answered with
+ *                       an error (not a 401, not unreachable).
+ *                       The face says so, shows the server's text
+ *                       when it gave one, and offers Try again —
+ *                       never the offline card. An answered error
+ *                       is not offline.
  *
  * Sign-in has the estate's two backends (lib/signin.ts, selected
  * the way the web selects its own): Supabase Auth, or the dev
@@ -66,7 +72,8 @@ export type JourneyStatus =
   | "signing-in"
   | "signed-in"
   | "session-expired"
-  | "offline";
+  | "offline"
+  | "server-error";
 
 export interface Spine {
   unlock: UnlockInfo;
@@ -83,6 +90,10 @@ export interface Spine {
 interface JourneyValue {
   status: JourneyStatus;
   spine: Spine | null;
+  /** The server's error text when status is "server-error", so
+   *  the face can show what the Desk actually answered. Null
+   *  otherwise — never a stale error carried across states. */
+  serverError: string | null;
   /** Set after a deletion completes, so the signed-out face can
    *  say what happened once. */
   notice: string | null;
@@ -104,6 +115,7 @@ export function useJourney(): JourneyValue {
 export function JourneyProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<JourneyStatus>("booting");
   const [spine, setSpine] = useState<Spine | null>(null);
+  const [serverError, setServerError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const statusRef = useRef(status);
   statusRef.current = status;
@@ -128,6 +140,7 @@ export function JourneyProvider({ children }: { children: ReactNode }) {
         }
       }
       setSpine({ unlock, record, favorites, attempts, diagnostic, loadedAt: new Date().toISOString() });
+      setServerError(null);
       setStatus("signed-in");
     } catch (e) {
       if (e instanceof ApiError && e.kind === "session-expired") {
@@ -140,6 +153,16 @@ export function JourneyProvider({ children }: { children: ReactNode }) {
       }
       if (e instanceof ApiError && e.kind === "offline") {
         setStatus("offline");
+        return;
+      }
+      if (e instanceof ApiError && e.kind === "server") {
+        // The Desk answered — a 403 outside the diagnostic limb,
+        // a 500/503, any non-401 the transport classified as
+        // server. That is not offline, and it never renders as
+        // offline: the face names the answered error and offers
+        // Try again.
+        setServerError(e.serverError ?? "The Desk answered, but the request failed.");
+        setStatus("server-error");
         return;
       }
       throw e;
@@ -167,6 +190,7 @@ export function JourneyProvider({ children }: { children: ReactNode }) {
   const signIn = useCallback(
     async (email: string, pass: string): Promise<{ error?: string }> => {
       setStatus("signing-in");
+      setServerError(null);
       setNotice(null);
       const res = await signInToDesk(email, pass);
       if (!res.ok) {
@@ -174,7 +198,11 @@ export function JourneyProvider({ children }: { children: ReactNode }) {
         return { error: res.error };
       }
       await loadSpine();
-      return statusRef.current === "signed-in" ? {} : { error: "Sign-in did not complete." };
+      if (statusRef.current === "signed-in") return {};
+      if (statusRef.current === "server-error") {
+        return { error: "Sign-in did not complete — the Desk answered with an error." };
+      }
+      return { error: "Sign-in did not complete." };
     },
     [loadSpine],
   );
@@ -182,6 +210,7 @@ export function JourneyProvider({ children }: { children: ReactNode }) {
   const signOut = useCallback(async (): Promise<void> => {
     await signOutMobileSession(API_BASE_URL);
     setSpine(null);
+    setServerError(null);
     setStatus("signed-out");
   }, []);
 
@@ -209,6 +238,7 @@ export function JourneyProvider({ children }: { children: ReactNode }) {
       // spine in the same act.
       await destroyMobileToken();
       setSpine(null);
+      setServerError(null);
       setStatus("signed-out");
       setNotice("Your account has been deleted.");
       return {};
@@ -220,6 +250,7 @@ export function JourneyProvider({ children }: { children: ReactNode }) {
     () => ({
       status,
       spine,
+      serverError,
       notice,
       signIn,
       signOut,
@@ -227,7 +258,7 @@ export function JourneyProvider({ children }: { children: ReactNode }) {
       deleteAccount,
       clearNotice: () => setNotice(null),
     }),
-    [status, spine, notice, signIn, signOut, refreshSpine, deleteAccount],
+    [status, spine, serverError, notice, signIn, signOut, refreshSpine, deleteAccount],
   );
 
   return <JourneyContext.Provider value={value}>{children}</JourneyContext.Provider>;

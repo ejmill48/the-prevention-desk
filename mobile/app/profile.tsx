@@ -55,6 +55,18 @@ export default function ProfileScreen() {
         </Card>
       )}
 
+      {journey.status === "server-error" && (
+        <Card>
+          <Eyebrow>The Desk answered</Eyebrow>
+          <Body>
+            The Desk was reached, but the request came back with an error — this is not a
+            connection problem, and nothing here is presented as your current standing.
+          </Body>
+          {journey.serverError ? <Muted>{journey.serverError}</Muted> : null}
+          <PrimaryButton label="Try again" onPress={() => void journey.refreshSpine()} />
+        </Card>
+      )}
+
       {(journey.status === "signed-out" || journey.status === "session-expired") && (
         <>
           {journey.status === "session-expired" && (

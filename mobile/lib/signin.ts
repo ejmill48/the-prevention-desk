@@ -18,11 +18,18 @@
  *
  * Both backends end in the identical place: an opaque bridge
  * token in SecureStore, minted by the server. Errors come back
- * as values; transport failure is reported as unreachable.
+ * as values; a network failure is reported as unreachable, while
+ * a server-answered error is reported with the server's text and
+ * NO unreachable flag — so the face keeps the sign-in form and
+ * its error instead of rendering the offline card.
  */
 
 import { API_BASE_URL, SUPABASE_ANON_KEY, SUPABASE_URL, supabaseConfigured } from "./config";
-import { exchangeSupabaseSession, saveMobileToken } from "./mobile-session";
+import {
+  ServerAnsweredError,
+  exchangeSupabaseSession,
+  saveMobileToken,
+} from "./mobile-session";
 
 export type SignInResult =
   | { ok: true; via: "supabase" | "dev" }
@@ -94,7 +101,14 @@ export async function signInToDesk(email: string, pass: string): Promise<SignInR
     }
     await saveMobileToken(mintedBody.token);
     return { ok: true, via: "dev" };
-  } catch {
+  } catch (e) {
+    if (e instanceof ServerAnsweredError) {
+      // The server answered the exchange with an error (a 401
+      // "Sign in first.", a 503 bridge refusal, or a malformed
+      // 200). That is not offline: the form stays, with the
+      // server's text, so the member can correct and retry.
+      return { ok: false, error: e.serverText ?? "Sign-in failed — try again." };
+    }
     return {
       ok: false,
       error: "The Desk is unreachable — check the connection and try again.",

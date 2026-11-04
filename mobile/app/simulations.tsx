@@ -128,10 +128,14 @@ export default function SimulationsScreen() {
       {phase.kind === "intro" && (
         <Card>
           <Body>
-            The same fixed fifteen as the lesson, closed-book. Answer here; the Desk&apos;s
+            The same fixed fourteen as the lesson, closed-book. Answer here; the Desk&apos;s
             server grades the run — the app never grades locally — and a signed-in run lands on
             your record, here and on the website.
           </Body>
+          <Muted>
+            The sample pack is 15 questions. The Firefighter I sample currently serves 14 — one
+            question is held back.
+          </Muted>
           {journey.status !== "signed-in" && (
             <Muted>
               You&apos;re not signed in: the run will grade, but there&apos;s no record to land

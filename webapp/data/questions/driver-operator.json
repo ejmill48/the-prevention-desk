@@ -1,0 +1,911 @@
+[
+ {
+  "id": "do-001",
+  "cert": "driver-operator",
+  "domain": "Apparatus Checks, Maintenance, Safety & Driving",
+  "subsection": "Preventive maintenance",
+  "stem": "During a routine apparatus check, the driver/operator finds a tire with a cut that exposes the cord in the sidewall. The correct action is to:",
+  "options": [
+   "Take the apparatus out of service and report the defect through the department's repair process",
+   "Reduce the tire pressure and continue in service until the next weekly check, watching the cut for growth",
+   "Move the tire to an inside dual position and monitor it",
+   "Mark the tire and re-check it at the next fuel stop"
+  ],
+  "answerIndex": 0,
+  "explanation": "A sidewall cut that reaches the cord is a structural failure of the tire, not a wear note. Safety defects that can cause a failure en route take the apparatus out of service and into the department's documented repair process; the operator does not downgrade, relocate, or watch-and-wait a failed tire.",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 1 (apparatus checks)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-002",
+  "cert": "driver-operator",
+  "domain": "Apparatus Checks, Maintenance, Safety & Driving",
+  "subsection": "Preventive maintenance",
+  "stem": "Why are apparatus inspection and maintenance records kept even for checks where nothing was found wrong?",
+  "options": [
+   "They satisfy a manufacturer warranty clause only",
+   "They document that required checks were performed and build the apparatus's service history",
+   "They are used to rank operators at annual review",
+   "They replace the need for a documented out-of-service process, since the record itself takes the apparatus out of service"
+  ],
+  "answerIndex": 1,
+  "explanation": "A completed check with no defects is still evidence: it proves the inspection happened on schedule and gives the shop a history when a pattern of small faults starts to form. Records support maintenance decisions and the department's duty-of-care documentation.",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 1 (apparatus checks and records)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-003",
+  "cert": "driver-operator",
+  "domain": "Apparatus Checks, Maintenance, Safety & Driving",
+  "subsection": "Apparatus safety",
+  "stem": "Before moving the apparatus, the driver/operator's first responsibility regarding the crew is to confirm that:",
+  "options": [
+   "Every rider has a planned assignment at the destination and knows it before the apparatus moves",
+   "The apparatus fuel and water levels are full",
+   "All personnel are seated and belted in approved riding positions",
+   "The route has been entered into the mapping system"
+  ],
+  "answerIndex": 2,
+  "explanation": "No wheel turns until every rider is seated and belted in an approved position. Crew readiness details matter, but the belted-and-seated check is the movement gate — most apparatus injuries happen to unbelted riders in otherwise minor collisions.",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 2 (apparatus safety)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-004",
+  "cert": "driver-operator",
+  "domain": "Apparatus Checks, Maintenance, Safety & Driving",
+  "subsection": "Emergency driving",
+  "stem": "When approaching an intersection against a red light during an emergency response, the driver/operator must:",
+  "options": [
+   "Slow slightly and proceed if the siren is sounding",
+   "Rely on other drivers to yield once lights are visible",
+   "Treat the emergency lights as a guarantee of the right-of-way that other drivers must honor",
+   "Be prepared to stop, and proceed only when the way is confirmed clear"
+  ],
+  "answerIndex": 3,
+  "explanation": "Emergency warning devices request the right-of-way; they never grant it. The operator remains responsible for due regard, must be able to stop, and enters a negative-right-of-way intersection only when each lane is confirmed clear.",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 2 (driving emergency vehicles)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-005",
+  "cert": "driver-operator",
+  "domain": "Apparatus Checks, Maintenance, Safety & Driving",
+  "subsection": "Emergency driving",
+  "stem": "The single largest factor the driver/operator controls in preventing apparatus collisions at intersections is:",
+  "options": [
+   "Speed management matched to conditions and visibility",
+   "Use of the air horn in short bursts",
+   "Choosing routes with the fewest traffic signals, even when they are longer",
+   "Keeping the headlights on high beam"
+  ],
+  "answerIndex": 0,
+  "explanation": "Apparatus collision investigations return to the same cause: speed too high for the conditions to stop or be seen in time. Route choice and warning devices help at the margins; only managed speed gives the operator — and everyone else — time to react.",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 2 (driving emergency vehicles)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-006",
+  "cert": "driver-operator",
+  "domain": "Apparatus Checks, Maintenance, Safety & Driving",
+  "subsection": "Apparatus checks",
+  "stem": "A walk-around inspection is best performed:",
+  "options": [
+   "From the officer's side, working toward the rear",
+   "In a consistent, systematic pattern, starting at the same point every time",
+   "By checking only the items that failed on the last inspection",
+   "By splitting the apparatus into sections checked by different crew members"
+  ],
+  "answerIndex": 1,
+  "explanation": "A fixed starting point and a repeated pattern are what make a walk-around reliable: the pattern carries the operator past every item even on a rushed morning. Checking only past failures misses the new defect developing somewhere else.",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 1 (apparatus checks)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-007",
+  "cert": "driver-operator",
+  "domain": "Apparatus Checks, Maintenance, Safety & Driving",
+  "subsection": "Driving skills",
+  "stem": "When backing the apparatus, department practice and the standard both treat which measure as essential whenever visibility to the rear is limited?",
+  "options": [
+   "Sounding the horn twice before moving",
+   "Opening the cab windows to listen for warnings from people near the apparatus",
+   "Using a spotter positioned where the operator can see them",
+   "Turning on all scene lighting"
+  ],
+  "answerIndex": 2,
+  "explanation": "Backing is a leading cause of apparatus damage and injury, and the control is a spotter the operator can actually see, with agreed stop signals. If the spotter disappears from the mirrors, the apparatus stops — that rule is part of the same discipline.",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 11 JPRs (maneuvering/backing); NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 2",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-008",
+  "cert": "driver-operator",
+  "domain": "Apparatus Checks, Maintenance, Safety & Driving",
+  "subsection": "Apparatus systems",
+  "stem": "Low air pressure in the apparatus braking system is first brought to the operator's attention by:",
+  "options": [
+   "A loss of steering assist",
+   "The engine's high-idle indicator",
+   "The parking brake applying itself at highway speed when the pressure falls on the road",
+   "A warning device that activates before pressure falls to a dangerous level"
+  ],
+  "answerIndex": 3,
+  "explanation": "Air brake systems are built to warn before they fail: a low-air warning activates while there is still pressure to stop safely, and the operator treats it as a stop-and-report event, not a note for later. Spring brakes applying on their own are the last-resort failure the warning exists to prevent.",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 1 (apparatus systems checks)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-009",
+  "cert": "driver-operator",
+  "domain": "Apparatus Checks, Maintenance, Safety & Driving",
+  "subsection": "Emergency driving",
+  "stem": "On a wet roadway, the main reason an emergency response should be slowed more than dry-road conditions suggest is:",
+  "options": [
+   "Rain reduces the siren's effective range",
+   "Stopping distance grows and tire grip falls, so the apparatus needs more room for every maneuver",
+   "Wet pavement overheats the brakes faster",
+   "Other drivers are legally excused from yielding in rain, so the apparatus must expect no cooperation"
+  ],
+  "answerIndex": 1,
+  "explanation": "Water on the road cuts available friction: braking distances lengthen and evasive steering has less grip to work with. The physics, not the weather report, sets the safe response speed, and it applies to every maneuver the run might demand.",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 2 (driving emergency vehicles)",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "greyFlag": "⚠ GREY — Scenario-form item applying driving doctrine to a stated road condition; key rests on the doctrine, not on any department policy — Eric to confirm at his pass."
+ },
+ {
+  "id": "do-010",
+  "cert": "driver-operator",
+  "domain": "Apparatus Checks, Maintenance, Safety & Driving",
+  "subsection": "Maintenance",
+  "stem": "Coolant, oil, and other fluid levels found slightly low at a daily check, with no visible leak, should be:",
+  "options": [
+   "Ignored until a warning light appears on the panel during a response, which is when the level is dealt with",
+   "Topped off only at the weekly check",
+   "Topped off to the specified level and noted, so a developing loss shows up as a pattern",
+   "Drained and refilled completely"
+  ],
+  "answerIndex": 2,
+  "explanation": "Daily checks exist to catch trends early. Restoring a level to specification and noting it turns one small finding into usable evidence: if the level drops again, the pattern — not the single reading — is what sends the apparatus to the shop.",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 1 (apparatus checks and maintenance)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-011",
+  "cert": "driver-operator",
+  "domain": "Water & Pump Theory",
+  "subsection": "Pump theory",
+  "stem": "A centrifugal fire pump moves water primarily by:",
+  "options": [
+   "A piston that pushes a fixed volume on each stroke of its travel in the pump",
+   "A gear set that traps water between its teeth",
+   "Gravity feed from an elevated tank",
+   "An impeller that spins water outward, converting velocity into pressure"
+  ],
+  "answerIndex": 3,
+  "explanation": "The centrifugal pump throws water outward with a rotating impeller; the volute casing slows that fast-moving water and turns its velocity into pressure. That is why a centrifugal pump's output changes with speed and why it cannot pump air — the principle behind priming.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-012",
+  "cert": "driver-operator",
+  "domain": "Water & Pump Theory",
+  "subsection": "Water supply theory",
+  "stem": "Static pressure in a water system is best described as:",
+  "options": [
+   "The pressure in the system at rest, with no water flowing",
+   "The pressure remaining at a hydrant while water is flowing",
+   "The pressure created by the fire pump alone",
+   "The pressure lost to friction in the hose lay"
+  ],
+  "answerIndex": 0,
+  "explanation": "Static pressure is the stored energy of the system at rest. Once water moves, some of that energy is spent on friction and the gauge shows residual pressure instead — the difference between the two readings is the working information in a flow test.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 4 (principles of water)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-013",
+  "cert": "driver-operator",
+  "domain": "Water & Pump Theory",
+  "subsection": "Water supply theory",
+  "stem": "Residual pressure is measured:",
+  "options": [
+   "Before any water is discharged, with caps closed",
+   "While water is flowing from the system",
+   "Only at the pump panel, never at a hydrant",
+   "After the system has been drained and refilled"
+  ],
+  "answerIndex": 1,
+  "explanation": "Residual means what is left while flowing. The reading is taken with water moving, because its purpose is to show how much pressure the system can still deliver at that flow — the number supply calculations are built on.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 4 (principles of water)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-014",
+  "cert": "driver-operator",
+  "domain": "Water & Pump Theory",
+  "subsection": "Pump theory",
+  "stem": "As the flow demanded from a centrifugal pump increases while engine speed stays the same, the discharge pressure will:",
+  "options": [
+   "Increase in direct proportion to the flow, rising as more lines are opened wide",
+   "Stay exactly constant at all flows",
+   "Decrease, because the pump is moving more volume with the same energy input",
+   "Fall to zero as soon as a second line opens"
+  ],
+  "answerIndex": 2,
+  "explanation": "A centrifugal pump trades pressure for volume along its curve: at a fixed speed, asking for more gallons returns fewer pounds. That trade is why adding lines drops the panel pressure until the operator adds throttle — and why pump ratings are stated at several flow/pressure points.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-015",
+  "cert": "driver-operator",
+  "domain": "Water & Pump Theory",
+  "subsection": "Pump ratings",
+  "stem": "A pump rated at 1,500 gpm is expected to deliver its full rated capacity at which net pump pressure when drafting?",
+  "options": [
+   "100 psi",
+   "250 psi",
+   "50 psi",
+   "150 psi"
+  ],
+  "answerIndex": 3,
+  "explanation": "Rated capacity is defined at 150 psi net pump pressure from draft; the same pump is expected to deliver 70 percent of capacity at 200 psi and 50 percent at 250 psi. The rating is meaningless without its pressure point — which is why the standard states them together.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics/rating points)",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "greyFlag": "⚠ GREY — Key states the standard rating-point convention (150 psi at capacity). It is NOT one of the Practicals packet's withheld keys — flagged so Eric can confirm the two are not conflated at his pass."
+ },
+ {
+  "id": "do-016",
+  "cert": "driver-operator",
+  "domain": "Water & Pump Theory",
+  "subsection": "Water supply theory",
+  "stem": "Water hammer is caused by:",
+  "options": [
+   "Suddenly stopping or changing the flow of moving water",
+   "Air trapped in a dry hose line that is charged too quickly at the hydrant",
+   "A hydrant opened too slowly",
+   "Excessive pump speed at idle"
+  ],
+  "answerIndex": 0,
+  "explanation": "Moving water carries momentum; slam its path shut and that energy converts into a pressure surge that travels the line and can burst hose, break fittings, and damage the pump. Valves are opened and closed slowly precisely to keep flow changes gradual.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 4 (principles of water)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-017",
+  "cert": "driver-operator",
+  "domain": "Water & Pump Theory",
+  "subsection": "Pump theory",
+  "stem": "Cavitation in a fire pump occurs when:",
+  "options": [
+   "The discharge pressure exceeds the pump's rating",
+   "The intake receives more pressure than the pump needs, flooding the pump with more water than it can move at once under pressure",
+   "The pump tries to move more water than the intake side can supply, and vapor bubbles form and collapse in the pump",
+   "The primer runs longer than thirty seconds"
+  ],
+  "answerIndex": 2,
+  "explanation": "Cavitation is starvation, not excess: demand outruns supply, pressure at the impeller eye falls far enough for vapor pockets to form, and their collapse pits the impeller while the panel shows rising RPM with falling pressure and flow. The cure is to reduce demand or improve supply — never more throttle.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-018",
+  "cert": "driver-operator",
+  "domain": "Water & Pump Theory",
+  "subsection": "Pump theory",
+  "stem": "In a two-stage pump with the transfer valve in the pressure (series) position, the two impellers:",
+  "options": [
+   "Each deliver half the water at full pressure, side by side, through the same discharge",
+   "Work in sequence, the second impeller boosting the pressure delivered by the first",
+   "Are both bypassed in favor of a single larger impeller",
+   "Run in opposite directions to balance the load"
+  ],
+  "answerIndex": 1,
+  "explanation": "Series operation stacks the stages: the first impeller's discharge feeds the second, so pressure adds while volume stays at one stage's capacity — the high-pressure, lower-volume setting. The volume (parallel) position does the opposite trade for big water.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-019",
+  "cert": "driver-operator",
+  "domain": "Hydraulics — Worked Math",
+  "subsection": "Friction loss",
+  "stem": "Using FL = C × Q² × L (C = 2 for 2½-inch hose, Q in hundreds of gpm, L in hundreds of feet): the friction loss in 200 feet of 2½-inch hose flowing 200 gpm is:",
+  "options": [
+   "16 psi",
+   "8 psi",
+   "32 psi",
+   "4 psi"
+  ],
+  "answerIndex": 0,
+  "explanation": "Q = 200/100 = 2, so Q² = 4. L = 200/100 = 2. FL = 2 × 4 × 2 = 16 psi. (Dropping the length factor gives 8; squaring the length instead of the flow inflates the answer — the two classic errors this formula invites.)",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-020",
+  "cert": "driver-operator",
+  "domain": "Hydraulics — Worked Math",
+  "subsection": "Pump discharge pressure",
+  "stem": "A fog nozzle needs 100 psi. It is fed by 150 feet of 1¾-inch hose (C = 15.5) flowing 150 gpm on level ground. The pump discharge pressure should be about:",
+  "options": [
+   "107 psi",
+   "152 psi",
+   "100 psi",
+   "205 psi"
+  ],
+  "answerIndex": 1,
+  "explanation": "FL = 15.5 × (1.5)² × 1.5 = 15.5 × 2.25 × 1.5 ≈ 52 psi. PDP = nozzle pressure + friction loss = 100 + 52 ≈ 152 psi. Ignoring friction loss (100) under-pumps the line by a third; using the 2½-inch coefficient (107) is the wrong-hose error.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-021",
+  "cert": "driver-operator",
+  "domain": "Hydraulics — Worked Math",
+  "subsection": "Elevation pressure",
+  "stem": "A handline's nozzle is 40 feet above the pump. Using 0.434 psi per foot of elevation, how much pressure must be added for elevation alone?",
+  "options": [
+   "About 4 psi",
+   "About 40 psi",
+   "About 17 psi",
+   "About 87 psi"
+  ],
+  "answerIndex": 2,
+  "explanation": "Elevation pressure = 40 ft × 0.434 psi/ft ≈ 17 psi, added because the pump must lift the water that height before any nozzle pressure exists. (The field shortcut — 5 psi per 10 feet — gives the same neighborhood: about 20 psi; 87 psi is the error of using the full foot count against a per-10-feet figure.)",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-022",
+  "cert": "driver-operator",
+  "domain": "Hydraulics — Worked Math",
+  "subsection": "Nozzle flow",
+  "stem": "Using Q = 29.7 × d² × √NP: a 1-inch smooth-bore tip at 50 psi nozzle pressure flows about:",
+  "options": [
+   "150 gpm",
+   "266 gpm",
+   "105 gpm",
+   "210 gpm"
+  ],
+  "answerIndex": 3,
+  "explanation": "Q = 29.7 × 1² × √50 = 29.7 × 7.07 ≈ 210 gpm. The distractors are the formula's standard slips — a misread tip diameter or a wrong square root moves the answer by roughly a quarter in either direction, which is why the tip size is confirmed before the math starts.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 5–6 (nozzles and flow)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-023",
+  "cert": "driver-operator",
+  "domain": "Hydraulics — Worked Math",
+  "subsection": "Friction loss",
+  "stem": "Using FL = C × Q² × L (C = 0.8 for 3-inch hose): the friction loss in 300 feet of 3-inch hose flowing 250 gpm is:",
+  "options": [
+   "5 psi",
+   "48 psi",
+   "30 psi",
+   "15 psi"
+  ],
+  "answerIndex": 3,
+  "explanation": "Q = 2.5, Q² = 6.25; L = 3. FL = 0.8 × 6.25 × 3 = 15 psi. Five psi is the per-100-feet figure with the length factor dropped; the larger answers come from squaring the length or using a smaller hose's coefficient.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-024",
+  "cert": "driver-operator",
+  "domain": "Hydraulics — Worked Math",
+  "subsection": "Pump discharge pressure",
+  "stem": "A nozzle needing 80 psi sits 30 feet BELOW the pump (a downhill lay). Friction loss in the lay is 20 psi. The pump discharge pressure should be about:",
+  "options": [
+   "113 psi",
+   "100 psi",
+   "87 psi",
+   "67 psi"
+  ],
+  "answerIndex": 2,
+  "explanation": "Elevation works for the pump on a downhill lay: 30 ft × 0.434 ≈ 13 psi gained. PDP = 80 + 20 − 13 ≈ 87 psi. Adding the elevation instead of subtracting it (113) is the sign error this item exists to catch.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-025",
+  "cert": "driver-operator",
+  "domain": "Hydraulics — Worked Math",
+  "subsection": "Friction loss — large-diameter hose",
+  "stem": "Using FL = C × Q² × L (C = 0.08 for 5-inch hose): the friction loss in 200 feet of 5-inch supply hose flowing 1,000 gpm is:",
+  "options": [
+   "8 psi",
+   "16 psi",
+   "80 psi",
+   "160 psi"
+  ],
+  "answerIndex": 1,
+  "explanation": "Q = 10, Q² = 100; L = 2. FL = 0.08 × 100 × 2 = 16 psi. This is the arithmetic behind large-diameter hose: a thousand gallons a minute for the price of 16 psi — the per-100-feet figure (8) and the tenfold slips (80, 160) are the errors to leave behind.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-026",
+  "cert": "driver-operator",
+  "domain": "Hydraulics — Worked Math",
+  "subsection": "Nozzle flow",
+  "stem": "Using Q = 29.7 × d² × √NP: a 1¼-inch smooth-bore master-stream tip at 80 psi nozzle pressure flows about:",
+  "options": [
+   "415 gpm",
+   "330 gpm",
+   "500 gpm",
+   "620 gpm"
+  ],
+  "answerIndex": 0,
+  "explanation": "d² = 1.5625; √80 ≈ 8.94. Q = 29.7 × 1.5625 × 8.94 ≈ 415 gpm. Master-stream flows are planned from this number — the water supply, the relay, and the staffing all hang off getting the tip's flow right before the device is charged.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 5–6 (nozzles and flow)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-027",
+  "cert": "driver-operator",
+  "domain": "Hydraulics — Worked Math",
+  "subsection": "Pump discharge pressure",
+  "stem": "A standpipe handline package needs 100 psi at the nozzle, the lay's friction loss is figured at 25 psi, and the nozzle floor is 50 feet above the pump. The pump discharge pressure should be about:",
+  "options": [
+   "147 psi",
+   "125 psi",
+   "103 psi",
+   "172 psi"
+  ],
+  "answerIndex": 0,
+  "explanation": "Elevation: 50 × 0.434 ≈ 22 psi. PDP = 100 + 25 + 22 ≈ 147 psi. Dropping the elevation (125) leaves the top-floor line short; adding a second elevation allowance (172) over-pumps it.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-028",
+  "cert": "driver-operator",
+  "domain": "Hydraulics — Worked Math",
+  "subsection": "Friction loss",
+  "stem": "A relay will move 500 gpm through 600 feet of 4-inch hose (C = 0.2). Using FL = C × Q² × L, the friction loss the relay pumpers must overcome in that hose alone is:",
+  "options": [
+   "6 psi",
+   "30 psi",
+   "60 psi",
+   "150 psi"
+  ],
+  "answerIndex": 1,
+  "explanation": "Q = 5, Q² = 25; L = 6. FL = 0.2 × 25 × 6 = 30 psi. That figure is only the hose's share — each relay pumper's discharge pressure is built from this loss plus the pressure it must hand to the next pumper, which is why the loss is computed before the relay is laid out.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-029",
+  "cert": "driver-operator",
+  "domain": "Hydraulics — Worked Math",
+  "subsection": "Net pump pressure",
+  "stem": "While pumping from a hydrant, the discharge gauge reads 180 psi and the intake gauge reads 60 psi. The net pump pressure is:",
+  "options": [
+   "240 psi",
+   "90 psi",
+   "120 psi",
+   "180 psi"
+  ],
+  "answerIndex": 2,
+  "explanation": "Net pump pressure is the work the pump itself adds: discharge pressure minus intake pressure = 180 − 60 = 120 psi. Net pressure is what pump ratings and service tests are stated in, because it isolates the pump's contribution from what its water supply handed it.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-030",
+  "cert": "driver-operator",
+  "domain": "Hydraulics — Worked Math",
+  "subsection": "Pump discharge pressure",
+  "stem": "An apartment-pack line needs 100 psi at its fog nozzle, its friction loss is figured at 45 psi, and the nozzle is 24 feet above the pump. The pump discharge pressure should be about:",
+  "options": [
+   "145 psi",
+   "135 psi",
+   "166 psi",
+   "155 psi"
+  ],
+  "answerIndex": 3,
+  "explanation": "Elevation: 24 × 0.434 ≈ 10 psi. PDP = 100 + 45 + 10 ≈ 155 psi. Each distractor drops or inflates one term — the discharge-pressure build is always the same three terms: nozzle pressure, friction loss, elevation (added uphill, subtracted downhill).",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-031",
+  "cert": "driver-operator",
+  "domain": "Pump Operations",
+  "subsection": "Pressurized source",
+  "stem": "When connecting to a hydrant, the intake hose is connected and the hydrant is opened before the pump is engaged primarily so that:",
+  "options": [
+   "The pump is supplied with water as soon as it calls for it, instead of pulling against a dry intake",
+   "The hydrant's static pressure can be read off the discharge gauge before the pump is put in gear at all",
+   "The tank can be bypassed for the rest of the incident",
+   "The primer can be saved for drafting operations only"
+  ],
+  "answerIndex": 0,
+  "explanation": "Charging the intake first means the pump never turns against air when a line opens. It also lets the operator see the incoming pressure before committing the pump — the sequence (supply connected and flowing, then engage) is the pressurized-source pattern every later transition builds on.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 9 (pump operations from pressurized sources)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-032",
+  "cert": "driver-operator",
+  "domain": "Pump Operations",
+  "subsection": "Pressurized source",
+  "stem": "A crew is flowing from the apparatus tank and must transition to a hydrant supply without shutting down the handline. The transition succeeds when:",
+  "options": [
+   "The tank valve is closed before the hydrant is connected, to protect the tank from the hydrant's pressure",
+   "The incoming supply is established and confirmed before the source is switched over",
+   "The handline is shut down briefly so pressures can equalize",
+   "The pump is taken out of gear during the changeover"
+  ],
+  "answerIndex": 1,
+  "explanation": "Make the new supply before you break the old one: connect, charge, and confirm the hydrant supply, then switch the source over with the line still working. Closing the tank first or shutting the line down turns a routine transition into an interruption the nozzle team feels immediately.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 9 (pump operations from pressurized sources)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-033",
+  "cert": "driver-operator",
+  "domain": "Pump Operations",
+  "subsection": "Drafting",
+  "stem": "Before attempting to draft, the operator confirms that every unused intake and discharge opening is closed and that connections are airtight because:",
+  "options": [
+   "A centrifugal pump cannot build discharge pressure with the primer running, so the primer is shut off before any drafting attempt",
+   "Even a small air leak on the intake side can prevent the pump from priming or cause it to lose its prime",
+   "Open discharges are needed to vent steam from the pump",
+   "The hard suction hose is rated only for pressure, not vacuum"
+  ],
+  "answerIndex": 1,
+  "explanation": "Priming works by lowering the pressure inside the pump so atmospheric pressure can push water up the suction hose. Any air leak feeds the pump air instead of water — the classic cause of a draft that almost works. Airtight on the intake side is the whole game.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 10 (pump operations from static sources)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-034",
+  "cert": "driver-operator",
+  "domain": "Pump Operations",
+  "subsection": "Drafting",
+  "stem": "The primer's job in a drafting operation is to:",
+  "options": [
+   "Pressurize the discharge side of the pump so water can be pushed out of the discharges at once under pressure",
+   "Cool the pump during long drafts",
+   "Filter debris from the static source",
+   "Remove air from the pump and suction hose so atmospheric pressure can lift water into the pump"
+  ],
+  "answerIndex": 3,
+  "explanation": "The primer is an air pump, not a water pump: it evacuates the pump and hard suction until atmospheric pressure on the source's surface pushes water up and in. Once water fills the pump, the centrifugal impeller can take over — it never could have moved that air itself.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 10 (pump operations from static sources)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-035",
+  "cert": "driver-operator",
+  "domain": "Pump Operations",
+  "subsection": "Drafting",
+  "stem": "When drafting, the strainer on the hard suction hose should be positioned:",
+  "options": [
+   "Submerged with clearance from the bottom and the surface, so it draws water without pulling in bottom debris or surface air",
+   "Resting on the bottom so it cannot float away",
+   "At the surface so the operator can watch it",
+   "As close to the bank as the hose allows"
+  ],
+  "answerIndex": 0,
+  "explanation": "A strainer on the bottom feeds the pump mud and debris; one breaking the surface pulls air and breaks the prime. Suspended in the water column — under the surface, off the bottom — is the working position, and keeping it there in a moving or shallow source is part of the operator's attention.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 10 (pump operations from static sources)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-036",
+  "cert": "driver-operator",
+  "domain": "Pump Operations",
+  "subsection": "Relay pumping",
+  "stem": "In a relay, the pumper at the water source exists to:",
+  "options": [
+   "Pump only until the attack pumper's tank is full",
+   "Move water over the distance to the next pumper at a pressure that overcomes the lay's friction loss",
+   "Hold a reserve of water in case the attack pumper fails, keeping its tank full for that failure alone",
+   "Serve as the incident's water supply officer position"
+  ],
+  "answerIndex": 1,
+  "explanation": "A relay is a distance problem solved in stages: each pumper receives water, and boosts it onward at a pressure built from the friction loss to the next pumper plus the intake pressure that pumper needs. The source pumper starts the chain and sets its pace.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 11 (fireground pump operations — relay)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-037",
+  "cert": "driver-operator",
+  "domain": "Pump Operations",
+  "subsection": "Relay pumping",
+  "stem": "Relay pumpers coordinate their discharge pressures so that each receiving pumper's intake pressure:",
+  "options": [
+   "Falls to zero between pumpers to rest the hose",
+   "Matches the sending pumper's discharge pressure exactly, gauge for gauge, at every stage of the relay run that day",
+   "Stays within a workable band — enough to supply the next stage without large swings as lines open and close",
+   "Is read only at the end of the relay, never during"
+  ],
+  "answerIndex": 2,
+  "explanation": "A relay breathes: lines open and close at the fire end and every change travels the whole chain. Operators hold receiving intake pressures in a steady working band and adjust gradually, so a change at one pumper doesn't arrive at the next as a surge or a starvation.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 11 (fireground pump operations — relay)",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "greyFlag": "⚠ GREY — Operational-judgment item: the 'workable band' is stated qualitatively on purpose — no numeric intake band is keyed, because pump-threshold figures sit in the Practicals residues' withheld-keys group. Eric to confirm the qualitative form stands at his pass."
+ },
+ {
+  "id": "do-038",
+  "cert": "driver-operator",
+  "domain": "Pump Operations",
+  "subsection": "Foam operations",
+  "stem": "A foam eductor placed in a hoseline works on the venturi principle, which means it:",
+  "options": [
+   "Requires a separate engine to drive its proportioner from a second apparatus on scene",
+   "Can only be used with the pump bypassed",
+   "Mixes foam concentrate using an external foam tender",
+   "Uses the moving water stream's pressure drop to draw concentrate into the line"
+  ],
+  "answerIndex": 3,
+  "explanation": "Water rushing through the eductor's venturi drops in pressure, and that low-pressure zone pulls concentrate up the pickup tube into the stream. The same principle explains the eductor's limits: it needs adequate inlet pressure and pays for the mixing with friction loss downstream.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 13 (foam systems)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-039",
+  "cert": "driver-operator",
+  "domain": "Pump Operations",
+  "subsection": "Foam operations",
+  "stem": "Class A foam applied to an ordinary-combustibles fire helps chiefly by:",
+  "options": [
+   "Breaking the water's surface tension so it soaks into the fuel instead of running off",
+   "Replacing water entirely as the extinguishing agent",
+   "Cooling the fuel below its ignition temperature instantly on contact, which is the foam's whole effect",
+   "Making the water heavy enough to displace smoke"
+  ],
+  "answerIndex": 0,
+  "explanation": "Class A foam is a wetting agent first: lower surface tension lets water penetrate porous fuels — upholstery, bedding, wildland litter — instead of beading and running off. The water still does the cooling; the foam makes the water reach the seat of the fire.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 13 (foam systems)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-040",
+  "cert": "driver-operator",
+  "domain": "Pump Operations",
+  "subsection": "Fireground operations",
+  "stem": "An attack line's pressure drops noticeably while its nozzle stays open and no new lines are added. The operator's first checks are of:",
+  "options": [
+   "The incident commander's tactical plan, which decides how much water the line should have",
+   "Supply and intake conditions — whether the source is keeping up with the demand",
+   "The nozzle team's radio volume",
+   "The apparatus fuel level"
+  ],
+  "answerIndex": 1,
+  "explanation": "A falling panel with steady demand is a supply story until proven otherwise: intake pressure sagging, a source being outrun, a supply line kinked or a hydrant not fully open. The operator reads the intake side first, because adding throttle to a starving pump invites cavitation.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 11 (fireground pump operations)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-041",
+  "cert": "driver-operator",
+  "domain": "Pump Operations",
+  "subsection": "Pressurized source",
+  "stem": "While pumping from a hydrant, the operator watches the intake (residual) pressure as lines are added because:",
+  "options": [
+   "It shows the temperature of the incoming water",
+   "It is the number the incident report requires, recorded at the end of the incident for the report file",
+   "It rises as more water is taken from the system",
+   "It shows how much capacity the hydrant system has left before the operator is overrunning the supply"
+  ],
+  "answerIndex": 3,
+  "explanation": "Residual pressure is the supply's remaining margin, live on the gauge. As it falls toward the floor the department sets for safe operation, the operator knows the system — not the pump — is becoming the limit, and says so before the lines find out.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 9 (pump operations from pressurized sources)",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "greyFlag": "⚠ GREY — Keyed qualitatively to residual-pressure monitoring; any numeric floor (e.g., a minimum residual psi figure) is deliberately NOT keyed — pump-threshold numbers sit in the Practicals residues' withheld-keys group. Eric to confirm at his pass."
+ },
+ {
+  "id": "do-042",
+  "cert": "driver-operator",
+  "domain": "Pump Operations",
+  "subsection": "Drafting",
+  "stem": "A pump that was drafting successfully begins to lose its prime when a large line is opened wide. The most likely explanation is:",
+  "options": [
+   "The primer needs to run continuously during drafting",
+   "The discharge gauge has failed",
+   "The demand now exceeds what the lift and suction setup can deliver, so air is being pulled in faster than water",
+   "The static source has frozen at the surface"
+  ],
+  "answerIndex": 2,
+  "explanation": "A draft is balanced on what the suction side can deliver at that lift. Open demand past that delivery and the pump pulls the intake apart — air enters at the strainer or a fitting and the prime goes. The fix is on the supply side of the balance: reduce demand, improve the setup, or add a supply — not more throttle.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 10 (pump operations from static sources)",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "greyFlag": "⚠ GREY — Scenario item applying drafting doctrine to an unwritten fact pattern (authored scene). Key follows the doctrine's supply/demand balance; Eric's individual accuracy pass is the gate."
+ },
+ {
+  "id": "do-043",
+  "cert": "driver-operator",
+  "domain": "Pump Operations",
+  "subsection": "Fireground operations",
+  "stem": "When the incident needs a second engine's pump to supply a standpipe system through the fire department connection, the supplying operator coordinates pressure with:",
+  "options": [
+   "The building's posted static pressure only, which is the figure the system was designed around when it was built and tested",
+   "The first-arriving engine's tank level",
+   "The crews operating lines from the system, whose nozzle pressures the supplied pressure must serve",
+   "No one — the FDC is pumped at maximum pressure by rule"
+  ],
+  "answerIndex": 2,
+  "explanation": "The FDC is a means, not a target: the pressure pumped into it exists to give the floors above working nozzle pressure after elevation and friction take their shares. Coordination with the crews flowing from the system — and the officer directing them — is what sets the number; maximum pressure is never a rule.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 11 (fireground pump operations — standpipe supply)",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "greyFlag": "⚠ GREY — Scenario item applying standpipe-supply doctrine to an unwritten fact pattern (authored scene); no building-specific pressure is keyed. Eric's individual accuracy pass is the gate."
+ },
+ {
+  "id": "do-044",
+  "cert": "driver-operator",
+  "domain": "Pump Operations",
+  "subsection": "Foam operations",
+  "stem": "Finished foam is produced when three elements come together in order:",
+  "options": [
+   "Concentrate, a pump, and a charged hoseline, mixed together in the tank before the line is charged with water",
+   "Water, a nozzle, and wind direction",
+   "Foam solution is aerated at the nozzle, after concentrate and water are proportioned into solution",
+   "Heat, fuel, and oxygen in the right proportions"
+  ],
+  "answerIndex": 2,
+  "explanation": "The chain is proportion, then aeration: concentrate and water are mixed into foam solution at the set ratio, and only when that solution is aerated — usually at the nozzle — does it become finished foam with a blanket that can hold. Skipping the order confuses solution problems with nozzle problems on the fireground.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 13 (foam systems)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-045",
+  "cert": "driver-operator",
+  "domain": "Positioning, Testing & Communications",
+  "subsection": "Positioning",
+  "stem": "When positioning a pumper at a structure fire, the operator's placement should first serve:",
+  "options": [
+   "The working needs of the attack — water supply, lines, and access for the aerial and other apparatus",
+   "The shortest possible walk to the hydrant for the officer, so the officer reaches it quickly at the fire",
+   "A position that keeps the apparatus out of all photographs",
+   "Parking fully on the roadway so the shoulder stays clear"
+  ],
+  "answerIndex": 0,
+  "explanation": "Positioning is tactical before it is convenient: the spot must let the pump do its job — supply connections, lines off, room for the aerial and incoming companies — without boxing the incident in. A few extra feet of hose is cheap; a blocked aerial or a trapped engine is not.",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 3 (positioning pumping apparatus)",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "greyFlag": "⚠ GREY — Scenario-form positioning doctrine applied generally; specific placement distances are department/incident-specific and none is keyed. Eric to confirm at his pass."
+ },
+ {
+  "id": "do-046",
+  "cert": "driver-operator",
+  "domain": "Positioning, Testing & Communications",
+  "subsection": "Positioning",
+  "stem": "At a roadway incident, the apparatus is positioned to:",
+  "options": [
+   "Face oncoming traffic with headlights on high beam so drivers see the apparatus early at night",
+   "Block only the lane where crews are standing, no more",
+   "Serve as a shield between moving traffic and the work area, with warning devices deployed",
+   "Park on the opposite shoulder so traffic is never slowed"
+  ],
+  "answerIndex": 2,
+  "explanation": "The apparatus is the crew's barrier: angled to shield the work area, warning lights and traffic-control devices out, and a buffer of space between live lanes and working firefighters. Scene safety at roadway incidents is built out of the apparatus itself.",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 3 (positioning; operating in work areas)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-047",
+  "cert": "driver-operator",
+  "domain": "Positioning, Testing & Communications",
+  "subsection": "Apparatus testing",
+  "stem": "The purpose of the annual pump service test is to:",
+  "options": [
+   "Confirm the pump still delivers its rated performance — capacity at its rated pressures — under controlled conditions",
+   "Certify the operator for another year of driving",
+   "Replace the weekly apparatus inspection",
+   "Wash the pump's internal passages with clean water"
+  ],
+  "answerIndex": 0,
+  "explanation": "A service test measures the machine against its rating: drafted water, gauged flows, and the rated pressure points, so a pump wearing out is discovered on the test ground instead of at a fire. It verifies the pump — the operator's credential is a separate matter.",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 14 (pumping apparatus testing)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-048",
+  "cert": "driver-operator",
+  "domain": "Positioning, Testing & Communications",
+  "subsection": "Apparatus testing",
+  "stem": "A vacuum (dry-vacuum) test of the pump checks:",
+  "options": [
+   "The discharge manifold for leaks under pressure at its rated working pressure",
+   "The primer's oil level",
+   "Whether the aerial device will hold a load",
+   "Whether the pump and its intake plumbing are airtight enough to hold a prime"
+  ],
+  "answerIndex": 3,
+  "explanation": "The vacuum test pulls the pump down with the primer and watches whether the vacuum holds: a leak that would bleed a prime on the fireground shows up here as a falling gauge. It is the drafting discipline — airtight on the intake side — turned into a measurement. (No numeric hold figure is keyed in this item; test tolerances ride the sitting's source check.)",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 14 (pumping apparatus testing)",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "greyFlag": "⚠ GREY — Numeric vacuum-test hold values deliberately NOT keyed — apparatus-test tolerance figures are adjacent to the residues' DO-5 tolerance candidates. Eric/sitting to supply or confirm any number before one is keyed."
+ },
+ {
+  "id": "do-049",
+  "cert": "driver-operator",
+  "domain": "Positioning, Testing & Communications",
+  "subsection": "Communications",
+  "stem": "When the pump operator must relay an urgent message about water supply to the incident commander, good radio practice is to:",
+  "options": [
+   "Transmit immediately over any traffic already on the channel, since a water-supply message outranks everything else",
+   "Address the commander by unit/functional title, state the message plainly, and confirm it was received",
+   "Use ten-codes specific to the operator's own department",
+   "Send the message through a firefighter walking past the apparatus"
+  ],
+  "answerIndex": 1,
+  "explanation": "Urgent operational traffic follows the same discipline as all incident radio traffic: hail the intended receiver by designation, deliver a plain-language message, and get an acknowledgment — an unacknowledged warning about a failing water supply is a message that may never have arrived.",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Addendum B (fire department communications)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "do-050",
+  "cert": "driver-operator",
+  "domain": "Positioning, Testing & Communications",
+  "subsection": "Communications",
+  "stem": "A mayday or urgent-traffic call interrupts the operator's pump work. The operator's communications responsibility in that moment is to:",
+  "options": [
+   "Take over the mayday from the transmitting firefighter and handle the rescue traffic from the pump panel instead of command",
+   "Switch the pump panel radio to a private channel",
+   "Keep the working channel clear, listen, and act only on instructions directed to the pump or water-supply function",
+   "Repeat the mayday word for word on all channels"
+  ],
+  "answerIndex": 2,
+  "explanation": "During a mayday, channel discipline is a rescue tool: everyone not assigned to the event stays off the air and listens. The pump operator's part is specific — hear anything aimed at water supply or the pump, act on it, and add nothing else to a channel that belongs to the rescue.",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Addendum B (fire department communications)",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "greyFlag": "⚠ GREY — Scenario item applying incident-communications doctrine to an unwritten fact pattern (authored scene); department mayday procedures vary and none is keyed. Eric's individual accuracy pass is the gate."
+ }
+]

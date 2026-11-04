@@ -71,10 +71,27 @@ export async function mobileAuthHeaders(): Promise<{ Authorization: string } | R
 /**
  * Exchange a Supabase session access token for the mobile bearer
  * token and store it. The Supabase token is presented once, as the
- * exchange's bearer, and is not kept by this module. Throws a
- * generic Error on any failure — error text never carries either
- * token.
+ * exchange's bearer, and is not kept by this module.
+ *
+ * Failure is typed, because the face must distinguish it: when the
+ * server ANSWERS with an error (any non-OK, or a 200 without a
+ * token/expiry), this throws ServerAnsweredError carrying the
+ * status and the server's own error text when it gave one. A
+ * network failure throws the fetch error itself — the caller
+ * reports that as unreachable, never as an answered error. Error
+ * text never carries either token.
  */
+export class ServerAnsweredError extends Error {
+  readonly status: number;
+  readonly serverText: string | null;
+  constructor(status: number, serverText: string | null) {
+    super(serverText ?? "Mobile sign-in exchange failed — sign in again.");
+    this.name = "ServerAnsweredError";
+    this.status = status;
+    this.serverText = serverText;
+  }
+}
+
 export async function exchangeSupabaseSession(
   baseUrl: string,
   supabaseAccessToken: string,
@@ -84,11 +101,13 @@ export async function exchangeSupabaseSession(
     headers: { Authorization: `Bearer ${supabaseAccessToken}` },
   });
   if (!res.ok) {
-    throw new Error('Mobile sign-in exchange failed — sign in again.');
+    const body = (await res.json().catch(() => null)) as { error?: unknown } | null;
+    const text = typeof body?.error === 'string' ? body.error : null;
+    throw new ServerAnsweredError(res.status, text);
   }
   const body = (await res.json()) as { token?: unknown; expiresAt?: unknown };
   if (typeof body.token !== 'string' || typeof body.expiresAt !== 'string') {
-    throw new Error('Mobile sign-in exchange failed — sign in again.');
+    throw new ServerAnsweredError(res.status, null);
   }
   await saveMobileToken(body.token);
   return { expiresAt: body.expiresAt };

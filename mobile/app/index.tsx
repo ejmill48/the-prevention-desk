@@ -105,6 +105,18 @@ export default function HomeScreen() {
         </Card>
       )}
 
+      {journey.status === "server-error" && (
+        <Card>
+          <Eyebrow>The Desk answered</Eyebrow>
+          <Body>
+            The Desk was reached, but your board request came back with an error — this is not
+            a connection problem, so nothing here is presented as your live standing.
+          </Body>
+          {journey.serverError ? <Muted>{journey.serverError}</Muted> : null}
+          <PrimaryButton label="Try again" onPress={() => void journey.refreshSpine()} />
+        </Card>
+      )}
+
       {journey.status === "session-expired" && (
         <Card>
           <Eyebrow>Session expired</Eyebrow>

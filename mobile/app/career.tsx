@@ -45,6 +45,17 @@ export default function CareerScreen() {
         </Card>
       )}
 
+      {journey.status === "server-error" && (
+        <Card>
+          <Eyebrow>The Desk answered</Eyebrow>
+          <Body>
+            The Desk was reached, but your record request came back with an error, so your
+            record isn&apos;t shown as current. This is not a connection problem.
+          </Body>
+          {journey.serverError ? <Muted>{journey.serverError}</Muted> : null}
+        </Card>
+      )}
+
       {spine && (
         <>
           <Card>

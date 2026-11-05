@@ -51,9 +51,12 @@ export default function TutorCoach({ cert }: { cert: CertSlug }) {
           sources: data.sources,
         });
       } else if (res.status === 401) {
+        // FI Wave A extension (Oct 30, 2026): conformed to the settled state —
+        // the tutor is dark until the Launch Sitting and sign-in does not
+        // switch it on, so the re-read promise stands in future tense.
         setState({
           kind: "note",
-          text: "Sign in and the Desk's tutor will re-read your Tool Roll after every run.",
+          text: "Talk to Dispatch is still completing — the tutor stays dark until the Launch Sitting, and opens on its proving record. When it opens, sign in and the Desk's tutor will re-read your Tool Roll after every run.",
         });
       } else if (res.status === 403) {
         setState({

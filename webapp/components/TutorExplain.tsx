@@ -88,8 +88,12 @@ export default function TutorExplain({ questionId }: { questionId: string }) {
   if (state.kind === "signin") {
     return (
       <p className="tutor-note">
-        🎓 <a href="/login">Sign in</a> to get the tutor&apos;s walk-through of this one — free
-        members included.
+        {/* FI Wave A extension (Oct 30, 2026): conformed to the settled state —
+            the tutor is dark until the Launch Sitting and sign-in does not
+            switch it on, so the walk-through promise stands in future tense. */}
+        🎓 Talk to Dispatch is still completing — the tutor stays dark until the Launch
+        Sitting, and opens on its proving record. When it opens, <a href="/login">sign in</a>
+        to get the tutor&apos;s walk-through of this one — free members included.
       </p>
     );
   }

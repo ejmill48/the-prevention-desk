@@ -3,14 +3,19 @@ import ProfileDoorLink from "@/components/ProfileDoorLink";
 import Link from "next/link";
 import TrackCoin from "@/components/TrackCoin";
 import CertCover, { coverFor } from "@/components/CertCover";
+import TrackBand from "@/components/TrackBand";
 import DoorRow from "@/components/DoorRow";
+import PreTestSpot from "@/components/PreTestSpot";
 import { ScenicBand } from "@/components/ScenicBand";
 import PathwayDevice from "@/components/PathwayDevice";
 
 /**
  * Driver/Operator desk — IN DEVELOPMENT (Eric's ruling, Oct 17, 2026).
  * No products exist for this desk: this page carries no prices, no buy
- * buttons, no sample or product-practice CTAs, and no bank counts. Its
+ * buttons, no sample or product-practice CTAs, and no bank counts.
+ * (The written practice door below is member-free content in the
+ * HazMat desks' shape — D/O Served-Draw Cure, Nov 1, 2026 — not a
+ * product CTA: nothing is sold for this desk.) Its
  * doors are the Desk List join and the Training Lab card (M-3 fix,
  * Oct 18, 2026 — the LAB-K activities are this desk's only coverage, and
  * the static page already carried the door; the webapp page now matches).
@@ -48,9 +53,12 @@ export default function DriverOperatorPage() {
       <div className="hero">
         <PathwayDevice pathway="firefighter" />
         <p className="qotd-domain" style={{ color: "#ffd9a0" }}>
-          NFPA 1010 · Certification desk
+          NFPA 1010 · Certification dashboard
         </p>
-        <h1>Driver/Operator</h1>
+        {/* Picture Plan Item 2 (Oct 30, 2026): the desk's header band (CD Treatment Supply Pack #1 §2) — the desk's adopted emblem art carries it. */}
+        <TrackBand desk="driver-operator">
+          <h1>Driver/Operator</h1>
+        </TrackBand>
         <p className="lede">
           The apparatus-operator desk: checking the rig, driving it, positioning it, and
           flowing water from it. Driver/Operator is the promotion-track rung of the
@@ -73,9 +81,10 @@ export default function DriverOperatorPage() {
       {/* DoorRow (Organization Pass, Oct 21, 2026): the desk door-index
           strip (Oct 19 P2 pattern) for the standalone desks. */}
       <DoorRow
-        label="On this desk"
+        label="On this dashboard"
         doors={[
           { href: "#certification", label: "The certification" },
+          { href: "#pretest", label: "Pre-test" },
           { href: "#practicals", label: "Practicals" },
           { href: "#lab", label: "Training Lab" },
           { href: "#dispatch", label: "Ask the Desk" },
@@ -159,6 +168,14 @@ export default function DriverOperatorPage() {
         </p>
       </section>
 
+      {/* Pre-test spot (Eric's direction, Nov 2, 2026, 07:41 PST):
+          a pre-test behind each certification door, alongside the
+          material taught — placement only, still completing; the
+          shared component carries the one form. This desk carries
+          no on-face bank section, so the spot sits directly after
+          the certification explainer stack, before Practicals. */}
+      <PreTestSpot certShort="Driver/Operator" tight />
+
       <section id="practicals" style={{ paddingTop: 0 }}>
         <h2>Practicals</h2>
         <p className="lede" style={{ maxWidth: 680 }}>
@@ -168,11 +185,11 @@ export default function DriverOperatorPage() {
           clearance, simulated response), the pumping evolutions (connect to a pressurized
           source, handline from tank and from draft, relay pumping, foam stream, standpipe
           supply), and — at the Aerial level — positioning, stabilization, and operating
-          the device. In Washington&apos;s published Pumper packet (SFMO form 3000-420-113),
+          the device.</p><p> In Washington&apos;s published Pumper packet (SFMO form 3000-420-113),
           the practical draws 8 skill sheets — 4 random from General plus 4 mandatory from
           Fire Ground Operations — across at least 3 stations, a different certified
           evaluator at each station, with Candidate/Equipment Stop Safety fields on every
-          sheet. In Washington, skills are evaluated inside the course and host-entity
+          sheet.</p><p> In Washington, skills are evaluated inside the course and host-entity
           model the packet serves; your state&apos;s construction may differ — the shape,
           demonstrate it on the apparatus, does not.
         </p>
@@ -204,15 +221,25 @@ export default function DriverOperatorPage() {
       <section id="dispatch" style={{ paddingTop: 0 }}>
         <h2>🎓 Talk to Dispatch — the Desk&apos;s tutor</h2>
         <div className="card" style={{ marginTop: 16 }}>
-          <h3>Stuck on why an answer is right?</h3>
+          {/* R-3 EXTENSION CONFORM (Oct 29, 2026): Eric's removal
+              order ("Get rid of the talking to dispatch", 20:39
+              PDT) reads estate-wide (Main's R-3 scope extension,
+              21:12 PDT). The printed tutor pitch that stood in
+              this card — the "teaches only from…" prose + the
+              tier sentence, hook line included — is OFF,
+              entirely, the same cure as the homepage unit
+              (components/TutorDemo.tsx, Charge 2's landing).
+              What remains is the Dispatch DOOR and the honest
+              state line in the stand-up face's own words. The
+              paragraph's closing clause — "this desk's practice
+              lives in the Lab packs above" — is desk wayfinding,
+              not tutor print, and stands as its own line below.
+              The door is untouched. */}
           <p>
-            <b>Talk to Dispatch</b> teaches only from the Desk&apos;s own questions, guides, and
-            glossary, shows the code section behind every answer wherever a code section governs, and re-reads your Desk
-            Check after each run. Free members get a taste on the six banked desks; packet
-            owners get a tutor for their exam; PLUS gets the full coach. Dispatch teaches
-            from the Desk&rsquo;s question banks; this desk&rsquo;s practice lives in the
-            Lab packs above.
+            Talk to Dispatch is still completing — the tutor stays dark until
+            the Launch Sitting, and opens on its proving record.
           </p>
+          <p>This desk&rsquo;s practice lives in the Lab packs above.</p>
           <p>
             <ProfileDoorLink className="btn" href="/profile#ask-the-desk">
               Talk to Dispatch →
@@ -240,11 +267,18 @@ export default function DriverOperatorPage() {
             </p>
           </article>
           <article className="card">
-            <h3>🎮 The 10-question sprint — about 5 minutes</h3>
+            <h3>🎮 The written practice — about 10 minutes</h3>
             <p>
-              Ten questions from the Desk&apos;s banks in the Mini-Exam — a complete session
-              between calls. The games live in the Desk app.{" "}
-              <a href="/app/">Start the 10-question sprint — in the Desk app →</a>
+              {/* D/O SERVED-DRAW CURE (Nov 1, 2026): this card exited
+                  to the legacy /app/ Mini-Exam, which has no D/O
+                  track (QA's Step 12 finding). It now doors to this
+                  desk's own served practice face — a drawn set from
+                  the written bank, graded on the server, free to
+                  members, in the HazMat practice faces' shape. */}
+              A drawn set from this desk&apos;s written bank — pump theory, hydraulics, and
+              apparatus checks — graded on the server with the why and the citation. Free to
+              members.{" "}
+              <Link href="/cert/driver-operator/practice">Start the written practice →</Link>
             </p>
           </article>
           <article className="card">
@@ -260,7 +294,7 @@ export default function DriverOperatorPage() {
       <section id="next" style={{ paddingTop: 0 }}>
         <h2>Next on your pathway</h2>
         <p className="lede" style={{ maxWidth: 680 }}>
-          Driver/Operator stands after <Link href="/cert/ff2">Firefighter 2</Link> on the
+          Driver/Operator stands after <Link href="/cert/ff2">Firefighter II</Link> on the
           operations ladder — and it looks both ways. Back down the ladder, the recruit
           stack — <Link href="/cert/hazmat-awareness">HazMat Awareness</Link>,{" "}
           <Link href="/cert/hazmat-operations">HazMat Operations</Link>, and{" "}

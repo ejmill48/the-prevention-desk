@@ -34,9 +34,15 @@ const CERT_LIST: CertSlug[] = ["ff1", "emt", "ff2", "fi1", "fi2", "cfi"];
  * sale path consults: checkout URL construction (lib/checkout.ts),
  * the gift exception (lib/gifts.ts), the grant path's held fence
  * (lib/store.server.ts).
- * Scope, deliberately: the three CFI packet SKUs only. All-Access is
- * NOT fenced as a product — its CFI coverage is fenced where coverage
- * is computed (lib/entitlements.ts canAccessSystem,
+ * Scope, deliberately: the three CFI packet SKUs — and, since the
+ * priced limb's verification cure (Money's condition, Nov 4, 2026),
+ * the CFI intro-line row: its $29 stands uniform per track by ruling,
+ * accepted ONLY as data pre-flip, so the row fences with its track's
+ * packets (present in the catalog; its price and offer print only at
+ * the flip; pass/membership conference holds it out in
+ * lib/library.ts COVERS and lib/intro-line.ts, as below). All-Access
+ * is NOT fenced as a product — its CFI coverage is fenced where
+ * coverage is computed (lib/entitlements.ts canAccessSystem,
  * lib/library.ts ALL_ACCESS_PACKET_SLUGS, lib/tutor/usage.ts
  * BUNDLE_CERTS), so the pass keeps selling its other ten packets.
  * Admin grants (owner / test / reviewer-comp) are not sales and are
@@ -44,7 +50,10 @@ const CERT_LIST: CertSlug[] = ["ff1", "emt", "ff2", "fi1", "fi2", "cfi"];
  * label (lib/certs.ts CFI_PRE_REBASE_LABEL).
  */
 export function isCfiSaleFenced(product: Product): boolean {
-  return product.cert === "cfi" && product.kind === "packet";
+  return (
+    product.cert === "cfi" &&
+    (product.kind === "packet" || product.kind === "intro-line")
+  );
 }
 
 function certProducts(cert: CertSlug): Product[] {
@@ -183,9 +192,73 @@ function gaugeProducts(cert: CertSlug): Product[] {
   ];
 }
 
+/**
+ * THE INTRO LINE (Pathway Simplification Items 2–6, adopted whole
+ * Nov 4, 2026; the fee RULED the same day — Eric's tap: $29 per
+ * track, whole line, Money's filed figure adopted as presented).
+ * One row per packet track, in the seam's track order
+ * (lib/intro-line.ts INTRO_LINE_TRACKS — kept as a local literal
+ * here because the seam imports this catalog for its completion
+ * arithmetic; the smoke binds the two sets equal). The line is
+ * the ladder's Learn step as a TEACHING object in its own right —
+ * the intro classes (I-1…I-9) per track — distinct from the
+ * packet that tests the same ground, and its own kind
+ * ("intro-line"): not a packet (the gift gate's packet/bundle
+ * kinds leave it OUT, per Item 8 / Q-B NO), not in PLUS (Item 5 —
+ * PLUS's includes gain nothing; conference lives in the seam and
+ * in the library's COVERS, never here).
+ *
+ * Conference (Shape B-1): the line is FREE INSIDE All-Access and
+ * inside the Training Division membership, and carries the $29
+ * fee outside them; the fee CREDITS in full toward the same
+ * track's Guide or System (Item 4 — the completion arithmetic
+ * computes in lib/intro-line.ts from these rows' own prices).
+ * Inside All-Access the line stands at a straight price equal to
+ * its fee (Item 6, as flipped), counted per conferred track in
+ * the pass's composition print and in its `list` below.
+ *
+ * COMMERCE POSTURE (the Gauge / module form): the compiled
+ * catalog carries the rows; NO Lemon Squeezy variant maps to any
+ * intro slug, so no checkout can order the line today — selling
+ * waits on the launch gates and the LS storefront stands closed.
+ * Its LS objects and its products-table seed (with the kind
+ * CHECK widening, on the 0058/0061 pattern) are Launch Sitting
+ * acts, like every priced product's.
+ */
+const INTRO_LINE_TRACKS_OF_RECORD: CertSlug[] = ["ff1", "ff2", "fi1", "fi2", "emt", "cfi"];
+
+function introLineProducts(cert: CertSlug): Product[] {
+  const info = CERTS[cert];
+  const pName = info.productName ?? info.name;
+  const pShort = info.productShort ?? info.short;
+  return [
+    {
+      // The slug form is the seam's (lib/intro-line.ts
+      // introLineSlugFor) — spelled literally here against the
+      // import cycle, and bound equal to the seam's form by the
+      // build smoke.
+      slug: `intro-line-${cert}`,
+      name: `${pName} — Intro Line`,
+      kind: "intro-line",
+      cert,
+      price: 29,
+      blurb:
+        `The Learn step for ${pShort}: the track's intro classes as one teaching line — the material that teaches the ground the track's packet then tests. ` +
+        `Free inside All-Access and inside the Training Division membership; bought on its own, its fee credits in full toward this track's Study Guide or Exam System.`,
+      includes: [
+        "Every intro class on this track, as one line — one fee for the whole line, never per class",
+        "The Learn step of the ladder: the teaching material for the ground this track's packet tests",
+        "Free inside All-Access and inside the Training Division membership — no separate charge there",
+        "Bought outside them, the fee credits in full toward this track's Study Guide or Exam System",
+      ],
+    },
+  ];
+}
+
 export const PRODUCTS: Product[] = [
   ...CERT_LIST.flatMap(certProducts),
   ...GAUGE_TRACKS.flatMap(gaugeProducts),
+  ...INTRO_LINE_TRACKS_OF_RECORD.flatMap(introLineProducts),
   {
     // RATIFIED (Eric, Oct 24, 2026): the $39 FI-1→FI-2 Guide owner
     // step-up stands in the ruled price table.
@@ -234,7 +307,31 @@ export const PRODUCTS: Product[] = [
     name: "All-Access Pass — all 12 packets",
     kind: "bundle",
     price: 499,
-    list: 948,
+    // Pathway Simplification (Nov 4, 2026 — Money's facts call, adopted
+    // whole): a composition print states the CONFERRED sum of the day,
+    // never a hybrid. Ten packets confer today — five Guides (5 × $59)
+    // and five Systems (5 × $99) across FF-I, FF-II, FI-I, FI-II and
+    // EMT: $295 + $495 = $790. At the CFI
+    // re-base flip the pair joins at its flip prices ($79 + $119) and
+    // the sum re-strikes to $988. The old $948 (the ten PLUS the CFI
+    // pair at its fenced $59/$99 — prices it will never be sold at)
+    // is RETIRED estate-wide.
+    // Item 6 (as flipped) + the fee ruling (Nov 4, 2026): the intro
+    // line stands inside the pass at a straight price equal to its
+    // outside fee — $29 PER TRACK, WHOLE LINE (Item 3's unit),
+    // counted once per conferred TRACK of the day, never per
+    // packet: five tracks confer today (FF-I, FF-II, FI-I, FI-II,
+    // EMT — the CFI track is held out pre-flip with its packets),
+    // 5 × $29 = $145, so the pass's straight sum is
+    // $790 + $145 = $935 today, re-striking at the flip to
+    // $988 + (6 × $29) = $1,162. (Cure, Nov 4, 2026 — Money's
+    // verification: the build's first strike counted the fee once
+    // per conferred PACKET, $1,080, overstating the sum by $145;
+    // the multiplier is tracks.) The /pricing composition print
+    // computes the same figures from the catalog at print time;
+    // the build smoke binds the two equal so this stored sum can
+    // never silently diverge from the printed one.
+    list: 935,
     // CFI conform (Review 002 Decision 1, Oct 26, 2026): until the
     // re-base flip, All-Access confers TEN packets — the CFI pair is
     // held out of its coverage (lib/library.ts ALL_ACCESS_PACKET_SLUGS
@@ -248,7 +345,7 @@ export const PRODUCTS: Product[] = [
       "Every desk, both shelves: all six certifications' Study Guides and Exam Systems — 12 packets at the full shelf. " +
       CFI_PRE_REBASE_LABEL +
       " Until the flip lands, All-Access confers the other 10 packets; the CFI pair joins every holder automatically at the flip, at no added charge.",
-    includes: ["6 Study Guides + 6 Exam Systems at the full shelf", "Firefighter I & II, NREMT EMT, Fire Inspector I & II — guides and exam systems confer at purchase", "NFPA CFI-I Guide + Exam System — held out until the NFPA 1030 (2024) re-base flip, then added to every holder automatically", "All-Access is already the deepest deal on the Desk — every packet at the one shelf price"],
+    includes: ["6 Study Guides + 6 Exam Systems at the full shelf", "Firefighter I & II, NREMT EMT, Fire Inspector I & II — guides and exam systems confer at purchase", "NFPA CFI-I Guide + Exam System — held out until the NFPA 1030 (2024) re-base flip, then added to every holder automatically", "The intro line on every conferring track — the Learn step's teaching classes, free inside the pass at no separate charge", "All-Access is every packet on the shelf at one shelf price — one purchase.", "The training modules are not packets, and they are not included in All-Access."],
   },
   {
     // The Jump Bag (ruled Oct 17, 2026): FI-II Guide + System + the
@@ -309,7 +406,7 @@ export const PRODUCTS: Product[] = [
     includes: [
       "NREMT EMT Study Guide + Flashcards",
       "NREMT EMT Exam System",
-      "A genuine NREMT EMT exam voucher ($104) — code prepared for your order, delivered to your library + Day 0 email",
+      "A genuine NREMT EMT exam voucher (the $104 NREMT exam fee, prepaid) — code prepared for your order, delivered to your library + Day 0 email",
       "Redemption steps: apply at nremt.org → Authorization to Test → enter the code when you pay",
     ],
     deliveryNote:
@@ -421,7 +518,11 @@ export const PRODUCTS: Product[] = [
     termDays: 180,
     blurb: "Two exam cycles of PLUS. One payment of $65, locked for the whole 6-month term — no monthly plan, no auto-renewal.",
     includes: [
-      "Everything in PLUS",
+      // Pathway Simplification (Nov 4, 2026 — CD's everything-cure,
+      // adopted whole): no bare "Everything in PLUS" opener prints
+      // anywhere; the term cards ENUMERATE, on the 3-month card's
+      // standing pattern. The entries below carry the detail.
+      "Six months of PLUS: the 50-question Timed Run, the full FI-II flashcard deck, the PLUS games, and the Tool Roll verdict on every run",
       "The PLUS games — Lookup Racer, plus the Training Lab's word games — two fire-code crosswords and a daily word search",
       "50-question Timed Run — Fire Inspector II, at real Exam 67 pace",
       "The full FI-II Exam Bank flashcard deck — in the Desk app",
@@ -436,7 +537,9 @@ export const PRODUCTS: Product[] = [
     termDays: 365,
     blurb: "A full year of PLUS — the lowest monthly cost of the three terms. One payment of $99, locked for the whole term — no monthly plan, no auto-renewal.",
     includes: [
-      "Everything in PLUS",
+      // Pathway Simplification (Nov 4, 2026): the everything-cure, as
+      // on the 6-month card above — the term ENUMERATES its contents.
+      "A full year of PLUS: the 50-question Timed Run, the full FI-II flashcard deck, the PLUS games, and the Tool Roll verdict on every run",
       "The PLUS games — Lookup Racer, plus the Training Lab's word games — two fire-code crosswords and a daily word search",
       "50-question Timed Run — Fire Inspector II, at real Exam 67 pace",
       "The full FI-II Exam Bank flashcard deck — in the Desk app",
@@ -474,7 +577,7 @@ export const PRODUCTS: Product[] = [
     kind: "td_membership",
     price: 199,
     termDays: 365,
-    blurb: "The Training Division, for one officer's own account — the department training officer's practice home, with PLUS itself inside it. One payment of $199 for a full year — no auto-renewal.",
+    blurb: "The Training Division, for one officer's own account — the department training officer's practice home, with PLUS itself inside it. One payment of $199 for a full year — no auto-renewal. It contains no exam packets; packets live on the ladder.",
     includes: [
       "PLUS itself, for the whole membership term — the PLUS games and the timed runs",
       "The Training Division practice home — Find Training, Table Talk, Crew Training, Officer Development, Field Mode, Plan & Run, and Records",
@@ -633,7 +736,7 @@ export const PRODUCTS: Product[] = [
     // self-serve. Sprint includes NO 1:1 review at any price in this
     // pass — a personal-review offer, if ever sold, prices separately
     // as its own product.
-    includes: ["8-week guided study plan", "Weekly timed checkpoints", "Finisher review — self-serve, inside the cohort materials", "Career Track owners add a seat for $49", "Fully self-serve — Sprint includes no 1:1 review"],
+    includes: ["8-week guided study plan", "Weekly timed checkpoints", "Finisher review — self-serve, inside the cohort materials", "Career Track owners add a seat for $49", "Fully self-serve — Sprint includes no 1:1 review", "The Sprint is a cohort seat, not a packet, and is not in All-Access"],
   },
   {
     // The Background Packet Builder (ruled Oct 19, 2026): a career TOOL,

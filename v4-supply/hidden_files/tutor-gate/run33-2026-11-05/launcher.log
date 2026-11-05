@@ -1,0 +1,12 @@
+probe: HTTP 200, 13 models, haiku-5-5=True, sonnet-5-5=True
+launcher: runner spawned detached pid=10052
+[tutor] completeness fence blocked a chat draft (question=emt-039): truncated draft, regenerating
+[tutor] citation fence blocked a chat draft (question=fi2-018): §903.2.1.2, §905.3.1, §3504.2.1
+[tutor] citation fence blocked a chat draft (question=cfi-018): NFPA 13, NFPA 25
+[tutor] citation fence blocked a chat draft (question=cfi-018): §66.1, §7.4.11, NFPA 1
+[tutor] citation fence blocked a chat draft (question=fi2-018): §903.2.1.2, §905.3.1
+[tutor] citation fence blocked a chat draft (question=cfi-018): NFPA 13, NFPA 25
+tutor-gate 2026-11-05: verdict=RED live=true ran=180 stale=0 cost=5965990 microcents
+scorecard: /home/hatch/workspace/goals/side-business-red-tag-prep-exam-products/hidden_files/tutor-gate/scorecards/2026-11-05.md
+relay: /home/hatch/workspace/goals/side-business-red-tag-prep-exam-products/hidden_files/tutor-gate/relays/relay-2026-11-05.md
+runner exit: 0

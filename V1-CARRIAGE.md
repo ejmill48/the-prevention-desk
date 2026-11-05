@@ -71,3 +71,30 @@ carriage creates them at their estate paths. The other twelve replace
 Hash each file above (sha256 of its bytes) and compare against this
 table and the manifest. The return is clean or divergent, per file.
 V1 stands BLOCKED, not passed, until that return lands.
+
+## C11 supplement (added by a later commit on this branch)
+
+The manifest's two **verify-only identity lines** (C11: `app/kit/fi2/page.tsx`
+and `lib/library.ts`, not in the delta) name values taken against the
+composition's **payload base (production)**. Slippy's V1 return showed
+this branch — sitting on `main` — could not reproduce them, because
+`main`'s copies are a **different base**: fi2 at `e92bbd5b…` ·
+library.ts at `e62b31c9…`. The reconciliation proved the claimed values
+against the custody bytes exactly, and the manifest now carries an
+**ERRATUM** section naming the base precisely (see the manifest under
+`files/`, "ERRATUM — the C11 identity lines' base, named exactly").
+
+So the payload-base bytes themselves ride this branch at a named
+supplement path — as evidence for those two lines, **not** as estate
+files and not a silent replacement of the branch's `webapp/` copies
+(which remain `main`'s bytes for these two files):
+
+| Supplement path | Payload-base sha256 | Bytes |
+|---|---|---|
+| `c11-supplement/app/kit/fi2/page.tsx` | `c2d92bfe119515b384d9462eb64464c785abac134288b44b6bb483b3c9c4e3e8` | 19,247 |
+| `c11-supplement/lib/library.ts` | `a90b51f00c4e50251786d76310210f81401c7d3ae1948fed963cfbfd3a255166` | 30,515 |
+
+Source: `~/workspace/tmp-build/revival-comp/v1-c11-supplement/`, staged
+from the composition's custody (payload tree v2), hashes re-verified at
+staging. Hash these two files against this table and the erratum to
+close C11 first-hand.

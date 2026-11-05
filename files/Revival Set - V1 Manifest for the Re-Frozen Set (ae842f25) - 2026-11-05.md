@@ -48,3 +48,14 @@ Custody root for every byte below: `~/workspace/tmp-build/revival-comp/payload-t
 - the build records per line (paths in the superseded manifest, unchanged, plus the §5 section above).
 
 **The reachable form, for the seat's ruling:** Slippy's own unblocker (a) — a sync of the custody to his side: the 16 files at the hashes above (or the payload tree whole), the worded args, and freeze report v2. On that sync, every hash in this manifest is checkable first-hand from his workspace, and the verification the seat charged can run. If the seat prefers a repo form, the honest version of it is a NEW commit of the working tree's revival files to a named branch — which still cannot carry row 12's composed bytes (they are not the tree's bytes) and would need the payload custody named beside it regardless.
+
+---
+
+## ERRATUM — the C11 identity lines' base, named exactly (filed Nov 5, 2026, on the seat's word, after Slippy's V1 return)
+
+The C11 verify-only line above ("`app/kit/fi2/page.tsx` stands byte-identical base == tree (`c2d92bfe…`)") and the register's companion identity for `lib/library.ts` are corrected as to their BASE, on the reconciliation's evidence (all values read first-hand):
+
+- **`app/kit/fi2/page.tsx` — sha256 `c2d92bfe119515b384d9462eb64464c785abac134288b44b6bb483b3c9c4e3e8` (19,247 B)** and **`lib/library.ts` — sha256 `a90b51f00c4e50251786d76310210f81401c7d3ae1948fed963cfbfd3a255166` (30,515 B)** are the values of **the composition's payload base (production)** — the sixth composition's fired payload, as carried in the revival's custody (`payload-tree-v2`) — **not repo main**. Verified: the custody bytes hash to the claimed values exactly; the working tree's copies hash identically (tree == payload base for these two files, as the freeze's parity census asserted).
+- **Repo main's copies are a DIFFERENT BASE, not an error:** fi2 at `e92bbd5b…` · library.ts at `e62b31c9…` (Slippy's first-hand read from the carriage branch, which sits on main). Main predates/diverges from the production payload line the compositions compose on; identity claims in this manifest are taken against the payload base unless a line names another base.
+- **The composition is untouched by this erratum:** C11 rides nothing in the delta; the sixteen-file delta stands verified CLEAN hash-by-hash under Slippy's V1 (his return, Nov 5, 2026). This erratum corrects the record's naming of a base — no byte, hash, or claim about the set changes.
+- The custody bytes for both files are staged for first-hand check at `~/workspace/tmp-build/revival-comp/v1-c11-supplement/` (hashes re-verified at staging).

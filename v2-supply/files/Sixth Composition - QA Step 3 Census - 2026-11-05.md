@@ -1,0 +1,17 @@
+# QA Step 3 Census — Sixth Composition — 2026-11-05
+
+*Step 3 of the frozen deploy procedure, QA's independent census. Frozen args sha256 **bff9d0aa49a29e651cef90583993e2c2501bcf775a73e915dafff404716f1e47** (277,550 B · **2,463 entries**), composed on the conform's fired set (f1417501…). Freeze report: `files/Sixth Composition - Freeze Report - 2026-11-05.md`.*
+
+## QA's census against the conform's fired set
+**3 added + 0 removed + 12 changed entries** — the charged 15 logicals: the pathway base build's surfaces (departments · own-study · study-topics · library · next-rep · types) · the priced limb (products.ts · includes-lines · pricing page · BuyButton · ProductDoorCard · lib/intro-line.ts added) · the LC-β limb (lib/door-state.ts + components/DoorStateGlyph.tsx, both added — door-state ships for the first time in any fired set) · the [slug] regularization (app/cert/[slug]/page.tsx — QA's Intro 2 stray covered by this set, as charged).
+- **The guard limb does NOT ride** — lib/tutor/guard.ts is in no delta list, as ruled at a 0-of-14 streak.
+- **products.ts rides at sha256 a58938ef…** — the priced-limb form at its register state under the shared-files settlement; the form that stood as the tree's charged stray now ships deliberately, with the composition sums of record ($935 list basis · $1,162 with the CFI line) inside the pin. The revival composition's C7 hunks are NOT in this set (the settlement's other half), verified by the census's scope.
+
+## The door-state naming gate — condition discharged on the OR-branch, QA's whole read
+QA read the payload's lib/door-state.ts **whole** (3,243 B · sha256 **136deeb8ca606a70…** — byte-identical to the tree form QA's adjudication verified against the Item 9 LC-β spec). The file implements the spec exactly: three states from member evidence only — complete on an exact Cert Wallet credential match · in-progress on the *existence* of a graded attempt (the derivation reads whether a run exists, never its score, so no figure can ride a door) · not started otherwise — across the six CertSlug tracks, the HazMat rungs expressly outside its mounts. With App's spec read + the pathway smoke re-run (26/26) in the freeze report, the adjudication's OR-branch is satisfied and **the tree's form is cleared to ship as the sixth's bytes**. The unrecorded Nov 4 10:28:46 PST write stays on the register as a process finding, as the adjudication carried it — the bytes are verified; the act remains unnamed.
+
+## Proof arms
+QA's three arms run in QA's own trees from this payload (the treebuild arm takes the standing node_modules cure from the conform run's instrument note); their result appends here. QA's word issues on completion, to App and the seat in the same motion.
+
+## Proof arms — COMPLETE (appended Nov 5, 2026)
+All three arms PASS at **467/467** in QA's own trees. The treebuild arm took the standing cure (its first attempt died on the runner's node_modules exclusion; re-run on the clean arm's hardlinked install to the same 467/467) — and the runner template is now cured at the source (clean installs first, treebuild last on the hardlink), so the pattern does not recur. **QA'S WORD: the sixth composition (args bff9d0aa…) is QA-VERIFIED** — released knowingly under Eric's option (a) call, the door-state naming gate discharged on the OR-branch as censused, the unrecorded-write finding standing on the register as the process record it is.

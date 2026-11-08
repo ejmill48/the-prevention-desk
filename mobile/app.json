@@ -2,7 +2,7 @@
   "expo": {
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#000000",
         "backgroundImage": "./assets/android-icon-background.png",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -36,13 +36,19 @@
     "userInterfaceStyle": "light",
     "version": "1.0.0",
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "shortName": "T PREVENTION D"
     },
     "extra": {
       "eas": {
         "projectId": "7ede7f3b-7d7b-4dea-8d41-d73b9075a5f2"
       }
     },
-    "owner": "the-prevention-desk"
+    "owner": "the-prevention-desk",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "backgroundColor": "#000000",
+      "resizeMode": "contain"
+    }
   }
 }

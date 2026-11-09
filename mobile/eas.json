@@ -24,7 +24,7 @@
       },
       "distribution": "store",
       "env": {
-        "EXPO_PUBLIC_PD_API_BASE_URL": "@pd_api_base_url_production",
+        "EXPO_PUBLIC_PD_API_BASE_URL": "https://thepreventiondesk.com",
         "EXPO_PUBLIC_SUPABASE_URL": "https://pxxcdevkijadvrewuqur.supabase.co",
         "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_bYa5l7AsNvKiYvCUr46jKA_p-IFd9ax"
       }

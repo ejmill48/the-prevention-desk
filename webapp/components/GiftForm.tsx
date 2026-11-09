@@ -24,6 +24,15 @@ import { authHref } from "@/lib/returnTo";
  * The purchaser's own library is never consulted here: owning a
  * product yourself doesn't change a gift of it, and a gift grants
  * the purchaser nothing.
+ *
+ * The attestation (S-1, ruled Nov 8, 2026 — the seat: a personal
+ * gift for one person, for their own study · not a department
+ * purchase · not a resale · the Desk emails the gift to the
+ * recipient · a false attestation voids the gift) is a checkbox in
+ * this form, ticked before paying. The checkout link does not render
+ * until it is ticked: the buyer cannot pay without ticking it.
+ * Delivery words throughout conform to the ruled delivery — the
+ * Desk emails the gift to the recipient (Nov 7, 2026).
  */
 const RECIPIENT_REASONS: Record<string, string> = {
   recipient_name_missing: "Add the recipient's name — a gift is named for one person.",
@@ -38,6 +47,8 @@ export default function GiftForm() {
   const [slug, setSlug] = useState(giftable[0]?.slug ?? "");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [attested, setAttested] = useState(false);
+  const [showAttestNote, setShowAttestNote] = useState(false);
   const [showNote, setShowNote] = useState(false);
 
   if (!ready) return <span className="btn btn-wait" aria-hidden="true">…</span>;
@@ -83,9 +94,22 @@ export default function GiftForm() {
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="Where their account lives (or will)"
+          placeholder="Where the Desk emails the gift"
           autoComplete="off"
         />
+      </label>
+      <label style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
+        <input
+          type="checkbox"
+          checked={attested}
+          onChange={(e) => setAttested(e.target.checked)}
+          aria-label="Gift attestation"
+        />
+        <span>
+          I attest that this gift is a personal gift for one person, for their own study — not a
+          department purchase, not a resale — and that the Desk emails the gift to the recipient.
+          A false attestation voids the gift.
+        </span>
       </label>
 
       {action.kind === "recipient" && (
@@ -94,17 +118,36 @@ export default function GiftForm() {
         </p>
       )}
 
+      {showAttestNote && !attested && action.kind === "checkout" && (
+        <p className="checkout-note" role="note">
+          Tick the attestation box above before paying — a gift can&apos;t be bought without it.
+        </p>
+      )}
+
       {action.kind === "checkout" ? (
-        <a
-          className="btn"
-          href={action.url}
-          onClick={() => {
-            pdEvent("gift-click", product.slug);
-            pdEvent("checkout-start", product.slug);
-          }}
-        >
-          Give {product.name} — {money(product.price)}
-        </a>
+        attested ? (
+          <a
+            className="btn"
+            href={action.url}
+            onClick={() => {
+              pdEvent("gift-click", product.slug);
+              pdEvent("checkout-start", product.slug);
+            }}
+          >
+            Give {product.name} — {money(product.price)}
+          </a>
+        ) : (
+          <button
+            type="button"
+            className="btn"
+            onClick={() => {
+              pdEvent("gift-click", product.slug);
+              setShowAttestNote(true);
+            }}
+          >
+            Give {product.name} — {money(product.price)}
+          </button>
+        )
       ) : action.kind === "account" ? (
         <>
           <Link
@@ -142,13 +185,13 @@ export default function GiftForm() {
       {showNote && action.kind === "note" && !configProblem && (
         <span className="checkout-note" role="note">
           Gift checkout opens the day the store launches — payments activate at the launch
-          sitting, and a gift lands in the recipient&apos;s account the moment it&apos;s paid.
+          sitting, and the Desk emails the gift to the recipient once it&apos;s paid.
         </span>
       )}
       <p className="checkout-note" role="note">
-        Full price, always — gifts never use member pricing or discount codes. The access is
-        born in {name.trim() ? name.trim() : "the recipient"}&apos;s own account and can&apos;t
-        be moved afterward. You don&apos;t receive a copy yourself.
+        Full price, always — gifts never use member pricing or discount codes. The Desk emails
+        the gift to {name.trim() ? name.trim() : "the recipient"}; access begins when they
+        redeem it, not when you buy it. You don&apos;t receive a copy yourself.
       </p>
     </div>
   );

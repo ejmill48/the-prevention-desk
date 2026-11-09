@@ -1,0 +1,2 @@
+Instrumented push test — Slippy, Nov 9 2026.
+One trivial UTF-8 file on a scratch branch. Never merged.

@@ -5,6 +5,9 @@
  * browser. The app never re-implements web content: pricing, gift,
  * store, membership and career-support faces all live on the web.
  *
+ * Tranche 2 (Nov 9) adds the membership + owner-ladder doors. The
+ * founding-reservations door stays a blank — no route of record.
+ *
  * The web origin is the build's API base (lib/config.ts): the apex
  * https://thepreventiondesk.com by the G1 ruling, the preview
  * deployment under a preview build. The Station Store is the ruled
@@ -28,6 +31,14 @@ export const WEB_LINKS = {
   buy: `${API_BASE_URL}/buy`,
   /** The Station Store — the ruled live Shopify store. */
   stationStore: "https://shop.thepreventiondesk.com",
+  /** Membership management — the PLUS / membership area inside My Career (/profile). Tranche 2. */
+  membership: `${API_BASE_URL}/profile`,
+  /** Guide Owner Upgrade — the owner ladder's first rung; anchored at the FF-I rung's card on the store wall. Tranche 2. */
+  guideUpgrade: `${API_BASE_URL}/products#ff1-system-upgrade`,
+  /** Gauge Owner Completion — anchored at the FF-I rung's card on the store wall. Tranche 2. */
+  gaugeUpgrade: `${API_BASE_URL}/products#ff1-gauge-upgrade`,
+  /** Inspector II guide upgrade — the FI-I owner price for the FI-II guide. Tranche 2. */
+  fi2GuideUpgrade: `${API_BASE_URL}/products#fi2-guide-upgrade`,
 } as const;
 
 /** Open a Desk web face. Returns false when the system could not open it. */

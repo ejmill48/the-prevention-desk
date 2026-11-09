@@ -1,0 +1,41 @@
+/**
+ * Web LINKs — the native parity tranche (W4, adopted Nov 9, 2026).
+ *
+ * Each LINK is a door that opens its web counterpart in the system
+ * browser. The app never re-implements web content: pricing, gift,
+ * store, membership and career-support faces all live on the web.
+ *
+ * The web origin is the build's API base (lib/config.ts): the apex
+ * https://thepreventiondesk.com by the G1 ruling, the preview
+ * deployment under a preview build. The Station Store is the ruled
+ * live Shopify store, not an apex path — no apex /store route
+ * exists on main.
+ */
+
+import * as Linking from "expo-linking";
+import { API_BASE_URL } from "./config";
+
+export const WEB_LINKS = {
+  /** Career support hub — Resume Builder, Application Support, guidance pages. Lives on /profile. */
+  careerSupport: `${API_BASE_URL}/profile`,
+  /** Give a packet. */
+  gift: `${API_BASE_URL}/gift`,
+  /** Claim a gift — the claim door. Serves at V-7 (Nov 14); unsurfaced until then. */
+  claim: `${API_BASE_URL}/claim`,
+  /** Prices, published straight. */
+  pricing: `${API_BASE_URL}/pricing`,
+  /** Buy — the store door; the web redirects /buy to /products. */
+  buy: `${API_BASE_URL}/buy`,
+  /** The Station Store — the ruled live Shopify store. */
+  stationStore: "https://shop.thepreventiondesk.com",
+} as const;
+
+/** Open a Desk web face. Returns false when the system could not open it. */
+export async function openWebLink(url: string): Promise<boolean> {
+  try {
+    await Linking.openURL(url);
+    return true;
+  } catch {
+    return false;
+  }
+}

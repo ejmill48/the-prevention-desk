@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { StyleSheet, Text, TextInput, View } from "react-native";
 import { useJourney } from "../lib/journey";
 import SignInForm from "../components/SignInForm";
+import { openWebLink, WEB_LINKS } from "../lib/weblinks";
 import { Body, Card, Eyebrow, GhostButton, Muted, PrimaryButton, Screen, Title, palette } from "../components/ui";
 
 /**
@@ -77,6 +78,21 @@ export default function ProfileScreen() {
           <SignInForm />
         </>
       )}
+
+      <Card>
+        <Eyebrow>On the website</Eyebrow>
+        <Body>
+          Buying, pricing, gifting, and the Station Store live on the website — the app opens
+          them there instead of rebuilding them here.
+        </Body>
+        <GhostButton label="Gift a packet" onPress={() => void openWebLink(WEB_LINKS.gift)} />
+        <GhostButton label="Pricing" onPress={() => void openWebLink(WEB_LINKS.pricing)} />
+        <GhostButton label="Buy" onPress={() => void openWebLink(WEB_LINKS.buy)} />
+        <GhostButton
+          label="Station Store"
+          onPress={() => void openWebLink(WEB_LINKS.stationStore)}
+        />
+      </Card>
 
       {spine && (
         <>

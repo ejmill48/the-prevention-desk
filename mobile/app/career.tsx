@@ -1,7 +1,8 @@
 import React from "react";
 import { useJourney } from "../lib/journey";
 import SignInForm from "../components/SignInForm";
-import { Body, Card, Eyebrow, Muted, Screen, Title } from "../components/ui";
+import { Body, Card, Eyebrow, GhostButton, Muted, Screen, Title } from "../components/ui";
+import { openWebLink, WEB_LINKS } from "../lib/weblinks";
 
 /**
  * Career — the member's professional record, read from the same
@@ -10,6 +11,9 @@ import { Body, Card, Eyebrow, Muted, Screen, Title } from "../components/ui";
  * structured goal. Read-only in this build — the writing surfaces
  * stay on the website — and honest about emptiness: an unwritten
  * story shows as unwritten, never dressed up.
+ *
+ * Career Support (W4 LINK, Nov 9, 2026): a door to the web hub — the writing
+ * surfaces stay on the website; the app opens the hub, it does not rebuild it.
  */
 export default function CareerScreen() {
   const journey = useJourney();
@@ -55,6 +59,20 @@ export default function CareerScreen() {
           {journey.serverError ? <Muted>{journey.serverError}</Muted> : null}
         </Card>
       )}
+
+      <Card>
+        <Eyebrow>Career support</Eyebrow>
+        <Body>
+          Resume Builder and Application Support live in this hub for members — a free account
+          opens them: build your resume on the published rubric, turn it in, and ask for a
+          review; run a full practice application and get it judged and corrected.
+        </Body>
+        <Muted>The guidance pages are public. The hub itself lives on the website.</Muted>
+        <GhostButton
+          label="Career support"
+          onPress={() => void openWebLink(WEB_LINKS.careerSupport)}
+        />
+      </Card>
 
       {spine && (
         <>

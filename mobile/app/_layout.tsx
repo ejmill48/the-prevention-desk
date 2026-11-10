@@ -65,11 +65,15 @@ export default function RootLayout() {
         {/* Registered routes, no tabs: Station Mode + Voice drills are
             modes entered by doors (Home/Training), not tabs. Claim is the
             gift claim door, registered for the Nov 14 V-7 go/no-go and
-            unsurfaced until the seat rules the public paths. href: null
-            keeps the tab bar at exactly five tabs. (Push 1, Nov 1.) */}
+            unsurfaced until the seat rules the public paths. Founding
+            reservations is the homepage LINK, registered and unsurfaced
+            until the reservations machinery itself opens (seat's naming,
+            Nov 9). href: null keeps the tab bar at exactly five tabs.
+            (Push 1, Nov 1.) */}
         <Tabs.Screen name="station" options={{ href: null, title: 'Station Mode' }} />
         <Tabs.Screen name="voice" options={{ href: null, title: 'Voice drills' }} />
         <Tabs.Screen name="claim" options={{ href: null, title: 'Claim' }} />
+        <Tabs.Screen name="founding" options={{ href: null, title: 'Founding reservations' }} />
       </Tabs>
     </JourneyProvider>
   );

@@ -94,6 +94,30 @@ export default function ProfileScreen() {
         />
       </Card>
 
+      <Card>
+        <Eyebrow>Membership &amp; upgrades</Eyebrow>
+        <Body>
+          Your membership and the owner ladder live on the website — the app opens them
+          there instead of rebuilding them here.
+        </Body>
+        <GhostButton
+          label="Manage membership"
+          onPress={() => void openWebLink(WEB_LINKS.membership)}
+        />
+        <GhostButton
+          label="Guide owner upgrade"
+          onPress={() => void openWebLink(WEB_LINKS.guideUpgrade)}
+        />
+        <GhostButton
+          label="Gauge owner completion"
+          onPress={() => void openWebLink(WEB_LINKS.gaugeUpgrade)}
+        />
+        <GhostButton
+          label="Inspector II guide upgrade"
+          onPress={() => void openWebLink(WEB_LINKS.fi2GuideUpgrade)}
+        />
+      </Card>
+
       {spine && (
         <>
           <Card>

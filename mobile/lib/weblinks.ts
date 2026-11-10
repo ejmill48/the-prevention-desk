@@ -10,6 +10,11 @@
  * homepage (seat's naming, Nov 9, Gmail 1a1c2920872996a6) — it surfaces
  * only when the reservations machinery itself opens.
  *
+ * G-1 cure (Nov 9, seat charge): the three owner-ladder LINKs point at
+ * the cert desks that carry the rungs (/cert/ff1, /cert/fi2) — the
+ * /products fragments are dropped; App verified first-hand the served
+ * /products carries no grid, so a fragment there names nothing.
+ *
  * The web origin is the build's API base (lib/config.ts): the apex
  * https://thepreventiondesk.com by the G1 ruling, the preview
  * deployment under a preview build. The Station Store is the ruled
@@ -35,12 +40,12 @@ export const WEB_LINKS = {
   stationStore: "https://shop.thepreventiondesk.com",
   /** Membership management — the PLUS / membership area inside My Career (/profile). Tranche 2. */
   membership: `${API_BASE_URL}/profile`,
-  /** Guide Owner Upgrade — the owner ladder's first rung; anchored at the FF-I rung's card on the store wall. Tranche 2. */
-  guideUpgrade: `${API_BASE_URL}/products#ff1-system-upgrade`,
-  /** Gauge Owner Completion — anchored at the FF-I rung's card on the store wall. Tranche 2. */
-  gaugeUpgrade: `${API_BASE_URL}/products#ff1-gauge-upgrade`,
-  /** Inspector II guide upgrade — the FI-I owner price for the FI-II guide. Tranche 2. */
-  fi2GuideUpgrade: `${API_BASE_URL}/products#fi2-guide-upgrade`,
+  /** Guide Owner Upgrade — the owner ladder's first rung; the FF-I desk carries it as an Owner-price card. G-1 cure (Nov 9): the /products#ff1-system-upgrade fragment is dropped — the served /products carries no grid. Tranche 2. */
+  guideUpgrade: `${API_BASE_URL}/cert/ff1`,
+  /** Gauge Owner Completion — the FF-I desk carries it as an Owner-price card. G-1 cure (Nov 9): the /products#ff1-gauge-upgrade fragment is dropped for the same reason. Tranche 2. */
+  gaugeUpgrade: `${API_BASE_URL}/cert/ff1`,
+  /** Inspector II guide upgrade — the FI-I owner price for the FI-II guide; the FI-II desk carries it as an Owner-price card. G-1 cure (Nov 9): the /products#fi2-guide-upgrade fragment is dropped for the same reason. Tranche 2. */
+  fi2GuideUpgrade: `${API_BASE_URL}/cert/fi2`,
   /** Founding reservations — the LINK opens the HOMEPAGE, the gate face carrying the shelf. Seat's naming, Nov 9: registered, unsurfaced; it surfaces only when the reservations machinery itself opens. No standalone founding route exists; do not build a reservations flow. */
   founding: `${API_BASE_URL}/`,
 } as const;

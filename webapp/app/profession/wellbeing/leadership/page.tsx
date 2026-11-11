@@ -48,7 +48,7 @@ export default function LeadershipPage() {
       <nav aria-label="Breadcrumb">
         <p style={{ color: "var(--slate)", fontSize: ".9rem" }}>
           <Link href="/profession">The Profession</Link> ›{" "}
-          <Link href="/profession/wellbeing">Mental Health Briefing</Link> ›{" "}
+          <Link href="/profession/wellbeing">Mental Health Debriefing</Link> ›{" "}
           <span aria-current="page">Leadership &amp; Crew Wellness</span>
         </p>
       </nav>
@@ -84,7 +84,7 @@ export default function LeadershipPage() {
             limits (danger to self or others, and what the law requires) before
             anyone ever has a conversation — a policy that promises absolute
             confidentiality is promising something no program can keep, and the
-            honest limit is what makes the rest of the promise believable. A
+            honest limit is what makes the rest of the promise believable.</p><p> A
             coordinator who owns the roster, the training calendar, and the
             referral pathways. And standing connections outward — to the EAP,
             to CISM resources, to clinicians who know the job — so that a peer
@@ -194,14 +194,14 @@ export default function LeadershipPage() {
             what a member tells a peer supporter, an EAP, or a chaplain is
             theirs — a leader is not entitled to its content, its existence, or
             its outcome, and asking is itself a policy violation in most
-            programs&apos; own documents. Second: what a member tells <i>you</i>
+            programs&apos; own documents.</p><p> Second: what a member tells <i>you</i>
             directly is a different thing — you may have duties that come with
             rank (safety, fitness, reporting obligations under your
             department&apos;s policy), and the honest move is to say so early
             in the conversation rather than promise a confidence you cannot
             keep; the programs&apos; phrase is worth borrowing: don&apos;t
             promise absolute confidentiality, because nobody in this work can
-            deliver it. Third: your own use of the doors is identical to
+            deliver it.</p><p> Third: your own use of the doors is identical to
             everyone else&apos;s — same confidentiality, same limits, no
             separate channel. A chief&apos;s EAP call is as private as a
             probie&apos;s, and a department where that is visibly true has a
@@ -228,7 +228,7 @@ export default function LeadershipPage() {
             help-seeking is never, by itself, a disciplinary fact; fitness and
             referral processes kept visibly separate from the support doors;
             family access to the household-facing resources; and the review
-            cadence that keeps the document current. A policy that names those
+            cadence that keeps the document current.</p><p> A policy that names those
             items, in language a new hire can parse, does more work than a
             program launch — because it is still there, in writing, on the bad
             week three years from now.
@@ -239,7 +239,7 @@ export default function LeadershipPage() {
       <section style={{ paddingTop: 0 }}>
         <p>
           The member-facing shelf your crew sees lives at{" "}
-          <Link href="/profession/wellbeing">Mental Health Briefing</Link>; the
+          <Link href="/profession/wellbeing">Mental Health Debriefing</Link>; the
           map of the systems themselves is{" "}
           <Link href="/profession/wellbeing/support-systems">Support Systems</Link>;
           and leaders carry the same weight as anyone —{" "}

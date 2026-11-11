@@ -17,7 +17,12 @@ export default async function QotdSection() {
   const raw = qotdToday();
   const question = { ...raw, stem: stripFlagText(raw.stem), citation: cleanCitation(raw.citation) };
   const label = `❓ The Daily Size-Up — from the ${bankLabel(raw.cert)} bank`;
-  return <QotdWidget question={question} label={label} />;
+  return (
+    <QotdWidget
+      question={question}
+      label={label}
+    />
+  );
 }
 
 export function QotdFallback() {

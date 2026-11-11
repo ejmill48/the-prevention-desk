@@ -94,7 +94,11 @@ export default function BackgroundPacketPage() {
     // signed-out branch below renders — the Builder explained in the
     // non-owner branch's own words, the sign-in route, and the
     // public-guidance card with the sample link — every line copied
-    // verbatim from those branches; no new copy, no price added.
+    // verbatim from those branches. (Door-price consistency cure,
+    // Oct 30, 2026: the $45 price and the founding stack now stand in
+    // BOTH this skeleton and the resolved signed-out branch, added to
+    // the pair together so the twin discipline holds — the price
+    // prints at the Builder's own door in every state.)
     // Once auth resolves, members pass through to the branches below
     // exactly as before; no resolved branch changes.
     return (
@@ -116,8 +120,26 @@ export default function BackgroundPacketPage() {
               your private record, to work from on screen.
             </p>
             <p style={{ marginTop: 18 }}>
+              <span className="price">$45</span>
+            </p>
+            <p style={{ marginTop: 18 }}>
               <Link className="btn" href="/login">Log in</Link>{" "}
               <Link className="btn alt" href="/signup">Create your free account</Link>
+            </p>
+            <p style={{ maxWidth: 680, marginTop: 14, marginBottom: 0 }}>
+              <b>First-Due Pricing</b>
+            </p>
+            <p style={{ maxWidth: 680, marginTop: 4 }}>
+              <b>
+                Founding prices — for the founders who join now and grow with us. When
+                prices step up, founders keep theirs.
+              </b>
+            </p>
+            <p style={{ maxWidth: 680, marginTop: 8, color: "var(--slate)" }}>
+              A founder is a customer whose first completed purchase lands in the founding
+              window. The window opens at launch and closes at the earlier of 30 calendar
+              days after launch or the 150th completed order in the window. Founder status
+              is permanent once earned.
             </p>
           </div>
           <div className="card" style={{ marginTop: 24 }}>
@@ -126,10 +148,10 @@ export default function BackgroundPacketPage() {
               <Link href="/profile/background-packet/sample">🗂️ See a completed sample packet — the worked example →</Link>
             </p>
             <p className="sample-cta">
-              <Link href="/profession/success/hiring-road/background-investigation">🕵️ The Background room →</Link>
+              <Link href="/profile/success/hiring-road/background-investigation">🕵️ The Background room →</Link>
             </p>
             <p className="sample-cta">
-              <Link href="/profession/success/hiring-road">🛣️ The Road In →</Link>
+              <Link href="/profile/success/hiring-road">🛣️ The Road In →</Link>
             </p>
           </div>
         </section>
@@ -146,9 +168,36 @@ export default function BackgroundPacketPage() {
             Organize your real personal-history packet — section by section, in your private
             account — before a department ever asks for it. Members sign in to open it.
           </p>
+          {/* Door-price consistency cure (Oct 30, 2026): this signed-out
+              face is the Builder's own door — the destination every
+              wayfinding door sends a prospective buyer to — and it
+              printed no price while the Background room's door printed
+              ($45). The price now stands here in the plain form, once,
+              exactly as on the non-owner face below, and the founding
+              stack stands with it (QA-17 scope: the stack prints
+              exactly where buyer prices print). The !ready skeleton
+              above carries the identical lines, verbatim. */}
+          <p style={{ marginTop: 18 }}>
+            <span className="price">$45</span>
+          </p>
           <p style={{ marginTop: 18 }}>
             <Link className="btn" href="/login">Log in</Link>{" "}
             <Link className="btn alt" href="/signup">Create your free account</Link>
+          </p>
+          <p style={{ maxWidth: 680, marginTop: 14, marginBottom: 0 }}>
+            <b>First-Due Pricing</b>
+          </p>
+          <p style={{ maxWidth: 680, marginTop: 4 }}>
+            <b>
+              Founding prices — for the founders who join now and grow with us. When
+              prices step up, founders keep theirs.
+            </b>
+          </p>
+          <p style={{ maxWidth: 680, marginTop: 8, color: "var(--slate)" }}>
+            A founder is a customer whose first completed purchase lands in the founding
+            window. The window opens at launch and closes at the earlier of 30 calendar
+            days after launch or the 150th completed order in the window. Founder status
+            is permanent once earned.
           </p>
         </div>
         <div className="card" style={{ marginTop: 24 }}>
@@ -157,10 +206,10 @@ export default function BackgroundPacketPage() {
             <Link href="/profile/background-packet/sample">🗂️ See a completed sample packet — the worked example →</Link>
           </p>
           <p className="sample-cta">
-            <Link href="/profession/success/hiring-road/background-investigation">🕵️ The Background room →</Link>
+            <Link href="/profile/success/hiring-road/background-investigation">🕵️ The Background room →</Link>
           </p>
           <p className="sample-cta">
-            <Link href="/profession/success/hiring-road">🛣️ The Road In →</Link>
+            <Link href="/profile/success/hiring-road">🛣️ The Road In →</Link>
           </p>
         </div>
       </section>
@@ -190,7 +239,7 @@ export default function BackgroundPacketPage() {
         </nav>
         <section>
           <div className="form-card">
-            <span className="status">Career tool — $45</span>
+            <span className="status">Career tool</span>
             <h1 style={{ fontSize: "2.2rem", margin: "8px 0" }}>🗂️ Background Packet Builder</h1>
             <p className="lede" style={{ fontSize: "1.02rem" }}>
               The real personal-history packet is where candidacies quietly end — on
@@ -217,7 +266,28 @@ export default function BackgroundPacketPage() {
             </p>
             <p style={{ marginTop: 18 }}>
               <span className="price">$45</span>{" "}
-              <Link className="btn" href="/products#career-tools">Get the Background Packet Builder →</Link>
+              <Link className="btn" href="/store/department#career-tools">Get the Background Packet Builder →</Link>
+            </p>
+            {/* QA-17 founding-line scope conform (Eric's ruling,
+                Oct 29, 2026): the founding stack prints exactly
+                where buyer prices print — this face prints the
+                $45 buyer price, so the stack stands here, verbatim
+                as on /pricing (label · founding line · founder
+                definition). No price figure is created or changed. */}
+            <p style={{ maxWidth: 680, marginTop: 14, marginBottom: 0 }}>
+              <b>First-Due Pricing</b>
+            </p>
+            <p style={{ maxWidth: 680, marginTop: 4 }}>
+              <b>
+                Founding prices — for the founders who join now and grow with us. When
+                prices step up, founders keep theirs.
+              </b>
+            </p>
+            <p style={{ maxWidth: 680, marginTop: 8, color: "var(--slate)" }}>
+              A founder is a customer whose first completed purchase lands in the founding
+              window. The window opens at launch and closes at the earlier of 30 calendar
+              days after launch or the 150th completed order in the window. Founder status
+              is permanent once earned.
             </p>
           </div>
         </section>
@@ -718,7 +788,7 @@ export default function BackgroundPacketPage() {
           <Link href="/profile/practice-application">📝 Practice application — judged &amp; corrected →</Link>
         </p>
         <p className="sample-cta">
-          <Link href="/profession/success/hiring-road/background-investigation">🕵️ The Background room →</Link>
+          <Link href="/profile/success/hiring-road/background-investigation">🕵️ The Background room →</Link>
         </p>
         <p className="sample-cta">
           <Link href="/profile">👤 Back to My Career →</Link>

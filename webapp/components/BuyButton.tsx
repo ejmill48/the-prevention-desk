@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/lib/auth";
-import { buyAction, checkoutConfigProblem } from "@/lib/checkout";
-import { isPlus, priceFor } from "@/lib/entitlements";
+import { buyAction, checkoutConfigProblem, tdMemberDiscountCode } from "@/lib/checkout";
+import { addressLineFor, includesLineFor, RENT_LINE } from "@/lib/includes-lines";
+import { READINESS_LIMITS_LINE } from "@/lib/readiness-limits";
+import { hasTrainingDivisionMembership, priceFor, tdSeatPriceFor } from "@/lib/entitlements";
 import { purchaseGate } from "@/lib/library";
 import { pdEvent } from "@/lib/analytics";
-import { money, productBySlug } from "@/lib/products";
+import { isCfiSaleFenced, money, productBySlug } from "@/lib/products";
 import { authHref } from "@/lib/returnTo";
 import type { Product } from "@/lib/types";
 
@@ -28,22 +30,43 @@ import type { Product } from "@/lib/types";
  *    return-to-buy. A signed-out viewer NEVER sees a live checkout
  *    anchor (Tier Funnel A1 — purchases attach to an account, or the
  *    webhook can only record them unmatched and grant nothing).
+ *    The button names the account act alone — no figure (Clarity
+ *    button split, Oct 30, 2026: one decision per button; the
+ *    product's one number stands as the face's own price statement,
+ *    and the purchase button proper is the signed-in "Buy —" form).
  *  - "note" (not configured) → the honest launch state, no fake checkout.
- * PLUS members see their 10%-off packet price when one applies.
+ * Every buyer sees the one shelf price; Training Division members
+ * see their 15% member seat price on department seat products.
  */
 export default function BuyButton({
   product,
-  byobPicks,
 }: {
   product: Product;
-  /** BYOB only (lib/byob.ts): the picker's live selection, carried
-   *  into the checkout URL as custom data so the webhook provisions
-   *  the picked components. Ignored for every other product. */
-  byobPicks?: string[];
 }) {
-  const { user, entitlements, mode, ready, simulatePurchase, plusCode } = useAuth();
+  const { user, entitlements, mode, ready, simulatePurchase, accountKind } = useAuth();
   const [showNote, setShowNote] = useState(false);
   const [simulated, setSimulated] = useState(false);
+  const blockLoggedRef = useRef(false);
+
+  // The purchase-block report runs as an effect (never during
+  // render): once per mount per product, keyed by the ref so a
+  // re-render doesn't re-report.
+  const teenFenced = !!user && accountKind === "teen";
+  useEffect(() => {
+    if (!teenFenced || blockLoggedRef.current) return;
+    blockLoggedRef.current = true;
+    void fetch("/api/teen-account", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        action: "purchase-blocked",
+        surface: typeof window !== "undefined" ? window.location.pathname : "buy-button",
+      }),
+    }).catch(() => {
+      // The log is the audit twin, not the fence — a failed
+      // report never changes what renders (nothing).
+    });
+  }, [teenFenced]);
 
   if (!ready) return <span className="btn btn-wait" aria-hidden="true">…</span>;
 
@@ -91,29 +114,85 @@ export default function BuyButton({
     );
   }
 
+  // TEEN PURCHASE FENCE — display twin (Teen Account Model,
+  // Nov 1, 2026; spec §5): a teen-kind session renders NO
+  // checkout control for anything — no buy link, no account CTA,
+  // no price-led control — because a teen account cannot buy and
+  // paid access reaches it only through an adult's purchase or
+  // grant. The owned/ladder verdicts above still stand (they
+  // name holdings, not offers — a granted product a teen holds
+  // reads as held); this fence sits where an OFFER would render. The suppression is reported once to the
+  // server's purchase-block log (the route re-derives the kind;
+  // the log is §5's auditable record). The server fences —
+  // getServerAccess, the webhook grant path, the claim-heal —
+  // refuse independently; this component only keeps the display
+  // from promising what they would refuse.
+  if (user && accountKind === "teen") {
+    return (
+      <span className="checkout-note" role="note">
+        Teen accounts can&apos;t buy — this opens on the account when an adult attaches it:
+        a parent, an instructor, or a department can purchase it for this account, and it
+        lands here on its own when they do.
+      </span>
+    );
+  }
+
+  // Ladder-confusion conform (Oct 29, 2026): a sale-fenced packet
+  // (the CFI pair — Review 002 Decision 1: no CFI sale before the
+  // NFPA 1030 (2024) re-base flip) never renders a priced control on
+  // any surface: the control states the fence, with no figure. The
+  // owned verdict above still wins for accounts that hold the packet
+  // (grants are not sales), and checkout already refuses the fence —
+  // this branch keeps the DISPLAY from promising what the rail
+  // refuses, in the fence's own terms.
+  if (isCfiSaleFenced(product)) {
+    return (
+      <span className="checkout-note" role="note">
+        Not for sale yet — this {product.kind === "intro-line" ? "line" : "packet"}{" "}
+        opens at the NFPA 1030 (2024) re-base flip.
+      </span>
+    );
+  }
+
   // L1-05: the displayed price must never diverge from what the checkout
-  // URL will actually charge. priceFor serves the PLUS price on scope
-  // alone, but checkout.ts can only apply that price when a code rides
-  // the URL — since the pool & binding register (Oct 26, 2026), the
-  // code that rides is the signed-in account's ONE issued code
-  // (auth.plusCode, resolved server-side), NOT the retired shared env
-  // code. A PLUS member WITHOUT an issued code (pool draw pending)
-  // falls back to the shelf price for display AND charge, exactly as
-  // the unconfigured-code render did before — shown and charged never
-  // diverge.
-  const hasIssuedCode = plusCode !== null;
-  const shelfPrice = product.price;
-  const priceForRender = priceFor(product, entitlements);
-  const price =
-    priceForRender !== shelfPrice && !hasIssuedCode ? shelfPrice : priceForRender;
-  const plusApplied = price !== product.price && hasIssuedCode;
-  // plusApplied is true only when priceFor served the PLUS price, which
-  // happens only for PLUS members on in-scope items (Guides, Exam Systems,
-  // Career Track) — exactly the population the issued code exists for.
+  // URL will actually charge. Since the PLUS member packet price
+  // retired (Pricing Simplification Move 1, Oct 28, 2026), priceFor
+  // serves the one shelf price to every buyer — shown and charged
+  // never diverge. The only member price in the estate is the TD
+  // seat price below.
+  const price = priceFor(product, entitlements);
+  // Pricing Simplification Move 4 (Oct 28, 2026): the checkout
+  // restatement — the one-sentence includes line (lib/includes-lines,
+  // the same source /pricing prints) restated at the purchase
+  // moment, in the buybox's own note register.
+  const includesLine = includesLineFor(product.slug);
+  // SS-012 (Nov 4, 2026): the stating products of record — the
+  // Exam Systems (whose restated line is SYSTEM_LINE) and the
+  // PLUS terms (PLUS_LINE): both promise the Tool Roll readiness
+  // verdict (per-domain scores + the weakest domain named), so
+  // their purchase controls restate the readiness-limits line
+  // beside the includes line. Owner-ladder rungs restate
+  // UPGRADE_LINE, which promises no verdict — no line rides them.
+  const statesReadiness =
+    (product.kind === "packet" && product.slug.endsWith("-system")) ||
+    product.kind === "plus_term";
+  // TD member seat price (Commerce Wiring Batch, Oct 28, 2026): the
+  // same L1-05 discipline for department seat (crew) products — the
+  // 15% member price displays ONLY when the signed-in buyer actively
+  // holds the Training Division membership AND the member code is
+  // configured to ride the checkout URL; otherwise shelf displays
+  // and shelf charges. The TD code takes checkout's single discount
+  // slot; no other code exists to stack with it.
+  const tdCode = tdMemberDiscountCode();
+  const tdMemberPrice =
+    product.kind === "crew" && hasTrainingDivisionMembership(entitlements)
+      ? tdSeatPriceFor(product, entitlements)
+      : null;
+  const tdApplied = tdMemberPrice !== null && tdCode !== null;
+  const displayPrice = tdApplied && tdMemberPrice !== null ? tdMemberPrice : price;
   const action = buyAction(product.slug, user, {
-    plusDiscount: plusApplied,
-    issuedCode: plusCode,
-    byobPicks: byobPicks ?? null,
+    tdDiscount: tdApplied,
+    tdCode,
   });
   // F-W2 (Oct 22, 2026): a PRESENT-but-malformed checkout env must not
   // masquerade as the deliberate unconfigured launch state. When the
@@ -127,17 +206,24 @@ export default function BuyButton({
 
   return (
     <span className="buybox">
-      {action.kind === "checkout" ? (
-        <a
-          className="btn"
-          href={action.url}
-          onClick={() => {
-            pdEvent("buy-click", product.slug);
-            pdEvent("checkout-start", product.slug);
-          }}
-        >
-          Buy — {money(price)}
-        </a>
+      {action.kind === "checkout" || action.kind === "stripe-test" ? (
+        <>
+          <a
+            className="btn"
+            href={action.url}
+            onClick={() => {
+              pdEvent("buy-click", product.slug);
+              pdEvent("checkout-start", product.slug);
+            }}
+          >
+            Buy — {money(displayPrice)}
+          </a>
+          {action.kind === "stripe-test" && (
+            <span className="checkout-note" role="note">
+              Test-mode checkout — no real charge.
+            </span>
+          )}
+        </>
       ) : action.kind === "account" ? (
         <>
           <Link
@@ -148,7 +234,7 @@ export default function BuyButton({
               pdEvent("buy-account-gate", product.slug);
             }}
           >
-            Create your free account — {money(price)}
+            Create your free account
           </Link>
           <span className="checkout-note" role="note">
             Purchases live on your free account — that&apos;s what attaches this to your library
@@ -166,12 +252,48 @@ export default function BuyButton({
             setShowNote((s) => !s);
           }}
         >
-          Buy — {money(price)}
+          Buy — {money(displayPrice)}
         </button>
       )}
-      {plusApplied && <span className="plusprice">Your PLUS price — 10% off applied</span>}
-      {!plusApplied && hasIssuedCode && isPlus(entitlements) && product.plusPrice !== undefined && (
-        <span className="plusprice">PLUS price applied at checkout</span>
+      {includesLine && (
+        <span className="checkout-note" role="note">
+          {includesLine}
+        </span>
+      )}
+      {/* The pathway address line (Pathway Simplification, Nov 4,
+          2026 — Q-C): a second sentence from the includes line's
+          same shared source (lib/includes-lines), restated at the
+          purchase moment like the includes line itself — the
+          product's step on the one map, in the form its facts
+          require. */}
+      {addressLineFor(product.slug) && (
+        <span className="checkout-note" role="note">
+          {addressLineFor(product.slug)}
+        </span>
+      )}
+      {/* The rent-vs-own line (Pathway Simplification, Nov 4, 2026 —
+          PLI's conformed form): the checkout control is a decision
+          point, so the System and PLUS controls restate it — exact
+          scope, the term's end beside the rent — on the same
+          stating-products predicate as the readiness line below. */}
+      {statesReadiness && (
+        <span className="checkout-note" role="note">
+          {RENT_LINE}
+        </span>
+      )}
+      {includesLine && statesReadiness && (
+        <span className="checkout-note" role="note">
+          {READINESS_LIMITS_LINE}
+        </span>
+      )}
+      {tdApplied && (
+        // Pricing Simplification Move 7 (Oct 28, 2026): this label
+        // carried the face's second TD-discount statement ("— 15% off
+        // department seats") beside the crew faces' one verbatim
+        // line (lib/td-member-seat). Conformed to the provenance
+        // label alone — it names whose price the figure is; the
+        // rate's one statement on the face is the ruled line.
+        <span className="plusprice">Your Training Division member price</span>
       )}
       {showNote && action.kind === "note" && configProblem && (
         <span className="checkout-alert" role="alert" data-checkout-config="misconfigured">
@@ -199,9 +321,7 @@ export default function BuyButton({
           type="button"
           className="dev-sim"
           onClick={() => {
-            // BYOB: the picker's live selection rides the simulation
-            // too, so it runs lib/byob.ts's verdict (verify F-2 cure).
-            void simulatePurchase(product.slug, byobPicks).then(() => setSimulated(true));
+            void simulatePurchase(product.slug).then(() => setSimulated(true));
           }}
         >
           {simulated ? "✓ Simulated — check your profile" : "DEV ONLY: simulate this purchase"}

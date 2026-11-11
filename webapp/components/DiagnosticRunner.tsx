@@ -29,12 +29,20 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { PublicQuestion } from "@/lib/types";
-import type {
-  Confidence,
-  FixPacket,
-  PaceProfile,
-  RouteKind,
+import {
+  basisLine,
+  type Confidence,
+  type DrawBasis,
+  type FixPacket,
+  type PaceProfile,
+  type RouteKind,
 } from "@/lib/diagnostic";
+import {
+  clearDiagnosticRunState,
+  readDiagnosticRunState,
+  registerP1Defect,
+  saveDiagnosticRunState,
+} from "@/lib/run-resume";
 
 interface StartPayload {
   sessionId: string;
@@ -43,6 +51,8 @@ interface StartPayload {
   deliveryRoute: "pronto" | "paper";
   settingsLocked: boolean;
   totalSec: number;
+  /** Annex #11 (Nov 1, 2026): the form's counted draw basis. */
+  basis: DrawBasis | null;
   questions: PublicQuestion[];
 }
 
@@ -100,6 +110,15 @@ export default function DiagnosticRunner() {
   const [result, setResult] = useState<{ profile: PaceProfile; fix: FixPacket } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  /** Annex #11 (Nov 1, 2026): the resume / interruption notice,
+   *  stated plainly on the run and review faces — a resumed form
+   *  says it resumed and that the clock kept running; a died form
+   *  says it died and names its priority-1 defect. */
+  const [notice, setNotice] = useState<string | null>(null);
+  /** The form's ORIGINAL start instant — the wall clock's anchor.
+   *  Set at begin (or restored from the kept run state), never
+   *  reset by a resume. */
+  const runStartedAt = useRef<number>(0);
   // Panel cure P-02: when a submitted Form A exists on the operative
   // enrolment, the intake renders LOCKED from the first paint —
   // stored budget/route shown, selects disabled, the reason up
@@ -146,13 +165,14 @@ export default function DiagnosticRunner() {
       live = false;
     };
   }, []);
-  // The mount stamp is captured in a state initializer — the pure-render
-  // home for a clock read — and handed to the ref the handlers re-stamp.
-  const [mountMs] = useState(() => Date.now());
-  const visibleSince = useRef<number>(mountMs);
+  /* The mount-time seed is minted by a state initializer (once), so
+   * no impure call is evaluated during render; the ref then carries
+   * it mutably, exactly as before. */
+  const [mountNow] = useState(() => Date.now());
+  const visibleSince = useRef<number>(mountNow);
   const interactedAt = useRef<number | null>(null);
 
-  const questions = start?.questions ?? [];
+  const questions = useMemo(() => start?.questions ?? [], [start]);
   const current = questions[idx];
   const item = current ? items[current.id] ?? blankItem() : blankItem();
 
@@ -198,19 +218,44 @@ export default function DiagnosticRunner() {
     [current, idx, questions.length],
   );
 
-  // Overall clock.
+  // Overall clock — WALL-CLOCK from the form's start instant
+  // (Annex #11, Nov 1, 2026; previously a +1s counter that silently
+  // restarted at zero on any reload). Time away counts; nothing
+  // pauses, resets, or extends the budget.
   useEffect(() => {
     if (phase !== "run" && phase !== "review") return;
-    const t = setInterval(() => setElapsed((e) => e + 1), 1000);
+    if (runStartedAt.current <= 0) return;
+    const tick = () => setElapsed((Date.now() - runStartedAt.current) / 1000);
+    tick();
+    const t = setInterval(tick, 500);
     return () => clearInterval(t);
   }, [phase]);
 
-  // Deadline: at zero the form moves to review (submit from there). The
-  // flip is derived during render — the run face never commits at or
-  // past the deadline, and re-entering "run" at/past it flips back in
-  // the same commit, as the effect form did one commit later.
+  /* Annex #11 interruption survival: the form's per-item state,
+   * position, and original start instant persist to this device
+   * as the run progresses. Per-item timeSec stays DWELL (attended
+   * time, banked on move) — the away period is never dwell; it is
+   * charged to the budget by the wall clock above, and the two are
+   * never conflated. */
+  useEffect(() => {
+    if ((phase !== "run" && phase !== "review") || !start) return;
+    if (runStartedAt.current <= 0) return;
+    saveDiagnosticRunState(localStorage, {
+      v: 1,
+      sessionId: start.sessionId,
+      formId: start.formId,
+      items: items as Record<string, unknown>,
+      idx,
+      startedAt: runStartedAt.current,
+      savedAt: Date.now(),
+    });
+  }, [phase, start, items, idx]);
+
+  // Deadline: at zero the form moves to review (submit from there).
   const totalSec = start?.totalSec ?? 7200;
-  if (phase === "run" && elapsed >= totalSec) setPhase("review");
+  useEffect(() => {
+    if (phase === "run" && elapsed >= totalSec) setPhase("review");
+  }, [elapsed, phase, totalSec]);
 
   async function begin() {
     setBusy(true);
@@ -228,9 +273,69 @@ export default function DiagnosticRunner() {
       }
       const payload = (await res.json()) as StartPayload;
       setStart(payload);
-      setItems({});
-      setIdx(0);
-      setElapsed(0);
+      setNotice(null);
+
+      /* Annex #11 (Nov 1, 2026): interruption survival. A kept run
+       * state for THIS session + form restores the attempt —
+       * answers, flags, and per-item reports kept; the clock stays
+       * anchored to the form's original start. A kept record that
+       * is present but unreadable means the attempt DIED on
+       * interruption: it is registered as a named priority-1
+       * defect, stated on the face, and the form restarts fresh —
+       * stated, never silent. No record at all is an ordinary
+       * fresh start (a first begin, or Form B's first begin). */
+      const stored = readDiagnosticRunState(localStorage, payload.sessionId, payload.formId);
+      if (stored.state) {
+        const validIds = new Set(payload.questions.map((q) => q.id));
+        const restored: Record<string, ItemState> = {};
+        for (const [id, value] of Object.entries(stored.state.items)) {
+          if (validIds.has(id) && typeof value === "object" && value !== null) {
+            restored[id] = { ...blankItem(), ...(value as Partial<ItemState>) };
+          }
+        }
+        setItems(restored);
+        setIdx(Math.min(stored.state.idx, payload.questions.length - 1));
+        runStartedAt.current = stored.state.startedAt;
+        setElapsed((Date.now() - stored.state.startedAt) / 1000);
+        const kept = payload.questions.filter(
+          (q) => (restored[q.id]?.answerIndex ?? null) !== null,
+        ).length;
+        setNotice(
+          `Welcome back — Form ${payload.formId} picked up where it left off: ${kept} answered, ` +
+            `kept as answered, with your flags and per-question notes intact. The clock never ` +
+            `paused: it runs from when this form started, and the time away counts against your budget.`,
+        );
+      } else {
+        if (stored.corrupt) {
+          const defect = registerP1Defect(localStorage, {
+            instrument: "66-sprint",
+            sessionRef: `${payload.sessionId}:${payload.formId}`,
+            detected:
+              "a kept run record for this form was present on this device but unreadable",
+            answersLost: null,
+            diedAt: new Date().toISOString(),
+          });
+          setNotice(
+            `Your earlier work on Form ${payload.formId} on this device couldn't be recovered — ` +
+              `its kept record is unreadable. That is logged as priority-1 defect ${defect.id}. ` +
+              `The form restarts from the top with a fresh clock; nothing was quietly carried over.`,
+          );
+          clearDiagnosticRunState(localStorage, payload.sessionId, payload.formId);
+        }
+        setItems({});
+        setIdx(0);
+        runStartedAt.current = Date.now();
+        setElapsed(0);
+        saveDiagnosticRunState(localStorage, {
+          v: 1,
+          sessionId: payload.sessionId,
+          formId: payload.formId,
+          items: {},
+          idx: 0,
+          startedAt: runStartedAt.current,
+          savedAt: Date.now(),
+        });
+      }
       visibleSince.current = Date.now();
       interactedAt.current = null;
       setPhase("run");
@@ -280,6 +385,7 @@ export default function DiagnosticRunner() {
       }
       const j = (await res.json()) as { profile: PaceProfile; fix: FixPacket };
       setResult(j);
+      clearDiagnosticRunState(localStorage, start.sessionId, start.formId);
       setPhase("done");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not submit the form.");
@@ -365,9 +471,12 @@ export default function DiagnosticRunner() {
           just the answers.
         </p>
         <p>
-          One caution: <strong>this run lives on this page.</strong> Leaving or reloading
-          ends it and the form restarts from the top — the way the real exam offers no
-          pause. Settle in before you start.
+          If you have to leave mid-form — the page closes, the connection drops — come back
+          on this device and start again: your answers, flags, and per-question notes are
+          kept on this device, and you resume the same form where you left it. One thing
+          does not bend: <strong>the clock.</strong> It runs from when the form started and
+          does not pause while you are away — the time away counts against your budget, the
+          way the real exam offers no pause. Settle in before you start.
         </p>
         {error ? <p role="alert">{error}</p> : null}
         <button type="button" onClick={begin} disabled={busy}>
@@ -388,6 +497,7 @@ export default function DiagnosticRunner() {
           </strong>{" "}
           {p.quadrantLine}
         </p>
+        {basisLine(start?.basis) ? <p>{basisLine(start?.basis)}</p> : null}
         <ul>
           <li>
             Median time on the questions you got right:{" "}
@@ -437,6 +547,7 @@ export default function DiagnosticRunner() {
     return (
       <div className="card">
         <h2>Second pass — Form {start.formId}</h2>
+        {notice ? <p role="status">{notice}</p> : null}
         <p>
           {answered} of {questions.length} answered · {flaggedIds.length} flagged ·{" "}
           {blankIds.length} blank. Return to any of them; your time on each question keeps
@@ -479,6 +590,7 @@ export default function DiagnosticRunner() {
   const remaining = totalSec - elapsed;
   return (
     <div className="card">
+      {notice ? <p role="status">{notice}</p> : null}
       <p>
         Form {start.formId} · Question {idx + 1} of {questions.length} · {answered} answered
         {" · "}

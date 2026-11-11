@@ -36,6 +36,11 @@
  *    emblem/mark duties only (packet emblem + product-line seal)
  *    and serves as the hero nowhere; the checker enforces that
  *    no hero/door wiring references it.
+ *    G-14 supersession (Oct 29, 2026): the CFI emblem of record
+ *    is now Candidate B — the shield (/brand/nfpa-cfi-emblem.png),
+ *    serving emblem duty on the /products wall tile. The Seal is
+ *    superseded as emblem of record; it serves nowhere. This
+ *    hero slot is unchanged — the dedicated cover holds it.
  *  - ff1 → "The Curb" (the wide curb/engine/house plaque; master:
  *    ff1-emblem-labeled.png, served byte-identical).
  *  - ff2 → "The Command Board" (the triangular command-board
@@ -122,9 +127,15 @@ export function coverFor(slug: string) {
 export default function CertCover({
   slug,
   className = "cert-cover",
+  sizes = "(max-width: 900px) 92vw, 880px",
 }: {
   slug: string;
   className?: string;
+  /** The slot's sizes hint. The default is the hero/wall duty this
+   *  component was built for; smaller display slots (the Picture
+   *  Plan Item 3 packet cards) pass their own so the browser pulls
+   *  the derivative the slot actually renders. */
+  sizes?: string;
 }) {
   const cover = COVERS[slug];
   if (!cover) return null;
@@ -133,7 +144,7 @@ export default function CertCover({
       <source
         type="image/webp"
         srcSet={`${cover.widths.map((w) => `${cover.webpBase}-${w}.webp ${w}w`).join(", ")}, ${cover.webpBase}.webp ${cover.fullW}w`}
-        sizes="(max-width: 900px) 92vw, 880px"
+        sizes={sizes}
       />
       {/* eslint-disable-next-line @next/next/no-img-element -- adopted raster masters with generated WebP derivatives */}
       <img

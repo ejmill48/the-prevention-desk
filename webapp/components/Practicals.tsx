@@ -39,8 +39,8 @@ const VARIANT: Record<CertSlug, PracticalsVariant> = {
 };
 
 const SKILL_NUMBERS: Record<string, string> = {
-  ff1: "How a real evaluation runs, in Washington's SFMO model: at least four stations, scored from a 59-sheet bank (SFMO form 3000-420-076) — seven mandatory sheets plus five drawn at random, 12 scored sheets in all, graded per-step Pass/Fail with Stop Safety fields, and a live-fire evaluation among the stations. Your state's set may differ; the shape — demonstrate it, don't just describe it — does not. One edition note, printed plainly: Washington's published skills packets are still keyed to NFPA 1001 (2019) — the packet above is a 1001 packet — while the certification framework now sits in NFPA 1010 (2024), where Firefighter I is Chapter 6. Both layers are real, and the Desk never blurs them.",
-  ff2: "How a real evaluation runs, in Washington's SFMO model: four stations drawn from a 19-sheet bank (SFMO form 3000-420-077) — two mandatory sheets plus five drawn at random, seven scored sheets in all, graded per-step Pass/Fail with Stop Safety fields, and a live-fire evaluation among the stations. One edition note, printed plainly: Washington's published skills packets are still keyed to NFPA 1001 (2019) — the packet above is a 1001 packet — while the certification framework now sits in NFPA 1010 (2024), where Firefighter II is Chapter 7. Both layers are real, and the Desk never blurs them.",
+  ff1: "How a real evaluation runs, in Washington's SFMO model: at least four stations, scored from a 59-sheet bank (SFMO form 3000-420-076) — seven mandatory sheets plus five drawn at random, 12 scored sheets in all, graded per-step Pass/Fail with Stop Safety fields, and a live-fire evaluation among the stations. Your state's set may differ; the shape — demonstrate it, don't just describe it — does not. One edition note, printed plainly: Washington certifies to NFPA 1010 (2024), where Firefighter I is Chapter 6 — and the SFMO skills packet above still prints the predecessor's numbering (NFPA 1001, 2019). The packet is the document your stations are built from; the basis is 1010, and the Desk never blurs them.",
+  ff2: "How a real evaluation runs, in Washington's SFMO model: four stations drawn from a 19-sheet bank (SFMO form 3000-420-077) — two mandatory sheets plus five drawn at random, seven scored sheets in all, graded per-step Pass/Fail with Stop Safety fields, and a live-fire evaluation among the stations. One edition note, printed plainly: Washington certifies to NFPA 1010 (2024), where Firefighter II is Chapter 7 — and the SFMO skills packet above still prints the predecessor's numbering (NFPA 1001, 2019). The packet is the document your stations are built from; the basis is 1010, and the Desk never blurs them.",
   emt: "One correction to the rumor mill: there is no single national EMT skills exam. Skills are verified inside your state-approved program — and that did not change when, on July 1, 2024, the Registry moved the AEMT and Paramedic levels to its portfolio model and retired their national psychomotor exams; the EMT level's skills verification runs through approved programs, as the Registry has said it will continue to do.",
 };
 
@@ -53,17 +53,23 @@ function SkillsPracticals({ cert }: { cert: CertSlug }) {
         evaluation. The Desk trains the written half. The skills half is run by your{" "}
         {cert === "emt"
           ? "state-approved program — patient assessment and treatment skills, demonstrated on a patient or a manikin, verified alongside the cognitive exam."
-          : "academy, department, or state process — JPR skills stations, evaluated live, on the gear, against the job performance requirements."}{" "}
+          : cert === "ff1"
+            ? // G-15 carry-over 6 (baked-desk retirement, Oct 30, 2026):
+              // the baked FF-I desk's Practicals intro named the stations
+              // themselves — carried verbatim-in-substance as this desk's
+              // own tail; FF-II keeps the generic form.
+              "academy or state fire training system — the manipulative JPR skills stations your academy or state fire training system runs (ladders, hose, search, forcible entry — performed, not described), evaluated live against the job performance requirements."
+            : "academy, department, or state process — JPR skills stations, evaluated live, on the gear, against the job performance requirements."}{" "}
         There is no way to study your way around it, and no shortcut this page can sell you.
       </p>
       <p className="lede" style={{ maxWidth: 680, marginTop: 14 }}>
         {SKILL_NUMBERS[cert]}
       </p>
       <article className="card" style={{ marginTop: 16 }}>
-        <span className="badge">In development</span>
-        <h3>Skill Sheets — in development</h3>
+        <span className="badge">In build</span>
+        <h3>Skill Sheets — in build</h3>
         <p>
-          The Desk&apos;s Skill Sheets are in development: station-by-station objectives, the
+          The Desk&apos;s Skill Sheets are in build: station-by-station objectives, the
           evaluator&apos;s steps in order, the critical-fail traps that end a station early,
           and a self-scoring sheet so you can rehearse the evaluation before it counts. They
           ship only after the same accuracy review as our question banks.
@@ -102,12 +108,12 @@ function PracticumPracticals() {
         proves you know the code; the practicum proves you can do the work.
       </p>
       <article className="card" style={{ marginTop: 16 }}>
-        <span className="badge">In development</span>
-        <h3>Practicum-portfolio support — in development</h3>
+        <span className="badge">In build</span>
+        <h3>Practicum-portfolio support — in build</h3>
         <p>
           The Desk&apos;s practicum-portfolio support — organizing, documenting, and
           presenting the 17 activities so the portfolio reads the way an evaluator scores
-          it — is in development.
+          it — is in build.
         </p>
         <PracticalsCta
           join={
@@ -140,6 +146,13 @@ function NonePracticals({ cert }: { cert: CertSlug }) {
         open-book exam only — no skills stations, no field evaluation, nothing hands-on to
         schedule or pass. What decides this credential is whether you can find the right
         section in the book, fast, under time.
+        {/* G-15 carry-over 10 (baked-desk retirement, Oct 30, 2026):
+            the baked FI-I desk's anti-fake-practical sentence, carried
+            verbatim. FI-I only — the baked FI-II block carries no
+            sibling sentence (its distinctive line is the fenced
+            2021-only framing, which does not carry). */}
+        {cert === "fi1" &&
+          " Nobody will watch you inspect anything on test day — and any prep that sells you an 'Exam 66 practical' is selling a thing that does not exist."}
       </p>
       <p className="lede" style={{ maxWidth: 680, marginTop: 14 }}>
         Separately — as job-skills practice, not exam prep — the Desk&apos;s game set
@@ -199,12 +212,12 @@ export function PathwayNext({ cert }: { cert: CertSlug }) {
       <h2>Next on your pathway</h2>
       {cert === "ff1" && (
         <p className="lede" style={{ maxWidth: 680 }}>
-          Next rung: <Link href="/cert/ff2">Firefighter 2</Link> — the step up to senior
+          Next rung: <Link href="/cert/ff2">Firefighter II</Link> — the step up to senior
           firefighter. The recruit stack around this desk also includes{" "}
-          <Link href="/cert/hazmat-awareness">HazMat Awareness</Link> (paid packets in development),{" "}
-          <Link href="/cert/hazmat-operations">HazMat Operations</Link> (paid packets in development),
+          <Link href="/cert/hazmat-awareness">HazMat Awareness</Link> (paid packets in build),{" "}
+          <Link href="/cert/hazmat-operations">HazMat Operations</Link> (paid packets in build),
           and <Link href="/cert/emt">NREMT EMT</Link> — the credentials academies and
-          departments expect together. The next step has a price on it: the Firefighter 2
+          departments expect together. The next step has a price on it: the Firefighter II
           sample is free, its Study Guide is $59, its Exam System is $99 — start with
           one packet.
         </p>
@@ -213,12 +226,12 @@ export function PathwayNext({ cert }: { cert: CertSlug }) {
         <p className="lede" style={{ maxWidth: 680 }}>
           Next rung on the operations ladder:{" "}
           <Link href="/cert/driver-operator">Driver/Operator</Link> — the NFPA 1010
-          apparatus credential (written bank in development at the Desk). With Firefighter 2 in hand,
+          apparatus credential (written bank in build at the Desk). With Firefighter II in hand,
           the inspector ladder also opens at{" "}
           <Link href="/cert/fi1">ICC Fire Inspector I</Link> — the prevention path. And if
           the stack isn&apos;t complete yet:{" "}
-          <Link href="/cert/hazmat-awareness">HazMat Awareness</Link> (paid packets in development),{" "}
-          <Link href="/cert/hazmat-operations">HazMat Operations</Link> (paid packets in development),
+          <Link href="/cert/hazmat-awareness">HazMat Awareness</Link> (paid packets in build),{" "}
+          <Link href="/cert/hazmat-operations">HazMat Operations</Link> (paid packets in build),
           and <Link href="/cert/emt">NREMT EMT</Link> fill it out. The FI-I sample is
           free and its Guide is $59 — start with one packet.
         </p>
@@ -228,24 +241,19 @@ export function PathwayNext({ cert }: { cert: CertSlug }) {
           Headed for prevention? The next rung is{" "}
           <Link href="/cert/fi1">ICC Fire Inspector I</Link>. On the firefighter path, the
           HazMat rungs come next: <Link href="/cert/hazmat-awareness">HazMat Awareness</Link>{" "}
-          (paid packets in development) and{" "}
-          <Link href="/cert/hazmat-operations">HazMat Operations</Link> (paid packets in development).
+          (paid packets in build) and{" "}
+          <Link href="/cert/hazmat-operations">HazMat Operations</Link> (paid packets in build).
           The FI-I sample is free; its Guide is $59.
         </p>
       )}
       {cert === "fi1" && (
         <p className="lede" style={{ maxWidth: 680 }}>
-          Next rung: <Link href="/cert/fi2">ICC Fire Inspector 2</Link> — the senior ICC
+          Next rung: <Link href="/cert/fi2">ICC Fire Inspector II</Link> — the senior ICC
           inspector exam, and the required next step on this ladder. Beside that ladder
           stands a second credential: the{" "}
           <Link href="/cert/cfi">NFPA Certified Fire Inspector</Link> (NFPA 1030) —
           separate from the ICC rungs, and you can sit it on a high-school diploma. The
-          FI-II sample is free — and owners of this desk&apos;s Guide get the FI-II Guide
-          for $39 at the owner price. The FI-II Exam System is $69 once you own the FI-II
-          Guide — the owner upgrade attaches to the Guide for the same title. Price the
-          whole climb before you start: FI-I Guide $59 + FI-II Guide at the owner price
-          $39 + the FI-I Exam System upgrade $69 + the FI-II Exam System upgrade $69 =
-          $236 all-in on the owner path.
+          FI-II sample is free, and the FI-II Study Guide is $59 when you climb.
         </p>
       )}
       {cert === "fi2" && (
@@ -253,9 +261,9 @@ export function PathwayNext({ cert }: { cert: CertSlug }) {
           Inspector 2 is where the ICC inspector ladder ends. Beside it stands a second
           credential: <Link href="/cert/cfi">NFPA Certified Fire Inspector</Link> —
           NFPA&apos;s credential under NFPA 1030, practicum and all, separate from the
-          ICC rungs and open on a high-school diploma. CFI (1030) prep is in build — the
-          Desk List hears the day it opens; the CFI-I packets on the CFI page serve
-          pipeline candidates today.
+          ICC rungs and open on a high-school diploma. CFI (1030) prep is open on the
+          CFI page — the CFI packets serve the current credential, and pipeline
+          candidates finishing CFI-I too.
         </p>
       )}
       {cert === "cfi" && (

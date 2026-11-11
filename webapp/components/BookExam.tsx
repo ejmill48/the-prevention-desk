@@ -42,7 +42,9 @@ const BOOK: Record<CertSlug, BookData> = {
       </>,
       <>
         Test day: bring a government-issued photo ID — the legal name on it must match your exam
-        record exactly — and your printed references (2021 IFC, 2021 IBC, IFSTA). It is open
+        record exactly — and your printed references for the cycle you&apos;re sitting: Exam 67 is
+        your choice of the 2021 or 2024 IFC/IBC, so bring the editions you booked. (The Desk
+        teaches the 2021 cycle — its references are the 2021 IFC, 2021 IBC, IFSTA.) It is open
         book; knowing the books cold is the whole game.
       </>,
     ],
@@ -76,12 +78,12 @@ const BOOK: Record<CertSlug, BookData> = {
         <a href="#edition-tab">set your edition at the top of this page</a> — the 2024 tab
         shows exactly what carries over and what is new. Want the fine print first?{" "}
         <a href="https://www.iccsafe.org/certification-exam-catalog/">ICC&apos;s Exam Catalog</a>{" "}
-        carries the official Exam 66 content outline and approved references.
+        carries the Exam 66 content outline and approved references, as published by ICC.
       </>
     ),
   },
   cfi: {
-    lead: "This desk's credential has a new shape, so read this before you plan around it: the live application is the NFPA Certified Fire Inspector (CFI, NFPA 1030). The CFI-I program the prep on this page serves is closed to new applicants — its route is stated below for the candidates already in it.",
+    lead: "This desk's credential has a new shape, so read this before you plan around it: the live application is the NFPA Certified Fire Inspector (CFI, NFPA 1030), and the prep on this page is keyed to it. The closed CFI-I program's route is stated below for the candidates already in it.",
     steps: [
       <>
         <b>New candidates:</b> apply for the Certified Fire Inspector (CFI) through{" "}
@@ -115,7 +117,7 @@ const BOOK: Record<CertSlug, BookData> = {
       </>,
     ],
     btn: { href: "https://www.nfpa.org/for-professionals/certification/cfi-i", label: "NFPA's CFI-I page →" },
-    note: "This desk's bank is built on the published CFI-I blueprint — the credential candidates in the pipeline are finishing now. If you need a retest, NFPA lists it at $249.",
+    note: "This desk's bank is built on the published NFPA 1030 (2024) blueprint — the current CFI exam. Pipeline candidates finishing CFI-I: NFPA lists a retest at $249.",
   },
   emt: {
     lead: "The National Registry runs the gate; Pearson VUE runs the room. In this order:",

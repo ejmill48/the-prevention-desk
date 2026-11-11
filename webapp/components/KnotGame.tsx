@@ -1,80 +1,96 @@
 "use client";
 /**
- * "Name That Knot" — the BUILT game (Advancement lane, Oct 23, 2026),
- * advanced from the staged draft pack in lib/knot-game-draft.ts
- * (Coverage Audit gap G-1). The staging surface
- * (components/KnotGameDraftStaging.tsx) proved the loop offline; this
- * is the full game: start → six identification rounds on the
- * Name-the-Part pattern (shape → name it → why it's used, revealed on
- * the pick) → the bowline step-order round on the shipped Lab order
- * engine (lib/lab-core.ts orderStart/orderAnswer — a wrong tap never
- * advances and never eliminates a step) → a combined readout →
- * run-it-again.
+ * "Name That Knot" — the BUILT game (App lane, Nov 10, 2026), on the
+ * content of record in lib/knot-game-data.ts. Lineage: the draft pack
+ * (lib/knot-game-draft.ts, Coverage Audit gap G-1) whose keys, step
+ * order and use-lines Eric passed at the seat Nov 7, 2026, advanced
+ * here with the art sitting landed — Eric's own rope photographs
+ * (supplied Nov 10, 2026) in place of the draft's placeholder shape
+ * briefs.
  *
- * CONTENT STATUS: every key, step, use-line and picture comes from
- * lib/knot-game-draft.ts, where each item carries draft:true in the
- * data itself. Eric's accuracy pass (keys / steps / use-lines / art)
- * is still owed and is NOT this build — the page wears a DRAFT banner
- * throughout, the art is the pack's abstract placeholder shape briefs
- * (NOT tying diagrams, NOT authoritative knot art), and the game is
- * deliberately NOT wired into the Lab hub, the activity registry, or
- * any product face until that pass lands.
+ * The loop: six knot faces, one at a time. Each face pairs its
+ * photograph(s) with three checks — name it · what it's for · tell
+ * it apart — and every pick reveals the check's full feedback object
+ * (answer · explanation · why it matters · source · retry path)
+ * before the face advances. Then the bowline step-order round on
+ * the shipped Lab order engine (lib/lab-core.ts orderStart /
+ * orderAnswer — a wrong tap never advances and never eliminates a
+ * step), then a combined readout that names every miss by knot and
+ * check. Difficulty scales by content — the tell-it-apart checks
+ * draw their distractors from the nearest look-alike in the set —
+ * never by a timer. There is no timer anywhere in this game.
  *
- * Scoring is the estate's deterministic discipline: the ID rounds run
- * through scoreKnotIdRoundsDraft (same picks in, same result out),
- * misses are named rather than rounded away, and a clean run is
- * recognised as a clean run. Training aid, never an evaluation:
- * nothing here is a grade, a sign-off, or a prediction.
+ * Scoring is the estate's deterministic discipline: scoreKnotGame
+ * is pure (same picks in, same result out), misses are named rather
+ * than rounded away, and a clean run is recognised as a clean run.
+ * Training aid, never an evaluation: nothing here is a grade, a
+ * sign-off, or a prediction.
+ *
+ * SERVING STATE: the route serves HIDDEN behind LAUNCH_HIDDEN_LAB
+ * until the unhide pair lands (this build is the named finish; the
+ * QA graphics cold read at display size is still owed) — the page
+ * wears that state, and this component renders only when the route
+ * is unhidden.
  */
 import { useMemo, useState } from "react";
 import { orderAnswer, orderStart, shuffle, type OrderState } from "@/lib/lab-core";
 import {
-  BOWLINE_ORDER_PACK_DRAFT,
-  DRAFT_KNOTS,
-  scoreKnotIdRoundsDraft,
-} from "@/lib/knot-game-draft";
+  BOWLINE_ORDER_PACK,
+  KNOT_FACES,
+  scoreKnotGame,
+  type KnotCheck,
+} from "@/lib/knot-game-data";
 
-const ROUNDS = DRAFT_KNOTS.map((k) => k.idRound);
-const STEPS = BOWLINE_ORDER_PACK_DRAFT.steps;
+const ALL_CHECKS: KnotCheck[] = KNOT_FACES.flatMap((f) => f.checks);
+const STEPS = BOWLINE_ORDER_PACK.steps;
+const KIND_LABEL: Record<KnotCheck["kind"], string> = {
+  id: "Name it",
+  use: "What it's for",
+  tell: "Tell it apart",
+};
 
-type Phase = "intro" | "id" | "order" | "done";
+type Phase = "intro" | "faces" | "order" | "done";
 
 export default function KnotGame() {
   const [phase, setPhase] = useState<Phase>("intro");
 
-  /* ---- Round 1 — identification ---- */
-  const [ridx, setRidx] = useState(0);
-  const [picks, setPicks] = useState<(number | null)[]>(() => ROUNDS.map(() => null));
-  const idScore = useMemo(
-    () => (phase === "order" || phase === "done" ? scoreKnotIdRoundsDraft(ROUNDS, picks) : null),
+  /* ---- The six faces — three checks each ---- */
+  const [fidx, setFidx] = useState(0);
+  const [cidx, setCidx] = useState(0);
+  const [picks, setPicks] = useState<Record<string, number | null>>(() =>
+    Object.fromEntries(ALL_CHECKS.map((c) => [c.id, null])),
+  );
+  const score = useMemo(
+    () => (phase === "order" || phase === "done" ? scoreKnotGame(KNOT_FACES, picks) : null),
     [phase, picks],
   );
 
-  /* ---- Round 2 — bowline, steps in order (shipped order engine) ---- */
+  /* ---- The bowline, steps in order (shipped order engine) ---- */
   const [st, setSt] = useState<OrderState | null>(null);
-  // The initial order must be PRERENDER-SAFE: an unseeded shuffle here runs
-  // Math.random() during static generation and fails the production build
-  // under cacheComponents (Phase 23 journeys exercise, Oct 23, 2026 — the
-  // games lane's own build was killed by a runtime restart before page
-  // generation, so this never surfaced there). A fixed seed still deals a
-  // scrambled order (never the tying order); "run it again" (below) and
-  // every pick flow re-shuffle with real randomness in event handlers,
-  // which never execute at prerender.
+  // PRERENDER-SAFE initial order: a fixed seed still deals a scrambled
+  // order (never the tying order); "run it again" and the phase change
+  // re-shuffle with real randomness in event handlers, which never
+  // execute at prerender (the Oct 23, 2026 lesson, carried whole).
   const [chipOrder, setChipOrder] = useState<string[]>(() =>
     shuffle(STEPS.map((s) => s.id), () => 0.42),
   );
   const [feed, setFeed] = useState("");
 
-  function pickId(oi: number) {
-    if (picks[ridx] !== null) return;
-    const n = picks.slice();
-    n[ridx] = oi;
-    setPicks(n);
+  const face = KNOT_FACES[fidx];
+  const check = face ? face.checks[cidx] : null;
+  const picked = check ? picks[check.id] : null;
+
+  function pick(oi: number) {
+    if (!check || picks[check.id] !== null) return;
+    setPicks({ ...picks, [check.id]: oi });
   }
 
-  function nextId() {
-    if (ridx + 1 < ROUNDS.length) {
-      setRidx(ridx + 1);
+  function next() {
+    if (cidx + 1 < face.checks.length) {
+      setCidx(cidx + 1);
+    } else if (fidx + 1 < KNOT_FACES.length) {
+      setFidx(fidx + 1);
+      setCidx(0);
     } else {
       setSt(orderStart());
       setChipOrder(shuffle(STEPS.map((s) => s.id)));
@@ -89,10 +105,7 @@ export default function KnotGame() {
     const res = orderAnswer(draft, STEPS, stepId);
     setSt(draft);
     if (res.correct && res.step) {
-      setFeed(
-        "✓ " + res.step.name + " — " + res.step.why +
-        (res.done ? " Sequence complete (DRAFT)." : ""),
-      );
+      setFeed("✓ " + res.step.name + " — " + res.step.why + (res.done ? " Sequence complete." : ""));
     } else if (res.step) {
       const tapped = STEPS.find((s) => s.id === stepId);
       setFeed(
@@ -104,91 +117,111 @@ export default function KnotGame() {
   }
 
   function reset() {
-    setPicks(ROUNDS.map(() => null));
-    setRidx(0);
+    setPicks(Object.fromEntries(ALL_CHECKS.map((c) => [c.id, null])));
+    setFidx(0);
+    setCidx(0);
     setSt(null);
     setChipOrder(shuffle(STEPS.map((s) => s.id)));
     setFeed("");
     setPhase("intro");
   }
 
-  const knot = DRAFT_KNOTS[ridx];
-  const round = ROUNDS[ridx];
-  const picked = picks[ridx];
   const orderDone = !!st && st.i >= STEPS.length;
+  const fb = check && picked !== null ? check.feedback : null;
 
   return (
     <div data-game="name-that-knot">
-      <p role="note" className="locknote">
-        <strong>DRAFT — IN ACCURACY REVIEW.</strong> Every key, step, use-line and picture in
-        this game is a draft placeholder awaiting the Desk&apos;s accuracy pass — nothing here
-        is final, and the pictures are abstract shape briefs, not tying diagrams. The game is
-        a training aid, never an evaluation.
-      </p>
-
       {phase === "intro" && (
         <>
           <h2>How it plays</h2>
           <p style={{ maxWidth: 680, color: "var(--slate)" }}>
-            <b>Round 1 — Name That Knot.</b> Six shapes, one at a time: name the knot, and the
-            why-it&apos;s-used line lands the moment you pick. The working set is the ropes-and-knots
-            bank&apos;s own: bowline, figure-eight family, clove hitch, sheet bend, handcuff knot,
-            and the hoisting set-up.
+            <b>The six faces.</b> One knot at a time, in Eric&apos;s own rope photographs:
+            bowline, figure-eight family, clove hitch, sheet bend, handcuff knot, and the
+            hoisting set-up. Each face asks three things — <b>name it</b>, <b>what it&apos;s
+            for</b>, and <b>tell it apart</b> from its nearest look-alike — and every answer
+            lands with the why, the fireground stakes, and the source.
           </p>
           <p style={{ maxWidth: 680, color: "var(--slate)" }}>
-            <b>Round 2 — The Bowline in Order.</b> The five steps, shuffled: tap them in tying
-            order. A wrong tap never advances the sequence and never eliminates a step — the
-            sequence is still waiting, exactly like the shipped Lab order engine runs it.
+            <b>Then the bowline, in order.</b> The five steps, shuffled: tap them in tying
+            order. A wrong tap never advances the sequence and never eliminates a step —
+            the sequence is still waiting, exactly like the shipped Lab order engine runs it.
+          </p>
+          <p style={{ maxWidth: 680, color: "var(--slate)" }}>
+            No timer. The readout at the end names every miss by knot and check — coverage,
+            not a grade.
           </p>
           <p>
-            <button type="button" className="btn" onClick={() => setPhase("id")}>
-              Start Round 1 →
+            <button type="button" className="btn" style={{ minHeight: 44 }} onClick={() => setPhase("faces")}>
+              Start the six faces →
             </button>
           </p>
         </>
       )}
 
-      {phase === "id" && (
+      {phase === "faces" && face && check && (
         <>
-          <h2>Round 1 — Name That Knot</h2>
+          <h2>{face.name}</h2>
           <p aria-live="polite" style={{ color: "var(--slate)" }}>
-            Knot {ridx + 1} of {ROUNDS.length}
+            Knot {fidx + 1} of {KNOT_FACES.length} · Check {cidx + 1} of {face.checks.length} —{" "}
+            {KIND_LABEL[check.kind]}
+          </p>
+          {face.photos.map((p) => (
+            <figure key={p.src} style={{ margin: "10px 0", maxWidth: 560 }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={p.src}
+                alt={p.alt}
+                style={{ width: "100%", height: "auto", display: "block", borderRadius: 10, border: "1.5px solid #c9d2db" }}
+              />
+              <figcaption style={{ fontSize: ".85rem", color: "var(--slate)", marginTop: 6 }}>{p.caption}</figcaption>
+            </figure>
+          ))}
+          <p style={{ maxWidth: 680 }}>
+            <b>Key:</b> {face.keyLine}
           </p>
           <fieldset>
-            <legend>{round.prompt}</legend>
-            <svg
-              viewBox={knot.art.svgViewBox}
-              width="120"
-              height="120"
-              role="img"
-              aria-label={knot.art.shapeDescription}
-              dangerouslySetInnerHTML={{ __html: knot.art.svgSketch }}
-            />
-            <p style={{ maxWidth: 680, color: "var(--slate)" }}>{knot.art.shapeDescription}</p>
-            <p style={{ maxWidth: 680, fontSize: ".85rem", color: "var(--slate)" }}>{knot.art.note}</p>
+            <legend>{check.prompt}</legend>
             <div className="opts">
-              {round.options.map((o, oi) => (
+              {check.options.map((o, oi) => (
                 <button
                   key={oi}
                   type="button"
-                  className={picked === oi ? "optbtn picked" : "optbtn"}
+                  className={
+                    "optbtn" +
+                    (picked === oi ? " picked" : "") +
+                    (picked !== null && oi === check.answerIndex ? " right" : "") +
+                    (picked !== null && picked === oi && oi !== check.answerIndex ? " wrong" : "")
+                  }
                   disabled={picked !== null}
                   aria-pressed={picked === oi}
-                  onClick={() => pickId(oi)}
+                  onClick={() => pick(oi)}
                 >
                   {o}
                 </button>
               ))}
             </div>
-            {picked !== null && (
+            {fb && (
               <>
-                <p role="status" aria-live="polite">
-                  {picked === round.answerIndex ? "✓ Named it. " : "✗ Not that one. "}
-                  {round.whyDraft}
-                </p>
+                <div role="status" aria-live="polite" style={{ maxWidth: 680 }}>
+                  <p>
+                    {picked === check.answerIndex ? "✓ " : "✗ Not that one. "}
+                    <b>{fb.answer}</b>
+                  </p>
+                  <p>{fb.explanation}</p>
+                  <p>
+                    <b>Why it matters:</b> {fb.why}
+                  </p>
+                  <p style={{ fontSize: ".85rem", color: "var(--slate)" }}>
+                    Source: {fb.source}. {fb.retry}
+                  </p>
+                </div>
                 <p>
-                  <button type="button" className="btn" onClick={nextId}>
-                    {ridx + 1 < ROUNDS.length ? "Next knot →" : "Finish Round 1 — to the bowline →"}
+                  <button type="button" className="btn" style={{ minHeight: 44 }} onClick={next}>
+                    {cidx + 1 < face.checks.length
+                      ? "Next check →"
+                      : fidx + 1 < KNOT_FACES.length
+                        ? "Next knot →"
+                        : "Finish the faces — to the bowline →"}
                   </button>
                 </p>
               </>
@@ -197,18 +230,20 @@ export default function KnotGame() {
         </>
       )}
 
-      {(phase === "order" || phase === "done") && idScore && (
+      {(phase === "order" || phase === "done") && score && (
         <p role="status" style={{ maxWidth: 680 }}>
-          <b>Round 1 readout (DRAFT):</b> {idScore.right} of {idScore.total} named.{" "}
-          {idScore.clean
-            ? "Clean run — every knot named first try."
-            : "Misses: " + idScore.misses.join(", ") + " — each one's why-line is worth a second look."}
+          <b>Faces readout:</b> {score.right} of {score.total} checks — name it {score.byKind.id.right}/
+          {score.byKind.id.total} · what it&apos;s for {score.byKind.use.right}/{score.byKind.use.total} ·
+          tell it apart {score.byKind.tell.right}/{score.byKind.tell.total}.{" "}
+          {score.clean
+            ? "Clean run — every check named first try."
+            : "Misses: " + score.misses.map((m) => m.label).join(" · ") + " — each one's reveal is worth a second look."}
         </p>
       )}
 
       {phase === "order" && st && (
         <>
-          <h2>Round 2 — Bowline, steps in order (DRAFT)</h2>
+          <h2>The Bowline, Steps in Order</h2>
           <p aria-live="polite" style={{ color: "var(--slate)" }}>
             Step {Math.min(st.i + 1, STEPS.length)} of {STEPS.length} — what comes next?
           </p>
@@ -222,6 +257,7 @@ export default function KnotGame() {
                   key={sid}
                   type="button"
                   className="btn alt"
+                  style={{ minHeight: 44 }}
                   disabled={placed}
                   onClick={() => answerOrder(sid)}
                 >
@@ -233,12 +269,12 @@ export default function KnotGame() {
         </>
       )}
 
-      {phase === "done" && st && idScore && (
+      {phase === "done" && st && score && (
         <>
           <h2>Readout</h2>
           <p style={{ maxWidth: 680 }}>
-            <b>Identification:</b> {idScore.right} of {idScore.total} named
-            {idScore.clean ? " — clean run." : " — misses on " + idScore.misses.join(", ") + "."}
+            <b>The six faces:</b> {score.right} of {score.total} checks named
+            {score.clean ? " — clean run." : " — misses on " + score.misses.map((m) => m.label).join(" · ") + "."}
           </p>
           <p style={{ maxWidth: 680 }}>
             <b>Bowline sequence:</b>{" "}
@@ -247,12 +283,12 @@ export default function KnotGame() {
               : "complete — " + st.misses.length + " step(s) needed a second look."}
           </p>
           <p style={{ maxWidth: 680, color: "var(--slate)" }}>
-            That is coverage, not a grade — the Desk&apos;s Lab rule. The knot content itself
-            stays DRAFT until the accuracy pass; what this readout grades is only whether the
-            game ran.
+            That is coverage, not a grade — the Desk&apos;s Lab rule. The knot content keys to the
+            Firefighter I ropes-and-knots bank (Area 11), and the photographs are Eric&apos;s own
+            rope, shot for this game.
           </p>
           <p>
-            <button type="button" className="btn" onClick={reset}>
+            <button type="button" className="btn" style={{ minHeight: 44 }} onClick={reset}>
               Run it again
             </button>
           </p>

@@ -53,6 +53,13 @@ export default function GateCircuit({ circuit }: { circuit: LabCircuit }) {
    * pattern from LabLabeling's runRef / LabSequencer's stRef). */
   const stRef = useRef<CircuitState | null>(null);
   function setStSync(next: CircuitState | null) { stRef.current = next; setSt(next); }
+  /* recallRef mirrors the exit-test state synchronously on every write
+   * (setRecallSync is the ONLY writer), so answerRecall composes from
+   * the CURRENT round even when two picks land inside one JS task —
+   * the second pick reads the first pick's write, not the render-scope
+   * snapshot (stale-closure cure, §6 register; same pattern as stRef). */
+  const recallRef = useRef<Recall | null>(null);
+  function setRecallSync(next: Recall | null) { recallRef.current = next; setRecall(next); }
   const gates = circuit.gates;
   const gateByName: Record<string, (typeof gates)[number]> = {};
   gates.forEach((g) => { gateByName[g.name] = g; });
@@ -71,7 +78,7 @@ export default function GateCircuit({ circuit }: { circuit: LabCircuit }) {
     } else setFeed("");
     setStSync(s);
     setNames(shuffle(gates.map((g) => g.name)));
-    setRecall(null); setCloser(null); setCloserDone(null);
+    setRecallSync(null); setCloser(null); setCloserDone(null);
     setPhase("run");
   }
   function answerGate(n: string) {
@@ -115,20 +122,21 @@ export default function GateCircuit({ circuit }: { circuit: LabCircuit }) {
     setPhase("done");
   }
   function startRecall() {
-    setRecall({ order: shuffle(gates.map((g) => g.id)), i: 0, entries: [], names: shuffle(gates.map((g) => g.name)) });
+    setRecallSync({ order: shuffle(gates.map((g) => g.id)), i: 0, entries: [], names: shuffle(gates.map((g) => g.name)) });
     setFeed("");
     setPhase("recall");
   }
   function answerRecall(n: string) {
-    if (!recall) return;
-    const gid = recall.order[recall.i];
+    const cur = recallRef.current;
+    if (!cur) return;
+    const gid = cur.order[cur.i];
     const gate = gates.find((g) => g.id === gid)!;
     const ok = n === gate.name;
     if (ok) queueClear(circuit.id + ":" + gid); else queueAdd(circuit.id + ":" + gid, circuit.domain);
     setFeed(ok ? "✓ " + n + " — " + gate.fn : "That's the " + n + ". The marked gate is the " + gate.name + " — " + gate.fn);
-    const entries = [...recall.entries, { id: gid, ok }];
-    if (recall.i + 1 >= recall.order.length) { setRecall({ ...recall, entries }); setPhase("recallDone"); }
-    else setRecall({ order: recall.order, i: recall.i + 1, entries, names: shuffle(gates.map((g) => g.name)) });
+    const entries = [...cur.entries, { id: gid, ok }];
+    if (cur.i + 1 >= cur.order.length) { setRecallSync({ ...cur, entries }); setPhase("recallDone"); }
+    else setRecallSync({ order: cur.order, i: cur.i + 1, entries, names: shuffle(gates.map((g) => g.name)) });
   }
   function startCloser() { setCloser({ picks: [], i: 0, locked: false }); setCloserDone(null); }
   function closerPick(i: number) {
@@ -154,11 +162,19 @@ export default function GateCircuit({ circuit }: { circuit: LabCircuit }) {
   const layout = phase === "recall" || phase === "recallDone" ? 2 : 1;
   const activeIdx = phase === "run" && st ? st.i
     : (phase === "recall" && recall) ? gates.findIndex((g) => g.id === recall.order[recall.i]) : -1;
+  /* The flip (charged circuits only — circuit.flipGate): the blood
+   * packet runs oxygen-poor (blue) until the flip gate opens, then
+   * oxygen-rich (red) — the demo form's state change, on the token
+   * and the opened dots. Circuits without a flipGate ride ember. */
+  const flipIdx = circuit.flipGate ? gates.findIndex((g) => g.id === circuit.flipGate) : -1;
+  const flipped = flipIdx >= 0 && ((phase === "run" && st ? st.i > flipIdx : false) || phase === "done"
+    || ((phase === "recall" || phase === "recallDone") && recall ? recall.entries.some((e) => e.id === circuit.flipGate && e.ok) : false));
   const litIds = phase === "run" && st ? gates.slice(0, st.i).map((g) => g.id)
     : phase === "done" ? gates.map((g) => g.id)
     : (phase === "recall" || phase === "recallDone") && recall ? recall.entries.filter((e) => e.ok).map((e) => e.id) : [];
   const pts = gates.map((g) => (layout === 2 ? [g.x2, g.y2] : [g.x, g.y]));
   const pathD = "M" + pts.map((p) => p[0] + " " + p[1]).join(" L");
+  const art = layout === 2 ? circuit.art2 : circuit.art;
   const recallScore = phase === "recallDone" && recall ? scoreNameRun(recall.entries) : null;
 
   return (
@@ -176,17 +192,21 @@ export default function GateCircuit({ circuit }: { circuit: LabCircuit }) {
 
       <div className="labstage labcircuit" style={{ aspectRatio: "400 / 260" }}>
         <div className="labinner">
+          {art && (
+            // eslint-disable-next-line @next/next/no-img-element -- circuit diagram of record, seated as the stage background (CD build note, Nov 8, 2026)
+            <img className="labart" src={art} alt="" aria-hidden="true" />
+          )}
           <svg viewBox="0 0 400 260" aria-hidden="true">
             <path d={pathD} fill="none" stroke="#5A6570" strokeWidth="3" strokeDasharray="7 6" />
           </svg>
           {gates.map((g, i) => (
             <span key={g.id} className="labhot labgate" aria-hidden="true"
               style={{ left: `${(pts[i][0] / 400) * 100}%`, top: `${(pts[i][1] / 260) * 100}%` }}>
-              <span className={"labdot" + (litIds.includes(g.id) ? " found" : "") + (i === activeIdx ? " target" : "")} />
+              <span className={"labdot" + (litIds.includes(g.id) ? " found" : "") + (circuit.flipGate && litIds.includes(g.id) ? (flipIdx >= 0 && i > flipIdx ? " rich" : " poor") : "") + (i === activeIdx ? " target" : "")} />
             </span>
           ))}
           {activeIdx >= 0 && (
-            <div className="labtoken" style={{ left: `${(pts[activeIdx][0] / 400) * 100}%`, top: `${(pts[activeIdx][1] / 260) * 100}%` }} />
+            <div className={"labtoken" + (circuit.flipGate ? (flipped ? " rich" : " poor") : "")} style={{ left: `${(pts[activeIdx][0] / 400) * 100}%`, top: `${(pts[activeIdx][1] / 260) * 100}%` }} />
           )}
         </div>
       </div>

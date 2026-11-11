@@ -64,6 +64,17 @@ export default function LabLabeling({ pack }: { pack: LabPack }) {
   const leftRef = useRef(90);
   const runRef = useRef<DrillState | null>(null);
   const modeRef = useRef<Mode>("learn");
+  /* nameRunRef / closerRef mirror the name-run and closer state
+   * synchronously on every write (written by setNameRunSync /
+   * setCloserSync — the ONLY writers), so answerName / closerPick
+   * compose from the CURRENT run even when two picks land inside one
+   * JS task: the second pick reads the first pick's write instead of
+   * the render-scope snapshot it closed over (stale-closure cure,
+   * §6 register — the estate pattern from runRef above). */
+  const nameRunRef = useRef<NameRun | null>(null);
+  const closerRef = useRef<CloserState | null>(null);
+  function setNameRunSync(next: NameRun | null) { nameRunRef.current = next; setNameRun(next); }
+  function setCloserSync(next: CloserState | null) { closerRef.current = next; setCloser(next); }
 
   const vb = pack.vb.split(/\s+/).map(Number);
   const parts = pack.parts || [];
@@ -87,13 +98,13 @@ export default function LabLabeling({ pack }: { pack: LabPack }) {
   function setMode(m: Mode) {
     stopTimer(); setTimedLeft(null);
     modeRef.current = m;
-    setRun(null); setNameRun(null);
-    setCloser(null); setCloserDone(null); setSummary(null); setLearnSel(null); setFeed("");
+    setRun(null); setNameRunSync(null);
+    setCloserSync(null); setCloserDone(null); setSummary(null); setLearnSel(null); setFeed("");
     setModeState(m);
     if (m === "learn") setSegId("all");
     if (m === "drill" || m === "timed") {
       const saved = lsGet<{ mode: Mode; run: DrillState } | null>(LS_RUN + ":" + pack.id, null);
-      let ids = parts.map((p) => p.id);
+      let ids = parts.filter((p) => !p.nopin).map((p) => p.id);
       if (m === "timed") ids = shuffle(ids).slice(0, 10);
       if (saved && saved.mode === m && saved.run && saved.run.queue.length) {
         setRun(saved.run);
@@ -120,11 +131,12 @@ export default function LabLabeling({ pack }: { pack: LabPack }) {
     const ordered = shuffle(ids);
     const front = due.filter((id) => ordered.includes(id));
     const order = front.concat(ordered.filter((id) => !front.includes(id)));
-    setNameRun({ kind, order, i: 0, entries: [], hintUsed: false, wrongHere: 0, names: shuffle(parts.map((x) => x.name)) });
+    setNameRunSync({ kind, order, i: 0, entries: [], hintUsed: false, wrongHere: 0, names: shuffle(parts.map((x) => x.name)) });
   }
   function answerName(n: string) {
-    if (!nameRun) return;
-    const nr: NameRun = { ...nameRun, entries: nameRun.entries.slice(), names: nameRun.names };
+    const cur = nameRunRef.current;
+    if (!cur) return;
+    const nr: NameRun = { ...cur, entries: cur.entries.slice(), names: cur.names };
     const p = partById[nr.order[nr.i]];
     if (n === p.name) {
       nr.entries.push({ id: p.id, ok: true, hint: nr.hintUsed });
@@ -135,7 +147,7 @@ export default function LabLabeling({ pack }: { pack: LabPack }) {
       nr.wrongHere++;
       if (nr.wrongHere === 1) {
         setFeed("Not that one — that's the " + n + ". Try again; a wrong name stays on the table here, the way it does on the job.");
-        setNameRun(nr);
+        setNameRunSync(nr);
       } else {
         nr.entries.push({ id: p.id, ok: false, hint: nr.hintUsed });
         queueAdd(pack.id + ":" + p.id, pack.domain);
@@ -146,8 +158,8 @@ export default function LabLabeling({ pack }: { pack: LabPack }) {
   }
   function advanceName(nr: NameRun) {
     nr.i++; nr.hintUsed = false; nr.wrongHere = 0;
-    if (nr.i >= nr.order.length) { setNameRun(null); finishNameRun(nr); }
-    else { nr.names = shuffle(parts.map((x) => x.name)); setNameRun(nr); }
+    if (nr.i >= nr.order.length) { setNameRunSync(null); finishNameRun(nr); }
+    else { nr.names = shuffle(parts.map((x) => x.name)); setNameRunSync(nr); }
   }
   function finishNameRun(nr: NameRun) {
     const sc = scoreNameRun(nr.entries);
@@ -231,7 +243,7 @@ export default function LabLabeling({ pack }: { pack: LabPack }) {
     const r0 = runRef.current;
     const misses = r0 ? r0.misses.length : 0;
     lsSet(LS_RUN + ":" + pack.id, null);
-    const total = parts.length;
+    const total = parts.filter((p) => !p.nopin).length;
     if (modeRef.current === "timed") {
       const found = r0 ? r0.found.length : 0;
       const r = recGet(pack.id);
@@ -251,22 +263,31 @@ export default function LabLabeling({ pack }: { pack: LabPack }) {
     setRun(null);
   }
 
-  function startCloser() { setSummary(null); setLearnSel(null); setCloserDone(null); setCloser({ picks: [], i: 0, locked: false }); }
+  function startCloser() { setSummary(null); setLearnSel(null); setCloserDone(null); setCloserSync({ picks: [], i: 0, locked: false }); }
   function closerPick(i: number) {
-    if (!closer || closer.locked) return;
-    const picks = closer.picks.slice(); picks[closer.i] = i;
-    setCloser({ ...closer, picks, locked: true });
-    const q = pack.closer[closer.i];
+    const cur = closerRef.current;
+    if (!cur || cur.locked) return;
+    const picks = cur.picks.slice(); picks[cur.i] = i;
+    setCloserSync({ ...cur, picks, locked: true });
+    const q = pack.closer[cur.i];
     setFeed((i === q.a ? "Correct. " : "Not quite. ") + q.n);
   }
+  /* The closer option buttons carry their index on the element, so
+   * this handler is referenced (never inlined) in JSX; the pick itself
+   * still reads the closer mirror synchronously at click time. */
+  function closerPickFromEvent(e: ReactMouseEvent<HTMLButtonElement>) {
+    const i = Number(e.currentTarget.dataset.i);
+    if (Number.isInteger(i) && i >= 0) closerPick(i);
+  }
   function closerNext() {
-    if (!closer) return;
+    const cur = closerRef.current;
+    if (!cur) return;
     setFeed("");
-    if (closer.i + 1 < pack.closer.length) setCloser({ picks: closer.picks, i: closer.i + 1, locked: false });
+    if (cur.i + 1 < pack.closer.length) setCloserSync({ picks: cur.picks, i: cur.i + 1, locked: false });
     else {
-      const sc = scoreCloser(pack.closer, closer.picks);
+      const sc = scoreCloser(pack.closer, cur.picks);
       sc.misses.forEach((mi) => queueAdd("closer:" + pack.domain + ":" + mi, pack.domain));
-      setCloser(null);
+      setCloserSync(null);
       setCloserDone({ right: sc.right, total: sc.total, misses: sc.misses.length });
     }
   }
@@ -318,15 +339,33 @@ export default function LabLabeling({ pack }: { pack: LabPack }) {
         </div>
       )}
 
+      {mode === "learn" && parts.some((p) => p.nopin) && (
+        <div className="labsegs" role="group" aria-label="Parts taught in text">
+          <span className="labseg" aria-hidden="true">Taught in text:</span>
+          {parts.filter((p) => p.nopin).map((p) => (
+            <button key={p.id} type="button" className={"labseg" + (learnSel === p.id ? " on" : "")}
+              onClick={() => { setLearnSel(p.id); setSummary(null); }}>{p.name}</button>
+          ))}
+        </div>
+      )}
+
       <div className="labstage" style={{ aspectRatio: `${vb[2]} / ${vb[3]}` }}>
         <div className="labinner" style={frameStyle}>
           <svg viewBox={pack.vb} role="img" aria-label={pack.title + " diagram"} dangerouslySetInnerHTML={{ __html: pack.art }} />
-          {parts.map((p) => (
+          {parts.filter((p) => !p.nopin).map((p) => (
             <button key={p.id} type="button" className="labhot"
               style={{ left: `${(p.x / vb[2]) * 100}%`, top: `${(p.y / vb[3]) * 100}%` }}
-              aria-label={mode === "learn" ? p.name : mode === "drill" || mode === "timed" ? "Part marker" : "Highlighted part"}
+              aria-label={mode === "learn" ? p.name : mode === "drill" || mode === "timed" ? "Part marker" : "The marked part"}
               onClick={(e) => onHotPress(p.id, e)}>
-              <span className={"labdot" + (run && run.found.includes(p.id) ? " found" : "") + (targetId === p.id ? " target" : "")} />
+              {/* NO ANSWER CUES (Eric's rule, Nov 6, 2026 — "When you
+                  do the drill one it points you the answer by
+                  blinking."): Drill and Timed NEVER mark the target —
+                  the prompt names the part, the learner finds it, and
+                  feedback comes after the attempt. Recall's marked
+                  part is the QUESTION (name this part), so it carries
+                  the static "asked" marker — no blink, no pulse, no
+                  glow. Learn teaches and may highlight freely. */}
+              <span className={"labdot" + (run && run.found.includes(p.id) ? " found" : "") + (mode === "recall" && targetId === p.id ? " asked" : "")} />
             </button>
           ))}
         </div>
@@ -343,7 +382,7 @@ export default function LabLabeling({ pack }: { pack: LabPack }) {
             ))}
           </div>
           <button type="button" className="gbtn alt"
-            onClick={() => { if (nameRun) { setNameRun({ ...nameRun, hintUsed: true }); setFeed("Hint: " + partById[nameRun.order[nameRun.i]].fn); } }}>
+            onClick={() => { const cur = nameRunRef.current; if (cur) { setNameRunSync({ ...cur, hintUsed: true }); setFeed("Hint: " + partById[cur.order[cur.i]].fn); } }}>
             Hint — its job, not its name
           </button>
         </div>
@@ -373,9 +412,9 @@ export default function LabLabeling({ pack }: { pack: LabPack }) {
             <p>{q.q}</p>
             <div className="opts">
               {q.o.map((o, i) => (
-                <button key={i} type="button"
+                <button key={i} type="button" data-i={i}
                   className={"optbtn" + (closer.locked ? (i === q.a ? " right" : closer.picks[closer.i] === i ? " wrong" : "") : "")}
-                  disabled={closer.locked} onClick={() => closerPick(i)}>{o}</button>
+                  disabled={closer.locked} onClick={closerPickFromEvent}>{o}</button>
               ))}
             </div>
             {closer.locked && (

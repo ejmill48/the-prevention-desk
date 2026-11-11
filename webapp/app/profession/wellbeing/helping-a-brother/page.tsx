@@ -43,7 +43,7 @@ export default function HelpingABrotherPage() {
       <nav aria-label="Breadcrumb">
         <p style={{ color: "var(--slate)", fontSize: ".9rem" }}>
           <Link href="/profession">The Profession</Link> ›{" "}
-          <Link href="/profession/wellbeing">Mental Health Briefing</Link> ›{" "}
+          <Link href="/profession/wellbeing">Mental Health Debriefing</Link> ›{" "}
           <span aria-current="page">Brother/Sister</span>
         </p>
       </nav>
@@ -149,7 +149,7 @@ export default function HelpingABrotherPage() {
           </p>
           <p className="crisis-num" style={{ fontSize: "1.15rem" }}>
             <b>988</b> — call or text <b><a href="tel:988">988</a></b> ·{" "}
-            <b>Safe Call Now</b> — <b><a href="tel:+12064593020">(206) 459-3020</a></b>,
+            <b>Responder Health</b> — <b><a href="tel:+12532433701">(253) 243-3701</a></b>,
             staffed by first responders · the full set, full-size, is on{" "}
             <Link href="/profession/wellbeing/help-now">Help Now</Link>.
           </p>

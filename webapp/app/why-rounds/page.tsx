@@ -60,7 +60,7 @@ async function SetGate() {
   if (!access.user) {
     return (
       <div className="locknote">
-        🔒 The Why Rounds study set is member content — twelve EMT questions with the full why layer, free with a
+        🔒 The Why Round study set is member content — twelve EMT questions with the full why layer, free with a
         member account. (Four of the twelve also ride the free EMT sample, why layer included.)
         <br />
         <Link className="btn" href="/signup" style={{ marginTop: 12 }}>

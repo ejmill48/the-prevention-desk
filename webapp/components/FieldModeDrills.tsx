@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { PublicDrill } from "@/lib/fieldmode";
 
 /**
@@ -54,11 +54,11 @@ export default function FieldModeDrills({
   const done = index >= drills.length;
 
   useEffect(() => {
-    // The clock starts when the first situation lands on screen. On
-    // later drills the Next button restarts it (and clears the verdict
-    // and error) in the click itself — the event that causes the change.
+    // The clock starts when the situation lands on screen.
     startedAt.current = performance.now();
-  }, []);
+    setCurrent(null);
+    setError(null);
+  }, [index]);
 
   async function answer(choice: number) {
     if (!drill || current || busy) return;
@@ -89,10 +89,6 @@ export default function FieldModeDrills({
     } finally {
       setBusy(false);
     }
-  }
-
-  function handleChoice(e: ReactMouseEvent<HTMLButtonElement>) {
-    void answer(Number(e.currentTarget.dataset.choice));
   }
 
   if (done) {
@@ -146,8 +142,7 @@ export default function FieldModeDrills({
             <button
               type="button"
               disabled={busy || current !== null}
-              data-choice={i}
-              onClick={handleChoice}
+              onClick={() => answer(i)}
             >
               {option}
             </button>
@@ -179,18 +174,7 @@ export default function FieldModeDrills({
             .
           </p>
           <p>
-            <button
-              type="button"
-              onClick={() => {
-                // The next situation starts clean: the previous verdict
-                // and error clear and the clock restarts here, in the
-                // event itself, rather than in an effect after the fact.
-                setCurrent(null);
-                setError(null);
-                startedAt.current = performance.now();
-                setIndex((i) => i + 1);
-              }}
-            >
+            <button type="button" onClick={() => setIndex((i) => i + 1)}>
               {index + 1 >= drills.length ? "Close the set" : "Next drill"}
             </button>
           </p>

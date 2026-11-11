@@ -4,9 +4,10 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useAuth } from "@/lib/auth";
 import { checkoutConfigProblem, giftBuyAction } from "@/lib/checkout";
-import { isGiftableProduct } from "@/lib/gifts";
+import { giftRowCondition, isGiftableProduct } from "@/lib/gifts";
+import { ladderRung } from "@/lib/entitlements";
 import { pdEvent } from "@/lib/analytics";
-import { PRODUCTS, money } from "@/lib/products";
+import { PRODUCTS } from "@/lib/products";
 import { authHref } from "@/lib/returnTo";
 
 /**
@@ -18,12 +19,37 @@ import { authHref } from "@/lib/returnTo";
  *  - "recipient" — the recipient gate: name + a valid email that
  *    isn't the purchaser's own; the reason shows in plain words.
  *  - "checkout" — the hosted checkout URL (which never carries a
- *    discount code; the price shown is the shelf price, always).
+ *    discount code). No price prints anywhere on this form (Eric's
+ *    ruling, Oct 29, 2026: "No reason to tell a price on a gift") —
+ *    the picker names products only, the buttons name the gift only,
+ *    and the amount is told only at the hosted checkout step itself.
  *  - "note" — checkout unconfigured: the honest launch state, the
  *    same one every buy surface shows until the sitting.
+ *  - "window" — before the ruled opening (Nov 15, 2026): the buy
+ *    action itself refuses (lib/checkout's GIFT_OPENING fence, QA's
+ *    L2 pin, Nov 6, 2026); the form shows the opening date, and no
+ *    surrounding posture can turn this button into a checkout.
  * The purchaser's own library is never consulted here: owning a
  * product yourself doesn't change a gift of it, and a gift grants
  * the purchaser nothing.
+ *
+ * The attestation (S-1, RULED Nov 8, 2026 — the G-7 substance
+ * IS the attestation: a personal gift for one person, for their
+ * own study · not a department purchase · not a resale · the
+ * Desk emails the gift to the recipient · a false attestation
+ * voids the gift) is a checkbox in this form, ticked before
+ * paying: while the action is a checkout and the box is
+ * unticked, the pay control is a button that explains the
+ * gate instead of the checkout link — the buyer cannot pay
+ * without ticking it (Slippy's v2 build, merged Nov 8, 2026).
+ *
+ * Pricing Simplification Move 2 (Oct 28, 2026): owner-ladder rungs
+ * are NOT offered on this public form — a rung's price is an owner
+ * price, and the recipient's ownership (what the ladder judges)
+ * cannot be proven at a public form. The rungs stay giftable in
+ * the grant machinery (lib/gifts.ts isGiftableProduct + the
+ * ladder fence judge a rung gift exactly as before); this form
+ * simply never prints or offers one.
  */
 const RECIPIENT_REASONS: Record<string, string> = {
   recipient_name_missing: "Add the recipient's name — a gift is named for one person.",
@@ -34,18 +60,29 @@ const RECIPIENT_REASONS: Record<string, string> = {
 
 export default function GiftForm() {
   const { user, ready } = useAuth();
-  const giftable = useMemo(() => PRODUCTS.filter((p) => isGiftableProduct(p.slug)), []);
+  const giftable = useMemo(
+    () => PRODUCTS.filter((p) => isGiftableProduct(p.slug) && !ladderRung(p.slug)),
+    [],
+  );
   const [slug, setSlug] = useState(giftable[0]?.slug ?? "");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [attested, setAttested] = useState(false);
+  const [showAttestNote, setShowAttestNote] = useState(false);
   const [showNote, setShowNote] = useState(false);
 
   if (!ready) return <span className="btn btn-wait" aria-hidden="true">…</span>;
 
   const product = giftable.find((p) => p.slug === slug) ?? giftable[0];
   if (!product) return null;
+  // A gift row's printed condition, in the package card's own words
+  // (Eric's ruling, Nov 10, 2026): the HazMat gift prints its
+  // Technician condition — Awareness + Operations now, Technician
+  // when its packet seats — exactly as the package card prints it.
+  const condition = giftRowCondition(product.slug);
 
-  const action = giftBuyAction(product.slug, user, { name, email });
+  const action = giftBuyAction(product.slug, user, { name, email }, message);
   const configProblem = action.kind === "note" ? checkoutConfigProblem() : null;
   const here = typeof window !== "undefined" ? window.location.pathname : null;
 
@@ -62,11 +99,14 @@ export default function GiftForm() {
         >
           {giftable.map((p) => (
             <option key={p.slug} value={p.slug}>
-              {p.name} — {money(p.price)}
+              {p.name}
             </option>
           ))}
         </select>
       </label>
+      {condition ? (
+        <p style={{ margin: 0, fontSize: "0.92em", opacity: 0.85 }}>{condition}</p>
+      ) : null}
       <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
         <span>Recipient&apos;s name</span>
         <input
@@ -87,6 +127,33 @@ export default function GiftForm() {
           autoComplete="off"
         />
       </label>
+      <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+        <span>
+          A note for them <span style={{ opacity: 0.75 }}>(optional — it rides inside the email they get)</span>
+        </span>
+        <textarea
+          value={message}
+          onChange={(e) => setMessage(e.target.value.slice(0, 500))}
+          placeholder="For the academy, for the promotion — whatever this is for."
+          rows={3}
+          maxLength={500}
+          autoComplete="off"
+        />
+      </label>
+
+      <label style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
+        <input
+          type="checkbox"
+          checked={attested}
+          onChange={(e) => setAttested(e.target.checked)}
+          aria-label="Gift attestation"
+        />
+        <span>
+          I attest that this gift is a personal gift for one person, for their own study — not a
+          department purchase, not a resale — and that the Desk emails the gift to the recipient.
+          A false attestation voids the gift.
+        </span>
+      </label>
 
       {action.kind === "recipient" && (
         <p className="checkout-note" role="note">
@@ -94,17 +161,36 @@ export default function GiftForm() {
         </p>
       )}
 
+      {showAttestNote && !attested && action.kind === "checkout" && (
+        <p className="checkout-note" role="note">
+          Tick the attestation box above before paying — a gift can&apos;t be bought without it.
+        </p>
+      )}
+
       {action.kind === "checkout" ? (
-        <a
-          className="btn"
-          href={action.url}
-          onClick={() => {
-            pdEvent("gift-click", product.slug);
-            pdEvent("checkout-start", product.slug);
-          }}
-        >
-          Give {product.name} — {money(product.price)}
-        </a>
+        attested ? (
+          <a
+            className="btn"
+            href={action.url}
+            onClick={() => {
+              pdEvent("gift-click", product.slug);
+              pdEvent("checkout-start", product.slug);
+            }}
+          >
+            Give {product.name}
+          </a>
+        ) : (
+          <button
+            type="button"
+            className="btn"
+            onClick={() => {
+              pdEvent("gift-click", product.slug);
+              setShowAttestNote(true);
+            }}
+          >
+            Give {product.name}
+          </button>
+        )
       ) : action.kind === "account" ? (
         <>
           <Link
@@ -129,7 +215,7 @@ export default function GiftForm() {
             setShowNote((s) => !s);
           }}
         >
-          Give {product.name} — {money(product.price)}
+          Give {product.name}
         </button>
       )}
       {showNote && action.kind === "note" && configProblem && (
@@ -143,6 +229,13 @@ export default function GiftForm() {
         <span className="checkout-note" role="note">
           Gift checkout opens the day the store launches — payments activate at the launch
           sitting, and a gift lands in the recipient&apos;s account the moment it&apos;s paid.
+        </span>
+      )}
+      {showNote && action.kind === "window" && (
+        <span className="checkout-note" role="note">
+          Gifting opens November 15, 2026 — that date is built into the buy action itself,
+          so this button can&apos;t complete a gift before then, whatever else opens.
+          Come back on the 15th and it will take you straight to checkout.
         </span>
       )}
       <p className="checkout-note" role="note">

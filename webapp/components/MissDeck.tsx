@@ -349,8 +349,14 @@ export default function MissDeck() {
             — work the pile above.
           </p>
         )}
+        {/* J-8 (Master List Entry 3088): the autopsy's tutor door is the
+            canonical member door — ProfileDoorLink's knock opens the
+            Dispatch box in place on every MissDeck surface (/profile ·
+            /profile/progress · /flashcards). The bare "#ask-the-desk"
+            fragment it replaces named the profile embed, whose mount the
+            My Career doors build removed. */}
         {openSnap && (
-          <RunAutopsy snap={openSnap.snap} full cert={openSnap.cert} tutorHref="#ask-the-desk" />
+          <RunAutopsy snap={openSnap.snap} full cert={openSnap.cert} tutorHref="/profile#ask-the-desk" />
         )}
       </div>
     </section>

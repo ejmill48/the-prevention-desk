@@ -101,10 +101,10 @@ export default function PracticeApplicationPage() {
         <div className="card" style={{ marginTop: 24 }}>
           <h3>The process guidance is public today</h3>
           <p className="sample-cta">
-            <Link href="/profession/success/hiring-road/application">🚪 The Application room →</Link>
+            <Link href="/profile/success/hiring-road/application">🚪 The Application room →</Link>
           </p>
           <p className="sample-cta">
-            <Link href="/profession/success/hiring-road">🛣️ The Road In →</Link>
+            <Link href="/profile/success/hiring-road">🛣️ The Road In →</Link>
           </p>
         </div>
       </section>
@@ -435,10 +435,10 @@ export default function PracticeApplicationPage() {
           <Link href="/profile/resume">📄 Resume Builder →</Link>
         </p>
         <p className="sample-cta">
-          <Link href="/profession/success/hiring-road/application">🚪 The Application room →</Link>
+          <Link href="/profile/success/hiring-road/application">🚪 The Application room →</Link>
         </p>
         <p className="sample-cta">
-          <Link href="/profession/success/hiring-road/background-investigation">🕵️ The Background room →</Link>
+          <Link href="/profile/success/hiring-road/background-investigation">🕵️ The Background room →</Link>
         </p>
         <p className="sample-cta">
           <Link href="/profile">👤 Back to My Career →</Link>

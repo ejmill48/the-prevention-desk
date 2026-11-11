@@ -60,10 +60,11 @@ export default function OralBoardRecorder() {
   const [draft, setDraft] = useState("");
   const [savedEntry, setSavedEntry] = useState<RecordingEntry | null>(null);
   const [denied, setDenied] = useState(false);
-  // Render mirror of blobUrlRef: the ref keeps the revoke bookkeeping;
-  // this state carries the same value to the playback block's render.
-  // The two write points (finishTake, discardTake) set both in the same
-  // breath, alongside the phase change that renders the block.
+  /* The held take's playback URL as state, mirrored at the only two
+   * write sites (finishTake sets it, discardTake clears it) alongside
+   * blobUrlRef, which keeps the revoke bookkeeping. Render reads this
+   * state, never the ref — a take set by any flow renders its panel
+   * because the URL and the phase change in the same act. */
   const [blobUrl, setBlobUrl] = useState<string | null>(null);
 
   const recorderRef = useRef<MediaRecorder | null>(null);
@@ -319,9 +320,9 @@ export default function OralBoardRecorder() {
         <span className="status">Recorded practice</span>
         <h3>Record an answer</h3>
         <p>
-          Record yourself answering a practice question, hear yourself back, correct the
-          transcript, and keep it on your Interview History shelf in My Career. Playback is
-          in-portal only — recordings have no download, no share link, and no public profile.
+          Record yourself answering a practice question. Hear yourself back, correct the
+          transcript, and keep it on your Interview History shelf in My Career. Playback
+          stays inside the portal — no download, no share link, no public profile.
         </p>
         <p>
           <Link href="/signin">Sign in</Link> to record an answer.
@@ -388,8 +389,7 @@ export default function OralBoardRecorder() {
 
       <div className="field">
         <label htmlFor="ob-question">
-          <b>Practice question</b> — drawn from the practice pool (recorded practice draws only
-          from the practice set, never the scored bank)
+          <b>Practice question</b> — from the practice set, never the scored bank
         </label>
         <select
           id="ob-question"
@@ -497,8 +497,8 @@ export default function OralBoardRecorder() {
             </p>
           )}
           <p className="cite">
-            Saving without a transcript keeps the recording playback-only on your shelf — it
-            carries no coaching, and that is a posture, not a penalty.
+            Save without a transcript and the recording stays on your shelf for listening
+            only. No coaching — and no penalty. It&apos;s your call.
           </p>
         </div>
       )}

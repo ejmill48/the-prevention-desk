@@ -147,7 +147,7 @@ export default function GuardianWelcomeNote({ cert }: { cert: CertSlug }) {
         card) and your report saves to your library, alongside the member games, flashcards,
         and the miss deck that brings your misses back until you own them. And if you want a
         say in what gets built here,{" "}
-        <Link href="/products#first-readers">the First Reader Program</Link> puts new packs
+        <Link href="/reviews">the First Reader Program</Link> puts new packs
         in front of working candidates before launch — their straight feedback, good or bad,
         becomes the first review, published labeled and with permission.
       </p>

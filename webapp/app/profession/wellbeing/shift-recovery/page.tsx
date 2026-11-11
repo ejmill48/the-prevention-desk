@@ -4,16 +4,16 @@ import WellbeingTabs from "@/components/WellbeingTabs";
 import ShiftRecoveryTool from "@/components/ShiftRecoveryTool";
 
 export const metadata: Metadata = {
-  title: "Shift Recovery Planner — Mental Health Briefing",
+  title: "Shift Recovery Planner — Mental Health Debriefing",
   alternates: { canonical: "/profession/wellbeing/shift-recovery" },
   openGraph: {
-    title: "Shift Recovery Planner — Mental Health Briefing",
+    title: "Shift Recovery Planner — Mental Health Debriefing",
     description: "A private, on-device planner for the hours after a shift: the drive home, walking in, food, people time, screens, and the sleep block — in your words, printable, never sent anywhere.",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Shift Recovery Planner — Mental Health Briefing" }],
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Shift Recovery Planner — Mental Health Debriefing" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shift Recovery Planner — Mental Health Briefing",
+    title: "Shift Recovery Planner — Mental Health Debriefing",
     description: "A private, on-device planner for the hours after a shift: the drive home, walking in, food, people time, screens, and the sleep block — in your words, printable, never sent anywhere.",
     images: ["/og-image.png"],
   },
@@ -30,7 +30,7 @@ export default function ShiftRecoveryPage() {
       <nav aria-label="Breadcrumb" style={{ marginBottom: 10 }}>
         <p style={{ color: "var(--slate)", fontSize: ".9rem", margin: 0 }}>
           <Link href="/profession">The Profession</Link> ›{" "}
-          <Link href="/profession/wellbeing">Mental Health Briefing</Link> ›{" "}
+          <Link href="/profession/wellbeing">Mental Health Debriefing</Link> ›{" "}
           <span aria-current="page">Shift Recovery Planner</span>
         </p>
       </nav>

@@ -56,7 +56,7 @@ export default async function BriefingArticlePage(
       <nav aria-label="Breadcrumb">
         <p style={{ color: "var(--slate)", fontSize: ".9rem" }}>
           <Link href="/profession">The Profession</Link> ›{" "}
-          <Link href="/profession/wellbeing">Mental Health Briefing</Link> ›{" "}
+          <Link href="/profession/wellbeing">Mental Health Debriefing</Link> ›{" "}
           <Link href="/profession/wellbeing/todays-briefing">Today&apos;s Briefing</Link>{" "}
           › <span aria-current="page">{b.title}</span>
         </p>

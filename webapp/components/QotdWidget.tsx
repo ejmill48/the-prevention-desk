@@ -28,6 +28,22 @@ import { useAuth } from "@/lib/auth";
  * RD-4 streak freeze: one missed day per calendar month is covered
  * automatically (lib/retention advanceStreak — identical semantics on
  * every surface). The rule prints on the streak chip itself below.
+ *
+ * Gate-at-submit conform (Eric's ruling via the seat, Oct 30, 2026:
+ * REQUIRE SIGN-IN TO SUBMIT on the Daily Size-Up): a signed-out
+ * visitor may view and TRY the question — their pick registers as a
+ * try, in the neutral .picked style — but the graded act (the
+ * reveal, the streak advance) does not run for them. Their pick is
+ * carried to the submission door (POST /api/qotd/submit), which
+ * refuses it 401 — the API is the gate; this client state is its
+ * courtesy copy — and in place of the reveal they meet the honest
+ * state line routing them to sign-in (the OE-4 form: a state line
+ * that routes, not just informs). A signed-in member's pick runs
+ * exactly the path it always has (local grade + device streak),
+ * with the graded submission also recorded at the door. The
+ * signed-out answer-no-longer-reveals change retires the old
+ * taste-invite block below the reveal: its invitation is carried
+ * now by the submit line, in the position the ruling created.
  */
 
 const STREAK_KEY = QOTD_STREAK_KEY;
@@ -100,10 +116,34 @@ function subscribeStreak(onChange: () => void): () => void {
   return () => window.removeEventListener("storage", onChange);
 }
 
-export default function QotdWidget({ question, label }: { question: Question; label?: string }) {
+/**
+ * Carry a pick to the graded-submission door. Fire-and-forget by
+ * design: a signed-in member's completion is the local path below
+ * and never waits on this call; a signed-out visitor's call is the
+ * gate being exercised (it answers 401) while the line renders from
+ * the client auth state regardless of the response.
+ */
+function submitToGate(picked: number): void {
+  try {
+    void fetch("/api/qotd/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ picked }),
+    }).catch(() => {
+      // The door being unreachable never changes what the visitor
+      // sees: signed-in completion is local; signed-out meets the
+      // line from the auth state, not from this response.
+    });
+  } catch {
+    // fetch itself unavailable — same reasoning as above.
+  }
+}
+
+export default function QotdWidget({ question, label, note }: { question: Question; label?: string; note?: string }) {
   const { user, ready } = useAuth();
   const stored = useSyncExternalStore(subscribeStreak, readStreakView, () => SERVER_VIEW);
   const [pickedNow, setPickedNow] = useState<number | null>(null);
+  const [triedNow, setTriedNow] = useState<number | null>(null);
   const [streakNow, setStreakNow] = useState<number | null>(null);
   const [freezeNow, setFreezeNow] = useState(false);
 
@@ -114,6 +154,11 @@ export default function QotdWidget({ question, label }: { question: Question; la
       ? s.picked
       : null;
   const picked = pickedNow ?? restored;
+  // Gate-at-submit: a signed-out visitor's pick is a TRY. A stored
+  // pick from an earlier visit today reads as their try too (never
+  // as the reveal — the graded result is a member's state now).
+  const signedOut = ready && !user;
+  const tryPick = signedOut ? (triedNow ?? restored) : null;
   const streak =
     streakNow ??
     (s && (s.last === stored.today || s.last === stored.yesterday) ? s.streak : null);
@@ -124,6 +169,23 @@ export default function QotdWidget({ question, label }: { question: Question; la
     freezeNow || (s !== null && s.last === stored.today && s.fzDay === stored.yesterday);
 
   function answer(i: number) {
+    // The graded act waits for the auth answer: until `ready`, a
+    // pick is neither a try nor a submission (auth resolves on
+    // mount; a click inside that beat simply does not take).
+    if (!ready) return;
+    if (!user) {
+      // Signed-out: the pick is a TRY. It is carried to the
+      // submission door (which refuses it — the API is the gate),
+      // and the visitor meets the sign-in line in place of the
+      // reveal. No correctness, no explanation, no streak write.
+      setTriedNow(i);
+      submitToGate(i);
+      return;
+    }
+    // Signed-in: the graded submission is recorded at the door,
+    // and the member's own path runs exactly as it always has —
+    // local grade, device streak, nothing waiting on the network.
+    submitToGate(i);
     setPickedNow(i);
     try {
       const today = dayStr(new Date());
@@ -160,12 +222,19 @@ export default function QotdWidget({ question, label }: { question: Question; la
   return (
     <div className="qotd">
       <p className="qotd-label">{label ?? "❓ The Daily Size-Up"}</p>
+      {note && <p className="fine" style={{ marginTop: 2 }}>{note}</p>}
       <p className="qotd-domain">{question.domain}</p>
       <p className="qotd-stem">{question.stem}</p>
       <div className="opts">
         {question.options.map((opt, i) => {
-          const cls =
-            picked === null
+          // Signed-out: the try renders in the neutral .picked style
+          // — a selection, carrying no right/wrong signal. Signed-in:
+          // the graded classes, exactly as before.
+          const cls = signedOut
+            ? i === tryPick
+              ? "optbtn picked"
+              : "optbtn"
+            : picked === null
               ? "optbtn"
               : i === question.answerIndex
                 ? "optbtn right"
@@ -177,7 +246,7 @@ export default function QotdWidget({ question, label }: { question: Question; la
               key={i}
               type="button"
               className={cls}
-              disabled={picked !== null}
+              disabled={signedOut ? tryPick !== null : picked !== null}
               onClick={() => answer(i)}
             >
               <b>{String.fromCharCode(65 + i)}.</b> {opt}
@@ -185,7 +254,7 @@ export default function QotdWidget({ question, label }: { question: Question; la
           );
         })}
       </div>
-      {picked !== null && (
+      {!signedOut && picked !== null && (
         <div className="qotd-feedback" aria-live="polite">
           <p className={correct ? "fb-right" : "fb-wrong"}>
             {correct ? "Correct. " : `Not quite — the answer is ${String.fromCharCode(65 + question.answerIndex)}. `}
@@ -205,18 +274,30 @@ export default function QotdWidget({ question, label }: { question: Question; la
             </p>
           )}
           {streak !== null && streak > 0 && <p className="freezeline">{FREEZE_RULE_LINE}</p>}
-          {/* Taste-Cutoff Pattern (Oct 18, 2026): the answered question's
-              explanation + streak (the artifact) render first; the
-              invitation follows, signed-out visitors only, in Eric's
-              standard words — the same pattern as every other surface. */}
-          {ready && !user && (
-            <p className="taste-invite">
-              <b>Like it? Sign up to become a member and join the team.</b>{" "}
-              <Link className="btn" href="/signup">
-                Join free
-              </Link>
-            </p>
-          )}
+        </div>
+      )}
+      {/* The signed-out try state (gate-at-submit conform, Oct 30,
+          2026): in place of the reveal, the honest state line in the
+          OE-4 form — it routes, not just informs: what a submission
+          is, what it takes, and the two doors (sign in · join free).
+          It renders only AFTER a try — never as a wall in front of
+          the question. (The Oct 18 taste-invite that used to render
+          here for signed-out visitors is retired by the same ruling:
+          a signed-out visitor no longer reaches an answered state
+          for it to follow; its invitation is carried by this line,
+          in the submit position.) */}
+      {signedOut && tryPick !== null && (
+        <div className="qotd-feedback" aria-live="polite">
+          <p>
+            ✍️ That&apos;s a try, not a submission. The answer, the why, and your
+            streak land when you submit — and submitting takes a free account.
+          </p>
+          <p>
+            <Link className="btn" href="/login">
+              Sign in
+            </Link>{" "}
+            <Link href="/signup">Join free</Link>
+          </p>
         </div>
       )}
     </div>

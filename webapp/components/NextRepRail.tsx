@@ -16,6 +16,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { RailDecision } from "@/lib/next-rep-engine";
 import { MISS_STORE_KEY, dueCount, type MissStore } from "@/lib/missdeck";
+import { PRODUCTS } from "@/lib/products";
+import { storeHrefForProduct } from "@/lib/product-groups";
 
 async function postEvent(body: Record<string, unknown>) {
   try {
@@ -152,13 +154,21 @@ export default function NextRepRail({ surface }: { surface: "dashboard" | "libra
   }
 
   const { pattern, text } = decision;
+  // The "See it →" door targets the product's canonical card
+  // (Link Sweep F-4). Since the Nov 2, 2026 reorganization the
+  // canonical card stands on the product's group page
+  // (/store/<group>#<slug>, lib/product-groups.ts); a target with
+  // no group falls back to the groups page itself.
+  const targetProduct = PRODUCTS.find((p) => p.slug === pattern.targetSku);
+  const targetHref =
+    (targetProduct && storeHrefForProduct(targetProduct)) ?? "/store";
   return (
     <section className="card" aria-label="Recommended next step">
       <p>{text}</p>
       <p className="actions">
         <Link
           className="btn"
-          href={`/products#${pattern.targetSku}`}
+          href={targetHref}
           onClick={() => void postEvent({ type: "click_product", patternId: pattern.id })}
         >
           See it →

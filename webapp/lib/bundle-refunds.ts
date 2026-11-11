@@ -34,8 +34,9 @@
 
 export const REFUND_WINDOW_DAYS = 7;
 
-/** EMT Guide ($59) + Exam System ($99) at straight prices. */
-export const EMT_PACKET_STRAIGHT_CENTS = 5900 + 9900;
+/** EMT Guide ($59) + Exam System ($109 — the companion-track
+ *  shelf, Nov 8, 2026) at straight prices. */
+export const EMT_PACKET_STRAIGHT_CENTS = 5900 + 10900;
 /** The NREMT EMT exam voucher, a hard COGS floor once revealed. */
 export const VOUCHER_STRAIGHT_CENTS = 10400;
 /** Shirt legs at their straight shelf anchors (the code amounts). */

@@ -8,8 +8,11 @@ import {
   FIELD_LIST_VERSION,
   activeOfficerGrant,
   classActivationList,
+  deskContentItems,
   emptySnapshot,
   evaluateGroup,
+  mirrorVisibility,
+  orderDashboardRows,
   projectMemberContent,
   readCohort,
   readCohortFormation,
@@ -25,6 +28,8 @@ import {
   type BureauClassEntry,
   type BureauCohortFormation,
   type BureauCohortRead,
+  type BureauNamedRow,
+  type MirrorVisibility,
   type BureauConsentEvent,
   type BureauConsentRecord,
   type BureauContentItem,
@@ -34,6 +39,7 @@ import {
   type BureauInvite,
   type BureauOfficerEvent,
   type BureauOfficerGrant,
+  type BureauOrder,
   type BureauOrgProfile,
   type BureauPeriod,
   type BureauRosterEvent,
@@ -54,7 +60,12 @@ import {
   type TaggedRun,
 } from "./bureau";
 import { createHash, randomBytes } from "node:crypto";
-import { listEntitlementsAdmin } from "./supabase.server";
+import {
+  hasFieldModeSectionCarry,
+  hasStudioConfiguratorGrandfather,
+  hasTrainingDivisionMembership,
+} from "./entitlements";
+import { listEntitlementsAdmin, type EntitlementRead } from "./supabase.server";
 import type { Entitlement } from "./types";
 import type { AttemptRecord, SessionUser } from "./types";
 
@@ -95,8 +106,9 @@ import type { AttemptRecord, SessionUser } from "./types";
  * assign / re-assign / move / revoke / leave, the S0-4 invite +
  * AFFIRMATIVE-ACCEPTANCE flow (D-2 / R-1: the member's own recorded
  * act is the consent instrument — delivery alone creates no
- * consent record), activation on cleared payment only (P-3),
- * officer provisioning under the S0-3 matrix, the C-II-3 org
+ * consent record), activation at first sign-in — purchase-order
+ * seats reserved at acceptance, activating on cleared payment only
+ * (P-3) — officer provisioning under the S0-3 matrix, the C-II-3 org
  * profile and C-II-2 amendment registrations, and the §F
  * reconciliation proof. Stage 2 renders NOTHING: admin is a write
  * route, and its responses carry act results only — never the
@@ -117,6 +129,19 @@ import type { AttemptRecord, SessionUser } from "./types";
  * Migration 0052's tables are STAGED like 0047's: the Supabase
  * face is code-complete but unexercised until a seat-authorized
  * sitting applies it; the dev face carries the rig proofs.
+ *
+ * Stage 4 (Oct 27, 2026) extends this seam BELOW with the read
+ * faces the console's first rendered surfaces consume (app/bureau):
+ * the officer dashboard reads (per-grant seamCohortRead, rows in
+ * D4 order, formation state alongside), the member mirror overview
+ * (the member's own seats: mirror row + A-N8 visibility state), the
+ * member content overview (readContentProjection over the REAL
+ * Desk catalog — deskContentItems), and the officer sessions
+ * overview (session state from the Stage 3 read faces). Stage 4
+ * adds NO write path and NO new route: surfaces render server-side
+ * from these faces, and capture acts keep riding the Stage 2/3
+ * admin route (act results only — A-N9 holds on every Stage 4
+ * surface). No migration: Stage 4 persists nothing new.
  */
 
 const DEV_PATH = path.join(process.env.PD_DEVDB_DIR ?? process.cwd(), "bureau.json");
@@ -868,9 +893,29 @@ async function mutate<T>(fn: (snapshot: BureauSnapshot) => Promise<T> | T): Prom
 
 /* ── entitlement faces for seat grants ──────────────────────────── */
 
-async function listUserEntitlements(userId: string): Promise<Entitlement[]> {
-  if (!supabaseConfigured()) return new DevFileStore().listEntitlements(userId);
+async function listUserEntitlements(userId: string): Promise<EntitlementRead> {
+  if (!supabaseConfigured()) {
+    return { status: "ok", entitlements: await new DevFileStore().listEntitlements(userId) };
+  }
   return listEntitlementsAdmin(userId);
+}
+
+/** QA-42 cure (Oct 27, 2026): bureau's consumers act on the
+ *  entitlement set (idempotent seat grants, order reconciliation),
+ *  so a DEGRADED read must stop them, never read as an empty set:
+ *  a grant checked against a false empty inserts a duplicate row,
+ *  and a reconciliation computed on one invents row_without_seat
+ *  findings. The throw is the loud, named refusal both consumers
+ *  surface (the admin boundary converts it to a 503 result). */
+export class EntitlementReadDegradedError extends Error {
+  readonly errorClass: string;
+  constructor(userId: string, read: Extract<EntitlementRead, { status: "degraded" }>, context: string) {
+    super(
+      `[bureau] ${context} refused for ${userId}: entitlement read degraded (${read.errorClass}: ${read.errorMessage}) — acting on an unverified empty set is forbidden`,
+    );
+    this.name = "EntitlementReadDegradedError";
+    this.errorClass = read.errorClass;
+  }
 }
 
 /** The acceptance grant (reconciliation §F's row): one live admin
@@ -882,7 +927,11 @@ async function grantSeatEntitlement(
   orderRef: string,
 ): Promise<void> {
   const slug = `${cert}-system`;
-  const existing = await listUserEntitlements(userId);
+  const read = await listUserEntitlements(userId);
+  if (read.status === "degraded") {
+    throw new EntitlementReadDegradedError(userId, read, "seat grant");
+  }
+  const existing = read.entitlements;
   const live = existing.find(
     (e) =>
       e.source === "admin" &&
@@ -1501,7 +1550,13 @@ export async function runReconciliationForOrder(
   // whole; on the Supabase face the census is the seat members
   // plus any user the caller adds. Stage 2's rig runs the dev face.
   const entitlements: Entitlement[] = [];
-  for (const id of userIds) entitlements.push(...(await listUserEntitlements(id)));
+  for (const id of userIds) {
+    const read = await listUserEntitlements(id);
+    if (read.status === "degraded") {
+      throw new EntitlementReadDegradedError(id, read, "reconciliation");
+    }
+    entitlements.push(...read.entitlements);
+  }
   if (!supabaseConfigured()) {
     const store = new DevFileStore();
     const all = await store.listAllEntitlements();
@@ -1522,7 +1577,21 @@ export async function adminRunReconciliation(
   if (!orgAdminGrant(snap, actor, orgId)) return fail(403, "No org-admin grant for this organization.");
   const order = snap.orders.find((o) => o.orderRef === orderRef && o.orgId === orgId);
   if (!order) return fail(404, "Unknown order for this organization.");
-  const reconciliation = await runReconciliationForOrder(orderRef);
+  // QA-42 cure: a degraded entitlement read aborts the reconciliation
+  // (EntitlementReadDegradedError) — surfaced here as a 503 result,
+  // never as a reconciliation computed on an unverified empty set.
+  let reconciliation: ReconciliationResult;
+  try {
+    reconciliation = await runReconciliationForOrder(orderRef);
+  } catch (e) {
+    if (e instanceof EntitlementReadDegradedError) {
+      return fail(
+        503,
+        "Entitlement read degraded — reconciliation not run. Nothing was computed on an unverified set; retry once the read recovers.",
+      );
+    }
+    throw e;
+  }
   return { ok: true, reconciliation };
 }
 
@@ -2507,4 +2576,373 @@ export async function readSessionCounts(
       completions: c.completionCount,
     },
   };
+}
+
+/* ══ Stage 4 — rendered-surface read faces (Oct 27, 2026) ═══════════
+ *
+ * The faces behind app/bureau/*. Every read below composes the
+ * existing seam functions — the dashboard IS seamCohortRead per
+ * grant (threshold gate, consent join, pause check, suppression
+ * logging all run inside it, per read, exactly as the seam route
+ * drives it); the mirror IS seamMemberMirror per seat plus the
+ * A-N8 visibility decision; the content overview IS
+ * readContentProjection with the real catalog wired in. A surface
+ * rendering from these faces can no more widen a projection than
+ * the seam route can.
+ */
+
+export interface OfficerDashboardEntry {
+  orgId: string;
+  orgName: string;
+  role: OfficerRole;
+  read: BureauCohortRead;
+  /** C-III-4 assignment state: the cohort's formation per order
+   *  (structure + lifecycle counts — the formation read carries no
+   *  member facts). */
+  formations: BureauCohortFormation[];
+}
+
+/** Every org the user holds an active officer grant for, read
+ *  through the seam. Rows arrive in D4 dashboard order (actionable
+ *  first) — the ordering is applied here so every consumer of the
+ *  dashboard read renders the same order. */
+export async function officerDashboardReads(
+  user: SessionUser,
+  period: BureauPeriod,
+  comparisonPeriod: BureauPeriod | null,
+): Promise<OfficerDashboardEntry[]> {
+  const snapshot = await loadBureauSnapshot();
+  const grants = snapshot.officerGrants.filter(
+    (g) => g.officerUserId === user.id && g.status === "active",
+  );
+  const entries: OfficerDashboardEntry[] = [];
+  for (const grant of grants) {
+    const org = snapshot.orgs.find((o) => o.id === grant.orgId);
+    if (!org) continue;
+    const result = await seamCohortRead(user, grant.orgId, period, comparisonPeriod);
+    if (!result.ok) continue;
+    const read = result.read.rows
+      ? { ...result.read, rows: orderDashboardRows(result.read.rows) }
+      : result.read;
+    const formations = snapshot.orders
+      .filter((o) => o.orgId === grant.orgId)
+      .map((o) => readCohortFormation(snapshot, o.orderRef))
+      .filter((f): f is BureauCohortFormation => f !== null && f.orgId === grant.orgId);
+    entries.push({ orgId: grant.orgId, orgName: org.name, role: grant.role, read, formations });
+  }
+  return entries.sort((a, b) => a.orgName.localeCompare(b.orgName));
+}
+
+export interface TrainingOfficerGrantEntry {
+  orgId: string;
+  orgName: string;
+  role: OfficerRole;
+}
+
+export interface TrainingOfficerAccess {
+  /** The user's active officer grants, expiry-checked through
+   *  activeOfficerGrant — the department path into the tab. */
+  grants: TrainingOfficerGrantEntry[];
+  /** The individual path: the Training Division membership (seat
+   *  ruling, Oct 28, 2026) — the construct that superseded the PLUS
+   *  add-on this seam was first cut for. A separate priced SKU
+   *  ($199/yr, containing PLUS itself) since the Commerce Wiring
+   *  Batch (Oct 28, 2026): this reads the caller's active membership
+   *  entitlement row (lib/entitlements.ts
+   *  hasTrainingDivisionMembership). PLUS alone never sets it, and
+   *  it never implies the department surfaces — Plan & Run and
+   *  Records read the officer grants, not this field. */
+  membership: boolean;
+  /** The Size-Up Studio TO Configurator's grandfather carry
+   *  (Placement Batch 1, Oct 28, 2026 — seat ruling Q-A1): true when
+   *  the account holds one of the pre-move entitlement classes that
+   *  opened the Configurator in its Lab home (PLUS term · Firefighter
+   *  I Exam System ownership — the positive enumeration lives at
+   *  hasStudioConfiguratorGrandfather in lib/entitlements.ts). It
+   *  opens the Configurator's new home inside this tab and nothing
+   *  else: it is not a tab grant, carries no section of the tab
+   *  face, and creates no access class — it only carries. */
+  studioGrandfather: boolean;
+  /** Field Mode's section carry (Placement Batch FM, Oct 28, 2026 —
+   *  seat ruling Q-A2): true exactly when the account holds an
+   *  ACTIVE entitlement row on the field-mode slug — the positive
+   *  enumeration lives at hasFieldModeSectionCarry in
+   *  lib/entitlements.ts, as a named read of canFieldMode. It opens
+   *  the Field Mode section inside this tab and nothing else: it is
+   *  not a tab grant, carries no other section of the tab face, and
+   *  creates no access class — it only carries the access Field
+   *  Mode holders already held into the section that is now Field
+   *  Mode's home. */
+  fieldModeCarry: boolean;
+}
+
+/** The Training Division tab's access picture (Slice 0, Oct 28,
+ *  2026; the tab renamed Training Division the same day): the officer
+ *  grants the user holds across every org (the membership check
+ *  itself — activeOfficerGrant over a fresh snapshot, per request,
+ *  never a session claim) plus the membership predicate (the legacy
+ *  training-officer-addon seam, retired by the Commerce Wiring
+ *  Batch in favor of the membership SKU's own slug) over the
+ *  caller's entitlements. Grants arrive in org-name order so every
+ *  consumer renders the same order. */
+export async function trainingOfficerAccess(
+  user: SessionUser,
+  entitlements: Entitlement[],
+): Promise<TrainingOfficerAccess> {
+  const snapshot = await loadBureauSnapshot();
+  const grants: TrainingOfficerGrantEntry[] = [];
+  for (const org of snapshot.orgs) {
+    const grant = activeOfficerGrant(snapshot, user.id, org.id);
+    if (grant) grants.push({ orgId: org.id, orgName: org.name, role: grant.role });
+  }
+  grants.sort((a, b) => a.orgName.localeCompare(b.orgName));
+  return {
+    grants,
+    membership: hasTrainingDivisionMembership(entitlements),
+    studioGrandfather: hasStudioConfiguratorGrandfather(entitlements),
+    fieldModeCarry: hasFieldModeSectionCarry(entitlements),
+  };
+}
+
+export interface OfficerRosterSeat {
+  orgId: string;
+  orgName: string;
+  seatId: string;
+  seatNo: number;
+  orderRef: string;
+  /** The order's payment state, stated plainly for the form: a seat
+   *  on an uncleared order can be associated now, but its invite
+   *  cannot activate (acceptInvite refuses) until the order clears —
+   *  the form says so beside the seat rather than hiding it. */
+  paymentStatus: BureauOrder["paymentStatus"];
+  productDetail: string;
+}
+
+/** The Seats & Students roster door's read (Commerce Wiring Batch,
+ *  Oct 28, 2026): the UNASSIGNED seats across every org where the
+ *  caller holds org-admin authority (orgAdminGrant — an active
+ *  training_officer or desk_admin grant, S0-3 §3.4), each labeled
+ *  with its order's payment state. This is the frame's add form's
+ *  seat source: the officer picks a seat, names the student by
+ *  email + title, and the write goes through the standing admin
+ *  actions (adminAssignSeat + adminSendInvite via
+ *  POST /api/bureau/admin) — the association machinery itself is
+ *  untouched, and authority is re-verified inside those actions per
+ *  request, so this read can never leak a seat the caller cannot
+ *  act on: it applies the same orgAdminGrant test the writes do. */
+export async function officerRosterSeats(user: SessionUser): Promise<OfficerRosterSeat[]> {
+  const snapshot = await loadBureauSnapshot();
+  const out: OfficerRosterSeat[] = [];
+  for (const org of snapshot.orgs) {
+    if (!orgAdminGrant(snapshot, user, org.id)) continue;
+    const orders = new Map(snapshot.orders.filter((o) => o.orgId === org.id).map((o) => [o.orderRef, o]));
+    for (const seat of snapshot.seats) {
+      if (seat.orgId !== org.id || seat.status !== "unassigned") continue;
+      const order = orders.get(seat.orderRef);
+      if (!order) continue;
+      out.push({
+        orgId: org.id,
+        orgName: org.name,
+        seatId: seat.id,
+        seatNo: seat.seatNo,
+        orderRef: seat.orderRef,
+        paymentStatus: order.paymentStatus,
+        productDetail: order.productDetail,
+      });
+    }
+  }
+  return out.sort((a, b) => a.orgName.localeCompare(b.orgName) || a.seatNo - b.seatNo);
+}
+
+export interface MemberMirrorEntry {
+  orgId: string;
+  orgName: string;
+  seat: BureauSeat;
+  /** The member's own six-field row — the SAME projection the
+   *  officer read returns for this seat (null only if the seat's
+   *  identity does not resolve to this member, which the seat
+   *  filter already excludes; kept nullable for the seam's own
+   *  refusal shape). */
+  row: BureauNamedRow | null;
+  /** A-N8: what the member's officers can see of them, stated. */
+  visibility: MirrorVisibility;
+}
+
+/** The member's mirror overview: every seat the member occupies,
+ *  its mirror row, and its officer-visibility state. */
+export async function memberMirrorOverview(
+  user: SessionUser,
+  period: BureauPeriod,
+): Promise<MemberMirrorEntry[]> {
+  const snapshot = await loadBureauSnapshot();
+  const seats = snapshot.seats.filter((s) => s.memberUserId === user.id);
+  const entries: MemberMirrorEntry[] = [];
+  for (const seat of seats) {
+    const org = snapshot.orgs.find((o) => o.id === seat.orgId);
+    if (!org) continue;
+    const mirror = await seamMemberMirror(user, seat.id, period);
+    const visibility = mirrorVisibility({
+      seat,
+      consents: snapshot.consents.filter((c) => c.orgId === seat.orgId),
+      org,
+    });
+    entries.push({
+      orgId: seat.orgId,
+      orgName: org.name,
+      seat,
+      row: mirror.ok ? mirror.row : null,
+      visibility,
+    });
+  }
+  return entries.sort((a, b) => a.orgName.localeCompare(b.orgName));
+}
+
+export interface MemberContentEntry {
+  orgId: string;
+  orgName: string;
+  /** True when the actor reached the projection through an officer
+   *  grant (TO/Desk preview) rather than their own activated seat —
+   *  the withheld-counts explanation is officer-facing (the
+   *  projection's own discipline), so the surface renders it only
+   *  on this path. */
+  viaOfficer: boolean;
+  projection: BureauContentProjection;
+}
+
+/** The member content overview (A3-N2's rendered surface): every
+ *  org the actor belongs to as an activated member — or previews
+ *  as a TO/Desk officer — projected over the REAL Desk catalog. */
+export async function memberContentOverview(
+  user: SessionUser,
+): Promise<MemberContentEntry[]> {
+  const snapshot = await loadBureauSnapshot();
+  const items = deskContentItems();
+  const orgIds = new Set<string>();
+  for (const seat of snapshot.seats) {
+    if (seat.memberUserId === user.id && seat.status === "activated") orgIds.add(seat.orgId);
+  }
+  const officerOrgIds = new Set<string>();
+  for (const g of snapshot.officerGrants) {
+    if (
+      g.officerUserId === user.id &&
+      g.status === "active" &&
+      (g.role === "training_officer" || g.role === "desk_admin")
+    ) {
+      officerOrgIds.add(g.orgId);
+      orgIds.add(g.orgId);
+    }
+  }
+  const entries: MemberContentEntry[] = [];
+  for (const orgId of [...orgIds].sort()) {
+    const result = await readContentProjection(user, orgId, items);
+    if (!result.ok) continue;
+    const org = snapshot.orgs.find((o) => o.id === orgId);
+    entries.push({
+      orgId,
+      orgName: org?.name ?? orgId,
+      viaOfficer: officerOrgIds.has(orgId),
+      projection: result.projection,
+    });
+  }
+  return entries;
+}
+
+export interface OfficerSessionEntry {
+  session: BureauDrillSession;
+  counts: { roster: number; present: number; absent: number; unmarked: number; completions: number };
+  /** The named record — present only for org-admin roles (TO /
+   *  desk_admin) via readSessionRecord; the chief's session state
+   *  is counts (S0-3: no named row rises above the owning TO). */
+  record: {
+    attendance: { seatId: string; memberName: string | null; present: boolean | null; recordedAt: string | null }[];
+    completions: { seatId: string; contentRef: string; recordedAt: string }[];
+    closable: boolean;
+  } | null;
+}
+
+export interface OfficerSessionsEntry {
+  orgId: string;
+  orgName: string;
+  role: OfficerRole;
+  sessions: OfficerSessionEntry[];
+}
+
+/** C-III-4's session-state limb + C-III-3's capture surfaces: every
+ *  org the user officers (instructor excluded — the activation list
+ *  is that role's only read), its sessions with their state. */
+export async function officerSessionsOverview(
+  user: SessionUser,
+): Promise<OfficerSessionsEntry[]> {
+  const snapshot = await loadBureauSnapshot();
+  const grants = snapshot.officerGrants.filter(
+    (g) => g.officerUserId === user.id && g.status === "active" && g.role !== "class_pass_instructor",
+  );
+  const entries: OfficerSessionsEntry[] = [];
+  for (const grant of grants) {
+    const org = snapshot.orgs.find((o) => o.id === grant.orgId);
+    if (!org) continue;
+    const sessions: OfficerSessionEntry[] = [];
+    const orgSessions = snapshot.sessions
+      .filter((s) => s.orgId === grant.orgId)
+      .sort((a, b) => (a.scheduledFor < b.scheduledFor ? 1 : -1));
+    for (const session of orgSessions) {
+      const counts = await readSessionCounts(user, grant.orgId, session.id);
+      if (!counts.ok) continue;
+      let record: OfficerSessionEntry["record"] = null;
+      if (grant.role === "training_officer" || grant.role === "desk_admin") {
+        const rec = await readSessionRecord(user, grant.orgId, session.id);
+        if (rec.ok) {
+          record = {
+            attendance: rec.attendance,
+            completions: rec.completions,
+            closable: rec.completeness.closable,
+          };
+        }
+      }
+      sessions.push({
+        session,
+        counts: counts.counts,
+        record,
+      });
+    }
+    entries.push({ orgId: grant.orgId, orgName: org.name, role: grant.role, sessions });
+  }
+  return entries.sort((a, b) => a.orgName.localeCompare(b.orgName));
+}
+
+export interface OfficerOrgCrewsEntry {
+  orgId: string;
+  crews: { id: string; name: string; stationId: string | null }[];
+  stations: { id: string; name: string }[];
+}
+
+/** The Plan & Run face's crew vocabulary (Slice 3): the stations
+ *  and crews of each org where the caller holds an org-admin grant
+ *  (training_officer / desk_admin — the same authority the session
+ *  acts check), read off the same snapshot officerSessionsOverview
+ *  reads. Structure only — ids and the department's own names; no
+ *  member data of any kind. It exists so the tab's plan form can
+ *  scope a session's roster by crew through the machinery's own
+ *  groupSpec (C-III-2), the way the console's formation reads do. */
+export async function officerOrgCrews(user: SessionUser): Promise<OfficerOrgCrewsEntry[]> {
+  const snapshot = await loadBureauSnapshot();
+  const orgIds = new Set(
+    snapshot.officerGrants
+      .filter(
+        (g) =>
+          g.officerUserId === user.id &&
+          g.status === "active" &&
+          (g.role === "training_officer" || g.role === "desk_admin"),
+      )
+      .map((g) => g.orgId),
+  );
+  return [...orgIds].sort().map((orgId) => ({
+    orgId,
+    crews: snapshot.crews
+      .filter((c) => c.orgId === orgId)
+      .map((c) => ({ id: c.id, name: c.name, stationId: c.stationId })),
+    stations: snapshot.stations
+      .filter((s) => s.orgId === orgId)
+      .map((s) => ({ id: s.id, name: s.name })),
+  }));
 }

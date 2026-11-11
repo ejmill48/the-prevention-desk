@@ -1780,5 +1780,974 @@
   "citation": null,
   "flagged": false,
   "reviewStatus": "verified"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.1.1",
+  "domain": "Area 1 — Incident Management & Acting Officer Basics",
+  "explanation": "Transfer works only when the incoming commander receives the whole picture in one disciplined pass — what the incident is doing, what is already committed and where, and what is needed next. Radio-chatter summaries, rank alone, and a bare 'you have it' each leave the incoming officer commanding a picture they have not actually been given.",
+  "flagged": false,
+  "id": "ff2-100",
+  "options": [
+   "Situation status (what has happened and conditions found), actions taken and resources committed, and current needs or problems",
+   "A list of every radio transmission made since dispatch made since dispatch, whether or not command asked to hear them",
+   "The outgoing officer's rank and years of service and the department he serves in, so the incoming commander knows the seniority of the officer being relieved",
+   "Only the address and the alarm level — and nothing about the incident itself"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 1 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "During a face-to-face transfer of command, the outgoing incident commander must brief the incoming commander on:",
+  "subsection": "Assuming and transferring command"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.1.1",
+  "domain": "Area 1 — Incident Management & Acting Officer Basics",
+  "explanation": "The PAR exists to answer one question instantly — is everyone out and accounted for — so it is called at the benchmarks where the answer most changes: after a tactical shift, after a reported emergency, and above all after an evacuation order, when the count verifies the withdrawal actually happened. Meal breaks, shift change at the station, and apparatus fueling are logistics, not accountability benchmarks.",
+  "flagged": false,
+  "id": "ff2-101",
+  "options": [
+   "Every time a crew takes a meal break, whether the break falls during operations or during standby at the station, so the count is refreshed at every pause in the work",
+   "At tactical benchmarks — including after an evacuation order, after a change in attack mode, and after any report of a missing or injured member",
+   "Only at the end of the incident, once the incident commander is satisfied the incident is over",
+   "Whenever an apparatus refuels, so its tanks can be topped off before the next alarm"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 1 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "A personnel accountability report (PAR) is most critically called for:",
+  "subsection": "Incident priorities, organization, and accountability"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.1.1",
+  "domain": "Area 1 — Incident Management & Acting Officer Basics",
+  "explanation": "The priority order is the incident's constitution: people first, then stopping the incident's growth, then saving property — and every tactical assignment is audited against it. A fast knockdown that risks crews for property inverts the order; exposure protection and salvage are real work, but they rank after stabilization and life safety respectively.",
+  "flagged": false,
+  "id": "ff2-102",
+  "options": [
+   "Property conservation, incident stabilization, life safety",
+   "Incident stabilization, life safety, property conservation",
+   "Life safety, incident stabilization, property conservation",
+   "Property conservation, life safety, incident stabilization"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 1 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "The established order of incident priorities an acting officer applies is:",
+  "subsection": "Incident priorities, organization, and accountability"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.1.1",
+  "domain": "Area 1 — Incident Management & Acting Officer Basics",
+  "explanation": "Span of control is a supervisory-load limit: past it, a supervisor stops tracking individuals' assignments and accountability dissolves — the reason divisions and groups exist. It has nothing to do with hose lays, radio channels, or apparatus counts; five is the planning optimum inside the range, not an exception to it.",
+  "flagged": false,
+  "id": "ff2-103",
+  "options": [
+   "One supervisor for every apparatus on scene assigned to the incident, whatever their assignments",
+   "A maximum of three subordinates, with no exceptions on any incident, however large or fast-moving it becomes",
+   "As many subordinates as there are radio channels the department happens to have programmed",
+   "Three to seven subordinates per supervisor, with five considered optimal"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 1 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "Under the incident management system, the effective span of control for a supervisor is generally:",
+  "subsection": "Incident priorities, organization, and accountability"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.2.2",
+  "domain": "Area 1 — Incident Management & Acting Officer Basics",
+  "explanation": "A support request that names the resource (type and kind), the count, the urgency, and where it should report lets command and dispatch fill it without a second conversation; 'send everything' and rank-based requests waste the resource system, and a request without a reporting location sends help to the wrong place even when the right units roll.",
+  "flagged": false,
+  "id": "ff2-104",
+  "options": [
+   "A general call for 'everything available' and hope the right resources are sent",
+   "The specific resource needed (type and kind), the quantity, the urgency or time needed, and where it should report or stage",
+   "The name of the officer making the request and their rank so the request carries the weight of rank behind it, and nothing about what is actually needed",
+   "A request for mutual aid only, never for additional alarms, so staging and accountability are left to chance"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 1 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "When an acting officer determines that additional resources are needed (§7.2.2 — request support), the request must communicate:",
+  "subsection": "Reports and progress reports"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.1.1",
+  "domain": "Area 1 — Incident Management & Acting Officer Basics",
+  "explanation": "The command post is the incident's address: fixed, announced, and positioned to see and be reached without sitting inside the hazard or the working area. Moving posts lose incoming officers, posts inside the hazard zone become part of the incident, and the first-arriving cab stops being a post the moment command scales past one company.",
+  "flagged": false,
+  "id": "ff2-105",
+  "options": [
+   "It moves with the incident commander as they walk the scene so it is always at the point of the work",
+   "It is inside the hot zone for the best view of operations so the commander can watch the fire building at close range, with the post's boards and radios set up within the hazard area itself",
+   "It is established at a single fixed location, announced to responding units, and placed outside the hazard area with access for arriving officers",
+   "It is always the cab of the first-arriving engine, even when a safer announced location is available"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 1 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "The incident command post should be:",
+  "subsection": "Assuming and transferring command"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "ff2",
+  "citation": "2021 IFC §202",
+  "domain": "Area 2 — Flammable Liquids & Gases Fire Control",
+  "explanation": "The 100°F line divides the liquid families by how readily they produce ignitable vapor at ordinary temperatures: below it, a liquid is flammable and can flash in a normal room; at and above it, the liquid is combustible and needs heating first. Boiling point, specific gravity, and color belong to other classifications — vapor production at ambient temperature is the hazard the definition prices.",
+  "flagged": false,
+  "id": "ff2-106",
+  "options": [
+   "A boiling point below 100°F (0°C), measured the same way as its flash point, whatever the liquid's vapor pressure happens to be",
+   "A specific gravity less than 1.0, like oil floating on water in a spill",
+   "A flash point at or above 100°F (37.8°C), however long the liquid is heated, and however finely it is sprayed or atomized",
+   "A flash point below 100°F (37.8°C), in combination with its vapor pressure limits"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 1 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "Under the §202 definitions, a FLAMMABLE liquid is one having:",
+  "subsection": "Liquid fuels"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "ff2",
+  "citation": "IFSTA Essentials 8e (FF-II volume)",
+  "domain": "Area 2 — Flammable Liquids & Gases Fire Control",
+  "explanation": "Propane's vapor is roughly one and a half times as dense as air, so a leak does not disperse upward — it travels along the ground and collects in the low places (basements, pits, drains) where it finds ignition sources far from the leak. Carbon dioxide shares the sinking behavior but is not the fuel gas at issue, and neither oxygen nor natural gas pools at floor level (methane rises).",
+  "flagged": false,
+  "id": "ff2-107",
+  "options": [
+   "It is heavier than air and pools in low areas such as basements, pits, and drains",
+   "It rises rapidly and disperses at ceiling level the moment it escapes, leaving nothing at ground level to find an ignition source",
+   "It is lighter than air like natural gas in every respect, including where a leak collects",
+   "It is inert and displaces oxygen without igniting, so a leak can be ignored wherever it collects"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 1 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "Liquefied petroleum gas (propane) leaking from a container presents a particular hazard because:",
+  "subsection": "Fuel gases"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.3.4",
+  "domain": "Area 2 — Flammable Liquids & Gases Fire Control",
+  "explanation": "Flame impingement plus a vent that is losing the race — rising pitch, discoloration, increasing vent roar — is the BLEVE signature, and the only correct answer at that point is distance: crews pull back to protected positions and let unmanned streams work. Closing a valve inside the flame zone, venting by hand, and foam application on vapor all put people at the exact spot the warning signs say to leave.",
+  "flagged": false,
+  "id": "ff2-108",
+  "options": [
+   "Advance quickly and close the container's valve by hand before the relief valve lifts any further, working inside the flame's reach",
+   "Apply foam to the vapor cloud to knock it down while crews withdraw from the vapor space",
+   "Withdraw personnel to a safe distance and apply water from protected positions or unmanned streams",
+   "Vent the container manually to relieve pressure faster from inside the hazard area"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 1 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "At a flammable-gas cylinder incident (§7.3.4), flame is impinging on the vapor space of a tank and the relief valve's sound is rising in pitch. The correct action is to:",
+  "subsection": "Fuel gases"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "ff2",
+  "citation": "IFSTA Essentials 8e (FF-II volume)",
+  "domain": "Area 2 — Flammable Liquids & Gases Fire Control",
+  "explanation": "A straight stream plunging into burning liquid does mechanical work the fire does not need: it splashes and carries burning fuel beyond its containment, enlarging the fire it was meant to shrink — the reason foam application techniques bank and deflect streams instead. Ventilating feeds the fire air, dragging the container moves the hazard, and waiting is not a tactic where exposures are threatened.",
+  "flagged": false,
+  "id": "ff2-109",
+  "options": [
+   "It cools the fuel below its flash point faster than any other pattern — the reason it is the preferred pattern for pool fires",
+   "It can splash and spread the burning liquid beyond its containment, enlarging the fire area",
+   "It seals the surface with a water film that keeps the fire from spreading",
+   "It neutralizes the fuel's vapors on contact the moment it strikes the surface"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 1 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "Why must a straight (solid) stream never be plunged directly into a burning flammable-liquid pool?",
+  "subsection": "Liquid fuels"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "ff2",
+  "citation": "IFSTA Essentials 8e (FF-II volume)",
+  "domain": "Area 2 — Flammable Liquids & Gases Fire Control",
+  "explanation": "Gas-leak discipline is about removing sparks, not just flames: ordinary electrical switching is itself an ignition source, so the crew's hands stay off switches and appliances while evacuation and ventilation proceed from outside the gas envelope and the utility takes the shutoff role. Operating fans plugged into the structure's power, interior searches without meters, and wrenching a meter shut as a first act each put the ignition or the rescuer in the wrong place.",
+  "flagged": false,
+  "id": "ff2-110",
+  "options": [
+   "Turn the building's lights on to see the leak source throughout the structure before anyone checks for gas",
+   "Search the basement first without a meter, since methane is non-toxic because a meter only slows the search down",
+   "Shut the gas off at the meter yourself as the first action in all cases — no exceptions, whatever the meter shows or the utility advises",
+   "Evacuate occupants, approach from upwind, avoid operating electrical switches or appliances that could spark, and notify the gas utility"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 1 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "At a reported natural-gas leak inside a residence, the crew's actions must include:",
+  "subsection": "Fuel gases"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.3.1",
+  "domain": "Area 3 — Foam Operations",
+  "explanation": "Finished foam is primarily a separator: the blanket floats on the fuel, cuts off its vapor release, and physically separates fuel from air — with cooling and radiant-heat shielding as supporting effects. Chemical neutralization does not occur, displacement of the fuel tank's contents is not the mechanism, and a permanently non-ignitable residue overstates what reapplication schedules exist to maintain.",
+  "flagged": false,
+  "id": "ff2-111",
+  "options": [
+   "It forms a blanket that separates the fuel from oxygen and suppresses vapor release",
+   "It chemically neutralizes the fuel so it can never burn on contact, whatever concentrate is used",
+   "It sinks through the fuel and displaces it from the tank and carries it away from the fire area",
+   "It leaves a permanent coating that makes the fuel non-ignitable forever, and the fuel can be handled safely forever afterward"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 1 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "Class B foam extinguishes a flammable-liquid fire primarily by:",
+  "subsection": "How foam works — and proving it"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.3.1",
+  "domain": "Area 3 — Foam Operations",
+  "explanation": "Polar solvents are water-miscible — they dissolve and destroy ordinary foam blankets as fast as they are laid — so the alcohol-resistant concentrate's polymer membrane is the working difference, not a stronger percentage of the wrong foam. Higher percentages of standard AFFF still dissolve, Class A foam is a different tool for different fuel, and straight water spreads and feeds this fire family.",
+  "flagged": false,
+  "id": "ff2-112",
+  "options": [
+   "Standard AFFF applied at double the normal percentage, even though the blanket breaks down on contact with the fuel",
+   "Class A foam applied at 1 percent",
+   "Alcohol-resistant (AR) foam concentrate, which forms a protective membrane on polar-solvent fuels",
+   "Water alone, applied gently, so the surface is never disturbed by the application"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 1 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "A fire involving a polar-solvent fuel (such as an alcohol-based liquid) requires what foam consideration?",
+  "subsection": "Proportioning, application, and equipment"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.3.1",
+  "domain": "Area 3 — Foam Operations",
+  "explanation": "The finished blanket is the product; a stream plunged into the fuel churns fuel through it and destroys the seal the application exists to build — so applicators bank the stream off a surface or rain it down gently. Aiming for the center of the pool does the opposite, low pressure alone does not fix a plunging stream, and foam over hot metal follows the same blanket logic rather than being prohibited.",
+  "flagged": false,
+  "id": "ff2-113",
+  "options": [
+   "Aim the stream directly into the center of the liquid pool, where the plunging stream does the least damage, driving the foam straight down through the fuel surface at full reach",
+   "Bank or deflect the stream off an adjacent surface (or rain it down) so the foam flows gently onto the fuel without plunging",
+   "Use the lowest pressure available regardless of pattern and gentle application is unnecessary",
+   "Never apply foam where any hot metal is present, because heat alone stops the foam from working"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 1 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "When applying foam to a flammable-liquid fire, the stream should be applied by:",
+  "subsection": "Proportioning, application, and equipment"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "ff2",
+  "citation": "IFSTA Essentials 8e (FF-II volume)",
+  "domain": "Area 3 — Foam Operations",
+  "explanation": "An eductor is a matched venturi device: it meters concentrate correctly only at its rated inlet pressure (commonly 200 psi) pushing through a nozzle of matching flow — mismatch either starves the foam or delivers plain water. It has no fixed hose limit of that kind, an inline eductor does not use pump-panel priming, and its pump-discharge mounting is exactly one of its normal configurations.",
+  "flagged": false,
+  "id": "ff2-114",
+  "options": [
+   "It can be used with any nozzle regardless of rated flow, eductor or not",
+   "Its inlet pressure can vary freely from 50 to 300 psi without affecting proportioning — proportioning takes care of itself at any pressure in that range",
+   "It must be mounted directly on the pump panel to work, where the pump operator can watch it",
+   "It must be supplied at its rated inlet pressure (commonly 200 psi) and paired with a nozzle of matching rated flow"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 1 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "Which statement about inline foam eductors is correct?",
+  "subsection": "Proportioning, application, and equipment"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.3.1",
+  "domain": "Area 3 — Foam Operations",
+  "explanation": "The proportioning question — is the system actually delivering its rated percentage — is answered by measurement (refractivity or conductivity against the concentrate's calibration), not by appearance: rich-looking foam can be lean, and a functioning proportioner can still be set wrong. Taste and smell tests are unsafe nonsense, and tank levels measure consumption, not concentration in the finished stream.",
+  "flagged": false,
+  "id": "ff2-115",
+  "options": [
+   "Measuring the foam solution's concentration (for example by refractometer against the concentrate's calibration curve) and comparing it to the rated percentage",
+   "Judging the foam's color and bubble size by eye and years of experience reading foam",
+   "Tasting a diluted sample of the solution drawn from the finished foam stream",
+   "Watching the concentrate tank level fall during operation, which proves the percentage without any measurement, so long as the tank started full and the run lasted long enough to read the drop"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 1 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "How is foam proportioning accuracy verified in the field?",
+  "subsection": "How foam works — and proving it"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.4.1",
+  "domain": "Area 4 — Vehicle Extrication & Technical Rescue Support",
+  "explanation": "Stability precedes access: a vehicle on its wheels can still roll or settle, and cribbing/chocking makes the platform the rescuers and patient will share — done before glass, doors, or entry work. Airbag disarming is a real step but not the first physical one, glass management waits for stability, and pulling keys alone does nothing to stop a vehicle from shifting under load.",
+  "flagged": false,
+  "id": "ff2-116",
+  "options": [
+   "Remove all glass from the vehicle and clear the work area before anything else is done",
+   "Disconnect the battery and cut the seat belts as the very first step, before the vehicle is made stable",
+   "Stabilize the vehicle — chock the wheels and crib it so it cannot move or settle during operations",
+   "Pull the ignition keys and hand them to the officer and file them with the run report"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 1 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "At a vehicle extrication (§7.4.1), before rescuers begin working in or on the vehicle, the first physical priority is to:",
+  "subsection": "Restraint systems and rescue roles"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "ff2",
+  "citation": "IFSTA Essentials 8e (FF-II volume)",
+  "domain": "Area 4 — Vehicle Extrication & Technical Rescue Support",
+  "explanation": "The clearance rule prices the deployment zones: 10 inches from the driver's bag, 5 from side/curtain bags, 20 from the passenger's — because an inflating bag turns a rescuer's torso or tool into a projectile problem at those ranges. The larger figures waste working room the extrication needs, and standing anywhere in the path is the injury this rule exists to prevent.",
+  "flagged": false,
+  "id": "ff2-117",
+  "options": [
+   "5 inches from the driver's airbag, 10 from the passenger's — the same clearance at every position in the vehicle",
+   "10 inches from the driver's airbag, 5 inches from side airbags, and 20 inches from the passenger's airbag",
+   "24 inches from every airbag measured from the rescuer's chest, at every airbag in the vehicle",
+   "Directly in front of a deploying airbag is safe if the rescuer is braced"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 1 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "Rescuers must respect undeployed airbags by keeping clear of their deployment paths — applying the standard clearance guideline of:",
+  "subsection": "Restraint systems and rescue roles"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "ff2",
+  "citation": "IFSTA Essentials 8e (FF-II volume)",
+  "domain": "Area 4 — Vehicle Extrication & Technical Rescue Support",
+  "explanation": "Orange is the industry's high-voltage color for a reason: those cables carry traction-battery voltage that can kill, and they are never cut, crimped, or handled as if they were 12-volt wiring. The 12-volt shutdown is a real step done at the proper points, orange cables are not grounding straps, and they run through sills and floors as often as engine bays.",
+  "flagged": false,
+  "id": "ff2-118",
+  "options": [
+   "Disconnect them first, since they are only 12-volt circuits, since orange is only a manufacturer's color code",
+   "Use them as the preferred cutting points to disable the vehicle because cutting them is the fastest way to make the vehicle safe",
+   "Treat them as grounding straps and cut like any other cable in the vehicle",
+   "Never cut, crimp, or compromise them — they carry high voltage for the electric drive system"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 1 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "On a hybrid or electric vehicle, orange-colored cables indicate:",
+  "subsection": "Restraint systems and rescue roles"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.4.1",
+  "domain": "Area 4 — Vehicle Extrication & Technical Rescue Support",
+  "explanation": "Extrication is a system of simultaneous roles — someone owns the tool, someone owns the vehicle's stability, someone owns the patient, and safety oversees all of it — because each neglected role fails independently of the others. All-hands-on-tool diffusion, tool choice as the first decision, and documentation before care each abandon one of the parallel tracks the role structure protects.",
+  "flagged": false,
+  "id": "ff2-119",
+  "options": [
+   "Tool operation, vehicle stabilization, patient care and packaging, and overall safety — assigned in parallel",
+   "Which hydraulic tool to buy for the department for the next ten years of extrications",
+   "Completing the incident report before patient contact and the paperwork signed off by the officer",
+   "Having every rescuer work the same tool for speed, because more hands on one tool finish the job sooner, and the other roles can wait"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 1 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "An extrication operation is organized around distinct roles, which most completely are:",
+  "subsection": "Restraint systems and rescue roles"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.4.2",
+  "domain": "Area 4 — Vehicle Extrication & Technical Rescue Support",
+  "explanation": "Support is a discipline of boundaries: the support firefighter makes the technicians effective — equipment ready, scene lit and controlled, logistics flowing — while staying outside the zone their training does not cover. Mirroring the technician's entry doubles the exposure without the qualification, directing from inside the zone without its training is worse, and refusing support tasks abandons the role the JPR actually describes.",
+  "flagged": false,
+  "id": "ff2-120",
+  "options": [
+   "Enter the hazard zone alongside technicians to double the workforce so the incident gets the benefit of their numbers, working the same tools on the same problem inside the zone",
+   "Assume command of the technical rescue from outside the zone and direct the technicians from the cold zone",
+   "Provide support functions — equipment staging, lighting, scene control, and logistics — while remaining outside hazard areas beyond their training level",
+   "Wait at the apparatus until the rescue is complete"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 1 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "As a support member at a technical rescue incident (§7.4.2), the FF-II firefighter's role is to:",
+  "subsection": "Restraint systems and rescue roles"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.5.3",
+  "domain": "Area 5 — Pre-incident Planning & Surveys",
+  "explanation": "The preincident survey is the building's biography written for its worst day: how it is built, what it holds, what threatens it, and where its systems and water are. Decorative features, employee counts alone, and broker valuations do not change tactics; construction, contents, hazards, and system locations are exactly what the first-arriving officer needs pre-loaded.",
+  "flagged": false,
+  "id": "ff2-121",
+  "options": [
+   "The building's architectural style and landscaping and the era in which it was designed, together with the names of its architects and the history of its ownership",
+   "Construction type and features, occupancy and contents, life-safety and fire protection systems, hazards, and water supply",
+   "The names of all employees on each shift on every floor of the building",
+   "The building's assessed market value, appraised for the owner's insurance carrier"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 1 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "A preincident survey (§7.5.3) gathers and records which information about a building?",
+  "subsection": "Running the survey"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.5.3",
+  "domain": "Area 5 — Pre-incident Planning & Surveys",
+  "explanation": "The sketch is a tactical document, not an architectural one: it must show how companies will reach, enter, supply, and shut down the building — so hydrants, FDC, shutoffs, and access points are drawn in their real positions relative to the structure. Interior decorating details, parking counts without access context, and roof ornamentation do not change a single hose lay.",
+  "flagged": false,
+  "id": "ff2-122",
+  "options": [
+   "Interior finishes and furniture placement in the detail an architect would draw them, down to the materials, colors, and arrangement of every room's contents",
+   "The number of parking spaces in the lot available for patients and apparatus",
+   "A photograph of the roof from the street, taken on the survey day",
+   "Access points and apparatus placement, hydrant and FDC locations, utility shutoffs, exposures, and the building's layout"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 1 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "The preincident plan's diagram or sketch must show:",
+  "subsection": "Running the survey"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.5.3",
+  "domain": "Area 5 — Pre-incident Planning & Surveys",
+  "explanation": "Survey priority prices consequence: occupancies where occupants cannot self-evacuate (health care, detention), gather in crowds (assembly), sleep (residential/hotels), or house high-hazard processes earn surveys first, because the plan matters most where the incident will be worst. Small low-hazard storage, vacant land, and single-family homes can matter but do not outrank the consequence list.",
+  "flagged": false,
+  "id": "ff2-123",
+  "options": [
+   "High life-hazard and high-value occupancies — assembly, health care, educational, high-rise, and hazardous-process properties",
+   "Only buildings that have already had a fire and toughened by the fire they survived",
+   "Vacant lots awaiting development and other open ground with no structure on it",
+   "Single-family homes on a rotating door-to-door basis in the first-due district, worked street by street until every house in the district has been visited"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 1 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "Which occupancies receive priority for preincident surveys?",
+  "subsection": "Running the survey"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.5.3",
+  "domain": "Area 5 — Pre-incident Planning & Surveys",
+  "explanation": "A survey that does not track change becomes a liability: the plan must match the building as it stands at the next alarm, so occupancy, contents, construction, and system changes trigger re-survey — the plan is a living record, not a one-time exercise. Staff turnover at the fire station does not change the building, and owner requests alone would leave hazardous changes unsurveyed.",
+  "flagged": false,
+  "id": "ff2-124",
+  "options": [
+   "It never needs updating once filed; it is a one-time exercise, filed and finished",
+   "Only when the building's owner requests it and filed with the department",
+   "Whenever there is a change in occupancy, contents, construction, or fire protection systems that affects the plan",
+   "Every ten years, on the anniversary of the original survey whether or not anything in the building has changed, and not one review sooner"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 1 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "A preincident plan must be reviewed and updated:",
+  "subsection": "Running the survey"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.5.3",
+  "domain": "Area 5 — Pre-incident Planning & Surveys",
+  "explanation": "The survey walks the building as the first alarm will experience it: where the FDC is (and whether apparatus can reach it), where the alarm panel announces, where standpipes and control valves live — the systems the first crews must find in the dark and smoke. Office finishes, tenant signage aesthetics, and cafeteria equipment do not serve that walk.",
+  "flagged": false,
+  "id": "ff2-125",
+  "options": [
+   "The condition of office furniture and finishes and the building's housekeeping generally, noting worn upholstery, scuffed walls, and the state of the carpets in every office",
+   "The locations of the FDC, fire alarm control panel, sprinkler control valves, and standpipe connections relative to apparatus access",
+   "The building's tenant directory design and the lettering on its cover",
+   "Whether the cafeteria has adequate seating for the crew working the visit"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 1 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "During the survey walkthrough, the firefighter must specifically locate and record:",
+  "subsection": "Running the survey"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.3.5",
+  "domain": "Area 6 — Fire Cause & Origin Awareness",
+  "explanation": "The first crew writes the scene's only unedited draft: what they saw on arrival — smoke and flame behavior, doors and windows open or shut, who was present — is evidence that exists nowhere else, and preserving it (and the area it points to) is the FF-II's whole investigative role. Determining origin and cause is the investigator's discipline, overhaul proceeds under direction where evidence is concerned, and accelerant testing belongs to the laboratory chain, not the engine company.",
+  "flagged": false,
+  "id": "ff2-126",
+  "options": [
+   "Protect the suspected area of origin, note and report fire conditions and observations on arrival, and preserve evidence for investigators",
+   "Determine the fire's cause and announce it before leaving the scene from the fire floor, on the officer's authority",
+   "Overhaul the area of origin thoroughly to be sure the fire is out to prove the fire is completely out before anyone else enters, pulling the room apart until nothing is left in place",
+   "Collect samples for accelerant testing in any available container brought from the station for the purpose"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 2 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "Regarding fire cause and origin (§7.3.5), the FF-II firefighter's responsibility at a structure fire is to:",
+  "subsection": "Protecting the origin"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.3.5",
+  "domain": "Area 6 — Fire Cause & Origin Awareness",
+  "explanation": "Evidence survives by being left alone inside a controlled perimeter: every entry, movement, and well-meant cleanup between the fire and the investigator degrades what the scene can still say. Hosing down 'cleans' nothing forensically, moving artifacts destroys their positional evidence, and souvenir-taking is spoliation with a keepsake's excuse.",
+  "flagged": false,
+  "id": "ff2-127",
+  "options": [
+   "Hose the area down to make it safe for investigators so investigators can work it safely afterward",
+   "Leave potential evidence undisturbed, limit access to the area, and document who enters it",
+   "Move artifacts to the apparatus for safekeeping until the investigator releases the scene",
+   "Take a small item as a training souvenir to remember the incident by"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 2 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "To preserve physical evidence at a fire scene, firefighters must:",
+  "subsection": "Protecting the origin"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "ff2",
+  "citation": "IFSTA Essentials 8e (FF-II volume)",
+  "domain": "Area 6 — Fire Cause & Origin Awareness",
+  "explanation": "Awareness-level pattern reading is directional, not determinative: the V opens toward the fire's travel and its apex region points back along the path — one indicator among several, read with the ventilation and fuel context, and handed to investigators as an observation. The apex does not name the cause, patterns do not read themselves in reverse from damage alone, and ventilation effects are real confounders, not cancellations.",
+  "flagged": false,
+  "id": "ff2-128",
+  "options": [
+   "A V-pattern proves an accelerant was used, and is the first thing investigators look for",
+   "The lowest point of the V is always the exact point of origin in every case, however the fire actually traveled, and the investigator's job is simply to confirm it",
+   "A V-pattern's apex points generally toward the area from which the fire spread — an indicator for investigators, not a determination of origin",
+   "Ventilation has no effect on fire patterns or the patterns it leaves behind"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 2 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "At the awareness level, a V-shaped burn pattern on a wall tells the firefighter:",
+  "subsection": "Protecting the origin"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.3.5",
+  "domain": "Area 6 — Fire Cause & Origin Awareness",
+  "explanation": "Witness value decays by the hour and distorts by the retelling — capturing who saw what, verbatim and early, preserves the one version investigators can weigh. Group witness discussions cross-contaminate accounts, conclusions are the investigator's to draw, and waiting for the report deadline forfeits the memory the interview exists to save.",
+  "flagged": false,
+  "id": "ff2-129",
+  "options": [
+   "Interview all witnesses together so they can agree on a single account before anyone writes anything down, and settle their differences as a group",
+   "Record only the witnesses whose accounts support the crew's theory and set the rest aside",
+   "Wait until the incident report is due at the end of the week — promptness matters less than convenience",
+   "Identify witnesses and record their observations promptly and factually, and pass them to the investigator"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 2 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "When occupants or bystanders report what they saw before the fire department arrived, the FF-II firefighter should:",
+  "subsection": "Protecting the origin"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.3.5",
+  "domain": "Area 6 — Fire Cause & Origin Awareness",
+  "explanation": "Overhaul is where evidence goes to die usefully — necessary for extinguishment, destructive by design — so in the suspected origin area it proceeds only as far as extinguishment requires and under the investigator's direction where one is engaged. Full overhaul before investigation, furniture removal for convenience, and washing patterns away each complete the fire's work on the evidence.",
+  "flagged": false,
+  "id": "ff2-130",
+  "options": [
+   "Overhaul the origin area completely before investigators arrive, so hazards are cleared — the investigator can work around whatever is left",
+   "Coordinate with the investigator and limit overhaul in the area of origin to what fire extinguishment requires",
+   "Remove all furniture from the room to expose hidden fire and stack it outside for the investigator",
+   "Wash down walls to reveal clean burn patterns left by the fire"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 2 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "How does overhaul interact with origin-and-cause work?",
+  "subsection": "Protecting the origin"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.5.5",
+  "domain": "Area 7 — Hose Testing & Maintenance Records",
+  "explanation": "The service test prices the two families differently because their working pressures differ: attack hose proves at 300 psi; large-diameter supply hose, built for relay pressures rather than attack pressures, proves at 250. Testing supply hose to attack pressures damages sound hose, waiving tests invites the burst that injures a crew, and 150 psi proves almost nothing.",
+  "flagged": false,
+  "id": "ff2-131",
+  "options": [
+   "150 psi for all hose — attack and supply are tested alike, at the working pressure of the smaller line",
+   "250 psi for attack hose and 300 psi for supply hose, and the two families are proved at each other's pressures",
+   "300 psi for attack hose and 250 psi for supply (large-diameter) hose",
+   "No pressure test — visual inspection only"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 2 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "Under the hose service-testing standard (§7.5.5), attack hose and supply hose are service tested at:",
+  "subsection": "Records and inspection gates"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.5.5",
+  "domain": "Area 7 — Hose Testing & Maintenance Records",
+  "explanation": "A service test stores the energy of a small bomb along every length, so the test area is run like one: restrained lines, marked boundaries, and nobody in line with a coupling when pressure comes up — most test injuries are standing-in-the-wrong-place injuries. Slow walking alongside pressurized hose is exactly the exposure the boundary exists to remove.",
+  "flagged": false,
+  "id": "ff2-132",
+  "options": [
+   "Personnel walk alongside the hose during pressurization to watch for leaks so nothing escapes their notice, staying within arm's reach of the couplings as the pressure comes up",
+   "The test is conducted with traffic flowing past the layout under a flagger's control",
+   "Couplings are held by hand to feel for leaks while the test is underway",
+   "Hose is restrained against movement, the test area is controlled, and personnel stay clear of couplings and the pressurized layout"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 2 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "Safety during a hose service test requires that:",
+  "subsection": "Records and inspection gates"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.5.5",
+  "domain": "Area 7 — Hose Testing & Maintenance Records",
+  "explanation": "A failed length has announced itself; the system's whole job is to believe it — out of service, tagged so the next crew cannot miss the verdict, and recorded so the failure history follows the hose. Patching and returning, quiet storage, and officer-only knowledge each leave the failed length one busy night away from a fireground.",
+  "flagged": false,
+  "id": "ff2-133",
+  "options": [
+   "Removed from service, tagged or marked as failed, and recorded in the hose records",
+   "Patched and returned to the hose bed and put back in service on the officer's word",
+   "Stored separately without any marking until the next scheduled test",
+   "Reported verbally to the officer and returned to service — the crew that ran the test is trusted to remember it"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 2 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "A length of hose that fails its service test must be:",
+  "subsection": "Records and inspection gates"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.5.5",
+  "domain": "Area 7 — Hose Testing & Maintenance Records",
+  "explanation": "Hose records work because they are per-length biographies: the unique ID ties manufacture, tests, failures, and repairs to the physical section in the bed — aggregate tallies and apparatus-level notes cannot answer the only question that matters ('is THIS length good?'). Records also persist past personnel changes, which memory-based tracking does not.",
+  "flagged": false,
+  "id": "ff2-134",
+  "options": [
+   "Only the total footage owned by the department in the department's inventory, and nothing about any individual length",
+   "Each length's unique identification number with its manufacture, test dates, results, repairs, and service history",
+   "The names of the firefighters who tested it who ran each service test",
+   "Purchase prices for warranty claims only; the length's own history is not kept"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 2 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "Hose maintenance records must track:",
+  "subsection": "Records and inspection gates"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.5.5",
+  "domain": "Area 7 — Hose Testing & Maintenance Records",
+  "explanation": "Marking the hose at the coupling before the test gives slippage something to be measured against — after the hold, a coupling that has crept stands off its mark. Without the mark, slippage has no before-state and passes unnoticed; a permanent pre-test mark would corrupt the next test's baseline, and a burst length is marked and removed under the failure disposition, not as a routine test step.",
+  "flagged": false,
+  "id": "ff2-135",
+  "options": [
+   "Leave the hose unmarked — any coupling movement will announce itself as a visible leak — the crew watches the couplings themselves instead of marking anything",
+   "Mark the coupling threads themselves with paint so the crew can watch them turn under pressure under pressure, rather than marking the hose beside them",
+   "Make a chalk or pencil mark on the hose at each coupling before pressurizing, so coupling slippage shows against the mark after the test",
+   "Mark every length that bursts with a permanent tag before the test begins so a burst can be identified the moment it happens"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 2 (rotation) — REPLACEMENT for the held ff2-135 (PLI correction, Nov 5, 2026)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "In the service-test layout, each coupling is checked for slippage by:",
+  "subsection": "The service test"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.5.1",
+  "domain": "Area 8 — Fire Safety Inspections & Public Education Support",
+  "explanation": "The company-level survey is the prevention system's front end: crews walking occupancies find the everyday hazards (exits, extinguishers, storage, systems visibly impaired) and feed what exceeds their scope upward. Final code enforcement and permits are the prevention bureau's instruments, renovation approval is the building official's, and tax matters belong to another government entirely.",
+  "flagged": false,
+  "id": "ff2-136",
+  "options": [
+   "Issue final certificates of occupancy for the occupancies the company surveys, and close the occupancy's permit file on the strength of the walkthrough alone",
+   "Approve building renovations the company happens to be assigned",
+   "Assess property taxes for the city or county that collects them",
+   "Identify common fire and life-safety hazards in occupancies, correct or report them, and refer conditions beyond company scope to the fire prevention bureau"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 2 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "The purpose of a company-level fire safety survey (§7.5.1) is to:",
+  "subsection": "Company-level inspections"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.5.1",
+  "domain": "Area 8 — Fire Safety Inspections & Public Education Support",
+  "explanation": "These are the survey's quarry precisely because they are ordinary: egress and extinguisher failures hide in plain sight in well-kept buildings, and finding them is the company's contribution to prevention. Fresh paint and full occupancy are not hazards, and the registers' neatness is an office virtue, not a life-safety one.",
+  "flagged": false,
+  "id": "ff2-137",
+  "options": [
+   "Blocked or locked exit doors, obstructed fire extinguishers, and storage in exit stairwells",
+   "Fresh paint in the corridors and the housekeeping around it",
+   "A business operating at its full permitted occupant load — a survey finding in itself, recorded as a violation on the survey form",
+   "Handwritten sign-in registers at the front desk the company carries on the visit"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 2 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "Which findings are the classic targets of a company-level fire safety survey?",
+  "subsection": "Company-level inspections"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.5.2",
+  "domain": "Area 8 — Fire Safety Inspections & Public Education Support",
+  "explanation": "Presentation is a design act: the same facts die in a lecture pitched over the audience's heads and live in an activity pitched at their level — the §7.5.2 JPR's craft is matching the message's form to its hearers. Identical scripts to every group, maximum content per minute, and memorized recitation each treat the audience as furniture.",
+  "flagged": false,
+  "id": "ff2-138",
+  "options": [
+   "Delivering the same memorized script to every audience — one script, delivered word for word, is the professional standard",
+   "Tailoring the content, language, and activities to the audience's age, experience, and circumstances",
+   "Covering the maximum amount of material in the time allowed the audience can absorb",
+   "Reading the department's annual report aloud so the audience hears the department's numbers"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 2 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "When presenting fire safety information to the public (§7.5.2), the firefighter's key skill is:",
+  "subsection": "Public education and drills"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.5.1",
+  "domain": "Area 8 — Fire Safety Inspections & Public Education Support",
+  "explanation": "The survey's findings are only as good as their routing: documented in the department's system and escalated when the hazard outranks the company's authority — a survey that ends in a conversation has spent the visit. The occupant's promise is not documentation, serious hazards are precisely what the referral exists for, and nothing about a survey is confidential from the system that ordered it.",
+  "flagged": false,
+  "id": "ff2-139",
+  "options": [
+   "Mention them to the occupant and rely on their promise to fix them and take the promise as the correction, closing the survey on the occupant's word with nothing entered anywhere",
+   "Keep them in the crew's informal notes and nowhere else",
+   "Document the findings in the department's inspection/survey records and refer serious or uncorrected hazards through the chain to the prevention bureau",
+   "Do nothing unless a fire later occurs at the address; until then the findings wait"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 2 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "Hazards found during a company-level survey must be:",
+  "subsection": "Company-level inspections"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.5.2",
+  "domain": "Area 8 — Fire Safety Inspections & Public Education Support",
+  "explanation": "The home visit's two behaviors are detection and escape: alarms that work (present, placed, tested) and a plan the household has actually rehearsed — EDITH is the drilled version, not the acronym alone. Hydrant painting belongs to water-supply maintenance, insurance advice is another profession's, and a brochure without the behaviors is litter with good intentions.",
+  "flagged": false,
+  "id": "ff2-140",
+  "options": [
+   "Leave a brochure and depart quickly — the visit's purpose is coverage, not depth, so the crew can log the address and move on to the next street on the list",
+   "Advise the residents on homeowner's insurance questions if the residents raise them",
+   "Paint the nearest hydrant in the company's response area",
+   "Check that working smoke alarms are present and tested, and help the household develop and practice a home fire escape plan (EDITH)"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 2 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "During a home fire safety visit, the firefighter's core tasks are to:",
+  "subsection": "Public education and drills"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "ff2",
+  "citation": "IFSTA Driver/Operator Handbook 4e Ch. 4",
+  "domain": "Area 9 — Water Supply & Hydraulics Basics",
+  "explanation": "Friction loss is flow's tax, and it is quadratic (the CQ²L relationship the pool's Formula 6.1 formalizes): double the water and the tax quadruples, which is why small diameter increases buy so much flow. Linear doubling understates every long lay's bill, and at zero flow there is no friction loss to pay — static pressure is what the gauge reads then.",
+  "flagged": false,
+  "id": "ff2-141",
+  "options": [
+   "Friction loss increases with the square of the flow — doubling the flow (gpm) produces roughly four times the friction loss",
+   "Friction loss doubles when flow doubles — the loss rises in direct proportion to the flow",
+   "Friction loss is the same at any flow in a given hose line through a given hose line, at any length, because the line's size fixes the loss once and for all",
+   "Friction loss exists only when water is not flowing, because a dry line has nothing to lose"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 2 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "Which statement about friction loss in a hose line is correct?",
+  "subsection": "Hydraulics rules"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "ff2",
+  "citation": "IFSTA Driver/Operator Handbook 4e Ch. 6",
+  "domain": "Area 9 — Water Supply & Hydraulics Basics",
+  "explanation": "Elevation pressure is gravity's bookkeeping: a column of water one foot tall weighs in at 0.434 psi at its base, so pumping uphill pays that rate per foot (and drafting downhill collects it). The story-based rule of thumb rides this constant rather than replacing it; 1 psi per foot would overstate the bill more than twofold.",
+  "flagged": false,
+  "id": "ff2-142",
+  "options": [
+   "1.0 psi per foot of elevation gain, at any temperature",
+   "0.434 psi per foot of elevation gain",
+   "0.1 psi per foot of elevation gain, rounded for field use",
+   "5 psi per foot of elevation gain — story height makes no difference to the rate"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 2 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "Elevation (head) pressure is gained or lost at the rate of approximately:",
+  "subsection": "Hydraulics rules"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "ff2",
+  "citation": "NFPA 291 (2025) Table 5.1",
+  "domain": "Area 9 — Water Supply & Hydraulics Basics",
+  "explanation": "The 291 marking family (Table 5.1) grades hydrants by the flow available at 20 psi residual: light blue crowns the strongest class at 1,500 gpm and above, green takes 1,000–1,499, orange 500–999, and red under 500 — the bonnet tells the first engine its water before a gauge comes out. The other pairings scramble the table's rungs.",
+  "flagged": false,
+  "id": "ff2-143",
+  "options": [
+   "Green — 500 to 999 gpm — 1,000 to 1,499 gpm at 20 psi residual pressure",
+   "Red — 1,500 gpm or more — under 500 gpm at 20 psi residual, per the marking table",
+   "Light blue — 1,500 gpm or more, measured at 20 psi residual pressure",
+   "Orange — 1,000 to 1,499 gpm — 500 to 999 gpm at 20 psi residual pressure"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 2 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "Under NFPA 291's hydrant marking system, a hydrant with a light-blue top (bonnet) is a Class AA hydrant, meaning it can flow:",
+  "subsection": "Hydraulics rules"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "ff2",
+  "citation": "IFSTA Essentials 8e (FF-II volume)",
+  "domain": "Area 9 — Water Supply & Hydraulics Basics",
+  "explanation": "The pair defines water-supply reading: static is the system's pressure at rest — potential only — while residual is what remains at the hydrant while water moves, and the drop between them is what flow tests measure. Swapping the definitions inverts every flow calculation built on them, and neither term describes nozzle reaction.",
+  "flagged": false,
+  "id": "ff2-144",
+  "options": [
+   "Static pressure is measured while water is flowing; residual pressure is measured at rest — the two terms name the same reading taken at different hydrants, and either gauge reading serves for both",
+   "Both are measured with the hydrant fully open and the flow measured between them",
+   "Residual pressure is the pressure in the fire pump only; the system beyond the pump is not part of the definition",
+   "Static pressure is the pressure in a water system when no water is flowing; residual pressure is the pressure remaining in the system while water is flowing"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 2 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "Static pressure and residual pressure are correctly defined as:",
+  "subsection": "Hydraulics rules"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "ff2",
+  "citation": "IFSTA Driver/Operator Handbook 4e Ch. 6",
+  "domain": "Area 9 — Water Supply & Hydraulics Basics",
+  "explanation": "Pump discharge pressure is a sum with a direction: the nozzle's requirement, plus everything the water loses getting there (hose friction, appliances) plus or minus elevation — the Ch. 6 formula family the pool's PDP items formalize (PDP = NP + TPL). Nozzle pressure alone ignores the lay, and multiplying terms invents pressure no pump was asked for.",
+  "flagged": false,
+  "id": "ff2-145",
+  "options": [
+   "Nozzle pressure plus total pressure loss (friction loss in hose and appliances, adjusted for elevation gain or loss)",
+   "Nozzle pressure multiplied by friction loss and elevation ignored",
+   "The intake pressure alone in the pump, before any water moves",
+   "Friction loss minus nozzle pressure — the nozzle's requirement counts for nothing in the sum, so the pump operator subtracts the nozzle's share before setting the throttle"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 2 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "Pump discharge pressure (PDP) is built from which components?",
+  "subsection": "Hydraulics rules"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.2.1",
+  "domain": "Area 10 — Communications, Reports & Documentation",
+  "explanation": "The incident report is a legal and operational record: complete, chronological, and confined to observed fact — opinions and conclusions corrupt its evidentiary value and its usefulness to the next reader. The narrative is where the facts live (not the checkboxes), it is written whether or not anyone is charged, and the involved officer's own account is the most valuable, not a conflict to avoid.",
+  "flagged": false,
+  "id": "ff2-146",
+  "options": [
+   "Only the checkboxes — the narrative is optional; a written narrative adds nothing the checkboxes do not already say, so the narrative section is left blank as a matter of routine",
+   "A factual, complete, and chronological account of the incident and the unit's actions, without personal opinions or conclusions",
+   "A persuasive argument for the department's position in any dispute before the facts are in",
+   "Completed only when someone is injured or charged, however serious the incident was"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 2 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "The narrative portion of an incident report (§7.2.1) must be:",
+  "subsection": "Reports and progress reports"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "ff2",
+  "citation": "IFSTA Essentials 8e (FF-II volume)",
+  "domain": "Area 10 — Communications, Reports & Documentation",
+  "explanation": "Plain language is an interoperability rule, not a style preference: on a multi-agency incident, a ten-code that means one thing in one county and something else in the next is a hazard wearing a uniform — NIMS communications run on clear text so every listener decodes the same message. Codes are not encryption, brevity does not require them, and dispatch does not own a translation duty.",
+  "flagged": false,
+  "id": "ff2-147",
+  "options": [
+   "Ten-codes are preferred because they are shorter on every incident, including multi-agency ones",
+   "Agency-specific codes should be used so mutual-aid companies can identify the speaker's home agency, stamping every transmission with the agency that sent it",
+   "Clear text (plain language) — avoiding ten-codes and agency-specific jargon so all agencies understand the message",
+   "Codes are required to keep radio traffic confidential and efficiency requires it"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 2 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "Under the incident management system's communications discipline, radio traffic uses:",
+  "subsection": "Reports and progress reports"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.2.1",
+  "domain": "Area 10 — Communications, Reports & Documentation",
+  "explanation": "The MAYDAY threshold is personal, not tactical: it is called when the firefighter's own survival is in question (lost, trapped, out of or nearly out of air, injured, or cut off), because the rescue system needs the whole incident's remaining time to work. Routine progress, water supply status, and command's transfers each have their own transmissions — spending the emergency signal on them dulls it for the call it exists for.",
+  "flagged": false,
+  "id": "ff2-148",
+  "options": [
+   "Whenever a company completes its assignment early and the officer wants it announced, so the whole incident hears that the company is clear and available",
+   "When a water supply is established and the event is announced with it",
+   "When command is transferred and the transfer is announced on the air",
+   "When a firefighter is lost, trapped, disoriented, injured, running out of air, or otherwise in immediate danger and needs rescue"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 2 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "A MAYDAY transmission is called:",
+  "subsection": "Reports and progress reports"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.2.1",
+  "domain": "Area 10 — Communications, Reports & Documentation",
+  "explanation": "An unreported defect is a defect scheduled for the next crew's emergency: the written report routes the problem to maintenance while it is a repair, not an accident — verbal mentions evaporate at shift change, self-repair beyond scope creates its own liability, and end-of-year batching defeats the entire system.",
+  "flagged": false,
+  "id": "ff2-149",
+  "options": [
+   "Reported in writing through the department's reporting process so the problem is documented and routed for repair",
+   "Mentioned verbally to the next crew at shift change, and the mention is the record",
+   "Fixed personally without documentation, whatever the defect, because documentation would slow the repair down, and the paperwork skipped entirely",
+   "Logged at the end of the year with all other defects, so the year's defects are handled all at once"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 2 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "When a firefighter discovers defective equipment or apparatus during checks, it must be:",
+  "subsection": "Reports and progress reports"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "ff2",
+  "citation": "NFPA 1010 (2024) §7.2.1",
+  "domain": "Area 10 — Communications, Reports & Documentation",
+  "explanation": "The original record is evidence; the addendum is how honest correction works on evidence — dated, signed, and appended, so the record shows both what was first written and what changed, and why. Rewriting and backdating fabricate a record that was never made, and oral corrections correct nothing that can be checked later.",
+  "flagged": false,
+  "id": "ff2-150",
+  "options": [
+   "Rewrite the original report and backdate it so the record reads as if the error never happened, and destroy the first version so no trace of it remains",
+   "Add a dated and signed addendum or correction that references the original, leaving the original entry intact",
+   "Correct it verbally with the officer and the correction lives in conversation",
+   "Delete the report and start over and write a clean one from memory"
+  ],
+  "reviewStatus": "authored — Tranche 3 FF-II Batch 2 (rotation)",
+  "source": "rotation-tranche-3 (ff2)",
+  "stem": "If an error is discovered in a completed incident report, the correct correction method is to:",
+  "subsection": "Reports and progress reports"
  }
 ]

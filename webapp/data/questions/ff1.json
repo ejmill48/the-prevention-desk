@@ -2082,7 +2082,7 @@
    "A K-tool and a shove knife"
   ],
   "answerIndex": 0,
-  "explanation": "The irons are a system, not two tools that happen to travel together. The Halligan's fork, adze, and pick get into the door's gaps and gain mechanical advantage — but the advantage is unlocked by the flat-head axe, which works as the striking tool that drives the Halligan and as a wedge partner that holds progress. So the pair runs as a choreographed two-firefighter operation: one works the bar, the other strikes on command and stops on command. That's why this set, and no other pairing, is carried to nearly every door: most doors a crew meets yield to conventional forcible entry done this way.",
+  "explanation": "The irons are a system, not two tools that happen to travel together. The Halligan's fork, ADZ, and pick get into the door's gaps and gain mechanical advantage — but the advantage is unlocked by the flat-head axe, which works as the striking tool that drives the Halligan and as a wedge partner that holds progress. So the pair runs as a choreographed two-firefighter operation: one works the bar, the other strikes on command and stops on command. That's why this set, and no other pairing, is carried to nearly every door: most doors a crew meets yield to conventional forcible entry done this way.",
   "citation": "NFPA 1010 §6.3 (forcible entry tools)",
   "flagged": false,
   "reviewStatus": "verified"
@@ -2842,5 +2842,59 @@
   "citation": "NFPA 1010 (2024) §6.3.4 (forcible entry — wall construction); IFSTA Essentials 8e Ch. 10, walls (p. 428)",
   "flagged": false,
   "reviewStatus": "verified"
+ },
+ {
+  "id": "ff1-292",
+  "cert": "ff1",
+  "domain": "Area 6 — Hose, Water Supply & Fire Streams",
+  "subsection": null,
+  "stem": "On a forward lay, the first engine drops its supply line at the hydrant and continues to the fire building, where it will pump the attack. The dropped line becomes a working supply only when:",
+  "options": [
+   "A firefighter left at the hydrant — or a second engine arriving there — connects it to the hydrant and charges it on coordination with the engine at the fire end",
+   "The first engine backs down to the hydrant after positioning at the fire building and makes the connection with its own crew, then returns to the fire position to pump the attack",
+   "The line is charged from the fire end, the attack pump pushing water back down the lay until it reaches the hydrant",
+   "The hydrant firefighter connects it and charges it at once, on their own judgment, before the engine at the fire end is positioned or ready to receive water"
+  ],
+  "answerIndex": 0,
+  "explanation": "A forward lay runs hydrant-to-fire: the first engine drops its own supply line on the way in and seats at the fire end (ff1-068). The drop alone makes no supply — the hydrant end must be connected, and then charged, by someone stationed at that end: the firefighter left at the hydrant, or a second engine arriving there. The charge comes on coordination, when the pump at the fire end is ready to receive it. That is ff1-068's distinction performed rather than recited: the direction decides who makes the hydrant connection — and on a forward lay it is never the engine that drove away from the hydrant.",
+  "citation": "NFPA 1010 §6.3 (hose lays)",
+  "flagged": false,
+  "reviewStatus": "authored — Hose Lays candidate bank items (STAGED, 2026-11-10); not banked — BANKED Nov 10, 2026 by this instrument (Cycle 48 sign-off, Item 5)"
+ },
+ {
+  "id": "ff1-293",
+  "cert": "ff1",
+  "domain": "Area 6 — Hose, Water Supply & Fire Streams",
+  "subsection": null,
+  "stem": "A “split lay” describes a supply evolution in which:",
+  "options": [
+   "One engine's supply line is split at a gated wye at the fire building so it can feed two attack lines at once, each branch gated separately",
+   "Supply lines are laid from both ends of the problem — from the water side toward the fire and from the fire side back — and the two runs meet and join into one supply",
+   "The first engine drops its line at the hydrant and continues to the fire, leaving the hydrant end for a second engine to connect and pump when it arrives",
+   "Two engines each lay a complete, separate supply line from two different hydrants to the same fire building, each pumping its own lay independently"
+  ],
+  "answerIndex": 1,
+  "explanation": "The split lay is the lay family's two-direction member. Instead of one run laid in a single direction, lines are laid from both ends — one toward the fire from the source side, one back from the fire side — and the two meet and join into a single supply. It answers ground where neither a single forward run nor a single reverse run fits: the fire sitting between the approach and the water, or companies arriving from opposite ends of the problem. It is not the forward lay (one direction, hydrant to fire, ff1-068), not two independent lays (in a split lay the halves join into one supply), and not a wye dividing one line into attack branches.",
+  "citation": "NFPA 1010 §6.3 (hose lays)",
+  "flagged": false,
+  "reviewStatus": "authored — Hose Lays candidate bank items (STAGED, 2026-11-10); not banked — BANKED Nov 10, 2026 by this instrument (Cycle 48 sign-off, Item 5): authored at family grain under NV-HL-2 — the split lay's corpus seat at pinpoint grain remains PLI's read; conforms or re-keys on PLI's corpus read"
+ },
+ {
+  "id": "ff1-294",
+  "cert": "ff1",
+  "domain": "Area 6 — Hose, Water Supply & Fire Streams",
+  "subsection": null,
+  "stem": "Working fire in a single-story commercial building. The only hydrant on the block is past the building, beyond it on the same street — your approach reaches the fire before it reaches water. Your engine is fully crewed, and the second engine is responding to the scene, not to a hydrant. The lay that fits these conditions is:",
+  "options": [
+   "A forward lay — drop the line at the hydrant on the way in and let it pay out behind the engine to the fire building",
+   "A split lay — work the supply from both ends at once so the two halves meet and join into one supply",
+   "A reverse lay — position at the fire building first, then lay from the scene toward the hydrant beyond it",
+   "No lay yet — work from tank water and let the second engine make the supply decision when it arrives"
+  ],
+  "answerIndex": 2,
+  "explanation": "Run the selection questions in order. (1) Hydrant position: beyond the fire building — the approach reaches the fire before the water, so no hydrant is passed on the way in. (2) The hydrant end: a reverse lay keeps the crew together at the scene and works the source when the lay reaches it, so nobody has to be left at a hydrant the engine never passed. (3) The second engine's posture: it is coming to the scene, not to a hydrant, so no engine is postured to connect or pump a lay at a hydrant end. (4) Length and cost: the lay is one block, and the pumper's seat and the residual reading (ff1-067) are worked from the scene end. The forward lay fails on question 1 — there is nothing to drop at on the way in. The split lay fails on questions 2 and 3 — no second end is being worked, so there are no two halves to join. Waiting fails the premise — the first-arriving engine owns the supply decision on its own arrival. The lay is the reverse lay ff1-068 defines: fire to water.",
+  "citation": "NFPA 1010 §6.3 (hose lays)",
+  "flagged": false,
+  "reviewStatus": "authored — Hose Lays candidate bank items (STAGED, 2026-11-10); not banked — BANKED Nov 10, 2026 by this instrument (Cycle 48 sign-off, Item 5)"
  }
 ]

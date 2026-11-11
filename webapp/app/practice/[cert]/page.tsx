@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CERT_ORDER, CERTS, isCertSlug } from "@/lib/certs";
-import { sampleFor } from "@/lib/questions";
+import { sampleFor, sampleHoldNote } from "@/lib/questions";
 import { cleanCitation, stripFlagText } from "@/lib/citation";
 import { WHYROUND_DATA } from "@/lib/whyround-data";
 import QuizEngine from "@/components/QuizEngine";
+import TrackBand from "@/components/TrackBand";
 
 export function generateStaticParams() {
   return CERT_ORDER.map((cert) => ({ cert }));
@@ -69,12 +70,18 @@ export default async function SamplePracticePage(props: PageProps<"/practice/[ce
   return (
     <section>
       <p className="qotd-domain">{pName} · Free sample</p>
-      <h1 style={{ fontSize: "2.2rem", margin: "8px 0 10px" }}>
-        {pShort} — free 15-question sample
-      </h1>
+      {/* Picture Plan Item 5 (Oct 31, 2026): the track's header
+          band at set-list level — CD Treatment Supply Pack #1 §5:
+          the same band as the desk landing (§2, Item 2), one per
+          track's set list, the face's own H1 carried as its title.
+          The band is this face's header only — the sample run
+          below it and every stem stay image-free. */}
+      <TrackBand desk={cert} variant="setlist">
+        <h1>{pShort} — free 15-question sample</h1>
+      </TrackBand>
       <p className="lede">
         {info.sampleNote} Answer, get the explanation and the citation on the spot, and see your
-        per-domain score at the end. Want the full {info.bankSize} with timed modes? That&apos;s the{" "}
+        per-domain score at the end. Want the full bank with timed modes? That&apos;s the{" "}
         <Link href={`/practice/${cert}/system`}>Exam System</Link>.
       </p>
       {/* Worked-sample door (Proof-Artifact Wave 1, Artifact C,
@@ -82,6 +89,16 @@ export default async function SamplePracticePage(props: PageProps<"/practice/[ce
           HOME — the same fixed pack, printed whole with keyed
           answers, explanations, and citations, for the reader who
           wants to read the proof before answering anything. */}
+      {/* SS-018 (Nov 4, 2026): the hold disclosure reads the one
+          hold-truth source (sampleHoldNote, lib/questions) instead
+          of a cert literal — it prints exactly where a hold stands
+          (FF-I under ff1-143 · FF-II under the SS-019 Q12 hold),
+          nowhere else, and self-heals when a hold lifts. FF-I's
+          rendered sentence is byte-identical to the H04 form it
+          replaces. */}
+      {sampleHoldNote(cert) && (
+        <p style={{ marginTop: 10 }}>{sampleHoldNote(cert)}</p>
+      )}
       <p style={{ marginTop: 10 }}>
         Rather read the whole pack first — every question worked, answers and
         citations shown?{" "}
@@ -106,7 +123,7 @@ export default async function SamplePracticePage(props: PageProps<"/practice/[ce
             causal chain from tiles and name why the runner-up answer fails — before the reveal. Solo study, built
             from each question&apos;s own rationale.{" "}
             <Link href="/why-rounds">
-              <b>Play the Why Rounds study set →</b>
+              <b>Play the Why Round study set →</b>
             </Link>
           </p>
         </div>
@@ -155,6 +172,21 @@ export default async function SamplePracticePage(props: PageProps<"/practice/[ce
       )}
       {cert === "fi2" && (
         <div className="card" style={{ marginTop: 20 }}>
+          <span className="status">{pShort} · Timed Run (PLUS)</span>
+          <h3 style={{ marginTop: 8 }}>⏱️ The Timed Run — fifty questions at Exam 67 pace</h3>
+          <p>
+            The PLUS Timed Run: a 50-question draw from the timed bank at the real
+            exam&apos;s pace — two hours on the clock, graded on the server to a scaled
+            score with 75 as the pass line. A free 10-of-50 taste waits on the same
+            face for members.{" "}
+            <Link href="/practice/fi2/sim">
+              <b>Open the Timed Run →</b>
+            </Link>
+          </p>
+        </div>
+      )}
+      {cert === "fi2" && (
+        <div className="card" style={{ marginTop: 20 }}>
           <span className="status">{pShort} · Study plan</span>
           <h3 style={{ marginTop: 8 }}>🗓️ The 8-Week Tour — the FI-II study plan</h3>
           <p>
@@ -169,7 +201,7 @@ export default async function SamplePracticePage(props: PageProps<"/practice/[ce
         </div>
       )}
       <p className="cite">
-        Questions are original, written to the official blueprint — modeled on the exam, never
+        Questions are original, written to ICC&apos;s published exam blueprints — modeled on the exam, never
         copied from it.
       </p>
     </section>

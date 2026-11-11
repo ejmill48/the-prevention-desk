@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getServerAccess } from "@/lib/entitlements.server";
+import { entitlementsDegradedResponse, getServerAccess } from "@/lib/entitlements.server";
 import { listDiagnosticSessions } from "@/lib/diagnostic.server";
 import { deltaProfile, sprintEndState } from "@/lib/diagnostic";
 
@@ -20,6 +20,8 @@ export async function GET() {
   // Enrolment gate (Diagnostic Code Enforcement, Oct 26, 2026): the
   // state of a diagnostic enrolment is served only to an account
   // holding a diagnostic grant (either route).
+  const degraded = entitlementsDegradedResponse(access);
+  if (degraded) return degraded;
   if (!access.canDiagnostic()) {
     return NextResponse.json(
       { error: "The diagnostic is an enrolled program — this account doesn't hold a diagnostic enrolment." },
@@ -40,10 +42,22 @@ export async function GET() {
       orientationCompletedAt: s.orientationCompletedAt,
       forms: {
         A: a
-          ? { profile: a.profile, fix: a.fix, submittedAt: a.submittedAt, mix: s.forms.A.mix }
+          ? {
+              profile: a.profile,
+              fix: a.fix,
+              submittedAt: a.submittedAt,
+              mix: s.forms.A.mix,
+              basis: s.forms.A.basis ?? null,
+            }
           : null,
         B: b
-          ? { profile: b.profile, fix: b.fix, submittedAt: b.submittedAt, mix: s.forms.B.mix }
+          ? {
+              profile: b.profile,
+              fix: b.fix,
+              submittedAt: b.submittedAt,
+              mix: s.forms.B.mix,
+              basis: s.forms.B.basis ?? null,
+            }
           : null,
       },
       sprint,

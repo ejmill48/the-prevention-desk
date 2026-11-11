@@ -121,14 +121,14 @@ export default function FirstReadPage() {
           <strong>Find the ask:</strong> care for the <em>part</em> — not the
           patient. The patient&apos;s emergency is already handled in the stem;
           candidates who miss this one usually answered a bleeding question that
-          was never asked. <strong>Strip the scene:</strong> the deciding facts are
+          was never asked. </p><p><strong>Strip the scene:</strong> the deciding facts are
           that the part exists, it is intact, and its clock is the one now running.{" "}
-          <strong>Answer first:</strong> &ldquo;gauze, bag, cool — never frozen,
-          never soaked.&rdquo; <strong>Weigh the options:</strong> A freezes the very
+          </p><p><strong>Answer first:</strong> &ldquo;gauze, bag, cool — never frozen,
+          never soaked.&rdquo; </p><p><strong>Weigh the options:</strong> A freezes the very
           tissue it means to save. C washes the part and spends its time doing it.
           D states a <em>never</em> the facts haven&apos;t earned — fingertips are
           reattached, when they arrive in usable condition.{" "}
-          <strong>Defensible:</strong> B — the part reaches the hospital the one way
+          </p><p><strong>Defensible:</strong> B — the part reaches the hospital the one way
           a surgeon can still use it.
         </p>
         <p>
@@ -167,7 +167,7 @@ export default function FirstReadPage() {
           method to the questions and watch what changes.
         </p>
         <p className="actions">
-          <Link className="btn" href="/products#samples">
+          <Link className="btn" href="/practice/emt">
             Work the free Sample Pack →
           </Link>{" "}
           <Link className="btn ghost" href="/cert/emt">

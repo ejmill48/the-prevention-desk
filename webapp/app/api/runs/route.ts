@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 import { isCertSlug } from "@/lib/certs";
-import { getServerAccess } from "@/lib/entitlements.server";
+import { entitlementsDegradedResponse, getServerAccess } from "@/lib/entitlements.server";
 import { clearRunState, getRunState, saveRunState } from "@/lib/runstate.server";
 import { clampSimDeadline, sanitizeRunState } from "@/lib/runstate";
+import { isExamId, type ExamId } from "@/lib/exam-sets";
 import type { CertSlug, ExamRunState } from "@/lib/types";
 
 /**
@@ -43,6 +44,8 @@ export async function GET(request: Request) {
   if (!target) {
     return NextResponse.json({ error: "Unknown run target." }, { status: 400 });
   }
+  const degraded = entitlementsDegradedResponse(access);
+  if (degraded) return degraded;
   const allowed = target.mode === "sim" ? access.canSim() : access.canSystem(target.cert);
   if (!allowed) {
     return NextResponse.json(
@@ -50,7 +53,10 @@ export async function GET(request: Request) {
       { status: 403 },
     );
   }
-  const state = await getRunState(access.user, target.cert, target.mode);
+  const examRaw = url.searchParams.get("exam");
+  const exam: ExamId | undefined =
+    examRaw && isExamId(examRaw) ? examRaw : undefined;
+  const state = await getRunState(access.user, target.cert, target.mode, exam);
   // serverNow rides along so the engine can anchor its Sim clock to
   // the server's time, not the device's (TDOC-2): the offset computed
   // here is what the tick and the resume math consume.
@@ -77,6 +83,8 @@ export async function PUT(request: Request) {
   if (!target) {
     return NextResponse.json({ error: "Unknown run target." }, { status: 400 });
   }
+  const degraded = entitlementsDegradedResponse(access);
+  if (degraded) return degraded;
   const allowed = target.mode === "sim" ? access.canSim() : access.canSystem(target.cert);
   if (!allowed) {
     return NextResponse.json(
@@ -122,6 +130,18 @@ export async function DELETE(request: Request) {
   const target = parseTarget(url.searchParams.get("cert"), url.searchParams.get("mode"));
   if (!target) {
     return NextResponse.json({ error: "Unknown run target." }, { status: 400 });
+  }
+  // The four-way split (Nov 7, 2026): a delete naming an exam
+  // clears the server row only when the row holds THAT exam's run -
+  // a sibling exam's saved run is not this request's to discard.
+  // (The caller's own device mirror for the exam clears regardless,
+  // client-side.) A delete naming no exam clears as always.
+  const examRaw = url.searchParams.get("exam");
+  if (examRaw && isExamId(examRaw)) {
+    const current = await getRunState(access.user, target.cert, target.mode);
+    if (current && current.exam !== examRaw) {
+      return NextResponse.json({ ok: true });
+    }
   }
   await clearRunState(access.user, target.cert, target.mode);
   return NextResponse.json({ ok: true });

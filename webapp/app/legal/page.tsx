@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import DoorRow from "@/components/DoorRow";
+import { Suspense } from "react";
+import { connection } from "next/server";
+import { cookies } from "next/headers";
+import { GATE_COOKIE } from "@/lib/gate";
 
 export const metadata: Metadata = {
   title: "Privacy, Terms & Refunds — The Prevention Desk",
@@ -22,7 +26,7 @@ export const metadata: Metadata = {
  * a new /about URL — the webapp home already carries the mission text
  * verbatim, and the home page's hero seam is held by the film lane.
  */
-export default function LegalPage() {
+function LegalPageFace() {
   return (
     <>
       <section>
@@ -48,16 +52,17 @@ export default function LegalPage() {
           { href: "#refunds", label: "Refunds" },
           { href: "#affiliation", label: "Affiliation" },
           { href: "#corrections", label: "Corrections" },
+          { href: "#edition-control", label: "Edition control" },
         ]}
       />
       <section id="about" style={{ paddingTop: 0 }}>
         <h2>About The Prevention Desk</h2>
         <p style={{ maxWidth: 680 }}>
           The Prevention Desk is exam prep from the prevention side of the fire service. It was
-          built by fire-service professionals — NFPA and ICC certified fire inspectors and
-          instructors with more than 18 years in the fire service, including 14 years teaching
-          the job. They came up through the ranks: Firefighter/EMT, Driver/Operator, Acting
-          Captain, instructor — and they still work Operations as Firefighter/EMTs. They built
+          built by a fire-service professional — an NFPA and ICC certified fire inspector and
+          instructor with more than 18 years in the fire service, including 14 years teaching
+          the job. He came up through the ranks: Firefighter/EMT, Driver/Operator, Acting
+          Captain, instructor — and still works Operations as a Firefighter/EMT. He built
           it because the prep market offered candidates two bad choices: expensive reading
           companions with no real practice, and cheap dumps of recycled questions that teach
           nothing.
@@ -80,7 +85,7 @@ export default function LegalPage() {
         <p style={{ maxWidth: 680 }}>
           The Prevention Desk helps the fire service train, advance, and learn — exam prep,
           hands-on training, and career support built by working professionals and grounded in
-          the code — because training never stops, and looking out for each other is part of the
+          the code — and looking out for each other is part of the
           job.
         </p>
       </section>
@@ -117,18 +122,36 @@ export default function LegalPage() {
           Study material is educational: it teaches the code, but your adopted code edition
           and your AHJ&apos;s amendments govern your work and your exam.
         </p>
+        <p>
+          <b>First-Due Pricing</b>
+          <br />
+          Founding prices — for the founders who join now and grow with us. When prices step
+          up, founders keep theirs.
+          <br />
+          A founder is a customer whose first completed purchase lands in the founding
+          window. The window opens at launch and closes at the earlier of 30 calendar days
+          after launch or the 150th completed order in the window; founder status attaches
+          to the customer and is permanent once earned. Founders keep the founding owner
+          prices for as long as they remain customers, and may renew PLUS once at the
+          founding rate for their term.
+          Crew and Bureau seats bought in the window hold the founding seat rate for the
+          initial term and the first renewal; from the second renewal those seats move to
+          the then-current list price, with notice before the renewal invoices.
+        </p>
       </section>
 
       <section id="refunds" style={{ paddingTop: 0 }}>
         <h2>Refunds</h2>
         <p>
-          Our products are delivered to your account library, in full, the moment you open
-          them — so every refund is figured by one rule: your refund is what you paid
-          minus the straight purchase price of what you keep — never less than $0, and
-          never more than you paid. If you bought a guide, exam system, or bundle and
-          have not accessed it, email us within 7 days of purchase for a full refund —
-          you keep nothing, so the whole price comes back. Anything you do keep is
-          priced at what it costs bought straight, and that amount comes out of the
+          Refunds exist in one case: a purchase that was never accessed. If you bought a
+          guide, exam system, or bundle and have not downloaded or accessed it, email us
+          within 7 days of purchase for a refund. Once a product has been downloaded or
+          accessed, the sale is final — no refund applies, whatever the formula below
+          would figure. Inside that never-accessed case, every refund is figured by one
+          rule: your refund is what you paid minus the straight purchase price of what
+          you keep — never less than $0, and never more than you paid. When nothing was
+          accessed, you keep nothing, so the whole price comes back. Anything you do keep
+          is priced at what it costs bought straight, and that amount comes out of the
           refund: what you keep costs exactly what it costs bought straight, so no
           refund ever leaves it cheaper. Our storefront records purchases and access,
           and we check before issuing any refund. Bundles follow the same rule as a
@@ -139,23 +162,21 @@ export default function LegalPage() {
           pass on (the code never expires, so it stays yours for any future attempt). The
           remaining $125 of that bundle follows the standard rule above: a full refund
           within 7 days if the packet was never accessed. Crew packs: unused seats are
-          refundable within the same 7-day window; seats that have been accessed are not.
-          One fairness rule on crew refunds: if you refund part of a pack, the seats you
-          keep are repriced to what they would have cost bought straight, and your refund
-          is what you paid minus the repriced seats. Example: buy the 10-pack for $589,
-          refund five unused seats, and the five you keep price at the 5-pack rate —
-          $345 — so the refund is $244. Five seats cost $345 however you get there;
-          nobody refunds their way into big-pack pricing on a smaller crew.
+          refundable within the same 7-day window; seats that have been accessed are not,
+          and once a seat is accessed the sale of that seat is final. One fairness rule
+          on crew refunds, inside that same never-accessed case: if you refund part of a
+          pack, the seats you keep are repriced to what they would have cost bought
+          straight, and your refund is what you paid minus the repriced seats. Example:
+          buy the 10-pack for $589, refund five unused seats, and the five you keep price
+          at the 5-pack rate — $345 — so the refund is $244. Five seats cost $345 however
+          you get there; nobody refunds their way into big-pack pricing on a smaller crew.
         </p>
         <p>
           Prevention Desk PLUS memberships are prepaid for the term you choose (3, 6, or 12
           months) at a rate locked for that term, and are refundable within 7 days only if
           no member content has been accessed. PLUS is a one-time purchase — there is no
           auto-renewal and no renewal to cancel; access simply runs to the end of the
-          paid term. And if you have used your PLUS discount during a term, the PLUS10
-          savings you took come out of any term refund — the refund is the term price
-          minus the savings used during it, so the products you keep end up costing
-          their full price either way.
+          paid term.
         </p>
         <p>
           <b>Pass, or your access extends until you do.</b> PLUS is bought against an exam date,
@@ -169,13 +190,16 @@ export default function LegalPage() {
           personal to PLUS members — crew and department plans are not part of it.
         </p>
         <p>
-          Owner-priced upgrades are priced for owners. If you refund the product that
-          qualified you for an owner price, anything you keep that was bought at that
-          owner price is repriced to its full price, and the difference comes out of the
-          refund. Example: refund a Study Guide after adding its Exam System at the $69
-          owner price, and the System reprices to $99 — the refund is the guide&apos;s
-          $59 minus the $30 difference: $29. What you keep costs exactly what it costs
-          bought straight.
+          Owner-priced upgrades are priced for owners. This limb lives inside the same
+          never-accessed case: if you refund the product that qualified you for an owner
+          price — a refund that exists only while the qualifying product was never
+          accessed — anything you keep that was bought at that owner price is repriced
+          to its full price, and the difference comes out of the refund. Example: refund
+          a Study Guide you never accessed after adding its Exam System at the owner
+          price, and the System reprices to its full price ($99 — $109 on Firefighter I
+          and EMT) — the refund is the guide&apos;s $59
+          minus the difference between the owner price paid and that full price. What you keep
+          costs exactly what it costs bought straight.
         </p>
         <p>
           <b>If we retire a product and remove access to it.</b> Retiring a product is our
@@ -186,9 +210,10 @@ export default function LegalPage() {
           automatically — you do not have to ask, and it does not matter whether you
           accessed it or how long ago you bought it. If the product came inside a bundle
           or All-Access, the refund is that product&apos;s straight purchase price, in full —
-          the same straight price the formula above uses — and nothing else you keep is
-          repriced because of it. This is the one refund the formula does not figure: the
-          formula prices what you keep, and a product we remove is not something you keep.
+          the same straight price the never-accessed formula uses — and nothing else you
+          keep is repriced because of it. This refund stands outside that formula
+          entirely: the formula prices what you keep inside the never-accessed case, and
+          a product we remove is not something you keep.
         </p>
         <p>
           Two exceptions always apply: if a file is broken or unusable, or you were charged
@@ -207,13 +232,109 @@ export default function LegalPage() {
         </p>
       </section>
 
+      {/* Correction & Challenge Policy — ADOPTED WHOLE (Eric, Nov 3, 2026,
+          20:25 PST, options tap): the policy text in this section is the
+          adopted text VERBATIM (files/Research Innovation Growth
+          Division - DRAFT Policy - Correction and Challenge -
+          2026-11-03.md, ADOPTED WHOLE block — adopted as drafted with
+          the D6 conform, the vocabulary mapping standing, and both
+          categories NAMED into "What counts as a content error" at
+          adoption). This slot is the adoption's own carriage (the next
+          composition's register, by name) — expressly NOT a solo policy
+          touch and not a member of the Sitting's named policy-touch
+          set; no other section of this page moves with it. It
+          supersedes this section's former short corrections paragraph
+          (email-as-route); the section's door paragraphs below stand
+          unchanged. */}
       <section id="corrections" style={{ paddingTop: 0 }}>
-        <h2>Corrections</h2>
+        <h2>Correction &amp; Challenge Policy</h2>
         <p>
-          If we publish an error, we fix the product and notify its owners. If you spot one
-          first, email{" "}
-          <a href="mailto:HereToHelp@thepreventiondesk.com">HereToHelp@thepreventiondesk.com</a>{" "}
-          — the fastest route.
+          The Prevention Desk teaches to published standards and textbooks. If something we
+          teach is wrong, we want to know — and we want the fix on the public record.
+        </p>
+        <h3 style={{ marginTop: 20 }}>What counts as a content error</h3>
+        <ul>
+          <li>
+            A question whose keyed answer is wrong, or whose explanation teaches something
+            the source does not say
+          </li>
+          <li>
+            A citation that points to the wrong section, the wrong edition, or a source
+            that does not carry the claim
+          </li>
+          <li>
+            Material that teaches a superseded edition of a standard as if it were current
+          </li>
+          <li>
+            A broken or wrong reference — a link, page, or section that does not lead where
+            the material says it leads
+          </li>
+          <li>
+            An accessibility barrier — something in the material that keeps a learner from
+            reaching or using it
+          </li>
+          <li>
+            An integrity concern — something that compromises the material itself, such as
+            content that is copied, misattributed, or not what it claims to be
+          </li>
+        </ul>
+        <p style={{ marginTop: 10 }}>
+          Disagreement with a teaching approach is not a content error, but it is still
+          worth sending — challenges that do not sustain as errors are logged with the
+          reason, and the log is public.
+        </p>
+        <h3 style={{ marginTop: 20 }}>How to report</h3>
+        <p>
+          Use <strong>Report a Content Error</strong> (in the product, and on the
+          Corrections page). Tell us:
+        </p>
+        <ul>
+          <li>The product and, if you can, the specific item</li>
+          <li>What you believe is wrong</li>
+          <li>The source you are reading from, if you have one</li>
+          <li>An email address — so we can send you the outcome of the check</li>
+        </ul>
+        <p style={{ marginTop: 10 }}>You do not need to be a member to report an error.</p>
+        <h3 style={{ marginTop: 20 }}>What happens to a report</h3>
+        <p>
+          <strong>A report opens a check. It never changes content by itself.</strong>
+        </p>
+        <p style={{ marginTop: 10 }}>
+          Every report is checked against the source of record — the standard, textbook,
+          or document the material is keyed to — by someone other than the person who
+          wrote the material. There are three outcomes:
+        </p>
+        <ul>
+          <li>
+            <strong>Corrected</strong> — the source confirms the error. The material is
+            fixed, and the correction is entered in the Corrections Register.
+          </li>
+          <li>
+            <strong>Clarified</strong> — the material was accurate but misleading. The
+            explanation is improved, and the clarification is entered in the Register.
+          </li>
+          <li>
+            <strong>Not sustained</strong> — the source supports the material as written.
+            The report and the reason are logged.
+          </li>
+        </ul>
+        <p style={{ marginTop: 10 }}>
+          <strong>Whatever the outcome, you will hear it.</strong> Every reporter gets one
+          short note with the outcome of the check — including when the outcome is no
+          change — with the reason in plain language.
+        </p>
+        <p style={{ marginTop: 10 }}>
+          If a confirmed error appeared in something you studied or were scored on, say so
+          in your report. Confirmed errors are corrected for everyone, and the Register
+          shows what changed and when.
+        </p>
+        <h3 style={{ marginTop: 20 }}>The Corrections Register</h3>
+        <p>
+          The Register is public, on the Corrections page, beside the Challenge Log. Every
+          confirmed correction and clarification is appended with its date and its reason.{" "}
+          <strong>Entries are never erased and originals are never quietly rewritten</strong>{" "}
+          — if a Register entry itself is ever corrected, the correction is appended below
+          it, with its own date and reason.
         </p>
         {/* Dump-vs.-Desk door (Run #41, Oct 26, 2026): the comparison
             page's NAMED HOME is beside the corrections/trust surfaces;
@@ -236,7 +357,7 @@ export default function LegalPage() {
           Every correction on the Desk&apos;s record, published — the date, the item,
           what was wrong, what changed:{" "}
           <a className="doorlink" href="/corrections">
-            Corrections log →
+            Corrections →
           </a>{" "}
           The promises behind it:{" "}
           <a className="doorlink" href="/corrections-policy">
@@ -244,6 +365,109 @@ export default function LegalPage() {
           </a>
         </p>
       </section>
+
+      {/* Edition-Control & Update Policy — ADOPTED WHOLE (Eric, Nov 4,
+          2026): the policy text in this section is the adopted text
+          VERBATIM (files/Research Innovation Growth Division - DRAFT
+          Policy - Edition Control and Updates - 2026-11-03.md, ADOPTED
+          — Policy of Record: the QA-verified draft adopted with A7's
+          dated-note form as the whole retention position at §4, A4 at
+          §2 — re-verified or held, no grace period — and the FI-I
+          edition-tab model at §5). Decision (3) is a build fence: no
+          public notice cadence is adopted — the policy's silence on
+          cadence is deliberate policy, per Eric's verbatim inscription
+          in the source's adoption block, and no cadence language is
+          added here. Placement: /legal, beside the Correction &
+          Challenge Policy, as proposed at drafting; the source's
+          adoption block and closing colophon do not print — only the
+          policy body slots. No other section of this page moves
+          with it. */}
+      <section id="edition-control" style={{ paddingTop: 0 }}>
+        <h2>Edition-Control &amp; Update Policy</h2>
+        <p>
+          Fire service exams test to named editions of named standards. Training that does
+          not say which edition it teaches to is training you cannot trust at the exam door.
+          Ours says.
+        </p>
+        <h3 style={{ marginTop: 20 }}>1. Every product names its basis</h3>
+        <p>Each Prevention Desk product states, on its face:</p>
+        <ul>
+          <li>
+            The standard or text it teaches to, <strong>with its edition</strong> (for
+            example: NFPA 1010 (2024) · NFPA 1030 (2024) · IFSTA{" "}
+            <em>Essentials of Fire Fighting</em>, 8th edition · the ICC code cycle named on
+            the product)
+          </li>
+          <li>The date of the product&apos;s last content review against that basis</li>
+        </ul>
+        <p style={{ marginTop: 10 }}>
+          If a product&apos;s basis changes, its face changes with it. A product never
+          silently changes the edition it teaches to under the same name.
+        </p>
+        <h3 style={{ marginTop: 20 }}>2. What triggers an update</h3>
+        <ul>
+          <li>
+            A governing standard or text publishes a new edition, and the exam basis moves
+            to it
+          </li>
+          <li>An error is confirmed through the Correction &amp; Challenge process</li>
+          <li>
+            The publisher or issuing body corrects or withdraws source material we rely on
+          </li>
+        </ul>
+        <p style={{ marginTop: 10 }}>
+          When an edition changes, every question that cites the superseded edition is
+          re-verified against the new edition — or held out of service — before it is
+          served as current. There is no grace period.
+        </p>
+        <h3 style={{ marginTop: 20 }}>3. How updates land</h3>
+        <p>
+          Updated material goes through the same verification as new material before it
+          replaces what members study. Confirmed corrections are entered in the public
+          Corrections Register with their date and reason; the Register entry names the
+          edition the correction applies to.
+        </p>
+        <h3 style={{ marginTop: 20 }}>4. Superseded editions</h3>
+        <p>
+          When a product moves to a new edition of its basis, the superseded version is
+          labeled with the edition it taught to. Material is never re-labeled as
+          current-edition teaching when it is not. Corrections appear as a dated note on
+          the item corrected; superseded versions are not kept as a readable archive.
+        </p>
+        <h3 style={{ marginTop: 20 }}>5. Exam cycles</h3>
+        <p>
+          Where an exam is offered against more than one edition or code cycle, the product
+          names which one it prepares you for. Preparing for a specific sitting means
+          preparing to that sitting&apos;s basis — check the product&apos;s face against
+          your exam&apos;s published basis before you study. Where a product presents two
+          editions side-by-side — as our Fire Inspector I material does, 2021 and 2024
+          under your own edition tab — each is labeled, the choice is yours, and the
+          edition named on the product&apos;s face is the default.
+        </p>
+      </section>
     </>
+  );
+}
+
+/* B-0b GATE WRAPPER (Eric's ruling, Nov 8, 2026): this face
+   stood publicly readable while the estate is gated — the
+   platform served its prerendered file to cookie-less visitors
+   without the proxy running (Gap Hunt B-0). The wrapper puts
+   the whole face behind a request-time child that reads the
+   gate cookie, so the response is per-request, is marked
+   private / no-store by the proxy's cure mark, and the gate
+   stands in front of the face. The face's content is
+   unchanged. */
+async function LegalPageGate() {
+  await connection();
+  (await cookies()).get(GATE_COOKIE);
+  return <LegalPageFace />;
+}
+
+export default function LegalPage() {
+  return (
+    <Suspense fallback={<p className="lede">Hold on…</p>}>
+      <LegalPageGate />
+    </Suspense>
   );
 }

@@ -170,7 +170,7 @@ export default function Fi1FirstReadPage() {
           They are different doors because they do different work.
         </p>
         <p className="actions">
-          <Link className="btn" href="/products#samples">
+          <Link className="btn" href="/practice/fi1">
             Work the free Sample Pack →
           </Link>{" "}
           <Link className="btn ghost" href="/diagnostic">

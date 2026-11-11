@@ -155,6 +155,15 @@ export async function POST(request: Request) {
           orderId,
           action,
           actor: `ops:${str(body.mintedBy) ?? "dev-harness"}`,
+          // F-5: the refund class the closure act carries, when the
+          // operator states one at the act (else the closure's
+          // capture records "unclassified").
+          refundClass:
+            body.refundClass === "ordinary" ||
+            body.refundClass === "d4_removal" ||
+            body.refundClass === "unclassified"
+              ? body.refundClass
+              : undefined,
         });
         return NextResponse.json({ ok: true, ...r });
       }

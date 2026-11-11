@@ -5,16 +5,16 @@ import GroundingTool from "@/components/GroundingTool";
 import PrintButton from "@/components/PrintButton";
 
 export const metadata: Metadata = {
-  title: "Grounding — Mental Health Briefing",
+  title: "Grounding — Mental Health Debriefing",
   alternates: { canonical: "/profession/wellbeing/grounding" },
   openGraph: {
-    title: "Grounding — Mental Health Briefing",
+    title: "Grounding — Mental Health Debriefing",
     description: "A gentle, optional grounding exercise: 5-4-3-2-1 through the senses, plus a feet-on-the-floor alternative. Nothing is typed, recorded, saved, or sent.",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Grounding — Mental Health Briefing" }],
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Grounding — Mental Health Debriefing" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Grounding — Mental Health Briefing",
+    title: "Grounding — Mental Health Debriefing",
     description: "A gentle, optional grounding exercise: 5-4-3-2-1 through the senses, plus a feet-on-the-floor alternative. Nothing is typed, recorded, saved, or sent.",
     images: ["/og-image.png"],
   },
@@ -31,7 +31,7 @@ export default function GroundingPage() {
       <nav aria-label="Breadcrumb" style={{ marginBottom: 10 }}>
         <p style={{ color: "var(--slate)", fontSize: ".9rem", margin: 0 }}>
           <Link href="/profession">The Profession</Link> ›{" "}
-          <Link href="/profession/wellbeing">Mental Health Briefing</Link> ›{" "}
+          <Link href="/profession/wellbeing">Mental Health Debriefing</Link> ›{" "}
           <span aria-current="page">Grounding</span>
         </p>
       </nav>
@@ -78,9 +78,9 @@ export default function GroundingPage() {
             <b>
               <a href="sms:741741">HOME to 741741</a>
             </b>
-            . <b>Safe Call Now</b> —{" "}
+            . <b>Responder Health</b> —{" "}
             <b>
-              <a href="tel:+12064593020">(206) 459-3020</a>
+              <a href="tel:+12532433701">(253) 243-3701</a>
             </b>
             , staffed by first responders. In immediate danger, call{" "}
             <b>

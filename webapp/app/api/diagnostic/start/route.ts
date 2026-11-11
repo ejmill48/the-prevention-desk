@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getServerAccess } from "@/lib/entitlements.server";
+import { entitlementsDegradedResponse, getServerAccess } from "@/lib/entitlements.server";
 import {
   createDiagnosticSession,
   listDiagnosticSessions,
@@ -55,6 +55,8 @@ export async function POST(request: Request) {
   const governingEdition: SprintRouteEdition = openSession
     ? (openSession.routeEdition ?? 2021)
     : routeEdition;
+  const degraded = entitlementsDegradedResponse(access);
+  if (degraded) return degraded;
   if (!access.canDiagnostic(governingEdition)) {
     return NextResponse.json(
       {
@@ -135,6 +137,10 @@ export async function POST(request: Request) {
     totalSec: session.budgetSecPerQ * form.itemIds.length,
     mix: form.mix,
     targetMix: form.targetMix,
+    // Annex #11 (Nov 1, 2026): the form's counted draw basis, so
+    // the runner's done face can state what the score was drawn
+    // from. Null on forms assembled before the field existed.
+    basis: form.basis ?? null,
     questions,
     alreadySubmitted: {
       A: Boolean(session.submissions.A),

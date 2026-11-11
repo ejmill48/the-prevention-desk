@@ -5,16 +5,16 @@ import GuidedBreathingTool from "@/components/GuidedBreathingTool";
 import PrintButton from "@/components/PrintButton";
 
 export const metadata: Metadata = {
-  title: "Guided Breathing — Mental Health Briefing",
+  title: "Guided Breathing — Mental Health Debriefing",
   alternates: { canonical: "/profession/wellbeing/guided-breathing" },
   openGraph: {
-    title: "Guided Breathing — Mental Health Briefing",
+    title: "Guided Breathing — Mental Health Debriefing",
     description: "A short guided breathing exercise with two patterns, a visual pace, and an optional sound cue. Nothing is recorded, saved, or sent — close the page and it's as you found it.",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Guided Breathing — Mental Health Briefing" }],
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Guided Breathing — Mental Health Debriefing" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Guided Breathing — Mental Health Briefing",
+    title: "Guided Breathing — Mental Health Debriefing",
     description: "A short guided breathing exercise with two patterns, a visual pace, and an optional sound cue. Nothing is recorded, saved, or sent — close the page and it's as you found it.",
     images: ["/og-image.png"],
   },
@@ -31,7 +31,7 @@ export default function GuidedBreathingPage() {
       <nav aria-label="Breadcrumb" style={{ marginBottom: 10 }}>
         <p style={{ color: "var(--slate)", fontSize: ".9rem", margin: 0 }}>
           <Link href="/profession">The Profession</Link> ›{" "}
-          <Link href="/profession/wellbeing">Mental Health Briefing</Link> ›{" "}
+          <Link href="/profession/wellbeing">Mental Health Debriefing</Link> ›{" "}
           <span aria-current="page">Guided Breathing</span>
         </p>
       </nav>
@@ -79,9 +79,9 @@ export default function GuidedBreathingPage() {
             <b>
               <a href="sms:741741">HOME to 741741</a>
             </b>
-            . <b>Safe Call Now</b> —{" "}
+            . <b>Responder Health</b> —{" "}
             <b>
-              <a href="tel:+12064593020">(206) 459-3020</a>
+              <a href="tel:+12532433701">(253) 243-3701</a>
             </b>
             , staffed by first responders. In immediate danger, call{" "}
             <b>

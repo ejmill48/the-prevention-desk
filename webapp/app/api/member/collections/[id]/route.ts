@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getServerAccess } from "@/lib/entitlements.server";
+import { entitlementsDegradedResponse, getServerAccess } from "@/lib/entitlements.server";
 import {
   deleteCollection,
   getCollectionDetail,
@@ -32,6 +32,8 @@ export async function GET(
     return NextResponse.json({ error: "Sign in to see this collection." }, { status: 401 });
   }
   const { id } = await params;
+  const degraded = entitlementsDegradedResponse(access);
+  if (degraded) return degraded;
   const detail = await getCollectionDetail(access.user, access, id);
   if (!detail) {
     return NextResponse.json({ error: "That collection isn't available." }, { status: 404 });

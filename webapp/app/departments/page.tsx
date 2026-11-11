@@ -5,11 +5,32 @@
  * until the Bureau Plan ships; keep it that way. Record:
  * files/G-11 Bureau Copy Duty - Registered - 2026-10-24.md.
  */
+/**
+ * THE GOVERNING FACE (QA's pin adjudication, Run 335,
+ * Nov 9, 2026 — supersedes the Nov 8 two-face composition
+ * on the directory and comparison-line limbs): THIS face governs —
+ * the live composition face (current pricing forms,
+ * Running a crew, the directory of 7 as built on the
+ * canonical legs). The static shell
+ * (public/app/departments.html) is retired to a redirect
+ * here; its unique true cargo is preserved into this
+ * face — the refund form verbatim (at Department
+ * purchasing, $244 worked figure + the 7-day line), the
+ * FAQ line, and its five directory entries beyond the
+ * web's 7 (appended to the directory below). The
+ * eight-people comparison line is struck (its figure
+ * was never price-verified).
+ * Join the Desk List and Running a crew stand as built.
+ * Personas are the door row; terms, purchasing, and
+ * crew-running stand behind word-plus doors; the
+ * seat-price block stands open as the face's one
+ * number-bearing element.
+ */
 import type { Metadata } from "next";
 import Link from "next/link";
-import DoorRow from "@/components/DoorRow";
 import RefundShortForm from "@/components/RefundShortForm";
 import { ScenicBand } from "@/components/ScenicBand";
+import { TD_MEMBER_SEAT_LINE } from "@/lib/td-member-seat";
 
 export const metadata: Metadata = {
   title: "For Departments & Training Officers",
@@ -51,12 +72,22 @@ export default function DepartmentsPage() {
               Crew seats, a published picture of what progress reports show, a print
               one-pager for the chief, and a cohort check-in built around your test date.
             </p>
+            <p style={{ marginTop: 10 }}>
+              <Link href="#crew-readiness">Open Crew Readiness →</Link>
+            </p>
           </div>
           <div className="card">
             <h3>🚒 The working officer</h3>
             <p>
               Your own development library — command, instruction, and inspection — free to
               use, and your own ladder from company officer to fire marshal.
+            </p>
+            <p style={{ marginTop: 10 }}>
+              The sample Tailboard Talk — “The extinguisher by the fryer” — reads in
+              full on the Training Division tab, linked from the library card below.
+            </p>
+            <p style={{ marginTop: 10 }}>
+              <Link href="#bureau-plan">Open the officer library →</Link>
             </p>
           </div>
           <div className="card">
@@ -65,35 +96,31 @@ export default function DepartmentsPage() {
               Purchasing, quotes, and a verified directory of the free institutional
               training channels your candidates can use tonight.
             </p>
+            <p style={{ marginTop: 10 }}>
+              <Link href="#purchasing">Open Department Purchasing →</Link>
+            </p>
           </div>
         </div>
         <div className="card" style={{ borderLeft: "6px solid var(--ember)", marginTop: 16 }}>
           <span className="status">Terms, plainly</span>
-          <h3 style={{ marginTop: 8 }}>📜 Department terms, up front</h3>
+          <details className="word-plus">
+            <summary>
+              <h3 className="wp-word" style={{ display: "inline", margin: 0, fontSize: "inherit", fontWeight: "inherit" }}>📜 Department terms, up front</h3>{" "}
+              <span className="wp-mark" aria-hidden="true">+</span>
+            </summary>
           <p>
             <b>Seats:</b> one seat per named person — seats are assigned to individual
-            accounts, never shared, and an unactivated seat can be reassigned.{" "}
-            <RefundShortForm /> <b>Quotes:</b> acknowledged in one business
-            day, written within two, price held 30 days. Anything else,{" "}
-            <Link href="/help">Help &amp; Contact</Link>.
+            accounts, never shared, and an unactivated seat can be reassigned.
           </p>
+          <RefundShortForm />
+          <p style={{ marginTop: 8 }}>
+            <b>Quotes:</b> price held 30 days. Anything else,{" "}
+            <Link href="/help">Help &amp; Contact</Link> ·{" "}
+            <a href="/app/library.html">Members, Glossary &amp; FAQ</a>.
+          </p>
+          </details>
         </div>
       </section>
-
-      {/* DoorRow (Organization Pass, Oct 21, 2026): the P9 departments
-          index in the Sales order — Crew Readiness and Department
-          Purchasing lead (it is a B2B money page), then page order. */}
-      <DoorRow
-        label="For departments"
-        doors={[
-          { href: "#crew-readiness", label: "Crew Readiness" },
-          { href: "#purchasing", label: "Department Purchasing" },
-          { href: "#why-departments-buy", label: "Why departments buy" },
-          { href: "#bureau-plan", label: "The Bureau Plan" },
-          { href: "#training-resources", label: "Training-resources directory" },
-          { href: "#inspectors-ladder", label: "The Inspector's Ladder" },
-        ]}
-      />
 
       {/* GEN-12 scenic band (placement of record, Oct 25, 2026): the
           accountability board faces the department before anything is
@@ -111,8 +138,9 @@ export default function DepartmentsPage() {
             <h3>Know where your people stand</h3>
             <p>
               A crew pack gives your candidates the Exam System, and gives you a true
-              picture before test day — who&apos;s ready, who&apos;s close, and where the
-              gaps are. No more finding out at the results board.
+              picture before test day — each member&apos;s measured runs completed in the
+              period, their Desk Check standing in words, and the weakest domain the
+              runs support. No more finding out at the results board.
             </p>
           </div>
           <div className="card">
@@ -150,12 +178,18 @@ export default function DepartmentsPage() {
           <div className="card">
             <span className="status">$69.00 / seat</span>
             <h3>5 System Seats — $345</h3>
-            <p>Against $495 bought one at a time — a 30.3% saving for putting five names on a roster.</p>
+            <p>
+              <b>$69.00 a seat</b> against the solo System price — $99 a track, $109 on Firefighter I and EMT. One Exam System seat per person —
+              any title — each in that person&apos;s own account and library.
+            </p>
           </div>
           <div className="card">
             <span className="status">$58.90 / seat</span>
             <h3>10 System Seats — $589</h3>
-            <p>Against $990 one at a time — a 40.5% saving.</p>
+            <p>
+              <b>$58.90 a seat</b> — the price quoted seats never beat. For eight people, the two spare seats cover
+your next hires.
+            </p>
           </div>
           <div className="card">
             <span className="status">By quote</span>
@@ -166,14 +200,38 @@ export default function DepartmentsPage() {
             </p>
           </div>
         </div>
-        <h3 style={{ fontFamily: "var(--font-display)", marginTop: 22 }}>Running a crew on the Desk</h3>
+        {/* Pricing Simplification Move 7 (Oct 28, 2026): the TD 15%
+            prints one line on the crew/bureau faces — the verbatim
+            ruled sentence (lib/td-member-seat), once on this face,
+            under the per-seat pricing where seat purchases print.
+            A membership fact only: no claim on this page changes
+            (the C8 fence stands untouched). */}
+        <p style={{ maxWidth: 680, marginTop: 14 }}>
+          {TD_MEMBER_SEAT_LINE}
+        </p>
+        {/* Pathway Simplification (Nov 4, 2026 — PLI's conform): the
+            Professional Door's contents line, whole with its absence
+            line attached, on the door's own face — the department
+            shelf in its own units, never compared against the
+            ladder. No figure rides this line; the membership's one
+            price restates on /pricing. */}
+        <p style={{ maxWidth: 680, marginTop: 14 }}>
+          Training Division — the professional membership: PLUS, the training
+          modules, and department seats. It contains no exam packets; packets
+          live on the ladder.
+        </p>
+        <details className="word-plus" style={{ marginTop: 22 }}>
+          <summary>
+            <h3 className="wp-word" style={{ display: "inline", margin: 0, fontSize: "inherit", fontWeight: "inherit", fontFamily: "var(--font-display)" }}>Running a crew on the Desk</h3>{" "}
+            <span className="wp-mark" aria-hidden="true">+</span>
+          </summary>
         <div className="cards">
           <div className="card">
             <h3>Checkout sells the packs; setup is team-run</h3>
             <p>
               Crew 5 ($345) and Crew 10 ($589) sell through checkout on the Products
               page — buying is a button. Setup is team-run: you send the roster, we
-              bind each seat to a named person, and access opens when payment clears.
+              bind each seat to a named person.
               That&apos;s deliberate — it keeps seats honest and your roster in your
               hands. Larger rosters, Department All-Titles, Guide-only seats, and PO
               or tax-exempt orders go through the quote below instead of checkout.
@@ -190,8 +248,9 @@ export default function DepartmentsPage() {
           <div className="card">
             <h3>Every cohort gets a check-in</h3>
             <p>
-              Four weeks out from your test date, the Desk checks in with how the crew is
-              tracking — and on test day, we don&apos;t go quiet: the roster lead gets the
+              Four weeks out from your test date, the Desk checks in with the cohort
+              summary — measured runs completed in the period and Desk Check standing,
+              in words — and on test day, we don&apos;t go quiet: the roster lead gets the
               follow-up too.
             </p>
           </div>
@@ -204,6 +263,7 @@ export default function DepartmentsPage() {
             </p>
           </div>
         </div>
+        </details>
         <h3 style={{ fontFamily: "var(--font-display)", marginTop: 22 }}>What your progress report shows — and never shows</h3>
         <div className="facts">
           <div className="fact">
@@ -225,19 +285,23 @@ export default function DepartmentsPage() {
           Delivered as a cohort summary to the roster lead — the same field list either
           way, published here so you can hold us to it. Want the packet as a file?{" "}
           <Link href="/one-pager">The one-pager →</Link> is the chief-ready summary.{" "}
-          <Link href="/products#crew">See crew packs and place an order →</Link>
+          <Link href="/store/department#crew">See crew packs and place an order →</Link>
         </p>
       </section>
 
       <section id="purchasing">
-        <h2>Department purchasing</h2>
+        <details className="word-plus">
+          <summary>
+            <h2 className="wp-word" style={{ display: "inline", margin: 0, fontSize: "inherit", fontWeight: "inherit" }}>Department purchasing</h2>{" "}
+            <span className="wp-mark" aria-hidden="true">+</span>
+          </summary>
         <div className="cards">
           <div className="card">
             <span className="status">The quote promise</span>
-            <h3>Acknowledged in one business day</h3>
+            <h3>Acknowledged, with a written quote</h3>
             <p>
-              Every crew quote request is acknowledged within one business day, with a
-              written quote within two business days — and the quoted price is held for
+              Every crew quote request is acknowledged, with a
+              written quote — and the quoted price is held for
               30 days, so it survives your approval cycle.
             </p>
           </div>
@@ -247,9 +311,8 @@ export default function DepartmentsPage() {
               Crew 5 and Crew 10 sell through the Products checkout — card checkout is
               the fast path. Everything bigger or department-shaped — larger rosters,
               Department All-Titles, Guide-only seats, purchase orders, tax-exempt
-              orders — goes through the quote instead: acknowledged in one business
-              day, a written itemized quote in two (five for All-Titles and PO
-              paperwork), the quoted price held 30 days, and quoted Exam System seats
+              orders — goes through the quote instead: a written itemized quote,
+              the quoted price held 30 days, and quoted Exam System seats
               never worse than the 10-pack&apos;s $58.90 a seat. A department&apos;s
               money never has to ride on one person&apos;s card unless you choose the
               fast path.
@@ -267,6 +330,10 @@ export default function DepartmentsPage() {
             </p>
           </div>
         </div>
+        <p style={{ maxWidth: 680, marginTop: 16 }}>
+          Refund terms stand once on this page, in <b>Department terms, up front</b> at its head — and in full, worked example and all, on the <Link href="/legal#refunds">Legal page</Link>.
+        </p>
+        </details>
       </section>
 
       <section id="class-pass">
@@ -288,10 +355,7 @@ export default function DepartmentsPage() {
         Founding prices — for the founders who join now and grow with us. When prices step up, founders keep theirs.
       </p>
       <p style={{ maxWidth: 680, color: "var(--slate)" }}>
-        A founder is a customer whose first completed purchase lands in the founding
-        window. The window opens at launch and closes at the earlier of 30 calendar
-        days after launch or the 150th completed order in the window. Founder status
-        is permanent once earned.
+        <Link href="/legal#terms">Founding prices stand — the terms live in Legal →</Link>
       </p>
 
       <section id="bureau-plan">
@@ -301,19 +365,22 @@ export default function DepartmentsPage() {
           Officer Development library, and the training-material request desk.
         </p>
         <div className="card" style={{ marginBottom: 16 }}>
-          <span className="status">In development</span>
+          <span className="status">In build</span>
           <h3 style={{ marginTop: 8 }}>The Bureau Plan</h3>
           <p style={{ marginBottom: 10 }}>
             <b>$119 per seat per year.</b>
           </p>
           <p>
             <b>After you buy, in order:</b> you send the roster — one name and one Exam
-            System title per seat; seats activate when payment clears; you receive an
-            activation confirmation, then a cohort report monthly; unused seats refund
-            under the standard 7-day rule (a partial refund reprices the seats kept to
-            what they would have cost bought straight — the Legal page has the worked
-            example). The full story:{" "}
+            System title per seat; you receive an
+            activation confirmation, then a cohort report weekly; unused seats refund
+            under the standard 7-day rule. The full story:{" "}
             <Link href="/seat-assignment">how crew seats are assigned</Link>.
+          </p>
+          <p style={{ marginTop: 10 }}>
+            Buying by purchase order? A purchase order reserves a seat — it never
+            activates one. The member accepts the seat in their own name when they
+            sign in.
           </p>
           <p style={{ marginTop: 10 }}>
             Founding departments start on crew packs today — cohort setup and progress
@@ -326,7 +393,7 @@ export default function DepartmentsPage() {
           <p style={{ marginTop: 10 }}>
             The seat mechanics in full:{" "}
             <Link href="/seat-assignment">how crew seats are assigned</Link> — the roster,
-            activation on cleared payment, exactly what you see, and what your members
+            exactly what you see, and what your members
             see. For your approval file: <Link href="/one-pager">the one-pager</Link> —
             what the Desk is, every price, and the refund policy on a single printable
             page.
@@ -338,17 +405,17 @@ export default function DepartmentsPage() {
             <h3>
               <span aria-hidden="true">📚</span> The library — building
             </h3>
-            <p>
-              Tailboard Talks, Company Drills, LODD Lessons, Officer Skill-Sheet
-              Checklists, and Communication Support — the deep training shelf. Honest
-              state: <b>the Drill Library opens with the first post-launch wave</b>;
-              one sample Tailboard Talk runs today on the app&apos;s Departments page.
+            <p style={{ marginTop: 10 }}>
+              <Link href="/bureau/training-officer">
+                Read the sample Tailboard Talk — “The extinguisher by the fryer” →
+              </Link>
             </p>
             <p style={{ marginTop: 10 }}>
-              <a href="/app/departments.html">
-                Read the sample Tailboard Talk — “The extinguisher by the fryer” →
-              </a>{" "}
-              <span style={{ color: "var(--slate)" }}>(in the Desk app)</span>
+              <Link href="/bureau/training-officer">The Training Division tab →</Link>{" "}
+              <span style={{ color: "var(--slate)" }}>
+                (the library&apos;s working face for department officers — in build;
+                department access opens with the department release)
+              </span>
             </p>
           </article>
           <article className="card">
@@ -364,27 +431,30 @@ export default function DepartmentsPage() {
                 href="mailto:HereToHelp@thepreventiondesk.com?subject=Request%3A%20training%20material"
               >
                 Request training material
-              </a>
+              </a>{" "}
+              <Link className="gbtn" href="/profile">
+                Join the Desk List — departments welcome
+              </Link>
             </p>
           </article>
         </div>
         <p style={{ maxWidth: 680, color: "var(--slate)", marginTop: 16 }}>
           An officer growing their own career: the first rung is the seat under you —{" "}
           <Link href="/cert/driver-operator">Driver/Operator</Link>, the apparatus
-          credential your engineers test for (its written bank is in development,
+          credential your engineers test for (its written bank is in build,
           Pumper-first). Beyond it, the{" "}
-          <Link href="/profession/success/inspector-career">Inspector Careers</Link>{" "}
+          <Link href="/profile/success/inspector-career">Inspector Careers</Link>{" "}
           page maps the prevention ladder, and the pathways map every desk. And for
           the person behind the rank — the{" "}
-          <Link href="/profession/wellbeing">Mental Health Briefing</Link> is yours too.
+          <Link href="/profession/wellbeing">Mental Health Debriefing</Link> is yours too.
         </p>
       </section>
 
       <section id="training-resources">
         <h2>Training-resources directory</h2>
         <p style={{ maxWidth: 680, color: "var(--slate)" }}>
-          The free, authoritative channels — listed because they&apos;re worth your
-          candidates&apos; time, including the ones that aren&apos;t us.
+          Curated official sources, each verified from its own page when listed. Free
+          unless noted; the Desk has no affiliation with any of them.
         </p>
         <div className="cards">
           <div className="card">
@@ -461,10 +531,60 @@ export default function DepartmentsPage() {
             <h3>WA State Fire Training Academy</h3>
             <p>
               The state academy at North Bend — recruit academies, live-fire, and
-              officer-level programs. We&apos;re a Washington desk; this is home ground.
+              officer-level programs.
             </p>
             <p>
               <a href="https://www.wsp.wa.gov/fire-training-academy">wsp.wa.gov →</a>
+            </p>
+          </div>
+          <div className="card">
+            <span className="status">Free — official</span>
+            <h3>NFA, for training officers</h3>
+            <p>
+              Two courses built for the person who owns the program: <b>R0445</b>, Fire
+              and Emergency Services Training Program Management, and <b>R815</b>,
+              Challenges for Local Training Officers. Find both in the{" "}
+              <a href="https://apps.usfa.fema.gov">NFA catalog</a>.
+            </p>
+          </div>
+          <div className="card">
+            <span className="status">Free — official</span>
+            <h3>NFA Managing Officer Program</h3>
+            <p>
+              A multiyear curriculum for first- and mid-level officers — change
+              management, risk reduction, adaptive leadership — for your
+              officer-development pipeline. The application window is posted on the{" "}
+              <a href="https://www.usfa.fema.gov/nfa/programs/managing-officer/">program page</a>.
+            </p>
+          </div>
+          <div className="card">
+            <span className="status">Free — official</span>
+            <h3>USFA Coffee Break Training</h3>
+            <p>
+              One-page training bulletins, published by USFA since 2005 — the original
+              tailboard format: one page, one topic, ready to read aloud. The bulletin
+              archive is a drill-topic quarry.
+            </p>
+          </div>
+          <div className="card">
+            <span className="status">Free</span>
+            <h3>IAFC Officer Development</h3>
+            <p>
+              The IAFC&apos;s Officer Development Handbook maps leadership competencies
+              across four officer levels — use it to write your own development
+              expectations. (IAFC notes the handbook is under revision; its Company
+              Officer Leadership program runs in three phases.){" "}
+              <a href="https://www.iafc.org/topics-and-tools/resources/resource/officer-development-handbook">iafc.org</a>
+            </p>
+          </div>
+          <div className="card">
+            <span className="status">Free</span>
+            <h3>NFPA Public-Education Toolkits</h3>
+            <p>
+              For prevention staff and public educators: Fire Prevention Week toolkits
+              and lesson plans — templates, tip sheets, and campaign material, built
+              for October and usable all year.{" "}
+              <a href="https://firepreventionweek.org">firepreventionweek.org</a>
             </p>
           </div>
         </div>

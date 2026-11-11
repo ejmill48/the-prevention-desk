@@ -4,11 +4,12 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { CERTS, isCertSlug } from "@/lib/certs";
 import { getServerAccess } from "@/lib/entitlements.server";
+import { EntitlementsDegradedGate } from "@/components/EntitlementsDegradedNotice";
 import { isSystemMembershipFenced } from "@/lib/entitlements";
-import { bankFor, toPublicSet } from "@/lib/questions";
-import { emtSystemRunQuestions, pilotRunCount } from "@/lib/pilots.server";
-import { newRunSeed } from "@/lib/quizrun";
-import QuizEngine from "@/components/QuizEngine";
+import { practiceExclusions } from "@/lib/measurement.server";
+import { pilotRunCount } from "@/lib/pilots.server";
+import { EXAM_IDS, EXAM_LABELS, examRoster } from "@/lib/exam-sets";
+import ExamScoreLines from "@/components/ExamScoreLines";
 import type { Metadata } from "next";
 
 /* Member/utility surface — noindex by class (SEO census, Oct 23, 2026;
@@ -30,15 +31,22 @@ export async function generateMetadata(
 
 
 /**
- * The paid Exam System. The entitlement check runs on the SERVER (the gate
- * component below reads cookies inside a Suspense boundary): without access
- * the response contains an upsell and ZERO question data. With access,
- * questions cross to the browser stripped of answers (PublicQuestion) and
- * grading happens in /api/grade.
+ * The paid Exam System - since the four-way split (Eric's ruling,
+ * Nov 7, 2026) this face is the CHOOSER: four exam doors, each a
+ * blueprint-mixed set over the track's served bank, taken on its
+ * own face (/practice/[cert]/system/[exam]). The entitlement check
+ * runs on the SERVER (the gate component below reads cookies inside
+ * a Suspense boundary): without access the response contains an
+ * upsell and ZERO question data. No question data crosses here at
+ * all - the exam faces serve their sets stripped of answers
+ * (PublicQuestion) and grading happens in /api/grade.
  */
 export default function SystemPracticePage(props: PageProps<"/practice/[cert]/system">) {
   return (
     <section>
+      <Suspense fallback={null}>
+        <EntitlementsDegradedGate />
+      </Suspense>
       <Suspense fallback={<p className="lede">Hold on — you are being dispatched. Checking your access; your run opens next.</p>}>
         <SystemGate params={props.params} />
       </Suspense>
@@ -75,13 +83,13 @@ async function SystemGate({ params }: { params: Promise<{ cert: string }> }) {
         <p className="lede">
           {membershipFenced ? (
             <>
-              The full {info.bankSize}-question bank with timed practice and per-domain scoring
+              The full question bank with timed practice and per-domain scoring
               lives here — and opens when the NFPA 1030 (2024) re-base lands. Until then, this
               bank stays closed.
             </>
           ) : (
             <>
-              The full {info.bankSize}-question bank with timed practice and per-domain scoring
+              The full question bank with timed practice and per-domain scoring
               lives here — for Exam System owners and PLUS members.
             </>
           )}
@@ -117,45 +125,55 @@ async function SystemGate({ params }: { params: Promise<{ cert: string }> }) {
     );
   }
 
-  // EMT Exam System (seat ruling, Oct 27, 2026): the run set is the
-  // scored bank PLUS the pilot draw, composed server-side in
-  // lib/pilots.server.ts — pilots cross in the same stripped shape
-  // as scored items, unidentified. Every other cert serves its bank
-  // exactly as before; EMT serves the plain bank whenever the pilot
-  // pool draw is empty (the pool ships unseeded).
-  const questions = toPublicSet(cert === "emt" ? emtSystemRunQuestions() : bankFor(cert));
+  // The four-way split (Nov 7, 2026): the single full-bank run
+  // retired — this face is the chooser. Each exam's count is its
+  // roster less this member's request-time exclusions (the
+  // rosters already stand on the served set — bank minus the
+  // held-out reserve — so the only subtraction left is the
+  // dynamic limb, e.g. a live FI-I Form B window, exactly as the
+  // exam faces apply it). EMT's pilot draw composes per exam on
+  // the exam faces (lib/pilots.server.ts), unidentified as always.
+  const excluded = await practiceExclusions(access.user ?? null, cert);
   const pilots = cert === "emt" ? pilotRunCount() : 0;
-  // Fresh shuffle seed for this run — question + option order differ on
-  // every load, as the product copy promises ("reshuffled every run").
-  const runSeed = newRunSeed();
+  const counts = EXAM_IDS.map((exam) => ({
+    exam,
+    n: examRoster(cert, exam, access.editionYearFor(cert)).filter((id) => !excluded.has(id)).length,
+  }));
   return (
     <>
       <p className="qotd-domain">{pName} · Exam System</p>
       <h1 style={{ fontSize: "2.2rem", margin: "8px 0 10px" }}>
-        {pShort} Exam System — full bank
+        {pShort} Exam System — four exams
       </h1>
       <p className="lede">
-        All {info.bankSize} questions. Answers are graded on the server when you submit — work
-        through at your own pace, then get the full breakdown by domain. Leave whenever you
-        need to: your run saves as you go and waits for you here — saved to your account, on
-        any device — until you submit. Nothing is graded until then.
+        The whole bank, split into four exams — Alpha, Bravo, Charlie, Delta —
+        each mixed to the real exam’s blueprint, so every one is a full practice
+        sitting on its own. Take one at your own pace: your run saves as you go,
+        answers grade on the server when you submit, and afterwards you see every
+        question with its correct answer and explanation. Your score saves to
+        your Career record for that exam — reset any exam and redo it whenever
+        you like; the record keeps your attempts.
       </p>
       {pilots > 0 && (
         <p className="lede">
-          Like the real NREMT exam, this run also includes {pilots} unscored field-test
-          questions mixed in — {info.bankSize + pilots} questions in all. Field-test
-          questions don&apos;t count toward your score, and there&apos;s no way to tell
-          which ones they are.
+          Like the real NREMT exam, each exam also includes {pilots} unscored
+          field-test questions mixed in. Field-test questions don’t count
+          toward your score, and there’s no way to tell which ones they are.
         </p>
       )}
-      <QuizEngine
-        cert={cert}
-        mode="system"
-        title={`${pShort} Exam System`}
-        grading="server"
-        questions={questions}
-        runSeed={runSeed}
-      />
+      <div className="doorgrid">
+        {counts.map(({ exam, n }) => (
+          <Link key={exam} className="door" href={`/practice/${cert}/system/${exam}`}>
+            <b>{EXAM_LABELS[exam]}</b>
+            <span>
+              {n} questions · mixed to the blueprint · score saves to your
+              Career record
+            </span>
+          </Link>
+        ))}
+      </div>
+      <h2 style={{ marginTop: 28 }}>Your scores</h2>
+      <ExamScoreLines cert={cert} />
     </>
   );
 }

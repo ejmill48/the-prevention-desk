@@ -3,8 +3,10 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getServerAccess } from "@/lib/entitlements.server";
+import { EntitlementsDegradedGate } from "@/components/EntitlementsDegradedNotice";
 import OrientationStamp from "@/components/OrientationStamp";
 import IdentificationPractice2024 from "@/components/IdentificationPractice2024";
+import EnrolledProgramRefusal from "@/components/EnrolledProgramRefusal";
 
 /**
  * Early Training — 2024 ROUTE (Run #9, Oct 26, 2026). The conformed
@@ -43,6 +45,9 @@ export default function Orientation2024Page() {
         the module said less rather than guessing. The drill stack opens when the route
         clears the same verification bar as the 2021 route.
       </p>
+      <Suspense fallback={null}>
+        <EntitlementsDegradedGate />
+      </Suspense>
       <Suspense fallback={<p>Checking your sign-in…</p>}>
         <Orientation2024Gate />
       </Suspense>
@@ -70,8 +75,7 @@ async function Orientation2024Gate() {
   // enrolment does not open the 2024 module, and vice versa).
   if (!access.canDiagnostic(2024)) {
     return (
-      <div className="card">
-        <h2>The Readiness Check is an enrolled program</h2>
+      <EnrolledProgramRefusal>
         <p>
           Early Training is part of the Fire Inspector I Readiness Check — 66 Sprint,
           which enrols through the pilot path: department cohorts and individual seats
@@ -79,12 +83,7 @@ async function Orientation2024Gate() {
           the 2024 route&rsquo;s. This account doesn&rsquo;t hold a 2024-route diagnostic
           enrolment.
         </p>
-        <p>
-          If your cohort or seat was issued to a different email, sign in with that
-          account. If you believe a seat was issued to this one, contact the Desk at{" "}
-          <a href="mailto:HereToHelp@thepreventiondesk.com">HereToHelp@thepreventiondesk.com</a>.
-        </p>
-      </div>
+      </EnrolledProgramRefusal>
     );
   }
   return (

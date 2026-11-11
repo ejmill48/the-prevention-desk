@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { CERTS, isCertSlug } from "@/lib/certs";
 import { getServerAccess } from "@/lib/entitlements.server";
+import { EntitlementsDegradedGate } from "@/components/EntitlementsDegradedNotice";
 import {
   IBC_SECTIONS,
   IBC_SHARE,
@@ -13,6 +14,7 @@ import {
   type IbcCert,
 } from "@/lib/ibc";
 import { ibcPool } from "@/lib/ibc-data";
+import { practiceExclusions, withoutExcluded } from "@/lib/measurement.server";
 import type { Metadata } from "next";
 
 /* Member/utility surface — noindex by class (SEO census, Oct 23, 2026;
@@ -44,6 +46,9 @@ export async function generateMetadata(
 export default function IbcModulePage(props: PageProps<"/practice/[cert]/ibc">) {
   return (
     <section>
+      <Suspense fallback={null}>
+        <EntitlementsDegradedGate />
+      </Suspense>
       <Suspense fallback={<p className="lede">Hold on — you are being dispatched. Checking your access; the module opens next.</p>}>
         <IbcGate params={props.params} />
       </Suspense>
@@ -88,8 +93,17 @@ async function IbcGate({ params }: { params: Promise<{ cert: string }> }) {
     );
   }
 
-  const pool = ibcPool(cert as IbcCert);
+  const pool = ibcPool(cert as IbcCert, access.editionYearFor(cert as IbcCert));
   const testCount = TEST_COUNT[cert as IbcCert];
+  // Annex #11 (Nov 1, 2026): section availability counts the pool
+  // the quiz routes actually serve — the full pool minus the
+  // measurement-integrity exclusions (reserve + this member's live
+  // Form B holdout) — so a section the exclusions empty reads
+  // reading-first here, exactly as its quiz face serves it. The
+  // flashcard deck below is a pre-generated static artifact and
+  // still counts the full pool (named residual, Annex #11 record).
+  const excluded = await practiceExclusions(access.user ?? null, cert);
+  const quizPool = withoutExcluded(pool, excluded);
 
   return (
     <>
@@ -114,7 +128,7 @@ async function IbcGate({ params }: { params: Promise<{ cert: string }> }) {
 
       <h2 style={{ marginTop: 28 }}>Section quizzes</h2>
       {IBC_SECTIONS.map((s) => {
-        const available = itemsForSection(pool, s.id).length;
+        const available = itemsForSection(quizPool, s.id).length;
         return (
           <div key={s.id} className="card" style={{ margin: "12px 0" }}>
             <span className="status">

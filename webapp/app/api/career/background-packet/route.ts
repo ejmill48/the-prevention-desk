@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getServerAccess } from "@/lib/entitlements.server";
+import { entitlementsDegradedResponse, getServerAccess } from "@/lib/entitlements.server";
 import { ownsProduct } from "@/lib/entitlements";
 import { deletePacketDoc, getPacketDoc, savePacketDoc } from "@/lib/packet.server";
 import { sanitizePacketDoc } from "@/lib/packet";
@@ -29,6 +29,8 @@ export async function GET() {
   if (!access.user) {
     return NextResponse.json({ error: "Sign in to open your background packet builder." }, { status: 401 });
   }
+  const degraded = entitlementsDegradedResponse(access);
+  if (degraded) return degraded;
   const owned = ownsProduct(access.entitlements, SLUG);
   return NextResponse.json({ owned, doc: owned ? await getPacketDoc(access.user) : null });
 }
@@ -38,6 +40,8 @@ export async function PUT(request: Request) {
   if (!access.user) {
     return NextResponse.json({ error: "Sign in to save your packet." }, { status: 401 });
   }
+  const degraded = entitlementsDegradedResponse(access);
+  if (degraded) return degraded;
   if (!ownsProduct(access.entitlements, SLUG)) {
     return NextResponse.json(
       { error: "The Background Packet Builder isn't in your library yet — nothing was saved." },
@@ -68,6 +72,8 @@ export async function DELETE() {
   if (!access.user) {
     return NextResponse.json({ error: "Sign in to change your packet." }, { status: 401 });
   }
+  const degraded = entitlementsDegradedResponse(access);
+  if (degraded) return degraded;
   if (!ownsProduct(access.entitlements, SLUG)) {
     return NextResponse.json(
       { error: "The Background Packet Builder isn't in your library yet." },

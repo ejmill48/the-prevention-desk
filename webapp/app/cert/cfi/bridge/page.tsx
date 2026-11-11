@@ -1,37 +1,41 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { CFI_PRE_REBASE_LABEL } from "@/lib/certs";
 
 export const metadata: Metadata = {
   title: "From CFI-I to the CFI (NFPA 1030) — The Bridge — The Prevention Desk",
   description:
-    "NFPA closed CFI-I to new applications on June 30, 2026. What The Prevention Desk sells today for CFI-I pipeline candidates, what the legacy bank does not cover under NFPA 1030, and what happens next.",
+    "NFPA closed CFI-I to new applications on June 30, 2026. What The Prevention Desk sells for the NFPA Certified Fire Inspector (CFI) — the prep re-based to NFPA 1030 (2024), what it covers, and what pipeline candidates finishing CFI-I need to know.",
   alternates: { canonical: "/cert/cfi/bridge" },
   openGraph: {
     title: "From CFI-I to the CFI (NFPA 1030) — The Bridge — The Prevention Desk",
     description:
-      "NFPA closed CFI-I to new applications on June 30, 2026. What The Prevention Desk sells today for CFI-I pipeline candidates, what the legacy bank does not cover under NFPA 1030, and what happens next.",
+      "NFPA closed CFI-I to new applications on June 30, 2026. What The Prevention Desk sells for the NFPA Certified Fire Inspector (CFI) — the prep re-based to NFPA 1030 (2024), what it covers, and what pipeline candidates finishing CFI-I need to know.",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "From CFI-I to the CFI (NFPA 1030) — The Bridge — The Prevention Desk" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "From CFI-I to the CFI (NFPA 1030) — The Bridge — The Prevention Desk",
     description:
-      "NFPA closed CFI-I to new applications on June 30, 2026. What The Prevention Desk sells today for CFI-I pipeline candidates, what the legacy bank does not cover under NFPA 1030, and what happens next.",
+      "NFPA closed CFI-I to new applications on June 30, 2026. What The Prevention Desk sells for the NFPA Certified Fire Inspector (CFI) — the prep re-based to NFPA 1030 (2024), what it covers, and what pipeline candidates finishing CFI-I need to know.",
     images: ["/og-image.png"],
   },
 };
 
 /**
  * GF-5 — the CFI (1030) Bridge page (SME-06; Growth Map §4 item 4):
- * the interim trust artifact between the legacy CFI-I bank the Desk
- * sells today and the CFI (NFPA 1030) re-base that is gated on first
- * revenue by Eric's ruling. Every fact on this page is already printed
- * on a live Desk surface (the CFI desk's program-update note, verified
- * Oct 17, 2026 against NFPA's program pages) or in the sweep's SME
- * record — this page assembles them in one place and captures demand
- * for the re-base through the Desk List. It sells nothing.
+ * the trust artifact between the closed CFI-I program and the
+ * current CFI (NFPA 1030) credential. It began (Nov 3, 2026) as
+ * the interim page between the legacy CFI-I bank and the
+ * re-base; the flip landed Nov 9, 2026 — the bank is re-based
+ * to NFPA 1030 (2024) and the CFI pair sells on the desk — so
+ * the page now states what the re-based prep covers, and carries
+ * the closed program's finish-line facts for the pipeline
+ * candidates still completing it. Every fact on this page is
+ * already printed on a live Desk surface (the CFI desk's
+ * program-update note, verified Oct 17, 2026 against NFPA's
+ * program pages) or in the sweep's SME record — this page
+ * assembles them in one place. It sells nothing.
  */
 export default function CfiBridgePage() {
   return (
@@ -42,51 +46,52 @@ export default function CfiBridgePage() {
       </h1>
       <p className="lede">
         NFPA closed CFI-I to new applications on June 30, 2026. The current credential is the
-        NFPA Certified Fire Inspector (CFI) under NFPA 1030. This page says plainly what the
-        Desk sells today, what it does not cover, and what happens next — so no buyer mistakes
-        legacy pipeline prep for the current credential.
+        NFPA Certified Fire Inspector (CFI) under NFPA 1030, and the Desk&apos;s CFI prep is
+        now keyed to it — the re-base landed Nov 9, 2026. This page says plainly what the
+        Desk sells, what the re-based bank covers, and what pipeline candidates finishing
+        the closed CFI-I program still need to know.
       </p>
 
       <div className="card" style={{ marginTop: 16 }}>
-        <span className="status">WHAT THE DESK SELLS TODAY</span>
-        <h3 style={{ marginTop: 8 }}>CFI-I pipeline prep — for the candidates it still serves</h3>
+        <span className="status">WHAT THE DESK SELLS</span>
+        <h3 style={{ marginTop: 8 }}>CFI prep keyed to NFPA 1030 (2024) — the current credential</h3>
         <p>
-          The CFI desk&apos;s prep is a 50-item legacy bank for candidates already accepted into
-          the CFI-I program (inside their 12-month completion window) and for retesters. It is
-          labeled that way on the desk itself, in the program-update note every visitor sees
-          before any price.
+          The CFI desk&apos;s prep is a 50-item bank re-based to the NFPA 1030 (2024) blueprint
+          for the current NFPA Certified Fire Inspector (CFI) credential — Legal and Plans
+          Review included. It also serves candidates already accepted into the CFI-I program
+          (inside their 12-month completion window) and retesters finishing the closed
+          program; the desk&apos;s program-update note says exactly who it serves, before any
+          price.
         </p>
-        {/* The interim basis label, verbatim from its one source
-            (Review 002 Decision 1 — LABEL NOW, Oct 26, 2026). */}
-        <p>{CFI_PRE_REBASE_LABEL}</p>
       </div>
 
       <div className="card" style={{ marginTop: 16 }}>
-        <span className="status">WHAT IT DOES NOT COVER</span>
-        <h3 style={{ marginTop: 8 }}>Two 1030 domains are at zero in the legacy bank</h3>
+        <span className="status">WHAT CHANGED IN THE RE-BASE</span>
+        <h3 style={{ marginTop: 8 }}>Legal and Plans Review are in the bank now</h3>
         <p>
           The 1030 blueprint weights Legal and Plans Review at 21% of the exam between them.
-          The legacy bank carries no items in either domain — it was built for the credential
-          it names. If you are a new candidate, the legacy bank is not your prep, and this page
-          exists so nobody sells it to you as if it were.
+          The legacy CFI-I bank carried no items in either domain — it was built for the
+          credential it named. The re-based bank (Nov 9, 2026) carries items across all four
+          1030 domains, weighted to the blueprint — so the prep a new CFI candidate buys is
+          built for the exam they will actually sit.
         </p>
       </div>
 
       <div className="card" style={{ marginTop: 16 }}>
-        <span className="status">WHAT HAPPENS NEXT</span>
-        <h3 style={{ marginTop: 8 }}>The CFI (1030) re-base, and how its trigger gets measured</h3>
+        <span className="status">THE RE-BASE LANDED</span>
+        <h3 style={{ marginTop: 8 }}>The CFI (1030) prep is open on the desk</h3>
         <p>
-          The Desk&apos;s CFI (1030) prep — a bank built to the 1030 blueprint, Legal and Plans
-          Review included — is ruled to follow first revenue. Demand for it is not a guess:
-          it is counted, from the Desk List. Join the list and say you are waiting on the 1030
-          prep, and your name is part of the count that fires the build.
+          The re-base this page used to count down to has landed: the CFI pair — Study Guide
+          + Flashcards and the Exam System — sells on the CFI desk, and the pair is inside
+          All-Access and the Training Division membership like every other track. Pipeline
+          candidates finishing CFI-I keep their finish-line facts on the card below.
         </p>
         <p style={{ marginTop: 12 }}>
-          <Link className="btn" href="/signup?interest=cfi-1030">
-            Join the Desk List — tell me when 1030 prep opens
+          <Link className="btn" href="/cert/cfi">
+            The CFI desk — the re-based prep
           </Link>{" "}
-          <Link className="btn alt" href="/cert/cfi">
-            The CFI desk — who today&apos;s prep serves
+          <Link className="btn alt" href="/pricing">
+            See the pair on the pricing restatement
           </Link>
         </p>
       </div>
@@ -116,7 +121,9 @@ export default function CfiBridgePage() {
           plans review). The program fee is <b>$499, paid to NFPA</b> — the Desk charges
           nothing for this page or the list. Recertification: 60 points every 3 years.
           References: NFPA 1 (2024) · 13 (2022) · 25 (2023) · 72 (2022) · 101 (2024) + IFSTA
-          Fire Inspection and Code Enforcement, 9th ed. Every fact on this card was verified{" "}
+          Fire Inspection and Code Enforcement, 9th ed. — the printed NFPA codes are the only
+          exam-room references; IFSTA FICE 9e is preparation-only. Every fact on this card was
+          verified{" "}
           <b>Oct 17, 2026</b> against NFPA&apos;s program pages, and each rides the Desk&apos;s
           NFPA source watch.
         </p>

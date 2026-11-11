@@ -7,17 +7,17 @@ export const metadata: Metadata = {
   alternates: { canonical: "/profession/wellbeing/help-now" },
   openGraph: {
     title: "Help Now — Crisis & First-Responder Lines",
-    description: "Help right now: 988 Suicide & Crisis Lifeline, Crisis Text Line (HOME to 741741), Veterans Crisis Line, Safe Call Now, and SAMHSA — full-size and verified.",
+    description: "Help right now: 988 Suicide & Crisis Lifeline, Crisis Text Line (HOME to 741741), Veterans Crisis Line, Responder Health, and SAMHSA — full-size and verified.",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Help Now — Crisis & First-Responder Lines" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Help Now — Crisis & First-Responder Lines",
-    description: "Help right now: 988 Suicide & Crisis Lifeline, Crisis Text Line (HOME to 741741), Veterans Crisis Line, Safe Call Now, and SAMHSA — full-size and verified.",
+    description: "Help right now: 988 Suicide & Crisis Lifeline, Crisis Text Line (HOME to 741741), Veterans Crisis Line, Responder Health, and SAMHSA — full-size and verified.",
     images: ["/og-image.png"],
   },
   description:
-    "Help right now: 988 Suicide & Crisis Lifeline, Crisis Text Line (HOME to 741741), Veterans Crisis Line, Safe Call Now, and SAMHSA — full-size and verified.",
+    "Help right now: 988 Suicide & Crisis Lifeline, Crisis Text Line (HOME to 741741), Veterans Crisis Line, Responder Health, and SAMHSA — full-size and verified.",
 };
 
 export default function HelpNowPage() {
@@ -26,7 +26,7 @@ export default function HelpNowPage() {
       <nav aria-label="Breadcrumb">
         <p style={{ color: "var(--slate)", fontSize: ".9rem" }}>
         <Link href="/profession">The Profession</Link> ›{" "}
-        <Link href="/profession/wellbeing">Mental Health Briefing</Link> › <span aria-current="page">Help Now</span></p>
+        <Link href="/profession/wellbeing">Mental Health Debriefing</Link> › <span aria-current="page">Help Now</span></p>
       </nav>
       <WellbeingTabs />
       <section>
@@ -52,7 +52,7 @@ export default function HelpNowPage() {
       <section style={{ paddingTop: 0 }}>
         <h2>Lines staffed by people from this job</h2>
         <div className="cards">
-          <article className="card"><h3>Safe Call Now</h3><p className="crisis-num" style={{ fontSize: "1.15rem" }}><b><a href="tel:+12064593020">(206) 459-3020</a></b></p><p>Confidential, 24/7/365, staffed by current and former first responders — for first responders and their families. safecallnow.us</p></article>
+          <article className="card"><h3>Responder Health (formerly Safe Call Now)</h3><p className="crisis-num" style={{ fontSize: "1.15rem" }}><b><a href="tel:+12532433701">(253) 243-3701</a></b></p><p>Confidential, 24/7 peer-advocate hotline — for first responders and their families. safecallnowusa.org</p></article>
         </div>
       </section>
       <section style={{ paddingTop: 0 }}>
@@ -75,9 +75,6 @@ export default function HelpNowPage() {
           IAFF&apos;s behavioral-health resources, ResponderStrong, the First Responder Center
           for Excellence, and others whose work is responder wellbeing. Asking early is what
           the strong version of this job looks like.
-        </p>
-        <p>
-          {"And one more door, for the weight that isn't a crisis: if it's the process — the exam, the wait, the money, the pressure of carrying this — you can write to us at HereToHelp@thepreventiondesk.com. People from this work read it and answer. It is not a crisis line and it isn't monitored around the clock — if you are in crisis, call or text 988 first, always."}
         </p>
       </section>
       <section style={{ paddingTop: 0 }}>

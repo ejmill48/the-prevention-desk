@@ -59,16 +59,39 @@ export default function KitFi2Page() {
         <p style={{ maxWidth: 680 }}>
           <b>One desk, deep.</b> The Jump Bag takes a single exam — Exam 67 — all the way from
           bookshelf to exam room. Reaching for two inspector desks instead? The{" "}
-          <Link href="/products">Career Track ($187)</Link> covers the FI-I + FI-II packets. The
+          <Link href="/store/bundles#career-track">Career Track ($187)</Link> covers the FI-I + FI-II packets. The
           Kit is deeper; the Track is wider. <b>Exam booked? Kit. Still climbing? Track.</b>{" "}
-          PLUS members: your Career Track price is $168.30 — check it before the Kit.
+          The Career Track is $187 for everyone — check it before the Kit.
+        </p>
+        {/* Q-8 Products Family Conform (Oct 29, 2026; N-2 carried
+            from Q-7): the founding stack of record prints where
+            founding prices print — this face sells the Kit at its
+            founding price, so the stack stands ahead of its buy
+            card, verbatim as on /pricing and /membership (label ·
+            founding line · founder definition). Print conformance
+            of an already-ruled stack — no price figure, tier, or
+            term is created or changed here. */}
+        <p style={{ maxWidth: 680, marginTop: 14, marginBottom: 0 }}>
+          <b>First-Due Pricing</b>
+        </p>
+        <p style={{ maxWidth: 680, marginTop: 4 }}>
+          <b>
+            Founding prices — for the founders who join now and grow with us. When
+            prices step up, founders keep theirs.
+          </b>
+        </p>
+        <p style={{ maxWidth: 680, marginTop: 8, color: "var(--slate)" }}>
+          A founder is a customer whose first completed purchase lands in the founding
+          window. The window opens at launch and closes at the earlier of 30 calendar
+          days after launch or the 150th completed order in the window. Founder status
+          is permanent once earned.
         </p>
         <div className="card acc-fi2" style={{ maxWidth: 760 }}>
           <span className="status">Jump Bag</span>
           <div className="price">$179</div>
           <p>
-            One-time purchase — yours permanently. Bundle-class item: PLUS 10% packet pricing
-            doesn&apos;t stack on the Jump Bag.
+            One-time purchase — yours permanently. Bundle-class item — one shelf price for
+            everyone.
           </p>
           <div style={{ marginTop: 12 }}>
             <BuyButton product={kit} />
@@ -98,10 +121,11 @@ export default function KitFi2Page() {
       <section id="books">
         <h2>📚 1 · The exact books — and only the exact books</h2>
         <p style={{ maxWidth: 680 }}>
-          Exam 67 is open book, keyed to the <b>2021 IFC</b> and <b>2021 IBC</b>. Bring a
-          different edition and the section numbers your tabs point to won&apos;t be where you
-          expect. These are the three books the exam — and everything the Desk teaches — is built
-          on:
+          Exam 67 is open book, and you sit it on the <b>2021 or 2024 IFC/IBC
+          (candidate&apos;s choice)</b>. This Kit runs the 2021 route — everything the Desk
+          teaches is keyed to the 2021 cycle — so the three books below are the 2021 editions.
+          Bring a different edition and the section numbers your tabs point to won&apos;t be
+          where you expect. These are the three books the Kit is built on:
         </p>
         <div className="cards">
           <div className="card">
@@ -164,17 +188,17 @@ export default function KitFi2Page() {
             </p>
             <p style={{ color: "var(--slate)" }}>
               The study text for the exam. Note: the book&apos;s own code references run to the
-              newest I-Codes, but Exam 67 is keyed to the 2021 editions — which is why the Tab
+              newest I-Codes. Exam 67 itself is the candidate&apos;s choice of the 2021 or 2024
+              editions; this Kit keys its work to the 2021 editions — which is why the Tab
               &amp; Find work below lives in the 2021 IFC/IBC.
             </p>
           </div>
         </div>
         <p style={{ maxWidth: 720 }}>
-          <b>Link disclosure:</b> The Amazon links on this page are plain searches today — they
-          carry no affiliate tag and earn the Desk nothing. When the Desk&apos;s Amazon
-          Associates tag is applied at launch, those links become affiliate links: a buy
-          through one would earn a small commission at no extra cost to you, and this
-          disclosure will say so plainly. The ICC Store and IFSTA
+          <b>Link disclosure:</b> The Amazon links here are plain searches — they carry
+          no affiliate tag and earn the Desk nothing. When the Desk&apos;s Amazon
+          Associates tag is applied at launch, these links become affiliate links: a buy
+          through one would earn a small commission at no extra cost to you. The ICC Store and IFSTA
           links are <b>not</b> affiliate links; they earn us nothing and are here because they are
           the publishers&apos; own stores. Prices above are the publishers&apos; list prices,
           checked October 17, 2026 — confirm the current price at the store before you buy. We
@@ -369,15 +393,13 @@ export default function KitFi2Page() {
           <div className="price">$179</div>
           <p>
             Study Guide + Flashcards · Exam System · this concierge layer — delivered in your
-            account library. One-time purchase, yours permanently. PLUS 10% packet pricing
-            doesn&apos;t stack on the Jump Bag.
+            account library. One-time purchase, yours permanently — one shelf price for
+            everyone.
           </p>
           <div style={{ marginTop: 12 }}>
             <BuyButton product={kit} />
           </div>
-          <p style={{ color: "var(--slate)", fontSize: 14, marginTop: 12 }}>
-            <RefundShortForm />
-          </p>
+          <RefundShortForm style={{ color: "var(--slate)", fontSize: 14, marginTop: 12 }} />
           <p className="cite" style={{ marginTop: 12 }}>
             <b>Licensed to you alone.</b> Your purchase is for one person&apos;s study — it lands
           in your account library for online study only. No downloads, no sharing, no shared

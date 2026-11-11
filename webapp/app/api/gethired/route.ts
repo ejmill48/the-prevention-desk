@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getServerAccess } from "@/lib/entitlements.server";
+import { entitlementsDegradedResponse, getServerAccess } from "@/lib/entitlements.server";
 import { ensureProfileTag, getInterview, getLiveRun, listLetters, listRuns } from "@/lib/gethired.server";
 import { accessFor, consumptionStatement } from "@/lib/gethired-access.server";
 import { sealedRunViewForStored } from "@/lib/gethired-view";
@@ -27,6 +27,8 @@ export async function GET() {
   // resume is visible in THIS response's token count. Server-verified
   // from stored data only; fails closed (no grant) on any partial read.
   const profileTag = await ensureProfileTag(user);
+  const degraded = entitlementsDegradedResponse(access);
+  if (degraded) return degraded;
   const info = await accessFor(user, access);
   const [live, runs, letters] = await Promise.all([getLiveRun(user), listRuns(user, 50), listLetters(user)]);
   const now = new Date();

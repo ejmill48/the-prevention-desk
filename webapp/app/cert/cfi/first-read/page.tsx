@@ -173,7 +173,7 @@ export default function CfiFirstReadPage() {
           take the method to the questions and watch what changes.
         </p>
         <p className="actions">
-          <Link className="btn" href="/products#samples">
+          <Link className="btn" href="/practice/cfi">
             Work the free Sample Pack →
           </Link>{" "}
           <Link className="btn ghost" href="/cert/cfi">

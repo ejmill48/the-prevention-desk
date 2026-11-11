@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getServerAccess } from "@/lib/entitlements.server";
+import { entitlementsDegradedResponse, getServerAccess } from "@/lib/entitlements.server";
 import { scenarioDoor, type RunPhase } from "@/lib/scenario-telemetry";
 import { recordScenarioEvent } from "@/lib/scenario-telemetry.server";
 
@@ -37,6 +37,8 @@ export async function POST(request: Request) {
   if (!door || !phase || !runId) {
     return NextResponse.json({ error: "Unknown scenario, phase, or run." }, { status: 400 });
   }
+  const degraded = entitlementsDegradedResponse(access);
+  if (degraded) return degraded;
   if (door.tier === "plus" && !access.isPlus) {
     const anySystem = (["fi1", "fi2", "cfi", "ff1", "ff2", "emt"] as const).some((c) => access.canSystem(c));
     if (!anySystem) {

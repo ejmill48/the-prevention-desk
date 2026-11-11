@@ -2,8 +2,10 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { getServerAccess } from "@/lib/entitlements.server";
+import { EntitlementsDegradedGate } from "@/components/EntitlementsDegradedNotice";
 import { LAB_CARDS, labAllowed, type LabCard } from "@/lib/lab-lookup";
-import DoorRow from "@/components/DoorRow";
+import { LAUNCH_HIDDEN_LAB } from "@/lib/launch-state";
+import LabTileArt, { labTileForCard } from "@/components/LabTileArt";
 
 /**
  * The Training Lab hub (Wave L1, Oct 18, 2026). Placement follows the
@@ -52,8 +54,8 @@ const SECTIONS: { id: string; title: string; intro: string; pick: (c: LabCard) =
   {
     id: "lab-studio",
     title: "🏠 Size-Up Studio + 🆘 MAYDAY Transmitter",
-    intro: "The flagship and the worst five minutes: walk all four sides before the report unlocks, then read the model size-up; and the MAYDAY branching trainer — call it early, build the transmission, debrief, re-run clean. Training officers build drills in the Studio Configurator.",
-    pick: (c) => c.kind === "sizeup" || c.kind === "mayday",
+    intro: "The flagship and the worst five minutes: walk all four sides before the report unlocks, then read the model size-up; and the MAYDAY branching trainer — call it early, build the transmission, debrief, re-run clean. Training officers build drills in the TO Configurator, over in the Training Division tab.\n\nBeside them sits Read the Imager — thermal-imager reading for the Firefighter II JPR (NFPA 1010 §7.3.3): its instrument is built, its authored scenes passed the accuracy pass and stand loaded, and the activity is still completing — final verification is its closing act.\n\nBeside it stands Read the Door — forcible-entry reading for the Firefighter I JPR (NFPA 1010 §6.3.4): read the door, commit the call, take the cutaway reveal; its instrument verifies on fixture doors while its authored set stands behind the Desk's accuracy pass — still completing, and its face says so.\n\nBeside them stands Reading Smoke — the family's smoke trainer: walk the four sides, read the plume's volume · velocity · density · color, file the size-up, take the coverage readout. Its instrument is built and verified on fixture truths; its authored scenarios stand behind the Desk's accuracy pass — still completing, and its face says so.",
+    pick: (c) => c.kind === "sizeup" || c.kind === "mayday" || c.kind === "maydaybatch" || c.kind === "tic" || c.kind === "door" || c.kind === "smoke",
   },
   {
     id: "lab-bottle",
@@ -65,7 +67,7 @@ const SECTIONS: { id: string; title: string; intro: string; pick: (c: LabCard) =
     id: "lab-emt",
     title: "🫁 EMT — the Gate Circuit",
     intro: "Walk a system gate by gate, naming each part to pass it — then prove it on a different layout. The first complete run of every circuit is free to members.",
-    pick: (c) => c.kind === "circuit" || c.kind === "triage" || c.kind === "kit",
+    pick: (c) => c.kind === "circuit" || c.kind === "triage" || c.kind === "kit" || c.kind === "interview" || c.kind === "call",
   },
   {
     id: "lab-do",
@@ -107,65 +109,68 @@ export default function LabHubPage() {
         Modes are a progression — Learn, then Drill, then
         Recall, then the job calls — and Timed only unlocks when your Recall earns it.
       </p>
-      {/* DoorRow (Organization Pass, Oct 21, 2026): the Lab's groups
-          already carry ids (lab-ff … lab-anatomy) — this row hangs the
-          doors on them (P13: the estate's most common defect shape was
-          an id nothing points at). */}
-      <DoorRow
-        label="In the Lab"
-        doors={[
-          { href: "#lab-ff", label: "Firefighter — Label the Gear" },
-          { href: "#lab-construction", label: "Construction ID" },
-          { href: "#lab-plan", label: "Plan Review Label Lab" },
-          { href: "#lab-studio", label: "Size-Up Studio + MAYDAY" },
-          { href: "#lab-bottle", label: "The Bottle" },
-          { href: "#lab-emt", label: "EMT — the Gate Circuit" },
-          { href: "#lab-do", label: "Driver/Operator" },
-          { href: "#lab-radio", label: "Radio Reports" },
-          { href: "#lab-anatomy", label: "Anatomy Lab" },
-          { href: "#lab-word-games", label: "Word Games" },
-          { href: "#lab-hazmat", label: "HazMat — Photo ID Deck" },
-          { href: "#lab-officers", label: "For training officers" },
-        ]}
-      />
-      <Suspense fallback={<p className="lede">Hold on — checking your access…</p>}>
-        <LabSections />
+      {/* LAB INDEX CONFORM (CD org line (6), Nov 8, 2026):
+          the ruled clusters stand as door cards - Today -
+          Play & Practice - The Casebook - For Training
+          Officers - and the standing blocks group into
+          cluster rooms below. The 18-chip DoorRow retired:
+          every destination it named stands in the rooms
+          (the sections grid carries the activity doors;
+          the cluster doors carry the rest). */}
+      <div className="cards" style={{ marginTop: 18 }}>
+        <div className="card">
+          <span className="status">Daily</span>
+          <h3>☀️ Today</h3>
+          <p>The Daily Line-Up — today&apos;s grouping board, open now.</p>
+          <p><a href="#lab-today">Open Today →</a></p>
+        </div>
+        <div className="card">
+          <span className="status">The shelf</span>
+          <h3>🎯 Play &amp; Practice</h3>
+          <p>Label the Gear · the Gate Circuits · Word Games · Voice Drills · the Photo ID Deck · Watch Me First.</p>
+          <p><a href="#lab-play">Open Play &amp; Practice →</a></p>
+        </div>
+        <div className="card">
+          <span className="status">Your field guide</span>
+          <h3>📖 The Casebook</h3>
+          <p>Solved cases, blank pages, and the rules you write in your own words.</p>
+          <p><a href="#lab-casebook">Open The Casebook →</a></p>
+        </div>
+        <div className="card">
+          <span className="status">Officers</span>
+          <h3>🚒 For Training Officers</h3>
+          <p>The TO Configurator — the drill leader&apos;s scenario builder — in the Training Division tab.</p>
+          <p><a href="#lab-officers">Open For Training Officers →</a></p>
+        </div>
+      </div>
+      <Suspense fallback={null}>
+        <EntitlementsDegradedGate />
       </Suspense>
-      <h2 id="lab-officers">For training officers</h2>
-      <p style={{ maxWidth: 680, color: "var(--slate)" }}>
-        The Size-Up Studio&apos;s configurator builds tonight&apos;s drill in four taps and hands
-        the crew a scenario code — <b>RUN FIRST, REVEAL FULLY, REGISTER TO SAVE</b>.
-      </p>
-      <p>
-        <Link className="btn alt" href="/lab/studio">Open the TO Configurator →</Link>
-      </p>
-      <h2>The Lab is the warm-up&apos;s next level</h2>
-      <p style={{ maxWidth: 680, color: "var(--slate)" }}>
-        The free ladder pack and the first run of every Gate Circuit are the taste. The full
-        Lab — every gear pack, every circuit, the Anatomy Lab, and the Radio Reports library —
-        comes with <b>PLUS</b> and with the packets for the pathway you&apos;re studying, at no
-        extra charge to owners.
-      </p>
-      <p>
-        <Link className="btn" href="/products">See PLUS and the packets →</Link>
-      </p>
-      <h2>Today&apos;s other daily door</h2>
+
+      <section id="lab-today">
+<h2>Today&apos;s other daily door</h2>
       <p style={{ maxWidth: 680, color: "var(--slate)" }}>
         <b>The Daily Line-Up</b> is the Desk&apos;s daily grouping puzzle — one board per
         certification per day: 16 confusable items, four groups of four, one right
-        partition. It lives in Play &amp; Practice, not the Lab, and it is open now.
+        partition. It is open now.
       </p>
       <p>
         <Link className="btn alt" href="/daily-board">Play today&apos;s Daily Line-Up →</Link>
       </p>
-      <h2>New in Play &amp; Practice</h2>
+            </section>
+
+      <div id="lab-play">
+      <Suspense fallback={<p className="lede">Hold on — checking your access…</p>}>
+        <LabSections />
+      </Suspense>
+<h2>New in Play &amp; Practice</h2>
       <p style={{ maxWidth: 680, color: "var(--slate)" }}>
         <b>The Why Round</b> is the EMT desk&apos;s reasoning set — twelve questions where you
         build the causal chain from tiles and name why the runner-up fails, before the reveal.
-        It lives in Play &amp; Practice, not the Lab, and it is open now.
+        It is open now.
       </p>
       <p>
-        <Link className="btn alt" href="/why-rounds">Play the Why Rounds study set →</Link>
+        <Link className="btn alt" href="/why-rounds">Play the Why Round study set →</Link>
       </p>
       <h2>Watch it worked first</h2>
       <p style={{ maxWidth: 680, color: "var(--slate)" }}>
@@ -178,35 +183,60 @@ export default function LabHubPage() {
       <p>
         <Link className="btn alt" href="/watch-me-first">Watch Me First →</Link>
       </p>
-      {/* LAUNCH STATE (Gate-Off Readiness Ledger, Oct 26, 2026;
-          census items 15, 17–20): the Mark the Stem · Clear Path ·
-          Right Hospital · Fix the Work doors stood here, each
-          carrying an "in accuracy review" holding line. Under the
-          Launch Completeness Law those doors are ABSENT at gate-off
-          (their routes soft-404 via LAUNCH_HIDDEN_LAB) and restore
-          here the day each game's accuracy pass lands. Name That
-          Knot was never hub-linked; it hides by the same set. */}
-      <h2>📖 The Casebook</h2>
-      <p style={{ maxWidth: 680, color: "var(--slate)" }}>
-        <b>The Casebook</b> is your personal field guide: a case unlocks a blank page only when you
-        have solved it, and the rule you write in your own words files as a rule only when it
-        carries the cited governing rule — otherwise it files as a question, wording preserved.
-        Nothing unlocks by authoring. Open now, on already-passed bank cases.
-      </p>
-      <p>
-        <Link className="btn alt" href="/lab/casebook">The Casebook →</Link>
-      </p>
       <h2 id="lab-word-games">🧩 Word Games — Crosswords &amp; Word Search</h2>
+      {/* Journey Tabs cure (Oct 28, 2026; QA §9 item 8b + the per-tab
+          verification pass): this section's findability rode ONE
+          section anchor — a DoorRow chip and a text button, while
+          every other Lab activity stands as a door CARD in the
+          sections grid above. The card below gives Word Games the
+          Lab's own door grammar (status · title · blurb · door) so
+          the entrance reads as a door, not a rumor of one. The
+          section anchor stands unchanged; its DoorRow chip retired with the row in the Nov 8, 2026 index conform. */}
+      <div className="cards" style={{ maxWidth: 680 }}>
+        <div className="card">
+          {/* Picture Plan Item 4 (Oct 30, 2026): the Lab room set's
+              marks-family tile at the door's head (Supply Pack #1 §4). */}
+          <LabTileArt tile="lab-room" />
+          <span className="status">PLUS</span>
+          <h3>🧩 Word Games — Crosswords &amp; Word Search</h3>
+          <p>
+            Two fire-code crosswords — prevention terms, and Chapter 9 systems — plus a
+            daily word search drawn from the Desk glossary. Fill the grid from the
+            clues, then check your work; the check runs at the Desk.
+          </p>
+          <p>
+            <Link className="btn alt" href="/lab/word-games">
+              Play Word Games →
+            </Link>
+          </p>
+        </div>
+      </div>
+      <h2 id="lab-voice-drills">🗣️ Voice Drills — call and response</h2>
       <p style={{ maxWidth: 680, color: "var(--slate)" }}>
-        <b>Word Games</b> are the Lab&apos;s PLUS word puzzles: two fire-code crosswords —
-        prevention terms, and Chapter 9 systems — plus a daily word search drawn from the Desk
-        glossary, a fresh board every day. Fill the grid from the clues, then check your work;
-        the check runs at the Desk.
+        <b>Voice Drills</b> is the Lab&apos;s call-and-response room: the Desk asks, you
+        answer aloud or type it — both stand equal — and the check shows which of the
+        answer&apos;s key facts your words carried. It grades the words, never the voice.
       </p>
-      <p>
-        <Link className="btn alt" href="/lab/word-games">Word Games →</Link>
-      </p>
+      <div className="cards" style={{ maxWidth: 680 }}>
+        <div className="card">
+          <span className="status">Members · full decks with the track system / PLUS</span>
+          <h3>🗣️ Voice Drills</h3>
+          <p>
+            Decks per track and section, built from the Desk&apos;s own banks: answer by
+            voice (push-to-talk) or by typing, and take the key-fact readout item by item.
+          </p>
+          <p>
+            <Link className="btn alt" href="/lab/voice-drills">
+              Open Voice Drills →
+            </Link>
+          </p>
+        </div>
+      </div>
       <h2 id="lab-hazmat">🧪 HazMat — the Photo ID Deck</h2>
+      {/* Picture Plan Item 4 (Oct 30, 2026): the Photo-ID family's
+          photographic tile — the doorway-entry keeper — heads this
+          door (Supply Pack #1 §4). */}
+      <LabTileArt tile="photo-id" section />
       <p style={{ maxWidth: 680, color: "var(--slate)" }}>
         <b>The Photo ID Deck</b> trains the read that comes before the book: placards drawn
         from the ERG&apos;s own Table of Markings, Labels and Placards, the NFPA 704 diamond,
@@ -218,11 +248,110 @@ export default function LabHubPage() {
         <Link className="btn alt" href="/cert/hazmat-awareness/photo-id">Awareness deck →</Link>{" "}
         <Link className="btn alt" href="/cert/hazmat-operations/photo-id">Operations deck →</Link>
       </p>
+      <h2>🎲 Game deposits — every idea has its spot</h2>
+      <p style={{ maxWidth: 680, color: "var(--slate)" }}>
+        The Lab also keeps the Desk&apos;s deposited game ideas organized: one
+        placement index names each deposit&apos;s Lab Room shelf, related desk
+        shelf, or host surface — and the game&apos;s true state. Built games
+        under a hold keep their hold; unbuilt games are named as build-owed,
+        never dressed as playable.
+      </p>
+      <p>
+        <Link className="btn alt" href="/lab/game-deposits">Open the game-deposit placement index →</Link>
+      </p>
+      <h2 id="lab-formats">🆕 New formats — in build</h2>
+      <p style={{ maxWidth: 680, color: "var(--slate)" }}>
+        Six formats from the Desk&apos;s new-formats slate stand with their
+        spots named — five here in the Lab room, and ERG Chase on the HazMat
+        Awareness desk&apos;s lab shelf, beside that desk&apos;s ERG drill. Each
+        is in build — its face states what the format is and that it is still
+        completing; nothing here calls an unbuilt format playable. Beat the
+        Board stands with them — the oral-board game is built and playable,
+        homed in the interview room where it belongs.
+      </p>
+      <div className="cards">
+        <article className="card">
+          <h3>🔖 The Red Tag <span className="status">In build</span></h3>
+          <p>
+            Spot the violation — then, on the click, a timer starts: find it
+            and cite the code against the clock. Its standalone sibling form is
+            ERG Chase.
+          </p>
+          <p>
+            <Link className="btn alt" href="/lab/red-tag">The Red Tag →</Link>
+          </p>
+        </article>
+        <article className="card">
+          <h3>🧭 Code Chase <span className="status">In build</span></h3>
+          <p>
+            A two-line field situation, and the clock is already running: find
+            the governing section in the code-book index — land it, and the
+            item unlocks to be answered with the section open beside the stem.
+          </p>
+          <p>
+            <Link className="btn alt" href="/lab/code-chase">Code Chase →</Link>
+          </p>
+        </article>
+        <article className="card">
+          <h3>⏱️ Size-Up Sprint <span className="status">In build</span></h3>
+          <p>
+            A scene photo, sixty seconds, four calls: construction, occupancy,
+            the hazard that matters most, first action.
+          </p>
+          <p>
+            <Link className="btn alt" href="/lab/size-up">Size-Up Sprint →</Link>
+          </p>
+        </article>
+        <article className="card">
+          <h3>🧰 Kit Check <span className="status">In build</span></h3>
+          <p>
+            Identify the equipment and what it is used for, piece by piece
+            across an open kit — anchored on the EMT desk.
+          </p>
+          <p>
+            <Link className="btn alt" href="/lab/kit-check">Kit Check →</Link>
+          </p>
+        </article>
+        <article className="card">
+          <h3>🎬 The Crew Shift <span className="status">In build</span></h3>
+          <p>
+            A scenario that answers back: commit an action and a one-line
+            rationale, and the scene advances on your call — four beats, then
+            Talk to Dispatch plays the after-action. The slate&apos;s last build.
+          </p>
+          <p>
+            <Link className="btn alt" href="/lab/crew-shift">The Crew Shift →</Link>
+          </p>
+        </article>
+        <article className="card">
+          <h3>🗣️ Beat the Board <span className="status">In the interview room</span></h3>
+          <p>
+            The oral-board game: face the panel, work the question against
+            the clock, and take the scorecard the board gives you. Its home
+            is the interview room in My Career&apos;s Get Hired path — this
+            door lands there.
+          </p>
+          <p>
+            <Link className="btn alt" href="/profile/success/interviews/beat-the-board">Beat the Board →</Link>
+          </p>
+        </article>
+        <article className="card">
+          <h3>📙 ERG Chase <span className="status">In build</span></h3>
+          <p>
+            Code Chase standing alone, in ERG terms: the stem shows a placard
+            or an ID number — find the guide page against the clock. Its home
+            is the HazMat Awareness desk&apos;s lab shelf.
+          </p>
+          <p>
+            <Link className="btn alt" href="/cert/hazmat-awareness/erg-chase">ERG Chase →</Link>
+          </p>
+        </article>
+      </div>
       <h2>🧑‍🔍 Fire Inspector — the Gate Circuit</h2>
       <p style={{ maxWidth: 680, color: "var(--slate)" }}>
         <b>Gate Circuit — The Egress Path.</b> An occupant starts at the most remote point; your job
         is the tape: trace the route they actually walk to an exit entrance and measure it — travel
-        distance and common path — against the limits the stem gives you. What this entry carries
+        distance and common path — against the limits the stem gives you.</p><p> What this entry carries
         today is the <b>measurement mode</b> — Walk the Path: three floor diagrams (mercantile,
         business office, assembly), an unscored orientation trace first, and a commit on every
         trace. The gate-by-gate Egress Path circuit run is a separate follow-on, still in authoring;
@@ -231,8 +360,54 @@ export default function LabHubPage() {
       </p>
       <p>
         <Link className="btn alt" href="/walk-the-path">Walk the Path — measure the egress route →</Link>
+      </p>      </div>
+
+      <section id="lab-casebook">
+{/* LAUNCH STATE (Gate-Off Readiness Ledger, Oct 26, 2026;
+          census items 15, 17–20): the Mark the Stem · Clear Path ·
+          Right Hospital · Fix the Work doors stood here, each
+          carrying an "in accuracy review" holding line. Under the
+          Launch Completeness Law those doors are ABSENT at gate-off
+          (their routes render honest accuracy-review faces via
+          LAUNCH_HIDDEN_LAB — the QA batch-2 Presence cure, Oct 29,
+          2026) and restore
+          here the day each game's accuracy pass lands. Name That
+          Knot was never hub-linked; it hides by the same set. */}
+      <h2>📖 The Casebook</h2>
+      {/* Picture Plan Item 4 (Oct 30, 2026): the Lab room set's
+          marks-family tile heads this door (Supply Pack #1 §4) —
+          the same tile as the Word Games card below. */}
+      <LabTileArt tile="lab-room" section />
+      <p style={{ maxWidth: 680, color: "var(--slate)" }}>
+        <b>The Casebook</b> is your personal field guide: a case unlocks a blank page only when you
+        have solved it, and the rule you write in your own words files as a rule only when it
+        carries the cited governing rule — otherwise it files as a question, wording preserved.
+        Nothing unlocks by authoring. Open now, on already-passed bank cases.
       </p>
-    </section>
+      <p>
+        <Link className="btn alt" href="/lab/casebook">The Casebook →</Link>
+      </p>
+            </section>
+
+{/* Placement Batch 1 (Oct 28, 2026; census row 50): this
+          section existed to point at the TO Configurator, and the
+          Configurator has re-homed to the Training Officer tab —
+          so the section conforms to what the census prescribed:
+          at most a one-line door, not an officer section. The
+          A-5c line that stood here (RUN FIRST, REVEAL FULLY,
+          REGISTER TO SAVE) is a property of the crew RUNS, which
+          stay in the Lab as activities; it never belonged to the
+          pointer. */}
+      <h2 id="lab-officers">For training officers</h2>
+      <p style={{ maxWidth: 680, color: "var(--slate)" }}>
+        The TO Configurator — the drill leader&apos;s scenario builder — lives in the
+        Training Division tab now:{" "}
+        <Link href="/bureau/training-officer/studio">Open the TO Configurator →</Link>
+      </p>
+      <p>
+        The full Lab comes with PLUS and the packets → <Link href="/products">See PLUS and the packets →</Link>
+      </p>
+      </section>
   );
 }
 
@@ -242,7 +417,7 @@ async function LabSections() {
   return (
     <>
       {SECTIONS.map((s) => {
-        const items = LAB_CARDS.filter(s.pick);
+        const items = LAB_CARDS.filter(s.pick).filter((c) => !LAUNCH_HIDDEN_LAB.has(c.id));
         if (!items.length && s.id !== "lab-anatomy") return null;
         return (
           <div key={s.id} id={s.id}>
@@ -251,8 +426,15 @@ async function LabSections() {
             <div className="cards">
               {items.map((c) => {
                 const open = labAllowed(c, access);
+                const tile = labTileForCard(c);
                 return (
                   <div className="card" key={c.id}>
+                    {/* Picture Plan Item 4 (Oct 30, 2026): family
+                        tiles at the named doors' heads (Supply
+                        Pack #1 §4) — Command & Size-Up (the sizeup
+                        cards) and Read the Imager (the tic card);
+                        every other card keeps its standing face. */}
+                    {tile && <LabTileArt tile={tile} />}
                     <span className="status">{c.tier === "member" ? "Free members" : "PLUS"}</span>
                     <h3>{c.title}</h3>
                     <p>{c.blurb}</p>

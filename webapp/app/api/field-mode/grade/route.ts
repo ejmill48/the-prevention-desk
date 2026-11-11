@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getServerAccess } from "@/lib/entitlements.server";
+import { entitlementsDegradedResponse, getServerAccess } from "@/lib/entitlements.server";
 import { gradeFieldDrill } from "@/lib/fieldmode";
 
 /**
@@ -28,6 +28,8 @@ export async function POST(request: Request) {
   if (!access.user) {
     return NextResponse.json({ error: "Sign in to run Field Mode drills." }, { status: 401 });
   }
+  const degraded = entitlementsDegradedResponse(access);
+  if (degraded) return degraded;
   if (!access.canFieldMode()) {
     return NextResponse.json(
       { error: "Field Mode opens under an issued grant, and this account doesn't hold one." },

@@ -46,7 +46,7 @@ export default function FamilyRhythmsPage() {
       <nav aria-label="Breadcrumb">
         <p style={{ color: "var(--slate)", fontSize: ".9rem" }}>
           <Link href="/profession">The Profession</Link> ›{" "}
-          <Link href="/profession/wellbeing">Mental Health Briefing</Link> ›{" "}
+          <Link href="/profession/wellbeing">Mental Health Debriefing</Link> ›{" "}
           <Link href="/profession/wellbeing/families">For Families</Link> ›{" "}
           <span aria-current="page">Family Rhythms</span>
         </p>
@@ -135,14 +135,14 @@ export default function FamilyRhythmsPage() {
             <Link href="/profession/wellbeing/todays-briefing/the-first-year">
               a briefing written for it
             </Link>
-            . Then the long middle: competence, routine, the years where the
+            .</p><p> Then the long middle: competence, routine, the years where the
             job is simply the shape of life, punctuated by the hard dates every
             calendar carries —{" "}
             <Link href="/profession/wellbeing/todays-briefing/hard-dates">
               anniversaries, holidays, and the heavy squares
             </Link>{" "}
             get their own briefing too. Promotions and specialty assignments
-            reopen the schedule questions each time. And late career brings its
+            reopen the schedule questions each time.</p><p> And late career brings its
             own transition, planned or not. None of these seasons is a problem
             to solve. They are a climate to dress for, and households that name
             the season they&apos;re in argue less about the weather.
@@ -163,15 +163,10 @@ export default function FamilyRhythmsPage() {
             profession, and the family programs that publish in this area treat
             it as terrain, not failure.
           </p>
-          <p>
-            What households should hear plainly is that the support systems
-            count them in. An EAP typically covers household members directly —
-            your call to it is yours, not a referral through your responder. The
-            NVFC&apos;s Share the Load program publishes for families as a
-            primary audience. Safe Call Now — (206) 459-3020 — serves
-            responders&apos; families as well as responders. A family using
-            those doors is not borrowing the responder&apos;s resources; the
-            doors were built with the family&apos;s name on them.
+<p>
+            The household&apos;s support systems — EAP, Share the Load, Responder Health
+            — stand whole in{" "}
+            <Link href="/profession/wellbeing/families">For Families</Link>.
           </p>
         </article>
       </section>

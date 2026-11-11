@@ -83,6 +83,31 @@ export default function PracticalsHubPage() {
         </table>
       </div>
 
+      <h2 style={{ fontSize: "1.4rem", margin: "26px 0 10px" }}>Driver/Operator — the full account</h2>
+      <div className="cardlink">
+        <p>
+          Driver/Operator carries the most physical practical the Desk covers — three skill
+          families, all performed on real apparatus: the driving course (pre-trip
+          inspection, the road course, alley dock, serpentine, confined space, diminishing
+          clearance, simulated response), the pumping evolutions (connect to a pressurized
+          source, handline from tank and from draft, relay pumping, foam stream, standpipe
+          supply), and — at the Aerial level — positioning, stabilization, and operating
+          the device.
+        </p>
+        <p>
+          In Washington&apos;s published Pumper packet (SFMO form 3000-420-113),
+          the practical draws 8 skill sheets — 4 random from General plus 4 mandatory from
+          Fire Ground Operations — across at least 3 stations, a different certified
+          evaluator at each station, with Candidate/Equipment Stop Safety fields on every
+          sheet.
+        </p>
+        <p>
+          In Washington, skills are evaluated inside the course and host-entity
+          model the packet serves; your state&apos;s construction may differ — the shape,
+          demonstrate it on the apparatus, does not.
+        </p>
+      </div>
+
       <h2 style={{ fontSize: "1.4rem", margin: "26px 0 10px" }}>How the Desk&apos;s Skill Sheets work</h2>
       <div className="cardlink">
         <h3 style={{ marginTop: 0 }}>Written to the JPR</h3>

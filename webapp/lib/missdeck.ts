@@ -136,12 +136,29 @@ export const CLASS_META: Record<MissClass, { label: string; def: string }> = {
 
 export const CLASS_ORDER: MissClass[] = ["pacing", "lookup", "knowledge", "misread", "unclassified"];
 
-/** Desks whose real exams are open-book (ICC FI-I/FI-II, NFPA CFI-I). */
+/** Desks whose real exams are open-book (ICC FI-I/FI-II, NFPA CFI). */
 // M-2 segregation scoping (Games Coverage & Segregation Audit, Oct 18,
 // 2026): the lookup fix-pointer's content shelf is the ICC IFC/IBC lookup
 // set, so the class may fire only for fi1/fi2. CFI is excluded until the
 // rank-23 CFI (1030) re-base gives the CFI desk its own shelf — the
 // segregation holds by construction here, not by flag coincidence.
+//
+// PREMISE RE-GRADE EVIDENCE (App, Nov 9, 2026 — Gap Hunt G2-2): the
+// condition above has DISCHARGED on the record. The rank-23 re-base
+// landed Nov 9, 2026 (the CFI flip, Step 5): the CFI bank stands
+// re-based on NFPA 1030 (2024) at pin d7490849, all 50 items carrying
+// 1030 pinpoints as their citations. The desk's lookup content is its
+// own — a CFI item's citation IS an NFPA 1030 section, and the lookup
+// fix the classifier feeds (QuizEngine's fixesFor) is the cert-generic
+// system-run door at /practice/<cert>/system, not an ICC content shelf:
+// no shelf object exists in code for the segregation to bind to. The
+// set itself is UNCHANGED by this note: adding "cfi" is a behavior
+// change (classify rule 3 would fire for CFI misses and rule 4 —
+// knowledge — would become unreachable on an open-book desk), and no
+// ruling of record orders it. Whether the M-2 segregation still holds
+// on the pointer's ICC-shelf ground, or falls now that its stated
+// condition has discharged, is PLI's re-grade to make; this set moves
+// only on that re-grade plus a charged conform.
 export const OPEN_BOOK_CERTS: ReadonlySet<string> = new Set(["fi1", "fi2"]);
 
 export interface ClassifyMiss {

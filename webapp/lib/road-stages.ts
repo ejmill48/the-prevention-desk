@@ -16,6 +16,18 @@
  * (structure, question families, practice set, self-scoring rubric).
  * The Background and Physical rooms are the first deep pages for their
  * stages and carry the S5/S7 stage material.
+ *
+ * A2 CONFORM (Oct 31, 2026 — the candidate route's four charges,
+ * adopted at the seat under the YES-lane clearance, against R&I's
+ * hiring-process team brief of the same date): (1) the stage order
+ * now runs board before background, on the brief's skeleton, with
+ * the variance fence standing on every face that draws it; (2) the
+ * Chief's interview stands as its own room — post-certification,
+ * small certified group, a selection decision rather than a scored
+ * exam, its no-published-rubric flag printed on its face; (3) the
+ * Physical room teaches the CPAT's primary-sourced specifics (8
+ * events in order · 10:20 · pass/fail · the orientation/practice
+ * entitlement), educational framing only.
  */
 
 export interface RoadStageDoor {
@@ -71,8 +83,8 @@ export const ROAD_STAGES: RoadStage[] = [
     ],
     doors: [
       { href: "/profile/practice-application", label: "📝 Practice application — get judged & corrected →" },
-      { href: "/profession/success/resume", label: "📄 Resume & the Application Packet →" },
-      { href: "/profession/success/watch-outs", label: "⚠️ Watch-Outs →" },
+      { href: "/profile/success/resume", label: "📄 Resume & the Application Packet →" },
+      { href: "/profile/success/watch-outs", label: "⚠️ Watch-Outs →" },
     ],
   },
   {
@@ -108,8 +120,8 @@ export const ROAD_STAGES: RoadStage[] = [
       "Where a testing service is used, test once and send your score to every department you're serious about.",
     ],
     doors: [
-      { href: "/profession/success/hiring-road/physical", label: "Next stage: Physical (CPAT/PAT) →" },
-      { href: "/profession/success/hiring-road", label: "🛣️ Back to The Road In →" },
+      { href: "/profile/success/hiring-road/physical", label: "Next stage: Physical (CPAT/PAT) →" },
+      { href: "/profile/success/hiring-road", label: "🛣️ Back to The Road In →" },
     ],
   },
   {
@@ -124,6 +136,10 @@ export const ROAD_STAGES: RoadStage[] = [
       {
         title: "What the CPAT is",
         body: "The Candidate Physical Ability Test is a standardized, timed, pass/fail course of fireground-task simulations, run under a published preparation and orientation program — candidates get the chance to learn the course and practice before the scored attempt. It is the same course everywhere it is used, which is the point: one standard, no surprises about what the events are.",
+      },
+      {
+        title: "The CPAT, in numbers",
+        body: "The course is exact, and its numbers are published: 8 events, in order — Stair Climb · Hose Drag · Equipment Carry · Ladder Raise & Extension · Forcible Entry · Search · Rescue · Ceiling Breach & Pull — run as one continuous course on a single clock of 10 minutes 20 seconds, wearing a 50-pound vest (75 pounds total on the stair climb). It is pass/fail only: no score, no ranking, no partial credit. And the test comes with an entitlement candidates should use: before the scored attempt, every candidate is offered two orientations and two timed practice runs on the actual course — or signs a waiver declining them. Take the practice runs. (This room teaches the test's published shape so you can train for it; the Desk does not administer the CPAT, and your department's announcement governs your attempt.)",
       },
       {
         title: "CPAT, PAT, and academy fitness are three different things",
@@ -146,7 +162,85 @@ export const ROAD_STAGES: RoadStage[] = [
     ],
     doors: [
       { href: "/cadet/academy", label: "🎓 Going to the Academy? →" },
-      { href: "/profession/success/hiring-road/background-investigation", label: "Next stage: Background investigation →" },
+      { href: "/profile/success/hiring-road/oral-board", label: "Next stage: Oral board →" },
+    ],
+  },
+  {
+    slug: "oral-board",
+    name: "Oral board",
+    kicker: "The stage where the department meets the person.",
+    intro: [
+      "Everything before this stage was paper and scores. The oral board is a panel interview — usually several raters scoring against set criteria — and it is where a department decides whether the candidate on the list is someone they want beside them at 3 a.m.",
+      "This room covers the board's place in the process. The preparation itself — what panels score, an answer structure that works, the question families, a full practice set with a self-scoring rubric — lives on the Interviews page, which is this stage's prep home.",
+    ],
+    happens: [
+      {
+        title: "What the panel is doing",
+        body: "Raters typically score communication, judgment, motivation and fit, ethics, and composure — each against the department's criteria, usually from the same set of questions asked of every candidate. Your answers are compared against the criteria and against everyone else the panel hears.",
+      },
+      {
+        title: "Where it moves you",
+        body: "Board scores commonly re-rank candidates or form the ranking the chief interviews from — the exact mechanics vary by department. A strong written rank gets you heard early; the board decides how far you go from there.",
+      },
+      {
+        title: "After the board",
+        body: "Results feed the list order, and the process continues: the chief's interview — a small, unscored selection conversation with the chief, which has its own room on this road — background investigation (before or after the board, depending on the department), then conditional offers as openings occur. Silence after a board usually means the list is moving at its own pace — the long middle is part of the process, not a verdict.",
+      },
+    ],
+    loseGround: [
+      "Generic answers — “I like helping people” scores at the floor everywhere.",
+      "Rambling past the question, or one-word answers that give raters nothing to score.",
+      "Knowing nothing specific about the department you're asking to join.",
+    ],
+    prepare: [
+      "Work the Interviews page: the answer structure, the question families, and the timed practice set with its self-scoring rubric.",
+      "Practice out loud, to the clock — two minutes is longer than it feels.",
+      "Research this department specifically: its stations, its call mix, its community.",
+    ],
+    doors: [
+      { href: "/profile/success/interviews", label: "🎤 Interviews — the Oral Board (prep home) →" },
+      { href: "/profile/success/hiring-road/chiefs-interview", label: "Next stage: Chief's interview →" },
+    ],
+  },
+  {
+    slug: "chiefs-interview",
+    name: "Chief's interview",
+    kicker: "Not a second board — a selection conversation with the person who signs the hire.",
+    intro: [
+      "After the board ranks you and the list certifies, one more human gate commonly stands between you and a conditional offer: the chief's interview. The chief — often with command staff — meets a small certified group from the top of the list: a handful of finalists per opening, not the whole list.",
+      "It is a different instrument from the board, and preparing for it as if it were a second board is the classic mistake. The board ranks; the chief decides fit and trust. Where this stage sits against the background investigation varies by department — before it, after it, or around the offer — like much of this road, the posting's sequence is the one to plan against.",
+    ],
+    happens: [
+      {
+        title: "Selection, not a score",
+        body: "There is no rubric and no points table. The chief is deciding who they are willing to hire — motivation, preparation, and knowledge of this department, revisited at decision depth, in conversation rather than in scored answers. Departments describe it in plain terms: a chance for command staff to get to know you.",
+      },
+      {
+        title: "A small room",
+        body: "Only the top of the certified list reaches it — departments describe groups like the top five candidates per opening, or the top seven names sent forward to the chief. If you are in that room, the board has already said you can do the job; this conversation is about whether you are the one they choose.",
+      },
+      {
+        title: "No published questions — the flag, printed",
+        body: "No department publishes a chief's-interview question list or rubric, and the Desk will not invent one. Anything anywhere that presents itself as the chief's actual questions is a guess wearing a uniform. What is known is the shape: conversational, personal, and able to probe your own file — your application, your record, your reasons.",
+      },
+      {
+        title: "The last human gate",
+        body: "The chief's interview is normally the last human gate before the conditional offer; everything after it is pass/fail professional screening — final background clearance where it has not already run, the medical examination, psychological screening where used. Departments commonly hold alternates from this stage, because a finalist can still fall out on a condition.",
+      },
+    ],
+    loseGround: [
+      "Preparing scored-board answers for a conversation — reciting rehearsed stories at a chief reads as performed, not ready.",
+      "Knowing less about the department here than you showed at the board; the chief expects the homework to deepen, not repeat.",
+      "Treating the small room as a formality — this is the decision, not a ceremony after it.",
+    ],
+    prepare: [
+      "Know your own file cold: everything in your application and packet may come up, and what you say here must agree with it.",
+      "Deepen the department research: its leadership, its recent work, its community — the conversation runs at that depth.",
+      "Be ready to say plainly why this department and why you, without a script — and to ask one good question if invited.",
+    ],
+    doors: [
+      { href: "/profile/success/interviews", label: "🎤 Interviews — the prep home (the board's structure still serves the conversation) →" },
+      { href: "/profile/success/hiring-road/background-investigation", label: "Next stage: Background investigation →" },
     ],
   },
   {
@@ -183,46 +277,9 @@ export const ROAD_STAGES: RoadStage[] = [
     ],
     doors: [
       { href: "/profile/practice-application", label: "📝 Practice application — the disclosure questions, judged →" },
-      { href: "/profession/success/resume", label: "📄 Resume & the Application Packet →" },
-      { href: "/profession/success/hiring-road/oral-board", label: "Next stage: Oral board →" },
-      { href: "/profile/background-packet", label: "🗂️ Background Packet Builder ($45) — organize the real packet in your private record →" },
-    ],
-  },
-  {
-    slug: "oral-board",
-    name: "Oral board",
-    kicker: "The stage where the department meets the person.",
-    intro: [
-      "Everything before this stage was paper and scores. The oral board is a panel interview — usually several raters scoring against set criteria — and it is where a department decides whether the candidate on the list is someone they want beside them at 3 a.m.",
-      "This room covers the board's place in the process. The preparation itself — what panels score, an answer structure that works, the question families, a full practice set with a self-scoring rubric — lives on the Interviews page, which is this stage's prep home.",
-    ],
-    happens: [
-      {
-        title: "What the panel is doing",
-        body: "Raters typically score communication, judgment, motivation and fit, ethics, and composure — each against the department's criteria, usually from the same set of questions asked of every candidate. Your answers are compared against the criteria and against everyone else the panel hears.",
-      },
-      {
-        title: "Where it moves you",
-        body: "Board scores commonly re-rank candidates or form the ranking the chief interviews from — the exact mechanics vary by department. A strong written rank gets you heard early; the board decides how far you go from there.",
-      },
-      {
-        title: "After the board",
-        body: "Results feed the list order, and the process continues: background investigation (before or after the board, depending on the department), then conditional offers as openings occur. Silence after a board usually means the list is moving at its own pace — the long middle is part of the process, not a verdict.",
-      },
-    ],
-    loseGround: [
-      "Generic answers — “I like helping people” scores at the floor everywhere.",
-      "Rambling past the question, or one-word answers that give raters nothing to score.",
-      "Knowing nothing specific about the department you're asking to join.",
-    ],
-    prepare: [
-      "Work the Interviews page: the answer structure, the question families, and the timed practice set with its self-scoring rubric.",
-      "Practice out loud, to the clock — two minutes is longer than it feels.",
-      "Research this department specifically: its stations, its call mix, its community.",
-    ],
-    doors: [
-      { href: "/profession/success/interviews", label: "🎤 Interviews — the Oral Board (prep home) →" },
-      { href: "/profession/success/hiring-road/conditional-offer", label: "Next stage: Conditional offer → academy → probation →" },
+      { href: "/profile/success/resume", label: "📄 Resume & the Application Packet →" },
+      { href: "/profile/success/hiring-road/conditional-offer", label: "Next stage: Conditional offer → academy → probation →" },
+      { href: "/profile/background-packet", label: "🗂️ Background Packet Builder — organize the real packet in your private record →" },
     ],
   },
   {
@@ -253,13 +310,13 @@ export const ROAD_STAGES: RoadStage[] = [
     ],
     prepare: [
       "Hold your training and your paperwork current through the entire wait — the offer can arrive at any point on the list's life.",
-      "Use the Cadet rooms: the Academy room for what the academy expects, the EMT Class room if your process runs through one.",
+      "Use the Fire/EMS Cadets rooms: the Academy room for what the academy expects, the EMT Class room if your process runs through one.",
       "Arrive at probation ready to be coached in public — it's the skill the year is testing.",
     ],
     doors: [
       { href: "/cadet/academy", label: "🎓 Going to the Academy? →" },
       { href: "/cadet/emt-class", label: "🚑 EMT Class Coming Up? →" },
-      { href: "/profession/success/hiring-road/long-middle", label: "Next: The long middle →" },
+      { href: "/profile/success/hiring-road/long-middle", label: "Next: The long middle →" },
     ],
   },
   {
@@ -295,7 +352,7 @@ export const ROAD_STAGES: RoadStage[] = [
     ],
     doors: [
       { href: "/profile/practice-application", label: "📝 Practice application — run it again →" },
-      { href: "/profession/success", label: "Set Yourself Up for Success — home →" },
+      { href: "/profile/success", label: "Set Yourself Up for Success — home →" },
     ],
   },
 ];

@@ -3,13 +3,13 @@
  * Server pages slice this by entitlement: PLUS content never crosses
  * to a browser that has not earned it (the getServerAccess seam). */
 
-export interface LabPart { id: string; name: string; x: number; y: number; seg: string; why: string; fn: string; apply?: { q: string; note: string } }
+export interface LabPart { id: string; name: string; x: number; y: number; /* nopin: a TEXT-DEFINED part (the ladder plate's fly stops, Nov 7, 2026) — taught from its text and tested in the name modes; never a tap target, because the plate draws nothing the pin could honestly point at. */ nopin?: boolean; seg: string; why: string; fn: string; apply?: { q: string; note: string } }
 export interface LabStep { id: string; name: string; why: string }
 export interface LabCloser { q: string; o: string[]; a: number; n: string; app?: boolean; id?: string; domain?: string }
 export interface LabProvenance { authority: string; source: string; closers: string }
 export interface LabPack { id: string; kind: string; pathway: string; tier: string; title: string; pair: string; pairline: string; jobskillsline?: string; blurb: string; vb: string; art: string; segments: { id: string; name: string; box: string }[]; modes: string[]; domain: string; pass?: string; parts?: LabPart[]; steps?: LabStep[]; closer: LabCloser[]; provenance: LabProvenance }
 export interface LabGate { id: string; name: string; fn: string; x: number; y: number; x2: number; y2: number }
-export interface LabCircuit { id: string; pathway: string; tier: string; title: string; pair: string; pairline: string; blurb: string; domain: string; pass?: string; gates: LabGate[]; closer: LabCloser[]; provenance: LabProvenance }
+export interface LabCircuit { id: string; pathway: string; tier: string; title: string; pair: string; pairline: string; blurb: string; domain: string; pass?: string; art?: string; art2?: string; flipGate?: string; gates: LabGate[]; closer: LabCloser[]; provenance: LabProvenance }
 export interface LabRadioField { id: string; element: string; label: string; options: string[]; truth: number | number[]; multi?: boolean }
 export interface LabRadio { id: string; pathway: string; tier: string; title: string; pair: string; pairline: string; brief: string; scene: string; fields: LabRadioField[]; model: string; notes: string; domain: string; provenance: LabProvenance }
 export interface LabBottleModel { cylinderPsi: number; liters: number; alarmPsi: number; rates: Record<string, number>; rateLabels: Record<string, string> }
@@ -43,23 +43,23 @@ export const LAB_MEMBER: LabSlice = {
    "pair": "SUBSTRATE",
    "pairline": "Builds the knowledge the Firefighter I ladder skill sheets test hands-on — names and jobs here; the raise itself is proven at the station, not on a screen.",
    "blurb": "The ladder every academy starts with. Learn its parts cold: on the fireground nobody has time to point twice.",
-   "vb": "0 0 400 300",
-   "art": "<path d=\"M70 262 L238 96 M84 272 L252 106 M232 104 L338 26 M246 114 L352 36\" stroke=\"#22262A\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M96 236 L110 246 M122 210 L136 220 M148 184 L162 194 M174 158 L188 168 M200 132 L214 142 M262 88 L276 98 M288 64 L302 74 M314 40 L328 50\" stroke=\"#22262A\" stroke-width=\"4\"/><path d=\"M240 100 C226 140 216 158 212 184\" stroke=\"#B3271E\" stroke-width=\"2.5\" fill=\"none\"/><circle cx=\"240\" cy=\"100\" r=\"7\" fill=\"none\" stroke=\"#22262A\" stroke-width=\"2.5\"/><path d=\"M222 112 L236 118 L224 126 Z\" fill=\"#5A6570\"/><rect x=\"226\" y=\"94\" width=\"12\" height=\"10\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"2\"/><rect x=\"240\" y=\"106\" width=\"12\" height=\"10\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"2\"/><path d=\"M58 262 L48 282 L68 272 Z M74 274 L66 292 L86 282 Z\" fill=\"#5A6570\"/><rect x=\"124\" y=\"190\" width=\"17\" height=\"11\" fill=\"#E39B2D\" stroke=\"#22262A\" stroke-width=\"1.5\"/><rect x=\"246\" y=\"86\" width=\"10\" height=\"8\" fill=\"#5A6570\"/>",
+   "vb": "0 0 1120 2240",
+   "art": "<!-- PLATE OF RECORD: the photographic ladder plate v3 (CD, Nov 7, 2026) — the clean generation plate seated at /lab/scenes/ladder-plate-v3.png (the record PNG, 2240x4780 native; the art box is 1120x2240, the pins' space; GG-1 reseat Nov 8, 2026 — the two-segment path could never serve under the route-validity guard, and the seated JPG was a resized derivative, 9894b514, now removed). Pins per the ANSWERED FINAL plate (sha256 7b6c1afe…), PLI re-audit passed whole, Eric sight-passed Nov 7, 23:57 PST. The fly stops ride TEXT-DEFINED (nopin) — the photo draws no stop blocks. --><image href=\"/lab/scenes/ladder-plate-v3.png\" x=\"0\" y=\"0\" width=\"1120\" height=\"2240\" preserveAspectRatio=\"none\" />",
    "segments": [
     {
      "id": "butt",
      "name": "Butt segment",
-     "box": "20 140 260 160"
+     "box": "0 1340 1120 900"
     },
     {
      "id": "mid",
      "name": "Overlap segment",
-     "box": "120 60 240 160"
+     "box": "0 720 1120 700"
     },
     {
      "id": "top",
      "name": "Top segment",
-     "box": "200 0 200 150"
+     "box": "0 0 1120 800"
     }
    ],
    "modes": [
@@ -74,11 +74,11 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "bed",
      "name": "Bed section",
-     "x": 112,
-     "y": 216,
+     "x": 358,
+     "y": 1481,
      "seg": "butt",
-     "why": "The stationary lower section — the part that stays planted while the fly moves.",
-     "fn": "Carries the fly section and takes the climber's weight into the ground.",
+     "why": "The lower section of the ladder, the one that does not slide. Also called the bottom section.",
+     "fn": "Holds the fly section and carries the climber's weight down into the ground.",
      "apply": {
       "q": "Mid-raise, the ladder starts to feel unsteady at the base. Which section are you checking first?",
       "note": "The bed section is the fixed base — its beams, spurs, and footing are what steadiness comes from."
@@ -87,11 +87,11 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "fly",
      "name": "Fly section",
-     "x": 292,
-     "y": 56,
+     "x": 479,
+     "y": 251,
      "seg": "top",
-     "why": "The sliding section that extends to reach the working height.",
-     "fn": "Rides in the bed section's guides, raised by the halyard, and locks at height on the pawls.",
+     "why": "The upper section, the one that slides to extend the ladder. Also called the top section.",
+     "fn": "Rides up in the bed section's guides and locks at the working height.",
      "apply": {
       "q": "You need four more feet of reach without moving the ladder. Which section gives it to you?",
       "note": "The fly section extends — raise it on the halyard and let the pawls lock it."
@@ -100,11 +100,11 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "beam",
      "name": "Beam",
-     "x": 196,
-     "y": 130,
-     "seg": "mid",
-     "why": "The side rail of a ladder section — the structure everything else hangs on.",
-     "fn": "Carries the climber's load between the rungs; a cracked or bent beam takes the ladder out of service.",
+     "x": 753,
+     "y": 1053,
+     "seg": "butt",
+     "why": "The side rail of a ladder section.",
+     "fn": "Carries the climber's load from the rungs down into the ground. A cracked or bent beam takes the ladder out of service.",
      "apply": {
       "q": "Your pre-use check finds a deep gouge in one rail. Name the part — and the call.",
       "note": "That's the beam: the ladder's structure. Damage there means out of service, tagged, no debate."
@@ -113,11 +113,11 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "rung",
      "name": "Rung",
-     "x": 160,
-     "y": 166,
+     "x": 616,
+     "y": 414,
      "seg": "mid",
-     "why": "The horizontal steps the climber's feet and hands work on.",
-     "fn": "Spaced for a climbing rhythm; also what the pawls engage to lock the fly.",
+     "why": "The horizontal bar the climber's feet and hands hold.",
+     "fn": "Gives the climber a step at each climbing interval. A rung of the bed section is also what the pawls drop onto to lock the fly in place.",
      "apply": {
       "q": "A climber's boot keeps slipping on one step. Which part are you inspecting for damage or ice?",
       "note": "The rung — check it for cracks, looseness, and contamination before the ladder goes back up."
@@ -126,24 +126,24 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "halyard",
      "name": "Halyard",
-     "x": 214,
-     "y": 180,
-     "seg": "mid",
-     "why": "The rope that raises and lowers the fly section.",
-     "fn": "Runs from the fly, over the pulley, down to the firefighter's hands — mechanical advantage in rope form.",
+     "x": 566,
+     "y": 896,
+     "seg": "butt",
+     "why": "The rope used to raise and lower the fly section.",
+     "fn": "Runs from the fly section, over the pulley, and down to the firefighter's hands. One rope over one pulley changes the direction of the pull — it does not multiply the force.",
      "apply": {
       "q": "The fly won't rise and the rope is in your hands, slack. Name the part you're working.",
-      "note": "The halyard — check it for fraying, a jumped pulley, or a snag before you force anything."
+      "note": "The halyard — check it for fraying, a rope slipped off the pulley, or a snag before you force anything."
      }
     },
     {
      "id": "pulley",
      "name": "Halyard pulley",
-     "x": 240,
-     "y": 100,
-     "seg": "mid",
+     "x": 560,
+     "y": 78,
+     "seg": "top",
      "why": "The wheel at the top of the bed section that the halyard runs over.",
-     "fn": "Changes the halyard's direction so you can pull down to raise the fly.",
+     "fn": "Turns the rope's direction so a downward pull raises the fly section.",
      "apply": {
       "q": "The halyard drags and squeals at the top of the bed section. Which part do you check?",
       "note": "The pulley — it should spin free. A seized or damaged pulley gets the ladder tagged."
@@ -152,11 +152,11 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "pawls",
      "name": "Pawls (locking dogs)",
-     "x": 228,
-     "y": 121,
+     "x": 454,
+     "y": 1221,
      "seg": "mid",
      "why": "The locking hooks at the base of the fly section.",
-     "fn": "Drop onto a rung and hold the fly at the raised height — the lock your life hangs on while you climb.",
+     "fn": "Drop onto a rung and hold the fly section at its raised height. If the pawls do not engage, the fly settles instead of locking.",
      "apply": {
       "q": "The fly is up but keeps settling a rung at a time. Which part is failing?",
       "note": "The pawls aren't engaging the rung — lower the fly, inspect the dogs and springs, and tag it if they won't lock."
@@ -165,11 +165,11 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "spurs",
      "name": "Butt spurs",
-     "x": 62,
-     "y": 274,
+     "x": 778,
+     "y": 2191,
      "seg": "butt",
-     "why": "The spikes at the butt end of the bed section.",
-     "fn": "Bite into the ground so the base can't kick out under load.",
+     "why": "The pointed ends at the bottom of the bed section's beams.",
+     "fn": "Dig into the ground so the ladder's base stays where it was set. Without their bite, the base can slide away under load.",
      "apply": {
       "q": "You're setting the ladder on soft ground. Which part keeps the base from sliding away?",
       "note": "The butt spurs — set them into the surface and heel the ladder before anyone climbs."
@@ -178,24 +178,24 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "heel",
      "name": "Heel",
-     "x": 84,
-     "y": 258,
+     "x": 305,
+     "y": 2094,
      "seg": "butt",
      "why": "The very bottom end of the bed section's beams.",
-     "fn": "The contact end that takes the ground load; wear or bends here show up first.",
+     "fn": "The end that meets the ground and takes the load there. Wear and bends show up at the heel first.",
      "apply": {
-      "q": "An instructor says 'check the heel before you heel the ladder.' What are you looking at?",
-      "note": "The bottom ends of the bed-section beams — the ground-contact ends, checked for wear and damage."
+      "q": "You're heeling the ladder for a raise — where do you work, and what are you setting?",
+      "note": "At the heel — the bottom ends of the bed-section beams. Heeling plants the butt and sets the climbing angle (about a quarter of the working length out from the building). The same ends are checked for wear and bends before the raise."
      }
     },
     {
      "id": "heat",
      "name": "Heat sensor label",
-     "x": 132,
-     "y": 196,
+     "x": 745,
+     "y": 1758,
      "seg": "butt",
-     "why": "The small label on the beam that changes color when the ladder has been heat-exposed.",
-     "fn": "A changed label is evidence the ladder may be weakened — it triggers testing or retirement, not a shrug.",
+     "why": "The label on the beam that changes color when the ladder has been exposed to heat.",
+     "fn": "Shows heat exposure the eye cannot see in the metal. A changed label takes the ladder out of service for testing.",
      "apply": {
       "q": "After a working fire, one label on the beam has changed color. What is it telling you?",
       "note": "The heat sensor label says this ladder took heat. It comes out of service for testing — aluminum loses strength without showing it."
@@ -204,26 +204,27 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "guides",
      "name": "Section guides",
-     "x": 231,
-     "y": 99,
-     "seg": "mid",
-     "why": "The brackets that keep the fly section aligned inside the bed section.",
-     "fn": "Keep the fly tracking straight as it slides — bent guides make a ladder bind and twist.",
+     "x": 726,
+     "y": 638,
+     "seg": "top",
+     "why": "The brackets on the bed section that the fly section slides between.",
+     "fn": "Keep the fly section moving straight as it rises and lowers. Bent guides make the fly bind and twist as it moves.",
      "apply": {
-      "q": "The fly racks sideways every time it rises. Which part is bent?",
+      "q": "The fly twists sideways every time it rises. Which part is bent?",
       "note": "The section guides — they keep the fly tracking true inside the bed section."
      }
     },
     {
      "id": "stops",
      "name": "Fly stops",
-     "x": 251,
-     "y": 90,
+      "nopin": true,
+     "x": 0,
+     "y": 0,
      "seg": "top",
-     "why": "The blocks that stop the fly at its maximum extension.",
-     "fn": "Prevent the fly from being raised clear out of the bed section — the last mechanical 'no' on the ladder.",
+     "why": "The blocks at the top of the bed section that limit how far the fly section can travel.",
+     "fn": "Stop the fly section at its full extension. Without them, the fly could be pulled clear out of the bed section.",
      "apply": {
-      "q": "A recruit keeps hauling the halyard past the ladder's rated reach. What physically stops the fly?",
+      "q": "A recruit keeps hauling the halyard past the ladder's full extension. What physically stops the fly?",
       "note": "The fly stops — they cap the extension before the fly can leave the bed section."
      }
     }
@@ -305,23 +306,23 @@ export const LAB_MEMBER: LabSlice = {
    "pair": "SUBSTRATE",
    "pairline": "Builds the anatomical knowledge the EMT trauma and splinting stations test hands-on — names and landmarks here; the splints themselves are proven on a partner and a manikin.",
    "blurb": "The bones an EMT actually works around: the skull that protects, the ribs that guard, the long bones that break and get splinted. EMT scope — the landmarks, not the whole 206.",
-   "vb": "0 0 300 430",
-   "art": "<circle cx=\"150\" cy=\"34\" r=\"24\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/><path d=\"M138 56 h24 v10 h-24 z\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/><path d=\"M150 84 v150\" stroke=\"#5A6570\" stroke-width=\"5\"/><path d=\"M104 96 q46 -12 92 0\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"3\"/><path d=\"M150 100 v44\" stroke=\"#B3271E\" stroke-width=\"4\"/><g fill=\"none\" stroke=\"#5A6570\" stroke-width=\"3\"><path d=\"M112 128 q38 -10 76 0\"/><path d=\"M110 146 q40 -10 80 0\"/><path d=\"M112 164 q38 -9 76 0\"/></g><path d=\"M196 100 q30 6 26 34\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"3\"/><path d=\"M96 108 L84 190 M84 190 L58 240 M84 190 L96 244\" stroke=\"#5A6570\" stroke-width=\"4\"/><path d=\"M122 238 q28 -10 56 0 l4 14 q-32 10 -64 0 z\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/><path d=\"M132 254 L124 322 M124 322 L110 396 M168 254 L174 322 M174 322 L188 396\" stroke=\"#5A6570\" stroke-width=\"4\"/><circle cx=\"116\" cy=\"332\" r=\"7\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/>",
+   "vb": "0 0 1120 2240",
+   "art": "<!-- PLATE OF RECORD: Anatomy Lab \u2014 The Skeleton (CD, Nov 9, 2026); photographic skeleton model in anatomical position, portrait; sha256 352eb57e\u2026. The flat SVG retires whole. Pins per CD's MEASURED v2 fraction map (the v1 map was superseded Nov 9 \u2014 QA Batch 5: estimated fractions floated; v2 is file-space grounded). Patient's right = viewer's left. --><image href=\"/lab/scenes/anatomy-skeleton.png\" x=\"0\" y=\"0\" width=\"1120\" height=\"2240\" preserveAspectRatio=\"none\" />",
    "segments": [
     {
      "id": "skull",
      "name": "Skull segment",
-     "box": "85 0 130 95"
+     "box": "317 0 485 495"
     },
     {
      "id": "trunk",
      "name": "Trunk segment",
-     "box": "55 70 205 205"
+     "box": "205 365 765 1068"
     },
     {
      "id": "limbs",
      "name": "Limbs segment",
-     "box": "0 115 300 315"
+     "box": "0 599 1120 1641"
     }
    ],
    "modes": [
@@ -336,8 +337,8 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "cranium",
      "name": "Cranium",
-     "x": 150,
-     "y": 32,
+     "x": 148,
+     "y": 28,
      "seg": "skull",
      "why": "The fused bones of the skull that house the brain.",
      "fn": "A rigid vault: it protects the brain from most blows — and gives swelling nowhere to go when the brain is injured.",
@@ -349,7 +350,7 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "mandible",
      "name": "Mandible",
-     "x": 150,
+     "x": 146,
      "y": 60,
      "seg": "skull",
      "why": "The lower jaw — the only movable bone of the skull.",
@@ -362,8 +363,8 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "clavicle",
      "name": "Clavicle",
-     "x": 105,
-     "y": 92,
+     "x": 112,
+     "y": 85,
      "seg": "trunk",
      "why": "The collarbone — the strut between sternum and shoulder.",
      "fn": "The most commonly fractured bone in the body; it braces the shoulder away from the chest so the arm can move.",
@@ -375,8 +376,8 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "sternum",
      "name": "Sternum",
-     "x": 150,
-     "y": 118,
+     "x": 147,
+     "y": 112,
      "seg": "trunk",
      "why": "The breastbone — the flat bone at the front center of the chest.",
      "fn": "The ribs' front anchor and the landmark under your hands in CPR: compressions land on its lower half.",
@@ -388,8 +389,8 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "ribs",
      "name": "Ribs",
-     "x": 185,
-     "y": 150,
+     "x": 118,
+     "y": 124,
      "seg": "trunk",
      "why": "The curved bones forming the chest cage around heart and lungs.",
      "fn": "They guard the organs and bellows the breathing — a flail segment of broken ribs moves the wrong way and steals ventilation.",
@@ -401,8 +402,8 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "scapula",
      "name": "Scapula",
-     "x": 222,
-     "y": 108,
+     "x": 197,
+     "y": 99,
      "seg": "trunk",
      "why": "The shoulder blade — the flat triangular bone on the back of the ribs.",
      "fn": "The shoulder's rear foundation; breaking it takes real force, so its fracture is a marker for serious energy and hidden injury.",
@@ -413,9 +414,9 @@ export const LAB_MEMBER: LabSlice = {
     },
     {
      "id": "column",
-     "name": "Vertebral column",
-     "x": 168,
-     "y": 198,
+     "name": "Vertebral Column",
+     "x": 145,
+     "y": 169,
      "seg": "trunk",
      "why": "The stacked vertebrae — 7 cervical, 12 thoracic, 5 lumbar — forming the spine.",
      "fn": "It carries the body's weight and armors the spinal cord; the cervical section's mobility is its vulnerability.",
@@ -427,8 +428,8 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "pelvis",
      "name": "Pelvis",
-     "x": 150,
-     "y": 242,
+     "x": 114,
+     "y": 191,
      "seg": "trunk",
      "why": "The ring of bone joining spine to legs and cradling the lower organs.",
      "fn": "A ring that bleeds: pelvic fractures can lose liters of blood into the pelvis itself, quietly.",
@@ -440,8 +441,8 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "humerus",
      "name": "Humerus",
-     "x": 82,
-     "y": 148,
+     "x": 77,
+     "y": 131,
      "seg": "limbs",
      "why": "The long bone of the upper arm, shoulder to elbow.",
      "fn": "The arm's lever; its mid-shaft fractures threaten the radial nerve that runs with it.",
@@ -453,8 +454,8 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "radius",
      "name": "Radius",
-     "x": 56,
-     "y": 196,
+     "x": 59,
+     "y": 199,
      "seg": "limbs",
      "why": "The lateral forearm bone — thumb side — that rotates around its partner.",
      "fn": "With the ulna it makes the forearm's rotating frame; its far end is the classic fall-on-outstretched-hand fracture.",
@@ -466,8 +467,8 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "ulna",
      "name": "Ulna",
-     "x": 94,
-     "y": 208,
+     "x": 73,
+     "y": 199,
      "seg": "limbs",
      "why": "The medial forearm bone — pinky side — forming the elbow's hinge with the humerus.",
      "fn": "The forearm's stable post around which the radius rotates; its elbow end is the point of the elbow.",
@@ -479,8 +480,8 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "carpals",
      "name": "Carpals",
-     "x": 60,
-     "y": 244,
+     "x": 59,
+     "y": 237,
      "seg": "limbs",
      "why": "The eight small bones of the wrist, in two rows.",
      "fn": "They make the wrist a flexible joint instead of a hinge of two bones — small bones, intricate injuries.",
@@ -492,8 +493,8 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "phalanges",
      "name": "Phalanges (hand)",
-     "x": 34,
-     "y": 282,
+     "x": 61,
+     "y": 261,
      "seg": "limbs",
      "why": "The finger bones — three per finger, two in the thumb.",
      "fn": "They make grip and fine work possible; crushed fingers bleed impressively and splint simply.",
@@ -505,8 +506,8 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "femur",
      "name": "Femur",
-     "x": 126,
-     "y": 292,
+     "x": 111,
+     "y": 267,
      "seg": "limbs",
      "why": "The thigh bone — the longest and strongest bone in the body.",
      "fn": "Built for load, so breaking it takes force — and the thigh around it can hide a liter or more of blood.",
@@ -518,8 +519,8 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "patella",
      "name": "Patella",
-     "x": 110,
-     "y": 332,
+     "x": 119,
+     "y": 311,
      "seg": "limbs",
      "why": "The kneecap — a sesamoid bone riding in the quadriceps tendon.",
      "fn": "It shields the knee joint and gives the quadriceps leverage; direct blows crack it like a dropped plate.",
@@ -531,8 +532,8 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "tibiafib",
      "name": "Tibia & fibula",
-     "x": 108,
-     "y": 366,
+     "x": 121,
+     "y": 356,
      "seg": "limbs",
      "why": "The lower leg's pair: the tibia bears the weight, the fibula braces the side.",
      "fn": "The tibia is the shin — subcutaneous and unforgiving; together they're the splinting unit of the lower leg.",
@@ -544,8 +545,8 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "tarsals",
      "name": "Tarsals & foot",
-     "x": 124,
-     "y": 404,
+     "x": 116,
+     "y": 409,
      "seg": "limbs",
      "why": "The ankle and foot bones — the tarsals behind, metatarsals and toes ahead.",
      "fn": "The body's foundation: seven tarsals make the ankle's complex joint that every step negotiates.",
@@ -633,7 +634,7 @@ export const LAB_MEMBER: LabSlice = {
    "pairline": "Builds the cardiovascular anatomy the EMT patient-assessment and CPR/AED work tests hands-on — names, jobs, and flow here; compressions, the AED, and patient care are proven on a manikin, with an evaluator.",
    "blurb": "Fifteen parts, one loop: name the chambers, the four valves, and the great vessels — then trace which side carries oxygen-poor blood and which side carries it rich. Schematic teaching art, drawn for the Desk: the heart's left and right are shown in mirror, the way you face a patient.",
    "vb": "0 0 400 300",
-   "art": "<path d=\"M200 58 V18\" stroke=\"#22262A\" stroke-width=\"10\"/><path d=\"M168 52 q-34 -26 -58 -6 q-14 12 -8 30\" fill=\"none\" stroke=\"#22262A\" stroke-width=\"9\"/><path d=\"M238 50 q26 -20 44 -8\" fill=\"none\" stroke=\"#2563EB\" stroke-width=\"8\"/><path d=\"M96 118 q-22 -4 -34 4 M96 140 q-22 2 -32 10\" stroke=\"#B3271E\" stroke-width=\"5\" fill=\"none\"/><path d=\"M200 52 C150 30 96 62 88 118 C80 172 118 224 158 256 L186 282 L214 256 C254 224 292 172 284 118 C276 62 250 30 200 52 Z\" fill=\"#F7E8E4\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M196 70 V250\" stroke=\"#5A6570\" stroke-width=\"4\"/><path d=\"M196 148 H282 M196 148 H92\" stroke=\"#5A6570\" stroke-width=\"2.5\"/><path d=\"M238 148 q10 12 0 24 M160 148 q-10 12 0 24\" stroke=\"#B3271E\" stroke-width=\"3\" fill=\"none\"/><path d=\"M214 282 V292\" stroke=\"#22262A\" stroke-width=\"7\"/>",
+   "art": "<path d=\"M200 58 V18\" stroke=\"#0D0E11\" stroke-width=\"10\"/><path d=\"M168 52 q-34 -26 -58 -6 q-14 12 -8 30\" fill=\"none\" stroke=\"#0D0E11\" stroke-width=\"9\"/><path d=\"M238 50 q26 -20 44 -8\" fill=\"none\" stroke=\"#2563EB\" stroke-width=\"8\"/><path d=\"M96 118 q-22 -4 -34 4 M96 140 q-22 2 -32 10\" stroke=\"#B3271E\" stroke-width=\"5\" fill=\"none\"/><path d=\"M200 52 C150 30 96 62 88 118 C80 172 118 224 158 256 L186 282 L214 256 C254 224 292 172 284 118 C276 62 250 30 200 52 Z\" fill=\"#F7E8E4\" stroke=\"#0D0E11\" stroke-width=\"3\"/><path d=\"M196 70 V250\" stroke=\"#5A6570\" stroke-width=\"4\"/><path d=\"M196 148 H282 M196 148 H92\" stroke=\"#5A6570\" stroke-width=\"2.5\"/><path d=\"M238 148 q10 12 0 24 M160 148 q-10 12 0 24\" stroke=\"#B3271E\" stroke-width=\"3\" fill=\"none\"/><path d=\"M214 282 V292\" stroke=\"#0D0E11\" stroke-width=\"7\"/>",
    "segments": [
     {
      "id": "vessels",
@@ -936,6 +937,8 @@ export const LAB_MEMBER: LabSlice = {
    "pairline": "Builds the knowledge the EMT BVM Ventilation and Oxygen Administration stations test hands-on — the path here; the skills themselves are proven on a manikin, with an evaluator.",
    "blurb": "Oxygen starts in a steel cylinder and ends in the blood. Walk the whole path, gate by gate: name each part to open its gate, and learn the job it does when you're right.",
    "domain": "Primary Assessment",
+   "art": "/lab/scenes/oxygen-path-diagram.png",
+   "art2": "/lab/scenes/oxygen-path-recall-diagram.png",
    "gates": [
     {
      "id": "cylinder",
@@ -1022,10 +1025,10 @@ export const LAB_MEMBER: LabSlice = {
      "id": "alveoli",
      "name": "Alveoli",
      "fn": "The air sacs where oxygen crosses into the blood and carbon dioxide crosses out. The entire path exists for this exchange.",
-     "x": 252,
-     "y": 214,
-     "x2": 182,
-     "y2": 222
+     "x": 244,
+     "y": 221,
+     "x2": 172,
+     "y2": 220
     }
    ],
    "closer": [
@@ -1111,132 +1114,135 @@ export const LAB_MEMBER: LabSlice = {
    "blurb": "Ride one blood cell around the whole loop: in from the body oxygen-poor, through the right heart to the lungs, back rich, and out the left heart to the body again. Name each gate to open it — and watch the blood's state flip at the lungs.",
    "domain": "Primary Assessment",
    "pass": "eric-ruled-correct-to-the-book",
+   "art": "/lab/scenes/heart-circuit-model.png",
+   "art2": "/lab/scenes/heart-circuit-recall.png",
+   "flipGate": "lungs",
    "gates": [
     {
-     "id": "venousreturn",
-     "name": "Systemic veins (vena cavae)",
-     "fn": "Where the ride starts: oxygen-poor blood returns from the whole body through the superior and inferior vena cavae. From here to the lungs, every gate runs oxygen-poor.",
-     "x": 330,
-     "y": 35,
-     "x2": 60,
-     "y2": 40
+     "id": "svc",
+     "name": "Superior vena cava",
+     "fn": "Returns oxygen-poor blood from the head, arms and upper body down into the right atrium.",
+     "x": 119,
+     "y": 43,
+     "x2": 104,
+     "y2": 24
+    },
+    {
+     "id": "ivc",
+     "name": "Inferior vena cava",
+     "fn": "Returns oxygen-poor blood from the lower body up into the right atrium.",
+     "x": 90,
+     "y": 230,
+     "x2": 68,
+     "y2": 252
     },
     {
      "id": "ratrium",
      "name": "Right atrium",
-     "fn": "The heart's first receiving chamber. It collects the venous return, then contracts to push it onward into the ventricle below — a receiving chamber, not the main pump; the ventricle does the heavy pushing.",
-     "x": 305,
-     "y": 85,
-     "x2": 110,
-     "y2": 90
+     "fn": "The collecting chamber. It receives the venous blood and passes it through the tricuspid valve into the right ventricle.",
+     "x": 114,
+     "y": 121,
+     "x2": 97,
+     "y2": 119
     },
     {
      "id": "tricuspid",
      "name": "Tricuspid valve",
-     "fn": "The three-cusp gate between right atrium and right ventricle. It opens to fill the ventricle, then closes so the squeeze goes forward, never back.",
-     "x": 275,
-     "y": 115,
-     "x2": 70,
-     "y2": 150
+     "fn": "Three leaflets, one direction: atrium to ventricle. It snaps shut when the ventricle squeezes, so blood can't be pushed backward.",
+     "x": 123,
+     "y": 168,
+     "x2": 108,
+     "y2": 176
     },
     {
      "id": "rventricle",
      "name": "Right ventricle",
-     "fn": "The right pump. It squeezes the oxygen-poor blood onward — a short, low-pressure trip, because the lungs are next door.",
-     "x": 235,
-     "y": 155,
-     "x2": 130,
-     "y2": 200
+     "fn": "Pumps the oxygen-poor blood into the pulmonary circuit \u2014 a low-pressure pump built for flow, not force.",
+     "x": 144,
+     "y": 205,
+     "x2": 134,
+     "y2": 221
     },
     {
      "id": "pulmvalve",
-     "name": "Pulmonary semilunar valve",
-     "fn": "The right ventricle's one-way exit. It opens on the squeeze and snaps shut between beats so blood cannot fall back.",
-     "x": 195,
-     "y": 120,
-     "x2": 200,
-     "y2": 160
+     "name": "Pulmonary valve",
+     "fn": "Guards the exit into the pulmonary artery. Opens under ventricular pressure; closes so blood can't fall back into the ventricle.",
+     "x": 180,
+     "y": 146,
+     "x2": 179,
+     "y2": 149
     },
     {
      "id": "pulmart",
      "name": "Pulmonary artery",
-     "fn": "The circuit's famous exception: an artery carrying oxygen-poor blood. Arteries are named for carrying blood away from the heart — this one carries it to the lungs.",
-     "x": 155,
-     "y": 80,
-     "x2": 180,
-     "y2": 90
+     "fn": "The only artery that carries oxygen-poor blood \u2014 it takes blood from the right ventricle out to the lungs.",
+     "x": 234,
+     "y": 85,
+     "x2": 244,
+     "y2": 75
     },
     {
      "id": "lungs",
      "name": "Lungs",
-     "fn": "THE FLIP. In the lungs' capillaries the blood drops off carbon dioxide and loads oxygen — the cell that leaves here is oxygen-rich, and every gate from here to the body runs rich.",
-     "x": 75,
-     "y": 55,
-     "x2": 250,
-     "y2": 50
+     "fn": "The exchange floor. Carbon dioxide leaves the blood and oxygen enters it, across the alveoli into the pulmonary capillaries. Watch the blood change color here.",
+     "x": 374,
+     "y": 46,
+     "x2": 376,
+     "y2": 34
     },
     {
      "id": "pulmveins",
-     "name": "Pulmonary veins",
-     "fn": "Oxygen-rich blood rides the pulmonary veins back to the heart — veins, because they carry blood toward the heart, whatever its oxygen content.",
-     "x": 70,
-     "y": 185,
-     "x2": 330,
-     "y2": 90
+     "name": "Pulmonary vein",
+     "fn": "Returns the oxygen-rich blood from the lungs to the left atrium \u2014 veins carrying oxygenated blood, the mirror of the pulmonary artery.",
+     "x": 339,
+     "y": 123,
+     "x2": 372,
+     "y2": 121
     },
     {
      "id": "latrium",
      "name": "Left atrium",
-     "fn": "The second receiving chamber. It collects the oxygen-rich return from the lungs and passes it down to the heart's main pump.",
-     "x": 130,
-     "y": 205,
-     "x2": 300,
-     "y2": 160
+     "fn": "Receives the oxygenated blood and passes it through the mitral valve into the left ventricle.",
+     "x": 275,
+     "y": 120,
+     "x2": 294,
+     "y2": 118
     },
     {
      "id": "mitral",
-     "name": "Mitral (bicuspid) valve",
-     "fn": "The two-cusp gate between left atrium and left ventricle — the heart's only bicuspid valve. It closes against the highest pressures in the heart.",
-     "x": 170,
-     "y": 175,
-     "x2": 240,
-     "y2": 200
+     "name": "Mitral valve",
+     "fn": "Two leaflets; the one-way door between the left atrium and the left ventricle.",
+     "x": 265,
+     "y": 164,
+     "x2": 282,
+     "y2": 172
     },
     {
      "id": "lventricle",
      "name": "Left ventricle",
-     "fn": "The main pump — the thickest-walled chamber in the heart. Its squeeze must push blood through the entire body, so it is built for pressure.",
-     "x": 215,
-     "y": 210,
-     "x2": 170,
-     "y2": 235
+     "fn": "The strongest chamber in the heart \u2014 thick-walled, it generates the pressure that drives the entire systemic circuit.",
+     "x": 264,
+     "y": 201,
+     "x2": 281,
+     "y2": 216
     },
     {
      "id": "aorticvalve",
-     "name": "Aortic semilunar valve",
-     "fn": "The left ventricle's one-way exit. It opens on the squeeze, then closes to hold the pressure that keeps blood moving between beats.",
-     "x": 260,
-     "y": 175,
-     "x2": 90,
-     "y2": 220
+     "name": "Aortic valve",
+     "fn": "Guards the aorta's door. Opens as the left ventricle ejects; closes to hold the pressure that also feeds the coronary arteries.",
+     "x": 228,
+     "y": 149,
+     "x2": 237,
+     "y2": 153
     },
     {
      "id": "aorta",
      "name": "Aorta",
-     "fn": "The body's largest artery. Every drop the left ventricle ejects enters here and branches to the whole body — the coronary arteries to the heart muscle itself come first.",
-     "x": 305,
-     "y": 150,
-     "x2": 200,
-     "y2": 235
-    },
-    {
-     "id": "body",
-     "name": "Body (systemic circulation)",
-     "fn": "Delivery: the tissues take the oxygen and load the carbon dioxide, and the blood leaves oxygen-poor for the veins — which is exactly where this circuit began. The loop never stops.",
-     "x": 350,
-     "y": 215,
-     "x2": 340,
-     "y2": 225
+     "fn": "The body's main artery. From here the oxygen-rich blood goes out to the whole system \u2014 and the circuit begins again.",
+     "x": 208,
+     "y": 43,
+     "x2": 212,
+     "y2": 24
     }
    ],
    "closer": [
@@ -1474,7 +1480,7 @@ export const LAB_MEMBER: LabSlice = {
      "y": 128
     }
    ],
-   "art": "<rect x=\"18\" y=\"18\" width=\"364\" height=\"224\" fill=\"none\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M18 178 H168 M168 178 V96 M168 96 H382 M242 96 V18 M282 96 V178 M282 178 H382\" stroke=\"#22262A\" stroke-width=\"2\" fill=\"none\"/><path d=\"M186 168 L224 108\" stroke=\"#5A6570\" stroke-width=\"3\"/><path d=\"M196 156 L214 128 M204 140 L222 112\" stroke=\"#5A6570\" stroke-width=\"2\"/>",
+   "art": "<rect x=\"18\" y=\"18\" width=\"364\" height=\"224\" fill=\"none\" stroke=\"#0D0E11\" stroke-width=\"3\"/><path d=\"M18 178 H168 M168 178 V96 M168 96 H382 M242 96 V18 M282 96 V178 M282 178 H382\" stroke=\"#0D0E11\" stroke-width=\"2\" fill=\"none\"/><path d=\"M186 168 L224 108\" stroke=\"#5A6570\" stroke-width=\"3\"/><path d=\"M196 156 L214 128 M204 140 L222 112\" stroke=\"#5A6570\" stroke-width=\"2\"/>",
    "legs": [
     {
      "a": "door",
@@ -1969,25 +1975,25 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "A",
      "name": "Side A — front",
-     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#22262A\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M60 118 q30 -18 60 -4 q28 -16 55 -2 q30 -14 55 0 q26 -12 50 2 q24 -8 40 4\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"0.75\"/>",
+     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#0D0E11\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#0D0E11\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><path d=\"M60 118 q30 -18 60 -4 q28 -16 55 -2 q30 -14 55 0 q26 -12 50 2 q24 -8 40 4\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"0.75\"/>",
      "obs": "Smoke pushing from the eaves across the front. Occupants reported out, on the lawn. Front door center, windows either side."
     },
     {
      "id": "B",
      "name": "Side B — right",
-     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#22262A\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M292 150 q10 -22 26 -26 M306 152 q12 -18 26 -20\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0.8\"/>",
+     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#0D0E11\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#0D0E11\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><path d=\"M292 150 q10 -22 26 -26 M306 152 q12 -18 26 -20\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0.8\"/>",
      "obs": "Smoke from the kitchen window on this side. A side gate stands open; a gas meter is mounted at the rear corner."
     },
     {
      "id": "C",
      "name": "Side C — rear",
-     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#22262A\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M60 118 q30 -18 60 -4 q28 -16 55 -2 q30 -14 55 0 q26 -12 50 2 q24 -8 40 4\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"0.75\"/><rect x=\"150\" y=\"170\" width=\"100\" height=\"30\" fill=\"#DCE9F5\" stroke=\"#2563EB\" stroke-width=\"2\"/>",
+     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#0D0E11\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#0D0E11\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><path d=\"M60 118 q30 -18 60 -4 q28 -16 55 -2 q30 -14 55 0 q26 -12 50 2 q24 -8 40 4\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"0.75\"/><rect x=\"150\" y=\"170\" width=\"100\" height=\"30\" fill=\"#DCE9F5\" stroke=\"#2563EB\" stroke-width=\"2\"/>",
      "obs": "Sliding door to a deck. Smoke at the eaves, heaviest over the kitchen end. No fire showing from the rear."
     },
     {
      "id": "D",
      "name": "Side D — left",
-     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#22262A\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"40\" y=\"150\" width=\"46\" height=\"100\" fill=\"#E8E2D4\" stroke=\"#5A6570\" stroke-width=\"2\"/>",
+     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#0D0E11\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#0D0E11\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"40\" y=\"150\" width=\"46\" height=\"100\" fill=\"#E8E2D4\" stroke=\"#5A6570\" stroke-width=\"2\"/>",
      "obs": "Attached garage on this side, door closed, no smoke from the garage. The exposure that matters if the kitchen fire travels."
     }
    ],
@@ -2134,15 +2140,15 @@ export const LAB_MEMBER: LabSlice = {
      "name": "Oxygen",
      "form": "A gas, dosed like a drug: cylinder, regulator, and the delivery device — cannula, mask, or bag-valve mask.",
      "does": "Raises the oxygen share of every breath, so the blood leaving the lungs carries more of it to the tissues. It treats hypoxia — it does not move air; a patient who isn't breathing needs ventilation, with oxygen attached.",
-     "give": "Hypoxemia, or the work of getting there: SpO2 below target, respiratory distress, shock, chest pain with low readings — titrated to an SpO2 of 94–99%.",
+     "give": "Hypoxemia, or the work of getting there: SpO2 below target, respiratory distress, shock, chest pain with low readings — titrated to an SpO2 of 90–98%.",
      "never": "Never withhold it from a hypoxic patient out of fear of the “hypoxic drive” — that myth has kept oxygen from hypoxic patients for decades, and hypoxia is the harm in front of you. The real errors are the two ends: blasting a comfortable 97% patient at 15 liters for no reason, and bagging a patient who is breathing fine on his own.",
-     "dose": "Nasal cannula 1–6 L/min · nonrebreather mask 10–15 L/min · bag-valve mask at 15 L/min when you are breathing FOR him. Titrate to 94–99% and reassess.",
+     "dose": "Nasal cannula 1–6 L/min · nonrebreather mask 10–15 L/min · bag-valve mask at 15 L/min when you are breathing FOR him. Titrate to 90–98% and reassess.",
      "check": "Two numbers before the device: his SpO2, and whether his own breathing is adequate — rate and volume decide cannula vs. mask vs. bag.",
      "tags": [
       "spo2",
-      "94"
+      "90"
      ],
-     "source": "AAOS, 12th ed. — Airway management / respiratory emergencies; Scope Model — EMT: oxygen administration; AHA Guidelines (2025) — titrate to SpO2 94–99%"
+     "source": "AAOS, 12th ed. — Airway management / respiratory emergencies; Scope Model — EMT: oxygen administration; AHA Guidelines (2025) — titrate to SpO2 90–98%"
     }
    ],
    "rounds": [
@@ -2219,11 +2225,11 @@ export const LAB_MEMBER: LabSlice = {
      "call": [
       "Nonrebreather at 15 L/min — every chest pain gets high-flow",
       "Bag him at 15 L/min — 97% is close to low",
-      "No oxygen — he's already inside the 94–99% band",
+      "No oxygen — he's already inside the 90–98% band",
       "Cannula at 6 L/min, just in case — more can't hurt"
      ],
      "truth": 2,
-     "reveal": "No device. Oxygen is a drug with a target — an SpO2 of 94 to 99% — not a comfort blanket. At 97%, breathing easy, he is already at target; flooding him treats your nerves, not his numbers. Recheck the SpO2 as the call goes."
+     "reveal": "No device. Oxygen is a drug with a target — an SpO2 of 90 to 98% — not a comfort blanket. At 97%, breathing easy, he is already at target; flooding him treats your nerves, not his numbers. Recheck the SpO2 as the call goes."
     },
     {
      "id": "jk1-r6",
@@ -2231,12 +2237,12 @@ export const LAB_MEMBER: LabSlice = {
      "patient": "72-year-old man with COPD, tripod position, working hard to breathe. His SpO2 reads 86%. A family member warns you: “Don't give him too much oxygen, it'll stop his breathing.”",
      "call": [
       "Withhold oxygen — it will knock out his hypoxic drive",
-      "Give oxygen, titrated up to 94–99%, and keep watching him",
+      "Give oxygen, titrated up to 90–98%, and keep watching him",
       "Wait for a blood gas before any oxygen",
       "Oxygen only if he asks for it by name"
      ],
      "truth": 1,
-     "reveal": "Give it. The hypoxic-drive story has kept oxygen away from hypoxic COPD patients for decades — and hypoxia is what harms them tonight. Titrate to the same 94–99% band, monitor him, and let the reading — not the myth — set the flow.",
+     "reveal": "Give it. The hypoxic-drive story has kept oxygen away from hypoxic COPD patients for decades — and hypoxia is what harms them tonight. Titrate to the same 90–98% band, monitor him, and let the reading — not the myth — set the flow.",
      "dose": [
       "Cannula or mask, flow titrated to his SpO2 — reassess often",
       "Nonrebreather pinned at 15 L/min and left alone",
@@ -2250,7 +2256,7 @@ export const LAB_MEMBER: LabSlice = {
    "provenance": {
     "authority": "AAOS Emergency Care and Transportation of the Sick and Injured, 12th ed. — Pharmacology / cardiac emergencies; National EMS Scope of Practice Model (NHTSA) — EMT medication list (administer aspirin and oxygen; assist with the patient's own prescribed nitroglycerin); AHA Guidelines (2025) — ACS, oxygen titration",
     "source": "The FG-23 drug table (build record, Oct 21, 2026) — seven cards on one spine, each card's source line printed in the data; rounds authored from the cards, truths checkable against them",
-    "closers": "Not a closer set — decision rounds with checkable truths authored from the FG-23 drug table; UNTRACED to a bank key, held under Eric's reserved FG-23 accuracy pass on the table (Accuracy Review Packet §1, ruled Oct 21, 2026)"
+    "closers": "Not a closer set — decision rounds with checkable truths authored from the FG-23 drug table; UNTRACED to a bank key — the table passed Eric's FG-23 accuracy pass, all seven cards approved as written (Accuracy Review Packet §1, ruled Oct 21, 2026); pass: eric-approved in the data"
    }
   }
  ],
@@ -2366,24 +2372,24 @@ export const LAB_PLUS: LabSlice = {
    "title": "Label the Gear — SCBA",
    "pair": "SUBSTRATE",
    "pairline": "Builds the knowledge the Firefighter I SCBA skill sheets test hands-on — the donning, checks, and emergency procedures themselves are proven at the station.",
-   "blurb": "The pack that keeps you breathing in the room nobody else can breathe in. Know every part before you ever need one in the dark. (Schematic: components grouped for teaching — on the rig, the low-air display lives in the facepiece.)",
-   "vb": "0 0 320 360",
-   "art": "<rect x=\"100\" y=\"50\" width=\"120\" height=\"250\" rx=\"14\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><rect x=\"140\" y=\"70\" width=\"40\" height=\"200\" rx=\"18\" fill=\"#E9E4D8\" stroke=\"#22262A\" stroke-width=\"2.5\"/><rect x=\"152\" y=\"46\" width=\"16\" height=\"24\" fill=\"none\" stroke=\"#22262A\" stroke-width=\"2.5\"/><circle cx=\"160\" cy=\"40\" r=\"9\" fill=\"none\" stroke=\"#22262A\" stroke-width=\"2.5\"/><circle cx=\"66\" cy=\"96\" r=\"17\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2.5\"/><path d=\"M66 96 L76 86\" stroke=\"#B3271E\" stroke-width=\"2.5\"/><path d=\"M152 58 C110 52 74 66 68 79\" stroke=\"#22262A\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M112 66 C82 130 86 205 108 262 M208 66 C238 130 234 205 212 262\" stroke=\"#22262A\" stroke-width=\"4\" fill=\"none\"/><path d=\"M96 292 H224\" stroke=\"#22262A\" stroke-width=\"5\"/><rect x=\"150\" y=\"285\" width=\"20\" height=\"13\" fill=\"none\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"228\" y=\"128\" width=\"27\" height=\"42\" rx=\"4\" fill=\"#E39B2D\" stroke=\"#22262A\" stroke-width=\"2\"/><circle cx=\"241\" cy=\"140\" r=\"4\" fill=\"#B3271E\"/><rect x=\"146\" y=\"270\" width=\"28\" height=\"18\" fill=\"none\" stroke=\"#22262A\" stroke-width=\"2.5\"/><circle cx=\"198\" cy=\"302\" r=\"13\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2.5\"/><rect x=\"206\" y=\"292\" width=\"9\" height=\"9\" fill=\"#B3271E\"/><rect x=\"216\" y=\"54\" width=\"22\" height=\"13\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"2\"/>",
+   "blurb": "The pack that keeps you breathing in the room nobody else can breathe in. Know every part before you ever need one in the dark. (Schematic: components grouped for teaching \u2014 on the rig, the low-air display lives in the facepiece.) Two circuit types exist: the set drawn here is open-circuit \u2014 exhaled air vents out of the regulator and is gone, and the cylinder is the clock. A closed-circuit set (a rebreather) captures the exhaled air, scrubs out the CO\u2082, meters oxygen back in, and rebreathe it for hours \u2014 built for work that outlasts a bottle.",
+   "vb": "0 0 1920 1280",
+   "art": "<!-- PLATE OF RECORD: Label the Gear — SCBA (CD, Nov 9, 2026); QA G-1 PASS (12/12 exact); sha256 2bf60fd3…. The flat SVG retires whole. Pins per CD's audited map in the plate build note. --><image href=\"/lab/scenes/gear-scba.png\" x=\"0\" y=\"0\" width=\"1920\" height=\"1280\" preserveAspectRatio=\"none\" />",
    "segments": [
     {
      "id": "top",
      "name": "Top — air supply",
-     "box": "30 10 260 130"
+     "box": "320 102 1120 573"
     },
     {
      "id": "frame",
      "name": "Frame & harness",
-     "box": "40 100 260 170"
+     "box": "320 307 1200 819"
     },
     {
      "id": "low",
      "name": "Low — regulation",
-     "box": "60 240 240 120"
+     "box": "240 461 1520 819"
     }
    ],
    "modes": [
@@ -2398,8 +2404,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "cylinder",
      "name": "Air cylinder",
-     "x": 160,
-     "y": 170,
+     "x": 720,
+     "y": 589,
      "seg": "frame",
      "why": "The aluminum/composite bottle on your back, filled to 4,500 psi on a modern pack.",
      "fn": "Stores the breathing air — roughly 30–60 minutes of rated service, less under hard work.",
@@ -2411,8 +2417,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "cvalve",
      "name": "Cylinder valve",
-     "x": 160,
-     "y": 40,
+     "x": 720,
+     "y": 173,
      "seg": "top",
      "why": "The handwheel on top of the cylinder.",
      "fn": "Opens and closes the air supply; opened fully (and backed a quarter-turn by some department habits — your SOP governs) before entry.",
@@ -2424,9 +2430,9 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "gauge",
      "name": "Cylinder pressure gauge",
-     "x": 66,
-     "y": 96,
-     "seg": "top",
+     "x": 192,
+     "y": 845,
+     "seg": "low",
      "why": "The gauge on the shoulder strap line that reads cylinder pressure directly.",
      "fn": "Tells you how much air you actually have — checked against the remote gauge at every check and every exit decision.",
      "apply": {
@@ -2437,8 +2443,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "hose",
      "name": "High-pressure hose",
-     "x": 100,
-     "y": 58,
+     "x": 240,
+     "y": 1094,
      "seg": "top",
      "why": "The armored line from the cylinder valve to the pressure reducer and gauge.",
      "fn": "Carries full cylinder pressure — the one hose on the pack you never kink, crush, or ignore damage on.",
@@ -2450,8 +2456,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "reducer",
      "name": "Pressure reducer",
-     "x": 160,
-     "y": 279,
+     "x": 720,
+     "y": 1094,
      "seg": "low",
      "why": "The first-stage regulator at the base of the cylinder.",
      "fn": "Drops cylinder pressure to a working pressure (about 50–100 psi) the rest of the system can use.",
@@ -2463,8 +2469,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "regulator",
      "name": "Regulator (second-stage)",
-     "x": 198,
-     "y": 302,
+     "x": 1503,
+     "y": 800,
      "seg": "low",
      "why": "The demand valve shown clipped at the waist — on the rig it mounts to your facepiece.",
      "fn": "Delivers air when you inhale and keeps the facepiece at positive pressure so smoke stays out.",
@@ -2476,8 +2482,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "bypass",
      "name": "Bypass (purge) valve",
-     "x": 210,
-     "y": 296,
+     "x": 1590,
+     "y": 768,
      "seg": "low",
      "why": "The red manual valve on the regulator.",
      "fn": "Opens a free-flow of air by hand — your emergency air when the demand valve fails, and a way to clear the facepiece.",
@@ -2489,8 +2495,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "pass",
      "name": "PASS device",
-     "x": 241,
-     "y": 149,
+     "x": 1104,
+     "y": 378,
      "seg": "frame",
      "why": "The motion-sensing alarm box on the harness (Personal Alert Safety System).",
      "fn": "Sounds a loud alarm when you stop moving — and can be triggered manually when you're in trouble and can't reach a radio.",
@@ -2502,8 +2508,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "backframe",
      "name": "Backframe",
-     "x": 108,
-     "y": 180,
+     "x": 566,
+     "y": 576,
      "seg": "frame",
      "why": "The rigid frame the cylinder and harness mount to.",
      "fn": "Carries the pack's weight on your hips and protects the cylinder — the pack's skeleton.",
@@ -2515,8 +2521,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "straps",
      "name": "Shoulder harness",
-     "x": 88,
-     "y": 160,
+     "x": 413,
+     "y": 288,
      "seg": "frame",
      "why": "The padded straps that hold the pack to your torso.",
      "fn": "Snugged in order (waist first on most packs) so the pack moves with you instead of shifting in a crawl.",
@@ -2528,9 +2534,9 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "belt",
      "name": "Waist belt",
-     "x": 118,
-     "y": 292,
-     "seg": "low",
+     "x": 499,
+     "y": 915,
+     "seg": "frame",
      "why": "The belt that closes at your front and carries the pack's weight.",
      "fn": "Transfers the load to your hips — the strongest carrying structure you have.",
      "apply": {
@@ -2541,8 +2547,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "lowair",
      "name": "Low-air warning",
-     "x": 227,
-     "y": 60,
+     "x": 355,
+     "y": 384,
      "seg": "top",
      "why": "The warning system (heads-up display lights / vibrating alarm on the real rig; shown at the frame here for teaching).",
      "fn": "Fires at roughly a third of the bottle — the signal to wrap up and leave, with air to spare for the trip out.",
@@ -2551,32 +2557,6 @@ export const LAB_PLUS: LabSlice = {
       "note": "The low-air warning means begin your exit now — it's calibrated to leave you air for the way out, not for more work."
      }
     },
-    {
-     "id": "openloop",
-     "name": "Open-circuit SCBA",
-     "x": 70,
-     "y": 330,
-     "seg": "low",
-     "why": "The standard structural firefighting system — the set drawn on this page. Every breath is fresh air straight from the cylinder.",
-     "fn": "Exhaled air vents out of the regulator to the atmosphere and is gone for good. Simple, positive-pressure, proven — but the cylinder is the clock: when the bottle is done, so is the set (roughly 30–60 minutes of work).",
-     "apply": {
-      "q": "Mid-search, a firefighter's every exhale puffs out at the regulator and is lost. Which system is this, and what limits its working time?",
-      "note": "Open-circuit — exhaled air vents to the atmosphere, so the cylinder's supply is the limit. Air management is the discipline that respects it."
-     }
-    },
-    {
-     "id": "closedloop",
-     "name": "Closed-circuit SCBA (rebreather)",
-     "x": 278,
-     "y": 330,
-     "seg": "low",
-     "why": "A recirculating set built for work that outlasts a bottle — mine rescue, HazMat, tunnels, and other long-duration jobs.",
-     "fn": "Exhaled air is captured, not vented: a chemical absorbent scrubs out the CO₂, oxygen is metered back in, and the same air is rebreathed for hours. The trade is complexity — more to maintain, more training, more that can degrade quietly.",
-     "apply": {
-      "q": "A team expects to be underground for three hours. Why are rebreathers staged instead of standard structural packs?",
-      "note": "Closed-circuit sets recirculate scrubbed, oxygen-replenished air — hours of duration no open-circuit cylinder can carry."
-     }
-    }
    ],
    "closer": [
     {
@@ -2655,23 +2635,23 @@ export const LAB_PLUS: LabSlice = {
    "pair": "SUBSTRATE",
    "pairline": "Builds the knowledge the Firefighter I hose and nozzle skill sheets test hands-on — the evolutions themselves are proven at the station.",
    "blurb": "Couplings, gaskets, and the business end of the line. Small parts, big leaks when they're wrong.",
-   "vb": "0 0 400 200",
-   "art": "<path d=\"M110 86 H300 M110 114 H300\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M130 86 L142 114 M170 86 L182 114 M210 86 L222 114 M250 86 L262 114\" stroke=\"#5A6570\" stroke-width=\"1.5\"/><rect x=\"34\" y=\"82\" width=\"34\" height=\"36\" rx=\"4\" fill=\"#E9E4D8\" stroke=\"#22262A\" stroke-width=\"2.5\"/><path d=\"M44 82 V118 M58 82 V118\" stroke=\"#5A6570\" stroke-width=\"1.5\"/><rect x=\"68\" y=\"86\" width=\"5\" height=\"28\" fill=\"#B3271E\"/><rect x=\"76\" y=\"84\" width=\"30\" height=\"32\" rx=\"3\" fill=\"none\" stroke=\"#22262A\" stroke-width=\"2.5\"/><path d=\"M82 84 V116 M90 84 V116 M98 84 V116\" stroke=\"#5A6570\" stroke-width=\"1.5\"/><path d=\"M100 118 L106 126 L94 126 Z\" fill=\"#B3271E\"/><path d=\"M300 84 L352 90 L368 95 L368 105 L352 110 L300 116 Z\" fill=\"#E9E4D8\" stroke=\"#22262A\" stroke-width=\"2.5\"/><path d=\"M312 84 C312 62 344 62 346 82\" stroke=\"#22262A\" stroke-width=\"4\" fill=\"none\"/><path d=\"M368 95 L382 97 L368 100 L382 103 L368 105\" stroke=\"#22262A\" stroke-width=\"2\" fill=\"none\"/><path d=\"M300 152 L350 157 L350 165 L300 170 Z\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"2\"/><circle cx=\"54\" cy=\"158\" r=\"10\" fill=\"none\" stroke=\"#22262A\" stroke-width=\"2.5\"/><path d=\"M61 152 L88 158 L61 164\" stroke=\"#22262A\" stroke-width=\"3\" fill=\"none\"/><rect x=\"38\" y=\"70\" width=\"8\" height=\"10\" fill=\"#5A6570\"/><rect x=\"56\" y=\"70\" width=\"8\" height=\"10\" fill=\"#5A6570\"/><rect x=\"38\" y=\"120\" width=\"8\" height=\"10\" fill=\"#5A6570\"/><rect x=\"56\" y=\"120\" width=\"8\" height=\"10\" fill=\"#5A6570\"/>",
+   "vb": "0 0 1400 1180",
+   "art": "<rect x=\"0\" y=\"0\" width=\"1400\" height=\"1180\" fill=\"#F7F4EE\"/>\n\n  \n  <rect x=\"330\" y=\"240\" width=\"520\" height=\"120\" fill=\"#D9C9A8\" stroke=\"#27282A\" stroke-width=\"3.5\"/>\n  <g stroke=\"#B49B82\" stroke-width=\"2.5\">\n    <path d=\"M360 240 l40 120 M430 240 l40 120 M500 240 l40 120 M570 240 l40 120 M640 240 l40 120 M710 240 l40 120 M780 240 l40 120\"/>\n    <path d=\"M360 360 l40 -120 M430 360 l40 -120 M500 360 l40 -120 M570 360 l40 -120 M640 360 l40 -120 M710 360 l40 -120 M780 360 l40 -120\"/>\n  </g>\n  <rect x=\"330\" y=\"240\" width=\"520\" height=\"120\" fill=\"none\" stroke=\"#27282A\" stroke-width=\"3.5\"/>\n  <rect x=\"252\" y=\"246\" width=\"78\" height=\"108\" fill=\"#B9C2CC\" stroke=\"#27282A\" stroke-width=\"3.5\"/>\n  <g fill=\"#8E9AA6\" stroke=\"#27282A\" stroke-width=\"3\">\n    <rect x=\"238\" y=\"236\" width=\"20\" height=\"26\" rx=\"6\"/>\n    <rect x=\"238\" y=\"338\" width=\"20\" height=\"26\" rx=\"6\"/>\n  </g>\n  <rect x=\"150\" y=\"256\" width=\"102\" height=\"88\" fill=\"#D9E0E7\" stroke=\"#27282A\" stroke-width=\"3.5\"/>\n  <g stroke=\"#27282A\" stroke-width=\"3\">\n    <line x1=\"168\" y1=\"256\" x2=\"158\" y2=\"344\"/>\n    <line x1=\"192\" y1=\"256\" x2=\"182\" y2=\"344\"/>\n    <line x1=\"216\" y1=\"256\" x2=\"206\" y2=\"344\"/>\n    <line x1=\"240\" y1=\"256\" x2=\"230\" y2=\"344\"/>\n  </g>\n  <polygon points=\"150,292 168,300 150,308\" fill=\"#B3271E\"/>\n  <rect x=\"850\" y=\"246\" width=\"34\" height=\"108\" fill=\"#B9C2CC\" stroke=\"#27282A\" stroke-width=\"3.5\"/>\n  <rect x=\"884\" y=\"232\" width=\"64\" height=\"136\" rx=\"10\" fill=\"#8E9AA6\" stroke=\"#27282A\" stroke-width=\"3.5\"/>\n  <g fill=\"#5B7186\" stroke=\"#27282A\" stroke-width=\"3\">\n    <rect x=\"876\" y=\"222\" width=\"22\" height=\"28\" rx=\"7\"/>\n    <rect x=\"876\" y=\"350\" width=\"22\" height=\"28\" rx=\"7\"/>\n    <rect x=\"928\" y=\"222\" width=\"22\" height=\"28\" rx=\"7\"/>\n    <rect x=\"928\" y=\"350\" width=\"22\" height=\"28\" rx=\"7\"/>\n  </g>\n  <line x1=\"884\" y1=\"270\" x2=\"948\" y2=\"270\" stroke=\"#27282A\" stroke-width=\"2.5\"/>\n  <line x1=\"884\" y1=\"330\" x2=\"948\" y2=\"330\" stroke=\"#27282A\" stroke-width=\"2.5\"/>\n  \n  <rect x=\"948\" y=\"240\" width=\"52\" height=\"120\" rx=\"8\" fill=\"#8E9AA6\" stroke=\"#27282A\" stroke-width=\"3.5\"/>\n  <path d=\"M1000 262 L1130 270 L1160 284 L1160 316 L1130 330 L1000 338 Z\" fill=\"#B3271E\" stroke=\"#27282A\" stroke-width=\"3.5\"/>\n  <path d=\"M1070 266 L1070 334\" stroke=\"#27282A\" stroke-width=\"3\"/>\n  <path d=\"M1020 262 Q1080 208 1146 262\" fill=\"none\" stroke=\"#27282A\" stroke-width=\"13\" stroke-linecap=\"round\"/>\n  <circle cx=\"1026\" cy=\"264\" r=\"10\" fill=\"#3A3F45\" stroke=\"#27282A\" stroke-width=\"3\"/>\n  <circle cx=\"1140\" cy=\"264\" r=\"10\" fill=\"#3A3F45\" stroke=\"#27282A\" stroke-width=\"3\"/>\n  <g fill=\"#5B7186\" stroke=\"#27282A\" stroke-width=\"2.5\">\n    <polygon points=\"1160,284 1178,278 1178,294\"/>\n    <polygon points=\"1160,296 1180,294 1178,308\"/>\n    <polygon points=\"1160,316 1178,306 1178,322\"/>\n  </g>\n  <rect x=\"1154\" y=\"282\" width=\"10\" height=\"36\" fill=\"#3A3F45\"/>\n  <rect x=\"130\" y=\"200\" width=\"840\" height=\"200\" fill=\"none\" stroke=\"#27282A\" stroke-width=\"3\" stroke-dasharray=\"12 10\" opacity=\"0.55\"/>\n  <path d=\"M990 400 Q900 480 700 540\" fill=\"none\" stroke=\"#27282A\" stroke-width=\"3\" opacity=\"0.55\"/>\n\n  \n  <g stroke=\"#27282A\" stroke-width=\"3.5\">\n    <path d=\"M180 950 L320 932 L320 988 L180 970 Z\" fill=\"#B9C2CC\"/>\n    <path d=\"M320 932 L410 944 L410 976 L320 988 Z\" fill=\"#D9E0E7\"/>\n    <rect x=\"136\" y=\"944\" width=\"44\" height=\"32\" fill=\"#8E9AA6\"/>\n  </g>\n  <path d=\"M510 926 a52 52 0 1 1 36 88 l-18 -22 a30 30 0 1 0 -30 -44 Z\" fill=\"#5B7186\" stroke=\"#27282A\" stroke-width=\"3.5\"/>\n  <polygon points=\"562,968 594,984 554,998\" fill=\"#5B7186\" stroke=\"#27282A\" stroke-width=\"3\"/>\n  <rect x=\"528\" y=\"998\" width=\"26\" height=\"88\" rx=\"10\" fill=\"#5B7186\" stroke=\"#27282A\" stroke-width=\"3.5\" transform=\"rotate(18 541 1042)\"/>\n\n  \n  <g>\n    <rect x=\"620\" y=\"560\" width=\"700\" height=\"470\" fill=\"#FBF9F4\" stroke=\"#27282A\" stroke-width=\"4\"/>\n    \n    <rect x=\"880\" y=\"640\" width=\"330\" height=\"52\" fill=\"#8E9AA6\" stroke=\"#27282A\" stroke-width=\"3.5\"/>\n    <rect x=\"880\" y=\"898\" width=\"330\" height=\"52\" fill=\"#8E9AA6\" stroke=\"#27282A\" stroke-width=\"3.5\"/>\n    <g stroke=\"#27282A\" stroke-width=\"2\">\n      <line x1=\"896\" y1=\"692\" x2=\"912\" y2=\"640\"/><line x1=\"936\" y1=\"692\" x2=\"952\" y2=\"640\"/>\n      <line x1=\"976\" y1=\"692\" x2=\"992\" y2=\"640\"/><line x1=\"1016\" y1=\"692\" x2=\"1032\" y2=\"640\"/>\n      <line x1=\"896\" y1=\"898\" x2=\"912\" y2=\"950\"/><line x1=\"936\" y1=\"898\" x2=\"952\" y2=\"950\"/>\n      <line x1=\"976\" y1=\"898\" x2=\"992\" y2=\"950\"/><line x1=\"1016\" y1=\"898\" x2=\"1032\" y2=\"950\"/>\n    </g>\n    \n    <g fill=\"#5B7186\" stroke=\"#27282A\" stroke-width=\"3\">\n      <rect x=\"934\" y=\"606\" width=\"34\" height=\"36\" rx=\"8\"/>\n      <rect x=\"1050\" y=\"606\" width=\"34\" height=\"36\" rx=\"8\"/>\n      <rect x=\"934\" y=\"948\" width=\"34\" height=\"36\" rx=\"8\"/>\n      <rect x=\"1050\" y=\"948\" width=\"34\" height=\"36\" rx=\"8\"/>\n    </g>\n    \n    <g stroke=\"#27282A\" stroke-width=\"3\">\n      <line x1=\"900\" y1=\"692\" x2=\"912\" y2=\"730\"/>\n      <line x1=\"940\" y1=\"692\" x2=\"952\" y2=\"730\"/>\n      <line x1=\"980\" y1=\"692\" x2=\"992\" y2=\"730\"/>\n      <line x1=\"900\" y1=\"898\" x2=\"912\" y2=\"860\"/>\n      <line x1=\"940\" y1=\"898\" x2=\"952\" y2=\"860\"/>\n      <line x1=\"980\" y1=\"898\" x2=\"992\" y2=\"860\"/>\n    </g>\n    \n    <rect x=\"1150\" y=\"692\" width=\"26\" height=\"206\" fill=\"#3A3F45\" stroke=\"#27282A\" stroke-width=\"3\"/>\n    <rect x=\"1176\" y=\"692\" width=\"34\" height=\"206\" fill=\"#8E9AA6\" stroke=\"#27282A\" stroke-width=\"3\"/>\n    \n    <rect x=\"660\" y=\"724\" width=\"90\" height=\"142\" fill=\"#B9C2CC\" stroke=\"#27282A\" stroke-width=\"3.5\"/>\n    <rect x=\"750\" y=\"716\" width=\"150\" height=\"158\" fill=\"#D9E0E7\" stroke=\"#27282A\" stroke-width=\"3.5\"/>\n    <g stroke=\"#27282A\" stroke-width=\"3.5\">\n      <line x1=\"776\" y1=\"716\" x2=\"764\" y2=\"874\"/>\n      <line x1=\"806\" y1=\"716\" x2=\"794\" y2=\"874\"/>\n      <line x1=\"836\" y1=\"716\" x2=\"824\" y2=\"874\"/>\n      <line x1=\"866\" y1=\"716\" x2=\"854\" y2=\"874\"/>\n    </g>\n    <polygon points=\"750,764 776,795 750,826\" fill=\"#B3271E\"/>\n    \n    <rect x=\"660\" y=\"762\" width=\"490\" height=\"66\" fill=\"#BCD6E8\" opacity=\"0.5\"/>\n  </g>",
    "segments": [
     {
      "id": "couplings",
      "name": "Couplings segment",
-     "box": "15 45 160 115"
+     "box": "150 120 1100 930"
     },
     {
      "id": "line",
      "name": "Hose body segment",
-     "box": "95 55 200 90"
+     "box": "250 150 1000 300"
     },
     {
      "id": "nozzle",
      "name": "Nozzle segment",
-     "box": "235 25 165 155"
+     "box": "200 120 1150 980"
     }
    ],
    "modes": [
@@ -2686,8 +2666,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "female",
      "name": "Female coupling (swivel)",
-     "x": 50,
-     "y": 100,
+     "x": 916,
+     "y": 300,
      "seg": "couplings",
      "why": "The internally-threaded, free-spinning end of the coupling pair.",
      "fn": "The swivel lets you make a connection without twisting the hose; its threads take the male end.",
@@ -2699,8 +2679,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "gasket",
      "name": "Coupling gasket",
-     "x": 70,
-     "y": 100,
+     "x": 1163,
+     "y": 795,
      "seg": "couplings",
      "why": "The rubber ring seated inside the female coupling.",
      "fn": "Seals the connection under pressure; a missing or cracked gasket is a leak with a schedule.",
@@ -2712,8 +2692,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "male",
      "name": "Male coupling",
-     "x": 90,
-     "y": 100,
+     "x": 290,
+     "y": 300,
      "seg": "couplings",
      "why": "The externally-threaded end of the coupling pair.",
      "fn": "Threads into the female coupling; its exposed threads are why it's stored and handled with care.",
@@ -2725,8 +2705,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "lugs",
      "name": "Rocker lugs",
-     "x": 46,
-     "y": 75,
+     "x": 951,
+     "y": 624,
      "seg": "couplings",
      "why": "The raised bumps around the coupling's outside.",
      "fn": "Give spanner wrenches (and gloved hands) something to grip when making or breaking a connection.",
@@ -2738,8 +2718,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "higbee",
      "name": "Higbee indicator",
-     "x": 100,
-     "y": 124,
+     "x": 763,
+     "y": 795,
      "seg": "couplings",
      "why": "The notch cut into the coupling that marks where the thread starts.",
      "fn": "Line up two Higbee indicators and the threads start true instead of cross-threading — the fastest tell in hose work.",
@@ -2751,8 +2731,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "jacket",
      "name": "Hose jacket",
-     "x": 205,
-     "y": 100,
+     "x": 589,
+     "y": 300,
      "seg": "line",
      "why": "The woven outer cover of the hose.",
      "fn": "Takes the abrasion of streets, corners, and doorways so the inner liner doesn't have to.",
@@ -2764,8 +2744,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "nozzle",
      "name": "Fog nozzle",
-     "x": 335,
-     "y": 100,
+     "x": 1079,
+     "y": 300,
      "seg": "nozzle",
      "why": "The adjustable-pattern nozzle at the end of the attack line.",
      "fn": "Shapes the stream from straight to wide fog by rotating the barrel — pattern is protection as much as reach.",
@@ -2777,8 +2757,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "bale",
      "name": "Bale handle (shutoff)",
-     "x": 322,
-     "y": 64,
+     "x": 1084,
+     "y": 225,
      "seg": "nozzle",
      "why": "The lever on top of the nozzle that opens and closes the waterway.",
      "fn": "The nozzle firefighter's throttle — forward/back for water on and off; opened slowly to avoid water hammer.",
@@ -2790,8 +2770,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "teeth",
      "name": "Fog teeth",
-     "x": 376,
-     "y": 100,
+     "x": 1169,
+     "y": 300,
      "seg": "nozzle",
      "why": "The ring of teeth around the fog nozzle's tip.",
      "fn": "Break the stream into the droplets that make a fog pattern absorb heat and turn to steam.",
@@ -2803,8 +2783,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "smoothbore",
      "name": "Smooth-bore tip",
-     "x": 325,
-     "y": 160,
+     "x": 274,
+     "y": 961,
      "seg": "nozzle",
      "why": "The plain tapered tip (shown below the fog nozzle) that makes a solid stream.",
      "fn": "Trades pattern for reach and penetration — the stream stays together all the way to the seat of the fire.",
@@ -2816,8 +2796,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "spanner",
      "name": "Spanner wrench",
-     "x": 64,
-     "y": 158,
+     "x": 519,
+     "y": 975,
      "seg": "couplings",
      "why": "The flat wrench sized to the couplings (shown below its work).",
      "fn": "Fits the rocker lugs to make and break connections hand-tight-plus — carried in a pocket or on the coupling.",
@@ -2904,23 +2884,23 @@ export const LAB_PLUS: LabSlice = {
    "pair": "SUBSTRATE",
    "pairline": "Builds the knowledge the Firefighter I PPE skill sheets test hands-on — donning against the clock is proven at the station, in the gear.",
    "blurb": "The ensemble is a system: every gap is a burn waiting for a doorway. Learn what each piece covers — and what it doesn't.",
-   "vb": "0 0 300 400",
-   "art": "<path d=\"M95 62 A55 42 0 0 1 205 62\" fill=\"#E9E4D8\" stroke=\"#22262A\" stroke-width=\"2.5\"/><path d=\"M78 64 H222\" stroke=\"#22262A\" stroke-width=\"4\"/><rect x=\"137\" y=\"28\" width=\"26\" height=\"24\" rx=\"3\" fill=\"#E39B2D\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"90\" y=\"64\" width=\"13\" height=\"32\" fill=\"#E9E4D8\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"197\" y=\"64\" width=\"13\" height=\"32\" fill=\"#E9E4D8\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M116 92 H184 V108 H116 Z\" fill=\"#E9E4D8\" stroke=\"#22262A\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"102\" r=\"6\" fill=\"none\" stroke=\"#B3271E\" stroke-width=\"2.5\"/><rect x=\"102\" y=\"112\" width=\"96\" height=\"118\" rx=\"8\" fill=\"#E9E4D8\" stroke=\"#22262A\" stroke-width=\"2.5\"/><path d=\"M102 150 H198 M102 192 H198\" stroke=\"#E39B2D\" stroke-width=\"5\"/><rect x=\"166\" y=\"126\" width=\"22\" height=\"28\" fill=\"none\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M124 112 V232 M176 112 V232\" stroke=\"#5A6570\" stroke-width=\"4\"/><rect x=\"106\" y=\"232\" width=\"88\" height=\"98\" fill=\"#E9E4D8\" stroke=\"#22262A\" stroke-width=\"2.5\"/><path d=\"M106 282 H194\" stroke=\"#E39B2D\" stroke-width=\"5\"/><path d=\"M106 330 V362 H142 V330 M158 330 V362 H194 V330\" fill=\"#22262A\"/><circle cx=\"76\" cy=\"206\" r=\"13\" fill=\"#E9E4D8\" stroke=\"#22262A\" stroke-width=\"2.5\"/><circle cx=\"224\" cy=\"206\" r=\"13\" fill=\"#E9E4D8\" stroke=\"#22262A\" stroke-width=\"2.5\"/>",
+   "vb": "0 0 1120 2240",
+   "art": "<!-- PLATE OF RECORD: Label the Gear \u2014 PPE Ensemble (CD, Nov 9, 2026); photographic head-to-toe slate flat-lay, portrait; sha256 0b55f5be\u2026. The flat SVG retires whole. Pins per CD's audited fraction map in the plate build note. --><image href=\"/lab/scenes/gear-ppe.png\" x=\"0\" y=\"0\" width=\"1120\" height=\"2240\" preserveAspectRatio=\"none\" />",
    "segments": [
     {
      "id": "head",
      "name": "Head segment",
-     "box": "55 0 190 125"
+     "box": "356 69 458 551"
     },
     {
      "id": "torso",
      "name": "Torso segment",
-     "box": "55 90 190 165"
+     "box": "255 482 662 1068"
     },
     {
      "id": "legs",
      "name": "Legs segment",
-     "box": "75 215 150 165"
+     "box": "255 1378 611 862"
     }
    ],
    "modes": [
@@ -2935,8 +2915,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "helmet",
      "name": "Helmet",
-     "x": 108,
-     "y": 50,
+     "x": 170,
+     "y": 81,
      "seg": "head",
      "why": "The hard hat of the ensemble — impact, penetration, and heat protection for the head.",
      "fn": "Its shell and suspension spread impacts; the brim sheds water and debris away from the neck.",
@@ -2948,8 +2928,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "shield",
      "name": "Helmet front (shield)",
-     "x": 150,
-     "y": 40,
+     "x": 206,
+     "y": 127,
      "seg": "head",
      "why": "The leather frontpiece mounted on the helmet's front.",
      "fn": "Carries company identification at a glance — tradition with a roster function.",
@@ -2961,8 +2941,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "earflaps",
      "name": "Ear covers",
-     "x": 96,
-     "y": 80,
+     "x": 162,
+     "y": 266,
      "seg": "head",
      "why": "The fabric flaps that hang from the helmet over the ears and neck sides.",
      "fn": "Close the gap between helmet and hood — ears and neck are thin-skinned and burn early.",
@@ -2974,8 +2954,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "hood",
      "name": "Protective hood",
-     "x": 150,
-     "y": 100,
+     "x": 808,
+     "y": 162,
      "seg": "head",
      "why": "The knit hood worn under the helmet, over the facepiece straps.",
      "fn": "Covers the neck, ears, and jawline — the interface zone where helmet, coat, and facepiece meet.",
@@ -2987,8 +2967,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "coat",
      "name": "Turnout coat",
-     "x": 132,
-     "y": 178,
+     "x": 522,
+     "y": 500,
      "seg": "torso",
      "why": "The thermal-protective coat: outer shell, moisture barrier, thermal liner as one system.",
      "fn": "Buys working time in heat — it manages exposure, it does not make you fireproof, and it has hard limits.",
@@ -3000,8 +2980,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "radiopocket",
      "name": "Radio pocket",
-     "x": 177,
-     "y": 140,
+     "x": 682,
+     "y": 410,
      "seg": "torso",
      "why": "The chest pocket sized for the portable radio (mic cord shown).",
      "fn": "Keeps the radio high, protected, and reachable — your link to command and to a MAYDAY.",
@@ -3013,9 +2993,9 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "drd",
      "name": "Drag rescue device (DRD)",
-     "x": 164,
-     "y": 102,
-     "seg": "head",
+     "x": 519,
+     "y": 318,
+     "seg": "torso",
      "why": "The webbing handle built into the coat's collar (grip shown at the neck).",
      "fn": "Deploys into a harness point so a rescuer can drag a downed firefighter by the coat — no rigging under fire.",
      "apply": {
@@ -3026,8 +3006,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "suspenders",
      "name": "Suspenders",
-     "x": 124,
-     "y": 168,
+     "x": 402,
+     "y": 826,
      "seg": "torso",
      "why": "The H-back straps that carry the turnout pants.",
      "fn": "Hold the pants at working height through crawls and climbs — a belt alone won't once the gear is wet and heavy.",
@@ -3039,8 +3019,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "pants",
      "name": "Turnout pants",
-     "x": 150,
-     "y": 280,
+     "x": 402,
+     "y": 910,
      "seg": "legs",
      "why": "The thermal-protective trousers, worn with suspenders, over station boots-off readiness.",
      "fn": "Same three-layer system as the coat — legs take the floor-level heat and the kneeling work.",
@@ -3052,8 +3032,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "boots",
      "name": "Structural boots",
-     "x": 125,
-     "y": 347,
+     "x": 336,
+     "y": 1190,
      "seg": "legs",
      "why": "Steel-toe, puncture-resistant boots rated for structural firefighting.",
      "fn": "Protect against punctures, impacts, and heat from below — the floor is a hazard surface too.",
@@ -3065,8 +3045,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "gloves",
      "name": "Structural gloves",
-     "x": 76,
-     "y": 206,
+     "x": 852,
+     "y": 800,
      "seg": "torso",
      "why": "The gauntlet gloves that close the wrist interface with the coat.",
      "fn": "Hand protection with enough dexterity to work tools and couplings — the wristlet overlap is the point.",
@@ -3153,23 +3133,23 @@ export const LAB_PLUS: LabSlice = {
    "pair": "DIRECT",
    "pairline": "Structured practice for the WA SFMO Pumper practical packet (form 3000-420-113) — the panel knowledge those sheets examine. Never an evaluation, sign-off, or readiness verdict.",
    "blurb": "Every gauge, valve, and control on the pump panel, learned cold — because at 2 AM with the first line charged is the wrong time to hunt for the tank fill.",
-   "vb": "0 0 400 300",
-   "art": "<rect x=\"8\" y=\"8\" width=\"384\" height=\"284\" rx=\"14\" fill=\"#E8E2D4\" stroke=\"#8C8574\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"70\" r=\"34\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"3\"/><circle cx=\"70\" cy=\"70\" r=\"4\" fill=\"#B3271E\"/><path d=\"M70 70 L52 48\" stroke=\"#22262A\" stroke-width=\"3\"/><circle cx=\"330\" cy=\"70\" r=\"34\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"3\"/><circle cx=\"330\" cy=\"70\" r=\"4\" fill=\"#B3271E\"/><path d=\"M330 70 L346 50\" stroke=\"#22262A\" stroke-width=\"3\"/><circle cx=\"200\" cy=\"80\" r=\"22\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"3\"/><circle cx=\"200\" cy=\"80\" r=\"3\" fill=\"#22262A\"/><rect x=\"255\" y=\"118\" width=\"30\" height=\"42\" rx=\"4\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/><rect x=\"262\" y=\"124\" width=\"16\" height=\"8\" fill=\"#4C9A4C\"/><rect x=\"262\" y=\"136\" width=\"16\" height=\"8\" fill=\"#E39B2D\"/><rect x=\"262\" y=\"148\" width=\"16\" height=\"8\" fill=\"#E8E2D4\"/><rect x=\"66\" y=\"128\" width=\"48\" height=\"44\" rx=\"6\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/><circle cx=\"90\" cy=\"150\" r=\"12\" fill=\"none\" stroke=\"#22262A\" stroke-width=\"3\"/><rect x=\"168\" y=\"122\" width=\"64\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"140\" r=\"10\" fill=\"none\" stroke=\"#22262A\" stroke-width=\"3\"/><g stroke=\"#5A6570\" stroke-width=\"5\" stroke-linecap=\"round\"><path d=\"M140 205 h24\"/><path d=\"M236 205 h24\"/><path d=\"M306 178 v24\"/><path d=\"M330 178 v24\"/></g><g fill=\"#B3271E\"><circle cx=\"150\" cy=\"205\" r=\"9\"/><circle cx=\"250\" cy=\"205\" r=\"9\"/><circle cx=\"318\" cy=\"190\" r=\"9\"/><circle cx=\"342\" cy=\"190\" r=\"9\"/></g><circle cx=\"45\" cy=\"120\" r=\"16\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"3\"/><rect x=\"44\" y=\"238\" width=\"32\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/><rect x=\"330\" y=\"238\" width=\"44\" height=\"24\" rx=\"4\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/><rect x=\"104\" y=\"240\" width=\"52\" height=\"28\" rx=\"5\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"254\" r=\"8\" fill=\"none\" stroke=\"#22262A\" stroke-width=\"2\"/>",
+   "vb": "0 0 1792 1344",
+   "art": "<!-- PLATE OF RECORD: Label the Gear — Pump Panel, PLATE v2 DIAL RESET (CD, Nov 9, 2026); sha256 ae1b66f2…. PASSED AT ERIC'S SIGHT Nov 9, 2026 (seat charge 11:43 PST) with pin proof v2.1 LABEL SPLIT (81752bd5). The v1 plate (df029783) was STRUCK at Eric's sight Nov 9, 2026, 11:17 PST — its discharge gauge dial's small inner print read INTAKE PSI; v2 re-sets the discharge dial face alone (legend reads DISCHARGE; intake + all else byte-untouched off the same panel; the 13 pins keep their seats). Two source-panel observations stand as they are in the panel, no change directed with the pass: TANK FILL is placarded twice on the source panel itself (the tankfill pin seats on the second valve), and the bottom DRAIN placards clip at the frame edge (the drain handles are whole). --><image href=\"/lab/scenes/gear-pump-panel.png\" x=\"0\" y=\"0\" width=\"1792\" height=\"1344\" preserveAspectRatio=\"none\" />",
    "segments": [
     {
      "id": "gauges",
      "name": "Gauges segment",
-     "box": "10 10 380 130"
+     "box": "45 45 1703 578"
     },
     {
      "id": "controls",
      "name": "Controls segment",
-     "box": "10 110 380 170"
+     "box": "45 488 1703 757"
     },
     {
      "id": "water",
      "name": "Water segment",
-     "box": "10 165 380 125"
+     "box": "45 736 1703 557"
     }
    ],
    "modes": [
@@ -3184,8 +3164,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "intakegauge",
      "name": "Master intake gauge",
-     "x": 70,
-     "y": 70,
+     "x": 65,
+     "y": 49,
      "seg": "gauges",
      "why": "Reads the pressure arriving at the pump from the supply side — hydrant, tank, or another engine.",
      "fn": "Tells the operator what the supply is giving before the throttle ever moves; falling intake pressure is the first warning the supply is failing.",
@@ -3197,8 +3177,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "dischargegauge",
      "name": "Master discharge gauge",
-     "x": 330,
-     "y": 70,
+     "x": 166,
+     "y": 49,
      "seg": "gauges",
      "why": "Reads the pressure the pump is putting out to every discharge at once.",
      "fn": "The panel's headline number: pump discharge pressure is set here, then trimmed line by line at the gates.",
@@ -3210,8 +3190,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "throttle",
      "name": "Throttle",
-     "x": 200,
-     "y": 80,
+     "x": 250,
+     "y": 44,
      "seg": "controls",
      "why": "Raises and lowers engine RPM — and with it, pump pressure.",
      "fn": "The operator's pressure control: more throttle, more pressure; the governor then holds what the throttle sets.",
@@ -3223,8 +3203,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "governor",
      "name": "Pressure governor",
-     "x": 200,
-     "y": 140,
+     "x": 291,
+     "y": 49,
      "seg": "controls",
      "why": "Automatically holds the set discharge pressure as lines open and close.",
      "fn": "Watches pressure and trims RPM so a closing nozzle doesn't spike the lines still flowing — the panel's autopilot, supervised by the operator.",
@@ -3236,8 +3216,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "primer",
      "name": "Primer",
-     "x": 90,
-     "y": 150,
+     "x": 59,
+     "y": 130,
      "seg": "controls",
      "why": "Evacuates air from the pump and hard suction so water can be drawn up from a static source.",
      "fn": "Makes drafting possible: no prime, no lift. It pulls the vacuum that lets atmospheric pressure push water up the sleeve.",
@@ -3249,8 +3229,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "tanktopump",
      "name": "Tank-to-pump valve",
-     "x": 150,
-     "y": 205,
+     "x": 149,
+     "y": 134,
      "seg": "water",
      "why": "Opens the apparatus water tank to the pump.",
      "fn": "The first water at most fires: tank water feeds the initial line while supply is being established.",
@@ -3262,8 +3242,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "tankfill",
      "name": "Tank fill valve",
-     "x": 250,
-     "y": 205,
+     "x": 202,
+     "y": 134,
      "seg": "water",
      "why": "Routes supply water back into the apparatus tank to refill it.",
      "fn": "Keeps the tank topped off once supply is established, so a supply failure still leaves water on board.",
@@ -3275,8 +3255,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "pumpdrain",
      "name": "Pump drain",
-     "x": 60,
-     "y": 250,
+     "x": 139,
+     "y": 278,
      "seg": "water",
      "why": "Drains the pump casing and low points of water.",
      "fn": "Freeze protection and maintenance: a drained pump doesn't crack in January or sit full of stagnant water.",
@@ -3288,8 +3268,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "dischargevalves",
      "name": "Discharge valve controls",
-     "x": 330,
-     "y": 190,
+     "x": 255,
+     "y": 184,
      "seg": "water",
      "why": "The handles or switches that open each discharge gate — one per line out.",
      "fn": "Each line gets its own gate so lines can be charged, shut, and pressured individually from the panel.",
@@ -3301,8 +3281,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "intakegate",
      "name": "Intake gate",
-     "x": 45,
-     "y": 120,
+     "x": 61,
+     "y": 238,
      "seg": "water",
      "why": "The valved intake where supply hose connects — commonly the large-diameter steamer port.",
      "fn": "Gates the incoming supply so the connection can be made, bled, and controlled instead of taking the full hydrant the moment the cap comes off.",
@@ -3314,8 +3294,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "deckgun",
      "name": "Deck gun control",
-     "x": 355,
-     "y": 250,
+     "x": 341,
+     "y": 244,
      "seg": "controls",
      "why": "Aims and flows the apparatus-mounted master stream device.",
      "fn": "Puts big water on target from the rig — the control works the monitor's elevation, rotation, and flow.",
@@ -3327,8 +3307,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "foam",
      "name": "Foam proportioner control",
-     "x": 130,
-     "y": 255,
+     "x": 202,
+     "y": 226,
      "seg": "controls",
      "why": "Sets the percentage at which foam concentrate is educted into the water stream.",
      "fn": "Mixes the batch: too lean and the blanket fails, too rich and the concentrate tank empties for nothing.",
@@ -3340,8 +3320,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "tanklevel",
      "name": "Tank level gauge",
-     "x": 270,
-     "y": 130,
+     "x": 362,
+     "y": 100,
      "seg": "gauges",
      "why": "The light bar or gauge showing how much water remains in the apparatus tank.",
      "fn": "The operator's fuel gauge for water: it drives the call for supply before the tank — and the fire attack — runs dry.",
@@ -3428,23 +3408,23 @@ export const LAB_PLUS: LabSlice = {
    "pair": "DIRECT",
    "pairline": "Structured practice for the WA SFMO Aerial practical packet (form 3000-420-231), sheets 9–12 — Position & Stabilize, control-station operation, the emergency system, and the elevated master stream. Never an evaluation, sign-off, or readiness verdict.",
    "blurb": "Turntable to tip: the parts of the aerial device the practical sheets examine — stabilization, controls, the waterway, and the system that brings it home when hydraulics fail.",
-   "vb": "0 0 400 300",
-   "art": "<rect x=\"20\" y=\"225\" width=\"300\" height=\"34\" rx=\"8\" fill=\"#E8E2D4\" stroke=\"#8C8574\" stroke-width=\"2\"/><circle cx=\"52\" cy=\"262\" r=\"14\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"3\"/><circle cx=\"270\" cy=\"262\" r=\"14\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"3\"/><path d=\"M60 250 L60 272 M100 262 L100 282\" stroke=\"#5A6570\" stroke-width=\"5\"/><rect x=\"88\" y=\"176\" width=\"66\" height=\"34\" rx=\"6\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"200\" r=\"15\" fill=\"none\" stroke=\"#B3271E\" stroke-width=\"4\"/><path d=\"M128 178 L330 62\" stroke=\"#5A6570\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M140 168 L342 54\" stroke=\"#E39B2D\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M160 205 L185 168\" stroke=\"#22262A\" stroke-width=\"6\"/><path d=\"M150 128 L330 66\" stroke=\"#2563EB\" stroke-width=\"3\"/><circle cx=\"355\" cy=\"75\" r=\"11\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"3\"/><rect x=\"150\" y=\"112\" width=\"34\" height=\"26\" rx=\"3\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/><rect x=\"196\" y=\"226\" width=\"30\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/><rect x=\"30\" y=\"178\" width=\"24\" height=\"18\" rx=\"3\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/>",
+   "vb": "0 0 1792 1344",
+   "art": "<!-- PLATE OF RECORD: Label the Gear \u2014 Aerial Device (CD, Nov 9, 2026); photographic rear-mount aerial in side elevation; sha256 b93a95d3\u2026. The flat SVG retires whole. Pins per CD's audited fraction map in the plate build note. No text anywhere on the plate. --><image href=\"/lab/scenes/gear-aerial.png\" x=\"0\" y=\"0\" width=\"1792\" height=\"1344\" preserveAspectRatio=\"none\" />",
    "segments": [
     {
      "id": "base",
      "name": "Base & stabilization segment",
-     "box": "0 95 235 205"
+     "box": "0 426 1053 918"
     },
     {
      "id": "device",
      "name": "Device segment",
-     "box": "100 20 300 200"
+     "box": "448 90 1344 896"
     },
     {
      "id": "tip",
      "name": "Tip & waterway segment",
-     "box": "225 0 175 155"
+     "box": "1008 0 784 695"
     }
    ],
    "modes": [
@@ -3459,8 +3439,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "turntable",
      "name": "Turntable",
-     "x": 100,
-     "y": 200,
+     "x": 106,
+     "y": 202,
      "seg": "base",
      "why": "The rotating base the whole device stands on — rotation happens here.",
      "fn": "Carries the ladder's load into the chassis and turns it; everything above this ring moves, everything below it must not.",
@@ -3472,8 +3452,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "pedestal",
      "name": "Pedestal control station",
-     "x": 120,
-     "y": 160,
+     "x": 102,
+     "y": 168,
      "seg": "base",
      "why": "The operator's station at the turntable: levers for rotation, elevation, and extension.",
      "fn": "Where the aerial operator flies the device from the ground — one of the control stations the sheets examine by name.",
@@ -3485,8 +3465,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "stabilizers",
      "name": "Stabilizers (outriggers)",
-     "x": 60,
-     "y": 250,
+     "x": 30,
+     "y": 231,
      "seg": "base",
      "why": "The jacks that level and anchor the apparatus before the device leaves its rest.",
      "fn": "Spread the load, level the truck, and take the ladder's overturning forces into the ground instead of the suspension.",
@@ -3498,8 +3478,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "pads",
      "name": "Stabilizer pads",
-     "x": 100,
-     "y": 275,
+     "x": 15,
+     "y": 284,
      "seg": "base",
      "why": "The cribbing or pads placed under the stabilizer feet to spread the point load.",
      "fn": "Keep a jack from punching through asphalt, gravel, or soft ground mid-operation — footprint is safety.",
@@ -3511,8 +3491,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "liftcyl",
      "name": "Lift cylinders",
-     "x": 175,
-     "y": 185,
+     "x": 150,
+     "y": 172,
      "seg": "device",
      "why": "The hydraulic rams that raise and lower the ladder's elevation.",
      "fn": "Convert hydraulic pressure into the lift that takes the device from travel angle to working angle — and hold it there.",
@@ -3524,8 +3504,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "sections",
      "name": "Ladder sections",
-     "x": 260,
-     "y": 110,
+     "x": 246,
+     "y": 94,
      "seg": "device",
      "why": "The nested beams — bed and fly sections — that telescope to working length.",
      "fn": "Extension turns a truck-length ladder into a five-story reach; the sections slide on wear pads inside each other.",
@@ -3537,8 +3517,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "rotation",
      "name": "Rotation drive",
-     "x": 150,
-     "y": 225,
+     "x": 78,
+     "y": 204,
      "seg": "base",
      "why": "The swing motor and gearing that turn the turntable.",
      "fn": "Rotates the device through its working arc — and the interlocks and charts assume it turns around a stabilized base.",
@@ -3550,8 +3530,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "waterway",
      "name": "Waterway",
-     "x": 285,
-     "y": 140,
+     "x": 262,
+     "y": 110,
      "seg": "tip",
      "why": "The pipe running the length of the ladder that carries water to the tip.",
      "fn": "Turns the aerial into a standpipe in the sky: pump in at the base, master stream out at the tip.",
@@ -3563,8 +3543,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "nozzle",
      "name": "Elevated master-stream nozzle",
-     "x": 355,
-     "y": 75,
+     "x": 382,
+     "y": 34,
      "seg": "tip",
      "why": "The monitor at the ladder tip that delivers the elevated master stream.",
      "fn": "Big water from height: defensive fires, exposure protection, and reach no handline has.",
@@ -3576,8 +3556,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "loadchart",
      "name": "Load chart",
-     "x": 165,
-     "y": 130,
+     "x": 103,
+     "y": 188,
      "seg": "base",
      "why": "The placard stating the device's rated loads by angle, extension, and water weight.",
      "fn": "The device's law in print: it converts 'looks fine' into numbers the operator must stay inside.",
@@ -3589,8 +3569,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "emerg",
      "name": "Emergency operating system",
-     "x": 210,
-     "y": 240,
+     "x": 155,
+     "y": 190,
      "seg": "base",
      "why": "The auxiliary power system that moves the device when the main hydraulics fail.",
      "fn": "The way home: it stows the ladder at reduced speed so a hydraulic failure never strands firefighters at the tip.",
@@ -3602,8 +3582,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "interlock",
      "name": "Stabilizer interlock",
-     "x": 45,
-     "y": 190,
+     "x": 17,
+     "y": 224,
      "seg": "base",
      "why": "The safety system that limits or blocks device operation until stabilization is set.",
      "fn": "Makes the sequence honest: no set stabilizers, no aerial — the truck refuses to skip its own foundation.",
@@ -3690,8 +3670,8 @@ export const LAB_PLUS: LabSlice = {
    "pair": "DIRECT",
    "pairline": "Structured practice for the WA SFMO Mobile Water Supply practical packet (form 3000-420-227), sheets 7–11 — the apparatus and dump-site equipment those sheets examine. Never an evaluation, sign-off, or readiness verdict.",
    "blurb": "The tender, the tank, and the transfer gear: the apparatus of the water shuttle, labeled part by part — because rural water is a relay race and every part is a handoff.",
-   "vb": "0 0 400 300",
-   "art": "<rect x=\"18\" y=\"52\" width=\"108\" height=\"150\" rx=\"10\" fill=\"#E8E2D4\" stroke=\"#8C8574\" stroke-width=\"2\"/><rect x=\"30\" y=\"66\" width=\"84\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/><path d=\"M38 82 h68 M38 92 h68 M38 102 h68\" stroke=\"#2563EB\" stroke-width=\"3\"/><rect x=\"140\" y=\"66\" width=\"118\" height=\"150\" rx=\"8\" fill=\"#DCE9F5\" stroke=\"#2563EB\" stroke-width=\"2\"/><path d=\"M148 84 h102 M148 196 h102\" stroke=\"#2563EB\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><rect x=\"284\" y=\"66\" width=\"98\" height=\"150\" rx=\"10\" fill=\"#E8E2D4\" stroke=\"#8C8574\" stroke-width=\"2\"/><circle cx=\"338\" cy=\"118\" r=\"17\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"3\"/><path d=\"M258 168 L288 178\" stroke=\"#22262A\" stroke-width=\"7\"/><circle cx=\"252\" cy=\"158\" r=\"9\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/><path d=\"M196 214 q6 12 14 12 q8 0 12 -12\" fill=\"none\" stroke=\"#2563EB\" stroke-width=\"3\"/><rect x=\"296\" y=\"222\" width=\"74\" height=\"16\" rx=\"4\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/><circle cx=\"112\" cy=\"150\" r=\"10\" fill=\"#B3271E\"/><circle cx=\"108\" cy=\"50\" r=\"7\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/>",
+   "vb": "0 0 1892 2840",
+   "art": "<!-- PLATE OF RECORD: Label the Gear — Mobile Water Supply, PLATE v4 TWO FRAME (CD, Nov 9, 2026); sha256 c9a835ed…. PASSED AT ERIC'S SIGHT Nov 9, 2026 (seat charge 11:52 PST) with PIN PROOF v4.1 THREE SEATS (d0986ed0). TWO FRAMES, ONE PLATE (1892x2840, stacked): Frame 1 DUMP — Eric's tender-dump photograph (Water Tank · Hose Bed · Dump Valve · Folding Tank) + Frame 2 DRAFT — Eric's drafting photograph (Intake · Fill Connection · Jet Siphon · Hard Sleeve · Strainer); nine pins grounded across the two frames per the proof's printed grounding list (the v4.1 cure's three moved seats — hardsleeve, strainer, fillconn — seated at their cured fractions). Vent + Baffles stand FLAGGED in the data, unpinned: baffles are internal to the tank; the vent's locus is under the kneeling firefighter in Frame 1 — neither is visibly grounded, so neither carries a plate seat. This two-frame form SUPERSEDES the single-frame v3.2 (proof 12741dad; plate 964c6aa9) whole — v3.2 does not seat; the generated v1 (e1068f3d) and v2 tender cure (9cc7fab2, struck at Eric's sight Nov 9, 10:12 PST) never seated. --><image href=\"/lab/scenes/gear-mws.png\" x=\"0\" y=\"0\" width=\"1892\" height=\"2840\" preserveAspectRatio=\"none\" />",
    "segments": [
     {
      "id": "tender",
@@ -3726,8 +3706,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "folddtank",
      "name": "Portable folding tank",
-     "x": 205,
-     "y": 140,
+     "x": 984,
+     "y": 1179,
      "seg": "tank",
      "why": "The collapsible open tank set at the dump site — the shuttle's reservoir at the fire.",
      "fn": "Decouples the fire's demand from the tenders' arrivals: the pumper drafts from the tank while tenders come and go.",
@@ -3739,8 +3719,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "dumpvalve",
      "name": "Dump valve",
-     "x": 115,
-     "y": 150,
+     "x": 710,
+     "y": 653,
      "seg": "tank",
      "why": "The large rear or side outlet that empties a tender's tank by gravity in about a minute.",
      "fn": "Speed is the shuttle's math: a fast dump keeps the tender rolling instead of parked and pumping.",
@@ -3752,8 +3732,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "hardsleeve",
      "name": "Hard suction sleeve",
-     "x": 300,
-     "y": 178,
+     "x": 1336,
+     "y": 2405,
      "seg": "suction",
      "why": "The rigid hose that connects the drafting pumper to the folding tank or static source.",
      "fn": "Holds its shape against vacuum so the pump can lift water — soft hose would collapse flat under suction.",
@@ -3765,8 +3745,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "strainer",
      "name": "Low-level strainer",
-     "x": 252,
-     "y": 158,
+     "x": 728,
+     "y": 2556,
      "seg": "tank",
      "why": "The flat strainer that sits on the tank bottom and draws water nearly to the last inches.",
      "fn": "Lets the pumper use almost the whole tank instead of sucking air off the surface — and keeps debris out of the pump.",
@@ -3778,8 +3758,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "jetsiphon",
      "name": "Jet siphon",
-     "x": 205,
-     "y": 225,
+     "x": 1674,
+     "y": 1979,
      "seg": "suction",
      "why": "A venturi device that transfers water between folding tanks using a small pumped stream.",
      "fn": "Merges two tanks into one reservoir: water siphons from the far tank to the drafting tank without a second pump.",
@@ -3791,8 +3771,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "fillconn",
      "name": "Fill connection",
-     "x": 55,
-     "y": 240,
+     "x": 1534,
+     "y": 1792,
      "seg": "tender",
      "why": "Where the tender takes on water at the fill site — sized for a fast, full refill.",
      "fn": "The shuttle's other clock: fill time plus travel time plus dump time decides how many tenders the fire needs.",
@@ -3804,8 +3784,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "watertank",
      "name": "Onboard water tank",
-     "x": 65,
-     "y": 80,
+     "x": 672,
+     "y": 366,
      "seg": "tender",
      "why": "The tender's own tank — its whole payload, typically thousands of gallons.",
      "fn": "The unit the shuttle moves: every handoff in the operation exists to keep this volume cycling.",
@@ -3843,8 +3823,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "intake",
      "name": "Dump-site pumper intake",
-     "x": 340,
-     "y": 120,
+     "x": 1485,
+     "y": 1820,
      "seg": "pumper",
      "why": "Where the hard sleeve lands on the pumper positioned at the dump site.",
      "fn": "The drafting connection: from this intake, tank water becomes attack water for the whole incident.",
@@ -3856,8 +3836,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "hosebed",
      "name": "Supply hose bed",
-     "x": 345,
-     "y": 235,
+     "x": 1107,
+     "y": 270,
      "seg": "pumper",
      "why": "The pumper's carried supply hose — the shuttle's backup and the fill site's reach.",
      "fn": "Covers the gaps the shuttle can't: a lay to a hydrant, a fill-site connection, a burst length replaced.",
@@ -4072,23 +4052,23 @@ export const LAB_PLUS: LabSlice = {
    "pair": "SUBSTRATE",
    "pairline": "Builds the airway anatomy the EMT airway-management and ventilation stations test hands-on — structure here; suctioning, adjuncts, and the BVM are proven on the manikin.",
    "blurb": "Eleven structures between the nose and the alveoli — the anatomy behind every snore, gurgle, and stridor you'll ever hear, and behind where the OPA lands and the tube must not go.",
-   "vb": "0 0 400 300",
-   "art": "<path d=\"M96 30 q60 -22 96 8 q10 8 2 20 l-16 10 q6 26 -2 52 l6 8 q-4 40 2 74\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"3\"/><ellipse cx=\"118\" cy=\"56\" rx=\"16\" ry=\"10\" fill=\"#DCE9F5\" stroke=\"#2563EB\" stroke-width=\"2\"/><ellipse cx=\"138\" cy=\"90\" rx=\"20\" ry=\"12\" fill=\"#DCE9F5\" stroke=\"#2563EB\" stroke-width=\"2\"/><path d=\"M146 96 q26 -6 34 8 q-16 10 -34 2 z\" fill=\"#E8A0A0\" stroke=\"#B3271E\" stroke-width=\"2\"/><path d=\"M188 108 q10 8 4 18\" fill=\"none\" stroke=\"#B3271E\" stroke-width=\"4\"/><path d=\"M200 138 v96\" stroke=\"#5A6570\" stroke-width=\"7\"/><path d=\"M228 150 v66\" stroke=\"#E39B2D\" stroke-width=\"5\"/><path d=\"M200 234 l-34 30 M200 234 l38 26\" stroke=\"#5A6570\" stroke-width=\"6\"/><path d=\"M238 196 q56 -6 62 30 q2 26 -30 34 q-34 -2 -40 -28 z M162 200 q-40 0 -44 26 q-2 24 26 30 q30 0 34 -24 z\" fill=\"#DCE9F5\" stroke=\"#2563EB\" stroke-width=\"2\"/><path d=\"M120 282 q90 16 190 0\" fill=\"none\" stroke=\"#4C7A34\" stroke-width=\"5\"/>",
+   "vb": "0 0 1824 1376",
+   "art": "<!-- PLATE OF RECORD: Anatomy Lab — The Airway (CD, Nov 9, 2026); QA G-1 PASS; sha256 c0b1b699…. The flat SVG retires whole. Pins per CD's audited map in the plate build note. --><image href=\"/lab/scenes/anatomy-airway.png\" x=\"0\" y=\"0\" width=\"1824\" height=\"1376\" preserveAspectRatio=\"none\" />",
    "segments": [
     {
      "id": "upper",
      "name": "Upper airway segment",
-     "box": "70 20 180 150"
+     "box": "319 92 821 688"
     },
     {
      "id": "tube",
      "name": "Trachea & bronchi segment",
-     "box": "145 125 135 165"
+     "box": "661 573 616 757"
     },
     {
      "id": "chest",
      "name": "Chest segment",
-     "box": "105 180 215 115"
+     "box": "479 826 980 527"
     }
    ],
    "modes": [
@@ -4103,8 +4083,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "nasopharynx",
      "name": "Nasopharynx",
-     "x": 112,
-     "y": 52,
+     "x": 675,
+     "y": 171,
      "seg": "upper",
      "why": "The airway behind the nose, above the soft palate.",
      "fn": "The NPA's road: a nasopharyngeal airway travels this passage to sit behind the tongue — measured nose to earlobe.",
@@ -4116,8 +4096,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "oropharynx",
      "name": "Oropharynx",
-     "x": 130,
-     "y": 88,
+     "x": 839,
+     "y": 439,
      "seg": "upper",
      "why": "The airway behind the mouth — the space the tongue falls back into.",
      "fn": "Where the OPA lives and where suction works: most upper-airway obstruction in the unconscious patient happens here, by the tongue.",
@@ -4129,8 +4109,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "tongue",
      "name": "Tongue",
-     "x": 168,
-     "y": 94,
+     "x": 662,
+     "y": 389,
      "seg": "upper",
      "why": "The muscle filling the floor of the mouth — the most common airway obstruction in the unconscious patient.",
      "fn": "Attached to the jaw, which is why jaw thrust works: move the jaw, move the tongue, open the airway.",
@@ -4142,8 +4122,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "epiglottis",
      "name": "Epiglottis",
-     "x": 196,
-     "y": 116,
+     "x": 710,
+     "y": 549,
      "seg": "upper",
      "why": "The leaf-shaped flap guarding the larynx's opening.",
      "fn": "It folds over the airway when you swallow, steering food to the esophagus — the gatekeeper between the two tubes.",
@@ -4155,8 +4135,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "larynx",
      "name": "Larynx",
-     "x": 206,
-     "y": 146,
+     "x": 757,
+     "y": 688,
      "seg": "upper",
      "why": "The voice box — cartilage housing the vocal cords, at the airway's narrow gate.",
      "fn": "The cords are the landmark and the checkpoint: anything passing to the lungs passes here, and swelling here is an emergency at any age.",
@@ -4168,8 +4148,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "trachea",
      "name": "Trachea",
-     "x": 204,
-     "y": 190,
+     "x": 848,
+     "y": 991,
      "seg": "tube",
      "why": "The windpipe — a single tube held open by C-shaped cartilage rings, open side back.",
      "fn": "It conducts air from larynx to carina; its rings keep it patent, and its open back lets the esophagus expand on a swallow.",
@@ -4322,13 +4302,13 @@ export const LAB_PLUS: LabSlice = {
    "pairline": "Builds the construction knowledge the Firefighter interior-attack sheets and CFI Activity 11 (Verify Compliance with Construction Documents) test in person — identification here; the building itself is read on the fireground and the job site.",
    "jobskillsline": "Exam 66/67 have no practical component — certification is the written exam alone. What follows is job-skills practice for the work the credential certifies, not exam prep.",
    "blurb": "The building built to shrug off fire: steel and concrete, protected. Learn what the protection is — and what happens when it isn't there.",
-   "vb": "0 0 400 300",
-   "art": "<rect x=\"60\" y=\"90\" width=\"280\" height=\"170\" fill=\"#DCE9F5\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M45 92 L200 30 L355 92 Z\" fill=\"#8C8574\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M60 150 H340 M60 205 H340\" stroke=\"#5A6570\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><rect x=\"110\" y=\"180\" width=\"36\" height=\"50\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"255\" y=\"180\" width=\"36\" height=\"50\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M200 92 V260\" stroke=\"#5A6570\" stroke-width=\"3\"/><path d=\"M85 260 H315\" stroke=\"#22262A\" stroke-width=\"5\"/><path d=\"M90 110 L310 110 M120 110 V240 M280 110 V240\" stroke=\"#2563EB\" stroke-width=\"4\"/>",
+   "vb": "0 0 1920 1280",
+   "art": "<!-- PLATE OF RECORD: Construction ID re-set (CD, Nov 9, 2026) — the photographic plate, Type I Fire Resistive, family v3.2, sha256 b9e2bf9a…, Eric sight-passed Nov 8, 2026 (family closed whole); QA cold read PASS whole (40/40 pins). The flat Nov 6 SVG retires whole. Pins per CD's audited map in the re-set delivery note. --><image href=\"/lab/scenes/construction-type-1.png\" x=\"0\" y=\"0\" width=\"1920\" height=\"1280\" preserveAspectRatio=\"none\" />",
    "segments": [
     {
      "id": "all",
      "name": "Whole building",
-     "box": "0 0 400 300"
+     "box": "0 0 1920 1280"
     }
    ],
    "modes": [
@@ -4343,8 +4323,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "frame",
      "name": "Structural steel frame",
-     "x": 200,
-     "y": 118,
+     "x": 455,
+     "y": 384,
      "seg": "all",
      "why": "The skeleton: columns and beams carrying the loads.",
      "fn": "Carries the building. Unprotected steel loses strength as it heats — Type I protects it; that protection is the type.",
@@ -4356,8 +4336,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "fireproofing",
      "name": "Spray-applied fireproofing",
-     "x": 122,
-     "y": 118,
+     "x": 1171,
+     "y": 442,
      "seg": "all",
      "why": "The fuzzy coat on the steel — insulation, not decoration.",
      "fn": "Buys the steel time: it keeps structural temperatures down for the rated hours.",
@@ -4369,8 +4349,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "deck",
      "name": "Concrete deck",
-     "x": 200,
-     "y": 150,
+     "x": 557,
+     "y": 557,
      "seg": "all",
      "why": "The floor slab — concrete over steel decking.",
      "fn": "A noncombustible floor that also separates stories vertically.",
@@ -4382,8 +4362,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "core",
      "name": "Protected core / shaft",
-     "x": 200,
-     "y": 205,
+     "x": 960,
+     "y": 602,
      "seg": "all",
      "why": "Stairs and shafts wrapped in rated construction.",
      "fn": "Keeps the exit path and vertical arteries alive while the floor burns.",
@@ -4395,8 +4375,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "curtain",
      "name": "Curtain wall",
-     "x": 76,
-     "y": 205,
+     "x": 1171,
+     "y": 896,
      "seg": "all",
      "why": "The non-load-bearing skin hung on the frame's edge.",
      "fn": "Weather and looks — it carries only itself; the gap at the slab edge is its known weakness.",
@@ -4408,8 +4388,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "roof",
      "name": "Roof assembly",
-     "x": 200,
-     "y": 62,
+     "x": 960,
+     "y": 134,
      "seg": "all",
      "why": "Rated roof deck over the top floor.",
      "fn": "Caps the building; in Type I it is noncombustible and rated like the floors.",
@@ -4421,8 +4401,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "partitions",
      "name": "Rated partitions",
-     "x": 282,
-     "y": 150,
+     "x": 1446,
+     "y": 1074,
      "seg": "all",
      "why": "Interior walls built to a fire rating.",
      "fn": "Compartmentation: they slow the fire room by room so the frame never sees the whole load at once.",
@@ -4434,8 +4414,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "standpipe",
      "name": "Standpipe outlet",
-     "x": 262,
-     "y": 196,
+     "x": 336,
+     "y": 1043,
      "seg": "all",
      "why": "The building's own water point, in the stair.",
      "fn": "Crews connect here instead of stretching from the street — Type I heights make it the plan, not the backup.",
@@ -4523,13 +4503,13 @@ export const LAB_PLUS: LabSlice = {
    "pairline": "Builds the construction knowledge the Firefighter interior-attack sheets and CFI Activity 11 (Verify Compliance with Construction Documents) test in person — identification here; the building itself is read on the fireground and the job site.",
    "jobskillsline": "Exam 66/67 have no practical component — certification is the written exam alone. What follows is job-skills practice for the work the credential certifies, not exam prep.",
    "blurb": "Type I's leaner sibling: noncombustible bones, little or no protection on them. The big-box store is the classroom.",
-   "vb": "0 0 400 300",
-   "art": "<rect x=\"60\" y=\"90\" width=\"280\" height=\"170\" fill=\"#E8E2D4\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M45 92 L200 30 L355 92 Z\" fill=\"#8C8574\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M60 150 H340 M60 205 H340\" stroke=\"#5A6570\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><rect x=\"110\" y=\"180\" width=\"36\" height=\"50\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"255\" y=\"180\" width=\"36\" height=\"50\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M200 92 V260\" stroke=\"#5A6570\" stroke-width=\"3\"/><path d=\"M85 260 H315\" stroke=\"#22262A\" stroke-width=\"5\"/><path d=\"M90 110 L310 110 M120 110 V240 M280 110 V240\" stroke=\"#5A6570\" stroke-width=\"4\"/>",
+   "vb": "0 0 1920 1280",
+   "art": "<!-- PLATE OF RECORD: Construction ID re-set (CD, Nov 9, 2026) — the photographic plate, Type II, family v2, sha256 7f7ee1f3…, Eric sight-passed Nov 8, 2026 (family closed whole); QA cold read PASS whole (40/40 pins). The flat Nov 6 SVG retires whole. Pins per CD's audited map in the re-set delivery note. --><image href=\"/lab/scenes/construction-type-2.png\" x=\"0\" y=\"0\" width=\"1920\" height=\"1280\" preserveAspectRatio=\"none\" />",
    "segments": [
     {
      "id": "all",
      "name": "Whole building",
-     "box": "0 0 400 300"
+     "box": "0 0 1920 1280"
     }
    ],
    "modes": [
@@ -4544,8 +4524,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "barjoist",
      "name": "Steel bar joist",
-     "x": 200,
-     "y": 118,
+     "x": 467,
+     "y": 908,
      "seg": "all",
      "why": "The open-web truss under the roof of nearly every big box.",
      "fn": "Spans wide spaces cheaply — and, unprotected, is among the first things heat takes.",
@@ -4557,8 +4537,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "deck2",
      "name": "Metal roof deck",
-     "x": 200,
-     "y": 62,
+     "x": 384,
+     "y": 849,
      "seg": "all",
      "why": "Corrugated steel sheeting over the joists.",
      "fn": "Carries the roof covering, nothing more; it telegraphs heat and sags with its joists.",
@@ -4570,8 +4550,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "columns",
      "name": "Unprotected steel columns",
-     "x": 122,
-     "y": 180,
+     "x": 630,
+     "y": 1042,
      "seg": "all",
      "why": "The posts carrying the joists — bare steel in most Type II.",
      "fn": "No fireproofing: direct flame impingement starts the strength clock immediately.",
@@ -4583,8 +4563,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "masonry",
      "name": "Masonry walls",
-     "x": 76,
-     "y": 205,
+     "x": 480,
+     "y": 448,
      "seg": "all",
      "why": "Block or tilt-up concrete panels forming the shell.",
      "fn": "Noncombustible and strong in compression — but they depend on the roof to hold them up; lose the joists, lean the walls.",
@@ -4596,8 +4576,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "roofover",
      "name": "Roof covering / insulation",
-     "x": 268,
-     "y": 62,
+     "x": 303,
+     "y": 950,
      "seg": "all",
      "why": "The membrane and foam insulation above the deck.",
      "fn": "Combustible contents of the roof sandwich — it can burn and drip above the ceiling line, out of sight.",
@@ -4609,8 +4589,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "span",
      "name": "Wide clear span",
-     "x": 200,
-     "y": 205,
+     "x": 342,
+     "y": 1126,
      "seg": "all",
      "why": "The open sales floor: no interior columns for long stretches.",
      "fn": "One joist failure is never local — the span shares loads across the whole bay.",
@@ -4622,8 +4602,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "parapet",
      "name": "Parapet",
-     "x": 62,
-     "y": 92,
+     "x": 576,
+     "y": 90,
      "seg": "all",
      "why": "The wall's extension above the roof line.",
      "fn": "Hides the roof edge from the street — and is itself a falling hazard when the wall is stressed.",
@@ -4635,8 +4615,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "dock",
      "name": "Loading dock / overhead door",
-     "x": 300,
-     "y": 232,
+     "x": 1478,
+     "y": 691,
      "seg": "all",
      "why": "The big door at the back — the building's other face.",
      "fn": "Access and ventilation point; also where the C and D sides hide their hazards (compactors, storage, gas).",
@@ -4724,13 +4704,13 @@ export const LAB_PLUS: LabSlice = {
    "pairline": "Builds the construction knowledge the Firefighter interior-attack sheets and CFI Activity 11 (Verify Compliance with Construction Documents) test in person — identification here; the building itself is read on the fireground and the job site.",
    "jobskillsline": "Exam 66/67 have no practical component — certification is the written exam alone. What follows is job-skills practice for the work the credential certifies, not exam prep.",
    "blurb": "Brick on the outside, wood on the inside: the downtown mainstay. Its voids are the lesson — fire travels where you cannot see it.",
-   "vb": "0 0 400 300",
-   "art": "<rect x=\"60\" y=\"90\" width=\"280\" height=\"170\" fill=\"#FFE9D6\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M45 92 L200 30 L355 92 Z\" fill=\"#8C8574\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M60 150 H340 M60 205 H340\" stroke=\"#5A6570\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><rect x=\"110\" y=\"180\" width=\"36\" height=\"50\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"255\" y=\"180\" width=\"36\" height=\"50\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M200 92 V260\" stroke=\"#5A6570\" stroke-width=\"3\"/><path d=\"M85 260 H315\" stroke=\"#22262A\" stroke-width=\"5\"/><path d=\"M90 118 H310 M100 150 H300 M100 205 H300\" stroke=\"#B3271E\" stroke-width=\"3\"/>",
+   "vb": "0 0 1920 1280",
+   "art": "<!-- PLATE OF RECORD: Construction ID re-set (CD, Nov 9, 2026) — the photographic plate, Type III, family v2.1 (pins from the v2.1 map only), sha256 ed5d6ed1…, Eric sight-passed Nov 8, 2026 (family closed whole); QA cold read PASS whole (40/40 pins). The flat Nov 6 SVG retires whole. Pins per CD's audited map in the re-set delivery note. --><image href=\"/lab/scenes/construction-type-3.png\" x=\"0\" y=\"0\" width=\"1920\" height=\"1280\" preserveAspectRatio=\"none\" />",
    "segments": [
     {
      "id": "all",
      "name": "Whole building",
-     "box": "0 0 400 300"
+     "box": "0 0 1920 1280"
     }
    ],
    "modes": [
@@ -4745,8 +4725,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "bearing",
      "name": "Masonry bearing wall",
-     "x": 76,
-     "y": 180,
+     "x": 576,
+     "y": 333,
      "seg": "all",
      "why": "The brick wall that carries the floors.",
      "fn": "Load-bearing: it holds the joists. Fire that reaches it — or the joist pockets in it — threatens the whole stack.",
@@ -4758,8 +4738,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "joists3",
      "name": "Wood floor joists",
-     "x": 200,
-     "y": 150,
+     "x": 353,
+     "y": 1034,
      "seg": "all",
      "why": "Dimensional lumber spanning wall to wall.",
      "fn": "Combustible structure inside a noncombustible shell — the floors are fuel with a job.",
@@ -4771,8 +4751,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "void",
      "name": "Concealed void space",
-     "x": 200,
-     "y": 178,
+     "x": 384,
+     "y": 1152,
      "seg": "all",
      "why": "The hidden channels: between joists, inside walls, above ceilings.",
      "fn": "Type III's fire highway — fire runs the voids and shows up floors away from where it started.",
@@ -4784,8 +4764,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "cockloft",
      "name": "Cockloft",
-     "x": 200,
-     "y": 92,
+     "x": 1526,
+     "y": 1094,
      "seg": "all",
      "why": "The shallow void between top-floor ceiling and roof deck.",
      "fn": "A horizontal fire spreader for the whole top floor — pull ceilings early or chase it unit by unit.",
@@ -4797,8 +4777,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "party",
      "name": "Party / parapet wall",
-     "x": 340,
-     "y": 150,
+     "x": 1430,
+     "y": 115,
      "seg": "all",
      "why": "The shared wall between attached buildings.",
      "fn": "The exposure's only real defense — if it runs unbroken through the roof. Gaps at the cockloft are the classic failure.",
@@ -4810,8 +4790,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "joistpocket",
      "name": "Joist pocket",
-     "x": 108,
-     "y": 150,
+     "x": 104,
+     "y": 963,
      "seg": "all",
      "why": "The notch in the masonry where each joist end rests.",
      "fn": "The connection point of the whole floor system — fire here unbuilds floors quietly.",
@@ -4823,8 +4803,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "stairs3",
      "name": "Enclosed stair (in better examples)",
-     "x": 262,
-     "y": 205,
+     "x": 960,
+     "y": 1012,
      "seg": "all",
      "why": "The vertical artery, sometimes protected, often not in older stock.",
      "fn": "In ordinary construction the stair may be an open channel — treat its protection as a question, not a given.",
@@ -4836,8 +4816,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "storefront",
      "name": "Storefront / display front",
-     "x": 200,
-     "y": 245,
+     "x": 960,
+     "y": 817,
      "seg": "all",
      "why": "The glass face of the ground-floor occupancy.",
      "fn": "Ventilation and access in one — and a collapse and exposure face when the bulkhead and signage burn.",
@@ -4925,13 +4905,13 @@ export const LAB_PLUS: LabSlice = {
    "pairline": "Builds the construction knowledge the Firefighter interior-attack sheets and CFI Activity 11 (Verify Compliance with Construction Documents) test in person — identification here; the building itself is read on the fireground and the job site.",
    "jobskillsline": "Exam 66/67 have no practical component — certification is the written exam alone. What follows is job-skills practice for the work the credential certifies, not exam prep.",
    "blurb": "The old mill: massive wood members that char instead of failing fast. Its enemy is not the timber — it is what hides inside the walls.",
-   "vb": "0 0 400 300",
-   "art": "<rect x=\"60\" y=\"90\" width=\"280\" height=\"170\" fill=\"#F7F4EE\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M45 92 L200 30 L355 92 Z\" fill=\"#8A5A2B\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M60 150 H340 M60 205 H340\" stroke=\"#5A6570\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><rect x=\"110\" y=\"180\" width=\"36\" height=\"50\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"255\" y=\"180\" width=\"36\" height=\"50\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M200 92 V260\" stroke=\"#5A6570\" stroke-width=\"3\"/><path d=\"M85 260 H315\" stroke=\"#22262A\" stroke-width=\"5\"/><path d=\"M110 110 V250 M290 110 V250 M110 150 H290\" stroke=\"#8A5A2B\" stroke-width=\"7\"/>",
+   "vb": "0 0 1920 1280",
+   "art": "<!-- PLATE OF RECORD: Construction ID re-set (CD, Nov 9, 2026) — the photographic plate, Type IV, family v2, sha256 8f598ea1…, Eric sight-passed Nov 8, 2026 (family closed whole); QA cold read PASS whole (40/40 pins). The flat Nov 6 SVG retires whole. Pins per CD's audited map in the re-set delivery note. --><image href=\"/lab/scenes/construction-type-4.png\" x=\"0\" y=\"0\" width=\"1920\" height=\"1280\" preserveAspectRatio=\"none\" />",
    "segments": [
     {
      "id": "all",
      "name": "Whole building",
-     "box": "0 0 400 300"
+     "box": "0 0 1920 1280"
     }
    ],
    "modes": [
@@ -4946,8 +4926,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "column4",
      "name": "Heavy timber column",
-     "x": 110,
-     "y": 180,
+     "x": 374,
+     "y": 576,
      "seg": "all",
      "why": "A post you cannot wrap your arms around — solid, massive wood.",
      "fn": "Chars on the surface and keeps its strength in the core for a long time — mass is its fire rating.",
@@ -4959,8 +4939,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "girder",
      "name": "Timber girder / beam",
-     "x": 200,
-     "y": 150,
+     "x": 998,
+     "y": 147,
      "seg": "all",
      "why": "The horizontal giants carrying the floors.",
      "fn": "Same char logic as the columns — they outlast light framing by hours, not minutes.",
@@ -4972,8 +4952,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "deck4",
      "name": "Thick plank decking",
-     "x": 200,
-     "y": 118,
+     "x": 1075,
+     "y": 58,
      "seg": "all",
      "why": "Floors and roof of thick, tight planks — no concealed space by design.",
      "fn": "No voids to hide fire: what burns in a Type IV floor system burns in the open.",
@@ -4985,8 +4965,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "masonry4",
      "name": "Masonry exterior walls",
-     "x": 76,
-     "y": 205,
+     "x": 1442,
+     "y": 970,
      "seg": "all",
      "why": "Brick or stone shell around the timber frame.",
      "fn": "Noncombustible enclosure; the frame inside is self-supporting if the walls go.",
@@ -4998,8 +4978,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "connections",
      "name": "Cast-iron / steel connections",
-     "x": 290,
-     "y": 150,
+     "x": 298,
+     "y": 1018,
      "seg": "all",
      "why": "The plates, rods, and hangers joining timber to timber.",
      "fn": "The system's honest weak point: metal connectors heat, expand, and let go before the wood does.",
@@ -5011,8 +4991,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "shafts4",
      "name": "Unprotected shafts & openings",
-     "x": 200,
-     "y": 232,
+     "x": 931,
+     "y": 1062,
      "seg": "all",
      "why": "Belt shafts, chutes, and open stairs left from mill days.",
      "fn": "Vertical fire travel, gift-wrapped: old process openings connect floors the plans forgot.",
@@ -5024,8 +5004,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "selfsupport",
      "name": "Self-supporting frame",
-     "x": 340,
-     "y": 205,
+     "x": 1210,
+     "y": 614,
      "seg": "all",
      "why": "The frame stands on its own posts, not on the walls.",
      "fn": "Wall failure does not automatically drop the frame — and frame failure does not need the walls to go first.",
@@ -5037,8 +5017,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "finish",
      "name": "Exposed wood finish",
-     "x": 262,
-     "y": 232,
+     "x": 1565,
+     "y": 704,
      "seg": "all",
      "why": "No gypsum, no concealment — the structure is the finish.",
      "fn": "You can read the building's condition with your eyes: char depth is printed on every member.",
@@ -5126,13 +5106,13 @@ export const LAB_PLUS: LabSlice = {
    "pairline": "Builds the construction knowledge the Firefighter interior-attack sheets and CFI Activity 11 (Verify Compliance with Construction Documents) test in person — identification here; the building itself is read on the fireground and the job site.",
    "jobskillsline": "Exam 66/67 have no practical component — certification is the written exam alone. What follows is job-skills practice for the work the credential certifies, not exam prep.",
    "blurb": "The house itself: platform or balloon, truss or rafter. The most common building you will ever fight fire in — and the least forgiving of a slow read.",
-   "vb": "0 0 400 300",
-   "art": "<rect x=\"60\" y=\"90\" width=\"280\" height=\"170\" fill=\"#F3ead9\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M45 92 L200 30 L355 92 Z\" fill=\"#B08954\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M60 150 H340 M60 205 H340\" stroke=\"#5A6570\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><rect x=\"110\" y=\"180\" width=\"36\" height=\"50\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"255\" y=\"180\" width=\"36\" height=\"50\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M200 92 V260\" stroke=\"#5A6570\" stroke-width=\"3\"/><path d=\"M85 260 H315\" stroke=\"#22262A\" stroke-width=\"5\"/><path d=\"M95 105 V250 M150 105 V250 M205 105 V250 M260 105 V250 M315 105 V250 M95 130 H315\" stroke=\"#B08954\" stroke-width=\"4\"/>",
+   "vb": "0 0 1920 1280",
+   "art": "<!-- PLATE OF RECORD: Construction ID re-set (CD, Nov 9, 2026) — the photographic plate, Type V, family v2, sha256 4740a57f…, Eric sight-passed Nov 8, 2026 (family closed whole); QA cold read PASS whole (40/40 pins). The flat Nov 6 SVG retires whole. Pins per CD's audited map in the re-set delivery note. --><image href=\"/lab/scenes/construction-type-5.png\" x=\"0\" y=\"0\" width=\"1920\" height=\"1280\" preserveAspectRatio=\"none\" />",
    "segments": [
     {
      "id": "all",
      "name": "Whole building",
-     "box": "0 0 400 300"
+     "box": "0 0 1920 1280"
     }
    ],
    "modes": [
@@ -5147,8 +5127,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "studs",
      "name": "Wood studs",
-     "x": 150,
-     "y": 180,
+     "x": 1075,
+     "y": 422,
      "seg": "all",
      "why": "The 2× framing of the walls — structure and fuel in one.",
      "fn": "Carries the building and burns with it; a stud wall under fire is a structure on a timer.",
@@ -5160,8 +5140,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "balloon",
      "name": "Balloon-frame channel",
-     "x": 95,
-     "y": 150,
+     "x": 1503,
+     "y": 1139,
      "seg": "all",
      "why": "Continuous studs from sill to attic in old framing.",
      "fn": "An open chimney inside every exterior wall — the reason old houses light their attics from basement fires.",
@@ -5173,8 +5153,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "platform",
      "name": "Platform-frame break",
-     "x": 200,
-     "y": 130,
+     "x": 1344,
+     "y": 646,
      "seg": "all",
      "why": "Each floor its own platform — a built-in void break at every level.",
      "fn": "Modern framing stops void travel at each floor; fire must find another way up.",
@@ -5186,8 +5166,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "truss",
      "name": "Lightweight wood truss",
-     "x": 200,
-     "y": 62,
+     "x": 576,
+     "y": 128,
      "seg": "all",
      "why": "Engineered chords and webs joined by gusset plates.",
      "fn": "Spans far on little wood — and fails early and all at once when fire enters the truss void.",
@@ -5199,8 +5179,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "gusset",
      "name": "Gusset plate",
-     "x": 268,
-     "y": 62,
+     "x": 874,
+     "y": 173,
      "seg": "all",
      "why": "The toothed metal plate pressed into truss joints.",
      "fn": "Shallow teeth in thin wood: heat pops plates and the truss unbuilds itself joint by joint.",
@@ -5212,8 +5192,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "sheathing",
      "name": "Sheathing / siding",
-     "x": 340,
-     "y": 180,
+     "x": 228,
+     "y": 1110,
      "seg": "all",
      "why": "The skin over the studs — plywood, board, vinyl over foam.",
      "fn": "Exterior fire spread runs the skin: window-to-window lapping is a siding fire until it is a void fire.",
@@ -5225,8 +5205,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "attic5",
      "name": "Attic void",
-     "x": 200,
-     "y": 92,
+     "x": 1311,
+     "y": 284,
      "seg": "all",
      "why": "The open space over the top-floor ceiling.",
      "fn": "Every vertical path ends here; an involved attic over occupied rooms is a race you call early.",
@@ -5238,8 +5218,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "firestop",
      "name": "Fire blocking",
-     "x": 315,
-     "y": 220,
+     "x": 902,
+     "y": 973,
      "seg": "all",
      "why": "Blocks inside voids at floors and ceilings.",
      "fn": "The small wood that stops the big travel — missing or drilled-through blocking reopens the chimney.",
@@ -5326,13 +5306,13 @@ export const LAB_PLUS: LabSlice = {
    "pair": "SUBSTRATE",
    "pairline": "Builds tool knowledge for the Firefighter II pathway at family level — no specific FF-II tool sheet is enumerated in the Desk's verified inventory yet, so this pack claims knowledge only and names no sheet. The tools themselves are proven in the hand, at the station.",
    "blurb": "The irons and the hook: three tools, every part named. Forcible entry and overhaul start with knowing which end does what.",
-   "vb": "0 0 400 300",
-   "art": "<path d=\"M40 60 L150 60 L150 78 L40 78 Z\" fill=\"#E9E4D8\" stroke=\"#22262A\" stroke-width=\"2.5\"/><path d=\"M150 52 L196 60 L150 78 Z\" fill=\"#5A6570\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"30\" y=\"63\" width=\"12\" height=\"12\" fill=\"#B3271E\"/><path d=\"M60 78 L66 250\" stroke=\"#8A5A2B\" stroke-width=\"7\"/><path d=\"M250 50 L262 50 L262 240 L250 240 Z\" fill=\"#5A6570\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M262 60 L306 44 L310 56 L266 74 Z\" fill=\"#5A6570\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M262 84 L292 96 L288 108 L262 100 Z\" fill=\"#5A6570\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M356 40 L362 40 L362 250 L356 250 Z\" fill=\"#8A5A2B\" stroke-width=\"5\"/><path d=\"M362 44 L388 30 L392 40 L366 56 Z\" fill=\"#5A6570\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M362 70 q14 4 12 16\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"4\"/>",
+   "vb": "0 0 1920 1280",
+   "art": "<!-- PLATE OF RECORD: Label the Gear \u2014 Tools, PLATE v4 IRONS AND HALLIGAN OF RECORD (CD, Nov 9, 2026); PASSED AT ERIC'S SIGHT Nov 9, 2026, 20:55 PST behind QA's G-1 cold read PASS whole; sha256 0f01de94\u2026. The flat SVG retires whole. THE IRONS captioned on the face \u2014 the married axe + Halligan named as the job names them; the solo Halligan is tonight's pinpointed supply D, framed whole. Pins per CD's audited PIN MAP v4 in the plate build note (PIN PROOF v4 d86c0090\u2026). --><image href=\"/lab/scenes/gear-tools.png\" x=\"0\" y=\"0\" width=\"1920\" height=\"1280\" preserveAspectRatio=\"none\" />",
    "segments": [
     {
      "id": "all",
      "name": "All three tools",
-     "box": "0 0 400 300"
+     "box": "0 0 1920 1280"
     }
    ],
    "modes": [
@@ -5347,8 +5327,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "blade",
      "name": "Axe blade",
-     "x": 95,
-     "y": 69,
+     "x": 641,
+     "y": 218,
      "seg": "all",
      "why": "The cutting edge of the flat-head axe.",
      "fn": "Cuts, chops — and as the striking face's partner, drives the Halligan in the irons.",
@@ -5360,11 +5340,11 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "poll",
      "name": "Axe poll (flat head)",
-     "x": 36,
-     "y": 69,
+     "x": 518,
+     "y": 173,
      "seg": "all",
      "why": "The flat striking face opposite the blade.",
-     "fn": "The hammer of the irons: it drives the Halligan's fork and adze.",
+     "fn": "The hammer of the irons: it drives the Halligan's fork and ADZ.",
      "apply": {
       "q": "In the irons, which part strikes the Halligan?",
       "note": "The poll — the flat head. The blade never does the striking."
@@ -5373,8 +5353,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "axehandle",
      "name": "Axe handle",
-     "x": 63,
-     "y": 160,
+     "x": 336,
+     "y": 707,
      "seg": "all",
      "why": "Fiberglass or wood, the lever you swing.",
      "fn": "Length is leverage; a cracked handle under load is a failure announced in advance.",
@@ -5385,25 +5365,25 @@ export const LAB_PLUS: LabSlice = {
     },
     {
      "id": "adz",
-     "name": "Halligan adze",
-     "x": 288,
-     "y": 50,
+     "name": "Halligan ADZ",
+     "x": 1304,
+     "y": 362,
      "seg": "all",
      "why": "The right-angle blade at the Halligan's top.",
      "fn": "Pries, gaps doors, and sets the tool — swung into a jamb it opens the purchase for the fork.",
      "apply": {
       "q": "Door is tight in the frame, no gap for the fork. First move?",
-      "note": "Set the adze to create the gap, then work the fork into it."
+      "note": "Set the ADZ to create the gap, then work the fork into it."
      }
     },
     {
      "id": "fork",
      "name": "Halligan fork",
-     "x": 277,
-     "y": 96,
+     "x": 916,
+     "y": 931,
      "seg": "all",
      "why": "The split, beveled end at the bottom.",
-     "fn": "Goes into the gap the adze made; crotch depth and bevel decide how it bites locks and jambs.",
+     "fn": "Goes into the gap the ADZ made; crotch depth and bevel decide how it bites locks and jambs.",
      "apply": {
       "q": "The fork slips off the jamb twice. Likely cause?",
       "note": "It isn't set deep enough or the bevel faces wrong — reset it past the jamb before you pry."
@@ -5412,10 +5392,10 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "bar",
      "name": "Halligan bar (shaft)",
-     "x": 256,
-     "y": 150,
+     "x": 1142,
+     "y": 639,
      "seg": "all",
-     "why": "The steel bar between adze/pike and fork.",
+     "why": "The steel bar between ADZ/pike and fork.",
      "fn": "Your lever arm — length here is prying power there.",
      "apply": {
       "q": "Why is the Halligan pried with steady pressure, not bounced?",
@@ -5425,21 +5405,21 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "pike",
      "name": "Halligan pike",
-     "x": 262,
-     "y": 55,
+     "x": 1233,
+     "y": 378,
      "seg": "all",
-     "why": "The tapered point beside the adze.",
-     "fn": "Pierces, punches lock cylinders' housings, and starts holes where the adze can't bite.",
+     "why": "The tapered point beside the ADZ.",
+     "fn": "Pierces, punches lock cylinders' housings, and starts holes where the ADZ can't bite.",
      "apply": {
       "q": "A padlock hasp needs a purchase point started. Tool part?",
-      "note": "The pike — it starts what the fork and adze then work."
+      "note": "The pike — it starts what the fork and ADZ then work."
      }
     },
     {
      "id": "hook",
      "name": "Pike pole hook",
-     "x": 377,
-     "y": 38,
+     "x": 1642,
+     "y": 140,
      "seg": "all",
      "why": "The steel hook at the pole's business end.",
      "fn": "Pulls ceiling, opens walls, drags material — reach translated into work.",
@@ -5451,8 +5431,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "pole",
      "name": "Pike pole shaft",
-     "x": 359,
-     "y": 150,
+     "x": 1678,
+     "y": 695,
      "seg": "all",
      "why": "Six to twelve feet of reach.",
      "fn": "Length picks the job: short poles inside, long poles for high ceilings and roofs.",
@@ -5464,8 +5444,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "buttend",
      "name": "Butt end (pike pole)",
-     "x": 359,
-     "y": 246,
+     "x": 1678,
+     "y": 1130,
      "seg": "all",
      "why": "The plain end opposite the hook.",
      "fn": "Pushes material, sounds floors, and is the end that stays in your hands — know which end you hold.",
@@ -5492,12 +5472,12 @@ export const LAB_PLUS: LabSlice = {
      "q": "The fork won't bite the jamb. The fix sequence is:",
      "o": [
       "Pry harder",
-      "Use the adze to open a gap, then set the fork deep",
+      "Use the ADZ to open a gap, then set the fork deep",
       "Switch to the pike pole",
       "Strike the door with the poll"
      ],
      "a": 1,
-     "n": "Adze makes the gap; fork works the gap.",
+     "n": "ADZ makes the gap; fork works the gap.",
      "app": true
     },
     {
@@ -5528,12 +5508,12 @@ export const LAB_PLUS: LabSlice = {
      "q": "The Halligan's three working ends are:",
      "o": [
       "Blade, poll, hook",
-      "Adze, fork, pike",
+      "ADZ, fork, pike",
       "Fork, shaft, grip",
-      "Adze, blade, fork"
+      "ADZ, blade, fork"
      ],
      "a": 1,
-     "n": "Adze, fork, pike — one bar, three arguments with a door.",
+     "n": "ADZ, fork, pike — one bar, three arguments with a door.",
      "app": true
     }
    ],
@@ -5552,13 +5532,13 @@ export const LAB_PLUS: LabSlice = {
    "pair": "SUBSTRATE",
    "pairline": "Builds the systems knowledge the EMT Assessment—Medical and Assessment—Trauma stations test hands-on — the map here; the assessment itself is proven on a patient, with an evaluator.",
    "blurb": "Ten systems, one body, EMT scope: what each system does, and the failure you will actually meet in the field.",
-   "vb": "0 0 400 300",
-   "art": "<circle cx=\"200\" cy=\"42\" r=\"26\" fill=\"#E9E4D8\" stroke=\"#22262A\" stroke-width=\"2.5\"/><path d=\"M200 68 V210 M200 92 L130 130 M200 92 L270 130 M200 210 L160 282 M200 210 L240 282\" stroke=\"#22262A\" stroke-width=\"4\"/><circle cx=\"200\" cy=\"128\" r=\"17\" fill=\"#fff\" stroke=\"#B3271E\" stroke-width=\"2.5\"/><path d=\"M168 104 q32 -14 64 0 M172 160 q28 12 56 0\" fill=\"none\" stroke=\"#2563EB\" stroke-width=\"3\"/><rect x=\"182\" y=\"168\" width=\"36\" height=\"26\" rx=\"6\" fill=\"#E8E2D4\" stroke=\"#5A6570\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"86\" r=\"6\" fill=\"#B3271E\"/>",
+   "vb": "0 0 1280 1920",
+   "art": "<!-- PLATE OF RECORD: Anatomy Lab — Body Systems Overview (CD, Nov 9, 2026); QA G-1 PASS; sha256 062efa15…. The flat SVG retires whole. Pins per CD's audited map in the plate build note. --><image href=\"/lab/scenes/anatomy-body-systems.png\" x=\"0\" y=\"0\" width=\"1280\" height=\"1920\" preserveAspectRatio=\"none\" />",
    "segments": [
     {
      "id": "all",
      "name": "Whole body",
-     "box": "0 0 400 300"
+     "box": "0 0 1280 1920"
     }
    ],
    "modes": [
@@ -5573,8 +5553,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "nervous",
      "name": "Nervous system",
-     "x": 200,
-     "y": 42,
+     "x": 640,
+     "y": 221,
      "seg": "all",
      "why": "Brain, cord, and nerves — command and sensation.",
      "fn": "Controls everything else; its failures present as altered mentation, weakness, and unequal pupils.",
@@ -5586,8 +5566,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "cardio",
      "name": "Cardiovascular system",
-     "x": 200,
-     "y": 128,
+     "x": 640,
+     "y": 970,
      "seg": "all",
      "why": "Heart and vessels — the pump and the plumbing.",
      "fn": "Moves oxygen and fuel to tissue; its failure is shock, in every flavor.",
@@ -5599,8 +5579,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "resp",
      "name": "Respiratory system",
-     "x": 200,
-     "y": 106,
+     "x": 429,
+     "y": 912,
      "seg": "all",
      "why": "Airway, lungs, and the muscles of breathing.",
      "fn": "Loads oxygen and unloads CO2; its failure starves every other system in minutes.",
@@ -5612,8 +5592,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "musculo",
      "name": "Musculoskeletal system",
-     "x": 148,
-     "y": 240,
+     "x": 218,
+     "y": 1152,
      "seg": "all",
      "why": "Bones, muscles, joints — structure and movement.",
      "fn": "Protects, supports, and moves; its injuries bleed more than they look, femur first.",
@@ -5625,8 +5605,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "digest",
      "name": "Digestive system",
-     "x": 200,
-     "y": 181,
+     "x": 640,
+     "y": 1622,
      "seg": "all",
      "why": "The tract from mouth to intestines.",
      "fn": "Fuel processing on a slow clock — its field emergencies are bleeding, pain, and obstruction.",
@@ -5638,8 +5618,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "urinary",
      "name": "Urinary system",
-     "x": 186,
-     "y": 181,
+     "x": 390,
+     "y": 1411,
      "seg": "all",
      "why": "Kidneys and bladder — filtration and waste.",
      "fn": "Balances fluids and clears waste; its output is a perfusion report card.",
@@ -5651,8 +5631,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "endo",
      "name": "Endocrine system",
-     "x": 200,
-     "y": 86,
+     "x": 640,
+     "y": 605,
      "seg": "all",
      "why": "Hormone glands — the slow chemical command net.",
      "fn": "Regulates metabolism and sugar; its classic field emergency is the diabetic whose glucose is wrong.",
@@ -5664,8 +5644,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "immune",
      "name": "Immune / lymphatic system",
-     "x": 236,
-     "y": 160,
+     "x": 915,
+     "y": 883,
      "seg": "all",
      "why": "Defense cells and lymph — the body's security service.",
      "fn": "Fights infection; its overreaction is anaphylaxis — the emergency where it tries to kill the patient.",
@@ -5677,8 +5657,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "integ",
      "name": "Integumentary system (skin)",
-     "x": 268,
-     "y": 128,
+     "x": 256,
+     "y": 714,
      "seg": "all",
      "why": "Skin — barrier, radiator, and sensor.",
      "fn": "Protects and thermoregulates; in assessment it is the billboard: color, temperature, moisture.",
@@ -5690,8 +5670,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "repro",
      "name": "Reproductive system",
-     "x": 214,
-     "y": 196,
+     "x": 640,
+     "y": 1834,
      "seg": "all",
      "why": "The organs of reproduction and childbearing.",
      "fn": "Its field emergencies are obstetric: labor, delivery complications, and gynecologic bleeding.",
@@ -5778,13 +5758,13 @@ export const LAB_PLUS: LabSlice = {
    "pair": "SUBSTRATE",
    "pairline": "Builds waveform knowledge for the EMT BVM Ventilation and Assessment—Medical stations. No separate capnography station is claimed — this pack teaches the trace those stations' ventilation work produces.",
    "blurb": "One breath, drawn as a line: the phases of the capnography waveform, and the shark-fin that means the airway is fighting back.",
-   "vb": "0 0 400 300",
-   "art": "<path d=\"M20 220 H90 L120 120 L150 118 L300 96 L330 220 H380\" fill=\"none\" stroke=\"#2563EB\" stroke-width=\"4\"/><path d=\"M20 220 H380\" stroke=\"#5A6570\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"330\" cy=\"150\" r=\"4\" fill=\"#B3271E\"/><path d=\"M300 96 q40 -14 52 10 q6 14 -6 22\" fill=\"none\" stroke=\"#B3271E\" stroke-width=\"3\"/>",
+   "vb": "0 0 1920 1280",
+   "art": "<!-- PLATE OF RECORD: Anatomy Lab — Capnography RE-SET (CD, Nov 9, 2026); QA fresh G-1 PASS; the struck schematic (02bca31b) never seats; sha256 846a2ed8…. The flat SVG retires whole. Pins per CD's audited map in the plate build note. --><image href=\"/lab/scenes/anatomy-capnography.png\" x=\"0\" y=\"0\" width=\"1920\" height=\"1280\" preserveAspectRatio=\"none\" />",
    "segments": [
     {
      "id": "all",
      "name": "One breath",
-     "box": "0 0 400 300"
+     "box": "0 0 1920 1280"
     }
    ],
    "modes": [
@@ -5799,8 +5779,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "baseline",
      "name": "Baseline (Phase 0)",
-     "x": 55,
-     "y": 220,
+     "x": 330,
+     "y": 695,
      "seg": "all",
      "why": "The flat line between breaths — inhalation, fresh gas, near-zero CO2.",
      "fn": "Should return to zero; a baseline that won't is rebreathing or a valve problem.",
@@ -5812,8 +5792,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "upstroke",
      "name": "Expiratory upstroke (Phase I→II)",
-     "x": 105,
-     "y": 170,
+     "x": 422,
+     "y": 564,
      "seg": "all",
      "why": "The steep rise as exhalation begins and CO2-rich gas arrives.",
      "fn": "Dead-space gas first, then alveolar gas — the rise should be sharp in a healthy airway.",
@@ -5825,8 +5805,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "plateau",
      "name": "Alveolar plateau (Phase III start)",
-     "x": 225,
-     "y": 106,
+     "x": 499,
+     "y": 445,
      "seg": "all",
      "why": "The near-flat top as alveolar gas empties.",
      "fn": "Its slight rise is normal; its end-point number is the EtCO2 you chart.",
@@ -5838,8 +5818,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "etco2",
      "name": "End-tidal point (EtCO2)",
-     "x": 300,
-     "y": 96,
+     "x": 1010,
+     "y": 415,
      "seg": "all",
      "why": "The peak at the very end of exhalation.",
      "fn": "The number that tracks ventilation and perfusion: normal roughly 35–45 mmHg.",
@@ -5851,8 +5831,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "downstroke",
      "name": "Inspiratory downstroke (Phase IV)",
-     "x": 330,
-     "y": 150,
+     "x": 1050,
+     "y": 556,
      "seg": "all",
      "why": "The sharp fall as the next breath begins.",
      "fn": "Fresh gas washes the sensor; a slow downstroke suggests a sampling or valve problem.",
@@ -5864,8 +5844,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "sharkfin",
      "name": "Shark-fin waveform",
-     "x": 352,
-     "y": 108,
+     "x": 789,
+     "y": 748,
      "seg": "all",
      "why": "No plateau at all — the trace climbs in a fin.",
      "fn": "The obstruction signature: bronchospasm (asthma/COPD) slowing exhalation so the breath ends before the plateau forms.",
@@ -5877,8 +5857,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "absent",
      "name": "Absent waveform",
-     "x": 370,
-     "y": 220,
+     "x": 1250,
+     "y": 895,
      "seg": "all",
      "why": "Flat line where a trace should live.",
      "fn": "No exhaled CO2 detected: apnea, dislodged tube, or no perfusion — the most urgent shape there is.",
@@ -5890,8 +5870,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "curare",
      "name": "Plateau notch ('curare cleft')",
-     "x": 262,
-     "y": 100,
+     "x": 599,
+     "y": 454,
      "seg": "all",
      "why": "A dip in the plateau as the patient tries to breathe over the ventilator.",
      "fn": "Spontaneous effort breaking through — in a paralyzed patient it means the blockade is wearing off.",
@@ -6218,7 +6198,7 @@ export const LAB_PLUS: LabSlice = {
      "y": 92
     }
    ],
-   "art": "<rect x=\"18\" y=\"18\" width=\"364\" height=\"224\" fill=\"none\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M18 120 H168 M168 120 V178 M168 178 H382 M262 178 V120 M262 120 H382\" stroke=\"#22262A\" stroke-width=\"2\" fill=\"none\"/><path d=\"M104 52 L156 116\" stroke=\"#5A6570\" stroke-width=\"3\"/><path d=\"M116 66 L138 94 M126 80 L148 106\" stroke=\"#5A6570\" stroke-width=\"2\"/>",
+   "art": "<rect x=\"18\" y=\"18\" width=\"364\" height=\"224\" fill=\"none\" stroke=\"#0D0E11\" stroke-width=\"3\"/><path d=\"M18 120 H168 M168 120 V178 M168 178 H382 M262 178 V120 M262 120 H382\" stroke=\"#0D0E11\" stroke-width=\"2\" fill=\"none\"/><path d=\"M104 52 L156 116\" stroke=\"#5A6570\" stroke-width=\"3\"/><path d=\"M116 66 L138 94 M126 80 L148 106\" stroke=\"#5A6570\" stroke-width=\"2\"/>",
    "legs": [
     {
      "a": "door",
@@ -6381,7 +6361,7 @@ export const LAB_PLUS: LabSlice = {
      "y": 62
     }
    ],
-   "art": "<rect x=\"18\" y=\"18\" width=\"364\" height=\"224\" fill=\"none\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M72 178 V78 M72 78 H168 M168 78 V178 M168 178 H382 M242 178 V96 M242 96 H382 M306 178 V242\" stroke=\"#22262A\" stroke-width=\"2\" fill=\"none\"/>",
+   "art": "<rect x=\"18\" y=\"18\" width=\"364\" height=\"224\" fill=\"none\" stroke=\"#0D0E11\" stroke-width=\"3\"/><path d=\"M72 178 V78 M72 78 H168 M168 78 V178 M168 178 H382 M242 178 V96 M242 96 H382 M306 178 V242\" stroke=\"#0D0E11\" stroke-width=\"2\" fill=\"none\"/>",
    "legs": [
     {
      "a": "door",
@@ -6503,7 +6483,7 @@ export const LAB_PLUS: LabSlice = {
    "jobskillsline": "Exam 66/67 have no practical component — certification is the written exam alone. What follows is job-skills practice for the work the credential certifies, not exam prep.",
    "blurb": "A small assembly space, four rooms, and a plan with planted findings. Learn mode names every egress component; Find mode sends you hunting, room by room — every finding resolves with its citation.",
    "vb": "0 0 400 300",
-   "art": "<rect x=\"20\" y=\"20\" width=\"360\" height=\"260\" fill=\"#F7F4EE\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M20 150 H380 M200 20 V150 M200 150 V280\" stroke=\"#22262A\" stroke-width=\"2.5\"/><rect x=\"86\" y=\"66\" width=\"28\" height=\"46\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/><rect x=\"286\" y=\"66\" width=\"28\" height=\"46\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/><rect x=\"86\" y=\"196\" width=\"28\" height=\"46\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/><rect x=\"286\" y=\"196\" width=\"28\" height=\"46\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/><path d=\"M186 150 v-26 M214 150 v-26\" stroke=\"#B3271E\" stroke-width=\"3\"/>",
+   "art": "<!-- PLATE OF RECORD: Plan Review — Small Assembly Occupancy (A-3), plan-sheet RESTYLE (CD, Nov 9, 2026); QA G-1 cold read PASS (geometry byte-true to the authored diagram); sha256 89c48488…. The authored flat diagram retires as the face; its geometry is byte-true in this sheet and every find/zone seat stands unchanged. vb stands 0 0 400 300 (the sheet is the vb at 4x). --><image href=\"/lab/scenes/plan-review-1.png\" x=\"0\" y=\"0\" width=\"400\" height=\"300\" preserveAspectRatio=\"none\" />",
    "segments": [
     {
      "id": "hall",
@@ -6692,7 +6672,7 @@ export const LAB_PLUS: LabSlice = {
    "jobskillsline": "Exam 66/67 have no practical component — certification is the written exam alone. What follows is job-skills practice for the work the credential certifies, not exam prep.",
    "blurb": "A retail unit in a strip: stockroom, sales floor, and an office — with findings planted in the egress path and the paperwork the plan carries.",
    "vb": "0 0 400 300",
-   "art": "<rect x=\"20\" y=\"20\" width=\"360\" height=\"260\" fill=\"#F7F4EE\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M20 110 H380 M140 110 V280 M260 110 V280\" stroke=\"#22262A\" stroke-width=\"2.5\"/><rect x=\"66\" y=\"46\" width=\"28\" height=\"40\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/><rect x=\"306\" y=\"46\" width=\"28\" height=\"40\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/><rect x=\"186\" y=\"180\" width=\"28\" height=\"46\" fill=\"#fff\" stroke=\"#5A6570\" stroke-width=\"2\"/>",
+   "art": "<!-- PLATE OF RECORD: Plan Review — Mercantile Strip Unit (M), plan-sheet RESTYLE (CD, Nov 9, 2026); QA G-1 cold read PASS (geometry byte-true to the authored diagram); sha256 50beb9c6…. The authored flat diagram retires as the face; its geometry is byte-true in this sheet and every find/zone seat stands unchanged. vb stands 0 0 400 300 (the sheet is the vb at 4x). --><image href=\"/lab/scenes/plan-review-2.png\" x=\"0\" y=\"0\" width=\"400\" height=\"300\" preserveAspectRatio=\"none\" />",
    "segments": [
     {
      "id": "sales",
@@ -7064,25 +7044,25 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "A",
      "name": "Side A — front",
-     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#22262A\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M286 196 q8 -18 4 -30 q12 10 12 22 q10 -12 6 -24 q14 16 8 32 q-14 8 -30 0 Z\" fill=\"#E39B2D\" stroke=\"#B3271E\" stroke-width=\"2\"/>",
+     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#0D0E11\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#0D0E11\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><path d=\"M286 196 q8 -18 4 -30 q12 10 12 22 q10 -12 6 -24 q14 16 8 32 q-14 8 -30 0 Z\" fill=\"#E39B2D\" stroke=\"#B3271E\" stroke-width=\"2\"/>",
      "obs": "Flames showing from the front window nearest the garage side. Driveway clear; one car in it, close to the garage door."
     },
     {
      "id": "B",
      "name": "Side B — right",
-     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#22262A\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M292 150 q10 -22 26 -26 M306 152 q12 -18 26 -20\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0.8\"/>",
+     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#0D0E11\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#0D0E11\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><path d=\"M292 150 q10 -22 26 -26 M306 152 q12 -18 26 -20\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0.8\"/>",
      "obs": "Smoke from the eaves on the bedroom end. Windows closed; a child's bicycle under one window."
     },
     {
      "id": "C",
      "name": "Side C — rear",
-     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#22262A\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M292 150 q10 -22 26 -26 M306 152 q12 -18 26 -20\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0.8\"/>",
+     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#0D0E11\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#0D0E11\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><path d=\"M292 150 q10 -22 26 -26 M306 152 q12 -18 26 -20\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0.8\"/>",
      "obs": "Light smoke from a rear window. Rear door to the kitchen, closed."
     },
     {
      "id": "D",
      "name": "Side D — garage side",
-     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#22262A\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#22262A\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#22262A\" stroke-width=\"2\"/><path d=\"M60 118 q30 -18 60 -4 q28 -16 55 -2 q30 -14 55 0 q26 -12 50 2 q24 -8 40 4\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"0.75\"/><path d=\"M52 170 h70 M52 196 h70 M52 222 h70\" stroke=\"#B3271E\" stroke-width=\"3\"/>",
+     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#0D0E11\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#0D0E11\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><path d=\"M60 118 q30 -18 60 -4 q28 -16 55 -2 q30 -14 55 0 q26 -12 50 2 q24 -8 40 4\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"0.75\"/><path d=\"M52 170 h70 M52 196 h70 M52 222 h70\" stroke=\"#B3271E\" stroke-width=\"3\"/>",
      "obs": "Smoke pushing under and around the closed garage door; the door is discolored and hot to the back of the hand at the top. Solvent and fuel storage is the garage's ordinary cargo."
     }
    ],
@@ -7326,7 +7306,7 @@ export const LAB_PLUS: LabSlice = {
    "provenance": {
     "authority": "AAOS, 12th ed. — Allergic reactions / anaphylaxis, respiratory emergencies; National EMS Scope of Practice Model — EMT (epinephrine auto-injector; assist with a prescribed inhaled bronchodilator); AHA Guidelines (2025) — anaphylaxis",
     "source": "The FG-23 drug table (build record, Oct 21, 2026) — seven cards on one spine, each card's source line printed in the data; rounds authored from the cards, truths checkable against them",
-    "closers": "Not a closer set — decision rounds with checkable truths authored from the FG-23 drug table; UNTRACED to a bank key, held under Eric's reserved FG-23 accuracy pass on the table (see jumpkit1)"
+    "closers": "Not a closer set — decision rounds with checkable truths authored from the FG-23 drug table; UNTRACED to a bank key — the table passed Eric's FG-23 accuracy pass (see jumpkit1); pass: eric-approved in the data"
    }
   },
   {
@@ -7472,7 +7452,7 @@ export const LAB_PLUS: LabSlice = {
    "provenance": {
     "authority": "AAOS, 12th ed. — Endocrine emergencies, toxicology; National EMS Scope of Practice Model — EMT (oral glucose; naloxone intranasal / auto-injector); AHA Guidelines (2025) — opioid emergency (mirrors the live bank, emt-029 / emt-074)",
     "source": "The FG-23 drug table (build record, Oct 21, 2026) — seven cards on one spine, each card's source line printed in the data; rounds authored from the cards, truths checkable against them",
-    "closers": "Not a closer set — decision rounds with checkable truths authored from the FG-23 drug table; UNTRACED to a bank key, held under Eric's reserved FG-23 accuracy pass on the table (see jumpkit1)"
+    "closers": "Not a closer set — decision rounds with checkable truths authored from the FG-23 drug table; UNTRACED to a bank key — the table passed Eric's FG-23 accuracy pass (see jumpkit1); pass: eric-approved in the data"
    }
   }
  ],

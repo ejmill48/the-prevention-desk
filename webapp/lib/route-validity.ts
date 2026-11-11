@@ -171,7 +171,12 @@ const STATIC_SIBLINGS: Record<string, Set<string>> = {
   // LAUNCH_HIDDEN_LAB, and the guard must not rewrite them
   // to the branded 404 either — withheld is a face, not a
   // missing route.
-  lab: new Set(["casebook", "clear-path", "code-chase", "crew-shift", "erg-walk", "fix-the-work", "game-deposits", "incident-commander", "kit-check", "mark-stem", "name-that-knot", "pump-panel", "red-tag", "right-hospital", "rookie-hose", "rookie-scba", "size-up", "studio", "technician-walk", "voice-drills", "word-games"]),
+  // Fire & Rescue's hub (fire-rescue) registered Nov 10, 2026 in
+  // the Stage 2 build that adds it, on the same precedent: its
+  // static page renders the honest withheld face while its id
+  // stands in LAUNCH_HIDDEN_FR, and the guard must not rewrite
+  // it to the branded 404 either.
+  lab: new Set(["casebook", "clear-path", "code-chase", "crew-shift", "erg-walk", "fire-rescue", "fix-the-work", "game-deposits", "incident-commander", "kit-check", "mark-stem", "name-that-knot", "pump-panel", "red-tag", "right-hospital", "rookie-hose", "rookie-scba", "size-up", "studio", "technician-walk", "voice-drills", "word-games"]),
   // store: the family doors pages (Nov 7, 2026 — the families
   // move behind their doors): real static routes under the
   // [group] family's prefix, never [group] values — the same

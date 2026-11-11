@@ -12,10 +12,17 @@
  * parent's rights is a NEW VERSION and a re-consent trigger
  * (design §3.5) — never an edit in place.
  *
- * COPY STATUS: DRAFT for Eric's pass at the seat. These words are
- * member-facing copy of consequence; they ship only on his tap.
- * The flow that renders them sits behind the launch gate posture
- * (no exemption), like the rest of the estate.
+ * COPY STATUS: v1 shipped Oct 26, 2026. v2 — the Condense Law
+ * condense (CD draft, Nov 6, 2026; PLI fact-retention PASS 15/15,
+ * affirmation statement byte-untouched) — was PASSED by Eric
+ * Nov 7, 2026 and is the text below. The v2 act is this version
+ * bump + the condensed sections together, through the design's
+ * own re-consent mechanics (§3.5): records stamped under v1 keep
+ * proving the v1 words by their stored hash; affirming under v2
+ * moves a live record's version, hash, and consent timestamp to
+ * the new words, and receipts minted under v1 go stale until
+ * re-issued. The flow that renders them sits behind the launch
+ * gate posture (no exemption), like the rest of the estate.
  *
  * LANGUAGE DISCIPLINE (Stage 1 audit, must-not-assume #3): this
  * notice states the MECHANISM and the parent's rights — facts about
@@ -38,7 +45,7 @@
  * ruling — no counsel for v1) is the named source that settles it.
  */
 
-export const NOTICE_VERSION = "JFA-NOTICE-2026-10-26-v1";
+export const NOTICE_VERSION = "JFA-NOTICE-2026-10-26-v2";
 
 /** DP-9 design figure — see header. UNCONFIRMED pending §2.5.5. */
 export const CLOSED_CONSENT_RETENTION_YEARS = 3;
@@ -70,7 +77,7 @@ export const NOTICE_SECTIONS: NoticeSection[] = [
     id: "what-a-profile-is",
     heading: "What a Junior Fire Academy profile is",
     paragraphs: [
-      "A profile is a name, an age band, and a picture character for one child, kept on your family's own device, so the games, lessons, and Passport stamps in Kids Corner belong to that child on that device.",
+      "A profile is a first name or nickname, an age band, and a picture character for one child, kept on your family's own device — so the games, lessons, and Passport stamps in Kids Corner belong to that child on that device.",
       "A profile is not an account. It opens no door anywhere else, it cannot buy anything, and it proves nothing to any computer but yours.",
     ],
   },
@@ -78,9 +85,9 @@ export const NOTICE_SECTIONS: NoticeSection[] = [
     id: "what-it-holds",
     heading: "Exactly what a profile holds",
     paragraphs: [
-      "On the device only, a profile holds: a first name or nickname you type (please don't use a full name), the age band you choose (3–5, 6–8, or 9–12 — a band, never a birth date), the cast character your child picks as their picture, the month and year the profile was made, and the grown-up gate PIN, stored only as a scrambled check value.",
-      "It also holds progress on that device: which games and lessons were finished, Passport stamps, the escape plan your family drew, and coloring pages your child filled in. Lesson answers are never kept. There are no scores, no times, and nothing is ranked or compared.",
-      "Nothing else. No birth date, no last name, no email or contact for your child, no photo, no voice, no school, no address, no free-text writing of any kind.",
+      "On the device only: the first name or nickname you type (please don't use a full name) · the age band you choose (a band, never a birth date) · the cast character your child picks · the month and year the profile was made · the grown-up gate PIN, stored only as a scrambled check value · and progress on that device — games and lessons finished, Passport stamps, the escape plan your family drew, coloring pages your child filled in.",
+      "Lesson answers are never kept. There are no scores, no times, and nothing is ranked or compared.",
+      "Nothing else: no birth date, no last name, no email or contact for your child, no photo, no voice, no school, no address, no free-text writing of any kind.",
     ],
   },
   {
@@ -88,23 +95,24 @@ export const NOTICE_SECTIONS: NoticeSection[] = [
     heading: "Where it lives — and what The Prevention Desk receives",
     paragraphs: [
       "All of it lives in the browser storage of the device where you make the profile. None of it is sent to The Prevention Desk — not the name, not the band, not the progress, not the artwork. Our servers never hold any of it, so there is nothing about your child for us to lose, share, or sell. We don't.",
-      "The one record we do keep is about you, the parent: that you consented, when, by which method, and which version of this notice you agreed to. It holds nothing about your child — no name, no age, no band, no profile. The consent screen shows you that record after you consent, and it is the only new record this creates anywhere.",
+      "The one record we do keep is about you, the parent: that you consented, when, by which method, and which version of this notice you agreed to. It holds nothing about your child. You see that record on the consent screen after you consent — it is the only new record this creates anywhere.",
     ],
   },
   {
     id: "your-rights",
     heading: "Your rights as the parent",
     paragraphs: [
-      "Everything a profile holds is on your device, readable in full through the grown-up gate at any time — there is no hidden copy anywhere to request.",
-      "You may delete a profile and everything in it, on the device, in one act, at any time, without asking anyone. You may also withdraw your consent itself — from your account, or from the manage link in your confirmation email if you consented by email. Withdrawing consent stops any new profile or new device from being enabled under it, everywhere.",
-      "One honest limit: we cannot reach into your family's device and erase what's on it, because we never held it. If you withdraw consent from a different device than your child's, the profiles on your child's device are still yours to delete there — the grown-up gate on that device is where that happens, and it takes one act.",
+      "Everything a profile holds is on your device, readable in full through the grown-up gate at any time. There is no hidden copy anywhere to request.",
+      "Delete a profile and everything in it on the device, in one act, at any time, without asking anyone.",
+      "You may also withdraw your consent itself — from your account, or from the manage link in your confirmation email. Withdrawing stops any new profile or new device from being enabled under it, everywhere.",
+      "One honest limit: we cannot reach into your family's device and erase what's on it, because we never held it. Profiles on a child's device are deleted on that device, at its grown-up gate, in one act.",
     ],
   },
   {
     id: "device-loss",
     heading: "If the device is lost or cleared",
     paragraphs: [
-      "Because profiles live only on the device, a lost device, a cleared browser, or a new phone takes every profile, stamp, plan, and picture with it — permanently. We cannot restore what we never held, and there is no backup, no sync, and no export in this version of the Academy. The certificate and Passport can be earned and printed again, and that is all. This is the price of collecting nothing, stated here where you decide, not in fine print.",
+      "A lost device, a cleared browser, or a new phone takes every profile, stamp, plan, and picture with it — permanently. We cannot restore what we never held: no backup, no sync, no export in this version of the Academy. The certificate and Passport can be earned and printed again, and that is all. This is the price of collecting nothing, stated here where you decide, not in fine print.",
     ],
   },
   {
@@ -120,7 +128,7 @@ export const NOTICE_SECTIONS: NoticeSection[] = [
     id: "changes",
     heading: "If this notice changes",
     paragraphs: [
-      "If we ever change what a profile holds, where it lives, or your rights, that is a new version of this notice. A new version must be agreed to before any new profile is created or any new device is enabled under it. Profiles already on your device are your data on your device; the new words govern from your next agreement, and the change is shown at the grown-up gate.",
+      "If we ever change what a profile holds, where it lives, or your rights, that is a new version of this notice, agreed to before any new profile is created or any new device is enabled under it. Profiles already on your device are your data on your device; the new words govern from your next agreement, and the change is shown at the grown-up gate.",
       "Consent to a profile is not consent to anything else. Anything beyond what this notice describes needs a fresh consent of its own.",
     ],
   },

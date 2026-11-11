@@ -5,8 +5,8 @@
  *
  * WHAT THIS FILE IS: the band model made mechanical. Four bands —
  * A · Little Explorers (3–5) · B · Junior Firefighters (6–8) ·
- * C · Safety Cadets (9–12) inside the room, and D · Future
- * Responders (13–15), which is NOT in the room at all: Ruling B-1
+ * C · Safety Cadets (9–12) inside the room, and D · Fire
+ * Cadets (13–15), which is NOT in the room at all: Ruling B-1
  * (Eric, Oct 23, 2026) placed 13–15 on the adult-side bridge,
  * permanently. Every Academy content item carries its band set
  * here (CONTENT_BANDS), transcribed from the design's §2.2
@@ -80,11 +80,11 @@ export const KIDS_BANDS: KidsBandDef[] = [
   },
   {
     id: "D",
-    name: "Future Responders",
+    name: "Fire/EMS Cadets",
     ages: "Ages 13–15",
     inRoom: false,
     blurb:
-      "Not a Kids Corner band. Teenagers hold their own standard Desk account on the adult side — no junior profile, nothing carried over.",
+      "Not a Kids Corner band. Teenagers hold their own teen account on the adult side — it opens at signup, and a parent is told it is open. No junior profile, nothing carried over.",
   },
 ];
 
@@ -186,7 +186,7 @@ export interface KidsContentBand {
 }
 
 const ALL: KidsRoomBandId[] = ["A", "B", "C"];
-const R = "/start-here/kids-corner";
+const R = "/kids-corner";
 
 export const CONTENT_BANDS: KidsContentBand[] = [
   /* The room itself and its hubs */
@@ -215,12 +215,18 @@ export const CONTENT_BANDS: KidsContentBand[] = [
   { id: "lesson-9", kind: "lesson", title: "Lesson 9: Weather & Emergency Preparedness", href: `${R}/lessons/lesson-9`, bands: ALL, modes: { A: "Listen/read-along with a grown-up; no review questions served", C: "C-leaning (design §5.2)" } },
   { id: "lesson-10", kind: "lesson", title: "Lesson 10: Become a Fire Safety Hero", href: `${R}/lessons/lesson-10`, bands: ALL, modes: { A: "Listen/read-along with a grown-up; no review questions served", B: "B capstone", C: "C review" } },
 
-  /* Stories 1–5 — §2.2: all five in every band, host-led. */
+  /* Stories 1–9 — §2.2: all nine in every band, host-led.
+     Stories 6–9 joined Oct 31, 2026 (CD drafts of record;
+     Eric's SME pass) in the same rail form. */
   { id: "story-1", kind: "story", title: "Story 1: The Night the Alarm Chirped", href: `${R}/stories/story-1`, bands: ALL, modes: { A: "Host-led, grown-up reads" } },
   { id: "story-2", kind: "story", title: "Story 2: Rescue Finds a Lighter", href: `${R}/stories/story-2`, bands: ALL, modes: { A: "A core (built ages 3–7); host-led, grown-up reads" } },
   { id: "story-3", kind: "story", title: "Story 3: The Rookie's Two Ways Out", href: `${R}/stories/story-3`, bands: ALL, modes: { A: "A (upper), host-led, grown-up reads" } },
   { id: "story-4", kind: "story", title: "Story 4: Breakfast at the Station", href: `${R}/stories/story-4`, bands: ALL, modes: { A: "Host-led, grown-up reads" } },
   { id: "story-5", kind: "story", title: "Story 5: Medic Max and the Rainy-Day Kit", href: `${R}/stories/story-5`, bands: ALL, modes: { A: "Host-led, grown-up reads" } },
+  { id: "story-6", kind: "story", title: "Story 6: The Helper on the Phone", href: `${R}/stories/story-6`, bands: ALL, modes: { A: "A (upper), host-led, grown-up reads" } },
+  { id: "story-7", kind: "story", title: "Story 7: The Storm Night", href: `${R}/stories/story-7`, bands: ALL, modes: { A: "Host-led, grown-up reads" } },
+  { id: "story-8", kind: "story", title: "Story 8: The Big Friendly Giant", href: `${R}/stories/story-8`, bands: ALL, modes: { A: "A core (built ages 3–7); host-led, grown-up reads" } },
+  { id: "story-9", kind: "story", title: "Story 9: Medic Max Comes to Help", href: `${R}/stories/story-9`, bands: ALL, modes: { A: "Host-led, grown-up reads" } },
 
   /* Games ×5 — §2.2. Junior Fire Inspector carries hard rule 2. */
   { id: "game-spot-hazard", kind: "game", title: "Spot the Fire Hazard", href: `${R}/games/spot-the-fire-hazard`, bands: ALL, emoji: "🔎", modes: { A: "With a grown-up (tap-only)" } },
@@ -281,7 +287,7 @@ export const CONTENT_BANDS: KidsContentBand[] = [
      the entry points OUT of the room to the adult Start Here page
      (the teen bridge of record; accounts are the teen's own,
      under the Desk's ordinary adult-side rules). */
-  { id: "band-d-bridge", kind: "bridge", title: "Future Responders bridge (ages 13–15, adult side)", href: "/start-here", bands: [] },
+  { id: "band-d-bridge", kind: "bridge", title: "Fire/EMS Cadets bridge (ages 13–15, adult side)", href: "/start-here", bands: [] },
 ];
 
 /** The shelf doors for a band, in map order (Stage 1 shelf set). */

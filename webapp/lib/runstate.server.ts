@@ -26,11 +26,14 @@ export async function getRunState(
   user: SessionUser,
   cert: CertSlug,
   mode: ExamRunState["mode"],
+  exam?: ExamRunState["exam"],
 ): Promise<ExamRunState | null> {
   try {
     if (!supabaseConfigured()) {
       const rec = await new DevFileStore().getRunState(user.id, cert, mode);
-      return rec ? stripOwner(rec) : null;
+      const state = rec ? stripOwner(rec) : null;
+      if (exam && state && state.exam !== exam) return null;
+      return state;
     }
     if (!supabaseAdminConfigured()) {
       console.error("[runs] SUPABASE_SERVICE_ROLE_KEY unset — saved runs unavailable.");
@@ -48,7 +51,14 @@ export async function getRunState(
       return null;
     }
     const state = (data?.state ?? null) as ExamRunState | null;
-    return state && state.cert === cert && state.mode === mode ? state : null;
+    if (!state || state.cert !== cert || state.mode !== mode) return null;
+    // The four-way split (Nov 7, 2026): one live server row stands
+    // per (user, cert, mode) - it holds the most recent exam's run.
+    // A read naming an exam is served only that exam's own state,
+    // never a sibling's; the per-exam device mirrors carry the
+    // other exams' progress on the member's device.
+    if (exam && state.exam !== exam) return null;
+    return state;
   } catch (e) {
     console.error(
       `[runs] read failed for user ${user.id} (${cert}/${mode}): ${e instanceof Error ? e.message : String(e)}`,

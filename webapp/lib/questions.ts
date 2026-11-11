@@ -1,4 +1,5 @@
-import type { CertSlug, PublicQuestion, Question } from "./types";
+import type { CertSlug, HazmatDesk, PublicQuestion, Question } from "./types";
+import { CERTS } from "./certs";
 import { stripFlagText } from "./citation";
 import { seededRandom } from "./quizrun";
 import { questionType } from "./tei";
@@ -10,9 +11,16 @@ import ff1Data from "@/data/questions/ff1.json";
 import ff2Data from "@/data/questions/ff2.json";
 import emtData from "@/data/questions/emt.json";
 import fi2TimedData from "@/data/questions/fi2-timed.json";
+import fi1_2024Data from "@/data/questions/fi1-2024.json";
+import fi2_2024Data from "@/data/questions/fi2-2024.json";
+import fi2Timed2024Data from "@/data/questions/fi2-timed-2024.json";
+import ibcFi2_2024Data from "@/data/questions/ibc-fi2-2024.json";
 import qotdPoolIds from "@/data/qotd-pool.json";
 import ibcFi1Data from "@/data/questions/ibc-fi1.json";
 import ibcFi2Data from "@/data/questions/ibc-fi2.json";
+import hazmatAwarenessData from "@/data/questions/hazmat-awareness.json";
+import hazmatOperationsData from "@/data/questions/hazmat-operations.json";
+import driverOperatorData from "@/data/questions/driver-operator.json";
 
 const BANKS: Record<CertSlug, Question[]> = {
   fi1: fi1Data as unknown as Question[],
@@ -23,13 +31,174 @@ const BANKS: Record<CertSlug, Question[]> = {
   emt: emtData as unknown as Question[],
 };
 
+/**
+ * THE YEAR-VARIANT REGISTRY (Inspector Year-Pick scoping, Nov 7,
+ * 2026 — the bank layer that SURVIVES the sales-form rider).
+ * Eric's ruling (Nov 7, 2026, 16:28 PST): two banks, 2021 and
+ * 2024, for the inspector tracks; the rider (~17:09 PST) keys
+ * the year to PURCHASE — the member gets the bank of the edition
+ * they bought. This registry is the resolution layer only: it
+ * holds the PLI-verified 2024 banks (fi1-2024 at pin 6e8a4f82 ·
+ * fi2-2024 at 48a4b5db — PLI wave-1 verification + conform
+ * riders, accounts closed entire Nov 7, 2026) beside the
+ * standing 2021 banks. Resolution defaults to the standing bank:
+ * with no year given, every draw in the estate behaves exactly
+ * as it did before this registry existed. A track joins the
+ * dual-year form by data — a variant stands here only when its
+ * bank stands PLI-verified (activation by the banks, per the
+ * scoping's sustained reading). CFI carries no year form: it
+ * keys to NFPA 1030 (2024) alone, so no variant stands for it.
+ * The product/entitlement wiring that decides WHICH member
+ * holds which edition is the sales form's own build (products
+ * + LS variants + entitlement recording) and does NOT live
+ * here; until it lands, no caller passes a year and nothing
+ * serves differently. The Free Sample Pack is fenced out by
+ * Eric's standing law (Oct 23, 2026): sampleFor resolves
+ * against BANKS only and never sees a variant.
+ */
+export type CodeYear = 2021 | 2024;
+
+const BANKS_2024: Partial<Record<CertSlug, Question[]>> = {
+  fi1: fi1_2024Data as unknown as Question[],
+  fi2: fi2_2024Data as unknown as Question[],
+};
+
+/** A cert's bank for a code year: the 2024 variant when the
+ *  year is 2024 and a verified variant stands, else the
+ *  standing (2021) bank. No year = the standing bank. */
+export function bankForYear(cert: CertSlug, year?: CodeYear): Question[] {
+  if (year === 2024) {
+    const variant = BANKS_2024[cert];
+    if (variant) return variant;
+  }
+  return BANKS[cert];
+}
+
+/**
+ * THE FF-I HOLD (Oct 31, 2026): ff1-143 — the smoke-alarm item
+ * (coverage on every level and at every sleeping area, tested
+ * monthly, whole-unit replacement at the manufacturer's service
+ * life; keyed D; citation NFPA 1010 §6.3) — is HELD OUT of the live
+ * bank by Eric's ruling at the CEO seat (Oct 31, 2026, 11:41 PDT,
+ * tap) until a book pinpoint exists. Like the HazMat holds below,
+ * it NEVER loads: the ff1 bank as landed Oct 31, 2026 carried
+ * 149 items — the live file carries 158 today (the landed 149
+ * plus the 9 Forcible Entry growth items, this hold still
+ * standing against the base 150) — and the item survives
+ * verbatim in the superseded artifact
+ * (ff1-LANDED-WHYWEAK7-2026-10-31.json) and in the hold record
+ * (files/ff1-143 - HELD BY ERIC - Hold Record - 2026-10-31.md) —
+ * held, not deleted. The hold lifts only on the pinpoint evidence,
+ * through the seat. Two pinned sets carry its absence by their own
+ * laws: the QOTD pool re-pinned without it (609 → 608, see the
+ * QOTD block below), and the FF-I sample pack's pinned ID list is
+ * NOT edited — sampleFor resolves the pack against this bank, so
+ * the pack serves 14 while the hold stands and restores to 15 by
+ * construction on readmission.
+ */
+
 const TIMED_FI2: Question[] = fi2TimedData as unknown as Question[];
 
-/** The full master bank for a cert (ff1 150 · emt 150 · the rest 50 as of
+/**
+ * THE FI-II TIMED 2024 COUNTERPART (101 items; PLI-verified,
+ * account closed entire, Nov 7, 2026). The timed face's
+ * edition treatment was carried open in the scoping rider
+ * (its §5); the counterpart stands built + verified, so the
+ * registry holds it beside the 2024 bank for the wiring build
+ * to resolve against. No caller resolves it yet.
+ */
+const TIMED_FI2_2024: Question[] = fi2Timed2024Data as unknown as Question[];
+
+/** The FI-II timed bank for a code year (2024 = the verified
+ *  counterpart when it stands; else the standing timed bank). */
+export function timedBankForYear(year?: CodeYear): Question[] {
+  if (year === 2024 && TIMED_FI2_2024.length > 0) return TIMED_FI2_2024;
+  return TIMED_FI2;
+}
+
+/**
+ * THE HAZMAT BANKS (Q-4 cleared-corpus load, Oct 29, 2026 — Phase U
+ * item U-5, the census's plug route: the staged corpus loaded into
+ * lib/questions under the HazMat slugs in the existing bank shape).
+ *
+ * The load set is the CLEARED corpus only, by ID, from the accuracy
+ * packets of record as settled by the HazMat Recount of Record
+ * (Oct 26, 2026): Operations 50/50 cleared (hazops-001 + hazops-011
+ * approved individually by Eric, Oct 25, 2026; the other 48 under his
+ * express delegation) and Awareness 66 delegation-discharged
+ * (hazaw-001…036 · 038…045 · 048…050 + hazaware-001…008 · 010…020).
+ * The 4 Awareness holds NEVER load — hazaw-037 · hazaw-046 ·
+ * hazaw-047 · hazaware-009 — and everything else in the staged 1,383
+ * stays staged. Item fields ride verbatim from the packet drafts
+ * (stamps and pinpoint states as authored — the emt-pilots landing
+ * precedent; the hazaw set's pinpoint state is UNRECORDED and stays
+ * unrecorded: no field was invented for it).
+ *
+ * HazMat is deliberately NOT in BANKS / CertSlug: the six-cert
+ * registry carries ruled surfaces these desks do not have (pinned
+ * sample packs, products, desk roads), the QOTD pool pin does not
+ * move, and no HazMat product or SKU exists. Server use only, like
+ * bankFor: these records include answerIndex — never serialize a
+ * HazMat bank to the client; use toPublic().
+ */
+const HAZMAT_BANKS: Record<HazmatDesk, Question[]> = {
+  "hazmat-awareness": hazmatAwarenessData as unknown as Question[],
+  "hazmat-operations": hazmatOperationsData as unknown as Question[],
+};
+
+export function isHazmatDesk(value: string): value is HazmatDesk {
+  return value === "hazmat-awareness" || value === "hazmat-operations";
+}
+
+/** The full loaded bank for a HazMat desk (Awareness 66 · Operations
+ *  50 — the cleared sets of record). Server use only. */
+export function hazmatBankFor(desk: HazmatDesk): Question[] {
+  return HAZMAT_BANKS[desk];
+}
+
+/** Domains present in a HazMat bank, in bank order. */
+export function hazmatDomainsFor(desk: HazmatDesk): string[] {
+  return [...new Set(HAZMAT_BANKS[desk].map((q) => q.domain))];
+}
+
+/**
+ * THE DRIVER/OPERATOR BANK (Wave 1 load, Nov 1, 2026 — Expansion
+ * Line 3's M-5 loader, charged by Operations). The 50 Wave 1 items
+ * passed Eric's accuracy gate whole on Oct 31, 2026 and rode the
+ * Carrying Wave in their flipped form (reviewStatus "eric-approved",
+ * flagged false, the draft-only stamps dropped — QA's flip read,
+ * closed at QA); this load puts that same bank file in the tree and
+ * gives it a loader, in the HazMat banks' shape.
+ *
+ * Scope of this act is the LOADER ONLY. D/O is deliberately NOT in
+ * BANKS / CertSlug: no pinned sample pack, no product or SKU, no
+ * QOTD pool change, and no practice/grading wiring exists for this
+ * desk — each is a separate ruled act. The DO-2/DO-3 sub-section
+ * pinpoint layers stay owed at the sitting layers, as they stood on
+ * the staged set. Server use only, like bankFor: these records
+ * include answerIndex — never serialize the bank to the client; use
+ * toPublic().
+ */
+const DRIVER_OPERATOR_BANK: Question[] = driverOperatorData as unknown as Question[];
+
+/** The full loaded Driver/Operator bank (Wave 1 — 50 items, all
+ *  Eric-passed). Server use only. */
+export function driverOperatorBank(): Question[] {
+  return DRIVER_OPERATOR_BANK;
+}
+
+/** Domains present in the Driver/Operator bank, in bank order. */
+export function driverOperatorDomains(): string[] {
+  return [...new Set(DRIVER_OPERATOR_BANK.map((q) => q.domain))];
+}
+
+/** The full master bank for a cert (ff1 158 — 149 base + 9 growth,
+ *  ff1-143 HELD OUT of the base 150 by Eric's ruling, Oct 31, 2026,
+ *  see the hold note at BANKS · emt 150 · the rest 50 as of
  *  Oct 18, 2026). Server use: this includes
  *  answerIndex — never serialize a paid bank to the client; use toPublic(). */
-export function bankFor(cert: CertSlug): Question[] {
-  return BANKS[cert];
+export function bankFor(cert: CertSlug, year?: CodeYear): Question[] {
+  return bankForYear(cert, year);
 }
 
 /** The FI-II timed bank (102 since the IBC pool landing, Oct 22, 2026:
@@ -71,20 +240,20 @@ export function simTasteBank(): Question[] {
   return pickSpread(TIMED_FI2.slice(0, 50), 10, 0);
 }
 
-export function bankForMode(cert: CertSlug, mode: "sample" | "system" | "sim" | "simtaste" | "cite"): Question[] {
-  if (mode === "sim") return TIMED_FI2;
+export function bankForMode(cert: CertSlug, mode: "sample" | "system" | "sim" | "simtaste" | "cite", year?: CodeYear): Question[] {
+  if (mode === "sim") return timedBankForYear(year);
   if (mode === "simtaste") return simTasteBank();
   // Run #33 (Oct 26, 2026) — the Code-Lookup Timed Run draws from the
   // timed family: FI-II cites out of the same 102-item timed bank the
   // Timed Run draws from; every other cert cites out of its full bank
   // (FI-I's 139 — its IBC module items ride inside it).
-  if (mode === "cite") return cert === "fi2" ? TIMED_FI2 : BANKS[cert];
+  if (mode === "cite") return cert === "fi2" ? timedBankForYear(year) : bankForYear(cert, year);
   // Sample grading covers exactly the 15 public sample questions. Returning
   // the full bank here would put all 50 answer keys + explanations into an
   // unauthenticated response — the other 35 questions are paid content.
   // (P7 audit, Oct 16, 2026.)
   if (mode === "sample") return sampleFor(cert);
-  return BANKS[cert];
+  return bankForYear(cert, year);
 }
 
 /** Strip everything gradeable. Paid content crosses to the browser ONLY in this shape. */
@@ -152,6 +321,29 @@ export const SAMPLE_PACK_IDS: Readonly<Record<CertSlug, readonly string[]>> = {
 };
 
 /**
+ * THE SAMPLE HOLDS — the one hold-truth source for the free
+ * samples (SS-013 / SS-018, Nov 4, 2026). A held item
+ * stays in its bank untouched — no bank item is edited, no bank
+ * count moves — it comes out of the SERVED sample pack only.
+ * Every face that states a sample's served state (the store
+ * desks · the practice hubs · the worked faces) reads the hold
+ * from here, through sampleFor / sampleHoldNote, so a track's
+ * disclosure prints exactly where its hold stands, nowhere else.
+ *
+ * - ff1-143: Eric's FF-I hold of Oct 31, 2026 (the hold note at
+ *   BANKS). The item also never loads into the bank; its
+ *   membership here records the one truth in the one place.
+ * - ff2-031: NOT HELD. A hold stood briefly under SS-019
+ *   (Nov 4, 2026) and was withdrawn whole the same day:
+ *   QA's D-1 adjudication (`D-1 Adjudication - SS-019
+ *   Withdrawn (QA Correction) - 2026-11-04.md`) found the
+ *   described item exists in no bank and no face source and
+ *   ff2-031 is clean; the seat lifted the hold on that
+ *   adjudication. The FF-II sample serves its full 15.
+ */
+export const SAMPLE_HOLD_IDS: ReadonlySet<string> = new Set(["ff1-143"]);
+
+/**
  * The free 15-question sample for a cert: the pinned pack above, in
  * pack order. Every visitor gets the same sample — it IS the pack,
  * not a draw from the bank.
@@ -159,15 +351,125 @@ export const SAMPLE_PACK_IDS: Readonly<Record<CertSlug, readonly string[]>> = {
 export function sampleFor(cert: CertSlug, count = 15): Question[] {
   const byId = new Map(BANKS[cert].map((q) => [q.id, q]));
   const pack = SAMPLE_PACK_IDS[cert]
+    .filter((id) => !SAMPLE_HOLD_IDS.has(id))
     .map((id) => byId.get(id))
     .filter((q): q is Question => q !== undefined);
   return pack.slice(0, count);
 }
 
+/**
+ * The sample's hold disclosure for a cert, in the ruled H04
+ * form — or null where no hold stands. Derived from the served
+ * pack itself, so the sentence can only print where a hold
+ * actually shortens the pack, and it self-heals on readmission.
+ */
+export function sampleHoldNote(cert: CertSlug): string | null {
+  const served = sampleFor(cert).length;
+  const packSize = SAMPLE_PACK_IDS[cert].length;
+  if (served >= packSize) return null;
+  return `The sample pack is ${packSize} questions. The ${CERTS[cert].name} sample currently serves ${served} — one question is held back.`;
+}
+
+
+/**
+ * THE IBC COMPANION BANKS, BY YEAR. The standing companions are
+ * 2021-keyed (ibc-fi1 44 · ibc-fi2 85). A 2024 IBC companion
+ * stands for FI-II only (ibc-fi2-2024, 85 items, PLI-verified,
+ * account closed entire, Nov 7, 2026); NO 2024 FI-I companion
+ * stands in the delivered set, so FI-I's 2024 IBC limb stays on
+ * the standing companion until one stands built + PLI-verified
+ * (the scoping rider's §3 activation rule). FI-I's 2024 bank
+ * itself carries its IBC module items inside it (the fi1-ibc-*
+ * population), exactly as the 2021 bank does.
+ */
+const IBC_BANKS: Record<"fi1" | "fi2", Question[]> = {
+  fi1: ibcFi1Data as unknown as Question[],
+  fi2: ibcFi2Data as unknown as Question[],
+};
+const IBC_BANKS_2024: Partial<Record<"fi1" | "fi2", Question[]>> = {
+  fi2: ibcFi2_2024Data as unknown as Question[],
+};
+
+/** A track's IBC companion bank for a code year: the 2024
+ *  companion when the year is 2024 and one stands verified,
+ *  else the standing (2021) companion. */
+export function ibcBankForYear(cert: "fi1" | "fi2", year?: CodeYear): Question[] {
+  if (year === 2024) {
+    const variant = IBC_BANKS_2024[cert];
+    if (variant) return variant;
+  }
+  return IBC_BANKS[cert];
+}
+
+/**
+ * THE 2024 SHADOW INDEX — year-variant items by id, for the
+ * wiring build's edition-keyed resolution (grading an edition
+ * member's run draws its keys from the edition bank). The 2024
+ * items carry their source items' IDs exactly (the Division's
+ * lineage rule), so this index NEVER merges into
+ * QUESTION_BY_ID: the /source id set stays exactly the
+ * standing banks' set, and a 2024 item is reachable only
+ * through an explicit year-keyed lookup.
+ */
+const QUESTIONS_2024_BY_ID: Map<string, Question> = new Map(
+  [
+    ...(BANKS_2024.fi1 ?? []),
+    ...(BANKS_2024.fi2 ?? []),
+    ...TIMED_FI2_2024,
+    ...(IBC_BANKS_2024.fi2 ?? []),
+  ].map((q) => [q.id, q]),
+);
+
+/** A 2024-bank question by id (null when no 2024 bank holds it). */
+export function question2024ById(id: string): Question | null {
+  return QUESTIONS_2024_BY_ID.get(id) ?? null;
+}
 
 /** Domains present in a cert bank, in bank order. */
 export function domainsFor(cert: CertSlug): string[] {
   return [...new Set(BANKS[cert].map((q) => q.domain))];
+}
+
+/**
+ * CLASS C-1 PRE-TEST POPULATION + DRAW (Lesson Flow Template
+ * §8, rule F-8 — the draw executed at build, Nov 9, 2026).
+ * C-1's shelves on the ff1 bank: Area 2 — Fire Behavior (14) +
+ * Area 13 — Fire & Life-Safety Basics (7) = 21 items at the
+ * live bank pin. The draw is 15 of 21; the Free Sample Pack's
+ * printed exhibit overlap (ff1-015 · ff1-020 — both pinned
+ * pack items standing on these shelves) is EXCLUDED at draw
+ * time per F-8's exclusion statement, leaving 19 drawable.
+ * The draw is reproducible from this sheet: the drawable set
+ * in bank order, shuffled by seededRandom (lib/quizrun.ts)
+ * under C1_PRETEST_SEED, first 15 taken in draw order — the
+ * same 15 for every member, every load, until a deliberate
+ * re-draw re-pins the seed here. Server use only, like
+ * bankFor: the draw's records include answerIndex; the face
+ * serves toPublicSet(draw) and grading fences to the
+ * drawable set (lib/grading.ts gradeClassC1PretestAttempt).
+ */
+export const C1_PRETEST_SEED = 20261105;
+export const C1_PRETEST_COUNT = 15;
+export const C1_PRETEST_EXCLUDED: ReadonlySet<string> = new Set(["ff1-015", "ff1-020"]);
+
+export function c1PretestPopulation(): Question[] {
+  return BANKS.ff1.filter(
+    (q) => q.domain.startsWith("Area 2 —") || q.domain.startsWith("Area 13 —"),
+  );
+}
+
+export function c1PretestDrawable(): Question[] {
+  return c1PretestPopulation().filter((q) => !C1_PRETEST_EXCLUDED.has(q.id));
+}
+
+export function c1PretestDraw(): Question[] {
+  const random = seededRandom(C1_PRETEST_SEED);
+  const items = [...c1PretestDrawable()];
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  return items.slice(0, C1_PRETEST_COUNT);
 }
 
 const ALL_QUESTIONS: Question[] = [
@@ -278,8 +580,10 @@ export function sha256Hex(input: string): string {
  *   single-answer rule), PLUS — since the Fork 1 re-pin (Eric's ruling,
  *   Oct 25, 2026: GROW the pool, take no slots from the pinned master) —
  *   the IBC module pools of record appended beyond the master: FI-I IBC
- *   44 + FI-II IBC 85, all eric-approved and unflagged. N = 609 — by the
- *   pin, not by derivation. History: the pool was derived from the live banks at
+ *   44 + FI-II IBC 85, all eric-approved and unflagged. N = 608 — by the
+ *   pin, not by derivation (609 through Oct 31, 2026, when the FF1-143
+ *   HOLD re-pin removed the held item; see the hold note at BANKS).
+ *   History: the pool was derived from the live banks at
  *   runtime through Oct 21, 2026, which silently broke the invariant
  *   when bank growth landed (FI-I +44 IBC and FF-II +49 growth items
  *   took the derived pool to 618 while the canonical master pool stayed
@@ -291,15 +595,16 @@ export function sha256Hex(input: string): string {
  *   ids, replace the file, and re-run scripts/check-qotd-pool.mjs.
  * - day = floor(unix_seconds / 86400) (UTC day number).
  * - pick(day) = POOL[ ((day - EPOCH) * STEP) mod N ]; STEP = 89 is coprime
- *   with 609 (and was with 480, 390 and 300), so the draw cycles the full
+ *   with 608 (and was with 609, 480, 390 and 300), so the draw cycles the full
  *   pool before repeating.
  * - Verification anchors: day 20742 → pool[0] = ff1-001, FF-I unity of
  *   command (unchanged under every pool size — the archive's first
- *   entry); day 20748 (2026-10-22 UTC) → pool[534 mod 609 = 534] =
- *   fi2-ibc-011 — under N = 480 this day picked ff1-055; a deliberate
+ *   entry); day 20748 (2026-10-22 UTC) → pool[534 mod 608 = 534] =
+ *   fi2-ibc-012 — under N = 609 this day picked fi2-ibc-011, and under
+ *   N = 480 it picked ff1-055; a deliberate
  *   re-pin re-derives every day's pick from the standing formula, and
  *   the anchor restates with the pin. scripts/check-qotd-pool.mjs
- *   re-proves the pin (609 ids, order, anchors, full-cycle draw) on
+ *   re-proves the pin (608 ids, order, anchors, full-cycle draw) on
  *   demand.
  */
 export const QOTD_EPOCH = 20742; // UTC day number of 2026-10-16

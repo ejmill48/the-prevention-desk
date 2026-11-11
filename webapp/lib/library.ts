@@ -1,5 +1,5 @@
 import { CERT_ORDER, CERTS } from "./certs";
-import { activeEntitlements, canAccessSystem, ladderRung, ownsProduct } from "./entitlements";
+import { activeEntitlements, canAccessSystem, ladderRung, ownsFf1SystemDirect, ownsProduct } from "./entitlements";
 import { PRODUCTS, productBySlug } from "./products";
 import { BANK_REVIEWS, type BankReview } from "./reviewed";
 import type { CertSlug, Entitlement, Product } from "./types";
@@ -33,6 +33,9 @@ export type LibraryItemType =
   | "Sample"
   | "Desk"
   | "Tool"
+  | "Membership"
+  | "Diagnostic"
+  | "Training module"
   | "Archive";
 
 export interface LibraryItem {
@@ -75,11 +78,26 @@ export function studyLinksFor(slug: string): { href: string; label: string }[] {
   if (cert && (slug === `${cert}-system` || slug === `${cert}-system-upgrade`)) {
     return [systemLink(cert)];
   }
+  // The Gauge (adopted Oct 29, 2026): the door's library home is
+  // the run itself; the completion rung delivers the Exam System,
+  // so its door is the system's, like the system-upgrade's.
+  if (cert && slug === `${cert}-gauge`) {
+    return [{ href: `/gauge/${cert}`, label: `Run the ${CERTS[cert].short} Gauge →` }];
+  }
+  if (cert && slug === `${cert}-gauge-upgrade`) {
+    return [systemLink(cert)];
+  }
   switch (slug) {
     case "fi2-guide-upgrade":
       return [deskLink("fi2")];
     case "fi2-exam-room-kit":
       return [{ href: "/kit/fi2", label: "Open your Jump Bag concierge layer →" }, systemLink("fi2")];
+    case "ff1-package":
+      return [{ href: "/kit/ff1", label: "Open your Jump Bag concierge layer →" }, systemLink("ff1")];
+    case "emt-package":
+      return [deskLink("emt"), systemLink("emt")];
+    case "icc-package":
+      return [deskLink("fi1"), systemLink("fi1"), deskLink("fi2"), systemLink("fi2")];
     case "ff1-exam-room-kit":
       return [{ href: "/kit/ff1", label: "Open your Jump Bag concierge layer →" }, systemLink("ff1")];
     case "emt-voucher-bundle":
@@ -87,6 +105,15 @@ export function studyLinksFor(slug: string): { href: string; label: string }[] {
     case "emt-material-crew-bundle":
     case "emt-full-boat-bundle":
       return [deskLink("emt"), systemLink("emt")];
+    // The packages (Eric's structure ruling, Nov 9, 2026): a
+    // package owner's study doors are its track's desk + system
+    // doors; the ICC package carries both inspector desks.
+    case "ff1-package":
+      return [deskLink("ff1"), systemLink("ff1")];
+    case "emt-package":
+      return [deskLink("emt"), systemLink("emt")];
+    case "icc-package":
+      return [deskLink("fi1"), systemLink("fi1"), deskLink("fi2"), systemLink("fi2")];
     case "guides-bundle":
       return [deskLink("fi1"), deskLink("fi2")];
     case "systems-bundle":
@@ -103,13 +130,36 @@ export function studyLinksFor(slug: string): { href: string; label: string }[] {
       // seam would refuse.
       return [
         { href: "/seat-assignment", label: "How your crew seats are assigned →" },
-        { href: "/officers", label: "For Officers & Departments →" },
+        { href: "/officers", label: "Officers & Departments →" },
       ];
     case "sprint":
       return [deskLink("fi2")];
     case "background-packet-builder":
       return [{ href: "/profile/background-packet", label: "Open your Background Packet Builder →" }];
+    case "reading-smoke":
+      // The training module's own door (ruled Oct 31, 2026): the
+      // owner's library entry doors to the trainer itself — the
+      // Lab face is the module's home, as the Gauge's door is its
+      // run.
+      return [{ href: "/lab/reading-smoke", label: "Open the Reading Smoke trainer →" }];
+    case "read-the-door":
+      // The second training module's own door (ruled Oct 31, 2026,
+      // 18:07 PDT): the owner's library entry doors to the trainer
+      // itself — the Lab face is the module's home, on the Reading
+      // Smoke precedent.
+      return [{ href: "/lab/read-the-door", label: "Open the Read the Door trainer →" }];
     default:
+      if (p?.kind === "td_membership") {
+        // The membership's own door (Commerce Wiring Batch, Oct 28,
+        // 2026): the membership lives in the Training Division tab —
+        // its library links open the tab and the PLUS faces it
+        // contains, never a product shelf.
+        return [
+          { href: "/bureau/training-officer", label: "Open the Training Division →" },
+          { href: "/practice/fi2/sim", label: "Open the Timed Run →" },
+          { href: "/qotd/archive", label: "Open the QOTD archive →" },
+        ];
+      }
       if (p?.kind === "plus_term") {
         return [
           { href: "/practice/fi2/sim", label: "Open the Timed Run →" },
@@ -127,6 +177,9 @@ const KIND_TYPE: Record<string, LibraryItemType> = {
   crew: "Crew pack",
   sprint: "Cohort",
   tool: "Tool",
+  td_membership: "Membership",
+  gauge: "Diagnostic",
+  module: "Training module",
 };
 
 /**
@@ -149,22 +202,22 @@ export const ALL_ACCESS_PACKET_SLUGS: readonly string[] = [
   "fi1-system",
   "fi2-guide",
   "fi2-system",
-  // "cfi-guide" + "cfi-system" are HELD OUT until the NFPA 1030
-  // (2024) re-base flip (Review 002 Decision 1 — NO CFI SALE BEFORE
-  // THE FLIP, Oct 26, 2026): an All-Access purchase must not confer
-  // the CFI packets while CFI is non-orderable. Restoring these two
-  // lines IS the flip's coverage stroke — because coverage is
-  // computed live from this list, every All-Access holder gains the
-  // CFI pair automatically when it lands, exactly as the catalog
-  // copy on the pass now states.
+  "cfi-guide",
+  "cfi-system",
+  // THE FLIP, LANDED (Nov 9, 2026): Review 002 Decision 1's held-out
+  // pair restored — this restoration WAS the flip's coverage stroke
+  // (Review 002 Decision 1 — NO CFI SALE BEFORE THE FLIP, Oct 26,
+  // 2026, discharged at the flip). Coverage is computed live from
+  // this list, so every All-Access holder gains the CFI pair now,
+  // automatically, exactly as the catalog copy on the pass stated.
 ];
 
 /** Bundle → the per-cert product slugs it covers, for the library's
  *  "yours via …" access label. Mirrors studyLinksFor's mapping. */
 const COVERS: Record<string, string[]> = {
   "guides-bundle": ["fi1-guide", "fi2-guide"],
-  "systems-bundle": ["fi1-system", "fi2-system"],
-  "career-track": ["fi1-guide", "fi1-system", "fi2-guide", "fi2-system"],
+  "systems-bundle": ["fi1-system", "fi2-system", "ff1-system"],
+  "career-track": ["fi1-guide", "fi1-system", "fi2-guide", "fi2-system", "ff1-system"],
   "emt-voucher-bundle": ["emt-guide", "emt-system"],
   // The material + shirt bundles (Option A, seat, Oct 22, 2026) include
   // the same EMT packet pair; the shirt leg is a component code, never
@@ -177,7 +230,64 @@ const COVERS: Record<string, string[]> = {
   // the Kit's own promised guide "Not yet yours").
   "fi2-exam-room-kit": ["fi2-guide", "fi2-system"],
   "ff1-exam-room-kit": ["ff1-guide", "ff1-system"],
-  "all-access": [...ALL_ACCESS_PACKET_SLUGS],
+  // The packages (Nov 9, 2026): a package covers its track's
+  // Guide + System pair — the ICC package the inspector pair's
+  // four packets, the Career Track's own spread.
+  "ff1-package": ["ff1-guide", "ff1-system"],
+  "emt-package": ["emt-guide", "emt-system"],
+  "icc-package": ["fi1-guide", "fi1-system", "fi2-guide", "fi2-system"],
+  // The intro line joins All-Access's coverage beside the packet
+  // snapshot (Pathway Simplification, Shape B-1, Nov 4, 2026): the
+  // pass contains the line on every track, free inside, so a
+  // holder's library reads the line as theirs via the pass — the
+  // display honoring the seam (lib/intro-line.ts) exactly. The
+  // packet snapshot above stays packets-only under its own pinned
+  // rule (H4-05); the line's slugs join HERE, never there.
+  // "intro-line-cfi" stood HELD OUT of this list until the flip,
+  // on the packet pair's own pattern (priced-limb verification
+  // cure — Money's condition, Nov 4, 2026): the CFI row stood
+  // data-only pre-flip and fenced with its track's packets
+  // (lib/products.ts isCfiSaleFenced), so the pass conferred five
+  // tracks' lines. The flip (Nov 9, 2026) restored the slug in the
+  // stroke below — coverage is computed live from this list, so
+  // every All-Access holder holds the CFI line from the flip.
+  "all-access": [
+    ...ALL_ACCESS_PACKET_SLUGS,
+    "intro-line-ff1",
+    "intro-line-ff2",
+    "intro-line-fi1",
+    "intro-line-fi2",
+    "intro-line-emt",
+    "intro-line-cfi",
+  ],
+  // The Training Division membership includes the two priced training
+  // modules (Reading Smoke + Read the Door commercial postures, ruled
+  // Oct 31, 2026: each is "included in the Training Division
+  // membership" on its own catalog face). Without this entry a TD
+  // member's library card read "Not yet yours" on both modules while
+  // the Lab door (labAllowed, via the membership's PLUS containment)
+  // opened them — the display claimed less than the seam honors
+  // (Stage 2 granted-session finding, Nov 1, 2026).
+  // The intro line stands inside the membership on the same
+  // precedent (Pathway Simplification Item 5, Nov 4, 2026): the
+  // membership contains the line as it contains PLUS, so a TD
+  // member's library reads every track's line as theirs via the
+  // membership — PLUS itself confers NOTHING here (Item 5's other
+  // half): no plus_term COVERS entry names an intro slug, by
+  // construction. The CFI track's line stood held out of this list
+  // pre-flip on the same stroke as the pass's list above (the row
+  // fenced with its track's packets); it joined at the flip
+  // (Nov 9, 2026).
+  "training-division-membership": [
+    "reading-smoke",
+    "read-the-door",
+    "intro-line-ff1",
+    "intro-line-ff2",
+    "intro-line-fi1",
+    "intro-line-fi2",
+    "intro-line-emt",
+    "intro-line-cfi",
+  ],
   // crew-5 / crew-10 deliberately ABSENT (Discount & Group-Seat
   // Integrity Audit, Oct 20, 2026): a crew pack is not coverage of the
   // systems for the BUYER's account — it is seats for OTHER named
@@ -508,6 +618,28 @@ export function itemAccess(
   if (cover) {
     return { has: true, via: cover === item.productSlug ? null : (productBySlug(cover)?.name ?? cover) };
   }
+  // The priced training modules' remaining inclusion arms (their
+  // catalog faces, ruled Oct 31, 2026): open to PLUS members and to
+  // Firefighter I Exam System owners at no extra charge — the same
+  // arms the Lab door honors in labAllowed, which COVERS cannot
+  // express (PLUS is a state, not a slug; the system arm is a
+  // predicate). TD members resolve one step earlier, through the
+  // COVERS entry above, and read "via Training Division
+  // Membership." (Stage 2 granted-session finding, Nov 1, 2026.)
+  // The system arm reads the DIRECT basis (ownsFf1SystemDirect),
+  // never canAccessSystem("ff1"): the modules stand beside
+  // All-Access, never inside it (the Lab Door Fence, Nov 1, 2026),
+  // and canAccessSystem's All-Access clause would attribute both
+  // modules to a pass-only holder the doors fence — the display
+  // claiming what the seam refuses (QA's Step 12 AA-only drive:
+  // both cards read "Yours — via Firefighter I Exam System" on an
+  // All-Access-only account while the cured doors refuse it).
+  if (item.productSlug === "reading-smoke" || item.productSlug === "read-the-door") {
+    if (plus) return { has: true, via: "PLUS" };
+    if (ownsFf1SystemDirect([...entitlements])) {
+      return { has: true, via: systemAccessVia(entitlements, "ff1", plus) ?? "Firefighter I Exam System" };
+    }
+  }
   if (item.cert && isSystemSlug(item.productSlug, item.cert)) {
     if (canAccessSystem([...entitlements], item.cert)) {
       return { has: true, via: systemAccessVia(entitlements, item.cert, plus) };
@@ -520,14 +652,34 @@ export function itemAccess(
   return { has: false, via: null };
 }
 
+/** The bundles the BUY GATE reads as covering the FF-I Exam System
+ *  (Q-4 — Eric's ruling, Nov 1, 2026: suppress the ff1-system purchase
+ *  offer for bundle holders). The access fact the ruling rests on
+ *  still holds: canAccessSystem honors the Systems Bundle and the
+ *  Career Track for ff1 (lib/entitlements.ts, at its two scoped
+ *  bundle clauses, ff1 in scope since the fence-frame widening), so
+ *  a bundle holder already holds the FF-I Exam System at the seam.
+ *  The gate's own cover has since been absorbed into COVERS itself:
+ *  both bundles' COVERS entries now include "ff1-system" (at COVERS
+ *  above), so purchaseGate's generic coveringSlug arm suppresses the
+ *  offer for a bundle holder — naming the bundle — before the Q-4
+ *  arm below is ever reached. This pair therefore survives as an
+ *  unreachable backstop, read through the same activity window as
+ *  every arm here (the `owned` set): an expired bundle suppresses
+ *  nothing. It confers nothing at any other seam: it only stops an
+ *  offer. */
+const FF1_SYSTEM_BUNDLE_COVERS: readonly string[] = ["systems-bundle", "career-track"];
+
 /**
  * The buy surface's one decision (Hunt #4 H4-02 + H4-03) — what a BuyButton
  * may offer this account for this product:
  *
  *  - "owned": the account already has the product — directly, through a
- *    covering bundle/kit (COVERS above), or, for a ladder rung, through
- *    anything that already delivers the rung's content. `via` names the
- *    covering product for the "Yours — via …" line (null = held directly).
+ *    covering bundle/kit (COVERS above), through the Q-4 bundle cover
+ *    for ff1-system (FF1_SYSTEM_BUNDLE_COVERS below), or, for a ladder
+ *    rung, through anything that already delivers the rung's content.
+ *    `via` names the covering product for the "Yours — via …" line
+ *    (null = held directly).
  *    A second purchase is never offered: the Desk's own UI does not sell
  *    a member the same content twice.
  *  - "ladder-locked": the product is an owner-ladder rung and the account
@@ -556,6 +708,14 @@ export function purchaseGate(
   if (owned.has(product.slug)) return { state: "owned", via: null };
   const cover = coveringSlug(product.slug, owned);
   if (cover) return { state: "owned", via: productBySlug(cover)?.name ?? cover };
+  // Q-4 (FF1_SYSTEM_BUNDLE_COVERS above): a bundle holder already
+  // holds ff1-system at the access seam — the offer is suppressed
+  // exactly as for a COVERS-covered holder, and the line names the
+  // bundle. No other product reads this arm.
+  if (product.slug === "ff1-system") {
+    const bundle = FF1_SYSTEM_BUNDLE_COVERS.find((slug) => owned.has(slug));
+    if (bundle) return { state: "owned", via: productBySlug(bundle)?.name ?? bundle };
+  }
   const rung = ladderRung(product.slug);
   if (rung) {
     // Already holding what the rung delivers (e.g. the Career Track under

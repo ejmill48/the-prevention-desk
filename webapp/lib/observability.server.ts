@@ -241,7 +241,7 @@ async function loadDevDb(): Promise<ObservabilityDbShape> {
   const filePath = observabilityPath();
   if (devCache && devCachePath === filePath) return devCache;
   try {
-    const raw = await fs.readFile(filePath, "utf8");
+    const raw = await fs.readFile(/*turbopackIgnore: true*/ filePath, "utf8");
     devCache = parseDb(raw);
   } catch {
     devCache = emptyDb();

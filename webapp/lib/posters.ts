@@ -19,7 +19,7 @@ export interface Poster {
   footnote: string;
 }
 
-export const POSTER_BRAND_LINE = "THE PREVENTION DESK · Find it fast. Know why. Walk in ready.";
+export const POSTER_BRAND_LINE = "THE PREVENTION DESK · Find it fast. Walk in ready.";
 
 export const POSTERS: Poster[] = [
   {

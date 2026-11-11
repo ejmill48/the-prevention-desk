@@ -161,7 +161,7 @@ export const FEED_CLAIMS: SourceClaim[] = [
   {
     id: "gov-cfi",
     claim:
-      "The NFPA Certified Fire Inspector (CFI) is based on the 2024 edition of NFPA 1030. Its open-book exam references are NFPA 1 (2024), NFPA 13 (2022), NFPA 25 (2023), NFPA 72 (2022), NFPA 101 (2024), and the IFSTA Fire Inspection and Code Enforcement Manual, 9th edition; the exam is 72 questions in 3 hours, with a 17-activity practicum (4 administration, 2 legal, 8 field inspection, 3 plans review).",
+      "The NFPA Certified Fire Inspector (CFI) is based on the 2024 edition of NFPA 1030. Its open-book exam references are NFPA 1 (2024), NFPA 13 (2022), NFPA 25 (2023), NFPA 72 (2022), NFPA 101 (2024), and the IFSTA Fire Inspection and Code Enforcement Manual, 9th edition; the exam is 72 questions in 3 hours, with a 17-activity practicum (4 administration, 2 legal, 8 field inspection, 3 plans review). The printed NFPA codes are the only references allowed during the exam; the IFSTA manual is preparation-only.",
     subject: "NFPA Certified Fire Inspector (CFI)",
     sourceName: "NFPA — CFI Program Overview 2025",
     sourceUrl:

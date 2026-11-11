@@ -187,3 +187,18 @@ export const FIELD_TRAINING_PUBLISHED: ReadonlySet<string> = new Set([
   "your-departments-way",
   "the-4-ls",
 ]);
+
+/* ── Fire & Rescue (Stage 2, Nov 10, 2026) ──────────────────────
+ * The game's hub id lives in its own set: LAUNCH_HIDDEN_LAB is
+ * typed as Lab-activity ids, and Fire & Rescue is the career
+ * game's hub, not a Lab activity. While "fire-rescue" stands
+ * listed, both Fire & Rescue faces (the Ring 1 hub and the
+ * creation face) render their honest withheld faces — the build
+ * stands whole behind them (character service · creation face ·
+ * hub, §16-keyed training), and the review chain (QA play · PLI
+ * where content keys · CD gate read at display size) plus the
+ * games-finalize-last order govern the unhide. Deleting this
+ * entry on the chain's agreement is the unhide act. */
+export const LAUNCH_HIDDEN_FR: ReadonlySet<string> = new Set([
+  "fire-rescue",
+]);

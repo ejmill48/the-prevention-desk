@@ -3,8 +3,6 @@
  * The estate's TS sources use extensionless imports; this harness bundles
  * validator.ts by stripping its import line (node:crypto is re-provided).
  */
-import { readFileSync, writeFileSync } from "fs";
-import { createHash } from "crypto";
 import { execSync } from "child_process";
 import { tmpdir } from "os";
 import { join } from "path";

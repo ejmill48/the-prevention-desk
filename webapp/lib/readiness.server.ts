@@ -115,7 +115,7 @@ function summarize(attempts: AttemptRecord[], cert: CertSlug | null): ReadinessS
   if (!runs.length) {
     verdict = "No runs yet";
     detail =
-      "Take an Exam System run or the Timed Run and this turns into your Tool Roll readout — per-domain mastery and a plain-language verdict.";
+      "Take an Exam System run or the Timed Run and this turns into your Tool Roll readout — per-domain results and a plain-language verdict.";
   } else if (measured.length < 3) {
     verdict = "Early days";
     detail = `Only ${measured.length} measured run${measured.length > 1 ? "s" : ""} in — the verdict firms up at 3 runs. Best so far: ${bestPct}%.`;
@@ -175,7 +175,7 @@ export function readinessContext(summary: ReadinessSummary): string {
   );
   if (summary.domains.length) {
     lines.push(
-      "Per-domain mastery (weakest first): " +
+      "Per-domain results (weakest first): " +
         summary.domains.map((d) => `${d.domain} ${d.pct}% (${d.correct}/${d.total})`).join("; ") +
         ".",
     );

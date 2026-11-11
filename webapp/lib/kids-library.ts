@@ -42,7 +42,7 @@ export const LIBRARY_META = {
  * sheets keep their own line, untouched.
  */
 export const LIBRARY_VERSION_LINE =
-  "Version Oct 2026 · © The Prevention Desk · Check for the current sheet at thepreventiondesk.com/start-here/kids-corner/library";
+  "Version Oct 2026 · © The Prevention Desk · Check for the current sheet at thepreventiondesk.com/kids-corner/library";
 
 /* ------------------------------------------------------------------ */
 /* Safety bingo (teacher-library printable; Gate Block G D-4 lean)     */
@@ -411,7 +411,7 @@ export const TIME_BANDS: TimeBand[] = [
   {
     band: "15-minute lesson",
     shape: "One Fire Safety Academy lesson, start to finish: the narration script (read aloud or with the Listen button), its two review questions, and the talk-together close.",
-    bestFor: "A single safety idea in a short block, morning meeting, or a station-visit segment. Best first picks: Lesson 2 (Smoke Alarms) or Lesson 3 (Escape Plans).",
+    bestFor: "A single safety idea in a short block, morning meeting, or a station-visit segment. Start-here picks: Lesson 2 (Smoke Alarms) or Lesson 3 (Escape Plans).",
   },
   {
     band: "30-minute lesson",

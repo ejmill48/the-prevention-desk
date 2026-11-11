@@ -377,7 +377,7 @@ const DIMENSION_HELP: Record<GhDimension, { label: string; helpHref: string; hel
   },
   mechanics: {
     label: "Mechanics — spelling, grammar, layout",
-    helpHref: "/profession/success/hiring-road/application",
+    helpHref: "/profile/success/hiring-road/application",
     helpLabel: "The Application room — proofreading and the Proofread Pass",
     blurb: "The content was stronger than its surface: mechanics deductions (spelling, grammar, layout) did the damage. The Proofread Pass exists for exactly this — run it before every submit until the habit is automatic.",
   },
@@ -389,7 +389,7 @@ const DIMENSION_HELP: Record<GhDimension, { label: string; helpHref: string; hel
   },
   interview: {
     label: "Interview — STAR completeness and anchors",
-    helpHref: "/profession/success/interviews",
+    helpHref: "/profile/success/interviews",
     helpLabel: "The Interviews room — the open practice pool",
     blurb: "The panel was the weak leg: STAR boxes left thin or anchors unchosen. The Interviews room's open practice set teaches the same structure the scored panel grades — drill it unscored, then come back.",
   },

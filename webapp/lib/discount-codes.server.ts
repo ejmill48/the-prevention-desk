@@ -4,17 +4,11 @@ import path from "path";
 import { supabaseConfigured } from "./auth.supabase";
 import { supabaseAdmin, supabaseAdminConfigured } from "./supabase.server";
 import { recordOpsError } from "./observability.server";
-import { activeEntitlements, plusSavingsCents } from "./entitlements";
-import { productBySlug } from "./products";
-import { lsStoreId, variantMap } from "./checkout";
 import { newId } from "./store";
 import type { Entitlement } from "./types";
-import type { PlusDiscountOrder } from "./entitlements";
 import {
   archiveLsDiscount,
-  createLsDiscount,
   fetchDiscountRedemptionCount,
-  getLsDiscount,
   lsApiConfigured,
 } from "./lemonsqueezy.server";
 
@@ -51,6 +45,21 @@ import {
  * retries the draw (ensureIssuedCodeFor, called from the reveal
  * surfaces' server loads: /api/plus-code and the /library gate).
  * The shared env code is never a fall-back (design §5.1).
+ *
+ * RETIRED (Pricing Simplification Move 1, Oct 28, 2026): PLUS10 and
+ * the PLUS member packet price are retired at the seat. The
+ * register's ISSUING side is retired in place: every entry that
+ * could mint, draw, issue, or rotate a code refuses by name
+ * (DiscountRegisterError kind "retired") or answers the retired
+ * null, and the deleted implementations are preserved in the
+ * batch's pre-edit region snapshot. The READ side (code and
+ * state lookups, the snapshot/health reads), the burn/expire/void
+ * transitions, the reconciliation event log, and the
+ * account-deletion preparation all stand — historical rows, if any
+ * ever exist, stay auditable and disposable, and a retired code
+ * presented anywhere refuses; it never silently validates. Nothing
+ * had sold when the mechanic retired (Money's fact): no buyer
+ * holds a code and no honor obligation exists.
  */
 
 export const DISCOUNT_SCOPE = "plus10";
@@ -61,7 +70,10 @@ export const POOL_REFILL_TRIGGER = 10;
  *  Guides + 6 Exam Systems + the Career Track). Every pooled code is
  *  minted limited to exactly these variants; a mint that cannot
  *  resolve all 13 ids from the configured variant map is a mint
- *  failure for that code (design OI-5: scope must be complete). */
+ *  failure for that code (design OI-5: scope must be complete).
+ *  RETIRED with the mechanic (Move 1, Oct 28, 2026): the list stands
+ *  as the scope OF RECORD — the retired-amount fence's scope in
+ *  lib/entitlements.ts mirrors it. */
 export const PLUS10_SCOPE_SLUGS = [
   "ff1-guide", "emt-guide", "ff2-guide", "fi1-guide", "fi2-guide", "cfi-guide",
   "ff1-system", "emt-system", "ff2-system", "fi1-system", "fi2-system", "cfi-system",
@@ -106,11 +118,20 @@ export interface DiscountCodeEventRow {
 }
 
 export class DiscountRegisterError extends Error {
-  readonly kind: "one_live_code_per_account" | "pool_empty" | "not_found" | "bad_state";
+  readonly kind: "one_live_code_per_account" | "pool_empty" | "not_found" | "bad_state" | "retired";
   constructor(kind: DiscountRegisterError["kind"], message: string) {
     super(message);
     this.kind = kind;
   }
+}
+
+/** The named refusal every retired issuing entry raises (Move 1,
+ *  Oct 28, 2026): PLUS10 is retired — the entry issues nothing. */
+export function retiredRegisterError(entry: string): DiscountRegisterError {
+  return new DiscountRegisterError(
+    "retired",
+    `PLUS10 retired (Pricing Simplification Move 1, Oct 28, 2026) — ${entry} issues nothing`,
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -258,10 +279,6 @@ function codeFromSb(row: SbCodeRow): DiscountCodeRow {
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
-}
-
-function isUniqueViolation(error: { code?: string; message?: string } | null): boolean {
-  return Boolean(error && (error.code === "23505" || /duplicate key|unique/i.test(error.message ?? "")));
 }
 
 /* ------------------------------------------------------------------ */
@@ -486,93 +503,21 @@ export interface IssueInput {
  * Callers who want idempotence use issueCodeIdempotent below.
  */
 export async function drawAndIssue(input: IssueInput): Promise<DiscountCodeRow> {
-  const scope = input.scope ?? DISCOUNT_SCOPE;
-  const existing = await issuedCodeFor(input.userId, scope);
-  if (existing) {
-    throw new DiscountRegisterError(
-      "one_live_code_per_account",
-      `account ${input.userId} already holds live code ${existing.code} for scope ${scope}`,
-    );
-  }
-  const now = new Date().toISOString();
-
-  if (supabaseConfigured()) {
-    if (!supabaseAdminConfigured()) {
-      throw new DiscountRegisterError("pool_empty", "service key unset — no draw possible");
-    }
-    const admin = supabaseAdmin();
-    // FIFO draw with a state-guarded claim: two draws racing for the
-    // same pooled row resolve to one winner; the loser retries the
-    // next-oldest row once.
-    for (let attempt = 0; attempt < 2; attempt++) {
-      const { data: pooled, error: readErr } = await admin
-        .from("discount_codes")
-        .select("*")
-        .eq("scope", scope)
-        .eq("state", "pooled")
-        .order("created_at", { ascending: true })
-        .limit(1)
-        .maybeSingle();
-      if (readErr) throw new Error(`pool read failed: ${readErr.message}`);
-      if (!pooled) throw new DiscountRegisterError("pool_empty", `no pooled codes for scope ${scope}`);
-      const row = pooled as SbCodeRow;
-      const { data: updated, error: updErr } = await admin
-        .from("discount_codes")
-        .update({
-          state: "issued",
-          bound_user_id: input.userId,
-          bound_email: input.email.trim().toLowerCase(),
-          context: input.context,
-          issued_at: now,
-          updated_at: now,
-        })
-        .eq("id", row.id)
-        .eq("state", "pooled")
-        .select("*")
-        .maybeSingle();
-      if (updErr) {
-        if (isUniqueViolation(updErr)) {
-          throw new DiscountRegisterError(
-            "one_live_code_per_account",
-            `account ${input.userId} already holds a live code for scope ${scope} (index discount_codes_one_live_per_account)`,
-          );
-        }
-        throw new Error(`pool claim failed: ${updErr.message}`);
-      }
-      if (!updated) continue; // lost the race for this row — take the next
-      const issued = codeFromSb(updated as SbCodeRow);
-      await appendEvent({ codeId: issued.id, event: "bound", actor: input.actor, detail: { context: input.context } });
-      return issued;
-    }
-    throw new DiscountRegisterError("pool_empty", `no pooled codes claimable for scope ${scope}`);
-  }
-
-  const db = await loadRegister();
-  const pooled = db.codes
-    .filter((c) => c.scope === scope && c.state === "pooled")
-    .sort((a, b) => a.createdAt.localeCompare(b.createdAt))[0];
-  if (!pooled) throw new DiscountRegisterError("pool_empty", `no pooled codes for scope ${scope}`);
-  pooled.state = "issued";
-  pooled.boundUserId = input.userId;
-  pooled.boundEmail = input.email.trim().toLowerCase();
-  pooled.context = input.context;
-  pooled.issuedAt = now;
-  pooled.updatedAt = now;
-  await appendEvent({ codeId: pooled.id, event: "bound", actor: input.actor, detail: { context: input.context }, db });
-  await persistRegister();
-  return pooled;
+  // RETIRED (Move 1, Oct 28, 2026): the draw refuses by name; its
+  // implementation is deleted — preserved in the batch's pre-edit
+  // region snapshot.
+  void input;
+  throw retiredRegisterError("drawAndIssue");
 }
 
 /** Idempotent issuance: the account's live code if one exists, else
  *  a fresh draw. Throws only pool_empty (and store errors). */
 export async function issueCodeIdempotent(input: IssueInput): Promise<DiscountCodeRow> {
-  const existing = await issuedCodeFor(input.userId, input.scope ?? DISCOUNT_SCOPE);
-  if (existing) return existing;
-  return drawAndIssue(input);
+  // RETIRED (Move 1, Oct 28, 2026): no code issues, idempotently or
+  // otherwise — the refusal is the named state.
+  void input;
+  throw retiredRegisterError("issueCodeIdempotent");
 }
-
-const failedDrawAttempts = new Map<string, number>();
-const FAILED_DRAW_THROTTLE_MS = 5 * 60 * 1000;
 
 async function notePoolEmpty(userId: string, context: string): Promise<void> {
   console.error(
@@ -607,6 +552,12 @@ export async function issueOnTermGrant(input: {
       actor: "webhook",
     });
   } catch (e) {
+    if (e instanceof DiscountRegisterError && e.kind === "retired") {
+      // RETIRED (Move 1, Oct 28, 2026): the expected state, not an
+      // error — the term grants and no code is promised, exactly as
+      // the fail-soft law always provided.
+      return null;
+    }
     if (e instanceof DiscountRegisterError && e.kind === "pool_empty") {
       await notePoolEmpty(input.userId, `plus_term:${input.productSlug}`);
       return null;
@@ -637,60 +588,17 @@ export async function ensureIssuedCodeFor(input: {
   email: string;
   entitlements: Entitlement[];
 }): Promise<DiscountCodeRow | null> {
-  const existing = await issuedCodeFor(input.userId);
-  if (existing) {
-    const hasActiveTerm = activeEntitlements(input.entitlements).some(
-      (e) => productBySlug(e.productSlug)?.kind === "plus_term",
-    );
-    if (hasActiveTerm) return existing;
-    // TERM-END EXPIRY (§3.4), lazily at this read — there is no
-    // scheduler in the estate, so the reveal surfaces' server load
-    // is the trigger: a live code whose term has ended expires
-    // here (archived in LS where configured), and no new draw is
-    // made. The reveal then answers null, exactly as for a
-    // non-member, and the buy path charges shelf (L1-05).
-    try {
-      await expireIssuedFor({ userId: input.userId, actor: "system:term-end" });
-    } catch (e) {
-      console.error(
-        `[discount-codes] term-end expiry failed for ${input.userId}: ${e instanceof Error ? e.message : String(e)} — reveal answers null regardless.`,
-      );
-    }
-    return null;
-  }
-  const terms = activeEntitlements(input.entitlements).filter(
-    (e) => productBySlug(e.productSlug)?.kind === "plus_term",
-  );
-  if (!terms.length) return null;
-  const last = failedDrawAttempts.get(input.userId) ?? 0;
-  if (Date.now() - last < FAILED_DRAW_THROTTLE_MS) return null;
-  try {
-    const term = terms.sort((a, b) => a.startsAt.localeCompare(b.startsAt))[terms.length - 1];
-    return await drawAndIssue({
-      userId: input.userId,
-      email: input.email,
-      context: `plus_term:${term.productSlug}`,
-      actor: "system:sign-in-retry",
-    });
-  } catch (e) {
-    failedDrawAttempts.set(input.userId, Date.now());
-    if (e instanceof DiscountRegisterError && e.kind === "pool_empty") {
-      await notePoolEmpty(input.userId, "sign-in retry");
-    } else if (e instanceof DiscountRegisterError && e.kind === "one_live_code_per_account") {
-      // A concurrent draw won between the read and the draw — the
-      // account has its code; read it back.
-      return issuedCodeFor(input.userId);
-    } else {
-      console.error(
-        `[discount-codes] sign-in retry draw failed for ${input.userId}: ${e instanceof Error ? e.message : String(e)}`,
-      );
-    }
-    return null;
-  }
+  // RETIRED (Move 1, Oct 28, 2026): no account holds or draws a live
+  // code — the reveal surfaces were removed with the mechanic, and
+  // this entry answers the retired null. The §5.1 retry and §3.4
+  // term-end expiry implementations are deleted — preserved in the
+  // batch's pre-edit region snapshot.
+  void input;
+  return null;
 }
 
 /* ------------------------------------------------------------------ */
-/* Burns + rotation (design §3.2–§3.4)                                 */
+/* Burns (design §3.2–§3.3; rotation §3.4 retired with Move 1)        */
 /* ------------------------------------------------------------------ */
 
 /** Read one code row by id (the transition guard's fresh re-read). */
@@ -886,66 +794,13 @@ export async function burnMismatch(input: {
   return { already: false };
 }
 
-/** The fence's own cap-room test, reused for rotation (design §3.4):
- *  the account's latest active PLUS term and whether its cumulative
- *  PLUS10 savings inside the term window are still under the term
- *  price. Returns the term when a rotation draw is owed, else null. */
-export function activeTermWithCapRoom(
-  entitlements: Entitlement[],
-  orders: PlusDiscountOrder[],
-  now: Date = new Date(),
-): { termSlug: string; savedCents: number; capCents: number } | null {
-  const terms = activeEntitlements(entitlements, now)
-    .filter((e) => productBySlug(e.productSlug)?.kind === "plus_term")
-    .sort((a, b) => a.startsAt.localeCompare(b.startsAt));
-  const term = terms[terms.length - 1];
-  if (!term) return null;
-  const termProduct = productBySlug(term.productSlug);
-  const capCents = Math.round((termProduct?.price ?? 0) * 100);
-  let savedCents = 0;
-  for (const o of orders) {
-    if (o.status !== "paid" && o.status !== "active") continue;
-    if (o.createdAt < term.startsAt) continue;
-    if (term.expiresAt && o.createdAt >= term.expiresAt) continue;
-    savedCents += plusSavingsCents(o.productSlug, o.amountCents);
-  }
-  if (savedCents >= capCents) return null;
-  return { termSlug: term.productSlug, savedCents, capCents };
-}
-
 /**
- * Rotation (design §3.4): after a burn, draw the bound account a
- * fresh pooled code IF it still holds an active PLUS term with cap
- * room. Term ended or cap full → no draw. Fail-soft like issuance:
- * an empty pool is an ops record, not an error in the webhook.
+ * Rotation RETIRED (Move 1, Oct 28, 2026): the cap-room test
+ * (activeTermWithCapRoom) and the rotation draw (rotateAfterBurn)
+ * are deleted with the mechanic they served — their full text
+ * stands in this batch's pre-edit region snapshot. Nothing rotates
+ * because nothing issues; a burned code is final history.
  */
-export async function rotateAfterBurn(input: {
-  userId: string;
-  email: string;
-  entitlements: Entitlement[];
-  orders: PlusDiscountOrder[];
-  actor: string;
-}): Promise<DiscountCodeRow | null> {
-  const room = activeTermWithCapRoom(input.entitlements, input.orders);
-  if (!room) return null;
-  try {
-    return await issueCodeIdempotent({
-      userId: input.userId,
-      email: input.email,
-      context: `plus_term:${room.termSlug}`,
-      actor: input.actor,
-    });
-  } catch (e) {
-    if (e instanceof DiscountRegisterError && e.kind === "pool_empty") {
-      await notePoolEmpty(input.userId, "rotation");
-      return null;
-    }
-    console.error(
-      `[discount-codes] rotation draw failed for ${input.userId}: ${e instanceof Error ? e.message : String(e)}`,
-    );
-    return null;
-  }
-}
 
 /**
  * Term end (design §1.5 / §3.4): the account's still-issued code —
@@ -1342,127 +1197,11 @@ export async function mintBatch(input: {
   count?: number;
   scope?: string;
 }): Promise<MintResult> {
-  const scope = input.scope ?? DISCOUNT_SCOPE;
-  const count = input.count ?? POOL_BATCH_SIZE;
-  const failures: string[] = [];
-  if (!lsApiConfigured()) return { batchId: null, created: 0, failed: count, failures: ["LEMONSQUEEZY_API_KEY unset"] };
-  const storeId = lsStoreId();
-  if (!storeId) return { batchId: null, created: 0, failed: count, failures: ["NEXT_PUBLIC_LS_STORE_ID unset"] };
-  const map = variantMap();
-  const variantIds = PLUS10_SCOPE_SLUGS.map((slug) => map[slug]).filter((v): v is string => Boolean(v));
-  if (variantIds.length !== PLUS10_SCOPE_SLUGS.length) {
-    return {
-      batchId: null,
-      created: 0,
-      failed: count,
-      failures: [`variant map incomplete: ${variantIds.length}/${PLUS10_SCOPE_SLUGS.length} PLUS-scope ids resolvable`],
-    };
-  }
-
-  const batchId = newId("dcb");
-  const now = new Date().toISOString();
-  let created = 0;
-
-  if (supabaseConfigured()) {
-    if (!supabaseAdminConfigured()) {
-      return { batchId: null, created: 0, failed: count, failures: ["SUPABASE_SERVICE_ROLE_KEY unset"] };
-    }
-    const { error } = await supabaseAdmin().from("discount_code_batches").insert({
-      id: batchId,
-      scope,
-      minted_by: input.mintedBy,
-      minted_count: 0,
-    });
-    if (error) return { batchId: null, created: 0, failed: count, failures: [`batch insert failed: ${error.message}`] };
-  } else {
-    const db = await loadRegister();
-    db.batches.push({ id: batchId, scope, mintedBy: input.mintedBy, mintedCount: 0, createdAt: now });
-    await persistRegister();
-  }
-
-  for (let i = 0; i < count; i++) {
-    const code = generateDiscountCode();
-    const made = await createLsDiscount({
-      storeId,
-      code,
-      name: `PLUS10 member code (${scope})`,
-      variantIds,
-    });
-    if (!made) {
-      failures.push(`create failed for ${code}`);
-      continue;
-    }
-    const readBack = await getLsDiscount(made.id);
-    const shapeOk =
-      readBack !== null &&
-      readBack.code === code &&
-      readBack.amount === 10 &&
-      readBack.amountType === "percent" &&
-      readBack.duration === "once" &&
-      readBack.isLimitedToProducts &&
-      readBack.isLimitedRedemptions &&
-      readBack.maxRedemptions === 1;
-    if (!shapeOk) {
-      failures.push(`read-back mismatch for ${code} (ls ${made.id})`);
-      continue;
-    }
-    try {
-      if (supabaseConfigured()) {
-        const { data, error } = await supabaseAdmin()
-          .from("discount_codes")
-          .insert({
-            batch_id: batchId,
-            scope,
-            code,
-            ls_discount_id: made.id,
-            state: "pooled",
-          })
-          .select("*")
-          .single();
-        if (error) throw new Error(error.message);
-        await appendEvent({ codeId: (data as SbCodeRow).id, event: "minted", actor: `ops:${input.mintedBy}` });
-      } else {
-        const db = await loadRegister();
-        if (db.codes.some((c) => c.code === code || c.lsDiscountId === made.id)) {
-          failures.push(`collision for ${code} — discarded, not stored twice`);
-          continue;
-        }
-        const row: DiscountCodeRow = {
-          id: newId("dc"),
-          batchId,
-          scope,
-          code,
-          lsDiscountId: made.id,
-          state: "pooled",
-          boundUserId: null,
-          boundEmail: null,
-          context: null,
-          issuedAt: null,
-          redeemedAt: null,
-          redeemedOrderId: null,
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString(),
-        };
-        db.codes.push(row);
-        await appendEvent({ codeId: row.id, event: "minted", actor: `ops:${input.mintedBy}`, db });
-        await persistRegister();
-      }
-      created++;
-    } catch (e) {
-      failures.push(`register insert failed for ${code}: ${e instanceof Error ? e.message : String(e)}`);
-    }
-  }
-
-  // The batch row carries the count actually minted into the pool.
-  if (supabaseConfigured()) {
-    await supabaseAdmin().from("discount_code_batches").update({ minted_count: created }).eq("id", batchId);
-  } else {
-    const db = await loadRegister();
-    const batch = db.batches.find((b) => b.id === batchId);
-    if (batch) batch.mintedCount = created;
-    await persistRegister();
-  }
-  return { batchId, created, failed: count - created, failures };
+  // RETIRED (Move 1, Oct 28, 2026): the mint refuses by name before
+  // any LS call or register write; its implementation is deleted —
+  // preserved in the batch's pre-edit region snapshot.
+  void input;
+  throw retiredRegisterError("mintBatch");
 }
 
 /**
@@ -1478,42 +1217,8 @@ export async function seedPooledFixtures(input: {
   mintedBy: string;
   scope?: string;
 }): Promise<{ batchId: string; codes: DiscountCodeRow[] }> {
-  if (supabaseConfigured()) {
-    throw new Error("seedPooledFixtures is dev-face only — refusing in Supabase mode");
-  }
-  const scope = input.scope ?? DISCOUNT_SCOPE;
-  const db = await loadRegister();
-  const batch: DiscountCodeBatchRow = {
-    id: newId("dcb"),
-    scope,
-    mintedBy: `${input.mintedBy} (dev fixtures)`,
-    mintedCount: input.count,
-    createdAt: new Date().toISOString(),
-  };
-  db.batches.push(batch);
-  const rows: DiscountCodeRow[] = [];
-  const fixtureBase = db.codes.filter((c) => c.lsDiscountId.startsWith("dev-fixture-")).length;
-  for (let i = 0; i < input.count; i++) {
-    const row: DiscountCodeRow = {
-      id: newId("dc"),
-      batchId: batch.id,
-      scope,
-      code: generateDiscountCode(),
-      lsDiscountId: `dev-fixture-${fixtureBase + i + 1}`,
-      state: "pooled",
-      boundUserId: null,
-      boundEmail: null,
-      context: null,
-      issuedAt: null,
-      redeemedAt: null,
-      redeemedOrderId: null,
-      createdAt: new Date(Date.now() + i).toISOString(),
-      updatedAt: new Date().toISOString(),
-    };
-    db.codes.push(row);
-    rows.push(row);
-    await appendEvent({ codeId: row.id, event: "minted", actor: `ops:${input.mintedBy}`, detail: { fixture: true }, db });
-  }
-  await persistRegister();
-  return { batchId: batch.id, codes: rows };
+  // RETIRED (Move 1, Oct 28, 2026): fixtures for a retired mechanic
+  // are not seeded; the refusal is the named state.
+  void input;
+  throw retiredRegisterError("seedPooledFixtures");
 }

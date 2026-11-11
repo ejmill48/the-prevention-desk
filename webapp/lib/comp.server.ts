@@ -216,6 +216,19 @@ export async function armCompIfDormant(email: string): Promise<CompProfileRecord
       );
       continue;
     }
+    // The Retake Reset is never blanket-armed either (U10 Rescue
+    // Door, Oct 27, 2026): it is an engagement against an entered
+    // result in the holder's own account — a comp seat holds no
+    // entered result, so arming the slug would mint engagements
+    // with nothing behind them, and its price binds to verified
+    // packet ownership a blanket grant does not speak to.
+    if (product.kind === "retake-reset") continue;
+    // The companions are never blanket-armed either (the
+    // companion sale forms, Nov 8, 2026): a companion is a
+    // program on the funnel-head pair's own surfaces and sale
+    // forms — arming every comp seat with the rows would hand
+    // out what the pair's own build and Forms 1-3 reserve.
+    if (product.kind === "companion") continue;
     const covered = existing.some((e) => e.productSlug === product.slug && isActive(e, now));
     if (covered) {
       alreadyActive.push(product.slug);

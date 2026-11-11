@@ -39,7 +39,7 @@ export const RESUME_RUBRIC: RubricItem[] = [
     lookFor:
       "Every certification named with its issuing body, credential number, and expiry — current first, and nothing expired presented as current. Your resume, your wallet cards, and your story have to tell the same facts; the background investigation will compare them.",
     goodExample:
-      "“EMT — National Registry of EMTs, No. E0000000, expires 03/2028 · Firefighter I — WA State Fire Marshal / IFSAC, 2024.” Issuer, number, and date a reader can verify.",
+      "“EMT — National Registry of EMTs, No. E0000000, expires 03/2028 · Firefighter I — State Fire Marshal's Office / IFSAC, 2024.” Issuer, number, and date a reader can verify.",
     weakExample:
       "“Certified EMT and firefighter.” No issuer, no number, no dates — nothing a reader can check, and nothing that survives comparison with the packet.",
   },
@@ -59,7 +59,7 @@ export const RESUME_RUBRIC: RubricItem[] = [
     lookFor:
       "Degrees, academy completions, and training you actually finished — school, credential, year. Training in progress is labeled in progress; planned training is not listed as held.",
     goodExample:
-      "“AAS, Fire Science — Everett Community College, 2025 · Fire Academy — North Bend, Class of 2023 (280 hrs).”",
+      "“AAS, Fire Science — Community College, 2025 · State Fire Academy — Class of 2023 (280 hrs).”",
     weakExample:
       "“Studied fire science; various certifications.” Which school, which credential, which year — all missing.",
   },

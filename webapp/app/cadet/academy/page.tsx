@@ -10,21 +10,21 @@ import Link from "next/link";
  * vary by department, and the page says so instead of inventing them.
  */
 export const metadata: Metadata = {
-  title: "Going to the Academy? — Cadet",
+  title: "Going to the Academy? — Fire/EMS Cadets",
   alternates: { canonical: "/cadet/academy" },
   openGraph: {
-    title: "Going to the Academy? — Cadet",
-    description: "What the academy actually asks of you, where cadets fall behind, and how the Firefighter I desk fits academy season — from the Cadet hub.",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Going to the Academy? — Cadet" }],
+    title: "Going to the Academy? — Fire/EMS Cadets",
+    description: "What the academy actually asks of you, where cadets fall behind, and how the Firefighter I desk fits academy season — from the Fire/EMS Cadets hub.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Going to the Academy? — Fire/EMS Cadets" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Going to the Academy? — Cadet",
-    description: "What the academy actually asks of you, where cadets fall behind, and how the Firefighter I desk fits academy season — from the Cadet hub.",
+    title: "Going to the Academy? — Fire/EMS Cadets",
+    description: "What the academy actually asks of you, where cadets fall behind, and how the Firefighter I desk fits academy season — from the Fire/EMS Cadets hub.",
     images: ["/og-image.png"],
   },
   description:
-    "What the academy actually asks of you, where cadets fall behind, and how the Firefighter I desk fits academy season — from the Cadet hub.",
+    "What the academy actually asks of you, where cadets fall behind, and how the Firefighter I desk fits academy season — from the Fire/EMS Cadets hub.",
 };
 
 export default function CadetAcademyPage() {
@@ -32,7 +32,7 @@ export default function CadetAcademyPage() {
     <>
       <section>
         <p className="cite">
-          <Link href="/cadet">Cadet</Link> › Going to the Academy?
+          <Link href="/cadet">Fire/EMS Cadets</Link> › Going to the Academy?
         </p>
         <h1 style={{ fontSize: "2.4rem", marginBottom: 10 }}>🎓 Going to the Academy?</h1>
         <p className="lede">
@@ -55,7 +55,7 @@ export default function CadetAcademyPage() {
         <p style={{ marginTop: 10 }}>
           Firefighter I is the foundation credential of the fire service: the Desk
           teaches to the NFPA 1010 (2024) Chapter 6 job performance requirements, and
-          in Washington the state certifies to NFPA 1001 (2019) — the page prints both
+          in Washington the state certifies to NFPA 1010 (2024) — an academy packet can still print the old 1001 numbering, so the page prints both
           layers because your academy tests to your authority&apos;s standard, and the
           certification itself is a written and skills evaluation run through your
           AHJ and your academy. Your academy&apos;s own rules and lists govern your
@@ -73,7 +73,7 @@ export default function CadetAcademyPage() {
               not generic fitness. The Road In walks the stage and what it is for.
             </p>
             <p className="sample-cta">
-              <Link href="/profession/success/hiring-road">The Road In →</Link>
+              <Link href="/profile/success/hiring-road">The Road In →</Link>
             </p>
           </article>
           <article className="card">
@@ -84,7 +84,7 @@ export default function CadetAcademyPage() {
               the traps that end candidacies early.
             </p>
             <p className="sample-cta">
-              <Link href="/profession/success/watch-outs">The Watch-Outs →</Link>
+              <Link href="/profile/success/watch-outs">The Watch-Outs →</Link>
             </p>
           </article>
           <article className="card">
@@ -103,7 +103,7 @@ export default function CadetAcademyPage() {
         <p>
           The Firefighter I desk drills the NFPA 1010 knowledge side until it&apos;s
           reflex, so class time goes to skills, not catch-up. Start free: fifteen
-          questions from the full 150-question bank, written to the standard and
+          questions from the full Firefighter I bank, written to the standard and
           cited to it — the same questions the desk teaches from.
         </p>
         <p className="sample-cta" style={{ marginTop: 12 }}>
@@ -112,10 +112,19 @@ export default function CadetAcademyPage() {
         <p className="sample-cta">
           <Link href="/cert/ff1">The Firefighter I desk →</Link>
         </p>
+        <p style={{ marginTop: 12, color: "var(--slate)" }}>
+          The Fire path: Fire/EMS Cadets → Pre-Academy → the certification tracks.
+        </p>
         <p style={{ marginTop: 18 }}>
-          <Link href="/cadet">← Back to Cadet</Link>
+          <Link href="/cadet">← Back to Fire/EMS Cadets</Link>
         </p>
       </section>
+    <section>
+      <div className="card">
+        <p className="crisis-num" style={{ fontSize: "1.15rem" }}><b>988 Suicide &amp; Crisis Lifeline</b> — call or text <b><a href="tel:988">988</a></b>, or chat at 988lifeline.org. Free, confidential, 24/7.</p>
+      </div>
+    </section>
+
     </>
   );
 }

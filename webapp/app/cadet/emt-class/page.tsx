@@ -10,21 +10,21 @@ import Link from "next/link";
  * exam season and points at verified estate material only.
  */
 export const metadata: Metadata = {
-  title: "EMT Class Coming Up? — Cadet",
+  title: "EMT Class Coming Up? — Fire/EMS Cadets",
   alternates: { canonical: "/cadet/emt-class" },
   openGraph: {
-    title: "EMT Class Coming Up? — Cadet",
-    description: "What an EMT class asks of you, how to study alongside it, and what the NREMT asks after — the Cadet hub's room for class season.",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "EMT Class Coming Up? — Cadet" }],
+    title: "EMT Class Coming Up? — Fire/EMS Cadets",
+    description: "What an EMT class asks of you, how to study alongside it, and what the NREMT asks after — the Fire/EMS Cadets hub's room for class season.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "EMT Class Coming Up? — Fire/EMS Cadets" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "EMT Class Coming Up? — Cadet",
-    description: "What an EMT class asks of you, how to study alongside it, and what the NREMT asks after — the Cadet hub's room for class season.",
+    title: "EMT Class Coming Up? — Fire/EMS Cadets",
+    description: "What an EMT class asks of you, how to study alongside it, and what the NREMT asks after — the Fire/EMS Cadets hub's room for class season.",
     images: ["/og-image.png"],
   },
   description:
-    "What an EMT class asks of you, how to study alongside it, and what the NREMT asks after — the Cadet hub's room for class season.",
+    "What an EMT class asks of you, how to study alongside it, and what the NREMT asks after — the Fire/EMS Cadets hub's room for class season.",
 };
 
 export default function CadetEmtClassPage() {
@@ -32,7 +32,7 @@ export default function CadetEmtClassPage() {
     <>
       <section>
         <p className="cite">
-          <Link href="/cadet">Cadet</Link> › EMT Class Coming Up?
+          <Link href="/cadet">Fire/EMS Cadets</Link> › EMT Class Coming Up?
         </p>
         <h1 style={{ fontSize: "2.4rem", marginBottom: 10 }}>🚑 EMT Class Coming Up?</h1>
         <p className="lede">
@@ -87,10 +87,19 @@ export default function CadetEmtClassPage() {
         <p className="sample-cta" style={{ marginTop: 12 }}>
           <Link href="/cert/emt">The EMT desk →</Link>
         </p>
+        <p style={{ marginTop: 12, color: "var(--slate)" }}>
+          The EMS path: Fire/EMS Cadets → Pre-EMT School → the certification tracks.
+        </p>
         <p style={{ marginTop: 18 }}>
-          <Link href="/cadet">← Back to Cadet</Link>
+          <Link href="/cadet">← Back to Fire/EMS Cadets</Link>
         </p>
       </section>
+    <section>
+      <div className="card">
+        <p className="crisis-num" style={{ fontSize: "1.15rem" }}><b>988 Suicide &amp; Crisis Lifeline</b> — call or text <b><a href="tel:988">988</a></b>, or chat at 988lifeline.org. Free, confidential, 24/7.</p>
+      </div>
+    </section>
+
     </>
   );
 }

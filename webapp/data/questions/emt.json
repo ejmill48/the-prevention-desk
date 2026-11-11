@@ -368,13 +368,13 @@
   "stem": "A construction worker fell from scaffolding and has a deep thigh laceration pumping bright red blood. Direct pressure and a pressure dressing have not slowed the bleeding, and blood is soaking through. Your next action is to:",
   "options": [
    "Remove the dressing and pack the wound with your fingers, probing the wound track until you can find the artery — then pinch it closed and hold it that way",
-   "Apply a tourniquet 2–3 inches above the wound (not over a joint), tighten until bleeding stops, and note the time",
+   "Apply a tourniquet high and tight, proximal to the bleeding site, tighten until bleeding stops, and note the time",
    "Elevate the leg above the heart (propped on a pillow or a gear bag) and wait a full five minutes to reassess before escalating to any further hemorrhage control",
    "Apply a second tourniquet below the wound to trap the blood in the leg and slow the loss from the laceration"
   ],
   "answerIndex": 1,
-  "explanation": "Life-threatening limb bleeding that direct pressure can't control gets a tourniquet — high, tight, above the wound, tightened until the bleeding stops, with the time documented and the tourniquet left visible. Elevation and waiting waste the minutes this patient is bleeding out.",
-  "citation": "National EMS Education Standards — Hemorrhage control; national Stop-the-Bleed teaching.",
+  "explanation": "Life-threatening limb bleeding that direct pressure can't control gets a tourniquet — high and tight, proximal to the bleeding site, tightened until the bleeding stops, with the time documented and the tourniquet left visible. Elevation and waiting waste the minutes this patient is bleeding out.",
+  "citation": "AAOS ECTSI 12e — Ch. 26, Tourniquets; National EMS Education Standards — Hemorrhage control.",
   "flagged": false,
   "reviewStatus": "verified",
   "testPlan": "NREMT EMT Test Plan"
@@ -2925,13 +2925,14 @@
   "options": [
    "Check her blood glucose",
    "Give her aspirin immediately, as for a heart attack",
-   "Establish and document the last-known-well time",
+   "Ask when she was last seen normal and confirm that last-known-well time",
    "Give nothing by mouth",
    "Transport rapidly to a stroke center, per local protocol",
-   "Give her own blood-pressure medication to bring her pressure down"
+   "Give her own blood-pressure medication to bring her pressure down",
+   "Perform the FAST stroke assessment (face, arms, speech, time) when the signs are not immediately obvious"
   ],
   "answerIndex": -1,
-  "explanation": "Stroke care at the EMT level is time, information, and protection: glucose is checked (A) because hypoglycemia is the great stroke mimic and is reversible in minutes; the last-known-well time (C) is the number hospital thrombolysis and thrombectomy decisions hang on; nothing by mouth (D) because her swallow cannot be trusted; and rapid transport to a stroke-capable facility (E) because brain is lost by the minute. Aspirin (B) is withheld — a bleeding stroke looks identical to a clotting one in the field, and aspirin is a hospital decision after imaging; field blood-pressure reduction (F) is outside EMT scope and can worsen the stroke.",
+  "explanation": "Aspirin (B) comes first, because it is withheld: a bleeding stroke looks identical to a clotting one in the field, so aspirin is a hospital decision after imaging, never a field one. Everything else serves the main point: rapid transport (E) to a stroke-capable facility, because brain is lost by the minute — getting her there fast is the EMT treatment that changes her outcome. Around that point: glucose is checked (A) because hypoglycemia is the great stroke mimic and is reversible in minutes; the last-known-well time is established by asking when she was last seen normal and confirming that time (C), because it is the number hospital thrombolysis and thrombectomy decisions hang on; nothing by mouth (D) because her swallow cannot be trusted; and when the signs are not immediately noticeable, the FAST assessment is performed (G) — checking the face for droop, the arms for drift, and the speech, against time — rather than assuming the presentation. Field blood-pressure reduction (F) is outside EMT scope and can worsen the stroke.",
   "citation": "National EMS Education Standards — Stroke care.",
   "flagged": false,
   "reviewStatus": "verified",
@@ -2940,7 +2941,8 @@
    0,
    2,
    3,
-   4
+   4,
+   6
   ],
   "testPlan": "NREMT EMT Test Plan"
  },

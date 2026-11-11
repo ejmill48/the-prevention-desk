@@ -187,7 +187,7 @@ export default function JuniorInspectorGame() {
             who fixes it. That careful looking is the heart of prevention.
           </p>
           <div className="kids-game-controls">
-            <Link className="kids-btn" href="/start-here/kids-corner/passport">
+            <Link className="kids-btn" href="/kids-corner/passport">
               📕 See your Passport stamp
             </Link>
             <button
@@ -202,7 +202,7 @@ export default function JuniorInspectorGame() {
             >
               🔁 Inspect again
             </button>
-            <Link className="kids-btn kids-btn-plain" href="/start-here/kids-corner">
+            <Link className="kids-btn kids-btn-plain" href="/kids-corner">
               Back to Kids Corner
             </Link>
           </div>

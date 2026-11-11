@@ -1,8 +1,13 @@
 "use client";
 
-import { useCallback } from "react";
+import { Fragment, useCallback } from "react";
 import Link from "next/link";
-import { HostPortrait } from "@/components/kids/KidsArt";
+import {
+  HostPortrait,
+  StoryHeadSpot,
+  StorySpot,
+  STORY_TURN_SPOTS,
+} from "@/components/kids/KidsArt";
 import { STORIES, type KidsStory } from "@/lib/kids-stories";
 
 /**
@@ -39,6 +44,9 @@ export default function StoryReader({ story }: { story: KidsStory }) {
   const prev = idx > 0 ? STORIES[idx - 1] : null;
   const next = idx >= 0 && idx < STORIES.length - 1 ? STORIES[idx + 1] : null;
   const fullText = `${story.title}. ${story.story.join(" ")}`;
+  /* Picture Plan Item 7: the turn spot for this story, if its
+     turning-point beat names a crew member with passed art. */
+  const turnSpot = STORY_TURN_SPOTS[story.id];
 
   return (
     <div className="kids-lesson">
@@ -63,9 +71,16 @@ export default function StoryReader({ story }: { story: KidsStory }) {
           </button>
         </div>
 
+        <StoryHeadSpot host={story.host} />
+
         <div className="kids-lesson-script">
           {story.story.map((para, i) => (
-            <p key={i}>{para}</p>
+            <Fragment key={i}>
+              {turnSpot && turnSpot.beforeParagraph === i && (
+                <StorySpot characterId={turnSpot.characterId} />
+              )}
+              <p>{para}</p>
+            </Fragment>
           ))}
         </div>
       </div>
@@ -87,12 +102,12 @@ export default function StoryReader({ story }: { story: KidsStory }) {
 
         <div className="kids-game-controls">
           {prev && (
-            <Link className="kids-btn kids-btn-plain" href={`/start-here/kids-corner/stories/${prev.id}`}>
+            <Link className="kids-btn kids-btn-plain" href={`/kids-corner/stories/${prev.id}`}>
               ⬅ Story {prev.number}: {prev.title}
             </Link>
           )}
           {next && (
-            <Link className="kids-btn kids-btn-plain" href={`/start-here/kids-corner/stories/${next.id}`}>
+            <Link className="kids-btn kids-btn-plain" href={`/kids-corner/stories/${next.id}`}>
               Story {next.number}: {next.title} ➡
             </Link>
           )}

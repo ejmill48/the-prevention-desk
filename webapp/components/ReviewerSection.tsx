@@ -84,9 +84,7 @@ export default function ReviewerSection() {
     } catch { setData(null); }
   }, []);
 
-  // The async IIFE is the effect's fetch-trigger shape: the loader is
-  // invoked at this same instant, and its own body carries the awaits.
-  useEffect(() => { void (async () => { await load(); })(); }, [load]);
+  useEffect(() => { void load(); }, [load]);
 
   if (!auth.comp || !data) return null;
   const consentLive = data.consent && !data.consent.withdrawnAt;
@@ -273,7 +271,7 @@ export default function ReviewerSection() {
           ) : null}
 
           <h4 style={{ marginTop: 16 }}>Bug / friction note — the standing channel</h4>
-          <p>Subject: <b>REVIEWER — bug / friction note</b> · lands in the program log queue, answered within one business day. Notes so far: {data.notesCount}.</p>
+          <p>Subject: <b>REVIEWER — bug / friction note</b> · lands in the program log queue. Notes so far: {data.notesCount}.</p>
           <label>Surface / screen <input value={noteSurface} onChange={(e) => setNoteSurface(e.target.value)} /></label>{" "}
           <label>What happened <input value={noteBody} onChange={(e) => setNoteBody(e.target.value)} style={{ width: "55%" }} /></label>{" "}
           <button type="button" disabled={busy || !noteBody.trim()} onClick={() => void post(

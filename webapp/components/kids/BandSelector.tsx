@@ -27,7 +27,7 @@ import { useKidsBand } from "@/components/kids/useKidsBand";
  * is sent anywhere.
  *
  * Choosing 13–15 does not set a room band: Band D is not in the
- * room (Ruling B-1). It shows the Future Responders bridge
+ * room (Ruling B-1). It shows the Fire/EMS Cadets bridge
  * information and the door out to the adult side instead.
  */
 export default function BandSelector() {
@@ -101,12 +101,14 @@ export default function BandSelector() {
 
       {showBridge && (
         <div className="kids-band-bridge" role="note">
-          <h4>Band D · Future Responders (ages 13–15) — the adult side</h4>
+          <h4>Band D · Fire/EMS Cadets (ages 13–15) — the adult side</h4>
           <p>
             Teenagers are not in Kids Corner, and the Academy keeps no
             junior profile for them. A 13-to-15-year-old learns on the
-            Desk&apos;s adult side, with their own standard account under
-            the ordinary rules — nothing from any junior profile carries
+            Desk&apos;s adult side, with their own teen account — it
+            opens at signup, and the parent or guardian they name is
+            emailed that it is open, with standing rights to review the
+            record or close it. Nothing from any junior profile carries
             over, because junior profiles live only on a family&apos;s
             device and hold nothing a server could hand across.
           </p>

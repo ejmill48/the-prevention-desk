@@ -78,9 +78,7 @@ export default function TgFixWork() {
     }
   }, []);
 
-  // The async IIFE is the effect's fetch-trigger shape: the gate loader
-  // is invoked at this same instant, and its own body carries the awaits.
-  useEffect(() => { void (async () => { await fetchGate(round); })(); }, [fetchGate, round]);
+  useEffect(() => { void fetchGate(round); }, [fetchGate, round]);
 
   async function postViewed() {
     try {

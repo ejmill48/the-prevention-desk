@@ -230,42 +230,42 @@
         "q": "An inspection report prepared under the CFI-I job performance requirements must do which of the following?",
         "a": "Clearly and concisely reflect the findings of the inspection, in accordance with the applicable codes and standards and the policies of the jurisdiction",
         "w": "The report is the official record of the inspection. It must capture what was actually found — all of it, not just the items the owner accepted — tied to the adopted codes and the jurisdiction's procedures, because enforcement, reinspection, and any legal proceeding all stand on that document.",
-        "c": "NFPA 1031 (2014) §4.2.1; IFSTA, Fire Inspection and Code Enforcement, 8th ed. (inspection reports)"
+        "c": "NFPA 1030 (2024) §7.2.2; IFSTA, Fire Inspection and Code Enforcement, 8th ed. (inspection reports)"
       },
       {
         "d": "Administration",
         "q": "During a walkthrough, an inspector discovers that a tenant has converted a storage room into a spray-finishing operation. The inspector's correct administrative action is to:",
         "a": "Recognize that the new operation requires a permit and communicate the permit requirements to the responsible party",
         "w": "Recognizing when a condition or operation triggers a permit — and communicating that requirement accurately — is a core Inspector I duty. The inspector identifies and communicates; the permit itself is issued through the jurisdiction's process, and regulated operations like spray finishing are squarely fire-code territory.",
-        "c": "NFPA 1031 (2014) §4.2.2; NFPA 1 (2021) §1.12 (permits and approvals)"
+        "c": "NFPA 1030 (2024) §7.2.4; NFPA 1 (2021) §1.12 (permits and approvals)"
       },
       {
         "d": "Administration",
         "q": "A question arises about how often a building's sprinkler system must be inspected, tested, and maintained. The inspector identifies the controlling document as:",
         "a": "NFPA 25, the standard for inspection, testing, and maintenance of water-based fire protection systems",
         "w": "Knowing *which* document controls an issue is itself a tested skill. NFPA 13 governs how sprinkler systems are designed and installed; NFPA 25 governs keeping an installed system in service — inspection, testing, and maintenance frequencies and procedures live there.",
-        "c": "NFPA 1031 (2014) §4.2.5; NFPA 25 (2020), Ch. 1 (scope)"
+        "c": "NFPA 1030 (2024) §7.2.1; NFPA 25 (2020), Ch. 1 (scope)"
       },
       {
         "d": "Administration",
         "q": "A model code such as NFPA 1 becomes enforceable in a community when it is:",
         "a": "Adopted by the authority having jurisdiction through the jurisdiction's legislative process",
         "w": "Model codes and standards have no legal force on their own. They become law only when the jurisdiction adopts them — and the adopted edition (not necessarily the newest) is the one the inspector enforces.",
-        "c": "NFPA 1 (2021), Ch. 1 (administration and adoption); IFSTA, 8th ed. (code adoption)"
+        "c": "NFPA 1030 (2024) §7.2; NFPA 1 (2021), Ch. 1 (administration and adoption); IFSTA, 8th ed. (code adoption)"
       },
       {
         "d": "Fire Protection Systems & Equipment",
         "q": "The standard that governs the inspection, testing, and maintenance of an *existing* sprinkler system is:",
         "a": "NFPA 25",
         "w": "NFPA 13 is the installation standard — it governs how a system is designed and put in. Once the system exists, its ongoing inspection, testing, and maintenance are governed by NFPA 25. Inspectors who cite the wrong one undermine their own findings.",
-        "c": "NFPA 25 (2020), Ch. 1; NFPA 1 (2021), Ch. 13"
+        "c": "NFPA 1030 (2024) §7.2.1; NFPA 25 (2020), Ch. 1; NFPA 1 (2021), Ch. 13"
       },
       {
         "d": "Fire Protection Systems & Equipment",
         "q": "The fire department connection (FDC) for a building's sprinkler system is found blocked by a parked dumpster. Why is this a violation?",
         "a": "The FDC must remain visible and accessible so the fire department can supplement the system's water supply without delay",
         "w": "The FDC is how responding crews boost pressure and volume to the sprinkler or standpipe system. If crews cannot find it or reach it in the first minutes of a fire, the connection might as well not exist. Access and visibility are inspection items, not housekeeping preferences.",
-        "c": "NFPA 1 (2021), Ch. 13 (fire department connections); NFPA 13 (2019)"
+        "c": "NFPA 1030 (2024) §7.4.15; NFPA 1 (2021), Ch. 13 (fire department connections); NFPA 13 (2019)"
       },
       {
         "d": "Fire Protection Systems & Equipment",
@@ -293,21 +293,21 @@
         "q": "Under the NFPA system, a liquid with a flash point below 73°F (22.8°C) and a boiling point at or above 100°F (37.8°C) is classified as a:",
         "a": "Class IB flammable liquid",
         "w": "Flammable/combustible classification drives everything downstream — storage limits, container rules, dispensing controls. Class I liquids are flammables (flash point below 100°F); within Class I, the A/B/C split turns on flash point and boiling point together. Class IB is a flash point below 73°F (22.8°C) with a boiling point at or above 100°F (37.8°C).",
-        "c": "NFPA 30 (2021) §4.3 (classification of liquids), as carried in NFPA 1 (2021), Ch. 66"
+        "c": "NFPA 1 (2024) Ch. 66 \"Flammable and Combustible Liquids\", §§66.1–66.28"
       },
       {
         "d": "Storage, Handling & Use of Hazardous Substances and Materials",
         "q": "Oxidizing materials are found stored directly against containers of flammable liquids. The problem is:",
         "a": "Incompatible materials must be separated — oxidizers can intensify a fire involving flammables and can react with incompatible materials, so code-required separation (distance, barriers, or separate cabinets/rooms) applies",
         "w": "Incompatibility is a first-principles hazmat finding: materials that react with each other, or that make each other's fires worse, do not share space. Separation by distance, construction, or approved cabinets is the standard correction.",
-        "c": "NFPA 1 (2021), Ch. 60 (incompatible materials/separation)"
+        "c": "NFPA 1030 (2024) §7.4.11; NFPA 1 (2021), Ch. 60 (incompatible materials/separation)"
       },
       {
         "d": "Occupancy Requirements",
         "q": "Under NFPA 101, a store selling goods to walk-in customers, where the public comes and goes freely during business hours, is classified as a:",
         "a": "Mercantile occupancy",
         "w": "NFPA 101 classifies by use, and the mercantile/business line is a favorite exam distinction: mercantile means goods displayed and sold to the public; business means transactions and services (offices, professional services) where the public presence is incidental. The classification drives the egress and protection requirements that follow.",
-        "c": "NFPA 101 (2021), Ch. 6 (classification of occupancy) and Ch. 36/37 (mercantile)"
+        "c": "NFPA 1030 (2024) §7.4.2; NFPA 101 (2021), Ch. 6 (classification of occupancy) and Ch. 36/37 (mercantile)"
       },
       {
         "d": "Occupancy Requirements",
@@ -321,14 +321,14 @@
         "q": "Travel distance limits in NFPA 101 exist to control:",
         "a": "The maximum distance an occupant must travel from any point in the building to reach an exit — a limit that generally increases when the building is sprinklered, because sprinklers control fire growth during egress",
         "w": "Travel distance caps the occupant's exposure during escape. Because automatic sprinklers hold a fire in check, NFPA 101's occupancy chapters allow longer travel distances in sprinklered buildings — one of many places where protection systems and egress requirements interlock.",
-        "c": "NFPA 101 (2021), Ch. 7 and occupancy chapters (travel distance provisions)"
+        "c": "NFPA 1030 (2024) §7.4.6; NFPA 101 (2021), Ch. 7 and occupancy chapters (travel distance provisions)"
       },
       {
         "d": "Occupancy Requirements",
         "q": "Interior wall and ceiling finishes are regulated by flame-spread classification (such as Class A, B, or C) primarily because:",
         "a": "Interior finish is a major driver of how fast fire grows and spreads through a space — finish classifications (based on flame spread and smoke development testing) limit that fire-growth potential, especially in exits and corridors",
         "w": "Recognizing hazardous fire-growth potential — in finishes, contents, decorations, and furnishings — is an Inspector I duty. Flame-spread class (Class A: 0–25 flame spread index under the standard test) is the tool the code uses to keep surfaces from turning a small fire into a room flashover.",
-        "c": "NFPA 1031 (2014) §4.3.14; NFPA 101 (2021), Ch. 10 (interior finish)"
+        "c": "NFPA 1030 (2024) §7.4; NFPA 101 (2021), Ch. 10 (interior finish)"
       }
     ]
   },
@@ -494,63 +494,63 @@
         "q": "You arrive first at a two-car crash with entrapment. Before extrication work begins, the scene hazards that must be identified and controlled include traffic, fuel leaks, undeployed airbags, and:",
         "a": "Stored and live energy — vehicle electrical systems, hybrid/EV high-voltage systems, and fuel systems that can energize or ignite during cutting",
         "w": "Rescuers get hurt by the vehicle itself: stored energy in restraint systems, high-voltage cabling, and fuel under pressure. Hazard recognition and control — at the awareness level every firefighter is trained to — come before tools touch the car, and this pack's questions test that judgment, not hands-on tool certification.",
-        "c": "NFPA 1010 Ch. 7 (vehicle rescue operations); NFPA 1006 (awareness-level vehicle rescue support)"
+        "c": "NFPA 1010 §7.4.1 (vehicle rescue operations); NFPA 1006 (awareness-level vehicle rescue support)"
       },
       {
         "d": "Area 4 — Vehicle Extrication & Technical Rescue Support",
         "q": "During extrication on a hybrid vehicle, you find thick orange cabling running under the rocker panel exactly where you planned to cut. You should:",
         "a": "Treat the orange cabling as the high-voltage system — do not cut it; move the cut and follow the vehicle's emergency response guidance",
         "w": "Orange identifies high-voltage cabling across manufacturers, and structural gloves are not electrical protective equipment. The high-voltage system gets disabled by procedure, never by a cutter — reroute the cut and keep the system intact.",
-        "c": "NFPA 1010 Ch. 7 (extrication hazards); NFPA 1006 (awareness-level support)"
+        "c": "NFPA 1010 §7.4.1 (extrication hazards); NFPA 1006 (awareness-level support)"
       },
       {
         "d": "Area 5 — Pre-incident Planning & Surveys",
         "q": "The primary reason a department conducts pre-incident surveys of target hazards is to:",
         "a": "Learn the building before the emergency — construction, hazards, access, protection systems, and water supply — so the first-due plan starts from knowledge instead of discovery",
         "w": "A pre-incident plan converts a 3 a.m. unknown into a known: where the fire department connection is, what is stored inside, where the water is, and how the building is built. Surveys support the inspection program; they do not replace it, and they promise nothing about whether a fire will happen.",
-        "c": "NFPA 1010 Ch. 7 (pre-incident planning)"
+        "c": "NFPA 1010 §7.5.3 (pre-incident planning)"
       },
       {
         "d": "Area 5 — Pre-incident Planning & Surveys",
         "q": "On a survey you examine a building of protected steel and concrete — frame, floors, and roof assemblies all carrying significant fire-resistance ratings. This construction is classified as:",
         "a": "Type I (fire resistive)",
         "w": "Type I is the most protected construction class, with structural members and assemblies fire-resistance rated. Construction classification drives fire-behavior expectations — how the building will hold up and where it will fail — which is why it belongs in every pre-incident plan.",
-        "c": "NFPA 220 (types of building construction); NFPA 1010 Ch. 7 (pre-incident planning)"
+        "c": "NFPA 220 (types of building construction); NFPA 1010 §7.5.3 (pre-incident planning)"
       },
       {
         "d": "Area 6 — Fire Cause & Origin Awareness",
         "q": "During overhaul in a room you believe is the area of origin, the fire investigator has not yet arrived. As the senior firefighter on the crew, you should:",
         "a": "Limit overhaul in the suspected area, preserve evidence in place where possible, and note and report what your crew observed and anything that had to be moved",
         "w": "Firefighter II does not determine cause — but firefighters can easily destroy it. Minimal disturbance in the suspected area, documentation of what was moved and why, and scene protection until the investigator releases the area are the firefighter's part of the investigation.",
-        "c": "NFPA 1010 Ch. 7 (fire cause awareness and evidence preservation)"
+        "c": "NFPA 1010 §7.3.5 (fire cause awareness and evidence preservation)"
       },
       {
         "d": "Area 7 — Hose Testing & Maintenance Records",
         "q": "Under the fire hose service-testing standard, in-service fire hose is service tested:",
         "a": "At least annually — and before new hose is placed in service, and after repairs",
         "w": "Annual service testing is the standard's baseline for hose in service, with additional testing when hose is new and after it is repaired. Hose that is not tested on schedule is a burst waiting for a fireground to happen on.",
-        "c": "NFPA 1930 (hose service testing); NFPA 1010 Ch. 7 (hose testing)"
+        "c": "NFPA 1930 (hose service testing); NFPA 1010 §7.5.5 (hose testing)"
       },
       {
         "d": "Area 8 — Fire Safety Inspections & Public Education Support",
         "q": "On a company-level fire safety inspection of a small retail store — your crew assisting the department's inspection program — you find stock stacked in front of an exit door. The correct handling is to:",
         "a": "Bring it to the occupant's attention as an education-first correction, document the condition and the correction, and report it through your officer and the inspection program per policy",
         "w": "Company inspections run on education and documentation: correct on the spot what can be corrected, write down what was found and what was done, and route anything beyond the company's authority up the chain. A blocked exit is never ignored — and company crews support the inspection program, which is not the same as being the fire code official.",
-        "c": "NFPA 1010 Ch. 7 (fire safety inspections)"
+        "c": "NFPA 1010 §7.5.1 (fire safety inspections)"
       },
       {
         "d": "Area 9 — Water Supply & Hydraulics Basics",
         "q": "Two hose lays of the same diameter and length supply identical nozzles. Lay B flows twice as much water as Lay A. Compared with Lay A, the friction loss in Lay B is approximately:",
         "a": "Four times as much — friction loss rises with the square of the flow",
         "w": "This is the rule that runs pump panels: in the same hose, doubling the flow roughly quadruples the friction loss. It is why moving big water takes big hose or shorter lays, not simply more throttle.",
-        "c": "NFPA 1010 Ch. 7 (water supply and hydraulics)"
+        "c": "IFSTA Driver/Operator Handbook, 4th ed., Ch. 4/6"
       },
       {
         "d": "Area 10 — Communications, Reports & Documentation",
         "q": "The incident report for a working fire is due, and the call was complicated. The rule for that report is that it must be:",
         "a": "Complete, factual, and finished within the department's required timeframe — incident reports are official records that investigators, insurers, and courts may read",
         "w": "The report is the incident's permanent record: times, conditions found, actions taken, and observations — complete and factual, including the parts that did not go well. An edited memory poisons investigations and after-action reviews alike.",
-        "c": "NFPA 1010 Ch. 7 (incident reporting)"
+        "c": "NFPA 1010 §7.2.1 (incident reporting)"
       }
     ]
   },

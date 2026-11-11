@@ -69,7 +69,7 @@ export default function ConfirmClient({ token }: { token: string }) {
           consent later, without an account.
         </p>
         <p>
-          <Link className="btn" href="/start-here/kids-corner">
+          <Link className="btn" href="/kids-corner">
             Back to Kids Corner
           </Link>
         </p>

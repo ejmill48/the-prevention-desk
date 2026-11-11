@@ -1,0 +1,453 @@
+{
+  "code-chase-fi2-prescription-frame": {
+    "form": "PRESCRIPTION STOCK — never a scored mode. No rung, no threshold, no pass prediction: the F-3 spec's construction, as PLI sustained it. Drawn against a learner's own miss record at use; nothing here is a fixed set.",
+    "perFormNeverBlended": "The 2021 frame and the 2024 frame are separate stocks. A prescription draws from one form only — the form of the learner's own timed attempt.",
+    "drawRule": "From the learner's miss record on a timed form: for each missed item whose citation resolves to section depth (§x.y or deeper), the prescription names the book, the chapter, and the governing section to find — the chase is to produce the section in the book, against the clock of the learner's own practice, with the item's stem re-read only after the section is found (the served Code Chase player's order: find first, answer second). Items whose citations resolve only to chapter grain are NOT prescribed — they stand in the shallow register below with the reason.",
+    "shallowRegisterNote": "The complement of each pool (items whose citations stop at chapter grain) is computed at the check from the same pins; the frame prints the pool, and the pool's complement is arithmetic, not selection.",
+    "treeComposition": "The chapter trees the chases navigate are composed at App's build from the pool's chapter census (printed per form in the frame) — composition is a build act on this frame's census, not an authoring act here.",
+    "serving": {
+      "2021": "The frame is authored and checkable now; seating rides the served Code Chase player at App's build."
+    },
+    "frames": {
+      "2021": {
+        "bank": "fi2-timed.json",
+        "bankPin": "1817be42",
+        "items": 102,
+        "eligibleDrawPool": [
+          {
+            "item": "fi2-timed-001",
+            "book": "IFC",
+            "chapter": "3504",
+            "section": "3504.2.1",
+            "citation": "2021 IFC §3504.2.1",
+            "domain": "General Provisions",
+            "status": "verified"
+          },
+          {
+            "item": "fi2-timed-002",
+            "book": "IFC",
+            "chapter": "3504",
+            "section": "3504.1",
+            "citation": "2021 IFC §3504.1",
+            "domain": "General Provisions",
+            "status": "verified"
+          },
+          {
+            "item": "fi2-timed-003",
+            "book": "IFC",
+            "chapter": "315",
+            "section": "315.3.1",
+            "citation": "2021 IFC §315.3.1; NFPA 13 §10.2.8.1 (storage clearance below deflectors)",
+            "domain": "General Provisions",
+            "status": "verified"
+          },
+          {
+            "item": "fi2-timed-004",
+            "book": "IFC",
+            "chapter": "507",
+            "section": "507.5.5",
+            "citation": "2021 IFC §507.5.5",
+            "domain": "General Provisions",
+            "status": "verified"
+          },
+          {
+            "item": "fi2-timed-005",
+            "book": "IFC",
+            "chapter": "901",
+            "section": "901.7",
+            "citation": "2021 IFC §901.7",
+            "domain": "General Provisions",
+            "status": "verified"
+          },
+          {
+            "item": "fi2-timed-006",
+            "book": "IFC",
+            "chapter": "906",
+            "section": "906.2",
+            "citation": "2021 IFC §906.2",
+            "domain": "General Provisions",
+            "status": "verified"
+          },
+          {
+            "item": "fi2-timed-008",
+            "book": "IFC",
+            "chapter": "906",
+            "section": "906.3",
+            "citation": "2021 IFC §906.3",
+            "domain": "General Provisions",
+            "status": "verified"
+          },
+          {
+            "item": "fi2-timed-012",
+            "book": "IBC",
+            "chapter": "305",
+            "section": "305.2",
+            "citation": "2021 IBC §305.2",
+            "domain": "Occupancies",
+            "status": "verified"
+          },
+          {
+            "item": "fi2-timed-014",
+            "book": "IBC",
+            "chapter": "304",
+            "section": "304.1",
+            "citation": "2021 IBC §304.1",
+            "domain": "Occupancies",
+            "status": "verified"
+          },
+          {
+            "item": "fi2-timed-018",
+            "book": "IBC",
+            "chapter": "305",
+            "section": "305.1",
+            "citation": "2021 IBC §305.1",
+            "domain": "Occupancies",
+            "status": "verified"
+          },
+          {
+            "item": "fi2-timed-028",
+            "book": "IFC",
+            "chapter": "901",
+            "section": "901.6",
+            "citation": "2021 IFC §901.6",
+            "domain": "Systems",
+            "status": "verified"
+          },
+          {
+            "item": "fi2-timed-029",
+            "book": "IFC",
+            "chapter": "907",
+            "section": "907.8",
+            "citation": "2021 IFC §907.8",
+            "domain": "Systems",
+            "status": "verified"
+          },
+          {
+            "item": "fi2-timed-030",
+            "book": "IFC",
+            "chapter": "903",
+            "section": "903.4",
+            "citation": "2021 IFC §903.4",
+            "domain": "Systems",
+            "status": "verified"
+          },
+          {
+            "item": "fi2-timed-037",
+            "book": "IFC",
+            "chapter": "109",
+            "section": "109.3",
+            "citation": "2021 IFC §109.3",
+            "domain": "Administration",
+            "status": "verified"
+          },
+          {
+            "item": "fi2-timed-040",
+            "book": "IFC",
+            "chapter": "101",
+            "section": "101.2",
+            "citation": "2021 IFC §101.2",
+            "domain": "Administration",
+            "status": "verified"
+          },
+          {
+            "item": "fi2-ibc-001",
+            "book": "IBC",
+            "chapter": "403",
+            "section": "403.6.1",
+            "citation": "2021 IBC §403.6.1 (fire service access elevators)",
+            "domain": "Occupancies",
+            "status": "eric-approved"
+          },
+          {
+            "item": "fi2-ibc-002",
+            "book": "IBC",
+            "chapter": "407",
+            "section": "407.5.1",
+            "citation": "2021 IBC §407.5.1 (smoke compartment size)",
+            "domain": "Occupancies",
+            "status": "eric-approved"
+          },
+          {
+            "item": "fi2-ibc-003",
+            "book": "IBC",
+            "chapter": "407",
+            "section": "407.5.3",
+            "citation": "2021 IBC §407.5.3 (refuge area)",
+            "domain": "Occupancies",
+            "status": "eric-approved"
+          },
+          {
+            "item": "fi2-ibc-008",
+            "book": "IBC",
+            "chapter": "504",
+            "section": "504.3",
+            "citation": "2021 IBC §504.3 (allowable height in feet, roof structures)",
+            "domain": "Occupancies",
+            "status": "eric-approved"
+          },
+          {
+            "item": "fi2-ibc-010",
+            "book": "IBC",
+            "chapter": "506",
+            "section": "506.2",
+            "citation": "2021 IBC §506.2 (allowable area determination)",
+            "domain": "Occupancies",
+            "status": "eric-approved"
+          },
+          {
+            "item": "fi2-ibc-011",
+            "book": "IBC",
+            "chapter": "506",
+            "section": "506.2",
+            "citation": "2021 IBC §506.2 (allowable area determination)",
+            "domain": "Occupancies",
+            "status": "eric-approved"
+          },
+          {
+            "item": "fi2-ibc-013",
+            "book": "IBC",
+            "chapter": "507",
+            "section": "507.4",
+            "citation": "2021 IBC §507.4 (unlimited area, sprinklered one-story buildings)",
+            "domain": "Occupancies",
+            "status": "eric-approved"
+          },
+          {
+            "item": "fi2-ibc-014",
+            "book": "IBC",
+            "chapter": "508",
+            "section": "508.4.2",
+            "citation": "2021 IBC §508.4.2 (separated occupancies, allowable area)",
+            "domain": "Occupancies",
+            "status": "eric-approved"
+          },
+          {
+            "item": "fi2-ibc-016",
+            "book": "IBC",
+            "chapter": "414",
+            "section": "414.2.4",
+            "citation": "2021 IBC §414.2.4 (control areas, construction)",
+            "domain": "Regulated Materials and Processes",
+            "status": "eric-approved"
+          },
+          {
+            "item": "fi2-ibc-017",
+            "book": "IBC",
+            "chapter": "415",
+            "section": "415.6",
+            "citation": "2021 IBC §415.6 (Group H occupancies, exterior walls)",
+            "domain": "Regulated Materials and Processes",
+            "status": "eric-approved"
+          },
+          {
+            "item": "fi2-ibc-018",
+            "book": "IBC",
+            "chapter": "404",
+            "section": "404.5",
+            "citation": "2021 IBC §404.5 (atrium smoke control)",
+            "domain": "Occupancies",
+            "status": "eric-approved"
+          },
+          {
+            "item": "fi2-ibc-019",
+            "book": "IBC",
+            "chapter": "403",
+            "section": "403.5.4",
+            "citation": "2021 IBC §403.5.4 (smokeproof enclosures)",
+            "domain": "Occupancies",
+            "status": "eric-approved"
+          },
+          {
+            "item": "fi2-ibc-020",
+            "book": "IBC",
+            "chapter": "405",
+            "section": "405.4.1",
+            "citation": "2021 IBC §405.4.1 (underground buildings, compartmentation)",
+            "domain": "Occupancies",
+            "status": "eric-approved"
+          },
+          {
+            "item": "fi2-ibc-023",
+            "book": "IBC",
+            "chapter": "707",
+            "section": "707.6",
+            "citation": "2021 IBC §707.6 (fire barriers, openings)",
+            "domain": "General Provisions for Fire Safety",
+            "status": "eric-approved"
+          },
+          {
+            "item": "fi2-ibc-028",
+            "book": "IBC",
+            "chapter": "705",
+            "section": "705.5",
+            "citation": "2021 IBC §705.5 (exterior walls, fire exposure)",
+            "domain": "General Provisions for Fire Safety",
+            "status": "eric-approved"
+          },
+          {
+            "item": "fi2-ibc-029",
+            "book": "IBC",
+            "chapter": "903",
+            "section": "903.2.1.2",
+            "citation": "2021 IBC §903.2.1.2 (sprinkler requirements, Group A-2)",
+            "domain": "General Provisions for Fire Safety",
+            "status": "eric-approved"
+          },
+          {
+            "item": "fi2-ibc-030",
+            "book": "IBC",
+            "chapter": "903",
+            "section": "903.2.4",
+            "citation": "2021 IBC §903.2.4 (sprinkler requirements, Group F-1)",
+            "domain": "General Provisions for Fire Safety",
+            "status": "eric-approved"
+          },
+          {
+            "item": "fi2-ibc-031",
+            "book": "IBC",
+            "chapter": "903",
+            "section": "903.2.11.3",
+            "citation": "2021 IBC §903.2.11.3 (sprinkler requirements, height)",
+            "domain": "General Provisions for Fire Safety",
+            "status": "eric-approved"
+          },
+          {
+            "item": "fi2-ibc-032",
+            "book": "IBC",
+            "chapter": "905",
+            "section": "905.3.1",
+            "citation": "2021 IBC §905.3.1 (standpipe requirements, height)",
+            "domain": "General Provisions for Fire Safety",
+            "status": "eric-approved"
+          },
+          {
+            "item": "fi2-ibc-033",
+            "book": "IBC",
+            "chapter": "907",
+            "section": "907.2.2",
+            "citation": "2021 IBC §907.2.2 (fire alarm requirements, Group B)",
+            "domain": "General Provisions for Fire Safety",
+            "status": "eric-approved"
+          },
+          {
+            "item": "fi2-ibc-034",
+            "book": "IBC",
+            "chapter": "907",
+            "section": "907.2.4",
+            "citation": "2021 IBC §907.2.4 (fire alarm requirements, Group F)",
+            "domain": "General Provisions for Fire Safety",
+            "status": "eric-approved"
+          },
+          {
+            "item": "fi2-ibc-036",
+            "book": "IBC",
+            "chapter": "1005",
+            "section": "1005.3.2",
+            "citation": "2021 IBC §1005.3.2 (egress capacity, other components)",
+            "domain": "General Provisions for Fire Safety",
+            "status": "eric-approved"
+          },
+          {
+            "item": "fi2-ibc-037",
+            "book": "IBC",
+            "chapter": "1005",
+            "section": "1005.3.1",
+            "citation": "2021 IBC §1005.3.1 (egress capacity, stairways)",
+            "domain": "General Provisions for Fire Safety",
+            "status": "eric-approved"
+          },
+          {
+            "item": "fi2-ibc-045",
+            "book": "IBC",
+            "chapter": "804",
+            "section": "804.4.2",
+            "citation": "2021 IBC §804.4.2 (floor finish requirements, exits and corridors)",
+            "domain": "General Provisions for Fire Safety",
+            "status": "eric-approved"
+          },
+          {
+            "item": "fi2-ibc-046",
+            "book": "IBC",
+            "chapter": "303",
+            "section": "303.1.2",
+            "citation": "2021 IBC §303.1.2 (small assembly spaces)",
+            "domain": "Occupancies",
+            "status": "eric-approved"
+          },
+          {
+            "item": "fi2-ibc-047",
+            "book": "IBC",
+            "chapter": "308",
+            "section": "308.5",
+            "citation": "2021 IBC §308.5 (Group I-4, day care)",
+            "domain": "Occupancies",
+            "status": "eric-approved"
+          },
+          {
+            "item": "fi2-ibc-048",
+            "book": "IBC",
+            "chapter": "308",
+            "section": "308.2.2",
+            "citation": "2021 IBC §308.2.2 (Group I-1, Condition 2)",
+            "domain": "Occupancies",
+            "status": "eric-approved"
+          },
+          {
+            "item": "fi2-ibc-049",
+            "book": "IBC",
+            "chapter": "310",
+            "section": "310.5",
+            "citation": "2021 IBC §310.5 (Group R-4, residential care)",
+            "domain": "Occupancies",
+            "status": "eric-approved"
+          },
+          {
+            "item": "fi2-ibc-051",
+            "book": "IBC",
+            "chapter": "602",
+            "section": "602.4",
+            "citation": "2021 IBC §602.4 (Type IV construction, IV-B)",
+            "domain": "Occupancies",
+            "status": "eric-approved"
+          }
+        ],
+        "poolCount": 44,
+        "byBook": {
+          "IFC": 12,
+          "IBC": 32
+        },
+        "chapters": [
+          "1005",
+          "101",
+          "109",
+          "303",
+          "304",
+          "305",
+          "308",
+          "310",
+          "315",
+          "3504",
+          "403",
+          "404",
+          "405",
+          "407",
+          "414",
+          "415",
+          "504",
+          "506",
+          "507",
+          "508",
+          "602",
+          "705",
+          "707",
+          "804",
+          "901",
+          "903",
+          "905",
+          "906",
+          "907"
+        ]
+      }
+    }
+  }
+}

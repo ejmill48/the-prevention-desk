@@ -18,6 +18,37 @@
  * w6t5 · w7t4), sized to FI-II's 25% IBC share of record. The thread
  * APPENDS: no original task's key or text changes, so pd_plan_fi2
  * progress survives untouched.
+ *
+ * A2-01 door (Nov 10, 2026 — the FI-II Administration subject
+ * deck's seating, on PLI's sustained grade; the deck of record is
+ * data/subject-decks.json, seated verbatim from the Division's
+ * staged deck on the IBC Module decks' pattern): one task APPENDS
+ * at Week 6 (w6t6), the Administration week, linking the deck's
+ * face. The append form is Fork 3's: no standing task's key or
+ * text changes, so pd_plan_fi2 progress survives untouched.
+ *
+ * BASIS OF THE WEEK TITLES' DOMAIN FIGURES (named Nov 9, 2026, Gap
+ * Hunt residue B-3; conformed to PLI's three precisions Nov 10,
+ * 2026): the percentages in the Week 4–6 titles are the weights
+ * of ICC's Exam Catalog blueprint for Exam 67, which names the
+ * four areas General Inspection Administration 20 · General
+ * Provisions for Fire Safety 36 · Occupancies 22 · Regulated
+ * Materials and Processes 22 — the split printed whole here, and
+ * the same split the FI-II desk face prints as its basis line
+ * (lib/certs.ts, fi2 blueprintNote). The plan's week-title domains
+ * map onto the blueprint's areas expressly: the plan's Domain 2
+ * (Week 4, Occupancies week) is the blueprint's Occupancies 22;
+ * the plan's Domain 3 (Week 5, Materials and processes) is the
+ * blueprint's Regulated Materials and Processes 22; the plan's
+ * Domain 4 (Week 6, Administration and enforcement) is the
+ * blueprint's General Inspection Administration 20. The plan's
+ * Domain numbering is its own tour order, not a second split —
+ * no plan week is numbered for the blueprint's second area,
+ * General Provisions for Fire Safety 36, which carries no
+ * dedicated week title: Week 1's lede names it the heaviest
+ * domain and the tour works it from the first week. The 25% IBC
+ * thread above is NOT part of this basis — it stands on Eric's
+ * Oct 21, 2026 design-center ruling as its own held basis.
  */
 
 export type PlanPart =
@@ -176,6 +207,14 @@ export const STUDY_PLAN_FI2_WEEKS: PlanWeek[] = [
           T(": 25 questions, territory-weighted — your by-book checkpoint before the full Timed Runs"),
         ],
       },
+      {
+        k: "w6t6",
+        parts: [
+          T("Work the "),
+          L("FI-II Administration subject deck", "/practice/fi2/subjects/administration/flashcards"),
+          T(" — ten cards, one per Administration item in the bank, each tagged with its subject from the sustained assignment"),
+        ],
+      },
     ],
   },
   {
@@ -213,5 +252,5 @@ export const STUDY_PLAN_FI2_KEYS: string[] = STUDY_PLAN_FI2_WEEKS.flatMap((w) =>
   w.tasks.map((t) => t.k),
 );
 
-/** 42 — the composed page's 33 tasks + the Fork 3 IBC thread's 9 ("0 of 42 tasks done"). */
+/** 43 — the composed page's 33 tasks + the Fork 3 IBC thread's 9 + the A2-01 subject-deck door's 1 (w6t6) ("0 of 43 tasks done"). */
 export const STUDY_PLAN_FI2_TOTAL = STUDY_PLAN_FI2_KEYS.length;

@@ -2,6 +2,7 @@
 // the database is the production source of truth; these are its TypeScript face.
 
 import type { InspectionHotspotVerdict } from "./inspection";
+import type { ExamId } from "./exam-sets";
 
 export type CertSlug = "fi1" | "fi2" | "cfi" | "ff1" | "ff2" | "emt";
 
@@ -14,7 +15,33 @@ export type ExamEdition = "2021" | "2024";
  *  cert means unset, and unset reads as the 2021 posture everywhere. */
 export type ExamEditions = Partial<Record<CertSlug, ExamEdition>>;
 
-export type ReviewStatus = "pending" | "verified" | "retired";
+/** The question banks' review-status vocabulary, as authored (census
+ * Nov 10, 2026 — every distinct `reviewStatus` string in
+ * data/questions/**, plus the code-assigned "pending" of the TEI
+ * audit). The banks load through `as unknown as Question[]`
+ * (lib/questions.ts), so this union describes the bank-carried
+ * strings; consumers that gate on a status compare the raw string
+ * (see lib/diagnostic.ts). The sentence-form members are batch
+ * provenance stamps Division authored at banking time — they are
+ * statuses in the data, not display copy, and ride verbatim. */
+export type ReviewStatus =
+  | "pending"
+  | "verified"
+  | "retired"
+  | "eric-approved"
+  | "authored — D/O-G1 Thin-Bank Growth Batch 1"
+  | "authored — D/O-G2 Thin-Bank Growth Batch 2"
+  | "authored — D/O-G3 Thin-Bank Growth Batch 3"
+  | "authored — HazOps Bank Growth OPS-G1"
+  | "authored — HazOps Bank Growth OPS-G2"
+  | "authored — Tranche 3 FF-II Batch 1 (rotation)"
+  | "authored — Tranche 3 FF-II Batch 2 (rotation)"
+  | "authored — Tranche 3 FF-II Batch 2 (rotation) — REPLACEMENT for the held ff2-135 (PLI correction, Nov 5, 2026)"
+  | "authored — Hose Lays candidate bank items (STAGED, 2026-11-10); not banked — BANKED Nov 10, 2026 by this instrument (Cycle 48 sign-off, Item 5)"
+  | "authored — Hose Lays candidate bank items (STAGED, 2026-11-10); not banked — BANKED Nov 10, 2026 by this instrument (Cycle 48 sign-off, Item 5): authored at family grain under NV-HL-2 — the split lay's corpus seat at pinpoint grain remains PLI's read; conforms or re-keys on PLI's corpus read"
+  | "banked — PLI-verified candidate (165 keys sustained)"
+  | "draft — queue for Eric's accuracy pass"
+  | "draft — released under delegation (Oct 28, 2026)";
 
 /**
  * Question format (TEI engine, Oct 17, 2026):
@@ -78,6 +105,23 @@ export interface Profile {
   email: string;
   displayName: string;
   targetCerts: CertSlug[];
+  /** Welcome-flow creation-signal marker (migration 0054): the
+   *  instant the profile's one `Created Account` Klaviyo event was
+   *  claimed (lib/creation-signal.server.ts). SERVER BOOKKEEPING
+   *  ONLY — optional because rows written before the signal carry
+   *  none, and the browser-facing profile load does not select it;
+   *  the dev store round-trips it on its profile records so the
+   *  dev face's claim can persist it. Never a member surface. */
+  creationSignalAt?: string | null;
+  /** Teen account model (migration 0062; spec §2): the age
+   *  record — birth MONTH + YEAR, two integers, never a day.
+   *  Present only on accounts the age screen routed as teen;
+   *  null/absent on standard-route and pre-model accounts. The
+   *  account's KIND is derived from these + the consent record
+   *  (lib/teen-account.ts deriveAccountKind) — never stored as
+   *  a flag anywhere. */
+  birthMonth?: number | null;
+  birthYear?: number | null;
   /** In-development desk interest captured at signup (e.g.
    *  "hazmat-awareness") — a demand signal for desks with no products
    *  yet, distinct from cert targets. Null when none was given. */
@@ -108,6 +152,15 @@ export interface Profile {
   goalStatement?: string | null;
   goalDate?: string | null;
   goalState?: string | null;
+  /** Story + goal ENTRIES (Eric's Entries ruling, Nov 7, 2026;
+   *  migration 0067): the accumulating record behind the profile
+   *  columns above — every substantive save appends a dated entry;
+   *  the columns stay the CURRENT story/goal, the entries are the
+   *  growth. Dev-store parity shape; production reads its tables
+   *  through lib/career-record.server.ts. PRIVATE row data under
+   *  ED-10 separation, exactly like the columns. */
+  storyEntries?: StoryEntryRecord[];
+  goalEntries?: GoalEntryRecord[];
   createdAt: string; // ISO
   updatedAt: string; // ISO
 }
@@ -122,6 +175,14 @@ export interface Entitlement {
   orderId: string | null;
   startsAt: string; // ISO
   expiresAt: string | null; // null = permanent (owned packets)
+  /** The purchased code year for year-edition products (the
+   *  Inspector Year-Pick rider, Nov 7, 2026): set at grant from
+   *  the product slug (lib/editions.ts editionYearOfSlug) and
+   *  mirrored by migration 0069's edition_year column, staged
+   *  for the Launch Sitting. Absent/null = no edition — every
+   *  non-inspector product, and rows granted before the wiring
+   *  build; resolution then derives the year from the slug. */
+  editionYear?: 2021 | 2024 | null;
 }
 
 /**
@@ -148,7 +209,7 @@ export interface GrantRecord {
   slugsAlreadyActive: string[];
 }
 
-export type ProductKind = "packet" | "bundle" | "plus_term" | "crew" | "sprint" | "tool" | "diagnostic" | "field-mode";
+export type ProductKind = "packet" | "bundle" | "plus_term" | "crew" | "sprint" | "tool" | "diagnostic" | "field-mode" | "retake-reset" | "td_membership" | "gauge" | "module" | "intro-line" | "companion";
 
 export interface Product {
   slug: string;
@@ -158,12 +219,34 @@ export interface Product {
   price: number;
   /** Undiscounted comparison price in whole dollars, when the item is a deal. */
   list?: number;
-  /** PLUS-member price (10% off packets) in whole dollars, when applicable. */
-  plusPrice?: number;
   /** Cert this product belongs to, for per-cert items. */
   cert?: CertSlug;
+  /** Desk this product belongs to, for desk-keyed items that are
+   *  not certs (the Driver/Operator pair, seated Nov 9, 2026 on
+   *  the seating plan of record — D/O is a desk, never a
+   *  CertSlug, and joins no CERT_ORDER). */
+  desk?: string;
+  /** Prerequisite, as STRUCTURE only: the door line a product's desk
+   *  prints when one applies (e.g. a HazMat rung's required prior
+   *  rung). Optional; no product data carries it today — no HazMat
+   *  products exist in the catalog — and nothing is priced or sold
+   *  by this field. */
+  prerequisite?: string;
+  /** Change 3 (Nov 3, 2026): optional multi-attach — additional cert
+   *  track sections on /products where this product also renders, IN
+   *  ADDITION to its cert section (if any) and its kind shelf. Existing
+   *  placements are unchanged; the attachment renders with the existing
+   *  product card and BuyButton (same link destination as its canonical
+   *  placement). Gated products never render via attachment. */
+  attachTo?: CertSlug[];
   /** PLUS terms only: length of the term in days. */
   termDays?: number;
+  /** The purchased code year for year-edition products (the
+   *  Inspector Year-Pick rider, Nov 7, 2026): the 2021 editions
+   *  carry the standing inspector slugs, the 2024 editions
+   *  carry the -2024 slugs (lib/editions.ts). Absent = not a
+   *  year edition (every non-inspector product). */
+  editionYear?: 2021 | 2024;
   /** Buy-decision delivery note, printed on the product card (e.g. the
    *  EMT voucher bundle's code-delivery explanation). */
   deliveryNote?: string;
@@ -177,7 +260,7 @@ export interface Product {
    *  2026; Option A adopted at the seat Oct 22, 2026): renders only when
    *  the EMT-1 garment gates open (§7 design approval + sample order +
    *  physical proof + the issued-and-redeemed-in-test mechanic proof). */
-  gated?: "emt-line" | "shirt-bundle" | "pilot-path";
+  gated?: "emt-line" | "shirt-bundle" | "pilot-path" | "price-slot";
   blurb: string;
   includes: string[];
 }
@@ -256,6 +339,23 @@ export interface OrderRecord {
     reason: string;
     detail: string;
     picksRaw: string | null;
+  } | null;
+  /** Founding reservation detail (R-01 deposit test, Oct 28, 2026 —
+   *  lib/reservations.ts): present only on dev rows recorded under
+   *  the reservation statuses. slug is the RESERVATION slug
+   *  (reserve-<catalog slug>) — the deposit's own identity; the
+   *  row's productSlug stays the RESERVED catalog slug (the
+   *  orders.product_slug FK target, and the product the gate-off
+   *  balance act converts against). depositCents is the amount the
+   *  reservation arm verified; fullPriceCents is the founding price
+   *  held for the buyer (spec §1.2 — proof-step increases never
+   *  apply to a reservation honored at gate-off). Supabase rows
+   *  carry the same facts in raw (reservation /
+   *  reservation_slug / deposit_cents / full_price_cents). */
+  reservation?: {
+    slug: string;
+    depositCents: number;
+    fullPriceCents: number;
   } | null;
 }
 
@@ -375,11 +475,117 @@ export interface GradeReviewItem {
 
 export type GradeMode = "sample" | "system" | "sim" | "simtaste" | "cite" | "inspection";
 
+/**
+ * The two HazMat desks (Q-4 corpus load, Oct 29, 2026). HazMat is NOT a
+ * CertSlug: the six-cert registry carries ruled surfaces a HazMat desk
+ * does not have (pinned sample packs, products, desk roads, worked
+ * samples), and extending the union would force content onto all of
+ * them. The HazMat banks live in lib/questions.ts under these desk keys
+ * — the same keys the desk routes, career record, and skill sheets use.
+ */
+export type HazmatDesk = "hazmat-awareness" | "hazmat-operations";
+
+/**
+ * The Driver/Operator desk (Wave 1 bank load, Nov 1, 2026 — Expansion
+ * Line 3's M-5 loader). Like HazMat, D/O is NOT a CertSlug: the
+ * six-cert registry carries ruled surfaces this desk does not have yet
+ * (pinned sample packs, products, desk roads). The bank lives in
+ * lib/questions.ts under this desk key — the same key the desk route
+ * uses. Products, sample pinning, and exam wiring are separate ruled
+ * acts that follow on their own charges.
+ */
+export type DriverOperatorDesk = "driver-operator";
+
+/**
+ * The HazMat practice grade wire shape (POST /api/grade, mode "hazmat"
+ * — the inspection branch's precedent: its own payload, its own access
+ * rule, its own engine). Mirrors GradeResult's bank-mode fields; the
+ * run is member-free content, graded apart from the attempts store,
+ * whose records are CertSlug-typed.
+ */
+export interface HazmatGradeResult {
+  desk: HazmatDesk;
+  mode: "hazmat";
+  total: number;
+  correct: number;
+  pct: number; // 0–100 raw
+  domains: DomainScore[];
+  review: GradeReviewItem[];
+}
+
+/**
+ * The Driver/Operator practice grade wire shape (POST /api/grade,
+ * mode "driver-operator" — the HazMat branch's precedent, applied to
+ * this desk by the D/O Served-Draw Cure, Nov 1, 2026: the written
+ * bank had a proven loader and no served draw). Mirrors
+ * HazmatGradeResult's fields; the run is member-free content (no D/O
+ * product exists), graded apart from the attempts store, whose
+ * records are CertSlug-typed.
+ */
+export interface DriverOperatorGradeResult {
+  desk: DriverOperatorDesk;
+  mode: "driver-operator";
+  total: number;
+  correct: number;
+  pct: number; // 0–100 raw
+  domains: DomainScore[];
+  review: GradeReviewItem[];
+}
+
+/**
+ * The Class C-1 pre-test grade wire shape (POST /api/grade,
+ * mode "class-c1-pretest" — the HazMat branch's precedent: its
+ * own payload, its own access rule, its own engine). The
+ * pre-test is the Lesson Flow's Step 2 instrument (Template
+ * §8, rule F-8): a formative baseline drawn from the ff1
+ * bank's Area 2 + Area 13 shelves — a mirror, not a gate,
+ * unscored for standing. It grades apart from the attempts
+ * store, whose records are CertSlug-mode typed, and fences to
+ * the submitted draw inside the C-1 population, so keys
+ * return only for items the member actually attempted.
+ */
+export interface ClassC1PretestGradeResult {
+  mode: "class-c1-pretest";
+  total: number;
+  correct: number;
+  pct: number; // 0–100 raw
+  domains: DomainScore[];
+  review: GradeReviewItem[];
+}
+
 /** One graded run, persisted server-side (public.attempts in production,
  *  the dev file store locally) so the profile can show real diagnostics —
  *  the Tool Roll history — instead of a browser-local flag. Mirrors the
  *  attempts table; domainScores is the GradeResult.domains array stored
  *  as jsonb. */
+/** One dated Your Story entry (Entries ruling, Nov 7, 2026):
+ *  the story as it stood at one save. Entries accumulate; the
+ *  profile's story columns mirror the latest. */
+export interface StoryEntryRecord {
+  id: string;
+  started: string;
+  now: string;
+  headed: string;
+  why: string;
+  serviceType: string | null;
+  serviceYearsBand: string | null;
+  createdAt: string; // ISO
+}
+
+/** One dated Your Goal entry (Entries ruling, Nov 7, 2026):
+ *  a goal as declared at one save, with the member's own state
+ *  for it. Goals accumulate rather than vanish on update; the
+ *  profile's goal columns mirror the latest. */
+export interface GoalEntryRecord {
+  id: string;
+  type: string | null;
+  cert: string | null;
+  statement: string;
+  date: string | null;
+  state: string | null;
+  createdAt: string; // ISO
+}
+
 export interface AttemptRecord {
   id: string;
   userId: string;
@@ -575,6 +781,12 @@ export interface ExportRequestRecord {
 export interface ExamRunState {
   cert: CertSlug;
   mode: "system" | "sim";
+  /** The four-way split (Eric's ruling, Nov 7, 2026): a system run's
+   *  exam identity (alpha/bravo/charlie/delta). Absent on sim runs,
+   *  on sample runs, and on system saves from before the split -
+   *  readers treat an absent exam as the retired single run, never
+   *  as any one exam. */
+  exam?: ExamId;
   seed: number;
   answers: Record<string, number>;
   multiAnswers: Record<string, number[]>;

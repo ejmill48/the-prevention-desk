@@ -19,15 +19,17 @@ import type { RecordingRecord, SessionUser } from "./types";
  * APPROVAL (D-OB-2) BEFORE THEY OPERATE.
  *
  * The criteria live as a CONFIG/SEAM (lib/recordings.ts):
- * ACTIVE_COACHING_CRITERIA ships null because D-OB-2 is unruled.
- * With no active criteria, generateCoaching answers the honest
- * "awaiting criteria" state and NOTHING is scored or coached in
- * any member-reachable path. The one other road to a criteria set
- * is the rig's fixture seam — PD_DEV_FIXTURE_CRITERIA=1 in DEV
- * mode only — which loads FIXTURE_COACHING_CRITERIA, a set whose
- * version string brands every block it generates; it exists so
- * the battery can prove the engine and its fences, and it can
- * never fire in a production configuration.
+ * ACTIVE_COACHING_CRITERIA carries the PASSED set — Eric approved
+ * the criteria at D-OB-2 (Oct 28, 2026) — and the engine operates
+ * on it wherever this tree serves. generateCoaching answers the
+ * honest "awaiting criteria" state only when NO criteria set
+ * resolves, and in that state NOTHING is scored or coached in any
+ * member-reachable path. The one other road to a criteria set is
+ * the rig's fixture seam — PD_DEV_FIXTURE_CRITERIA=1 in DEV mode
+ * only — which loads FIXTURE_COACHING_CRITERIA only when no passed
+ * set is installed; its version string brands every block it
+ * generates, it exists so the battery can prove the engine and
+ * its fences, and it can never fire in a production configuration.
  *
  * THE FENCES, as implemented (cloned from the E5(b) resume
  * review's discipline, lib/career-review.server.ts):
@@ -418,7 +420,7 @@ export async function generateCoaching(
         );
       } else {
         blocks = validated.blocks;
-        provider = `anthropic:${coachingModel()}`;
+        provider = "anthropic";
       }
     }
   } else {
@@ -428,7 +430,7 @@ export async function generateCoaching(
   }
 
   const coaching: Coaching = {
-    label: "AI coaching",
+    label: "Automated coaching",
     provider,
     criteriaVersion: criteria.version,
     generatedAt: new Date().toISOString(),

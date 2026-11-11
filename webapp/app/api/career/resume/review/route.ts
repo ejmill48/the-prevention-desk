@@ -49,7 +49,7 @@ export async function POST() {
   const outcome = await runResumeReview(text);
   if (!outcome) {
     return NextResponse.json(
-      { error: "The AI review isn't available right now. Your self-check still works — it's the same rubric." },
+      { error: "The Automated rubric review isn't available right now. Your self-check still works — it's the same rubric." },
       { status: 503 },
     );
   }

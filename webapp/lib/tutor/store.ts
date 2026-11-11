@@ -8,6 +8,7 @@ import type { CertSlug } from "../types";
 import type {
   ConversationRow,
   ExplanationRow,
+  GenerationAttemptRow,
   MessageRow,
   UsageRow,
 } from "./types";
@@ -54,6 +55,12 @@ export interface TutorStore {
    *  TutorMeterError — never a silent partial total. An empty userIds
    *  list is 0 without a query. */
   sumCostBetweenForUsers(fromIso: string, toIso: string, userIds: string[]): Promise<number>;
+  /** Singular twin of sumCostBetweenForUsers (F-3 per-user read,
+   *  Oct 29, 2026): the named profile's own cost_microcents sum over
+   *  [fromIso, toIso) — the read the eval + oversight surfaces ask
+   *  for one profile at a time. Same S-5 discipline as the set read:
+   *  a failed read throws TutorMeterError, never a silent partial. */
+  sumCostBetweenForUser(fromIso: string, toIso: string, userId: string): Promise<number>;
   /** Account deletion: remove every conversation, message, and usage row
    *  belonging to the given users. The shared explanation cache is NOT
    *  user data (it is keyed by question, generated once for everyone) and
@@ -61,6 +68,22 @@ export interface TutorStore {
   deleteUserData(
     userIds: string[],
   ): Promise<{ conversations: number; messages: number; usageDays: number }>;
+  /** C5-1 attempt preservation (Tutor Cure Cycle 5): persist one
+   *  NON-SERVING generation (draft body + the verdict that blocked
+   *  it) so a validation-exhaustion refusal is decidable from filed
+   *  evidence alone. OPTIONAL on the interface: DevTutorStore
+   *  implements it (the rows ride the same devdb document the gate
+   *  archives — the shape the scorer's harness consumes);
+   *  SupabaseTutorStore deliberately does NOT implement it yet —
+   *  the production table is a migration, and migrations land only
+   *  at the Launch Sitting, so until that migration exists the
+   *  service's preservation helper skips silently in production
+   *  (the tutor is dark; no gate evidence is lost). */
+  addGenerationAttempt?(
+    row: Omit<GenerationAttemptRow, "id" | "createdAt">,
+  ): Promise<GenerationAttemptRow>;
+  /** The preserved attempts for one conversation, oldest first. */
+  listGenerationAttempts?(conversationId: string): Promise<GenerationAttemptRow[]>;
 }
 
 /**
@@ -430,6 +453,14 @@ class SupabaseTutorStore implements TutorStore {
     return total;
   }
 
+  async sumCostBetweenForUser(fromIso: string, toIso: string, userId: string): Promise<number> {
+    // F-3 per-user read (Oct 29, 2026): the singular form delegates to
+    // the set read above so the paging loop and its S-5 fail-loud
+    // discipline (TutorMeterError on any failed page, never a silent
+    // partial) exist in exactly one place.
+    return this.sumCostBetweenForUsers(fromIso, toIso, [userId]);
+  }
+
   async deleteUserData(
     userIds: string[],
   ): Promise<{ conversations: number; messages: number; usageDays: number }> {
@@ -478,12 +509,14 @@ interface TutorDbShape {
   conversations: ConversationRow[];
   messages: MessageRow[];
   usage: Record<string, UsageRow>;
+  /** C5-1: preserved non-serving generations (see GenerationAttemptRow). */
+  attempts: GenerationAttemptRow[];
 }
 
 // PD_DEVDB_DIR: per-run isolated store for test batteries (see
 // lib/store.server.ts); unset it resolves to the server cwd, as before.
 const TUTOR_DB_PATH = path.join(process.env.PD_DEVDB_DIR ?? process.cwd(), ".devdb-tutor.json");
-const EMPTY_DB: TutorDbShape = { explanations: {}, conversations: [], messages: [], usage: {} };
+const EMPTY_DB: TutorDbShape = { explanations: {}, conversations: [], messages: [], usage: {}, attempts: [] };
 
 let tutorCache: TutorDbShape | null = null;
 let tutorLoadPromise: Promise<TutorDbShape> | null = null;
@@ -552,12 +585,18 @@ function parseTutorDb(raw: string): TutorDbShape {
       `tutor dev DB has invalid shape: field "usage" must be a plain object, got ${describeTutorDbValue(parsed.usage)}`,
     );
   }
+  if (has("attempts") && !Array.isArray(parsed.attempts)) {
+    throw new TutorMeterError(
+      `tutor dev DB has invalid shape: field "attempts" must be an array, got ${describeTutorDbValue(parsed.attempts)}`,
+    );
+  }
   const shape = parsed as Partial<TutorDbShape>;
   return {
     explanations: shape.explanations ?? {},
     conversations: shape.conversations ?? [],
     messages: shape.messages ?? [],
     usage: shape.usage ?? {},
+    attempts: shape.attempts ?? [],
   };
 }
 
@@ -626,7 +665,7 @@ export async function refreshDevTutorDbIfFileChanged(): Promise<void> {
   }
   if (fingerprint(raw) === tutorFingerprint) return;
   if (raw === null) {
-    tutorCache = { explanations: {}, conversations: [], messages: [], usage: {} };
+    tutorCache = { explanations: {}, conversations: [], messages: [], usage: {}, attempts: [] };
     tutorFingerprint = fingerprint(null);
     tutorLoadPromise = Promise.resolve(tutorCache);
     return;
@@ -727,6 +766,27 @@ class DevTutorStore implements TutorStore {
       .slice(0, limit);
   }
 
+  async addGenerationAttempt(
+    row: Omit<GenerationAttemptRow, "id" | "createdAt">,
+  ): Promise<GenerationAttemptRow> {
+    const db = await loadTutorDb();
+    const attempt: GenerationAttemptRow = {
+      ...row,
+      id: newId("attempt"),
+      createdAt: new Date().toISOString(),
+    };
+    db.attempts.push(attempt);
+    await persistTutorDb();
+    return attempt;
+  }
+
+  async listGenerationAttempts(conversationId: string): Promise<GenerationAttemptRow[]> {
+    const db = await loadTutorDb();
+    return db.attempts
+      .filter((a) => a.conversationId === conversationId)
+      .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+  }
+
   async hasAssistantMessageContaining(userId: string, fragment: string): Promise<boolean> {
     const db = await loadTutorDb();
     const needle = fragment.toLowerCase();
@@ -822,6 +882,13 @@ class DevTutorStore implements TutorStore {
       .reduce((a, m) => a + m.costMicrocents, 0);
   }
 
+  async sumCostBetweenForUser(fromIso: string, toIso: string, userId: string): Promise<number> {
+    // F-3 per-user read (Oct 29, 2026): the singular form delegates to
+    // the set read above — same loud load, same contract (a number,
+    // or a TutorMeterError, never a silent partial).
+    return this.sumCostBetweenForUsers(fromIso, toIso, [userId]);
+  }
+
   async deleteUserData(
     userIds: string[],
   ): Promise<{ conversations: number; messages: number; usageDays: number }> {
@@ -831,6 +898,10 @@ class DevTutorStore implements TutorStore {
     const messages = db.messages.filter((m) => users.has(m.userId)).length;
     db.conversations = db.conversations.filter((c) => !users.has(c.userId));
     db.messages = db.messages.filter((m) => !users.has(m.userId));
+    // C5-1: preserved drafts are the user's data too — they leave
+    // with the rest (not counted in the return contract, which
+    // predates the attempts field).
+    db.attempts = db.attempts.filter((a) => a.userId === null || !users.has(a.userId));
     let usageDays = 0;
     for (const key of Object.keys(db.usage)) {
       if (users.has(key.split("|")[0] ?? "")) {

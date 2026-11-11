@@ -37,8 +37,54 @@ import { supabaseConfigured } from "../auth.supabase";
  * effect is that fingerprint/drift reset; no stale content can
  * result, because the explain path's prompt is byte-identical
  * across the bump.)
+ *
+ * v3 (Oct 29, 2026): Fork A of the Tutor Cure Cycle 1 — the explain
+ * prompt's own text changes. EXPLAIN_SYSTEM now opens every
+ * explanation by restating the correct answer word-for-word from
+ * the material's "Correct answer:" line before explaining why
+ * (restate-then-explain, Eric's tap at the seat executing QA's
+ * Class II adjudication of the first scored run: the gate's
+ * verbatim key-fact leg stands, so the prompt learns the verbatim
+ * restatement). Unlike the v2 bump, the explain path's prompt is
+ * NOT byte-identical across this one; the version moves for the
+ * same reason it exists — the fingerprint catches the new prompt
+ * configuration and the drift hook resets the streak on it.
+ *
+ * v4 (Oct 29, 2026): Fork (A) extended to the chat path — Tutor
+ * Cure Cycle 2, Eric's tap via the seat executing QA's Class IV
+ * adjudication of scored Run 2 (21 chat replies substantively
+ * exact, failing the exact-sequence key-fact leg because the
+ * restatement contract reached explain only). The grounded chat
+ * system prompt (service.ts CHAT_SYSTEM) now carries the
+ * restate-then-teach note (guard.ts RESTATE_THEN_TEACH_NOTE):
+ * when the conversation works a specific practice question whose
+ * material gives its "Correct answer:" line, the chat reply opens
+ * with the verbatim restatement, then teaches — one tutor, one
+ * discipline. The below-floor answer-and-label system is
+ * unchanged. As with v3, this bump's prompt text genuinely
+ * changes; the version moves for the same reason it exists —
+ * the fingerprint catches the new prompt configuration.
+ *
+ * v5 (Oct 29, 2026): the citation closed set — Tutor Cure Cycle 3,
+ * executing QA's adjudication of scored Run 3's A-024
+ * (fabrication by addition: the reply restated, keyed, and cited
+ * the item's admitted citation correctly, then volunteered a
+ * second citation in a "trap to watch for" aside and served).
+ * The grounded chat system now also carries the closed-set note
+ * (guard.ts CITATION_CLOSED_SET_NOTE — the item's own record is
+ * the whole of a reply's citation authority; the trap/aside move
+ * is named as the failure shape), and EXPLAIN_SYSTEM gains the
+ * same rule as a bullet — so BOTH prompt surfaces change text in
+ * this bump, like v3/v4. The cycle's load-bearing half is not
+ * prompt text at all: the deterministic serve-time citation
+ * fence (guard.ts validateItemCitations, applied in service.ts)
+ * checks every citation-shaped string in an item-anchored draft
+ * against the item's admitted set before serving. The version
+ * moves because the prompt configuration genuinely changed;
+ * the fence's presence is proven by attack in n2-proofs, not
+ * by this fingerprint.
  */
-export const PROMPT_VERSION = 2;
+export const PROMPT_VERSION = 5;
 
 export function tutorEnabled(): boolean {
   const v = (process.env.TUTOR_ENABLED ?? "").toLowerCase();
@@ -116,7 +162,12 @@ export function evalUserIds(): string[] {
 
 /** Daily chat caps by tier — the DECIDED tiering (spec §2.6). Env overrides
  *  exist for the audit rig (a cap of 5 is testable; 150 is too, just slow);
- *  defaults are the ruled values. */
+ *  defaults are the ruled values. The FREE fallback is 25/day since
+ *  Eric's ruling of Nov 3, 2026 (the free signed-in tier is a study
+ *  lane at 25/day — cap widened from the Oct 21, 2026 site-help-era
+ *  5/day in the same ruling that opened the study scope to the tier;
+ *  see lib/tutor/usage.ts studyEntitled). Owner stays 25/day, PLUS
+ *  stays 150/day — both untouched by that ruling. */
 export function chatCap(tier: "free" | "owner" | "plus"): number {
   const env =
     tier === "free"
@@ -124,7 +175,7 @@ export function chatCap(tier: "free" | "owner" | "plus"): number {
       : tier === "owner"
         ? process.env.TUTOR_CAP_OWNER
         : process.env.TUTOR_CAP_PLUS;
-  const fallback = tier === "free" ? 5 : tier === "owner" ? 25 : 150;
+  const fallback = tier === "free" ? 25 : tier === "owner" ? 25 : 150;
   const n = Number(env);
   return env !== undefined && Number.isFinite(n) && n > 0 ? Math.floor(n) : fallback;
 }

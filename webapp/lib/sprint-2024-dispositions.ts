@@ -778,7 +778,7 @@ export const DISPOSITIONS_2024: ItemDisposition[] = [
  {
   "id": "fi1-059",
   "domain": "General Inspection Administration",
-  "citation2021": "(none on item)",
+  "citation2021": "NFPA 1 §3.2.2 (definition: Authority Having Jurisdiction) — attached Oct 30, 2026 on Eric's SME ruling (the IFC 2021 §202 pinpoint he first named does not stand; QA verification of record)",
   "disposition": "CARRIES",
   "basis": "Edition-independent and unchanged. This is NFPA's standing official definition (§3.2.2 across NFPA codes and standards), quoted word-for-word in current NFPA material: ANSI/ANAB's article on NFPA 790-2024 / NFPA 791-2024 states 'These NFPA standards define the AHJ as \"an organization, office, or individual responsible for enforcing the requirements of a code or standard, or for approving equipment, materials, an installation, or a procedure\"' — identical to the key. Nothing in the 2024 IFC/IBC changes this terminology; the 2024 IFC uses 'authority having jurisdiction' in this same sense throughout Chapter 1.",
   "settlingSource": "",

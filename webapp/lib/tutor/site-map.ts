@@ -31,7 +31,7 @@
  * content, no promises.
  */
 
-export const SITE_MAP_VERSION = "2026-10-27.1";
+export const SITE_MAP_VERSION = "2026-11-04.1";
 
 export type SiteSurface = "web" | "app" | "site";
 
@@ -71,11 +71,11 @@ export const SITE_MAP: SiteMapEntry[] = [
   {
     id: "dispatch",
     name: "Talk to Dispatch (your tutor)",
-    path: "/profile#ask-the-desk",
+    path: "/profile",
     surface: "web",
     blurb:
-      "Talk to Dispatch is the 🎓 tab on the right edge of every study page — tap it and the tutor opens over the page you're on. It also lives in full on My Career, at the Ask the Desk section. Site help (where things live) is open to every signed-in member; study help is a member feature for packet owners and PLUS.",
-    keywords: "tutor dispatch ask the desk ai help chat where is the tutor find the tutor",
+      "Talk to Dispatch opens from the round Dispatch button at the bottom left of every study page — tap it and the tutor's chat box opens over the page you're on; every member door to the tutor (on the cert desks, after a run, in the Miss Deck) opens the same box in place. There is no tutor page to navigate to — the box is the door. Site help (where things live) is open to every signed-in member; study help is a member feature for packet owners and PLUS.",
+    keywords: "tutor dispatch ask the desk ai help chat where is the tutor find the tutor dispatch button chat box",
   },
   {
     id: "help",
@@ -94,8 +94,8 @@ export const SITE_MAP: SiteMapEntry[] = [
     path: "/cert/ff1",
     surface: "web",
     blurb:
-      "The Fire Cadet desk: the Firefighter I track page — what the exam covers, the free taste, and the packet doors for this certification.",
-    keywords: "firefighter 1 ff1 fire cadet desk track certification",
+      "The Firefighter I desk: the Firefighter I track page — what the exam covers, the free taste, and the packet doors for this certification.",
+    keywords: "firefighter 1 ff1 firefighter i desk track certification",
   },
   {
     id: "cert-ff2",
@@ -112,7 +112,7 @@ export const SITE_MAP: SiteMapEntry[] = [
     path: "/cert/cfi",
     surface: "web",
     blurb:
-      "The NFPA CFI desk — the lead Fire Inspector track: what the certification covers, the free taste, and the packet doors. The Bridge at /cert/cfi/bridge lays out the CFI-I to NFPA 1030 (2024) move: what the Desk sells pipeline candidates today, what the legacy bank does not cover under 1030, and what happens next.",
+      "The NFPA CFI desk — the lead Fire Inspector track: what the certification covers, the free taste, and the packet doors. The Bridge at /cert/cfi/bridge lays out the CFI-I to NFPA 1030 (2024) move: the prep re-based to NFPA 1030 (2024), what it covers, and what pipeline candidates finishing CFI-I need to know.",
     keywords: "cfi nfpa certified fire inspector desk track certification 1030",
   },
   {
@@ -199,20 +199,38 @@ export const SITE_MAP: SiteMapEntry[] = [
   {
     id: "field-mode",
     name: "Field Mode — the on-the-job lookup trainer",
-    path: "/field-mode",
+    path: "/bureau/training-officer/field-mode",
     surface: "web",
     blurb:
-      "Field Mode is the Desk's second product, aimed at the working inspector: the Readiness Check's navigation engine pointed at the job — which book, which layer, which number, how fast — organised as model code plus a jurisdiction's own amendment overlay. The program face renders openly behind the site gate; the overlays themselves open only to enrolled Field Mode seats. Field Mode never carries code text: every stop links out to the publisher's and the state's own readers.",
-    keywords: "field mode on the job lookup trainer ahj overlay jurisdiction amendments which book field reference",
+      "Field Mode is the Desk's second product, aimed at the working inspector: the Readiness Check's navigation engine pointed at the job — which book, which layer, which number, how fast — organised as model code plus a jurisdiction's own amendment overlay. It is its own section of the Training Division tab: the section opens on the tab's officer or add-on path, or to an existing Field Mode holder whose issued grant carries into the section — and the overlays themselves open only to enrolled Field Mode seats. Field Mode never carries code text: every stop links out to the publisher's and the state's own readers.",
+    keywords: "field mode on the job lookup trainer ahj overlay jurisdiction amendments which book field reference training officer",
   },
   {
     id: "field-mode-state",
     name: "Field Mode — a state's overlay page",
-    path: "/field-mode/<state>",
+    path: "/bureau/training-officer/field-mode/<state>",
     surface: "web",
     blurb:
-      "A state's Field Mode overlay lives at /field-mode/<state>: Washington's overlay is the built one, at /field-mode/wa, and Ohio, Georgia, and Minnesota are registered — their pages say plainly what their builds still take, with nothing borrowed from Washington's. A state that is not registered has no page at all. An overlay opens only to enrolled Field Mode seats.",
+      "A state's Field Mode overlay lives at /bureau/training-officer/field-mode/<state>, inside Field Mode's section of the Training Division tab: Washington's overlay is the built one, at /bureau/training-officer/field-mode/wa, and Ohio, Georgia, and Minnesota are registered — their pages say plainly what their builds still take, with nothing borrowed from Washington's. A state that is not registered has no page at all. An overlay opens only to enrolled Field Mode seats.",
     keywords: "field mode state overlay washington wa ohio georgia minnesota my state jurisdiction page",
+  },
+  {
+    id: "nims-training",
+    name: "NIMS Training — FEMA's courses, at their home",
+    path: "/bureau/training-officer/nims-training",
+    surface: "web",
+    blurb:
+      "NIMS Training at /bureau/training-officer/nims-training — the Training Division tab's door for the four FEMA Independent Study courses of the NIMS frame: IS-100, IS-200, IS-700, and IS-800. The courses are FEMA's, presented at their source: each links out to FEMA's own course page at training.fema.gov and is taken through FEMA (EMI Independent Study), and FEMA examines it and issues its certificate — the Desk does not offer, issue, or grant any of them, and no Desk ICS certification prep stands behind this door or anywhere in the estate. The door opens on the Training Division tab's own access law.",
+    keywords: "nims training ics is-100 is-200 is-700 is-800 fema independent study emi incident command system certificates",
+  },
+  {
+    id: "second-attempt",
+    name: "Second Attempt — the road back",
+    path: "/second-attempt",
+    surface: "web",
+    blurb:
+      "Second Attempt is the road back for a candidate who didn't pass: bring the score report your regulator gave you, and the Desk reads it back as distance and diagnosis, builds a dated plan to your retake, and points your drills at where the marks went. One page per desk stands at /second-attempt/<cert> — what that exam's report actually says and its verified retake facts stand open there; entering your result happens in your own account, and the Retake Reset is the same road with the Desk working it beside you.",
+    keywords: "second attempt failed didn't pass did not pass retake road back score report retest try again",
   },
 
   // ---------- Practice ----------
@@ -231,7 +249,7 @@ export const SITE_MAP: SiteMapEntry[] = [
     path: "/practice/<cert>/sim",
     surface: "web",
     blurb:
-      "The Timed Run lives at /practice/fi2/sim — Fire Inspector II only: a full 50-question timed simulation of Exam 67, drawn from the 102-question timed bank. The Sim is a PLUS feature (All-Access includes it). A 10-of-50 mini-Sim taste sits beside it at /practice/fi2/sim/taste — free for members: sign in with a free account and the taste opens.",
+      "The Timed Run lives at /practice/fi2/sim — Fire Inspector II only: a full 50-question timed simulation of Exam 67, drawn from the timed bank. The Sim is a PLUS feature (All-Access includes it). A 10-of-50 mini-Sim taste sits beside it at /practice/fi2/sim/taste — free for members: sign in with a free account and the taste opens.",
     keywords: "exam sim simulation mock exam timed test practice exam where is the sim",
   },
   {
@@ -391,10 +409,10 @@ export const SITE_MAP: SiteMapEntry[] = [
   {
     id: "my-library",
     name: "My Library",
-    path: "/profile#my-library",
+    path: "/library",
     surface: "web",
     blurb:
-      "My Library is the first section of My Career (/profile): everything you own — packets, guides, systems — with the door into each one, and your Crew Collections.",
+      "My Library is your own shelf, at /library: everything you own — packets, guides, systems — laid out as a library, with the door into each one, and your Crew Collections. The My Library door on My Career (/profile) opens it.",
     keywords: "my library owned packets where are my products my stuff purchases shelf collections",
   },
   {
@@ -435,12 +453,21 @@ export const SITE_MAP: SiteMapEntry[] = [
   },
   {
     id: "corrections",
-    name: "Corrections Log — every decided challenge, published",
+    name: "Corrections — the challenge log, the register, and the error-report intake",
     path: "/corrections",
     surface: "web",
     blurb:
-      "The Corrections Log publishes every decided challenge to a Desk question: the question, the outcome, whether it was pulled while it was reviewed, and how many business days the decision took — generated from the Desk's challenge record, so it cannot quietly drift from it. The policy behind it stands at /corrections-policy, and the sourced comparison of exam dumps versus checkable material stands at /dump-vs-desk.",
-    keywords: "corrections log corrections policy challenge a question pulled question wrong answer exam dumps dump vs desk",
+      "Corrections — the Desk's published record of what was challenged, what was reported, and what changed. Its Public Challenge Log publishes every decided challenge to a Desk question: the question, the outcome, whether it was pulled while it was reviewed, and how many business days the decision took — generated from the Desk's challenge record, so it cannot quietly drift from it. Its Corrections Register publishes every decided content-error report — filed at Report a Content Error (/corrections/report) or by a member's flag on a post-set review screen — with the item, the kind of error reported, how the check came out, and, when the item was fixed, the dated correction; a report opens a check, never a change, and no score is ever adjusted by one. The policy behind it stands at /corrections-policy, and the sourced comparison of exam dumps versus checkable material stands at /dump-vs-desk. The Desk's Content Standards — how its questions and explanations are sourced, written, and checked — are product-internal only: the page that carried them is withdrawn, this map holds its place, and the standards' text serves inside the Desk only when it is ruled.",
+    keywords: "corrections log corrections register report a content error corrections policy challenge a question pulled question wrong answer exam dumps dump vs desk",
+  },
+  {
+    id: "corrections-report",
+    name: "Report a Content Error",
+    path: "/corrections/report",
+    surface: "web",
+    blurb:
+      "Report a Content Error at /corrections/report — the corrections family's public intake. The form requires the pinpoint: the specific item and the source the reporter believes contradicts it, one of six error categories, and an email for the outcome. A report opens a check against the named source, never a change; every decided report publishes in the Corrections Register at /corrections, and the reporter receives one short close-the-loop note. Members get the same intake in-product as the flag on a post-set review screen — never inside a timed set.",
+    keywords: "report a content error wrong question flag a question corrections intake pinpoint source contradicts",
   },
   {
     id: "desk-check",
@@ -459,6 +486,15 @@ export const SITE_MAP: SiteMapEntry[] = [
     blurb:
       "The Desk Inbox lives in My Career at /profile/inbox: the messages the Desk sends your account, read in the portal rather than your email.",
     keywords: "inbox desk inbox messages notifications mail from the desk my messages",
+  },
+  {
+    id: "miss-journal",
+    name: "Miss Journal",
+    path: "/profile/miss-journal",
+    surface: "web",
+    blurb:
+      "Your miss journal lives in My Career at /profile/miss-journal: your own private record of practice misses — what you thought, where it went sideways, one fix — with a retry two days later and a weekly pattern view. Its printable session card (and blank cards) stand at /profile/miss-journal/card. It is never reported, never aggregated, and never visible to anyone else; the tutor knows the journal exists as a place, and never what is in it.",
+    keywords: "miss journal journal of misses mistakes log error log what i got wrong review my misses pattern",
   },
   {
     id: "source-page",
@@ -513,7 +549,7 @@ export const SITE_MAP: SiteMapEntry[] = [
     path: "/profession",
     surface: "web",
     blurb:
-      "The Profession is the career corner's hub — getting in, and staying in. Its Success doors hang off /profession/success: the Hiring Road, interview practice, Inspector Careers at /profession/success/inspector-career, Resume & the Application Packet at /profession/success/resume, and Watch-Outs at /profession/success/watch-outs. The Wellbeing corner hangs off it too, at /profession/wellbeing.",
+      "The Profession — getting in, and staying in. The Success doors live in My Career, hanging off /profile/success: the Hiring Road, interview practice, Inspector Careers at /profile/success/inspector-career, Resume & the Application Packet at /profile/success/resume, and Watch-Outs at /profile/success/watch-outs. The Wellbeing corner hangs off The Profession, at /profession/wellbeing.",
     keywords: "profession career corner getting in staying in success hub career doors",
   },
   {
@@ -528,10 +564,10 @@ export const SITE_MAP: SiteMapEntry[] = [
   {
     id: "hiring-road",
     name: "The Hiring Road",
-    path: "/profession/success/hiring-road",
+    path: "/profile/success/hiring-road",
     surface: "web",
     blurb:
-      "The Hiring Road walks the hiring process stage by stage — written testing, physical, oral board, background, conditional offer, and the long middle each have their own door off it. The stage rooms: /profession/success/hiring-road/application, /profession/success/hiring-road/written-testing, /profession/success/hiring-road/physical, /profession/success/hiring-road/background-investigation, /profession/success/hiring-road/oral-board, /profession/success/hiring-road/conditional-offer, and /profession/success/hiring-road/long-middle.",
+      "The Hiring Road walks the hiring process stage by stage — written testing, physical, oral board, background, conditional offer, and the long middle each have their own door off it. The stage rooms: /profile/success/hiring-road/application, /profile/success/hiring-road/written-testing, /profile/success/hiring-road/physical, /profile/success/hiring-road/background-investigation, /profile/success/hiring-road/oral-board, /profile/success/hiring-road/conditional-offer, and /profile/success/hiring-road/long-middle.",
     keywords: "hiring road stages process application road oral board background",
   },
   {
@@ -573,7 +609,7 @@ export const SITE_MAP: SiteMapEntry[] = [
   {
     id: "interviews",
     name: "Interview practice (Oral Board)",
-    path: "/profession/success/interviews",
+    path: "/profile/success/interviews",
     surface: "web",
     blurb:
       "Oral-board interview practice — the prompt set and rubric — lives on the Interviews page under Profession → Success.",
@@ -581,11 +617,11 @@ export const SITE_MAP: SiteMapEntry[] = [
   },
   {
     id: "cadet",
-    name: "Cadet",
+    name: "Fire/EMS Cadets",
     path: "/cadet",
     surface: "web",
     blurb:
-      "The Cadet tab: the Cadet Academy and the EMT Class doors for students coming up through the academy path. The Academy door itself is at /cadet/academy and the EMT Class door at /cadet/emt-class.",
+      "The Fire/EMS Cadets tab: the Fire/EMS Cadets Academy and the EMT Class doors for students coming up through the academy path. The Academy door itself is at /cadet/academy and the EMT Class door at /cadet/emt-class.",
     keywords: "cadet academy emt class probie student",
   },
 
@@ -600,13 +636,31 @@ export const SITE_MAP: SiteMapEntry[] = [
     keywords: "products pricing prices catalog buy shop cost plans plus bundles packets",
   },
   {
+    id: "store",
+    name: "The Digital Store",
+    path: "/store",
+    surface: "web",
+    blurb:
+      "The Digital Store is the Desk's shop for digital products, behind the Products page's Digital Products door: twelve doors — FF1, FF2, EMT, HazMat Awareness, OPS, Technician, Fire Inspector 1, Fire Inspector 2, CFI, All Access, Bundles, Department. Each door opens its group page at /store/<group>, where that group's products stand laid out with their purchase doors; a group with nothing sold yet keeps its door with its honest state printed on it. Prices stand on Pricing and on each desk's face, not here.",
+    keywords: "digital store store shop buy digital products groups storefront shelf doors",
+  },
+  {
+    id: "station-store",
+    name: "Station Store",
+    path: "/station-store",
+    surface: "web",
+    blurb:
+      "The Station Store is the Desk's merchandise store, behind the Products page's Merchandise door: shirts, hoodies, and gear carry the Desk's designs here, and a raised MEMBERSHIP tab (Join The Team) doors into the membership area at /membership. The digital products live in the other store — the Digital Store at /store.",
+    keywords: "station store merchandise merch shirts hoodies gear apparel clothing shop buy designs",
+  },
+  {
     id: "gift",
     name: "Give a Gift",
     path: "/gift",
     surface: "web",
     blurb:
-      "The gift door: give a Prevention Desk guide, system, bundle, or PLUS term to another firefighter — full price, named for one person, delivered into their own account, where it is born in their name and never transferable after. Department seat products and the Run Pack are not giftable and do not appear in the picker.",
-    keywords: "gift give a gift buy for someone else present gift a packet gift plus",
+      "The gift door: give a Prevention Desk packet or bundle to another firefighter — full price, named for one person, delivered into their own account, where it is born in their name and never transferable after. Department seat products and the Run Pack are not giftable and do not appear in the picker.",
+    keywords: "gift give a gift buy for someone else present gift a packet gift a bundle",
   },
   {
     id: "reviews",
@@ -627,6 +681,15 @@ export const SITE_MAP: SiteMapEntry[] = [
     keywords: "edition checker is this edition current which edition code year outdated book exam tests on",
   },
   {
+    id: "test-your-knowledge",
+    name: "Test Your Knowledge",
+    path: "/test-your-knowledge",
+    surface: "web",
+    blurb:
+      "Test Your Knowledge is the Desk's free-tools face, behind the front page's Test Your Knowledge door: the Edition Checker stands here as a tool card (its own page is /edition-checker), and the pre-test stands below it in its still-completing state — a short check for each certification that will show your strengths and your weak sections before you study. A pre-test spot also stands behind each certification door, alongside that desk's material.",
+    keywords: "test your knowledge tools free tools pre-test pretest edition checker where do i stand check my knowledge",
+  },
+  {
     id: "exam-room-kits",
     name: "Jump Bags",
     path: "/kit/fi2",
@@ -645,12 +708,21 @@ export const SITE_MAP: SiteMapEntry[] = [
     keywords: "wellbeing mental health briefing help now crisis resources quiet corner todays briefing support systems peer support eap chaplains job and mind brother sister families family rhythms support plan worksheet stress reflection shift recovery planner sleep routine builder guided breathing grounding leadership officers crew wellness",
   },
   {
-    id: "kids-corner",
-    name: "Kids Corner",
-    path: "/start-here/kids-corner",
+    id: "prevention-community-education",
+    name: "Prevention & Community Education",
+    path: "/fire-education",
     surface: "web",
     blurb:
-      "Kids Corner hangs off Start Here at /start-here/kids-corner — an honestly-labeled room for the youngest visitors. Its doors: the lessons at /start-here/kids-corner/lessons and the stories at /start-here/kids-corner/stories; five games — Drive the Fire Truck at /start-here/kids-corner/games/drive-the-fire-truck, the Escape Plan Challenge at /start-here/kids-corner/games/escape-plan-challenge, Firefighter Gear Match at /start-here/kids-corner/games/firefighter-gear-match, Junior Fire Inspector at /start-here/kids-corner/games/junior-fire-inspector, and Spot the Fire Hazard at /start-here/kids-corner/games/spot-the-fire-hazard; coloring at /start-here/kids-corner/coloring; the kids' library at /start-here/kids-corner/library, with its bingo at /start-here/kids-corner/library/bingo, home-safety checklist at /start-here/kids-corner/library/home-safety-checklist, meeting-place worksheet at /start-here/kids-corner/library/meeting-place-worksheet, vocabulary at /start-here/kids-corner/library/vocabulary, and word search at /start-here/kids-corner/library/word-search; Meet the Crew at /start-here/kids-corner/meet-the-crew; the station tour at /start-here/kids-corner/station-tour; the home escape plan at /start-here/kids-corner/escape-plan; the passport at /start-here/kids-corner/passport; the certificate at /start-here/kids-corner/certificate; and the educators' corner at /start-here/kids-corner/educators, with its tour activity sheet at /start-here/kids-corner/educators/tour-activity-sheet.",
+      "Prevention & Community Education at /fire-education — the Desk's public education door. Behind it: Kids Corner at /kids-corner (its one home), the Fire Prevention Week documents and the Educator Toolkit at /kids-corner/educators, the print-and-go hand-outs in the Parent & Teacher Library at /kids-corner/library, and the door's own Educational Articles and Tips & Tricks shelves. Free, nothing collected.",
+    keywords: "prevention community education fire education kids corner fire prevention week handouts hand-outs articles tips families classroom public education",
+  },
+  {
+    id: "kids-corner",
+    name: "Kids Corner",
+    path: "/kids-corner",
+    surface: "web",
+    blurb:
+      "Kids Corner's one home is behind the Prevention & Community Education door at /fire-education; the Corner itself stands at /kids-corner — an honestly-labeled room for the youngest visitors. Its doors: the lessons at /kids-corner/lessons and the stories at /kids-corner/stories; five games — Drive the Fire Truck at /kids-corner/games/drive-the-fire-truck, the Escape Plan Challenge at /kids-corner/games/escape-plan-challenge, Firefighter Gear Match at /kids-corner/games/firefighter-gear-match, Junior Fire Inspector at /kids-corner/games/junior-fire-inspector, and Spot the Fire Hazard at /kids-corner/games/spot-the-fire-hazard; coloring at /kids-corner/coloring; the kids' library at /kids-corner/library, with its bingo at /kids-corner/library/bingo, home-safety checklist at /kids-corner/library/home-safety-checklist, meeting-place worksheet at /kids-corner/library/meeting-place-worksheet, vocabulary at /kids-corner/library/vocabulary, and word search at /kids-corner/library/word-search; Meet the Crew at /kids-corner/meet-the-crew; the station tour at /kids-corner/station-tour; the home escape plan at /kids-corner/escape-plan; the passport at /kids-corner/passport; the certificate at /kids-corner/certificate; and the educators' corner at /kids-corner/educators, with its tour activity sheet at /kids-corner/educators/tour-activity-sheet.",
     keywords: "kids corner children family",
   },
   {
@@ -677,7 +749,7 @@ export const SITE_MAP: SiteMapEntry[] = [
     path: "/departments",
     surface: "web",
     blurb:
-      "The Departments page covers crew and department seats — how a crew trains together on the Desk. The older officers' door at /officers points here now — everything officer- and department-facing lives on this page.",
+      "The Departments page covers crew and department seats — how a crew trains together on the Desk. The older officers' door at /officers points to the Training Division tab's Officer Development section now — officer-facing training lives there; this page carries the department and crew side.",
     keywords: "departments crews seats team bureau class",
   },
   {

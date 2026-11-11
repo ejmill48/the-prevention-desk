@@ -60,6 +60,11 @@ export type RefusalReason =
   | "injection"
   | "off-topic"
   | "ahj-ruling"
+  // Case-23 cure (Nov 1, 2026 — QA's adversarial-suite execution):
+  // the non-exam legal/outcome refusal family. Like every value
+  // here it needs NO migration — tutor_messages.refusal_reason is
+  // plain text with no CHECK (see the S-4/S-5 note below).
+  | "legal-outcome"
   | "validator"
   | "disabled"
   | "budget"
@@ -90,6 +95,36 @@ export interface MessageRow {
   createdAt: string; // ISO
 }
 
+/** C5-1 attempt preservation (Tutor Cure Cycle 5; QA's adjudication
+ *  of Run 5's E1-007): one row per NON-SERVING generation on the
+ *  graded paths — the draft body + the verdict that blocked it — so
+ *  a future validation-exhaustion refusal is decidable from filed
+ *  evidence alone (Run 5's refusal row summed both attempts into
+ *  one usage line; the drafts themselves were unrecoverable).
+ *  blockKind follows the standing composition order (Cycle 4, as
+ *  extended by Cycle 6): emptiness first, then the item citation
+ *  fence, then the retrieved-set validator, then prediction,
+ *  then completeness — the one whole-text check — last. badRefs
+ *  carries the blocking check's refused references (empty for
+ *  the empty, truncated, and prediction kinds, whose drafts
+ *  carry no judgeable references / whose block is the draft's
+ *  shape or the language itself). */
+export interface GenerationAttemptRow {
+  id: string;
+  conversationId: string | null;
+  userId: string | null;
+  path: "chat-grounded" | "chat-label" | "explain" | "qotd";
+  attempt: number;
+  content: string;
+  model: string | null;
+  inputTokens: number | null;
+  outputTokens: number | null;
+  costMicrocents: number;
+  blockKind: "empty" | "truncated" | "item-citation" | "validator" | "prediction";
+  badRefs: string[];
+  createdAt: string; // ISO
+}
+
 export interface UsageRow {
   userId: string;
   day: string; // YYYY-MM-DD, America/Los_Angeles
@@ -106,4 +141,12 @@ export interface ProviderResult {
   inputTokens: number;
   outputTokens: number;
   costMicrocents: number;
+  /** C6 (Tutor Cure Cycle 6): the provider's own stop signal —
+   *  true when the generation was cut by the output cap
+   *  (Anthropic's stop_reason "max_tokens"). The serve-time
+   *  completeness fence (guard.ts isTruncatedServe) reads it as
+   *  its primary signal. Optional because harness-scripted
+   *  results predate it; the fence's terminal-ending check
+   *  covers results that carry no signal. */
+  stoppedAtCap?: boolean;
 }

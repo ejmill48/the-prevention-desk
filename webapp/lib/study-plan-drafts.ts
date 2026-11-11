@@ -1,6 +1,8 @@
 /**
  * ============================================================================
  * DRAFT — DO NOT SHIP AS FINAL. ERIC ACCURACY PASS REQUIRED.
+ * (PASS LANDED: Eric, Nov 7, 2026, 20:33 PST — both plans passed
+ * whole; the gate below stands flipped and the plans serve.)
  * ============================================================================
  * FI-I (6-week) and NFPA CFI-I (12-week) study-plan templates, staged
  * 2026-10-22 (draft-content build, Worker A) for Eric's reserved
@@ -116,14 +118,15 @@ const T = (s: string): PlanPart => ({ t: "text", s });
 const L = (s: string, href: string): PlanPart => ({ t: "link", s, href });
 
 /**
- * THE DRAFT GATE. Both flags are false: fi1/cfi study-plan routes
- * notFound() today and keep notFound()ing while these are false.
- * Flipping a flag is Eric's call after his accuracy pass — it is a
- * separate change from any edit to the plan text below.
+ * THE DRAFT GATE. Both flags stood false while the plans were
+ * dark; Eric's accuracy pass landed Nov 7, 2026 (20:33 PST;
+ * WG-06) and both flags flipped true in the same change that
+ * added fi1/cfi to STUDY_PLAN_LIVE in lib/launch-state.ts, as
+ * this file prescribed. The plans serve from that pass.
  */
 export const STUDY_PLAN_DRAFT_LIVE: Record<StudyPlanDraftSlug, boolean> = {
-  fi1: false,
-  cfi: false,
+  fi1: true,
+  cfi: true,
 };
 
 export function isStudyPlanDraftLive(slug: string): boolean {

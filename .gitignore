@@ -9,6 +9,9 @@ webapp/out/
 **/.env
 **/.env.*
 !**/.env.example
+# Rehearsal vault keys — throwaway values, but a full key pair on disk in the
+# exact directory shape a production rotation will mirror; never commit.
+hidden_files/sitting-rehearsal-2026-10-21/rotation/rehearsal-keys.env
 
 # OS / editor noise
 .DS_Store
@@ -19,3 +22,8 @@ webapp/out/
 files/paid-masters/
 # Launch records carry business identifiers (EIN/license docs) — local only.
 hidden_files/launch-records/
+# In-tree pre-image custody (webapp/hidden_files/) — LOCAL ONLY, never pushed
+# (PR #26 CI cure, Nov 10, 2026: a pre-image backup inside the webapp tree sits
+# in tsc's sweep and fails CI typecheck; custody lives in the goal-level
+# hidden_files/ home, not the tree).
+webapp/hidden_files/

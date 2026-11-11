@@ -258,10 +258,10 @@
   "subsection": "Sprinkler and standpipe systems — field recognition",
   "stem": "Arriving at a building's fire department connection (FDC), an inspector finds it hidden behind overgrown landscaping, with both inlet caps missing. The deficiency is that an FDC must be:",
   "options": [
-   "Painted red at all times, with the paint renewed whenever it fades or chips",
+   "Painted red at all times, in a bright signal red, with the paint renewed whenever it fades or chips",
    "Located on the rear of the building, away from the street the engines arrive on",
    "Maintained visible and accessible, with its caps in place to keep debris out of the inlets",
-   "Connected to a charged hose line at all times, ready for the engine company's arrival"
+   "Connected to a charged hose line at all times, kept charged and coupled to the connection around the clock, ready for the engine company's arrival"
   ],
   "answerIndex": 2,
   "explanation": "The FDC is the connection the engine company will need in the first minutes of a fire. It must be located so it can be seen and reached, identified by its signage, and kept capped — open inlets collect debris that gets pumped straight into the sprinkler or standpipe system.",
@@ -421,9 +421,9 @@
   "stem": "Which condition complies with the fire code for a lock on an egress door in an occupied public building?",
   "options": [
    "A padlock and hasp with a chain securing the door during business hours, removed only at closing time",
-   "A deadbolt that requires a key to open from the inside, with the key kept in a break-glass box beside the door",
+   "A deadbolt that requires a key to open from the inside, by anyone who needs to leave in an emergency, with the key kept in a break-glass box beside the door",
    "Hardware that allows the door to be opened readily from the egress side without a key, special knowledge, or special effort",
-   "A latch that requires a special tool to release, with the tool kept at the manager's office for emergencies"
+   "A latch that requires a special tool to release, with the tool kept at the manager's office across the building for emergencies"
   ],
   "answerIndex": 2,
   "explanation": "The egress rule is absolute in occupied buildings: a person inside must be able to open the door immediately, with one intuitive motion and nothing in their pocket or memory. Chains, keyed deadbolts, and tool-operated hardware on an occupied exit are imminent-hazard violations, not maintenance items.",
@@ -565,7 +565,7 @@
   "stem": "Extension cords in a retail store are run under a carpet runner to power a display, and a multiplug adapter feeds three additional cords. The deficiency is that:",
   "options": [
    "Extension cords are prohibited outright in all commercial occupancies, whatever their use, their rating, or their condition, and any cord found in service is cited on sight",
-   "Only orange extension cords may be used in commercial occupancies, since the orange jacket identifies a cord as rated and listed for commercial use rather than household use",
+   "Only orange extension cords may be used in commercial occupancies, since the orange jacket, and the orange jacket alone, identifies a cord as rated and listed for commercial use rather than household use",
    "Extension cords shall not be used as a substitute for permanent wiring, shall not run through walls, ceilings, or under floors and coverings, and unapproved multiplug adapters are prohibited",
    "The cords are acceptable as installed provided the display they power is temporary for more than 90 days, which makes the installation a long-term display"
   ],
@@ -852,10 +852,10 @@
   "subsection": "Material-specific requirements",
   "stem": "Compressed gas cylinders are stored in a shop's cylinder room. Several cylinders not currently connected for use are missing their valve protection caps. The requirement is that:",
   "options": [
-   "Caps are optional for cylinders stored indoors, since falling distances are shorter inside",
+   "Caps are optional for cylinders stored indoors, in a dedicated cylinder room with the door kept closed, since falling distances are shorter inside",
    "Only full cylinders require caps; empty cylinders may be stored with their valves exposed",
    "Valve protection caps must be in place on cylinders except when the cylinders are in use or connected for use",
-   "Caps may be replaced with heavy tape wrapped over the valve outlet when caps are lost or damaged"
+   "Caps may be replaced with heavy tape wrapped over the valve outlet in several layers when caps are lost or damaged"
   ],
   "answerIndex": 2,
   "explanation": "The cap protects the most fragile and dangerous part of the cylinder: a valve sheared off by a fall turns the cylinder into an unguided rocket. Caps stay on whenever the cylinder is not actually connected and in service — full, empty, indoors, or out.",
@@ -907,7 +907,7 @@
   "stem": "An inspector returns to a restaurant where a blocked exit and an inoperable exit sign were cited last month. The primary purpose of this reinspection is to:",
   "options": [
    "Verify whether each cited violation has been corrected, document the status of each item, and set the next enforcement step for anything still uncorrected",
-   "Issue an entirely new list of violations covering the whole restaurant again, so the file shows continued enforcement activity since the first visit",
+   "Issue an entirely new list of violations covering the whole restaurant again, from the dining room to the kitchen to the storage areas, so the file shows continued enforcement activity since the first visit",
    "Collect payment of the fines assessed for the original violations, which are due at the reinspection visit",
    "Confirm that the owner has hired a new manager since the violations were cited, as management change is a condition of closing them"
   ],
@@ -942,7 +942,7 @@
   "subsection": "The inspector's role, preparation, and conduct",
   "stem": "An inspector is assigned to survey a partially demolished warehouse with unstable flooring and no lighting. Before entering, the inspector's correct course is to:",
   "options": [
-   "Enter quickly, alone, and work fast to complete the survey of the whole structure before conditions inside it — the flooring, the ceiling, the standing water — get any worse than they already are",
+   "Enter quickly, alone, without telling anyone where you have gone, and work fast to complete the survey of the whole structure before conditions inside it — the flooring, the ceiling, the standing water — get any worse than they already are",
    "Follow department safety procedures — assess the hazards, use appropriate protective equipment, and do not enter areas whose structural condition makes entry unsafe, documenting the limitation instead",
    "Enter without protective equipment so the survey stays on its schedule, since the assignment is already running behind and the department's other inspections are stacked up behind this one",
    "Send the property owner's own employee into the areas too unstable for the inspector, with a camera and a flashlight, to take the photographs the inspection report needs on the inspector's behalf"
@@ -961,7 +961,7 @@
   "stem": "During a walkthrough, several storage rooms and the sprinkler riser room are locked. To complete a thorough inspection, the inspector should:",
   "options": [
    "Force the locks on the storage and riser rooms, since the inspection was announced to the owner in advance",
-   "Complete the report as if the locked areas had been inspected and found compliant, noting nothing about the locked doors",
+   "Complete the report as if the locked areas, every storage room and the riser room among them, had been inspected and found compliant, noting nothing about the locked doors",
    "End the inspection at the locked doors and report the entire building as compliant on the areas that could be seen",
    "Have the owner or the owner's representative provide access to all areas, and note in the report any area that could not be inspected and why"
   ],
@@ -1021,7 +1021,7 @@
   ],
   "answerIndex": 3,
   "explanation": "The code has an equivalency door, but it opens at the fire code official's desk, on documented evidence — not at a walkthrough, and not on a sales warranty. The field inspector's job is to document the proposal and route it, which is neither a pocket approval nor a blanket refusal.",
-  "citation": "2021 IFC §104.10 (alternative materials, design and methods of construction and equipment)",
+  "citation": "2021 IFC §104.11 (alternative materials, design and methods of construction and equipment)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -1032,10 +1032,10 @@
   "subsection": "Codes, standards, and legal foundations",
   "stem": "During an inspection of a crowded nightclub, you find an exit door chained shut while the building is occupied. Beyond citing the violation, the immediate authority the situation calls for is:",
   "options": [
-   "Scheduling a routine reinspection in ninety days — the standard interval — to check whether the chain has been removed by then, and citing the door on the annual report in the meantime",
+   "Scheduling a routine reinspection in ninety days — the standard interval — to check whether the chain has been removed by then or whether it is still in place at that visit, and citing the door on the annual report in the meantime",
    "Treating it as an imminent life-safety hazard — the condition must be corrected immediately and the occupancy's use restricted or the building vacated under the fire code official's authority if the hazard is not removed",
    "Fining the doorman personally, on the spot and in cash, for chaining the door, and then leaving the chain in place until the club's owner arrives to answer for the condition himself",
-   "Noting the chained door as a routine housekeeping item on the annual inspection report — a maintenance deficiency like any other — to be corrected by the next regularly scheduled visit"
+   "Noting the chained door as a routine housekeeping item on the annual inspection report — a maintenance deficiency like any other, on the same footing as a burned-out exit-sign bulb — to be corrected by the next regularly scheduled visit"
   ],
   "answerIndex": 1,
   "explanation": "Some findings are paperwork; a chained exit in an occupied assembly occupancy is a fatality waiting for a fire. Imminent hazards jump the routine enforcement ladder: correct it now, and if it cannot be corrected, people do not stay in the building.",
@@ -1303,7 +1303,7 @@
   "stem": "The 'common path of egress travel' is best defined as:",
   "options": [
    "The corridor or aisle in the building that is shared by the greatest number of tenants on a floor, measured by the occupant load the corridor serves at its busiest hour",
-   "The path an occupant or an inspector walks from the building's main entrance, through the lobby, to the fire alarm control panel and the annunciator in the fire command room",
+   "The path an occupant or an inspector walks from the building's main entrance, through the lobby, past the elevators and the security desk, to the fire alarm control panel and the annunciator in the fire command room",
    "The portion of the exit access where occupants are required to move in one direction only, before they reach a point where two separate paths to two different exits become available",
    "Any hallway or passageway in the building that is also used for deliveries, mail distribution, and service access by the building's staff during business hours"
   ],
@@ -1573,8 +1573,8 @@
   "stem": "The maximum allowable quantity (MAQ) concept in hazardous materials regulation means that:",
   "options": [
    "Each material has a per-control-area quantity threshold; storage or use beyond that threshold triggers the code's higher level of regulation, including Group H classification where applicable",
-   "A facility may store any quantity of any regulated material it chooses once it has bought a single hazardous materials permit, since the permit itself is the control the code relies on",
-   "Quantities stored below the threshold are wholly unregulated for every material in every circumstance, so an inspector finding small quantities has nothing to examine or cite",
+   "A facility may store any quantity of any regulated material it chooses once it has bought a single hazardous materials permit covering every material on the site, since the permit itself is the control the code relies on",
+   "Quantities stored below the threshold are wholly unregulated for every material in every circumstance, whatever the material or the occupancy, so an inspector finding small quantities has nothing to examine or cite",
    "The threshold for each material is set by the facility's own safety officer, who adjusts it to the operation's needs and documents it in the facility's internal safety plan"
   ],
   "answerIndex": 0,
@@ -1908,7 +1908,7 @@
   "options": [
    "Mass timber permitted fully exposed inside, with the timber elements themselves rated 2 hours and no noncombustible cover required",
    "Unprotected wood construction with no fire-resistance ratings required of any element, used for low buildings",
-   "Heavy timber construction governed by minimum member sizes only, with no hourly ratings assigned to the elements",
+   "Heavy timber construction governed by minimum member sizes only, taken from the traditional heavy timber tables, with no hourly ratings assigned to the elements",
    "Mass timber fully covered by noncombustible protection at the heaviest ratings the code assigns to any type"
   ],
   "answerIndex": 0,
@@ -2308,8 +2308,8 @@
   "id": "fi1-ibc-032",
   "options": [
    "The building has four or more stories above or below grade plane, or floor levels more than 30 feet above or below fire department vehicle access — the highest story more than 30 feet above the lowest level of access, or the lowest story more than 30 feet below the highest level of access",
-   "The building is classified as a high-rise building under the code's own definition — an occupied floor located more than 75 feet above the lowest level of fire department vehicle access — whatever its story count above or below grade plane happens to be",
-   "A story with an occupant load of 30 or more is located 55 feet or more above fire department vehicle access, which is the trigger that also brings automatic sprinkler protection, standpipes, and voice alarm systems to that story under their own sections",
+   "The building is classified as a high-rise building under the code's own definition — an occupied floor located more than 75 feet above the lowest level of fire department vehicle access, measured along the access route the department actually uses — whatever its story count above or below grade plane happens to be",
+   "A story with an occupant load of 30 or more is located 55 feet or more above fire department vehicle access, which is the trigger that also brings automatic sprinkler protection, standpipes, and voice alarm systems to that story under their own sections for the occupancies those sections enumerate",
    "The building is a covered mall building or an open mall building under the mall provisions, whatever its height, its number of stories, or the relation of its floor levels to the level of fire department vehicle access around it"
   ],
   "reviewStatus": "eric-approved",
@@ -2544,5 +2544,751 @@
   "sourceBook": "2021 IBC",
   "stem": "A parking lot provides 450 total spaces. Under Table 1106.2, the minimum number of accessible spaces required is:",
   "subsection": "IBC accessibility — recognition"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "fi1",
+  "citation": "IFSTA, Fire Inspection and Code Enforcement, 9th ed. (inspection scheduling and frequency)",
+  "domain": "General Inspection Administration",
+  "explanation": "Scheduling is a planning discipline, not an output quota. Grouping inspections by area and minimizing travel puts the working day into inspecting rather than transit, which is how the inspection workload is covered reliably.",
+  "flagged": false,
+  "id": "fi1-140",
+  "options": [
+   "Make the inspector appear busier to supervisors reviewing the schedule",
+   "Make efficient use of the inspector's time in the field, so more of the working day is spent inspecting and less is spent traveling between sites",
+   "Reduce the number of violations the inspector is expected to find and to report at each occupancy on the route",
+   "Allow the most distant occupancy, however far from the office it sits, to set the order for every stop, whether the other stops cluster near the office or across the district"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "Before beginning the day's inspections, an inspector lays out the route so that inspections in the same part of the district are grouped together and travel between stops is kept to a minimum. Arranging the day's work this way serves to:",
+  "subsection": "The inspector's role, preparation, and conduct"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "fi1",
+  "citation": "IFSTA, Fire Inspection and Code Enforcement, 9th ed. (inspection preparation and records)",
+  "domain": "General Inspection Administration",
+  "explanation": "Pre-inspection research is how an inspection starts prepared: the file's history of prior inspections, open violations, permits, complaints, and incidents at the address tells the inspector what to verify on site and what remains uncorrected from earlier visits.",
+  "flagged": false,
+  "id": "fi1-141",
+  "options": [
+   "The owner's personal financial standing and credit history",
+   "Which correction notices the owner is most likely to dispute",
+   "The occupancy's prior inspection history, open violations, permits, and any complaints or previous fire incidents at the address",
+   "The exact number of violations the inspector should expect to find at the occupancy, so the inspection can be planned to match that number exactly"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "An inspector preparing for next week's annual inspection of a large mercantile occupancy reviews the property's file before the visit. The pre-inspection file review should tell the inspector:",
+  "subsection": "The inspector's role, preparation, and conduct"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "fi1",
+  "citation": "IFSTA, Fire Inspection and Code Enforcement, 9th ed. (inspection procedures)",
+  "domain": "General Inspection Administration",
+  "explanation": "A systematic inspection follows a fixed sequence so nothing is missed: it begins outside the building — access, exposures, and exterior hazards — and then proceeds through the interior in an orderly path, area by area, rather than wherever the occupant directs.",
+  "flagged": false,
+  "id": "fi1-142",
+  "options": [
+   "At the exterior of the building, working around the outside first and then moving inside in an orderly sequence from area to area",
+   "At the manager's office, interviewing the staff before looking at any part of the building",
+   "At the fire alarm control panel, testing every system in the building, one after another, before examining the building itself or walking any part of it",
+   "At whatever room the owner suggests the inspector start in"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "An inspector conducting a systematic inspection of a building ordinarily begins the walkthrough:",
+  "subsection": "The inspector's role, preparation, and conduct"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "fi1",
+  "citation": "IFSTA, Fire Inspection and Code Enforcement, 9th ed. (inspection procedures and documentation)",
+  "domain": "General Inspection Administration",
+  "explanation": "Notes made at the time of observation are the inspection's raw record: contemporaneous, specific notes — what was seen, where, and in what condition — are what the report is written from and what the inspector can later testify from.",
+  "flagged": false,
+  "id": "fi1-143",
+  "options": [
+   "Reconstruct the day's observations from memory when she returns to the office",
+   "Note only the violations, and nothing else observed on the walk, leaving compliant conditions out of the record entirely",
+   "Ask the occupant to write down what was found and sign the occupant's account",
+   "Record the observations in the field at the time they are made, noting what was seen, where, and in what condition"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "During a walkthrough, an inspector sees a storage arrangement she wants to record. The practice that makes her field notes reliable for the report and any later proceedings is to:",
+  "subsection": "The inspector's role, preparation, and conduct"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "fi1",
+  "citation": "IFSTA, Fire Inspection and Code Enforcement, 9th ed. (inspection procedures and documentation)",
+  "domain": "General Inspection Administration",
+  "explanation": "Photographs are documentation, not advocacy: they preserve the condition as found — the blocked exit, the obstructed valve — so the written record is supported by what the condition actually looked like when the inspector saw it.",
+  "flagged": false,
+  "id": "fi1-144",
+  "options": [
+   "Preserving a visual record of the conditions found, tied to the property and the inspection, so the file shows what the inspector saw",
+   "Replacing the written inspection report, with all its findings, dates, and correction orders, which is no longer needed once photographs exist",
+   "Pressuring the owner by being suitable for release to the local news media",
+   "Proving that the owner acted intentionally in creating the violation"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "An inspector photographs a blocked exit and an obstructed sprinkler valve during an inspection. Photographs taken during an inspection serve the inspection record by:",
+  "subsection": "The inspector's role, preparation, and conduct"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "fi1",
+  "citation": "IFSTA, Fire Inspection and Code Enforcement, 9th ed. (inspection procedures and documentation)",
+  "domain": "General Inspection Administration",
+  "explanation": "The closing conference is where correction gets set in motion: the findings are reviewed, the required corrections explained, and the correction timeline and next steps — including reinspection — are made clear before the inspector leaves, so the written notice confirms a conversation already held.",
+  "flagged": false,
+  "id": "fi1-145",
+  "options": [
+   "Present the owner with the final penalty amount for each violation found",
+   "Be avoided whenever violations were found, however minor or however numerous they are, so the owner cannot argue with the findings on the spot or negotiate the correction dates",
+   "Review the violations found, explain what correction is required, and make clear the time allowed for correction and what happens next, including reinspection",
+   "Promise the owner an extension beyond the correction date if the owner asks politely"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "At the end of an inspection that found several correctable violations, the inspector holds a closing conference with the owner before leaving. The closing conference should:",
+  "subsection": "The inspector's role, preparation, and conduct"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "fi1",
+  "citation": "2021 IFC §112.3.1 (service of notices — posting and mailing)",
+  "domain": "General Inspection Administration",
+  "explanation": "Section 112.3.1 supplies the fallback when personal service fails: mailing to the responsible party's last known address together with posting a copy in a conspicuous place on the affected property completes service, so an unreachable party cannot stall enforcement by avoiding the inspector.",
+  "flagged": false,
+  "id": "fi1-146",
+  "options": [
+   "Delivering the notice to the property's tenants instead of the responsible party",
+   "Posting the notice at the property and giving it to the local newspaper for publication",
+   "Delivering the notice to the fire code official's supervisor, at the department's headquarters office, for safekeeping until the party returns",
+   "Mailing the notice to the responsible party's last known address and posting a copy in a conspicuous place on the property"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "A notice of violation must be served on the responsible party. Where personal service on that party cannot be accomplished, the fire code provides that service may be completed by:",
+  "subsection": "Codes, standards, and legal foundations"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "fi1",
+  "citation": "2021 IFC §113 (stop work orders)",
+  "domain": "General Inspection Administration",
+  "explanation": "The stop work order is Chapter 1's tool for work proceeding contrary to the code or in an unsafe manner: the official orders the work stopped, and it stays stopped until the violation is corrected and proceeding is authorized — the remedy targets the work, not the workers' property or an on-the-spot fine.",
+  "flagged": false,
+  "id": "fi1-147",
+  "options": [
+   "Confiscate the contractor's tools until the violation is corrected",
+   "Order all work on the project stopped by issuing a stop work order, which remains in effect until the violation is corrected and the official authorizes the work to proceed",
+   "Fine the contractor on the spot in an amount the inspector sets",
+   "Revoke the building's certificate of occupancy, for the whole building, every tenant space included, permanently, with no path to reinstatement whatever corrections are later made"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "An inspector arrives to find framing and sprinkler piping being installed in direct violation of the approved plans, and the work is continuing. Chapter 1 of the fire code arms the fire code official in this situation with the authority to:",
+  "subsection": "Codes, standards, and legal foundations"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "fi1",
+  "citation": "2021 IFC §114 (unsafe structures and equipment — placarding)",
+  "domain": "General Inspection Administration",
+  "explanation": "The unsafe-structure placard is the official's posted notice, not a suggestion: it remains in place until the fire code official removes it, the structure stays vacant while it stands, and removing the placard or reoccupying on one's own authority defeats the order the placard carries.",
+  "flagged": false,
+  "id": "fi1-148",
+  "options": [
+   "Is the fire code official's notice that the structure is unsafe, and it must remain posted until the official removes it; the structure must not be reoccupied while it stands",
+   "Is a courtesy warning, printed on light stock and carrying no legal force, that occupants may disregard once repairs are scheduled, whether or not the repairs are ever actually begun or made",
+   "Binds only the owner, so a tenant who reoccupies is not in violation",
+   "Expires automatically 30 days after it is posted"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "After an evacuation, a building is placarded as unsafe and ordered to remain vacant. A week later the inspector finds the placard torn down and a tenant moved back in. Under Chapter 1, the placard on an unsafe structure:",
+  "subsection": "Codes, standards, and legal foundations"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "fi1",
+  "citation": "2021 IFC §112.4 (failure to comply — penalties)",
+  "domain": "General Inspection Administration",
+  "explanation": "Chapter 1's penalty provision keeps the pressure on an uncorrected violation: failure to comply exposes the responsible party to the jurisdiction's penalties, and the violation is a separate offense for each day it continues — it does not expire, restart, or wash out on a promise.",
+  "flagged": false,
+  "id": "fi1-149",
+  "options": [
+   "A closed matter once the first correction date passes without correction",
+   "A violation the jurisdiction must restart from the beginning with a brand-new first notice and a fresh correction period",
+   "An offense subject to the code's penalties, with each day the violation continues constituting a separate offense",
+   "Grounds to forgive the violation if the owner promises eventual compliance"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "An owner received a notice of violation, was rechecked after the correction date, and still has not corrected the cited conditions or obtained more time. Chapter 1 treats continued failure to comply as:",
+  "subsection": "Codes, standards, and legal foundations"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "fi1",
+  "citation": "2021 IFC §105.3 (permit revocation — permits issued in error or on incorrect information)",
+  "domain": "General Inspection Administration",
+  "explanation": "Permits rest on the information they were issued from: a permit issued in error, or based on incorrect, inaccurate, or incomplete information, may be revoked by the fire code official — the permit does not become untouchable merely because it was issued.",
+  "flagged": false,
+  "id": "fi1-150",
+  "options": [
+   "Do nothing, because an issued permit can never be taken back",
+   "Revoke the permit, because it was issued in error or on the basis of incorrect information",
+   "Transfer the permit to the occupancy that was actually built",
+   "Extend the permit year after year until the stated occupancy matches the real one, however long that takes"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "During a final inspection, the fire code official finds that a permit was obtained by misstating the occupancy the space would actually be used for. Chapter 1 gives the fire code official the authority in this situation to:",
+  "subsection": "Codes, standards, and legal foundations"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "fi1",
+  "citation": "2021 IFC §104.10 (modifications)",
+  "domain": "General Inspection Administration",
+  "explanation": "The modification is the official's documented relief valve for the individual hard case: where a special reason makes strict compliance impractical, the official may modify the requirement — but only where the intent and purpose of the code is still met and health, life, and fire safety are not lessened, and the decision belongs in the record.",
+  "flagged": false,
+  "id": "fi1-151",
+  "options": [
+   "An unwritten variance the official grants informally, with nothing placed in the record",
+   "A permanent exemption from that section of the code, in all its applications and to every requirement the section contains, for all historic buildings, designated or not, in the district, now and in the future, with no showing required in any individual case",
+   "A referral of the request to the board of appeals, which is the only body that can consider it",
+   "A modification, granted where the special individual reason makes strict letter compliance impractical and the modification is in compliance with the intent and purpose of the code and does not lessen health, life, and fire safety"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "An owner asks to keep a historic storefront feature that cannot literally meet a prescriptive requirement of the fire code, offering a documented alternative that maintains the code's level of protection. The Chapter 1 door the fire code official may use is:",
+  "subsection": "Codes, standards, and legal foundations"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "fi1",
+  "citation": "2021 IFC §5001.5 (hazardous materials management plan — HMMP)",
+  "domain": "Regulated Materials and Processes",
+  "explanation": "The HMMP is the facility's management document: it lays out how the facility handles its hazardous materials — storage, monitoring, personnel training, and emergency arrangements — and is kept current and available to the fire code official. It is distinct from the inventory statement, which lists the materials themselves.",
+  "flagged": false,
+  "id": "fi1-152",
+  "options": [
+   "A permit the fire department issues to itself for inspecting the facility",
+   "The same document, filed with the original and carrying no content of its own beyond the inventory's own entries as the hazardous materials inventory statement, listing the same materials in the same quantities and locations, and kept with the same currency, under a second name, differing from the original in its title alone and in nothing else it contains",
+   "The facility's own plan for how its hazardous materials are handled — covering such matters as storage arrangements, monitoring, training, and emergency response — which the facility prepares and keeps available to the fire code official",
+   "A state-issued license authorizing the facility to manufacture hazardous materials"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "A facility's hazardous materials management plan (HMMP) is best described as:",
+  "subsection": "Hazardous materials fundamentals"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "fi1",
+  "citation": "2021 IFC §5704.3.4 (flammable liquids — storage cabinets)",
+  "domain": "Regulated Materials and Processes",
+  "explanation": "A storage cabinet buys a compliant way to keep limited quantities at hand; it does not convert the space into a storage room or waive the quantity framework — once amounts pass the cabinet and control-area limits, the room itself must meet the storage-room requirements.",
+  "flagged": false,
+  "id": "fi1-153",
+  "options": [
+   "An approved container arrangement for limited quantities — not a storage room — and quantities beyond the cabinet and control-area limits still bring the room's construction requirements into play",
+   "A substitute for the room's required sprinkler protection",
+   "Rated to be placed anywhere, including inside an exit enclosure",
+   "Permitted to hold unlimited quantities of flammable liquids, in containers of every size the cabinet will physically take, so long as the liquids are in closed containers whether those containers are the original shipping containers or ones filled on the premises"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "Approved cabinets used for storing flammable liquids are limited in capacity, are constructed to limit internal fire spread, and must be kept with their self-closing doors shut. The cabinet rule most often missed in the field is that the cabinet is:",
+  "subsection": "Hazardous materials fundamentals"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "fi1",
+  "citation": "2021 IFC §5303 (compressed gases — general storage requirements)",
+  "domain": "Regulated Materials and Processes",
+  "explanation": "Room-level control of compressed gas storage is about the atmosphere and the neighbors: ventilation keeps leaked gas from accumulating, and separation keeps incompatible gases and exposures apart — the upright, secured cylinder is the container-level half of the same discipline the bank already keys.",
+  "flagged": false,
+  "id": "fi1-154",
+  "options": [
+   "A window that can be opened for natural light during inspections",
+   "Mechanical ventilation for the room and separation of the storage from incompatible materials and exposures",
+   "Carpeting or matting under the cylinders, wall to wall throughout the storage room, to protect the floor finish and the appearance of the room generally",
+   "Storage of the cylinders lying flat so they cannot fall"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "A compressed gas storage room is inspected. Beyond securing the cylinders, the room-level requirements the inspector verifies for indoor storage include:",
+  "subsection": "Hazardous materials fundamentals"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "fi1",
+  "citation": "2021 IFC Ch. 61 (LP-gas — container siting and separation)",
+  "domain": "Regulated Materials and Processes",
+  "explanation": "LP-gas container siting is a separation discipline: the distances to buildings, buildable adjoining property, and public ways are what keep a leak or container fire at the container instead of involving exposures — convenience of delivery is not a siting criterion.",
+  "flagged": false,
+  "id": "fi1-155",
+  "options": [
+   "The property's front entrance, so deliveries are convenient",
+   "The prevailing wind direction across the site, in every season and at every hour, alone, with no other placement factor — separation, exposure, or access — weighed at any point in the siting of the containers",
+   "The location of the facility's dumpster enclosure",
+   "Buildings, adjoining property that can be built upon, and public ways — the separations that keep a container fire or release from becoming the neighbors' emergency"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "At a facility with bulk LP-gas storage, the inspector's siting check focuses on the containers' placement relative to:",
+  "subsection": "Material-specific requirements"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "fi1",
+  "citation": "2021 IFC §5705 (flammable and combustible liquids — dispensing)",
+  "domain": "Regulated Materials and Processes",
+  "explanation": "Dispensing is a controlled transfer, not a pour: approved devices, approved locations, and control of the spill, static, and ignition hazards that a transfer creates are the conditions that make dispensing a permitted operation rather than an open handling of flammable liquid wherever it happens.",
+  "flagged": false,
+  "id": "fi1-156",
+  "options": [
+   "Anywhere on the premises, inside or out, at any hour of the operation and by any employee, provided a fire extinguisher is somewhere in the building, or anywhere on the grounds",
+   "Freely by gravity from any container the owner provides",
+   "Only with approved dispensing devices and equipment, in approved locations, with the transfer controlled against spills, static, and ignition sources",
+   "Only outdoors, and never under any roof"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "Dispensing of flammable liquids into a vehicle at a repair garage is taking place from a portable tank carried in the back of a pickup. The controlling principle for dispensing operations is that flammable liquids are dispensed:",
+  "subsection": "Material-specific requirements"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "fi1",
+  "citation": "2021 IFC §5704.3.8 (flammable liquids — inside storage room ventilation)",
+  "domain": "Regulated Materials and Processes",
+  "explanation": "Storage-room ventilation is a vapor-control system, not a comfort system: running continuously, it keeps the vapor concentration inside the room below the flammable range, which is the condition the room's construction and electrical provisions assume. Switched off in an occupied storage room, the room's whole protection scheme is undermined.",
+  "flagged": false,
+  "id": "fi1-157",
+  "options": [
+   "Keeps the room comfortable for the workers assigned to it",
+   "Continuously dilutes and removes vapors so they cannot accumulate to a flammable concentration inside the room",
+   "Is only required during working hours, and then only while liquids are actively being dispensed into containers or vehicles",
+   "Runs only when the fire alarm system is in alarm condition"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "A flammable-liquid storage room's ventilation system is found switched off, with the room in daily use. The ventilation in an inside liquid storage room matters because it:",
+  "subsection": "Material-specific requirements"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "fi1",
+  "citation": "2021 IFC §5704.2 (flammable and combustible liquids — tank storage)",
+  "domain": "Regulated Materials and Processes",
+  "explanation": "An atmospheric tank installation is a package: the listed tank, its foundation, normal venting for breathing and filling, emergency relief venting for fire exposure, and overfill and spill protection are all part of what makes the installation compliant — venting is never an optional extra to be blocked or omitted.",
+  "flagged": false,
+  "id": "fi1-158",
+  "options": [
+   "With its normal vent blocked when the tank is used for waste oil",
+   "With no venting at all, since a sealed tank cannot leak vapor",
+   "Resting directly on grade, on bare soil or gravel, with no foundation of any kind under the tank, to keep it as low as possible, and as close to the ground as it can sit",
+   "As a listed or approved tank, on suitable foundations, with normal and emergency venting and the required overfill and spill protection in place"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "An inspector reviewing a new atmospheric tank installation for flammable liquids verifies that the tank is installed:",
+  "subsection": "Material-specific requirements"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "fi1",
+  "citation": "2021 IFC §3501.3 (hot work program — responsible person)",
+  "domain": "Regulated Materials and Processes",
+  "explanation": "The code regulates hot work as a program, not just a task: a designated responsible person authorizes where and when hot work happens and owns the program's conditions — the fire watch and the 35-foot clearing at the point of work operate inside that authorization structure.",
+  "flagged": false,
+  "id": "fi1-159",
+  "options": [
+   "Under an approved hot work program — with a designated person responsible for authorizing hot work in permitted areas and seeing the program's conditions carried out",
+   "Only by the facility's own employees, never by outside contractors, whether brought in for shutdowns, repairs, or construction, and even when those contractors run their own hot work programs at their home shops",
+   "Without any permit where the building is sprinklered",
+   "Only during the hours the fire department is notified the work will occur"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "A fabrication shop's hot work program is reviewed. Beyond the welder's own precautions at the point of work, the program-level duty the fire code places on the facility is that hot work is conducted:",
+  "subsection": "Material-specific requirements"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "fi1",
+  "citation": "2021 IFC Ch. 56 (fireworks — storage and retail sale permits)",
+  "domain": "Regulated Materials and Processes",
+  "explanation": "Fireworks retail is a permitted regulated operation: the operational permit, and the chapter's quantity, arrangement, and protection limits for the storage and sale, are what separate a lawful seasonal display stock from an unpermitted explosives store inside a mercantile occupancy.",
+  "flagged": false,
+  "id": "fi1-160",
+  "options": [
+   "The store's ordinary business license alone, renewed each year at city hall, since consumer fireworks are a retail commodity like any other seasonal merchandise on its shelves",
+   "A construction permit for a new fireworks building, which every fireworks sale requires",
+   "An operational permit for the fireworks storage and retail sale, with the storage kept within the chapter's limits for quantities, arrangement, and protection",
+   "No approval of any kind, because the fire code does not reach retail fireworks"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "A supply store proposes storing consumer fireworks for seasonal retail sale. Before the stock arrives, the inspector verifies that the operation is covered by:",
+  "subsection": "Material-specific requirements"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "fi1",
+  "citation": "2021 IFC Ch. 22 (combustible dust-producing operations)",
+  "domain": "Regulated Materials and Processes",
+  "explanation": "The dust provisions aim at the full mechanism: suspended dust that can carry a flame front, and the settled accumulation that feeds the destructive secondary explosion when lofted — which is why control addresses housekeeping and accumulation as well as the process itself, at the proposition level distinct from the staged draft item that keys the secondary explosion itself.",
+  "flagged": false,
+  "id": "fi1-161",
+  "options": [
+   "Dust in the air, however thick it hangs in the plant's enclosed handling and processing areas during normal operation, which is a respiratory nuisance only — a matter for the facility's industrial hygiene and housekeeping practice — and not a fire problem that the combustible-dust provisions are organized to control",
+   "Fine combustible particulate that can ignite as a flame front when suspended, and that destroys by accumulation — settled layers that a first disturbance can loft into a far larger secondary explosion — so operations are controlled for both suspension and accumulation",
+   "Dust only where it is visible in the air to an observer standing in the area during normal operation",
+   "Dust generated outdoors, where wind cannot disperse it"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "A grain-handling facility's dust collection system is inspected. The hazard the combustible-dust provisions are organized against is best stated as:",
+  "subsection": "Material-specific requirements"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "fi1",
+  "citation": "2021 IFC Ch. 55 (cryogenic fluids — general requirements)",
+  "domain": "Regulated Materials and Processes",
+  "explanation": "Cryogenics is a temperature regime before it is a chemistry list: fluids boiling far below ambient temperature bring container, venting, embrittlement, and pressure-relief concerns whatever the gas, and the chapter's provisions attach on that basis — the asphyxiation hazard of an inert release is a separate, additional check.",
+  "flagged": false,
+  "id": "fi1-162",
+  "options": [
+   "Its ability and tendency to corrode the container that holds it, attacking the metal at every wetted surface — walls, seams, and fittings — until the container weakens and eventually fails in service",
+   "Its storage in cylinders rather than in tanks",
+   "Its flammability when mixed with air",
+   "Its extremely low temperature — a boiling point far below ordinary ambient temperature — which drives the chapter's requirements for containers, venting, and exposure protection"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "A plant stores cryogenic argon in bulk. The inspector recognizes the cryogenic chapter's provisions are engaged not by the gas's toxicity, but because a cryogenic fluid is defined by:",
+  "subsection": "Material-specific requirements"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "fi1",
+  "citation": "2021 IFC §202 (flammable liquid definitions — flash point determined by specified test methods)",
+  "domain": "Regulated Materials and Processes",
+  "explanation": "A flash point is a method-defined number: the code’s liquid classification rests on flash points determined by the specified closed-cup test methods, and an open-cup figure for the same liquid reads higher — so a classification is only as sound as the method behind the number offered for it.",
+  "flagged": false,
+  "id": "fi1-163",
+  "options": [
+   "Determined by the test methods the code specifies for flash point — the closed-cup methods named in the definition — because open-cup and closed-cup measurements of the same liquid differ",
+   "Determined by an open-cup test method, because the code accepts whichever standard method produced the reported number",
+   "Accepted as reported, without question or further inquiry, on the manufacturer's safety data sheet, in whatever form the number was produced, because the code requires no particular test method behind the number",
+   "Unclassified, because flash point alone never classifies a liquid"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "A solvent is offered for classification as a flammable liquid on the strength of a flash point reported by its manufacturer. Before the classification can rest on that number, the fire code requires the flash point to be:",
+  "subsection": "Hazardous materials fundamentals"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "fi1",
+  "citation": "2021 IFC §202 (oxidizer definition) and Ch. 63 (oxidizers)",
+  "domain": "Regulated Materials and Processes",
+  "explanation": "An oxidizer's danger is what it does to other materials' fires: by yielding oxygen or otherwise supporting combustion, it intensifies burning — so the control instinct is separation from combustibles and incompatibles, the same compatibility logic the mixed-storage provisions apply.",
+  "flagged": false,
+  "id": "fi1-164",
+  "options": [
+   "Burns with a visible flame of its own in all conditions",
+   "Yields oxygen or otherwise promotes combustion, so it can make other materials burn more readily or more fiercely — which is why its storage is controlled for separation from combustibles and incompatible materials",
+   "Is regulated only when stored in quantities over one ton",
+   "Presents to inspectors and occupants alike only a health hazard — to the skin, the eyes, and the lungs of the people handling it — and never a fire hazard of any kind, in any quantity, in any occupancy, under any storage arrangement the facility uses"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "A warehouse stores drums of an oxidizer. The feature that makes an oxidizer a distinct regulated class is that it:",
+  "subsection": "Hazardous materials fundamentals"
+ },
+ {
+  "id": "fi1-draft-158",
+  "cert": "fi1",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Sprinkler and standpipe systems — field recognition",
+  "stem": "An inspector distinguishes a building's standpipe classes during a walk-through. The class definitions are:",
+  "options": [
+   "Class I is occupant hose, with stations on every floor; Class II is fire department use only, through connections on the exterior; Class III is standpipe without hose",
+   "The classes describe pipe diameter only",
+   "Class III systems have no fire department connection",
+   "Class I provides 2½-inch outlets for fire department use, Class II provides 1½-inch hose stations for occupant use, and Class III provides both"
+  ],
+  "answerIndex": 3,
+  "explanation": "The standpipe classes name the user: Class I serves the fire department (2½-inch outlets for fire department hose), Class II serves the building's occupants (1½-inch hose stations), and Class III serves both. Identifying which class a building carries tells the inspector what to verify — outlet types, hose presence and condition where occupant hose is provided, and signage — and tells responding crews what they will find at the outlet.",
+  "citation": "2021 IFC §905.2-family / IBC §905.2 (standpipe classes I, II, and III defined by user and outlet type)",
+  "reviewStatus": "eric-approved",
+  "flagged": false
+ },
+ {
+  "id": "fi1-draft-159",
+  "cert": "fi1",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Sprinkler and standpipe systems — field recognition",
+  "stem": "After one sprinkler head in a building operated and was replaced from a maintenance cabinet, the inspector checks the cabinet itself. The requirement is:",
+  "options": [
+   "A cabinet stocked with spare sprinkler heads matching the system's types and ratings, plus the proper wrench, maintained on the premises",
+   "Spares are the sprinkler contractor's problem, under the contractor's service agreement alone,; none are kept on site, in any cabinet, closet, or room",
+   "One generic spare head covers every system",
+   "Spare heads matter only in warehouses"
+  ],
+  "answerIndex": 0,
+  "explanation": "A sprinkler system is only as restorable as its spares: NFPA 13 requires a stock of spare sprinkler heads — matching the types and temperature ratings installed — with the proper wrench, kept in a cabinet where they will be found after a head operates or is damaged. An inspector who finds no cabinet, the wrong heads, or no wrench is looking at a system whose next activation ends with a shutdown instead of a swap.",
+  "citation": "NFPA 13 (spare sprinkler cabinet — spare heads and wrench); 2021 IFC §903-family maintenance framework",
+  "reviewStatus": "eric-approved",
+  "flagged": false
+ },
+ {
+  "id": "fi1-draft-160",
+  "cert": "fi1",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Fire department access and water supply",
+  "stem": "A shopping center's private fire hydrants have not been serviced in years, and one is buried behind landscaping. Responsibility for their condition rests with:",
+  "options": [
+   "Private hydrants are maintained by the water utility by definition",
+   "The property owner maintains private hydrants — access, service, and periodic flow testing — because responding crews will rely on them as planned water supply",
+   "Private hydrants need no testing, no servicing, and no maintenance of any kind,; they are decorative versions of public ones, installed for appearance and insurance credit only",
+   "Maintenance is required only after a hydrant fails at a fire"
+  ],
+  "answerIndex": 1,
+  "explanation": "A private hydrant is the owner's fire protection equipment with a public consequence: the owner maintains it — kept accessible, serviced, flow-tested on the code's cycle, and identified (commonly by its color/marking convention as a private hydrant) — because the engine company that drafts from it at 3 a.m. inherits whatever condition the owner's maintenance left. A dead private hydrant on the pre-plan is a water-supply lie.",
+  "citation": "2021 IFC §507 (private fire hydrants — maintenance, testing, and marking)",
+  "reviewStatus": "eric-approved",
+  "flagged": false
+ },
+ {
+  "id": "fi1-draft-161",
+  "cert": "fi1",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "IBC required installations — recognition",
+  "stem": "A new high-rise's fire command center is inspected. The installation's defining content is:",
+  "options": [
+   "Any room with a fire alarm panel, of whatever size and whatever else the room is used for, qualifies as a command center, whether or not any of the building's other fire systems report to it, can be monitored from it, or can be controlled from it in any way",
+   "Command centers are required only in buildings over 50 stories",
+   "A dedicated, separated room concentrating the building's fire systems — alarm/voice controls, sprinkler and standpipe status, elevator status and controls, smoke control, communications, and plans — required in high-rise and similar large buildings",
+   "The command center is the fire chief's office at headquarters"
+  ],
+  "answerIndex": 2,
+  "explanation": "The fire command center is the building's fireground headquarters, required in high-rises and other large/covered-mall buildings: a separated room of minimum size containing the alarm and voice systems' controls, sprinkler and standpipe status, elevator controls and status, smoke control, and the building's communications and plans. The inspector verifies it exists, is accessible, and actually concentrates those systems — a 'command center' that is a broom closet with a panel poster fails the section's purpose.",
+  "citation": "2021 IBC §911 (fire command center — high-rise and covered mall)",
+  "reviewStatus": "eric-approved",
+  "flagged": false
+ },
+ {
+  "id": "fi1-ibc-draft-001",
+  "cert": "fi1",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "IBC Chapters 1–2 — scope, administration, and definitions",
+  "stem": "A detached one-family dwelling is proposed on a residential lot. Under §101.2, that dwelling is regulated by which code?",
+  "options": [
+   "NFPA 101, the Life Safety Code, as adopted by the jurisdiction",
+   "The International Residential Code (IRC)",
+   "The IFC only",
+   "The IBC, without exception"
+  ],
+  "answerIndex": 1,
+  "explanation": "Section 101.2 scopes the IBC to buildings and structures generally, then excepts detached one- and two-family dwellings and townhouses not more than three stories with separate means of egress — those are built to the IRC. The inspector still meets the IBC everywhere else; knowing which book governs the house in front of you is the first framing skill.",
+  "citation": "2021 IBC §101.2 (scope and exceptions)",
+  "reviewStatus": "eric-approved",
+  "sourceBook": "2021 IBC",
+  "flagged": false
+ },
+ {
+  "id": "fi1-ibc-draft-002",
+  "cert": "fi1",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "IBC Chapters 1–2 — scope, administration, and definitions",
+  "stem": "Under §105.2, which of the following is exempt from a building permit?",
+  "options": [
+   "A detached garage of any size",
+   "Any detached structure, of any construction, any height, and any use, under 400 square feet in floor area, measured to the outside faces",
+   "A one-story detached accessory structure used as a tool shed, not more than 200 square feet in area",
+   "A 240-square-foot detached storage shed"
+  ],
+  "answerIndex": 2,
+  "explanation": "Section 105.2's work-exempt list leads with one-story detached accessory structures used as tool and storage sheds, playhouses and similar uses — capped at 200 square feet. The trap is inflating the number: at 240 square feet the exemption is gone and a permit is required. Exempt from permit never means exempt from the code's other rules, such as setbacks.",
+  "citation": "2021 IBC §105.2 (work exempt from permit)",
+  "reviewStatus": "eric-approved",
+  "sourceBook": "2021 IBC",
+  "flagged": false
+ },
+ {
+  "id": "fi1-ibc-draft-003",
+  "cert": "fi1",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "IBC Chapters 1–2 — scope, administration, and definitions",
+  "stem": "Under §110.1, a building or structure shall not be used or occupied, and a change in the existing use or occupancy classification shall not be made, until what has been issued?",
+  "options": [
+   "A certificate of occupancy",
+   "A letter of substantial completion",
+   "A certificate of insurance",
+   "A final inspection sign-off card"
+  ],
+  "answerIndex": 0,
+  "explanation": "Section 110.1 is the gate at the end of construction: no use, no occupancy, and no change of occupancy until the building official has issued a certificate of occupancy. A passed final inspection supports the certificate but is not the certificate itself — the document is what makes occupancy lawful.",
+  "citation": "2021 IBC §110.1 (use and occupancy)",
+  "reviewStatus": "eric-approved",
+  "sourceBook": "2021 IBC",
+  "flagged": false
+ },
+ {
+  "id": "fi1-ibc-draft-004",
+  "cert": "fi1",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "IBC Chapters 1–2 — scope, administration, and definitions",
+  "stem": "Before a permit can be reviewed, §107 requires the applicant to submit which of the following?",
+  "options": [
+   "A performance bond",
+   "An operations and maintenance manual",
+   "A certificate of insurance",
+   "Construction documents"
+  ],
+  "answerIndex": 3,
+  "explanation": "Section 107 puts construction documents at the front of every project: the application for permit is accompanied by construction documents prepared as the section requires, and the review is performed on those documents. Bonds and insurance may exist on a project, but they are not the §107 submittal — the drawings and specifications are.",
+  "citation": "2021 IBC §107 (submittal documents)",
+  "reviewStatus": "eric-approved",
+  "sourceBook": "2021 IBC",
+  "flagged": false
+ },
+ {
+  "id": "fi1-ibc-draft-005",
+  "cert": "fi1",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "IBC Chapters 1–2 — scope, administration, and definitions",
+  "stem": "Under §104.1, the building official's general authority includes which of the following?",
+  "options": [
+   "Writing amendments to the code",
+   "Setting permit fees and inspection charges for the jurisdiction and waiving them case by case",
+   "Approving products for listing agencies",
+   "Enforcing the provisions of the code and rendering interpretations of it"
+  ],
+  "answerIndex": 3,
+  "explanation": "Section 104.1 charges the building official with enforcing the code and gives authority to render interpretations and adopt policies and procedures to clarify its application. Interpretation is not amendment: the official explains what the adopted text means, but changing the text belongs to the adopting jurisdiction.",
+  "citation": "2021 IBC §104.1 (general authority)",
+  "reviewStatus": "eric-approved",
+  "sourceBook": "2021 IBC",
+  "flagged": false
+ },
+ {
+  "id": "fi1-ibc-draft-006",
+  "cert": "fi1",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "IBC Chapters 1–2 — scope, administration, and definitions",
+  "stem": "As defined in Chapter 2, FIRE SEPARATION DISTANCE is measured to which of the following?",
+  "options": [
+   "An imaginary line between two buildings on the same lot, a lot line, or the centerline of a street, alley or public way",
+   "The nearest fire hydrant",
+   "The closest point, measured at grade level, of the building facade, at its nearest corner, bay, or projection toward the street",
+   "The property's front setback line only"
+  ],
+  "answerIndex": 0,
+  "explanation": "The Chapter 2 definition measures fire separation distance from the building face to the closest interior lot line, to the centerline of a street, alley or public way, or to an imaginary line between two buildings on the same lot. That single measured number drives exterior wall ratings and opening limits elsewhere in the code — which is why the definition, not a guess, controls.",
+  "citation": "2021 IBC §202 (definition, fire separation distance)",
+  "reviewStatus": "eric-approved",
+  "sourceBook": "2021 IBC",
+  "flagged": false
+ },
+ {
+  "id": "fi1-ibc-draft-007",
+  "cert": "fi1",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "IBC Chapters 1–2 — scope, administration, and definitions",
+  "stem": "Under the Chapter 2 definitions, what distinguishes a DWELLING UNIT from a SLEEPING UNIT?",
+  "options": [
+   "There is no distinction of any kind, in any chapter or appendix, in the 2021 IBC, and the two terms are used interchangeably throughout the code and its referenced standards",
+   "A dwelling unit has complete, independent living facilities — living, sleeping, eating, cooking and sanitation; a sleeping unit may lack the complete combination",
+   "A dwelling unit never contains a kitchen",
+   "A sleeping unit is always in a hotel"
+  ],
+  "answerIndex": 1,
+  "explanation": "Chapter 2 defines a dwelling unit as a single unit providing complete, independent living facilities for one or more persons, including permanent provisions for living, sleeping, eating, cooking and sanitation. A sleeping unit provides sleeping (and can include some living/eating/sanitation or kitchen provisions) but not the complete independent set — the distinction that separates R-2 apartments from R-1 hotel rooms.",
+  "citation": "2021 IBC §202 (definitions, dwelling unit and sleeping unit)",
+  "reviewStatus": "eric-approved",
+  "sourceBook": "2021 IBC",
+  "flagged": false
+ },
+ {
+  "id": "fi1-ibc-draft-008",
+  "cert": "fi1",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "IBC Chapters 1–2 — scope, administration, and definitions",
+  "stem": "As defined in Chapter 2, a FIRE AREA is the aggregate floor area enclosed and bounded by which assemblies?",
+  "options": [
+   "Smoke partitions and smoke barriers",
+   "Rated ceilings and unrated floors",
+   "Fire walls, fire barriers, exterior walls or horizontal assemblies of a building",
+   "Interior partitions of every construction type used in the building, and corridor walls throughout"
+  ],
+  "answerIndex": 2,
+  "explanation": "The Chapter 2 definition bounds a fire area with the heavy lines on the plan: fire walls, fire barriers, exterior walls or horizontal assemblies. Partitions and smoke assemblies do not bound a fire area — which matters because sprinkler and alarm thresholds throughout Chapter 9 are written against fire areas, not rooms.",
+  "citation": "2021 IBC §202 (definition, fire area)",
+  "reviewStatus": "eric-approved",
+  "sourceBook": "2021 IBC",
+  "flagged": false
+ },
+ {
+  "id": "fi1-draft-019",
+  "cert": "fi1",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Hazardous materials fundamentals",
+  "stem": "A hot work program's fire watch requirement under the IFC is:",
+  "options": [
+   "The fire watch may leave when the welding stops",
+   "A fire watch is required only for cutting, torch work, brazing, and other spark-producing operations of every kind, never for welding or grinding taking place anywhere in the building",
+   "The fire watch is the welder, watching their own work",
+   "The fire watch is maintained during hot work and for at least 30 minutes after it ends, because smoldering ignition typically declares itself after the work stops"
+  ],
+  "answerIndex": 3,
+  "explanation": "Hot work fires characteristically start after the torch stops — smoldering material ignited by slag declares itself late. The fire watch therefore covers the work itself and continues at least 30 minutes after operations end, with the watcher equipped to extinguish and assigned to nothing that takes their eyes off the area.",
+  "citation": "2021 IFC Ch. 35 (hot work — fire watch during and after operations)",
+  "reviewStatus": "eric-approved",
+  "flagged": false
+ },
+ {
+  "id": "fi1-draft-007",
+  "cert": "fi1",
+  "domain": "General Inspection Administration",
+  "subsection": "The inspector's role, preparation, and conduct",
+  "stem": "An experienced inspector explains to a newly assigned inspector that the goal of a fire inspection is best stated as:",
+  "options": [
+   "Issuing the maximum number of citations the code allows",
+   "Making the department's presence felt in every occupancy in the district, through strict enforcement alone, with citation the first and only tool the inspector ever reaches for",
+   "Achieving voluntary compliance — an owner who understands the hazard and corrects it — with formal enforcement as the tool used when education and cooperation fail",
+   "Completing the assigned number of inspections per shift"
+  ],
+  "answerIndex": 2,
+  "explanation": "An inspection succeeds when the hazard is corrected. Teaching the owner what the hazard is and why the code addresses it produces durable, voluntary compliance; citation and formal enforcement are the escalation path when education and cooperation do not get the correction made.",
+  "citation": "IFSTA, Fire Inspection and Code Enforcement, 9th ed. (purpose and goals of fire inspections)",
+  "reviewStatus": "eric-approved",
+  "flagged": false
+ },
+ {
+  "id": "fi1-draft-005",
+  "cert": "fi1",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Material-specific requirements",
+  "stem": "A food-processing plant uses liquid nitrogen, a cryogenic fluid, inside an enclosed room. The life-safety hazard the inspector should be most alert to from a nitrogen leak in that room is:",
+  "options": [
+   "Nitrogen is highly flammable in liquid and vapor form alike, and can ignite from a static spark or any other small ignition source",
+   "Oxygen displacement — the expanding gas can push breathable oxygen below safe levels with no odor or other warning",
+   "Nitrogen corrodes sprinkler piping on contact",
+   "Nitrogen vapor disables fire alarm devices wherever it spreads"
+  ],
+  "answerIndex": 1,
+  "explanation": "Cryogenic liquids expand enormously when they vaporize, and an inert gas like nitrogen simply dilutes the room's air. Occupants get no smell, color, or irritation warning before oxygen falls below safe levels, which is why indoor cryogenic use draws asphyxiation controls such as ventilation and oxygen monitoring.",
+  "citation": "2021 IFC Ch. 55 (cryogenic fluids)",
+  "reviewStatus": "eric-approved",
+  "flagged": false
+ },
+ {
+  "id": "fi1-draft-008",
+  "cert": "fi1",
+  "domain": "General Inspection Administration",
+  "subsection": "The inspector's role, preparation, and conduct",
+  "stem": "A new restaurant is about to open in a renovated tenant space. Before the jurisdiction issues the certificate of occupancy, the fire inspector's final inspection serves to verify that:",
+  "options": [
+   "The required fire protection systems, egress arrangements, and other life-safety features are installed and in place as approved",
+   "The business's menu, pricing, and staffing, hours of operation, seating, and advertising, meet the health department's rules and inspections",
+   "The owner has purchased a full year of property insurance",
+   "The building's tenants have all signed their leases"
+  ],
+  "answerIndex": 0,
+  "explanation": "The final inspection closes the loop between the approved plans and the finished space: exits, fire alarm, sprinkler and extinguishing systems, and other life-safety features are verified in place and functional before people occupy the space. Business licensing, staffing, and insurance are other agencies' or the owner's concerns, not the fire inspection's subject.",
+  "citation": "IFSTA, Fire Inspection and Code Enforcement, 9th ed. (categories of inspections — final inspections)",
+  "reviewStatus": "eric-approved",
+  "flagged": false
  }
 ]

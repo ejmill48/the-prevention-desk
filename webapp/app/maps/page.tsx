@@ -9,18 +9,18 @@ export const metadata: Metadata = {
   openGraph: {
     title: "The Published Maps — The Prevention Desk",
     description:
-      "Two maps, in print: the reference editions each exam keys to, bank by bank, beside what each Desk bank is built on — and the banks themselves: sizes, landed status, and per-item verification tallies, counted from the bank records.",
+      "Two maps, in print: the reference editions each exam keys to, bank by bank, beside what each Desk bank is built on — and the banks themselves: landed status and per-item verification tallies, counted from the bank records.",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "The Published Maps — The Prevention Desk" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "The Published Maps — The Prevention Desk",
     description:
-      "The reference editions each exam keys to, bank by bank — and the banks in print: sizes, status, and verification tallies from the bank records.",
+      "The reference editions each exam keys to, bank by bank — and the banks in print: status and verification tallies from the bank records.",
     images: ["/og-image.png"],
   },
   description:
-    "Two maps, in print: the reference editions each exam keys to, bank by bank, beside what each Desk bank is built on — and the banks themselves: sizes, landed status, and per-item verification tallies, counted from the bank records.",
+    "Two maps, in print: the reference editions each exam keys to, bank by bank, beside what each Desk bank is built on — and the banks themselves: landed status and per-item verification tallies, counted from the bank records.",
 };
 
 /**
@@ -106,7 +106,7 @@ export default function MapsPage() {
           reference editions each exam keys to — read from the exam bodies&apos; own
           surfaces — beside what each of this Desk&apos;s banks is built on, so you can
           set the two lists side by side yourself. Second: the banks in print — their
-          sizes, their landed status, and how their items stand in the bank record.
+          their landed status, and how their items stand in the bank record.
           Every figure below is generated from the records it names; nothing here is
           typed from another page&apos;s claim.
         </p>
@@ -130,7 +130,7 @@ export default function MapsPage() {
             ))}
             {(BANK_KEY_BY_EXAM[exam.id] ?? []).map((key) => (
               <p className="fine" key={key} style={{ marginTop: 8 }}>
-                Bank of record: {byKey[key].label} — {byKey[key].count} items · landed
+                Bank of record: {byKey[key].label} · landed
                 artifact {byKey[key].landedArtifact} · per-item review status in the
                 bank record: {tallyLine(byKey[key])}.
               </p>
@@ -149,7 +149,7 @@ export default function MapsPage() {
       <section style={{ paddingTop: 0 }}>
         <h2>Map two — the banks, in print</h2>
         <p style={{ maxWidth: 720 }}>
-          The six main banks hold {BANK_MAP_META.mainBankTotal} items in total, plus the
+          The six main banks, plus the
           FI-II Timed Run bank. Each bank below is the landed record: its data file is
           the artifact named, verified byte-for-byte against the Desk&apos;s landed
           manifest (current as of {BANK_MAP_META.manifestUpdated}) when this page&apos;s
@@ -158,7 +158,7 @@ export default function MapsPage() {
         {BANK_MAP_ROWS.map((row) => (
           <article key={row.key} style={{ borderTop: "1px solid var(--line, #ddd)", padding: "12px 0" }}>
             <p style={{ margin: 0 }}>
-              <strong>{row.label}</strong> — {row.count} items
+              <strong>{row.label}</strong>
             </p>
             <p className="fine" style={{ margin: "4px 0 0" }}>
               Landed artifact: {row.landedArtifact} · per-item review status in the
@@ -172,9 +172,9 @@ export default function MapsPage() {
         <h2>The firefighter banks, up close</h2>
         <div style={{ maxWidth: 720 }}>
           <p>
-            <strong>Firefighter I: {ff1.count} items. Firefighter II: {ff2.count}{" "}
-            items.</strong> Both are live, landed banks — the counts above are counted
-            from the bank data files themselves, not from a brochure. The Firefighter
+            <strong>Firefighter I and Firefighter II.</strong> Both are live, landed banks —
+            the review tallies here are counted from the bank data files themselves,
+            not from a brochure. The Firefighter
             prep keys to the NFPA 1010 (2024) job performance requirements — the
             standard named in Map One above, with its source.
           </p>
@@ -209,7 +209,7 @@ export default function MapsPage() {
           </Link>{" "}
           The corrections record behind every bank:{" "}
           <Link className="doorlink" href="/corrections">
-            Corrections log →
+            Corrections →
           </Link>{" "}
           The dated log of exam and code changes:{" "}
           <Link className="doorlink" href="/code-watch">

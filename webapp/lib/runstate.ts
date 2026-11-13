@@ -1,4 +1,5 @@
 import type { CertSlug, ExamRunState } from "./types";
+import { isExamId } from "./exam-sets";
 
 /**
  * Pure helpers for in-progress paid-run persistence (RR-L15-02).
@@ -25,8 +26,12 @@ export const SIM_GRADE_GRACE_SEC = 120;
 
 /** Device-mirror key — the house pattern for device state
  *  (pd_diag_<cert>, pd_missdeck_v1), namespaced per cert + mode. */
-export function runMirrorKey(cert: string, mode: string): string {
-  return `pd_webrun_${cert}_${mode}`;
+export function runMirrorKey(cert: string, mode: string, exam?: string): string {
+  // The four-way split (Nov 7, 2026): a system exam's mirror gains
+  // the exam segment, so the four exams of a track hold four
+  // independent in-progress runs on the device. Callers without an
+  // exam (sim, samples, pre-split readers) get the standing key.
+  return exam ? `pd_webrun_${cert}_${mode}_${exam}` : `pd_webrun_${cert}_${mode}`;
 }
 
 function isRecord(v: unknown): v is Record<string, unknown> {
@@ -113,6 +118,10 @@ export function sanitizeRunState(
   return {
     cert,
     mode,
+    exam:
+      mode === "system" && typeof input.exam === "string" && isExamId(input.exam)
+        ? input.exam
+        : undefined,
     seed: Math.trunc(seedRaw),
     answers: cleanIndexRecord(input.answers, 400),
     multiAnswers: cleanSetRecord(input.multiAnswers, 400),

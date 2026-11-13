@@ -52,7 +52,7 @@ export default async function TodaysBriefingHub() {
       <nav aria-label="Breadcrumb">
         <p style={{ color: "var(--slate)", fontSize: ".9rem" }}>
           <Link href="/profession">The Profession</Link> ›{" "}
-          <Link href="/profession/wellbeing">Mental Health Briefing</Link> ›{" "}
+          <Link href="/profession/wellbeing">Mental Health Debriefing</Link> ›{" "}
           <span aria-current="page">Today&apos;s Briefing</span>
         </p>
       </nav>
@@ -91,7 +91,7 @@ export default async function TodaysBriefingHub() {
       <section style={{ paddingTop: 0 }}>
         <h2>The library</h2>
         <div className="cards">
-          {BRIEFINGS.map((b) => (
+          {BRIEFINGS.filter((b) => b.slug !== today.slug).map((b) => (
             <article className="card" key={b.slug}>
               <h3>{b.title}</h3>
               <p>{b.standfirst}</p>

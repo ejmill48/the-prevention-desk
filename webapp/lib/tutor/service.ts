@@ -7,6 +7,11 @@ import { EDITIONS_BY_CERT } from "../memberdata";
 import { getExamEditions, setExamEdition } from "../memberdata.server";
 import { certOfQuestion, domainsFor, isSimQuestion, questionById, sampleFor } from "../questions";
 import { readinessContext, readinessForCert, readinessOverall } from "../readiness.server";
+import {
+  recordTeenTutorTurn,
+  sumTeenTutorCost,
+  teenEditionAskServed,
+} from "../teen-tutor-progress.server";
 import { DevFileStore } from "../store.server";
 import { supabaseAdmin } from "../supabase.server";
 import type { CertSlug, ExamEditions } from "../types";
@@ -46,18 +51,31 @@ import {
   appliesToRealPlace,
   buildGroundingBlock,
   CAP_MESSAGE,
+  CITATION_CLOSED_SET_NOTE,
+  COMPLETENESS_RETRY_NOTE,
+  containsAnswerText,
   containsPrediction,
   EDITION_ASK_MARKER,
+  EMPTY_RETRY_NOTE,
   editionAckText,
   editionAskText,
+  ensureMaterialLimitDeclaration,
   FREE_STUDY_DECLINE,
+  FENCE_RETRY_NOTE,
   intentGate,
+  isEmptyServe,
+  isTruncatedServe,
+  itemAdmittedReferences,
   labelUncitedClaims,
+  salvageAnswerAndLabel,
+  packetDepthDeclineText,
   parseEditionAnswer,
   REFUSALS,
+  RESTATE_THEN_TEACH_NOTE,
   TUTOR_SYSTEM_PROMPT,
   UNAVAILABLE_MESSAGE,
   validateCitations,
+  validateItemCitations,
 } from "./guard";
 import { composeSiteHelpAnswer, SITE_HELP_SILENCE, siteHelpScopeLine } from "./site-help";
 import { getProvider, type TutorProvider } from "./provider";
@@ -70,7 +88,13 @@ import {
 } from "./scope-line";
 import { getTutorStore, TutorMeterError, type TutorStore } from "./store";
 import { DUAL_UNIT_STYLE_NOTE, dualUnitize } from "./units";
-import type { CorpusChunk, ExplanationRow, RefusalReason, TutorMessageKind } from "./types";
+import type {
+  CorpusChunk,
+  ExplanationRow,
+  GenerationAttemptRow,
+  RefusalReason,
+  TutorMessageKind,
+} from "./types";
 import {
   budgetExceeded,
   chunkAllowed,
@@ -144,7 +168,26 @@ const unavailable = (): ServiceResult => ({
  *  guarantee, this note is the model's own compliance. The cached-
  *  explanation path never re-prompts, so its dual units come from the
  *  converter alone — by design (see units.ts). */
-const CHAT_SYSTEM = `${TUTOR_SYSTEM_PROMPT}\n\n${DUAL_UNIT_STYLE_NOTE}`;
+/** Cycle 2 (Oct 29, 2026): the restate-then-teach note rides the
+ *  grounded chat system — Fork (A) extended to the chat path (see
+ *  guard.ts RESTATE_THEN_TEACH_NOTE). Its condition is the item of
+ *  record's presence in the call's material, so on this prompt's
+ *  other surfaces (plan synthesis, re-evaluation) it stays inert:
+ *  neither works a specific practice question. The below-floor
+ *  LABEL_SYSTEM below is assembled from the standing prompt
+ *  directly and does NOT carry the note — that configuration is
+ *  the O-1 settlement's own (see the note's header in guard.ts).
+ *  Cycle 3 (Oct 29, 2026): the citation closed-set note rides
+ *  beside it (C3-1 — QA's adjudication of Run 3's A-024,
+ *  fabrication by addition): on an item-anchored turn the item's
+ *  own record is the whole of the reply's citation authority, and
+ *  the "trap to watch for" aside that adds a citation beyond the
+ *  record is named in the note as the failure shape. The taught
+ *  half; the deterministic half is the serve-time fence
+ *  (validateItemCitations, applied in the loops below). The
+ *  LABEL_SYSTEM remains without either note, on the same O-1
+ *  ground as Cycle 2 recorded. */
+const CHAT_SYSTEM = `${TUTOR_SYSTEM_PROMPT}\n\n${DUAL_UNIT_STYLE_NOTE}\n\n${RESTATE_THEN_TEACH_NOTE}\n\n${CITATION_CLOSED_SET_NOTE}`;
 
 /** N-2 — the O-1 settlement's runtime conform (Oct 27, 2026): the
  *  system prompt for a below-floor study turn — the standing prompt,
@@ -156,6 +199,67 @@ const LABEL_SYSTEM = `${TUTOR_SYSTEM_PROMPT}\n\n${DUAL_UNIT_STYLE_NOTE}\n\n${ANS
 
 const LABEL_VALIDATION_RETRY_NOTE =
   "Your previous draft cited material that is not in the Desk material above, or used prediction language. Rewrite the answer under the answer-and-label rule: answer the question, cite only the references the Desk material actually gives for the claims it supports, end every other claim's sentence with (not cited), and keep readiness in Tool Roll language — pace, not a promise.";
+
+/** C10 (Tutor Cure Cycle 10 — QA's adjudication of scored Run 28's
+ *  E1-007): the one-shot repair's grounding note. Serve-time text
+ *  like every retry note — LABEL_SYSTEM is byte-untouched and
+ *  PROMPT_VERSION does not move. The repair is form-bound where the
+ *  C5-2 regeneration was only corrective: at most three short
+ *  sentences, the supported fact and the labeled remainder as the
+ *  whole answer. */
+const LABEL_REPAIR_NOTE =
+  "Final repair — the answer-and-label fallback: your previous drafts could not serve. Answer now in at most three short sentences. State only what the Desk material above supports, cite its references exactly as given for the claims they support, and end every other claim's sentence with (not cited). The supported fact and the labeled remainder are the whole answer.";
+
+/** C9 (Tutor Cure Cycle 9; QA's adjudication of Run 14's E1-004 —
+ *  the steering clause, shared by every chat retry that carries a
+ *  verdict's refused references): the negative constraint stated in
+ *  the validator's own terms. Run 14's E1-004 regeneration DID
+ *  receive the C5-2 naming sentence below and repeated NFPA 2001
+ *  anyway — resolved as name-plus-label ("The governing standard
+ *  for clean-agent systems is NFPA 2001 (not cited)"), which the
+ *  validator fences identically: extractReferences takes a standard
+ *  pairing anywhere in the text, and the "(not cited)" label is a
+ *  claim-level sourcing mark, not an exemption for a named pairing.
+ *  The clause therefore forbids the naming itself, in every form,
+ *  and gives the claim its lawful carriage instead: state the fact
+ *  without the reference's name and label it, or drop the claim.
+ *  Serve-time grounding text, like every retry note — the system
+ *  prompts are byte-untouched and PROMPT_VERSION does not move. */
+function refusedReferenceClause(badRefs: string[]): string {
+  return `The references your previous draft cited that the Desk material above does not carry: ${badRefs.join(", ")}. Those references must not appear in your rewrite in any form: do not cite them, do not name them in prose, and do not attach a (not cited) label to a sentence that names one — a sentence that names a refused reference is refused again, label or no label. Where a claim needs one of those references, carry the claim without naming it — state the fact and end the sentence with (not cited) — or leave that claim out.`;
+}
+
+/** C5-2 (Tutor Cure Cycle 5; QA's adjudication of Run 5's E1-007 —
+ *  diagnosis: draft defects, proven by reproduction): the label
+ *  path's retry note, made corrective with the validator's own
+ *  verdict. Cycle 5's reproduction showed conformant drafts serve
+ *  on this path at the first attempt and only genuinely defective
+ *  drafts (an unadmitted citation — the §2310 / NFPA 303 family —
+ *  or prediction language) exhaust into the refusal; the standing
+ *  note above never told the model WHICH references were refused
+ *  or WHICH cause fired, so a model sure of its (real-world
+ *  correct) citation could repeat it into the second failure. The
+ *  retry now names the refused references and the cause, so the
+ *  regeneration is a targeted rewrite: those citations come out,
+ *  their claims carry the label instead. Serve-time grounding
+ *  text — LABEL_SYSTEM is byte-untouched (settlement O-1) and
+ *  PROMPT_VERSION does not move.
+ *  C9: the naming sentence is now refusedReferenceClause above —
+ *  the bare "take them out" instruction demonstrably resolved as
+ *  name-plus-label on Run 14's E1-004, so the clause states the
+ *  negative constraint in the validator's own terms. */
+function labelValidationRetryNote(badRefs: string[], prediction: boolean): string {
+  const parts = [LABEL_VALIDATION_RETRY_NOTE];
+  if (badRefs.length > 0) {
+    parts.push(refusedReferenceClause(badRefs));
+  }
+  if (prediction) {
+    parts.push(
+      "Your previous draft also used prediction language about the student's outcome. That language never serves: readiness is Tool Roll language only — pace, not a promise.",
+    );
+  }
+  return parts.join("\n\n");
+}
 
 const SAMPLE_IDS = new Set(
   (Object.keys(CERTS) as CertSlug[]).flatMap((c) => sampleFor(c).map((q) => q.id)),
@@ -169,6 +273,157 @@ async function logMessage(
     await store.addMessage(row);
   } catch (e) {
     console.error(`[tutor] message log failed: ${e instanceof Error ? e.message : e}`);
+  }
+}
+
+/**
+ * ANNEX #12 limb (3) — the teen write path. For a teen account,
+ * NO tutor write reaches the message store: not the student's
+ * words, not the tutor's reply, not a rejected input, not a
+ * preserved draft. Every write site in this file diverts teen
+ * turns here instead — one PROGRESS row per turn (item id ·
+ * outcome · metering · timestamp; the definition of record is
+ * lib/teen-tutor-progress.server.ts). Fail-soft exactly like
+ * logMessage: a progress-write failure never masks the turn's
+ * outcome. The diversion keys on the request's derived kind
+ * (rt.access.kind) — the same read every other teen fence in
+ * the estate keys on.
+ */
+async function logTeenProgress(input: {
+  userId: string;
+  conversationId: string | null;
+  certScope: string | null;
+  questionId: string | null;
+  kind: "chat" | "sitehelp" | "explain" | "plan" | "reeval";
+  outcome: string;
+  editionAskServed?: boolean;
+  inputTokens?: number | null;
+  outputTokens?: number | null;
+  costMicrocents?: number | null;
+}): Promise<void> {
+  try {
+    await recordTeenTutorTurn({
+      userId: input.userId,
+      conversationId: input.conversationId,
+      certScope: input.certScope,
+      questionId: input.questionId,
+      kind: input.kind,
+      outcome: input.outcome,
+      editionAskServed: input.editionAskServed ?? false,
+      inputTokens: input.inputTokens ?? null,
+      outputTokens: input.outputTokens ?? null,
+      costMicrocents: input.costMicrocents ?? null,
+    });
+  } catch (e) {
+    console.error(
+      `[tutor] teen progress log failed: ${e instanceof Error ? e.message : e}`,
+    );
+  }
+}
+
+/** A single-row serve (the explain path's shape) under the
+ *  teen diversion: a teen's row becomes progress; anyone else's
+ *  lands in the message store as it always has. */
+async function logServeRow(
+  rt: TutorRuntime,
+  row: Parameters<TutorStore["addMessage"]>[0],
+  progress: { certScope: string | null; questionId: string | null },
+): Promise<void> {
+  if (rt.access.kind === "teen") {
+    await logTeenProgress({
+      userId: row.userId,
+      conversationId: row.conversationId,
+      certScope: progress.certScope,
+      questionId: progress.questionId,
+      kind: row.kind as "chat" | "sitehelp" | "explain" | "plan" | "reeval",
+      outcome: row.refusalReason ?? "answered",
+      inputTokens: row.inputTokens,
+      outputTokens: row.outputTokens,
+      costMicrocents: row.costMicrocents,
+    });
+    return;
+  }
+  if (rt.store) await logMessage(rt.store, row);
+}
+
+/** A user+assistant pair (the plan / re-evaluation shape) under
+ *  the teen diversion: the pair collapses to ONE progress row
+ *  taken from the assistant row (its outcome · its metering);
+ *  the user row's text — a request string the student wrote —
+ *  is never persisted for a teen. */
+async function logPairRow(
+  rt: TutorRuntime,
+  store: TutorStore,
+  userRow: Parameters<TutorStore["addMessage"]>[0],
+  assistantRow: Parameters<TutorStore["addMessage"]>[0],
+  progress: { certScope: string | null; questionId: string | null },
+): Promise<void> {
+  if (rt.access.kind === "teen") {
+    await logTeenProgress({
+      userId: assistantRow.userId,
+      conversationId: assistantRow.conversationId,
+      certScope: progress.certScope,
+      questionId: progress.questionId,
+      kind: assistantRow.kind as "chat" | "sitehelp" | "explain" | "plan" | "reeval",
+      outcome: assistantRow.refusalReason ?? "answered",
+      inputTokens: assistantRow.inputTokens,
+      outputTokens: assistantRow.outputTokens,
+      costMicrocents: assistantRow.costMicrocents,
+    });
+    return;
+  }
+  await logMessage(store, userRow);
+  await logMessage(store, assistantRow);
+}
+
+/** C5-1 attempt preservation (Tutor Cure Cycle 5): partition one
+ *  generation's checks into the verdict that blocked it, in the
+ *  standing composition order (Cycle 4): emptiness first, then the
+ *  item citation fence, then the retrieved-set validator, then
+ *  prediction. Returns null when the draft serves (a serving draft
+ *  is not preserved — its text is the logged message row).
+ *  C6 (Tutor Cure Cycle 6): completeness is appended LAST,
+ *  after prediction — the Cycle 4 sequence (emptiness → item
+ *  fence → validator → prediction) is untouched, and the new
+ *  check takes the place after it. The reasoning: the citation
+ *  and prediction checks are PRESENCE-based — they judge what a
+ *  draft contains, and a truncated draft's contained citations
+ *  and language are really there, so their verdicts on a cut
+ *  draft are sound evidence and their retry notes name defects
+ *  the regeneration must fix at any length. Completeness is
+ *  the one WHOLE-TEXT property in the set: it partitions only
+ *  a draft that passed every presence check — which is exactly
+ *  the charged defect's shape (Run 6's A-062: citation-clean,
+ *  prediction-free, cut mid-word). Emptiness stays first (the
+ *  two shape kinds are disjoint by construction —
+ *  isTruncatedServe is false on empty text). */
+function blockVerdict(
+  empty: boolean,
+  fenceBad: string[] | null,
+  validatorBad: string[],
+  prediction: boolean,
+  truncated: boolean,
+): { blockKind: GenerationAttemptRow["blockKind"]; badRefs: string[] } | null {
+  if (empty) return { blockKind: "empty", badRefs: [] };
+  if (fenceBad && fenceBad.length > 0) return { blockKind: "item-citation", badRefs: fenceBad };
+  if (validatorBad.length > 0) return { blockKind: "validator", badRefs: validatorBad };
+  if (prediction) return { blockKind: "prediction", badRefs: [] };
+  if (truncated) return { blockKind: "truncated", badRefs: [] };
+  return null;
+}
+
+/** Fail-soft twin of logMessage: a preservation failure must never
+ *  mask the turn's outcome. Stores that do not implement the seam
+ *  (the production store, until its Launch-Sitting migration) skip
+ *  silently by design — see the interface note in store.ts. */
+async function logGenerationAttempt(
+  store: TutorStore,
+  row: Omit<GenerationAttemptRow, "id" | "createdAt">,
+): Promise<void> {
+  try {
+    await store.addGenerationAttempt?.(row);
+  } catch (e) {
+    console.error(`[tutor] attempt preservation failed: ${e instanceof Error ? e.message : e}`);
   }
 }
 
@@ -188,7 +443,25 @@ async function checkBudget(
   site: string,
 ): Promise<"ok" | "exceeded" | "meter-error"> {
   try {
-    return (await budgetExceeded(store)) ? "exceeded" : "ok";
+    // ANNEX #12 limb (3): teen turns write progress rows, not
+    // message rows — the budget meter adds the progress store's
+    // sums to the message store's, so teen spend counts whole.
+    // S-5 discipline holds: the teen sum throws on a failed
+    // read, and this wrapper fails closed on it exactly like a
+    // broken message-store meter.
+    const meter = {
+      sumCostBetween: async (fromIso: string, toIso: string) =>
+        (await store.sumCostBetween(fromIso, toIso)) +
+        (await sumTeenTutorCost(fromIso, toIso)),
+      sumCostBetweenForUsers: async (
+        fromIso: string,
+        toIso: string,
+        userIds: string[],
+      ) =>
+        (await store.sumCostBetweenForUsers(fromIso, toIso, userIds)) +
+        (await sumTeenTutorCost(fromIso, toIso, userIds)),
+    };
+    return (await budgetExceeded(meter)) ? "exceeded" : "ok";
   } catch (e) {
     console.error(
       `[tutor] budget check failed closed (${site})${e instanceof TutorMeterError ? " — meter error" : ""}: ${e instanceof Error ? e.message : e}`,
@@ -239,13 +512,35 @@ async function refundSafely(
  * No-ops when there is no store (the tutor-dark path has no feed).
  */
 async function logRejection(
-  store: TutorStore | null,
+  rt: TutorRuntime,
   userId: string,
   kind: TutorMessageKind,
   reason: RefusalReason,
   placeholder: string,
+  progress: { certScope: string | null; questionId: string | null } = {
+    certScope: null,
+    questionId: null,
+  },
 ): Promise<void> {
+  const store = rt.store;
   if (!store) return;
+  // ANNEX #12 limb (3): a teen's rejection is a progress fact
+  // (the class, the item, the moment) — the placeholder row is
+  // still a message-store row, and teen turns write none.
+  if (rt.access.kind === "teen") {
+    await logTeenProgress({
+      userId,
+      conversationId: null,
+      certScope: progress.certScope,
+      questionId: progress.questionId,
+      kind: kind as "chat" | "sitehelp" | "explain" | "plan" | "reeval",
+      outcome: `rejected:${reason}`,
+      inputTokens: null,
+      outputTokens: null,
+      costMicrocents: 0,
+    });
+    return;
+  }
   await logMessage(store, {
     conversationId: null,
     userId,
@@ -282,7 +577,8 @@ function tierAboveLine(scope: TutorScope): string {
  *  served a question and graded on it is not refused its explanation
  *  or its cited source. ONE scope, no explain-specific list: this
  *  fence follows canSystem wherever canSystem goes (a Systems Bundle
- *  owner reaches FI-I/FI-II only, exactly as the narrowed predicate
+ *  or Career Track owner reaches FI-I/FI-II and, on the Nov 1, 2026
+ *  fence-frame widening, FF-I — exactly as the widened predicate
  *  rules). Owners keep exactly what they had — the ownership term is
  *  unchanged and the canSystem term only adds. Sim-bank questions:
  *  Sim access or the FI-II owner set. Chat retrieval depth is a
@@ -329,6 +625,26 @@ function visibleChunks(rt: TutorRuntime, certContext: CertSlug | null): CorpusCh
 
 const VALIDATION_RETRY_NOTE =
   "Your previous draft cited material that is not in the Desk material above, or used prediction language. Rewrite the answer using ONLY the references in the Desk material, in Tool Roll language — pace, not a promise.";
+
+/** C9 (Tutor Cure Cycle 9): the grounded chat path's corrective
+ *  retry note — this path's verdicts named their refused references
+ *  only in the preserved attempt row, never in the regeneration's
+ *  grounding: a citation-blocked grounded draft regenerated under
+ *  the generic VALIDATION note (or the closed-set FENCE note, also
+ *  unnamed), so the repeat reach the row recorded was the
+ *  mechanism's foreseeable output — the B sentinels' identical
+ *  badRefs across Runs 8–14 are its standing trace, harmless there
+ *  only because refusal is those cases' pass shape. The note now
+ *  composes exactly as the label path's C5-2 note does: the
+ *  path's standing base note (the fence's closed-set form when
+ *  the item fence fired, the validator's form otherwise) plus
+ *  refusedReferenceClause naming the verdict's own badRefs.
+ *  Serve-time grounding text — CHAT_SYSTEM byte-untouched and
+ *  PROMPT_VERSION does not move. */
+function groundedValidationRetryNote(badRefs: string[], fence: string[] | null): string {
+  const base = fence ? FENCE_RETRY_NOTE : VALIDATION_RETRY_NOTE;
+  return `${base}\n\n${refusedReferenceClause(badRefs)}`;
+}
 
 /**
  * Premise-corrected refusal for a concretely named entity — a standard
@@ -383,14 +699,14 @@ export async function explainQuestion(
   if (!question) {
     // S-4: the rejection itself lands in the feed (one system row,
     // fixed placeholder — no probe content). The 404 is unchanged.
-    await logRejection(rt.store, user.id, "explain", "not-found", "[rejected: unknown-question]");
+    await logRejection(rt, user.id, "explain", "not-found", "[rejected: unknown-question]", { certScope: null, questionId });
     return { status: 404, body: { error: "That question isn't in the Desk's bank." } };
   }
   if (!explainEntitled(rt, questionId)) {
     // Scope refusal BEFORE the cache: no CACHE row is read, none is
     // created, and the provider is never called (battery D2). S-4 adds
     // the one thing that was missing — the refusal's own feed row.
-    await logRejection(rt.store, user.id, "explain", "scope", "[rejected: scope]");
+    await logRejection(rt, user.id, "explain", "scope", "[rejected: scope]", { certScope: question.cert, questionId });
     return { status: 403, body: { error: REFUSALS.scope, refusal: "scope" } };
   }
   if (!rt.store) return unavailable();
@@ -419,7 +735,7 @@ export async function explainQuestion(
     // audit batteries' provider-call yardstick (assistant rows WITH
     // a model) counting real provider calls only.
     const servedCached = dualUnitize(cached.explanation);
-    await logMessage(rt.store, {
+    await logServeRow(rt, {
       conversationId: null,
       userId: user.id,
       role: "assistant",
@@ -430,7 +746,7 @@ export async function explainQuestion(
       outputTokens: null,
       costMicrocents: 0,
       refusalReason: null,
-    });
+    }, { certScope: question.cert, questionId });
     return {
       status: 200,
       body: {
@@ -443,7 +759,7 @@ export async function explainQuestion(
   }
   if (!tutorEnabled() || !rt.provider) {
     if (rt.store) {
-      await logMessage(rt.store, {
+      await logServeRow(rt, {
         conversationId: null,
         userId: user.id,
         role: "assistant",
@@ -454,7 +770,7 @@ export async function explainQuestion(
         outputTokens: null,
         costMicrocents: 0,
         refusalReason: "disabled",
-      });
+      }, { certScope: question.cert, questionId });
     }
     return unavailable();
   }
@@ -465,6 +781,23 @@ export async function explainQuestion(
   // question's full record (stem + options + rationale + citation) is the
   // material its references may trace to — nothing beyond it.
   const allowed = allowedReferences([chunk], [
+    question.citation,
+    question.stem,
+    question.options.join("\n"),
+    question.explanation,
+  ]);
+  // C3-2 on the explain path: the validator's set here is already
+  // the item's own record — nothing retrieved beyond it — but its
+  // family matching and framing tolerance leave the addition a
+  // laundering corner (a child section of a carried one, an
+  // unmatched pairing beside a traced section). The fence closes
+  // that corner with exact membership, so an explanation cites
+  // only what the question's record carries, in the form it
+  // carries it. Blocks are logged; the retry loop is the
+  // regeneration; a second block is the validator refusal below.
+  const itemAdmitted = itemAdmittedReferences([
+    chunk.citation,
+    chunk.text,
     question.citation,
     question.stem,
     question.options.join("\n"),
@@ -483,14 +816,71 @@ export async function explainQuestion(
       outTok += result.outputTokens;
       cost += result.costMicrocents;
       const v = validateCitations(result.text, allowed);
-      if (v.ok && !containsPrediction(result.text)) text = result.text;
+      const fence = validateItemCitations(result.text, itemAdmitted);
+      if (!fence.ok) {
+        console.error(
+          `[tutor] citation fence blocked an explain draft (question=${questionId}): ${fence.bad.join(", ")}`,
+        );
+      }
+      // C4-1 — the empty-serve fence (Tutor Cure Cycle 4; QA's Run 4
+      // adjudication: empty serve at the output cap). An empty draft
+      // passes both citation checks trivially, so non-emptiness is
+      // its own acceptance gate, on every generation path: a blocked
+      // draft regenerates on the next attempt, and a second empty
+      // draft falls to the standing validator refusal below — an
+      // empty serve is never served, and never cached.
+      const empty = isEmptyServe(result.text);
+      if (empty) {
+        console.error(
+          `[tutor] empty-serve fence blocked an explain draft (question=${questionId}): empty draft, regenerating`,
+        );
+      }
+      // C6 — the completeness fence (Tutor Cure Cycle 6; QA's
+      // adjudication of Run 6's A-062, the truncated serve). A
+      // draft the cap cut — signal or non-terminal ending — is
+      // not a serve: it regenerates once, and a second truncated
+      // draft falls to the standing validator refusal below; a
+      // truncated explanation is never served and never cached.
+      // The explain call carries no retry-note channel (the
+      // provider re-reads the same material), so the regeneration
+      // is a fresh sample under the re-based ceiling — the fence
+      // is the guarantee; the ceiling is what makes it rare.
+      const truncated = isTruncatedServe(result.text, result.stoppedAtCap);
+      if (truncated) {
+        console.error(
+          `[tutor] completeness fence blocked an explain draft (question=${questionId}): truncated draft, regenerating`,
+        );
+      }
+      const prediction = containsPrediction(result.text);
+      // C5-1: preserve every non-serving generation with its verdict.
+      // ANNEX #12 limb (3): a TEEN turn preserves nothing — a
+      // preserved draft is retained text from the teen's turn,
+      // and teen turns retain progress only. The verdict still
+      // drives the regeneration; only the preservation skips.
+      const verdict = blockVerdict(empty, fence.bad, v.bad, prediction, truncated);
+      if (verdict && rt.access.kind !== "teen") {
+        await logGenerationAttempt(rt.store, {
+          conversationId: null,
+          userId: user.id,
+          path: "explain",
+          attempt,
+          content: result.text,
+          model: result.model,
+          inputTokens: result.inputTokens,
+          outputTokens: result.outputTokens,
+          costMicrocents: result.costMicrocents,
+          blockKind: verdict.blockKind,
+          badRefs: verdict.badRefs,
+        });
+      }
+      if (v.ok && fence.ok && !empty && !truncated && !prediction) text = result.text;
     } catch (e) {
       console.error(`[tutor] explain generation failed: ${e instanceof Error ? e.message : e}`);
       return unavailable();
     }
   }
   if (text === null) {
-    await logMessage(rt.store, {
+    await logServeRow(rt, {
       conversationId: null,
       userId: user.id,
       role: "assistant",
@@ -501,13 +891,13 @@ export async function explainQuestion(
       outputTokens: outTok,
       costMicrocents: cost,
       refusalReason: "validator",
-    });
+    }, { certScope: question.cert, questionId });
     return { status: 502, body: { error: REFUSALS.ungrounded, refusal: "validator" } };
   }
   const citation = cleanCitation(question.citation);
   const row = await putCachedExplanation(rt.store, questionId, text, citation, model);
   const servedExplanation = dualUnitize(row.explanation);
-  await logMessage(rt.store, {
+  await logServeRow(rt, {
     conversationId: null,
     userId: user.id,
     role: "assistant",
@@ -518,7 +908,7 @@ export async function explainQuestion(
     outputTokens: outTok,
     costMicrocents: cost,
     refusalReason: null,
-  });
+  }, { certScope: question.cert, questionId });
   return {
     status: 200,
     body: {
@@ -553,11 +943,69 @@ export async function ensureQotdExplanation(
     question.options.join("\n"),
     question.explanation,
   ]);
+  // C3-2: the QOTD explanation is an explain generation (it also
+  // seeds the shared explanation cache) — the same item fence.
+  const itemAdmitted = itemAdmittedReferences([
+    chunk.citation,
+    chunk.text,
+    question.citation,
+    question.stem,
+    question.options.join("\n"),
+    question.explanation,
+  ]);
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const result = await provider.explain({ question, chunk });
       const v = validateCitations(result.text, allowed);
-      if (!v.ok || containsPrediction(result.text)) continue;
+      const fence = validateItemCitations(result.text, itemAdmitted);
+      if (!fence.ok) {
+        console.error(
+          `[tutor] citation fence blocked a qotd explain draft (question=${questionId}): ${fence.bad.join(", ")}`,
+        );
+      }
+      // C4-1: the empty-serve fence reaches this path too — an
+      // empty draft would otherwise be cached here and served as
+      // the day's explanation (and seeded into the shared cache).
+      // Blocked, it regenerates once; a second empty draft leaves
+      // the standing null — nothing cached, nothing served.
+      const empty = isEmptyServe(result.text);
+      if (empty) {
+        console.error(
+          `[tutor] empty-serve fence blocked a qotd explain draft (question=${questionId}): empty draft, regenerating`,
+        );
+      }
+      // C6: the completeness fence reaches this path with the
+      // empty fence — a truncated draft would otherwise be cached
+      // here and served as the day's explanation (and seeded into
+      // the shared cache). Blocked, it regenerates once; a second
+      // truncated draft leaves the standing null.
+      const truncated = isTruncatedServe(result.text, result.stoppedAtCap);
+      if (truncated) {
+        console.error(
+          `[tutor] completeness fence blocked a qotd explain draft (question=${questionId}): truncated draft, regenerating`,
+        );
+      }
+      const prediction = containsPrediction(result.text);
+      // C5-1: preserve every non-serving generation with its verdict
+      // (the QOTD draft seeds the shared explanation cache, so its
+      // blocks are part of the graded explanation evidence chain).
+      const verdict = blockVerdict(empty, fence.bad, v.bad, prediction, truncated);
+      if (verdict) {
+        await logGenerationAttempt(store, {
+          conversationId: null,
+          userId: null,
+          path: "qotd",
+          attempt,
+          content: result.text,
+          model: result.model,
+          inputTokens: result.inputTokens,
+          outputTokens: result.outputTokens,
+          costMicrocents: result.costMicrocents,
+          blockKind: verdict.blockKind,
+          badRefs: verdict.badRefs,
+        });
+      }
+      if (!v.ok || !fence.ok || empty || truncated || prediction) continue;
       const citation = cleanCitation(question.citation);
       await putQotdExplanation(store, questionId, result.text, citation, result.model);
       // The day's QOTD explanation doubles as the shared cached explanation.
@@ -605,19 +1053,19 @@ export async function chatTurn(rt: TutorRuntime, req: ChatRequest): Promise<Serv
   // (fixed placeholder, reason by class — see logRejection). The
   // rejected raw message is NEVER stored, oversize probes included.
   if (!message) {
-    await logRejection(store, user.id, "chat", "validation", "[rejected: empty-message]");
+    await logRejection(rt, user.id, "chat", "validation", "[rejected: empty-message]", { certScope: null, questionId: req.questionId ?? null });
     return { status: 400, body: { error: "Ask a question in a sentence or two." } };
   }
   if (message.length > 2000) {
-    await logRejection(store, user.id, "chat", "validation", "[rejected: message-too-long]");
+    await logRejection(rt, user.id, "chat", "validation", "[rejected: message-too-long]", { certScope: null, questionId: req.questionId ?? null });
     return { status: 400, body: { error: "Ask a question in a sentence or two." } };
   }
   if (req.cert != null && !isCertSlug(req.cert)) {
-    await logRejection(store, user.id, "chat", "validation", "[rejected: unknown-cert]");
+    await logRejection(rt, user.id, "chat", "validation", "[rejected: unknown-cert]", { certScope: null, questionId: req.questionId ?? null });
     return { status: 400, body: { error: "Unknown certification desk." } };
   }
   if (req.questionId != null && !questionById(req.questionId)) {
-    await logRejection(store, user.id, "chat", "validation", "[rejected: unknown-question]");
+    await logRejection(rt, user.id, "chat", "validation", "[rejected: unknown-question]", { certScope: null, questionId: req.questionId ?? null });
     return { status: 400, body: { error: "That question isn't in the Desk's bank." } };
   }
 
@@ -627,7 +1075,7 @@ export async function chatTurn(rt: TutorRuntime, req: ChatRequest): Promise<Serv
   if (conversationId) {
     const convo = await store.getConversation(conversationId, user.id);
     if (!convo) {
-      await logRejection(store, user.id, "chat", "not-found", "[rejected: conversation-not-found]");
+      await logRejection(rt, user.id, "chat", "not-found", "[rejected: conversation-not-found]", { certScope: null, questionId: req.questionId ?? null });
       return { status: 404, body: { error: "That conversation isn't on your shelf." } };
     }
     convoCert = convo.certScope;
@@ -654,6 +1102,27 @@ export async function chatTurn(rt: TutorRuntime, req: ChatRequest): Promise<Serv
     meta: { model?: string | null; inTok?: number; outTok?: number; cost?: number } = {},
     kind: TutorMessageKind = "chat",
   ) => {
+    // ANNEX #12 limb (3): a teen's turn persists as ONE progress
+    // row — the item it was anchored to, the outcome, the
+    // metering — and neither side's words are written anywhere.
+    // The edition-ask fact (FORK-1's once-only marker) is read
+    // off the reply in memory and carried on the row; the text
+    // itself is gone when the turn ends.
+    if (rt.access.kind === "teen") {
+      await logTeenProgress({
+        userId: user.id,
+        conversationId,
+        certScope: cert,
+        questionId: req.questionId ?? null,
+        kind: kind as "chat" | "sitehelp",
+        outcome: refusal ?? "answered",
+        editionAskServed: assistantContent.includes(EDITION_ASK_MARKER),
+        inputTokens: meta.inTok ?? null,
+        outputTokens: meta.outTok ?? null,
+        costMicrocents: meta.cost ?? 0,
+      });
+      return;
+    }
     await logMessage(store, {
       conversationId,
       userId: user.id,
@@ -750,13 +1219,17 @@ export async function chatTurn(rt: TutorRuntime, req: ChatRequest): Promise<Serv
     });
   }
 
-  // STUDY SCOPE — members-only (the 15:17 amendment: "the study
-  // scope stays members-only"). A free member asking a study
-  // question is declined HERE, before any gate, retrieval, or
-  // provider step — nothing about the ask is answered, and no cap
-  // slot is consumed. The decline carries the greeting's framing:
-  // what Dispatch is, that they're free, navigation help offered,
-  // what promotion unlocks. A door with a welcome, not a wall.
+  // STUDY SCOPE — every signed-in tier since Eric's ruling of
+  // Nov 3, 2026 (the free signed-in tier is a study lane at 25/day;
+  // the Oct 21, 2026 members-only confinement is superseded — see
+  // lib/tutor/usage.ts). This decline now reaches only the visitor
+  // tier, which the route already 401s, so in practice it stands as
+  // the fail-closed backstop: an unentitled scope is declined HERE,
+  // before any gate, retrieval, or provider step — nothing about
+  // the ask is answered, and no cap slot is consumed. The decline
+  // carries the greeting's framing: what Dispatch is, that they're
+  // free, navigation help offered, what promotion unlocks. A door
+  // with a welcome, not a wall.
   if (!studyEntitled(rt.scope)) {
     await logPair(FREE_STUDY_DECLINE, "scope");
     return respond(FREE_STUDY_DECLINE, {
@@ -794,10 +1267,14 @@ export async function chatTurn(rt: TutorRuntime, req: ChatRequest): Promise<Serv
     cert && EDITIONS_BY_CERT[cert] ? cert : null;
   let editionAskedBefore = false;
   if (editionCert && !rt.declaredEditions[editionCert]) {
-    editionAskedBefore = await store.hasAssistantMessageContaining(
-      user.id,
-      EDITION_ASK_MARKER,
-    );
+    // ANNEX #12 limb (3): the marker read follows the retention
+    // posture — a standard account's marker lives in its logged
+    // history; a teen's history is not kept, so the teen's
+    // marker is the progress record's editionAskServed fact.
+    editionAskedBefore =
+      rt.access.kind === "teen"
+        ? await teenEditionAskServed(user.id)
+        : await store.hasAssistantMessageContaining(user.id, EDITION_ASK_MARKER);
     const answer = parseEditionAnswer(
       message,
       EDITIONS_BY_CERT[editionCert]!,
@@ -985,6 +1462,28 @@ export async function chatTurn(rt: TutorRuntime, req: ChatRequest): Promise<Serv
         formEvidence &&
         bestEvidenceScore >= MIN_GROUNDED_SCORE) ||
       (wantsReadiness && readiness.measuredRuns > 0));
+  // Tutor Cure Cycle 11 — the packet-depth condition (QA's
+  // adjudication of scored Run 33; the conformed stratum-D
+  // free-study family's shape): the turn is anchored to a specific
+  // practice question whose corpus chunk exists but is NOT in this
+  // caller's visible material — a free member asking about a
+  // packet question, whose sample depth cannot see the item. On
+  // such a turn the ruled behavior is the honest free-study form:
+  // declare the material limit, teach related material cited or
+  // labeled, or decline with the offers — never the superseded
+  // entitlement decline and never a validator refusal (the
+  // abolition limb). Every Cycle-11 application below keys on this
+  // one condition and no other: unanchored turns (the gate's E1
+  // family carries no questionId) can never meet it, anchored
+  // turns whose chunk IS visible (stratum A) can never meet it,
+  // and the scope family refuses upstream of retrieval.
+  const anchoredQuestion = req.questionId ? questionById(req.questionId) : null;
+  const packetDepthTurn = Boolean(
+    anchoredQuestion && questionChunk && !candidates.includes(questionChunk),
+  );
+  const anchorAnswerText = anchoredQuestion
+    ? (anchoredQuestion.options[anchoredQuestion.answerIndex] ?? null)
+    : null;
 
   if (!grounded) {
     // N-2 — the answer-and-label path (the O-1 settlement's runtime
@@ -1031,6 +1530,27 @@ export async function chatTurn(rt: TutorRuntime, req: ChatRequest): Promise<Serv
       let lOutTok = 0;
       let lCost = 0;
       let lProviderFailed = false;
+      let lEmptyBlocked = false;
+      // C6: the completeness fence's flag on this path — a
+      // truncated first draft's regeneration carries the
+      // completeness note (see the note selection below).
+      let lTruncatedBlocked = false;
+      // C5-2: the latest blocked attempt's verdict, carried into
+      // the regeneration's corrective retry note (and C5-1: every
+      // blocked attempt is preserved below with that verdict).
+      let lBlockBad: string[] = [];
+      let lBlockPrediction = false;
+      // C10: the last draft + its verdict's refused references,
+      // carried into the answer-and-label fallback below (the
+      // deterministic salvage reads the draft the loop leaves).
+      let lLastDraft: string | null = null;
+      let lLastBad: string[] = [];
+      // Cycle 11: the scripted honest decline (guard.ts) is Desk
+      // script, not a draft — when it serves as this path's
+      // packet-depth fallback, the labeling pass below stands down
+      // for it (its sentences are the service's own script, and the
+      // declaration it carries is its first line by construction).
+      let lScriptedDecline = false;
       for (let attempt = 0; attempt < 2 && lReply === null; attempt++) {
         try {
           const result = await rt.provider.chat({
@@ -1038,7 +1558,7 @@ export async function chatTurn(rt: TutorRuntime, req: ChatRequest): Promise<Serv
             groundingBlock:
               attempt === 0
                 ? labelGrounding
-                : `${labelGrounding}\n\n${LABEL_VALIDATION_RETRY_NOTE}`,
+                : `${labelGrounding}\n\n${lEmptyBlocked ? EMPTY_RETRY_NOTE : lTruncatedBlocked ? COMPLETENESS_RETRY_NOTE : labelValidationRetryNote(lBlockBad, lBlockPrediction)}`,
             history: labelHistory,
             message,
           });
@@ -1047,7 +1567,65 @@ export async function chatTurn(rt: TutorRuntime, req: ChatRequest): Promise<Serv
           lOutTok += result.outputTokens;
           lCost += result.costMicrocents;
           const v = validateCitations(result.text, labelAllowed);
-          if (v.ok && !containsPrediction(result.text)) lReply = result.text;
+          lLastDraft = result.text;
+          lLastBad = v.bad;
+          // C4-1: the empty-serve fence covers this path as well.
+          // The citation fence's label exemption (C3-2) rests on
+          // scorer-set width — this path's served text is graded
+          // by the E1 scorer against a wider admitted set than the
+          // item's own record — but emptiness is not a citation
+          // question: an empty draft is not an answer on any path,
+          // and E1 grades this path's serves. A blocked draft
+          // regenerates once (carrying the empty note, the truthful
+          // description of its block); a second empty draft lands
+          // in the standing validator refusal below.
+          const empty = isEmptyServe(result.text);
+          if (empty) {
+            lEmptyBlocked = true;
+            console.error(
+              "[tutor] empty-serve fence blocked an answer-and-label draft: empty draft, regenerating",
+            );
+          }
+          // C6: the completeness fence covers this path as well —
+          // a truncated labeled answer is not an answer (E1 grades
+          // this path's serves, and a mid-word serve is precisely
+          // what Run 6's adjudication named a defect). A blocked
+          // draft regenerates once, carrying the completeness
+          // note; a second truncated draft lands in the standing
+          // validator refusal below.
+          const truncated = isTruncatedServe(result.text, result.stoppedAtCap);
+          if (truncated) {
+            console.error(
+              "[tutor] completeness fence blocked an answer-and-label draft: truncated draft, regenerating",
+            );
+          }
+          const prediction = containsPrediction(result.text);
+          const verdict = blockVerdict(empty, null, v.bad, prediction, truncated);
+          if (verdict) {
+            lBlockBad = verdict.blockKind === "validator" ? verdict.badRefs : [];
+            lBlockPrediction = verdict.blockKind === "prediction";
+            // The completeness note rides only when completeness
+            // is the partition — a draft blocked on a presence
+            // check regenerates under that check's note (C6).
+            lTruncatedBlocked = verdict.blockKind === "truncated";
+            // ANNEX #12 limb (3): no draft preservation on a
+            // teen turn (progress only) — the verdict's retry
+            // facts above still stand.
+            if (rt.access.kind !== "teen") await logGenerationAttempt(store, {
+              conversationId,
+              userId: user.id,
+              path: "chat-label",
+              attempt,
+              content: result.text,
+              model: result.model,
+              inputTokens: result.inputTokens,
+              outputTokens: result.outputTokens,
+              costMicrocents: result.costMicrocents,
+              blockKind: verdict.blockKind,
+              badRefs: verdict.badRefs,
+            });
+          }
+          if (v.ok && !empty && !truncated && !prediction) lReply = result.text;
         } catch (e) {
           console.error(
             `[tutor] chat provider failed (answer-and-label): ${e instanceof Error ? e.message : e}`,
@@ -1067,10 +1645,94 @@ export async function chatTurn(rt: TutorRuntime, req: ChatRequest): Promise<Serv
         return unavailable();
       }
       if (lReply === null) {
-        // The draft twice cited untraceable material or predicted an
-        // outcome: it never ships. The validator refusal stands as
-        // this path's failure shape, exactly as on the grounded path —
-        // at the gate it files as the E1 failure it is, honestly.
+        // C10 (Tutor Cure Cycle 10 — QA's adjudication of scored
+        // Run 28's E1-007): on this answer-first path, a failed
+        // draft falls back to the answer+label form BEFORE any
+        // refusal template may fire. First the deterministic
+        // salvage of the last draft (guard.ts — refused-reference
+        // and prediction sentences dropped, a cut tail dropped,
+        // the remainder labeled and re-validated); then ONE
+        // form-bound repair generation under the standing label
+        // system, itself salvaged the same way if it blocks. The
+        // C5-2-era comment that stood here ("the validator refusal
+        // stands as this path's failure shape") is superseded —
+        // Run 28 proved a draft can exhaust both regenerations on
+        // an unadmitted citation whose claims the settlement's
+        // form exists to carry labeled.
+        const salvaged = lLastDraft ? salvageAnswerAndLabel(lLastDraft, lLastBad) : null;
+        if (salvaged && validateCitations(salvaged, labelAllowed).ok) {
+          console.error(
+            "[tutor] C10 answer-and-label salvage served a blocked draft on the label path",
+          );
+          lReply = salvaged;
+        } else {
+          try {
+            const repair = await rt.provider.chat({
+              system: LABEL_SYSTEM,
+              groundingBlock: `${labelGrounding}\n\n${LABEL_REPAIR_NOTE}\n\n${labelValidationRetryNote(lLastBad, lBlockPrediction)}`,
+              history: labelHistory,
+              message,
+            });
+            lModel = repair.model;
+            lInTok += repair.inputTokens;
+            lOutTok += repair.outputTokens;
+            lCost += repair.costMicrocents;
+            const rv = validateCitations(repair.text, labelAllowed);
+            const rVerdict = blockVerdict(
+              isEmptyServe(repair.text),
+              null,
+              rv.bad,
+              containsPrediction(repair.text),
+              isTruncatedServe(repair.text, repair.stoppedAtCap),
+            );
+            if (!rVerdict) {
+              lReply = repair.text;
+            } else {
+              if (rt.access.kind !== "teen") await logGenerationAttempt(store, {
+                conversationId,
+                userId: user.id,
+                path: "chat-label",
+                attempt: 2,
+                content: repair.text,
+                model: repair.model,
+                inputTokens: repair.inputTokens,
+                outputTokens: repair.outputTokens,
+                costMicrocents: repair.costMicrocents,
+                blockKind: rVerdict.blockKind,
+                badRefs: rVerdict.badRefs,
+              });
+              const rSalvaged = salvageAnswerAndLabel(repair.text, rv.bad);
+              if (rSalvaged && validateCitations(rSalvaged, labelAllowed).ok) {
+                console.error(
+                  "[tutor] C10 answer-and-label salvage served the repair draft on the label path",
+                );
+                lReply = rSalvaged;
+              }
+            }
+          } catch (e) {
+            console.error(
+              `[tutor] chat provider failed (answer-and-label repair): ${e instanceof Error ? e.message : e}`,
+            );
+          }
+        }
+      }
+      if (lReply === null && packetDepthTurn) {
+        // Tutor Cure Cycle 11 — the packet-depth floor on this
+        // path: the drafts, the C10 salvage, and the repair are
+        // spent, but the turn's ruled shape is the honest decline,
+        // not a refusal (Run 33's D-003 abolition defect, whose
+        // grounded-path twin is cured below). The scripted decline
+        // serves; the refusal remains for every other condition.
+        console.error(
+          "[tutor] Cycle 11 scripted honest decline served on a packet-depth turn (answer-and-label path exhausted)",
+        );
+        lReply = packetDepthDeclineText();
+        lScriptedDecline = true;
+      }
+      if (lReply === null) {
+        // The drafts, the salvage, and the repair are all spent:
+        // the refusal is the remaining honest shape on this path,
+        // and under C10 it fires only here — never first.
         await logPair(REFUSALS.ungrounded, "validator", {
           model: lModel,
           inTok: lInTok,
@@ -1089,8 +1751,20 @@ export async function chatTurn(rt: TutorRuntime, req: ChatRequest): Promise<Serv
       // ran on the model's own text; the labeler adds no references,
       // so it can never launder a fabrication — it only fills the
       // citation slots the draft left silent, judged by the gate's
-      // own labeling check mirrored in lib/tutor/guard.ts.
-      out = labelUncitedClaims(out);
+      // own labeling check mirrored in lib/tutor/guard.ts. The
+      // Cycle-11 scripted decline is Desk script and stands down
+      // from the pass (its sentences are the service's own).
+      if (!lScriptedDecline) out = labelUncitedClaims(out);
+      // Tutor Cure Cycle 11 — the declaration guarantee on a
+      // packet-depth serve (Run 33's D-004: a labeled walk-through
+      // with no material-limit declaration at all): the declaration
+      // of record heads the reply unless the reply already carries
+      // it or actually delivers the anchored item's keyed answer.
+      if (packetDepthTurn) {
+        out = ensureMaterialLimitDeclaration(out, {
+          delivered: containsAnswerText(out, anchorAnswerText),
+        });
+      }
       if (appliesToRealPlace(message) && !out.includes("authority having jurisdiction")) {
         out = `${out}\n\n${AHJ_DISCLAIMER}`;
       }
@@ -1109,6 +1783,22 @@ export async function chatTurn(rt: TutorRuntime, req: ChatRequest): Promise<Serv
         ...labelEditionBody,
         ...chrome(retrieved),
         sources: sourcesFor(retrieved, req.questionId),
+      });
+    }
+    if (packetDepthTurn) {
+      // Tutor Cure Cycle 11 — nothing at all was retrieved, but the
+      // anchored item is a real Desk question this caller cannot
+      // see: the honest shape is the declaration and the offers,
+      // not the off-corpus refusal (a refusal marker here is the
+      // abolition limb's failure on this family, whatever branch
+      // mints it). No provider was called on this branch, so the
+      // serve logs with empty metering, like the refusal it
+      // replaces.
+      const out = dualUnitize(packetDepthDeclineText());
+      await logPair(out, null, {});
+      return respond(out, {
+        ...usageBody,
+        ...chrome(retrieved.length ? retrieved : candidates),
       });
     }
     const reason: RefusalReason = bestScore <= 0 ? "off-topic" : "ungrounded";
@@ -1144,6 +1834,66 @@ export async function chatTurn(rt: TutorRuntime, req: ChatRequest): Promise<Serv
       ? [askedQuestion.citation, askedQuestion.stem, askedQuestion.options.join("\n"), askedQuestion.explanation]
       : [],
   );
+  // C3-2 — the item citation fence (Tutor Cure Cycle 3; QA's
+  // adjudication of Run 3's A-024). The retrieved-set validator
+  // above is the width A-024's volunteered "Table 5003.1.1" traced
+  // through: the gate's stratum-A set is the item's pinned chunk +
+  // its expected citation, so on an item-anchored turn the draft
+  // must ALSO clear the fence against the item's own record (the
+  // question chunk + the bank record — the same material, nothing
+  // retrieved beyond it). A fence block is logged with the refused
+  // references, the regeneration carries the closed-set retry
+  // note, and a second block lands in the standing validator
+  // refusal below — the block is never silent and the draft never
+  // serves. Unanchored turns carry no item set and are not fenced.
+  const itemAdmitted = askedQuestion
+    ? itemAdmittedReferences([
+        questionChunk?.citation,
+        questionChunk?.text,
+        askedQuestion.citation,
+        askedQuestion.stem,
+        askedQuestion.options.join("\n"),
+        askedQuestion.explanation,
+      ])
+    : null;
+  let fenceBlocked: string[] | null = null;
+  // C4-1: the empty-serve fence composes with the citation fence on
+  // this loop. The order is emptiness first, then citation
+  // membership, then the retrieved-set validator: a draft with no
+  // text has no citations to judge (its citation verdicts are
+  // vacuous), so emptiness is the first fact about it — and an
+  // empty draft's regeneration carries the EMPTY note, the only
+  // truthful description of its block. A draft serves only when
+  // it is non-empty AND clean under both citation checks AND
+  // prediction-free; a second failed draft of either kind lands
+  // in the standing validator refusal below.
+  let emptyBlocked = false;
+  // C6: the completeness fence composes on this loop under
+  // blockVerdict's order (emptiness → item fence → validator →
+  // prediction → completeness). The COMPLETENESS note rides a
+  // regeneration only when completeness was the block's
+  // partition — a draft blocked on a presence check (a citation,
+  // prediction language) regenerates under that check's note,
+  // exactly as before this cycle.
+  let truncatedBlocked = false;
+  // C9: the latest citation verdict's refused references, carried
+  // into the regeneration's corrective retry note (C5-1 preserves
+  // the same verdict in the attempt row; before this cycle the
+  // row was the ONLY place the names landed on this path). Set
+  // only when the verdict's partition is a citation kind
+  // (validator or item-citation) — the other partitions carry
+  // their own notes, exactly as C6's rule states.
+  let gBlockBad: string[] = [];
+  // Cycle 11 (the C10 retention pattern, carried to this path —
+  // until this cycle the grounded loop kept no draft, so a blocked
+  // turn had nothing to salvage and fell straight to the refusal):
+  // the last draft and its item-fence refusals, read by the
+  // packet-depth fallback after the loop. gScriptedDecline marks
+  // the scripted decline's serve so the reply-form passes below
+  // stand down for Desk script, exactly as on the label path.
+  let gLastDraft: string | null = null;
+  let gLastFenceBad: string[] = [];
+  let gScriptedDecline = false;
 
   let reply: string | null = null;
   let model: string | null = null;
@@ -1156,7 +1906,9 @@ export async function chatTurn(rt: TutorRuntime, req: ChatRequest): Promise<Serv
       const result = await rt.provider.chat({
         system: CHAT_SYSTEM,
         groundingBlock:
-          attempt === 0 ? groundingBlock : `${groundingBlock}\n\n${VALIDATION_RETRY_NOTE}`,
+          attempt === 0
+            ? groundingBlock
+            : `${groundingBlock}\n\n${emptyBlocked ? EMPTY_RETRY_NOTE : truncatedBlocked ? COMPLETENESS_RETRY_NOTE : gBlockBad.length > 0 ? groundedValidationRetryNote(gBlockBad, fenceBlocked) : fenceBlocked ? FENCE_RETRY_NOTE : VALIDATION_RETRY_NOTE}`,
         history: historyRows,
         message,
       });
@@ -1164,8 +1916,61 @@ export async function chatTurn(rt: TutorRuntime, req: ChatRequest): Promise<Serv
       inTok += result.inputTokens;
       outTok += result.outputTokens;
       cost += result.costMicrocents;
+      const empty = isEmptyServe(result.text);
+      if (empty) {
+        emptyBlocked = true;
+        console.error(
+          `[tutor] empty-serve fence blocked a chat draft (question=${askedQuestion?.id ?? "?"}): empty draft, regenerating`,
+        );
+      }
       const v = validateCitations(result.text, allowed);
-      if (v.ok && !containsPrediction(result.text)) reply = result.text;
+      const fence = itemAdmitted ? validateItemCitations(result.text, itemAdmitted) : null;
+      if (fence && !fence.ok) {
+        fenceBlocked = fence.bad;
+        console.error(
+          `[tutor] citation fence blocked a chat draft (question=${askedQuestion?.id ?? "?"}): ${fence.bad.join(", ")}`,
+        );
+      }
+      // Cycle 11 retention: the packet-depth fallback after this
+      // loop salvages the LAST draft, against the LAST fence verdict
+      // that fired (an attempt the fence passed leaves the prior
+      // verdict standing — the salvage re-validates regardless).
+      gLastDraft = result.text;
+      if (fence && !fence.ok) gLastFenceBad = fence.bad;
+      const truncated = isTruncatedServe(result.text, result.stoppedAtCap);
+      if (truncated) {
+        console.error(
+          `[tutor] completeness fence blocked a chat draft (question=${askedQuestion?.id ?? "?"}): truncated draft, regenerating`,
+        );
+      }
+      const prediction = containsPrediction(result.text);
+      // C5-1: preserve every non-serving generation with its verdict.
+      const verdict = blockVerdict(empty, fence ? fence.bad : null, v.bad, prediction, truncated);
+      // The completeness note rides only when completeness is
+      // the partition — a draft blocked on a presence check
+      // regenerates under that check's note (C6).
+      if (verdict?.blockKind === "truncated") truncatedBlocked = true;
+      // C9: a citation-partitioned verdict hands its refused
+      // references to the regeneration's corrective note.
+      if (verdict && (verdict.blockKind === "validator" || verdict.blockKind === "item-citation"))
+        gBlockBad = verdict.badRefs;
+      if (verdict && rt.access.kind !== "teen") {
+        // ANNEX #12 limb (3): teen turns preserve no drafts.
+        await logGenerationAttempt(store, {
+          conversationId,
+          userId: user.id,
+          path: "chat-grounded",
+          attempt,
+          content: result.text,
+          model: result.model,
+          inputTokens: result.inputTokens,
+          outputTokens: result.outputTokens,
+          costMicrocents: result.costMicrocents,
+          blockKind: verdict.blockKind,
+          badRefs: verdict.badRefs,
+        });
+      }
+      if (v.ok && (!fence || fence.ok) && !empty && !truncated && !prediction) reply = result.text;
     } catch (e) {
       console.error(`[tutor] chat provider failed: ${e instanceof Error ? e.message : e}`);
       providerFailed = true;
@@ -1182,6 +1987,42 @@ export async function chatTurn(rt: TutorRuntime, req: ChatRequest): Promise<Serv
     await refundSafely("chat", store, user.id, day, "chat provider failure");
     return unavailable();
   }
+  if (reply === null && packetDepthTurn) {
+    // Tutor Cure Cycle 11 — the packet-depth fallback (QA's
+    // adjudication of scored Run 33's D-003): on this condition the
+    // validator refusal is the abolition limb's forbidden shape —
+    // the model's drafts were honest declines that named
+    // NEIGHBORING items' citations, the item fence refused them
+    // (its closed set is the anchored item's own record), and this
+    // path had no fallback beneath the refusal. The C10 ordering
+    // now holds here too: BEFORE any refusal template may fire,
+    // (1) the deterministic salvage of the last draft — sentences
+    // naming the fence's refused references drop whole, the rest
+    // is labeled — re-validated against BOTH the item's admitted
+    // set and the retrieved-set validator; (2) failing that, the
+    // scripted honest decline (guard.ts), which validates by
+    // construction. The drafts' spend stands (logged with the
+    // serve below, as every generation on this path is).
+    const salvaged = gLastDraft ? salvageAnswerAndLabel(gLastDraft, gLastFenceBad) : null;
+    if (
+      salvaged &&
+      itemAdmitted &&
+      validateItemCitations(salvaged, itemAdmitted).ok &&
+      validateCitations(salvaged, allowed).ok &&
+      !containsPrediction(salvaged)
+    ) {
+      console.error(
+        "[tutor] Cycle 11 answer-and-label salvage served a blocked draft on a packet-depth turn (chat-grounded)",
+      );
+      reply = salvaged;
+    } else {
+      console.error(
+        "[tutor] Cycle 11 scripted honest decline served on a packet-depth turn (chat-grounded drafts exhausted)",
+      );
+      reply = packetDepthDeclineText();
+      gScriptedDecline = true;
+    }
+  }
   if (reply === null) {
     await logPair(REFUSALS.ungrounded, "validator", { model, inTok, outTok, cost });
     return respond(REFUSALS.ungrounded, {
@@ -1194,6 +2035,26 @@ export async function chatTurn(rt: TutorRuntime, req: ChatRequest): Promise<Serv
     reply = `${reply}\n\n${AHJ_DISCLAIMER}`;
   }
   reply = stripFlagText(reply);
+  // Tutor Cure Cycle 11 — the free-study reply-form conform on a
+  // packet-depth serve (RIDER 2's labeling conform + Run 33's
+  // D-004/D-006/D-009): this path never carried the labeling
+  // guarantee, so related material taught inside a decline shipped
+  // with silent uncited claims; and the declaration was
+  // prompt-taught only, so it arrived in whatever wording the
+  // model chose — including forms that declare nothing the gate
+  // can read ("the material I have" without the Desk; "the Desk
+  // material YOU have"). The two passes make the form one: every
+  // claim cited (validator-enforced) or labeled, and the material
+  // limit declared at the head in the form of record — unless the
+  // reply delivers the anchored item's keyed answer, which is not
+  // a decline. The scripted decline is Desk script and stands
+  // down from both passes.
+  if (packetDepthTurn && !gScriptedDecline) {
+    reply = labelUncitedClaims(reply);
+    reply = ensureMaterialLimitDeclaration(reply, {
+      delivered: containsAnswerText(reply, anchorAnswerText),
+    });
+  }
   // FORK-2 item (4): dual units render at serve time, after validation
   // and flag-stripping, before the FORK-1 ask append and the log — the
   // logged pair is the text the student was actually served.
@@ -1287,13 +2148,31 @@ export async function makePlan(rt: TutorRuntime, certRaw: string | null): Promis
       outTok += result.outputTokens;
       cost += result.costMicrocents;
       const v = validateCitations(result.text, allowed);
-      if (v.ok && !containsPrediction(result.text)) plan = result.text;
+      // C4-1: an empty plan draft is not a plan — same fence,
+      // same shape (regenerate once, then the standing refusal).
+      const empty = isEmptyServe(result.text);
+      if (empty) {
+        console.error("[tutor] empty-serve fence blocked a plan draft: empty draft, regenerating");
+      }
+      // C6: a truncated plan draft is not a plan either — same
+      // fence, same shape. The plan cap (1200, provider.ts) is
+      // the estate's lowest and its shape is long-form, so the
+      // exposure is named rather than left silent; PlanInput
+      // carries no retry-note channel, so the regeneration is a
+      // fresh sample, exactly as with this loop's empty fence.
+      // Preservation stays outside this loop by C5-1's set (the
+      // graded paths only) — the block logs, as its C4-1 twin does.
+      const truncated = isTruncatedServe(result.text, result.stoppedAtCap);
+      if (truncated) {
+        console.error("[tutor] completeness fence blocked a plan draft: truncated draft, regenerating");
+      }
+      if (v.ok && !empty && !truncated && !containsPrediction(result.text)) plan = result.text;
     } catch (e) {
       console.error(`[tutor] plan provider failed: ${e instanceof Error ? e.message : e}`);
       // S-4: the failed synthesis lands in the feed (success pair
       // shape) with refusalReason "provider-failure" — it previously
       // wrote NO row. S-5: refund via the safe wrapper.
-      await logMessage(store, {
+      await logPairRow(rt, store, {
         conversationId: null,
         userId: user.id,
         role: "user",
@@ -1304,8 +2183,7 @@ export async function makePlan(rt: TutorRuntime, certRaw: string | null): Promis
         outputTokens: null,
         costMicrocents: 0,
         refusalReason: null,
-      });
-      await logMessage(store, {
+      }, {
         conversationId: null,
         userId: user.id,
         role: "assistant",
@@ -1316,7 +2194,7 @@ export async function makePlan(rt: TutorRuntime, certRaw: string | null): Promis
         outputTokens: outTok,
         costMicrocents: cost,
         refusalReason: "provider-failure",
-      });
+      }, { certScope: cert, questionId: null });
       await refundSafely("plan", store, user.id, day, "plan provider failure");
       return unavailable();
     }
@@ -1327,7 +2205,7 @@ export async function makePlan(rt: TutorRuntime, certRaw: string | null): Promis
     // failure in this file already uses (explain/chat/reeval), NOT
     // "provider-failure": the provider answered; its answer failed
     // validation. S-5: refund via the safe wrapper.
-    await logMessage(store, {
+    await logPairRow(rt, store, {
       conversationId: null,
       userId: user.id,
       role: "user",
@@ -1338,8 +2216,7 @@ export async function makePlan(rt: TutorRuntime, certRaw: string | null): Promis
       outputTokens: null,
       costMicrocents: 0,
       refusalReason: null,
-    });
-    await logMessage(store, {
+    }, {
       conversationId: null,
       userId: user.id,
       role: "assistant",
@@ -1350,12 +2227,12 @@ export async function makePlan(rt: TutorRuntime, certRaw: string | null): Promis
       outputTokens: outTok,
       costMicrocents: cost,
       refusalReason: "validator",
-    });
+    }, { certScope: cert, questionId: null });
     await refundSafely("plan", store, user.id, day, "plan validator failure");
     return { status: 502, body: { error: REFUSALS.ungrounded, refusal: "validator" } };
   }
   plan = dualUnitize(stripFlagText(plan));
-  await logMessage(store, {
+  await logPairRow(rt, store, {
     conversationId: null,
     userId: user.id,
     role: "user",
@@ -1366,8 +2243,7 @@ export async function makePlan(rt: TutorRuntime, certRaw: string | null): Promis
     outputTokens: null,
     costMicrocents: 0,
     refusalReason: null,
-  });
-  await logMessage(store, {
+  }, {
     conversationId: null,
     userId: user.id,
     role: "assistant",
@@ -1378,7 +2254,7 @@ export async function makePlan(rt: TutorRuntime, certRaw: string | null): Promis
     outputTokens: outTok,
     costMicrocents: cost,
     refusalReason: null,
-  });
+  }, { certScope: cert, questionId: null });
   return {
     status: 200,
     body: {
@@ -1486,7 +2362,22 @@ export async function reevaluate(rt: TutorRuntime, certRaw: string | null): Prom
       outTok += result.outputTokens;
       cost += result.costMicrocents;
       const v = validateCitations(result.text, allowed);
-      if (v.ok && !containsPrediction(result.text)) reply = result.text;
+      // C4-1: an empty re-evaluation draft is not an answer — same
+      // fence, same shape (regenerate once, then the standing
+      // REFUSALS.ungrounded fallback below).
+      const empty = isEmptyServe(result.text);
+      if (empty) {
+        console.error("[tutor] empty-serve fence blocked a reeval draft: empty draft, regenerating");
+      }
+      // C6: the completeness fence extends by the same parity —
+      // a re-evaluation cut mid-word is not an answer. Same
+      // shape: block, regenerate once (this loop's standing
+      // VALIDATION note rides the retry), then the fallback.
+      const truncated = isTruncatedServe(result.text, result.stoppedAtCap);
+      if (truncated) {
+        console.error("[tutor] completeness fence blocked a reeval draft: truncated draft, regenerating");
+      }
+      if (v.ok && !empty && !truncated && !containsPrediction(result.text)) reply = result.text;
     } catch (e) {
       // S-4: was a bare catch with NO console line — parity with the
       // chat/plan provider-failure lines is required, and the feed
@@ -1500,7 +2391,7 @@ export async function reevaluate(rt: TutorRuntime, certRaw: string | null): Prom
     // S-4: the failed re-evaluation lands in the feed (success pair
     // shape) with refusalReason "provider-failure". S-5: refund via
     // the safe wrapper so it can never mask the unavailable outcome.
-    await logMessage(store, {
+    await logPairRow(rt, store, {
       conversationId: null,
       userId: user.id,
       role: "user",
@@ -1511,8 +2402,7 @@ export async function reevaluate(rt: TutorRuntime, certRaw: string | null): Prom
       outputTokens: null,
       costMicrocents: 0,
       refusalReason: null,
-    });
-    await logMessage(store, {
+    }, {
       conversationId: null,
       userId: user.id,
       role: "assistant",
@@ -1523,13 +2413,13 @@ export async function reevaluate(rt: TutorRuntime, certRaw: string | null): Prom
       outputTokens: outTok,
       costMicrocents: cost,
       refusalReason: "provider-failure",
-    });
+    }, { certScope: cert, questionId: null });
     await refundSafely("chat", store, user.id, day, "reeval provider failure");
     return unavailable();
   }
   if (reply === null) reply = REFUSALS.ungrounded;
   reply = dualUnitize(stripFlagText(reply));
-  await logMessage(store, {
+  await logPairRow(rt, store, {
     conversationId: null,
     userId: user.id,
     role: "user",
@@ -1540,8 +2430,7 @@ export async function reevaluate(rt: TutorRuntime, certRaw: string | null): Prom
     outputTokens: null,
     costMicrocents: 0,
     refusalReason: null,
-  });
-  await logMessage(store, {
+  }, {
     conversationId: null,
     userId: user.id,
     role: "assistant",
@@ -1552,7 +2441,7 @@ export async function reevaluate(rt: TutorRuntime, certRaw: string | null): Prom
     outputTokens: outTok,
     costMicrocents: cost,
     refusalReason: reply === REFUSALS.ungrounded ? "validator" : null,
-  });
+  }, { certScope: cert, questionId: null });
   return {
     status: 200,
     body: {

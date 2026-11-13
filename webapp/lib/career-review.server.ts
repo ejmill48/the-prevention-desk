@@ -184,5 +184,5 @@ export async function runResumeReview(memberText: string): Promise<ReviewOutcome
     );
     return { provider: "deterministic-rubric", findings: deterministic, dropped };
   }
-  return { provider: `anthropic:${reviewModel()}`, findings: kept, dropped };
+  return { provider: "anthropic", findings: kept, dropped };
 }

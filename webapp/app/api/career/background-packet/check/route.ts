@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getServerAccess } from "@/lib/entitlements.server";
+import { entitlementsDegradedResponse, getServerAccess } from "@/lib/entitlements.server";
 import { ownsProduct } from "@/lib/entitlements";
 import { getResumeDoc, listPracticeSubmissions } from "@/lib/career.server";
 import { getPacketDoc } from "@/lib/packet.server";
@@ -39,6 +39,8 @@ export async function POST(request: Request) {
   if (!access.user) {
     return NextResponse.json({ error: "Sign in to run the packet checks." }, { status: 401 });
   }
+  const degraded = entitlementsDegradedResponse(access);
+  if (degraded) return degraded;
   if (!ownsProduct(access.entitlements, SLUG)) {
     return NextResponse.json(
       { error: "The Background Packet Builder isn't in your library yet — nothing was checked." },

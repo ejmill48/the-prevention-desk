@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getServerAccess } from "@/lib/entitlements.server";
+import { entitlementsDegradedResponse, getServerAccess } from "@/lib/entitlements.server";
 import { getDiagnosticSession, submitDiagnosticForm } from "@/lib/diagnostic.server";
 import { sprintEndState } from "@/lib/diagnostic";
 
@@ -33,6 +33,8 @@ export async function POST(request: Request) {
   // submission grades only for an account holding a diagnostic grant
   // — and for THIS session, the session's own route grant (routes
   // never mix; a lapsed or foreign-route grant grades nothing).
+  const degraded = entitlementsDegradedResponse(access);
+  if (degraded) return degraded;
   if (!access.canDiagnostic()) {
     return NextResponse.json(
       { error: "The diagnostic is an enrolled program — this account doesn't hold a diagnostic enrolment." },

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import PrintButton from "@/components/PrintButton";
 import { CHARACTERS, KIDS_TAGLINE } from "@/lib/kids";
 
@@ -17,29 +17,19 @@ import { CHARACTERS, KIDS_TAGLINE } from "@/lib/kids";
  * no form, no network call, and no storage API in this component.
  */
 
-/* The completion date is the client's own calendar day — an outside
-   value, read through useSyncExternalStore: the server snapshot is
-   the empty label (the prerendered certificate carries a blank date
-   line, exactly as it did when the date landed via a mount effect),
-   and the client's date applies in the post-hydration re-render. The
-   read cannot live in the render path or an initializer: Next's
-   prerender forbids a current-time read in a client component. The
-   subscription never fires; the value changes only across the
-   hydration boundary. */
-function subscribeNever(): () => void {
-  return () => {};
-}
-function readDateLabel(): string {
-  return new Date().toLocaleDateString("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  });
-}
-
 export default function CompletionCertificate() {
   const [name, setName] = useState("");
-  const dateLabel = useSyncExternalStore(subscribeNever, readDateLabel, () => "");
+  const [dateLabel, setDateLabel] = useState("");
+
+  useEffect(() => {
+    setDateLabel(
+      new Date().toLocaleDateString("en-US", {
+        month: "long",
+        day: "numeric",
+        year: "numeric",
+      }),
+    );
+  }, []);
 
   return (
     <>

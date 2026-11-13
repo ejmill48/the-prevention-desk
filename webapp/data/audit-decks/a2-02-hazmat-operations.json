@@ -1,0 +1,502 @@
+[
+ {
+  "d": "HazMat Operations — Identify Potential Hazards (NFPA 470 §7.2)",
+  "q": "First on scene at a tanker rollover, you can see a FLAMMABLE (Class 3) placard but no four-digit ID number is visible from your position. Using the ERG's placard route, the guide you turn to is:",
+  "a": "Guide 127",
+  "w": "When only the placard is known, ERG 2024 directs the responder by placard class: page 7 states verbatim, 'Use GUIDE 127 for a FLAMMABLE (Class 3) placard.' Guide 128 is what the yellow index gives once UN1203 (gasoline) is actually identified — the placard-only route and the ID-number route land one guide apart, and taking the number route without a number is the error this item tests.",
+  "c": "ERG 2024, p. 7 (placard-to-guide table) — verified against the held copy, sources/erg2024-eng-web.pdf",
+  "sourceItem": "hazops-001",
+  "subject": "NFPA 470 §7.2 — Identify Potential Hazards (ERG performance)",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Identify Potential Hazards (NFPA 470 §7.2)",
+  "q": "The shipping papers for a leaking cargo tank show UN1203, gasoline. Performing the ERG lookup in order, your next step and result are:",
+  "a": "Yellow index by ID number 1203 → Guide 128",
+  "w": "With a four-digit ID number in hand, the yellow (ID-number) index is the entry point, and it returns Guide 128 for UN1203 — verified in the held ERG 2024. Guide 127 is the placard-only answer (no number known); Guide 115 belongs to UN1075 (LPG). The green/Table 1 step comes later and only for highlighted materials.",
+  "c": "ERG 2024, yellow index: '1203 128' — verified in Source Inventory (2026-10-21) against the held copy",
+  "sourceItem": "hazops-002",
+  "subject": "NFPA 470 §7.2 — Identify Potential Hazards (ERG performance)",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Identify Potential Hazards (NFPA 470 §7.2)",
+  "q": "Surveying an incident from the cold zone, the Operations-level hazard identification you build the action plan on is assembled from:",
+  "a": "Container shape and markings, labels/placards, shipping papers, and monitoring or detection information gathered from a safe distance",
+  "w": "Identifying potential hazards at the Operations level is a distance discipline: container identification, markings, papers, and any available monitoring data — exactly the behaviors the WA operations packet examines in its container-identification sheets (HMO 3–6). Hands-on container contact to read plates is technician work and an exposure, and identification cannot wait for the entry team because the plan depends on it.",
+  "c": "NFPA 470 §7.2; WA SFMO HMO packet, HMO 3–6 (Analyze the Incident — container identification), held at sources/wa-hmo-packet.pdf",
+  "sourceItem": "hazops-003",
+  "subject": "NFPA 470 §7.2 — Identify Potential Hazards",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Identify Potential Hazards (NFPA 470 §7.2)",
+  "q": "A placarded tanker has rolled onto its side in a ditch. From a safe distance with binoculars, you note liquid weeping from a fitting. Which observation belongs in the hazard identification you report?",
+  "a": "The weeping fitting and the container's orientation and damage, reported from where you stand",
+  "w": "Hazard identification at Operations is built from what can be observed without entering the problem: container condition, orientation, breach behavior, markings. Odor checks and hand contact are exposures, not observations, and identification does not end at the placard — the container's condition drives the tactic choice that follows.",
+  "c": "NFPA 470 §7.2 — Identify Potential Hazards (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-013",
+  "subject": "NFPA 470 §7.2 — Identify Potential Hazards",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Identify Potential Hazards (NFPA 470 §7.2)",
+  "q": "You have identified a material and opened its ERG guide. The guide directs you to the ERG's initial-isolation and protective-action table (the green-bordered pages). What does that table give the Operations responder?",
+  "a": "Initial isolation distances and protective-action distances keyed to spill size and day/night conditions",
+  "w": "The green pages answer one question: how far back, and how far downwind to protect, for this material at this spill size — split by small vs large spill and day vs night. Toxicology depth and cleanup method live elsewhere; the table exists so the first-arriving Operations crew can set an isolation perimeter before anything else is decided.",
+  "c": "DOT Emergency Response Guidebook — green-section structure (initial isolation / protective action table). NFPA 470 §7.2 (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-014",
+  "subject": "NFPA 470 §7.2 — Identify Potential Hazards (ERG performance)",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Identify Potential Hazards (NFPA 470 §7.2)",
+  "q": "Two containers sit in a fire-damaged warehouse bay: a pressure vessel with a rising relief-valve discharge and a drum bulging at the chime. Which hazard statement is correct?",
+  "a": "Both containers show stress behavior that must be identified and reported — a lifting relief device and a bulging drum are both container-stress warnings",
+  "w": "Container stress is itself a hazard to identify: a relief device discharging under fire exposure signals escalating pressure, and a bulging drum signals internal pressure building toward failure. 'Working as designed' ignores the trend; 'nothing until it leaks' misses the failure that the stress is announcing.",
+  "c": "NFPA 470 §7.2 — Identify Potential Hazards; IFSTA Hazardous Materials for First Responders 6e — container stress/behavior topics (verify chapter pinpoint at Eric's pass)",
+  "sourceItem": "hazops-015",
+  "subject": "NFPA 470 §7.2 — Identify Potential Hazards",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Identify Potential Hazards (NFPA 470 §7.2)",
+  "q": "A bystander video shows a vapor cloud from a rail car drifting toward a school two blocks downwind. In hazard terms, what has the video actually established?",
+  "a": "A potential exposure pathway — an airborne hazard moving toward an occupied target — that belongs in the hazard identification and drives protective-action decisions",
+  "w": "Hazard identification includes the pathway: what is moving, which way, and what it can reach. The video establishes the pathway, not the decision — protective actions are set from the ERG distances and the incident's own assessment, not from a bystander's clip alone, and a dispersing cloud says nothing about whether the release has stopped.",
+  "c": "NFPA 470 §7.2 — Identify Potential Hazards (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-016",
+  "subject": "NFPA 470 §7.2 — Identify Potential Hazards",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Identify Potential Hazards (NFPA 470 §7.2)",
+  "q": "Shipping papers name a product, but the placard on the vehicle names a different hazard class. How does the Operations responder treat the conflict?",
+  "a": "Report both, treat the identification as unconfirmed, and plan against the more protective reading until the conflict is resolved",
+  "w": "Conflicting identification sources are a hazard fact in themselves: the identification is unconfirmed, and the plan protects against the worse reading until a reliable source resolves it. Picking one source by habit can pick the wrong one; there is no 'average' hazard class.",
+  "c": "NFPA 470 §7.2 — Identify Potential Hazards (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-017",
+  "subject": "NFPA 470 §7.2 — Identify Potential Hazards",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Identify Tactics (NFPA 470 §7.3)",
+  "q": "A small spill of chlorine (UN1017) — under the ERG's small-spill threshold — is leaking outdoors at night. From ERG Table 1, the initial isolation distance in all directions is:",
+  "a": "60 m (200 ft)",
+  "w": "ERG 2024 Table 1 (p. 290) lists chlorine, UN1017, small spill: isolate 60 m (200 ft) in all directions; the protective-action distances then run 0.3 km day / 1.5 km night. The 30 m figure belongs to anhydrous ammonia's small-spill row — the neighboring row is the trap, and reading the correct row is the skill.",
+  "c": "ERG 2024, Table 1, p. 290 (UN1017 chlorine, small spill) — verified in Source Inventory (2026-10-21) against the held copy",
+  "sourceItem": "hazops-004",
+  "subject": "NFPA 470 §7.3 — Identify Tactics (ERG performance)",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Identify Tactics (NFPA 470 §7.3)",
+  "q": "Your crew is Operations-trained but holds no mission-specific product-control competency for this material. The tactic set that stays within your level is:",
+  "a": "Defensive actions from a safe distance — isolate, protect exposures, dike or dam remotely where it can be done without entering the hazard area — while technician resources are requested",
+  "w": "Tactics are chosen against competency, not enthusiasm: Operations-level action is defensive unless the responder holds the mission-specific training (PPE, product control) and the plan authorizes it. Plugging, patching, and valve work inside the hazard area are the offensive tasks that sit beyond a general Operations assignment.",
+  "c": "NFPA 470 §7.3; §9.6 (mission-specific product control boundary)",
+  "sourceItem": "hazops-005",
+  "subject": "NFPA 470 §7.3 — Identify Tactics",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Identify Tactics (NFPA 470 §7.3)",
+  "q": "A diesel spill is spreading across a parking lot toward a storm drain. Which tactic is squarely inside the Operations level?",
+  "a": "Diking and damming ahead of the drain and covering the drain — defensive control from outside the product",
+  "w": "Operations tactics are defensive: confine and control from outside the product — dike, dam, divert, cover drains. Plugging the puncture in the product is offensive/technician work, neutralization is a chemical treatment beyond the level, and flushing to a drain converts a contained spill into a waterway release.",
+  "c": "NFPA 470 §7.3 — Identify Tactics; §9.6 mission-specific boundary (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-018",
+  "subject": "NFPA 470 §7.3 — Identify Tactics",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Identify Tactics (NFPA 470 §7.3)",
+  "q": "The incident objective is to protect a waterway downhill from a spill. The crew has absorbent booms, pads, and a portable dam. What makes a tactic choice defensible at this level?",
+  "a": "It can be done from outside the product, with the PPE and training the crew actually has, and it controls the pathway to the waterway",
+  "w": "A defensible Operations tactic is judged against the level's limits: defensive position, the crew's actual PPE and training, and whether it interrupts the pathway the objective names. Speed that puts members in the product, and habit from another incident, are not criteria.",
+  "c": "NFPA 470 §7.3 — Identify Tactics (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-019",
+  "subject": "NFPA 470 §7.3 — Identify Tactics",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Identify Tactics (NFPA 470 §7.3)",
+  "q": "The ERG guide for the identified material lists fire as a potential hazard and names an extinguishing approach that is NOT recommended for this product. How does that page shape the Operations tactic set?",
+  "a": "It removes the prohibited approach from consideration and flags the fire behavior the plan must respect, before tactics are chosen",
+  "w": "The guide's hazard and response information bounds the tactic set: what it warns against comes off the table, and its stated hazards are planned around. The ERG works at every level as a reference — it never expands anyone's authorization, and it does not convert a defensive level into an offensive one.",
+  "c": "DOT Emergency Response Guidebook — guide-page structure (potential hazards / emergency response). NFPA 470 §7.3 (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-020",
+  "subject": "NFPA 470 §7.3 — Identify Tactics (ERG performance)",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Identify Tactics (NFPA 470 §7.3)",
+  "q": "Wind is carrying vapor from a leaking container across a road toward homes. Which tactic pairing fits the Operations mission?",
+  "a": "Vapor suppression from a protected position plus protective actions for the homes in the pathway",
+  "w": "The pairing works the problem from defense: suppress or disperse vapor only from positions and PPE the level supports, and protect the people in the pathway — the level's actual mission. Walking the cloud's edge in structural gear treats turnout gear as chemical protection, which it is not; positioning downwind or inside the zone puts the crew in the hazard the tactic was meant to manage.",
+  "c": "NFPA 470 §7.3 — Identify Tactics; §9.2 PPE boundary (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-021",
+  "subject": "NFPA 470 §7.3 — Identify Tactics",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Identify Tactics (NFPA 470 §7.3)",
+  "q": "A proposed tactic requires a member to reach across a pool of spilled product to place a drain cover. The IC asks whether it fits the Operations level. The correct assessment:",
+  "a": "It does not fit as proposed — the tactic puts the member in contact with the product; it must be reworked (long-handled placement, repositioned approach, or a different control) or reassigned to a level trained and equipped for contact",
+  "w": "The Operations boundary is contact with the product, not a stopwatch and not a gear exception: gloves alone do not convert a contact task into a defensive one. The tactic is reworked so the control is placed without contact, or it goes to a level whose PPE and training cover the contact.",
+  "c": "NFPA 470 §7.3 — Identify Tactics; §9.6 (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-022",
+  "subject": "NFPA 470 §7.3 — Identify Tactics",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Identify Tactics (NFPA 470 §7.3)",
+  "q": "The ERG guide for the identified material gives protective-action guidance for the surrounding area. How does the Operations crew use that page in choosing tactics?",
+  "a": "As the protection half of the tactic set: the distances shape whether the crew supports evacuation, shelter-in-place, or a defended perimeter — a decision input to command, worked alongside the crew's defensive controls",
+  "w": "The guide's protective-action guidance is an input the Operations level works with: it sizes the area to protect and frames the evacuation/shelter/perimeter choices command decides among, while the crew's own tactics stay defensive. The guide doesn't issue orders, protective actions don't end at Awareness, and fire isn't the trigger — the identified hazard is.",
+  "c": "DOT Emergency Response Guidebook — guide-page structure (public safety / protective actions). NFPA 470 §7.3 (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-023",
+  "subject": "NFPA 470 §7.3 — Identify Tactics (ERG performance)",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Identify Tactics (NFPA 470 §7.3)",
+  "q": "The plan calls for the Operations crew to set up emergency decontamination before any defensive work begins near the warm zone. Why does decon come first in the sequence?",
+  "a": "Because a member who becomes contaminated or exposed during the work must have a working decon path already standing — decon set up after an exposure is decon too late",
+  "w": "Decontamination is sequenced ahead of the work because its purpose is readiness for the exposure that hasn't happened yet: the corridor, staffing, and supplies must exist before the first member needs them. Visible soaking is the last trigger, not the first.",
+  "c": "NFPA 470 §7.3 — Identify Tactics; §7.5 (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-024",
+  "subject": "NFPA 470 §7.3 — Identify Tactics",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Action Plan Implementation (NFPA 470 §7.4)",
+  "q": "The incident action plan assigns your crew to staff the decontamination corridor and support the entry team. Before any entry work begins, your implementation steps include:",
+  "a": "Donning the assigned PPE and respiratory protection correctly and being checked, with decon staffed and ready before entry starts",
+  "w": "Implementation is sequencing: PPE donned and inspected (the WA packet's HMO 8 sheet examines exactly this don/doff discipline) and the decon corridor staffed before entry — a responder who exits contaminated to an unbuilt corridor has no plan, only a delay. Decon-after-entry reverses the order the plan exists to enforce.",
+  "c": "NFPA 470 §7.4; WA SFMO HMO packet, HMO 8 (Don/Doff PPE and Respiratory Protection), held at sources/wa-hmo-packet.pdf",
+  "sourceItem": "hazops-006",
+  "subject": "NFPA 470 §7.4 — Action Plan Implementation",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Action Plan Implementation (NFPA 470 §7.4)",
+  "q": "Implementing the action plan at a working hazmat incident, the control zones your crew establishes and enforces are:",
+  "a": "Hot (exclusion), warm (contamination reduction), and cold (support) zones, with the decon corridor in the warm zone",
+  "w": "The three-zone layout is how an action plan becomes geography: exclusion where the hazard is, contamination reduction where decon happens, and support where command and staging live. Access control at the zone boundaries is an Operations-level implementation task — it is what keeps the cold zone cold.",
+  "c": "NFPA 470 §7.4 (action plan implementation — control zones)",
+  "sourceItem": "hazops-007",
+  "subject": "NFPA 470 §7.4 — Action Plan Implementation",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Action Plan Implementation (NFPA 470 §7.4)",
+  "q": "The incident action plan assigns your crew to establish control zones. What does a correctly implemented zone setup include?",
+  "a": "Hot, warm, and cold zones marked and communicated, with the decon corridor in the warm zone and command/support functions in the cold zone",
+  "w": "Zones are physical, not diagrammatic: exclusion (hot), contamination-reduction (warm, holding the decon corridor), and support (cold) — marked, communicated, and enforced, because every PPE and decon decision keys off which zone a member is in. An informal 'stay back' has no boundary to enforce.",
+  "c": "NFPA 470 §7.4 — Action Plan Implementation (control zones) (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-025",
+  "subject": "NFPA 470 §7.4 — Action Plan Implementation",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Action Plan Implementation (NFPA 470 §7.4)",
+  "q": "Before the crew starts its assigned defensive task, the safety briefing covers the task, the PPE, the decon path, and emergency signals. A member realizes her assigned task would take her past the warm-zone line in the PPE she's wearing. What is the correct move?",
+  "a": "Stop and raise it — the plan is implemented through the briefing precisely so a mismatch between task, zone, and PPE is caught before anyone crosses a line",
+  "w": "Implementation includes the check the briefing exists for: task, zone, and PPE must match, and a member who spots a mismatch stops the line before it is crossed. Silent swaps break accountability, and 'report it afterward' reports an exposure instead of preventing one.",
+  "c": "NFPA 470 §7.4 — Action Plan Implementation; §9.2 (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-026",
+  "subject": "NFPA 470 §7.4 — Action Plan Implementation",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Action Plan Implementation (NFPA 470 §7.4)",
+  "q": "Your crew is staffing the decon corridor. A firefighter from another company walks toward the warm zone entrance without checking in. Implementing the plan means:",
+  "a": "Holding the line — zone entry runs through the plan's access control, and the corridor crew enforces it regardless of whose patch it is",
+  "w": "Access control is part of implementing the plan: nobody crosses into a controlled zone outside the plan's entry process, because accountability, PPE checks, and the decon path all depend on knowing who is in. Rank and familiarity don't waive it, and following him in doubles the problem.",
+  "c": "NFPA 470 §7.4 — Action Plan Implementation (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-027",
+  "subject": "NFPA 470 §7.4 — Action Plan Implementation",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Action Plan Implementation (NFPA 470 §7.4)",
+  "q": "The plan's defensive dike is built, but the spill's leading edge has shifted with a wind-driven rain squall and is now bypassing the dike's left end. Implementing the plan correctly means:",
+  "a": "Extending or repositioning the control and reporting the changed condition up the chain — implementation follows the incident, and a bypassed control is reported, not admired",
+  "w": "Implementation is active, not frozen: conditions that defeat a control are corrected within the crew's level and reported, because command's picture of the incident is built from those reports. Loyalty to the original placement protects the drawing, not the waterway.",
+  "c": "NFPA 470 §7.4 — Action Plan Implementation; §7.6 (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-028",
+  "subject": "NFPA 470 §7.4 — Action Plan Implementation",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Action Plan Implementation (NFPA 470 §7.4)",
+  "q": "Two Operations crews are working the same incident — one on drain protection, one building the decon corridor. What keeps the implementation coherent?",
+  "a": "A single incident action plan with assigned objectives, a common communications plan, and accountability — both crews implementing the same plan, not two plans",
+  "w": "Implementation at Operations runs inside the incident command structure: one plan, assigned objectives, shared communications, and accountability across crews. Freelancing produces uncoordinated zones, duplicated work, and members nobody is tracking.",
+  "c": "NFPA 470 §7.4 — Action Plan Implementation (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-029",
+  "subject": "NFPA 470 §7.4 — Action Plan Implementation",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Action Plan Implementation (NFPA 470 §7.4)",
+  "q": "A member assigned to a defensive task near the warm zone begins feeling dizzy and reports it. The plan's implementation requires:",
+  "a": "Moving him through decon as needed to the cold zone for medical evaluation, and reporting the change in crew capability — a member down is both a medical event and a plan event",
+  "w": "A symptomatic member is treated as an exposure until cleared: out through the decon path, evaluated in the cold zone, and reported — because the crew's capability and the plan's assignments changed with him. Keeping him in a controlled zone, in any role, keeps the exposure in the zone with him.",
+  "c": "NFPA 470 §7.4 — Action Plan Implementation; §7.5 (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-030",
+  "subject": "NFPA 470 §7.4 — Action Plan Implementation",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Action Plan Implementation (NFPA 470 §7.4)",
+  "q": "The action plan says the Operations crew will 'perform emergency decontamination for the entry team's first rotation.' What has the plan actually committed the crew to have standing?",
+  "a": "A staffed, supplied decon corridor in the warm zone, ready before the entry begins — personnel, water, solutions and containment as the plan specifies",
+  "w": "An assignment to perform emergency decon is a readiness commitment: the corridor exists, staffed and supplied, before the first entrant needs it — not improvised at the moment of exit and not outsourced to a phone call. The hose-and-bucket answer understates a life-safety function.",
+  "c": "NFPA 470 §7.4 — Action Plan Implementation; §7.5 (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-031",
+  "subject": "NFPA 470 §7.4 — Action Plan Implementation",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Emergency Decontamination (NFPA 470 §7.5)",
+  "q": "A victim is walked out of the hazard area covered in an unknown liquid. Emergency decontamination means:",
+  "a": "Immediate, rapid reduction of the contamination on the victim — getting the substance off and clothing removed as fast as conditions allow, ahead of the formal corridor process",
+  "w": "Emergency decon is defined by its clock: it is the immediate gross reduction of contamination on a victim (or responder) when waiting for the full corridor would prolong exposure. The WA operations packet examines it as its own station (HMO 7, Emergency Decontamination) precisely because it is a distinct, time-critical Operations skill, not a shortcut version of technical decon.",
+  "c": "NFPA 470 §7.5; WA SFMO HMO packet, HMO 7 (Emergency Decontamination), held at sources/wa-hmo-packet.pdf",
+  "sourceItem": "hazops-008",
+  "subject": "NFPA 470 §7.5 — Emergency Decontamination",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Emergency Decontamination (NFPA 470 §7.5)",
+  "q": "During emergency decontamination of a contaminated victim, the single fastest high-yield first step is:",
+  "a": "Removal of the victim's outer clothing, followed by flushing/washing",
+  "w": "Clothing carries the bulk of a surface contamination load, so removing it is the first and largest reduction step; flushing follows. Detergent washing before clothing removal spends the critical minutes scrubbing the reservoir instead of removing it, and evidence handling never outranks exposure reduction on a contaminated victim.",
+  "c": "NFPA 470 §7.5; WA SFMO HMO packet, HMO 7 (Emergency Decontamination)",
+  "sourceItem": "hazops-009",
+  "subject": "NFPA 470 §7.5 — Emergency Decontamination",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Emergency Decontamination (NFPA 470 §7.5)",
+  "q": "What is the defining purpose of EMERGENCY decontamination, as opposed to the technical decontamination a hazmat team runs later?",
+  "a": "To remove or reduce contamination quickly on a person whose life or health is at immediate risk — gross, fast, and life-safety driven",
+  "w": "Emergency decon exists for the person, not the paperwork or the equipment: someone contaminated and at risk gets the bulk of the contaminant off now, with the means at hand. It does not certify anyone clean, return tools to service, or wait for a perfect setup.",
+  "c": "NFPA 470 §7.5 — Emergency Decontamination (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-032",
+  "subject": "NFPA 470 §7.5 — Emergency Decontamination",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Emergency Decontamination (NFPA 470 §7.5)",
+  "q": "An ambulatory victim has a dry chemical contaminant on his clothing and skin and can follow directions. Directed from a safe distance, what emergency-decon steps give the largest contaminant reduction fastest?",
+  "a": "Remove clothing first — it carries the bulk of the contamination — then flush/shower as directed",
+  "w": "Clothing removal is the single biggest reduction step in emergency decon — the garment holds most of the contaminant — followed by flushing. Waiting for a perfect corridor delays the reduction that matters most, and sending the victim to his car spreads contamination into a clean area.",
+  "c": "NFPA 470 §7.5 — Emergency Decontamination (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-033",
+  "subject": "NFPA 470 §7.5 — Emergency Decontamination",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Emergency Decontamination (NFPA 470 §7.5)",
+  "q": "A nonambulatory victim must come through emergency decon on a litter. What governs the crew's work?",
+  "a": "Lifesaving care and contamination control together: airway and breathing first, decon worked around the care, with the corridor crew in the PPE the plan specifies",
+  "w": "Nonambulatory decon is litter work by a PPE'd crew, sequenced with care: breathing problems are treated while contamination is controlled — neither waits for the other to be finished. Clothing still comes off; skipping decon or bypassing the corridor defeats both purposes.",
+  "c": "NFPA 470 §7.5 — Emergency Decontamination (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-034",
+  "subject": "NFPA 470 §7.5 — Emergency Decontamination",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Emergency Decontamination (NFPA 470 §7.5)",
+  "q": "Decon runoff is flowing toward a low corner of the warm zone. The corridor crew's handling, in priority order, is:",
+  "a": "Life safety first — decon is not delayed for runoff — while runoff is contained or directed where feasible as part of the corridor's work",
+  "w": "Runoff control matters and is part of corridor setup, but it never outranks the person being decontaminated. Deliberately washing contamination toward a drain converts a contained problem into a waterway release.",
+  "c": "NFPA 470 §7.5 — Emergency Decontamination (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-035",
+  "subject": "NFPA 470 §7.5 — Emergency Decontamination",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Emergency Decontamination (NFPA 470 §7.5)",
+  "q": "Where does a correctly placed decon corridor sit, and what discipline does it enforce?",
+  "a": "In the warm (contamination-reduction) zone — one-way flow from the hot side to the cold side, so nothing and nobody crosses back dirty",
+  "w": "The corridor is the warm zone's whole reason: a controlled, one-way path where contamination is shed step by step before the cold zone. Placing it in either the hot or cold zone mixes the contamination it exists to control.",
+  "c": "NFPA 470 §7.5 — Emergency Decontamination (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-036",
+  "subject": "NFPA 470 §7.5 — Emergency Decontamination",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Emergency Decontamination (NFPA 470 §7.5)",
+  "q": "A member finishes a work period and passes through decon. His hand tools and meter were used in the warm zone. What happens to them?",
+  "a": "They stay on the warm side — bagged or staged for later handling — and are not carried into the cold zone with him",
+  "w": "Members exit through decon; their equipment is decontaminated or held on the dirty side for later processing — the corridor controls objects as well as people. A single hose-off is not decon, and the rule is control, not automatic disposal.",
+  "c": "NFPA 470 §7.5 — Emergency Decontamination (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-037",
+  "subject": "NFPA 470 §7.5 — Emergency Decontamination",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Progress Evaluation and Reporting (NFPA 470 §7.6)",
+  "q": "Mid-incident, the wind shifts and begins carrying vapor toward an occupied exposure that the action plan assumed was upwind-safe. Your §7.6 duty is to:",
+  "a": "Evaluate the change against the plan's objectives, report it promptly through the chain, and be ready to implement revised protective actions",
+  "w": "Progress evaluation is a live comparison — observed conditions against what the plan predicted — and its product is a report that changes decisions. A wind shift that invalidates a protective-action assumption is exactly the class of change §7.6 exists to catch and push upward immediately.",
+  "c": "NFPA 470 §7.6 (Progress Evaluation and Reporting)",
+  "sourceItem": "hazops-010",
+  "subject": "NFPA 470 §7.6 — Progress Evaluation and Reporting",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Progress Evaluation and Reporting (NFPA 470 §7.6)",
+  "q": "The plan's objective was to keep product out of the storm system. Mid-incident, your progress evaluation for command should compare:",
+  "a": "What the incident is actually doing against what the plan assumed and intends — is the objective being met, and what has changed",
+  "w": "Progress evaluation is plan-vs-reality: conditions observed, objectives met or not, and what changed — the input command uses to adjust the plan. Inventories and comparisons to other incidents don't answer the question the evaluation exists to answer.",
+  "c": "NFPA 470 §7.6 — Progress Evaluation and Reporting (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-038",
+  "subject": "NFPA 470 §7.6 — Progress Evaluation and Reporting",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Progress Evaluation and Reporting (NFPA 470 §7.6)",
+  "q": "Your crew's dike has been bypassed on one end by rising water. What does the report up the chain carry?",
+  "a": "The condition, its effect on the objective (product reaching the drain path), and what the crew has done or needs — reported when it happens, not at period's end",
+  "w": "A control failure changes the incident picture the moment it happens; the report carries condition, effect, and action/needs so command can decide with a true map. Delayed reports let the plan keep 'succeeding' on paper while the objective is lost.",
+  "c": "NFPA 470 §7.6 — Progress Evaluation and Reporting (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-039",
+  "subject": "NFPA 470 §7.6 — Progress Evaluation and Reporting",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Progress Evaluation and Reporting (NFPA 470 §7.6)",
+  "q": "After an hour, the crew's assigned control is built but the product is still migrating past it and the objective is not being met. The correct progress report is:",
+  "a": "'Objective not met — control in place but bypassed by volume; requesting resources' — an honest no-progress report is still a report, and it is the one command needs",
+  "w": "Evaluation measures outcomes against objectives, not motion against assignments. Reporting 'not met, and why, and what's needed' is exactly the information that gets the plan changed; reporting effort as progress conceals it.",
+  "c": "NFPA 470 §7.6 — Progress Evaluation and Reporting (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-040",
+  "subject": "NFPA 470 §7.6 — Progress Evaluation and Reporting",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Progress Evaluation and Reporting (NFPA 470 §7.6)",
+  "q": "A complete progress evaluation at the Operations level watches more than the product. Which set belongs in it?",
+  "a": "Product behavior, control integrity, zone discipline, PPE/decon readiness, and member condition",
+  "w": "The evaluation is of the whole operation: the hazard, the controls, the zones, the protective systems, and the people. A report that tracks the spill but misses a failing decon corridor or an exhausted crew is half an evaluation.",
+  "c": "NFPA 470 §7.6 — Progress Evaluation and Reporting (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-041",
+  "subject": "NFPA 470 §7.6 — Progress Evaluation and Reporting",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Progress Evaluation and Reporting (NFPA 470 §7.6)",
+  "q": "Why do progress reports move through the chain of command rather than crew-to-crew on the side?",
+  "a": "Because command's decisions and the incident record are built from them — one channel keeps one picture of the incident and one documented account",
+  "w": "Reports feed decisions and the record. A side channel gives two crews two pictures, leaves command deciding blind, and leaves the incident undocumented where it counts.",
+  "c": "NFPA 470 §7.6 — Progress Evaluation and Reporting (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-042",
+  "subject": "NFPA 470 §7.6 — Progress Evaluation and Reporting",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Mission-Specific: PPE (NFPA 470 §9.2)",
+  "q": "For an entry where the atmosphere is unknown and the product is a skin-absorbing toxic, the PPE ensemble the mission-specific PPE competency points to is:",
+  "a": "Level A: fully encapsulated, vapor-tight suit with SCBA",
+  "w": "Unknown atmosphere plus a skin hazard is the textbook Level A case: maximum respiratory protection inside a fully encapsulated vapor-tight suit. Structural gear is not chemical protective clothing, and an APR (Level C) is barred where the atmosphere is unknown. Pinpoint discharged by re-cite (BR-2, Oct 24, 2026), as this item's pinpointStatus records.",
+  "c": "NFPA 470 §9.2 — PPE selection, inspection, and donning/doffing discipline (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-011",
+  "subject": "NFPA 470 §9.2 — Mission-specific: PPE",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Mission-Specific: PPE (NFPA 470 §9.2)",
+  "q": "At the mission-specific level, PPE is selected based on:",
+  "a": "The identified hazard, its concentration and route of exposure, and the task — matched to the ensemble's protection, not picked by habit",
+  "w": "PPE selection is a hazard match: what it is, how much, how it gets in, and what the member must do in it. 'Highest always' sounds safe and isn't — it trades heat stress, lost dexterity, and shorter work time for protection the hazard may not require, and habit matches the last incident, not this one.",
+  "c": "NFPA 470 §9.2 — Mission-specific: PPE (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-043",
+  "subject": "NFPA 470 §9.2 — Mission-specific: PPE",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Mission-Specific: PPE (NFPA 470 §9.2)",
+  "q": "Why is structural firefighting protective clothing NOT chemical protective clothing for Operations work in a contaminated atmosphere?",
+  "a": "Because structural gear is not designed or tested to resist chemical permeation — it can absorb or pass contaminants it was never built to stop",
+  "w": "The distinction is material science, not appearance: turnout ensembles protect against heat and flame, and their materials are not permeation-tested barriers. Treating them as chemical protection puts the contaminant against the member's skin inside the suit.",
+  "c": "NFPA 470 §9.2 — Mission-specific: PPE (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-044",
+  "subject": "NFPA 470 §9.2 — Mission-specific: PPE",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Mission-Specific: PPE (NFPA 470 §9.2)",
+  "q": "A work area has an unknown atmosphere that may be oxygen-deficient and immediately dangerous. The respiratory protection for entry is:",
+  "a": "Positive-pressure SCBA — APRs are barred where the atmosphere is unknown, IDLH, or oxygen-deficient, because they depend on the air being breathable and the cartridge matching the contaminant",
+  "w": "APR limits are hard rules, not preferences: an air-purifying device supplies no oxygen and only filters what its cartridge is rated for. Unknown or IDLH air is SCBA air.",
+  "c": "NFPA 470 §9.2 — Mission-specific: PPE (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-045",
+  "subject": "NFPA 470 §9.2 — Mission-specific: PPE",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Mission-Specific: PPE (NFPA 470 §9.2)",
+  "q": "During the pre-donning inspection and buddy check, a member finds a cracked facepiece lens and a low PASS battery on the ensemble he's handed. The correct disposition:",
+  "a": "The ensemble is out of service for this work — defective PPE is not worn into a contaminated area; the defect is reported and a serviceable ensemble issued",
+  "w": "The inspection exists to find exactly this before the atmosphere does. PPE with a compromised seal or a dead alarm is a failed control, and 'the task is short' is how failed controls get worn.",
+  "c": "NFPA 470 §9.2 — Mission-specific: PPE (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-046",
+  "subject": "NFPA 470 §9.2 — Mission-specific: PPE",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Mission-Specific: PPE (NFPA 470 §9.2)",
+  "q": "A crew is working a long incident in chemical PPE on a hot day. Which practice belongs to the mission-specific PPE discipline?",
+  "a": "Monitored work/rest cycles with rehab — hydration, vitals as the plan requires, and rotation — because the ensemble that protects the member also traps his heat",
+  "w": "Heat stress is the predictable injury of PPE work: the plan builds in monitoring, rest, and rehab as part of wearing the suit. Self-paced breaks and partial doffing in the warm zone both break the system that keeps members working safely.",
+  "c": "NFPA 470 §9.2 — Mission-specific: PPE (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-047",
+  "subject": "NFPA 470 §9.2 — Mission-specific: PPE",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Mission-Specific: Product Control (NFPA 470 §9.6)",
+  "q": "A diesel spill is running toward a storm drain. A defensive product-control action available to Operations responders, performed from outside the hazard area, is:",
+  "a": "Building a dike or diversion dam with absorbent or soil ahead of the flow to keep product out of the drain",
+  "w": "Product control at the defensive end is about position, not contact: diking, damming, and diverting ahead of the flow — the WA packet's HMO 11 station (Defensive Control Measures) examines exactly this family. Washing product into a waterway converts a containable spill into a water contamination incident; entry into the pool and ignition are outside the defensive mission.",
+  "c": "NFPA 470 §9.6; WA SFMO HMO packet, HMO 11 (Defensive Control Measures), held at sources/wa-hmo-packet.pdf",
+  "sourceItem": "hazops-012",
+  "subject": "NFPA 470 §9.6 — Mission-specific: Product Control",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Mission-Specific: Product Control (NFPA 470 §9.6)",
+  "q": "Which set is DEFENSIVE product control — the mission-specific work of the Operations level?",
+  "a": "Confining and controlling without contact: diking, damming, diverting, and retaining the product and its runoff",
+  "w": "Product control at this level is done at a distance from the product: earth, booms, dams, and diversion shape where the product goes without hands on the container. Plugging, patching, transferring, and neutralizing are contact or treatment work beyond the defensive mission.",
+  "c": "NFPA 470 §9.6 — Mission-specific: Product Control (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-048",
+  "subject": "NFPA 470 §9.6 — Mission-specific: Product Control",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Mission-Specific: Product Control (NFPA 470 §9.6)",
+  "q": "A spilled product floats on water and is moving down a shallow ditch toward a culvert. Which dam serves the control?",
+  "a": "An underflow dam — the barrier holds the floating product at the surface while water passes beneath it",
+  "w": "Dam choice follows the product's behavior in water: floaters are held at the surface by an underflow dam (water exits underneath); sinkers are settled behind an overflow dam. A full plug ignores flow and can fail the whole control when water backs up and overtops it.",
+  "c": "NFPA 470 §9.6 — Mission-specific: Product Control (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-049",
+  "subject": "NFPA 470 §9.6 — Mission-specific: Product Control",
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "d": "HazMat Operations — Mission-Specific: Product Control (NFPA 470 §9.6)",
+  "q": "Foam is applied to a flammable-liquid pool as a product-control measure. What has the foam actually been asked to do — and what has it NOT done?",
+  "a": "Formed a vapor-suppressing blanket over the pool — it controls vapor release; it is not neutralization, and a broken or incompatible blanket means the vapors are back",
+  "w": "Foam's product-control job is the blanket: hold vapors down so the pool's hazard shrinks while control proceeds. It doesn't change the fuel's chemistry, it fails when it breaks down or is incompatible, and a blanketed pool is still a pool of fuel.",
+  "c": "NFPA 470 §9.6 — Mission-specific: Product Control (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))",
+  "sourceItem": "hazops-050",
+  "subject": "NFPA 470 §9.6 — Mission-specific: Product Control",
+  "reviewStatus": "eric-approved"
+ }
+]

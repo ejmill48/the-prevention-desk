@@ -3,7 +3,9 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getServerAccess } from "@/lib/entitlements.server";
+import { EntitlementsDegradedGate } from "@/components/EntitlementsDegradedNotice";
 import OrientationStamp from "@/components/OrientationStamp";
+import EnrolledProgramRefusal from "@/components/EnrolledProgramRefusal";
 import IdentificationPractice from "@/components/IdentificationPractice";
 
 /**
@@ -34,6 +36,9 @@ export default function OrientationPage() {
         live, then your book&apos;s layout, then the exam itself — what it is and what test
         day holds — and only then the reps.
       </p>
+      <Suspense fallback={null}>
+        <EntitlementsDegradedGate />
+      </Suspense>
       <Suspense fallback={<p>Checking your sign-in…</p>}>
         <OrientationGate />
       </Suspense>
@@ -61,8 +66,7 @@ async function OrientationGate() {
   // enrolment does not open the 2021 module, and vice versa).
   if (!access.canDiagnostic(2021)) {
     return (
-      <div className="card">
-        <h2>The Readiness Check is an enrolled program</h2>
+      <EnrolledProgramRefusal>
         <p>
           Early Training is part of the Fire Inspector I Readiness Check — 66 Sprint,
           which enrols through the pilot path: department cohorts and individual seats
@@ -70,12 +74,7 @@ async function OrientationGate() {
           the 2021 route&rsquo;s. This account doesn&rsquo;t hold a 2021-route diagnostic
           enrolment.
         </p>
-        <p>
-          If your cohort or seat was issued to a different email, sign in with that
-          account. If you believe a seat was issued to this one, contact the Desk at{" "}
-          <a href="mailto:HereToHelp@thepreventiondesk.com">HereToHelp@thepreventiondesk.com</a>.
-        </p>
-      </div>
+      </EnrolledProgramRefusal>
     );
   }
   return (

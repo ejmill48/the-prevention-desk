@@ -47,9 +47,7 @@ export default function GetHiredDashboardPage() {
     } catch { /* the door copy below still teaches the game */ }
   }, []);
 
-  // The async IIFE is the effect's fetch-trigger shape: the loader is
-  // invoked at this same instant, and its own body carries the awaits.
-  useEffect(() => { if (user) void (async () => { await load(); })(); }, [user, load]);
+  useEffect(() => { if (user) void load(); }, [user, load]);
 
   if (!ready) return (<section><h1>🎯 Get Hired — PRACTICE</h1><p className="lede">Stand by — loading your account…</p></section>);
 

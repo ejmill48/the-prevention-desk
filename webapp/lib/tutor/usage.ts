@@ -38,13 +38,14 @@ const BUNDLE_CERTS: Record<string, CertSlug[]> = {
   "guides-bundle": ["fi1", "fi2"],
   "systems-bundle": ["fi1", "fi2"],
   "career-track": ["fi1", "fi2"],
-  // CFI held out of All-Access's tutor scope until the re-base flip
-  // (Review 002 Decision 1, Oct 26, 2026) — the same coverage fence
-  // as lib/library.ts ALL_ACCESS_PACKET_SLUGS and lib/entitlements.ts
-  // canAccessSystem: a paid bundle must not ground the tutor in the
-  // CFI bank while CFI is non-orderable. The flip restores the full
-  // CERT_ORDER spread in the same stroke.
-  "all-access": CERT_ORDER.filter((c) => c !== "cfi"),
+  // CFI stood held out of All-Access's tutor scope while the sale
+  // fence stood (Review 002 Decision 1, Oct 26, 2026) — the same
+  // coverage fence as lib/library.ts ALL_ACCESS_PACKET_SLUGS and
+  // lib/entitlements.ts canAccessSystem: a paid bundle did not
+  // ground the tutor in the CFI bank while CFI was non-orderable.
+  // The flip (Nov 9, 2026) restored the full CERT_ORDER spread in
+  // the same stroke.
+  "all-access": [...CERT_ORDER],
   sprint: ["fi2"],
 };
 
@@ -89,16 +90,21 @@ export function resolveScope(access: ServerAccess): TutorScope {
 /**
  * The two Dispatch scopes, read off the SAME scope resolution every
  * Dispatch request goes through (Eric's site-help ruling, Oct 21,
- * 2026, 15:14 PDT, as amended 15:17 PDT):
+ * 2026, 15:14 PDT, as amended 15:17 PDT; the STUDY limb superseded
+ * by Eric's ruling of Nov 3, 2026):
  *
  *  - SITE-HELP (navigation, answered from the site map only) is open
  *    to every signed-in member — free included. A free member is
- *    greeted, not refused (the greeting/decline scripts live in
- *    guard.ts).
- *  - STUDY help stays members-only in the paid sense: packet owners
- *    and PLUS. A free member asking a study question is declined
- *    server-side with the greeting's framing — a door with a
- *    welcome, not a wall.
+ *    greeted, not refused (the greeting scripts live in guard.ts).
+ *  - STUDY help was members-only in the paid sense under the Oct 21
+ *    ruling (packet owners and PLUS; a free member asking a study
+ *    question was declined server-side). SINCE NOV 3, 2026 the free
+ *    signed-in tier is a STUDY LANE: study questions are answered
+ *    from the verified corpus within the tier's 25/day cap (the
+ *    grounding depth stays ownership-based — depthFor below — so a
+ *    free member's study answers ground at sample depth, the same
+ *    depth PLUS reads on a cert it does not own). Only the visitor
+ *    (anonymous) tier remains outside the study scope.
  *
  * Both predicates are pure reads of TutorScope — no caller-supplied
  * flag can widen either one.
@@ -108,7 +114,7 @@ export function siteHelpEntitled(scope: TutorScope): boolean {
 }
 
 export function studyEntitled(scope: TutorScope): boolean {
-  return scope.tier === "owner" || scope.tier === "plus";
+  return scope.tier !== "visitor";
 }
 
 /**
@@ -177,6 +183,40 @@ export async function budgetExceeded(
     ? await store.sumCostBetweenForUsers(fromIso, toIso, evalIds)
     : 0;
   return spent - evalSpent >= budgetMicro;
+}
+
+/**
+ * F-3 per-user cost read (Oct 29, 2026 — the build limb Review 002's
+ * F-4 metering finding named, carried as the stand-up sequence's
+ * per-user limb): what the tutor has spent on ONE named user this PT
+ * month, in cost_microcents. budgetExceeded above answers "what did
+ * everyone cost" against the pool; this answers "what did THIS
+ * profile cost" — the read the eval and oversight surfaces were
+ * missing (per-profile run accounting, the eval $15 line's eventual
+ * cap check, any single student's cost question).
+ *
+ * Placement: here, beside the pool read, because this module owns the
+ * budget window (ptMonthRange) and every budget consumer already
+ * reads through this seam. The ledger query beneath it is the
+ * store's per-profile read (store.ts sumCostBetweenForUser, the
+ * singular form of the F-3 set read). Meter discipline is S-5's,
+ * unchanged: a failing read throws TutorMeterError and propagates —
+ * no caller ever sees a partial figure presented as a total.
+ *
+ * This read moves no cap and no gate behavior: the $50 shared pool
+ * stands as the test-phase cap (seat adjudication, Oct 29, 2026),
+ * and F-2's eval-side $15 cap CHECK remains the sitting's activation
+ * act — this is the read that check will stand on.
+ */
+export async function userCostMicrocents(
+  store: {
+    sumCostBetweenForUser(fromIso: string, toIso: string, userId: string): Promise<number>;
+  },
+  userId: string,
+  now: Date = new Date(),
+): Promise<number> {
+  const { fromIso, toIso } = ptMonthRange(now);
+  return store.sumCostBetweenForUser(fromIso, toIso, userId);
 }
 
 // ---------- The Desk's day: America/Los_Angeles (spec §2.6) ----------

@@ -4,8 +4,9 @@ import RefundShortForm from "@/components/RefundShortForm";
 
 /**
  * How crew seats are assigned (CP-6) — the post-purchase seat mechanics
- * in writing: the roster, activation on cleared payment, what the
- * officer sees, what members see, and the unused-seat refund pointer.
+ * in writing: the roster, activation at first sign-in (purchase-order
+ * seats activate when the payment clears), what the officer sees, what
+ * members see, and the unused-seat refund pointer.
  * Describes the Bureau Bridge reality only (team-run setup, activation
  * confirmation, whitelist-bounded rollup reports) — no Bureau Plan
  * price, no console/dashboard promises. Mirrors the static site's
@@ -17,17 +18,17 @@ export const metadata: Metadata = {
   alternates: { canonical: "/seat-assignment" },
   openGraph: {
     title: "How Crew Seats Are Assigned — The Prevention Desk",
-    description: "How Prevention Desk crew seats are assigned after purchase: the roster, activation on cleared payment, what the officer sees, what members see, and the unused-seat refund terms.",
+    description: "How Prevention Desk crew seats are assigned after purchase: the roster, activation at first sign-in (purchase-order seats activate when the payment clears), what the officer sees, what members see, and the unused-seat refund terms.",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "How Crew Seats Are Assigned — The Prevention Desk" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "How Crew Seats Are Assigned — The Prevention Desk",
-    description: "How Prevention Desk crew seats are assigned after purchase: the roster, activation on cleared payment, what the officer sees, what members see, and the unused-seat refund terms.",
+    description: "How Prevention Desk crew seats are assigned after purchase: the roster, activation at first sign-in (purchase-order seats activate when the payment clears), what the officer sees, what members see, and the unused-seat refund terms.",
     images: ["/og-image.png"],
   },
   description:
-    "How Prevention Desk crew seats are assigned after purchase: the roster, activation on cleared payment, what the officer sees, what members see, and the unused-seat refund terms.",
+    "How Prevention Desk crew seats are assigned after purchase: the roster, activation at first sign-in (purchase-order seats activate when the payment clears), what the officer sees, what members see, and the unused-seat refund terms.",
 };
 
 export default function SeatAssignmentPage() {
@@ -35,11 +36,17 @@ export default function SeatAssignmentPage() {
     <section>
       <nav aria-label="Breadcrumb">
         <p style={{ color: "var(--slate)", fontSize: ".9rem" }}>
-          <Link href="/officers">For Officers & Departments</Link> ›{" "}
+          {/* DEPARTMENTS DOORS CONFORM (pair settlement, Oct 30,
+              2026): the breadcrumb's departments door pointed at
+              /officers, which 308s into the Training Division
+              console's lock. Public departments doors door to the
+              offer face (/departments) — the face this page's own
+              path starts from. Label unchanged. */}
+          <Link href="/departments">Officers &amp; Departments</Link> ›{" "}
           <span aria-current="page">How crew seats are assigned</span>
         </p>
       </nav>
-      <p className="eyebrow">👥 For Officers &amp; Departments</p>
+      <p className="eyebrow">👥 Officers &amp; Departments</p>
       <h1 style={{ fontSize: "2.2rem", margin: "8px 0 10px" }}>The Riding List</h1>
       <p className="lede" style={{ marginBottom: 20 }}>
         You bought seats for your crew. This page is the whole sequence in writing — how a
@@ -79,11 +86,12 @@ export default function SeatAssignmentPage() {
         </article>
         <article className="card">
           <span className="status">Step 3</span>
-          <h3>Payment clears</h3>
+          <h3>First sign-in</h3>
           <p>
             On the card path, that is the purchase itself. On the invoice path, a purchase
-            order reserves your roster — and seats activate when payment clears, never
-            before.
+            order reserves your roster: the member accepts their seat when they sign in,
+            and the seat activates when the payment clears and the Desk records it —
+            never before.
           </p>
         </article>
         <article className="card">
@@ -109,7 +117,7 @@ export default function SeatAssignmentPage() {
       <h2 style={{ margin: "26px 0 14px" }}>What you see</h2>
       <p style={{ maxWidth: 680, marginBottom: 14 }}>
         The activation confirmation when your roster goes live, and a{" "}
-        <b>cohort progress report</b> — monthly, and on request. The report is a dated
+        <b>cohort progress report</b> — weekly, and on request. The report is a dated
         snapshot, never a live feed, and it carries a short, fixed field list — the same
         list your members are given at setup:
       </p>
@@ -132,7 +140,7 @@ export default function SeatAssignmentPage() {
         </p>
       </div>
       <p style={{ maxWidth: 680, marginBottom: 20 }}>
-        <b>Never in a report, at any tier:</b> anything from the AI tutor,
+        <b>Never in a report, at any tier:</b> anything from Talk to Dispatch,
         question-by-question answers, study time or login counts, streaks, rankings or
         comparisons between members — and anything a member buys or studies on their own,
         outside this seat.
@@ -163,15 +171,13 @@ export default function SeatAssignmentPage() {
 
       <div className="card" style={{ marginBottom: 20 }}>
         <h3>Unused seats and refunds</h3>
-        <p>
-          <RefundShortForm />
-        </p>
+        <RefundShortForm />
       </div>
 
       <p style={{ color: "var(--slate)" }}>
         For your approval file: <Link href="/one-pager">the one-pager</Link> — what the Desk
         is, every price, and the refund policy on a single printable page. Crew packs and
-        checkout: <Link href="/products#crew">Products — For departments &amp; academies</Link>.
+        checkout: <Link href="/store/department#crew">Products — For departments &amp; academies</Link>.
         Questions: HereToHelp@thepreventiondesk.com.
       </p>
     </section>

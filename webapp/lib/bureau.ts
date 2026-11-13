@@ -41,6 +41,28 @@ import type {
  * behind app/api/bureau/admin — the seam route above stays the one
  * READ route; admin is the one WRITE route. No rendered surface is
  * added by Stage 2 (the console's first rendered surface is Stage 4).
+ *
+ * Stage 3 (Oct 27, 2026) extends this module with cohort assignment:
+ * group evaluation (C-III-2), cohort formation, the Class Pass
+ * variant, C-II-2 document ingestion + the content-slotting
+ * projection (projectMemberContent — machinery, rendered nowhere),
+ * and C-III-3 session machinery (sessionCompleteness below).
+ *
+ * Stage 4 (Oct 27, 2026) adds the RENDERING machinery at the bottom
+ * of this module: the D4 dashboard row ordering (actionable rows
+ * first), the member mirror's officer-visibility state (Stage 1
+ * panel condition A-N8 — discharged here as a pure function the
+ * mirror surface renders), and the real Desk catalog wired as
+ * content-projection descriptors (deskContentItems — Stage 3's
+ * NOT-TESTED-4 wiring). Stage 4 renders the SIGNED SIX fields only,
+ * at FIELD_LIST_VERSION (fieldlist_v2): the F-1 flip to v3 is a
+ * Stage 6 re-consent event, never a constant edit, and no v3 datum
+ * is rendered here. The records limbs (C-I-2 ledger · C-I-3
+ * credentials · C-I-5 signoff capture) are NOT in this stage's
+ * shapes: they stand gated in full on the C-I-1 records data-model
+ * design pass, which is unfiled (Stage 3 Audit A3-N4 — C-I-1
+ * inherits Stage 3's keyed completion rows as an input constraint;
+ * Stage 3/4 machinery is not C-I-1 progress).
  */
 
 /* ── field list (consent-as-data, Scope §3.1) ─────────────────────── */
@@ -828,15 +850,46 @@ export function emptySnapshot(): BureauSnapshot {
  */
 export function rowCoversMode(slug: string, mode: GradeMode, cert: CertSlug): boolean {
   if (mode === "sample" || mode === "simtaste") return false;
+  // PLUS-carrying rows, by the predicate's one composition
+  // (isPlusCarryingSlug): a PLUS term — and the Training Division
+  // membership, which CONTAINS PLUS (charter A-13). The membership
+  // row tags exactly as a PLUS row tags on the seat's settlement
+  // (Nov 1, 2026); this mirror carried no TD arm before it.
+  const plusCarrying =
+    productBySlug(slug)?.kind === "plus_term" ||
+    productBySlug(slug)?.kind === "td_membership";
   if (mode === "sim" || mode === "cite") {
-    return slug === "all-access" || productBySlug(slug)?.kind === "plus_term";
+    return slug === "all-access" || plusCarrying;
   }
   // mode === "system"
   if (slug === `${cert}-system` || slug === `${cert}-system-upgrade`) return true;
+  // The Gauge Owner Completion opens the system in the predicate
+  // (canAccessSystem's gauge-upgrade clause): a completed upgrade
+  // tags like the ownership it completes into. The mirror first
+  // carried the clause for FF-I alone — the gauge-completion row
+  // of record (FF1_SYSTEM_DIRECT_SLUGS names ff1-gauge-upgrade
+  // alone) — on the seat's settlement (Nov 1, 2026); the seat's
+  // disposition later the same day EXTENDS the clause to every
+  // track where the Gauge is sold (GAUGE_TRACKS: ff1 · ff2 · emt ·
+  // fi1 · fi2 — CFI carries no Gauge line and no such row), in the
+  // predicate's own general construction.
+  if (slug === `${cert}-gauge-upgrade`) return true;
   if (slug === `${cert}-exam-room-kit`) return true;
   if (slug === "all-access") return true;
-  if (productBySlug(slug)?.kind === "plus_term") return true;
-  if ((cert === "fi1" || cert === "fi2") && (slug === "systems-bundle" || slug === "career-track")) {
+  // The CFI sale fence scopes the predicate's PLUS clause
+  // (isSystemMembershipFenced, at canAccessSystem's head: PLUS
+  // opens no CFI Exam System pre-flip); this PLUS-carrying clause
+  // conforms to it on the seat's settlement (Nov 1, 2026). The
+  // sim/cite arm above is canAccessSim's decomposition and carries
+  // no fence, exactly as its predicate does not.
+  if (cert !== "cfi" && plusCarrying) return true;
+  // The bundles' scope mirrors canAccessSystem's: FI-I/FI-II as sold,
+  // plus FF-I on Eric's fence-frame widening (Nov 1, 2026), extended to
+  // this tagging mirror by his Q-3 ruling the same day.
+  if (
+    (cert === "fi1" || cert === "fi2" || cert === "ff1") &&
+    (slug === "systems-bundle" || slug === "career-track")
+  ) {
     return true;
   }
   if (
@@ -1538,14 +1591,12 @@ export function resolveTitleToCert(title: string): CertSlug | null {
     const product = PRODUCTS.find((pr) => pr.slug === `${cert}-system`);
     if (product && norm(product.name) === wanted) hits.push(cert);
   }
-  // The CFI desk's product name is the pre-rebase label ("NFPA
-  // CFI-I — Exam System", lib/certs.ts CFI_PRE_REBASE_LABEL era)
-  // while the credential's name of record — the title a roster
-  // carries — is "NFPA Certified Fire Inspector". Both resolve;
-  // the alias dies with the re-base flip that renames the desk.
-  if (wanted === "nfpa certified fire inspector" && !hits.includes("cfi")) {
-    hits.push("cfi");
-  }
+  // The CFI desk's product name carried the interim pre-rebase
+  // label until the flip; since the naming conform (Nov 9, 2026)
+  // the product name IS the credential's name of record ("NFPA
+  // Certified Fire Inspector"), so a roster title in that name
+  // resolves through the product match above — the alias the flip
+  // retired stood here.
   return hits.length === 1 ? hits[0] : null;
 }
 
@@ -2302,4 +2353,157 @@ export function sessionCompleteness(input: {
     completionWithoutPresence: [...completedIds].filter((id) => absentIds.has(id)),
     closable: input.session.status === "open" && unmarkedSeatIds.length === 0,
   };
+}
+
+/* ══ Stage 4 — rendering machinery (Oct 27, 2026) ═══════════════════
+ *
+ * The console's first rendered surfaces (app/bureau/*) consume the
+ * seam reads of Stages 1–3. This section holds the pure decisions
+ * those surfaces render: which rows lead the officer dashboard (D4:
+ * actionable rows first), what the member's mirror must SAY about
+ * their officer-visibility state (A-N8), and the Desk catalog as
+ * content-projection descriptors (the Stage 3 wiring debt). No new
+ * reporting fact is computed here — every number a Stage 4 surface
+ * prints was computed by readCohort / readMemberMirrorRow /
+ * projectMemberContent under their own gates.
+ */
+
+/** The D4 dashboard order (Business Case Assessment D4, via the
+ *  Build Plan §3 Stage 4): actionable rows first. A row is
+ *  actionable when the TO can still change its outcome:
+ *    1. seats not yet activated (assigned — activation is the act);
+ *    2. activated members with no measured run yet (Desk Check
+ *       "No runs yet" — the measured round is the act);
+ *    3. measured members, stalest activity first (the member who
+ *       has been quiet longest leads), name as the tie-break.
+ *  Pure and non-mutating: the input array is the seam's; the
+ *  dashboard's order is a presentation decision, never a fact. */
+export function orderDashboardRows(rows: BureauNamedRow[]): BureauNamedRow[] {
+  const group = (r: BureauNamedRow): number => {
+    if (r.activationStatus !== "activated") return 0;
+    if (r.deskCheck === "No runs yet") return 1;
+    return 2;
+  };
+  return [...rows].sort((a, b) => {
+    const g = group(a) - group(b);
+    if (g !== 0) return g;
+    if (group(a) === 2) {
+      const la = a.lastActiveDate ?? "";
+      const lb = b.lastActiveDate ?? "";
+      if (la !== lb) return la < lb ? -1 : 1;
+    }
+    return a.memberName.localeCompare(b.memberName);
+  });
+}
+
+/** A-N8 (Stage 1 Panel condition, carried by Stages 2–3, CHARGED
+ *  to Stage 4): the member's mirror must STATE the member's
+ *  officer-visibility state — including the aggregate-only case —
+ *  and, under v2+, which runs counted. This function decides the
+ *  state from the same facts the seam's consent join reads, so the
+ *  statement can never promise visibility the join does not grant:
+ *    · "named" — an ACTIVE consent record at FIELD_LIST_VERSION
+ *      stands for this seat and the org is not paused: the officer
+ *      read carries this member's six-field row, and the runs that
+ *      count toward it are THIS SEAT's seat-tagged runs on the
+ *      title only (the v2 statement the condition requires).
+ *    · "aggregate_only" — the seat is activated but no active
+ *      consent at the current version stands (never accepted,
+ *      left, or superseded): officers see cohort counts only; no
+ *      named row exists for this member.
+ *    · "paused" — the org's consent-incident pause stands: named
+ *      reporting is halted regardless of consent; counts only.
+ *    · "not_activated" — the seat is not activated yet; there is
+ *      no row to see at any tier.
+ *    · "closed" — the seat is revoked / refunded / left: closed
+ *      seats project nothing.
+ *  The state is a VISIBILITY fact about the officer read. The
+ *  member's own mirror row is unaffected by it (the mirror is the
+ *  member reading their own data — readMemberMirrorRow). */
+export type MirrorVisibilityState =
+  | "named"
+  | "aggregate_only"
+  | "paused"
+  | "not_activated"
+  | "closed";
+
+export interface MirrorVisibility {
+  state: MirrorVisibilityState;
+  /** True exactly when the officer named-tier read can carry this
+   *  member's row (state "named"). */
+  officerSeesNamedRow: boolean;
+  /** The run set that counts toward the row under fieldlist_v2 —
+   *  stated so the mirror can say WHICH runs counted (A-N8's
+   *  second limb). A constant of the version, not a per-member
+   *  fact: this seat's seat-tagged runs on the seat's title. */
+  countedRunsBasis: "seat_tagged_title_runs";
+  /** The consent version the named state was joined at — null in
+   *  every non-named state. */
+  consentVersion: string | null;
+}
+
+export function mirrorVisibility(input: {
+  seat: BureauSeat;
+  consents: BureauConsentRecord[];
+  org: BureauOrg;
+}): MirrorVisibility {
+  const base = {
+    officerSeesNamedRow: false,
+    countedRunsBasis: "seat_tagged_title_runs" as const,
+    consentVersion: null as string | null,
+  };
+  const { seat, org } = input;
+  if (seat.status === "revoked" || seat.status === "refunded") {
+    return { ...base, state: "closed" };
+  }
+  if (org.paused) return { ...base, state: "paused" };
+  if (seat.status !== "activated") return { ...base, state: "not_activated" };
+  const active = input.consents.find(
+    (c) =>
+      c.seatId === seat.id &&
+      c.memberUserId === seat.memberUserId &&
+      c.status === "active" &&
+      c.fieldListVersion === FIELD_LIST_VERSION,
+  );
+  if (!active) return { ...base, state: "aggregate_only" };
+  return {
+    state: "named",
+    officerSeesNamedRow: true,
+    countedRunsBasis: "seat_tagged_title_runs",
+    consentVersion: active.fieldListVersion,
+  };
+}
+
+/** The Desk catalog as content-projection descriptors (Stage 3
+ *  audit NOT-TESTED-4: "real Desk catalog through the projection —
+ *  Stage 4 wires it"). The content lanes own the catalog; this is
+ *  the wiring: each cert's Study Guide and Exam System (the two
+ *  content-bearing packet forms) become one descriptor, keyed by
+ *  the cert's code basis of record — family + edition transcribed
+ *  from the estate's standards (ICC FI-I/II: 2021 IFC · NFPA CFI:
+ *  NFPA 1030 (2024) · FF-I/II: NFPA 1010 (2024)). The EMT desk
+ *  carries edition null: the NREMT basis makes no code-edition
+ *  claim, so its items are not edition-keyed (the projection's own
+ *  semantics: edition null = no edition claim). Upgrade variants,
+ *  bundles, and non-content products are offers, not slottable
+ *  content, and never become descriptors. Deterministic order (the
+ *  projection sorts again internally). */
+export const CERT_CODE_BASIS: Record<CertSlug, { family: string; edition: string | null }> = {
+  fi1: { family: "IFC", edition: "2021" },
+  fi2: { family: "IFC", edition: "2021" },
+  cfi: { family: "NFPA 1030", edition: "2024" },
+  ff1: { family: "NFPA 1010", edition: "2024" },
+  ff2: { family: "NFPA 1010", edition: "2024" },
+  emt: { family: "NREMT", edition: null },
+};
+
+export function deskContentItems(): BureauContentItem[] {
+  const items: BureauContentItem[] = [];
+  for (const p of PRODUCTS) {
+    if (!p.cert) continue;
+    if (p.slug !== `${p.cert}-guide` && p.slug !== `${p.cert}-system`) continue;
+    const basis = CERT_CODE_BASIS[p.cert];
+    items.push({ id: p.slug, title: p.name, family: basis.family, edition: basis.edition });
+  }
+  return items.sort((a, b) => (a.id < b.id ? -1 : 1));
 }

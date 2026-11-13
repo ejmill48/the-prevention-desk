@@ -62,15 +62,15 @@ export default function WellbeingW4Draft() {
       <nav aria-label="Breadcrumb">
         <p style={{ color: "var(--slate)", fontSize: ".9rem" }}>
           <Link href="/profession">The Profession</Link> ›{" "}
-          <Link href="/profession/wellbeing">Mental Health Briefing</Link> ›{" "}
+          <Link href="/profession/wellbeing">Mental Health Debriefing</Link> ›{" "}
           <span aria-current="page">Support Systems</span>
         </p>
       </nav>
 
       {/* Corner tab row — the three live tabs only, as built. The
           future Support Systems tab is NOT added here (see header). */}
-      <nav className="tabs" aria-label="Mental Health Briefing — pages">
-        <Link className="tab" href="/profession/wellbeing">Mental Health Briefing</Link>
+      <nav className="tabs" aria-label="Mental Health Debriefing — pages">
+        <Link className="tab" href="/profession/wellbeing">Mental Health Debriefing</Link>
         <Link className="tab" href="/profession/wellbeing/help-now">Help Now</Link>
         <Link className="tab" href="/profession/wellbeing/resources">Resources</Link>
       </nav>

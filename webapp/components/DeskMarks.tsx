@@ -191,7 +191,7 @@ export default function DeskMarks({
       return {
         id,
         name: domainMarkName(domain),
-        caption: "Domain at the Tool Roll mastery line — 75% across 10+ questions.",
+        caption: "Domain at the Tool Roll mark — 75% across 10+ questions.",
         earnedOn: earned[id] ?? null,
         accent: certAccent,
         cut: cert === "emt" ? ("pulse" as const) : ("tools" as const),

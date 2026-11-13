@@ -907,5 +907,1265 @@
   "flagged": false,
   "reviewStatus": "eric-approved",
   "greyFlag": "⚠ GREY — Scenario item applying incident-communications doctrine to an unwritten fact pattern (authored scene); department mayday procedures vary and none is keyed. Eric's individual accuracy pass is the gate."
+ },
+ {
+  "answerIndex": 1,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 1 (apparatus safety)",
+  "domain": "Apparatus Checks, Maintenance, Safety & Driving",
+  "explanation": "Steering is the one system whose failure at speed leaves the operator no recovery: a linkage that separates or a box that locks gives no braking or evasive option. Play in the steering is therefore a safety defect of the same class as the failed tire — out of service and into the repair process — not a wear note to trend, and not a station adjustment: steering work is shop work, verified by the shop before the apparatus carries a crew again.",
+  "flagged": false,
+  "id": "do-051",
+  "options": [
+   "Note the play on the check sheet and monitor it across the week, since steering wear develops gradually and rarely changes suddenly",
+   "Place the apparatus out of service and report the defect for repair, because a steering failure at road speed cannot be controlled once it lets go",
+   "Tighten the steering linkage at the station to take up the play and return the apparatus to service once the wheel feels firm again, with a short drive around the block afterward taken as proof the adjustment held",
+   "Keep the apparatus in service at reduced response speeds until the next scheduled shop visit takes up the adjustment"
+  ],
+  "reviewStatus": "authored — D/O-G1 Thin-Bank Growth Batch 1",
+  "stem": "At the morning check, the driver/operator finds free play in the steering — the wheel turns noticeably before the steer tires begin to respond. The correct disposition is to:",
+  "subsection": "Apparatus safety"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 1 (apparatus checks)",
+  "domain": "Apparatus Checks, Maintenance, Safety & Driving",
+  "explanation": "The apparatus that comes back is not the apparatus that left: it has burned fuel and fluids, worked its pump, and taken road and scene wear. The return check closes that loop — leaks weep after shutdown, compartments come back short, and damage is easiest to attribute and repair while the run is fresh. Written up at return, the findings become the next crew's starting knowledge and the shop's work order; left to the next check, they become the next crew's emergency.",
+  "flagged": false,
+  "id": "do-052",
+  "options": [
+   "Because the after-call check satisfies the daily-check requirement, so the next crew's own check becomes a formality that can be shortened",
+   "Because defects found after a run are the repair shop's findings to record, and the operator's part ends at parking the apparatus in the bay",
+   "Because a post-run walk-around is the only check at which fluid leaks, heat damage, and low fluids reliably show themselves after the apparatus has worked, because leaks and heat damage declare themselves in the minutes after shutdown, not hours later",
+   "Because the check hands the next crew and the shop a known apparatus: damage, shortages, and defects are found, restocked, and written up as they occur instead of being discovered at the next call"
+  ],
+  "reviewStatus": "authored — D/O-G1 Thin-Bank Growth Batch 1",
+  "stem": "Why does the driver/operator perform a check of the apparatus after it returns from a call, rather than relying on the next crew's pre-response check alone?",
+  "subsection": "Apparatus checks"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 2 (driving emergency vehicles)",
+  "domain": "Apparatus Checks, Maintenance, Safety & Driving",
+  "explanation": "A mirror shows what it is aimed at from one eye position. A taller or shorter driver inherits the previous operator's blind spots unless the mirrors are re-aimed from their own seat — which is why adjustment is a seated, pre-movement act, repeated at every crew change. A spotter exists because mirrors, however well set, cannot cover the rear; the spotter does not set them mid-maneuver.",
+  "flagged": false,
+  "id": "do-053",
+  "options": [
+   "From the driver's seated position, before the apparatus moves, because the blind areas a mirror covers depend on where the driver's eyes actually are",
+   "Once when the apparatus is delivered, because mirror housings are fixed at the factory and later adjustment only loosens the mounts",
+   "By the spotter during backing, who calls adjustments to the operator as the apparatus moves so the view matches the maneuver",
+   "Only on the driver's side, because the officer-side mirror is set for the officer's use and the operator drives from the left view alone — the right side is the officer's view to manage from the officer's own seat"
+  ],
+  "reviewStatus": "authored — D/O-G1 Thin-Bank Growth Batch 1",
+  "stem": "Mirrors on the apparatus are adjusted:",
+  "subsection": "Driving skills"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 2 (driver qualifications and licensing)",
+  "domain": "Apparatus Checks, Maintenance, Safety & Driving",
+  "explanation": "A licensing exemption answers one narrow question — which state license the driver must hold. It says nothing about competence, and it transfers nothing: the department still owes trained, tested, authorized operators, still documents who may drive what, and still owns the consequences when an unprepared driver takes the wheel. Treating the exemption as a training waiver converts a paperwork relief into the department's largest exposure.",
+  "flagged": false,
+  "id": "do-054",
+  "options": [
+   "Any member of the department may drive the apparatus on the road, because the licensing exemption removes the state's qualification framework whole, with qualification left to each member's own judgment and road experience",
+   "Federal law still requires a CDL for any vehicle over the weight threshold, so the exemption applies only to the department's lightest apparatus",
+   "The license requirement alone is lifted; the department still trains, tests, and authorizes its operators before they drive, and remains answerable for their competence",
+   "The department's liability for an untrained driver's collision ends, because the state has accepted the risk by exempting the vehicle class"
+  ],
+  "reviewStatus": "authored — D/O-G1 Thin-Bank Growth Batch 1",
+  "stem": "Many jurisdictions exempt fire apparatus from commercial driver's license requirements. The exemption means that:",
+  "subsection": "Driving skills"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 1 (apparatus systems checks)",
+  "domain": "Apparatus Checks, Maintenance, Safety & Driving",
+  "explanation": "Scene loads can outgrow what the alternator delivers at idle, and a system run in deficit pays the difference from the battery — the same battery the starter, the pump controls, and the radios depend on. The operator's craft is load management: knowing what is drawing, holding engine speed where charging keeps up, and shedding what the scene can spare, before a quiet gauge trend becomes a dead apparatus at a working fire.",
+  "flagged": false,
+  "id": "do-055",
+  "options": [
+   "Shut down the engine and work from battery power alone, so the alternator is not damaged by the overload condition",
+   "Raise the engine speed and continue regardless, because the warning is expected whenever scene loads are applied at idle, because the electrical system is sized by its builder for the full scene load and a deficit reading at idle is a gauge artifact rather than a real shortfall",
+   "Ignore the reading until a warning light appears, because gauge trends during scene work are normal and self-correcting, since a charging problem that matters will announce itself with a warning light before any damage is done to the system",
+   "Manage the electrical load — shed or sequence the accessories the scene can spare and hold engine speed where the alternator can carry the load, because an electrical system run in deficit will flatten the battery and can shut the apparatus down mid-incident"
+  ],
+  "reviewStatus": "authored — D/O-G1 Thin-Bank Growth Batch 1",
+  "stem": "At a night scene, the operator turns on scene lighting, the light tower, and several electrical accessories at once. The apparatus ammeter/voltmeter shows the charging system falling behind. The operator's correct response is to:",
+  "subsection": "Apparatus systems"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 1 (apparatus checks and maintenance)",
+  "domain": "Apparatus Checks, Maintenance, Safety & Driving",
+  "explanation": "A pumper can spend an afternoon at full throttle on the fireground and add almost nothing to its odometer. Wear follows engine hours and calendar time as faithfully as miles — seals age, fluids degrade, and pump hours accumulate standing still — so the maintenance clock that expires first is the one that governs, and a programme keyed to any single measure systematically under-services exactly the work apparatus does most.",
+  "flagged": false,
+  "id": "do-056",
+  "options": [
+   "Only by mileage, because road miles are the measure that tracks every wear item an apparatus accumulates in service",
+   "By whichever interval comes first among time, mileage, and engine hours, because apparatus wear accrues on all three clocks and many pumps work hardest while the odometer barely moves",
+   "By the manufacturer's delivery date alone, because the warranty clock is the one interval the shop is required to honor",
+   "When the operator notices performance changes, because a condition-based programme catches what fixed intervals overrun, and a missed interval is simply made up at the next scheduled visit to the shop"
+  ],
+  "reviewStatus": "authored — D/O-G1 Thin-Bank Growth Batch 1",
+  "stem": "Preventive maintenance on fire apparatus is scheduled:",
+  "subsection": "Maintenance"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)",
+  "domain": "Water & Pump Theory",
+  "explanation": "The rating belongs to the pump, not to the tank or the discharge plumbing: it certifies the flow the pump delivered against the standard's test conditions, and it is the figure service tests re-verify across the apparatus's life. A big tank behind a small pump still runs dry at the pump's pace, and a small tank behind a big pump is a supply problem, not a rating — confusing the carried water with the pump's certified performance misreads both.",
+  "flagged": false,
+  "id": "do-057",
+  "options": [
+   "The volume of the apparatus's booster tank expressed as a flow, which is why tank size and pump rating are matched at specification, which is why the specification sheet lists the tank size and the pump rating together as one matched figure",
+   "The combined flow of every discharge on the apparatus opened at once, which the rating certifies the plumbing can pass",
+   "What the pump itself is certified to deliver under standard test conditions — a pump performance figure, independent of how much water the apparatus happens to carry",
+   "The flow the water system must supply at the hydrant before the pump may be placed in gear for fireground work"
+  ],
+  "reviewStatus": "authored — D/O-G1 Thin-Bank Growth Batch 1",
+  "stem": "The capacity figure in a pumper's rating — 1,500 gpm, for example — describes:",
+  "subsection": "Pump ratings"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)",
+  "domain": "Water & Pump Theory",
+  "explanation": "The impeller does not know what turned it. Drive selection is a design and maintenance decision — packaging, noise, service access, cost — made by the builder; the rating certifies what the pump delivers once power reaches it, by whichever drive the apparatus carries. Candidates who assign performance differences to the drive are inventing a hierarchy the standard does not: the same pump, the same rating, three ways of being turned.",
+  "flagged": false,
+  "id": "do-058",
+  "options": [
+   "The drive type changes nothing about the rating: each is a means of delivering engine power to the same impeller, and a pump meets its certified performance through any of them",
+   "A gear-driven pump out-performs a chain-driven pump of the same rating, because gear teeth cannot slip under load the way a chain can stretch",
+   "A chain drive cannot be used on pumps above the smallest capacity class, because chain strength limits the horsepower that can be transmitted, because chain stretch under sustained load caps the power a chain drive can carry to the impeller",
+   "A power take-off pump cannot be used for drafting, because the PTO drive depends on pressure from a pressurized source to turn the impeller"
+  ],
+  "reviewStatus": "authored — D/O-G1 Thin-Bank Growth Batch 1",
+  "stem": "Chain drives, gear drives, and power take-offs all appear between engines and fire pumps. As far as the pump's rated performance is concerned:",
+  "subsection": "Pump theory"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)",
+  "domain": "Water & Pump Theory",
+  "explanation": "Whatever turns it, a primer is an air pump doing one job: getting air out so the atmosphere can push water in. The mechanisms differ — positive-displacement vanes or gears sweeping air out volume by volume, or exhaust gas through a venturi entraining it — and the maintenance differs with them, but the physics each serves is the primer's single purpose, and none of them moves the water itself.",
+  "flagged": false,
+  "id": "do-059",
+  "options": [
+   "Raise the pressure of water already in the pump so the first line can be charged before the main pump takes over the draft, using the pump's own discharge water recirculated through a small auxiliary stage",
+   "Circulate oil through the pump's bearings during long drafting operations, each type drawing from a different reservoir",
+   "Meter priming compound into the suction hose so the water column seals the couplings as it rises toward the pump",
+   "Evacuate air from the pump and suction hose — the vane and gear types by mechanical displacement, the exhaust type by a venturi in the exhaust stream — so atmospheric pressure can lift the water"
+  ],
+  "reviewStatus": "authored — D/O-G1 Thin-Bank Growth Batch 1",
+  "stem": "Rotary-vane, rotary-gear, and exhaust-type primers differ in mechanism. What all three exist to do is:",
+  "subsection": "Pump theory"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 4 (principles of water)",
+  "domain": "Water & Pump Theory",
+  "explanation": "Flow pressure is velocity made readable: it is present only in moving water, and it is measured in the stream — the pitot reading at a flowing hydrant is the working example. It is distinct from the system at rest (static), from what a flowing system still holds at an outlet (residual), and from any pressure a pump adds; the four terms describe four different states of the water, and supply calculations go wrong when they are traded for one another.",
+  "flagged": false,
+  "id": "do-060",
+  "options": [
+   "The pressure in the system at rest on a normal day, averaged across the hours when no hydrant in the district is flowing",
+   "The pressure of the water while it is in motion, sensed in the moving stream itself — the reading a pitot gauge takes — which exists only while water is actually moving",
+   "The pressure remaining at a hydrant outlet while water flows from another outlet, after friction in the mains has taken its share — it is the figure a supply officer reads to decide how much more water a working main can give",
+   "The pressure a pump must add to a stream to raise it from its intake pressure to the required discharge pressure"
+  ],
+  "reviewStatus": "authored — D/O-G1 Thin-Bank Growth Batch 1",
+  "stem": "Flow pressure, as the term is used in water-supply work, is:",
+  "subsection": "Water supply theory"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)",
+  "domain": "Water & Pump Theory",
+  "explanation": "Both devices watch the same gauge and answer it by opposite means: the relief valve sheds the excess as water, opening a bypass that returns discharge water to the intake side when pressure passes its setting, while the governor sheds it as power, rolling engine speed back so the pump makes less pressure. Knowing which device answered a pressure spike tells the operator what the system just did — bypassed flow or lost RPM — and what to check next.",
+  "flagged": false,
+  "id": "do-061",
+  "options": [
+   "The relief valve senses discharge pressure and opens to bypass water when it passes the valve's setting; the governor senses discharge pressure and changes engine speed to hold it",
+   "The relief valve changes engine speed to hold pressure, while the governor opens a bypass passage whenever discharge pressure climbs past its setting, each device doing the other's work with no loss of protection in the exchange",
+   "Both devices sense intake pressure rather than discharge pressure, and each protects the pump against a supply surge arriving from the hydrant side",
+   "The relief valve protects only during drafting, and the governor protects only from a pressurized source, so the two are never in service on the same operation"
+  ],
+  "reviewStatus": "authored — D/O-G1 Thin-Bank Growth Batch 1",
+  "stem": "A pressure relief valve and an engine governor both protect a pump's discharge pressure, but they work differently:",
+  "subsection": "Pump theory"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)",
+  "domain": "Hydraulics — Worked Math",
+  "explanation": "Q = 200/100 = 2, so Q² = 4. Per 100 feet, L = 1: FL = 15.5 × 4 × 1 = 62 psi. The 31-psi figure forgets to square the flow (15.5 × 2); the 124-psi figure is the answer for 200 feet of hose, not 100; and 16 psi belongs to a larger hose's coefficient entirely. Small hose at working flows is expensive hose — this per-hundred price is why handline lengths and flows are chosen together.",
+  "flagged": false,
+  "id": "do-062",
+  "options": [
+   "31 psi",
+   "16 psi",
+   "62 psi",
+   "124 psi"
+  ],
+  "reviewStatus": "authored — D/O-G1 Thin-Bank Growth Batch 1",
+  "stem": "Using FL = C × Q² × L (C = 15.5 for 1¾-inch hose, Q in hundreds of gpm, L in hundreds of feet): the friction loss in each 100 feet of 1¾-inch hose flowing 200 gpm is:",
+  "subsection": "Friction loss"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)",
+  "domain": "Hydraulics — Worked Math",
+  "explanation": "Q = 600/100 = 6, so Q² = 36. L = 500/100 = 5. FL = 0.2 × 36 × 5 = 36 psi. The 7-psi figure is the per-100-feet price with the length factor dropped (0.2 × 36); 72 psi doubles the coefficient; 18 psi applies only half the lay. Even at supply-line flows, a long lay charges real pressure — the figure the relay and hydrant decisions are built from.",
+  "flagged": false,
+  "id": "do-063",
+  "options": [
+   "7 psi",
+   "36 psi",
+   "72 psi",
+   "18 psi"
+  ],
+  "reviewStatus": "authored — D/O-G1 Thin-Bank Growth Batch 1",
+  "stem": "Using FL = C × Q² × L (C = 0.2 for 4-inch hose, Q in hundreds of gpm, L in hundreds of feet): the friction loss in 500 feet of 4-inch supply hose flowing 600 gpm is:",
+  "subsection": "Friction loss — large-diameter hose"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)",
+  "domain": "Hydraulics — Worked Math",
+  "explanation": "Each line carries only its own flow: Q = 250/100 = 2.5, so Q² = 6.25; L = 2. FL = 2 × 6.25 × 2 = 25 psi per line. The 100-psi figure runs the combined 500 gpm through one line's arithmetic (2 × 25 × 2) — the classic wyed-line error, since parallel lines split flow rather than add it. The pump's discharge pressure is built on the 25-psi line loss plus the nozzle pressure the lines serve.",
+  "flagged": false,
+  "id": "do-064",
+  "options": [
+   "100 psi",
+   "13 psi",
+   "50 psi",
+   "25 psi"
+  ],
+  "reviewStatus": "authored — D/O-G1 Thin-Bank Growth Batch 1",
+  "stem": "Two identical 200-foot lengths of 2½-inch hose (C = 2) are wyed off a single discharge, and each line flows 250 gpm. Using FL = C × Q² × L, the friction loss in each line is:",
+  "subsection": "Pump discharge pressure"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)",
+  "domain": "Hydraulics — Worked Math",
+  "explanation": "d² = 1.125² ≈ 1.27; √50 ≈ 7.07. Q = 29.7 × 1.27 × 7.07 ≈ 265 gpm. The 210-gpm figure is the 1-inch tip's flow at the same pressure; 300 gpm comes from rounding the square root up to 8; 235 gpm forgets to square the diameter. An eighth of an inch of tip is worth roughly 55 gpm here — tip selection is a flow decision, not a detail.",
+  "flagged": false,
+  "id": "do-065",
+  "options": [
+   "265 gpm",
+   "210 gpm",
+   "300 gpm",
+   "235 gpm"
+  ],
+  "reviewStatus": "authored — D/O-G1 Thin-Bank Growth Batch 1",
+  "stem": "Using Q = 29.7 × d² × √NP: a 1⅛-inch smooth-bore tip at 50 psi nozzle pressure flows about:",
+  "subsection": "Nozzle flow"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)",
+  "domain": "Hydraulics — Worked Math",
+  "explanation": "On draft, the pump works against a vacuum, not an incoming pressure: the intake side is below atmospheric by 10 in. Hg ≈ 5 psi. Net pump pressure is the whole span the pump produces — from the vacuum it pulled to the pressure it discharges: 165 + 5 ≈ 170 psi. Reading 165 alone ignores the lift work the pump is doing; subtracting the 5 (160) treats the vacuum as if it were helping.",
+  "flagged": false,
+  "id": "do-066",
+  "options": [
+   "165 psi",
+   "160 psi",
+   "170 psi",
+   "180 psi"
+  ],
+  "reviewStatus": "authored — D/O-G1 Thin-Bank Growth Batch 1",
+  "stem": "While drafting, the discharge gauge reads 165 psi and the intake compound gauge shows 10 inches of mercury vacuum. Taking each inch of mercury as worth about a half psi, the net pump pressure is about:",
+  "subsection": "Net pump pressure"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 9 (pump operations from pressurized sources)",
+  "domain": "Pump Operations",
+  "explanation": "A hydrant system can deliver more pressure than the intake side should ever see — when another pumper's lines shut down, when a valve slams, when system pressure surges. The intake relief valve is the intake side's own relief: set above the working pressure, it opens on the surge and spills the excess where it can do no harm, instead of letting it arrive whole at the pump's seals and the crew's hose.",
+  "flagged": false,
+  "id": "do-067",
+  "options": [
+   "Raising the intake pressure whenever the hydrant's residual pressure sags, so the pump never starves while lines are working",
+   "Admitting air into the intake at a controlled rate, which breaks an excessive vacuum before couplings can be damaged by it",
+   "Cooling the pump with tank water whenever the intake temperature rises, so seals are protected during long pressurized operations, drawing cooling water through the intake side whenever the pump is in gear and the tank is full",
+   "Dumping excess incoming water, usually to the ground, when the pressure arriving from the supply rises past the valve's setting, so a surge cannot hammer the pump's seals and the connected hose"
+  ],
+  "reviewStatus": "authored — D/O-G1 Thin-Bank Growth Batch 1",
+  "stem": "An intake (suction) relief valve on a fire pump protects the intake side by:",
+  "subsection": "Pressurized source"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 11 (fireground pump operations — relay)",
+  "domain": "Pump Operations",
+  "explanation": "Tandem pumping stacks pumpers at a point: one pumper's discharge feeds the next pumper's intake at the same hydrant or draft site, and their pressures add into a single supply — the answer when one pumper cannot make the pressure or volume a position needs. A relay spreads its pumpers across distance, each covering one leg. Confusing the two misreads the whole layout: tandem is about adding force at a place, relay is about covering ground.",
+  "flagged": false,
+  "id": "do-068",
+  "options": [
+   "The two pumpers must be of identical rated capacity, because tandem operation synchronizes their throttles into a single control, because two throttles governed as one cannot hunt against each other at the panel",
+   "The pumpers are connected intake-to-discharge at essentially the same location to combine their work into one supply, rather than being spread along a distance each handing water to the next",
+   "Water is carried between the pumpers by tenders cycling between a fill site and a dump site, rather than moving through hose between them",
+   "The attack pumper drafts directly from the source while the second pumper stands by with its pump disengaged as a reserve"
+  ],
+  "reviewStatus": "authored — D/O-G1 Thin-Bank Growth Batch 1",
+  "stem": "Tandem pumping differs from a relay in that in tandem pumping:",
+  "subsection": "Relay pumping"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 11 (fireground pump operations)",
+  "domain": "Pump Operations",
+  "explanation": "A shuttle is a conveyor, and conveyors are rated by cycle, not by the size of one bucket: a tender that fills slowly, dumps slowly, or queues at either end delivers its tank divided by its whole round trip, however fast it drives the middle. That is why shuttle craft concentrates on the fill and dump sites — fast connections, a dump tank that takes water as fast as tenders arrive — where minutes per cycle are actually won.",
+  "flagged": false,
+  "id": "do-069",
+  "options": [
+   "The complete cycle each tender runs — fill time, loaded travel, dump time, and return — because the shuttle delivers only what its cycles average out to over the incident",
+   "The top road speed of the fastest tender in the shuttle, because travel is the longest single element of every tender's round trip",
+   "The tank size of the largest tender alone, because the biggest carrier sets the ceiling that the rest of the shuttle merely fills in — a shuttle built around one large carrier outperforms several smaller ones on every cycle it runs",
+   "The rated capacity of the attack pumper, because the fire end can never accept water faster than its pump is rated to move it"
+  ],
+  "reviewStatus": "authored — D/O-G1 Thin-Bank Growth Batch 1",
+  "stem": "In a water shuttle, the flow the shuttle can actually sustain at the fire is set by:",
+  "subsection": "Fireground operations"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 11 (fireground pump operations — standpipe supply)",
+  "domain": "Pump Operations",
+  "explanation": "The FDC's two inlets rarely arrive together: the first line is connected and charged while the second is still being stretched. The clapper in each inlet swings against the unused opening and seals it, so the first line's water goes up the riser instead of out the open inlet — and when the second line charges, its clapper yields and both lines supply. Without them, a single-line supply to a two-inlet connection would pump the street.",
+  "flagged": false,
+  "id": "do-070",
+  "options": [
+   "Regulate the pressure pumped into the standpipe system, holding it at the setting the first-arriving operator dials into the connection, which the building's standpipe pressure gauge then confirms for the crews working on the floors above",
+   "Require both inlets to be connected and charged before any water can pass, so the system is never supplied from a single line",
+   "Let one supply line be charged before the second is connected — the clapper seals the open inlet against the pressure of the first, so water is not lost while the second line is being made",
+   "Act as the system's main check valve, standing between the standpipe riser and every apparatus connected to the connection"
+  ],
+  "reviewStatus": "authored — D/O-G1 Thin-Bank Growth Batch 1",
+  "stem": "The clapper valves inside a fire department connection's siamese inlets serve to:",
+  "subsection": "Fireground operations"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 13 (foam systems)",
+  "domain": "Pump Operations",
+  "explanation": "A liquid fuel burns at its surface, where vapor meets air; the foam blanket is a lid laid on that meeting — it holds the vapor down and keeps the air off, and the fire dies for lack of either reaching the other. Anything that breaks the blanket — a plunged stream, a walked-through pool — reopens the surface and the vapor returns, which is why Class B application is banked and gentle and the finished blanket is treated as part of the extinguishment, not as residue.",
+  "flagged": false,
+  "id": "do-071",
+  "options": [
+   "Soaking into the fuel and lowering its temperature from within, the way a wetting agent works its way into a porous solid fuel",
+   "Forming a blanket across the fuel surface that seals vapors in and keeps air from the fuel, which is why the blanket is applied gently and its unbroken cover is protected afterward",
+   "Cooling the fuel below its flash point as its primary action, with any vapor suppression following as a secondary effect of the cold surface, with the blanket forming afterward only as a residue of the cooled fuel surface",
+   "Being plunged beneath the fuel surface so the concentrate mixes with the liquid and chemically neutralizes its flaming vapors"
+  ],
+  "reviewStatus": "authored — D/O-G1 Thin-Bank Growth Batch 1",
+  "stem": "Class B foam extinguishes a flammable-liquid fire primarily by:",
+  "subsection": "Foam operations"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 14 (pumping apparatus testing)",
+  "domain": "Positioning, Testing & Communications",
+  "explanation": "Every number on the panel is a promise the operator makes to a crew: nozzle pressures, relay hand-offs, and test results are all computed from gauge readings, so a gauge that lies quietly corrupts every one of them. The accuracy test puts a gauge whose truth is certified beside the apparatus gauge at working pressures and reads the difference — the only way a drifting gauge is caught before its error reaches a hoseline.",
+  "flagged": false,
+  "id": "do-072",
+  "options": [
+   "Tapping the gauge face to free a sticking needle, which returns a serviceable gauge to its true reading for the test",
+   "Reading them once a year against the tank-level gauge, which is the apparatus reference standard the other gauges are set by, because the level gauge is a sealed factory instrument that does not drift in service",
+   "Replacing them on a fixed calendar, because an apparatus gauge cannot be verified in place once it has been installed",
+   "Comparing them against a calibrated test gauge under working pressure, because every pressure an operator sets, holds, or hands off is built from these readings"
+  ],
+  "reviewStatus": "authored — D/O-G1 Thin-Bank Growth Batch 1",
+  "stem": "Apparatus pressure gauges are accuracy-tested by:",
+  "subsection": "Apparatus testing"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 14 (hydrant flow testing)",
+  "domain": "Positioning, Testing & Communications",
+  "explanation": "The flow test asks the system two questions at once: how much water is moving (the pitot in the test hydrant's stream) and what the system still holds while it moves (the residual at the gauge hydrant beside it). Neither reading answers alone — flow without residual says nothing about what more the main can give, and residual without flow is just the system at rest wearing a working name.",
+  "flagged": false,
+  "id": "do-073",
+  "options": [
+   "Static pressure readings taken at two hydrants on the same main, whose difference across the district gives the main's carrying capacity directly, using the pressure survey every district main carries from its last engineering study",
+   "The pitot reading alone at a single hydrant, which converts directly to the system's available flow at any residual pressure",
+   "A pitot gauge reading of the stream flowing from one hydrant while the residual pressure is read at a neighboring hydrant — the flowing hydrant gives the water in motion, the neighbor shows what the system still holds",
+   "The pump panel's intake gauge during a full-capacity draft test at the hydrant, which reproduces the flow test's readings under load"
+  ],
+  "reviewStatus": "authored — D/O-G1 Thin-Bank Growth Batch 1",
+  "stem": "In a hydrant flow test, the available flow of the water system is determined from:",
+  "subsection": "Apparatus testing"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Addendum B (fire department communications)",
+  "domain": "Positioning, Testing & Communications",
+  "explanation": "The channel is a shared, finite resource worked by people under load: a plain-language, single-subject, short transmission is the one most likely to be heard whole, understood the same way by every agency listening, and acknowledged. Codes assume a shared vocabulary mutual-aid partners may not hold, doubled traffic doubles congestion, and the long report buries its urgent sentence in its middle — brevity and plain speech are the discipline, not a style.",
+  "flagged": false,
+  "id": "do-074",
+  "options": [
+   "Plain language, one subject per transmission, kept as short as the message allows, so the channel stays open and the message survives noise, workload, and a bad speaker",
+   "Department ten-codes wherever they shorten a transmission, because coded traffic is faster than plain language and every agency on the net shares the code set, because every agency sharing the net is assumed to train to the same code book",
+   "Repeating every transmission twice as a matter of routine, because a doubled message guarantees reception without the delay of an acknowledgment",
+   "Sending complete detailed reports in a single transmission whenever possible, because one long message ties up the channel less than several short ones"
+  ],
+  "reviewStatus": "authored — D/O-G1 Thin-Bank Growth Batch 1",
+  "stem": "Incident radio traffic from the pump panel is kept effective by:",
+  "subsection": "Communications"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 2 (apparatus safety)",
+  "domain": "Apparatus Checks, Maintenance, Safety & Driving",
+  "explanation": "The jump seat is a survival of an era when firefighters rode exposed on the tailboard and in open wells; the modern riding-position doctrine seats every rider inside the enclosed cab, belted, because an ejection or a rollover gives an exposed rider no protection at all. The disposition of the older apparatus is not a speed limit or a seniority rule: the open positions simply do not carry riders, and a crew larger than the cab rides a different apparatus.",
+  "flagged": false,
+  "id": "do-075",
+  "options": [
+   "Jump seats are extra riding positions the officer may fill at discretion when the cab is full, since the crew is belted either way",
+   "Jump seats may be used only below 25 mph inside the first-due district",
+   "Jump seats are reserved for probationary members until they qualify for a cab seat, which keeps the cab free for senior members, puts the least experienced riders where the officer can watch them from the cab door, and grades every rider's protection by seniority — the newest member riding the most exposed seat on the apparatus",
+   "Open jump-seat riding is an exposure the modern standard has eliminated: riders belong in enclosed, belted cab positions, and an apparatus whose only extra seats are open jump seats does not carry extra riders there"
+  ],
+  "reviewStatus": "authored — D/O-G2 Thin-Bank Growth Batch 2",
+  "stem": "The apparatus carries a crew of four in the cab and two more in jump seats on an older reserve engine. Before the apparatus rolls, the two jump-seat positions are treated differently from the cab seats because:",
+  "subsection": "Apparatus safety"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 2 (apparatus safety)",
+  "domain": "Apparatus Checks, Maintenance, Safety & Driving",
+  "explanation": "In a collision or an emergency stop, everything loose in the cab keeps moving at road speed until it hits something — frequently a crew member. The cab is therefore kept as a crash space: tools ride in their brackets, helmets are worn or secured, and nothing is staged loose on the dash or floor for convenience. That the items rode one trip without incident is the accident's usual preamble, not a defense of the practice.",
+  "flagged": false,
+  "id": "do-076",
+  "options": [
+   "An unsecured-equipment hazard: loose gear in the cab becomes a projectile in a collision or a hard stop, so equipment rides secured in brackets and compartments, never loose on seats, floors, or dashes",
+   "Housekeeping only — the items rode there without incident, so the practice is acceptable until something actually shifts under braking",
+   "A problem only on the driver's side, where loose items can reach the pedals",
+   "A housekeeping matter for the crew that left them, chargeable to that crew's officer at the next company drill: without brackets a helmet or a tool rides loose in the crew's own space until the stop throws it"
+  ],
+  "reviewStatus": "authored — D/O-G2 Thin-Bank Growth Batch 2",
+  "stem": "A loose axe and a battered helmet are found on the dashboard and the cab floor after a response. The defect this represents is:",
+  "subsection": "Apparatus safety"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 1 (apparatus checks)",
+  "domain": "Apparatus Checks, Maintenance, Safety & Driving",
+  "explanation": "A level slightly low with evidence of a leak is two findings, not one: the level, which the operator corrects to specification, and the leak itself, which is a developing defect the shop must see in the record while it is still small. Topping off silently erases the pattern the records exist to catch; grounding the apparatus for every weep, at the other extreme, takes a serviceable engine out on a criterion the defect list does not carry. Document, report, correct the level — and let the recorded pattern do its work.",
+  "flagged": false,
+  "id": "do-077",
+  "options": [
+   "Top off the oil and say nothing unless it happens again tomorrow, because a first occurrence is within normal consumption for an engine of its age, a leak announces itself in time if there is one to announce, and the second occurrence is the reportable one",
+   "Place the apparatus out of service at once for any wet spot, however small, because fluid on the floor is an automatic out-of-service criterion, and no apparatus returns to service from a fluid finding until the shop clears it in writing",
+   "Top off the oil, clean the floor, and check again at the end of the shift to see whether the spot returns",
+   "Top off the oil to its specified level, record the finding with the wet spot in the check documentation, and report it through the repair process — a found leak is documented and reported, while the topped-off level keeps the apparatus serviceable"
+  ],
+  "reviewStatus": "authored — D/O-G2 Thin-Bank Growth Batch 2",
+  "stem": "During the daily check, the operator notices the engine oil reads slightly low and sees a fresh wet spot on the bay floor beneath the engine. The correct handling is to:",
+  "subsection": "Apparatus checks"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 1 (apparatus systems checks)",
+  "domain": "Apparatus Checks, Maintenance, Safety & Driving",
+  "explanation": "With the engine stopped, the compressor is no longer making air, so the gauges become a leak detector: a tight system holds its stored pressure, and a steady fall means air is leaving through a leak in lines, valves, or chambers. The shutdown pressure check exists precisely for this reading — running, a leak can hide behind the compressor's output; stopped, it has nowhere to hide. The dryer's purge is a brief spit of moisture at the dryer, not a system-wide bleed-down.",
+  "flagged": false,
+  "id": "do-078",
+  "options": [
+   "Normal behavior: stored air always bleeds down within a minute of shutdown as the system equalizes, holding pressure engine-off is a property no real air system has, a crew that chases the fall as a leak will chase it on every apparatus in the fleet, and the correct response to the falling gauges is to note the rate and move on to the next check on the sheet",
+   "A gauge fault, because a healthy system's gauges freeze at their last reading when the engine stops, and a falling needle on a stopped engine is a gauge to be replaced at the next service, not a system to be opened",
+   "The air dryer cycling its purge valve, which is supposed to dump the system's stored air after every shutdown and then bleed the tanks down gradually until the next start, so a slow fall over the first minutes is the dryer finishing its cycle, not a system fault",
+   "An air leak somewhere in the system — a chafed line, a fitting, or a valve passing air it should hold — because with the compressor stopped nothing is making air, so the stored air is escaping, and the rate of the fall is the measure of the leak the check exists to find"
+  ],
+  "reviewStatus": "authored — D/O-G2 Thin-Bank Growth Batch 2",
+  "stem": "The operator shuts the engine down and, a minute later, watches the air pressure gauges fall steadily instead of holding. What the falling gauges are reporting is:",
+  "subsection": "Apparatus systems"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 2 (driving emergency vehicles)",
+  "domain": "Apparatus Checks, Maintenance, Safety & Driving",
+  "explanation": "Crowded streets punish commitment. An apparatus that arrives fast and deep into a blocked street cannot back out of its choice; one that slows on approach keeps the stop-short, the reposition, and the alternate spot all alive until the picture resolves. Scene size-up begins with the driving, not after it — the operator who manages the approach arrives with options, and the one who does not arrives with a problem the whole company must now work around.",
+  "flagged": false,
+  "id": "do-079",
+  "options": [
+   "Approach control: slowing early enough to keep every option open — stopping short, repositioning, or spotting elsewhere — because an apparatus committed at speed into a narrowing street has surrendered its choices before it knows which one it needs",
+   "None: parked vehicles near a hydrant are an enforcement matter for after the fire, the operator's only duty is to avoid contact with them, and enforcement is never a driving plan during a response, whatever the street looks like when the apparatus gets there",
+   "A communications problem — the fix is to lay on the horn until the street clears, since bystanders always yield to a sustained horn at a working fire",
+   "Speed: the crew is expected to arrive fast, and the crowd and the cars are the officer's problem to wave clear after the apparatus stops, at whatever speed the approach was made"
+  ],
+  "reviewStatus": "authored — D/O-G2 Thin-Bank Growth Batch 2",
+  "stem": "Rolling up to a working fire, the operator sees bystanders and two parked cars crowding the street near the hydrant the engine must use. The operator's driving problem at that moment is chiefly:",
+  "subsection": "Emergency driving"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics/rating points)",
+  "domain": "Water & Pump Theory",
+  "explanation": "A rating certifies a flow, and flow is what the parallel arrangement maximizes: in volume position both impellers discharge side by side into the same outlet, and the pump delivers its rated capacity. The series position trades that flow for pressure — roughly half the capacity at up to twice the pressure — so a capacity figure read against the series position would misstate what the pump is. The plate figure belongs to the pump whole, in the position that pumps volume.",
+  "flagged": false,
+  "id": "do-080",
+  "options": [
+   "The pump with its transfer valve in the volume (parallel) position, because rated capacity is a volume figure and the parallel arrangement is the one that delivers the pump's full flow",
+   "The pump in either transfer-valve position, since the rating is measured with the valve wherever the builder chose to set it",
+   "Each stage separately, so the pump's rated capacity is twice the figure on its plate",
+   "The pump with its transfer valve in the pressure (series) position, because a rating must be proven at maximum pressure to be valid — series staging is the pump's severest duty, and a figure certified there is certified everywhere"
+  ],
+  "reviewStatus": "authored — D/O-G2 Thin-Bank Growth Batch 2",
+  "stem": "A pumper's pump is a two-stage design with a rated capacity of 1,250 gpm. That rating applies to:",
+  "subsection": "Pump ratings"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)",
+  "domain": "Water & Pump Theory",
+  "explanation": "A relief valve set at or below the pressure the pump is working at cannot decide whether to be open: pressure rises past its setting and it spills, pressure falls and it seats, and the gauge traces the argument. The cure is in the setting, not the device — a relief valve is set above the working pressure so it answers surges, not the standing load. The governor holds pressure by engine speed and does not spill water; the transfer valve shifts by the operator's hand; the primer is not in the discharge path at all.",
+  "flagged": false,
+  "id": "do-081",
+  "options": [
+   "The governor: it should hold a rock-steady pressure, so any hunting proves it has failed, the pump must be taken out of service on the spot, and the incident continues on tank water until a relief engine arrives",
+   "The relief valve: set too close to the working pressure, it opens and closes in turn as pressure crosses its setting, spilling and re-seating in the cycle the gauge is showing",
+   "The priming valve: it bleeds air in cycles to keep the pump primed, and the cycling shows on the discharge gauge",
+   "The transfer valve: it shifts stages automatically as pressure rises, and the gauge hunting is the shift happening repeatedly as the pump hunts between its two stages"
+  ],
+  "reviewStatus": "authored — D/O-G2 Thin-Bank Growth Batch 2",
+  "stem": "An operator pumping a long lay at high pressure notices the discharge gauge hunting — rising and falling in a regular cycle — after a pressure-regulating device was set. The device most directly implicated, and the behavior to expect of it, is:",
+  "subsection": "Pump theory"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 4 (principles of water)",
+  "domain": "Water & Pump Theory",
+  "explanation": "A dead-end main is a single road: everything the hydrant gets comes down it, and a break or closure upstream ends the supply. A looped main is a grid street: water arrives from both directions around the loop, so demand is shared between paths and a single failure reroutes rather than starves. Operators read a district's map with this in mind — the looped street forgives, the dead-end street does not.",
+  "flagged": false,
+  "id": "do-082",
+  "options": [
+   "Every hydrant is fed by its own dedicated main run straight from the treatment plant",
+   "Water can reach a hydrant from more than one direction, so a single break or a closed valve does not cut the hydrant off, and flows hold up better under heavy demand",
+   "Water reaches a hydrant from one direction only, so flows are easier to predict and flow at high demand is fixed by the main's size alone, with no second path for the water to take",
+   "Pressure is maintained by elevated tanks at every intersection instead of by pumps at the plant"
+  ],
+  "reviewStatus": "authored — D/O-G2 Thin-Bank Growth Batch 2",
+  "stem": "A community's water system is described as a grid (looped) system rather than a dead-end system. For the fire department, the practical difference is that in a grid system:",
+  "subsection": "Water supply theory"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 4 (principles of water)",
+  "domain": "Water & Pump Theory",
+  "explanation": "The morning reading is the system at rest; the afternoon system is the same water in motion, and motion costs pressure to friction in every foot of main between the source and the hydrant. That is why supply officers distrust a fine static reading taken at a quiet hour: the figure that matters is what remains while water moves, and it is always less. Demand does to the district's mains exactly what a hoselay does to a line — flow spends pressure.",
+  "flagged": false,
+  "id": "do-083",
+  "options": [
+   "Exactly the same, because static pressure is a property of the system's elevation and tanks, a figure set by the water's height above the hydrant and not by anything the district happens to be drawing that day",
+   "Higher, because a working system builds pressure as its pumps respond to demand, and a system under load always out-pressures the same system at rest — the busier the district, the stronger its hydrants",
+   "Lower, because the water the district is drawing is moving through the mains, and moving water spends pressure on friction the resting system does not",
+   "Unpredictable in direction, because demand affects flow but never pressure"
+  ],
+  "reviewStatus": "authored — D/O-G2 Thin-Bank Growth Batch 2",
+  "stem": "On a still morning the hydrant gauge reads the system's static pressure. By mid-afternoon, with the district's ordinary demand at its peak, the pressure available at that hydrant will generally be:",
+  "subsection": "Water supply theory"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)",
+  "domain": "Water & Pump Theory",
+  "explanation": "A centrifugal pump's pressure depends on clearances measured in thousandths: the wear rings seal the impeller's discharge side from its suction side inside the casing. As those clearances open with wear or damage, more of the pump's output slips backward through the gap instead of going out the discharges — delivered pressure falls in steps as the internal leak grows, and the damaged internals run rough. The supply-side suspects are excluded by the problem's own givens: the intake stands steady, and the new vibration is the pump reporting on itself.",
+  "flagged": false,
+  "id": "do-084",
+  "options": [
+   "A partially closed intake gate on the supply side, which the steady intake gauge would not necessarily reveal, since a gate throttled partway can pass the standing flow while starving the pump only when demand rises",
+   "A kink settling into a charged hoseline downstream, which sends its back-pressure signature up the line to the panel in steps as the kink seats itself against the coupling",
+   "A worn impeller or enlarged wear-ring clearances inside the pump, letting pressurized water slip backward inside the casing instead of leaving by the discharges — the pump recirculating its own output",
+   "Air being drawn in at the pump's packing, which always announces itself with vibration before any pressure change"
+  ],
+  "reviewStatus": "authored — D/O-G2 Thin-Bank Growth Batch 2",
+  "stem": "Mid-incident, a pump that was holding pressure begins losing it in steps while its intake supply stays steady, and the operator feels a new roughness through the panel. The mechanical suspect that fits pressure lost in steps with fresh vibration is:",
+  "subsection": "Pump theory"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)",
+  "domain": "Hydraulics — Worked Math",
+  "explanation": "Elevation pressure = gradient × height, with the gradient stated in the stem: 0.5 psi/ft × 100 ft = 50 psi. The 100-psi figure mistakes the height in feet for the pressure itself; 40 psi applies a four-tenths gradient the problem never gave; 20 psi is the product for only 40 feet of rise. The gradient here is the building problem's own given — the computation, not the constant, is what is being tested.",
+  "flagged": false,
+  "id": "do-085",
+  "options": [
+   "20 psi",
+   "40 psi",
+   "100 psi",
+   "50 psi"
+  ],
+  "reviewStatus": "authored — D/O-G2 Thin-Bank Growth Batch 2",
+  "stem": "For the standpipe calculations in this problem, take the elevation gradient as given: 0.5 psi per foot of height. A standpipe outlet on the tenth floor is 100 feet above the pump panel. The elevation pressure the pump must add for that outlet's height alone is:",
+  "subsection": "Elevation pressure"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)",
+  "domain": "Hydraulics — Worked Math",
+  "explanation": "Elevation pressure is spent foot by foot against gravity: the water delivered to the eighth floor has been lifted five floors higher than the water at the third, and the pump pays for every one of those feet before friction is even counted. Sharing a riser shares a supply, not an elevation — the column's weight works against the pump on the way up, never for it. This is the comparison every standpipe build makes floor by floor, and why the highest working outlet sets the elevation term.",
+  "flagged": false,
+  "id": "do-086",
+  "options": [
+   "Needs less pump pressure, because the riser's water column presses down and helps the higher outlets",
+   "Needs more pump pressure than the third-floor outlet, because every added floor of rise spends more of the riser's pressure lifting water against gravity",
+   "Needs exactly the same pump pressure as the third-floor outlet, because both stand on the same riser and share its pressure from the pump to the top of the column",
+   "Cannot be compared with the third-floor outlet until both outlets' friction loss is known"
+  ],
+  "reviewStatus": "authored — D/O-G2 Thin-Bank Growth Batch 2",
+  "stem": "Two otherwise identical standpipe outlets stand open on the same riser — one on the third floor, one on the eighth. Judged by elevation pressure alone, the eighth-floor outlet:",
+  "subsection": "Elevation pressure"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)",
+  "domain": "Hydraulics — Worked Math",
+  "explanation": "Q = 500/100 = 5, so Q² = 25. L = 400/100 = 4. FL = 0.2 × 25 × 4 = 20 psi. The 40-psi figure doubles the coefficient to 0.4, pricing this lay as though it were a smaller hose. The 10-psi figure is the loss in only 200 feet (L = 2) — the length factor halved. The 80-psi figure squares the flow figure a second time over (Q² taken as 100 instead of 25), charging the same water twice for moving. Each wrong figure is a named slip of this same computation, not a guess at another one.",
+  "flagged": false,
+  "id": "do-087",
+  "options": [
+   "40 psi",
+   "10 psi",
+   "20 psi",
+   "80 psi"
+  ],
+  "reviewStatus": "authored — D/O-G2 Thin-Bank Growth Batch 2",
+  "stem": "Using FL = C × Q² × L (C = 0.2 for 4-inch hose, Q in hundreds of gpm, L in hundreds of feet): the friction loss in 400 feet of 4-inch supply hose flowing 500 gpm is:",
+  "subsection": "Friction loss — large-diameter hose"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 5–6 (nozzles and flow)",
+  "domain": "Hydraulics — Worked Math",
+  "explanation": "The flow formula has no term for nozzle style: at a stated pressure, flow is set by bore area and the pressure's square root, and a fog nozzle's gallonage is simply its bore-and-setting equivalent stated by its maker. A smooth bore does not out-flow a fog nozzle by nature, teeth add no energy to the water, and pressure alone fixes nothing without the bore. The operator who compares nozzles by their delivered flow at working pressure — not by their silhouette — picks the right tool off the rack.",
+  "flagged": false,
+  "id": "do-088",
+  "options": [
+   "The smooth bore flows more than the fog nozzle at equal pressure, because a solid stream wastes nothing on breaking water into droplets and a smooth bore's polished passage passes everything the pressure behind it can push",
+   "The fog nozzle flows more at equal pressure because its spinning teeth add energy to the stream as it leaves",
+   "The tip whose bore passes 180 gpm at 100 psi is the one whose d² × √NP matches it — flow at a stated pressure belongs to whichever nozzle's bore and setting deliver it, and neither style owns the figure by type",
+   "At equal nozzle pressure the two must flow the same, because nozzle pressure alone fixes flow for any nozzle"
+  ],
+  "reviewStatus": "authored — D/O-G2 Thin-Bank Growth Batch 2",
+  "stem": "Using Q = 29.7 × d² × √NP: a fog nozzle flowing 180 gpm at 100 psi and a smooth-bore tip driven at the same 100 psi are compared. Without computing the tip's exact bore, the relation that must hold is:",
+  "subsection": "Nozzle flow"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)",
+  "domain": "Hydraulics — Worked Math",
+  "explanation": "Q = 350/100 = 3.5, so Q² = 12.25. L = 3. FL = 0.8 × 12.25 × 3 = 29.4 ≈ 29 psi. On level ground there is no elevation term, so PDP = 80 + 29 ≈ 109 psi. The 90-psi figure charges only about 10 psi of friction — roughly a third of the computed loss; 80 psi charges no friction at all, the classic flat-lay oversight; 125 psi charges about 45 psi of friction, roughly one and a half times the computed loss. The build is the standard one: nozzle need plus friction, with elevation added only when the ground gives it something to add.",
+  "flagged": false,
+  "id": "do-089",
+  "options": [
+   "90 psi",
+   "80 psi",
+   "109 psi",
+   "125 psi"
+  ],
+  "reviewStatus": "authored — D/O-G2 Thin-Bank Growth Batch 2",
+  "stem": "A master stream device needs 80 psi at its inlet. It is fed by 300 feet of 3-inch hose (C = 0.8) flowing 350 gpm, and the device sits at street level with the pump. Using FL = C × Q² × L, the pump discharge pressure should be about:",
+  "subsection": "Pump discharge pressure"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 10 (pump operations from static sources)",
+  "domain": "Pump Operations",
+  "explanation": "A draft is a negotiation with the atmosphere, and every foot of suction hose and every trap in it argues against the pump: length adds friction the lift must pay for, and a high point in the lay collects the air the primer just removed. Short, straight, and falling-or-level lays keep the negotiation simple. Uphill spotting confuses the water's weight with its pressure; the prime cares about the column the pump must lift and the air it must clear, not about which way the ground tilts.",
+  "flagged": false,
+  "id": "do-090",
+  "options": [
+   "The tank spotted as close to the pump as the lay allows, with the hard suction kept short, as straight as the ground permits, and free of high points where air can gather against the prime",
+   "The longest suction lay available, so the tank can sit wherever the slope puts it and the hose finds its own level, with the pump drawing through whatever rises and dips the ground gives the lay",
+   "Two suction lines from the same tank wyed into one intake, so the pump draws from twice the openings",
+   "The tank spotted uphill of the pump so gravity assists the prime, whatever the lay's length"
+  ],
+  "reviewStatus": "authored — D/O-G2 Thin-Bank Growth Batch 2",
+  "stem": "An engine must draft from a portable tank set up beside it on a fireground with a slight slope. The suction-side arrangement that gives the draft its best chance is:",
+  "subsection": "Drafting"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 9 (pump operations from pressurized sources)",
+  "domain": "Pump Operations",
+  "explanation": "The two gauges sagging together tell one story: the pump is asking the system for more than the system can give, and the intake is nearly spent. The supply-side answers are the only ones that exist — flow less, or get more supply — chosen while there is still pressure to negotiate with. Restricting the intake starves the pump further; the transfer valve rearranges the pump's own work and creates no water; and a tank filled from a dying supply spends the last of it on storage instead of fire.",
+  "flagged": false,
+  "id": "do-091",
+  "options": [
+   "Open the tank refill line and fill the booster tank from the hydrant while continuing to flow, so a reserve is banked against the collapse and drawn down only when the supply finally fails",
+   "Throttle back the discharge — give the supply back some of the flow it cannot sustain — or call for the supply to be supplemented, because the sagging gauges report that demand has reached the supply's limit",
+   "Close the intake gate partway to raise the intake pressure by restriction, which rebuilds the head the pump needs by holding the hydrant's water at the gate",
+   "Open the booster tank's drain to lighten the pump's load while the supply recovers, dumping tank water to the street until the intake gauge climbs back into its working range and the discharges steady, trading the department's only reserve for a gauge reading that the flow it wastes cannot actually produce"
+  ],
+  "reviewStatus": "authored — D/O-G2 Thin-Bank Growth Batch 2",
+  "stem": "While pumping from a hydrant, the operator notices the intake gauge has fallen to near the bottom of its useful range and the discharge pressure is beginning to sag with it. Before the supply collapses entirely, the operator's move is to:",
+  "subsection": "Pressurized source"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 11 (fireground pump operations — relay)",
+  "domain": "Pump Operations",
+  "explanation": "Distance is friction, and friction is paid per leg: a relay posts pumpers along the route so each one receives water, re-pressures it, and hands it on — no single pump fights the full lay's loss. The midway boost is what makes the arrangement a relay at all. Stacking both pumpers at the source is tandem pumping, a different tool for a pressure problem at a point; the parallel line is a flow answer, not a pressure one; and a throttle alone cannot print pressure the lay has already spent.",
+  "flagged": false,
+  "id": "do-092",
+  "options": [
+   "Connecting the second pumper intake-to-discharge beside the first at the source, so their pressures add into the same lay from the start, at the source, before the lay has spent anything on friction",
+   "Running a second, parallel supply line from the source so the two lines share the flow and halve the friction",
+   "Raising the source pumper's throttle until its discharge pressure covers the whole distance, since a relay's pumpers never add pressure en route",
+   "Placing the second pumper midway, receiving the first pumper's water and boosting it onward, so each pumper works only its own leg of the distance instead of one pumper fighting the whole lay"
+  ],
+  "reviewStatus": "authored — D/O-G2 Thin-Bank Growth Batch 2",
+  "stem": "A long relay is being set up over a distance that puts the source pumper's discharge pressure, after the lay's friction loss, well short of what the fireground needs. The relay's arrangement — as distinct from a tandem hookup — answers the problem by:",
+  "subsection": "Relay pumping"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 13 (foam systems)",
+  "domain": "Pump Operations",
+  "explanation": "The two agents are different tools wearing similar names: Class A concentrate lowers water's surface tension so it soaks into solid fuels; Class B concentrate builds the vapor-sealing blanket and film a liquid fuel fire requires, and the two are proportioned at different rates for different work. Feeding one where the other belongs delivers neither — a wetting agent makes no blanket on a fuel pool, and blanket agent on a deep-seated Class A fire is expensive water. The separate marked tanks keep a hurried panel from making the substitution.",
+  "flagged": false,
+  "id": "do-093",
+  "options": [
+   "The two concentrates are interchangeable in a pinch, and the separate tanks exist so the engine carries a working reserve of agent — when one tank runs dry mid-incident the other feeds the proportioner at the same setting until the fire is out",
+   "The concentrates work by different actions and are proportioned at different rates — a wetting agent for ordinary combustibles is not a film-forming blanket agent, and each fire gets the agent its fuel demands",
+   "Class B concentrate is simply Class A concentrate at a higher percentage, so either tank can feed either fire through the proportioner setting, and the marking only speeds up selection at the panel",
+   "Federal law requires the tanks be kept separate even though the concentrates themselves are identical, and the marking only speeds up selection at the panel once an incident is under way"
+  ],
+  "reviewStatus": "authored — D/O-G2 Thin-Bank Growth Batch 2",
+  "stem": "A department runs both Class A and Class B concentrates on the same engine, carried in separate, marked tanks. The arrangement exists because:",
+  "subsection": "Foam operations"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 11 (fireground pump operations)",
+  "domain": "Pump Operations",
+  "explanation": "The pump does not know a line closed; it keeps delivering against a smaller exit, and the pressure the two lines shared now stands on one. Unmanaged, the surge arrives at the working nozzle as a harder, wilder stream and a crew fighting its own hoseline. The operator's craft at every line change — opening or closing — is to move the throttle or the regulating devices with the change, so the crew feels the water it asked for and not the water another line stopped taking.",
+  "flagged": false,
+  "id": "do-094",
+  "options": [
+   "A pressure rise on the line still flowing, as the output that fed two lines crowds into one — managed by throttling back or by the pressure-regulating devices, so the working crew is not knocked around by its own water",
+   "A pressure fall, because closing a line always drops the pump's discharge pressure as its load lightens",
+   "Nothing: the pump's output redistributes itself and pressures settle to their prior readings without operator action, because a pump's regulating devices absorb line changes on their own and the panel needs no hand on it during a shutdown",
+   "A cavitation warning, because a pump flowing against a closing system always cavitates at the moment of shutdown, when its intake suddenly finds itself pulling against water that has nowhere to go"
+  ],
+  "reviewStatus": "authored — D/O-G2 Thin-Bank Growth Batch 2",
+  "stem": "With two handlines working from the pump, the officer orders the second line shut down. As its nozzle closes, the operator expects — and must manage — this at the panel:",
+  "subsection": "Fireground operations"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 10 (pump operations from static sources)",
+  "domain": "Pump Operations",
+  "explanation": "Everything the pump drinks, it wears: abrasive grit in the water laps the impeller and opens the wear-ring clearances whose tightness the pump's pressure depends on — the same internal-slip failure that age produces, delivered early by dirty water. Drafting from a gritty source is sometimes the only water there is, and the operation takes it; but it takes it knowingly, straining as clean as the source allows and counting the wear as one of the operation's real costs.",
+  "flagged": false,
+  "id": "do-095",
+  "options": [
+   "None — a fire pump is built to pass any debris that fits through its intake, and grit in the water is a cosmetic matter only, noted at the next wash and forgotten",
+   "The strainer's paint, which grit will strip and leave the strainer unprotected against rust over a season of drafting from dirty sources",
+   "The discharge side only: grit harms nozzles, so the concern ends at fitting every discharge with a screen, each screen catching at the nozzle what the strainer missed at the creek, and at flushing every nozzle's waterway at the end of the operation before the grit dries in place",
+   "The water itself: grit drawn through the pump works as an abrasive inside it, wearing impeller and wear-ring clearances, so dirty water is a cost the operation accepts knowingly and minimizes where it can"
+  ],
+  "reviewStatus": "authored — D/O-G2 Thin-Bank Growth Batch 2",
+  "stem": "Creek water being drafted for a long operation carries visible grit and leaf litter. The drafting concern this raises, beyond keeping the strainer clear, is:",
+  "subsection": "Drafting"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 14 (pumping apparatus testing)",
+  "domain": "Positioning, Testing & Communications",
+  "explanation": "A repair changes the machine the last test certified: seals, clearances, and impellers that come back from the shop are new facts, and the only way the department knows the pump still makes its rating is to watch it make its rating. The post-repair test is the acceptance act for the work — the department buys a demonstrated pump, not a described one. The annual cycle then resumes its ordinary job of catching the slow declines between repairs.",
+  "flagged": false,
+  "id": "do-096",
+  "options": [
+   "It does not differ: a pump that passes its annual test needs no further testing after any repair, since the annual test certifies the pump for the year, and a repair restores the pump to the condition the last annual test certified",
+   "The repaired pump is proven again against its rated performance before it returns to service — the repair is not accepted on the shop's word; the pump demonstrates, under test, the performance the rating promises",
+   "Post-repair testing is a drafting test only, because repairs can only affect the pump's suction side",
+   "Post-repair testing closes with a paperwork review only — the shop's invoice and parts list are filed as the acceptance record, and the pump returns to service on the strength of the documents alone"
+  ],
+  "reviewStatus": "authored — D/O-G2 Thin-Bank Growth Batch 2",
+  "stem": "After major pump repair, the apparatus goes to the test pit. The testing that follows repair differs from the annual service test in this way:",
+  "subsection": "Apparatus testing"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 14 (hydrant flow testing)",
+  "domain": "Positioning, Testing & Communications",
+  "explanation": "Bonnet colors are the flow test's results written where the operator can read them from the street: hydrants are classed by the flow their tests measured, and the color bands run from the strongest class down to the weakest, which marks the hydrants whose mains give the least. The color is a planning figure, not a decoration and not an outage tag — it tells the operator, before committing a lay, roughly how much water that hydrant has ever been proven to give.",
+  "flagged": false,
+  "id": "do-097",
+  "options": [
+   "The hydrant's age and the maintenance crew's painting schedule, and nothing about its flow",
+   "The size of the main the hydrant stands on, expressed in a color the water department shares with the main's map color and the district's hydrant map, so the operator reads main size off the bonnet",
+   "The flow class the hydrant's flow test assigned it — the weakest color marks the lowest flow band, so the operator reads expected flow off the bonnet before a gauge ever goes on",
+   "A warning that the hydrant is out of service and must not be used"
+  ],
+  "reviewStatus": "authored — D/O-G2 Thin-Bank Growth Batch 2",
+  "stem": "A hydrant wears a colored top whose paint marks it as one of the weakest hydrants in its district. The operator deciding how much water to promise from that hydrant should understand the color to record:",
+  "subsection": "Apparatus testing"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Addendum B (fire department communications)",
+  "domain": "Positioning, Testing & Communications",
+  "explanation": "A relayed message is a message that has been carried, and carried messages change in transit — the line, the amount, even the direction of the change can arrive altered. The operator's discipline is the closed loop: acknowledge, confirm the who/which/how-much with the sender, then act. The pause costs seconds and buys the right water on the right line; acting unconfirmed on a garbled relay can surge a crew that asked for less, or starve one that asked for more.",
+  "flagged": false,
+  "id": "do-098",
+  "options": [
+   "Acknowledge the relay, confirm the instruction before acting on it — who is asking, for which line, and how much — because a message that has passed through hands can arrive changed, and pressure applied to the wrong line or by the wrong amount is worse than a question asked back",
+   "Act on the relay at once and fully, because a relayed request carries the same weight as a direct order, any delay in passing it along is a refusal, a question asked back is a delay the incident cannot afford, and the interior crew's need does not wait for the panel's paperwork in the moment it is given",
+   "Repeat the request to every unit on the channel to be sure the whole incident hears it, so that no unit acts on a partial version of it",
+   "Ignore relayed traffic entirely, because the operator answers only messages addressed to the engine by name"
+  ],
+  "reviewStatus": "authored — D/O-G2 Thin-Bank Growth Batch 2",
+  "stem": "Dispatch relays a message to the pump operator secondhand — a request from the interior crew, passed through the incident commander, asking for more pressure on their line. Good communications practice for the operator is to:",
+  "subsection": "Communications"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 1 (apparatus checks)",
+  "domain": "Apparatus Checks, Maintenance, Safety & Driving",
+  "explanation": "The daily check sorts findings by who can correct them. A split wiper blade and an empty reservoir are defects the operator corrects on the spot — fluid refilled, blade replaced — and the finding, the correction, and anything left unresolved all go in the record. They are not automatic out-of-service criteria, and they are not beneath recording: a streaking blade in rain is a vision defect the next crew inherits if the record stays silent.",
+  "flagged": false,
+  "id": "do-099",
+  "options": [
+   "Shop-only findings that the operator notes mentally and passes to the mechanic at the next scheduled service, since neither item affects the pump or the drivetrain — and a washer that cannot clear the windshield in rain is a mechanical defect with a safety consequence, whatever shelf its parts sit on",
+   "Cosmetic findings that need no record at all, because the check form exists for mechanical defects and vision items are housekeeping — it belongs to the housekeeping side of the check sheet, with the cab interior and the compartment tidiness, not to the defect record the shop works from",
+   "Out-of-service defects: vision equipment is safety equipment, so any washer or wiper fault grounds the apparatus until the shop clears it — and the apparatus is grounded for them exactly as it would be for a brake defect, because the standard draws no line between vision equipment and running gear",
+   "Operator-level findings: correct what is within the operator's scope — refill the reservoir, replace the blade — record the findings and the corrections, and report anything the correction does not resolve"
+  ],
+  "reviewStatus": "authored — D/O-G3 Thin-Bank Growth Batch 3",
+  "stem": "At the morning check, the driver/operator finds the windshield washer reservoir empty and one windshield wiper blade split and streaking. These findings belong in which category?",
+  "subsection": "Apparatus checks"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 2 (apparatus safety)",
+  "domain": "Apparatus Checks, Maintenance, Safety & Driving",
+  "explanation": "Steps and grab rails exist so that mounting and dismounting never becomes a jump or a free climb: the climber keeps three points of contact — two hands and a foot, or two feet and a hand — until standing on the ground or seated in the cab. Most apparatus injuries in this family happen in the few feet between the cab floor and the pavement, and the rails and steps are the engineered answer to exactly that fall.",
+  "flagged": false,
+  "id": "do-100",
+  "options": [
+   "To let a firefighter ride standing on the rear step during slow moves inside the station apron and at parade speed — the apron is a controlled space, the move is short, and a rider braced on the step is part of how the apparatus has always been repositioned inside its own station grounds",
+   "To mark the apparatus outline for other drivers at night, the rails being reflective for that purpose — they are conspicuity fittings first, showing following traffic the apparatus's width and height in the dark, and their grip is a secondary use that happens to suit a climber",
+   "To provide tie-off points for securing hose and equipment carried outside the compartments — the rails take the straps and hooks of anything carried outside the body, which is why they are built to a working load and not merely to a climber's grip",
+   "To give firefighters three points of contact while mounting and dismounting, so a climber always has two hands and a foot, or two feet and a hand, on the apparatus"
+  ],
+  "reviewStatus": "authored — D/O-G3 Thin-Bank Growth Batch 3",
+  "stem": "Folding steps and grab rails are fitted at the cab doors and along the apparatus body. Their purpose in the safety system is:",
+  "subsection": "Apparatus safety"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 1 (apparatus checks and maintenance)",
+  "domain": "Apparatus Checks, Maintenance, Safety & Driving",
+  "explanation": "A door that closes without latching can open under way and spill equipment onto the roadway — a hazard to traffic and a loss the incident feels when the tool is not there. The maintenance system asks three things of the operator: record the finding so it cannot evaporate, report it into the repair process, and control the risk in the meantime — an approved interim securing, or nothing riding behind that door — rather than either ignoring it or treating a latch as a total loss.",
+  "flagged": false,
+  "id": "do-101",
+  "options": [
+   "Bend the latch back by hand and return the apparatus to full service, since a door that closes is a door that works and no report is needed for a field repair — a hand-straightened latch that holds through a station test has been repaired in every sense the check system cares about, and entering it in the repair record only queues it behind defects that matter",
+   "Ground the apparatus permanently until the manufacturer replaces the door, a bent latch being structural damage beyond any interim measure — and no interim securing, restricted loading, or documented report substitutes for a manufacturer's door, because a bent latch announces damage the eye cannot fully judge from the check sheet",
+   "Leave the door as found and let the next crew decide, because maintenance findings belong to the crew that will live with them longest — the finding rides forward as their inheritance, and spending this crew's shift on a door that closes is how small defects crowd out the checks that keep the apparatus rolling",
+   "Record the finding, report it through the repair process, and secure the door by an approved interim means or restrict what rides behind it until the latch is repaired — a door that can swing open in transit is a road hazard, not a nuisance"
+  ],
+  "reviewStatus": "authored — D/O-G3 Thin-Bank Growth Batch 3",
+  "stem": "A compartment door's latch is found bent at the weekly check; the door closes but does not latch securely. Under the maintenance system, the operator's correct course is to:",
+  "subsection": "Maintenance"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 4 (principles of water)",
+  "domain": "Water & Pump Theory",
+  "explanation": "Because water does not compress, it transmits pressure — and it cannot absorb a sudden stop by squeezing down. Slam a valve shut on moving water and the column's momentum has nowhere to go except into pressure: the spike called water hammer, which can burst hose and damage pumps and plumbing. The operator's habit follows directly from the property: gates and valves move slowly, especially when stopping flow.",
+  "flagged": false,
+  "id": "do-102",
+  "options": [
+   "Water's pressure cannot be raised by pumping at all, since a fluid that cannot be compressed cannot be pressurized either, and pressures in a system are set by elevation alone",
+   "Pressure applied at the pump is transmitted through the water in the system, but a sudden stop of moving water converts its motion into a pressure spike — which is why valves are opened and closed slowly",
+   "Friction loss does not occur in a hoseline, because incompressible water cannot be slowed by the hose wall — water passes a restriction unchanged, the hose wall offering no purchase to a fluid that cannot be squeezed thinner, so flow through a hoseline costs nothing in pressure from end to end",
+   "A charged line can be kinked shut instantly with no effect on pressures anywhere in the system — a kink stops the column dead and the pressure behind it simply waits, the way air waits in a tire, because a stopped incompressible column stores no energy and transmits no shock"
+  ],
+  "reviewStatus": "authored — D/O-G3 Thin-Bank Growth Batch 3",
+  "stem": "Water is described as effectively incompressible in fire pump work. The working consequence of that property is:",
+  "subsection": "Water supply theory"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)",
+  "domain": "Water & Pump Theory",
+  "explanation": "The impeller's work is velocity: it throws water outward at high speed. Speed alone is not what a hoseline uses — pressure is. The volute's expanding spiral slows the water leaving the impeller in a widening passage, and as velocity falls, pressure rises: the casing is the converter that turns the impeller's speed into the pump's pressure. That is why the casing is a spiral and not a plain round drum.",
+  "flagged": false,
+  "id": "do-103",
+  "options": [
+   "Convert the water's velocity into pressure, as the passage widens and the fast-moving water leaving the impeller slows into the expanding spiral",
+   "Let the pump prime itself by trapping a pocket of air at the casing's narrow end — the pocket is the primer's working store, gathered there by the spiral's shape, and a casing built this way needs no separate priming device at all",
+   "Cool the pump by circulating discharge water around the casing during long operations — the spiral is a heat exchanger in form: discharge water is carried once around the casing on its way out, shedding the friction heat of long pumping before it reaches the discharge manifold",
+   "Separate air from water during drafting, venting the air at the top of the spiral — air and water part company in the spiral, the air rising to the casing's top and venting there, which is why a pump of this design can draft from a casing that was never fully primed"
+  ],
+  "reviewStatus": "authored — D/O-G3 Thin-Bank Growth Batch 3",
+  "stem": "The impeller of a centrifugal fire pump is mounted off-center inside a spiral casing — the volute. The volute's widening spiral shape exists to:",
+  "subsection": "Pump theory"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)",
+  "domain": "Water & Pump Theory",
+  "explanation": "A centrifugal impeller throws whatever surrounds it, and the pressure it builds depends on the weight of what it throws. In air it builds almost nothing — far too little to draw water up a suction line and push the air out ahead of it. Priming is therefore not a ritual: the primer evacuates the air, atmospheric pressure pushes water up the suction, and only a casing full of water gives the impeller something with the mass to work on.",
+  "flagged": false,
+  "id": "do-104",
+  "options": [
+   "Air is too light for the impeller to throw with useful force — the impeller can build only a feeble pressure in air, nowhere near enough to lift water up the suction and expel the air — so the pump must be primed: the air evacuated and the casing filled with water first",
+   "The impeller spins at a fixed speed that is too slow to move air at all — governed speed is a compromise set for water's weight, and against air the impeller's vanes simply pass underneath the load, turning without engaging anything the discharge could register",
+   "Air in the casing melts the pump's seals at operating speed, so the pump must never be turned dry even briefly — the seal faces depend on water for their cooling, and dry running destroys them before any water can be brought to the pump",
+   "Air expands in the volute and blocks the discharge passage mechanically, like a plug the water cannot pass — the expanding air fills the volute's spiral the way foam fills a line, and until that plug is physically broken the water behind it cannot reach the eye of the impeller at all"
+  ],
+  "reviewStatus": "authored — D/O-G3 Thin-Bank Growth Batch 3",
+  "stem": "A centrifugal pump depends on the water already inside it to do its work. When the casing holds only air, the pump cannot move water on its own because:",
+  "subsection": "Pump theory"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 4 (principles of water)",
+  "domain": "Water & Pump Theory",
+  "explanation": "In still water, pressure at a point is the weight of the column standing over that point. The tap forty feet up has forty fewer feet of water above it than the base gauge, so it reads lower — height spends static pressure even when nothing flows. It is the static side of the same gravity account the hydraulics items compute on the fireground: water is heavy, and elevation is paid for in pressure whether the water moves or not.",
+  "flagged": false,
+  "id": "do-105",
+  "options": [
+   "Higher, because pressure builds as water rises in a system, the column above pressing down less than the column below",
+   "Higher by exactly the static pressure of the lower gauge, the two readings summing to the system's total — the upper reading is the lower reading plus the pressure of the forty feet between them, because pressure accumulates downward and the system's total is the sum of its parts read at any two taps",
+   "The same pressure: a still system's pressure is uniform from bottom to top whatever the height — a gauge reads the system, and the system is one body of water at one pressure; the height of the tap changes the gauge's elevation, not the pressure of the water it is fastened to",
+   "Higher by exactly the static pressure of the lower gauge, the two readings summing to the system's total — pressure being a property of the whole column, read whole at the top"
+  ],
+  "reviewStatus": "authored — D/O-G3 Thin-Bank Growth Batch 3",
+  "stem": "A pressure gauge fastened at the base of an open standpipe — no water moving anywhere in the building — reads the pressure of the still water column. If the same gauge is read again from a tap forty feet higher in the same still system, it will read:",
+  "subsection": "Water supply theory"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)",
+  "domain": "Hydraulics — Worked Math",
+  "explanation": "FL = C × Q² × L with Q = 2.5 (250 gpm in hundreds) and L = 2.5 (250 feet in hundreds): 2 × 2.5² × 2.5 = 2 × 6.25 × 2.5 = 31.25, about 31 psi. The slips beside it are named: 13 psi halves the length factor, 50 psi squares the flow from the wrong base, and 63 psi doubles the coefficient — each is this computation with one term mishandled.",
+  "flagged": false,
+  "id": "do-106",
+  "options": [
+   "13 psi",
+   "31 psi",
+   "50 psi",
+   "63 psi"
+  ],
+  "reviewStatus": "authored — D/O-G3 Thin-Bank Growth Batch 3",
+  "stem": "Using FL = C × Q² × L (C = 2 for 2½-inch hose, Q in hundreds of gpm, L in hundreds of feet): the friction loss in 250 feet of 2½-inch hose flowing 250 gpm is about:",
+  "subsection": "Friction loss"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 5–6 (nozzles and flow)",
+  "domain": "Hydraulics — Worked Math",
+  "explanation": "Q = 29.7 × d² × √NP with d = 0.875 and NP = 50: 29.7 × 0.766 × 7.07 ≈ 161 gpm. The neighboring figures are the family's usual slips: 210 gpm is the flow the same tip gives at the master-stream pressure of 80 psi, not the handline's 50; 230 gpm belongs to a full 1-inch tip at 50 psi; and 107 gpm is what the formula returns if the diameter is squared after being halved instead of before.",
+  "flagged": false,
+  "id": "do-107",
+  "options": [
+   "210 gpm",
+   "161 gpm",
+   "230 gpm",
+   "107 gpm"
+  ],
+  "reviewStatus": "authored — D/O-G3 Thin-Bank Growth Batch 3",
+  "stem": "Using Q = 29.7 × d² × √NP: a ⅞-inch smooth-bore handline tip at 50 psi nozzle pressure flows about:",
+  "subsection": "Nozzle flow"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)",
+  "domain": "Hydraulics — Worked Math",
+  "explanation": "On level ground there is no elevation term, so the discharge pressure is the nozzle's need plus the lay's friction loss. FL = 2 × 2.5² × 2 = 2 × 6.25 × 2 = 25 psi; PDP = 100 + 25 = 125 psi. The distractors are the assembly's slips: 163 psi charges the lay through 300 feet of hose instead of the stated 200, and 150 psi doubles the computed friction loss before adding it; 131 psi charges the lay a touch long, as if it ran past the stated 200 feet; and 100 psi is the nozzle pressure alone, the friction term dropped entirely.",
+  "flagged": false,
+  "id": "do-108",
+  "options": [
+   "163 psi",
+   "131 psi",
+   "150 psi",
+   "125 psi"
+  ],
+  "reviewStatus": "authored — D/O-G3 Thin-Bank Growth Batch 3",
+  "stem": "A fog nozzle needs 100 psi. It is fed by 200 feet of 2½-inch hose (C = 2) flowing 250 gpm on level ground. The pump discharge pressure required is about:",
+  "subsection": "Pump discharge pressure"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)",
+  "domain": "Hydraulics — Worked Math",
+  "explanation": "Net pump pressure is what the pump adds to the water, so it is the discharge reading minus the intake reading: 210 − 30 = 180 psi. Adding the gauges (240 psi) credits the pump with the hydrant's contribution as well as its own; halving the discharge (105 psi) is an averaging slip; and 210 psi is simply the discharge gauge repeated, which ignores that 30 psi of it arrived with the water.",
+  "flagged": false,
+  "id": "do-109",
+  "options": [
+   "240 psi",
+   "105 psi",
+   "180 psi",
+   "210 psi"
+  ],
+  "reviewStatus": "authored — D/O-G3 Thin-Bank Growth Batch 3",
+  "stem": "While pumping from a hydrant, the discharge gauge reads 210 psi and the intake gauge reads 30 psi. The net pump pressure — the pressure the pump itself is adding — is:",
+  "subsection": "Net pump pressure"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 9 (pump operations from pressurized sources)",
+  "domain": "Pump Operations",
+  "explanation": "The connection's dangers are air and swing: an unbled line delivers its air to the pump, and an abrupt new supply arrives as a pressure change on lines crews are holding. The gated intake answers both — the line is connected, charged, and bled of air while the gate still isolates it, and only then is the gate opened, so the pump changes supply without the attack lines ever knowing the moment it happened.",
+  "flagged": false,
+  "id": "do-110",
+  "options": [
+   "Have the first engine throttle down to idle while the connection is made, accepting a brief loss of pressure on the working lines as the safe price of the change — a working line cares about water, not about the elegance of how the supply changed hands, and a short sag while the connection is made is a smaller evil than an elaborate changeover done under pressure",
+   "Connect the incoming line to a gated intake, charge it, and bleed the air from it before opening the gate into the pump, so the pump takes the new supply as water, not as a slug of air and a pressure swing",
+   "Open the intake gate first and charge the line afterward, so the pump's own draft pulls the new supply in faster — opening the gate first lets the pump draw on the new line immediately, and any air in the line passes through the pump in seconds and out the working lines without consequence",
+   "Shut down the working lines one at a time until the connection is complete, then recharge them in the order they were shut — the working lines are the incident's fragile part, and each one is rested in turn so the changeover never carries the full attack's pressure on a half-made connection"
+  ],
+  "reviewStatus": "authored — D/O-G3 Thin-Bank Growth Batch 3",
+  "stem": "A second engine arrives and must connect a supply line into the first engine's intake while that engine is flowing lines, without interrupting the attack. Good practice for making the connection without a pressure upset is to:",
+  "subsection": "Pressurized source"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 10 (pump operations from static sources)",
+  "domain": "Pump Operations",
+  "explanation": "Pressure decides which way a leak runs. Under discharge pressure a poor joint weeps water out — wasteful, but the line works. On the suction side the pressure inside is below the air outside, so the same poor joint breathes air in, and a draft lives or dies on its air boundary: enough air at the joints and the pump cannot hold the column of water it is lifting. Suction couplings therefore get the spanner and the check, every time.",
+  "flagged": false,
+  "id": "do-111",
+  "options": [
+   "Suction couplings are made to a looser standard than discharge couplings and always leak unless they are double-checked — the hose's own weight works at every coupling along a lay that is lifted and dragged into place, and a joint sound at the panel can be a joint opening at the water's edge by the time the draft is tried",
+   "The suction side works below atmospheric pressure: a coupling that would only drip water outward under discharge pressure instead draws air inward on the suction side, and air drawn in at a joint breaks the draft the pump is holding",
+   "Hard suction hose is heavier than attack hose, so its couplings work loose under their own weight as it is laid — the standard they are made to assumes they will spend their lives under discharge pressure, and the care is a compensation for a tolerance the suction side was never built to hold",
+   "The strainer's weight pulls the first coupling open unless it is tightened beyond hand-tight with a spanner — the strainer end hangs its full weight on the first joint and twists it as the hose settles, so that coupling is worked open by the load it carries unless it is set beyond hand-tight"
+  ],
+  "reviewStatus": "authored — D/O-G3 Thin-Bank Growth Batch 3",
+  "stem": "At a draft, the hard suction hose is coupled to the pump and the strainer end is in the water. The couplings along the suction lay are checked and tightened with more care than discharge couplings because:",
+  "subsection": "Drafting"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 13 (foam systems)",
+  "domain": "Pump Operations",
+  "explanation": "The eductor's percentage is a recipe for the solution: at a 3 percent setting, the venturi draws three parts of concentrate into every ninety-seven parts of water, and the solution that reaches the nozzle is 3 percent concentrate throughout. It is not a drawdown limit, not an application clock, and not the expansion — the expansion happens later, when the solution is aerated at the nozzle into finished foam many times its own volume.",
+  "flagged": false,
+  "id": "do-112",
+  "options": [
+   "The share of finished foam that must reach the fire in the first three minutes of application — the first three minutes are the blanket's forming window, and the setting is a promise about coverage in that window: three percent of the finished foam must be on the fuel before the window closes",
+   "The expansion ratio of the finished foam, three volumes of foam for every volume of solution — the setting is a conservation rule as much as a mixture rule: the eductor may not take more than three in every hundred parts of the tank's stock in a single evolution, so a second tank is staged before the first is spent",
+   "The expansion ratio of the finished foam — three volumes of foam for every volume of solution — the setting naming the expansion the nozzle's aeration is set to produce, so the figure is read at the foam blanket and not in the line at all",
+   "The proportion of concentrate in the foam solution — three parts of concentrate drawn into every ninety-seven parts of water passing the eductor"
+  ],
+  "reviewStatus": "authored — D/O-G3 Thin-Bank Growth Batch 3",
+  "stem": "An in-line eductor is set at 3 percent for a Class B concentrate. The figure the 3 percent describes is:",
+  "subsection": "Foam operations"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 11 (fireground pump operations)",
+  "domain": "Pump Operations",
+  "explanation": "Every change at the panel is felt at the nozzles. Opening a third discharge robs pressure from the lines already flowing until the throttle and governor catch up, and a crew advancing on a line that suddenly sags — or surges — is put at risk by the panel, not the fire. The discipline is communication plus gradualism: the crews are told, the gate opens slowly, and the operator works the controls against the gauges until the pump settles at its new load.",
+  "flagged": false,
+  "id": "do-113",
+  "options": [
+   "Warn the working crews and the officer that a change is coming, and bring the new line up gradually, watching the discharge pressure and adjusting the throttle and governor so the working lines' pressure does not sag or surge as the pump's load changes",
+   "Charge the new line as fast as the gate will open, since a fast fill disturbs the working lines for less time than a slow one — a gate opened fast fills the new line in seconds, and the working lines feel a brief dip rather than a long sag; the quickest change is the kindest one, and the crews are steadier for its being over",
+   "Close one working line while the new line charges, so the pump's total flow never changes during the transition — resting one working line keeps the pump's total flow constant through the change, and a constant load is the only condition under which the working crews' pressure can be promised to hold",
+   "Set the relief valve fully closed before adding any line, so no pressure can escape while the pump is under a changing load — a relief valve closed hard cannot dump the pump's pressure anywhere, so the panel holds its settings through the transition and the added line takes what the discharge gives it"
+  ],
+  "reviewStatus": "authored — D/O-G3 Thin-Bank Growth Batch 3",
+  "stem": "Flowing two lines, the pump operator is ordered to add a third line from the same pump. Before charging it, the preparation that protects the crews already working is to:",
+  "subsection": "Fireground operations"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 13 (foam systems)",
+  "domain": "Pump Operations",
+  "explanation": "Foam concentrate is a chemical the plumbing tolerates in motion and suffers at rest: left standing in an eductor or a proportioning line it thickens, dries at the edges, and attacks seals and metal, and the next operation inherits a metering orifice that no longer meters. Flushing with clean water while the system is still wet from use is quick; restoring a gummed proportioner at the next fire is not an option at all.",
+  "flagged": false,
+  "id": "do-114",
+  "options": [
+   "Leave the concentrate in the eductor and lines so the system stays primed and ready to proportion at the next fire — concentrate left in the lines keeps the metering wet and the passages sealed against air, and a system stored dry after flushing dries its seals out in the standing it does between fires",
+   "Run the pump dry for five minutes to blow the foam plumbing clear with air — only a fully drained system is a clean system: solution hides in the tank's corners and baffles, and the tank is emptied and left open so nothing stands anywhere in the apparatus overnight",
+   "Flush the eductor, the proportioning plumbing, and every line that carried solution with clean water, because concentrate left standing dries, gels, and corrodes — and a system left dirty proportions wrong or not at all when it is next called on",
+   "Drain the apparatus water tank and leave it empty so no diluted solution remains anywhere in the system"
+  ],
+  "reviewStatus": "authored — D/O-G3 Thin-Bank Growth Batch 3",
+  "stem": "A foam operation ends and the engine returns to quarters. The post-operation duty that protects the NEXT foam operation — and the pump itself — is to:",
+  "subsection": "Foam operations"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 3 (positioning pumping apparatus)",
+  "domain": "Positioning, Testing & Communications",
+  "explanation": "Positioning is decided once, by whoever arrives first, and it binds everyone who arrives after. An engine spotted in the aerial's working position cannot be un-spotted under fire conditions, and no hoseline substitutes for a ladder or platform that never reached the building. The first engine's discipline is therefore to buy the aerial its spot — the face of the building, turntable room, outrigger spread — with its own convenience, accepting the longer lay as the price of the incident's full capability.",
+  "flagged": false,
+  "id": "do-115",
+  "options": [
+   "The first engine takes the closest spot to the building regardless of the aerial, since the aerial can set up beyond it and work over the engine — the aerial's reach is long and its device flexible: it sets up where the street gives it room and works over or past the engine, and the first engine's claim on the closest water is the older claim",
+   "The engine parks tight against the building so the aerial can spot behind it and use the engine's pump through the aerial's waterway on every fire — positioning conflicts are the truck officer's problem to solve on arrival, by the authority of the truck's own mission; engines spot for engines and let the aerial's crew find the aerial's ground",
+   "Placement is a shared resource: the engine leaves the aerial its working position — the front of the building and the room its turntable and outriggers need — even when that costs the engine a longer lay, because an aerial that cannot set up cannot be fixed by any amount of hose",
+   "The engine parks tight against the building so the aerial can spot behind it and use the engine's pump through the aerial's waterway on every fire — the pair works as one machine, the truck's position being wherever the engine's leaves for it"
+  ],
+  "reviewStatus": "authored — D/O-G3 Thin-Bank Growth Batch 3",
+  "stem": "An aerial device will work at the incident, and the first engine on scene chooses its spot with the aerial's needs in mind. The positioning judgment this represents is:",
+  "subsection": "Positioning"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 3 (positioning pumping apparatus)",
+  "domain": "Positioning, Testing & Communications",
+  "explanation": "Every apparatus that spots at an incident spends some of the incident's remaining room. The second engine's spot is judged by what it leaves: a lane for the aerial and later companies, a way out and a way in, and the first engine free rather than boxed. Two pumps nose-to-tail in the only approach may serve each other and starve the incident — positioning counts the whole scene's access, not the nearest convenience.",
+  "flagged": false,
+  "id": "do-116",
+  "options": [
+   "A spot that keeps the incident's remaining access open — later apparatus, the aerial, and ambulances still have to arrive and work — and does not trap the first engine or block the street the incident may still need — company cohesion is a working tool: two engines in arm's reach share a tool cache, a crew pool, and a water supply, and the incident is run from the pair of panels as one pumping station",
+   "Wherever the second engine's hydrant lead is shortest, regardless of what its spot blocks, since water supply is the only positioning question a second engine answers — the two pumps share tools, a tool cache staged between them, and a crew pool that passes freely from one apparatus to the other all incident long",
+   "As close behind the first engine as the street allows, so the two pumps can share tools and the crews can pass between them without crossing the street — the second engine's question is a water question: the shortest lead to its hydrant is the shortest path to a supplied pump, and access for later companies is arranged by those companies when they arrive — the hydrant's position settles the spot, and the street takes whatever shape the water question leaves it",
+   "Directly across the street from the first engine, facing it, so the two pump panels face each other and both operators can see each other's gauges — facing panels make one operator's gauges the other's check, discrepancies are caught across the street in real time, and the arrangement is the standard one wherever two engines work a single frontage"
+  ],
+  "reviewStatus": "authored — D/O-G3 Thin-Bank Growth Batch 3",
+  "stem": "At a working fire on a narrow street, a second engine arrives and its officer asks where to spot. The consideration that governs the second engine's placement is:",
+  "subsection": "Positioning"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 14 (pumping apparatus testing)",
+  "domain": "Positioning, Testing & Communications",
+  "explanation": "The service test is a comparison, not an endurance run: the pump is flowed at prescribed points and its measured performance is set against the rated standard it must still meet. Figures are recorded precisely because the pass is in the figures — a pump that turns all day at half its rated delivery has demonstrated the failure the test exists to catch, however healthy it sounds.",
+  "flagged": false,
+  "id": "do-117",
+  "options": [
+   "The operator judges the pump sounds right at each point, the gauges being read only to confirm what the ear reports — half performance is not failure but wear honestly measured, and the test credits it the way the fireground does: a pump giving half its rating still gives water, and its record says what it gives",
+   "It completes the full test duration without overheating, whatever flows and pressures it records, endurance being the test's only measure — the test's measure is stamina: a pump that holds its points for the full prescribed run without heat distress has shown the quality the fireground actually spends, whatever its peak figures read",
+   "It delivers the performance the test compares it against — the rated flows at their specified pressures — because the test exists to prove the pump still performs to the standard it was built and accepted under, and the recorded figures are the proof",
+   "The operator judges the pump sounds right at each point, the gauges being read only to confirm what the ear reports — the ear being the older instrument, and the figures a formality behind it"
+  ],
+  "reviewStatus": "authored — D/O-G3 Thin-Bank Growth Batch 3",
+  "stem": "During the annual pump service test, the pump is run at its rated capacity and at the overload points the test prescribes, and its flows and pressures are recorded. The apparatus passes the test when:",
+  "subsection": "Apparatus testing"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 14 (hydrant flow testing)",
+  "domain": "Positioning, Testing & Communications",
+  "explanation": "The two readings are the flow test's whole vocabulary. Static pressure is the system at rest; residual pressure is the same system working, and the difference is the pressure spent on friction while water moves. Far from indicting the hydrant, the pair is what the available-flow calculation is built from — and a residual that holds near the static under a heavy flow is the mark of a main with capacity to spare.",
+  "flagged": false,
+  "id": "do-118",
+  "options": [
+   "Evidence the hydrant is defective: a healthy hydrant's residual pressure equals its static pressure at any flow — the two readings must match on any hydrant fit to use: a residual below the static means water is escaping the main under flow, and the hydrant is tagged until the water department clears it",
+   "The signature of a closed valve somewhere in the main, which must be found before the hydrant can be used at all — a drop of that size, appearing only under flow, localizes the fault: somewhere between the main and the test hydrant a valve stands partly closed, and finding it restores the hydrant whole",
+   "Damage done to the system by the act of flowing it, the drop being pressure the test itself consumed permanently — flowing a main spends its pressure the way spending spends a balance: the 20 psi the test drew off is gone from the system until the pumps at the water plant restore it, hours later",
+   "Information, not damage: the drop shows how much pressure the system spends moving water — the gap between still pressure and flowing pressure is what lets the available flow be figured, and a system that holds most of its pressure under flow is a strong one"
+  ],
+  "reviewStatus": "authored — D/O-G3 Thin-Bank Growth Batch 3",
+  "stem": "A hydrant flow test reads a static pressure of 80 psi, and while a nearby hydrant flows, a residual pressure of 60 psi at the test hydrant. The drop from 80 to 60 is read by the operator as:",
+  "subsection": "Apparatus testing"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Addendum B (fire department communications)",
+  "domain": "Positioning, Testing & Communications",
+  "explanation": "A good transmission is addressed, brief, and complete: who is speaking, to whom, the fact, and what the fact means for the decision the listener owns. Ten minutes of tank water is not a gauge reading — it is a deadline for the commander's next water-supply decision, and sending it while it is still an estimate with time attached is what makes it useful. Waiting for certainty spends the very time the message exists to buy.",
+  "flagged": false,
+  "id": "do-119",
+  "options": [
+   "Names who is calling and who is called, and delivers one fact with its consequence in a single short transmission — engine to command, on tank water, ten minutes at current flow — so the commander can act on it without a second exchange",
+   "Waits until the tank is empty before transmitting, so the report is certain rather than an estimate the commander might act on too early",
+   "Waits until the tank is empty before transmitting, so the report is certain rather than an estimate: a commander acting on ten minutes that prove to be six has been misled by the panel, and a fact reported late is worth more than a figure reported wrong — the report goes up when the gauge reads empty and the time is known, not guessed",
+   "Transmits the tank gauge's percentage only, leaving the time consequence for the commander to compute: the percentage is the measured fact, the minutes are an inference from flow the commander knows better than the panel, and a transmission carrying both a measurement and an inference invites the incident to run on two different numbers"
+  ],
+  "reviewStatus": "authored — D/O-G3 Thin-Bank Growth Batch 3",
+  "stem": "The pump operator needs the incident commander to know the engine is running on its tank with roughly ten minutes of water left at the present flow. The operator's transmission is well formed when it:",
+  "subsection": "Communications"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "driver-operator",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Addendum B (fire department communications)",
+  "domain": "Positioning, Testing & Communications",
+  "explanation": "One channel, one voice: two transmissions at once are two transmissions lost. The size-up is the report the whole incident orients by, and the operator's line-charged report — routine, and seconds patient — waits for the channel to clear and is then given whole. Urgency is the only currency that interrupts, and a routine completion report does not carry it.",
+  "flagged": false,
+  "id": "do-120",
+  "options": [
+   "Transmit the line-charged report immediately over the size-up, since water-supply traffic outranks scene description — water is the incident's first language: a line charged is a fact the commander is waiting on, and a report that waits for a pause in a size-up is a report the interior crews feel as dry hose",
+   "Hold non-urgent traffic until the size-up finishes, then report — the channel carries one transmission at a time, and stepping on a size-up destroys information every company on the incident is listening for",
+   "Switch to a second channel and give the report there, so no unit has to wait for any transmission to finish — a second channel exists for working traffic precisely so that panel reports need not queue behind command reports; the operator moves, reports, and returns, and nothing on either channel is lost",
+   "Key the microphone briefly twice to signal that traffic is waiting, which breaks the size-up into a pause the operator can use — the double key is the panel's knock on the door: two short breaks tell the transmitting station that traffic waits, a pause opens as a matter of courtesy, and the report goes through without a word stepped on"
+  ],
+  "reviewStatus": "authored — D/O-G3 Thin-Bank Growth Batch 3",
+  "stem": "A size-up report is being given on the main channel while the pump operator finishes charging a line. The operator's part in the channel discipline at that moment is to:",
+  "subsection": "Communications"
  }
 ]

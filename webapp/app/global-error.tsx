@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect } from "react";
 
 /**
@@ -99,7 +98,7 @@ export default function GlobalError({
                 Try again
               </button>
             ) : null}
-            <Link
+            <a
               href="/"
               style={{
                 padding: "10px 18px",
@@ -111,7 +110,7 @@ export default function GlobalError({
               }}
             >
               Back to the Station
-            </Link>
+            </a>
           </p>
         </main>
       </body>

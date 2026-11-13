@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * Guided Breathing — no-data exercise (Mental Health Briefing §6 tool,
@@ -41,40 +41,12 @@ const PATTERNS: Pattern[] = [
   },
 ];
 
-// The reduced-motion preference is an outside system the render
-// mirrors, so it is read through useSyncExternalStore: the server (and
-// the hydration render) sees "motion allowed", and the client's real
-// value applies in the post-hydration re-render — the same first paint
-// the old mount-effect read produced. One addition over that read: the
-// tool now also follows the setting if it changes mid-session.
-function subscribeReducedMotion(onChange: () => void) {
-  try {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  } catch {
-    return () => {};
-  }
-}
-function readReducedMotion() {
-  try {
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  } catch {
-    /* default: motion allowed */
-    return false;
-  }
-}
-
 export default function GuidedBreathingTool() {
   const [patternId, setPatternId] = useState("box");
   const [running, setRunning] = useState(false);
   const [soundOn, setSoundOn] = useState(false);
-  const reducedMotion = useSyncExternalStore(subscribeReducedMotion, readReducedMotion, () => false);
+  const [reducedMotion, setReducedMotion] = useState(false);
   const [, setTick] = useState(0);
-  // The render clock: while running, the pace loop refreshes this from the
-  // wall clock every 100 ms, so render derives phase progress from state
-  // instead of reading the impure clock itself.
-  const [nowMs, setNowMs] = useState(0);
 
   const engine = useRef({
     phaseIdx: 0,
@@ -84,33 +56,20 @@ export default function GuidedBreathingTool() {
     lastPhaseIdx: 0,
   });
   const audioCtx = useRef<AudioContext | null>(null);
+  /* The sound mirror is written in the setter path (the checkbox
+   * handler below), never during render — a discarded render can no
+   * longer leave the mirror ahead of the committed state. */
   const soundOnRef = useRef(false);
-  useEffect(() => {
-    soundOnRef.current = soundOn;
-  }, [soundOn]);
-
-  // Render reads the engine through this state mirror: every engine
-  // mutation below (pace loop, start, pause, reset, choosePattern) is
-  // paired with syncEngineView() in the same breath, and each of those
-  // paths already schedules a render, so a render always observes the
-  // engine exactly as of its last mutation.
-  const [engineView, setEngineView] = useState({
-    phaseIdx: 0,
-    phaseElapsedAtPause: 0,
-    startedAt: 0,
-    cycles: 0,
-  });
-  const syncEngineView = () => {
-    const e = engine.current;
-    setEngineView({
-      phaseIdx: e.phaseIdx,
-      phaseElapsedAtPause: e.phaseElapsedAtPause,
-      startedAt: e.startedAt,
-      cycles: e.cycles,
-    });
-  };
 
   const pattern = PATTERNS.find((p) => p.id === patternId) ?? PATTERNS[0];
+
+  useEffect(() => {
+    try {
+      setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    } catch {
+      /* default: motion allowed */
+    }
+  }, []);
 
   function playCue(kind: Phase["kind"]) {
     if (!soundOnRef.current) return;
@@ -137,15 +96,15 @@ export default function GuidedBreathingTool() {
     }
   }
 
-  function phaseElapsedMs(now: number): number {
-    return engineView.phaseElapsedAtPause + (running ? now - engineView.startedAt : 0);
+  function phaseElapsedMs(): number {
+    const e = engine.current;
+    return e.phaseElapsedAtPause + (running ? Date.now() - e.startedAt : 0);
   }
 
   // The pace loop — advances phases while running. Runs always; acts only
   // when the engine is running.
   useEffect(() => {
     if (!running) return;
-    let firstTick = true;
     const iv = window.setInterval(() => {
       const e = engine.current;
       const pat = PATTERNS.find((p) => p.id === patternId) ?? PATTERNS[0];
@@ -162,35 +121,23 @@ export default function GuidedBreathingTool() {
         e.phaseElapsedAtPause = elapsed;
         e.startedAt = Date.now();
         playCue(pat.phases[idx].kind);
-      } else if (firstTick) {
-        // The start/resume cue: the start click used to play it; the
-        // loop's first tick plays it now — same phase tone, at most
-        // one pace tick (100 ms) later.
-        playCue(pat.phases[idx].kind);
       }
-      firstTick = false;
-      syncEngineView();
-      setNowMs(Date.now());
+      setTick((t) => t + 1);
     }, 100);
     return () => window.clearInterval(iv);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [running, patternId]);
 
-  function start() {
+  function startPause() {
     const e = engine.current;
-    const now = Date.now();
-    e.startedAt = now;
-    syncEngineView();
-    setNowMs(now);
-    setRunning(true);
-  }
-
-  function pause() {
-    const e = engine.current;
-    const now = Date.now();
-    e.phaseElapsedAtPause = e.phaseElapsedAtPause + (now - e.startedAt);
-    syncEngineView();
-    setRunning(false);
+    if (running) {
+      e.phaseElapsedAtPause = phaseElapsedMs();
+      setRunning(false);
+    } else {
+      e.startedAt = Date.now();
+      setRunning(true);
+      playCue(pattern.phases[e.phaseIdx].kind);
+    }
   }
 
   function reset() {
@@ -199,7 +146,6 @@ export default function GuidedBreathingTool() {
     e.phaseElapsedAtPause = 0;
     e.cycles = 0;
     e.startedAt = Date.now();
-    syncEngineView();
     setRunning(false);
     setTick((t) => t + 1);
   }
@@ -210,13 +156,13 @@ export default function GuidedBreathingTool() {
     e.phaseIdx = 0;
     e.phaseElapsedAtPause = 0;
     e.cycles = 0;
-    syncEngineView();
+    e.startedAt = Date.now();
     setRunning(false);
     setTick((t) => t + 1);
   }
 
-  const phase = pattern.phases[engineView.phaseIdx];
-  const elapsed = phaseElapsedMs(nowMs);
+  const phase = pattern.phases[engine.current.phaseIdx];
+  const elapsed = phaseElapsedMs();
   const frac = Math.min(1, elapsed / (phase.seconds * 1000));
   const secondsLeft = Math.max(1, phase.seconds - Math.floor(elapsed / 1000));
   const scale = reducedMotion
@@ -257,7 +203,10 @@ export default function GuidedBreathingTool() {
             <input
               type="checkbox"
               checked={soundOn}
-              onChange={(e) => setSoundOn(e.target.checked)}
+              onChange={(e) => {
+                setSoundOn(e.target.checked);
+                soundOnRef.current = e.target.checked;
+              }}
               style={{ width: 18, height: 18 }}
             />
             Soft sound cue at each change (optional — the visual pace is the guide)
@@ -292,13 +241,13 @@ export default function GuidedBreathingTool() {
             />
           </div>
           <p aria-live="polite" style={{ fontSize: "1.5rem", fontWeight: 700, margin: "8px 0 2px" }}>
-            {running || engineView.phaseElapsedAtPause > 0 ? phase.label : "Ready when you are"}
+            {running || engine.current.phaseElapsedAtPause > 0 ? phase.label : "Ready when you are"}
           </p>
           <p style={{ color: "var(--slate)", margin: "0 0 4px" }} aria-hidden="true">
-            {running || engineView.phaseElapsedAtPause > 0 ? `${secondsLeft}` : pattern.phases.map((p) => p.seconds).join(" · ")}
+            {running || engine.current.phaseElapsedAtPause > 0 ? `${secondsLeft}` : pattern.phases.map((p) => p.seconds).join(" · ")}
           </p>
           <p style={{ color: "var(--slate)", fontSize: ".9rem" }}>
-            Round {engineView.cycles + (running || engineView.phaseElapsedAtPause > 0 ? 1 : 0)} · go as long as
+            Round {engine.current.cycles + (running || engine.current.phaseElapsedAtPause > 0 ? 1 : 0)} · go as long as
             it&apos;s useful, stop whenever it isn&apos;t
           </p>
           <div
@@ -315,8 +264,8 @@ export default function GuidedBreathingTool() {
             />
           </div>
           <div className="noprint" style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-            <button type="button" className="btn" onClick={running ? pause : start}>
-              {running ? "Pause" : engineView.phaseElapsedAtPause > 0 ? "Keep going" : "Start"}
+            <button type="button" className="btn" onClick={startPause}>
+              {running ? "Pause" : engine.current.phaseElapsedAtPause > 0 ? "Keep going" : "Start"}
             </button>
             <button type="button" className="btn" onClick={reset}>
               Reset

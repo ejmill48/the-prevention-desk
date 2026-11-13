@@ -36,12 +36,12 @@ export default function CasebookPage() {
       <h1 style={{ fontSize: "2.2rem", margin: "8px 0 10px" }}>📖 The Casebook</h1>
       <p className="lede" style={{ maxWidth: 680 }}>
         A personal field guide that starts empty — and fills only with cases <b>you solved</b> and
-        the rule <b>you wrote in your own words</b>. Solve a case and its blank page opens. Write
+        the rule <b>you wrote in your own words</b>. Solve a case and its blank page opens.</p><p> Write
         the one rule the case turns on; at save, a deterministic checker compares your writing
         against the case&apos;s cited governing rule. Writing that carries the rule files as a{" "}
         <b>rule</b>. Writing that flips it — or that the checker cannot confirm — files as a{" "}
         <b>question</b>: your wording kept exactly as written, the governing rule printed beside
-        it, and a <i>checker uncertain</i> flag whenever the checker could not decide. It is a
+        it, and a <i>checker uncertain</i> flag whenever the checker could not decide.</p><p> It is a
         library, not a currency: pages open only by solving, and writing them changes nothing
         outside the book.
       </p>

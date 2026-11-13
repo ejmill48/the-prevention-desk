@@ -55,10 +55,9 @@ export interface RailPayload {
   contentsByTarget: Record<string, string | null>;
   /** Per-pattern prices resolved from the live catalogue at payload
    * build (Block 4, lib/rail-prices.ts), keyed by target SKU. */
-  prices: Record<string, { base?: { totalCents: number; termLabel: string | null }; ladder?: { totalCents: number; termLabel: string | null }; plusUnitCents?: number }>;
-  /** PLUS variant figures (book §2 [PLUS] forms) — all three or none. */
+  prices: Record<string, { base?: { totalCents: number; termLabel: string | null }; ladder?: { totalCents: number; termLabel: string | null } }>;
   /** The member's PLUS term facts (member-level, not per-SKU). */
-  plusTerm: { capRemainingCents: number; termLabel: string } | null;
+  plusTerm: { termLabel: string } | null;
   freeAlt: { dueCount: number | null; label: string | null };
   suppression: {
     dismissedSkus: string[];
@@ -125,7 +124,7 @@ export const SLOT_FILL: Record<string, (p: RailPayload, ctx: PriceCtx) => string
   term_label: (p, ctx) => ctx.termLabel,
   member_price: (p, ctx) => (ctx.memberCents != null ? `$${(ctx.memberCents / 100).toFixed(2)}` : null),
   savings: (p, ctx) => (ctx.savingsCents != null ? `$${(ctx.savingsCents / 100).toFixed(2)}` : null),
-  cap_remaining: (p) => (p.plusTerm ? String(Math.round(p.plusTerm.capRemainingCents / 100)) : null),
+  cap_remaining: () => null,
   due_count: (p) => (p.freeAlt.dueCount != null ? String(p.freeAlt.dueCount) : null),
   free_alt: (p) => p.freeAlt.label,
   days: (p) => (p.gap ? String(Math.round(p.gap.value)) : null),
@@ -148,8 +147,6 @@ export const RAIL_PATTERNS: RailPattern[] = [
   // §2.1 FI-I
   { id: "NR-FI1-01", variant: "BASE", targetSku: "fi1-system", metrics: ["domain_pct"], gated: false, minInstances: 1,
     template: "Across your {window}, {domain} is at {pct}% — your lowest domain, and it's where the misses repeat. The FI-I System trains that domain with the full bank ({contents}), every answer cited to the code section. {price}, one-time. Or keep it free: {due_count} MissDeck cards from those same misses are due today." },
-  { id: "NR-FI1-02", variant: "PLUS", targetSku: "fi1-system", metrics: ["domain_pct"], gated: false, minInstances: 1,
-    template: "Across your {window}, {domain} is at {pct}% — your lowest domain, and it's where the misses repeat. The FI-I System trains that domain with the full bank ({contents}), every answer cited to the code section. With your {term_label} term, it's {member_price} — {savings} of PLUS10 savings, inside the ${cap_remaining} remaining on your term's cap before this purchase. Or keep it free: {due_count} MissDeck cards from those same misses are due today." },
   { id: "NR-FI1-03", variant: "LADDER", targetSku: "fi1-system", ladderBaseSku: "fi1-guide", metrics: ["domain_pct"], gated: false, minInstances: 1,
     template: "You own the FI-I Guide, and your {window} put {domain} at {pct}% — the Guide covers the reading; the question bank is the part you haven't trained. The System upgrade is {price}, one-time, at the owner price. The Guide stays yours either way, and your MissDeck keeps working free." },
   // Fork 2 book patterns — copy PASSED at the seat Oct 25, 2026 (the
@@ -189,8 +186,6 @@ export const RAIL_PATTERNS: RailPattern[] = [
   // §2.5 EMT
   { id: "NR-EMT-01", variant: "BASE", targetSku: "emt-system", metrics: ["domain_pct"], gated: false, minInstances: 1,
     template: "{domain} is at {pct}% across your {window} — the misses concentrate in {cluster}. The EMT System trains {domain} with the full bank ({contents}), every answer explained and cited. {price}, one-time. Free: {due_count} MissDeck cards from those runs are due." },
-  { id: "NR-EMT-02", variant: "PLUS", targetSku: "emt-system", metrics: ["domain_pct"], gated: false, minInstances: 1,
-    template: "{domain} is at {pct}% across your {window} — the misses concentrate in {cluster}. The EMT System trains {domain} with the full bank ({contents}), every answer explained and cited. With your {term_label} term, it's {member_price} — {savings} of PLUS10 savings, inside the ${cap_remaining} remaining on your term's cap before this purchase. Free: {due_count} MissDeck cards from those runs are due." },
   { id: "NR-EMT-03", variant: "LADDER", targetSku: "emt-system", ladderBaseSku: "emt-guide", metrics: ["trend"], gated: false, minInstances: 1,
     template: "You own the EMT Guide. Since you bought it, your other domains have climbed, and {domain} hasn't moved — {pct}% across your {window}. The System upgrade is {price}, one-time, at the owner price, and trains {domain} in the full bank ({contents}). Or stay with the Guide — the {domain} drill from your misses is free on your rail." },
   // §2.6 FF-I
@@ -214,12 +209,12 @@ export const RAIL_PATTERNS_X: RailPattern[] = [
     template: "Your Cadet path is at the Background stage — the door ahead of you is the packet itself: residences, employers, references, in the order departments ask for them. The Background Packet Builder walks it in that order ({contents}). {price}, one-time. You can also start free: {free_alt} — the Builder is the guided pass, not the only door." },
   // §2.13 PLUS itself (usage evidence only; terms render from the catalogue)
   { id: "NR-PLUS-01", variant: "BASE", targetSku: "plus", metrics: ["domain_pct"], gated: false, minInstances: 1,
-    template: "In the last 30 days you've used the tutor {tutor_uses} times and hit the free session cap twice, and your MissDeck reviews run daily. PLUS is the member term: the coach-tier tutor, the Timed Run, and 10% off Guides, Systems, and the Career Track while your term runs — {plus_terms}. One-time — it does not auto-renew, and 'Not now' costs you nothing you've already earned. Your free tools stay exactly as they are." },
+    template: "In the last 30 days you've used the tutor {tutor_uses} times and hit the free session cap twice, and your MissDeck reviews run daily. PLUS is the member term: the coach-tier tutor and the Timed Run — {plus_terms}. One-time — it does not auto-renew, and 'Not now' costs you nothing you've already earned. Your free tools stay exactly as they are." },
   // §2.14 Pathway steps (arithmetic renders from bundle_composition)
   { id: "NR-PATH-01", variant: "BASE", targetSku: "career-track", metrics: ["stage_reached"], gated: false, minInstances: 1,
     template: "Your pathway runs FI-I then FI-II, and you own the FI-I System. {bundle_composition} The Career Track holds all four for {price}, one-time. It changes nothing about your FI-I access, and the FI-I System you own is inside it either way. Staying packet-by-packet is the same training — this is only the arithmetic. Free either way: {free_alt} is on your rail." },
   { id: "NR-PATH-02", variant: "BASE", targetSku: "all-access", metrics: ["stage_reached"], gated: false, minInstances: 1,
-    template: "{bundle_composition} All-Access holds the 12 packets in the pass today — 6 Guides and 6 Systems — for {price}, one-time, against the $948 they'd total bought separately. The packets you own stay yours either way. The shelf is also fine one packet at a time; this pattern is the sum, nothing more. Free either way: {free_alt}." },
+    template: "{bundle_composition} All-Access holds the 10 packets that confer today — 5 Guides and 5 Systems — for {price}, one-time, against the $810 they'd total bought separately; the CFI pair joins every holder at the re-base flip, and the conferred total becomes $1,008. The packets you own stay yours either way. The shelf is also fine one packet at a time; this pattern is the sum, nothing more. Free either way: {free_alt}." },
   { id: "NR-PATH-03", variant: "LADDER", targetSku: "fi2-system", ladderBaseSku: "fi2-guide", metrics: ["domain_pct"], gated: false, minInstances: 1,
     template: "You own the FI-II Guide, and your Systems-domain runs are the gap — {pct}% across {window}. The single step is the FI-II System upgrade at {price}, one-time, at the owner price. The wider arithmetic: the Systems Bundle — both inspector Systems — is {bundle_price}, one-time, against {pair_sum} for the two separately. Both stay on the shelf; your data picked the topic, not the tier. Free either way: {free_alt}." },
 ];
@@ -244,5 +239,5 @@ export const GATED_RAIL_FORMS: { id: string; gate: string }[] = [
  *  reps (variant TASTE): no price, no buy control (T-5). */
 export const TASTE_POINTERS: { family: ExamFocus; template: string }[] = [
   { family: "fi2", template: "Your FI-II Daily Size-Ups this month put the misses in {domain} — the pattern in your own numbers. Before any packet: the FI-II sample is 15 real questions drawn from the same bank, every answer explained and cited, and it ends with a domain-by-domain report. Free — about two minutes. Run it, and you get that domain-by-domain report on the 15 you just answered." },
-  { family: "emt", template: "{domain} is where your EMT Daily Size-Ups miss this month. Start with the free EMT sample: 15 questions from the same 150-question bank, every answer explained and cited, and a report at the end that names your strongest and weakest areas. Two minutes, no card. What it earns you is a map — what you do with the map is your call." },
+  { family: "emt", template: "{domain} is where your EMT Daily Size-Ups miss this month. Start with the free EMT sample: 15 questions from the same EMT bank, every answer explained and cited, and a report at the end that names your strongest and weakest areas. Two minutes, no card. What it earns you is a map — what you do with the map is your call." },
 ];

@@ -13,7 +13,7 @@
  * never a server attempt; nothing here touches Bureau consent data and
  * no seat tag ever attaches to a Lab run.
  */
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import {
   ACT2_RULE, CLOSING_FRAME, act1Choose, act1Start, chainChoose, chainStart,
   evaluateRun, fieldsFor,
@@ -26,20 +26,6 @@ function lsGet<T>(k: string, d: T): T { try { const v = localStorage.getItem(k);
 function lsSet(k: string, v: unknown) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } }
 function queueAdd(key: string, tag: string) { const q = lsGet<Record<string, { due: string; tag: string }>>(LS_Q, {}); const d = new Date(); d.setDate(d.getDate() + 1); q[key] = { due: d.toISOString().slice(0, 10), tag: tag || "" }; lsSet(LS_Q, q); }
 function queueClear(key: string) { const q = lsGet<Record<string, unknown>>(LS_Q, {}); if (q[key]) { delete q[key]; lsSet(LS_Q, q); } }
-/* Client-readiness as an external snapshot: false on the server and
-   through hydration, true from the post-hydration re-render on — the
-   moment a mount effect's work used to land. The subscription never
-   fires; the value changes only across the hydration boundary. */
-function subscribeNever(): () => void {
-  return () => {};
-}
-function readClientReady(): boolean {
-  return true;
-}
-function readServerNotReady(): boolean {
-  return false;
-}
-
 interface LabRec { runs?: number; cleanRuns?: string[] }
 function recGet(id: string): LabRec { return lsGet<Record<string, LabRec>>(LS_R, {})[id] || {}; }
 function recSet(id: string, rec: LabRec) { const all = lsGet<Record<string, LabRec>>(LS_R, {}); all[id] = rec; lsSet(LS_R, all); }
@@ -60,23 +46,16 @@ export default function MaydayScenario({ scenario: sc }: { scenario: MaydayScena
   // it never touches scoring, which stays pure in lib/mayday-batch1.ts.
   const telemetry = useScenarioTelemetry(sc.id);
 
-  // Resume an in-progress run from this device (the Lab autosave
-  // pattern): a one-shot apply in the first client render — the
-  // post-hydration re-render, where the mount effect used to land.
-  // One-shot by design: this component writes the same key on every
-  // move (persist below), so a standing apply would re-fire on its
-  // own autosaves and overwrite the live feed line.
-  const clientReady = useSyncExternalStore(subscribeNever, readClientReady, readServerNotReady);
-  const [resumeDone, setResumeDone] = useState(false);
-  if (clientReady && !resumeDone) {
-    setResumeDone(true);
+  // Resume an in-progress run from this device (the Lab autosave pattern).
+  useEffect(() => {
     const saved = lsGet<Snapshot | null>(LS_RUN + ":" + sc.id, null);
     if (saved && saved.phase !== "intro" && saved.phase !== "summary") {
       setAct1(saved.act1); setFormat(saved.format); setAnswers(saved.answers);
       setChain(saved.chain); setPhase(saved.phase);
       setFeed("Resumed — runs autosave on this device.");
     }
-  }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   function persist(next: Snapshot) { lsSet(LS_RUN + ":" + sc.id, next); }
   function finish(next: { act1: Act1State; format: "LUNAR" | "UCAN" | null; answers: Record<string, number | number[] | null>; chain: ChainState }) {

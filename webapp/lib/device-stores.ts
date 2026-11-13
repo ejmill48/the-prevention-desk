@@ -36,6 +36,8 @@
  *   pd_lab_queue_v1         Lab review queue (Lab components)
  *   pd_lab_rec_v1           Lab records / mastery days
  *   pd_lab_run_v1           Lab in-progress runs
+ *   pd_lab_rookie_ladder_v1 Ladder rookie-run records (First-Year Mark)
+ *   pd_lab_occupancy_v1     Occupancy, Worked visit records (C-2 Level 1)
  *   pd_flashcards_v1        flashcard piles + RD-2 schedules
  *   pd_due_cleared_v1       flashcard due-cleared day marker
  *   pd_marks_v1             Desk Marks record
@@ -57,12 +59,21 @@
  *   pd_dev_reset            a pending dev-mode reset token
  *   pd_autopsy_seed         tutor seed from a miss autopsy
  *                           (localStorage AND sessionStorage)
+ *   pd_field_training_pass_v1  the member's self-reported exam-pass
+ *                           declaration (Field Training unlock,
+ *                           lib/field-training-unlock.ts, CURE-09) —
+ *                           the declaration is the member's own, so
+ *                           sign-out sweeps it: the next member on a
+ *                           shared station computer must declare
+ *                           their own pass, never inherit this one
  *   pd_token_reloaded       token-refresh reload guard (sessionStorage)
  *
  * Prefix families:
  *   pd_diag_                saved Tool Roll diagnostics, per cert
  *   pd_lib_                 "library opened" markers, per cert
  *   pd_webrun_              exam-run device mirrors, per cert + mode
+ *   pd_examscores_          per-exam score records (latest + best +
+ *                           attempts), per cert (lib/exam-scores.ts)
  *   pd_autopsy_             Run Autopsy snapshots, per cert
  *   pd_wmf_                 Watch Me First progress, per family
  *   pd_wtp_                 Walk the Path runs + orientation flag
@@ -73,6 +84,44 @@
  *                           into the account at signup/profile, so the
  *                           account keeps it; the device copy is the
  *                           previous member's and goes with sign-out
+ *   pd_notebook_            the Notebook (lib/notebook.ts), one
+ *                           record per member on the device
+ *                           (pd_notebook_v1:<member id>) — device-first
+ *                           by Eric's ruling (Nov 4, 2026): the Desk
+ *                           holds NO Notebook store, so the device
+ *                           copy is the ONLY copy, and it is the
+ *                           member's own notes — on a shared station
+ *                           computer the next member must never
+ *                           inherit them, so sign-out sweeps them
+ *                           like every other member store here
+ *   pd_pass_moments_        the Pass Moment fired-milestone ledger
+ *                           (lib/pass-moments-store.ts), one record
+ *                           per member on the device
+ *                           (pd_pass_moments_v1:<member id>) —
+ *                           milestone ids only; the member's own
+ *                           encouragement history is theirs, and the
+ *                           next member on a shared station computer
+ *                           starts with a clean ledger of their own
+ *   pd_teachback_grades_    teach-back grade records
+ *                           (lib/teachback-grades.ts), one record
+ *                           per member on the device
+ *                           (pd_teachback_grades_v1:<member id>) —
+ *                           counts and verdicts only, never the
+ *                           entry's text; member-namespaced by the
+ *                           conform cure (Nov 4, 2026) so the next
+ *                           member on a shared station never reads
+ *                           the prior member's grade outcomes
+ *
+ * Exact keys, legacy:
+ *   pd.teachback.grades.v1  the teach-back grades' PRE-CURE key —
+ *                           one un-namespaced blob for the whole
+ *                           device. Its owner is unknowable, so
+ *                           the namespaced store never reads or
+ *                           migrates it (an explicit orphan —
+ *                           inheriting it would recreate the
+ *                           shared-station leak with the owner
+ *                           guessed); it is swept here so no
+ *                           residue outlives a sign-out
  *
  * WHAT IS DELIBERATELY KEPT (named, with reasons — the storage keys
  * are also exported as DEVICE_STORE_KEPT so the drift harness checks
@@ -139,6 +188,8 @@ export const DEVICE_STORE_EXACT: readonly string[] = [
   "pd_lab_queue_v1",
   "pd_lab_rec_v1",
   "pd_lab_run_v1",
+  "pd_lab_rookie_ladder_v1",
+  "pd_lab_occupancy_v1",
   "pd_flashcards_v1",
   "pd_due_cleared_v1",
   "pd_marks_v1",
@@ -156,12 +207,15 @@ export const DEVICE_STORE_EXACT: readonly string[] = [
   "pd_dev_reset",
   "pd_autopsy_seed",
   "pd_token_reloaded",
+  "pd_field_training_pass_v1",
+  "pd.teachback.grades.v1",
 ];
 
 export const DEVICE_STORE_PREFIXES: readonly string[] = [
   "pd_diag_",
   "pd_lib_",
   "pd_webrun_",
+  "pd_examscores_",
   "pd_autopsy_",
   "pd_wmf_",
   "pd_wtp_",
@@ -169,6 +223,9 @@ export const DEVICE_STORE_PREFIXES: readonly string[] = [
   "pd_erg_",
   "pd_calc_",
   "pd_edition_",
+  "pd_notebook_",
+  "pd_pass_moments_",
+  "pd_teachback_grades_",
 ];
 
 function isDeviceStoreKey(key: string): boolean {

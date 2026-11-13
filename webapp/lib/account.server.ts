@@ -29,6 +29,8 @@ import {
 } from "./discount-codes.server";
 import { prepareMobileTokensForAccountDeletion } from "./mobile-tokens.server";
 import { closeConsentsForAccount } from "./kids-consent.server";
+import { closeTeenNotificationsForAccount } from "./teen-account.server";
+import { deleteTeenTutorProgressForUser } from "./teen-tutor-progress.server";
 
 /**
  * SERVER-ONLY — self-serve account deletion (POST /api/account/delete).
@@ -110,6 +112,19 @@ export interface AccountDeletionOutcome {
    *  outlives the account — in dev mode this revocation is the only
    *  mechanism (no FK); in production it precedes the cascade. */
   mobileTokensRevoked: number;
+  /** Miss journal (Hour 111; migration 0065): the member's
+   *  journal entries ERASED whole — privacy absolute, the
+   *  journal purges on deletion (every row, no anonymized
+   *  retention, no copy kept). Count only, like every field
+   *  here. */
+  missJournalEntriesErased: number;
+  /** The Notebook carries NO field here: device-first by
+   *  Eric's ruling (Nov 4, 2026), the Notebook lives on the
+   *  member's device (lib/notebook.ts) — the Desk holds no
+   *  Notebook store, so account deletion erases no notebook
+   *  rows and reports no count. The member's device copy is
+   *  theirs; it goes with the device's own data (and the
+   *  sign-out sweep clears this browser's copy). */
 }
 
 export async function deleteOwnAccount(user: SessionUser): Promise<AccountDeletionOutcome> {
@@ -124,6 +139,27 @@ export async function deleteOwnAccount(user: SessionUser): Promise<AccountDeleti
   const consentsClosed = await closeConsentsForAccount(user.id);
   if (consentsClosed > 0) {
     console.log(`[account] closed ${consentsClosed} Junior Fire Academy consent record(s) for the deleting account`);
+  }
+  // Teen account model (Nov 1, 2026; spec §4): the same closure
+  // for the account's teen notification records — a teen account
+  // that deletes itself (or is deleted) closes its notification
+  // record on the account-deletion channel, retained on the DP-9
+  // schedule. Fail-closed identically: a closure that cannot be
+  // written aborts the deletion with the account intact.
+  const teenNotificationsClosed = await closeTeenNotificationsForAccount(user.id);
+  if (teenNotificationsClosed > 0) {
+    console.log(`[account] closed ${teenNotificationsClosed} teen notification record(s) for the deleting account`);
+  }
+  // ANNEX #12 limb (3): the teen tutor PROGRESS rows are the
+  // account's data too — they purge here, in the same prep
+  // phase, so no deletion path (self · parent-split sweep ·
+  // incident) can leave the progress record behind. A purge
+  // failure throws and aborts the deletion with the account
+  // intact, fail-closed like the closures above (for a standard
+  // account the purge is a no-op: no rows exist).
+  const teenProgressPurged = await deleteTeenTutorProgressForUser(user.id);
+  if (teenProgressPurged > 0) {
+    console.log(`[account] purged ${teenProgressPurged} teen tutor progress row(s) for the deleting account`);
   }
   const outcome = await (supabaseConfigured()
     ? deleteSupabaseAccount(user)
@@ -249,7 +285,8 @@ async function deleteDevAccount(user: SessionUser): Promise<AccountDeletionOutco
       `${componentCodes.detachedDelivered} redeemed detached, ` +
       `${discountCodes.anonymized} discount code row(s) anonymized, ${discountCodes.voidedLive} live voided, ` +
       `${discountCodes.eventsScrubbed} register event(s) scrubbed, ` +
-      `${mobileTokens.revoked} mobile token(s) revoked`,
+      `${mobileTokens.revoked} mobile token(s) revoked, ` +
+      `${applied.missJournalEntriesRemoved} miss journal entr(ies) erased`,
   );
   return {
     mode: "dev",
@@ -260,6 +297,7 @@ async function deleteDevAccount(user: SessionUser): Promise<AccountDeletionOutco
     discountCodesAnonymized: discountCodes.anonymized,
     discountCodesVoided: discountCodes.voidedLive,
     mobileTokensRevoked: mobileTokens.revoked,
+    missJournalEntriesErased: applied.missJournalEntriesRemoved,
   };
 }
 
@@ -285,7 +323,19 @@ async function deleteSupabaseAccount(user: SessionUser): Promise<AccountDeletion
     );
   }
 
-  const entitlements = await listEntitlementsAdmin(user.id);
+  // QA-42 cure (Oct 27, 2026): the entitlement read is discriminated
+  // — a DEGRADED read must abort the deletion, never proceed on an
+  // unverified empty set: grantKeys drive the voucher prep below,
+  // and keys computed from a false empty would mis-release or
+  // mis-detach live vouchers. Fail closed, account intact, exactly
+  // like this function's other preflight failures.
+  const entitlementRead = await listEntitlementsAdmin(user.id);
+  if (entitlementRead.status === "degraded") {
+    throw new Error(
+      `[account] entitlement read degraded for ${user.id} (${entitlementRead.errorClass}: ${entitlementRead.errorMessage}) — nothing deleted`,
+    );
+  }
+  const entitlements = entitlementRead.entitlements;
   const grantKeys = entitlements.map(grantKeyFor);
 
   // Handle the non-cascading references first — each would block the
@@ -297,6 +347,79 @@ async function deleteSupabaseAccount(user: SessionUser): Promise<AccountDeletion
   if (flagDel.error) {
     throw new Error(`[account] question_flags delete failed for ${user.id}: ${flagDel.error.message}`);
   }
+  // Content-error reports (Hour 87; migration 0063): the member's
+  // reporter identity is ANONYMIZED, never the record — the key
+  // becomes "member:deleted" and the note address is struck, while
+  // the report and its disposition stand (the Register's record is
+  // never erased; no identity survives the account). The table is
+  // keyed by plain text, not an FK, so nothing blocks the cascade.
+  // Until 0063 applies the table does not exist: a missing-table
+  // answer (42P01 / schema-cache miss, the discount-codes test)
+  // no-ops cleanly; any other error throws like its neighbors.
+  const corrAnon = await admin
+    .from("content_error_reports")
+    .update({ reporter_key: "member:deleted", reporter_email: null })
+    .eq("reporter_key", `member:${user.id}`);
+  if (
+    corrAnon.error &&
+    !/42P01|PGRST205|does not exist|schema cache/i.test(
+      `${corrAnon.error.code ?? ""} ${corrAnon.error.message ?? ""}`,
+    )
+  ) {
+    throw new Error(
+      `[account] content_error_reports anonymize failed for ${user.id}: ${corrAnon.error.message}`,
+    );
+  }
+  // Miss journal (Hour 111, ruling 5; migration 0065): PURGED
+  // whole — the journal is the member's private record and
+  // deletion erases every row it holds, with no anonymized
+  // retention and no copy kept (the corrections posture above is
+  // the contrast: a report stands anonymized as QA's evidence;
+  // a journal entry is the member's own book and goes with the
+  // member). The rows are keyed by owner_id text (no FK), so
+  // nothing blocks the cascade — this purge is the act. Until
+  // 0065 applies the table does not exist: a missing-table
+  // answer no-ops cleanly, exactly like the corrections limb;
+  // any other error throws.
+  const journalPurge = await admin
+    .from("miss_journal_entries")
+    .delete({ count: "exact" })
+    .eq("owner_id", user.id);
+  if (
+    journalPurge.error &&
+    !/42P01|PGRST205|does not exist|schema cache/i.test(
+      `${journalPurge.error.code ?? ""} ${journalPurge.error.message ?? ""}`,
+    )
+  ) {
+    throw new Error(
+      `[account] miss_journal_entries purge failed for ${user.id}: ${journalPurge.error.message}`,
+    );
+  }
+  const journalErased = journalPurge.count ?? 0;
+  // Story + goal ENTRIES (Entries ruling, Nov 7, 2026; migration
+  // 0067): the member's accumulating story/goal record goes with
+  // the member, on the journal purge's exact terms — owner_id
+  // text rows, missing-table answers no-op until 0067 applies.
+  for (const table of ["story_entries", "goal_entries"] as const) {
+    const entryPurge = await admin
+      .from(table)
+      .delete({ count: "exact" })
+      .eq("owner_id", user.id);
+    if (
+      entryPurge.error &&
+      !/42P01|PGRST205|does not exist|schema cache/i.test(
+        `${entryPurge.error.code ?? ""} ${entryPurge.error.message ?? ""}`,
+      )
+    ) {
+      throw new Error(
+        `[account] ${table} purge failed for ${user.id}: ${entryPurge.error.message}`,
+      );
+    }
+  }
+  // The Notebook is NOT purged here: device-first by Eric's
+  // ruling (Nov 4, 2026) — no notebook_notes store stands
+  // server-side (migration 0066 stays STAGED-NOT-APPLIED
+  // and untouched), so there are no rows to erase.
   const vouchers = await prepareVouchersForAccountDeletion([user.id], grantKeys);
   // Component codes (migration 0029): component_codes.assigned_user_id
   // references profiles with no cascade — the same non-cascading class
@@ -386,7 +509,8 @@ async function deleteSupabaseAccount(user: SessionUser): Promise<AccountDeletion
       `${componentCodes.voided} voided, ${componentCodes.detachedDelivered} redeemed detached, ` +
       `${discountCodes.anonymized} discount code row(s) anonymized, ${discountCodes.voidedLive} live voided, ` +
       `${discountCodes.eventsScrubbed} register event(s) scrubbed, ` +
-      `${mobileTokens.revoked} mobile token(s) revoked`,
+      `${mobileTokens.revoked} mobile token(s) revoked, ` +
+      `${journalErased} miss journal entr(ies) erased`,
   );
   return {
     mode: "supabase",
@@ -397,5 +521,6 @@ async function deleteSupabaseAccount(user: SessionUser): Promise<AccountDeletion
     discountCodesAnonymized: discountCodes.anonymized,
     discountCodesVoided: discountCodes.voidedLive,
     mobileTokensRevoked: mobileTokens.revoked,
+    missJournalEntriesErased: journalErased,
   };
 }

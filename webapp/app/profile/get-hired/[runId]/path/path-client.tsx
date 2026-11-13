@@ -60,7 +60,7 @@ export default function PathClient({ runId }: { runId: string }) {
               <span className="status">Free first</span>
               <h3>🔥 Firefighter — Academy Path</h3>
               <p>Free first: the pathway map, academy readiness, and the practicals.</p>
-              <p><Link href="/profession/success/hiring-road">🛣️ Pathway map — The Road In →</Link></p>
+              <p><Link href="/profile/success/hiring-road">🛣️ Pathway map — The Road In →</Link></p>
               <p><Link href="/cadet/academy">🎓 Academy readiness →</Link></p>
               <p><Link href="/practicals">🧰 Practicals hub →</Link></p>
               <p><Link href="/cert/ff1">Firefighter I desk →</Link></p>
@@ -70,7 +70,7 @@ export default function PathClient({ runId }: { runId: string }) {
               <span className="status">Free first</span>
               <h3>🚑 EMT — Certification Path</h3>
               <p>Free first: the EMT pathway and the free EMT materials.</p>
-              <p><Link href="/profession/success/hiring-road">🛣️ Pathway map — The Road In →</Link></p>
+              <p><Link href="/profile/success/hiring-road">🛣️ Pathway map — The Road In →</Link></p>
               <p><Link href="/cadet/emt-class">🚑 EMT class readiness →</Link></p>
               <p><Link href="/cert/emt">EMT desk + free materials →</Link></p>
               <p style={{ marginTop: 14 }}><button type="button" className="btn" disabled={busy} onClick={() => choose("emt")}>Choose the EMT path</button></p>

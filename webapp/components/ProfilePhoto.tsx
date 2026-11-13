@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import Link from "next/link";
 
 /**
  * Profile picture control (E1; Profile Enrichment Exploration §3) —
@@ -18,7 +19,15 @@ import { useEffect, useRef, useState } from "react";
  * stripped — this control's checks are a courtesy, never the
  * enforcement. Upload is never required.
  */
-export default function ProfilePhoto({ initials }: { initials: string }) {
+export default function ProfilePhoto({
+  initials,
+  door = false,
+  children,
+}: {
+  initials: string;
+  door?: boolean;
+  children?: ReactNode;
+}) {
   const [photoUrl, setPhotoUrl] = useState<string | null>(null);
   const [staged, setStaged] = useState<{ url: string; blob: Blob } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -54,9 +63,7 @@ export default function ProfilePhoto({ initials }: { initials: string }) {
   }
 
   useEffect(() => {
-    // The async IIFE is the effect's fetch-trigger shape: the loader is
-    // invoked at this same instant, and its own body carries the awaits.
-    void (async () => { await loadPhoto(); })();
+    void loadPhoto();
     return () => {
       if (urlRef.current) URL.revokeObjectURL(urlRef.current);
       if (stagedRef.current) URL.revokeObjectURL(stagedRef.current);
@@ -151,8 +158,20 @@ export default function ProfilePhoto({ initials }: { initials: string }) {
 
   const shownUrl = staged?.url ?? photoUrl;
 
+  /* THE BADGE CURE (Eric, Nov 7, 2026, 22:50 PST, on his
+   * screenshot of the served Professional Home: "Replace and
+   * remove picture too big. Have it under the badge. Smaller.
+   * And align the badge better and make sure font can be
+   * seen."): this component now composes the badge itself —
+   * the photo and the badge's text (children) inside the
+   * .id-badge box, and the photo CONTROLS in their own row
+   * UNDER the badge, small (globals: .id-photo-controls .btn).
+   * In door mode the stretched door link covers the badge box
+   * only; the controls stand below it, operable in the open. */
   return (
-    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
+    <>
+      <div className={door ? "id-badge-doorwrap" : undefined}>
+        <div className="id-badge">
       {shownUrl ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -166,6 +185,16 @@ export default function ProfilePhoto({ initials }: { initials: string }) {
           {initials}
         </span>
       )}
+          {children}
+        </div>
+        {door ? (
+          <Link
+            className="id-badge-door"
+            href="/profile/entries"
+            aria-label="Professional Home — open your professional home"
+          />
+        ) : null}
+      </div>
       <input
         ref={inputRef}
         type="file"
@@ -175,44 +204,42 @@ export default function ProfilePhoto({ initials }: { initials: string }) {
         aria-label="Choose a profile picture"
       />
       {staged ? (
-        <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", justifyContent: "center" }}>
-          <button type="button" className="nav-linklike" onClick={() => void onConfirmStaged()} disabled={busy}>
+        <div className="id-photo-controls">
+          <button type="button" className="btn" onClick={() => void onConfirmStaged()} disabled={busy}>
             {busy ? "Saving…" : "Use this picture"}
           </button>
-          <button type="button" className="nav-linklike" onClick={dropStaged} disabled={busy}>
+          <button type="button" className="btn alt" onClick={dropStaged} disabled={busy}>
             Cancel
           </button>
         </div>
       ) : (
-        <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", justifyContent: "center" }}>
+        <div className="id-photo-controls">
           <button
             type="button"
-            className="nav-linklike"
+            className="btn"
             onClick={() => inputRef.current?.click()}
             disabled={busy}
           >
             {busy ? "Saving…" : photoUrl ? "Replace picture" : "Add your picture"}
           </button>
           {photoUrl && (
-            <button type="button" className="nav-linklike" onClick={() => void onRemove()} disabled={busy}>
+            <button type="button" className="btn alt" onClick={() => void onRemove()} disabled={busy}>
               Remove picture
             </button>
           )}
         </div>
       )}
-      {staged && (
-        <p className="cite" style={{ margin: 0, textAlign: "center" }}>
-          Preview — cropped to a square. Nothing is saved until you use it.
-        </p>
-      )}
-      <p className="cite" style={{ margin: 0, textAlign: "center" }}>
-        Only you see this.
-      </p>
+      {/* FILLER STRUCK (Eric, Nov 6, 2026): the preview explainer
+          ("Here's how it'll look — cropped to a square. Nothing is
+          saved until you tap…") and the privacy explainer ("It's
+          yours alone — nobody else can see it.") stood here. His
+          words: there's no point to having all this. The buttons
+          say what they do; the privacy is architecture, not copy. */}
       {msg && (
-        <p className={msg.ok ? "form-ok" : "form-error"} style={{ margin: 0, textAlign: "center", maxWidth: 220 }}>
+        <p className={msg.ok ? "form-ok" : "form-error"} style={{ margin: "10px auto 0", textAlign: "center", maxWidth: 320 }}>
           {msg.text}
         </p>
       )}
-    </div>
+    </>
   );
 }

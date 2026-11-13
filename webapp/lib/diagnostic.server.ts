@@ -39,6 +39,8 @@ import {
 import type { AttemptTag, Entitlement, Question, SessionUser } from "./types";
 import { resolveDiagnosticTag } from "./bureau";
 import { loadBureauSeats } from "./bureau.server";
+import { listPracticeSeenIds } from "./attempts.server";
+import { reserveIdsFor } from "./measurement";
 
 export interface DiagnosticSession {
   id: string;
@@ -243,10 +245,27 @@ export async function createDiagnosticSession(
   // forms on every re-enrolment. The session id makes each
   // enrolment's instrument fresh while staying reproducible.
   const seed = `${user.id}:${id}`;
+  // Annex #11 unseen-first (Nov 1, 2026): assembly prefers items
+  // the candidate has not met — graded FI-I practice answers
+  // (listPracticeSeenIds) plus every item an earlier enrolment's
+  // forms served them — with the FI-I held-out reserve ranked
+  // first among the unseen. The preference is fixed AT ENROLMENT:
+  // the forms are the instrument from here; practice during the
+  // sprint window is governed by the reserve + Form-B holdout on
+  // the practice serving faces (lib/measurement.server.ts), not by
+  // re-assembly. Each form's counted basis rides its DiagForm.
+  const seenIds = await listPracticeSeenIds(user.id, "fi1");
+  for (const prior of await listDiagnosticSessions(user)) {
+    for (const id of prior.forms.A.itemIds) seenIds.add(id);
+    for (const id of prior.forms.B.itemIds) seenIds.add(id);
+  }
   // Route assembly is the only path to forms: for the 2024 route
   // this throws RouteNotClearedError until the route clears the
   // selling bar — no partial or cross-edition form can be created.
-  const forms = assembleFormsForRoute(routeEdition, seed);
+  const forms = assembleFormsForRoute(routeEdition, seed, {
+    seenIds,
+    reserveIds: reserveIdsFor("fi1"),
+  });
   // Bureau Console Stage 1: the enrolment tag (S0-1 N-1) — resolved
   // once, here, under the same F-1 rules as graded runs. Best-effort:
   // a resolution failure leaves the session untagged (aggregate-only),

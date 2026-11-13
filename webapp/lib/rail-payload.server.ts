@@ -3,7 +3,8 @@
  *
  * Builds the §5 payload from the member's REAL records:
  *  - gap: the focus cert's domain scores aggregated over the last 3
- *    graded runs (lib/attempts.server.ts), with the prior window's
+ *    measured runs (lib/attempts.server.ts; inspection walks fenced
+ *    out of the window — F-1a-N1), with the prior window's
  *    same-domain score as the trend figure. Focus = the cert of the
  *    most recent graded run. A domain needs ≥5 scored questions in
  *    the window to be named — thinner than that, it is not a finding.
@@ -18,9 +19,9 @@
  *  - suppression: the member's rail state (impressions + dismissals)
  *    + the last negative event (a sim run under 70% raw — the Desk
  *    Check's failing side; named as the proxy it is).
- *  - plusTerm: the active PLUS term + its PLUS10 cap room, computed
- *    with the grant fence's own savings helper so the rail quotes
- *    the same cap the checkout enforces.
+ *  - plusTerm: the active PLUS term's label (its PLUS10 cap room
+ *    retired with PLUS10 — Pricing Simplification Move 1, Oct 28,
+ *    2026; no savings arithmetic remains to quote).
  *  - freeAlt.dueCount: NOT server state — the MissDeck lives in the
  *    member's browser (localStorage). The evaluate route merges the
  *    deck's own reported count; this builder leaves it null.
@@ -30,14 +31,11 @@
  *  - stall / lookup-time metrics: no source wired — gap stays
  *    domain_pct/trend only; patterns arming on them stay silent.
  */
-import { promises as fs } from "node:fs";
-import path from "node:path";
 import type { SessionUser } from "./types";
 import { listAttempts } from "./attempts.server";
 import { getProfileForExport } from "./memberdata.server";
 import { getRailState } from "./rail-state.server";
-import { activeEntitlements, isPlus, plusSavingsCents } from "./entitlements";
-import { supabaseAdmin, supabaseAdminConfigured as supabaseConfigured } from "./supabase.server";
+import { activeEntitlements, isPlus } from "./entitlements";
 import { CERTS } from "./certs";
 import type { CertSlug } from "./types";
 import {
@@ -68,45 +66,19 @@ export function expandOwnership(slugs: string[]): string[] {
   return [...owned];
 }
 
-interface OrderRow {
-  productSlug: string | null;
-  amountCents: number;
-  status: string;
-  createdAt: string;
-}
-
-async function listOrders(userId: string): Promise<OrderRow[]> {
-  if (supabaseConfigured()) {
-    const { data, error } = await supabaseAdmin()
-      .from("orders")
-      .select("product_slug, amount_cents, status, created_at")
-      .eq("user_id", userId)
-      .order("created_at", { ascending: false })
-      .limit(200);
-    if (error || !data) return [];
-    return data.map((r) => ({
-      productSlug: (r.product_slug as string | null) ?? null,
-      amountCents: (r.amount_cents as number) ?? 0,
-      status: (r.status as string) ?? "",
-      createdAt: (r.created_at as string) ?? "",
-    }));
-  }
-  try {
-    const raw = await fs.readFile(/*turbopackIgnore: true*/ path.join(process.env.PD_DEVDB_DIR ?? process.cwd(), ".devdb.json"),
-      "utf8",
-    );
-    const db = JSON.parse(raw) as { orders?: OrderRow[] };
-    return (db.orders ?? []).filter((o) => (o as { userId?: string }).userId === userId);
-  } catch {
-    return [];
-  }
-}
-
 export function domainGap(
   attempts: Awaited<ReturnType<typeof listAttempts>>,
   focus: CertSlug,
 ): GapDiagnosis | null {
-  const runs = attempts.filter((a) => a.cert === focus);
+  // The mode fence (Scenario 1 audit F-1a-N1, ruled Oct 28, 2026):
+  // the window is MEASURED-ONLY — an inspection walk is field
+  // practice, not a measurement, so it supplies neither a last-3
+  // window slot nor rows. The measured pool is selected first (the
+  // canonical predicate of lib/readiness.server.ts), then the cert;
+  // the window and the prior window are both cut from that pool.
+  const runs = attempts
+    .filter((a) => a.mode !== "inspection")
+    .filter((a) => a.cert === focus);
   if (runs.length === 0) return null;
   const windowRuns = runs.slice(0, 3);
   const priorRuns = runs.slice(3, 6);
@@ -154,7 +126,7 @@ export function domainGap(
  * grade time; NO aggregation from per-answer rows, and split-less
  * attempts contribute nothing until they age out of the window).
  * Threshold (Q2, Eric's tap — the domain rule): ≥5 IBC items across
- * the focus cert's last three graded runs. The split's two buckets are
+ * the focus cert's last three measured runs. The split's two buckets are
  * the domain space here, so — exactly as domainGap names the worst
  * domain — the finding names the IBC bucket only when it is the
  * trailing one; a member failing non-IBC items harder has no IBC
@@ -166,7 +138,16 @@ export function bookGap(
   attempts: Awaited<ReturnType<typeof listAttempts>>,
   focus: CertSlug,
 ): GapDiagnosis | null {
-  const runs = attempts.filter((a) => a.cert === focus);
+  // The mode fence, extended to the by-book window (F-1a bookGap
+  // follow-on, QA-graded cure of the N1 class, Oct 28, 2026): the
+  // same fence as domainGap's — an inspection walk supplies neither
+  // a last-3 window slot nor IBC rows toward the ≥5 threshold. The
+  // measured pool is selected first (the canonical predicate of
+  // lib/readiness.server.ts), then the cert; the window and the
+  // prior window are both cut from that pool.
+  const runs = attempts
+    .filter((a) => a.mode !== "inspection")
+    .filter((a) => a.cert === focus);
   if (runs.length === 0) return null;
   const windowRuns = runs.slice(0, 3);
   const priorRuns = runs.slice(3, 6);
@@ -245,7 +226,7 @@ export async function buildRailPayload(
     const prod = productBySlug(target);
     if (!prod) { contentsByTarget[target] = null; continue; }
     if (prod.kind === "packet" && prod.cert && target.endsWith("-system")) {
-      contentsByTarget[target] = `${CERTS[prod.cert as CertSlug].bankSize} questions`;
+      contentsByTarget[target] = "the full question bank";
     } else if (prod.kind === "packet" && target.endsWith("-guide")) {
       contentsByTarget[target] = "the study guide + flashcard deck";
     } else {
@@ -254,20 +235,14 @@ export async function buildRailPayload(
   }
   const contentsLine = focus ? (contentsByTarget[`${focus}-system`] ?? null) : null;
 
-  // PLUS term + cap room (the fence's own arithmetic).
+  // PLUS term facts (label only since the cap retired with PLUS10).
   let plusTerm: RailPayload["plusTerm"] = null;
   if (isPlus(active)) {
     const termEnt = active.find((e) => e.productSlug.startsWith("plus-"));
     const termProduct = termEnt ? productBySlug(termEnt.productSlug) : undefined;
     if (termEnt && termProduct) {
-      const orders = await listOrders(user.id);
-      const capCents = Math.round(termProduct.price * 100);
-      const saved = orders
-        .filter((o) => o.createdAt >= termEnt.startsAt && (termEnt.expiresAt ? o.createdAt < termEnt.expiresAt : true))
-        .reduce((acc, o) => acc + plusSavingsCents(o.productSlug, o.amountCents), 0);
       const months = termProduct.termDays ? Math.round(termProduct.termDays / 30) : null;
       plusTerm = {
-        capRemainingCents: Math.max(0, capCents - saved),
         termLabel: months === 12 ? "1-year" : months ? `${months}-month` : "PLUS",
       };
     }

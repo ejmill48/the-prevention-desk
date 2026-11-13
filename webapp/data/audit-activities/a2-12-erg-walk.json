@@ -1,0 +1,156 @@
+{
+ "erg-walk": {
+  "pack": {
+   "id": "erg-walk",
+   "kind": "sequence",
+   "name": "The ERG Walk, Performed",
+   "blurb": "A presented identification, walked in order: the indexes, the guide, and the facts the guide directs to. The walk teaches the route — distances are read at the scene, from this incident's guide, never recalled.",
+   "domain": "Hazardous Materials — Operations (Identify Potential Hazards, NFPA 470 §7.2)",
+   "pair": "A-HZO-1",
+   "modes": [
+    "learn",
+    "drill",
+    "recall"
+   ]
+  },
+  "steps": [
+   {
+    "id": "ergw-p1",
+    "kind": "presented_fact",
+    "level": "Operations",
+    "fact": "UN1203 — gasoline. A readable four-digit identification number and the material name, from the shipping papers.",
+    "locus": "hazops-002 (the exemplar incident; its options carry this fact at stem grain)"
+   },
+   {
+    "id": "ergw-1",
+    "n": 1,
+    "level": "Operations",
+    "name": "Obtain the identification",
+    "step": "Read the four-digit UN/NA number and the material name from the placard, the orange panel, or the shipping papers — from a safe distance, by optics if needed.",
+    "sourceItem": "hazops-003",
+    "locus": "hazops-003 · NFPA 470 §7.2"
+   },
+   {
+    "id": "ergw-2",
+    "n": 2,
+    "level": "Operations",
+    "name": "Open the ID Number Index",
+    "step": "Take the yellow-bordered ID Number Index and look the number up.",
+    "sourceItem": "hazops-002",
+    "locus": "hazops-002 · ERG 2024 yellow index"
+   },
+   {
+    "id": "ergw-e1",
+    "kind": "worked_exemplar",
+    "level": "Operations",
+    "ask": "For the presented identification, put the lookup in its performed order.",
+    "key": "Yellow index by ID number 1203 → Guide 128",
+    "options": [
+     "Blue index by name → Guide 115",
+     "Yellow index by ID number 1203 → Guide 128",
+     "Orange section first → Guide 127",
+     "Green section → Table 1 distances only, skipping the indexes and the guides entirely"
+    ],
+    "sourceItem": "hazops-002",
+    "locus": "hazops-002 · carried verbatim from the bank item"
+   },
+   {
+    "id": "ergw-3",
+    "n": 3,
+    "level": "Operations",
+    "name": "Turn to the guide",
+    "step": "The index returns the guide the number points to — turn to that guide page.",
+    "sourceItem": "hazops-002",
+    "locus": "hazops-002 · ERG 2024 index → guide structure"
+   },
+   {
+    "id": "ergw-4",
+    "n": 4,
+    "level": "Operations",
+    "name": "Read the guide; follow its direction",
+    "step": "On the guide page, read the potential hazards and the public-safety actions; if the entry is highlighted, follow its direction to Table 1 before acting on distances.",
+    "sourceItem": "hazops-002",
+    "locus": "hazops-002 (explanation: the green/Table 1 step comes only for highlighted materials) · ERG 2024 guide structure"
+   },
+   {
+    "id": "ergw-5",
+    "n": 5,
+    "level": "Operations",
+    "name": "Take the distances from Table 1",
+    "step": "Take the isolation and protective-action distances from Table 1 as the guide directs, and act on them.",
+    "sourceItem": "hazops-017",
+    "locus": "the guide's direction, ERG 2024 Table 1 — no distance is printed in this activity"
+   },
+   {
+    "id": "ergw-b1",
+    "kind": "branch",
+    "level": "Operations",
+    "name": "Branch — placard only, no number or name",
+    "step": "There is no index to open: the ERG placard-to-guide table (p. 7) returns the guide for the placard class directly.",
+    "sourceItem": "hazops-001",
+    "locus": "hazops-001 · ERG 2024 p. 7"
+   },
+   {
+    "id": "ergw-b2",
+    "kind": "branch",
+    "level": "Operations",
+    "name": "Branch — name only, no number",
+    "step": "Take the blue-bordered Material Name Index; a highlighted name carries the TIH warning and the direction to Table 1.",
+    "sourceItem": "hazaw-006 (via the Photo ID Deck's sustained route card hpid-04)",
+    "locus": "hazaw-019 / hazaw-006 routes, at the deck's sustained grain"
+   }
+  ],
+  "closers": [
+   {
+    "id": "erg-walk-k1",
+    "q": "Your walk has an identification number and the index has returned a guide. What is true of the distances you will act on?",
+    "o": [
+     "You recall the guide number from the last incident with the same placard.",
+     "You take the distances from Table 1 as the guide directs — read at the scene, from this incident's identification.",
+     "You use the distances printed on the placard face.",
+     "Once the guide is known, distances are standard and the same for every material."
+    ],
+    "a": 1,
+    "n": "The ERG fence, as the Photo ID Deck's fence closer keys it: indexes → guide → Table 1 when it directs; a memorized number is a wrong number waiting for its material.",
+    "app": "The activity's closing verdict: the walk is complete only when its last step is a read, not a recall.",
+    "locus": "ERG 2024 structure · the Photo ID Deck fence closer (hazmat-photo-id-k2), sustained at PLI Nov 9, 2026"
+   },
+   {
+    "id": "erg-walk-k2",
+    "q": "Halfway through the walk, the placard and the shipping papers name different hazard classes. What does the walk do?",
+    "o": [
+     "It continues on the placard — the placard is always the authority.",
+     "It continues on the papers — the papers are always the authority.",
+     "Report both, treat the identification as unconfirmed, and plan against the more protective reading until the conflict is resolved",
+     "It stops — a conflict ends the incident's use of the ERG."
+    ],
+    "a": 2,
+    "n": "hazops-017 at its keyed proposition — carried verbatim from the bank item's key: report both, treat the identification as unconfirmed, plan against the more protective reading.",
+    "app": "A conflict does not break the walk; it changes what the walk is allowed to conclude.",
+    "locus": "hazops-017 · NFPA 470 §7.2"
+   }
+  ],
+  "notHeld": [
+   {
+    "id": "NH-ERG-1",
+    "what": "hazops-015 (container stress)",
+    "why": "NOT SPENT per the proposal — stands inside this activity's ground until Part 1 G-27's HMFR sitting lands; no string in the activity draws on it."
+   },
+   {
+    "id": "NH-ERG-2",
+    "what": "hazops-024 (decon sequencing)",
+    "why": "NOT SPENT per the proposal — same sitting dependency; decon sequencing is not a walk step and nothing here keys it."
+   },
+   {
+    "id": "NH-ERG-3",
+    "what": "Any isolation or protective-action distance",
+    "why": "The ERG fence, absolute: step 5 teaches the read; no distance prints anywhere in the activity."
+   },
+   {
+    "id": "NH-ERG-4",
+    "what": "Guide-number recall beyond the verbatim exemplar",
+    "why": "The exemplar's key is the bank item's own performed statement (hazops-002); no other guide number is keyed as a fact anywhere in the activity — recall of values is the fence's far side."
+   }
+  ]
+ }
+}

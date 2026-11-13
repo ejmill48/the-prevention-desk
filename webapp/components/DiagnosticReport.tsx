@@ -9,7 +9,14 @@
  * nothing here predicts an exam outcome.
  */
 import { useEffect, useState } from "react";
-import type { FixPacket, PaceProfile, ProfileDelta, SprintEndState } from "@/lib/diagnostic";
+import {
+  basisLine,
+  type DrawBasis,
+  type FixPacket,
+  type PaceProfile,
+  type ProfileDelta,
+  type SprintEndState,
+} from "@/lib/diagnostic";
 import ContinuationPitch from "@/components/ContinuationPitch";
 
 interface FormReport {
@@ -17,6 +24,8 @@ interface FormReport {
   fix: FixPacket;
   submittedAt: string;
   mix: Record<string, number>;
+  /** Annex #11 (Nov 1, 2026): the form's counted draw basis. */
+  basis: DrawBasis | null;
 }
 interface SessionState {
   id: string;
@@ -72,6 +81,7 @@ function FormBlock({ label, form, budget }: { label: string; form: FormReport; b
           .map(([d, n]) => `${d} ${n}`)
           .join(" · ")}
       </p>
+      {basisLine(form.basis) ? <p>{basisLine(form.basis)}</p> : null}
       {Object.values(p.failureModes).some((n) => n > 0) ? (
         <>
           <h4>How the misses happened</h4>

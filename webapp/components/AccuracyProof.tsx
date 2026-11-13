@@ -82,6 +82,19 @@ export default function AccuracyProof({ evidence }: { evidence: AccuracyEvidence
           behind the answer — and every citation was verified against the 2021 IFC and 2021
           IBC before this bank shipped.
         </p>
+        {/* G-15 carry-over 11 (baked-desk retirement, Oct 30, 2026):
+            the baked FI-II desk's timed-bank citation paragraph,
+            carried — with its count conformed to the timed bank of
+            record: 102 questions since the IBC pool landing
+            (Oct 22, 2026; the 50 the baked bytes named is the Timed
+            Run's served size, not the bank). */}
+        <p style={{ marginTop: 8 }}>
+          The desk&apos;s second bank — the 102 timed questions behind the Timed Run —
+          carries its citations the same way wherever a code section or standard governs
+          the answer. A handful of its questions test inspection practice and terminology,
+          where no code section governs; those rationales carry no citation rather than
+          one we couldn&apos;t stand behind.
+        </p>
         {line && <p style={{ marginTop: 8 }}>{line}</p>}
       </div>
     );
@@ -94,10 +107,10 @@ export default function AccuracyProof({ evidence }: { evidence: AccuracyEvidence
         <p>
           Every rationale in this bank carries its citation — the code section or standard
           behind the answer — and every citation was verified against the standard this
-          exam tests before this bank shipped: NFPA 1031 (2014), the 2021 code set, and
-          IFSTA&apos;s Fire Inspection and Code Enforcement, 8th edition. This is the
-          legacy CFI-I shelf, labeled CFI-I; prep for the current CFI under NFPA 1030 is
-          in build.
+          exam tests before this bank shipped: NFPA 1030 (2024), the exam's reference
+          set (NFPA 1, 13, 25, 72, 101), and IFSTA's Fire Inspection and Code
+          Enforcement, 9th edition. This bank is keyed to the current CFI — the
+          re-base landed Nov 9, 2026.
         </p>
       </div>
     );

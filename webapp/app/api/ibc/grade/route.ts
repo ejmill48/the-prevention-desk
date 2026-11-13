@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getServerAccess } from "@/lib/entitlements.server";
+import { entitlementsDegradedResponse, getServerAccess } from "@/lib/entitlements.server";
 import { gradeQuestionAnswer, sanitizeAnswerInput } from "@/lib/tei";
 import { cleanCitation } from "@/lib/citation";
 import {
@@ -62,6 +62,8 @@ export async function POST(request: Request) {
   }
 
   const access = await getServerAccess();
+  const degraded = entitlementsDegradedResponse(access);
+  if (degraded) return degraded;
   if (!access.canSystem(cert as IbcCert)) {
     return NextResponse.json(
       { error: "The IBC module is part of the Exam System — owners and PLUS members only." },
@@ -69,7 +71,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const pool = ibcPool(cert as IbcCert);
+  const pool = ibcPool(cert as IbcCert, access.editionYearFor(cert as IbcCert));
   const set =
     kind === "quiz"
       ? assembleSectionQuiz(pool, sectionId as string).items

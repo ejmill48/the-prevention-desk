@@ -24,7 +24,7 @@ const SAMPLE_ROWS: Record<string, string[]> = {
     "Other names used: None.",
   ],
   residences: [
-    "2023–present: Apartment in Everett, WA (current).",
+    "2023–present: Apartment in City, ST (current).",
     "2021–2023: Dormitory, one school year listed as its own row — note: “school housing.”",
     "2019–2021: Family home — note: “lived with family while in school.”",
     "Timeline built backwards from today; no silent gaps.",

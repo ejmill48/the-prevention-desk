@@ -232,10 +232,11 @@ export function routeClearance(edition: SprintRouteEdition): RouteClearanceItem[
 export function assembleFormsForRoute(
   edition: SprintRouteEdition,
   candidateSeed: string,
+  opts?: { seenIds?: ReadonlySet<string>; reserveIds?: ReadonlySet<string> },
 ): { A: DiagForm; B: DiagForm } {
   const blockers = assemblyBlockers(edition);
   if (blockers.length) throw new RouteNotClearedError(blockers);
-  return assembleForms(diagnosticPoolForRoute(edition), candidateSeed);
+  return assembleForms(diagnosticPoolForRoute(edition), candidateSeed, opts);
 }
 
 export type DiagBook = "IFC" | "IBC" | "IFC/IBC" | "IFSTA";
@@ -277,6 +278,19 @@ export function diagnosticPool(): Question[] {
   for (const q of [...bankFor("fi1"), ...ibcPool("fi1")]) {
     if (seen.has(q.id)) continue;
     seen.add(q.id);
+    // The header's gate, performed (RA-2 — Eric, Nov 10, 2026: "the
+    // header governs — Eric-passed only"). The passed forms of record
+    // are `verified` and `eric-approved`; the comparison runs on the
+    // bank-carried string (the banks load through `as unknown as
+    // Question[]`, so their status vocabulary is wider than the
+    // ReviewStatus union in lib/types.ts). PASS-PENDING items stand
+    // outside (RA-4 — Eric, Nov 10, 2026: "My pass comes first" —
+    // the G-11 41 are carried pass-pending at their authored/draft
+    // statuses); as the seat's pass lands an item's passed status
+    // through the pass queue's own record, the item enters by its
+    // status alone — no second act, no code change.
+    const status: string = q.reviewStatus ?? "";
+    if (status !== "verified" && status !== "eric-approved") continue;
     // The diagnostic mirrors Exam 66's single-answer format; TEI items
     // never enter a form. (The Oct 25 pools are all single-answer.)
     if (q.type && q.type !== "single") continue;
@@ -313,6 +327,80 @@ export function seededShuffle<T>(items: readonly T[], seed: string): T[] {
   return out;
 }
 
+/** One draw's basis: how its items split across the unseen-first
+ *  tiers at draw time (Annex #11 measurement integrity, Nov 1,
+ *  2026). `reserve` counts drawn items from the held-out reserve
+ *  (kept out of practice entirely — lib/measurement.ts); `unseen`
+ *  counts drawn items the candidate had not met before this draw,
+ *  reserve items included; `seen` is the remainder — items that
+ *  entered only because the unseen pool could not fill the draw. */
+export interface DrawBasis {
+  total: number;
+  unseen: number;
+  reserve: number;
+  seen: number;
+}
+
+export function basisOf(
+  items: readonly { id: string }[],
+  seenIds: ReadonlySet<string>,
+  reserveIds: ReadonlySet<string>,
+): DrawBasis {
+  let unseen = 0;
+  let reserve = 0;
+  for (const q of items) {
+    if (!seenIds.has(q.id)) unseen += 1;
+    if (reserveIds.has(q.id)) reserve += 1;
+  }
+  return { total: items.length, unseen, reserve, seen: items.length - unseen };
+}
+
+/** Tier rank for unseen-first ordering: unseen reserve items first,
+ *  then unseen, then seen reserve items, then seen. */
+export function tierRank(
+  id: string,
+  seenIds: ReadonlySet<string>,
+  reserveIds: ReadonlySet<string>,
+): number {
+  const seen = seenIds.has(id);
+  const reserve = reserveIds.has(id);
+  if (!seen && reserve) return 0;
+  if (!seen) return 1;
+  if (reserve) return 2;
+  return 3;
+}
+
+/** Stable tier partition: the input's own order (the caller's
+ *  seeded shuffle) is preserved inside each tier — the preference
+ *  reorders across tiers only, so a draw stays a deterministic
+ *  function of its seed and the two sets. */
+export function tierPartition<T extends { id: string }>(
+  items: readonly T[],
+  seenIds: ReadonlySet<string>,
+  reserveIds: ReadonlySet<string>,
+): T[] {
+  const tiers: T[][] = [[], [], [], []];
+  for (const item of items) tiers[tierRank(item.id, seenIds, reserveIds)].push(item);
+  return [...tiers[0], ...tiers[1], ...tiers[2], ...tiers[3]];
+}
+
+/**
+ * The plain-words basis line the results faces print — one shape
+ * for both instruments, fed only by a counted DrawBasis. Legacy
+ * results (drawn before the basis existed) pass null and print
+ * nothing here: no basis is ever reconstructed after the fact.
+ */
+export function basisLine(basis: DrawBasis | null | undefined): string | null {
+  if (!basis || basis.total <= 0) return null;
+  return (
+    `Drawn unseen-first: ${basis.unseen} of the ${basis.total} were questions you had not met ` +
+    `in practice or an earlier run${basis.reserve > 0 ? `, and ${basis.reserve} of the ${basis.total} came from the held-out reserve — questions kept out of practice entirely, so no amount of rehearsal could have covered them` : ""}.` +
+    (basis.seen > 0
+      ? ` The other ${basis.seen} had to come from questions you had already met — the unseen pool could not fill the draw on its own.`
+      : "")
+  );
+}
+
 export interface DiagForm {
   formId: "A" | "B";
   itemIds: string[];
@@ -320,6 +408,11 @@ export interface DiagForm {
   mix: Record<string, number>;
   /** Target mix from the weights record, for the delta line. */
   targetMix: Record<string, number>;
+  /** Annex #11 (Nov 1, 2026): the draw basis counted at assembly —
+   *  how this form's items split unseen / reserve / seen against
+   *  the candidate's exposure at enrolment. Absent on forms
+   *  assembled before the field existed; never reconstructed. */
+  basis?: DrawBasis | null;
 }
 
 /**
@@ -337,6 +430,19 @@ export interface DiagForm {
 export function assembleForms(
   pool: readonly Question[],
   candidateSeed: string,
+  opts?: {
+    /** Annex #11 unseen-first (Nov 1, 2026): the candidate's
+     *  exposure at enrolment — items met in graded FI-I practice or
+     *  in an earlier enrolment's forms. When supplied, each form's
+     *  quota picks prefer unseen (and within unseen, reserve) items
+     *  inside that form's own seeded half, so both forms inherit
+     *  the same preference under the identical construction rule
+     *  and the A/B delta still compares like with like. Absent (the
+     *  default), assembly is byte-for-byte the pre-Annex
+     *  construction. */
+    seenIds?: ReadonlySet<string>;
+    reserveIds?: ReadonlySet<string>;
+  },
 ): { A: DiagForm; B: DiagForm } {
   const shares = WEIGHTS_66_2021.shares;
   const domains = Object.keys(shares);
@@ -354,11 +460,21 @@ export function assembleForms(
     A: new Map(),
     B: new Map(),
   };
+  const seenIds = opts?.seenIds ?? null;
+  const reserveIds = opts?.reserveIds ?? null;
   for (const d of domains) {
     const shuffled = seededShuffle(byDomain.get(d)!, `${candidateSeed}:${d}`);
     const mid = Math.ceil(shuffled.length / 2);
-    halves.A.set(d, shuffled.slice(0, mid));
-    halves.B.set(d, shuffled.slice(mid));
+    // Annex #11: the tier preference applies INSIDE each half, not
+    // across the split — partitioning the whole list before the
+    // split would deal the unseen items to Form A and the seen
+    // items to Form B, contaminating the re-measurement in exactly
+    // the direction the limb exists to prevent. Each form prefers
+    // unseen items within its own half, under the identical rule.
+    const halfA = shuffled.slice(0, mid);
+    const halfB = shuffled.slice(mid);
+    halves.A.set(d, seenIds && reserveIds ? tierPartition(halfA, seenIds, reserveIds) : halfA);
+    halves.B.set(d, seenIds && reserveIds ? tierPartition(halfB, seenIds, reserveIds) : halfB);
   }
 
   const build = (formId: "A" | "B"): DiagForm => {
@@ -414,7 +530,13 @@ export function assembleForms(
         }
       }
     }
-    return { formId, itemIds: ordered.map((q) => q.id), mix, targetMix };
+    return {
+      formId,
+      itemIds: ordered.map((q) => q.id),
+      mix,
+      targetMix,
+      basis: seenIds && reserveIds ? basisOf(ordered, seenIds, reserveIds) : null,
+    };
   };
 
   return { A: build("A"), B: build("B") };

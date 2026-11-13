@@ -1,6 +1,15 @@
-import type { AnswerInput, CertSlug, DomainScore, GradeResult } from "./types";
+import type {
+  AnswerInput,
+  CertSlug,
+  ClassC1PretestGradeResult,
+  DomainScore,
+  DriverOperatorGradeResult,
+  GradeResult,
+  HazmatDesk,
+  HazmatGradeResult,
+} from "./types";
 import { cleanCitation } from "./citation";
-import { bankForMode } from "./questions";
+import { bankForMode, c1PretestDrawable, driverOperatorBank, hazmatBankFor, type CodeYear } from "./questions";
 import { gradeQuestionAnswer } from "./tei";
 import { isIBCItem } from "./ibc";
 import { gradePilots } from "./pilots.server";
@@ -20,8 +29,9 @@ export function gradeAttempt(
   cert: CertSlug,
   mode: Parameters<typeof bankForMode>[1],
   answers: AnswerInput[],
+  year?: CodeYear,
 ): GradeResult {
-  const bank = bankForMode(cert, mode);
+  const bank = bankForMode(cert, mode, year);
   const byId = new Map(answers.map((a) => [a.questionId, a]));
 
   // F-1 fence (Oct 25, 2026): a Timed Run DRAWS 50 of the 102-item
@@ -107,4 +117,146 @@ export function gradeAttempt(
   }
 
   return result;
+}
+
+/**
+ * HazMat practice grading (Q-4 corpus load, Oct 29, 2026). The HazMat
+ * banks live server-side here like every bank; a practice run submits
+ * its drawn set and grading fences to exactly that set (the F-1 fence
+ * discipline gradeAttempt applies to its drawn modes): totals,
+ * domains, and pct read on the questions the student actually ran,
+ * and keys return only for submitted items, only after the attempt.
+ * Per-item correctness is gradeQuestionAnswer — the one rule, shared
+ * with every other grader.
+ */
+export function gradeHazmatAttempt(
+  desk: HazmatDesk,
+  answers: AnswerInput[],
+): HazmatGradeResult {
+  const bank = hazmatBankFor(desk);
+  const byId = new Map(answers.map((a) => [a.questionId, a]));
+  const submitted = new Set(answers.map((a) => a.questionId));
+  const runBank = bank.filter((q) => submitted.has(q.id));
+
+  const domainMap = new Map<string, { total: number; correct: number }>();
+  let correct = 0;
+
+  const review = runBank.map((q) => {
+    const item = gradeQuestionAnswer(q, byId.get(q.id));
+    if (item.correct) correct += 1;
+    const d = domainMap.get(q.domain) ?? { total: 0, correct: 0 };
+    d.total += 1;
+    if (item.correct) d.correct += 1;
+    domainMap.set(q.domain, d);
+    return { ...item, citation: cleanCitation(item.citation) };
+  });
+
+  const domains: DomainScore[] = [...domainMap.entries()].map(([domain, d]) => ({
+    domain,
+    total: d.total,
+    correct: d.correct,
+    pct: d.total > 0 ? Math.round((d.correct / d.total) * 100) : 0,
+  }));
+
+  const total = runBank.length;
+  const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+  return { desk, mode: "hazmat", total, correct, pct, domains, review };
+}
+
+/**
+ * Driver/Operator practice grading (D/O Served-Draw Cure, Nov 1,
+ * 2026 — QA's Step 12 finding: the written bank's loader bytes were
+ * proven, but no served written draw existed on the web). The HazMat
+ * grader's shape, verbatim in discipline, over the D/O desk bank
+ * (lib/questions.ts driverOperatorBank — the Wave 1 load): grading
+ * fences to the submitted draw, so totals, domains, and pct read on
+ * the questions the student actually ran, and keys return only for
+ * submitted items, only after the attempt. Per-item correctness is
+ * gradeQuestionAnswer — the one rule, shared with every other
+ * grader. The desk is member-free content (no D/O product exists —
+ * products are a separate ruled act), so like HazMat the grade is
+ * returned, never recorded in the CertSlug-typed attempts store.
+ */
+export function gradeDriverOperatorAttempt(
+  answers: AnswerInput[],
+): DriverOperatorGradeResult {
+  const bank = driverOperatorBank();
+  const byId = new Map(answers.map((a) => [a.questionId, a]));
+  const submitted = new Set(answers.map((a) => a.questionId));
+  const runBank = bank.filter((q) => submitted.has(q.id));
+
+  const domainMap = new Map<string, { total: number; correct: number }>();
+  let correct = 0;
+
+  const review = runBank.map((q) => {
+    const item = gradeQuestionAnswer(q, byId.get(q.id));
+    if (item.correct) correct += 1;
+    const d = domainMap.get(q.domain) ?? { total: 0, correct: 0 };
+    d.total += 1;
+    if (item.correct) d.correct += 1;
+    domainMap.set(q.domain, d);
+    return { ...item, citation: cleanCitation(item.citation) };
+  });
+
+  const domains: DomainScore[] = [...domainMap.entries()].map(([domain, d]) => ({
+    domain,
+    total: d.total,
+    correct: d.correct,
+    pct: d.total > 0 ? Math.round((d.correct / d.total) * 100) : 0,
+  }));
+
+  const total = runBank.length;
+  const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+  return { desk: "driver-operator", mode: "driver-operator", total, correct, pct, domains, review };
+}
+
+/**
+ * Class C-1 pre-test grading (Lesson Flow Template §8, rule
+ * F-8 — the Step 2 instrument, built Nov 9, 2026). The
+ * HazMat grader's shape, applied to C-1's population: the
+ * run's bank is the ff1 Area 2 + Area 13 drawable set (the
+ * population of 21 at the live pin, less the two exhibit
+ * items the F-8 draw excludes), and grading fences to the
+ * submitted draw inside it — an id outside the drawable set
+ * grades nothing and returns no key. The pre-test is a
+ * formative baseline, unscored for standing, so like the
+ * HazMat and D/O runs it is returned, never recorded in the
+ * CertSlug-typed attempts store. Per-item correctness is
+ * gradeQuestionAnswer — the one rule, shared with every
+ * other grader.
+ */
+export function gradeClassC1PretestAttempt(
+  answers: AnswerInput[],
+): ClassC1PretestGradeResult {
+  const bank = c1PretestDrawable();
+  const byId = new Map(answers.map((a) => [a.questionId, a]));
+  const submitted = new Set(answers.map((a) => a.questionId));
+  const runBank = bank.filter((q) => submitted.has(q.id));
+
+  const domainMap = new Map<string, { total: number; correct: number }>();
+  let correct = 0;
+
+  const review = runBank.map((q) => {
+    const item = gradeQuestionAnswer(q, byId.get(q.id));
+    if (item.correct) correct += 1;
+    const d = domainMap.get(q.domain) ?? { total: 0, correct: 0 };
+    d.total += 1;
+    if (item.correct) d.correct += 1;
+    domainMap.set(q.domain, d);
+    return { ...item, citation: cleanCitation(item.citation) };
+  });
+
+  const domains: DomainScore[] = [...domainMap.entries()].map(([domain, d]) => ({
+    domain,
+    total: d.total,
+    correct: d.correct,
+    pct: d.total > 0 ? Math.round((d.correct / d.total) * 100) : 0,
+  }));
+
+  const total = runBank.length;
+  const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+  return { mode: "class-c1-pretest", total, correct, pct, domains, review };
 }

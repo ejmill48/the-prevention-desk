@@ -42,12 +42,12 @@ export default function OnePagerPage() {
       </p>
 
       <div className="card" style={{ marginBottom: 16 }}>
-        <h3>What it is</h3>
+        <h2>What it is</h2>
         <p>
           Original exam-preparation materials for fire-service certifications — ICC Fire
           Inspector I &amp; II, NFPA Certified Fire Inspector, Firefighter I &amp; II, and the
-          NREMT EMT cognitive exam — built by fire-service professionals (NFPA and ICC certified
-          fire inspectors and instructors, 18+ years in the fire service, 14 years teaching it).
+          NREMT EMT cognitive exam — built by a fire-service professional (an NFPA and ICC certified
+          fire inspector and instructor, more than 18 years in the fire service, 14 years teaching it).
           Every practice question is original, carries the source citation it is keyed to, and
           explains why the wrong answers are wrong. No exam dumps, no recycled questions, no
           guaranteed-pass claims. Firefighter prep is built on the IFSTA Essentials teaching line, keyed to the NFPA job performance requirements. Inspector prep is keyed to ICC & NFPA. Not affiliated with ICC, NFPA, NREMT, or IFSTA.
@@ -57,7 +57,7 @@ export default function OnePagerPage() {
       <AccuracyProof evidence={null} />
 
       <div className="card costs-carbon" style={{ marginBottom: 16 }}>
-        <h3>What it costs</h3>
+        <h2>What it costs</h2>
         <div className="cost-group">
           <h4>
             <span className="num">01</span>Packets
@@ -77,7 +77,7 @@ export default function OnePagerPage() {
               </span>
               <span>
                 Exam System (full-bank timed practice, domain scoring, weak-spot report) —{" "}
-                <b>$99</b>
+                <b>$99</b> ($109 on Firefighter I and EMT)
               </span>
             </li>
           </ul>
@@ -92,7 +92,7 @@ export default function OnePagerPage() {
                 🧯
               </span>
               <span>
-                Guides Bundle <b>$98</b>
+                Guides Bundle <b>$95</b>
               </span>
             </li>
             <li>
@@ -108,7 +108,7 @@ export default function OnePagerPage() {
                 🧯
               </span>
               <span>
-                Full Career Track <b>$187</b>
+                Full Career Track <b>$187</b> ($197 on Firefighter I and EMT)
               </span>
             </li>
             <li>
@@ -121,53 +121,9 @@ export default function OnePagerPage() {
             </li>
           </ul>
         </div>
-        <div className="cost-group">
-          <h4>
-            <span className="num">03</span>Build your own
-          </h4>
-          <p className="cost-note">the more you pick, the more you save</p>
-          <ul className="cost-list">
-            <li>
-              <span className="fx" aria-hidden="true">
-                🧯
-              </span>
-              <span>
-                Any 2 packets <b>$119</b>
-              </span>
-            </li>
-            <li>
-              <span className="fx" aria-hidden="true">
-                🧯</span>
-              <span>
-                3 for <b>$169</b>
-              </span>
-            </li>
-            <li>
-              <span className="fx" aria-hidden="true">
-                🧯
-              </span>
-              <span>
-                4 for <b>$219</b>
-              </span>
-            </li>
-            <li>
-              <span className="fx" aria-hidden="true">
-                🧯
-              </span>
-              <span>
-                5 for <b>$269</b>
-              </span>
-            </li>
-            <li>
-              <span className="fx" aria-hidden="true">
-                🧯
-              </span>
-              <span>
-                6 for <b>$319</b>
-              </span>
-            </li>
-          </ul>
-        </div>
+        {/* Cost group 03 ("Build your own") retired whole Oct 28, 2026
+            (Pricing Simplification Move 3 — BYOB retires). Groups are
+            not renumbered (the Move 2 group-05 precedent). */}
         <div className="cost-group">
           <h4>
             <span className="num">04</span>Also on the shelf
@@ -187,7 +143,7 @@ export default function OnePagerPage() {
               </span>
               <span>
                 The EMT Voucher Bundle <b>$229</b>{" "}
-                (Guide + Exam System + the $104 NREMT exam voucher)
+                (Guide + Exam System + the NREMT exam voucher — the $104 exam fee, prepaid)
               </span>
             </li>
             <li>
@@ -200,48 +156,28 @@ export default function OnePagerPage() {
             </li>
           </ul>
         </div>
-        <div className="cost-group">
-          <h4>
-            <span className="num">05</span>Owner prices
-          </h4>
-          <ul className="cost-list">
-            <li>
-              <span className="fx" aria-hidden="true">
-                🧯
-              </span>
-              <span>
-                Guide owners upgrade to their Exam System for <b>$69</b>
-              </span>
-            </li>
-            <li>
-              <span className="fx" aria-hidden="true">
-                🧯
-              </span>
-              <span>
-                Fire Inspector I Guide owners step up to the Fire Inspector II Guide for{" "}
-                <b>$39</b>
-              </span>
-            </li>
-          </ul>
-        </div>
+        {/* Pricing Simplification Move 2 (Oct 28, 2026): the former
+            "05 Owner prices" cost group is retired from this public
+            sheet — owner-ladder prices print on owner surfaces only.
+            Cost groups 01–04 stand as numbered. */}
         <p>
           <b>Membership.</b> Free member account (The Desk List) — free 15-question sample pack
           per certification, limited games, code calculators. Prevention Desk PLUS — the PLUS games
-          (Lookup Racer in the Desk app, plus the Training Lab&apos;s word games — two fire-code crosswords and a daily word search — same PLUS account), 50-question Timed Run (Fire Inspector II), archives, the full FI-II Exam Bank flashcard deck, 10% off Guides, Exam Systems, and the Career Track: 3 months
+          (Lookup Racer in the Desk app, plus the Training Lab&apos;s word games — two fire-code crosswords and a daily word search — same PLUS account), 50-question Timed Run (Fire Inspector II), archives, the full FI-II Exam Bank flashcard deck: 3 months
           $39 · 6 months $65 · 1 year $99, rate locked for the term.
         </p>
         <p>
           <b>Crews &amp; departments.</b> Exam System crew packs: 5 seats $345 ($69.00 a seat) · 10
           seats $589 ($58.90/seat). The Bureau Plan is $119 per seat per year; Class Pass
           (per-head EMT Guide access for academy cohorts) is $29 per head, minimum 10.{" "}
-          <b>First-Due Pricing</b>
+          </p><p><b>First-Due Pricing</b>
           <br />
           Founding prices — for the founders who join now and grow with us. When prices step up, founders keep theirs. A
           founder is a customer whose first completed purchase lands in the founding
           window. The window opens at launch and closes at the earlier of 30 calendar
           days after launch or the 150th completed order in the window. Founder status
           is permanent once earned. One
-          itemized receipt per purchase. Seats are assigned
+          itemized receipt per purchase.</p><p> Seats are assigned
           from your roster — one name, one title each — re-assignable until activation,
           then locked to that person. The full sequence is written out on the{" "}
           <Link href="/seat-assignment">seat-assignment page</Link>: the roster, activation,
@@ -250,7 +186,7 @@ export default function OnePagerPage() {
       </div>
 
       <div className="card" style={{ marginBottom: 16 }}>
-        <h3>How it works</h3>
+        <h2>How it works</h2>
         <p>
           Packets are bought once and owned permanently — no subscription required. Purchased
           materials open inside the buyer&apos;s account library for online study (no downloads,
@@ -260,10 +196,8 @@ export default function OnePagerPage() {
       </div>
 
       <div className="card" style={{ marginBottom: 20 }}>
-        <h3>Refund policy</h3>
-        <p>
-          <RefundShortForm />
-        </p>
+        <h2>Refund policy</h2>
+        <RefundShortForm expanded />
       </div>
 
       <p style={{ marginBottom: 14 }}>

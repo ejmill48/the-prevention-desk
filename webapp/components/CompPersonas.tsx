@@ -58,9 +58,7 @@ export default function CompPersonas() {
   }, []);
 
   useEffect(() => {
-    // The async IIFE is the effect's fetch-trigger shape: the loader is
-    // invoked at this same instant, and its own body carries the awaits.
-    if (auth.comp) void (async () => { await load(); })();
+    if (auth.comp) void load();
   }, [auth.comp, load]);
 
   if (!auth.comp || !data) return null;

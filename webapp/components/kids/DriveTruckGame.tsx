@@ -287,10 +287,10 @@ export default function DriveTruckGame() {
             <button type="button" className="kids-btn" onClick={replay}>
               🔁 Drive it again
             </button>
-            <Link className="kids-btn kids-btn-plain" href="/start-here/kids-corner/passport">
+            <Link className="kids-btn kids-btn-plain" href="/kids-corner/passport">
               📕 See your Passport
             </Link>
-            <Link className="kids-btn kids-btn-plain" href="/start-here/kids-corner">
+            <Link className="kids-btn kids-btn-plain" href="/kids-corner">
               Back to Kids Corner
             </Link>
           </div>

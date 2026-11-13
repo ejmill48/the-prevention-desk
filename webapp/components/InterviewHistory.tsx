@@ -269,9 +269,7 @@ export default function InterviewHistory() {
   }, []);
 
   useEffect(() => {
-    // The async IIFE is the effect's fetch-trigger shape: the loader is
-    // invoked at this same instant, and its own body carries the awaits.
-    void (async () => { await load(); })();
+    void load();
   }, [load]);
 
   if (state !== "ready") return null;
@@ -304,7 +302,7 @@ export default function InterviewHistory() {
       {recordings.length === 0 ? (
         <p>
           No recordings yet.{" "}
-          <Link href="/profession/success/interviews">Record your first answer</Link> in the
+          <Link href="/profile/success/interviews">Record your first answer</Link> in the
           Interviews room — you will hear yourself before anything is saved.
         </p>
       ) : (

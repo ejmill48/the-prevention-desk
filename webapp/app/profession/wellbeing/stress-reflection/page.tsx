@@ -4,16 +4,16 @@ import WellbeingTabs from "@/components/WellbeingTabs";
 import StressReflectionTool from "@/components/StressReflectionTool";
 
 export const metadata: Metadata = {
-  title: "Stress Reflection — Mental Health Briefing",
+  title: "Stress Reflection — Mental Health Debriefing",
   alternates: { canonical: "/profession/wellbeing/stress-reflection" },
   openGraph: {
-    title: "Stress Reflection — Mental Health Briefing",
+    title: "Stress Reflection — Mental Health Debriefing",
     description: "A private, on-device reflection: name what is loud, remember what has helped, choose one small next step. No score, nothing sent anywhere, printable, clearable.",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Stress Reflection — Mental Health Briefing" }],
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Stress Reflection — Mental Health Debriefing" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Stress Reflection — Mental Health Briefing",
+    title: "Stress Reflection — Mental Health Debriefing",
     description: "A private, on-device reflection: name what is loud, remember what has helped, choose one small next step. No score, nothing sent anywhere, printable, clearable.",
     images: ["/og-image.png"],
   },
@@ -30,7 +30,7 @@ export default function StressReflectionPage() {
       <nav aria-label="Breadcrumb" style={{ marginBottom: 10 }}>
         <p style={{ color: "var(--slate)", fontSize: ".9rem", margin: 0 }}>
           <Link href="/profession">The Profession</Link> ›{" "}
-          <Link href="/profession/wellbeing">Mental Health Briefing</Link> ›{" "}
+          <Link href="/profession/wellbeing">Mental Health Debriefing</Link> ›{" "}
           <span aria-current="page">Stress Reflection</span>
         </p>
       </nav>

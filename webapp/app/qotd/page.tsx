@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { CERT_ORDER, CERTS } from "@/lib/certs";
 import QotdSection, { QotdFallback } from "@/components/QotdSection";
+import LookoutWord from "@/components/LookoutWord";
 
 /**
  * The Daily Size-Up — the tab's real page (Doctrine Fix Pass FIX-20 /
@@ -10,7 +11,9 @@ import QotdSection, { QotdFallback } from "@/components/QotdSection";
  * anchor-tabs are banned, so the daily question gets its own route,
  * assembled from the same pieces the homepage and cert pages already
  * use: QotdSection for the question itself, the cert doors, and the
- * PLUS archive door.
+ * PLUS archive door. The LOOK-OUT door + section below landed with
+ * the Three Placement Faces lane (Oct 29, 2026): the seat settled
+ * the daily word's home as this surface, beside the daily question.
  */
 export const metadata: Metadata = {
   title: "The Daily Size-Up — The Prevention Desk",
@@ -47,17 +50,49 @@ export default function QotdPage() {
             <QotdSection />
           </Suspense>
         </div>
-        <p className="lede" style={{ maxWidth: 680, marginTop: 20 }}>
-          Missed a day? Every past Daily Size-Up — question, answer, explanation,
-          and citation — is filed in the{" "}
-          <Link href="/qotd/archive">The Daily Size-Up Archive</Link>, a PLUS member shelf.
+        {/* THE THREE DOORS (Eric's word at his sight, Nov 8,
+            2026: "Daily archive. Look out. Line up should just
+            be doors or boxes under the daily size up. Line
+            across the button. That they click on to go see it.
+            Not so much words."): the three prose paragraphs
+            that stood here -- the Archive paragraph, the
+            Line-Up paragraph, the LOOK-OUT paragraph -- come
+            out as prose and stand as a line across of three
+            clickable boxes under the Size-Up, each a door to
+            its shelf (the paragraphs' own doors of record).
+            Their small facts ride as the boxes' one-line
+            subtitles; the LOOK-OUT section below stands
+            untouched and carries the ritual text itself. */}
+        <div className="cards" style={{ marginTop: 20 }} aria-label="More of the daily Desk">
+          <Link className="card linkcard" href="/qotd/archive" style={{ display: "block" }}>
+            <h3 style={{ marginTop: 0 }}>DAILY ARCHIVE</h3>
+            <p>Every past Size-Up — answered, explained, cited. A PLUS shelf.</p>
+            <p style={{ color: "var(--ember-lit)", fontWeight: 700, marginTop: 10 }}>Open →</p>
+          </Link>
+          <Link className="card linkcard" href="/daily-board" style={{ display: "block" }}>
+            <h3 style={{ marginTop: 0 }}>THE DAILY LINE-UP</h3>
+            <p>The daily grouping puzzle: 16 items, four groups of four.</p>
+            <p style={{ color: "var(--ember-lit)", fontWeight: 700, marginTop: 10 }}>Open →</p>
+          </Link>
+          <Link className="card linkcard" href="#look-out" style={{ display: "block" }}>
+            <h3 style={{ marginTop: 0 }}>LOOK-OUT</h3>
+            <p>One word a day — the word to keep a look-out for.</p>
+            <p style={{ color: "var(--ember-lit)", fontWeight: 700, marginTop: 10 }}>Open →</p>
+          </Link>
+        </div>
+      </section>
+
+      <section id="look-out" style={{ paddingTop: 0 }}>
+        <h2>👀 LOOK-OUT — the daily word</h2>
+        <p style={{ maxWidth: 680, color: "var(--slate)" }}>
+          LOOK-OUT is the Desk&apos;s daily word: one word a day from the
+          trade&apos;s own language, standing beside the Daily Size-Up&apos;s
+          question. The question is the day&apos;s first ritual; the word is
+          its second.
         </p>
-        <p className="lede" style={{ maxWidth: 680, marginTop: 20 }}>
-          Prefer sorting to answering?{" "}
-          <Link href="/daily-board">The Daily Line-Up</Link> is the Desk&apos;s daily
-          grouping puzzle — one board per certification per day: 16 confusable
-          items, four groups of four, one right partition. No timer, no streak.
-        </p>
+        <Suspense fallback={<p className="fine">Stand by — pulling today&apos;s word…</p>}>
+          <LookoutWord />
+        </Suspense>
       </section>
 
       <section style={{ paddingTop: 0 }}>
@@ -72,6 +107,35 @@ export default function QotdPage() {
               </p>
             </article>
           ))}
+          {/* THE HAZMAT DESKS (Eric's screenshot finding via the
+              seat, Nov 7, 2026: the grid carried the six
+              CERT_ORDER desks and no HazMat desk). Awareness and
+              Operations stand as cards in the grid's own form;
+              their desks are the standing static routes. HazMat
+              Technician's card joins on CD's form call (its desk
+              stands staged at the HazMat chooser). */}
+          <article className="card acc-hazaw">
+            <span className="status">NFPA 470</span>
+            <h3>HazMat Awareness</h3>
+            <p style={{ marginTop: 10 }}>
+              <Link href="/cert/hazmat-awareness">Open the HazMat Awareness desk →</Link>
+            </p>
+          </article>
+          <article className="card acc-hazop">
+            <span className="status">NFPA 470</span>
+            <h3>HazMat Operations</h3>
+            <p style={{ marginTop: 10 }}>
+              <Link href="/cert/hazmat-operations">Open the HazMat Operations desk →</Link>
+            </p>
+          </article>
+          <article className="card acc-haztech">
+            <span className="status">NFPA 470</span>
+            <h3>HazMat Technician</h3>
+            <p style={{ marginTop: 10 }}>
+              The third HazMat level on the NFPA 470 track — still completing; it
+              lands farther along, after Awareness and Operations.
+            </p>
+          </article>
         </div>
       </section>
     </>

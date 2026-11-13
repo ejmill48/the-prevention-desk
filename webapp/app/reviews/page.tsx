@@ -51,6 +51,57 @@ async function ReviewsInner() {
           three seats, three verdicts.
         </p>
       </div>
+      {/* The standing first cleared entry (Round 3 Flag 2,
+          ruled Nov 8, 2026; S-5 slot law): Codie Harrington's
+          cleared 5-star testimonial, printed exactly — no
+          trimming, no added outcome claim, no second
+          testimonial beside it. It is a permission-granted
+          preview testimonial, distinct from the First Seven
+          stream below; its own permission line is its
+          furniture. Further reviews enter only as they
+          clear. */}
+      <article className="card" style={{ marginBottom: 18, maxWidth: 760 }}>
+          <p style={{ fontSize: "1.1rem" }}>
+              <b>⭐️⭐️⭐️⭐️⭐️ An Exceptional Study Resource</b>
+            </p>
+            
+            <p>
+              Working in fire prevention, I understand the importance of having a
+              strong foundation in code knowledge. Preparing for an ICC certification
+              is no small undertaking, especially while balancing the responsibilities
+              of an active fire inspector.
+            </p>
+            <p>
+              What impressed me most about The Prevention Desk was its approach to
+              learning. Rather than focusing solely on memorizing questions and
+              answers, the platform emphasizes understanding the material, identifying
+              areas for improvement, and building confidence in navigating complex
+              code concepts.
+            </p>
+            <p>
+              One of the biggest challenges with certification preparation is finding
+              resources that feel relevant to the actual exam and the work we do in
+              the field. The Prevention Desk bridges that gap by providing
+              structured, practical study tools that make the preparation process
+              much easier to digest.
+            </p>
+            <p>
+              I successfully passed my ICC Fire Inspector I exam. And I genuinely
+              appreciate the effort that went into developing a resource specifically
+              for our profession. It’s encouraging to see people investing in the
+              education and professional development of the fire service community.
+            </p>
+            <p>
+              I would absolutely recommend The Prevention Desk to anyone preparing for
+              an ICC certification. An excellent resource, a worthwhile investment,
+              and a platform I’m happy to support.
+            </p>
+            <p style={{ color: "var(--slate)" }}>— Codie Harrington, preview tester</p>
+            <p style={{ color: "var(--slate)", fontSize: "0.85rem" }}>
+              Printed verbatim, with her permission. Codie prepped with a preview of
+              the Desk, then passed her ICC Fire Inspector I exam.
+            </p>
+      </article>
       {reviews.length === 0 ? (
         <div className="card">
           <span className="status">Honest start</span>

@@ -19,6 +19,18 @@ import { useAuth } from "@/lib/auth";
  * itself). Account access is not commerce, so the control renders on
  * Corner routes too — the standing AuthNav precedent the Corner
  * commerce census relies on.
+ *
+ * HEADER LABEL RULED (Eric, Oct 28, 2026, 22:39–22:40 EDT): the
+ * element reads "My Career" in BOTH states. Signed out it doors to
+ * the sign-in / create-account flow (/login — his words: "If they
+ * havent signed in. It should take them to sign in and create an
+ * account."); signed in it doors to the member's career profile
+ * (/profile — "when they are signed in itll take them to their
+ * career profile"). The 22:39 framing (label + door) was refined
+ * by the 22:40 state-behavior ruling: the door target is
+ * state-dependent, exactly as this control already behaved — the
+ * cure is the signed-out LABEL ("Log in" → "My Career"); both
+ * targets stand as they were.
  */
 function DoorGlyph() {
   return (
@@ -70,7 +82,7 @@ export default function AuthNav() {
       <nav className="mainnav authnav" aria-label="Account">
         <Link href="/login" className="career-door">
           <DoorGlyph />
-          Log in
+          My Career
         </Link>
       </nav>
     );

@@ -50,12 +50,12 @@ export default function ProfessionPage() {
               prevention track.
             </p>
             <p>
-              <Link href="/profession/success">Enter the Success section →</Link>
+              <Link href="/profile/success">Enter the Success section →</Link>
             </p>
           </article>
           <article className="card">
             <span className="status">Door two</span>
-            <h3>💚 Mental Health Briefing</h3>
+            <h3>💚 Mental Health Debriefing</h3>
             <p>
               A quiet corner of support and resources for first responders and the people who
               love them — gathered, plain, and free of selling. If you need help right now,
@@ -63,6 +63,19 @@ export default function ProfessionPage() {
             </p>
             <p>
               <Link href="/profession/wellbeing/help-now">Help Now →</Link>
+            </p>
+          </article>
+          <article className="card">
+            <span className="status">For those already in the field</span>
+            <h3>🚒 Driver/Operator</h3>
+            <p>
+              The apparatus-operator credential — the promotion-track rung of the
+              firefighter ladder — has its own desk: what it is, who tests for it,
+              and how certification actually happens. Its written bank is in build,
+              and the desk says plainly what stands today.
+            </p>
+            <p>
+              <Link href="/cert/driver-operator">Enter the Driver/Operator desk →</Link>
             </p>
           </article>
           <article className="card">

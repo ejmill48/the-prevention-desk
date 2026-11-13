@@ -1,6 +1,7 @@
 import type {
   AttemptRecord,
   AttemptTag,
+  CertSlug,
   DomainScore,
   Entitlement,
   GradeResult,
@@ -253,4 +254,61 @@ export async function listAttempts(user: SessionUser): Promise<AttemptRecord[]> 
       orderRef: row.order_ref ?? null,
     }),
   );
+}
+
+/**
+ * Annex #11 measurement integrity (Nov 1, 2026): the item ids this
+ * member has MET in practice on a cert — the exposure set the
+ * instruments' unseen-first draws prefer against. "Met" is what
+ * the stored record honestly supports, and the two faces differ:
+ *
+ *  · Production: items ANSWERED in graded practice attempts
+ *    (attempt_answers rows under attempts in the practice modes —
+ *    sample · system · sim · simtaste · cite; the inspection
+ *    instrument's rows are measurement, not practice, and never
+ *    count). An in-progress run that has not graded yet has no
+ *    rows: its items enter the set at grade. That gap is named,
+ *    not papered over (Annex #11 build record).
+ *  · Dev: the store keeps no per-item graded detail, so the read
+ *    is the member's saved run states on the cert (answered or
+ *    dwelt-on items — DevFileStore.listRunStateItemIds).
+ *
+ * Best-effort like every read here: a failure returns what was
+ * gathered (possibly empty), which degrades a draw to the plain
+ * seeded draw — never to a wrong preference.
+ */
+const PRACTICE_SEEN_MODES = ["sample", "system", "sim", "simtaste", "cite"] as const;
+
+export async function listPracticeSeenIds(userId: string, cert: CertSlug): Promise<Set<string>> {
+  const out = new Set<string>();
+  try {
+    if (!supabaseConfigured()) {
+      for (const id of await new DevFileStore().listRunStateItemIds(userId, cert)) out.add(id);
+      return out;
+    }
+    if (!supabaseAdminConfigured()) return out;
+    const admin = supabaseAdmin();
+    const { data: attempts, error } = await admin
+      .from("attempts")
+      .select("id")
+      .eq("user_id", userId)
+      .eq("cert", cert)
+      .in("mode", [...PRACTICE_SEEN_MODES])
+      .limit(500);
+    if (error || !attempts?.length) return out;
+    const attemptIds = (attempts as { id: string }[]).map((a) => a.id);
+    const { data: answers, error: ansError } = await admin
+      .from("attempt_answers")
+      .select("question_id")
+      .in("attempt_id", attemptIds);
+    if (ansError || !answers) return out;
+    for (const row of answers as { question_id: string }[]) out.add(row.question_id);
+  } catch (e) {
+    console.error(
+      `[attempts] practice-seen read failed for ${userId} (${cert}): ${
+        e instanceof Error ? e.message : String(e)
+      }`,
+    );
+  }
+  return out;
 }

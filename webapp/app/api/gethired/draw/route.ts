@@ -1,6 +1,6 @@
 import { randomInt } from "node:crypto";
 import { NextResponse } from "next/server";
-import { getServerAccess } from "@/lib/entitlements.server";
+import { entitlementsDegradedResponse, getServerAccess } from "@/lib/entitlements.server";
 import { createRun, getLiveRun, listRuns } from "@/lib/gethired.server";
 import { accessFor } from "@/lib/gethired-access.server";
 import { GH_POSTINGS, postingPublic } from "@/lib/gethired-bank";
@@ -49,6 +49,8 @@ export async function POST() {
       { status: 409 },
     );
   }
+  const degraded = entitlementsDegradedResponse(access);
+  if (degraded) return degraded;
   const info = await accessFor(user, access);
   if (!info.eligible) {
     return NextResponse.json(
@@ -96,17 +98,28 @@ export async function POST() {
   const posting = pool[randomInt(pool.length)];
   const loopNumber = runs.filter((r) => r.status === "abandoned" || r.consumedAt).length + 1;
 
-  const run = await createRun(user, {
+  const outcome = await createRun(user, {
     postingId: posting.id,
     loop: loopNumber,
     access: info.via ?? "free",
     status: "in_application",
   });
-  if (!run) {
+  if (outcome.kind === "conflict") {
+    // The one-live-run rule refused at the insert (a racer won the
+    // slot between the check above and here) — the in-progress
+    // sentence is a fact in exactly this case, and only this case.
     return NextResponse.json(
       { ok: false, error: "The draw didn't land — a run may already be in progress. Reload and try again." },
       { status: 409 },
     );
   }
-  return NextResponse.json({ ok: true, runId: run.id, posting: postingPublic(posting) });
+  if (outcome.kind === "failed") {
+    // A plain failure (store/schema/transport): nothing was saved,
+    // and no claim is made about a run existing — there may be none.
+    return NextResponse.json(
+      { ok: false, error: "The draw didn't land — nothing was saved. Reload and try again." },
+      { status: 500 },
+    );
+  }
+  return NextResponse.json({ ok: true, runId: outcome.run.id, posting: postingPublic(posting) });
 }

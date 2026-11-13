@@ -12,10 +12,12 @@ interface ResolvedPrice extends PriceCtx { ok: boolean }
 /**
  * Per-pattern price resolution (Block 4): the figure comes from the
  * catalogue-resolved prices map for THIS pattern's target — never a
- * payload-wide price. PLUS variants need the member's PLUS term AND a
- * catalogue PLUS price for the target; LADDER needs a resolved ladder
+ * payload-wide price. LADDER needs a resolved ladder
  * figure (lib/rail-prices.ts only produces one when the member's
- * ownership qualifies).
+ * ownership qualifies). (The PLUS variant's member-price form
+ * retired with PLUS10 — Pricing Simplification Move 1, Oct 28,
+ * 2026; the variant vocabulary stands for the book's forms, and no
+ * PLUS-variant pattern remains in the catalogue of patterns.)
  */
 function priceFor(pattern: RailPattern, p: RailPayload): ResolvedPrice {
   const entry = p.prices[pattern.targetSku];
@@ -25,17 +27,6 @@ function priceFor(pattern: RailPattern, p: RailPayload): ResolvedPrice {
   // no figure is resolved or rendered, and pricing never gates them.
   if (pattern.variant === "OWNED") return { ok: true, figure: null, memberCents: null, savingsCents: null, termLabel: null, contentsLine };
   if (!entry) return fail;
-  if (pattern.variant === "PLUS") {
-    if (!p.plusTerm || entry.plusUnitCents == null || !entry.base) return fail;
-    return {
-      ok: true,
-      figure: entry.base,
-      memberCents: entry.plusUnitCents,
-      savingsCents: entry.base.totalCents - entry.plusUnitCents,
-      termLabel: p.plusTerm.termLabel,
-      contentsLine,
-    };
-  }
   if (pattern.variant === "LADDER") {
     if (!entry.ladder) return fail;
     return { ok: true, figure: entry.ladder, memberCents: null, savingsCents: null, termLabel: entry.ladder.termLabel, contentsLine };

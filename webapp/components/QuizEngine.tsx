@@ -25,10 +25,14 @@ import {
   simRemainingSeconds,
 } from "@/lib/runstate";
 import { gradeQuestionAnswer, isCorrectAnswer, questionType } from "@/lib/tei";
+import type { ExamId } from "@/lib/exam-sets";
+import { recordExamScore } from "@/lib/exam-scores";
 import { useAuth } from "@/lib/auth";
 import TutorCoach from "@/components/TutorCoach";
 import TutorExplain from "@/components/TutorExplain";
 import FlagQuestion from "@/components/FlagQuestion";
+import MissJournalControl, { MissJournalSessionBlock } from "@/components/MissJournalControl";
+import { mintMissJournalSessionId } from "@/lib/miss-journal";
 import { pdEvent } from "@/lib/analytics";
 import { InstructorLine, ReadinessRing, ReadoutBars } from "@/components/Readout";
 import { cleanCitation } from "@/lib/citation";
@@ -54,7 +58,6 @@ import type { WhyEntry } from "@/lib/whyround-data";
 import { isIBCItem } from "@/lib/ibc";
 import RunAutopsy from "@/components/RunAutopsy";
 import ScoreInterpretation from "@/components/ScoreInterpretation";
-import DispatchDoor from "@/components/DispatchDoor";
 
 type Props =
   | {
@@ -66,7 +69,7 @@ type Props =
       timeLimitSec?: number;
       /** The Why Round (NGR-04, Gold W3): authored why-data keyed by
        *  question id, passed ONLY by pages that serve covered items
-       *  (the EMT sample's covered subset; the Why Rounds set page).
+       *  (the EMT sample's covered subset; the Why Round set page).
        *  An item with an entry runs the why step after the shot commit,
        *  before the reveal. Absent = the pre-W3 flow, untouched. */
       whyData?: Record<string, WhyEntry>;
@@ -82,6 +85,12 @@ type Props =
        *  present, question order + option order are shuffled for this run
        *  (see lib/quizrun.ts). Absent = bank order, the pre-shuffle behavior. */
       runSeed?: number;
+      /** The four-way split (Eric's ruling, Nov 7, 2026): the exam
+       *  identity of a system run (alpha/bravo/charlie/delta). Present
+       *  only on the per-exam faces - it segments the device mirror,
+       *  rides the saved state, and keys the per-exam score record.
+       *  Absent = the standing run shapes (sim, pre-split readers). */
+      exam?: ExamId;
     };
 
 interface LocalReview {
@@ -141,6 +150,7 @@ function fmtTime(sec: number): string {
  */
 export default function QuizEngine(props: Props) {
   const { cert, mode, title, questions, timeLimitSec } = props;
+  const exam: ExamId | undefined = props.grading === "server" ? props.exam : undefined;
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   // TEI answer state, both in ORIGINAL bank index space like `answers`:
@@ -173,6 +183,12 @@ export default function QuizEngine(props: Props) {
   // mark is asked for — the check no longer reveals by itself.
   const [teiArmed, setTeiArmed] = useState<Record<string, boolean>>({});
   const [result, setResult] = useState<GradeResult | null>(null);
+  // Miss journal (Hour 111): the practice-session id for this
+  // run's journal entries — minted at set completion on BOTH
+  // grading paths (the grade wire carries no attempt id, so the
+  // session is client-minted; every entry write carries this
+  // run's cert + mode with it). Null until a set completes.
+  const [journalSessionId, setJournalSessionId] = useState<string | null>(null);
   const { user, profile, ready } = useAuth();
   // Sample diagnostic save gate — the same contract as the static site's
   // end screen (pd_diag_<cert> / pd_lib_<cert> in localStorage): the weakest
@@ -194,11 +210,6 @@ export default function QuizEngine(props: Props) {
   // across visits (Back/Next included) — the pacing signal the Run
   // Autopsy classifies from. Presentation-only; grading never sees it.
   const dwellRef = useRef<Record<string, number>>({});
-  // The result screen's copy of the dwell map, snapshotted by the finish
-  // paths in the same breath as closeDwell() — render reads this state,
-  // never the live ref. Both finishes close the current dwell before
-  // snapshotting, so the snapshot is the same map the grade POST carries.
-  const [dwellSnap, setDwellSnap] = useState<Record<string, number>>({});
   const dwellCurRef = useRef<{ id: string; since: number } | null>(null);
   const [autopsySnap, setAutopsySnap] = useState<AutopsySnapshot | null>(null);
   const autopsyFedRef = useRef(false);
@@ -400,6 +411,7 @@ export default function QuizEngine(props: Props) {
     return {
       cert,
       mode: runMode,
+      exam,
       seed: s.activeSeed ?? 0,
       answers: s.answers,
       multiAnswers: s.multiAnswers,
@@ -413,26 +425,26 @@ export default function QuizEngine(props: Props) {
       startedAt: started,
       updatedAt: new Date().toISOString(),
     };
-  }, [anchoredNow, cert, runMode, tabId, timeLimitSec]);
+  }, [anchoredNow, cert, runMode, exam, tabId, timeLimitSec]);
 
   const readMirror = useCallback((): ExamRunState | null => {
     if (!runMode) return null;
     try {
-      const raw = localStorage.getItem(runMirrorKey(cert, runMode));
+      const raw = localStorage.getItem(runMirrorKey(cert, runMode, exam));
       return raw ? sanitizeRunState(JSON.parse(raw), cert, runMode) : null;
     } catch {
       return null; // storage unavailable or corrupt — never blocks the run
     }
-  }, [cert, runMode]);
+  }, [cert, runMode, exam]);
 
   const clearMirror = useCallback(() => {
     if (!runMode) return;
     try {
-      localStorage.removeItem(runMirrorKey(cert, runMode));
+      localStorage.removeItem(runMirrorKey(cert, runMode, exam));
     } catch {
       // nothing to clear where nothing could be written
     }
-  }, [cert, runMode]);
+  }, [cert, runMode, exam]);
 
   /** Serialize the newest state and save it: mirror first (synchronous,
    *  survives anything), then the account copy (debounced; immediate =
@@ -453,7 +465,7 @@ export default function QuizEngine(props: Props) {
       // because chained fetches don't survive unload — the one named
       // residual in the TDOC-2 record.)
       try {
-        const raw = localStorage.getItem(runMirrorKey(cert, runMode));
+        const raw = localStorage.getItem(runMirrorKey(cert, runMode, exam));
         if (raw) {
           const cur = sanitizeRunState(JSON.parse(raw), cert, runMode);
           if (
@@ -469,7 +481,7 @@ export default function QuizEngine(props: Props) {
         // unreadable mirror — the write below replaces it
       }
       try {
-        localStorage.setItem(runMirrorKey(cert, runMode), JSON.stringify(state));
+        localStorage.setItem(runMirrorKey(cert, runMode, exam), JSON.stringify(state));
         mirrorStampRef.current = state.updatedAt;
       } catch {
         // private mode etc. — the account copy below still carries it
@@ -485,7 +497,7 @@ export default function QuizEngine(props: Props) {
           // stamp. The read also refreshes the clock offset.
           if (!immediate) {
             try {
-              const g = await fetch(`/api/runs?cert=${cert}&mode=${runMode}`);
+              const g = await fetch(`/api/runs?cert=${cert}&mode=${runMode}${exam ? `&exam=${exam}` : ""}`);
               if (g.ok) {
                 const data = (await g.json()) as {
                   state: unknown;
@@ -559,7 +571,7 @@ export default function QuizEngine(props: Props) {
   const clearSavedRun = useCallback(() => {
     clearMirror();
     if (userRef.current && runMode) {
-      void fetch(`/api/runs?cert=${cert}&mode=${runMode}`, { method: "DELETE" }).catch(
+      void fetch(`/api/runs?cert=${cert}&mode=${runMode}${exam ? `&exam=${exam}` : ""}`, { method: "DELETE" }).catch(
         () => {},
       );
     }
@@ -581,7 +593,7 @@ export default function QuizEngine(props: Props) {
       let server: ExamRunState | null = null;
       if (userRef.current) {
         try {
-          const res = await fetch(`/api/runs?cert=${cert}&mode=${runMode}`);
+          const res = await fetch(`/api/runs?cert=${cert}&mode=${runMode}${exam ? `&exam=${exam}` : ""}`);
           if (res.ok) {
             const data = (await res.json()) as { state: unknown; serverNow?: number };
             if (typeof data.serverNow === "number") {
@@ -705,6 +717,18 @@ export default function QuizEngine(props: Props) {
     (res: GradeResult) => {
       if (autopsyFedRef.current) return;
       autopsyFedRef.current = true;
+      // The four-way split (Nov 7, 2026): the score saves to My
+      // Career FOR THAT EXAM - latest + best + attempts, device-
+      // first (lib/exam-scores.ts). Fires here, inside the graded
+      // path's own exactly-once guard, beside the autopsy feed.
+      if (runMode === "system" && exam) {
+        recordExamScore(cert, exam, {
+          pct: Math.round(res.pct),
+          correct: res.correct,
+          total: res.total,
+          date: new Date().toISOString().slice(0, 10),
+        });
+      }
       const byId = new Map(questions.map((q) => [q.id, q]));
       const timed = timeLimitSec != null;
       const paceBudgetSec = timed ? timeLimitSec / questions.length : null;
@@ -850,7 +874,10 @@ export default function QuizEngine(props: Props) {
       saveSnapshot(cert, snap);
       setAutopsySnap(snap);
     },
-    [cert, mode, questions, timeLimitSec],
+    // profile?.examDate is read inside (the R-7 retention target): it
+    // belongs in the deps — the profile can land after the run starts,
+    // and the snapshot must carry the date in force at the finish.
+    [cert, mode, runMode, exam, questions, timeLimitSec, profile?.examDate],
   );
 
   useEffect(() => {
@@ -899,6 +926,36 @@ export default function QuizEngine(props: Props) {
   }, 0);
   const isClient = props.grading === "client";
   const currentRevealed = isClient && revealed[current.id];
+
+  // WP-2 (Oct 31, 2026): the reveal must be PRESENTED, not merely
+  // rendered. The feedback block mounts below the options — measured
+  // below the fold at desktop height (top 1,371px in a 700px
+  // viewport) — and the shot row the student was watching unmounts
+  // in the same act, so a DOM-only reveal left the explanation
+  // outside the student's field of view; it first entered view on
+  // the Back trip, exactly as the Panel's fresh look reported. On
+  // the reveal transition for the current item, bring the block to
+  // the student: scroll it into view (auto under reduced motion)
+  // and focus it (it carries aria-live + tabIndex -1), so the
+  // explanation and the citation stand on the spot — the sample
+  // intro's own promise. Advancing stays the student's explicit
+  // Next act, gated on the reveal as before. Once per item per
+  // run: returning via Back re-reads at the student's own pace,
+  // never a second yank. Client-graded faces only (sample +
+  // why-rounds share this block); server-graded sets never render
+  // it mid-run and are untouched.
+  const feedbackRef = useRef<HTMLDivElement | null>(null);
+  const presentedRef = useRef<Record<string, boolean>>({});
+  useEffect(() => {
+    if (!isClient || result || !currentRevealed) return;
+    if (presentedRef.current[current.id]) return;
+    presentedRef.current[current.id] = true;
+    const el = feedbackRef.current;
+    if (!el) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    el.focus({ preventScroll: true });
+  }, [current.id, currentRevealed, isClient, result]);
 
   /** RR-L15-02: while the saved-run check is in flight (or the resume
    *  prompt is up), the paid run is locked — no answer lands on a fresh
@@ -1032,7 +1089,6 @@ export default function QuizEngine(props: Props) {
   function finishClient() {
     if (runLocked()) return;
     closeDwell();
-    setDwellSnap({ ...dwellRef.current });
     const qs = (props as Extract<Props, { grading: "client" }>).questions;
     const byDomain = new Map<string, { total: number; correct: number }>();
     let correct = 0;
@@ -1072,13 +1128,13 @@ export default function QuizEngine(props: Props) {
       review,
     };
     buildAutopsy(finalResult);
+    setJournalSessionId(mintMissJournalSessionId());
     setResult(finalResult);
   }
 
   const finishServer = useCallback(async () => {
     if (gateRef.current !== "live") return;
     closeDwell();
-    setDwellSnap({ ...dwellRef.current });
     setSubmitting(true);
     setSubmitError(null);
     try {
@@ -1108,6 +1164,7 @@ export default function QuizEngine(props: Props) {
       if (!res.ok) throw new Error(`Grading failed (${res.status})`);
       const data = (await res.json()) as GradeResult;
       buildAutopsy(data);
+      setJournalSessionId(mintMissJournalSessionId());
       setResult(data);
       // A graded run is finished — its in-progress save is spent.
       // (On a grading FAILURE nothing is cleared: the answers, and
@@ -1358,6 +1415,17 @@ export default function QuizEngine(props: Props) {
                 />
               </div>
             </div>
+            {exam && result.mode === "system" && (
+              <p className="resume-actions">
+                <Link className="gbtn alt" href={`/practice/${cert}/system/${exam}`}>
+                  {"\u21bb"} Reset this exam — start a fresh attempt
+                </Link>{" "}
+                <span style={{ color: "var(--slate)" }}>
+                  This score is saved to your Career record for this exam; a fresh
+                  attempt adds to it, never erases it.
+                </span>
+              </p>
+            )}
             {result.mode === "sim" && result.scaledScore !== null && (
               <p className={result.passed ? "pass-line pass" : "pass-line fail"}>
                 Tool Roll — scaled score: <b>{result.scaledScore}</b> —{" "}
@@ -1377,7 +1445,7 @@ export default function QuizEngine(props: Props) {
                   n: i + 1,
                   correct: r.correct,
                   citation: r.citation,
-                  sec: dwellSnap[r.questionId] ?? null,
+                  sec: dwellRef.current[r.questionId] ?? null,
                 }));
                 const cited = rows
                   .filter((t) => t.correct && t.sec !== null)
@@ -1478,16 +1546,13 @@ export default function QuizEngine(props: Props) {
             cert={cert}
           />
         )}
-        {/* FORK-7 W-3: results-screen door, at the head of the
-            per-question review (brief: files/FORK-7 Dispatch Doors -
-            Build Brief - 2026-10-21.md). */}
-        <DispatchDoor />
         <h4 className="review-h">Review</h4>
         {result.mode === "sample" && ready && !user && (
           <p className="tutor-note">
-            🎓 <a href="/login">Sign in</a> to get the tutor&apos;s walk-through of any question
-            below — free members included. One prompt, at the head of the review, on purpose
-            (TASTE F-8).
+            🎓 Talk to Dispatch is still completing — the tutor stays dark until the Launch
+            Sitting, and opens on its proving record. When it opens, <a href="/login">sign in</a>
+            to get the tutor&apos;s walk-through of any question below — free members
+            included. One prompt, at the head of the review, on purpose (TASTE F-8).
           </p>
         )}
         <ol className="review-list">
@@ -1529,9 +1594,26 @@ export default function QuizEngine(props: Props) {
                 <TutorExplain questionId={r.question.id} />
               )}
               <FlagQuestion questionId={r.question.id} />
+              {/* Miss journal (Hour 111): the entry control lives
+                  on the review screen only, on MISSED rows only,
+                  beside the flag — and only for a signed-in
+                  account (a signed-out run has no account to hold
+                  a journal; the TutorExplain suppression above is
+                  the precedent). */}
+              {!r.correct && user && journalSessionId && (
+                <MissJournalControl
+                  questionId={r.question.id}
+                  sessionId={journalSessionId}
+                  cert={cert}
+                  mode={mode}
+                />
+              )}
             </li>
           ))}
         </ol>
+        {user && journalSessionId && (
+          <MissJournalSessionBlock sessionId={journalSessionId} />
+        )}
         {result.pilot && pilotLocal.length > 0 && (
           <>
             <h4 className="review-h">Field-test questions — unscored</h4>
@@ -1588,6 +1670,13 @@ export default function QuizEngine(props: Props) {
   const gated = !!runMode && gate !== "live";
   if (runMode && gate === "prompt" && savedCandidate) {
     const left = answeredCountOf(savedCandidate);
+    // CURE-06 (J2 standing P3): the place this card kept is the
+    // BROWSING place — applyResume lands on savedCandidate.index, the
+    // question the member was reading when the run last saved, never
+    // on the last answered question. The card names that place below,
+    // computed exactly as applyResume computes it, so the words and
+    // the landing can never disagree.
+    const landing = Math.min(savedCandidate.index, questions.length - 1) + 1;
     // A Sim whose deadline passed while the candidate was away: the
     // prompt tells that truth plainly, and "pick up" becomes "submit
     // it as it stands" — applyResume lands at 0:00 and the auto-submit
@@ -1611,7 +1700,8 @@ export default function QuizEngine(props: Props) {
               savedCandidate.secondsLeft > 0 &&
               `, with ${fmtTime(savedCandidate.secondsLeft)} left on the clock`}
             . Your place is saved to your account — it follows you to any device, and nothing
-            from it has been graded.
+            from it has been graded. Picking up takes you back to Question {landing} — where
+            you stopped reading, not the last question you answered.
           </p>
         )}
         <p className="resume-actions">
@@ -1622,10 +1712,6 @@ export default function QuizEngine(props: Props) {
             ↻ Start over — throw this run away
           </button>
         </p>
-        {/* FORK-7 W-2: the pause boundary — a Dispatch door at the
-            pick-it-back-up decision point (brief: files/FORK-7
-            Dispatch Doors - Build Brief - 2026-10-21.md). */}
-        <DispatchDoor />
       </div>
     );
   }
@@ -1875,7 +1961,7 @@ export default function QuizEngine(props: Props) {
           />
         )}
       {isClient && currentRevealed && clientQuestion && (
-        <div className="qotd-feedback" aria-live="polite">
+        <div className="qotd-feedback" aria-live="polite" ref={feedbackRef} tabIndex={-1}>
           {currentType === "single" ? (
             <p className={answers[current.id] === clientQuestion.answerIndex ? "fb-right" : "fb-wrong"}>
               {answers[current.id] === clientQuestion.answerIndex
@@ -1960,11 +2046,6 @@ export default function QuizEngine(props: Props) {
         </p>
       )}
       {submitError && <p className="form-error">{submitError}</p>}
-      {/* FORK-7 W-1: the session-foot door — present from question 1
-          at the foot of the session card, below the work, never over
-          it (brief: files/FORK-7 Dispatch Doors - Build Brief -
-          2026-10-21.md). */}
-      <DispatchDoor />
     </div>
   );
 }

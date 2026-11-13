@@ -11,6 +11,9 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
+    // Generated harness output at any depth (e.g. scripts/tutor-gate/.build/**)
+    // — the root-anchored "build/**" above does not reach nested .build dirs.
+    "**/.build/**",
     "next-env.d.ts",
   ]),
 ]);

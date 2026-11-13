@@ -463,9 +463,9 @@ export const TG_CASEBOOK_DATA: TgCasebookData = {
    "stem": "During a repair, a required automatic sprinkler system will be out of service for several hours. After notifying the fire department, the fire code official requires the building to be evacuated or:",
    "options": [
     "Provided with an approved fire watch until the system is returned to service",
-    "Permanently closed until a new permit is issued",
-    "Provided with double the normal number of fire extinguishers",
-    "Operated with the fire alarm system disconnected"
+    "Permanently closed and its occupancy terminated until a new sprinkler permit is applied for and issued",
+    "Provided with double the normal number of portable fire extinguishers, distributed through the building for the duration of the repair",
+    "Operated for the duration with the fire alarm system disconnected, so the impaired sprinkler work does not trigger false alarms"
    ],
    "key": 0,
    "citation": "2021 IFC §901.7",

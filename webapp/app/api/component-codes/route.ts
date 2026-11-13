@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getServerAccess } from "@/lib/entitlements.server";
+import { entitlementsDegradedResponse, getServerAccess } from "@/lib/entitlements.server";
 import { getAllComponentCodeStates } from "@/lib/component-codes.server";
 
 /**
@@ -16,6 +16,8 @@ export async function GET() {
   if (!access.user) {
     return NextResponse.json({ error: "Sign in to see your shirt code." }, { status: 401 });
   }
+  const degraded = entitlementsDegradedResponse(access);
+  if (degraded) return degraded;
   const views = await getAllComponentCodeStates(access.user, access.entitlements);
   return NextResponse.json({ codes: views });
 }

@@ -48,7 +48,7 @@
   "flagged": false,
   "id": "emt-draft-003",
   "options": [
-   "A simple rib fracture",
+   "A simple rib fracture from the steering wheel, with pain on breathing",
    "A tension pneumothorax",
    "An allergic reaction",
    "A fractured clavicle"
@@ -68,7 +68,7 @@
   "flagged": false,
   "id": "emt-draft-004",
   "options": [
-   "A normal variation found in most adults",
+   "A normal variation found in most adults — one pupil is simply larger than the other in a large share of healthy people",
    "An eye injury on the opposite side",
    "Rising pressure inside the skull affecting the nerve that controls the pupil",
    "A reaction to the oxygen he is receiving"
@@ -111,7 +111,7 @@
    "The expected course of a healing fracture",
    "A splint that is compromising circulation and needs to be loosened and rechecked",
    "A new allergic reaction to the splint material",
-   "A sign that the fracture is worse than first thought and nothing can be done"
+   "A sign that the fracture is worse than first thought and nothing can be done about it in the field, so transport as it is"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
   "status": "draft",
@@ -148,7 +148,7 @@
   "flagged": false,
   "id": "emt-draft-009",
   "options": [
-   "A full rapid head-to-toe trauma examination",
+   "A full rapid head-to-toe trauma examination, exactly as for a patient with a major mechanism of injury",
    "A focused examination of the abdomen and the systems her complaint points to",
    "Omitted entirely, because she is alert",
    "A detailed examination performed only after arriving at the hospital"
@@ -189,7 +189,7 @@
   "id": "emt-draft-011",
   "options": [
    "Delayed refill, consistent with poor peripheral perfusion",
-   "Normal refill for an adult",
+   "Normal refill for an adult — refill in an adult may take up to three seconds and still be normal",
    "Faster-than-normal refill caused by fever",
    "A finding that rules out shock"
   ],
@@ -209,7 +209,7 @@
   "id": "emt-draft-012",
   "options": [
    "Unreliable because the meter always reads low in smoke",
-   "A true measure of the oxygen in his tissues",
+   "A true measure of the oxygen in his tissues — the reading can be trusted because the meter is not fooled by smoke exposure",
    "Falsely reassuring, because a standard oximeter cannot distinguish carbon monoxide bound to hemoglobin",
    "Useless data that should never be recorded"
   ],
@@ -248,7 +248,7 @@
   "flagged": false,
   "id": "emt-draft-014",
   "options": [
-   "Whether the bone is broken or only bruised",
+   "Whether the bone is broken or only bruised, and whether the injury will need surgery at the hospital",
    "How much pain the patient can tolerate",
    "Whether the patient will need surgery",
    "Whether circulation and nerve function beyond the injury are intact"
@@ -271,7 +271,7 @@
    "A faces pain scale, matching the picture to how much it hurts",
    "The 0–10 numeric scale used for adults",
    "Guessing severity from how loudly she cries",
-   "Asking her mother to assign the number"
+   "Asking her mother to assign the number, because a parent always knows the child's pain best"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
   "status": "draft",
@@ -288,7 +288,7 @@
   "flagged": false,
   "id": "emt-draft-018",
   "options": [
-   "Dehydration from two days of vomiting",
+   "Dehydration from two days of vomiting and poor fluid intake before the call",
    "A liver or bile problem — excess bilirubin in the blood",
    "An allergic reaction to a new medication",
    "Sun exposure during outdoor work"
@@ -309,7 +309,7 @@
   "id": "emt-draft-019",
   "options": [
    "Fluid in the small airways and air spaces of the lungs",
-   "Narrowed lower airways",
+   "Narrowed lower airways from bronchospasm, as in an asthma attack",
    "A blocked upper airway",
    "Secretions in the trachea only"
   ],
@@ -330,7 +330,7 @@
   "options": [
    "From the end of one contraction to the end of the next",
    "From the peak of one contraction to the peak of the next",
-   "By how long each contraction lasts",
+   "By how long each contraction lasts — the duration is what frequency means in the report",
    "From the beginning of one contraction to the beginning of the next"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
@@ -369,7 +369,7 @@
   "id": "emt-draft-022",
   "options": [
    "Onset",
-   "Provocation",
+   "Provocation and palliation — what brings the pain on and what eases it",
    "Region and radiation",
    "Quality"
   ],
@@ -430,7 +430,7 @@
   "options": [
    "Only at the hospital, during imaging",
    "By log-rolling the patient with spinal precautions during the rapid trauma assessment",
-   "By sliding a hand under the patient wherever it fits",
+   "By sliding a hand under the patient wherever it fits, checking the back without moving the patient at all",
    "Only if the patient complains of back pain"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
@@ -448,7 +448,7 @@
   "flagged": false,
   "id": "emt-draft-026",
   "options": [
-   "Gas pain that will resolve on its own",
+   "Gas pain that will resolve on its own — trapped gas is the most common cause of a firm abdomen in a young man",
    "Normal muscle tone in a young athlete",
    "Irritation of the abdominal lining, classically from internal bleeding or a perforated organ",
    "A full bladder pushing on the abdominal wall"
@@ -469,7 +469,7 @@
   "id": "emt-draft-027",
   "options": [
    "Once, gently — repeated rocking can disrupt clots and worsen bleeding",
-   "Firmly, several times, to be certain of the finding",
+   "Firmly, several times, to be certain of the finding before reporting it to the hospital",
    "Never — the pelvis is never assessed",
    "With full body weight, to test its strength"
   ],
@@ -490,7 +490,7 @@
   "options": [
    "To fill a required blank on the report form",
    "Because patients expect to be asked",
-   "To decide whether the patient may ride in the front of the ambulance",
+   "To decide whether the patient may ride in the front of the ambulance, since a recent meal makes motion sickness more likely on the ride",
    "Because it affects aspiration risk, the reading of a glucose measurement, and the hospital's first decisions"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
@@ -510,7 +510,7 @@
   "options": [
    "Improving, because the rate is stronger",
    "Compensating but worsening shock — the pulse pressure is narrowing as the body clamps down",
-   "A normal response to the ambulance ride",
+   "A normal response to the ambulance ride — motion and anxiety explain both the rate and the pressures",
    "A cuff-size error that should be ignored"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
@@ -551,7 +551,7 @@
    "Cerebrospinal fluid leaking through a skull fracture — let it drain and cover it loosely",
    "A sinus infection, unrelated to the trauma",
    "Sweat collecting during a seizure",
-   "Blood plasma that should be packed tightly to stop it"
+   "Blood plasma that should be packed tightly to stop it, because any fluid loss after a head injury is dangerous"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
   "status": "draft",
@@ -588,7 +588,7 @@
   "flagged": false,
   "id": "emt-draft-034",
   "options": [
-   "Telling him to breathe normally while you count aloud",
+   "Telling him to breathe normally while you count aloud, so he can pace his breathing with your count",
    "Counting for 6 seconds and multiplying by ten",
    "Counting while appearing to still take his pulse, so he does not change his breathing",
    "Asking his wife what his breathing is usually like"
@@ -609,7 +609,7 @@
   "id": "emt-draft-035",
   "options": [
    "Perfusion is failing and blood flow to the skin has become patchy",
-   "The patient has been lying on something patterned",
+   "The patient has been lying on something patterned, and the pattern has pressed into the skin",
    "A rash from a new laundry detergent",
    "Normal circulation in an elderly patient"
   ],
@@ -628,7 +628,7 @@
   "flagged": false,
   "id": "emt-draft-036",
   "options": [
-   "Dehydration pulling fluid out of the tissues",
+   "Dehydration pulling fluid out of the tissues and leaving the skin loose over the shin",
    "A deep vein injury from the fall",
    "Normal aging of the skin",
    "Excess fluid in the tissues — fluid overload, as in worsening heart failure"
@@ -636,6 +636,26 @@
   "reviewStatus": "draft — queue for Eric's accuracy pass",
   "status": "draft",
   "stem": "Pressing a thumb against the shin of a patient with heart failure leaves a dent that stays for several seconds after you let go (pitting edema). Pitting edema is a sign of:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Geriatric assessment; GEMS.",
+  "domain": "Secondary Assessment",
+  "explanation": "The GEMS diamond widens the geriatric assessment beyond the body: Geriatric, Environmental, Medical — and Social. Whether a patient can climb her stairs, heat her home, afford her prescriptions, or get help at 3 a.m. determines whether 'treat and release' or even a discharge plan can work at all. Social findings are assessment findings, and they belong in the hand-off.",
+  "flagged": false,
+  "id": "emt-draft-037",
+  "options": [
+   "The geriatric component — her age group",
+   "The environmental component — the home's heating",
+   "The social component — her support system and resources",
+   "The medical component — her medication list"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "You are assessing an 82-year-old who lives alone. Along with her medical complaint, you learn she has been skipping doses to stretch her prescriptions, and her nearest family is three states away. In the GEMS model of geriatric assessment, these findings fall under the:",
   "subsection": null,
   "testPlan": "NREMT EMT Test Plan"
  },
@@ -651,7 +671,7 @@
    "Severe respiratory distress — the infant is splinting to keep air in the lungs",
    "A normal vocalization in infants",
    "A sign the infant is only hungry",
-   "Mild congestion that will clear on its own"
+   "Mild congestion that will clear on its own once the infant feeds and settles to sleep"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
   "status": "draft",
@@ -669,7 +689,7 @@
   "id": "emt-draft-039",
   "options": [
    "Normal elasticity in all children",
-   "A skin infection under the surface",
+   "A skin infection under the surface that has made the skin stiff and slow to recover",
    "An allergic skin reaction",
    "Dehydration — the tissue has lost enough water to lose its recoil"
   ],
@@ -688,7 +708,7 @@
   "flagged": false,
   "id": "emt-draft-040",
   "options": [
-   "A panic attack with hyperventilation",
+   "A panic attack with hyperventilation, which can also make one arm feel weaker than the other",
    "An aortic dissection tearing and compromising flow to one arm",
    "A fractured clavicle on the low-pressure side",
    "A cuff that needs to be replaced"
@@ -728,7 +748,7 @@
   "flagged": false,
   "id": "emt-draft-043",
   "options": [
-   "Alert and oriented to person, pulse, and pressure",
+   "Alert and oriented to person, pulse, and pressure — the patient's identity and two vital signs",
    "Alert and oriented to person, place, time, and event",
    "Awake, oxygenated, and observed four times",
    "Alert with four normal vital signs"
@@ -751,7 +771,7 @@
    "Fluid in the alveoli",
    "An obstructed upper airway",
    "Narrowed small (lower) airways, as in bronchospasm",
-   "Mucus in the trachea"
+   "Mucus in the trachea rattling as air passes through it on the way out"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
   "status": "draft",
@@ -768,7 +788,7 @@
   "flagged": false,
   "id": "emt-draft-046",
   "options": [
-   "Leave them — the hospital has its own pharmacy",
+   "Leave them — the hospital has its own pharmacy and will work out the medications from its own records",
    "Collect the medication bottles (or the current list) and bring them with the patient",
    "Throw away any that are expired",
    "Count the pills to check whether doses were missed"
@@ -810,7 +830,7 @@
   "options": [
    "They are the single most important abdominal finding",
    "They must be documented before transport",
-   "They determine whether the patient can have oral glucose",
+   "They determine whether the patient can have oral glucose, since silent bowels mean nothing may be given by mouth",
    "They carry little value in the field and should not delay the assessments that matter"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
@@ -828,7 +848,7 @@
   "flagged": false,
   "id": "emt-draft-049",
   "options": [
-   "Whether the patient is strong enough to walk",
+   "Whether the patient is strong enough to walk to the ambulance without assistance",
    "Motor symmetry — whether both sides move with equal strength",
    "How quickly the patient follows commands",
    "Whether sensation is present in the feet"
@@ -849,7 +869,7 @@
   "id": "emt-draft-050",
   "options": [
    "Announce for everyone who can walk to move to a designated safe area — they are the minor (green) group for now",
-   "Begin chest compressions on the first patient found",
+   "Begin chest compressions on the first patient found, then move to the next patient once a pulse returns or the effort is called off",
    "Assign transport units to the most critical patients",
    "Start oxygen on every patient who cannot walk"
   ],
@@ -909,7 +929,7 @@
   "id": "emt-draft-054",
   "options": [
    "The EMT had a duty to act",
-   "The EMT breached the standard of care",
+   "The EMT breached the standard of care in some way during the call",
    "The breach actually caused the patient's injury",
    "The patient suffered damages"
   ],
@@ -931,7 +951,7 @@
    "Refusing to start care on a patient who is combative",
    "Ending care without transferring the patient to a provider of equal or higher level who accepts them",
    "Transporting a patient to a hospital farther away at the patient's request",
-   "Documenting a hand-off report in the chart"
+   "Documenting a hand-off report in the chart at the end of the call, after the patient has been delivered"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
   "status": "draft",
@@ -949,7 +969,7 @@
   "id": "emt-draft-056",
   "options": [
    "In good faith, voluntarily, and without gross negligence",
-   "Any care given anywhere, on or off duty",
+   "Any care given anywhere, on or off duty, whether the EMT was asked to help or volunteered unasked",
    "Only care given by physicians",
    "Care given in exchange for a fee"
   ],
@@ -969,7 +989,7 @@
   "id": "emt-draft-057",
   "options": [
    "Cut directly through the bullet hole to save time",
-   "Remove clothing as fast as possible and discard it",
+   "Remove clothing as fast as possible and discard it in the trash so it does not contaminate the ambulance",
    "Wash blood from the clothing before bagging it",
    "Cut around existing holes and tears, not through them"
   ],
@@ -989,7 +1009,7 @@
   "id": "emt-draft-058",
   "options": [
    "The ambulance is automatically not at fault",
-   "Other drivers bear all responsibility for yielding",
+   "Other drivers bear all responsibility for yielding — once the lights and sirens are on, the right of way belongs to the ambulance entirely",
    "The driver must still operate with due regard for the safety of all others",
    "Traffic laws no longer apply in any respect"
   ],
@@ -1010,7 +1030,7 @@
   "options": [
    "A receiving provider of equal or higher level accepts the patient and your report",
    "You arrive at the hospital entrance",
-   "The patient signs the transport form",
+   "The patient signs the transport form, which legally completes the transfer at that moment",
    "You finish writing the run report"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
@@ -1030,7 +1050,7 @@
   "options": [
    "They are faster than plain speech",
    "Plain language is understood by every agency on a shared incident; 10-codes are not",
-   "Federal law bans all radio codes",
+   "Federal law bans all radio codes on any shared channel, and plain language is required by that ban",
    "Patients might be listening to scanners"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
@@ -1069,7 +1089,7 @@
   "id": "emt-draft-062",
   "options": [
    "The care a similarly trained provider would give in a similar situation",
-   "The best care available anywhere in medicine",
+   "The best care available anywhere in medicine, as delivered at a major trauma center",
    "Care that guarantees a good outcome",
    "Whatever the patient's family requests"
   ],
@@ -1128,7 +1148,7 @@
   "flagged": false,
   "id": "emt-draft-065",
   "options": [
-   "Negligence",
+   "Negligence — a failure to use reasonable care that results in harm to the patient during transport",
    "False imprisonment",
    "Abandonment",
    "Defamation"
@@ -1148,7 +1168,7 @@
   "flagged": false,
   "id": "emt-draft-066",
   "options": [
-   "Any minor over the age of 15",
+   "Any minor over the age of 15, because a minor that age is presumed mature enough to decide",
    "A minor whose parents are out of town",
    "A minor who is married, in the military, or living apart and self-supporting",
    "A minor with a driver's license"
@@ -1169,7 +1189,7 @@
   "id": "emt-draft-067",
   "options": [
    "Cleaning followed by disinfection",
-   "Sterilization",
+   "Sterilization of every surface and item after every patient contact, before the next call",
    "Rinsing with water only",
    "Wiping with a dry towel"
   ],
@@ -1188,7 +1208,7 @@
   "flagged": false,
   "id": "emt-draft-068",
   "options": [
-   "Bending at the waist and lifting with the back",
+   "Bending at the waist and lifting with the back, keeping the knees straight to use the back's strength",
    "Keeping the load at arm's length for balance",
    "Twisting toward the stretcher while lifting",
    "Squatting with the back locked and lifting with the legs, load close to the body"
@@ -1211,7 +1231,7 @@
    "Only if the stretcher is fully raised",
    "Never — a patient on a stretcher is never left unattended",
    "Only for alert patients",
-   "Only during transport, not at the scene"
+   "Only during transport, not at the scene — a patient may be left while the unit is still on scene"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
   "status": "draft",
@@ -1228,7 +1248,7 @@
   "flagged": false,
   "id": "emt-draft-070",
   "options": [
-   "To discipline providers who make mistakes",
+   "To discipline providers who make mistakes, so errors are punished and not repeated",
    "To reduce the number of calls the agency runs",
    "To review care and system performance so the quality of care improves",
    "To prepare reports for insurance companies"
@@ -1249,7 +1269,7 @@
   "id": "emt-draft-071",
   "options": [
    "At the start of the shift, before the unit is placed in service",
-   "After the first call, when there is time",
+   "After the first call, when there is time to go through the unit between calls",
    "Only when equipment has been used",
    "Weekly, by the supply officer only"
   ],
@@ -1271,7 +1291,7 @@
    "To keep the compartment tidy for inspection",
    "Because unsecured items slide and annoy the crew",
    "Because in a crash, loose equipment becomes projectiles that can injure the patient and crew",
-   "So equipment is easier to inventory at the hospital"
+   "So equipment is easier to inventory at the hospital, where the full check is done at the end of the shift"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
   "status": "draft",
@@ -1288,7 +1308,7 @@
   "flagged": false,
   "id": "emt-draft-073",
   "options": [
-   "From the rear, staying clear of the main rotor",
+   "From the rear, staying clear of the main rotor and approaching under the tail boom",
    "Only after being signaled, from the front or side, within the pilot's view",
    "Immediately when the skids touch, from any direction",
    "From downhill, so the pilot can see you against the sky"
@@ -1329,7 +1349,7 @@
   "id": "emt-draft-075",
   "options": [
    "A backup generator for the command post",
-   "A second patient surge expected later",
+   "A second patient surge expected later, when the crowd that gathered disperses to hospitals",
    "A malfunction in ambulance electrical systems",
    "A second explosive device intended to harm responders who gather after the first blast"
   ],
@@ -1408,7 +1428,7 @@
   "flagged": false,
   "id": "emt-draft-080",
   "options": [
-   "Objective data, because nausea is observable",
+   "Objective data, because nausea is observable in the patient's appearance and behavior",
    "Subjective data, because it is what the patient reports feeling",
    "Neither — nausea is not documented",
    "Objective data, because it appears on the monitor"
@@ -1428,7 +1448,7 @@
   "flagged": false,
   "id": "emt-draft-081",
   "options": [
-   "Shout slowly into the patient's better ear",
+   "Shout slowly into the patient's better ear, raising your voice until she can hear each question clearly over the noise",
    "Speak only to the family member with the patient",
    "Use hand gestures and avoid speaking",
    "Face the patient, speak slowly and clearly at normal volume, and use writing or an interpreter if needed"
@@ -1448,7 +1468,7 @@
   "flagged": false,
   "id": "emt-draft-082",
   "options": [
-   "Sorting patients into triage categories",
+   "Sorting patients into triage categories and tagging each patient as they are found on scene",
    "Matching triaged patients to ambulances and hospital destinations, and tracking them",
    "Commanding the entire incident",
    "Treating the most critical patients"
@@ -1471,7 +1491,7 @@
    "To park apparatus where the public can see it",
    "To give crews a rest area away from the scene",
    "To hold resources in an organized area, ready for assignment, without congesting the scene",
-   "To serve as the treatment area for green-tagged patients"
+   "To serve as the treatment area for green-tagged patients, who are held there until transport is arranged"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
   "status": "draft",
@@ -1490,7 +1510,7 @@
   "options": [
    "It receives a transmission and retransmits it at higher power to extend range",
    "It records all radio traffic for review",
-   "It converts radio signals into telephone calls",
+   "It converts radio signals into telephone calls so crews can reach the hospital by radio",
    "It encrypts transmissions for privacy"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
@@ -1508,7 +1528,7 @@
   "flagged": false,
   "id": "emt-draft-085",
   "options": [
-   "Radioing a verbal report to dispatch",
+   "Radioing a verbal report to dispatch, which is what telemetry means in most EMS systems today",
    "Any use of a cellular phone on a call",
    "The written transfer-of-care form",
    "Transmitting patient data — such as an ECG — from the field to the hospital electronically"
@@ -1551,7 +1571,7 @@
    "The federal government takes command of a local incident",
    "The first-arriving officer commands until relieved",
    "Agencies with jurisdiction share a single command structure and one action plan",
-   "Each agency commands its own people with no shared plan"
+   "Each agency commands its own people with no shared plan, meeting only to exchange information as needed"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
   "status": "draft",
@@ -1590,7 +1610,7 @@
   "options": [
    "Anyone who works for the same agency",
    "The patient's neighbors, if they ask",
-   "Only if the patient's name is omitted",
+   "Only if the patient's name is omitted, because an unnamed report may be shared with anyone who asks",
    "Only people who need it to care for the patient or run the service"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
@@ -1629,7 +1649,7 @@
   "id": "emt-draft-091",
   "options": [
    "As soon as the wheels stop at the station",
-   "When the run report is finished, regardless of supplies",
+   "When the run report is finished, regardless of supplies — paperwork is what returns the unit to service",
    "Only after cleaning, restocking, and readiness are restored",
    "After the crew has eaten and rested"
   ],
@@ -1648,7 +1668,7 @@
   "flagged": false,
   "id": "emt-draft-093",
   "options": [
-   "No — only the deceased patient's outcome matters",
+   "No — only the deceased patient's outcome matters, and the survivor's own injuries decide the response",
    "Only if the survivor was on the same side of the car",
    "Only for pediatric survivors",
    "Yes — a death in the same vehicle is a benchmark significant mechanism for all occupants"
@@ -1669,7 +1689,7 @@
   "id": "emt-draft-096",
   "options": [
    "The overpressure wave damaging gas-filled organs such as the ears, lungs, and bowel",
-   "Injuries from flying debris and shrapnel",
+   "Injuries from flying debris and shrapnel thrown outward by the explosion itself at the scene",
    "The victim being thrown into objects by the blast wind",
    "Burns and building collapse"
   ],
@@ -1688,7 +1708,7 @@
   "flagged": false,
   "id": "emt-draft-098",
   "options": [
-   "Cut through the knot to free the patient quickly",
+   "Cut through the knot to free the patient quickly, since speed matters more than the rope",
    "Cut the ligature away from the knot, leaving the knot intact",
    "Untie the knot carefully so the rope can be reused",
    "Remove the ligature from the neck and discard it"
@@ -1709,7 +1729,7 @@
   "id": "emt-draft-099",
   "options": [
    "Enter carefully and ventilate the room by opening windows",
-   "Begin treating the patient found inside, working around the equipment",
+   "Begin treating the patient found inside, working around the equipment, because patient care comes before scene concerns",
    "Withdraw, touch nothing further, and notify hazmat and law enforcement from a safe distance",
    "Photograph the equipment for the report before leaving"
   ],
@@ -1730,7 +1750,7 @@
   "options": [
    "Downstream of the scene, facing traffic",
    "In the median, clear of all lanes",
-   "Directly beside the patient, doors open to traffic",
+   "Directly beside the patient, doors open to traffic, so equipment is close at hand during care",
    "Upstream of the work area, blocking the working lane plus a buffer, as a shield"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
@@ -1748,7 +1768,7 @@
   "flagged": false,
   "id": "emt-draft-102",
   "options": [
-   "Enter quickly and dig with hands before the soil settles",
+   "Enter quickly and dig with hands before the soil settles, working fast to free the worker's chest",
    "Stay back from the edge and wait for a trench-rescue team with shoring",
    "Pile the excavated soil at the trench edge for easy backfilling",
    "Send one rescuer in tied to a rope"
@@ -1771,7 +1791,7 @@
    "EMS providers working alone in the hot zone",
    "Fire crews suppressing fire while police treat patients",
    "EMS teams escorted by law-enforcement protection, treating and evacuating casualties in the warm zone",
-   "A hospital-based surgical team responding to the scene"
+   "A hospital-based surgical team responding to the scene to operate on casualties where they lie in the zone"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
   "status": "draft",
@@ -1789,7 +1809,7 @@
   "id": "emt-draft-104",
   "options": [
    "A surgical mask on the provider and on the patient",
-   "An N95 respirator and a negative-pressure room",
+   "An N95 respirator and a negative-pressure room are required for every patient with a cough",
    "No mask is needed for influenza",
    "A full hazmat suit with supplied air"
   ],
@@ -1828,7 +1848,7 @@
   "flagged": false,
   "id": "emt-draft-106",
   "options": [
-   "Attempt the lift anyway with the crew available",
+   "Attempt the lift anyway with the crew available, using family members to spot the carry",
    "Request additional lift-assist personnel or a bariatric-capable resource early",
    "Ask family members to take most of the weight",
    "Use a bed sheet drag regardless of the route"
@@ -1849,7 +1869,7 @@
   "id": "emt-draft-107",
   "options": [
    "After the first patient is packaged",
-   "Only by the incident commander, an hour into the event",
+   "Only by the incident commander, an hour into the event, once the full scope is known",
    "Early in the size-up, as soon as the need is recognized",
    "Never — work with what arrived"
   ],
@@ -1869,13 +1889,33 @@
   "id": "emt-draft-108",
   "options": [
    "Close enough to confirm the wire is uninsulated",
-   "At least 10 feet",
+   "At least 10 feet back from the wires, measured from where they touch the car",
    "One car length",
    "At least one full span — the distance between utility poles"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
   "status": "draft",
   "stem": "A car has struck a utility pole and wires are down across the hood. Until the utility confirms the wires are de-energized, responders and bystanders should stay back at least:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Vehicle extrication; stabilization.",
+  "domain": "Scene Size-Up & Safety",
+  "explanation": "A crashed vehicle sits on a suspension, on slopes, sometimes on other vehicles — it is a machine still storing movement. Stabilization (cribbing, chocks, struts, air out of tires per protocol) comes before hands and bodies go inside, because a vehicle that shifts during extrication re-injures the patient and traps the rescuer. The ten minutes spent cribbing are the cheapest safety on the scene.",
+  "flagged": false,
+  "id": "emt-draft-109",
+  "options": [
+   "Only if the vehicle is on its side",
+   "Stabilized — cribbing, chocks, or struts in place so it cannot shift",
+   "After the patient has been removed",
+   "Only on slopes greater than 30 degrees"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Before extrication work begins and anyone enters a crashed vehicle, the vehicle must be:",
   "subsection": null,
   "testPlan": "NREMT EMT Test Plan"
  },
@@ -1891,7 +1931,7 @@
    "A toxic or oxygen-deficient atmosphere — do not enter; withdraw and call hazmat/fire resources",
    "Food poisoning shared by the family",
    "A carbon dioxide buildup that is harmless to rescuers",
-   "A situation safe to enter while holding your breath"
+   "A situation safe to enter while holding your breath, since a held breath protects you for the few minutes inside"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
   "status": "draft",
@@ -1911,7 +1951,7 @@
    "A surgical mask alone",
    "Gloves and gown, no mask",
    "A fit-tested N95 respirator for the provider and a mask on the patient",
-   "No precautions after the patient has been coughing for weeks"
+   "No precautions after the patient has been coughing for weeks, because the infectious period has passed by then"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
   "status": "draft",
@@ -1929,7 +1969,7 @@
   "id": "emt-draft-112",
   "options": [
    "During any procedure where blood or body fluids may splash or spray",
-   "Only when the patient is known to be infected",
+   "Only when the patient is known to be infected with a bloodborne disease",
    "Only inside the hospital",
    "Never — eye protection is for industrial work"
   ],
@@ -1951,7 +1991,7 @@
    "Enter quickly while the parties are distracted",
    "Stage at a safe distance until law enforcement secures the scene",
    "Ask the patient to come out to the ambulance alone",
-   "Enter with one provider while the partner waits in the cab"
+   "Enter with one provider while the partner waits in the cab, so care starts sooner"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
   "status": "draft",
@@ -1969,7 +2009,7 @@
   "id": "emt-draft-114",
   "options": [
    "Swim out immediately with a life jacket",
-   "Drive the ambulance to the water's edge and winch the car out",
+   "Drive the ambulance to the water's edge and winch the car out with the unit's equipment",
    "Enter the water if the patient can be seen",
    "Do not enter the water; secure the scene and await the water-rescue team"
   ],
@@ -1988,7 +2028,7 @@
   "flagged": false,
   "id": "emt-draft-115",
   "options": [
-   "Anywhere they will be seen early",
+   "Anywhere they will be seen early, including close to the vehicles involved in the crash",
    "Only on the downhill side of the scene",
    "Never near a spilled-fuel area — flares are an ignition source",
    "Inside the patient compartment to mark the stretcher"
@@ -2028,7 +2068,7 @@
   "flagged": false,
   "id": "emt-draft-117",
   "options": [
-   "Whenever 10 or more patients are involved",
+   "Whenever 10 or more patients are involved, counted at the scene by the first crew",
    "When patient needs exceed the resources immediately available",
    "Whenever a helicopter is requested",
    "Only when the mayor declares an emergency"
@@ -2048,7 +2088,7 @@
   "flagged": false,
   "id": "emt-draft-118",
   "options": [
-   "To recover personal property for the patients",
+   "To recover personal property for the patients, so belongings are not lost in the cleanup",
    "To look for vehicle registration documents",
    "To find ejected or wandering patients who may have been missed in the first count",
    "To check whether the vehicle can be driven away"
@@ -2069,7 +2109,7 @@
   "id": "emt-draft-119",
   "options": [
    "Enter slowly while avoiding eye contact with the dog",
-   "Ask dispatch to call the patient and settle the dog by phone",
+   "Ask dispatch to call the patient and settle the dog by phone while you wait at the door",
    "Offer the dog food from the ambulance to distract it",
    "Wait until the animal is secured by its owner, animal control, or law enforcement"
   ],
@@ -2091,7 +2131,7 @@
    "Stay out until the structure is assessed and cleared by fire/rescue personnel",
    "Enter quickly, staying near the walls",
    "Enter only through the roof",
-   "Enter if the patient inside is calling for help"
+   "Enter if the patient inside is calling for help, staying low and moving quickly to the voice"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
   "status": "draft",
@@ -2110,7 +2150,7 @@
   "options": [
    "Ignore the crowd unless someone interferes",
    "Order all bystanders to leave the neighborhood",
-   "Let family members move freely through the work area",
+   "Let family members move freely through the work area, since they have a right to be near the patient",
    "Establish a working perimeter and give willing bystanders specific tasks"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
@@ -2131,7 +2171,7 @@
    "Identify undeployed airbags and keep rescuers and tools out of their inflation paths",
    "All airbags are harmless once the crash is over",
    "Pull the dashboard toward you to check for bags",
-   "Cut through airbag modules to reach the patient faster"
+   "Cut through airbag modules to reach the patient faster, since the modules are inert after impact"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
   "status": "draft",
@@ -2148,7 +2188,7 @@
   "flagged": false,
   "id": "emt-draft-124",
   "options": [
-   "Open the door quickly and pull the victim out",
+   "Open the door quickly and pull the victim out before the gas can affect you",
    "Ventilate the car by breaking a window and reaching in",
    "Do not open the vehicle — withdraw and treat it as a hazmat scene",
    "It is safe once the victim has been inside for an hour"
@@ -2156,6 +2196,26 @@
   "reviewStatus": "draft — queue for Eric's accuracy pass",
   "status": "draft",
   "stem": "You find an unresponsive person in a car with taped windows, mixed chemical containers and a bucket inside, and a note on the windshield warning of gas. This is a suspected chemical-suicide (hydrogen sulfide) scene. You should:",
+  "subsection": null,
+  "testPlan": "NREMT EMT Test Plan"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "emt",
+  "citation": "National EMS Education Standards — Toxicology; activated charcoal contraindications. AHA Guidelines (2025) where applicable.",
+  "domain": "Patient Treatment & Transport",
+  "explanation": "Charcoal only works on a poison in the stomach of a patient who can protect their airway — and it becomes a hazard of its own when the airway is unprotected (aspirated charcoal is a lung injury worse than many poisons), when the ingested substance is a caustic (charcoal obscures the endoscopy the patient needs and adds vomiting), or with hydrocarbons. Hence the rule: medical direction, an intact airway and gag, the right substance, and the standard 1 g/kg dose.",
+  "flagged": false,
+  "id": "emt-draft-126",
+  "options": [
+   "An alert adult who swallowed pills 30 minutes ago, with medical direction approval",
+   "A fully alert adult who swallowed acetaminophen tablets 40 minutes ago, with medical direction approval",
+   "Any patient who requests it",
+   "A drowsy, gag-less patient who overdosed — charcoal should not be given"
+  ],
+  "reviewStatus": "draft — queue for Eric's accuracy pass",
+  "status": "draft",
+  "stem": "Activated charcoal (per protocol and medical direction) is CONTRAINDICATED in which patient?",
   "subsection": null,
   "testPlan": "NREMT EMT Test Plan"
  },
@@ -2188,7 +2248,7 @@
   "flagged": false,
   "id": "emt-draft-129",
   "options": [
-   "Give naloxone first and wait to see if it works before ventilating",
+   "Give naloxone first and wait to see if it works before ventilating, since naloxone is the definitive treatment and ventilation can wait for the drug to take effect",
    "Ventilate with a bag-valve mask first — naloxone is an adjunct, never a substitute for breathing for the patient",
    "Place the patient in the recovery position and monitor",
    "Start chest compressions immediately in all cases"
@@ -2208,7 +2268,7 @@
   "flagged": false,
   "id": "emt-draft-130",
   "options": [
-   "Chew and swallow the tablet with water",
+   "Chew and swallow the tablet with water, the same as any other oral medication the patient takes at home",
    "Place it on top of the tongue",
    "Give it while the patient stands, to speed absorption",
    "Place the tablet or spray under the tongue with the patient seated, after checking blood pressure"
@@ -2229,7 +2289,7 @@
   "id": "emt-draft-131",
   "options": [
    "Interpret the tracing and decide the destination",
-   "Place electrodes approximately — the monitor corrects errors",
+   "Place electrodes approximately — the monitor corrects errors and cleans up a poor tracing automatically",
    "Acquire a correctly placed, clean tracing and transmit it per protocol",
    "Apply only the three limb leads for speed"
   ],
@@ -2249,7 +2309,7 @@
   "id": "emt-draft-132",
   "options": [
    "Keep the child calm and upright with the parent, avoid examining the throat, and give blow-by oxygen if needed",
-   "Lay the child flat and inspect the throat with a tongue depressor",
+   "Lay the child flat and inspect the throat with a tongue depressor to see the obstruction for yourself before treating",
    "Give oral fluids to soothe the airway",
    "Perform back blows to clear the obstruction"
   ],
@@ -2268,7 +2328,7 @@
   "flagged": false,
   "id": "emt-draft-133",
   "options": [
-   "Hold the child down and strap the mask on",
+   "Hold the child down and strap the mask on so the oxygen is delivered despite the crying",
    "Withhold oxygen — toddlers do not need it",
    "Sedate the child before applying the mask",
    "Use blow-by oxygen held near the face, often by the parent"
@@ -2290,7 +2350,7 @@
   "options": [
    "Hold the patient still to stop the convulsions",
    "Protect the patient from injury, put nothing in the mouth, and time the seizure",
-   "Insert an oral airway between the clenched teeth",
+   "Insert an oral airway between the clenched teeth to keep the airway open during the seizure",
    "Give oral glucose gel during the convulsions"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
@@ -2308,7 +2368,7 @@
   "flagged": false,
   "id": "emt-draft-135",
   "options": [
-   "Splint the limb exactly as found in all cases",
+   "Splint the limb exactly as found in all cases, even when there is no pulse beyond the injury",
    "Apply a traction splint regardless of the injury",
    "Make one gentle attempt to realign the limb to restore the pulse, per protocol",
    "Wait for ALS to attempt anything"
@@ -2329,7 +2389,7 @@
   "id": "emt-draft-136",
   "options": [
    "Wrap the part in moist sterile gauze, seal it in a bag, and place the bag on an ice-water mixture",
-   "Place the part directly on ice",
+   "Place the part directly on ice so it stays as cold as possible until the surgical team can attempt reattachment",
    "Soak the part in a container of sterile water",
    "Scrub the part clean with antiseptic"
   ],
@@ -2350,7 +2410,7 @@
   "options": [
    "Gently push the organs back into the abdomen",
    "Cover with a dry sterile dressing",
-   "Cover with adhesive plastic directly and press firmly",
+   "Cover with adhesive plastic directly and press firmly to hold the organs in place",
    "Cover with a sterile dressing moistened with saline and keep it moist and warm"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
@@ -2368,7 +2428,7 @@
   "flagged": false,
   "id": "emt-draft-138",
   "options": [
-   "Irrigate immediately with large amounts of water",
+   "Irrigate immediately with large amounts of water, without brushing anything off first",
    "Apply a neutralizing acid from the first-aid kit",
    "Brush off the excess dry chemical first, then irrigate with water",
    "Cover the powder with a wet dressing and transport"
@@ -2389,7 +2449,7 @@
   "id": "emt-draft-139",
   "options": [
    "Scrape it off with the edge of a card or a fingernail",
-   "Squeeze it out with tweezers gripping the sac",
+   "Squeeze it out with tweezers gripping the sac, pulling straight up until it releases",
    "Leave it in place for the hospital",
    "Cut the skin open to remove it fully"
   ],
@@ -2411,7 +2471,7 @@
    "Hold it by the root and scrub it clean",
    "Pick it up by the crown, rinse briefly only if dirty, and transport it in milk or saline",
    "Wrap it dry in gauze for the ride",
-   "Teeth cannot be saved — discard it and control bleeding"
+   "Teeth cannot be saved — discard it and control bleeding, then note the loss in the report"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
   "status": "draft",
@@ -2428,7 +2488,7 @@
   "flagged": false,
   "id": "emt-draft-141",
   "options": [
-   "Remove the object and apply a pressure patch",
+   "Remove the object and apply a pressure patch to stop any bleeding from the eye",
    "Cover only the injured eye",
    "Apply cold packs directly over the object",
    "Stabilize the object without pressure and cover both eyes"
@@ -2449,7 +2509,7 @@
   "id": "emt-draft-142",
   "options": [
    "Wrap a sheet or pelvic binder snugly around the pelvis at the level of the greater trochanters",
-   "Log-roll the patient repeatedly to check for bleeding",
+   "Log-roll the patient repeatedly to check for bleeding, rolling him several times before the binder goes on",
    "Apply traction to both legs",
    "Place the patient in a seated position for transport"
   ],
@@ -2470,7 +2530,7 @@
   "options": [
    "Sit the patient up to improve breathing",
    "Oxygen, keep the patient warm, protect the spine, and transport rapidly for ALS care",
-   "Apply a tourniquet to each leg to raise pressure",
+   "Apply a tourniquet to each leg to raise pressure by squeezing blood toward the center",
    "Give oral fluids if the patient is thirsty"
   ],
   "reviewStatus": "draft — queue for Eric's accuracy pass",
@@ -2488,7 +2548,7 @@
   "flagged": false,
   "id": "emt-draft-144",
   "options": [
-   "Raise her legs on pillows",
+   "Raise her legs on pillows to bring more blood back to the heart and raise the pressure again",
    "Place a cold pack on her forehead",
    "Tilt her to the left (or displace the uterus manually) to take the uterus off the vena cava",
    "Sit her fully upright immediately"
@@ -2509,7 +2569,7 @@
   "id": "emt-draft-145",
   "options": [
    "Support the body as it delivers and never pull; create an airway with gloved fingers if the head is delayed",
-   "Pull steadily on the legs to speed delivery",
+   "Pull steadily on the legs to speed delivery once the body is out and the head remains — steady traction on the legs is how a breech head is brought down",
    "Push the baby back in and transport",
    "Hold the baby by the feet and swing gently"
   ],
@@ -2528,7 +2588,7 @@
   "flagged": false,
   "id": "emt-draft-146",
   "options": [
-   "Attempt to deliver the baby by guiding the arm",
+   "Attempt to deliver the baby by guiding the arm down and delivering the body around it, supporting the mother's pushing as the baby comes",
    "Push the limb back inside and transport",
    "Tell the mother to push with each contraction",
    "Do not push the limb back — transport immediately with early notification, supporting the mother per protocol"
@@ -2548,7 +2608,7 @@
   "flagged": false,
   "id": "emt-draft-147",
   "options": [
-   "Perform a gentle internal exam to confirm the placenta's position",
+   "Perform a gentle internal exam to confirm the placenta's position before deciding on transport",
    "Absolutely no internal examination — external pads only, oxygen, and rapid transport",
    "Have the patient bear down to deliver the placenta",
    "Insert a gloved hand to apply pressure to the bleeding"
@@ -2568,7 +2628,7 @@
   "flagged": false,
   "id": "emt-draft-148",
   "options": [
-   "Transport her sitting upright with lights and sirens to save time",
+   "Transport her sitting upright with lights and sirens to save time, since the blood pressure is the emergency",
    "Encourage her to walk to the ambulance to stay active",
    "Position her on her left side and transport in a quiet, dim environment with minimal stimulation",
    "Give her something sweet to eat to prevent seizures"
@@ -2589,7 +2649,7 @@
   "id": "emt-draft-149",
   "options": [
    "Airway, breathing, or circulation involvement (such as wheezing, swelling, or hypotension)",
-   "Hives appearing on a second body area",
+   "Hives appearing on a second body area, spreading from where the first hives appeared that hour",
    "Itching lasting more than 10 minutes",
    "The patient having a known allergy history"
   ],
@@ -2608,7 +2668,7 @@
   "flagged": false,
   "id": "emt-draft-150",
   "options": [
-   "Prone, with hands and feet tied together behind the back",
+   "Prone, with hands and feet tied together behind the back, so the patient cannot kick or strike the crew",
    "Only when two providers hold the patient down continuously",
    "With the patient sedated by exhaustion before transport",
    "Supine, never hog-tied, with continuous monitoring of breathing and circulation and never left alone"

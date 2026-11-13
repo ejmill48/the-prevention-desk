@@ -26,6 +26,15 @@ export const SCENARIO_FAMILIES = [
   "plans",
   "maydays",
   "sizeups",
+  "tics",
+  "doors",
+  "redtags",
+  "smokes",
+  "fourls",
+  "codechases",
+  "sprints",
+  "boards",
+  "crewshifts",
 ] as const;
 export type ScenarioFamily = (typeof SCENARIO_FAMILIES)[number];
 
@@ -52,6 +61,52 @@ export const SCENARIO_DOORS: ScenarioDoor[] = [
   { id: "mayday-s4", family: "maydays", tier: "plus" },
   { id: "sizeup1", family: "sizeups", tier: "member" },
   { id: "sizeup2", family: "sizeups", tier: "plus" },
+  /* Read the Imager (TIC, NFPA 1010 §7.3.3): one door, PLUS tier —
+   * run start/complete events flow through the telemetry route
+   * unchanged (blueprint §7.1/§7.3). */
+  { id: "read-the-imager", family: "tics", tier: "plus" },
+  /* Read the Door (forcible-entry reading, NFPA 1010 §6.3.4): one
+   * door, PLUS tier — the same telemetry-only start/complete flow;
+   * no new score table (feasibility §3). */
+  { id: "read-the-door", family: "doors", tier: "plus" },
+  /* The Red Tag (the fused format, Oct 31, 2026): one door at its
+   * static-sibling route /lab/red-tag, PLUS tier — the same
+   * start/complete event flow through the telemetry route. */
+  { id: "red-tag", family: "redtags", tier: "plus" },
+  /* Code Chase (the pure chase, format of record §2, Oct 31, 2026):
+   * one door at its static-sibling route /lab/code-chase, PLUS tier —
+   * the same start/complete event flow through the telemetry route. */
+  { id: "code-chase", family: "codechases", tier: "plus" },
+  /* Reading Smoke (the `smoke` kind, blueprint ASSEMBLY 2026-10-31
+   * §3): one door, PLUS tier — run start/complete events flow through
+   * the telemetry route unchanged; server capture is telemetry-only,
+   * no new score table. */
+  { id: "reading-smoke", family: "smokes", tier: "plus" },
+  /* The 4 Ls (the determination layer over Reading Smoke,
+   * Blueprint — The 4 Ls — ASSEMBLY 2026-10-31, placement (c)):
+   * the scaffold is a PHASE inside the Reading Smoke rep, not a
+   * door of its own — this entry exists so a completed
+   * determination report counts as its own measured run beside
+   * the host's. Telemetry-only; no new score table. */
+  { id: "four-ls", family: "fourls", tier: "plus" },
+  /* Size-Up Sprint (New Training Formats §3, Oct 31, 2026): one
+   * door at its static-sibling route /lab/size-up, PLUS tier — the
+   * same start/complete event flow. The door id is the ROUTE slug;
+   * it does not collide with the Studio activities sizeup1/
+   * sizeup2 (family "sizeups"), which keep their own doors. */
+  { id: "size-up", family: "sprints", tier: "plus" },
+  /* Beat the Board (New Training Formats §5, Oct 31, 2026): one
+   * door at its own face /profile/success/interviews/beat-the-board
+   * in the Get Hired family — MEMBER tier (Interview Practice's own
+   * posture: the ladder extends the practice, it is not a Lab
+   * instrument) — the same start/complete event flow through the
+   * telemetry route; telemetry-only, no new score table. */
+  { id: "beat-the-board", family: "boards", tier: "member" },
+  /* The Crew Shift (New Training Formats §4, Oct 31, 2026): one
+   * door at its static-sibling route /lab/crew-shift, PLUS tier —
+   * the same start/complete event flow. The slate's last build;
+   * telemetry-only, no new score table. */
+  { id: "crew-shift", family: "crewshifts", tier: "plus" },
 ];
 
 export function scenarioDoor(id: string): ScenarioDoor | null {

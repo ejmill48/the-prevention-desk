@@ -202,6 +202,7 @@ export async function saveStoryGoal(
         goalState: goal.state,
         ...extra,
       });
+      await appendEntries(user, current, story, goal, patch);
       return { story, goal };
     }
     if (!supabaseAdminConfigured()) {
@@ -239,10 +240,220 @@ export async function saveStoryGoal(
       console.error(`[career-record] record save failed for ${user.id}: ${error.message}`);
       return null;
     }
+    await appendEntries(user, current, story, goal, patch);
     return { story, goal };
   } catch (e) {
     console.error(
       `[career-record] record save failed for ${user.id}: ${e instanceof Error ? e.message : String(e)}`,
+    );
+    return null;
+  }
+}
+
+/* Entries — the accumulation (Eric's Entries ruling, Nov 7, 2026) ------------
+ * Your Story and Your Goal are ENTRIES in the member's Entries home:
+ * a story that is added to over a career, goals that accumulate
+ * rather than vanish on update. Every saveStoryGoal whose story or
+ * goal arm CHANGES the stored value appends one dated entry (an
+ * unchanged re-save mints nothing — the accumulation is of
+ * substance, not clicks). The profile columns remain the CURRENT
+ * story/goal every existing reader reads; entries are the growth
+ * behind them. Production rows live in story_entries/goal_entries
+ * (migration 0067, STAGED-NOT-APPLIED — until the Launch Sitting
+ * applies it, appends log and pass: the columns carry the record,
+ * exactly the journal's staged posture). Dev parity: entry arrays
+ * on the dev profile record. ED-10 separation stands: entries are
+ * private row data behind this seam, read by no gate. */
+
+import { randomUUID } from "node:crypto";
+import type { GoalEntryRecord, StoryEntryRecord } from "./types";
+
+function sameStory(a: Story, b: Story): boolean {
+  return (
+    a.started === b.started &&
+    a.now === b.now &&
+    a.headed === b.headed &&
+    a.why === b.why &&
+    a.serviceType === b.serviceType &&
+    a.serviceYearsBand === b.serviceYearsBand
+  );
+}
+
+function sameGoal(a: Goal, b: Goal): boolean {
+  return (
+    a.type === b.type &&
+    a.cert === b.cert &&
+    a.statement === b.statement &&
+    a.date === b.date &&
+    a.state === b.state
+  );
+}
+
+function storyHasText(s: Story): boolean {
+  return Boolean(s.started || s.now || s.headed || s.why);
+}
+
+function goalHasSubstance(g: Goal): boolean {
+  return Boolean(g.statement || g.type);
+}
+
+async function appendEntries(
+  user: SessionUser,
+  current: StoryGoal,
+  story: Story,
+  goal: Goal,
+  patch: { story?: Story; goal?: Goal },
+): Promise<void> {
+  const storyEntry: StoryEntryRecord | null =
+    patch.story && !sameStory(story, current.story) && storyHasText(story)
+      ? {
+          id: randomUUID(),
+          started: story.started,
+          now: story.now,
+          headed: story.headed,
+          why: story.why,
+          serviceType: story.serviceType,
+          serviceYearsBand: story.serviceYearsBand,
+          createdAt: new Date().toISOString(),
+        }
+      : null;
+  const goalEntry: GoalEntryRecord | null =
+    patch.goal && !sameGoal(goal, current.goal) && goalHasSubstance(goal)
+      ? {
+          id: randomUUID(),
+          type: goal.type,
+          cert: goal.cert,
+          statement: goal.statement,
+          date: goal.date,
+          state: goal.state,
+          createdAt: new Date().toISOString(),
+        }
+      : null;
+  if (!storyEntry && !goalEntry) return;
+  try {
+    if (!supabaseConfigured()) {
+      const store = new DevFileStore();
+      const profile = await store.getProfile(user.id);
+      if (!profile) return;
+      await store.updateProfile(user.id, {
+        ...(storyEntry
+          ? { storyEntries: [...(profile.storyEntries ?? []), storyEntry] }
+          : {}),
+        ...(goalEntry ? { goalEntries: [...(profile.goalEntries ?? []), goalEntry] } : {}),
+      });
+      return;
+    }
+    if (!supabaseAdminConfigured()) return;
+    const admin = supabaseAdmin();
+    if (storyEntry) {
+      const { error } = await admin.from("story_entries").insert({
+        id: storyEntry.id,
+        owner_id: user.id,
+        story_started: storyEntry.started || null,
+        story_now: storyEntry.now || null,
+        story_headed: storyEntry.headed || null,
+        story_why: storyEntry.why || null,
+        service_type: storyEntry.serviceType,
+        service_years_band: storyEntry.serviceYearsBand,
+        created_at: storyEntry.createdAt,
+      });
+      if (error) {
+        console.error(`[career-record] story entry append failed (0067 staged?): ${error.message}`);
+      }
+    }
+    if (goalEntry) {
+      const { error } = await admin.from("goal_entries").insert({
+        id: goalEntry.id,
+        owner_id: user.id,
+        goal_type: goalEntry.type,
+        goal_cert: goalEntry.cert,
+        goal_statement: goalEntry.statement || null,
+        goal_date: goalEntry.date,
+        goal_state: goalEntry.state,
+        created_at: goalEntry.createdAt,
+      });
+      if (error) {
+        console.error(`[career-record] goal entry append failed (0067 staged?): ${error.message}`);
+      }
+    }
+  } catch (e) {
+    console.error(
+      `[career-record] entry append failed for ${user.id}: ${e instanceof Error ? e.message : String(e)}`,
+    );
+  }
+}
+
+/** The member's story entries, oldest first — or NULL when the
+ *  production store is unavailable (0067 unapplied / admin
+ *  unconfigured), the journal's honest-null pattern. */
+export async function listStoryEntries(
+  user: SessionUser,
+): Promise<StoryEntryRecord[] | null> {
+  try {
+    if (!supabaseConfigured()) {
+      const profile = await new DevFileStore().getProfile(user.id);
+      return profile?.storyEntries ?? [];
+    }
+    if (!supabaseAdminConfigured()) return null;
+    const { data, error } = await supabaseAdmin()
+      .from("story_entries")
+      .select("*")
+      .eq("owner_id", user.id)
+      .order("created_at", { ascending: true });
+    if (error) {
+      console.error(`[career-record] story entries read failed: ${error.message}`);
+      return null;
+    }
+    return ((data ?? []) as Record<string, unknown>[]).map((r) => ({
+      id: String(r.id),
+      started: (r.story_started as string) ?? "",
+      now: (r.story_now as string) ?? "",
+      headed: (r.story_headed as string) ?? "",
+      why: (r.story_why as string) ?? "",
+      serviceType: (r.service_type as string) ?? null,
+      serviceYearsBand: (r.service_years_band as string) ?? null,
+      createdAt: String(r.created_at),
+    }));
+  } catch (e) {
+    console.error(
+      `[career-record] story entries read failed: ${e instanceof Error ? e.message : String(e)}`,
+    );
+    return null;
+  }
+}
+
+/** The member's goal entries, oldest first — NULL on the same
+ *  honest-unavailable terms as listStoryEntries. */
+export async function listGoalEntries(
+  user: SessionUser,
+): Promise<GoalEntryRecord[] | null> {
+  try {
+    if (!supabaseConfigured()) {
+      const profile = await new DevFileStore().getProfile(user.id);
+      return profile?.goalEntries ?? [];
+    }
+    if (!supabaseAdminConfigured()) return null;
+    const { data, error } = await supabaseAdmin()
+      .from("goal_entries")
+      .select("*")
+      .eq("owner_id", user.id)
+      .order("created_at", { ascending: true });
+    if (error) {
+      console.error(`[career-record] goal entries read failed: ${error.message}`);
+      return null;
+    }
+    return ((data ?? []) as Record<string, unknown>[]).map((r) => ({
+      id: String(r.id),
+      type: (r.goal_type as string) ?? null,
+      cert: (r.goal_cert as string) ?? null,
+      statement: (r.goal_statement as string) ?? "",
+      date: (r.goal_date as string) ?? null,
+      state: (r.goal_state as string) ?? null,
+      createdAt: String(r.created_at),
+    }));
+  } catch (e) {
+    console.error(
+      `[career-record] goal entries read failed: ${e instanceof Error ? e.message : String(e)}`,
     );
     return null;
   }

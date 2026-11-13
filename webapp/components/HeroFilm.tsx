@@ -11,7 +11,7 @@
  * click is the visitor's, per Eric's line.
  */
 import { useState } from "react";
-import { FILM, FILM_MUSIC_CREDIT_TEXT, FILM_MUSIC_CREDIT_URL } from "@/lib/film";
+import { FILM } from "@/lib/film";
 
 export default function HeroFilm() {
   const [playing, setPlaying] = useState(false);
@@ -35,7 +35,7 @@ export default function HeroFilm() {
         <button
           type="button"
           onClick={() => setPlaying(true)}
-          aria-label="Play the film — The Prevention Desk in 84 seconds"
+          aria-label="Play the film — The Prevention Desk in 86 seconds"
           style={{
             display: "block",
             position: "relative",
@@ -79,16 +79,13 @@ export default function HeroFilm() {
                 boxShadow: "0 8px 24px rgba(13,14,17,.45)",
               }}
             >
-              ▶ Play the film · 84 seconds
+              ▶ Play the film · 86 seconds
             </span>
           </span>
         </button>
       )}
       <p style={{ fontSize: ".72rem", color: "#68727e", margin: "8px 0 0" }}>
-        {FILM_MUSIC_CREDIT_TEXT} —{" "}
-        <a href={FILM_MUSIC_CREDIT_URL} style={{ color: "#68727e" }}>
-          CC BY 4.0
-        </a>
+        Original score and narration, produced for The Prevention Desk.
       </p>
     </div>
   );

@@ -13,7 +13,10 @@ import { useEffect, useRef, useState } from "react";
  * data (it counts as a start with no pair).
  */
 export function useScenarioTelemetry(scenarioId: string, opts?: { station?: boolean }) {
-  const [runId] = useState(() =>
+  /* One id per mounted run, minted once by the state initializer
+   * (the lazy-ref write during render is the shape the hooks rules
+   * exist to catch; the initializer carries the same semantics). */
+  const [runId] = useState<string>(() =>
     typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : "",
   );
   const done = useRef(false);

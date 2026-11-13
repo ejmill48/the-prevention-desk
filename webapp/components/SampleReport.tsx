@@ -11,7 +11,18 @@ import type { CertSlug } from "@/lib/types";
  * artifact itself so a screenshot carries its honesty with it. Renders
  * nothing for certs without a recorded run (see lib/sampleReports.ts).
  */
-export default function SampleReport({ cert }: { cert: CertSlug }) {
+export default function SampleReport({
+  cert,
+  priced = true,
+}: {
+  cert: CertSlug;
+  /** Whether the CTA may state the guide's price. The cert faces are
+   *  transaction surfaces and print it (the default — every existing
+   *  render is unchanged). The /products index carries no price
+   *  figures of its own (Pricing Simplification C-1, Form A, Oct 28,
+   *  2026), so it passes priced={false} and the CTA doors by name. */
+  priced?: boolean;
+}) {
   const report = SAMPLE_REPORTS[cert];
   if (!report) return null;
 
@@ -61,7 +72,8 @@ export default function SampleReport({ cert }: { cert: CertSlug }) {
         {guide && (
           <p style={{ marginTop: 12 }}>
             <Link className="btn" href={`/cert/${cert}`}>
-              Fix {report.weakest}: get the {CERTS[cert].name} Study Guide — {money(guide.price)}
+              Fix {report.weakest}: get the {CERTS[cert].name} Study Guide
+              {priced && <> — {money(guide.price)}</>}
             </Link>
           </p>
         )}

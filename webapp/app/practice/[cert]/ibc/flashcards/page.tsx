@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import FlashcardsPlayer, { type FlashDecks } from "@/components/FlashcardsPlayer";
 import { CERTS, isCertSlug } from "@/lib/certs";
 import { getServerAccess } from "@/lib/entitlements.server";
+import { EntitlementsDegradedGate } from "@/components/EntitlementsDegradedNotice";
 import type { IbcCert } from "@/lib/ibc";
 import { ibcDeckSlug, ibcFlashDeck } from "@/lib/ibc-flashcards-data";
 import type { Metadata } from "next";
@@ -49,6 +50,9 @@ export default function IbcFlashcardsPage(
 ) {
   return (
     <section>
+      <Suspense fallback={null}>
+        <EntitlementsDegradedGate />
+      </Suspense>
       <Suspense
         fallback={
           <p className="lede">
@@ -108,7 +112,7 @@ async function DeckGate({ params }: { params: Promise<{ cert: string }> }) {
       <p className="qotd-domain">{info.productName ?? info.name} · IBC Module</p>
       <h1 style={{ fontSize: "2.2rem", margin: "8px 0 10px" }}>IBC Module flashcards</h1>
       <p className="lede" style={{ maxWidth: 680 }}>
-        The fastest reps in the module. Flip the card, sort honestly — <b>Know it</b> or{" "}
+        Quick reps in the module. Flip the card, sort honestly — <b>Know it</b> or{" "}
         <b>Still learning</b> — and let the due schedule bring the learning pile back. Every card
         is a module pool item: its stem on the face; the answer, the item&apos;s own why, and its
         2021 IBC citation on the back.

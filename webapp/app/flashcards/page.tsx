@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import FlashcardsPlayer, { type FlashDecks } from "@/components/FlashcardsPlayer";
 import MissDeck from "@/components/MissDeck";
 import { getServerAccess } from "@/lib/entitlements.server";
+import { EntitlementsDegradedGate } from "@/components/EntitlementsDegradedNotice";
 import decksJson from "@/data/flashcards-decks.json";
 
 export const metadata: Metadata = {
@@ -12,17 +13,17 @@ export const metadata: Metadata = {
   alternates: { canonical: "/flashcards" },
   openGraph: {
     title: "Flashcards — The Prevention Desk",
-    description: "The fastest reps at the Desk: 15-card starter decks for all six desks — flip the card, sort Know it or Still learning, and let the due schedule bring the learning pile back. Free for members.",
+    description: "Quick reps at the Desk: 15-card starter decks for all six desks — flip the card, sort Know it or Still learning, and let the due schedule bring the learning pile back. Free for members.",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Flashcards — The Prevention Desk" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Flashcards — The Prevention Desk",
-    description: "The fastest reps at the Desk: 15-card starter decks for all six desks — flip the card, sort Know it or Still learning, and let the due schedule bring the learning pile back. Free for members.",
+    description: "Quick reps at the Desk: 15-card starter decks for all six desks — flip the card, sort Know it or Still learning, and let the due schedule bring the learning pile back. Free for members.",
     images: ["/og-image.png"],
   },
   description:
-    "The fastest reps at the Desk: 15-card starter decks for all six desks — flip the card, sort Know it or Still learning, and let the due schedule bring the learning pile back. Free for members.",
+    "Quick reps at the Desk: 15-card starter decks for all six desks — flip the card, sort Know it or Still learning, and let the due schedule bring the learning pile back. Free for members.",
 };
 
 /**
@@ -46,6 +47,9 @@ export const metadata: Metadata = {
 export default function FlashcardsPage() {
   return (
     <section>
+      <Suspense fallback={null}>
+        <EntitlementsDegradedGate />
+      </Suspense>
       <Suspense
         fallback={<p className="lede">Hold on — you are being dispatched. Checking your account; the decks open next.</p>}
       >
@@ -64,7 +68,7 @@ async function FlashcardsGate() {
     <>
       <h1 style={{ fontSize: "2.4rem", marginBottom: 10 }}>🃏 Flashcards</h1>
       <p className="lede" style={{ maxWidth: 680 }}>
-        The fastest reps at the Desk. Pick your track, flip the card, and sort honestly —{" "}
+        Quick reps at the Desk. Pick your track, flip the card, and sort honestly —{" "}
         <b>Know it</b> or <b>Still learning</b>. Every card&apos;s back carries the answer, the
         why, and the citation, because a flashcard that can&apos;t show its source is just a
         rumor. Free decks are the 15-card sample draw from each bank. <b>Members play the decks

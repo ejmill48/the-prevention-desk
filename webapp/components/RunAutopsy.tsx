@@ -30,6 +30,15 @@ import {
  * or run surface. The former "Print / save this autopsy" path was
  * removed under that ruling (reversible on Eric's word; see the Lane C
  * build record).
+ *
+ * THE TUTOR DOOR (J-8 — Master List Entry 3088, SETTLED-B, Nov 2,
+ * 2026): the "Talk to Dispatch about this run" door renders through
+ * ProfileDoorLink, whose knock — member or visitor — now opens the
+ * Dispatch chat box in place; the href (default /profile#ask-the-desk;
+ * MissDeck passes the same door) stands as the door's identity and
+ * static fallback, and the knock never navigates to it. The onClick
+ * seed (seedTutor) composes first, exactly as before, so the box's
+ * tutor opens on this run's seed.
  */
 export default function RunAutopsy({
   snap,

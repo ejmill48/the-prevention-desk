@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getServerAccess } from "@/lib/entitlements.server";
+import { entitlementsDegradedResponse, getServerAccess } from "@/lib/entitlements.server";
 import { getVaultKeys } from "@/lib/vault.server";
 import { supabaseConfigured } from "@/lib/auth.supabase";
 import { getProfileDisplayNameAdmin } from "@/lib/supabase.server";
@@ -80,6 +80,8 @@ export async function GET() {
       { status: 503, headers: { "Cache-Control": "no-store" } },
     );
   }
+  const degraded = entitlementsDegradedResponse(access);
+  if (degraded) return degraded;
   const grantKeys: { member: string; plus?: string } = { member: keys.member };
   // U-4 (ruled Oct 21, 2026): the PLUS envelope opens for PLUS and for
   // All-Access — the same predicate of record as the archives (U-2).

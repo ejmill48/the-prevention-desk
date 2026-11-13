@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { HostPortrait } from "@/components/kids/KidsArt";
 import { LESSONS, type KidsLesson } from "@/lib/kids-lessons";
@@ -30,30 +30,10 @@ import { useKidsBand } from "@/components/kids/useKidsBand";
  * browser's local storage, which the Passport reads on this
  * device. No answers are stored or sent anywhere.
  */
-/* Subscribing is a no-op: the lessons record changes only through
-   this reader's own markDone(), and the snapshot is re-read on every
-   render — useSyncExternalStore is used for its server/hydration
-   snapshot discipline, not for change events. */
-function subscribeNever(): () => void {
-  return () => {};
-}
-function readLessonsRaw(): string | null {
-  try {
-    return window.localStorage.getItem(KIDS_KEYS.lessons);
-  } catch {
-    return null;
-  }
-}
-function readClientReady(): boolean {
-  return true;
-}
-function readServerNotReady(): boolean {
-  return false;
-}
-
 export default function LessonReader({ lesson }: { lesson: KidsLesson }) {
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [done, setDone] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   /* Age framework (Academy Stage 1, design §2.2): on a device
      where a grown-up has selected Band A (Little Explorers,
      3–5), lessons are listen/read-along — no review questions
@@ -73,26 +53,16 @@ export default function LessonReader({ lesson }: { lesson: KidsLesson }) {
   const { band } = useKidsBand();
   const bandA = band === "A";
 
-  // The completed-lessons list mirrors an outside system: its raw
-  // record is read through useSyncExternalStore (empty on the server
-  // and through hydration) and this lesson's done flag is applied
-  // during the post-hydration re-render — the same first paint the
-  // mount effect produced. Switching lessons re-reads in the same
-  // commit. Client-readiness rides the same mechanism: false through
-  // hydration, true from that re-render on, where setLoaded(true) used
-  // to land; markDone's own write parses to the same flag.
-  const loaded = useSyncExternalStore(subscribeNever, readClientReady, readServerNotReady);
-  const storedRaw = useSyncExternalStore(subscribeNever, readLessonsRaw, () => null);
-  const [appliedFor, setAppliedFor] = useState<{ id: string; raw: string | null } | null>(null);
-  if (!appliedFor || appliedFor.id !== lesson.id || appliedFor.raw !== storedRaw) {
-    setAppliedFor({ id: lesson.id, raw: storedRaw });
+  useEffect(() => {
     try {
-      const parsed = storedRaw ? (JSON.parse(storedRaw) as string[]) : [];
+      const raw = window.localStorage.getItem(KIDS_KEYS.lessons);
+      const parsed = raw ? (JSON.parse(raw) as string[]) : [];
       setDone(Array.isArray(parsed) && parsed.includes(lesson.id));
     } catch {
       setDone(false);
     }
-  }
+    setLoaded(true);
+  }, [lesson.id]);
 
   const speak = useCallback((text: string) => {
     try {
@@ -242,16 +212,16 @@ export default function LessonReader({ lesson }: { lesson: KidsLesson }) {
 
         <div className="kids-game-controls">
           {prev && (
-            <Link className="kids-btn kids-btn-plain" href={`/start-here/kids-corner/lessons/${prev.id}`}>
+            <Link className="kids-btn kids-btn-plain" href={`/kids-corner/lessons/${prev.id}`}>
               ← Lesson {prev.number}: {prev.title}
             </Link>
           )}
           {next && (
-            <Link className="kids-btn kids-btn-plain" href={`/start-here/kids-corner/lessons/${next.id}`}>
+            <Link className="kids-btn kids-btn-plain" href={`/kids-corner/lessons/${next.id}`}>
               Lesson {next.number}: {next.title} →
             </Link>
           )}
-          <Link className="kids-btn kids-btn-plain" href="/start-here/kids-corner/passport">
+          <Link className="kids-btn kids-btn-plain" href="/kids-corner/passport">
             📕 My Passport
           </Link>
         </div>

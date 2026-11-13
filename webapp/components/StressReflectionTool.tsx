@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import PrintButton from "@/components/PrintButton";
 
 /**
@@ -16,32 +16,6 @@ import PrintButton from "@/components/PrintButton";
  */
 
 const STORAGE_KEY = "pd_stress_reflection_v1";
-
-/* The saved reflection is an outside system the render mirrors: the
-   raw record is read through useSyncExternalStore (empty on the server
-   and through hydration) and applied during the post-hydration
-   re-render — the same first paint the mount effect produced. The
-   subscription never fires; the snapshot is re-read on every render,
-   and the tool's own saves are recognized by their serialization,
-   never re-applied. Client-readiness rides the same mechanism: false
-   through hydration, true from that re-render on, where
-   setLoaded(true) used to land. */
-function subscribeNever(): () => void {
-  return () => {};
-}
-function readStoredRaw(): string | null {
-  try {
-    return window.localStorage.getItem(STORAGE_KEY);
-  } catch {
-    return null;
-  }
-}
-function readClientReady(): boolean {
-  return true;
-}
-function readServerNotReady(): boolean {
-  return false;
-}
 
 type ReflectionState = {
   stressors: string[];
@@ -119,17 +93,15 @@ const chipStyle: React.CSSProperties = {
 
 export default function StressReflectionTool() {
   const [state, setState] = useState<ReflectionState>(EMPTY);
-  const loaded = useSyncExternalStore(subscribeNever, readClientReady, readServerNotReady);
+  const [loaded, setLoaded] = useState(false);
   const [confirmingClear, setConfirmingClear] = useState(false);
   const [cleared, setCleared] = useState(false);
 
-  const storedRaw = useSyncExternalStore(subscribeNever, readStoredRaw, () => null);
-  const [appliedRaw, setAppliedRaw] = useState<string | null | undefined>(undefined);
-  if (appliedRaw !== storedRaw) {
-    setAppliedRaw(storedRaw);
-    if (storedRaw && storedRaw !== JSON.stringify(state)) {
-      try {
-        const parsed = JSON.parse(storedRaw) as Partial<ReflectionState>;
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as Partial<ReflectionState>;
         setState({
           stressors: Array.isArray(parsed.stressors) ? parsed.stressors.filter((x) => typeof x === "string") : [],
           stressorNotes: typeof parsed.stressorNotes === "string" ? parsed.stressorNotes : "",
@@ -137,11 +109,12 @@ export default function StressReflectionTool() {
           helpNotes: typeof parsed.helpNotes === "string" ? parsed.helpNotes : "",
           nextStep: typeof parsed.nextStep === "string" ? parsed.nextStep : "",
         });
-      } catch {
-        /* private mode / storage unavailable — the tool still works for this visit */
       }
+    } catch {
+      /* private mode / storage unavailable — the tool still works for this visit */
     }
-  }
+    setLoaded(true);
+  }, []);
 
   function save(next: ReflectionState) {
     setState(next);
@@ -277,9 +250,9 @@ export default function StressReflectionTool() {
             <b>
               <a href="sms:741741">HOME to 741741</a>
             </b>
-            . <b>Safe Call Now</b> —{" "}
+            . <b>Responder Health</b> —{" "}
             <b>
-              <a href="tel:+12064593020">(206) 459-3020</a>
+              <a href="tel:+12532433701">(253) 243-3701</a>
             </b>
             , staffed by first responders. In immediate danger, call{" "}
             <b>

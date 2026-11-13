@@ -1,17 +1,23 @@
-import { SOCIAL_LINKS, SOCIAL_BLOCK } from "@/lib/socials";
+import { FOOTER_SOCIAL_LINKS, SOCIAL_BLOCK } from "@/lib/socials";
 
 /**
- * The follow block — Eric's charge, Oct 23, 2026 (via the social
- * home): the Desk's social links live on the gate face and stay on
- * the live site — here in the footer (compact) and as a follow
- * section on My Career. Copy is verbatim from the charge
- * (lib/socials.ts, SOCIAL_BLOCK). Facebook joins the row the day
- * its Page exists. The TikTok href is the interim auto-handle; the
- * swap obligation is recorded in lib/socials.ts at the link.
- *
- * Footer instance: rendered inside FooterChrome's commerce block,
- * so it inherits that block's Corner stand-down (Mental Health
- * Briefing routes carry no commerce chrome).
+ * The follow block — the interior rendering of the Desk's social
+ * row. It renders FOOTER_SOCIAL_LINKS (lib/socials.ts), the list
+ * reconciled to the SETTLEMENT (Eric via the seat, Oct 29, 2026,
+ * 00:48 EDT: "The social media is on footer only main page"): the
+ * row lives in the FOOTER on the MAIN PAGE ONLY. The footer
+ * instance is mounted by FooterChrome only when the pathname is
+ * exactly "/", inside the commerce block, so it also inherits that
+ * block's Corner stand-down (Mental Health Briefing routes carry
+ * no commerce chrome). The section variant stands UNMOUNTED since
+ * the settlement — its former mount on My Career (/profile) stood
+ * down the same day, a settlement-scope act; the variant is kept
+ * in the tree, unused. Copy is verbatim from Eric's Oct 23, 2026
+ * charge (lib/socials.ts, SOCIAL_BLOCK). The TikTok href is the
+ * interim auto-handle; the swap obligation is recorded in
+ * lib/socials.ts at the link. Pinterest carries no glyph of record
+ * (CD rider, Oct 29, 2026): its word label stands alone — no asset
+ * is invented for it, and no glyph renders when iconPath is empty.
  */
 export default function SocialFollow({
   variant = "footer",
@@ -20,7 +26,7 @@ export default function SocialFollow({
 }) {
   const chips = (
     <div className="social-row">
-      {SOCIAL_LINKS.map((s) => (
+      {FOOTER_SOCIAL_LINKS.map((s) => (
         <a
           key={s.name}
           className="social-chip"
@@ -29,9 +35,11 @@ export default function SocialFollow({
           rel="noopener noreferrer"
           aria-label={`The Prevention Desk on ${s.name}`}
         >
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d={s.iconPath} />
-          </svg>
+          {s.iconPath ? (
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d={s.iconPath} />
+            </svg>
+          ) : null}
           <span>{s.name}</span>
         </a>
       ))}

@@ -1,14 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth";
 import {
   clearDeviceReceipt,
   readDeviceReceipt,
   saveDeviceReceipt,
   type DeviceReceipt,
-  type ReceiptValidation,
 } from "@/lib/kids-consent";
 import {
   AFFIRMATION_STATEMENT,
@@ -35,9 +34,9 @@ import { KIDS_BANDS, BAND_C_HONEST_LABEL, type KidsBandId } from "@/lib/kids-ban
  * verification: account affirmation first (DP-1), email-plus for a
  * parent without an account → (5) the receipt lands on this device.
  *
- * COPY STATUS: every word a parent reads here is DRAFT for Eric's
- * pass at the seat (the notice text itself is
- * lib/kids-consent-notice.ts, versioned there).
+ * COPY STATUS: the notice text is lib/kids-consent-notice.ts,
+ * versioned there — v2 (the Condense Law condense) passed by Eric
+ * Nov 7, 2026 and built through the re-consent mechanics.
  */
 
 type Phase = "intro" | "notice" | "verify" | "emailed" | "done";
@@ -59,20 +58,6 @@ async function postConsent(payload: Record<string, unknown>): Promise<{ status: 
   });
   const json = (await res.json().catch(() => ({}))) as Record<string, unknown>;
   return { status: res.status, json };
-}
-
-/* Client-readiness as an external snapshot: false on the server and
-   through hydration, true from the post-hydration re-render on — the
-   moment a mount effect's work used to land. The subscription never
-   fires; the value changes only across the hydration boundary. */
-function subscribeNever(): () => void {
-  return () => {};
-}
-function readClientReady(): boolean {
-  return true;
-}
-function readServerNotReady(): boolean {
-  return false;
 }
 
 function NoticeText() {
@@ -131,17 +116,9 @@ function ExistingConsent({
     setDeviceReceipt(readDeviceReceipt());
   }, []);
 
-  // The device receipt re-reads whenever the consent view changes —
-  // applied during render once the client is live (the ready guard
-  // keeps the hydration render untouched), so a changed view and its
-  // receipt land in the same commit. enableThisDevice also refreshes
-  // the receipt directly, in its own event.
-  const clientReady = useSyncExternalStore(subscribeNever, readClientReady, readServerNotReady);
-  const [seenView, setSeenView] = useState<ConsentView | null>(null);
-  if (clientReady && seenView !== view) {
-    setSeenView(view);
+  useEffect(() => {
     refreshReceipt();
-  }
+  }, [refreshReceipt, view]);
 
   const enableThisDevice = async () => {
     setBusy(true);
@@ -270,9 +247,7 @@ export default function ConsentFlow({ manageToken }: { manageToken: string | nul
   }, [manageToken, user, refreshDeviceReceipt]);
 
   useEffect(() => {
-    // The async IIFE is the effect's fetch-trigger shape: the refresh is
-    // invoked at this same instant, and its own body carries the awaits.
-    void (async () => { await refreshExisting(); })();
+    void refreshExisting();
   }, [refreshExisting]);
 
   /* ── Manage mode (method b, signed out): the parent's own record
@@ -393,16 +368,17 @@ export default function ConsentFlow({ manageToken }: { manageToken: string | nul
                   <h3>For ages 13–15: no junior profile</h3>
                   <p>
                     Teenagers don&apos;t get a junior profile and don&apos;t need your consent to learn here.
-                    A 13–15-year-old holds their own standard Desk account, on the adult side, under the
-                    ordinary rules — nothing is carried over from any junior profile, and nothing about them
-                    enters Kids Corner.
+                    A 13–15-year-old holds their own teen account, on the adult side — it opens at signup,
+                    and the parent or guardian they name is emailed that it is open, with standing rights
+                    to review the record or close it. Nothing is carried over from any junior profile, and
+                    nothing about them enters Kids Corner.
                   </p>
                   <p>
                     <Link className="btn" href="/signup">
-                      Create a standard account
+                      Create a teen account
                     </Link>{" "}
                     <Link className="btn btn-wait" href="/start-here">
-                      The Future Responders bridge on Start Here
+                      The Fire/EMS Cadets bridge on Start Here
                     </Link>
                   </p>
                 </div>
@@ -460,7 +436,7 @@ export default function ConsentFlow({ manageToken }: { manageToken: string | nul
               ) : (
                 <>
                   <p>
-                    <b>Fastest:</b> sign in with your own Desk account and consent in one tap — no new
+                    <b>One-tap route:</b> sign in with your own Desk account and consent in one tap — no new
                     information collected.
                   </p>
                   <p>
@@ -536,7 +512,7 @@ export default function ConsentFlow({ manageToken }: { manageToken: string | nul
             note="When profile creation opens in Kids Corner's grown-up gate, this is the device that can create one."
           />
           <p style={{ marginTop: 14 }}>
-            <Link className="btn" href="/start-here/kids-corner">
+            <Link className="btn" href="/kids-corner">
               Back to Kids Corner
             </Link>
           </p>

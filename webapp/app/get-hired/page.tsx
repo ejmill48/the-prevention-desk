@@ -54,28 +54,59 @@ export default function GetHiredPage() {
     <>
       <nav aria-label="Breadcrumb">
         <p style={{ color: "var(--slate)", fontSize: ".9rem" }}>
-          <Link href="/cadet">Cadet</Link> › <span aria-current="page">Get Hired</span>
+          <Link href="/cadet">Fire/EMS Cadets</Link> › <span aria-current="page">Get Hired</span>
         </p>
       </nav>
       <section>
+        {/* Portrait header (Picture Plan Item 6, Oct 30, 2026; CD
+            Treatment Supply Pack #1 §6): a firefighter at the
+            doorway heads the Career Passport's cover face. Served
+            as mechanical derivatives under /brand/career-header/.
+            FRESH PAIR (Nov 7, 2026 — the Career Passport fresh
+            set, passed whole at the seat): the master is CD's
+            "Bay Door" firefighter-uniform build (sha 3d00309b…)
+            — dawn at the open bay door — swapped into this seat
+            in pipeline order; the entry-clean photograph it
+            succeeds stands retired in brand custody. Art only:
+            this face's copy, doors, and order stand as they
+            stood. */}
+        <div className="career-header">
+          <picture>
+            <source
+              type="image/webp"
+              srcSet="/brand/career-header/entry-clean-640.webp 640w, /brand/career-header/entry-clean-1024.webp 1024w, /brand/career-header/entry-clean-1600.webp 1600w"
+              sizes="(max-width: 900px) 92vw, 1180px"
+            />
+            <img src="/brand/career-header/entry-clean-1600.jpg" alt="A young firefighter in a dark uniform standing in the open bay door at dawn, an engine in the bay behind him and his duffel on the wet apron" width={1600} height={1067} />
+          </picture>
+        </div>
         <p className="cite">The hiring run — practice the process before it counts</p>
         <h1 style={{ fontSize: "2.6rem", marginBottom: 10 }}>🚪 Get Hired</h1>
-        {/* Emblem placement P06 (Placement Design §4): in-app, the Passport
-            emblem art alone serves as the Career Passport's cover visual.
-            The production lockup (typeset bullets, no DRAFT footer) is
-            D-14 — QUEUED-FOR-ERIC, riding the E-7 walk-through — and is
-            deliberately NOT the draft lockup filed in the adopted set. */}
+        {/* Cover visual (Emblem placement P06, Placement Design
+            §4 — AS CLOSED Nov 7, 2026): the fresh set passed
+            whole at the seat closes D-14 into itself — the
+            production treatment is the fresh cover + mark, not
+            a typeset lockup. The cover is CD's "Hallway"
+            (sha 1b7ac41b…): a candidate with a duffel walks a
+            hallway of doors toward the light — the Passport's
+            own line made literal. The old emblem retires from
+            this seat (brand custody). */}
         <div className="passport-art">
           <picture>
             <source
               type="image/webp"
-              srcSet="/brand/passport-emblem-480.webp 480w, /brand/passport-emblem-768.webp 768w, /brand/passport-emblem-1024.webp 1024w, /brand/passport-emblem.webp 1293w"
+              srcSet="/brand/career-passport-cover-480.webp 480w, /brand/career-passport-cover-768.webp 768w, /brand/career-passport-cover-1024.webp 1024w, /brand/career-passport-cover.webp 1920w"
               sizes="(max-width: 900px) 92vw, 560px"
             />
-            {/* eslint-disable-next-line @next/next/no-img-element -- adopted Passport emblem art with generated WebP derivatives */}
-            <img src="/brand/passport-emblem.png" alt="Career Passport emblem — The Prevention Desk" width={1293} height={1216} />
+            {/* eslint-disable-next-line @next/next/no-img-element -- the passed Hallway cover with generated WebP derivatives */}
+            <img src="/brand/career-passport-cover.jpg" alt="A candidate with a duffel walks a hallway of doors toward the light" width={1920} height={1280} />
           </picture>
         </div>
+        <p style={{ maxWidth: 680, marginTop: 12 }}>
+          Career Passport: the Desk&apos;s name for the whole road from ready to
+          hired — resume, application, oral board, offer — each stage with its own
+          door.
+        </p>
         <p className="lede">
           This is the door for the whole hiring run: a full practice fire-service
           application, judged and corrected field by field — with a practice verdict on
@@ -124,14 +155,14 @@ export default function GetHiredPage() {
               stored only in your private career record, never shared, never scored.
             </span>
           </Link>
-          <Link className="door" href="/profession/success/hiring-road">
+          <Link className="door" href="/profile/success/hiring-road">
             <b>🛣️ The Road In</b>
             <span>
               How hiring actually works — the lists, the stages, and what each one is
               really for, including the long waits between them.
             </span>
           </Link>
-          <Link className="door" href="/profession/success/interviews">
+          <Link className="door" href="/profile/success/interviews">
             <b>🎤 Interviews — the Oral Board</b>
             <span>What the board is scoring, and how to answer like it.</span>
           </Link>
@@ -158,10 +189,10 @@ export default function GetHiredPage() {
         <div className="card">
           <h3>New to the road?</h3>
           <p style={{ marginTop: 6 }}>
-            Start before the start at the <Link href="/cadet">Cadet hub</Link> — what the
+            Start before the start at the <Link href="/cadet">Fire/EMS Cadets hub</Link> — what the
             academy asks of you, what an EMT class demands, and the free first steps. When
             the goal is the job itself, this door is the run;{" "}
-            <Link href="/profession/success">Set Yourself Up for Success</Link> is the map
+            <Link href="/profile/success">Set Yourself Up for Success</Link> is the map
             it walks.
           </p>
         </div>

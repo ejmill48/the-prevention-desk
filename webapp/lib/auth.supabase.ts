@@ -82,6 +82,7 @@ interface EntitlementRow {
   order_id: string | null;
   starts_at: string;
   expires_at: string | null;
+  edition_year?: number | null;
 }
 
 function toProfile(row: ProfileRow): Profile {
@@ -106,6 +107,7 @@ function toEntitlement(row: EntitlementRow): Entitlement {
     orderId: row.order_id,
     startsAt: row.starts_at,
     expiresAt: row.expires_at,
+    editionYear: row.edition_year === 2021 || row.edition_year === 2024 ? row.edition_year : null,
   };
 }
 

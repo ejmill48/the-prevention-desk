@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth";
 
 /**
@@ -22,17 +22,11 @@ export default function SprintWaitlistForm({ state }: { state: SprintListState }
   const { user } = useAuth();
   const [email, setEmail] = useState("");
 
-  // Prefill from the signed-in account whenever the auth user object
-  // changes (the old effect's trigger) — applied during render, so the
-  // prefill lands in the same commit as the auth state that carries it.
-  // Prefill only: the only-if-empty guard is unchanged.
-  const [seenUser, setSeenUser] = useState(user);
-  if (seenUser !== user) {
-    setSeenUser(user);
+  useEffect(() => {
     if (user?.email) {
       setEmail((current) => (current === "" ? user.email : current));
     }
-  }
+  }, [user]);
 
   if (state === "ok") {
     return (
@@ -56,7 +50,7 @@ export default function SprintWaitlistForm({ state }: { state: SprintListState }
         </p>
       )}
       <form method="post" action="/api/launch-list">
-        <input type="hidden" name="next" value="/products#sprint-waitlist" />
+        <input type="hidden" name="next" value="/store/department#sprint-waitlist" />
         <input type="hidden" name="source" value="sprint" />
         <div className="field">
           <label htmlFor="sprint-email">Email address</label>

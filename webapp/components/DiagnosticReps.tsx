@@ -80,10 +80,10 @@ export default function DiagnosticReps() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const times = useRef<Record<string, number>>({});
-  // The mount stamp is captured in a state initializer — the pure-render
-  // home for a clock read — and handed to the ref the handlers re-stamp.
-  const [mountMs] = useState(() => Date.now());
-  const visibleSince = useRef<number>(mountMs);
+  /* Mount-time seed via a state initializer (minted once), carried
+   * mutably by the ref thereafter — no impure call during render. */
+  const [mountNow] = useState(() => Date.now());
+  const visibleSince = useRef<number>(mountNow);
 
   const loadSet = useCallback(async (n: number) => {
     setBusy(true);

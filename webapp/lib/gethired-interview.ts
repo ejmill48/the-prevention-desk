@@ -30,7 +30,7 @@
  * ZERO questions with the open practice pool. Census taken Oct 19,
  * 2026 from:
  *   · files/site/interviews.html — 12 practice prompts
- *   · webapp/app/profession/success/interviews/page.tsx — the same
+ *   · webapp/app/profile/success/interviews/page.tsx — the same
  *     12 prompts (webapp rendering of the same pool, not 12 more)
  *   · files/app/*.html — 0 interview prompts found (door links only)
  * Distinct open-pool prompts censused: 12 (listed verbatim in
@@ -83,7 +83,6 @@ export interface InterviewQuestion {
  * full InterviewQuestion objects below so the bank stays readable in
  * the GH-3 pass (Eric reads prompts, not plumbing). */
 type Row = [string, string, string, ConsistencyAnchorKind[]];
-const A_CERT: ConsistencyAnchorKind[] = ["cert_claims", "dates"];
 const A_DEPT: ConsistencyAnchorKind[] = ["department"];
 const A_ALL: ConsistencyAnchorKind[] = ["cert_claims", "dates", "department"];
 const A_DATE: ConsistencyAnchorKind[] = ["dates"];
@@ -196,14 +195,26 @@ export function normalizePrompt(s: string): string {
 /* ------------------------------------------------------------------ */
 
 export interface PanelMember {
-  id: "chief" | "captain" | "hr_community";
+  id: "captain" | "hr_community";
   role: string;
   name: string;
   background: string;
   probeStyle: string;
 }
+/* PANEL COMPOSITION (A2 conform, Oct 31, 2026): the panel seats two
+ * raters — an operations captain and an HR/community member, the
+ * shape real boards take. There is deliberately NO chief seat: the
+ * chief's interview is a separate, later, UNSCORED selection over a
+ * small certified group (R&I's hiring-process brief, Oct 31, 2026),
+ * and it stands as its own stage on the candidate route (the
+ * Chief's interview room, lib/road-stages.ts) — not as a rater
+ * inside a scored board. The two callback lines the removed persona
+ * once voiced were reassigned by role: endings to the Captain,
+ * claim-checking to the HR / Community member, whose probe style
+ * that already is. Sessions stored before this conform keep the
+ * panel snapshot they were created with (parseSession reads the
+ * stored panel as data); new sessions draw this panel. */
 export const PANEL_MEMBERS: PanelMember[] = [
-  { id: "chief", role: "The Chief", name: "Chief Dana Whitfield", background: "A fictional chief officer who has sat on hiring panels for many cycles.", probeStyle: "Asks the values and community questions, then waits — the follow-up comes after the silence." },
   { id: "captain", role: "The Captain", name: "Captain Luis Ortega", background: "A fictional operations captain who works the floor the candidate hopes to join.", probeStyle: "Asks for the next sixty seconds, in order — sequence is the answer he listens for." },
   { id: "hr_community", role: "The HR / Community Member", name: "Priya Nair", background: "A fictional human-resources and community representative from outside the fire service.", probeStyle: "Checks claims against the packet and asks how a resident, not a firefighter, would hear the answer." },
 ];
@@ -216,9 +227,9 @@ export const PANEL_CALLBACK_TEMPLATES: Record<string, string> = {
   star_situation: "The Captain, before the next question: “In your {family} answer the Situation box was brief — set the scene first this time, then tell us your part.”",
   star_task: "The HR / Community member notes: “Your {family} answer left your Task unclear — name what was yours to do.”",
   star_action: "The Captain: “In {family}, the Action is where a panel learns what YOU did. Give us your steps, in order.”",
-  star_result: "The Chief: “Your {family} answer stopped before the Result. Panels score endings too — close the story.”",
+  star_result: "The Captain: “Your {family} answer stopped before the Result. Panels score endings too — close the story.”",
   anchors: "Priya Nair: “An anchor was left unselected on {family}. Role, setting, and timeframe are part of the instruction — set all three.”",
-  consistency: "The Chief: “One answer claimed something this run's record doesn't contain. The panel checks claims against the packet — claim only what the record holds.”",
+  consistency: "Priya Nair: “One answer claimed something this run's record doesn't contain. The panel checks claims against the packet — claim only what the record holds.”",
   complete: "The Captain: “That answer carried all four STAR parts with its anchors set. Keep that shape.”",
 };
 export function panelCallbackForResult(result: InterviewScoreResult, questions: InterviewQuestion[]): string {

@@ -210,7 +210,7 @@ export function isTranscriptState(raw: unknown): raw is TranscriptState {
   return raw === "corrected" || raw === "declined" || raw === "pending";
 }
 
-/* Coaching criteria — STAGED FOR ERIC'S PASS (D-OB-2, design §7.1) ---------- */
+/* Coaching criteria — D-OB-2 (design §7.1): the passed set operates ---------- */
 
 export interface CoachingBlockSpec {
   id: string;
@@ -232,13 +232,15 @@ export interface CoachingCriteria {
 }
 
 /**
- * The criteria as designed (§7.1), staged — NOT adopted. So practice
+ * The criteria as designed (§7.1) — the PROPOSED set, retained as
+ * the provenance source of the set Eric passed. So practice
  * coaching and the scored rubric can never diverge, the blocks are
  * the text interview's published blocks read off the corrected
  * transcript: STAR completeness · instruction compliance & anchors
- * · consistency with the member's own record. If Eric amends the
- * criteria at D-OB-2, the amended list replaces this constant in
- * the build of record; nothing coaches until he passes it.
+ * · consistency with the member's own record. Eric passed this set
+ * UNAMENDED at D-OB-2 (Oct 28, 2026); ACTIVE_COACHING_CRITERIA
+ * below installs it, referencing these very arrays — so the
+ * operating criteria and this source can never diverge either.
  */
 export const COACHING_CRITERIA_PROPOSED: CoachingCriteria = {
   version: "ob-criteria-proposed-1",
@@ -271,14 +273,27 @@ export const COACHING_CRITERIA_PROPOSED: CoachingCriteria = {
 };
 
 /**
- * The criteria the coaching engine may OPERATE on. Ships null:
- * D-OB-2 is Eric's reserved approval, unruled at build time, so no
- * member-reachable path can score a member against unapproved
- * criteria (seat Reservation 2). When D-OB-2 passes, the passed
- * criteria set is installed here (status "passed") and this
- * becomes non-null — that edit IS the activation act.
+ * The criteria the coaching engine may OPERATE on — THE PASSED
+ * SET, installed by the D-OB-2 activation act: Eric approved the
+ * criteria at the CEO seat on Oct 28, 2026, 00:32 EDT ("Approve
+ * the criteria — activate with N-2 attached"), and this edit is
+ * that approval executed. NOTE N-2 attaches to the approval of
+ * record: the consistency block's deterministic operation keys
+ * solely off anchorCount — thinner than its lookFor — and the
+ * approval was taken on the operation as built. The consistency
+ * cross-check against the member's wider career record is NOT
+ * authorized and remains UNBUILT: coaching operates on the
+ * member's corrected transcript alone. The blocks and the
+ * listen-for layer below are the proposed set's own arrays,
+ * verbatim — the approval was of that set; only the version and
+ * status change.
  */
-export const ACTIVE_COACHING_CRITERIA: CoachingCriteria | null = null;
+export const ACTIVE_COACHING_CRITERIA: CoachingCriteria = {
+  version: "ob-criteria-1",
+  status: "passed",
+  blocks: COACHING_CRITERIA_PROPOSED.blocks,
+  listenFor: COACHING_CRITERIA_PROPOSED.listenFor,
+};
 
 /**
  * FIXTURE criteria — rig proofs only. Identical in shape to the
@@ -317,7 +332,7 @@ export interface CoachingBlock {
 export interface Coaching {
   /** Printed on the block wherever it renders: coaching is AI
    *  commentary, labeled — never a verdict (charter C4 pattern). */
-  label: "AI coaching";
+  label: "Automated coaching";
   provider: string;
   criteriaVersion: string;
   generatedAt: string;

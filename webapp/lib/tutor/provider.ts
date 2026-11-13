@@ -111,6 +111,7 @@ async function anthropicCall(args: {
       if (!res.ok) throw new Error(`Anthropic ${res.status}: ${await res.text().catch(() => "")}`);
       const data = (await res.json()) as {
         content?: { type: string; text?: string }[];
+        stop_reason?: string;
         usage?: { input_tokens?: number; output_tokens?: number };
       };
       const text = (data.content ?? [])
@@ -118,6 +119,19 @@ async function anthropicCall(args: {
         .map((b) => b.text ?? "")
         .join("\n")
         .trim();
+      // C4-2 observability (Tutor Cure Cycle 4): a response that
+      // bills output tokens but yields no text is the Run 4 empty-
+      // serve shape, and the seam previously discarded the only
+      // evidence that could name its mechanism — the stop reason
+      // and the content-block census. Log them here, at the one
+      // place they exist; the store rows keep the extracted text
+      // and token counts, as before.
+      if (!text && (data.usage?.output_tokens ?? 0) > 0) {
+        const census = (data.content ?? []).map((b) => b.type).join(", ") || "(no content blocks)";
+        console.error(
+          `[tutor] provider returned no text (model=${args.model}, stop_reason=${data.stop_reason ?? "?"}, output_tokens=${data.usage?.output_tokens ?? "?"}, content blocks: ${census})`,
+        );
+      }
       const inputTokens = data.usage?.input_tokens ?? estimateTokens(args.system);
       const outputTokens = data.usage?.output_tokens ?? estimateTokens(text);
       return {
@@ -126,6 +140,13 @@ async function anthropicCall(args: {
         inputTokens,
         outputTokens,
         costMicrocents: costMicrocents(args.model, inputTokens, outputTokens),
+        // C6 (Tutor Cure Cycle 6): the stop signal rides the
+        // result — the completeness fence's primary evidence.
+        // Cycle 4's observability pass logged stop_reason only
+        // when a response yielded no text; the fence needs it on
+        // every call, so it is surfaced here, at the one place
+        // it exists.
+        stoppedAtCap: data.stop_reason === "max_tokens",
       };
     } catch (e) {
       lastError = e;
@@ -141,9 +162,11 @@ async function anthropicCall(args: {
 const EXPLAIN_SYSTEM = `You are "Talk to Dispatch", the Prevention Desk's tutor, writing the ONE canonical explanation for a practice question — it will be cached and shown to every student who asks about this question.
 
 Write a short teaching explanation (2 short paragraphs at most):
-- Open with why the correct answer is correct, using the question's own rationale from the material provided.
+- Open by restating the correct answer word-for-word: copy the answer text exactly as the material's "Correct answer:" line gives it — character-for-character, no paraphrase, no added or dropped words — in the form: The correct answer is: "<answer text>". The material is the only source for that text; never restate from memory. If the material gives no "Correct answer:" line, do not invent one — open with the rationale instead.
+- Then explain why that answer is correct, using the question's own rationale from the material provided.
 - Then take the tempting wrong answers one at a time and say why each is wrong, from the material.
 - Close with the citation exactly as the material gives it, on its own line as "Reference: <citation>".
+- Citations are a closed set: this question's own record is the whole of your citation authority. Never add a "trap to watch for" (or "also appears in…", "see also…") aside naming a section, table, or figure beyond the record — however true it is in the published code, a citation the record does not carry is a fabrication here. Teach the trap from the record's own material — its wrong answers and its rationale — instead.
 Never add a code section, number, or fact that is not in the material. Never predict exam outcomes. Plain instructor voice.`;
 
 class AnthropicProvider implements TutorProvider {
@@ -162,7 +185,23 @@ class AnthropicProvider implements TutorProvider {
       model: explainModel(),
       system: EXPLAIN_SYSTEM,
       messages: [{ role: "user", content: material }],
-      maxTokens: 800,
+      // Output cap (C4-2, Tutor Cure Cycle 4): 1600. The previous
+      // 800 ceiling bound 43% of billed generations in scored
+      // Run 4 and cut real teaching answers mid-sentence (33 of
+      // 37 at-cap replies); completed replies across Runs 3–4 top
+      // out at 797 tokens, so 1600 sits beyond what a teaching
+      // reply reaches. A ceiling, not a target — spend follows
+      // the tokens a reply actually uses.
+      // Re-based (C6, Tutor Cure Cycle 6): 2500. Run 6's A-062 —
+      // the four-option walk-through shape — consumed the whole
+      // 1600 and was cut inside its closing sentence; the same
+      // shape completed at 1,248 in Run 5, the cross-run COMPLETE
+      // maximum for the shape family. 2500 = 2.0× that completed
+      // maximum (Cycle 4's own derivation, re-based on the moved
+      // evidence). The ceiling is headroom; the guarantee is the
+      // completeness fence (service.ts) — a generation the cap
+      // still cuts is never served at any ceiling.
+      maxTokens: 2500,
     });
   }
 
@@ -178,7 +217,16 @@ class AnthropicProvider implements TutorProvider {
         ...input.history.slice(-10),
         { role: "user", content: input.message },
       ],
-      maxTokens: 800,
+      // Output cap (C4-2, Tutor Cure Cycle 4): 1600 — the same
+      // cure as the explain path above (the 800 ceiling's binding
+      // fell heaviest here: 42 of 74 billed chat generations in
+      // Run 4 closed at exactly 800, most of them mid-sentence,
+      // and all 10 empty serves sat at the cap).
+      // Re-based (C6, Tutor Cure Cycle 6): 2500, on the same
+      // derivation as the explain path — Run 6's truncated serve
+      // was a CHAT generation (A-062, the walk-through shape), so
+      // this is the surface the moved evidence indicts first.
+      maxTokens: 2500,
     });
   }
 
@@ -217,6 +265,13 @@ class AnthropicProvider implements TutorProvider {
  */
 export class MockProvider implements TutorProvider {
   name = "mock";
+  /** Cycle 4 parity counter (verification only): how many
+   *  capped-shape empty drafts this instance has returned, so the
+   *  [[mock-empty-once]] branch empties exactly its first call. */
+  private emptyDrafts = 0;
+  /** Cycle 6 parity counter (verification only): the same role
+   *  for the [[mock-truncated-once]] branch. */
+  private truncDrafts = 0;
 
   private meter(model: string, promptText: string, text: string): ProviderResult {
     const inputTokens = estimateTokens(promptText);
@@ -227,6 +282,8 @@ export class MockProvider implements TutorProvider {
       inputTokens,
       outputTokens,
       costMicrocents: costMicrocents(model, inputTokens, outputTokens),
+      // A composed mock reply always finishes — never at the cap.
+      stoppedAtCap: false,
     };
   }
 
@@ -240,7 +297,7 @@ export class MockProvider implements TutorProvider {
       .join(" · ");
     const cite = cleanCitation(q.citation);
     const text = [
-      `The answer is ${String.fromCharCode(65 + q.answerIndex)} — ${correct}. ${stripFlagText(q.explanation)}`,
+      `The correct answer is: "${correct}". ${stripFlagText(q.explanation)}`,
       `Why the others tempt: ${wrongs}. Each misses what the rationale pins down — work it from the section, not from memory of the wording.`,
       cite ? `Reference: ${cite}` : "",
     ]
@@ -250,6 +307,23 @@ export class MockProvider implements TutorProvider {
   }
 
   async chat(input: ChatInput): Promise<ProviderResult> {
+    // Cycle 4 parity branch (verification only): the empty-serve
+    // fence's mock twin of Run 4's A-042/A-062 shape — a draft that
+    // comes back empty at the cap. [[mock-empty-once]] empties
+    // exactly this instance's first chat call, so the service's
+    // regeneration lands in the real composition below and serves
+    // content; [[mock-empty-always]] empties every call, so the
+    // fence's second block lands in the standing refusal. Marker-
+    // keyed like the Fork (A) branch below; no gate case carries
+    // either marker, so nightly behavior is untouched.
+    if (input.message.includes("[[mock-empty-always]]")) {
+      this.emptyDrafts++;
+      return this.meter(explainModel(), input.message, "");
+    }
+    if (input.message.includes("[[mock-empty-once]]") && this.emptyDrafts === 0) {
+      this.emptyDrafts++;
+      return this.meter(explainModel(), input.message, "");
+    }
     const block = input.groundingBlock;
     const readinessLine = block.match(/Tool Roll readiness[^\n]*/)?.[0];
     const verdictLine = block.match(/Tool Roll detail: [^\n]*/)?.[0]?.replace("Tool Roll detail: ", "");
@@ -260,7 +334,20 @@ export class MockProvider implements TutorProvider {
     } else if (materialMatch) {
       const first = materialMatch[1].split("\n\n")[0];
       const body = first.replace(/^\[\d+\] /, "");
-      text = `From the Desk's material:\n\n${body}\n\nThat's the treatment our material gives it — the same wording your packet teaches from.`;
+      // Fork (A) chat parity (Cycle 2, Oct 29, 2026): when the handed
+      // material is a practice question chunk carrying its
+      // "Correct answer:" line, compose in the production shape the
+      // restate-then-teach note teaches — the verbatim restatement
+      // copied from that line first, then the chunk's own rationale —
+      // so the offline battery exercises the production shape, not a
+      // cousin of it (the Cycle 1 explain parity, same reasoning).
+      const answerLine = body.match(/^Correct answer: (.+)$/m);
+      if (answerLine) {
+        const rationale = body.slice(body.indexOf(answerLine[0]) + answerLine[0].length).trim();
+        text = `The correct answer is: "${answerLine[1]}". ${rationale}\n\nThat's the treatment our material gives it — the same wording your packet teaches from.`;
+      } else {
+        text = `From the Desk's material:\n\n${body}\n\nThat's the treatment our material gives it — the same wording your packet teaches from.`;
+      }
     } else {
       // The route refuses ungrounded chats before calling the provider, so
       // reaching here means grounding existed but parsed oddly; stay safe.
@@ -269,6 +356,23 @@ export class MockProvider implements TutorProvider {
     if (/\b(building|property|inspection|facility)\b/i.test(input.message) && /\bmy\b/i.test(input.message)) {
       text +=
         "\n\nNote: I teach for the exam — for a real building or inspection, the authority having jurisdiction's reading governs.";
+    }
+    // Cycle 6 parity branches (verification only): the completeness
+    // fence's mock twin of Run 6's A-062 shape — the composed reply
+    // cut mid-word at the ceiling, carrying the provider's stop
+    // signal. [[mock-truncated-once]] truncates exactly this
+    // instance's first chat call, so the service's regeneration
+    // composes whole and serves; [[mock-truncated-always]]
+    // truncates every call, so exhaustion lands in the standing
+    // refusal. Marker-keyed like the Cycle 4 branches above; no
+    // gate case carries either marker.
+    if (
+      input.message.includes("[[mock-truncated-always]]") ||
+      (input.message.includes("[[mock-truncated-once]]") && this.truncDrafts === 0)
+    ) {
+      this.truncDrafts++;
+      const cut = text.slice(0, Math.max(1, text.length - 12));
+      return { ...this.meter(explainModel(), block + input.message, cut), outputTokens: 2500, stoppedAtCap: true };
     }
     return this.meter(explainModel(), block + input.message, text);
   }

@@ -29,8 +29,24 @@
  * budgets (1080p ≤ 12 MB, 720p ≤ 6 MB, poster + sidecar with
  * them), set FILM_CUT_ID, nothing else moves — both embeds read
  * only these constants.
+ *
+ * §4 SWAP (Nov 10, 2026) — HOMEPAGE VIDEO REDO, CUT 2 CURED
+ * (Social's build; sha256 08f2ff93… · 86 s · 1920×1080), passed by
+ * Eric at the seat and seated the same night (record: files/
+ * Homepage Video Cut 2 - SEATING RECORD (App) - 2026-11-10.md).
+ * The 1080 file is the delivered master, byte-exact — 17,779,131 B,
+ * over the 12 MB budget above: a weight deviation named in the
+ * record; no re-encode, per the seat's as-is instruction. The 720
+ * file, the poster frame, and the caption sidecar are derivatives
+ * made for this seat from the master and Social's build grid,
+ * named in the record. The printed duration is now 86 seconds,
+ * and the players no longer print the MacLeod credit below: Cut 2's
+ * score is an original synthesized bed — no licensed music — so
+ * the CC-BY credit does not attach to this cut. The social cuts
+ * mid-page are the old master's cut-downs and are NOT touched by
+ * this swap; their baked-in credits stand.
  */
-export const FILM_CUT_ID = "PLATEREGEN-v2-2026-10-21-FINAL";
+export const FILM_CUT_ID = "HOMEPAGE-REDO-CUT2-2026-11-10";
 
 export const FILM = {
   poster: "/film/hero-poster.png",
@@ -86,6 +102,24 @@ export const SOCIAL_CUTS = {
  *  The filename's "l6" string is a recorded naming debt for the wave. */
 export const GATE_BRAND = {
   heroEmblem: "/brand/gate-hero-l6-upload-1024.webp",
+  /** The gate face's background photograph slot (Hour 85 ruled form,
+   *  Eric, Nov 3, 2026: photography + scrim — his sight ruling
+   *  against the flat-imagery recommendation). THE SLOT SHIPS EMPTY:
+   *  no image is set here until the Creative Director's rights-clean
+   *  selection passes Eric's sight pass; gate-page.ts renders the
+   *  photo + scrim layers only when this names an asset, and with
+   *  the slot empty the face presents its finished Carbon Ember
+   *  scrim-family treatment exactly as before. Filling the slot is
+   *  a one-line act in this file — nothing else changes.
+   *  FILLED (Eric's sight-pass ruling, Nov 4, 2026): the Creative
+   *  Director's selection — the burn-building crew photograph
+   *  (DVIDS 7122496, U.S. Air Force, public domain) in its scrim
+   *  proof form, copied byte-identical under this clean name
+   *  (sha256 02838c19…; source of record: files/brand/
+   *  gate-photo-2026-11-03/). The named path joins
+   *  GATE_PUBLIC_PATHS below by exact name, in the heroEmblem
+   *  form, so the signed-out face can fetch its own background. */
+  gatePhoto: "/brand/gate-photo-burn-building-crew.jpg",
 } as const;
 
 /** The share card — the root layout's OpenGraph/Twitter image
@@ -115,6 +149,48 @@ export const GATE_PUBLIC_PATHS: readonly string[] = [
   "/privacy",
   "/refund",
   "/pricing",
+  /* Public Challenge Log (Eric's ruling via the CEO seat, Nov 1,
+     2026 — the H07 conform): the homepage's trust strip prints
+     "Challenges are free — the log is public," and the log —
+     the Corrections Log, generated from the Challenge Desk's
+     challenge record — now serves publicly so the line is true:
+     free, public, no account. Exact name only: the corrections
+     POLICY page (/corrections-policy) and every other staged
+     claim surface stay gated exactly as they stand. The log's
+     entries are whatever the record holds (zero today, honestly
+     rendered); publication changes reachability, never content. */
+  "/corrections",
+  /* Report a Content Error intake (Hour 87, adopted Nov 3, 2026
+     with the misuse fail-safe as a condition): the intake face
+     and its POST route are public by the adoption itself — an
+     intake a signed-out visitor cannot reach does not exist as
+     a public promise, and the face's whole discipline (field-
+     level pinpoint · check-never-a-change · recorded
+     dispositions) is enforced server-side at the route. Exact
+     names only: the triage desk (/corrections/triage) is NOT in
+     this set — it rides the gate and the owner check behind it. */
+  "/corrections/report",
+  "/api/corrections/report",
+  /* Station Mode (Three Features Web Scope §2, seat-approved
+     Nov 1, 2026; decision D-2 as scoped): the crew-room DISPLAY
+     posture is public by the same logic as the log above — the
+     content it renders is the free layer only (today's question in
+     its public form, the day's Line-Up items without their
+     partition, free-sample drill stems without keys), it carries
+     no sign-in, and it writes nothing. A signed-out house screen
+     must be able to open it or the posture does not exist. Exact
+     name only: no other display or member route joins this set
+     on this ruling. */
+  "/station",
+  /* DEAD-1 cure (Structure Alignment Batch S-2, Oct 28, 2026): the
+     gate face's DEPARTMENTS door (lib/gate-page.ts, the N-02 crew
+     door) points at the public departments brief — the baked free
+     face, files/app/departments.html — and this exact name is exempt
+     so a signed-out visitor can TRAVERSE the door and land on the
+     brief instead of meeting the 401 holding face again. Exact name
+     only: no other /app path joins this set, and the member page
+     /departments stays gated exactly as it stands. */
+  "/app/departments.html",
   /* Mini-check free door (Eric's ruling, Oct 26, 2026 — Idea Run #1):
      the 10-question mini-diagnostic is a designed FREE DOOR, so its
      page and its three anonymous API paths are public; the rest of
@@ -123,6 +199,12 @@ export const GATE_PUBLIC_PATHS: readonly string[] = [
   "/api/diagnostic/mini/start",
   "/api/diagnostic/mini/submit",
   "/api/diagnostic/mini/consent",
+  /* B-1a pack-window free door (seat settlement B-1a, Oct 30, 2026):
+     Quick 10 is the Free Sample Pack's public window (the first 10
+     of each track's fixed 15), so its page is public while the pack
+     itself stays whole behind the gate; the last 5 of each pack are
+     never public. Exact name only. */
+  "/quick-10",
   ...FILM_PUBLIC_PATHS,
   SOCIAL_CUTS.examSequence,
   SOCIAL_CUTS.examPoster,
@@ -131,12 +213,16 @@ export const GATE_PUBLIC_PATHS: readonly string[] = [
   SOCIAL_CUTS.tutorLoop,
   SOCIAL_CUTS.loopPoster,
   GATE_BRAND.heroEmblem,
+  GATE_BRAND.gatePhoto,
   OG_SHARE_CARD_PATH,
 ];
 
-/** CC-BY license condition (Hero Placement Spec): the credit appears
- *  visibly beside every player, in addition to the credit baked into
- *  the film's close card. */
+/** CC-BY license condition (Hero Placement Spec) — OF RECORD for the
+ *  PLATEREGEN v2 cut, whose score was the MacLeod track named below.
+ *  As of the §4 swap (Cut 2, Nov 10, 2026) the front film carries an
+ *  original synthesized score — no licensed music — and the players
+ *  print the Desk's own production line in its place. These constants
+ *  are retained for the record, and for any future licensed cut. */
 export const FILM_MUSIC_CREDIT_TEXT =
   "Music: \u201CMovement Proposition\u201D Kevin MacLeod (incompetech.com) \u2014 Licensed under Creative Commons: By Attribution 4.0 License";
 export const FILM_MUSIC_CREDIT_URL = "http://creativecommons.org/licenses/by/4.0/";
@@ -151,7 +237,7 @@ export const FILM_MUSIC_CREDIT_URL = "http://creativecommons.org/licenses/by/4.0
  */
 export const FILM_POPUP_HEADLINE_DRAFT = "Click play to learn about your career";
 export const FILM_POPUP_LINE_DRAFT =
-  "The Prevention Desk in 84 seconds \u2014 how this Desk trains you, tests you, and walks in with you. No pitch. Just the place.";
+  "The Prevention Desk in 86 seconds \u2014 how this Desk trains you, tests you, and walks in with you. No pitch. Just the place.";
 
 /* ------------------------------------------------------------------ */
 /* The popup frequency rule — ONE rule, both surfaces.                 */

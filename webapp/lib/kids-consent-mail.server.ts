@@ -9,7 +9,9 @@ import { supabaseConfigured } from "./auth.supabase";
  * THE ESTATE FACT this seam is shaped by: no outbound mail sender
  * exists in the estate today — the launch-list route states it in
  * its own header ("no sender exists until the launch sitting wires
- * Postmark"). So this seam has exactly two honest modes:
+ * the provider of record — Resend, free tier; seat decision Nov 1,
+ * 2026 — Postmark was a planned line, never bought"). So this seam
+ * has exactly two honest modes:
  *
  *  · DEV (Supabase not configured): the message is appended, whole,
  *    to the dev mail capture — `.devdb-kids-consent-mail.json`
@@ -24,7 +26,7 @@ import { supabaseConfigured } from "./auth.supabase";
  *    the message id as the pending record's evidence pointer with
  *    the unsent state visible in the record's own trail. Nothing
  *    is silently dropped and nothing pretends to have been sent.
- *    Wiring a real sender (Postmark, at the launch sitting) is a
+ *    Wiring a real sender (Resend, at the launch sitting) is a
  *    one-function change inside this file; the consent machinery
  *    neither knows nor cares which transport sits behind it.
  *

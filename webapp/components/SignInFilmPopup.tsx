@@ -30,6 +30,16 @@
  * Corner routes (a popup never floats over crisis resources),
  * following the HoverTutor standard. Renders nothing until auth is
  * ready, so no visitor ever sees the wrong face flash.
+ *
+ * RIDER 1 (seat ruling, Oct 28, 2026, DELEGATED ⚑): RUN FACES are
+ * also suppressed — see isRunFacePath below. A member mid-run should
+ * never have to dismiss anything to answer. Suppression on a run
+ * face neither presents the popup nor consumes it: no memory entry
+ * is written there, so the once-per-member-per-device presentation
+ * stays pending and fires on the member's next eligible (non-run)
+ * face, exactly as designed there. (The F-J2-1 diagnosis proved the
+ * presented overlay intercepts coordinate presses over a resumed
+ * Exam System run in fresh profiles.)
  */
 
 import { useEffect, useRef, useState } from "react";
@@ -38,8 +48,6 @@ import { useAuth } from "@/lib/auth";
 import { isCornerPath } from "@/lib/corner";
 import {
   FILM,
-  FILM_MUSIC_CREDIT_TEXT,
-  FILM_MUSIC_CREDIT_URL,
   FILM_POPUP_HEADLINE_DRAFT,
   FILM_POPUP_LINE_DRAFT,
   FILM_POPUP_MEMORY_KEY,
@@ -54,6 +62,50 @@ const AUTH_ROUTES = ["/login", "/signup", "/forgot-password", "/reset-password",
 function isAuthRoute(pathname: string | null): boolean {
   if (!pathname) return false;
   return AUTH_ROUTES.some((r) => pathname === r || pathname.startsWith(r + "/"));
+}
+
+/**
+ * RIDER 1 — the RUN-FACE route class (censused first-hand from the
+ * app tree, Oct 28, 2026): every face where an in-progress,
+ * answer-bearing run renders — the QuizEngine faces, the IbcQuiz
+ * faces, and the named Runner faces. One predicate, here at the
+ * presentation site; no per-face flags anywhere.
+ *
+ * IN the class:
+ *  - /practice/[cert] — the sample run (QuizEngine)
+ *  - /practice/[cert]/system — the Exam System run (QuizEngine)
+ *  - /practice/[cert]/sim — the Timed Run (QuizEngine)
+ *  - /practice/[cert]/cite — the Code-Lookup Timed Run (QuizEngine)
+ *  - /practice/[cert]/ibc/quiz/[section] — IbcQuiz
+ *  - /practice/[cert]/ibc/test — IbcQuiz
+ *  - /why-rounds — the Why Round run (QuizEngine)
+ *  - /diagnostic — the Diagnostic run (DiagnosticRunner)
+ *  - /diagnostic/mini — the Mini-Check run (MiniDiagnostic)
+ *  - /diagnostic/reps — the diagnostic reps run (DiagnosticReps)
+ *  - /inspection/[scenario] — the Inspection run (InspectionRunner)
+ *
+ * Censused and NOT in the class (no answer-bearing run renders):
+ * /practice/[cert]/sim/taste (static taste face), …/worked (worked
+ * sample reading), …/study-plan (planner), …/ibc (module landing),
+ * …/ibc/read/[section] (reading), …/ibc/flashcards and /flashcards
+ * (self-paced card players), /diagnostic/orientation* (orientation
+ * faces). The film presents on those exactly as before.
+ */
+function isRunFacePath(pathname: string | null): boolean {
+  if (!pathname) return false;
+  if (pathname === "/why-rounds") return true;
+  if (pathname === "/diagnostic" || pathname === "/diagnostic/mini" || pathname === "/diagnostic/reps") return true;
+  if (pathname.startsWith("/inspection/")) return true;
+  const seg = pathname.split("/").filter(Boolean);
+  if (seg[0] !== "practice" || !seg[1]) return false;
+  // /practice/[cert] — the sample run itself.
+  if (seg.length === 2) return true;
+  // /practice/[cert]/system · /sim · /cite — the QuizEngine runs.
+  if (seg.length === 3) return seg[2] === "system" || seg[2] === "sim" || seg[2] === "cite";
+  // /practice/[cert]/ibc/test · /ibc/quiz/[section] — the IbcQuiz runs.
+  if (seg[2] === "ibc" && seg[3] === "test") return true;
+  if (seg[2] === "ibc" && seg[3] === "quiz" && !!seg[4]) return true;
+  return false;
 }
 
 function readMemory() {
@@ -117,7 +169,7 @@ export default function SignInFilmPopup() {
   const decidedRef = useRef(false);
   const closeRef = useRef<HTMLButtonElement>(null);
 
-  const suppressed = isCornerPath(pathname) || isAuthRoute(pathname);
+  const suppressed = isCornerPath(pathname) || isAuthRoute(pathname) || isRunFacePath(pathname);
   const email = user?.email ?? null;
 
   useEffect(() => {
@@ -144,10 +196,11 @@ export default function SignInFilmPopup() {
   // overlay carries pointer-events: none (see the render below), so
   // input in the mount window reaches the page it was aimed at.
   useEffect(() => {
-    // The close-side reset (fadedIn/armed back to false) lives in
-    // dismiss() — the only path that closes the popup — so this effect
-    // carries only the presentation sequence.
-    if (!open) return;
+    if (!open) {
+      setFadedIn(false);
+      setArmed(false);
+      return;
+    }
     let raf2 = 0;
     let fallback: ReturnType<typeof setTimeout> | undefined;
     const raf1 = requestAnimationFrame(() => {
@@ -181,11 +234,6 @@ export default function SignInFilmPopup() {
   function dismiss() {
     writeState(email as string, "dismissed");
     setOpen(false);
-    // The next presentation starts unfaded and unarmed. The overlay
-    // unmounts on this same commit, so resetting here — rather than in
-    // an effect watching `open` — is invisible at close and exact.
-    setFadedIn(false);
-    setArmed(false);
   }
 
   return (
@@ -252,7 +300,7 @@ export default function SignInFilmPopup() {
           <button
             type="button"
             onClick={() => setPlaying(true)}
-            aria-label="Play the film — The Prevention Desk in 84 seconds"
+            aria-label="Play the film — The Prevention Desk in 86 seconds"
             style={{
               display: "block",
               position: "relative",
@@ -296,17 +344,14 @@ export default function SignInFilmPopup() {
                   boxShadow: "0 8px 24px rgba(13,14,17,.45)",
                 }}
               >
-                ▶ Play the film · 84 seconds
+                ▶ Play the film · 86 seconds
               </span>
             </span>
           </button>
         )}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginTop: 12, flexWrap: "wrap" }}>
           <p style={{ fontSize: ".78rem", color: "#68727e", margin: 0, maxWidth: 400 }}>
-            {FILM_MUSIC_CREDIT_TEXT} —{" "}
-            <a href={FILM_MUSIC_CREDIT_URL} style={{ color: "#68727e" }}>
-              creativecommons.org/licenses/by/4.0
-            </a>
+            Original score and narration, produced for The Prevention Desk.
           </p>
           <button
             type="button"

@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { isCertSlug } from "@/lib/certs";
-import { gradeAttempt } from "@/lib/grading";
-import { getServerAccess } from "@/lib/entitlements.server";
+import { gradeAttempt, gradeClassC1PretestAttempt, gradeDriverOperatorAttempt, gradeHazmatAttempt } from "@/lib/grading";
+import { hasTrainingDivisionMembership } from "@/lib/entitlements";
+import { isHazmatDesk } from "@/lib/questions";
+import { entitlementsDegradedResponse, getServerAccess } from "@/lib/entitlements.server";
 import { recordAttempt } from "@/lib/attempts.server";
 import { recordPilotResponses } from "@/lib/pilot-stats.server";
 import { durationFromDwell } from "@/lib/memberdata";
@@ -26,6 +28,27 @@ import type { AnswerInput, GradeResult } from "@/lib/types";
  *
  * POST { cert, mode: "sample" | "system" | "sim",
  *        answers: [{ questionId, chosen }] }
+ * HazMat practice mode (Q-4 corpus load, Oct 29, 2026) rides the same
+ * seam with its own payload, like Inspection below:
+ *        POST { mode: "hazmat", desk: "hazmat-awareness" |
+ *               "hazmat-operations", answers: [{ questionId, chosen }] }
+ * Driver/Operator practice mode (D/O Served-Draw Cure, Nov 1, 2026)
+ * rides the same seam in the HazMat shape — one desk, no desk field:
+ *        POST { mode: "driver-operator",
+ *               answers: [{ questionId, chosen }] }
+ * Class C-1 pre-test mode (Lesson Flow Step 2, Nov 9, 2026)
+ * rides the same seam in the HazMat shape:
+ *        POST { mode: "class-c1-pretest",
+ *               answers: [{ questionId, chosen }] }
+ * The class face is Training Division content, so the branch's
+ * access rule is the face's own: signed-out → 401, signed in
+ * without the Training Division membership → 403. Grading
+ * fences to the submitted draw inside the C-1 population
+ * (lib/grading.ts gradeClassC1PretestAttempt).
+ * The HazMat banks are member-free content with no products: the
+ * branch's access rule is a signed-in member (signed-out → 401, the
+ * inspection precedent), and grading fences to the submitted draw, so
+ * keys return only for items the member actually attempted.
  * Inspection mode (Walk the Inspection, Oct 27, 2026) rides the same
  * seam with its own payload:
  *        POST { cert: "fi1", mode: "inspection", scenarioId,
@@ -49,14 +72,121 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
   }
 
-  const { cert, mode, answers, dwell, submissionId, scenarioId } = (body ?? {}) as {
+  const { cert, mode, answers, dwell, submissionId, scenarioId, desk } = (body ?? {}) as {
     cert?: unknown;
     mode?: unknown;
     answers?: unknown;
     dwell?: unknown;
     submissionId?: unknown;
     scenarioId?: unknown;
+    desk?: unknown;
   };
+
+  /* HazMat practice branch (Q-4, Oct 29, 2026). Its own payload, its
+   * own access rule, its own engine — it shares this seam and the
+   * access read with the bank modes, and nothing else: the HazMat
+   * desks are not CertSlugs, no HazMat entitlement exists (there are
+   * no HazMat products), and the attempts store is CertSlug-typed, so
+   * a HazMat practice grade is returned, never recorded there. Access:
+   * a signed-in member — signed-out → 401 (the inspection precedent:
+   * member-only by construction). Grading fences to the submitted
+   * draw (lib/grading.ts gradeHazmatAttempt), so this route hands
+   * back keys only for items the member actually attempted — never
+   * the bank. */
+  if (mode === "hazmat") {
+    if (typeof desk !== "string" || !isHazmatDesk(desk)) {
+      return NextResponse.json({ error: "Unknown HazMat desk." }, { status: 400 });
+    }
+    if (!Array.isArray(answers)) {
+      return NextResponse.json({ error: "answers must be an array." }, { status: 400 });
+    }
+    if (answers.length > 200) {
+      return NextResponse.json({ error: "Too many answers." }, { status: 400 });
+    }
+    const access = await getServerAccess();
+    if (!access.user) {
+      return NextResponse.json(
+        { error: "HazMat practice is for members — join free to practice." },
+        { status: 401 },
+      );
+    }
+    const degraded = entitlementsDegradedResponse(access);
+    if (degraded) return degraded;
+    const clean = answers
+      .map((a) => sanitizeAnswerInput(a))
+      .filter((a): a is AnswerInput => a !== null);
+    return NextResponse.json(gradeHazmatAttempt(desk, clean));
+  }
+
+  /* Driver/Operator practice branch (D/O Served-Draw Cure, Nov 1,
+   * 2026). The HazMat branch's shape, for the same reason: the D/O
+   * desk is not a CertSlug, no D/O entitlement exists (there are no
+   * D/O products — products are a separate ruled act), and the
+   * attempts store is CertSlug-typed, so a D/O practice grade is
+   * returned, never recorded there. Access: a signed-in member —
+   * signed-out → 401 (the HazMat precedent: member-only by
+   * construction). Grading fences to the submitted draw
+   * (lib/grading.ts gradeDriverOperatorAttempt), so this route hands
+   * back keys only for items the member actually attempted — never
+   * the bank. */
+  if (mode === "driver-operator") {
+    if (!Array.isArray(answers)) {
+      return NextResponse.json({ error: "answers must be an array." }, { status: 400 });
+    }
+    if (answers.length > 200) {
+      return NextResponse.json({ error: "Too many answers." }, { status: 400 });
+    }
+    const access = await getServerAccess();
+    if (!access.user) {
+      return NextResponse.json(
+        { error: "Driver/Operator practice is for members — join free to practice." },
+        { status: 401 },
+      );
+    }
+    const degraded = entitlementsDegradedResponse(access);
+    if (degraded) return degraded;
+    const clean = answers
+      .map((a) => sanitizeAnswerInput(a))
+      .filter((a): a is AnswerInput => a !== null);
+    return NextResponse.json(gradeDriverOperatorAttempt(clean));
+  }
+
+  /* Class C-1 pre-test branch (Lesson Flow Step 2, Nov 9, 2026).
+   * The HazMat branch's shape, with the class face's own access
+   * rule: the face serves only to a Training Division member,
+   * so the grade does too — signed-out → 401, signed in without
+   * the membership → 403. The pre-test is a formative baseline
+   * (a mirror, not a gate), so the grade is returned, never
+   * recorded in the CertSlug-typed attempts store. Grading
+   * fences to the submitted draw inside the C-1 population, so
+   * keys return only for items the member actually attempted. */
+  if (mode === "class-c1-pretest") {
+    if (!Array.isArray(answers)) {
+      return NextResponse.json({ error: "answers must be an array." }, { status: 400 });
+    }
+    if (answers.length > 200) {
+      return NextResponse.json({ error: "Too many answers." }, { status: 400 });
+    }
+    const access = await getServerAccess();
+    if (!access.user) {
+      return NextResponse.json(
+        { error: "Class C-1 is Training Division content — sign in to run its pre-test." },
+        { status: 401 },
+      );
+    }
+    const degraded = entitlementsDegradedResponse(access);
+    if (degraded) return degraded;
+    if (!hasTrainingDivisionMembership(access.entitlements)) {
+      return NextResponse.json(
+        { error: "Class C-1 is Training Division content — the membership carries the classes." },
+        { status: 403 },
+      );
+    }
+    const clean = answers
+      .map((a) => sanitizeAnswerInput(a))
+      .filter((a): a is AnswerInput => a !== null);
+    return NextResponse.json(gradeClassC1PretestAttempt(clean));
+  }
 
   if (typeof cert !== "string" || !isCertSlug(cert)) {
     return NextResponse.json({ error: "Unknown certification." }, { status: 400 });
@@ -104,6 +234,8 @@ export async function POST(request: Request) {
         { status: 401 },
       );
     }
+    const degraded = entitlementsDegradedResponse(access);
+    if (degraded) return degraded;
     if (!access.canInspection(scenario.accessTier)) {
       return NextResponse.json(
         { error: "This scenario requires PLUS or an inspector packet." },
@@ -234,6 +366,8 @@ export async function POST(request: Request) {
   if (mode === "system" || mode === "sim" || mode === "cite") {
     // The cite drill rides the Timed Runs' PLUS gate (canSim) — it is
     // a Timed Runs family surface, not an Exam System surface.
+    const degraded = entitlementsDegradedResponse(access);
+    if (degraded) return degraded;
     const allowed = mode === "system" ? access.canSystem(cert) : access.canSim();
     if (!allowed) {
       return NextResponse.json(
@@ -310,7 +444,8 @@ export async function POST(request: Request) {
   // The inspection mode returned in its branch above, so the mode
   // reaching the bank grader is always a bank mode.
   let result =
-    recordedResult ?? gradeAttempt(cert, mode as Parameters<typeof gradeAttempt>[1], effectiveAnswers);
+    recordedResult ??
+    gradeAttempt(cert, mode as Parameters<typeof gradeAttempt>[1], effectiveAnswers, access.editionYearFor(cert));
   // Persist for the signed-in user (anonymous sample grading stays
   // unpersisted — there is no one to attach the row to). Best-effort:
   // recordAttempt logs its own failures and never throws, so the grade

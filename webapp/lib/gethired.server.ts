@@ -377,10 +377,26 @@ export interface CreateRunInput {
   status?: GhRunStatus;
 }
 
+/** createRun's outcome, discriminated so the draw route can tell the
+ *  truth about WHY a draw did not land. "conflict" is ONLY the
+ *  one-live-run rule refusing (dev: the store's held-slot null, which
+ *  is the only null that mutation returns; production: the partial
+ *  unique index's 23505) — the one case where "a run may already be
+ *  in progress" is a fact. Every other failure is "failed", and the
+ *  route must never dress it as a live run. (Cure of Oct 30, 2026:
+ *  production's runs table predated the claim columns, every insert
+ *  failed 42703, and the old single-null return let the route print
+ *  the in-progress sentence for a schema fault — QA's Career walk
+ *  hit it 3/3 on a clean account with zero runs in the table.) */
+export type CreateRunOutcome =
+  | { kind: "created"; run: GhRunRecord }
+  | { kind: "conflict" }
+  | { kind: "failed" };
+
 export async function createRun(
   user: SessionUser,
   input: CreateRunInput,
-): Promise<GhRunRecord | null> {
+): Promise<CreateRunOutcome> {
   const now = new Date().toISOString();
   const record: GhRunRecord = {
     id: newId("ghrun"),
@@ -398,12 +414,13 @@ export async function createRun(
       // The dev store enforces the one-live-run rule inside its own
       // mutation (same predicate as 0018's partial unique index) and
       // returns null when the slot is held — a held slot is a refusal,
-      // never a second live run.
-      return new DevFileStore().createGetHiredRun(record);
+      // never a second live run, and it is the ONLY null returned.
+      const created = await new DevFileStore().createGetHiredRun(record);
+      return created ? { kind: "created", run: created } : { kind: "conflict" };
     }
     if (!supabaseAdminConfigured()) {
       noAdmin("run create");
-      return null;
+      return { kind: "failed" };
     }
     const { data, error } = await supabaseAdmin()
       .from("career_get_hired_runs")
@@ -412,14 +429,21 @@ export async function createRun(
       .single();
     if (error) {
       // A 23505 here is the partial unique index doing its job (a live
-      // run already exists) — a refusal the route renders, not a fault.
-      console.error(`[gethired] run create refused/failed for ${user.id}: ${error.message}`);
-      return null;
+      // run already exists) — a refusal the route renders as such.
+      // Anything else is a plain failure, logged WITH its code so the
+      // next schema/transport fault is diagnosable from the log
+      // alone, never from a member's screenshot.
+      if (error.code === "23505") {
+        console.error(`[gethired] run create refused (one live run) for ${user.id}: ${error.message}`);
+        return { kind: "conflict" };
+      }
+      console.error(`[gethired] run create failed for ${user.id} [${error.code || "no-code"}]: ${error.message}`);
+      return { kind: "failed" };
     }
-    return runFromRow(data as Row, user.id);
+    return { kind: "created", run: runFromRow(data as Row, user.id) };
   } catch (e) {
     failLog("run create", user.id, e);
-    return null;
+    return { kind: "failed" };
   }
 }
 

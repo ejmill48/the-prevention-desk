@@ -10,8 +10,7 @@ import { CERT_ORDER } from "@/lib/certs";
 import { buildLibraryCatalog } from "@/lib/library";
 import { domainsFor } from "@/lib/questions";
 import { getServerAccess } from "@/lib/entitlements.server";
-import { fenceInputsForUser } from "@/lib/store.server";
-import { ensureIssuedCodeFor } from "@/lib/discount-codes.server";
+import { EntitlementsDegradedGate } from "@/components/EntitlementsDegradedNotice";
 import glossary from "@/data/glossary.json";
 import type { CertSlug } from "@/lib/types";
 
@@ -48,6 +47,12 @@ export default function LibraryPage() {
         searchable place. Licensed to you alone, for your study alone: it opens here, in your
         account, and nowhere else.
       </p>
+      {/* QA-42 cure (Oct 27, 2026): the degraded posture rides above
+          every shelf — when the entitlement read fails, the member
+          sees this notice instead of an apparently empty library. */}
+      <Suspense fallback={null}>
+        <EntitlementsDegradedGate />
+      </Suspense>
       {/* Next-Rep Rail (Block 4 mount): library surface — the engine
           restricts it to LADDER forms + free reps (R-7a). */}
       <NextRepRail surface="library" />
@@ -55,14 +60,6 @@ export default function LibraryPage() {
           their surface's identity, not bare loading lines. */}
       <Suspense fallback={<LoadingShape shape="library" note="Stand by — loading your library…" />}>
         <LibraryClient items={items} />
-      </Suspense>
-      {/* PLUS10 reveal (register design §2.2, Oct 26, 2026): the
-          account's one issued code also lives on the library shelf —
-          read server-side for the session account only, and this
-          load is one of the §5.1 retry points (a member whose term
-          grant found an empty pool draws here once it refills). */}
-      <Suspense fallback={null}>
-        <PlusCodeGate />
       </Suspense>
       {/* Get Hired Entrance port (2026-10-22): the library family had
           NO door into the Get Hired / My Career family (census §1.4).
@@ -135,49 +132,6 @@ export default function LibraryPage() {
  * member's crews + collections from /api/member/collections, which
  * re-checks current crew membership server-side on every call.
  */
-/**
- * The PLUS10 shelf card (register design §2.2): server-read for the
- * session account, rendered only when that account holds a live
- * issued code. Signed-out and codeless members get nothing — the
- * code is never serialized into a response for anyone but its
- * holder. The ensure-draw here is the §5.1 sign-in retry: it issues
- * only to an account holding an active PLUS term without a live
- * code, and is a no-op otherwise.
- */
-async function PlusCodeGate() {
-  await connection();
-  const access = await getServerAccess();
-  if (!access.user) return null;
-  let code: string | null = null;
-  try {
-    const inputs = await fenceInputsForUser(access.user.id);
-    const row = await ensureIssuedCodeFor({
-      userId: access.user.id,
-      email: access.user.email,
-      entitlements: inputs.entitlements,
-    });
-    code = row ? row.code : null;
-  } catch {
-    code = null;
-  }
-  if (!code) return null;
-  return (
-    <section id="plus-code" style={{ marginTop: 34 }}>
-      <div className="card" data-plus-code-card>
-        <p style={{ margin: 0 }}>
-          🎟️ <b>Your PLUS member code:</b>{" "}
-          <code style={{ fontSize: "1.05rem", letterSpacing: "0.04em" }}>{code}</code>
-          <br />
-          <span className="cite">
-            Single-use, bound to your account — it applies automatically at checkout on
-            Guides, Exam Systems, and the Career Track while your PLUS term runs.
-          </span>
-        </p>
-      </div>
-    </section>
-  );
-}
-
 async function CollectionsGate() {
   await connection();
   const access = await getServerAccess();

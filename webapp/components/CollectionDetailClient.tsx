@@ -402,6 +402,13 @@ export default function CollectionDetailClient({
 
   return (
     <div>
+      {/* Nothing-Broken Lane 2 cure (Oct 28, 2026): the detail view never
+          printed the collection's own title as text — it reached the page
+          only inside the creator's rename field, so two collections in one
+          crew were indistinguishable on their own pages. The title is the
+          member's own data (the shelf lists collections by it); print it
+          as the section heading. */}
+      <h2 style={{ fontSize: "1.5rem", marginBottom: 8 }}>{detail.title}</h2>
       <p className="cite" style={{ marginBottom: 14 }}>
         Shared with your crew only — {detail.crew.members.length} member
         {detail.crew.members.length === 1 ? "" : "s"}:{" "}

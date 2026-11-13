@@ -1,54 +1,97 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import Link from "next/link";
+import DoorRow from "@/components/DoorRow";
 import { LAUNCH_HIDDEN_LAB } from "@/lib/launch-state";
 import KnotGame from "@/components/KnotGame";
 
 /**
- * Name That Knot (Coverage G-1) — standalone Lab route (Advancement
- * build, Oct 23, 2026). The static segment wins over /lab/[activity],
- * so the Lab hub, the activity registry and the generated
- * lib/lab-data.ts need no edits — deliberately: the game's content
- * (lib/knot-game-draft.ts) is DRAFT-flagged end to end and Eric's
- * accuracy pass on keys / steps / use-lines / art is still owed, so
- * the game is NOT linked from the hub, any pathway, or any product
- * face until that pass lands. The route exists behind the site gate
- * so the complete loop can be exercised on a served instance; the
- * page and the game both wear the DRAFT banner, and the art is the
- * pack's abstract placeholder shape briefs — not tying diagrams.
+ * Name That Knot (Coverage G-1) — standalone Lab route. The static
+ * segment wins over /lab/[activity], so the Lab hub, the activity
+ * registry and the generated lib/lab-data.ts need no edits — the
+ * game's content of record is lib/knot-game-data.ts, advanced from
+ * the draft pack (lib/knot-game-draft.ts).
+ *
+ * STATE (Nov 10, 2026): BUILT WHOLE. The keys, step order and
+ * use-lines were passed by Eric at the seat Nov 7, 2026; the art
+ * sitting reserved then has landed — Eric's own rope photographs
+ * (supplied Nov 10, 2026) seat every face, and each face carries
+ * the three-check form (name it · what it's for · tell it apart)
+ * with full feedback objects. The route stands in
+ * LAUNCH_HIDDEN_LAB until the unhide pair lands: this build is the
+ * named finish, and the QA graphics cold read at display size is
+ * the second condition (seat's standing rule: both or neither).
+ * While listed, the route renders the honest face below — the game
+ * named, its state stated, doors out (QA batch-2 Presence cure
+ * form, Oct 29, 2026).
  */
+const DESC =
+  "The ropes-and-knots identification game: name the knot from Eric's own rope photographs, say what it's for, tell it apart from its look-alike — then put the bowline together in order.";
+
 export const metadata: Metadata = {
   title: "Name That Knot — The Prevention Desk",
   alternates: { canonical: "/lab/name-that-knot" },
   openGraph: {
     title: "Name That Knot — The Prevention Desk",
-    description: "The ropes-and-knots identification game: name the knot from its shape, then put the bowline's steps in order. Draft content in accuracy review.",
+    description: DESC,
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Name That Knot — The Prevention Desk" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Name That Knot — The Prevention Desk",
-    description: "The ropes-and-knots identification game: name the knot from its shape, then put the bowline's steps in order. Draft content in accuracy review.",
+    description: DESC,
     images: ["/og-image.png"],
   },
-  description:
-    "The ropes-and-knots identification game: name the knot from its shape, then put the bowline's steps in order. Draft content in accuracy review.",
+  description: DESC,
 };
 
 export default function NameThatKnotPage() {
-  // LAUNCH STATE (Gate-Off Readiness Ledger, Oct 26, 2026; census item 15):
-  // this game's content awaits Eric's accuracy pass — absent at gate-off,
-  // never a holding state. Removing "name-that-knot" from LAUNCH_HIDDEN_LAB
-  // (lib/launch-state.ts) restores it the day the pass lands.
-  if (LAUNCH_HIDDEN_LAB.has("name-that-knot")) notFound();
+  if (LAUNCH_HIDDEN_LAB.has("name-that-knot")) {
+    return (
+      <section>
+        <p className="qotd-domain">Training Lab · Name That Knot</p>
+        <h1 style={{ fontSize: "2.2rem", margin: "8px 0 10px" }}>🪢 Name That Knot</h1>
+        <p className="lede" style={{ maxWidth: 720 }}>
+          Ropes and knots are the Firefighter I skill nobody drills on a
+          screen — until now: name the knot from its photograph, say what
+          it earns its place doing, tell it apart from its look-alike,
+          then put the bowline together in order.
+        </p>
+        <p style={{ maxWidth: 720, color: "var(--slate)" }}>
+          Name That Knot stands on the Firefighter I pathway&apos;s work — a
+          rig skill, drilled here.
+        </p>
+        <p style={{ maxWidth: 720, color: "var(--slate)" }}>
+          <strong>Built — in its final verification.</strong> The game is
+          built whole: its keys, steps and use-lines passed the Desk&apos;s
+          accuracy review, and its faces carry Eric&apos;s own rope
+          photographs, shot for this game. One independent read remains —
+          the graphics pass at display size — and this route opens as the
+          playable game the day it lands. Until then this face, not a play
+          button, is its honest state.
+        </p>
+        <DoorRow
+          label="From here"
+          doors={[
+            { href: "/lab", label: "Back to the Training Lab" },
+            { href: "/cert/ff1", label: "Firefighter I desk" },
+          ]}
+        />
+        <p style={{ marginTop: 20 }}>
+          <Link className="btn alt" href="/lab">
+            Back to the Training Lab →
+          </Link>
+        </p>
+      </section>
+    );
+  }
   return (
     <section>
       <p className="qotd-domain">Training Lab · Name That Knot</p>
       <h1 style={{ fontSize: "2.2rem", margin: "8px 0 10px" }}>🪢 Name That Knot</h1>
       <p className="lede" style={{ maxWidth: 680 }}>
         Ropes and knots are the Firefighter I skill nobody drills on a screen — until now:
-        name the knot from its shape, hear why it earns its place on the rig, then put the
-        bowline together in order. <b>Draft content, in accuracy review</b> — the Desk prints
-        nothing it hasn&apos;t passed, and this pack is still awaiting its pass.
+        name the knot from its photograph, say what it&apos;s for, tell it apart from its
+        look-alike, then put the bowline together in order.
       </p>
       <KnotGame />
     </section>

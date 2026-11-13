@@ -2,12 +2,38 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ResendConfirmation from "@/components/ResendConfirmation";
 import { useAuth } from "@/lib/auth";
 import { CERT_ORDER, CERTS } from "@/lib/certs";
 import { authHref, safeNext } from "@/lib/returnTo";
+import { screenBand, validBirthMonthYear } from "@/lib/teen-account";
+import {
+  AGE_SCREEN_CONTINUE,
+  AGE_SCREEN_HEADING,
+  AGE_SCREEN_MONTH_LABEL,
+  AGE_SCREEN_PROMPT,
+  AGE_SCREEN_REASON,
+  AGE_SCREEN_YEAR_LABEL,
+  TEEN_OPEN_STATEMENT,
+  UNDER13_ACADEMY_LABEL,
+  UNDER13_BODY,
+  UNDER13_HEADING,
+} from "@/lib/teen-account-notice";
 import type { CertSlug } from "@/lib/types";
+
+// Teen account model (Nov 1, 2026; spec §3.0): the NEUTRAL age
+// screen runs before any data collection — birth month + year,
+// no day, no threshold signaled. It routes: under 13 to the
+// refusal face (nothing retained), 13–17 to the teen flow (the
+// screened month/year becomes the account's age record), 18+ to
+// the standard flow with the screened datum DISCARDED (never
+// stored, never sent — the band decision is all the form keeps).
+const MONTH_NAMES = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+] as const;
+type AgeBand = "unknown" | "adult" | "teen" | "under13";
 
 // Wave 1A (G11): in-development desk interests — demand capture for the
 // HazMat desks, distinct from cert targets (see SignupForm).
@@ -44,6 +70,21 @@ export default function SignupForm() {
   // here with ?next=<buy page>; once the account exists the buyer resumes
   // there. safeNext keeps the target on-site.
   const next = safeNext(params.get("next"));
+  // The age screen's state. birthMonth/birthYear hold the
+  // screened values ONLY while the band is teen (the teen flow's
+  // age record); on the adult route they are cleared the moment
+  // the band resolves, so the datum is never in the submitted
+  // form's state at all.
+  const [band, setBand] = useState<AgeBand>("unknown");
+  const [birthMonth, setBirthMonth] = useState("");
+  const [birthYear, setBirthYear] = useState("");
+  const [parentEmail, setParentEmail] = useState("");
+  // Set on the dev path when the teen signup notification has
+  // been recorded: the account is OPEN (it was live from
+  // creation) and the parent has been told — or the telling
+  // failed and was recorded, which the face states honestly.
+  const [teenOpen, setTeenOpen] = useState<{ email: string; notified: boolean } | null>(null);
+
   const [displayName, setDisplayName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -66,6 +107,16 @@ export default function SignupForm() {
   }
 
   const [error, setError] = useState<string | null>(null);
+  // CURE-11: J1 gate-3 error presentation — focus management so the error
+  // is presented to the user who caused it (scroll + focus + alert role),
+  // replacing the previous soft helper line with no scroll/focus/highlight.
+  const errorRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (error && errorRef.current) {
+      errorRef.current.scrollIntoView({ block: "center" });
+      errorRef.current.focus();
+    }
+  }, [error]);
   const [busy, setBusy] = useState(false);
   const [confirmEmail, setConfirmEmail] = useState<string | null>(null);
   // TS-L3-01: set when the submitted email already has an account —
@@ -75,6 +126,48 @@ export default function SignupForm() {
 
   function toggleTarget(slug: CertSlug) {
     setTargets((t) => (t.includes(slug) ? t.filter((s) => s !== slug) : [...t, slug]));
+  }
+
+  function onAgeContinue(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    const m = Number.parseInt(birthMonth, 10);
+    const y = Number.parseInt(birthYear, 10);
+    const now = new Date();
+    if (!validBirthMonthYear(m, y, now)) {
+      setError("That month and year don't work together — check them and try again.");
+      return;
+    }
+    const routed = screenBand(m, y, now);
+    if (routed === "adult") {
+      // The datum is discarded on the adult route (§3.0): the
+      // form keeps only the band it resolved.
+      setBirthMonth("");
+      setBirthYear("");
+    }
+    setBand(routed);
+  }
+
+  async function startTeenNotification(): Promise<"notified" | "notice-failed" | "already-active" | "failed"> {
+    try {
+      const res = await fetch("/api/teen-account", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          action: "start-notification",
+          parentEmail: parentEmail.trim().toLowerCase(),
+          birthMonth: Number.parseInt(birthMonth, 10),
+          birthYear: Number.parseInt(birthYear, 10),
+        }),
+      });
+      const data = (await res.json()) as { state?: string };
+      if (res.ok && data.state === "notified") return "notified";
+      if (res.ok && data.state === "notice-failed") return "notice-failed";
+      if (res.ok && data.state === "already-active") return "already-active";
+      return "failed";
+    } catch {
+      return "failed";
+    }
   }
 
   async function onSubmit(e: React.FormEvent) {
@@ -92,20 +185,110 @@ export default function SignupForm() {
       setError("Pick the exam you're working toward — or an in-development desk to hear about at launch. You can change it any time on your profile.");
       return;
     }
+    if (band === "teen" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(parentEmail.trim())) {
+      setError("Add your parent's or guardian's email — we email them to tell them this account is open, and that email carries the link to the account's record.");
+      return;
+    }
     setBusy(true);
     const res = await signUp(email, password, displayName, targets, interests.length ? interests.join(",") : null, examDate || null);
-    setBusy(false);
     if (res.error) {
+      setBusy(false);
       setError(res.error);
     } else if (res.alreadyRegistered) {
+      setBusy(false);
       setAlreadyEmail(email.trim().toLowerCase());
     } else if (res.needsConfirmation) {
+      setBusy(false);
       // B4: account created, nobody signed in yet. Say exactly what
       // happens next instead of landing on a profile that evaporates.
+      // For a teen, the signup notification binds when the
+      // account's setup completes with its first session (the
+      // route binds the notification to the signed-in account);
+      // the confirm face below states that sequence plainly.
       setConfirmEmail(email.trim().toLowerCase());
+    } else if (band === "teen") {
+      // Signed in immediately (dev mode): record the notification
+      // now — the account is LIVE already, and the open face
+      // replaces the profile landing so the telling is stated.
+      const started = await startTeenNotification();
+      setBusy(false);
+      if (started === "notified" || started === "notice-failed") {
+        setTeenOpen({ email: email.trim().toLowerCase(), notified: started === "notified" });
+      } else if (started === "already-active") {
+        router.push(next ?? "/profile");
+      } else {
+        setError(
+          "Your account was created and is open, but we couldn't record the note to your parent just now. Write us at HereToHelp@thepreventiondesk.com and we'll send it by hand.",
+        );
+      }
     } else {
+      setBusy(false);
       router.push(next ?? "/profile");
     }
+  }
+
+  if (teenOpen) {
+    return (
+      <section>
+        <div className="form-card">
+          <h1>Your account is open</h1>
+          <p className="lede" style={{ fontSize: "1rem" }}>
+            {TEEN_OPEN_STATEMENT}
+          </p>
+          {teenOpen.notified ? (
+            <p style={{ marginTop: 12 }}>
+              We emailed the parent or guardian address you gave to tell them{" "}
+              <b>{teenOpen.email}</b> is open. That email carries their manage link — they can
+              review the account&apos;s record, download it in full, or close the account at
+              any time. Nothing waits on them: sign in and start studying.
+            </p>
+          ) : (
+            <p style={{ marginTop: 12 }}>
+              Your account <b>{teenOpen.email}</b> is open and you can sign in now. The email
+              to your parent or guardian didn&apos;t go out just now — we&apos;ve recorded
+              that, and it doesn&apos;t hold your account back. Please tell them the account
+              is open, and if the email doesn&apos;t reach them, write us at
+              HereToHelp@thepreventiondesk.com.
+            </p>
+          )}
+          <p style={{ marginTop: 18 }}>
+            <Link className="btn" href={authHref("/login", next)}>
+              Go to log in
+            </Link>
+          </p>
+        </div>
+      </section>
+    );
+  }
+
+  if (confirmEmail && band === "teen") {
+    return (
+      <section>
+        <div className="form-card">
+          <h1>One step finishes your account</h1>
+          <p className="lede" style={{ fontSize: "1rem" }}>
+            Your teen account is created. <b>Confirm your email:</b> we sent a confirmation
+            link to <b>{confirmEmail}</b>; click it, then log in — your account is open from
+            that moment, and signing in completes the account&apos;s setup, which includes
+            telling your parent or guardian that it is open.
+          </p>
+          <p style={{ marginTop: 12 }}>{TEEN_OPEN_STATEMENT}</p>
+          <p style={{ marginTop: 18 }}>
+            <Link className="btn" href={authHref("/login", next)}>
+              Go to log in
+            </Link>
+          </p>
+          <p className="cite" style={{ marginTop: 16 }}>
+            No email in a few minutes? Check spam — or resend it:
+          </p>
+          <ResendConfirmation email={confirmEmail} />
+          <p className="cite" style={{ marginTop: 16 }}>
+            If anything about the setup doesn&apos;t complete when you log in, write us at
+            HereToHelp@thepreventiondesk.com and we&apos;ll finish it by hand.
+          </p>
+        </div>
+      </section>
+    );
   }
 
   if (confirmEmail) {
@@ -176,7 +359,7 @@ export default function SignupForm() {
             <p className="cite" style={{ marginTop: 16 }}>
               Joining the Sprint Challenge waitlist from here? Your Sprint Challenge interest wasn&apos;t recorded
               — no new account was created. Log in, then tap “Join the Sprint Challenge waitlist” on the
-              Sprint Challenge card on <Link href="/products">Products</Link> and it records to your
+              Sprint Challenge card in <Link href="/store/department#sprint-waitlist">the Digital Store</Link> and it records to your
               account.
             </p>
           )}
@@ -192,6 +375,72 @@ export default function SignupForm() {
     );
   }
 
+  if (band === "unknown") {
+    return (
+      <section>
+        <form className="form-card" onSubmit={onAgeContinue}>
+          <h1>{AGE_SCREEN_HEADING}</h1>
+          <p className="lede" style={{ fontSize: "1rem" }}>
+            {AGE_SCREEN_PROMPT}
+          </p>
+          <p>{AGE_SCREEN_REASON}</p>
+          <div className="field">
+            <label htmlFor="birthMonth">{AGE_SCREEN_MONTH_LABEL}</label>
+            <select
+              id="birthMonth"
+              required
+              value={birthMonth}
+              onChange={(e) => setBirthMonth(e.target.value)}
+            >
+              <option value="">Pick the month</option>
+              {MONTH_NAMES.map((name, i) => (
+                <option key={name} value={i + 1}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="field">
+            <label htmlFor="birthYear">{AGE_SCREEN_YEAR_LABEL}</label>
+            <input
+              id="birthYear"
+              type="number"
+              required
+              inputMode="numeric"
+              value={birthYear}
+              onChange={(e) => setBirthYear(e.target.value)}
+              placeholder="e.g. 2009"
+            />
+          </div>
+          {error && (<p ref={errorRef} tabIndex={-1} role="alert" aria-live="assertive" className="form-error">{error}</p>)}
+          <div style={{ marginTop: 20 }}>
+            <button type="submit" className="btn">
+              {AGE_SCREEN_CONTINUE}
+            </button>
+          </div>
+        </form>
+      </section>
+    );
+  }
+
+  if (band === "under13") {
+    return (
+      <section>
+        <div className="form-card">
+          <h1>{UNDER13_HEADING}</h1>
+          <p className="lede" style={{ fontSize: "1rem" }}>
+            {UNDER13_BODY}
+          </p>
+          <p style={{ marginTop: 18 }}>
+            <Link className="btn" href="/junior-fire-academy">
+              {UNDER13_ACADEMY_LABEL}
+            </Link>
+          </p>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section>
       <form className="form-card" onSubmit={onSubmit}>
@@ -201,10 +450,14 @@ export default function SignupForm() {
           progress, opens the member starter library, and keeps your daily-question streak. Paid
           content stays clearly labeled and locked until you own it.
         </p>
-        <p>
-          Accounts are for adults (18+). Kids Corner is free, needs no account, and collects
-          no information from children.
-        </p>
+        {band === "teen" ? (
+          <p>{TEEN_OPEN_STATEMENT}</p>
+        ) : (
+          <p>
+            Accounts are for adults (18+). Kids Corner is free, needs no account, and collects
+            no information from children.
+          </p>
+        )}
         <div className="field">
           <label htmlFor="name">Your name</label>
           <input
@@ -229,6 +482,26 @@ export default function SignupForm() {
             placeholder="you@example.com"
           />
         </div>
+        {band === "teen" && (
+          <div className="field">
+            <label htmlFor="parentEmail">Parent or guardian email</label>
+            <input
+              id="parentEmail"
+              type="email"
+              required
+              value={parentEmail}
+              onChange={(e) => setParentEmail(e.target.value)}
+              autoComplete="email"
+              placeholder="parent@example.com"
+            />
+            <p className="cite" style={{ margin: "8px 0 0" }}>
+              The notification goes here — to them, not to you. It tells them the account is
+              open and carries their manage link: they can review the account&apos;s record,
+              download it in full, or close the account at any time. It isn&apos;t an
+              approval — the account opens either way.
+            </p>
+          </div>
+        )}
         <div className="field">
           <label htmlFor="password">Password</label>
           <input
@@ -261,8 +534,10 @@ export default function SignupForm() {
           </p>
           <div className="cert-checks">
             {CERT_ORDER.map((slug) => (
-              <label key={slug} className="cert-check">
+              <label key={slug} className="cert-check" htmlFor={`target-${slug}`}>
                 <input
+                  id={`target-${slug}`}
+                  name="targets"
                   type="checkbox"
                   checked={targets.includes(slug)}
                   onChange={() => toggleTarget(slug)}
@@ -298,8 +573,10 @@ export default function SignupForm() {
           )}
           <div className="cert-checks">
             {DESK_INTERESTS.map((h) => (
-              <label key={h.slug} className="cert-check">
+              <label key={h.slug} className="cert-check" htmlFor={`interest-${h.slug}`}>
                 <input
+                  id={`interest-${h.slug}`}
+                  name="interests"
                   type="checkbox"
                   checked={interests.includes(h.slug)}
                   onChange={() => toggleInterest(h.slug)}
@@ -322,8 +599,10 @@ export default function SignupForm() {
             </p>
           )}
           <div className="cert-checks">
-            <label className="cert-check">
+            <label className="cert-check" htmlFor={`interest-${SPRINT_TOKEN}`}>
               <input
+                id={`interest-${SPRINT_TOKEN}`}
+                name="interests"
                 type="checkbox"
                 checked={interests.includes(SPRINT_TOKEN)}
                 onChange={() => toggleInterest(SPRINT_TOKEN)}
@@ -337,7 +616,33 @@ export default function SignupForm() {
             Desk List first.
           </p>
         </div>
-        {error && <p className="form-error">{error}</p>}
+        {/* Sign-up membership option (Eric's ruling via the seat,
+            Oct 29, 2026): "When they sign up for an account there
+            will be an option to promote and be a paid member." The
+            option promotes PLUS under the Join The Team framing and
+            doors into the membership area (/membership), where PLUS
+            is explained and the membership sign-up completes. An
+            option, never a wall: no input, nothing required — the
+            free account below completes exactly as before whether
+            the member takes the detour or never looks at it. No
+            prices print here (the signup surface prints none);
+            prices live on /membership and /pricing. */}
+        <div className="field" data-testid="signup-membership-option">
+          <label>Join The Team</label>
+          <p className="cite" style={{ margin: "0 0 8px" }}>
+            Your account is free, and it stays free. When you want more, PLUS — the
+            Desk&apos;s paid membership — has its own area: what it carries, the terms, and
+            the sign-up, all explained in one place. Look any time; your free account is
+            complete either way.
+          </p>
+          <Link
+            href="/membership"
+            style={{ color: "var(--ember)", fontWeight: 700, textDecoration: "none" }}
+          >
+            Enter the Membership Area →
+          </Link>
+        </div>
+        {error && (<p ref={errorRef} tabIndex={-1} role="alert" aria-live="assertive" className="form-error">{error}</p>)}
         <div style={{ marginTop: 20 }}>
           <button type="submit" className="btn" disabled={busy}>
             {busy ? "Creating…" : "Create my free account"}

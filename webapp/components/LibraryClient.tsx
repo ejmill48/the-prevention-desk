@@ -175,7 +175,14 @@ export default function LibraryClient({ items }: { items: LibraryItem[] }) {
           </label>
         </div>
         <p className="cite" style={{ marginTop: 10 }}>
-          {shown.length} of {items.length} items · {favorites.size} favorite
+          {/* Nothing-Broken Lane 2 cure (Oct 28, 2026) — F-RE-1: the bare
+              display count ("73 of 73 items") read as an ownership count to
+              members who own little or nothing. The line now carries the
+              member's own count first, computed with the same itemAccess
+              predicate the cards label themselves with, so the header and
+              the per-item labels can never disagree. */}
+          {items.filter((i) => itemAccess(i, ownedSlugs, plus, entitlements).has).length}{" "}
+          yours · {shown.length} of {items.length} shown · {favorites.size} favorite
           {favorites.size === 1 ? "" : "s"}
         </p>
         {favError && (

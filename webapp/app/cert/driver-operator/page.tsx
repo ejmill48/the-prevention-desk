@@ -1,16 +1,24 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import ProfileDoorLink from "@/components/ProfileDoorLink";
+import TenMinutesDoor from "@/components/TenMinutesDoor";
 import Link from "next/link";
+import QotdSection, { QotdFallback } from "@/components/QotdSection";
 import TrackCoin from "@/components/TrackCoin";
 import CertCover, { coverFor } from "@/components/CertCover";
+import TrackBand from "@/components/TrackBand";
 import DoorRow from "@/components/DoorRow";
+import PreTestSpot from "@/components/PreTestSpot";
 import { ScenicBand } from "@/components/ScenicBand";
 import PathwayDevice from "@/components/PathwayDevice";
 
 /**
  * Driver/Operator desk — IN DEVELOPMENT (Eric's ruling, Oct 17, 2026).
  * No products exist for this desk: this page carries no prices, no buy
- * buttons, no sample or product-practice CTAs, and no bank counts. Its
+ * buttons, no sample or product-practice CTAs, and no bank counts.
+ * (The written practice door below is member-free content in the
+ * HazMat desks' shape — D/O Served-Draw Cure, Nov 1, 2026 — not a
+ * product CTA: nothing is sold for this desk.) Its
  * doors are the Desk List join and the Training Lab card (M-3 fix,
  * Oct 18, 2026 — the LAB-K activities are this desk's only coverage, and
  * the static page already carried the door; the webapp page now matches).
@@ -23,6 +31,24 @@ import PathwayDevice from "@/components/PathwayDevice";
  * least 3 stations, written pass 70.00%. Edition layering is printed,
  * never blurred: WA's pages still cite NFPA 1002 and the IFSTA
  * handbook's 3rd edition while the standard and manual have moved on.
+ *
+ * DESK CONFORM — STATICS LIMB (FF-I build sheet, Nov 9, 2026):
+ * the desk censused against the sheet's skeleton + its static
+ * disposition (5 subjects enter The Exam, standing inside the
+ * bank collapse; the Intro door stands above the Practicals
+ * per the order of record Q4 — the Intro lives under Learn,
+ * first; the Practicals seat under Practice). Two cures:
+ * (1) Help gains the edition-checker + Code Watch door lines
+ * (their named home is every cert desk) and Today at the Desk
+ * closing the subject, in the [slug] conform's unit forms —
+ * this desk's Help stood empty; (2) the PreTestSpot moves to
+ * its own comment's placement of record (directly after the
+ * certification explainer stack, before Practicals). No
+ * Dispatch door seats — Eric's Nov 7, 2026 strike succession
+ * governs Help estate-wide. Products stands absent by this
+ * desk's own posture (the Oct 17, 2026 ruling; the D/O Guide
+ * $59 / System $99 SKUs ruled Nov 9, 2026 seat at the next
+ * pricing touch, not on this desk). Nothing removed.
  */
 export const metadata: Metadata = {
   title: "Driver/Operator — The Prevention Desk",
@@ -48,9 +74,12 @@ export default function DriverOperatorPage() {
       <div className="hero">
         <PathwayDevice pathway="firefighter" />
         <p className="qotd-domain" style={{ color: "#ffd9a0" }}>
-          NFPA 1010 · Certification desk
+          NFPA 1010 · Certification dashboard
         </p>
-        <h1>Driver/Operator</h1>
+        {/* Picture Plan Item 2 (Oct 30, 2026): the desk's header band (CD Treatment Supply Pack #1 §2) — the desk's adopted emblem art carries it. */}
+        <TrackBand desk="driver-operator">
+          <h1>Driver/Operator</h1>
+        </TrackBand>
         <p className="lede">
           The apparatus-operator desk: checking the rig, driving it, positioning it, and
           flowing water from it. Driver/Operator is the promotion-track rung of the
@@ -62,26 +91,9 @@ export default function DriverOperatorPage() {
         {coverFor("driver-operator") ? <CertCover slug="driver-operator" /> : <TrackCoin slug="driver-operator" />}
       </div>
 
-      <div className="strip" aria-label="Desk facts">
-        <span>WA examined basis: NFPA 1002 (2017)</span>
-        <span>Desk design basis: NFPA 1010 (2024)</span>
-        <span>Apparatus chapters: 11–17</span>
-        <span>Pumper leads the build</span>
-        <span>Certification runs through your state / AHJ process</span>
-      </div>
+      
 
-      {/* DoorRow (Organization Pass, Oct 21, 2026): the desk door-index
-          strip (Oct 19 P2 pattern) for the standalone desks. */}
-      <DoorRow
-        label="On this desk"
-        doors={[
-          { href: "#certification", label: "The certification" },
-          { href: "#practicals", label: "Practicals" },
-          { href: "#lab", label: "Training Lab" },
-          { href: "#dispatch", label: "Ask the Desk" },
-          { href: "#next", label: "Next on your pathway" },
-        ]}
-      />
+      
       {/* GEN-12 scenic band (placement of record, Oct 25, 2026): the
           pump panel is this desk's instrument wall. */}
       <ScenicBand
@@ -89,20 +101,59 @@ export default function DriverOperatorPage() {
         alt="Close-up of a fire engine pump panel: three round pressure gauges with chrome bezels and cream faces, brass valve bodies, and a deep-red valve wheel, wet with droplets in warm work light."
         caption="The pump panel — pressures, valves, and intakes. The driver/operator's whole job, at a glance."
       />
-      <section id="certification">
-        <h2>What this certification is</h2>
-        <p className="lede" style={{ maxWidth: 680 }}>
-          Driver/Operator is the apparatus-operator credential family — and it has two
-          layers, named at the head: Washington examines Driver/Operator to NFPA 1002
-          (2017), the former apparatus standard, with IFSTA&apos;s Driver/Operator
-          Handbook, 3rd edition as its published text; the Desk designs this desk to the
-          current consolidated standard, NFPA 1010 (2024) — the standard that absorbed
-          the former NFPA 1002 — and to the Handbook&apos;s 4th edition. It certifies
-          that a firefighter can be
-          trusted with the heaviest, most expensive tool the department owns. The written
-          half is pump theory and hydraulics; the practical half is a driving course and
-          pumping evolutions, performed on real apparatus.
-        </p>
+      
+
+      
+
+      
+
+      
+
+      
+
+      {/* Driver/Operator Intro door (Step 0 family, Nov 6, 2026):
+          this desk's door into the track's Step 0 unit — The
+          Machine, the Road, the Water — standing at
+          /cert/driver-operator/step-0, a static three-segment
+          route beside this desk; the segment is the Step 0
+          family's pattern, and its build home stands ruled in
+          the draft's own header. The door is this desk's own,
+          in the EMT Intro door's idiom. */}
+      
+
+      
+
+      
+
+      {/* LAUNCH STATE (Gate-Off Readiness Ledger, Oct 26, 2026;
+          census item 13): the "written bank is in development"
+          section stood here — a promise of a bank that doesn't exist
+          yet. It is REMOVED at gate-off under the Completeness Law;
+          the desk presents its Lab packs and practicals, which are
+          real. The bank build is a post-launch program; the section
+          returns when a bank exists to sell. */}
+      {/* DoorRow (Organization Pass, Oct 21, 2026): the desk door-index
+          strip (Oct 19 P2 pattern) for the standalone desks. */}
+      <DoorRow
+        label="On this dashboard"
+        doors={[
+          { href: "#exam", label: "The Exam" },
+          { href: "#learn", label: "Learn" },
+          { href: "#practice-zone", label: "Practice" },
+          { href: "#help", label: "Help" },
+          { href: "#next", label: "Next on your pathway" },
+        ]}
+      />
+      <section id="exam" style={{ paddingTop: 26 }}>
+        <h2>The Exam</h2>
+        <h3 style={{ fontSize: "1.3rem", margin: "22px 0 4px" }}>The facts</h3>
+        <div className="strip" aria-label="Desk facts">
+        <span>WA examined basis: NFPA 1002 (2017)</span>
+        <span>Desk design basis: NFPA 1010 (2024)</span>
+        <span>Apparatus chapters: 11–17</span>
+        <span>Pumper leads the build</span>
+        <span>Certification runs through your state / AHJ process</span>
+      </div>
         <div className="cards" style={{ marginTop: 20 }}>
           <article className="card acc-do">
             <span className="status">The standard</span>
@@ -123,19 +174,77 @@ export default function DriverOperatorPage() {
             <h3>IFSTA Pumping &amp; Aerial, 4th edition</h3>
             <p>
               The current text is IFSTA&apos;s Pumping and Aerial Apparatus Driver/Operator
-              Handbook, 4th edition, written to NFPA 1010 (2024). One honest wrinkle:
-              Washington&apos;s certification pages still cite the former standard (NFPA
-              1002) and the handbook&apos;s 3rd edition. Both facts are true at once — the
-              Desk teaches to the current standard and names Washington&apos;s published
-              basis as Washington&apos;s, never blurred.
+              Handbook, 4th edition, written to NFPA 1010 (2024) — the Desk teaches to
+              the current text. (Which editions Washington examines to is the facts
+              strip&apos;s fact, stated once at the head of this desk.)
             </p>
           </article>
         </div>
-      </section>
-
-      <section style={{ paddingTop: 0 }}>
-        <h2>Who tests for it</h2>
+      <section id="certification" style={{ paddingTop: 0 }}>
         <p className="lede" style={{ maxWidth: 680 }}>
+          Driver/Operator is the apparatus-operator credential family. It certifies
+          that a firefighter can be trusted with the heaviest, most expensive tool
+          the department owns. The written half is pump theory and hydraulics; the
+          practical half is a driving course and pumping evolutions, performed on
+          real apparatus. (The desk&apos;s two edition layers — Washington&apos;s
+          examined basis and the Desk&apos;s design basis — are the facts strip&apos;s
+          fact at the head of this desk, stated once.)
+        </p>
+        <details className="word-plus">
+          <summary style={{ fontSize: "1.3rem", fontWeight: 800, lineHeight: 1.15 }}>
+            <h3 className="wp-word" style={{ display: "inline", margin: 0, fontSize: "inherit", fontWeight: "inherit" }}>What the Driver/Operator bank covers</h3>{" "}
+            <span className="wp-mark" aria-hidden="true">+</span>
+          </summary>
+          
+          <div className="cards" style={{ marginTop: 16 }}>
+                    <article className="card acc-do">
+                      <h3 style={{ fontSize: "1.05rem" }}>Apparatus Checks, Maintenance, Safety &amp; Driving</h3>
+                      <p>
+                        Preventive maintenance and apparatus checks, apparatus systems, and safe
+                        emergency driving.
+                      </p>
+                    </article>
+                    <article className="card acc-do">
+                      <h3 style={{ fontSize: "1.05rem" }}>Water &amp; Pump Theory</h3>
+                      <p>
+                        Pump theory, water supply theory, and pump ratings — how the pump makes
+                        pressure.
+                      </p>
+                    </article>
+                    <article className="card acc-do">
+                      <h3 style={{ fontSize: "1.05rem" }}>Hydraulics — Worked Math</h3>
+                      <p>
+                        Friction loss, pump discharge pressure, elevation pressure, nozzle flow,
+                        net pump pressure — the math, worked.
+                      </p>
+                    </article>
+                    <article className="card acc-do">
+                      <h3 style={{ fontSize: "1.05rem" }}>Pump Operations</h3>
+                      <p>
+                        Pressurized sources, drafting, relay pumping, foam operations, and
+                        fireground operations.
+                      </p>
+                    </article>
+                    <article className="card acc-do">
+                      <h3 style={{ fontSize: "1.05rem" }}>Positioning, Testing &amp; Communications</h3>
+                      <p>
+                        Apparatus positioning, apparatus testing, and communications.
+                      </p>
+                    </article>
+                  </div>
+                  <p className="cite" style={{ marginTop: 12, maxWidth: 680 }}>
+                    Class C-14&apos;s own topic — roadway safety and traffic incident management,
+                    under NFPA 1091 — is not a bank subject: it lives in Positioning&apos;s limb
+                    and in the class, and no TIM bank stands behind it.
+                  </p>
+        </details>
+      </section>
+        <details className="word-plus">
+          <summary style={{ fontSize: "1.3rem", fontWeight: 800, lineHeight: 1.15 }}>
+            <h3 className="wp-word" style={{ display: "inline", margin: 0, fontSize: "inherit", fontWeight: "inherit" }}>Who tests for it</h3>{" "}
+            <span className="wp-mark" aria-hidden="true">+</span>
+          </summary>
+          <p className="lede" style={{ maxWidth: 680 }}>
           Working firefighters, inside their departments — the candidate is a firefighter
           being trusted with the apparatus, not a recruit at the door. Washington&apos;s
           SFMO certifies Driver/Operator at six levels, and every Washington level also
@@ -143,11 +252,13 @@ export default function DriverOperatorPage() {
           age 18. Departments send their engineers to multi-day state courses for this
           credential; the study week is real, and prep that arrives before it is the point.
         </p>
-      </section>
-
-      <section style={{ paddingTop: 0 }}>
-        <h2>How certification actually happens</h2>
-        <p className="lede" style={{ maxWidth: 680 }}>
+        </details>
+        <details className="word-plus">
+          <summary style={{ fontSize: "1.3rem", fontWeight: 800, lineHeight: 1.15 }}>
+            <h3 className="wp-word" style={{ display: "inline", margin: 0, fontSize: "inherit", fontWeight: "inherit" }}>How certification actually happens</h3>{" "}
+            <span className="wp-mark" aria-hidden="true">+</span>
+          </summary>
+          <p className="lede" style={{ maxWidth: 680 }}>
           Plainly: there is <b>no national Driver/Operator exam to book</b>. Certification
           is issued by your state or AHJ accredited entity (IFSAC / Pro Board seals) and
           tested where you train — usually through your department or a state fire academy
@@ -157,35 +268,74 @@ export default function DriverOperatorPage() {
           Washington&apos;s system the written exam passes at 70.00%, and the practical half
           is graded pass/fail on published skill sheets, station by station.
         </p>
+        </details>
+      {/* Pre-test spot (Eric's direction, Nov 2, 2026, 07:41 PST):
+          a pre-test behind each certification door, alongside the
+          material taught — placement only, still completing; the
+          shared component carries the one form. This desk carries
+          no on-face bank section, so the spot sits directly after
+          the certification explainer stack, before Practicals. */}
+      <PreTestSpot certShort="Driver/Operator" tight />
       </section>
-
-      <section id="practicals" style={{ paddingTop: 0 }}>
-        <h2>Practicals</h2>
+      <section id="learn" style={{ paddingTop: 26 }}>
+        <h2>Learn</h2>
+        <h3 style={{ fontSize: "1.3rem", margin: "22px 0 4px" }}>Start here</h3>
+<section style={{ paddingTop: 0 }}>
+        <h3 style={{ fontSize: "1.3rem", margin: "22px 0 4px" }}>🎓 Driver/Operator Intro — The Machine, the Road, the Water</h3>
+        <div className="card" style={{ marginTop: 16 }}>
+          <h3>Step 0 of the Driver/Operator track</h3>
+          <p>
+            The last Step 0 the family owed — how a driver/operator <em>thinks</em>: the
+            operator&apos;s order (the machine · the road · position · the water · the pump ·
+            proof throughout — and the order itself is the discipline), the seat&apos;s two
+            crafts kept distinct, the bank&apos;s five domains and the standard&apos;s two
+            chapters at the grain the Desk can honestly claim, hydraulics as worked math
+            with a line worked in the open, the practice interlock, a five-question
+            knowledge check answered in your own Notebook, and your next step by where you
+            stand.
+          </p>
+          <p>
+            <Link className="btn" href="/cert/driver-operator/step-0">
+              Open the Driver/Operator Intro →
+            </Link>
+          </p>
+        </div>
+      </section>
+        <h3 style={{ fontSize: "1.3rem", margin: "22px 0 4px" }}>The pathway</h3>
+      <section style={{ paddingTop: 0 }}>
+        <div className="card" style={{ marginTop: 16 }}>
+          <h3>Class C-14 — Roadway Safety and Traffic Incident Management</h3>
+          <p>
+            The line&apos;s spine class — its topic (roadway safety, under NFPA 1091)
+            lives in Positioning&apos;s limb above and in the class; no TIM bank
+            stands behind it.
+          </p>
+          <p className="cite">Named on this pathway — its class face lands in the Lesson Flow rollout.</p>
+        </div>
+      </section>
+      </section>
+      <section id="practice-zone" style={{ paddingTop: 26 }}>
+        <h2>Practice</h2>
+<section id="practicals" style={{ paddingTop: 0 }}>
+        <h3 style={{ fontSize: "1.3rem", margin: "22px 0 4px" }}>Practicals</h3>
         <p className="lede" style={{ maxWidth: 680 }}>
-          Driver/Operator carries the most physical practical the Desk covers — three skill
-          families, all performed on real apparatus: the driving course (pre-trip
-          inspection, the road course, alley dock, serpentine, confined space, diminishing
-          clearance, simulated response), the pumping evolutions (connect to a pressurized
-          source, handline from tank and from draft, relay pumping, foam stream, standpipe
-          supply), and — at the Aerial level — positioning, stabilization, and operating
-          the device. In Washington&apos;s published Pumper packet (SFMO form 3000-420-113),
-          the practical draws 8 skill sheets — 4 random from General plus 4 mandatory from
-          Fire Ground Operations — across at least 3 stations, a different certified
-          evaluator at each station, with Candidate/Equipment Stop Safety fields on every
-          sheet. In Washington, skills are evaluated inside the course and host-entity
-          model the packet serves; your state&apos;s construction may differ — the shape,
-          demonstrate it on the apparatus, does not.
+          The most physical practical the Desk covers — its full account stands
+          behind the Practicals hub door, with every desk&apos;s hands-on half.
         </p>
         <p style={{ marginTop: 14 }}>
           Every desk&apos;s hands-on half, gathered in one place:{" "}
           <Link href="/practicals">Open the Practicals hub →</Link>
         </p>
       </section>
-
       <section id="lab" style={{ paddingTop: 0 }}>
-        <h2>🧪 Training Lab — apparatus labeling, live now</h2>
+        <details className="word-plus">
+          <summary style={{ fontSize: "1.3rem", fontWeight: 800, lineHeight: 1.15 }}>
+            <h3 className="wp-word" style={{ display: "inline", margin: 0, fontSize: "inherit", fontWeight: "inherit" }}>🧪 Training Lab — hands-on practice</h3>{" "}
+            <span className="wp-mark" aria-hidden="true">+</span>
+          </summary>
+          <p style={{ margin: "10px 0 0", maxWidth: 720 }}>Label the apparatus you&apos;ll be examined on</p>
         <article className="card acc-do">
-          <h3>Label the apparatus you&apos;ll be examined on</h3>
+          
           <p>
             The Lab&apos;s D/O trainers are built directly off this desk&apos;s practical
             packets (LAB-K pairings): <b>pump-panel labeling</b> (Pumper packet, form
@@ -196,79 +346,58 @@ export default function DriverOperatorPage() {
             the named sheets, never an evaluation, sign-off, or readiness verdict.
           </p>
           <p style={{ marginTop: 12 }}>
-            <Link href="/lab#lab-do">Open the Driver/Operator Lab →</Link>
+<Link className="doorlink" href="/lab">The Driver/Operator room in the Lab — reached from your pathway at its moment →</Link>
           </p>
         </article>
+        </details>
       </section>
-
-      <section id="dispatch" style={{ paddingTop: 0 }}>
-        <h2>🎓 Talk to Dispatch — the Desk&apos;s tutor</h2>
-        <div className="card" style={{ marginTop: 16 }}>
-          <h3>Stuck on why an answer is right?</h3>
-          <p>
-            <b>Talk to Dispatch</b> teaches only from the Desk&apos;s own questions, guides, and
-            glossary, shows the code section behind every answer wherever a code section governs, and re-reads your Desk
-            Check after each run. Free members get a taste on the six banked desks; packet
-            owners get a tutor for their exam; PLUS gets the full coach. Dispatch teaches
-            from the Desk&rsquo;s question banks; this desk&rsquo;s practice lives in the
-            Lab packs above.
-          </p>
-          <p>
-            <ProfileDoorLink className="btn" href="/profile#ask-the-desk">
-              Talk to Dispatch →
-            </ProfileDoorLink>
-          </p>
-        </div>
+<section style={{ paddingTop: 0 }}>
+        {/* Audit-wave cure, finding #16 (CD draft §4): the shared
+            ten-minutes door, as on every desk. This desk's own
+            written practice keeps its door in the Practice
+            subject below — it was never part of the shared set's
+            promise, and its D/O SERVED-DRAW cure stands. */}
+        <TenMinutesDoor />
       </section>
-
-      {/* LAUNCH STATE (Gate-Off Readiness Ledger, Oct 26, 2026;
-          census item 13): the "written bank is in development"
-          section stood here — a promise of a bank that doesn't exist
-          yet. It is REMOVED at gate-off under the Completeness Law;
-          the desk presents its Lab packs and practicals, which are
-          real. The bank build is a post-launch program; the section
-          returns when a bank exists to sell. */}
-
+      </section>
+      <section id="help" style={{ paddingTop: 26 }}>
+        <h2>Help</h2>
+      {/* Edition-checker door (Run #35, Oct 26, 2026): the checker's
+          NAMED HOME is every cert desk — this standalone desk carries
+          the same line as the [slug] desks, beneath its DoorRow. */}
+      <p style={{ margin: "2px 0 0" }}>
+        <Link className="doorlink" href="/edition-checker">
+          📅 Is this edition current? Check the edition your exam keys to →
+        </Link>
+      </p>
+      {/* Code Watch door (QA-06, Oct 26, 2026): the Watch's NAMED
+          HOME rides the checker door's line on every cert desk —
+          this standalone desk carries the same line as the [slug]
+          desks, beneath its checker door. */}
+      <p style={{ margin: "2px 0 0" }}>
+        <Link className="doorlink" href="/code-watch">
+          📰 The Code Watch — exam and code changes, dated as they land →
+        </Link>
+      </p>
+      {/* Desk Conform — statics limb (FF-I build sheet, Nov 9,
+          2026): Today at the Desk closes Help, as on the [slug]
+          desks — the live highlight stands open, last in the
+          subject. No Dispatch door seats here: Eric's Nov 7,
+          2026 strike succession governs (the tutor's home is
+          the floating button + panel). */}
       <section style={{ paddingTop: 0 }}>
-        <h2>⏱ Ten minutes or less — a complete session</h2>
-        <div className="cards" style={{ marginTop: 16 }}>
-          <article className="card">
-            <h3>❓ The Daily Size-Up — about 2 minutes</h3>
-            <p>
-              One question, the why, and the citation.{" "}
-              <Link href="/qotd">Answer today&apos;s Daily Size-Up →</Link>
-            </p>
-          </article>
-          <article className="card">
-            <h3>🎮 The 10-question sprint — about 5 minutes</h3>
-            <p>
-              Ten questions from the Desk&apos;s banks in the Mini-Exam — a complete session
-              between calls. The games live in the Desk app.{" "}
-              <a href="/app/">Start the 10-question sprint — in the Desk app →</a>
-            </p>
-          </article>
-          <article className="card">
-            <h3>🃏 Due cards — your Second Look — a few minutes</h3>
-            <p>
-              The questions you missed, brought back until you own them.{" "}
-              <Link href="/profile">Review your due cards →</Link>
-            </p>
-          </article>
-        </div>
+        <h3 style={{ fontSize: "1.3rem", margin: "22px 0 4px" }}>Today at the Desk</h3>
+        <Suspense fallback={<QotdFallback />}>
+          <QotdSection />
+        </Suspense>
       </section>
-
-      <section id="next" style={{ paddingTop: 0 }}>
+      </section>
+<section id="next" style={{ paddingTop: 0 }}>
         <h2>Next on your pathway</h2>
         <p className="lede" style={{ maxWidth: 680 }}>
-          Driver/Operator stands after <Link href="/cert/ff2">Firefighter 2</Link> on the
-          operations ladder — and it looks both ways. Back down the ladder, the recruit
-          stack — <Link href="/cert/hazmat-awareness">HazMat Awareness</Link>,{" "}
-          <Link href="/cert/hazmat-operations">HazMat Operations</Link>, and{" "}
-          <Link href="/cert/emt">NREMT EMT</Link> — is what the engineer is still
-          responsible for knowing. Forward, the engineer who can pump the fire is the
-          firefighter who acts up: the <Link href="/officers">officer area</Link> is
-          this desk&apos;s next room. While the written bank builds, the ladder&apos;s live
-          rungs are open today.
+          Driver/Operator stands after <Link href="/cert/ff2">Firefighter II</Link> on
+          the operations ladder — the ladder itself, rung by rung, stands on the
+          pathway faces.
         </p>
       </section>
     </>

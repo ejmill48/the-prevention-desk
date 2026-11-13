@@ -24,19 +24,27 @@ export default function LoginForm() {
   const [unconfirmedEmail, setUnconfirmedEmail] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
+  // Teen accounts (Teen Account Model, as recalibrated Nov 1,
+  // 2026): there is nothing to bind or approve at login — a teen
+  // account is live from signup, its parent was told at signup,
+  // and this form is the ordinary door for every account. (The
+  // earlier sessionStorage intent-binding retired whole with the
+  // consent-first shape.)
+
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
     setError(null);
     setUnconfirmedEmail(null);
     const res = await signIn(email, password);
-    setBusy(false);
     if (res.error) {
+      setBusy(false);
       setError(res.error);
       if (res.unconfirmedEmail) setUnconfirmedEmail(res.unconfirmedEmail);
-    } else {
-      router.push(next ?? "/profile");
+      return;
     }
+    setBusy(false);
+    router.push(next ?? "/profile");
   }
 
   return (

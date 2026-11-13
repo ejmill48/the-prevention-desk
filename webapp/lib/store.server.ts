@@ -2,21 +2,27 @@ import { createHash } from "crypto";
 import { promises as fs } from "fs";
 import path from "path";
 import type { AttemptRecord, CertSlug, Entitlement, ExamRunState, ExamRunStateRecord, ExportRequestRecord, GradeMarkRecord, GradeResult, GrantRecord, MemberApplicationEntry, MemberApplicationRecord, MemberDateEntry, MemberDateRecord, MemberFileEntry, MemberFileRecord, OrderRecord, PilotItemStat, PilotResponseRecord, Profile, QuestionFlagRecord, RecordingConsentRecord, RecordingRecord } from "./types";
+import type { CorrectionReportRecord } from "./corrections";
+import {
+  MISS_JOURNAL_SESSION_CAP,
+  missJournalRetryDueAt,
+  type MissJournalEntry,
+} from "./miss-journal";
+import { editionYearOfSlug } from "./editions";
 import { sanitizeExamEditions } from "./memberdata";
 import {
   activeEntitlements,
   diagnosticSlugForEdition,
   isActive,
+  isPlusCarryingSlug,
   ladderRung,
-  plusDiscountFence,
+  retiredPlus10Fence,
+  tdSeatDiscountFence,
   type DiagnosticEdition,
-  type PlusDiscountOrder,
 } from "./entitlements";
-import {
-  appendReconciliationEvent,
-  ensureIssuedCodeFor,
-  issueOnTermGrant,
-} from "./discount-codes.server";
+import { appendReconciliationEvent } from "./discount-codes.server";
+import { captureRefundClassification } from "./refund-class.server";
+import type { RefundClass } from "./refund-class";
 import { coveringSlug } from "./library";
 import { isCfiSaleFenced, productBySlug } from "./products";
 import {
@@ -26,10 +32,14 @@ import {
   validateByobPicks,
   type ByobPickVerdict,
 } from "./byob";
+import { giftClaimWindowExpired, giftRefundLockout } from "./gifts";
 import { devHashPassword, newId, type Store, type UserRecord } from "./store";
 import { supabaseConfigured } from "./auth.supabase";
+import { deriveAccountKind, type AccountKind } from "./teen-account";
+import { buildOrderBlockedParentMail, sendTeenMail } from "./teen-account-mail.server";
 import {
   entitlementFromRow,
+  listEntitlementsAdmin,
   supabaseAdmin,
   supabaseAdminConfigured,
 } from "./supabase.server";
@@ -71,6 +81,26 @@ interface DbShape {
   orders: OrderRecord[];
   attempts: AttemptRecord[];
   questionFlags: QuestionFlagRecord[];
+  /** Content-error reports (Hour 87; migration 0063's dev face):
+   *  the corrections intake's rows — queue heads + folded filings
+   *  + closed records. Reporter keys live here in triage only;
+   *  account deletion ANONYMIZES a member's rows (the disposition
+   *  record stands, the identity leaves) rather than deleting
+   *  them — see the purge below. */
+  correctionReports: CorrectionReportRecord[];
+  /** Miss journal entries (Hour 111; migration 0065's dev face):
+   *  the member's private practice journal — owner-keyed, read by
+   *  exactly one seam (lib/miss-journal.server.ts), and PURGED
+   *  whole on account deletion (privacy absolute: nothing outside
+   *  the member's account depends on a journal row, so there is
+   *  no anonymized retention here — the deliberate contrast with
+   *  correctionReports above). */
+  missJournalEntries: MissJournalEntry[];
+  /** The Notebook is NOT here: device-first by Eric's ruling
+   *  (Nov 4, 2026) — the Notebook lives on the member's device
+   *  (lib/notebook.ts) and the Desk holds no Notebook store, so
+   *  this dev database carries no notebook collection and
+   *  account deletion has no notebook rows to purge. */
   runStates: ExamRunStateRecord[];
   /** RC-1 (migration 0010's dev face): durable grade marks, keyed by
    *  (userId, submissionId) — deliberately NOT part of the run record,
@@ -168,7 +198,7 @@ interface DbShape {
 // directory (harness hygiene, V-2 lineage); unset it resolves exactly as
 // before — the server cwd (webapp/.devdb.json).
 const DB_PATH = path.join(process.env.PD_DEVDB_DIR ?? process.cwd(), ".devdb.json");
-const EMPTY: DbShape = { users: [], profiles: {}, entitlements: {}, orders: [], attempts: [], questionFlags: [], runStates: [], gradeMarks: [], favorites: {}, memberDates: [], grants: [], careerResumes: {}, careerReviews: [], practiceApplications: [], getHiredRuns: [], getHiredLetters: [], getHiredInterviews: [], getHiredUnlocks: [], backgroundPackets: {}, exportRequests: [], plusRateLocks: [], crews: [], crewMembers: [], collections: [], collectionItems: [], applications: [], memberFiles: [], pilotStats: {}, pilotResponses: [], recordings: [], recordingConsents: {} };
+const EMPTY: DbShape = { users: [], profiles: {}, entitlements: {}, orders: [], attempts: [], questionFlags: [], correctionReports: [], missJournalEntries: [], runStates: [], gradeMarks: [], favorites: {}, memberDates: [], grants: [], careerResumes: {}, careerReviews: [], practiceApplications: [], getHiredRuns: [], getHiredLetters: [], getHiredInterviews: [], getHiredUnlocks: [], backgroundPackets: {}, exportRequests: [], plusRateLocks: [], crews: [], crewMembers: [], collections: [], collectionItems: [], applications: [], memberFiles: [], pilotStats: {}, pilotResponses: [], recordings: [], recordingConsents: {} };
 
 let cache: DbShape | null = null;
 
@@ -192,7 +222,7 @@ function fingerprint(raw: string | null): string {
 function freshEmpty(): DbShape {
   return {
     users: [], profiles: {}, entitlements: {}, orders: [], attempts: [],
-    questionFlags: [], runStates: [], gradeMarks: [], favorites: {}, memberDates: [],
+    questionFlags: [], correctionReports: [], missJournalEntries: [], runStates: [], gradeMarks: [], favorites: {}, memberDates: [],
     grants: [], careerResumes: {}, careerReviews: [], practiceApplications: [],
     getHiredRuns: [], getHiredLetters: [], getHiredInterviews: [], getHiredUnlocks: [],
     backgroundPackets: {}, exportRequests: [], plusRateLocks: [],
@@ -216,6 +246,8 @@ function parseDb(raw: string): DbShape {
     orders: Array.isArray(parsed.orders) ? parsed.orders : [],
     attempts: Array.isArray(parsed.attempts) ? parsed.attempts : [],
     questionFlags: Array.isArray(parsed.questionFlags) ? parsed.questionFlags : [],
+    correctionReports: Array.isArray(parsed.correctionReports) ? parsed.correctionReports : [],
+    missJournalEntries: Array.isArray(parsed.missJournalEntries) ? parsed.missJournalEntries : [],
     runStates: Array.isArray(parsed.runStates) ? parsed.runStates : [],
     gradeMarks: Array.isArray(parsed.gradeMarks) ? parsed.gradeMarks : [],
     favorites:
@@ -368,6 +400,7 @@ export class DevFileStore implements Store {
       interest,
       examDate: examDate || null,
       examEditions: sanitizeExamEditions(examEditions),
+      creationSignalAt: null,
       createdAt: now,
       updatedAt: now,
     };
@@ -433,6 +466,51 @@ export class DevFileStore implements Store {
       : null;
   }
 
+  /** Profile resolution by email — the dev face of the store's
+   *  by-id-then-by-email seam (the claim-heal buyer resolution in
+   *  this file's Supabase paths): the browser-local dev id and the
+   *  /api/dev/register mirror id are different rows for one
+   *  person, so a caller holding the session's email can still
+   *  reach the mirror's profile. Resolves through the users list
+   *  first (the account of record), then any profile row carrying
+   *  the address. Used by the welcome creation signal
+   *  (lib/creation-signal.server.ts). */
+  async getProfileByEmail(email: string): Promise<Profile | null> {
+    const db = await load();
+    const normalized = email.trim().toLowerCase();
+    const user = db.users.find((u) => u.email === normalized);
+    const found =
+      (user ? db.profiles[user.id] : undefined) ??
+      Object.values(db.profiles).find((p) => p.email === normalized) ??
+      null;
+    return found
+      ? {
+          ...found,
+          examDate: found.examDate ?? null,
+          examEditions: sanitizeExamEditions(found.examEditions),
+        }
+      : null;
+  }
+
+  /** Welcome creation signal (lib/creation-signal.server.ts): the
+   *  dev face of migration 0054's atomic marker claim. After
+   *  `load()` resolves, the unstamped check and the stamp run in
+   *  ONE synchronous section with no await between them (the
+   *  claimGradeMark pattern), so two in-flight claims in this
+   *  process cannot both win — exactly one caller receives the
+   *  stamped profile and emits; every other caller (a lost race,
+   *  or the marker already standing) receives null. The stamp is
+   *  never cleared here or anywhere: a failed emission after the
+   *  claim is a hand-retry item, not a re-claim. */
+  async claimCreationSignal(userId: string): Promise<Profile | null> {
+    const db = await load();
+    const profile = db.profiles[userId];
+    if (!profile || profile.creationSignalAt) return null;
+    profile.creationSignalAt = new Date().toISOString();
+    await persist();
+    return profile;
+  }
+
   async updateProfile(
     userId: string,
     patch: {
@@ -452,6 +530,14 @@ export class DevFileStore implements Store {
       goalStatement?: string | null;
       goalDate?: string | null;
       goalState?: string | null;
+      /** Entries accumulation (Nov 7, 2026): full-array replace,
+       *  written by lib/career-record.server.ts's append path. */
+      storyEntries?: import("./types").StoryEntryRecord[];
+      goalEntries?: import("./types").GoalEntryRecord[];
+      /** Teen account model (migration 0062): the age record —
+       *  written once, by the teen signup completion only. */
+      birthMonth?: number | null;
+      birthYear?: number | null;
     },
   ): Promise<Profile> {
     const db = await load();
@@ -479,6 +565,10 @@ export class DevFileStore implements Store {
       goalStatement: patch.goalStatement !== undefined ? patch.goalStatement : (current.goalStatement ?? null),
       goalDate: patch.goalDate !== undefined ? patch.goalDate : (current.goalDate ?? null),
       goalState: patch.goalState !== undefined ? patch.goalState : (current.goalState ?? null),
+      storyEntries: patch.storyEntries !== undefined ? patch.storyEntries : current.storyEntries,
+      goalEntries: patch.goalEntries !== undefined ? patch.goalEntries : current.goalEntries,
+      birthMonth: patch.birthMonth !== undefined ? patch.birthMonth : (current.birthMonth ?? null),
+      birthYear: patch.birthYear !== undefined ? patch.birthYear : (current.birthYear ?? null),
       updatedAt: new Date().toISOString(),
     };
     db.profiles[userId] = next;
@@ -1355,6 +1445,128 @@ export class DevFileStore implements Store {
     return db.questionFlags;
   }
 
+  /* Content-error reports (Hour 87; migration 0063's dev face).
+   * The seam in lib/corrections.server.ts owns the filing logic
+   * (pinpoint · folding · throttle · verdicts); these are its
+   * dumb store verbs, mirroring recordQuestionFlag's shape. */
+
+  async insertCorrectionReport(
+    rec: Omit<CorrectionReportRecord, "id" | "createdAt">,
+  ): Promise<CorrectionReportRecord> {
+    const db = await load();
+    const record: CorrectionReportRecord = {
+      ...rec,
+      id: newId("cor"),
+      createdAt: new Date().toISOString(),
+    };
+    db.correctionReports.push(record);
+    await persist();
+    return record;
+  }
+
+  async listCorrectionReports(): Promise<CorrectionReportRecord[]> {
+    const db = await load();
+    return db.correctionReports;
+  }
+
+  async updateCorrectionReport(
+    id: string,
+    patch: Partial<CorrectionReportRecord>,
+  ): Promise<CorrectionReportRecord | null> {
+    const db = await load();
+    const i = db.correctionReports.findIndex((r) => r.id === id);
+    if (i < 0) return null;
+    db.correctionReports[i] = { ...db.correctionReports[i], ...patch, id: db.correctionReports[i].id };
+    await persist();
+    return db.correctionReports[i];
+  }
+
+  /* Miss journal entries (Hour 111; migration 0065's dev face).
+   * The seam in lib/miss-journal.server.ts owns the journal's
+   * logic (owner derivation · validation · retry derivation);
+   * these are its dumb store verbs — with ONE exception that is
+   * not dumb: the insert performs the session-cap count check
+   * in-process (the spec's §4 dev parity — the dev file store is
+   * single-writer serialized, so the check is exact here, the
+   * twin of 0065's BEFORE INSERT trigger). A capped insert
+   * returns null and writes NOTHING. */
+
+  async insertMissJournalEntry(
+    rec: Omit<MissJournalEntry, "id" | "createdAt">,
+  ): Promise<MissJournalEntry | null> {
+    const db = await load();
+    const standing = db.missJournalEntries.filter(
+      (e) => e.ownerId === rec.ownerId && e.sessionId === rec.sessionId,
+    ).length;
+    if (standing >= MISS_JOURNAL_SESSION_CAP) return null;
+    const createdAt = new Date().toISOString();
+    const record: MissJournalEntry = {
+      ...rec,
+      id: newId("mjr"),
+      createdAt,
+      retry: {
+        history: rec.retry.history,
+        dueAt: missJournalRetryDueAt(createdAt, rec.retry.history),
+      },
+    };
+    db.missJournalEntries.push(record);
+    await persist();
+    return record;
+  }
+
+  /** One owner's entries, oldest first — the seam's only read.
+   *  There is deliberately no all-owners list verb: no surface
+   *  may read across owners (privacy absolute). */
+  async listMissJournalEntries(ownerId: string): Promise<MissJournalEntry[]> {
+    const db = await load();
+    return db.missJournalEntries
+      .filter((e) => e.ownerId === ownerId)
+      .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+  }
+
+  async updateMissJournalEntry(
+    id: string,
+    patch: Partial<MissJournalEntry>,
+  ): Promise<MissJournalEntry | null> {
+    const db = await load();
+    const i = db.missJournalEntries.findIndex((r) => r.id === id);
+    if (i < 0) return null;
+    db.missJournalEntries[i] = {
+      ...db.missJournalEntries[i],
+      ...patch,
+      id: db.missJournalEntries[i].id,
+      ownerId: db.missJournalEntries[i].ownerId,
+    };
+    await persist();
+    return db.missJournalEntries[i];
+  }
+
+  /** Delete one of the owner's own entries (owner named in the
+   *  filter, so a foreign id deletes nothing). Frees its cap
+   *  slot — the cap counts standing entries. */
+  async deleteMissJournalEntry(id: string, ownerId: string): Promise<boolean> {
+    const db = await load();
+    const before = db.missJournalEntries.length;
+    db.missJournalEntries = db.missJournalEntries.filter(
+      (e) => !(e.id === id && e.ownerId === ownerId),
+    );
+    if (db.missJournalEntries.length === before) return false;
+    await persist();
+    return true;
+  }
+
+  /** The member's delete-all: every entry the owner holds, gone
+   *  at once, no retention copy. Returns the count erased. */
+  async deleteAllMissJournalEntries(ownerId: string): Promise<number> {
+    const db = await load();
+    const before = db.missJournalEntries.length;
+    db.missJournalEntries = db.missJournalEntries.filter((e) => e.ownerId !== ownerId);
+    const removed = before - db.missJournalEntries.length;
+    if (removed > 0) await persist();
+    return removed;
+  }
+
+
   async listAttempts(userId: string): Promise<AttemptRecord[]> {
     const db = await load();
     return db.attempts
@@ -1405,6 +1617,24 @@ export class DevFileStore implements Store {
     const removed = db.runStates.length !== before;
     if (removed) await persist();
     return removed;
+  }
+
+  /** Annex #11 (Nov 1, 2026): the item ids this member's saved runs
+   *  on a cert have touched — answered or dwelt on. The dev face of
+   *  the practice-exposure read (lib/attempts.server.ts
+   *  listPracticeSeenIds): the dev store keeps no per-item graded
+   *  detail, so the run-state records are its exposure evidence.
+   *  Read-only; never persists. */
+  async listRunStateItemIds(userId: string, cert: CertSlug): Promise<string[]> {
+    const db = await load();
+    const out = new Set<string>();
+    for (const r of db.runStates) {
+      if (r.userId !== userId || r.cert !== cert) continue;
+      for (const id of Object.keys(r.answers)) out.add(id);
+      for (const id of Object.keys(r.multiAnswers)) out.add(id);
+      for (const id of Object.keys(r.dwell)) out.add(id);
+    }
+    return [...out];
   }
 
   /** RC-1 durable grade marks: the recorded result for one submission
@@ -1535,6 +1765,7 @@ export class DevFileStore implements Store {
       productSlug,
       source,
       orderId,
+      editionYear: editionYearOfSlug(productSlug),
       startsAt: now.toISOString(),
       expiresAt: termDays ? new Date(now.getTime() + termDays * 86_400_000).toISOString() : null,
     };
@@ -1644,6 +1875,24 @@ export interface DevDeletionResult {
    *  no ON DELETE action, so the Supabase path deletes them explicitly
    *  before the auth delete; this dev face mirrors that deletion. */
   questionFlagsRemoved: number;
+  /** Content-error reports (Hour 87) are ANONYMIZED, not removed:
+   *  the member's reporter key + note address are struck (the key
+   *  becomes "member:deleted", the email null) while the report
+   *  and its disposition stand — the Register's record is never
+   *  erased (the challenge log's standing rule), and no identity
+   *  survives the account. The production face mirrors this as an
+   *  anonymizing update (lib/account.server.ts). */
+  correctionReportsAnonymized: number;
+  /** Miss journal entries (Hour 111) are PURGED whole, never
+   *  anonymized: privacy absolute means erasure — nothing outside
+   *  the member's account depends on a journal row, so no record
+   *  stands and no identity can survive (the deliberate contrast
+   *  with the corrections anonymization above). The count only —
+   *  never content — rides the deletion report. */
+  missJournalEntriesRemoved: number;
+  /** The Notebook is device-first (Eric's ruling, Nov 4, 2026):
+   *  it lives on the member's device and is not in this database,
+   *  so deletion removes no notebook rows and reports no count. */
   /** Career tools (migration 0017): the member's resume document, saved
    *  reviews, and practice-application submissions are the member's own
    *  private career content — deleted with the account, never retained
@@ -1723,6 +1972,16 @@ export async function applyDevDeletion(userIds: string[]): Promise<DevDeletionRe
   db.memberDates = db.memberDates.filter((d) => !ids.has(d.userId));
   const questionFlagsBefore = db.questionFlags.length;
   db.questionFlags = db.questionFlags.filter((f) => !ids.has(f.userId));
+  let correctionReportsAnonymized = 0;
+  for (const row of db.correctionReports) {
+    if (row.reporterKey.startsWith("member:") && ids.has(row.reporterKey.slice("member:".length))) {
+      row.reporterKey = "member:deleted";
+      row.reporterEmail = null;
+      correctionReportsAnonymized++;
+    }
+  }
+  const missJournalEntriesBefore = db.missJournalEntries.length;
+  db.missJournalEntries = db.missJournalEntries.filter((e) => !ids.has(e.ownerId));
   let careerResumesRemoved = 0;
   for (const id of ids) {
     if (db.careerResumes[id]) careerResumesRemoved++;
@@ -1807,6 +2066,8 @@ export async function applyDevDeletion(userIds: string[]): Promise<DevDeletionRe
     favoritesRemoved,
     memberDatesRemoved: memberDatesBefore - db.memberDates.length,
     questionFlagsRemoved: questionFlagsBefore - db.questionFlags.length,
+    correctionReportsAnonymized,
+    missJournalEntriesRemoved: missJournalEntriesBefore - db.missJournalEntries.length,
     careerResumesRemoved,
     careerReviewsRemoved: careerReviewsBefore - db.careerReviews.length,
     practiceApplicationsRemoved: practiceApplicationsBefore - db.practiceApplications.length,
@@ -1852,10 +2113,44 @@ export const LADDER_HELD_STATUS = "held_ladder_prerequisite";
  * the term price (the adopted per-term cap). Same convention as the
  * ladder hold: sticky, visible in every order listing, reconciled by
  * a human — grant by hand or refund. Distinct statuses so the hold
- * reasons never blur in the ledger.
+ * reasons never blur in the ledger. (The fence itself retired with
+ * PLUS10 — Move 1, Oct 28, 2026; these two statuses remain the
+ * ledger's vocabulary for any row recorded under them, and new
+ * retired-price refusals record under PLUS10_RETIRED_HELD_STATUS
+ * below.)
  */
 export const PLUS_HELD_STATUS = "held_plus_membership";
 export const PLUS_CAP_HELD_STATUS = "held_plus_savings_cap";
+
+/**
+ * The RETIRED PLUS10 fence's held status (Pricing Simplification
+ * Move 1, Oct 28, 2026 — retiredPlus10Fence, lib/entitlements.ts).
+ * An order paid at exactly the retired member price (90% of shelf)
+ * for a formerly in-scope product is recorded under this status and
+ * grants NOTHING — the price no longer exists, so there is nothing
+ * to verify or grant by hand at it; reconciliation is a REFUND
+ * under the universal refund law. Same held-family convention:
+ * sticky, visible in every order listing, deliberately NOT in
+ * HEALABLE_STATUSES. The two statuses above stay as historical
+ * vocabulary: rows recorded under them before the retirement keep
+ * their meaning in the ledger.
+ */
+export const PLUS10_RETIRED_HELD_STATUS = "held_plus10_retired";
+
+/**
+ * The TD member seat-discount fence's held status (Commerce Wiring
+ * Batch, Oct 28, 2026 — tdSeatDiscountFence, lib/entitlements.ts). A
+ * seat (crew) order paid at the Training Division member price by an
+ * account that does NOT actively hold the membership — or at any
+ * amount that is neither shelf nor the member price (no other seat
+ * discount exists in the estate) —
+ * is recorded under this status and grants NOTHING. Same held-family
+ * convention: sticky per order, visible in every order listing,
+ * deliberately NOT in HEALABLE_STATUSES, reconciled by a human —
+ * verify membership → grant by hand; otherwise refund under the
+ * universal refund law.
+ */
+export const TD_SEAT_HELD_STATUS = "held_td_seat_discount";
 
 /**
  * The discount-binding hold (PLUS10 pool & binding register design
@@ -1864,8 +2159,8 @@ export const PLUS_CAP_HELD_STATUS = "held_plus_savings_cap";
  * anyone — is recorded under this status on the buyer's account and
  * grants NOTHING. Lemon Squeezy cannot reject an unbound-but-valid
  * code, so this hold is the enforcement: the code is burned in the
- * register (lib/discount-codes.server.ts), the legitimate holder is
- * re-issued automatically, and the order sits for the human act
+ * register (lib/discount-codes.server.ts) and the order sits for
+ * the human act
  * (grant by hand, or refund under the universal refund law) — no
  * auto-grant, no auto-refund, no timeout release, exactly like the
  * ladder and PLUS10 holds. The status is deliberately NOT in
@@ -1888,6 +2183,167 @@ export const DISCOUNT_BINDING_HELD_STATUS = "held_discount_binding";
  * may a held order be granted by hand instead.
  */
 export const CFI_HELD_STATUS = "held_cfi_prerebase";
+
+/**
+ * The teen purchase fence's held status (Teen Account Model,
+ * Nov 1, 2026; spec §5 — the entitlement fence is an invariant):
+ * an order whose BUYER resolves to a teen-kind account (teen ·
+ * suspended) is held, never granted — a teen account
+ * cannot buy, and an order under its email attaches NOTHING. In
+ * the held family convention: sticky per order, never in
+ * HEALABLE_STATUSES, so neither a redelivery nor the A3
+ * claim-heal can launder it. Reconciliation is the refund/review
+ * queue's: refund under the universal law, or — when an adult
+ * placed the order intending the teen as beneficiary — the Desk
+ * attaches it by hand as the adult's grant (the invariant's one
+ * admitted path, §11 Q4 as ruled). The parent of record is
+ * notified at the fence (QA §10(ii)).
+ */
+export const TEEN_HELD_STATUS = "held_teen_account";
+
+/**
+ * The grant path's teen-kind read: the buyer's derived kind from
+ * the two facts the model keeps (profile birth month/year + the
+ * latest teen notification record's state), derived by the pure core
+ * (lib/teen-account.ts). Read directly here rather than through
+ * lib/teen-account.server.ts — that module imports this one
+ * (DevFileStore), and the fence must not close an import cycle;
+ * the READS are duplicated, the RULE is not (the derivation
+ * itself is the core's one implementation). Fail-soft: any read
+ * failure derives standard (a pre-0062 estate has no teen
+ * accounts to fence; a broken read must not hold strangers'
+ * orders).
+ */
+async function teenKindForBuyer(
+  userId: string,
+): Promise<{ kind: AccountKind; parentEmail: string | null }> {
+  try {
+    if (supabaseConfigured()) {
+      if (!supabaseAdminConfigured()) return { kind: "standard", parentEmail: null };
+      const admin = supabaseAdmin();
+      const prof = await admin
+        .from("profiles")
+        .select("birth_month, birth_year")
+        .eq("id", userId)
+        .maybeSingle();
+      const birthMonth = (prof.data?.birth_month as number | null) ?? null;
+      const birthYear = (prof.data?.birth_year as number | null) ?? null;
+      if (birthMonth === null || birthYear === null) return { kind: "standard", parentEmail: null };
+      const notifications = await admin
+        .from("teen_notification_records")
+        .select("status, revocation_channel, parent_email, created_at")
+        .eq("account_id", userId)
+        .order("created_at", { ascending: false })
+        .limit(1);
+      const row = (notifications.data ?? [])[0] as
+        | { status: "notified" | "notice-failed" | "revoked" | "closed"; revocation_channel: string | null; parent_email: string }
+        | undefined;
+      if (!row) return { kind: "standard", parentEmail: null };
+      return {
+        kind: deriveAccountKind({
+          birthMonth,
+          birthYear,
+          notificationStatus: row.status,
+          revocationChannel: (row.revocation_channel as never) ?? null,
+          now: new Date(),
+        }),
+        parentEmail: row.parent_email,
+      };
+    }
+    const db = await load();
+    const profile = db.profiles[userId];
+    const birthMonth = profile?.birthMonth ?? null;
+    const birthYear = profile?.birthYear ?? null;
+    if (birthMonth === null || birthYear === null) return { kind: "standard", parentEmail: null };
+    const teenPath = path.join(process.env.PD_DEVDB_DIR ?? process.cwd(), ".devdb-teen-accounts.json");
+    const raw = await fs.readFile(teenPath, "utf8").catch(() => "");
+    const parsed = raw ? (JSON.parse(raw) as { records?: unknown[] }) : { records: [] };
+    const mine = (Array.isArray(parsed.records) ? parsed.records : [])
+      .filter(
+        (r): r is { accountId: string; status: "notified" | "notice-failed" | "revoked" | "closed"; revocationChannel: string | null; parentEmail: string; createdAt: string } =>
+          typeof r === "object" && r !== null && (r as { accountId?: unknown }).accountId === userId,
+      )
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    const rec = mine[0];
+    if (!rec) return { kind: "standard", parentEmail: null };
+    return {
+      kind: deriveAccountKind({
+        birthMonth,
+        birthYear,
+        notificationStatus: rec.status,
+        revocationChannel: (rec.revocationChannel as never) ?? null,
+        now: new Date(),
+      }),
+      parentEmail: rec.parentEmail,
+    };
+  } catch (e) {
+    console.error("[webhook] teen-kind read failed (fail-soft to standard):", e);
+    return { kind: "standard", parentEmail: null };
+  }
+}
+
+/** The fence's parent notice — the parent of record learns the
+ *  order was held, in the same act that holds it (QA §10(ii)).
+ *  Best-effort: a mail failure never un-holds the order. */
+async function notifyTeenOrderHeld(input: {
+  parentEmail: string | null;
+  teenEmail: string;
+  productSlug: string;
+  orderId: string;
+}): Promise<void> {
+  if (!input.parentEmail) return;
+  try {
+    const { randomUUID } = await import("crypto");
+    await sendTeenMail(
+      buildOrderBlockedParentMail({
+        messageId: randomUUID(),
+        to: input.parentEmail,
+        teenEmail: input.teenEmail,
+        productSlug: input.productSlug,
+        nowIso: new Date().toISOString(),
+      }),
+    );
+  } catch (e) {
+    console.error(`[webhook] teen-held parent notice failed for order ${input.orderId}:`, e);
+  }
+}
+
+/**
+ * The founding-reservation statuses (R-01 deposit test — Instrument
+ * Spec, files/Deposit Test - Instrument Spec - 2026-10-25.md; ruled
+ * AS BUILT Oct 26, 2026; intake built Oct 28, 2026). A reservation
+ * is a paid, refundable 50% deposit on a catalog product: NOT a
+ * sale, NOT revenue (spec §1 — the deposit is a liability line,
+ * "Founding deposits held, refundable"), and it grants NOTHING
+ * before gate-off. The status family is built, deliberately, to be
+ * invisible to every computation that reads orders as sales:
+ *  - NOT "paid"/"active" → outside HEALABLE_STATUSES (the A3
+ *    claim-heal can never launder a deposit into a grant — gate-off
+ *    conversion is the spec §4 balance-code act, reconciled 1:1
+ *    against Money's tracker, never an automatic heal);
+ *  - NOT in refund-class.ts's UNIT_STATUSES ("paid"/"refunded") →
+ *    a deposit never counts as a sold unit, and a refunded deposit
+ *    (status reservation_refunded, NOT bare "refunded") never
+ *    enters the refund panel's unit denominators — the panel names
+ *    these rows on its excluded-statuses line instead, and Money's
+ *    tally reads the instrument from its own tracker;
+ *  - NOT counted by the paid/active readers (the PLUS-savings
+ *    fence inputs, the discount register's rotation math) that
+ *    treat "paid"/"active" as completed purchases.
+ * The row itself carries the reserved CATALOG slug in product_slug
+ * (the orders.product_slug FK target — a reserve-* slug there
+ * would violate the FK on the Supabase face) and the reservation's
+ * own identity in raw / the dev row's `reservation` field.
+ * Lifecycle: reservation_deposit → reservation_refunded |
+ * reservation_disputed (the webhook's reservation revoke flip —
+ * revokeReservationForOrder below; the generic revoke tiers never
+ * touch a reservation row). At gate-off the balance act converts
+ * the reservation against a NEW ordinary order; this row's terminal
+ * state stays as its audit.
+ */
+export const RESERVATION_STATUS = "reservation_deposit";
+export const RESERVATION_REFUNDED_STATUS = "reservation_refunded";
+export const RESERVATION_DISPUTED_STATUS = "reservation_disputed";
 
 /** True when `productSlug` may be granted to an account holding these
  *  entitlements: always for non-ladder products; for a ladder rung, only
@@ -2032,27 +2488,17 @@ function byobRawOf(input: GrantInput): Record<string, unknown> {
 }
 
 /**
- * Issuance at the PLUS term grant (the ruled trigger — register
- * design §4, adopted Oct 26, 2026): after a plus_term entitlement
- * lands, the account draws its one live PLUS10 code from the pool.
- * The register call is fail-soft BY LAW (an empty pool or a register
- * failure never fails the term grant — the draw retries at the
- * member's next sign-in); this wrapper additionally swallows any
- * throw so no grant path can ever be broken by it.
+ * RETIRED (Pricing Simplification Move 1, Oct 28, 2026): issuance
+ * at the PLUS term grant is gone with PLUS10 — the register issues
+ * nothing, so there is nothing to draw at a term grant. The hook
+ * and its call sites stand as a deliberate no-op so the grant
+ * paths' shape is unchanged; the register's own issueOnTermGrant
+ * answers the retired null to any other caller.
  */
-async function afterTermGrant(input: GrantInput, userId: string): Promise<void> {
-  if (productBySlug(input.productSlug)?.kind !== "plus_term") return;
-  try {
-    await issueOnTermGrant({
-      userId,
-      email: input.userEmail,
-      productSlug: input.productSlug,
-    });
-  } catch (e) {
-    console.error(
-      `[discount-codes] issuance hook threw for order ${input.orderId}: ${e instanceof Error ? e.message : String(e)} — grant stands.`,
-    );
-  }
+async function afterTermGrant(_input: GrantInput, _userId: string): Promise<void> {
+  // No-op by retirement (see the note above).
+  void _input;
+  void _userId;
 }
 
 /**
@@ -2434,9 +2880,253 @@ export async function recordDiscountBindingHold(input: {
   });
 }
 
+/**
+ * FOUNDING RESERVATIONS (R-01 — see RESERVATION_STATUS above for
+ * the law). A paid reservation order is recorded under
+ * reservation_deposit and grants NOTHING: no entitlement row is
+ * written on either face, ever, by this function. The buyer is
+ * resolved by the caller (the webhook resolves via
+ * resolveGrantBuyer — checkout user id hint first, then email);
+ * buyerUserId is null when the buyer has no account yet, which is
+ * the EXPECTED shape for this instrument (the gate face is a
+ * signed-out stranger intake): the row records under the checkout
+ * email and reconciles at gate-off by email under the spec §4
+ * balance act. Idempotent per order id, in the held family's
+ * convention: a redelivery of the same order inserts nothing
+ * twice and changes nothing.
+ */
+export async function recordReservation(input: {
+  orderId: string;
+  /** The reservation slug (reserve-<catalog slug>) — the
+   *  deposit's own identity, from lib/reservations.ts. */
+  reservationSlug: string;
+  /** The catalog product held (lib/products.ts) — the orders
+   *  row's product_slug (FK) and the gate-off conversion target. */
+  reservedProductSlug: string;
+  /** The deposit actually paid, in cents — the webhook's
+   *  reservation arm has already verified it equals the line's
+   *  ruled deposit exactly. */
+  amountCents: number;
+  /** The founding price held for this buyer, in cents (spec
+   *  §1.2) — recorded so the gate-off balance act charges the
+   *  held price even if the shelf price has stepped up. */
+  fullPriceCents: number;
+  buyerEmail: string;
+  buyerUserId: string | null;
+}): Promise<void> {
+  const email = input.buyerEmail.trim().toLowerCase();
+  if (supabaseConfigured()) {
+    if (!supabaseAdminConfigured()) {
+      console.error(`[webhook] reservation for order ${input.orderId} could not be recorded — service key unset`);
+      return;
+    }
+    const admin = supabaseAdmin();
+    const existing = await admin.from("orders").select("id").eq("id", input.orderId).maybeSingle();
+    if (existing.data) return;
+    const { error } = await admin.from("orders").insert({
+      id: input.orderId,
+      user_id: input.buyerUserId,
+      product_slug: input.reservedProductSlug,
+      amount_cents: input.amountCents,
+      status: RESERVATION_STATUS,
+      raw: {
+        user_email: email,
+        via: "lemonsqueezy",
+        reservation: true,
+        reservation_slug: input.reservationSlug,
+        deposit_cents: input.amountCents,
+        full_price_cents: input.fullPriceCents,
+      },
+    });
+    if (error) console.error(`[webhook] reservation insert failed for ${input.orderId}: ${error.message}`);
+    return;
+  }
+  const store = new DevFileStore();
+  await store.recordOrder({
+    id: input.orderId,
+    userId: input.buyerUserId,
+    userEmail: email,
+    productSlug: input.reservedProductSlug,
+    amountCents: input.amountCents,
+    status: RESERVATION_STATUS,
+    reservation: {
+      slug: input.reservationSlug,
+      depositCents: input.amountCents,
+      fullPriceCents: input.fullPriceCents,
+    },
+    createdAt: new Date().toISOString(),
+  });
+}
+
+const RESERVATION_STATUSES: ReadonlySet<string> = new Set([
+  RESERVATION_STATUS,
+  RESERVATION_REFUNDED_STATUS,
+  RESERVATION_DISPUTED_STATUS,
+]);
+
+/** The status of the order row for `orderId` when that row is a
+ *  RESERVATION row (any status in the reservation family), else
+ *  null — the webhook's revoke branch reads this to route a refund
+ *  / dispute for a deposit to the reservation flip even when the
+ *  event payload carries no mappable variant (the stored order
+ *  record is the authority, RT-04 discipline). */
+export async function reservationStatusFor(orderId: string): Promise<string | null> {
+  const status = await orderStatusFor(orderId);
+  return status !== null && RESERVATION_STATUSES.has(status) ? status : null;
+}
+
+/**
+ * The reservation flip for refund / dispute events — the narrow
+ * counterpart to revokeForOrder, built beside it rather than
+ * through it, for two structural reasons:
+ *  1. revokeForOrder's fallback tiers are GRANT-shaped: with zero
+ *     entitlements revoked (always true for a deposit — none exist)
+ *     tier 2 would expire the buyer's entitlement for the named
+ *     product and tier 3 the buyer's term entitlements. A deposit
+ *     refund must have ZERO grant-side effects — the buyer may
+ *     hold real purchases a reservation event has no business
+ *     touching — so the generic path can never see a reservation
+ *     order. This flip touches the reservation order row ONLY.
+ *  2. The flip target keeps the instrument's identity
+ *     (reservation_refunded / reservation_disputed, never the bare
+ *     "refunded" of a completed sale), so the refund panel's
+ *     UNIT_STATUSES never count a deposit as a sold unit (see
+ *     RESERVATION_STATUS).
+ * What DOES carry over from revokeForOrder, exactly: the F-5
+ * classification capture — inseparable from the refund act,
+ * UNCLASSIFIED by default, fail-soft (Money's sharpening, Oct 27,
+ * 2026; a deposit refund therefore classifies unclassified until
+ * Eric's determination supersedes — never d4_removal by any
+ * default). Disputes are not refunds and are never captured, as in
+ * the generic dispatcher. Idempotent: flipping an already-flipped
+ * row reports true and changes nothing. Returns whether the order
+ * row stands in the target reservation state.
+ */
+export async function revokeReservationForOrder(input: {
+  orderId: string;
+  /** The event class: "refunded" or "disputed". */
+  status: "refunded" | "disputed";
+  /** F-5: the refund act's reference for the classification
+   *  capture (the webhook event name) — provenance only, exactly
+   *  as on RevokeInput. */
+  refundActRef?: string | null;
+}): Promise<boolean> {
+  const target =
+    input.status === "refunded" ? RESERVATION_REFUNDED_STATUS : RESERVATION_DISPUTED_STATUS;
+  let flipped: boolean;
+  if (supabaseConfigured()) {
+    flipped = false;
+    if (!supabaseAdminConfigured()) {
+      console.error(
+        `[webhook] SUPABASE_SERVICE_ROLE_KEY unset — cannot flip reservation for order ${input.orderId}`,
+      );
+    } else {
+      const admin = supabaseAdmin();
+      const res = await admin
+        .from("orders")
+        .update({ status: target })
+        .eq("id", input.orderId)
+        .eq("status", RESERVATION_STATUS)
+        .select("id");
+      if (res.error) {
+        console.error(`[webhook] reservation flip failed for ${input.orderId}: ${res.error.message}`);
+      } else if ((res.data?.length ?? 0) > 0) {
+        flipped = true;
+      } else {
+        // No row in the deposit state: a redelivery of an already-
+        // flipped event reads the standing state as success.
+        flipped = (await reservationStatusFor(input.orderId)) === target;
+      }
+    }
+  } else {
+    const db = await load();
+    const order = db.orders.find((o) => o.id === input.orderId);
+    if (order && order.status === RESERVATION_STATUS) {
+      order.status = target;
+      await persist();
+      flipped = true;
+    } else {
+      flipped = order?.status === target;
+    }
+  }
+  if (flipped) {
+    console.log(`[webhook] reservation ${input.status} — order ${input.orderId} now ${target}`);
+  }
+  // F-5 CAPTURE — identical to revokeForOrder's dispatcher block
+  // (see its comment): written BY the refund act itself,
+  // UNCLASSIFIED by default, fail-soft. Fires whenever this
+  // dispatcher records a reservation refund, whether the flip was
+  // fresh or a redelivery — the capture's own ensure-semantics
+  // (lib/refund-class.server.ts) make a repeat capture a no-op.
+  if (input.status === "refunded") {
+    try {
+      await captureRefundClassification({
+        orderId: input.orderId,
+        refundClass: "unclassified",
+        actor: "webhook",
+        actRef: input.refundActRef ?? "webhook:revoke",
+      });
+    } catch (e) {
+      console.error(
+        `[webhook] F-5 refund-class capture failed for reservation order ${input.orderId}: ${e instanceof Error ? e.message : String(e)} — the flip stands; the order reads unclassified until an ops classification lands.`,
+      );
+    }
+  }
+  return flipped;
+}
+
 /** The recorded status of one order row, or null when no row
  *  exists (the webhook's redelivery handling reads this to tell an
  *  already-held order apart from an already-granted one). */
+/**
+ * GIFT REFUND LOCKOUT — the read-side half (lib/gifts.ts carries
+ * the law; built Nov 5, 2026 on the Panel Skeptic Q3 charge): of
+ * the given order ids, the ones that are GIFT orders standing in a
+ * lockout status (refunded / disputed). The access seam
+ * (lib/entitlements.server.ts) drops a user's entitlements bound
+ * to these orders, so a born gift whose refund expiry ever missed
+ * its rows still confers no access at any later read — the second
+ * line behind revokeForOrder's tier-1 expiry, decided from the
+ * order row's own standing state. Gift-scoped by construction:
+ * non-gift orders are never returned, whatever their status (the
+ * generic revoke owns those). FAIL-SOFT by design: an unreadable
+ * orders state returns an empty set and logs — the primary defense
+ * (expiry at refund time) has already run, and a degraded lockout
+ * read must never lock a payer out of what they own (the heal's
+ * fail-soft precedent); the gap is a log line, never silent.
+ */
+export async function giftRefundedOrderIds(orderIds: string[]): Promise<Set<string>> {
+  const wanted = [...new Set(orderIds.filter((id) => typeof id === "string" && id.length > 0))];
+  if (wanted.length === 0) return new Set();
+  if (supabaseConfigured()) {
+    if (!supabaseAdminConfigured()) return new Set();
+    const { data, error } = await supabaseAdmin()
+      .from("orders")
+      .select("id, status, raw")
+      .in("id", wanted);
+    if (error) {
+      console.error(`[gift-lockout] orders read failed for the read-side lockout: ${error.message} — proceeding unfiltered (the revoke's expiry stands as the defense)`);
+      return new Set();
+    }
+    const locked = new Set<string>();
+    for (const row of (data ?? []) as { id?: unknown; status?: unknown; raw?: { gift?: unknown } | null }[]) {
+      if (row.raw?.gift === true && giftRefundLockout(typeof row.status === "string" ? row.status : null)) {
+        if (typeof row.id === "string") locked.add(row.id);
+      }
+    }
+    return locked;
+  }
+  const db = await load();
+  const wantedSet = new Set(wanted);
+  const locked = new Set<string>();
+  for (const order of db.orders) {
+    if (wantedSet.has(order.id) && order.gift && giftRefundLockout(order.status)) {
+      locked.add(order.id);
+    }
+  }
+  return locked;
+}
+
 export async function orderStatusFor(orderId: string): Promise<string | null> {
   if (supabaseConfigured()) {
     if (!supabaseAdminConfigured()) return null;
@@ -2454,6 +3144,36 @@ export async function orderStatusFor(orderId: string): Promise<string | null> {
   }
   const db = await load();
   return db.orders.find((o) => o.id === orderId)?.status ?? null;
+}
+
+/**
+ * F-5 capture for the hold-closure refund act (Money's sharpening,
+ * Oct 27, 2026): the classification is written inside the closure's
+ * own flow — the class the operator stated at the act
+ * (input.refundClass) or UNCLASSIFIED by default — via the same
+ * ensure-semantics as the webhook capture (a standing human
+ * classification is never overwritten; a webhook capture can be
+ * superseded by the class this act carries). FAIL-SOFT: the
+ * closure has landed; a capture failure is logged, never thrown,
+ * and the order still reads unclassified at computation.
+ */
+async function captureHoldClosureClassification(input: {
+  orderId: string;
+  actor: string;
+  refundClass?: RefundClass;
+}): Promise<void> {
+  try {
+    await captureRefundClassification({
+      orderId: input.orderId,
+      refundClass: input.refundClass ?? "unclassified",
+      actor: input.actor,
+      actRef: "hold-closure",
+    });
+  } catch (e) {
+    console.error(
+      `[ops] F-5 refund-class capture failed for hold-closure refund of order ${input.orderId}: ${e instanceof Error ? e.message : String(e)} — the closure stands; the order reads unclassified until an ops classification lands.`,
+    );
+  }
 }
 
 /**
@@ -2485,11 +3205,22 @@ export async function orderStatusFor(orderId: string): Promise<string | null> {
  * Idempotent: closing an already-closed hold appends nothing and
  * grants nothing twice (the register's reconciliation event is
  * the once-only marker, checked before any write).
+ *
+ * F-5 (Oct 27, 2026): a "refund" closure is a human refund act, so
+ * it captures its refund classification inside its own flow
+ * (captureHoldClosureClassification below) — the class the act
+ * carries (input.refundClass, when the operator states one) or
+ * UNCLASSIFIED by default. Money's rule: the class record is
+ * written BY the act, never reconciled after.
  */
 export async function closeDiscountBindingHold(input: {
   orderId: string;
   action: "grant" | "refund";
   actor: string;
+  /** F-5: the refund class the closure act carries, when the
+   *  operator states one at the act. Absent → the capture records
+   *  "unclassified" and Eric's determination supersedes later. */
+  refundClass?: RefundClass;
 }): Promise<{ closed: boolean; already?: boolean; reason?: string; grantedUserId?: string }> {
   // The register event is the once-only closure marker: if this
   // order's hold already closed (either door), nothing re-fires.
@@ -2510,7 +3241,14 @@ export async function closeDiscountBindingHold(input: {
         outcome: input.action,
         actor: input.actor,
       });
-      if (rec.recorded || rec.already) return { closed: true, already: true };
+      if (rec.recorded || rec.already) {
+        // The row already sits refunded (the webhook door landed
+        // first): the F-5 capture's ensure-semantics make this a
+        // no-op when the revoke capture already wrote the row, and
+        // the guarantee when it somehow did not.
+        if (input.action === "refund") await captureHoldClosureClassification(input);
+        return { closed: true, already: true };
+      }
       return { closed: false, reason: rec.reason ?? "not_a_binding_hold" };
     }
     return { closed: false, reason: "not_held" };
@@ -2559,9 +3297,13 @@ export async function closeDiscountBindingHold(input: {
       outcome: "refund",
       actor: input.actor,
     });
-    return rec.recorded || rec.already
-      ? { closed: true, already: rec.already }
-      : { closed: false, reason: rec.reason ?? "register_event_failed" };
+    if (rec.recorded || rec.already) {
+      // F-5: this closure IS the refund act for this order — its
+      // classification is captured here, inside the act's own flow.
+      await captureHoldClosureClassification(input);
+      return { closed: true, already: rec.already };
+    }
+    return { closed: false, reason: rec.reason ?? "register_event_failed" };
   }
 
   // action "grant" — grant by hand to the buyer of record.
@@ -2638,22 +3380,6 @@ export async function closeDiscountBindingHold(input: {
       actor: input.actor,
     });
     if (!rec.recorded && !rec.already) return { closed: false, reason: rec.reason ?? "register_event_failed" };
-    // §3.3 regularization: if the grantee holds an active PLUS term
-    // with no live code, their next code is drawn now (fail-soft —
-    // the reveal retry would draw it at sign-in regardless).
-    try {
-      const inputs = await fenceInputsForUser(userId);
-      const profile = await admin.from("profiles").select("email").eq("id", userId).maybeSingle();
-      await ensureIssuedCodeFor({
-        userId,
-        email: typeof profile.data?.email === "string" ? profile.data.email : buyerEmail,
-        entitlements: inputs.entitlements,
-      });
-    } catch (e) {
-      console.error(
-        `[discount-codes] hold-closure code regularization failed for order ${input.orderId}: ${e instanceof Error ? e.message : String(e)} — reveal retry covers it.`,
-      );
-    }
     return { closed: true, grantedUserId };
   }
 
@@ -2690,18 +3416,6 @@ export async function closeDiscountBindingHold(input: {
     actor: input.actor,
   });
   if (!rec.recorded && !rec.already) return { closed: false, reason: rec.reason ?? "register_event_failed" };
-  try {
-    const inputs = await fenceInputsForUser(user.id);
-    await ensureIssuedCodeFor({
-      userId: user.id,
-      email: user.email,
-      entitlements: inputs.entitlements,
-    });
-  } catch (e) {
-    console.error(
-      `[discount-codes] hold-closure code regularization failed for order ${input.orderId}: ${e instanceof Error ? e.message : String(e)} — reveal retry covers it.`,
-    );
-  }
   return { closed: true, grantedUserId: user.id };
 }
 
@@ -2745,25 +3459,88 @@ export async function resolveGrantBuyer(input: {
   return null;
 }
 
+/** The display name a profile carries, by email — the gift
+ *  delivery's giver line (Nov 6, 2026). Same two faces as
+ *  resolveGrantBuyer; null when no profile or no name stands,
+ *  and the caller falls back to the email itself. */
+export async function profileDisplayName(emailRaw: string): Promise<string | null> {
+  const email = emailRaw.trim().toLowerCase();
+  if (!email) return null;
+  if (supabaseConfigured()) {
+    if (!supabaseAdminConfigured()) return null;
+    const admin = supabaseAdmin();
+    const byEmail = await admin
+      .from("profiles")
+      .select("display_name")
+      .eq("email", email)
+      .maybeSingle();
+    const name = byEmail.data?.display_name;
+    return typeof name === "string" && name.trim() ? name.trim() : null;
+  }
+  const db = await load();
+  const user = db.users.find((u) => u.email.toLowerCase() === email) ?? null;
+  if (!user) return null;
+  const profile = db.profiles[user.id];
+  return profile?.displayName?.trim() ? profile.displayName.trim() : null;
+}
+
 /**
- * The buyer's fence inputs — entitlements + orders in the exact
- * shapes plusDiscountFence consumes — loaded the way each mode's
- * grant path loads them. The webhook's discount reconciliation
- * (rotation's cap-room test) and the reveal surfaces' issuance
- * retry read through here so there is one loading discipline.
+ * The buyer's fence inputs — entitlements + orders in the shapes
+ * the grant fences consume — loaded the way each mode's grant path
+ * loads them. The webhook's discount reconciliation reads through
+ * here so there is one loading discipline. (The orders limb's
+ * original consumer, the PLUS10 savings fence, retired with PLUS10
+ * — Move 1, Oct 28, 2026; the shape stands for the remaining fence
+ * and reconciliation readers.)
  */
+export interface FenceOrderShape {
+  productSlug: string | null;
+  amountCents: number;
+  status: string;
+  createdAt: string; // ISO
+}
+
 export async function fenceInputsForUser(
   userId: string,
-): Promise<{ entitlements: Entitlement[]; orders: PlusDiscountOrder[] }> {
+): Promise<{ entitlements: Entitlement[]; orders: FenceOrderShape[] }> {
   if (supabaseConfigured()) {
-    if (!supabaseAdminConfigured()) return { entitlements: [], orders: [] };
+    // QA-42 cure (Oct 27, 2026) — SIBLING INSTANCE, cured in the same
+    // pass under its own sentence: this function used to run its own
+    // admin read of the entitlements table and ignore the error
+    // entirely ((data ?? [])), the same mask shape as the seam read
+    // but with a DESTRUCTIVE consumer: fed a false empty, the era's
+    // issuance read "PLUS term ended" and EXPIRED the member's live
+    // PLUS10 code. (That consumer retired with PLUS10 — Move 1,
+    // Oct 28, 2026; the discriminated-read discipline stands for
+    // every fence reader.) The entitlements limb now rides the
+    // discriminated seam read, and a degraded read THROWS — every
+    // caller already treats a fence-input failure as "skip, the
+    // reveal retry covers it", so the code is never judged on an
+    // unverified set. The orders limb's error is checked the same
+    // way; the configured-but-keyless posture throws too instead of
+    // returning a silent empty.
+    if (!supabaseAdminConfigured()) {
+      throw new Error(
+        "[discount-codes] fence inputs unavailable: Supabase configured but SUPABASE_SERVICE_ROLE_KEY unset — refusing to judge on an unverified empty set",
+      );
+    }
     const admin = supabaseAdmin();
-    const entRows = await admin.from("entitlements").select("*").eq("user_id", userId);
-    const entitlements = (entRows.data ?? []).map((row) => entitlementFromRow(row));
+    const read = await listEntitlementsAdmin(userId);
+    if (read.status === "degraded") {
+      throw new Error(
+        `[discount-codes] fence inputs degraded for ${userId} (${read.errorClass}: ${read.errorMessage}) — refusing to judge a PLUS term on an unverified read`,
+      );
+    }
+    const entitlements = read.entitlements;
     const ordRows = await admin
       .from("orders")
       .select("product_slug, amount_cents, status, created_at")
       .eq("user_id", userId);
+    if (ordRows.error) {
+      throw new Error(
+        `[discount-codes] fence order read failed for ${userId}: ${ordRows.error.message}`,
+      );
+    }
     const orders = (ordRows.data ?? []).map((row) => ({
       productSlug: (row.product_slug as string | null) ?? null,
       amountCents: (row.amount_cents as number) ?? 0,
@@ -2934,20 +3711,66 @@ async function grantForOrderDev(input: GrantInput): Promise<Entitlement | null> 
     }
   }
 
+  // TEEN PURCHASE FENCE (Teen Account Model, Nov 1, 2026; spec
+  // §5): an order whose buyer resolves to a teen-kind account is
+  // held, never granted — teen accounts cannot buy, and the
+  // entitlement fence is an invariant with no webhook-shaped
+  // hole in it. Recorded under TEEN_HELD_STATUS in the held
+  // family shape (the CFI fence's dev form: buyer attached when
+  // resolvable; the status is outside HEALABLE_STATUSES, so the
+  // claim-heal can never launder it). The parent is notified in
+  // the same act. A buyer who does not resolve falls through to
+  // the ordinary unmatched path — the fence judges accounts, not
+  // email strings.
+  {
+    const buyer =
+      (input.userId ? db.users.find((u) => u.id === input.userId) ?? null : null) ??
+      (await store.findUserByEmail(input.userEmail));
+    if (buyer) {
+      const { kind, parentEmail } = await teenKindForBuyer(buyer.id);
+      if (kind !== "standard") {
+        const existing = db.orders.find((o) => o.id === input.orderId);
+        if (!existing) {
+          await store.recordOrder({
+            id: input.orderId,
+            userId: buyer.id,
+            userEmail: input.userEmail.trim().toLowerCase(),
+            productSlug: input.productSlug,
+            amountCents: input.amountCents ?? 0,
+            gift: giftRecordOf(input),
+            discount: discountRecordOf(input),
+            status: TEEN_HELD_STATUS,
+            createdAt: new Date().toISOString(),
+          });
+        }
+        await notifyTeenOrderHeld({
+          parentEmail,
+          teenEmail: buyer.email,
+          productSlug: input.productSlug,
+          orderId: input.orderId,
+        });
+        console.error(
+          `[webhook] TEEN REFUSAL — order ${input.orderId} (${input.productSlug}) NOT granted to ` +
+            `${input.userEmail}: the buyer account's derived kind is ${kind} — teen accounts cannot buy ` +
+            `(Teen Account Model §5). Order recorded ${TEEN_HELD_STATUS} — reconcile by REFUND under the ` +
+            `universal refund law, or attach by hand as the adult buyer's grant when an adult placed it.`,
+        );
+        return null;
+      }
+    }
+  }
+
   const grantTo = async (user: UserRecord): Promise<Entitlement | null> => {
-    // PLUS10 fence (Integrity Audit, Oct 20, 2026): a PLUS-priced order
-    // grants only to an active PLUS member whose term has cap room.
-    // The discount code is a public bearer string — membership and the
-    // per-term savings cap are proven here, against the buyer's own
-    // account, never from the checkout.
+    // RETIRED PLUS10 fence (Move 1, Oct 28, 2026): an order paid at
+    // exactly the retired member price (90% of shelf) for a formerly
+    // in-scope product is refused BY NAME — the price no longer
+    // exists, for members and non-members alike. Nothing else about
+    // the amount is judged here; every other amount falls through
+    // to the remaining fences and the webhook's amount check.
     {
-      const buyerEnts = await store.listEntitlements(user.id);
-      const buyerOrders = db.orders
-        .filter((o) => o.userId === user.id)
-        .map((o) => ({ productSlug: o.productSlug, amountCents: o.amountCents, status: o.status, createdAt: o.createdAt }));
-      const fence = plusDiscountFence(buyerEnts, buyerOrders, input.productSlug, input.amountCents);
+      const fence = retiredPlus10Fence(input.productSlug, input.amountCents);
       if (!fence.ok) {
-        const heldStatus = fence.reason === "cap_exceeded" ? PLUS_CAP_HELD_STATUS : PLUS_HELD_STATUS;
+        const heldStatus = PLUS10_RETIRED_HELD_STATUS;
         const existing = db.orders.find((o) => o.id === input.orderId);
         if (existing) {
           existing.userId = user.id;
@@ -2966,9 +3789,43 @@ async function grantForOrderDev(input: GrantInput): Promise<Entitlement | null> 
           });
         }
         console.error(
-          `[webhook] PLUS10 REFUSAL — order ${input.orderId} (${input.productSlug}) NOT granted to ` +
-            `${input.userEmail}: ${fence.reason === "cap_exceeded" ? `term savings cap exceeded (saved ${fence.savedCents}¢ of ${fence.capCents}¢ cap)` : "buyer does not actively hold PLUS"}. ` +
-            `Order recorded ${heldStatus} for reconciliation (verify membership → grant by hand; otherwise refund per the runbook).`,
+          `[webhook] PLUS10 RETIRED REFUSAL — order ${input.orderId} (${input.productSlug}) NOT granted to ` +
+            `${input.userEmail}: paid at the retired PLUS10 member price; PLUS10 retired Oct 28, 2026 (Pricing Simplification Move 1). ` +
+            `Order recorded ${heldStatus} for reconciliation (refund under the universal refund law — the member price no longer exists).`,
+        );
+        return null;
+      }
+    }
+    // TD member seat-discount fence (Commerce Wiring Batch, Oct 28,
+    // 2026): a seat order paid at the Training Division member price
+    // grants only to an account actively holding the membership, and
+    // any seat amount that is neither shelf nor the member price is
+    // held — no other seat discount exists in the estate.
+    {
+      const buyerEnts = await store.listEntitlements(user.id);
+      const fence = tdSeatDiscountFence(buyerEnts, input.productSlug, input.amountCents);
+      if (!fence.ok) {
+        const existing = db.orders.find((o) => o.id === input.orderId);
+        if (existing) {
+          existing.userId = user.id;
+          existing.status = TD_SEAT_HELD_STATUS;
+          await persist();
+        } else {
+          await store.recordOrder({
+            id: input.orderId,
+            userId: user.id,
+            userEmail: input.userEmail.trim().toLowerCase(),
+            productSlug: input.productSlug,
+            amountCents: input.amountCents ?? 0,
+            gift: giftRecordOf(input),
+            status: TD_SEAT_HELD_STATUS,
+            createdAt: new Date().toISOString(),
+          });
+        }
+        console.error(
+          `[webhook] TD SEAT REFUSAL — order ${input.orderId} (${input.productSlug}) NOT granted to ` +
+            `${input.userEmail}: ${fence.reason === "not_td_member" ? "member seat price paid without an active Training Division membership" : "seat amount is neither shelf nor the TD member price"}. ` +
+            `Order recorded ${TD_SEAT_HELD_STATUS} for reconciliation (verify membership → grant by hand; otherwise refund per the runbook).`,
         );
         return null;
       }
@@ -3112,10 +3969,32 @@ async function grantForOrderDev(input: GrantInput): Promise<Entitlement | null> 
     // Only rows the webhook itself recorded as completed payments
     // (HEALABLE_STATUSES) may re-resolve — the same gate the claim-heal
     // applies.
+    // GIFT REFUND LOCKOUT (lib/gifts.ts; Nov 5, 2026): a recorded
+    // gift order standing refunded/disputed is named as such on a
+    // redelivery — it falls through to the skip below and can never
+    // re-resolve into a grant (the status gate already refuses it;
+    // this names the refusal in gift law's own voice).
+    if (!existingOrder.userId && existingOrder.gift && giftRefundLockout(existingOrder.status)) {
+      console.log(
+        `[webhook] duplicate gift order ${input.orderId} — GIFT REFUND LOCKOUT: the order stands ${existingOrder.status}; a refunded gift never re-resolves into a grant`,
+      );
+    }
+    // GIFT CLAIM WINDOW (lib/gifts.ts): a recorded gift whose
+    // 12-month claim window has closed is named as such on a
+    // redelivery and never re-resolves into a grant — the
+    // re-resolve is a claim, and the window bounds every claim.
+    const giftWindowClosed =
+      !!existingOrder.gift && giftClaimWindowExpired(existingOrder.createdAt);
+    if (!existingOrder.userId && giftWindowClosed) {
+      console.log(
+        `[webhook] duplicate gift order ${input.orderId} — GIFT CLAIM WINDOW EXPIRED: the order was purchased ${existingOrder.createdAt}; an unredeemed gift never re-resolves into a grant after its window`,
+      );
+    }
     if (
       !existingOrder.userId &&
       existingOrder.userEmail &&
-      HEALABLE_STATUSES.has(existingOrder.status)
+      HEALABLE_STATUSES.has(existingOrder.status) &&
+      !giftWindowClosed
     ) {
       const lateUser = await store.findUserByEmail(existingOrder.userEmail);
       if (lateUser) {
@@ -3271,6 +4150,52 @@ async function grantForOrderSupabase(input: GrantInput): Promise<Entitlement | n
     if (byEmail.data) userId = byEmail.data.id as string;
   }
 
+  // TEEN PURCHASE FENCE (Teen Account Model, Nov 1, 2026; spec
+  // §5): the resolved buyer's derived kind is teen/
+  // suspended → the order is held, never granted (the CFI
+  // fence's supabase form: user_id NULL, the buyer email in raw,
+  // the status outside HEALABLE_STATUSES so the claim-heal can
+  // never launder it). The parent of record is notified in the
+  // same act. An unresolved buyer falls through to the ordinary
+  // unmatched path below — the fence judges accounts, not email
+  // strings.
+  if (userId) {
+    const { kind, parentEmail } = await teenKindForBuyer(userId);
+    if (kind !== "standard") {
+      const heldRes = await admin.from("orders").insert({
+        id: input.orderId,
+        user_id: null,
+        product_slug: input.productSlug,
+        amount_cents: input.amountCents ?? 0,
+        status: TEEN_HELD_STATUS,
+        raw: {
+          user_email: email,
+          via: "lemonsqueezy",
+          teen_held: true,
+          teen_buyer_id: userId,
+          ...giftRawOf(input),
+          ...discountRawOf(input),
+        },
+      });
+      if (heldRes.error) {
+        console.error(`[webhook] teen-held order insert failed for ${input.orderId}: ${heldRes.error.message}`);
+      }
+      await notifyTeenOrderHeld({
+        parentEmail,
+        teenEmail: email,
+        productSlug: input.productSlug,
+        orderId: input.orderId,
+      });
+      console.error(
+        `[webhook] TEEN REFUSAL — order ${input.orderId} (${input.productSlug}) NOT granted to ` +
+          `${email}: the buyer account's derived kind is ${kind} — teen accounts cannot buy ` +
+          `(Teen Account Model §5). Order recorded ${TEEN_HELD_STATUS} — reconcile by REFUND under the ` +
+          `universal refund law, or attach by hand as the adult buyer's grant when an adult placed it.`,
+      );
+      return null;
+    }
+  }
+
   const now = new Date();
   const expiresAt = input.termDays
     ? new Date(now.getTime() + input.termDays * 86_400_000).toISOString()
@@ -3331,28 +4256,16 @@ async function grantForOrderSupabase(input: GrantInput): Promise<Entitlement | n
     return null;
   }
 
-  // PLUS10 fence (Integrity Audit, Oct 20, 2026): same shape as the
-  // ladder fence below — a PLUS-priced grant is refused unless the
-  // buyer actively holds PLUS and the term's savings cap has room.
-  // The discount code is a public bearer string, so neither fact may
-  // be taken from the checkout; both are proven from the buyer's own
-  // rows. Refused = held order on the buyer's account, no entitlement.
-  if (productBySlug(input.productSlug)?.plusPrice !== undefined) {
-    const entRows = await admin.from("entitlements").select("*").eq("user_id", userId);
-    const buyerEnts = (entRows.data ?? []).map((row) => entitlementFromRow(row));
-    const ordRows = await admin
-      .from("orders")
-      .select("product_slug, amount_cents, status, created_at")
-      .eq("user_id", userId);
-    const buyerOrders = (ordRows.data ?? []).map((row) => ({
-      productSlug: (row.product_slug as string | null) ?? null,
-      amountCents: (row.amount_cents as number) ?? 0,
-      status: (row.status as string) ?? "",
-      createdAt: (row.created_at as string) ?? "",
-    }));
-    const fence = plusDiscountFence(buyerEnts, buyerOrders, input.productSlug, input.amountCents);
+  // RETIRED PLUS10 fence (Move 1, Oct 28, 2026): an order paid at
+  // exactly the retired member price (90% of shelf) for a formerly
+  // in-scope product is refused BY NAME — the price no longer
+  // exists, for members and non-members alike. Refused = held order
+  // on the buyer's account, no entitlement; reconciliation is a
+  // refund under the universal refund law.
+  {
+    const fence = retiredPlus10Fence(input.productSlug, input.amountCents);
     if (!fence.ok) {
-      const heldStatus = fence.reason === "cap_exceeded" ? PLUS_CAP_HELD_STATUS : PLUS_HELD_STATUS;
+      const heldStatus = PLUS10_RETIRED_HELD_STATUS;
       const heldRes = await admin.from("orders").insert({
         id: input.orderId,
         user_id: userId,
@@ -3364,16 +4277,50 @@ async function grantForOrderSupabase(input: GrantInput): Promise<Entitlement | n
           via: "lemonsqueezy",
           plus_held: fence.reason,
           ...giftRawOf(input),
-          ...(fence.reason === "cap_exceeded" ? { saved_cents: fence.savedCents, cap_cents: fence.capCents } : {}),
         },
       });
       if (heldRes.error) {
-        console.error(`[webhook] plus-held order insert failed for ${input.orderId}: ${heldRes.error.message}`);
+        console.error(`[webhook] plus10-retired order insert failed for ${input.orderId}: ${heldRes.error.message}`);
       }
       console.error(
-        `[webhook] PLUS10 REFUSAL — order ${input.orderId} (${input.productSlug}) NOT granted to ` +
-          `${email}: ${fence.reason === "cap_exceeded" ? `term savings cap exceeded (saved ${fence.savedCents}¢ of ${fence.capCents}¢ cap)` : "buyer does not actively hold PLUS"}. ` +
-          `Order recorded ${heldStatus} for reconciliation (verify membership → grant by hand; otherwise refund per the runbook).`,
+        `[webhook] PLUS10 RETIRED REFUSAL — order ${input.orderId} (${input.productSlug}) NOT granted to ` +
+          `${email}: paid at the retired PLUS10 member price; PLUS10 retired Oct 28, 2026 (Pricing Simplification Move 1). ` +
+          `Order recorded ${heldStatus} for reconciliation (refund under the universal refund law — the member price no longer exists).`,
+      );
+      return null;
+    }
+  }
+
+  // TD member seat-discount fence (Commerce Wiring Batch, Oct 28,
+  // 2026 — the Supabase mirror of the dev face's fence): a seat order
+  // paid at the Training Division member price grants only to an
+  // account actively holding the membership; any other non-shelf
+  // seat amount is held. No other seat discount exists.
+  if (productBySlug(input.productSlug)?.kind === "crew") {
+    const entRows = await admin.from("entitlements").select("*").eq("user_id", userId);
+    const buyerEnts = (entRows.data ?? []).map((row) => entitlementFromRow(row));
+    const fence = tdSeatDiscountFence(buyerEnts, input.productSlug, input.amountCents);
+    if (!fence.ok) {
+      const heldRes = await admin.from("orders").insert({
+        id: input.orderId,
+        user_id: userId,
+        product_slug: input.productSlug,
+        amount_cents: input.amountCents ?? 0,
+        status: TD_SEAT_HELD_STATUS,
+        raw: {
+          user_email: email,
+          via: "lemonsqueezy",
+          td_seat_held: fence.reason,
+          ...giftRawOf(input),
+        },
+      });
+      if (heldRes.error) {
+        console.error(`[webhook] td-seat-held order insert failed for ${input.orderId}: ${heldRes.error.message}`);
+      }
+      console.error(
+        `[webhook] TD SEAT REFUSAL — order ${input.orderId} (${input.productSlug}) NOT granted to ` +
+          `${email}: ${fence.reason === "not_td_member" ? "member seat price paid without an active Training Division membership" : "seat amount is neither shelf nor the TD member price"}. ` +
+          `Order recorded ${TD_SEAT_HELD_STATUS} for reconciliation (verify membership → grant by hand; otherwise refund per the runbook).`,
       );
       return null;
     }
@@ -3495,7 +4442,7 @@ export async function claimUnmatchedOrders(user: { id: string; email: string }):
 function termDaysForSlug(productSlug: string | null): number | null {
   if (!productSlug) return null;
   const product = productBySlug(productSlug);
-  return product && product.kind === "plus_term" ? (product.termDays ?? null) : null;
+  return product && isPlusCarryingSlug(product.slug) ? (product.termDays ?? null) : null;
 }
 
 interface UnmatchedOrderRow {
@@ -3507,7 +4454,7 @@ interface UnmatchedOrderRow {
    *  the webhook fence would have refused. */
   amount_cents: number | null;
   created_at: string | null;
-  raw: { user_email?: unknown; unmatched?: unknown; byob_picks?: unknown } | null;
+  raw: { user_email?: unknown; unmatched?: unknown; byob_picks?: unknown; gift?: unknown } | null;
 }
 
 
@@ -3617,6 +4564,29 @@ async function claimUnmatchedOrdersSupabase(user: { id: string; email: string })
   let healed = 0;
   const now = new Date();
   for (const row of rows) {
+    // GIFT REFUND LOCKOUT (lib/gifts.ts; Nov 5, 2026): a gift row
+    // standing refunded or disputed is refused BY NAME, ahead of
+    // the generic payment gate below — the refusal reads as what
+    // it is (the gift's money went back; the gift is dead), never
+    // as a generic not-a-completed-payment skip, and the fence is
+    // gift law, so no future widening of HEALABLE_STATUSES can
+    // ever admit a refunded gift through here.
+    if (row.raw?.gift === true && giftRefundLockout(row.status)) {
+      console.log(`[claim] gift order ${row.id} for ${email} NOT healed — GIFT REFUND LOCKOUT: the order stands ${row.status}; a refunded gift never delivers`);
+      continue;
+    }
+    // GIFT CLAIM WINDOW (lib/gifts.ts; GF-1 terms: an unredeemed
+    // gift expires 12 months from purchase): a gift row whose claim
+    // window has closed is refused BY NAME, beside the lockout
+    // fence and ahead of the generic payment gate — the row stays
+    // unmatched for human reconciliation. Gift law only: an
+    // ordinary unmatched order carries no claim window and never
+    // meets this fence. row.created_at is the estate's recording
+    // of the purchase instant, already selected above.
+    if (row.raw?.gift === true && giftClaimWindowExpired(row.created_at)) {
+      console.log(`[claim] gift order ${row.id} for ${email} NOT healed — GIFT CLAIM WINDOW EXPIRED: the order was purchased ${row.created_at}; an unredeemed gift expires 12 months from purchase`);
+      continue;
+    }
     if (!HEALABLE_STATUSES.has(row.status)) {
       console.log(`[claim] order ${row.id} for ${email} NOT healed — recorded status ${row.status} is not a completed payment`);
       continue;
@@ -3655,29 +4625,30 @@ async function claimUnmatchedOrdersSupabase(user: { id: string; email: string })
         continue;
       }
     }
-    // PLUS10 fence, claim side (Integrity Audit, Oct 20, 2026): an
-    // unmatched PLUS-priced order heals only under the same conditions
-    // the webhook grant requires — active PLUS on the claiming
-    // account NOW, and room under the term's savings cap. Otherwise
-    // the row stays unmatched and ungranted; reconciliation attaches
-    // it by hand (the launch-sitting checklist note).
-    if (productBySlug(row.product_slug ?? "")?.plusPrice !== undefined) {
-      const entRows = await admin.from("entitlements").select("*").eq("user_id", user.id);
-      const heldList = (entRows.data ?? []).map((r) => entitlementFromRow(r));
-      const ordRows = await admin
-        .from("orders")
-        .select("product_slug, amount_cents, status, created_at")
-        .eq("user_id", user.id);
-      const buyerOrders = (ordRows.data ?? []).map((r) => ({
-        productSlug: (r.product_slug as string | null) ?? null,
-        amountCents: (r.amount_cents as number) ?? 0,
-        status: (r.status as string) ?? "",
-        createdAt: (r.created_at as string) ?? "",
-      }));
-      const fence = plusDiscountFence(heldList, buyerOrders, row.product_slug ?? "", row.amount_cents);
+    // RETIRED PLUS10 fence, claim side (Move 1, Oct 28, 2026): an
+    // unmatched order paid at the retired member price NEVER heals —
+    // the price no longer exists. The row stays unmatched and
+    // ungranted; reconciliation refunds it by hand.
+    {
+      const fence = retiredPlus10Fence(row.product_slug ?? "", row.amount_cents);
       if (!fence.ok) {
         console.log(
-          `[claim] order ${row.id} for ${email} NOT healed — PLUS10 fence: ${fence.reason} (member price requires an active PLUS term with cap room)`,
+          `[claim] order ${row.id} for ${email} NOT healed — PLUS10 retired: paid at the retired member price (plus10_retired)`,
+        );
+        continue;
+      }
+    }
+    // TD member seat-discount fence, claim side: an unmatched seat
+    // order at the member price heals only when the claiming account
+    // actively holds the membership; any other non-shelf seat amount
+    // never heals (Commerce Wiring Batch, Oct 28, 2026).
+    if (productBySlug(row.product_slug ?? "")?.kind === "crew") {
+      const entRows = await admin.from("entitlements").select("*").eq("user_id", user.id);
+      const claimList = (entRows.data ?? []).map((r) => entitlementFromRow(r));
+      const fence = tdSeatDiscountFence(claimList, row.product_slug ?? "", row.amount_cents);
+      if (!fence.ok) {
+        console.log(
+          `[claim] order ${row.id} for ${email} NOT healed — TD seat fence: ${fence.reason} (member seat price requires an active Training Division membership)`,
         );
         continue;
       }
@@ -3760,6 +4731,20 @@ async function claimUnmatchedOrdersDev(user: { id: string; email: string }): Pro
   let healed = 0;
   for (const order of db.orders) {
     if (order.userId || !order.userEmail || order.userEmail !== email) continue;
+    // GIFT REFUND LOCKOUT (lib/gifts.ts; Nov 5, 2026) — the dev
+    // face of the Supabase heal's fence: a refunded/disputed gift
+    // is refused by name and never heals into a grant.
+    if (order.gift && giftRefundLockout(order.status)) {
+      console.log(`[claim] dev gift order ${order.id} for ${email} NOT healed — GIFT REFUND LOCKOUT: the order stands ${order.status}; a refunded gift never delivers`);
+      continue;
+    }
+    // GIFT CLAIM WINDOW (lib/gifts.ts) — the dev face of the
+    // Supabase heal's window fence: an unredeemed gift first
+    // claimed after its 12-month window does not heal.
+    if (order.gift && giftClaimWindowExpired(order.createdAt)) {
+      console.log(`[claim] dev gift order ${order.id} for ${email} NOT healed — GIFT CLAIM WINDOW EXPIRED: the order was purchased ${order.createdAt}; an unredeemed gift expires 12 months from purchase`);
+      continue;
+    }
     if (!HEALABLE_STATUSES.has(order.status)) {
       console.log(`[claim] dev order ${order.id} for ${email} NOT healed — recorded status ${order.status} is not a completed payment`);
       continue;
@@ -3782,21 +4767,28 @@ async function claimUnmatchedOrdersDev(user: { id: string; email: string }): Pro
         );
         continue;
       }
-      // PLUS10 fence, claim side: same rule as the Supabase path — an
-      // unmatched PLUS-priced order heals only when the claiming
-      // account actively holds PLUS with cap room. (Cap savings are
-      // counted from the account's attached orders; orders healed
-      // earlier in this loop attach as the loop goes, so a burst of
-      // discounted unmatched orders still meets the cap in sequence.)
+      // RETIRED PLUS10 fence, claim side: same rule as the Supabase
+      // path — an unmatched order paid at the retired member price
+      // never heals; the price no longer exists.
       {
-        const buyerEnts = await store.listEntitlements(srvUser.id);
-        const buyerOrders = db.orders
-          .filter((o) => o.userId === srvUser.id)
-          .map((o) => ({ productSlug: o.productSlug, amountCents: o.amountCents, status: o.status, createdAt: o.createdAt }));
-        const fence = plusDiscountFence(buyerEnts, buyerOrders, order.productSlug ?? "", order.amountCents);
+        const fence = retiredPlus10Fence(order.productSlug ?? "", order.amountCents);
         if (!fence.ok) {
           console.log(
-            `[claim] dev order ${order.id} for ${email} NOT healed — PLUS10 fence: ${fence.reason} (member price requires an active PLUS term with cap room)`,
+            `[claim] dev order ${order.id} for ${email} NOT healed — PLUS10 retired: paid at the retired member price (plus10_retired)`,
+          );
+          continue;
+        }
+      }
+      // TD member seat-discount fence, claim side (dev mirror): an
+      // unmatched seat order at the member price heals only for an
+      // account actively holding the membership; any other non-shelf
+      // seat amount never heals.
+      {
+        const buyerEnts = await store.listEntitlements(srvUser.id);
+        const fence = tdSeatDiscountFence(buyerEnts, order.productSlug ?? "", order.amountCents);
+        if (!fence.ok) {
+          console.log(
+            `[claim] dev order ${order.id} for ${email} NOT healed — TD seat fence: ${fence.reason} (member seat price requires an active Training Division membership)`,
           );
           continue;
         }
@@ -3863,6 +4855,11 @@ export interface RevokeInput {
   productSlug?: string | null;
   /** orders.status to record: "refunded" or "disputed". */
   status: "refunded" | "disputed";
+  /** F-5: the refund act's reference for the classification capture
+   *  (the webhook event name, e.g. "order_refunded"). Carried for
+   *  provenance only — the capture fires on status === "refunded"
+   *  whether or not a reference is supplied. */
+  refundActRef?: string | null;
 }
 
 /**
@@ -3876,8 +4873,36 @@ export interface RevokeInput {
  * carry neither) the buyer's term entitlements.
  */
 export async function revokeForOrder(input: RevokeInput): Promise<number> {
-  if (supabaseConfigured()) return revokeForOrderSupabase(input);
-  return revokeForOrderDev(input);
+  const revoked = supabaseConfigured()
+    ? await revokeForOrderSupabase(input)
+    : await revokeForOrderDev(input);
+  // F-5 CAPTURE — INSEPARABLE FROM THE ACT (Money's sharpening,
+  // Oct 27, 2026: the class record is written BY the refund act
+  // itself, not reconciled after). Every refund this dispatcher
+  // records captures its classification event in the same call —
+  // UNCLASSIFIED by default (the webhook payload carries no class;
+  // Eric's determination lands later as a superseding ops event →
+  // lib/refund-class.server.ts). Disputes are not refunds and are
+  // never captured. FAIL-SOFT by design: the revoke has landed; a
+  // capture failure is logged, never thrown (a throw here would
+  // 500 a completed revoke into a redelivery loop), and the unit
+  // still reads unclassified at computation — the gap is visible
+  // on the panel, never silent.
+  if (input.status === "refunded") {
+    try {
+      await captureRefundClassification({
+        orderId: input.orderId,
+        refundClass: "unclassified",
+        actor: "webhook",
+        actRef: input.refundActRef ?? "webhook:revoke",
+      });
+    } catch (e) {
+      console.error(
+        `[webhook] F-5 refund-class capture failed for order ${input.orderId}: ${e instanceof Error ? e.message : String(e)} — the revoke stands; the order reads unclassified until an ops classification lands.`,
+      );
+    }
+  }
+  return revoked;
 }
 
 async function revokeForOrderDev(input: RevokeInput): Promise<number> {

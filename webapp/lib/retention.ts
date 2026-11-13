@@ -280,11 +280,21 @@ export function aggregateDomains(
     .sort((a, b) => a.pct - b.pct || b.total - a.total);
 }
 
-/** The weakest (cert, domain) across all attempts — the Mission's drill target. */
+/**
+ * The weakest (cert, domain) across measured attempts — the Mission's
+ * drill target. Inspection walks are fenced out before aggregating
+ * (the mode !== "inspection" fence of lib/readiness.server.ts,
+ * carried identically by paceHoldsFromAttempts below; Scenario 1
+ * audit F-1 / F-1a): a walk is field practice, not a measurement, so
+ * it never names the member's drag. aggregateDomains itself stays an
+ * all-evidence aggregator — the fence lives at this consumer, the
+ * same placement as the pace fence.
+ */
 export function weakestFromAttempts(
   attempts: AttemptRecord[],
 ): { cert: AttemptRecord["cert"]; domain: string; pct: number } | null {
-  const withEvidence = aggregateDomains(attempts).filter((d) => d.total > 0);
+  const measured = attempts.filter((a) => a.mode !== "inspection");
+  const withEvidence = aggregateDomains(measured).filter((d) => d.total > 0);
   if (!withEvidence.length) return null;
   const w = withEvidence[0]!;
   return { cert: w.cert, domain: w.domain, pct: w.pct };

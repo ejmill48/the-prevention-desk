@@ -43,7 +43,7 @@ export default function JobAndMindPage() {
       <nav aria-label="Breadcrumb">
         <p style={{ color: "var(--slate)", fontSize: ".9rem" }}>
           <Link href="/profession">The Profession</Link> ›{" "}
-          <Link href="/profession/wellbeing">Mental Health Briefing</Link> ›{" "}
+          <Link href="/profession/wellbeing">Mental Health Debriefing</Link> ›{" "}
           <span aria-current="page">The Job and Your Mind</span>
         </p>
       </nav>
@@ -161,7 +161,7 @@ export default function JobAndMindPage() {
             the discipline lives: peer-support programs and EAPs describe their own
             confidentiality in their own materials — with its limits named, never
             guaranteed away — and the structures exist precisely because departments
-            and unions built them to be usable by their own people. Asking early is
+            and unions built them to be usable by their own people.</p><p> Asking early is
             also simply common: the organizations behind the{" "}
             <Link href="/profession/wellbeing/resources">Resource Directory</Link> —
             the IAFF, the NVFC&apos;s Share the Load program, ResponderStrong, and

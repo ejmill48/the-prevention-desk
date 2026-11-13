@@ -4,16 +4,16 @@ import WellbeingTabs from "@/components/WellbeingTabs";
 import SleepRoutineTool from "@/components/SleepRoutineTool";
 
 export const metadata: Metadata = {
-  title: "Sleep Routine Builder — Mental Health Briefing",
+  title: "Sleep Routine Builder — Mental Health Debriefing",
   alternates: { canonical: "/profession/wellbeing/sleep-routine" },
   openGraph: {
-    title: "Sleep Routine Builder — Mental Health Briefing",
+    title: "Sleep Routine Builder — Mental Health Debriefing",
     description: "A private, on-device checklist for sleep around shift work: your sleep window, your cutoff times, and the wind-down steps you choose. Printable, never sent anywhere.",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Sleep Routine Builder — Mental Health Briefing" }],
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Sleep Routine Builder — Mental Health Debriefing" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sleep Routine Builder — Mental Health Briefing",
+    title: "Sleep Routine Builder — Mental Health Debriefing",
     description: "A private, on-device checklist for sleep around shift work: your sleep window, your cutoff times, and the wind-down steps you choose. Printable, never sent anywhere.",
     images: ["/og-image.png"],
   },
@@ -30,7 +30,7 @@ export default function SleepRoutinePage() {
       <nav aria-label="Breadcrumb" style={{ marginBottom: 10 }}>
         <p style={{ color: "var(--slate)", fontSize: ".9rem", margin: 0 }}>
           <Link href="/profession">The Profession</Link> ›{" "}
-          <Link href="/profession/wellbeing">Mental Health Briefing</Link> ›{" "}
+          <Link href="/profession/wellbeing">Mental Health Debriefing</Link> ›{" "}
           <span aria-current="page">Sleep Routine Builder</span>
         </p>
       </nav>

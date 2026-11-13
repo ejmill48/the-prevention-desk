@@ -345,7 +345,7 @@ export default function MiniDiagnostic() {
             way; this is simply where “more” lives.
           </p>
           <p style={{ marginTop: 8 }}>
-            <Link href="/products#plus" className="btn">See PLUS membership →</Link>{" "}
+            <Link href="/store/all-access#plus" className="btn">See PLUS membership →</Link>{" "}
             <Link href="/diagnostic" className="btn ghost">Run the full 60-question check →</Link>
           </p>
         </div>

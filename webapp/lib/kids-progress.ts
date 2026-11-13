@@ -57,7 +57,7 @@ export const KIDS_BADGES: KidsBadge[] = [
     name: "Fire Station Explorer",
     emoji: "🚒",
     criteria: "Visit all seven places on the fire station tour.",
-    href: "/start-here/kids-corner/station-tour",
+    href: "/kids-corner/station-tour",
     signal: "tour-all",
   },
   {
@@ -65,7 +65,7 @@ export const KIDS_BADGES: KidsBadge[] = [
     name: "Smoke Alarm Star",
     emoji: "⭐",
     criteria: "Finish Lesson 2 — Smoke Alarms Save Lives — with a grown-up.",
-    href: "/start-here/kids-corner/lessons/lesson-2",
+    href: "/kids-corner/lessons/lesson-2",
     signal: "lesson-2",
   },
   {
@@ -73,7 +73,7 @@ export const KIDS_BADGES: KidsBadge[] = [
     name: "Escape Plan Expert",
     emoji: "🗺️",
     criteria: "Build a family escape plan with two ways out and a meeting-place star.",
-    href: "/start-here/kids-corner/escape-plan",
+    href: "/kids-corner/escape-plan",
     signal: "escape-plan-built",
   },
   {
@@ -81,7 +81,7 @@ export const KIDS_BADGES: KidsBadge[] = [
     name: "Fire Truck Driver",
     emoji: "🚨",
     criteria: "Drive the fire truck safely through town to the station.",
-    href: "/start-here/kids-corner/games/drive-the-fire-truck",
+    href: "/kids-corner/games/drive-the-fire-truck",
     signal: "drive-done",
   },
   {
@@ -89,7 +89,7 @@ export const KIDS_BADGES: KidsBadge[] = [
     name: "Gear Match Champion",
     emoji: "🧤",
     criteria: "Finish Firefighter Gear Match.",
-    href: "/start-here/kids-corner/games/firefighter-gear-match",
+    href: "/kids-corner/games/firefighter-gear-match",
     signal: "gear-done",
   },
   {
@@ -97,7 +97,7 @@ export const KIDS_BADGES: KidsBadge[] = [
     name: "Junior Fire Inspector",
     emoji: "🔍",
     criteria: "Complete both inspections with Inspector Ember.",
-    href: "/start-here/kids-corner/games/junior-fire-inspector",
+    href: "/kids-corner/games/junior-fire-inspector",
     signal: "inspector-done",
   },
   {
@@ -105,7 +105,7 @@ export const KIDS_BADGES: KidsBadge[] = [
     name: "EMT Helper",
     emoji: "💓",
     criteria: "Finish Lesson 8 — Meet the EMTs — with a grown-up.",
-    href: "/start-here/kids-corner/lessons/lesson-8",
+    href: "/kids-corner/lessons/lesson-8",
     signal: "lesson-8",
   },
   {
@@ -113,7 +113,7 @@ export const KIDS_BADGES: KidsBadge[] = [
     name: "Kitchen Safety Hero",
     emoji: "🍳",
     criteria: "Spot every hazard in the Kitchen in Spot the Fire Hazard.",
-    href: "/start-here/kids-corner/games/spot-the-fire-hazard",
+    href: "/kids-corner/games/spot-the-fire-hazard",
     signal: "kitchen-checked",
   },
   {
@@ -121,7 +121,7 @@ export const KIDS_BADGES: KidsBadge[] = [
     name: "Fire Safety Learner",
     emoji: "📚",
     criteria: "Finish any one Fire Safety Academy lesson.",
-    href: "/start-here/kids-corner/lessons",
+    href: "/kids-corner/lessons",
     signal: "any-lesson",
   },
   {
@@ -129,7 +129,7 @@ export const KIDS_BADGES: KidsBadge[] = [
     name: "Junior Fire Academy Graduate",
     emoji: "🎓",
     criteria: "Earn all nine other stamps in this Passport.",
-    href: "/start-here/kids-corner/certificate",
+    href: "/kids-corner/certificate",
     signal: "all-others",
   },
 ];

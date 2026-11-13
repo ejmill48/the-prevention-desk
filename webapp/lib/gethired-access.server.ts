@@ -42,7 +42,6 @@ import type { ServerAccess } from "./entitlements.server";
 import {
   consumeUnlock,
   lastCompletedAt,
-  lastConsumedAt,
   unspentUnlockCount,
   updateRun,
   type GhRunRecord,

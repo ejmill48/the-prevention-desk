@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getServerAccess } from "@/lib/entitlements.server";
+import { entitlementsDegradedResponse, getServerAccess } from "@/lib/entitlements.server";
 import {
   CROSSWORDS,
   buildWordSearch,
@@ -44,6 +44,8 @@ export async function POST(request: Request) {
       { status: 401 },
     );
   }
+  const degraded = entitlementsDegradedResponse(access);
+  if (degraded) return degraded;
   if (!access.isPlus) {
     return NextResponse.json(
       { error: "The word games are PLUS content — PLUS members play; this account does not hold PLUS." },

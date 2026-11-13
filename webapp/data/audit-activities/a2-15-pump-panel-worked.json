@@ -1,0 +1,406 @@
+{
+ "pump-panel-worked": {
+  "form": "worked set — hydraulics computed on the panel; every key re-computed mechanically at authoring",
+  "ground": "Driver/Operator bank (6d58af04…) — the keyed formulas, coefficients, and gradients of the bank's computation items; no factor prints that no bank item keys",
+  "problems": [
+   {
+    "id": "pw-01",
+    "kind": "friction-loss",
+    "panel": "200 ft of 2½-inch hose flowing 300 gpm",
+    "inputs": {
+     "formula": "FL = C × Q² × L",
+     "C": 2,
+     "gpm": 300,
+     "ft": 200
+    },
+    "steps": [
+     "Q = 300/100 = 3, so Q² = 9",
+     "L = 200/100 = 2",
+     "FL = 2 × 9 × 2 = 36 psi"
+    ],
+    "key": "About 36 psi",
+    "distractors": [
+     {
+      "value": "About 18 psi",
+      "derivation": "Drop the length factor: 2 × 9 = 18 psi"
+     },
+     {
+      "value": "About 24 psi",
+      "derivation": "Square the length instead of the flow: 2 × 3 × 2² = 24 psi"
+     },
+     {
+      "value": "About 14 psi",
+      "derivation": "Use the 3-inch coefficient: 0.8 × 9 × 2 = 14.4 ≈ 14 psi"
+     }
+    ],
+    "sourceItem": "do-019"
+   },
+   {
+    "id": "pw-02",
+    "kind": "friction-loss",
+    "panel": "400 ft of 3-inch hose flowing 200 gpm",
+    "inputs": {
+     "formula": "FL = C × Q² × L",
+     "C": 0.8,
+     "gpm": 200,
+     "ft": 400
+    },
+    "steps": [
+     "Q = 2, so Q² = 4",
+     "L = 4",
+     "FL = 0.8 × 4 × 4 = 12.8 ≈ 13 psi"
+    ],
+    "key": "About 13 psi",
+    "distractors": [
+     {
+      "value": "About 3 psi",
+      "derivation": "The per-100-feet figure, length dropped: 0.8 × 4 = 3.2 ≈ 3 psi"
+     },
+     {
+      "value": "About 26 psi",
+      "derivation": "Double the coefficient: 1.6 × 4 × 4 = 25.6 ≈ 26 psi"
+     },
+     {
+      "value": "About 51 psi",
+      "derivation": "Square both flow and length: 0.8 × 4 × 16 = 51.2 ≈ 51 psi"
+     }
+    ],
+    "sourceItem": "do-023"
+   },
+   {
+    "id": "pw-03",
+    "kind": "friction-loss",
+    "panel": "300 ft of 5-inch supply hose flowing 800 gpm",
+    "inputs": {
+     "formula": "FL = C × Q² × L",
+     "C": 0.08,
+     "gpm": 800,
+     "ft": 300
+    },
+    "steps": [
+     "Q = 8, so Q² = 64",
+     "L = 3",
+     "FL = 0.08 × 64 × 3 = 15.36 ≈ 15 psi"
+    ],
+    "key": "About 15 psi",
+    "distractors": [
+     {
+      "value": "About 5 psi",
+      "derivation": "The per-100-feet figure: 0.08 × 64 = 5.12 ≈ 5 psi"
+     },
+     {
+      "value": "About 154 psi",
+      "derivation": "A tenfold coefficient slip: 0.8 × 64 × 3 = 153.6 ≈ 154 psi"
+     },
+     {
+      "value": "About 8 psi",
+      "derivation": "Half the lay: 0.08 × 64 × 1.5 = 7.68 ≈ 8 psi"
+     }
+    ],
+    "sourceItem": "do-025"
+   },
+   {
+    "id": "pw-04",
+    "kind": "friction-loss",
+    "panel": "150 ft of 1¾-inch hose flowing 180 gpm",
+    "inputs": {
+     "formula": "FL = C × Q² × L",
+     "C": 15.5,
+     "gpm": 180,
+     "ft": 150
+    },
+    "steps": [
+     "Q = 1.8, so Q² = 3.24",
+     "L = 1.5",
+     "FL = 15.5 × 3.24 × 1.5 = 75.33 ≈ 75 psi"
+    ],
+    "key": "About 75 psi",
+    "distractors": [
+     {
+      "value": "About 42 psi",
+      "derivation": "Forget to square the flow: 15.5 × 1.8 × 1.5 = 41.85 ≈ 42 psi"
+     },
+     {
+      "value": "About 50 psi",
+      "derivation": "The per-100-feet figure only: 15.5 × 3.24 = 50.22 ≈ 50 psi"
+     },
+     {
+      "value": "About 10 psi",
+      "derivation": "The 2½-inch coefficient: 2 × 3.24 × 1.5 = 9.72 ≈ 10 psi"
+     }
+    ],
+    "sourceItem": "do-062"
+   },
+   {
+    "id": "pw-05",
+    "kind": "nozzle-flow",
+    "panel": "1⅛-inch smooth-bore tip at 80 psi nozzle pressure",
+    "inputs": {
+     "formula": "Q = 29.7 × d² × √NP",
+     "d_in": 1.125,
+     "NP": 80
+    },
+    "steps": [
+     "d² = 1.125² ≈ 1.27",
+     "√80 ≈ 8.94",
+     "Q = 29.7 × 1.27 × 8.94 ≈ 336 gpm"
+    ],
+    "key": "About 336 gpm",
+    "distractors": [
+     {
+      "value": "About 266 gpm",
+      "derivation": "The 1-inch tip at the same pressure: 29.7 × 1 × 8.94 ≈ 266 gpm"
+     },
+     {
+      "value": "About 299 gpm",
+      "derivation": "Forget to square the diameter: 29.7 × 1.125 × 8.94 ≈ 299 gpm"
+     },
+     {
+      "value": "About 210 gpm",
+      "derivation": "The 1-inch tip at handline pressure: 29.7 × 1 × 7.07 ≈ 210 gpm"
+     }
+    ],
+    "sourceItem": "do-065"
+   },
+   {
+    "id": "pw-06",
+    "kind": "nozzle-flow",
+    "panel": "⅞-inch smooth-bore tip at 80 psi nozzle pressure",
+    "inputs": {
+     "formula": "Q = 29.7 × d² × √NP",
+     "d_in": 0.875,
+     "NP": 80
+    },
+    "steps": [
+     "d² = 0.875² ≈ 0.77",
+     "√80 ≈ 8.94",
+     "Q = 29.7 × 0.77 × 8.94 ≈ 203 gpm"
+    ],
+    "key": "About 203 gpm",
+    "distractors": [
+     {
+      "value": "About 266 gpm",
+      "derivation": "The 1-inch tip at the same pressure: ≈ 266 gpm"
+     },
+     {
+      "value": "About 232 gpm",
+      "derivation": "Forget to square the diameter: 29.7 × 0.875 × 8.94 ≈ 232 gpm"
+     },
+     {
+      "value": "About 161 gpm",
+      "derivation": "Handline pressure instead: 29.7 × 0.77 × 7.07 ≈ 161 gpm — the tip at 50 psi"
+     }
+    ],
+    "sourceItem": "do-107"
+   },
+   {
+    "id": "pw-07",
+    "kind": "pump-discharge-pressure",
+    "panel": "Fog nozzle at 75 psi, fed by 200 ft of 1¾-inch hose (C = 15.5) flowing 150 gpm, on level ground",
+    "inputs": {
+     "nozzle_psi": 75,
+     "C": 15.5,
+     "gpm": 150,
+     "ft": 200,
+     "elevation_ft": 0
+    },
+    "steps": [
+     "FL = 15.5 × 1.5² × 2 = 15.5 × 2.25 × 2 = 69.75 ≈ 70 psi",
+     "PDP = nozzle pressure + friction loss = 75 + 70 = 145 psi"
+    ],
+    "key": "About 145 psi",
+    "distractors": [
+     {
+      "value": "About 75 psi",
+      "derivation": "Ignore friction loss entirely"
+     },
+     {
+      "value": "About 110 psi",
+      "derivation": "Per-100-feet friction loss only: 75 + 35 = 110 psi"
+     },
+     {
+      "value": "About 84 psi",
+      "derivation": "The 2½-inch coefficient: FL = 2 × 2.25 × 2 = 9 psi, PDP = 84 psi"
+     }
+    ],
+    "sourceItem": "do-020"
+   },
+   {
+    "id": "pw-08",
+    "kind": "pump-discharge-pressure",
+    "panel": "Fog nozzle at 100 psi, fed by 250 ft of 2½-inch hose (C = 2) flowing 200 gpm, nozzle 20 ft above the pump",
+    "inputs": {
+     "nozzle_psi": 100,
+     "C": 2,
+     "gpm": 200,
+     "ft": 250,
+     "elevation_ft": 20
+    },
+    "steps": [
+     "FL = 2 × 2² × 2.5 = 20 psi",
+     "Elevation: 20 ft × 0.434 ≈ 9 psi",
+     "PDP = 100 + 20 + 9 = 129 psi"
+    ],
+    "key": "About 129 psi",
+    "distractors": [
+     {
+      "value": "About 120 psi",
+      "derivation": "Drop the elevation term"
+     },
+     {
+      "value": "About 109 psi",
+      "derivation": "Drop the friction loss"
+     },
+     {
+      "value": "About 111 psi",
+      "derivation": "Subtract the elevation — the downhill sign error on an uphill lay"
+     }
+    ],
+    "sourceItem": "do-108"
+   },
+   {
+    "id": "pw-09",
+    "kind": "pump-discharge-pressure",
+    "panel": "Master-stream device needing 80 psi at its inlet, fed by 200 ft of 3-inch hose (C = 0.8) flowing 400 gpm, on level ground",
+    "inputs": {
+     "inlet_psi": 80,
+     "C": 0.8,
+     "gpm": 400,
+     "ft": 200,
+     "elevation_ft": 0
+    },
+    "steps": [
+     "FL = 0.8 × 4² × 2 = 0.8 × 16 × 2 = 25.6 ≈ 26 psi",
+     "PDP = 80 + 26 = 106 psi"
+    ],
+    "key": "About 106 psi",
+    "distractors": [
+     {
+      "value": "About 80 psi",
+      "derivation": "Charge no friction at all"
+     },
+     {
+      "value": "About 86 psi",
+      "derivation": "Flow not squared: 0.8 × 4 × 2 = 6.4 ≈ 6 psi of loss"
+     },
+     {
+      "value": "About 131 psi",
+      "derivation": "Double the coefficient: FL = 51.2 ≈ 51 psi, PDP = 131 psi"
+     }
+    ],
+    "sourceItem": "do-089"
+   },
+   {
+    "id": "pw-10",
+    "kind": "net-pump-pressure",
+    "panel": "Pumping from a hydrant: discharge gauge reads 190 psi, intake gauge reads 45 psi",
+    "inputs": {
+     "discharge_psi": 190,
+     "intake_psi": 45
+    },
+    "steps": [
+     "Net pump pressure = discharge − intake = 190 − 45 = 145 psi"
+    ],
+    "key": "145 psi",
+    "distractors": [
+     {
+      "value": "235 psi",
+      "derivation": "Add the gauges — crediting the pump with the hydrant's contribution"
+     },
+     {
+      "value": "190 psi",
+      "derivation": "The discharge reading alone"
+     },
+     {
+      "value": "95 psi",
+      "derivation": "Half the discharge reading — an averaging slip"
+     }
+    ],
+    "sourceItem": "do-029"
+   },
+   {
+    "id": "pw-11",
+    "kind": "net-pump-pressure",
+    "panel": "Drafting: discharge gauge reads 175 psi, intake compound gauge shows 12 in. Hg vacuum (take each inch of mercury as worth about a half psi)",
+    "inputs": {
+     "discharge_psi": 175,
+     "vacuum_inHg": 12,
+     "psi_per_inHg": 0.5
+    },
+    "steps": [
+     "Vacuum span ≈ 12 × 0.5 = 6 psi below atmospheric",
+     "Net = 175 + 6 = 181 psi"
+    ],
+    "key": "About 181 psi",
+    "distractors": [
+     {
+      "value": "175 psi",
+      "derivation": "The discharge reading alone — ignoring the vacuum the pump pulled"
+     },
+     {
+      "value": "About 169 psi",
+      "derivation": "Subtract the vacuum span instead of adding it"
+     },
+     {
+      "value": "About 187 psi",
+      "derivation": "Count each inch of mercury as a full psi: 175 + 12 = 187 psi"
+     }
+    ],
+    "sourceItem": "do-066"
+   },
+   {
+    "id": "pw-12",
+    "kind": "pump-discharge-pressure",
+    "panel": "Standpipe outlet 60 ft above the pump; the outlet needs 100 psi, the lay's friction loss is given as 30 psi, and the elevation gradient is given as 0.5 psi per foot",
+    "inputs": {
+     "outlet_psi": 100,
+     "friction_loss_given_psi": 30,
+     "elevation_ft": 60,
+     "gradient_psi_per_ft": 0.5
+    },
+    "steps": [
+     "Elevation: 60 ft × 0.5 = 30 psi",
+     "PDP = 100 + 30 (friction loss) + 30 (elevation) = 160 psi"
+    ],
+    "key": "160 psi",
+    "distractors": [
+     {
+      "value": "130 psi",
+      "derivation": "Drop either term — friction loss or elevation; each omission lands here"
+     },
+     {
+      "value": "190 psi",
+      "derivation": "Mistake the height in feet for pressure: 100 + 30 + 60 = 190 psi"
+     },
+     {
+      "value": "145 psi",
+      "derivation": "Half the elevation: 100 + 30 + 15 = 145 psi"
+     }
+    ],
+    "sourceItem": "do-085"
+   }
+  ],
+  "notHeld": [
+   {
+    "id": "NH-PW-1",
+    "what": "The wyed/siamese parallel-flow rule as a worked problem",
+    "why": "Its only bank statement is inside do-064's explanation (parallel lines split flow) — explanation-grain, never a keyed computation; a worked problem keyed on it would rest on air."
+   },
+   {
+    "id": "NH-PW-2",
+    "what": "Relay PDP chains and residual-pressure targets",
+    "why": "do-028 keys the hose loss alone and states the handoff pressure is built on it; no bank item keys a residual or handoff figure."
+   },
+   {
+    "id": "NH-PW-3",
+    "what": "Foam proportioning and eductor computations",
+    "why": "The bank keys the eductor's principle (do-038) and no proportioning figure anywhere."
+   },
+   {
+    "id": "NH-PW-4",
+    "what": "Appliance friction loss values",
+    "why": "No bank item keys an appliance loss figure; PDP problems here carry hose loss and elevation only."
+   }
+  ]
+ }
+}

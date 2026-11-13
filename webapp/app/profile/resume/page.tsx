@@ -107,7 +107,7 @@ export default function ResumeBuilderPage() {
             <p style={{ fontSize: "1.02rem" }}>
               Build your fire-service resume on the published rubric, turn it in to your own
               private account space, and get tips and advice back — a structured self-check,
-              plus an AI review when you ask for one. Free for members; the document is yours
+              plus an Automated rubric review when you ask for one. Free for members; the document is yours
               alone.
             </p>
             <p style={{ marginTop: 18 }}>
@@ -118,10 +118,10 @@ export default function ResumeBuilderPage() {
           <div className="card" style={{ marginTop: 24 }}>
             <h3>The guidance is public today</h3>
             <p className="sample-cta">
-              <Link href="/profession/success/resume">📄 Resume &amp; the Application Packet →</Link>
+              <Link href="/profile/success/resume">📄 Resume &amp; the Application Packet →</Link>
             </p>
             <p className="sample-cta">
-              <Link href="/profession/success/hiring-road">🛣️ The Road In →</Link>
+              <Link href="/profile/success/hiring-road">🛣️ The Road In →</Link>
             </p>
           </div>
         </section>
@@ -137,7 +137,7 @@ export default function ResumeBuilderPage() {
           <p className="lede" style={{ fontSize: "1.02rem" }}>
             Build your fire-service resume on the published rubric, turn it in to your own
             private account space, and get tips and advice back — a structured self-check,
-            plus an AI review when you ask for one. Free for members; the document is yours
+            plus an Automated rubric review when you ask for one. Free for members; the document is yours
             alone.
           </p>
           <p style={{ marginTop: 18 }}>
@@ -148,10 +148,10 @@ export default function ResumeBuilderPage() {
         <div className="card" style={{ marginTop: 24 }}>
           <h3>The guidance is public today</h3>
           <p className="sample-cta">
-            <Link href="/profession/success/resume">📄 Resume &amp; the Application Packet →</Link>
+            <Link href="/profile/success/resume">📄 Resume &amp; the Application Packet →</Link>
           </p>
           <p className="sample-cta">
-            <Link href="/profession/success/hiring-road">🛣️ The Road In →</Link>
+            <Link href="/profile/success/hiring-road">🛣️ The Road In →</Link>
           </p>
         </div>
       </section>
@@ -327,7 +327,7 @@ export default function ResumeBuilderPage() {
           <div className="card">
             <span className="status">Contact</span>
             {inputRow("Full name", o.fullName, (v) => setOutline({ fullName: v }))}
-            {inputRow("City, State", o.cityState, (v) => setOutline({ cityState: v }), { placeholder: "Marysville, WA" })}
+            {inputRow("City, State", o.cityState, (v) => setOutline({ cityState: v }), { placeholder: "City, State" })}
             {inputRow("Phone", o.phone, (v) => setOutline({ phone: v }))}
             {inputRow("Email", o.email, (v) => setOutline({ email: v }), { type: "email" })}
           </div>
@@ -587,7 +587,7 @@ export default function ResumeBuilderPage() {
         {reviews.map((rev) => (
           <div className="card" key={rev.id} style={{ marginTop: 16 }}>
             <span className="status">
-              {rev.provider.startsWith("anthropic") ? "AI review" : "Automated rubric review"} ·{" "}
+              {"Automated rubric review"} ·{" "}
               {new Date(rev.createdAt).toLocaleString()} · reviewed your{" "}
               {rev.source === "draft" ? "pasted draft" : "outline"}
             </span>
@@ -630,7 +630,7 @@ export default function ResumeBuilderPage() {
           <Link href="/profile/practice-application">📝 Practice application — judged &amp; corrected →</Link>
         </p>
         <p className="sample-cta">
-          <Link href="/profession/success/resume">📄 Resume &amp; the Application Packet →</Link>
+          <Link href="/profile/success/resume">📄 Resume &amp; the Application Packet →</Link>
         </p>
         <p className="sample-cta">
           <Link href="/profile">👤 Back to My Career →</Link>

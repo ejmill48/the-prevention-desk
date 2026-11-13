@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { KIDS_KEYS } from "@/lib/kids-progress";
 
@@ -85,8 +85,9 @@ function simpleHome(): Cells {
   return cells;
 }
 
-function loadCells(raw: string | null): Cells {
+function loadCells(): Cells {
   try {
+    const raw = window.localStorage.getItem(KIDS_KEYS.escapePlan);
     if (!raw) return {};
     const parsed = JSON.parse(raw) as { cells?: Cells };
     return parsed && typeof parsed.cells === "object" && parsed.cells ? parsed.cells : {};
@@ -95,47 +96,16 @@ function loadCells(raw: string | null): Cells {
   }
 }
 
-/* The saved plan is an outside system the render mirrors: the raw
-   record is read through useSyncExternalStore (empty on the server and
-   through hydration) and applied during the post-hydration re-render —
-   the same first paint the mount effect produced. The subscription
-   never fires; the snapshot is re-read on every render, and the
-   write-back effect's own writes are recognized by their
-   serialization, never re-applied. Client-readiness rides the same
-   mechanism: false through hydration, true from that re-render on,
-   where setLoaded(true) used to land — so the write-back still never
-   fires before the saved cells are in. */
-function subscribeNever(): () => void {
-  return () => {};
-}
-function readStoredRaw(): string | null {
-  try {
-    return window.localStorage.getItem(KIDS_KEYS.escapePlan);
-  } catch {
-    return null;
-  }
-}
-function readClientReady(): boolean {
-  return true;
-}
-function readServerNotReady(): boolean {
-  return false;
-}
-
 export default function EscapePlanBuilder() {
   const [cells, setCells] = useState<Cells>({});
   const [tool, setTool] = useState<CellType | "erase">("room");
-  const loaded = useSyncExternalStore(subscribeNever, readClientReady, readServerNotReady);
+  const [loaded, setLoaded] = useState(false);
   const [clearArmed, setClearArmed] = useState(false);
 
-  const storedRaw = useSyncExternalStore(subscribeNever, readStoredRaw, () => null);
-  const [appliedRaw, setAppliedRaw] = useState<string | null | undefined>(undefined);
-  if (appliedRaw !== storedRaw) {
-    setAppliedRaw(storedRaw);
-    if (storedRaw !== null && storedRaw !== JSON.stringify({ cells })) {
-      setCells(loadCells(storedRaw));
-    }
-  }
+  useEffect(() => {
+    setCells(loadCells());
+    setLoaded(true);
+  }, []);
 
   useEffect(() => {
     if (!loaded) return;
@@ -294,7 +264,7 @@ export default function EscapePlanBuilder() {
           <button type="button" className="kids-btn" onClick={() => window.print()}>
             🖨️ Print our plan
           </button>
-          <Link className="kids-btn kids-btn-plain" href="/start-here/kids-corner/passport">
+          <Link className="kids-btn kids-btn-plain" href="/kids-corner/passport">
             📕 See your Passport
           </Link>
         </div>

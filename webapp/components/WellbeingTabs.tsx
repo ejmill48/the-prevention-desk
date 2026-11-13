@@ -8,13 +8,14 @@ import Link from "next/link";
  * Chrome only — no page copy lives here.
  */
 const TABS: readonly { label: string; href: string }[] = [
-  { label: "Mental Health Briefing", href: "/profession/wellbeing" },
+  { label: "Mental Health Debriefing", href: "/profession/wellbeing" },
   { label: "Help Now", href: "/profession/wellbeing/help-now" },
   { label: "Today's Briefing", href: "/profession/wellbeing/todays-briefing" },
   { label: "Support Systems", href: "/profession/wellbeing/support-systems" },
   { label: "The Job and Your Mind", href: "/profession/wellbeing/job-and-mind" },
   { label: "Brother/Sister", href: "/profession/wellbeing/helping-a-brother" },
   { label: "For Families", href: "/profession/wellbeing/families" },
+  { label: "Family Rhythms", href: "/profession/wellbeing/family-rhythms" },
   { label: "Your Support Plan", href: "/profession/wellbeing/support-plan" },
   { label: "Stress Reflection", href: "/profession/wellbeing/stress-reflection" },
   { label: "Shift Recovery", href: "/profession/wellbeing/shift-recovery" },
@@ -27,7 +28,7 @@ const TABS: readonly { label: string; href: string }[] = [
 
 export default function WellbeingTabs() {
   return (
-    <nav className="tabs" aria-label="Mental Health Briefing — pages">
+    <nav className="tabs" aria-label="Mental Health Debriefing — pages">
       {TABS.map((t) => (
         <Link key={t.href} className="tab" href={t.href}>
           {t.label}

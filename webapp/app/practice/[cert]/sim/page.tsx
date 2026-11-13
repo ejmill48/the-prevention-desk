@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { CERTS, isCertSlug } from "@/lib/certs";
 import { getServerAccess } from "@/lib/entitlements.server";
+import { EntitlementsDegradedGate } from "@/components/EntitlementsDegradedNotice";
 import { timedBank, toPublicSet } from "@/lib/questions";
 import { assembleSimDraw, SIM_COUNT } from "@/lib/ibc";
 import { newRunSeed } from "@/lib/quizrun";
@@ -26,6 +27,9 @@ export const metadata: Metadata = { robots: { index: false, follow: false } };
 export default function SimPracticePage(props: PageProps<"/practice/[cert]/sim">) {
   return (
     <section>
+      <Suspense fallback={null}>
+        <EntitlementsDegradedGate />
+      </Suspense>
       <Suspense fallback={<p className="lede">Hold on — you are being dispatched. Checking your access; your run opens next.</p>}>
         <SimGate params={props.params} />
       </Suspense>
@@ -50,12 +54,13 @@ async function SimGate({ params }: { params: Promise<{ cert: string }> }) {
         <h1 style={{ fontSize: "2.2rem", margin: "8px 0 10px" }}>Timed Run — PLUS</h1>
         <p className="lede">
           Fifty timed questions at true Exam 67 pace, graded to a scaled score with 75 as the pass
-          line. The Sim is the centerpiece of Prevention Desk PLUS.
+          line. Every question keys to the 2021 IFC and 2021 IBC — the bank is the 2021 cycle.
+          The Sim is the centerpiece of Prevention Desk PLUS.
         </p>
         <div className="locknote">
-          🔒 The Timed Run is PLUS content, checked on the server. PLUS runs in locked terms —
-          3 months $39 · 6 months $65 · 1 year $99 — and includes the PLUS games
-          (Lookup Racer in the Desk app, plus the Training Lab&apos;s word games — two fire-code crosswords and a daily word search — same PLUS account), the puzzle and Daily Size-Up archives, and 10% off Guides, Exam Systems, and the Career Track.
+          🔒 The Timed Run is PLUS content, checked on the server. PLUS runs in locked terms
+          and includes the PLUS games
+          (Lookup Racer in the Desk app, plus the Training Lab&apos;s word games — two fire-code crosswords and a daily word search — same PLUS account), the puzzle and Daily Size-Up archives.
           <br />
           <Link className="btn" href="/products">
             See PLUS + products
@@ -100,7 +105,8 @@ async function SimGate({ params }: { params: Promise<{ cert: string }> }) {
       <h1 style={{ fontSize: "2.2rem", margin: "8px 0 10px" }}>Timed Run — Exam 67 pace</h1>
       <p className="lede">
         50 questions, 2 hours on the clock, graded on the server to a scaled score. 75 is the
-        line. Breathe, work the code, trust your tabs. If life interrupts, your run saves as
+        line. Every question in this run keys to the 2021 IFC and 2021 IBC — the bank is the
+        2021 cycle. Breathe, work the code, trust your tabs. If life interrupts, your run saves as
         you work and waits for you here — but the clock is the real exam&apos;s clock: a hard
         deadline that keeps running while you&apos;re away. When it runs out, the run submits
         itself, with whatever you&apos;ve answered.

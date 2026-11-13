@@ -20,7 +20,9 @@ import { NextResponse } from "next/server";
  * Abuse controls: a honeypot field (filled => pretend success, store
  * nothing) and a basic per-IP rate limit (exceeded => pretend success,
  * store nothing). No confirmation email is sent — no sender exists until
- * the launch sitting wires Postmark; the success state is the whole flow.
+ * the launch sitting wires the provider of record (Resend, free tier;
+ * seat decision Nov 1, 2026 — Postmark was planned, never bought); the
+ * success state is the whole flow.
  *
  * Klaviyo bridge (Oct 26, 2026 — coordinator charge; Eric's instruction:
  * every signup until launch gets the First Due welcome): after a
@@ -230,13 +232,17 @@ export async function POST(request: Request) {
 
   const sourceRaw = String(form?.get("source") ?? "");
   // Source tags of record: "gate" (the gate page), "sprint" (the
-  // sprint door), and "tab-map" (the Tab Map free door, Idea Run #2,
-  // Oct 26, 2026 — that door rides THIS rail by its build charge:
+  // sprint door), "tab-map" (the Tab Map free door, Idea Run #2,
+  // Oct 26, 2026), and "quick10" (the Quick 10 free door, B-1a build,
+  // Oct 31, 2026 — that door rides THIS rail by its build charge:
   // same Supabase capture of record, same fail-quiet Klaviyo bridge,
   // the source tag is the only difference). Anything unrecognized
   // still falls back to "gate".
   const source =
-    sourceRaw === "sprint" || sourceRaw === "gate" || sourceRaw === "tab-map"
+    sourceRaw === "sprint" ||
+    sourceRaw === "gate" ||
+    sourceRaw === "tab-map" ||
+    sourceRaw === "quick10"
       ? sourceRaw
       : "gate";
 

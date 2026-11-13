@@ -24,6 +24,20 @@ import { isInvalidDynamicSlug } from "@/lib/route-validity";
  * write the gated estate accepts; it stores signups only, serves nothing).
  * Everything else is gated — pages, /app, content APIs, sitemap, robots.
  *
+ * CR-2 CURE (Nov 1, 2026 — the gate ate the webhook): /api/webhooks/
+ * lemonsqueezy joins the exempt set, by exact path. Lemon Squeezy's
+ * deliveries are server-to-server POSTs: they carry no browser cookie
+ * and never can, so under the gate every payment/refund event died
+ * here with the gate's 401 HTML and recorded NOTHING (Rec 1's real
+ * event, Oct 30, 2026, included — the loss was misread for two days
+ * as the route's own amount-predicate hold, whose observable state is
+ * identical; the CR-2 settling read's production probe + two signed
+ * resends attributed it). The exemption does not weaken the route's
+ * security: its own HMAC-SHA256 signature check is its authentication
+ * and it rejects unsigned or badly signed events itself. Exact path
+ * only — no /api/webhooks/* prefix, so no future sibling route joins
+ * by accident.
+ *
  * While the gate is up, every response it touches carries
  * X-Robots-Tag: noindex, nofollow, gate page and behind-gate pages alike.
  *
@@ -112,6 +126,46 @@ function isExempt(pathname: string): boolean {
     // /api/qotd/today only (Daily Size-Up). No other path is exempted
     // by this ruling; this is an exact match, not a prefix.
     pathname === "/api/qotd/today" ||
+    // CR-2 cure (Nov 1, 2026): LS's server-to-server webhook POSTs
+    // carry no gate cookie and never can — see the header note. The
+    // route's own HMAC signature check remains its authentication.
+    pathname === "/api/webhooks/lemonsqueezy" ||
+    // Purchase seam (Nov 6, 2026): Stripe's server-to-server
+    // webhook POSTs carry no gate cookie and never can — the
+    // same CR-2 shape as the LS route above, exact path only.
+    // The route's own HMAC signature check (test-mode arming
+    // law in lib/stripe.server) remains its authentication;
+    // unarmed, the route answers 404 to every delivery.
+    pathname === "/api/webhooks/stripe" ||
+    // G-19 cure (Eric's ruling, Nov 3, 2026): the whole app-called
+    // set joins the exempt set, by exact path — the 11 site paths
+    // Slippy's endpoint census of record (Nov 3, 2026) measured at
+    // gate-401. The gate answers before any bearer is ever read, so
+    // the app's sign-in exchange and every member path it calls died
+    // here with the gate's 401 and no bearer was ever minted. Each
+    // route's own authentication is unchanged and still governs:
+    // these routes serve their own anonymous/unauthenticated answers
+    // to callers without a session or bearer, exactly as they do
+    // behind the gate. /api/dev/register is NOT in this set (the
+    // census measured it 404 JSON, dev backend only, and the proxy's
+    // dev-routes fence above still answers it first), and the
+    // Supabase token endpoint is a separate host the gate never
+    // touched. /api/mobile/session is exempt as a path whole: the
+    // census names POST (exchange) + DELETE (signout) as the app's
+    // methods and notes GET is never called by the app — the
+    // exact-path form carries no method dimension, so the path is
+    // named whole with that note standing.
+    pathname === "/api/app/unlock" ||
+    pathname === "/api/member/record" ||
+    pathname === "/api/member/favorites" ||
+    pathname === "/api/diagnostic/state" ||
+    pathname === "/api/attempts" ||
+    pathname === "/api/grade" ||
+    pathname === "/api/tutor/welcome" ||
+    pathname === "/api/tutor/explain" ||
+    pathname === "/api/tutor/chat" ||
+    pathname === "/api/account/delete" ||
+    pathname === "/api/mobile/session" ||
     INSTALL_PUBLIC_PATHS.includes(pathname) ||
     // ORDER 4: the standby page's film assets, by exact name only
     // (see the header note). A prefix would exempt whatever a future
@@ -182,13 +236,24 @@ export async function proxy(request: NextRequest) {
 
   const cookie = request.cookies.get(GATE_COOKIE)?.value;
   if (await gateCookieValid(cookie, process.env.GATE_PASSWORD)) {
+    // B-0b CURE (Eric's ruling, Nov 8, 2026): while the gate is
+    // up, a gate-passed response is marked private / no-store.
+    // Without the mark, a fully-prerendered page rendered for a
+    // gate-passed request entered the edge cache under its URL
+    // and later served to cookie-less visitors without the
+    // proxy running (Gap Hunt B-0: /pricing and /legal served
+    // open on cache HITs, Nov 8, 2026). The mark keeps every
+    // behind-gate render out of shared caches; the gate page
+    // itself already carries no-store.
     const blocked = slugGuard(request);
     if (blocked) {
       blocked.headers.set("X-Robots-Tag", NOINDEX);
+      blocked.headers.set("Cache-Control", "private, no-store");
       return blocked;
     }
     const response = NextResponse.next();
     response.headers.set("X-Robots-Tag", NOINDEX);
+    response.headers.set("Cache-Control", "private, no-store");
     return response;
   }
 

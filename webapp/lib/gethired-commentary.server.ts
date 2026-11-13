@@ -109,7 +109,7 @@ export async function generateInterviewCommentary(
     }
     const text = await anthropicCommentary(result, answers);
     if (!text) return null;
-    return { provider: `anthropic:${commentaryModel()}`, label: COMMENTARY_LABEL, text };
+    return { provider: "anthropic", label: COMMENTARY_LABEL, text };
   } catch {
     return null;
   }

@@ -1,5 +1,5 @@
 import type { Question } from "./types";
-import { bankFor, timedBank } from "./questions";
+import { bankFor, ibcBankForYear, timedBank } from "./questions";
 import type { IbcCert } from "./ibc";
 import ibcFi1 from "../data/questions/ibc-fi1.json";
 import ibcFi2 from "../data/questions/ibc-fi2.json";
@@ -19,7 +19,8 @@ export const IBC_POOLS: Record<IbcCert, Question[]> = {
   fi2: ibcFi2 as unknown as Question[],
 };
 
-export function ibcPool(cert: IbcCert): Question[] {
+export function ibcPool(cert: IbcCert, year?: 2021 | 2024): Question[] {
+  if (year === 2024) return ibcBankForYear(cert, 2024);
   return IBC_POOLS[cert];
 }
 

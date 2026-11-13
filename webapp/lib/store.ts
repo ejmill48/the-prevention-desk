@@ -1,6 +1,7 @@
 import type { CertSlug, Entitlement, ExamEditions, OrderRecord, Profile } from "./types";
 import { sanitizeExamEditions } from "./memberdata";
-import { mergeEntitlements } from "./devsync";
+import { mergeEntitlements } from "./devsync"
+import { editionYearOfSlug } from "./editions";;
 
 /**
  * The Store interface is the seam between the app and its data. In production
@@ -237,6 +238,7 @@ export class DevLocalStore implements Store {
       productSlug,
       source,
       orderId,
+      editionYear: editionYearOfSlug(productSlug),
       startsAt: now.toISOString(),
       expiresAt: termDays ? new Date(now.getTime() + termDays * 86_400_000).toISOString() : null,
     };

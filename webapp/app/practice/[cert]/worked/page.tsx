@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CERT_ORDER, CERTS, isCertSlug } from "@/lib/certs";
-import { sampleFor } from "@/lib/questions";
+import { sampleFor, sampleHoldNote } from "@/lib/questions";
 import { cleanCitation, stripFlagText } from "@/lib/citation";
-import { APPLIED_CRITERION, APPLIED_SAMPLE_IDS, isAppliedSample } from "@/lib/worked-sample";
+import { APPLIED_CRITERION, isAppliedSample } from "@/lib/worked-sample";
+import WorkedSample, { type WorkedItem } from "@/components/WorkedSample";
 
 export function generateStaticParams() {
   return CERT_ORDER.map((cert) => ({ cert }));
@@ -15,19 +15,20 @@ export async function generateMetadata(props: PageProps<"/practice/[cert]/worked
   if (!isCertSlug(cert)) return {};
   const info = CERTS[cert];
   const pName = info.productName ?? info.name;
+  const servedCount = sampleFor(cert).length;
   return {
     title: `${pName} — Free Sample, Worked in Full — The Prevention Desk`,
-    description: `SAMPLE: the ${info.name} free sample pack printed whole — all 15 questions with the keyed answer, the full explanation, and the live citation for each. Read it before paying anything. No account needed.`,
+    description: `SAMPLE: the ${info.name} free sample pack — all ${servedCount} questions on the face, and every answer, explanation, and citation opens the moment you answer its question. Read it before paying anything. No account needed.`,
     alternates: { canonical: `/practice/${cert}/worked` },
     openGraph: {
       title: `${pName} — Free Sample, Worked in Full — The Prevention Desk`,
-      description: `SAMPLE: all 15 ${info.name} sample questions worked in full — keyed answers, explanations, citations. Read before paying.`,
+      description: `SAMPLE: all ${servedCount} ${info.name} sample questions worked in full — keyed answers, explanations, citations. Read before paying.`,
       images: [{ url: "/og-image.png", width: 1200, height: 630, alt: `${pName} — Free Sample, Worked in Full — The Prevention Desk` }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${pName} — Free Sample, Worked in Full — The Prevention Desk`,
-      description: `SAMPLE: all 15 ${info.name} sample questions worked in full. Read before paying.`,
+      description: `SAMPLE: all ${servedCount} ${info.name} sample questions worked in full. Read before paying.`,
       images: ["/og-image.png"],
     },
   };
@@ -54,6 +55,16 @@ export async function generateMetadata(props: PageProps<"/practice/[cert]/worked
  * capture; the pack's answers are public by design, as the
  * interactive door's own header records). It inherits the sample
  * family's posture; publication rides gate-off like the estate.
+ *
+ * ANSWER-FIRST RE-FORM (Eric's ruling, Nov 4, 2026): the pack no
+ * longer prints open. Each question is answered by the reader
+ * first; the tap is marked right or wrong on that question, and
+ * only then do the keyed answer, the full explanation, and the
+ * citation open under it (components/WorkedSample.tsx — verdict
+ * words mirror the mobile Training lesson, PR #19). Every
+ * question still prints on the face and every answer opens on
+ * the reader's own tap — nothing sits behind an account or a
+ * paywall; the marking is local, ungraded practice.
  */
 export default async function WorkedSamplePage(props: PageProps<"/practice/[cert]/worked">) {
   const { cert } = await props.params;
@@ -68,6 +79,20 @@ export default async function WorkedSamplePage(props: PageProps<"/practice/[cert
   }));
   const applied = pack.filter((q) => isAppliedSample(cert, q.id));
   const appliedPositions = applied.map((q) => pack.indexOf(q) + 1);
+  // The client half renders the same cleaned pack, APPLIED
+  // pre-classified here on the server; counts everywhere on this
+  // face derive from pack.length (the served count), never a
+  // hardcoded figure — the FF-I hold self-heals on readmission.
+  const clientPack: WorkedItem[] = pack.map((q) => ({
+    id: q.id,
+    domain: q.domain,
+    stem: q.stem,
+    options: q.options,
+    answerIndex: q.answerIndex,
+    explanation: q.explanation,
+    citation: q.citation,
+    applied: isAppliedSample(cert, q.id),
+  }));
 
   return (
     <>
@@ -78,19 +103,30 @@ export default async function WorkedSamplePage(props: PageProps<"/practice/[cert
         </h1>
         <p className="lede">
           <strong>SAMPLE.</strong> This is the Desk&apos;s free sample pack for{" "}
-          {info.name} — the same fixed fifteen questions every free viewer gets,
-          printed whole: each question, the keyed answer, the full explanation, and
-          the citation it was written from. Read all of it before paying anything;
-          no account, no answering first. Prefer to answer before you peek? The{" "}
+          {info.name} — the same fixed {pack.length} questions every free viewer gets.
+          Answer each question: you&apos;re told right or wrong on the spot, and then
+          the keyed answer, the full explanation, and the citation it was written
+          from open under the question. Work all of it before paying anything — no
+          account needed. Want the run graded as a set instead? The{" "}
           <Link href={`/practice/${cert}`}>interactive sample</Link> serves this same
           pack self-graded.
         </p>
+        {/* SS-019 steering extension (Nov 4, 2026): this face's
+            disclosure conditional conforms to the same hold-truth
+            source as the hub and the desks (sampleHoldNote,
+            lib/questions) — FF-II's Q12 hold now prints the
+            Firefighter II-form disclosure here too, and FF-I's
+            rendered H04 sentence is byte-identical to before.
+            The conditional is the only edit on this face. */}
+        {sampleHoldNote(cert) && (
+          <p style={{ marginTop: 10 }}>{sampleHoldNote(cert)}</p>
+        )}
       </section>
 
       <section style={{ paddingTop: 0 }}>
         <h2>The advanced end of this pack</h2>
         <p style={{ maxWidth: 720 }}>
-          Of these fifteen, <strong>{applied.length} are applied items</strong> —
+          Of these {pack.length}, <strong>{applied.length} are applied items</strong> —
           questions {appliedPositions.join(", ")} in the order below, each tagged{" "}
           <strong>APPLIED</strong> on its face. {APPLIED_CRITERION} The rest are the
           floor every candidate has to stand on: the numbers and definitions the
@@ -110,44 +146,20 @@ export default async function WorkedSamplePage(props: PageProps<"/practice/[cert
       </section>
 
       <section style={{ paddingTop: 0 }}>
-        <h2>The fifteen, in pack order</h2>
-        {pack.map((q, i) => (
-          <article key={q.id} style={{ borderTop: "1px solid var(--line, #ddd)", padding: "16px 0" }}>
-            <p className="qotd-domain" style={{ margin: 0 }}>
-              SAMPLE · Question {i + 1} of 15 · {q.domain}
-              {isAppliedSample(cert, q.id) ? " · APPLIED" : ""}
-            </p>
-            <p style={{ maxWidth: 760, margin: "8px 0", fontWeight: 600 }}>{q.stem}</p>
-            <ol style={{ maxWidth: 760, margin: "0 0 8px", paddingLeft: 22 }}>
-              {q.options.map((opt, oi) => (
-                <li key={oi} style={{ margin: "3px 0" }}>
-                  {opt}
-                  {oi === q.answerIndex ? (
-                    <strong> — the keyed answer</strong>
-                  ) : null}
-                </li>
-              ))}
-            </ol>
-            <p style={{ maxWidth: 760, margin: "0 0 6px" }}>
-              <strong>Why:</strong> {q.explanation}
-            </p>
-            {q.citation ? (
-              <p className="fine" style={{ margin: 0 }}>
-                Source: {q.citation}
-              </p>
-            ) : null}
-          </article>
-        ))}
+        <h2>The {pack.length}, in pack order</h2>
+        <WorkedSample pack={clientPack} />
         <p style={{ maxWidth: 720, marginTop: 16 }}>
-          That is the whole sample — nothing held back behind the answer button. The
-          full bank for {info.name} ({info.bankSize} questions, timed modes,
+          That is the whole sample — every question on the face, and every answer,
+          explanation, and citation opens the moment you answer its question. Nothing
+          here sits behind an account or a paywall. The
+          full bank for {info.name} (timed modes,
           per-domain scoring) is the Exam System on{" "}
           <Link className="doorlink" href={`/cert/${cert}`}>
             the {pShort} desk →
           </Link>{" "}
           How the Desk answers for its errors:{" "}
           <Link className="doorlink" href="/corrections">
-            Corrections log →
+            Corrections →
           </Link>
         </p>
       </section>

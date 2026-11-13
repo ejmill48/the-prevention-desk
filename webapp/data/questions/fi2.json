@@ -723,7 +723,7 @@
   "id": "fi2-041",
   "cert": "fi2",
   "domain": "General Inspection Administration",
-  "subsection": null,
+  "subsection": "Codes, standards, and legal foundations",
   "stem": "The owner of a commercial occupancy refuses to allow the fire code official to enter and inspect the premises. The official's proper course of action is to:",
   "options": [
    "Enter the premises with a police escort and conduct the inspection without further process, since the right of entry is absolute",
@@ -741,7 +741,7 @@
   "id": "fi2-042",
   "cert": "fi2",
   "domain": "General Inspection Administration",
-  "subsection": null,
+  "subsection": "The inspector's role, preparation, and conduct",
   "stem": "Where construction work is subject to inspection by the fire code official, the work must not proceed beyond the point indicated in each successive inspection without:",
   "options": [
    "First obtaining the approval of the fire code official",
@@ -759,7 +759,7 @@
   "id": "fi2-043",
   "cert": "fi2",
   "domain": "General Inspection Administration",
-  "subsection": null,
+  "subsection": "Codes, standards, and legal foundations",
   "stem": "Under Chapter 1 of the fire code, the fire code official is authorized to:",
   "options": [
    "Prosecute arson suspects in criminal court on behalf of the jurisdiction",
@@ -777,7 +777,7 @@
   "id": "fi2-044",
   "cert": "fi2",
   "domain": "General Inspection Administration",
-  "subsection": null,
+  "subsection": "Codes, standards, and legal foundations",
   "stem": "A written notice of violation issued to a responsible person must allow ______ for the person to comply before further enforcement action.",
   "options": [
    "A fixed period of exactly 24 hours",
@@ -795,7 +795,7 @@
   "id": "fi2-045",
   "cert": "fi2",
   "domain": "General Inspection Administration",
-  "subsection": null,
+  "subsection": "Codes, standards, and legal foundations",
   "stem": "A person who wishes to appeal a decision, notice, or order of the fire code official must file the application for appeal within ______ after the notice or order was served.",
   "options": [
    "20 days",
@@ -813,7 +813,7 @@
   "id": "fi2-046",
   "cert": "fi2",
   "domain": "General Inspection Administration",
-  "subsection": null,
+  "subsection": "Codes, standards, and legal foundations",
   "stem": "The board of appeals is authorized to hear and decide appeals and to grant modifications in appropriate cases, but the board does NOT have authority to:",
   "options": [
    "Hear an appeal of a fire code official's decision",
@@ -831,7 +831,7 @@
   "id": "fi2-047",
   "cert": "fi2",
   "domain": "General Inspection Administration",
-  "subsection": null,
+  "subsection": "Codes, standards, and legal foundations",
   "stem": "Where work is being performed contrary to the fire code or in a dangerous or unsafe manner, the fire code official may issue a stop work order. The order must be:",
   "options": [
    "Delivered verbally to any person found on the site, including a laborer or a delivery driver",
@@ -849,7 +849,7 @@
   "id": "fi2-048",
   "cert": "fi2",
   "domain": "General Inspection Administration",
-  "subsection": null,
+  "subsection": "Codes, standards, and legal foundations",
   "stem": "An inspector finds a structure in an unsafe condition that presents an imminent danger to occupants. Under the unsafe-buildings provisions, the fire code official may require:",
   "options": [
    "Cosmetic repairs to the structure within one year, prioritized at the owner's convenience",
@@ -867,7 +867,7 @@
   "id": "fi2-049",
   "cert": "fi2",
   "domain": "General Inspection Administration",
-  "subsection": null,
+  "subsection": "Codes, standards, and legal foundations",
   "stem": "A fire alarm contractor wants permission to install and modify a fire alarm system, while a warehouse operator wants permission to conduct hot work operations. The alarm installation requires a ______ permit, and the hot work requires an ______ permit.",
   "options": [
    "Operational / construction",
@@ -885,7 +885,7 @@
   "id": "fi2-050",
   "cert": "fi2",
   "domain": "General Inspection Administration",
-  "subsection": null,
+  "subsection": "The inspector's role, preparation, and conduct",
   "stem": "A citizen complains that exit doors at a restaurant are chained shut during business hours. Following sound inspection procedure, the inspector verifies the complaint in person and confirms the violation. The correct enforcement step is to:",
   "options": [
    "Issue a written notice identifying the deficiency, the code basis, the correction required, and a compliance date, and then schedule a reinspection",

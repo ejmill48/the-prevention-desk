@@ -569,3 +569,73 @@ export function RoomScene({ roomId }: { roomId: string }) {
   if (roomId === "classroom") return <ClassroomScene />;
   return <BedroomScene />;
 }
+
+/* ------------------------------------------------------------------ */
+/* Story spots — Picture Plan Item 7 (Oct 31, 2026), Supply Pack #1  */
+/* §7 placement: one spot illustration at each story's head and one  */
+/* at its turn, from the passed character art exactly as built —     */
+/* never redrawn, never a stand-in. The head spot is the story's     */
+/* host, the crew member the byline names as presenting the story.   */
+/* The turn spot seats the crew member the story's own turning-      */
+/* point beat names as its actor. A beat whose actor has no passed   */
+/* art (an unnamed grown-up) gets no spot — the spot is skipped,     */
+/* not invented. Placement lives here, beside the art, so the        */
+/* passed story data in lib/kids-stories.ts is never touched.        */
+/* ------------------------------------------------------------------ */
+
+/** Turn spots by story id: the character seated, and the index of
+ *  the story paragraph the spot stands before (the turn beat). */
+export const STORY_TURN_SPOTS: Record<
+  string,
+  { characterId: string; beforeParagraph: number }
+> = {
+  /* ¶2: the Rookie knows the chirp's meaning and tells a grown-up. */
+  "story-1": { characterId: "rookie", beforeParagraph: 1 },
+  /* ¶3: the Rookie remembers the rule and stops his hand. */
+  "story-2": { characterId: "rookie", beforeParagraph: 2 },
+  /* ¶5: the practice run — "Rescue ran beside him." */
+  "story-3": { characterId: "rescue", beforeParagraph: 4 },
+  /* ¶3: the Rookie finds the matches down low and tells Blaze. */
+  "story-4": { characterId: "rookie", beforeParagraph: 2 },
+  /* ¶2: the kit comes out and the checking begins, Max leading. */
+  "story-5": { characterId: "medic-max", beforeParagraph: 1 },
+  /* Stories 6–9 (Oct 31, 2026 implementation; CD drafts of record,
+     Eric's SME pass the same day) take this record's same form. */
+  /* ¶5: the Rookie practices the words on the toy phone. */
+  "story-6": { characterId: "rookie", beforeParagraph: 4 },
+  /* ¶3: the lights blink and the Rookie reaches for the family's
+     battery light — his prepared job. (Rescue's ¶4 comfort beat is
+     named, not seated: one turn spot per story, and ¶3 is the
+     turn.) */
+  "story-7": { characterId: "rookie", beforeParagraph: 2 },
+  /* ¶4: Blaze delivers the never-hide rule — the story's heart,
+     from the host himself (Story 5's host-at-turn precedent).
+     June has no passed art; no crew member stands in for her. */
+  "story-8": { characterId: "captain-blaze", beforeParagraph: 3 },
+  /* ¶3: Max checks June and names the heartbeat line on his bag —
+     his portrait carries that very bag (Story 5's logic). */
+  "story-9": { characterId: "medic-max", beforeParagraph: 2 },
+};
+
+/** One story spot: the character's passed full-body portrait,
+ *  shown whole (never cropped), with the registry's own accessible
+ *  description of the artwork. An unknown id renders nothing
+ *  rather than a wrong face. */
+export function StorySpot({ characterId }: { characterId: string }) {
+  const character = CHARACTERS.find((c) => c.id === characterId);
+  if (!character) return null;
+  return (
+    <figure className="kids-story-spot">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={character.art} alt={character.artDescription} />
+    </figure>
+  );
+}
+
+/** The head spot: the story's host, resolved by the host name the
+ *  story data carries — the same lookup HostPortrait makes. */
+export function StoryHeadSpot({ host }: { host: string }) {
+  const character = CHARACTERS.find((c) => c.name === host);
+  if (!character) return null;
+  return <StorySpot characterId={character.id} />;
+}

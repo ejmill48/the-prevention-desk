@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/lib/auth";
 import { CERT_ORDER, CERTS } from "@/lib/certs";
@@ -33,6 +34,39 @@ import type { CertSlug, ExamEdition } from "@/lib/types";
  * with the greeting's framing — a door with a welcome, not a wall.
  * This panel only mirrors the boundary (toggle default + copy);
  * enforcement is server-side.
+ *
+ * STAND-UP POSTURE (Oct 29, 2026): until the Launch Sitting, the
+ * tutor stands present-but-disabled (lib/tutor/standup.ts). The
+ * welcome response carries the posture (`live`) from the same
+ * switch the model endpoints enforce; while it reads disabled this
+ * panel renders its real header — name, ground rules, the caller's
+ * tier line — over an honest still-completing state with doors to
+ * the recorded demo and today's explained question, and offers NO
+ * composer, NO scope doors, and makes NO model call: the full
+ * surface below (scopes, log, composer, plan, history) ships in
+ * the tree and renders the moment the sitting flips the switch.
+ * A welcome that fails to load fails CLOSED to the same state —
+ * the face and the endpoints can never disagree.
+ *
+ * RETIREMENT OF THE PANEL FACE (Nov 2, 2026 — Eric's ruling via
+ * the seat, on his screenshot of this face): the standalone
+ * panel face — this component's header block (the name, the
+ * explainer block with its four ground rules, the caller's tier
+ * line) over the stand-up face (the still-completing note, the
+ * recorded-demo button, the explained-question teaser) — is
+ * RETIRED WHOLE, wherever this component renders (the /profile
+ * embed and the Dispatch drawer). The explanation is not
+ * orphaned: it relocates into the Dispatch chat box as its
+ * opening state (Eric's refinement, same day — the chat-box lane
+ * carries it in this panel's own substance). The demo button and
+ * the explained-question teaser are retired, not relocated; the
+ * explained question's own surfaces (/qotd and the Daily
+ * Dispatch band) are untouched. What survives here is the live
+ * surface alone — scopes, log, composer, plan, history —
+ * rendered only when the stand-up switch reads live; while the
+ * tutor is dark this component renders nothing, and the
+ * Presence spot is the chat box's Dispatch button (the
+ * flow-and-doors ruling, same day).
  */
 type DispatchScope = "study" | "site-help";
 
@@ -179,6 +213,12 @@ export default function AskTheDesk() {
     text: string;
     defaultScope: DispatchScope;
   } | null>(null);
+  /** The tutor's public posture, read off the welcome response —
+   *  the same switch the model endpoints enforce (lib/tutor/
+   *  standup.ts). null = not yet read; the panel holds at a stand-by
+   *  line until it resolves, and a failed read fails closed
+   *  (false): the disabled face is the honest pre-launch state. */
+  const [live, setLive] = useState<boolean | null>(null);
   const scope: DispatchScope =
     scopeChoice ?? welcome?.defaultScope ?? (paid ? "study" : "site-help");
   /** F-7 seam cure (Strand F, Oct 23, 2026): for a free member the
@@ -237,16 +277,24 @@ export default function AskTheDesk() {
             status: string;
             welcome: string;
             defaultScope: DispatchScope;
+            live?: boolean;
           };
           setWelcome({
             status: data.status,
             text: data.welcome,
             defaultScope: data.defaultScope,
           });
+          setLive(data.live === true);
+        } else if (live) {
+          // The posture rides this response; a non-OK read fails
+          // closed to the disabled face (stand-up posture note).
+          setLive(false);
         }
       } catch {
         // the welcome is Dispatch's opening courtesy — failing to
-        // load it never blocks the panel or either scope
+        // load it never blocks the panel or either scope; the
+        // posture read fails closed to the disabled face instead.
+        if (live) setLive(false);
       }
     })();
     return () => {
@@ -255,12 +303,15 @@ export default function AskTheDesk() {
   }, [userId]);
 
   useEffect(() => {
-    if (!plus) return;
-    let live = true;
+    // History is part of the live surface: while the stand-up
+    // posture holds (or is still resolving), the panel renders no
+    // history and makes no history call.
+    if (!plus || live !== true) return;
+    let mounted = true;
     void (async () => {
       try {
         const res = await fetch("/api/tutor/history");
-        if (res.ok && live) {
+        if (res.ok && mounted) {
           const data = (await res.json()) as { conversations: HistoryConvo[] };
           setHistory(data.conversations);
         }
@@ -269,9 +320,9 @@ export default function AskTheDesk() {
       }
     })();
     return () => {
-      live = false;
+      mounted = false;
     };
-  }, [plus]);
+  }, [plus, live]);
 
   useEffect(() => {
     logRef.current?.scrollTo({ top: logRef.current.scrollHeight });
@@ -398,30 +449,11 @@ export default function AskTheDesk() {
     }));
   }
 
+  if (live !== true) return null;
+
   return (
     <div className="card tutor-panel" style={{ marginTop: 24 }}>
-      <span className="status">Talk to Dispatch</span>
-      <h3>🎓 Your tutor — grounded in the Desk&apos;s own material</h3>
-      {/* Structured header (design pass, Eric, Oct 23, 2026): the same
-          words, given shape — a one-line lede, the four ground rules
-          as a scannable checklist, and the caller's tier line as its
-          own callout strip, instead of one unbroken paragraph. */}
-      <p className="tutor-lede">
-        Ask about a question you missed, a code section you&apos;re hunting, or your Tool Roll.
-      </p>
-      <ul className="tutor-rules" aria-label="How Dispatch works">
-        <li>Teaches from the Desk&apos;s questions, guides, and glossary only</li>
-        <li>Shows its citations</li>
-        <li>Never predicts your result</li>
-        <li>Isn&apos;t an authority having jurisdiction</li>
-      </ul>
-      <p className="tutor-tier">
-        {plus
-          ? "PLUS coach: 150 messages a day, a fresh study plan daily, and your history below."
-          : paid
-            ? "Packet owner: study help for your exam on the desks you own — and site help for anything with a door."
-            : "Free member: Dispatch can help you navigate the site — ask where anything lives. Study help unlocks when you promote."}
-      </p>
+        <>
       {/* The two scopes, labeled at the door — switching scopes
           switches the thread AND the server conversation; the two
           never share a list. */}
@@ -491,6 +523,22 @@ export default function AskTheDesk() {
       </div>
 
       <div className="tutor-log" ref={logRef} aria-live="polite">
+        {/* THE EXPLANATION'S ONE HOME (Eric's direction, Nov 7,
+            2026): the Talk to Dispatch explanation came off the
+            homepage — "They click the floating tab and it explains
+            it there. Don't need it in 2 spots." The panel is its
+            one home now; the paragraph stands verbatim as the
+            homepage carried it, at the head of the log for every
+            caller. The quotas stand in the welcome variants
+            (Eric's passed words); the dark posture stands in the
+            panel's own state lines. */}
+        <div className="tutor-turn desk">
+          <p>
+            Miss a question and Talk to Dispatch walks you back to the reasoning and the
+            source — then rebuilds that weakness into drills, flashcards, and fresh questions
+            until your read moves. Ask it like you&apos;d ask the officer across the table.
+          </p>
+        </div>
         {/* The Dispatch welcome — the caller's own status variant,
             served by /api/tutor/welcome, opening their default
             thread: site help for a free member (Eric's greeting),
@@ -510,7 +558,7 @@ export default function AskTheDesk() {
             <p className="tutor-locknote">
               🔒 Study help is locked on a free account — it unlocks when you promote (own a
               packet or join PLUS). Site help is open: ask where anything lives.{" "}
-              <a href="/products">See the packets and PLUS →</a>
+              <Link href="/store">See the packets and PLUS →</Link>
             </p>
           ) : (
             <p style={{ color: "var(--slate)" }}>
@@ -620,6 +668,7 @@ export default function AskTheDesk() {
           )}
         </div>
       )}
+        </>
     </div>
   );
 }

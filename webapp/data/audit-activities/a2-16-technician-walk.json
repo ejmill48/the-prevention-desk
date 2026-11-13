@@ -1,0 +1,219 @@
+{
+ "pathId": "technician-walk",
+ "title": "The Technician Walk — NFPA 470 Chapter 11",
+ "tier": "HazMat Technician",
+ "form": "Gate Circuits (Sets 1-4 form of record): the student names each gate from the full name bank, from memory; fn is the teaching line — the job the station does and the one consequence that makes it matter; the closer is five items verbatim from the bank.",
+ "basis": "HazMat Technician basis of record: NFPA 470 (2022) Ch. 11 (Technician JPRs, §§11.1-11.6, five duty families, 21 JPR sections) with NFPA 1072 as the track named competency reference; Technician corpus per Appendix A (470 (2022) - HMT 3e - ERG 2024 - 1072 named reference; HMFR 6e does not key Technician). Stock: HazMat Technician Tranche 1, PLI-verified at the Gate T-1 grain Nov 10, 2026 (G-28 discharged).",
+ "nameBank": [
+  "The base the chapter builds on",
+  "Analyze the incident",
+  "Plan the response",
+  "Select and use the PPE",
+  "Implement the plan in the ICS",
+  "Perform control functions — stop the release",
+  "Rescue and decontamination in implementation",
+  "Evaluate and report progress",
+  "Terminate the incident",
+  "Chapter 11 whole — frame and specialties"
+ ],
+ "gates": [
+  {
+   "gate": 1,
+   "name": "The base the chapter builds on",
+   "fn": "Sets the floor every later station stands on: the Technician JPRs presuppose the Awareness and Operations bases and add this level own knowledge and skills on top. Work attempted without the base is not technician work at a lower standard; it is work outside the level.",
+   "keyedTo": [
+    "haztech-003",
+    "haztech-004",
+    "haztech-005",
+    "haztech-040"
+   ]
+  },
+  {
+   "gate": 2,
+   "name": "Analyze the incident",
+   "fn": "Builds the picture the plan is written against: hazard and response information collected and interpreted, the container condition read as evidence, behavior predicted, and detection, monitoring, and sampling run as their own station. A plan written before the analysis is a guess with assignments attached.",
+   "keyedTo": [
+    "haztech-006",
+    "haztech-007",
+    "haztech-008",
+    "haztech-009",
+    "haztech-010",
+    "haztech-011",
+    "haztech-012"
+   ]
+  },
+  {
+   "gate": 3,
+   "name": "Plan the response",
+   "fn": "Turns the analysis into the response objectives and the action plan the team will implement — including the judgment of when an offensive strategy, stopping the release itself, is the plan this incident supports. The plan is where the level decides; implementation only executes what planning settled.",
+   "keyedTo": [
+    "haztech-013",
+    "haztech-014",
+    "haztech-018",
+    "haztech-019"
+   ]
+  },
+  {
+   "gate": 4,
+   "name": "Select and use the PPE",
+   "fn": "Matches the protection to the assigned work before the work begins: selection is its own planning station, and use is its own implementation station — the chapter keeps them apart on purpose. PPE chosen in the corridor is PPE chosen late.",
+   "keyedTo": [
+    "haztech-015",
+    "haztech-016",
+    "haztech-021",
+    "haztech-022"
+   ]
+  },
+  {
+   "gate": 5,
+   "name": "Implement the plan in the ICS",
+   "fn": "Puts the plan into the incident command structure: assigned roles performed inside the ICS, so the technician entry is one accounted element of a managed incident, never a freelance act beside it.",
+   "keyedTo": [
+    "haztech-020"
+   ]
+  },
+  {
+   "gate": 6,
+   "name": "Perform control functions — stop the release",
+   "fn": "Does the level defining work: product control at the source — leak control, overpacking, and the remaining control functions of the set. This is the station Operations-level defensive work exists to make possible, and the one no other level may claim.",
+   "keyedTo": [
+    "haztech-023",
+    "haztech-024",
+    "haztech-025",
+    "haztech-026",
+    "haztech-027"
+   ]
+  },
+  {
+   "gate": 7,
+   "name": "Rescue and decontamination in implementation",
+   "fn": "Carries the two implementation duties that protect people directly: rescue inside the implementation family, and decontamination as implemented — the technical form performed on the populations the chapter names.",
+   "keyedTo": [
+    "haztech-028",
+    "haztech-029",
+    "haztech-030",
+    "haztech-017"
+   ]
+  },
+  {
+   "gate": 8,
+   "name": "Evaluate and report progress",
+   "fn": "Checks the work against the incident, not just the task list: progress evaluation expressly reaches the effectiveness of the actions taken, and the report carries that judgment up the chain while the incident can still change.",
+   "keyedTo": [
+    "haztech-031",
+    "haztech-032"
+   ]
+  },
+  {
+   "gate": 9,
+   "name": "Terminate the incident",
+   "fn": "Closes the incident as its own station: the chapter ends with a single termination JPR carrying its own knowledge and skills. An incident that is merely stopped being worked is not terminated; termination is performed, not drifted into.",
+   "keyedTo": [
+    "haztech-033",
+    "haztech-034",
+    "haztech-035"
+   ]
+  },
+  {
+   "gate": 10,
+   "name": "Chapter 11 whole — frame and specialties",
+   "fn": "Holds the chapter as one instrument: its five duty families and 21 JPR sections, its mirror pairing with Chapter 10 competencies, and its specialty areas standing beyond this walk stations. The frame is what lets a technician place any single JPR inside the whole.",
+   "keyedTo": [
+    "haztech-001",
+    "haztech-002",
+    "haztech-036",
+    "haztech-037",
+    "haztech-038",
+    "haztech-039"
+   ]
+  }
+ ],
+ "closer": [
+  {
+   "id": "haztech-003",
+   "domain": "HazMat Technician — NFPA 470 (2022) Ch. 11",
+   "q": "Chapter 11 states the base on which the Technician JPRs are built. That base is:",
+   "o": [
+    "The Operations competencies of Chapter 6, restated in full inside Chapter 11",
+    "Mission-specific competencies the AHJ assigns after certification",
+    "The Awareness JPRs of §§5.1–5.4 and the Operations JPRs of §§7.2–7.6, presupposed by cross-reference",
+    "No base — the Technician JPRs stand alone and presuppose nothing"
+   ],
+   "a": 2,
+   "n": "§§11.1.2–11.1.3 presuppose the Awareness base (§§5.1–5.4) and the Operations base (§§7.2–7.6) by cross-reference rather than restating them — which is why Technician items test this level's own JPRs and never re-ask the rungs below. §11.1.5 separately allows AHJ mission-specific additions; that addition is not the base."
+  },
+  {
+   "id": "haztech-012",
+   "domain": "HazMat Technician — NFPA 470 (2022) Ch. 11",
+   "q": "Which pairing of Analyze-family JPRs is correct?",
+   "o": [
+    "Predicting Behavior (§11.2.4) estimates endangered areas; Estimating Outcomes (§11.2.5) predicts container failure modes",
+    "Both JPRs sit in Response Planning, not Analyze",
+    "Estimating Outcomes (§11.2.5) is the chapter's sampling JPR",
+    "Predicting Behavior (§11.2.4) projects what the material and container will do; Estimating Outcomes (§11.2.5) projects consequences — endangered-area concentrations and areas of potential harm"
+   ],
+   "a": 3,
+   "n": "The two are companions with distinct objects: §11.2.4 predicts behavior; §11.2.5 estimates outcomes, including endangered-area concentrations and areas of potential harm. Both stand in §11.2 Analyze; sampling is §11.2.2."
+  },
+  {
+   "id": "haztech-024",
+   "domain": "HazMat Technician — NFPA 470 (2022) Ch. 11",
+   "q": "The Technician level's defining JPR — product control, stopping the release itself — stands at:",
+   "o": [
+    "§9.6, the mission-specific product control of Chapter 9",
+    "§11.3.1 Strategies and Tactics",
+    "§11.4.3.2, as part of controlling container leaks",
+    "§11.4.3.1, under §11.4.3 Performing Control Functions"
+   ],
+   "a": 3,
+   "n": "§11.4.3.1 is Product Control, the first subsection of §11.4.3 Performing Control Functions — verified at the well. §9.6 is the Operations mission-specific product-control section: the defensive rung's own keying, presupposed here, not this level's JPR. Leak control is its own subsection, §11.4.3.2."
+  },
+  {
+   "id": "haztech-032",
+   "domain": "HazMat Technician — NFPA 470 (2022) Ch. 11",
+   "q": "§11.5.1's progress evaluation reaches beyond task completion. It expressly includes:",
+   "o": [
+    "The AHJ's certification decision",
+    "A critique of the incident for the record",
+    "The cost of the response",
+    "The effectiveness of the actions taken"
+   ],
+   "a": 3,
+   "n": "Evaluating progress under §11.5.1 covers the progress of assigned tasks including whether the actions taken are working — the effectiveness limb is part of the JPR, standing in this family rather than folded in from elsewhere. Debriefing and critique belong to §11.6.1, termination."
+  },
+  {
+   "id": "haztech-035",
+   "domain": "HazMat Technician — NFPA 470 (2022) Ch. 11",
+   "q": "The Technician chapter closes with a single termination JPR. It stands at:",
+   "o": [
+    "§11.5.1",
+    "§10.6.1, in the competency chapter",
+    "§11.6.1, under §11.6 Terminating the Incident",
+    "§11.4.5.2"
+   ],
+   "a": 2,
+   "n": "§11.6.1, under the chapter's fifth duty family, §11.6 Terminating the Incident — debriefing, documentation, and closeout/transfer. §11.5.1 evaluates and reports progress, a family earlier; §11.4.5.2 is technical decontamination."
+  }
+ ],
+ "notHeld": [
+  {
+   "id": "NH-TW-1",
+   "name": "Technique step-sequences as gates",
+   "reason": "Gates whose substance is a performed step-sequence (how a leak is clamped, how an overpack is executed, how sampling is run) stand behind GATE T-2: IFSTA HMT 3e interiors are NOT HELD at citable grain. This walk keys the chapter stations the verified bank keys — the JPR structure and its propositions — and performs no technique."
+  },
+  {
+   "id": "NH-TW-2",
+   "name": "ERG values, distances, and threshold figures as gates",
+   "reason": "Figures of the NH-4 class (thresholds, distances, exposure limits) are held nowhere in the estate corpus (Part 1 G-30) and key no gate; PLI fence scans over the source bank return zero, and this path prints none."
+  },
+  {
+   "id": "NH-TW-3",
+   "name": "The specialty stations performed",
+   "reason": "The chapter specialty areas (tank car, cargo tank, intermodal, marine, bulk storage, radioactive) stand named inside Gate 10 at frame grain only; no specialty procedure is gated — the tranche keys the specialties existence and placement, not their performance."
+  }
+ ],
+ "modes": [
+  "walk",
+  "recall"
+ ]
+}

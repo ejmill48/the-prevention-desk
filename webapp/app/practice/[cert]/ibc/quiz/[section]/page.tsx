@@ -4,9 +4,11 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { CERTS, isCertSlug } from "@/lib/certs";
 import { getServerAccess } from "@/lib/entitlements.server";
+import { EntitlementsDegradedGate } from "@/components/EntitlementsDegradedNotice";
 import { toPublicSet } from "@/lib/questions";
 import { assembleSectionQuiz, sectionById, type IbcCert } from "@/lib/ibc";
 import { ibcPool } from "@/lib/ibc-data";
+import { practiceExclusions, withoutExcluded } from "@/lib/measurement.server";
 import IbcQuiz from "@/components/IbcQuiz";
 import type { Metadata } from "next";
 
@@ -39,6 +41,9 @@ export async function generateMetadata(
 export default function IbcSectionQuizPage(props: PageProps<"/practice/[cert]/ibc/quiz/[section]">) {
   return (
     <section>
+      <Suspense fallback={null}>
+        <EntitlementsDegradedGate />
+      </Suspense>
       <Suspense fallback={<p className="lede">Hold on — you are being dispatched. Checking your access; your quiz opens next.</p>}>
         <QuizGate params={props.params} />
       </Suspense>
@@ -78,7 +83,13 @@ async function QuizGate({ params }: { params: Promise<{ cert: string; section: s
     );
   }
 
-  const quiz = assembleSectionQuiz(ibcPool(cert as IbcCert), section);
+  // Annex #11 (Nov 1, 2026): the quiz assembles from the pool minus
+  // the measurement-integrity exclusions (the track's held-out
+  // reserve + a live FI-I sprint's Form B holdout for this member).
+  // A section the exclusions empty lands on this page's own
+  // reading-first face below — stated, never a broken quiz.
+  const excluded = await practiceExclusions(access.user ?? null, cert);
+  const quiz = assembleSectionQuiz(withoutExcluded(ibcPool(cert as IbcCert, access.editionYearFor(cert as IbcCert)), excluded), section);
 
   if (quiz.items.length === 0) {
     return (

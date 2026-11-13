@@ -74,9 +74,7 @@ export default function RunRoomClient({ runId }: { runId: string }) {
     } catch { setMsg({ ok: false, text: "The run room didn't load — try again." }); }
   }, [runId]);
 
-  // The async IIFE is the effect's fetch-trigger shape: the loader is
-  // invoked at this same instant, and its own body carries the awaits.
-  useEffect(() => { if (user) void (async () => { await load(); })(); }, [user, load]);
+  useEffect(() => { if (user) void load(); }, [user, load]);
 
   const inApplication = data?.view.status === "in_application" || data?.view.status === "drawn";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import type { PlanWeek } from "@/lib/study-plan-fi2";
 
 /**
@@ -23,14 +23,6 @@ import type { PlanWeek } from "@/lib/study-plan-fi2";
  * (lib/study-plan-drafts.ts) will pass their own values only after
  * Eric's accuracy pass flips their draft gate.
  */
-
-/* Subscribing is a no-op: the record changes only through this
-   component's own toggle(), and the snapshot is re-read on every
-   render — useSyncExternalStore is used for its server/hydration
-   snapshot discipline, not for change events. */
-function subscribeNever(): () => void {
-  return () => {};
-}
 
 export default function StudyPlanChecklist({
   weeks,
@@ -63,30 +55,13 @@ export default function StudyPlanChecklist({
 }) {
   const [saved, setSaved] = useState<Record<string, boolean>>({});
 
-  // The saved checks mirror an outside system: the raw record under
-  // the current key is read through useSyncExternalStore (empty on the
-  // server and through hydration) and applied during the
-  // post-hydration re-render — the same first paint the mount effect
-  // produced. A key change re-reads in the same commit (the effect form
-  // painted one frame of the old key's checks on the new plan).
-  // toggle() writes the record itself, so when the raw string is the
-  // current checks' own serialization the apply is bookkeeping only.
-  const storedRaw = useSyncExternalStore(
-    subscribeNever,
-    () => { try { return localStorage.getItem(storageKey); } catch { return null; } },
-    () => null,
-  );
-  const [appliedFor, setAppliedFor] = useState<{ key: string; raw: string | null } | null>(null);
-  if (!appliedFor || appliedFor.key !== storageKey || appliedFor.raw !== storedRaw) {
-    setAppliedFor({ key: storageKey, raw: storedRaw });
-    if (storedRaw !== JSON.stringify(saved)) {
-      try {
-        setSaved(JSON.parse(storedRaw ?? "{}") as Record<string, boolean>);
-      } catch {
-        setSaved({});
-      }
+  useEffect(() => {
+    try {
+      setSaved(JSON.parse(localStorage.getItem(storageKey) ?? "{}") as Record<string, boolean>);
+    } catch {
+      setSaved({});
     }
-  }
+  }, [storageKey]);
 
   const toggle = (k: string, checked: boolean) => {
     const next = { ...saved, [k]: checked };

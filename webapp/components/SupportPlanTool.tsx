@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import PrintButton from "@/components/PrintButton";
 
 /**
@@ -54,34 +54,9 @@ const EMPTY: Plan = {
   firstMoves: "",
 };
 
-/* The saved plan is an outside system the render mirrors: the raw
-   record is read through useSyncExternalStore (empty on the server and
-   through hydration) and parsed/applied during the post-hydration
-   re-render — the same first paint the mount effect produced. The
-   subscription never fires; the snapshot is re-read on every render,
-   and the tool's own saves are recognized by their
-   serialization, never re-applied. Client-readiness rides the same
-   mechanism: false through hydration, true from that re-render on,
-   where setLoaded(true) used to land. */
-function subscribeNever(): () => void {
-  return () => {};
-}
-function readStoredRaw(): string | null {
+function loadPlan(): Plan {
   try {
-    return window.localStorage.getItem(STORAGE_KEY);
-  } catch {
-    return null;
-  }
-}
-function readClientReady(): boolean {
-  return true;
-}
-function readServerNotReady(): boolean {
-  return false;
-}
-
-function parsePlan(raw: string | null): Plan {
-  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return EMPTY;
     const parsed = JSON.parse(raw) as Partial<Plan>;
     return {
@@ -171,28 +146,26 @@ function ContactRow({
 
 export default function SupportPlanTool() {
   const [plan, setPlan] = useState<Plan>(EMPTY);
-  const loaded = useSyncExternalStore(subscribeNever, readClientReady, readServerNotReady);
+  const [loaded, setLoaded] = useState(false);
   const [confirmingClear, setConfirmingClear] = useState(false);
 
-  const storedRaw = useSyncExternalStore(subscribeNever, readStoredRaw, () => null);
-  const [appliedRaw, setAppliedRaw] = useState<string | null | undefined>(undefined);
-  if (appliedRaw !== storedRaw) {
-    setAppliedRaw(storedRaw);
-    if (storedRaw && storedRaw !== JSON.stringify(plan)) setPlan(parsePlan(storedRaw));
-  }
+  useEffect(() => {
+    setPlan(loadPlan());
+    setLoaded(true);
+  }, []);
 
-  function save(next: Plan) {
-    setPlan(next);
+  useEffect(() => {
+    if (!loaded) return;
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(plan));
     } catch {
       // Storage full or blocked: the plan still prints from the page;
       // nothing else can be done, and nothing is sent anywhere.
     }
-  }
+  }, [plan, loaded]);
 
   const setPerson = (i: number, v: Contact) =>
-    save({ ...plan, people: plan.people.map((c, j) => (j === i ? v : c)) });
+    setPlan((p) => ({ ...p, people: p.people.map((c, j) => (j === i ? v : c)) }));
 
   const clearAll = () => {
     try {
@@ -234,25 +207,25 @@ export default function SupportPlanTool() {
           label="Peer support"
           hint="Your team's contact, or the person you'd ask for them."
           value={plan.peer}
-          onChange={(v) => save({ ...plan, peer: v })}
+          onChange={(v) => setPlan((p) => ({ ...p, peer: v }))}
         />
         <ContactRow
           label="EAP"
           hint="The number from your insurance card, HR page, or station poster."
           value={plan.eap}
-          onChange={(v) => save({ ...plan, eap: v })}
+          onChange={(v) => setPlan((p) => ({ ...p, eap: v }))}
         />
         <ContactRow
           label="Chaplain"
           hint="Department or hospital chaplain — for every faith and none."
           value={plan.chaplain}
-          onChange={(v) => save({ ...plan, chaplain: v })}
+          onChange={(v) => setPlan((p) => ({ ...p, chaplain: v }))}
         />
         <ContactRow
           label="Counselor / therapist"
           hint="If you have one. Blank is a fine answer today."
           value={plan.counselor}
-          onChange={(v) => save({ ...plan, counselor: v })}
+          onChange={(v) => setPlan((p) => ({ ...p, counselor: v }))}
         />
       </article>
 
@@ -269,7 +242,7 @@ export default function SupportPlanTool() {
             style={{ ...inputStyle, minHeight: 96, resize: "vertical" }}
             value={plan.helps}
             placeholder="One per line is fine. Plain words are fine."
-            onChange={(e) => save({ ...plan, helps: e.target.value })}
+            onChange={(e) => setPlan((p) => ({ ...p, helps: e.target.value }))}
           />
         </label>
       </article>
@@ -286,7 +259,7 @@ export default function SupportPlanTool() {
             style={{ ...inputStyle, minHeight: 96, resize: "vertical" }}
             value={plan.firstMoves}
             placeholder="1. …  2. …  3. …"
-            onChange={(e) => save({ ...plan, firstMoves: e.target.value })}
+            onChange={(e) => setPlan((p) => ({ ...p, firstMoves: e.target.value }))}
           />
         </label>
       </article>
@@ -296,7 +269,7 @@ export default function SupportPlanTool() {
         <p className="crisis-num" style={{ fontSize: "1.1rem" }}>
           <b>988 Suicide &amp; Crisis Lifeline</b> — call or text <b>988</b>, free,
           confidential, 24/7. <b>Crisis Text Line</b> — text <b>HOME to 741741</b>.{" "}
-          <b>Safe Call Now</b> — <b>(206) 459-3020</b>, staffed by first responders.
+          <b>Responder Health</b> — <b>(253) 243-3701</b>, staffed by first responders.
           In immediate danger, call <b>911</b>.
         </p>
         <p>

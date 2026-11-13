@@ -1240,8 +1240,8 @@
       "Group S-1"
     ],
     "answerIndex": 1,
-    "explanation": "Bottling of non-alcoholic beverages is one of §306.2's named Group F-2 uses — low-hazard factory production from noncombustible materials posing no significant fire hazard. F-1 is the moderate-hazard factory group; the beverage line lands in F-2 because the product and process, not the building's size, set the hazard.",
-    "citation": "2021 IBC §306.2 (Group F-2)",
+    "explanation": "Bottling of non-alcoholic beverages is one of §306.3's named Group F-2 uses — low-hazard factory production from noncombustible materials posing no significant fire hazard. F-1 is the moderate-hazard factory group; the beverage line lands in F-2 because the product and process, not the building's size, set the hazard.",
+    "citation": "2021 IBC §306.3 (Group F-2)",
     "flagged": false,
     "reviewStatus": "eric-approved",
     "sourceBook": "2021 IBC",
@@ -1510,7 +1510,7 @@
   {
     "answerIndex": 0,
     "cert": "fi2",
-    "citation": "2021 IBC §310.4 (Group R-2); §202 (definition of transient)",
+    "citation": "2021 IBC §310.3 (Group R-2); §202 (definition of transient)",
     "domain": "Occupancies",
     "explanation": "The R-1/R-2 line is the §202 definition of transient: occupancy of a dwelling or sleeping unit for not more than 30 days. A 45-day minimum stay with the same occupants for the full term is nontransient by definition, so the units are Group R-2 — furnishings and hotel-style marketing do not move the line; the length and continuity of occupancy do.",
     "flagged": false,

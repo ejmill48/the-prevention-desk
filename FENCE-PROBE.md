@@ -1,0 +1,1 @@
+Fence probe — created by the App lane on Nov 13, 2026 to verify the seat's reconcile ruling: git-triggered builds must not take production (the graded API lineage is the only live path). This file is deleted by the follow-up probe commit in the same verification.

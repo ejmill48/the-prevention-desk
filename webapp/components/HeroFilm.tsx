@@ -35,7 +35,7 @@ export default function HeroFilm() {
         <button
           type="button"
           onClick={() => setPlaying(true)}
-          aria-label="Play the film — The Prevention Desk in 86 seconds"
+          aria-label="Play the film — The Prevention Desk in 66 seconds"
           style={{
             display: "block",
             position: "relative",
@@ -79,7 +79,7 @@ export default function HeroFilm() {
                 boxShadow: "0 8px 24px rgba(13,14,17,.45)",
               }}
             >
-              ▶ Play the film · 86 seconds
+              ▶ Play the film · 66 seconds
             </span>
           </span>
         </button>

@@ -2407,7 +2407,7 @@
   ],
   "answerIndex": 0,
   "explanation": "Awareness is the first rung of the hazmat ladder (NFPA 1010 references the awareness competencies of NFPA 470): recognize, protect, call for help, and secure the area — from uphill, upwind, and at ERG distances. Plugging leaks is technician work; the awareness firefighter who attempts it becomes the second victim.",
-  "citation": "NFPA 1010 §6.3 (hazmat awareness interface); NFPA 470 awareness-level competencies",
+  "citation": "NFPA 470 awareness-level competencies",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -2425,7 +2425,7 @@
   ],
   "answerIndex": 2,
   "explanation": "The ERG is a first-30-minutes tool: yellow pages by UN number, blue by name, orange guides give the hazards and actions, and the green pages give evacuation distances for the most dangerous entries. It tells first-arriving crews where to stand and who to keep out — not how to fix the release.",
-  "citation": "NFPA 1010 §6.3 (hazmat reference resources — ERG)",
+  "citation": "NFPA 470 awareness-level competencies (reference resources — ERG)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -2443,7 +2443,7 @@
   ],
   "answerIndex": 1,
   "explanation": "Placards are a distance-recognition system: color and symbol give the hazard class (red flammable, for example), and the UN number in the center keys to the ERG and shipping papers. Reading one up close defeats its purpose — the information is designed to be gathered before anyone is inside the hazard area.",
-  "citation": "NFPA 1010 §6.3 (placards and labels)",
+  "citation": "NFPA 470 awareness-level competencies (placards and labels)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -2461,7 +2461,7 @@
   ],
   "answerIndex": 2,
   "explanation": "The 704 diamond is a fixed-facility warning read in seconds: three numbered quadrants rank how badly the material hurts people, burns, and reacts — 4 is the worst in each — and the white quadrant carries symbols (such as W̶ for water-reactive) instead of a number. An awareness-level responder reads it from the fence line and lets it shape isolation distances and the call for the hazmat team; it never authorizes entry.",
-  "citation": "NFPA 1010 §6.3 (hazmat awareness interface — NFPA 704 marking system)",
+  "citation": "NFPA 470 awareness-level competencies (NFPA 704 marking system)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -2479,7 +2479,7 @@
   ],
   "answerIndex": 0,
   "explanation": "Zones turn a hazmat scene into geography everyone can obey: hot (contaminated, suited entry only), warm (the decon corridor — C's description), and cold (clean; command, staging, and the public — D's command post lives there). The awareness firefighter's whole playbook — recognize, isolate, notify — happens in the cold zone, and the hot zone boundary is the line that keeps a recognition-level call from becoming a rescue.",
-  "citation": "NFPA 1010 §6.3 (hazmat awareness interface — control zones); NFPA 470 awareness-level competencies",
+  "citation": "NFPA 470 awareness-level competencies (control zones)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -2515,7 +2515,7 @@
   ],
   "answerIndex": 2,
   "explanation": "The ERG is a routing system: identify the material (yellow by number, blue by name), take its orange guide for hazards and actions — and when the entry is highlighted, the green table governs the geography, because inhalation hazards punish the wrong first distance more than any other first-arrival error. Q91 keys the ERG's overall job; this item keys the one section an awareness responder must not skip.",
-  "citation": "NFPA 1010 §6.3 (hazmat reference resources — ERG Table 1); NFPA 470 awareness-level competencies",
+  "citation": "NFPA 470 awareness-level competencies (reference resources — ERG Table 1)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -2533,7 +2533,7 @@
   ],
   "answerIndex": 1,
   "explanation": "Zones are a one-way hygiene system: hot (contamination), warm (decon — nothing crosses without it), cold (command, staging, support — C's activities live there). Q94 keys the hot zone; this item keys the corridor between the zones, because a decon line placed or run casually quietly relocates the hot zone into the middle of the support area.",
-  "citation": "NFPA 1010 §6.3 (hazmat awareness interface — control zones); NFPA 470 awareness-level competencies",
+  "citation": "NFPA 470 awareness-level competencies (control zones)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -2551,7 +2551,7 @@
   ],
   "answerIndex": 3,
   "explanation": "The two markings carry the same hazard-class language at different scales of shipment: the drum gets a label a handler reads up close; the truck gets a placard (Q92) sized to be read from across the road — which is the distance the awareness responder is required to keep. Knowing which scale of marking to expect on which container tells the responder where the information will be before anyone approaches.",
-  "citation": "NFPA 1010 §6.3 (hazmat awareness interface — labels and placards)",
+  "citation": "NFPA 470 awareness-level competencies (labels and placards)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -2587,7 +2587,7 @@
   ],
   "answerIndex": 3,
   "explanation": "CO is the silent partner of every fuel-burning appliance: no color, no odor (the rotten-egg smell in C is the odorant added to natural gas, a different hazard), and symptoms — headache, dizziness, nausea — that families mistake for the flu until the pattern (everyone sick at home, better at work or school) gives it away. Detectors outside bedrooms and on each level, and treating the alarm as a get-out signal rather than a nuisance, are the visit's whole message.",
-  "citation": "NFPA 1010 §6.3 (fire and life safety education basics — carbon monoxide)",
+  "citation": "Essentials 8e, Book 2 Ch. 7 (fire and life safety education — carbon monoxide); NFPA 72 (2022) (household carbon monoxide alarms)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -2605,7 +2605,7 @@
   ],
   "answerIndex": 2,
   "explanation": "A closed door is a fire barrier a child can operate: it starves the fire of the room's air and blocks the smoke and heat hunting at ceiling level, buying the minutes that alarms and ladders need. It pairs with — never replaces (D) — working smoke alarms, and it costs the prevention visit nothing to teach. The escape concern (B) inverts the evidence: the closed door is what keeps the escape window or the rescue ladder reachable.",
-  "citation": "NFPA 1010 §6.3 (fire and life safety education basics — closed-door safety)",
+  "citation": "Essentials 8e, Book 2 Ch. 7 (fire and life safety education — closed-door safety)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -2623,7 +2623,7 @@
   ],
   "answerIndex": 3,
   "explanation": "P.A.S.S. is the mechanics — agent on the base of the fuel, not the flame tops (A, B) — but the judgment around it is the real lesson: extinguisher fires are trash-can fires, fought with a way out behind you and help already called. A fire that has spread beyond its starting object, or a room filling with smoke, is a close-the-door-and-leave fire. Note for the sharp-eyed: this P.A.S.S. (extinguisher technique) is a different item entirely from the PASS device on a firefighter's SCBA.",
-  "citation": "NFPA 1010 §6.3 (fire and life safety education basics — portable extinguisher use)",
+  "citation": "Essentials 8e, Book 2 Ch. 7 (fire and life safety education — portable extinguisher use)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -2641,7 +2641,7 @@
   ],
   "answerIndex": 0,
   "explanation": "Escape plans fail on the details nobody rehearsed: the second exit nobody tried to open, the child who doesn't know where to go, the family regrouping in three places while firefighters search for people already out. Two ways out, one meeting place, practiced — the plan that survives is the one legs have already walked, which is why children are drilled participants, not excluded from it (D).",
-  "citation": "NFPA 1010 §6.3 (fire and life safety education basics — home escape planning/EDITH)",
+  "citation": "Essentials 8e, Book 2 Ch. 7 (fire and life safety education — home escape planning/EDITH)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -2659,7 +2659,7 @@
   ],
   "answerIndex": 1,
   "explanation": "Clothing fire is the one household emergency where the victim's instinct — run, wave arms, stay upright — is the injury multiplier: flames climb toward the face and airway, and motion fans them. The drill replaces instinct with a floor-level smother that any child can do, and pairs with cooling and covering the burn afterward. The stove fire (C) belongs to the lid-and-extinguisher lesson, not the body drill.",
-  "citation": "NFPA 1010 §6.3 (fire and life safety education basics — clothing fires)",
+  "citation": "Essentials 8e, Book 2 Ch. 7 (fire and life safety education — clothing fires)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -2677,7 +2677,7 @@
   ],
   "answerIndex": 3,
   "explanation": "Every element works a known failure: belongings-gathering (A) spends the survivable minutes; open windows (B) feed and spread the fire the occupants are fleeing; hiding (C) is the child's instinct the alarm lesson exists to override — the bank's Q69 keys that behavior from the searcher's side. \"Stay out\" is absolute because re-entry — for pets, phones, papers — is a recurring line in fatal-fire reports, and it is said to the family in exactly that plain language.",
-  "citation": "NFPA 1010 §6.3 (fire and life safety education basics — alarm response)",
+  "citation": "Essentials 8e, Book 2 Ch. 7 (fire and life safety education — alarm response); NFPA 72 (2022) (household smoke alarms)",
   "flagged": false,
   "reviewStatus": "verified"
  },

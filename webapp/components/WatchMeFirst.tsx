@@ -17,10 +17,24 @@
  * The server page gates: a signed-out response carries the locknote and
  * ZERO script data; this component only ever receives the full scripts
  * for a signed-in member.
+ *
+ * DOOR FORM + INK PALETTE CONFORM (Nov 14, 2026 — CD's Replay Face
+ * door-form ruling + contrast call): the opener is a DOOR — family
+ * headline, the intro's one load-bearing line, one state chip, the
+ * Start. The full description rides inside the activity (the About
+ * expander in the script's first room), the source basis prints
+ * inside the script before Replay 1, the four-replay ladder rides
+ * inside as the progression rail with the member's position marked,
+ * and the autopsy pages one card per step under the Review Carousel
+ * (the fact line on the card, the step as scripted behind the card's
+ * own Source check). The card stays WHITE — paper in a dark estate —
+ * and its text is ink-side by local token (INK / PAPER_SLATE below),
+ * never the inherited dark-theme palette QA measured at 1.62:1.
  */
 import Link from "next/link";
 import { useState } from "react";
-import type { WatchMeData, WmScript, WmStep } from "@/lib/watchme-data";
+import ReviewCarousel from "@/components/ReviewCarousel";
+import type { WatchMeData, WmScript } from "@/lib/watchme-data";
 
 interface Fact { step: number; kind: string; ok: boolean }
 interface Prog { replay: number; step: number; facts: Fact[]; done: Record<string, Fact[]>; r4: boolean }
@@ -74,9 +88,61 @@ function factLine(script: WmScript, f: Fact): string {
   return n + "watched in full.";
 }
 
+/* The ink palette (CD's contrast call, Nov 14, 2026): the card's
+   ground is white paper and STAYS white; the text moves ink-side.
+   INK is the estate ink (#0d0e11 — 19.3:1 on the card). PAPER_SLATE
+   is the compliant secondary on paper grounds (7.6:1 on white,
+   6.9:1 on the warm #F7F4EE boxes) — the dark-theme --slate token
+   (#9ba1ac, 2.60:1 on white) never prints inside this card again. */
+const INK = "#0d0e11";
+const PAPER_SLATE = "#475569";
+
 const boxStyle: React.CSSProperties = {
-  border: "2px solid var(--ink, #0d0e11)", borderRadius: 10, padding: 14, marginTop: 12, background: "#fff",
+  border: "2px solid var(--ink, #0d0e11)", borderRadius: 10, padding: 14, marginTop: 12, background: "#fff", color: INK,
 };
+const chipStyle: React.CSSProperties = {
+  display: "inline-block", border: `1.5px solid ${INK}`, borderRadius: 999, padding: "3px 12px",
+  fontWeight: 700, fontSize: "0.85rem", background: "#fff", color: INK,
+};
+
+/* The four-replay ladder, carried INSIDE the activity as the
+   progression rail (CD's door-form ruling): the ladder paragraph's
+   own clauses, verbatim, one per replay — the member's position
+   marked on the replay they stand in. */
+const LADDER: { n: number; desc: string }[] = [
+  { n: 1, desc: "full, reasoning and actions visible, you predict at the freezes." },
+  { n: 2, desc: "the reasoning is blanked at two steps; you supply it." },
+  { n: 3, desc: "the actions are blanked at every step; you supply them, and you spot the planted error." },
+  { n: 4, desc: "the family’s own run, unaided." },
+];
+function ReplayRail({ prog, focus }: { prog: Prog; focus: number }) {
+  return (
+    <div aria-label="The replay ladder" style={{ margin: "4px 0 12px" }}>
+      {LADDER.map(({ n, desc }) => {
+        const here = n === focus;
+        const done = !here && (n < focus || (n === 4 ? prog.r4 : !!prog.done[n]));
+        return (
+          <div
+            key={n}
+            style={{
+              display: "flex", gap: 10, alignItems: "baseline", padding: "7px 10px", margin: "4px 0",
+              borderLeft: here ? "4px solid #B3271E" : "4px solid transparent",
+              background: here ? "#F7F4EE" : "transparent", borderRadius: 6,
+            }}
+          >
+            <span aria-hidden="true" style={{ fontWeight: 800, minWidth: 22 }}>
+              {done ? "✓" : here ? "▶" : "○"}
+            </span>
+            <span style={{ flex: 1 }}>
+              <b>Replay {n}</b> — {desc}
+            </span>
+            {here && <span style={chipStyle}>You are here</span>}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 const optStyle: React.CSSProperties = {
   display: "block", width: "100%", minHeight: 48, textAlign: "left", margin: "8px 0",
 };
@@ -107,7 +173,7 @@ export default function WatchMeFirst({ data }: { data: WatchMeData }) {
     return (
       <div style={boxStyle}>
         <p style={{ fontWeight: 800, margin: "0 0 4px" }}>👀 Watch Me First</p>
-        <p style={{ color: "var(--slate)" }}>
+        <p style={{ color: PAPER_SLATE }}>
           Watch an expert work the call, thinking out loud. Predict at the freezes. Then the help
           fades — replay by replay — until the last run is yours alone.
         </p>
@@ -125,26 +191,28 @@ export default function WatchMeFirst({ data }: { data: WatchMeData }) {
 
   if (phase === "opener") {
     const started = prog.step > 0 || prog.facts.length > 0 || Object.keys(prog.done || {}).length > 0 || prog.replay > 1;
+    /* The door's furniture, whole (CD's ruling): family headline ·
+       ONE line — the intro's load-bearing line, its first sentence,
+       verbatim · ONE state chip · the Start, most visible. The full
+       description, the source basis, and the ladder live inside. */
+    const chip = prog.r4 ? "Complete" : started ? `In progress — Replay ${prog.replay}` : "Not started";
+    const cut = script.blurb.indexOf(". ");
+    const oneLine = cut > 0 ? script.blurb.slice(0, cut + 1) : script.blurb;
     return (
       <div style={boxStyle}>
-        <p style={{ color: "var(--slate)" }}>{script.family} · Watch Me First</p>
+        <p style={{ color: PAPER_SLATE }}>{script.family} · Watch Me First</p>
         <p style={{ fontWeight: 800, fontSize: "1.25rem" }}>{script.title}</p>
-        <p>{script.blurb}</p>
-        <p style={{ fontWeight: 800 }}>Source basis</p>
-        <p style={{ border: "2px dashed #a7b0ba", borderRadius: 10, padding: "10px 12px", background: "#F7F4EE" }}>
-          {script.sourceBasis}
-        </p>
-        <p style={{ color: "var(--slate)" }}>
-          The ladder: <b>Replay 1</b> — full, reasoning and actions visible, you predict at the
-          freezes. <b>Replay 2</b> — the reasoning is blanked at two steps; you supply it.{" "}
-          <b>Replay 3</b> — the actions are blanked at every step; you supply them, and you spot
-          the planted error. <b>Replay 4</b> — the family’s own run, unaided.
+        <p>{oneLine}</p>
+        <p>
+          <span style={chipStyle}>{chip}</span>
         </p>
         <p>
-          <button type="button" className="btn" style={{ minHeight: 52 }} onClick={() => { setGatePos(0); setPhase(prog.replay >= 4 ? "r4" : (prog.done[prog.replay] && prog.step === 0 && !prog.facts.length ? "autopsy" : "step")); }}>
+          <button type="button" className="btn" style={{ minHeight: 52, display: "block", width: "100%" }} onClick={() => { setGatePos(0); setPhase(prog.replay >= 4 ? "r4" : (prog.done[prog.replay] && prog.step === 0 && !prog.facts.length ? "autopsy" : "step")); }}>
             {started ? `Resume — Replay ${prog.replay}` : "Start Replay 1"}
-          </button>{" "}
-          <button type="button" className="btn alt" style={{ minHeight: 52 }} onClick={() => setPhase("picker")}>
+          </button>
+        </p>
+        <p style={{ margin: "2px 0 0" }}>
+          <button type="button" onClick={() => setPhase("picker")} style={{ background: "none", border: 0, padding: "10px 4px", minHeight: 48, font: "inherit", fontWeight: 700, color: INK, textDecoration: "underline", cursor: "pointer" }}>
             All families
           </button>
         </p>
@@ -155,7 +223,8 @@ export default function WatchMeFirst({ data }: { data: WatchMeData }) {
   if (phase === "r4") {
     return (
       <div style={boxStyle}>
-        <p style={{ color: "var(--slate)" }}>{script.title} · Replay 4 of 4</p>
+        <ReplayRail prog={prog} focus={4} />
+        <p style={{ color: PAPER_SLATE }}>{script.title} · Replay 4 of 4</p>
         <p style={{ fontWeight: 800 }}>The handoff — this run is yours alone</p>
         <p>{script.r4.note}</p>
         {prog.r4 && (
@@ -167,7 +236,7 @@ export default function WatchMeFirst({ data }: { data: WatchMeData }) {
             {script.r4.label} →
           </Link>
         </p>
-        <p style={{ color: "var(--slate)" }}>
+        <p style={{ color: PAPER_SLATE }}>
           Honest note: this family’s activity carries no completion signal this page can read, so
           Watch Me First records only that Replay 4 was launched — never that it was completed.
         </p>
@@ -188,23 +257,38 @@ export default function WatchMeFirst({ data }: { data: WatchMeData }) {
     return (
       <div style={boxStyle}>
         <p style={{ fontWeight: 800 }}>Replay {replay} autopsy — {script.title}</p>
-        <p style={{ color: "var(--slate)" }}>Per-step facts from this replay only. Nothing here is a grade.</p>
-        {script.steps.map((st: WmStep, i: number) => {
-          const fs = byStep.get(i) || [];
-          return (
-            <div key={i}>
-              {st.error && (
-                <p>Step {i + 1} was the planted error — the expert makes the wrong move and catches it on the
-                  face of the script: “{st.catch}” (Trust Law 4: the trap is labeled, never hidden.)</p>
-              )}
-              {!fs.length && !st.error && <p>Step {i + 1}: watched in full.</p>}
-              {fs.map((f, j) => <p key={j}>{factLine(script, f)}</p>)}
-              {st.error && replay !== 3 && !fs.some((f) => f.kind === "spot") && (
-                <p>Step {i + 1}: the catch was part of the script text in this replay.</p>
-              )}
+        <p style={{ color: PAPER_SLATE }}>Per-step facts from this replay only. Nothing here is a grade.</p>
+        <ReplayRail prog={prog} focus={replay} />
+        <ReviewCarousel
+          items={script.steps}
+          railNoun="Step"
+          barLabel="Autopsy steps"
+          renderCard={(st, i) => {
+            const fs = byStep.get(i) || [];
+            return (
+              <div style={{ marginTop: 12 }}>
+                {st.error && (
+                  <p>Step {i + 1} was the planted error — the expert makes the wrong move and catches it on the
+                    face of the script: “{st.catch}” (Trust Law 4: the trap is labeled, never hidden.)</p>
+                )}
+                {!fs.length && !st.error && <p>Step {i + 1}: watched in full.</p>}
+                {fs.map((f, j) => <p key={j}>{factLine(script, f)}</p>)}
+                {st.error && replay !== 3 && !fs.some((f) => f.kind === "spot") && (
+                  <p>Step {i + 1}: the catch was part of the script text in this replay.</p>
+                )}
+              </div>
+            );
+          }}
+          renderSource={(st) => (
+            <div>
+              <p><b>The scene:</b> {st.scene}</p>
+              <div style={thinkStyle}><b>Thinking:</b> {st.think}</div>
+              <p><b>Action:</b> {st.action}</p>
+              {st.error && <p><b>The catch:</b> “{st.catch}”</p>}
             </div>
-          );
-        })}
+          )}
+          sourceLabel="Source check — the step as scripted"
+        />
         <p>
           <button type="button" className="btn" style={{ minHeight: 52 }}
             onClick={() => {
@@ -253,9 +337,24 @@ export default function WatchMeFirst({ data }: { data: WatchMeData }) {
   const showThink = replay === 3 && (!inGate || (kind !== "predict" && kind !== "watch"));
   return (
     <div style={boxStyle}>
-      <p style={{ color: "var(--slate)" }}>
+      <ReplayRail prog={prog} focus={replay} />
+      <p style={{ color: PAPER_SLATE }}>
         {script.title} · Replay {replay} of 4 · Step {idx + 1} of {script.steps.length}
       </p>
+      {replay === 1 && idx === 0 && (
+        <>
+          <p style={{ fontWeight: 800 }}>Source basis</p>
+          <p style={{ border: `2px dashed ${PAPER_SLATE}`, borderRadius: 10, padding: "10px 12px", background: "#F7F4EE" }}>
+            {script.sourceBasis}
+          </p>
+          <details style={{ margin: "10px 0" }}>
+            <summary style={{ cursor: "pointer", fontWeight: 700, minHeight: 48, display: "flex", alignItems: "center" }}>
+              About this activity
+            </summary>
+            <p>{script.blurb}</p>
+          </details>
+        </>
+      )}
       <p style={{ fontWeight: 700 }}>{st.scene}</p>
       {showThink && (
         <div style={thinkStyle}><b>Thinking:</b> {st.think}</div>
@@ -263,7 +362,7 @@ export default function WatchMeFirst({ data }: { data: WatchMeData }) {
       {inGate && kind && (
         <>
           <p style={{ fontWeight: 800 }}>{gateHead}</p>
-          <p style={{ color: "var(--slate)" }}>{gateSub}</p>
+          <p style={{ color: PAPER_SLATE }}>{gateSub}</p>
           {gateOpts.map((o, j) => (
             <button key={j} type="button" className="btn alt" style={optStyle}
               onClick={() => {

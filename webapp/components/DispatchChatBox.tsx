@@ -387,9 +387,8 @@ export default function DispatchChatBox() {
                 // (the demo button and the explained-question
                 // teaser retired with the panel face).
                 <p className="tutor-locknote" style={{ marginTop: 16 }}>
-                  🔒 <b>Still completing.</b> Talk to Dispatch stands here in its full
-                  form — the tutor stays dark until the Launch Sitting, and opens
-                  on its proving record.
+                  🔒 <b>Still completing</b> — the tutor stays dark until the Launch
+                  Sitting, and opens on its proving record.
                 </p>
               ) : (
                 <p className="cite" aria-live="polite" style={{ marginTop: 16 }}>
@@ -409,11 +408,10 @@ export default function DispatchChatBox() {
                 <h3>A member feature — dark until the Launch Sitting</h3>
                 <p>
                   Talk to Dispatch teaches only from the Desk&apos;s own questions, guides, and
-                  glossary — it shows its citations and reads your Tool Roll. Talk to Dispatch
-                  is still completing — the tutor stays dark until the Launch Sitting,
-                  and opens on its proving record. Until then, the recorded demo below
-                  is open to everyone; when it opens, members will find the live tutor
-                  in this box on every study page, and on their profile.
+                  glossary — it shows its citations and reads your Tool Roll. Until it
+                  opens, the recorded demo below is open to everyone; when it opens,
+                  members will find the live tutor in this box on every study page,
+                  and on their profile.
                 </p>
                 <p className="tutor-door-actions">
                   <Link className="btn" href="/login">

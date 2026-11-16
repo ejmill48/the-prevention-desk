@@ -231,7 +231,7 @@ export default function ReadTheDoor({ set }: { set: DoorSet }) {
       )}
       {set.gate.state === "passed" && (
         <div className="labcard" style={{ marginBottom: 14 }}>
-          <p style={{ margin: 0 }}><b>Content gate passed.</b> The verification pass on this set&apos;s served form is pending — until it lands, treat this set as completing, and know the authored pass of record stands behind every key.</p>
+          <p style={{ margin: 0 }}><b>Content gate passed.</b> The authored set stands loaded: five plate scenes · 31 starter questions · 28 pin seats of record.</p>
         </div>
       )}
 

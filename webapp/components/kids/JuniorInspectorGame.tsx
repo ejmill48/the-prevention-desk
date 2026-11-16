@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { RoomScene } from "@/components/kids/KidsArt";
-import { SPOT_HAZARD_ROOMS, type KidsHazard } from "@/lib/kids";
+import { JUNIOR_INSPECTOR_ROOMS, type KidsHazard } from "@/lib/kids";
 import { KIDS_KEYS } from "@/lib/kids-progress";
 
 /**
@@ -12,9 +12,11 @@ import { KIDS_KEYS } from "@/lib/kids-progress";
  * Inspector Ember leads a pretend inspection of two places — a home
  * kitchen and a classroom. The child works her CHECKLIST: each
  * entry names what to check, and tapping the matching hazard in
- * the scene checks it off with the same canon-tied explanation the
- * room uses in Spot the Fire Hazard (one canon, two games — the
- * hazard data is imported from lib/kids.ts, never re-worded here).
+ * the scene checks it off with its inspection-grain explanation.
+ * The inspection data is Junior's own (JUNIOR_INSPECTOR_ROOMS in
+ * lib/kids.ts, authored for this game — NF-5 cure, Nov 13, 2026);
+ * Spot the Fire Hazard's rooms are a different game's dataset and
+ * are never imported here.
  *
  * The frame is the prompt's own: recognize hazards and notify
  * adults — never perform real inspections. Every found hazard ends
@@ -26,24 +28,24 @@ import { KIDS_KEYS } from "@/lib/kids-progress";
  */
 
 const CHECKLIST_LABELS: Record<string, string> = {
-  "kitchen-towel": "Check the stove and the oven",
-  "kitchen-cord": "Check the electrical cords",
-  "kitchen-matches": "Check the counters for grown-up tools",
-  "classroom-door": "Check the door and the way out",
-  "classroom-heater": "Check around the heater",
-  "classroom-cord": "Check the electrical cords",
+  "junior-kitchen-handles": "Check the stove and the pot handles",
+  "junior-kitchen-strip": "Check the plugs by the counter",
+  "junior-kitchen-alarm": "Check the smoke alarm",
+  "junior-classroom-sign": "Check the sign over the door",
+  "junior-classroom-plugs": "Check the plugs at the teacher's desk",
+  "junior-classroom-extinguisher": "Check the fire extinguisher's home",
 };
 
 const VENUES = [
   {
     roomId: "kitchen",
     name: "A Home Kitchen",
-    intro: "Ember's first stop is a family's kitchen. Work the checklist — tap what you find in the picture.",
+    intro: "Ember's first stop is a family's kitchen. Work the checklist — check each thing the way an inspector would.",
   },
   {
     roomId: "classroom",
     name: "A Classroom",
-    intro: "Next, a classroom. Same checklist habit: look carefully, check each line, and tell the grown-up in charge.",
+    intro: "Next, a classroom. Same checklist habit: check each thing carefully, and tell the grown-up in charge.",
   },
 ] as const;
 
@@ -65,12 +67,12 @@ export default function JuniorInspectorGame() {
   const audioRef = useRef<AudioContext | null>(null);
 
   const venue = VENUES[venueIdx];
-  const room = SPOT_HAZARD_ROOMS.find((r) => r.id === venue.roomId);
+  const room = JUNIOR_INSPECTOR_ROOMS.find((r) => r.id === venue.roomId);
   const hazards: KidsHazard[] = room?.hazards ?? [];
   const foundHere = found[venue.roomId] ?? [];
   const venueDone = hazards.length > 0 && foundHere.length >= hazards.length;
   const totalItems = VENUES.reduce(
-    (sum, v) => sum + (SPOT_HAZARD_ROOMS.find((r) => r.id === v.roomId)?.hazards.length ?? 0),
+    (sum, v) => sum + (JUNIOR_INSPECTOR_ROOMS.find((r) => r.id === v.roomId)?.hazards.length ?? 0),
     0,
   );
   const totalFound = Object.values(found).reduce((sum, ids) => sum + ids.length, 0);
@@ -231,7 +233,7 @@ export default function JuniorInspectorGame() {
 
         <div className="kids-room-picker" aria-label="Inspection places">
           {VENUES.map((v, i) => {
-            const vHazards = SPOT_HAZARD_ROOMS.find((r) => r.id === v.roomId)?.hazards ?? [];
+            const vHazards = JUNIOR_INSPECTOR_ROOMS.find((r) => r.id === v.roomId)?.hazards ?? [];
             const vDone = (found[v.roomId] ?? []).length >= vHazards.length && vHazards.length > 0;
             return (
               <button

@@ -31,6 +31,20 @@
  * QA graphics cold read at display size is still owed) — the page
  * wears that state, and this component renders only when the route
  * is unhidden.
+ *
+ * NF-6 CURE (App, Nov 13, 2026): QA sustained Slippy's NF-6 limb 1 —
+ * in the play phase this face printed the knot's own name as its h2,
+ * its key line above the options, and photo alt texts (and
+ * captions) that named the knot, so Check 1 answered itself. Under
+ * Division's knot-sequence ruling the face now withholds every
+ * name-bearing surface — heading · key line · alt · caption —
+ * until the face's id check is answered: Check 1 is played from
+ * the photograph alone (neutral heading "Name that knot", the
+ * photos' withheld alt/caption pair), and at the reveal the name,
+ * the naming alt/caption, and the key line restore together, the
+ * key line printing at the reveal as the earned study anchor that
+ * stays in view through Checks 2–3. Questions, options, keys,
+ * photographs and scoring are untouched.
  */
 import { useMemo, useState } from "react";
 import { orderAnswer, orderStart, shuffle, type OrderState } from "@/lib/lab-core";
@@ -129,6 +143,14 @@ export default function KnotGame() {
   const orderDone = !!st && st.i >= STEPS.length;
   const fb = check && picked !== null ? check.feedback : null;
 
+  /* NF-6 cure gate: this face's name-bearing surfaces stay withheld
+   * until its id check (kind "id", first in play order) is answered.
+   * The pick that answers it is the reveal — from that render on,
+   * `revealed` holds for the rest of the face (Checks 2–3 included)
+   * and clears when the next face's unanswered id check takes over. */
+  const idCheck = face ? face.checks.find((c) => c.kind === "id") ?? null : null;
+  const revealed = idCheck !== null && picks[idCheck.id] != null;
+
   return (
     <div data-game="name-that-knot">
       {phase === "intro" && (
@@ -160,7 +182,7 @@ export default function KnotGame() {
 
       {phase === "faces" && face && check && (
         <>
-          <h2>{face.name}</h2>
+          <h2>{revealed ? face.name : "Name that knot"}</h2>
           <p aria-live="polite" style={{ color: "var(--slate)" }}>
             Knot {fidx + 1} of {KNOT_FACES.length} · Check {cidx + 1} of {face.checks.length} —{" "}
             {KIND_LABEL[check.kind]}
@@ -170,15 +192,17 @@ export default function KnotGame() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={p.src}
-                alt={p.alt}
+                alt={revealed ? p.alt : p.altWithheld}
                 style={{ width: "100%", height: "auto", display: "block", borderRadius: 10, border: "1.5px solid #c9d2db" }}
               />
-              <figcaption style={{ fontSize: ".85rem", color: "var(--slate)", marginTop: 6 }}>{p.caption}</figcaption>
+              <figcaption style={{ fontSize: ".85rem", color: "var(--slate)", marginTop: 6 }}>{revealed ? p.caption : p.captionWithheld}</figcaption>
             </figure>
           ))}
-          <p style={{ maxWidth: 680 }}>
-            <b>Key:</b> {face.keyLine}
-          </p>
+          {revealed && (
+            <p style={{ maxWidth: 680 }}>
+              <b>Key:</b> {face.keyLine}
+            </p>
+          )}
           <fieldset>
             <legend>{check.prompt}</legend>
             <div className="opts">

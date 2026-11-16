@@ -113,9 +113,8 @@ export default function InspectionGame({ scene, form }: { scene: Scene; form: Fo
           <h3 style={{ marginTop: 8 }}>{scene.room}</h3>
           <p style={{ marginTop: 6 }}>{scene.brief}</p>
           <p style={{ marginTop: 8 }}>
-            Its plate is in staging: the round opens when the production photograph and its
-            finding map land — the Desk ships finished rooms, not placeholders. The pool
-            stands verified ({scene.findings.filter((f) => f.keys[form]).length} findings, keyed {form}).
+            Still completing — the round opens when the production photograph and its
+            finding map land; the pool stands verified ({scene.findings.filter((f) => f.keys[form]).length} findings, keyed {form}).
           </p>
         </div>
       </section>

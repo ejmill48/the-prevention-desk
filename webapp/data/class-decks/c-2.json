@@ -1,0 +1,290 @@
+[
+ {
+  "id": "c2-deck-001",
+  "class": "C-2",
+  "lesson": 1,
+  "type": "Recall",
+  "front": "Name the flow path's three parts.",
+  "back": "An inlet, where air enters \u00b7 the path through the fire's compartment \u00b7 an exhaust, where hot gases leave. The anatomy matters because each part is a decision point: change the inlet and you change what feeds the fire; change the exhaust and you change where the heat goes.",
+  "citation": "Essentials 8e Ch. 5, pp. 174-175"
+ },
+ {
+  "id": "c2-deck-002",
+  "class": "C-2",
+  "lesson": 1,
+  "type": "Recognition",
+  "front": "On a floor plan, the fire room's door stands open to the hall and one window has failed to the outside. Trace the path.",
+  "back": "Air enters low, at the open door, crosses the fire's compartment, and heat and smoke leave high, at the failed window. The route between the door and the window, through the fire room, is the path \u2014 and everything standing along it is in the incident's traffic.",
+  "citation": "Essentials 8e Ch. 5, pp. 174-175"
+ },
+ {
+  "id": "c2-deck-003",
+  "class": "C-2",
+  "lesson": 1,
+  "type": "Comparison",
+  "front": "Inlet vs. exhaust: what does each carry, and in which direction?",
+  "back": "The inlet carries fresh air in, along the low route, feeding the fire. The exhaust carries heat and smoke out, along the high route. Same path, opposite traffic \u2014 and the fire sits on the path between them, like a mill on a river.",
+  "citation": "Essentials 8e Ch. 5, pp. 174-175"
+ },
+ {
+  "id": "c2-deck-004",
+  "class": "C-2",
+  "lesson": 1,
+  "type": "Application",
+  "front": "You are ordered to search the room between the fire and its only exhaust. State the anatomy objection, professionally.",
+  "back": "That room is the exhaust leg: whoever searches it stands between the fire and its exhaust \u2014 in the incident's exhaust pipe, where the path's temperatures and velocities concentrate. The objection is the anatomy's own: name the position's place on the path, and let the order be made with the path in view.",
+  "citation": "Essentials 8e Ch. 5, pp. 174-175"
+ },
+ {
+  "id": "c2-deck-005",
+  "class": "C-2",
+  "lesson": 2,
+  "type": "Recall",
+  "front": "State the doorway's bidirectional split and its measured velocities.",
+  "back": "At the doorway of a fire compartment, hot gases exit along the top of the opening while fresh air enters along the bottom \u2014 on the order of 2\u20134 m/s out at the top and \u22122 to \u22124 m/s in at the bottom, in the studied conditions.",
+  "citation": "FSRI Search & Rescue Part I, \u00a75.1.1"
+ },
+ {
+  "id": "c2-deck-006",
+  "class": "C-2",
+  "lesson": 2,
+  "type": "Recognition",
+  "front": "At a doorway, the currents pulse and swap at one level \u2014 in and out at the same height. What state does the doorway report?",
+  "back": "A choked compartment: ventilation-limited, and waiting. No organized exhaust has formed, the compartment's air is rationed, and its behavior will be set by the next opening made or found.",
+  "citation": "FSRI Search & Rescue Part I, \u00a75.1.1"
+ },
+ {
+  "id": "c2-deck-007",
+  "class": "C-2",
+  "lesson": 2,
+  "type": "Comparison",
+  "front": "The neutral plane (C-1) vs. the doorway currents: same physics, two instruments \u2014 what does each show you?",
+  "back": "One boundary, two reads. The neutral plane is the boundary itself \u2014 the height where outflow and inflow divide. The doorway currents are that boundary made visible at human scale: its height at the door, read in the two currents' strength and organization, is the doorway read.",
+  "citation": "FSRI Search & Rescue Part I, \u00a75.1.1; the neutral plane stands in Class C-1, Lesson 3"
+ },
+ {
+  "id": "c2-deck-008",
+  "class": "C-2",
+  "lesson": 2,
+  "type": "Application",
+  "front": "Your crew must work in a doorway for two minutes. Posture and position against the top current \u2014 the order.",
+  "back": "Stay out of the top current's road: low, and off the opening's center where it runs strongest. The exhaust overhead is the crew's own weather for those two minutes \u2014 the current that will punish a firefighter standing upright in the opening.",
+  "citation": "FSRI Search & Rescue Part I, \u00a75.1.1"
+ },
+ {
+  "id": "c2-deck-009",
+  "class": "C-2",
+  "lesson": 3,
+  "type": "Recall",
+  "front": "State Kerber's sentence on new openings, verbatim.",
+  "back": "\u201cEvery new ventilation opening provides a new flow path.\u201d Carried in Kerber's own words, as the estate holds it \u2014 a broken window is not a hole in a wall; it is a new inlet, a new exhaust, or a new leg of the path.",
+  "citation": "Kerber 2014 (verbatim of record)"
+ },
+ {
+  "id": "c2-deck-010",
+  "class": "C-2",
+  "lesson": 3,
+  "type": "Recognition",
+  "front": "A window mid-wall in a charged room spans the layer. Where are its two currents?",
+  "back": "The window splits like the doorway: exhaust above, intake below, wherever the opening spans the layer. Openings split the same way at windows \u2014 the doorway was never special.",
+  "citation": "FSRI Search & Rescue Part II, Experiment 12"
+ },
+ {
+  "id": "c2-deck-011",
+  "class": "C-2",
+  "lesson": 3,
+  "type": "Comparison",
+  "front": "A planned opening vs. a failed window: what difference does the fire see?",
+  "back": "None. The fire does not distinguish between the openings made on purpose and the ones that happened to it \u2014 a failed window is a tactical event equal to a planned one, and the map is redrawn by every change, deliberate or not.",
+  "citation": "FSRI Search & Rescue Part II, Experiment 12; Kerber 2014"
+ },
+ {
+  "id": "c2-deck-012",
+  "class": "C-2",
+  "lesson": 3,
+  "type": "Application",
+  "front": "Glass fails audibly two rooms behind your search position. The map change, and your immediate report.",
+  "back": "The path just redrew itself: the failed glass is a new inlet, a new exhaust, or a new leg \u2014 chosen by its position, not by anyone's intent \u2014 and positions priced on the old map, yours included, may now sit on an exhaust leg. Report the opening at once: the running question is never what the flow path was, but what it is now.",
+  "citation": "Kerber 2014; FSRI Search & Rescue Part II, Experiment 12"
+ },
+ {
+  "id": "c2-deck-013",
+  "class": "C-2",
+  "lesson": 4,
+  "type": "Recall",
+  "front": "State the front door's role in the modern fire, under the conformed finding.",
+  "back": "In the sealed modern building \u2014 its fire usually ventilation-limited before arrival \u2014 the front door the crew forces is the fire's new inlet: it establishes the flow path to the fire room, and everything along that path begins heating on the fire's timeline from the moment the door opens. Kerber's clause completes the doctrine, in his words: \u201cforcing entry is ventilation, and the clock is ticking.\u201d",
+  "citation": "CFA single-family report \u00a74.2.1 (pp. 298-299) \u00b7 \u00a75.2 (p. 379) \u00b7 Ch. 7 point 5 (p. 395)"
+ },
+ {
+  "id": "c2-deck-014",
+  "class": "C-2",
+  "lesson": 4,
+  "type": "Recognition",
+  "front": "An entry photo: the door wide, blocked open with a wedge, no line visible. The doctrine's objection.",
+  "back": "The inlet stands wide open with no water moving \u2014 an open door with no attack behind it is the fire's gift, not the crew's. And blocked wide, the door is a decision made once and never revisited: an inlet with no throttle.",
+  "citation": "Kerber 2014; CFA single-family report \u00a74.2.1 (pp. 298-299)"
+ },
+ {
+  "id": "c2-deck-015",
+  "class": "C-2",
+  "lesson": 4,
+  "type": "Comparison",
+  "front": "The door as access vs. the door as inlet: same steel, two subjects.",
+  "back": "As access, the door is a lock problem \u2014 force it and go through. As inlet, it is the incident's first tactical act: the opening that establishes the flow path and starts the fire's clock. This class teaches it as the second; the first is only how you get to it.",
+  "citation": "CFA single-family report \u00a74.2.1 (pp. 298-299) \u00b7 \u00a75.2 (p. 379) \u00b7 Ch. 7 point 5 (p. 395); Kerber 2014"
+ },
+ {
+  "id": "c2-deck-016",
+  "class": "C-2",
+  "lesson": 4,
+  "type": "Application",
+  "front": "You are first at the door; the line is thirty seconds behind you. The call you make, and its grounds.",
+  "back": "Hold the door until the attack is ready to move with it \u2014 line charged, crew set, the path's occupants accounted for. The doctrine's meaning is sequencing, not hesitation: the door opens when water can move with the air it admits.",
+  "citation": "Kerber 2014; CFA single-family report \u00a75.2 (p. 379)"
+ },
+ {
+  "id": "c2-deck-017",
+  "class": "C-2",
+  "lesson": 5,
+  "type": "Recall",
+  "front": "State the door-control figure, and the level at which it prints.",
+  "back": "On the order of 70% \u2014 the article line's figure for how dramatically door control can reduce the flow path's effect. It prints at article level, attributed as such: its report-level pin is this class's one owed act, and the class does not print past its evidence.",
+  "citation": "UL New Science \u2014 Fire Safety, \u201cInterrupting the Flow Path,\u201d Winter 2014, fn. 20 \u2192 Kerber/UL FSRI 2013 \u2014 article level; report-level pin owed"
+ },
+ {
+  "id": "c2-deck-018",
+  "class": "C-2",
+  "lesson": 5,
+  "type": "Recognition",
+  "front": "A briefing states: \u201cA closed bedroom is a safe room \u2014 research had it at 100 degrees.\u201d Which clause overclaims, and why?",
+  "back": "The \u201csafe room\u201d clause. The studied contrast is temperatures: the room on the open-door path exceeded 1,000\u00b0F while the room behind a closed lightweight door sat near 100\u00b0F. Those are temperatures, not tenability verdicts \u2014 no temperature, layer, or door pronounces a space survivable; occupants, atmospheres, and time decide that.",
+  "citation": "UL news release, Jan 10, 2017 (verbatim contrast); PLI's F-1 tenability discipline"
+ },
+ {
+  "id": "c2-deck-019",
+  "class": "C-2",
+  "lesson": 5,
+  "type": "Comparison",
+  "front": "The 70% figure vs. the closed-door contrast: why do they print at different strengths?",
+  "back": "The 70% stands at article level \u2014 an article line's figure, its report-level pin still owed, so it prints attributed and hedged. The contrast stands as a verbatim release figure \u2014 UL's own published numbers from the studied burns, held word-for-word. Each prints at exactly the strength its evidence is held at, and no stronger.",
+  "citation": "UL New Science, Winter 2014, fn. 20 (article level) \u00b7 UL news release, Jan 10, 2017 (verbatim release)"
+ },
+ {
+  "id": "c2-deck-020",
+  "class": "C-2",
+  "lesson": 5,
+  "type": "Application",
+  "front": "The entry door keeps swinging wide behind your crew. The assignment that fixes it, in one order.",
+  "back": "Assign the door: one member owns it \u2014 minds it during passage, closes it behind the crew. A door that can be controlled is an inlet with a throttle; unassigned, it is the path's throttle left open.",
+  "citation": "UL New Science, Winter 2014, fn. 20 \u2192 Kerber/UL FSRI 2013 \u2014 article level"
+ },
+ {
+  "id": "c2-deck-021",
+  "class": "C-2",
+  "lesson": 6,
+  "type": "Recall",
+  "front": "State the ventilation\u2013suppression separation figure, and where its source carries it.",
+  "back": "30\u201360 seconds: the working separation between the ventilation's effect and the water's arrival, held in report text at the CFA single-family report's \u00a74.8.1 and repeated in its Tactical Considerations.",
+  "citation": "CFA single-family report \u00a74.8.1 (printed p. 357), repeated in the Tactical Considerations (p. 382)"
+ },
+ {
+  "id": "c2-deck-022",
+  "class": "C-2",
+  "lesson": 6,
+  "type": "Recognition",
+  "front": "Timeline card: ventilation takes effect at T; the water arrives at T+3:00. The doctrine's verdict.",
+  "back": "The interval belonged to the fire. A new opening redraws the path and starts the fire's growth on its new air immediately \u2014 ventilation given minutes before water is a gift of growth, and the fire is met at its post-ventilation size, not its pre-ventilation one.",
+  "citation": "CFA single-family report \u00a74.8.1 (printed p. 357)"
+ },
+ {
+  "id": "c2-deck-023",
+  "class": "C-2",
+  "lesson": 6,
+  "type": "Comparison",
+  "front": "Ventilation early vs. ventilation coordinated: the fire's size when the water arrives.",
+  "back": "Early: the fire has grown on its new air for the whole interval, and meets the water larger. Coordinated: the opening takes effect as the water is ready, and the fire is met at its pre-ventilation size. The interval itself is the tactic \u2014 here, timing; the coordination doctrine whole is C-3's class.",
+  "citation": "CFA single-family report \u00a74.8.1 (printed p. 357), repeated in the Tactical Considerations (p. 382); the suppression-coordination doctrine whole stands in Class C-3"
+ },
+ {
+  "id": "c2-deck-024",
+  "class": "C-2",
+  "lesson": 6,
+  "type": "Application",
+  "front": "The vent crew is ready; the line is not. The two-word radio call, and its reasoning.",
+  "back": "\u201cHold ventilation.\u201d The opening's effect starts the fire's growth on its new air the moment it takes effect; with no water moving, the interval buys growth for the fire. The vent waits until the water can arrive inside the working separation.",
+  "citation": "CFA single-family report \u00a74.8.1 (printed p. 357)"
+ },
+ {
+  "id": "c2-deck-025",
+  "class": "C-2",
+  "lesson": 7,
+  "type": "Recall",
+  "front": "Define isolate as you search.",
+  "back": "Door control carried on the move: close the door of the room you have cleared, close the door of the room you are in when conditions allow \u2014 and the search progressively walls the fire into a smaller path, each closed door rationing the fire's air and holding its heat off the isolated rooms.",
+  "citation": "The bank's Area 8 shelf (isolate-as-you-search items); Class C-2, Lesson 5"
+ },
+ {
+  "id": "c2-deck-026",
+  "class": "C-2",
+  "lesson": 7,
+  "type": "Recognition",
+  "front": "A search diagram shows two cleared bedrooms off a charged hallway, their doors left open behind the crew \u201cfor air.\u201d Mark the three costs.",
+  "back": "To the fire: the open doors feed its path from the cleared rooms' air. To the cleared rooms: the Lesson 5 contrast is surrendered \u2014 the path's temperatures are no longer held off them. To the retreat: no closable door stands behind the crew on its way out.",
+  "citation": "The bank's Area 8 shelf; the closed-door contrast of Lesson 5"
+ },
+ {
+  "id": "c2-deck-027",
+  "class": "C-2",
+  "lesson": 7,
+  "type": "Comparison",
+  "front": "Isolating the fire's room vs. isolating the rooms you clear: order and effect.",
+  "back": "The fire's compartment first, where it can be reached \u2014 that closure rations the fire itself. Then room by room as the search clears them \u2014 each closure walls the path smaller and holds the contrast over rooms already searched. The discipline is order, not delay: a door closed in seconds during passage costs the search nothing.",
+  "citation": "Class C-2, Lesson 5's contrast, carried into search; the bank's Area 8 shelf"
+ },
+ {
+  "id": "c2-deck-028",
+  "class": "C-2",
+  "lesson": 7,
+  "type": "Application",
+  "front": "You find an occupant in a room off the path, and the carry will take a minute to rig. The door act that protects them before the carry begins.",
+  "back": "Close the room's door. The closed door between the occupant and the path is, on this class's evidence, the single largest survivable difference a searching crew can manufacture as it moves \u2014 it holds the path's temperatures off the room while the carry is made ready.",
+  "citation": "Field Training Topic 3's line; the closed-door contrast of Lesson 5"
+ },
+ {
+  "id": "c2-deck-029",
+  "class": "C-2",
+  "lesson": 8,
+  "type": "Recall",
+  "front": "Name the two Governors Island series \u2014 year, building, subject \u2014 and what each owns.",
+  "back": "The 2012 residential series: single-family flow-path work \u2014 this class's doorway probes, door-control line, and closed-door contrasts. The February 2008 series: a seven-story building, and the wind-driven research. Two series, never merged: each owns only its own findings.",
+  "citation": "Source-Pin Pack \u2014 Class C-2, pin #9 (the Governors Island distinction)"
+ },
+ {
+  "id": "c2-deck-030",
+  "class": "C-2",
+  "lesson": 8,
+  "type": "Recognition",
+  "front": "A draft teaches: \u201cTreat the stairwell as the building's intake leg.\u201d Classify the sentence.",
+  "back": "Panel synthesis, not doctrine. The stairwell-as-intake-leg phrasing is Firehouse-panel synthesis; nothing in the reports this class stands on prints it, and a draft that keys it as doctrine fails its pinpoint.",
+  "citation": "Source-Pin Pack \u2014 Class C-2, pin #11 (panel synthesis is not doctrine)"
+ },
+ {
+  "id": "c2-deck-031",
+  "class": "C-2",
+  "lesson": 8,
+  "type": "Comparison",
+  "front": "The same claim at report strength vs. at panel strength: what may each print as?",
+  "back": "At report strength, a claim prints as its report's finding, cited to its pin. At panel strength, it prints as talk \u2014 synthesis, attributed as such, never as doctrine. This class's figures carry addresses, and a claim may print only at the strength its address supports.",
+  "citation": "Source-Pin Pack \u2014 Class C-2, pins #9\u2013#11 (the pack's fences)"
+ },
+ {
+  "id": "c2-deck-032",
+  "class": "C-2",
+  "lesson": 8,
+  "type": "Application",
+  "front": "A neighboring department's wind-driven handout lands on your desk. What does your class let you say about it, and what does it forbid?",
+  "back": "It lets you name the subject honestly: that is the wind problem, its evidence is the 2008 seven-story series, and it is not in this class \u2014 wind-driven doctrine is excluded from C-2 whole, its report-level census a separate act owed wholesale. It forbids the borrowings: no 2012 figure lent to a wind claim, and no wind slogan taught at a strength the estate does not hold.",
+  "citation": "Source-Pin Pack \u2014 Class C-2, pin #10 (the wind exclusion; the wind-driven series owed wholesale)"
+ }
+]

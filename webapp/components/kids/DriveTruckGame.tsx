@@ -271,14 +271,33 @@ export default function DriveTruckGame() {
   }
 
   if (screen === "done") {
+    // B9 CONFORM (PLI Claims Annex grade, Nov 11, 2026): the
+    // completion text is route-keyed — it sums only what the run
+    // actually presented. A route that never passes the STOP sign
+    // is not credited with stopping at it; the same holds for the
+    // crosswalk and the pull-over moment. The siren sentences
+    // below are general teaching, not a summation of the run, and
+    // stand as written.
+    const deeds: string[] = [];
+    if (answered.includes("stop")) deeds.push("stopping at the STOP sign");
+    if (answered.includes("crosswalk")) deeds.push("waiting at the crosswalk");
+    const deedText =
+      deeds.length === 0
+        ? ""
+        : deeds.length === 1
+          ? `, ${deeds[0]}`
+          : `, ${deeds[0]}, and ${deeds[1]}`;
     return (
       <div className="kids-game">
         <div className="kids-game-card kids-game-done">
           <p className="kids-game-emoji" aria-hidden="true">🏁🚒</p>
           <h2>The truck is at the station!</h2>
           <p className="kids-game-text">
-            You drove carefully the whole way: on the roads, stopping at the
-            STOP sign, and waiting at the crosswalk. A fire truck&apos;s lights
+            You drove carefully the whole way: on the roads{deedText}.
+            {pulloverSeen
+              ? " On your way, a car pulled over to give the truck room. "
+              : " "}
+            A fire truck&apos;s lights
             and siren say, “Firefighters are coming — please move aside.” When
             grown-ups hear a siren, they pull over and stop so the truck can
             pass safely.

@@ -1,0 +1,155 @@
+/* Training Library — P-0 ENGINE structural styles.
+   Skins arrive as CSS custom properties from lib/training/themes.ts
+   (the six spec §4 themes). This sheet carries structure only —
+   layout, targets, states — not a final dress: per the executed
+   PC-11 conform, final dress is CD's pattern + the Visual Gate. */
+
+.tl-root {
+  background: var(--tl-bg);
+  color: var(--tl-text);
+  border-radius: 10px;
+  padding: 18px;
+  font-family: inherit;
+}
+.tl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.tl-head h3 { margin: 0; font-size: 1.25rem; }
+.tl-progress { margin: 0; font-weight: 600; color: var(--tl-accent); }
+.tl-objectives { margin: 10px 0; padding-left: 20px; }
+.tl-brief, .tl-narrative { line-height: 1.5; }
+
+.tl-stage {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--tl-panel);
+  margin: 12px 0;
+}
+.tl-stage-art { display: block; width: 100%; height: auto; }
+
+.tl-hot {
+  position: absolute;
+  width: 44px; height: 44px;
+  margin: -22px 0 0 -22px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+.tl-dot {
+  display: block;
+  width: 18px; height: 18px;
+  margin: 13px auto;
+  border-radius: 50%;
+  border: 2px solid var(--tl-secondary);
+  background: color-mix(in srgb, var(--tl-accent) 55%, transparent);
+}
+.tl-hot-found .tl-dot { background: var(--tl-accent); border-color: var(--tl-text); }
+.tl-placed-label {
+  position: absolute;
+  transform: translate(-50%, -160%);
+  background: var(--tl-panel);
+  color: var(--tl-text);
+  border: 1px solid var(--tl-accent);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.tl-annot-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--tl-accent);
+  color: var(--tl-bg);
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: none;
+}
+
+.tl-bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.tl-chip {
+  background: var(--tl-panel);
+  color: var(--tl-text);
+  border: 1px solid var(--tl-secondary);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 1rem;
+  cursor: pointer;
+  min-height: 44px;
+}
+.tl-chip-on { border-color: var(--tl-accent); outline: 2px solid var(--tl-accent); }
+.tl-bank-empty { font-style: italic; }
+
+.tl-controls { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+.tl-btn {
+  background: var(--tl-panel);
+  color: var(--tl-text);
+  border: 1px solid var(--tl-secondary);
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-size: 1rem;
+  cursor: pointer;
+  min-height: 44px;
+}
+.tl-btn-main { background: var(--tl-accent); border-color: var(--tl-accent); color: #fff; font-weight: 700; }
+.tl-btn:disabled { opacity: 0.5; cursor: default; }
+.tl-hint { font-style: italic; }
+.tl-drop-note { font-size: 0.9rem; opacity: 0.85; }
+
+.tl-feed {
+  background: var(--tl-panel);
+  border-left: 4px solid var(--tl-secondary);
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin: 12px 0;
+  line-height: 1.5;
+}
+.tl-feed-right { border-left-color: #2e9e5b; }
+.tl-feed-wrong { border-left-color: var(--tl-accent); }
+.tl-feed-blocked { border-left-color: #b3261e; }
+.tl-feed-verdict { font-weight: 700; margin-top: 0; }
+.tl-feed-src { font-size: 0.9rem; opacity: 0.9; }
+.tl-feed-nv { font-weight: 700; }
+.tl-feed-retry { font-style: italic; }
+
+.tl-textparts { background: var(--tl-panel); border-radius: 6px; padding: 10px 14px; margin: 12px 0; }
+.tl-textparts h4 { margin: 4px 0; }
+.tl-textparts ul { margin: 0; padding-left: 18px; line-height: 1.55; }
+.tl-conn-row { border-top: 1px solid var(--tl-secondary); padding: 8px 0; }
+.tl-score { font-size: 1.05rem; }
+.tl-answer-key { line-height: 1.55; }
+.tl-retake { margin-top: 14px; }
+.tl-stray { font-style: italic; }
+.tl-reasons h4 { margin-bottom: 4px; }
+
+.tl-dispatch { background: var(--tl-panel); border-radius: 6px; padding: 10px 14px; line-height: 1.5; }
+.tl-condition { background: var(--tl-accent); color: #fff; border-radius: 6px; padding: 10px 14px; font-weight: 600; }
+.tl-knownsplit { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tl-knownsplit h4 { margin: 6px 0; }
+.tl-knownsplit ul { margin: 0; padding-left: 18px; line-height: 1.5; }
+.tl-observation { font-style: italic; }
+.tl-decision h4 { margin-bottom: 2px; }
+.tl-scoredas { font-size: 0.9rem; opacity: 0.85; margin-top: 0; }
+.tl-options { display: grid; gap: 8px; }
+.tl-opt {
+  text-align: left;
+  background: var(--tl-panel);
+  color: var(--tl-text);
+  border: 1px solid var(--tl-secondary);
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  cursor: pointer;
+  min-height: 44px;
+}
+.tl-aar h5 { margin: 14px 0 4px; }
+.tl-aar ul { margin: 0; padding-left: 18px; line-height: 1.55; }
+
+@media (max-width: 640px) {
+  .tl-knownsplit { grid-template-columns: 1fr; }
+  .tl-root { padding: 12px; }
+}

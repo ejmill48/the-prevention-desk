@@ -1,7 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import { CitationLinks, CodebookNote, codebookLandings, hasCodebookLinks } from "@/components/CitationLinks";
 import ProfileDoorLink from "@/components/ProfileDoorLink";
+import ReviewCarousel from "@/components/ReviewCarousel";
 
 import {
   CLASS_META,
@@ -31,6 +33,30 @@ import {
  * removed under that ruling (reversible on Eric's word; see the Lane C
  * build record).
  *
+ * THE RESULTS FORM (Doors, Not Scrolls — CD's Review Carousel
+ * addendum on Eric's form ruling, Nov 12, 2026, 19:20 PST, this
+ * face the exhibit; Division's Run Autopsy content mapping,
+ * PLI-sustained against its pre-conform element census): the
+ * artifact is a SUMMARY HEAD + a REVIEW CAROUSEL. The head keeps
+ * the title, the run line, the preamble's honesty sentences
+ * whole (the artifact's promise — head class, never card class),
+ * the Miss read, the By-book split, and the highest-leverage
+ * fixes with their doors; each domain group becomes a DOOR on
+ * the head opening the carousel at that domain's first card. One
+ * miss per card — domain + position · stem · both answers (the
+ * Not-answered form included) · the shot line where carried ·
+ * the class label + definition — and the SOURCE CHECK (the why
+ * whole, the citation as stocked, the citation links, and the
+ * family codebook note exactly once, inside the first linked
+ * card's expander) rides the card's own expander, never the card
+ * face. No strengths door: the snapshot carries misses only, and
+ * the mapping's honest-grain rule prints none where the data
+ * names no touched sections. The domain tier builds NO carousel
+ * (no per-miss stock there) — the head carries the whole artifact
+ * and the save line stands as its door, the tier distinction
+ * intact. The Oct 20 in-portal boundary and the no-paid-pointer
+ * law stand in every form; the tutor door stands at the foot.
+ *
  * THE TUTOR DOOR (J-8 — Master List Entry 3088, SETTLED-B, Nov 2,
  * 2026): the "Talk to Dispatch about this run" door renders through
  * ProfileDoorLink, whose knock — member or visitor — now opens the
@@ -59,6 +85,22 @@ export default function RunAutopsy({
   // F4 family flag: this family's dark misses explain themselves only
   // when a sibling miss carries a chip.
   const familyLinks = snap.misses.some((mm) => hasCodebookLinks(mm.citation));
+  // The carousel's stock: the domain groups flattened in the head's
+  // own order, each card carrying its domain; a domain door opens
+  // the carousel at its group's first card. The codebook note
+  // prints exactly once — inside the first linked card's expander.
+  const groups = groupByDomain(snap.misses);
+  const cards = groups.flatMap((g) => g.misses.map((m) => ({ m, domain: g.domain })));
+  const doorStarts: number[] = [];
+  {
+    let acc = 0;
+    for (const g of groups) {
+      doorStarts.push(acc);
+      acc += g.misses.length;
+    }
+  }
+  const firstLinkedCard = cards.findIndex((c) => hasCodebookLinks(c.m.citation));
+  const [openAt, setOpenAt] = useState<number | null>(null);
 
   return (
     <div className="autopsy-artifact">
@@ -94,50 +136,98 @@ export default function RunAutopsy({
           ))}
         </>
       )}
-      {full && snap.misses.some((mm) => hasCodebookLinks(mm.citation)) ? <CodebookNote landings={codebookLandings(snap.misses.map((mm) => mm.citation))} /> : null}
       {full ? (
-        groupByDomain(snap.misses).map((g) => (
-          <div key={g.domain}>
-            <h4>
-              {g.domain} — {g.misses.length} {g.misses.length === 1 ? "miss" : "misses"}
-            </h4>
-            {g.misses.map((m, i) => {
-              const meta = CLASS_META[m.cls] ?? CLASS_META.unclassified;
-              return (
-                <div className="autopsy-miss" key={i}>
-                  <p>
-                    <b>{m.stem}</b>
-                  </p>
-                  <p>
-                    {m.yourAnswer == null ? (
-                      <span style={{ color: "var(--ember-d)" }}>
-                        <b>Not answered.</b>
-                      </span>
-                    ) : (
-                      <>Your answer: {m.yourAnswer}</>
-                    )}{" "}
-                    · Correct: <b>{m.correctAnswer}</b>
-                  </p>
-                  {isShot(m.shot) && (
-                    <p>
-                      You said: <b>{SHOT_LABELS[m.shot]}</b>
+        <>
+          <div className="card" style={{ marginTop: 12 }}>
+            {groups.map((g, gi) => (
+              <button
+                key={g.domain}
+                type="button"
+                onClick={() => setOpenAt(doorStarts[gi])}
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "baseline",
+                  gap: 12,
+                  width: "100%",
+                  padding: "10px 2px",
+                  background: "none",
+                  border: "none",
+                  borderTop: gi > 0 ? "1px solid var(--line)" : undefined,
+                  cursor: "pointer",
+                  font: "inherit",
+                  textAlign: "left",
+                }}
+              >
+                <span>
+                  <b>{g.domain}</b> — {g.misses.length}{" "}
+                  {g.misses.length === 1 ? "miss" : "misses"}
+                </span>
+                <span aria-hidden="true">→</span>
+              </button>
+            ))}
+          </div>
+          {openAt !== null && cards.length > 0 ? (
+            <ReviewCarousel
+              key={openAt}
+              items={cards}
+              railNoun="Miss"
+              barLabel="Misses reviewed"
+              initialIndex={openAt}
+              onClose={() => setOpenAt(null)}
+              closeLabel="Back to the head"
+              renderCard={({ m, domain }) => {
+                const meta = CLASS_META[m.cls] ?? CLASS_META.unclassified;
+                return (
+                  <article className="card autopsy-miss" style={{ marginTop: 14 }}>
+                    <p className="cite" style={{ margin: 0 }}>
+                      {domain}
                     </p>
-                  )}
-                  <p>
-                    <span className="autopsy-class">{meta.label}</span>{" "}
-                    <span style={{ color: "var(--slate)" }}>{meta.def}</span>
-                  </p>
+                    <p style={{ marginTop: 8 }}>
+                      <b>{m.stem}</b>
+                    </p>
+                    <p>
+                      {m.yourAnswer == null ? (
+                        <span style={{ color: "var(--ember-d)" }}>
+                          <b>Not answered.</b>
+                        </span>
+                      ) : (
+                        <>Your answer: {m.yourAnswer}</>
+                      )}{" "}
+                      · Correct: <b>{m.correctAnswer}</b>
+                    </p>
+                    {isShot(m.shot) && (
+                      <p>
+                        You said: <b>{SHOT_LABELS[m.shot]}</b>
+                      </p>
+                    )}
+                    <p>
+                      <span className="autopsy-class">{meta.label}</span>{" "}
+                      <span style={{ color: "var(--slate)" }}>{meta.def}</span>
+                    </p>
+                  </article>
+                );
+              }}
+              renderSource={({ m }, i) => (
+                <>
+                  {i === firstLinkedCard ? (
+                    <CodebookNote
+                      landings={codebookLandings(snap.misses.map((mm) => mm.citation))}
+                    />
+                  ) : null}
                   <p>
                     {m.citation && <span className="citechip">SOURCE CHECK</span>}{" "}
                     {m.why}
                     {m.citation && !m.why.includes(m.citation) ? <i> ({m.citation})</i> : null}
                   </p>
-                  {m.citation ? <CitationLinks citation={m.citation} accentCert={cert} familyHasLinks={familyLinks} /> : null}
-                </div>
-              );
-            })}
-          </div>
-        ))
+                  {m.citation ? (
+                    <CitationLinks citation={m.citation} accentCert={cert} familyHasLinks={familyLinks} />
+                  ) : null}
+                </>
+              )}
+            />
+          ) : null}
+        </>
       ) : (
         <>
           {groupByDomain(snap.misses).map((g) => {

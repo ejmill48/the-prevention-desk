@@ -1,0 +1,290 @@
+[
+ {
+  "id": "c3-deck-001",
+  "class": "C-3",
+  "lesson": 1,
+  "type": "Recall",
+  "front": "Name ventilation's purposes as the textbook frames them — and its price, in one word.",
+  "back": "Remove hot gases and smoke, lift the layer, restore visibility, and hold the structure's spaces survivable longer and searchable sooner. The price, in one word: oxygen — the same opening that exhausts the fire's products feeds the fire its missing ingredient.",
+  "citation": "Essentials 8e Ch. 12, p. 509; the price at p. 510"
+ },
+ {
+  "id": "c3-deck-002",
+  "class": "C-3",
+  "lesson": 1,
+  "type": "Recognition",
+  "front": "A vent plan is briefed entirely in benefits: 'We'll clear the smoke, lift the layer, get visibility for the search.' Name the missing half.",
+  "back": "The fire's half. Nothing in the briefing prices what the opening admits — oxygen — or what it does to the path. A vent act described only by its benefits is half a plan, and the unpriced half is the one that grows the fire.",
+  "citation": "Essentials 8e Ch. 12, pp. 509-510"
+ },
+ {
+  "id": "c3-deck-003",
+  "class": "C-3",
+  "lesson": 1,
+  "type": "Comparison",
+  "front": "Reasons (p. 509) stands immediately before Controlling Oxygen Availability (p. 510) in the chapter. Why does the order matter?",
+  "back": "Because the textbook teaches ventilation as a trade, not a good in itself: the purpose is stated, and the cost is stated in the next breath, before any technique appears. Read in order, no firefighter meets a vent method before meeting what the method charges.",
+  "citation": "Essentials 8e Ch. 12, pp. 509-510"
+ },
+ {
+  "id": "c3-deck-004",
+  "class": "C-3",
+  "lesson": 1,
+  "type": "Application",
+  "front": "State this class's working question for a roof opening over a well-involved attic.",
+  "back": "What does this opening do for the people, and what does it do for the fire — and which effect arrives first? The exhaust and the survivability ride with the first half; the admitted oxygen and the redrawn path ride with the second; the tactic is chosen on both halves, never on one.",
+  "citation": "Essentials 8e Ch. 12, pp. 509-510; the path itself stands in Class C-2"
+ },
+ {
+  "id": "c3-deck-005",
+  "class": "C-3",
+  "lesson": 2,
+  "type": "Recall",
+  "front": "State the ventilation–suppression separation figure, and where the report carries it.",
+  "back": "30–60 seconds: fire growth is possible even when ventilation and suppression are separated by no more than that interval. The class calls it the separation; it is held in report text at §4.8.1 and repeated in the Tactical Considerations — and it is a ceiling on a gap, not a target to hit.",
+  "citation": "CFA single-family report §4.8.1 (printed p. 357), repeated in the Tactical Considerations (p. 382)"
+ },
+ {
+  "id": "c3-deck-006",
+  "class": "C-3",
+  "lesson": 2,
+  "type": "Recognition",
+  "front": "Radio transcript: 'Ventilation complete' — while the attack line is still being flaked out. What has the crew just donated?",
+  "back": "Growth. The opening has taken effect with no water able to answer inside the separation, so the interval belongs to the fire: the starved fire takes its new air at once and spends the gap growing on the crew's donation.",
+  "citation": "CFA single-family report §4.8.1 (printed p. 357)"
+ },
+ {
+  "id": "c3-deck-007",
+  "class": "C-3",
+  "lesson": 2,
+  "type": "Comparison",
+  "front": "Ventilation called vs. ventilation done: who holds the clock in each?",
+  "back": "Called: the attack holds it — the opening's maker reports ready and waits for the word, and the word comes when water can answer inside the separation. Done: no one holds it — the opening is made on the vent crew's own timing, and the fire, not the incident, spends the interval.",
+  "citation": "CFA single-family report §4.8.1 (printed p. 357), repeated in the Tactical Considerations (p. 382)"
+ },
+ {
+  "id": "c3-deck-008",
+  "class": "C-3",
+  "lesson": 2,
+  "type": "Application",
+  "front": "You are the vent firefighter: saw running, opening chosen, the line not yet ready. Give your radio traffic.",
+  "back": "'Vent position ready, holding for the word.' Then wait — a running saw is not a reason to cut. The opening is made when the attack calls it, so the water arrives inside the separation; an opening made on readiness alone is made on the fire's schedule.",
+  "citation": "CFA single-family report §4.8.1 (printed p. 357)"
+ },
+ {
+  "id": "c3-deck-009",
+  "class": "C-3",
+  "lesson": 3,
+  "type": "Recall",
+  "front": "Name §6.3.11's requisite-knowledge family — the foundation the horizontal-ventilation JPR stands on.",
+  "back": "Fire behavior in a structure · the products of combustion · backdraft — its signs, causes, effects, and prevention · and oxygen concentration against life safety and fire growth. The standard builds the tactic on the dynamics themselves. The fence that rides with it: no §6.3 title contains the phrase 'flow path' — this class's path service rests on the Essentials pin and these knowledge lines, never on an invented JPR title.",
+  "citation": "NFPA 1010 (2024) §6.3.11 (requisite knowledge, Lane C's firsthand read)"
+ },
+ {
+  "id": "c3-deck-010",
+  "class": "C-3",
+  "lesson": 3,
+  "type": "Recognition",
+  "front": "The horizontal plan exhausts the fire room's window — and the exhaust leg runs across the bedroom where the search is working. Name the error.",
+  "back": "A path error: the vent exhausts across the search. The horizontal vent is chosen by the path it creates — exhaust on the fire's side, inlet managed behind the attack, the hot leg drawn so it crosses neither the search nor the egress. A plan that spends the crew as the path's toll is redrawn or re-sequenced.",
+  "citation": "Essentials 8e Ch. 12, p. 511 (Flow Path Control)"
+ },
+ {
+  "id": "c3-deck-011",
+  "class": "C-3",
+  "lesson": 3,
+  "type": "Comparison",
+  "front": "Horizontal ventilation vs. the door's natural ventilation: same anatomy, different scale — what carries over, and what changes?",
+  "back": "The anatomy carries over: an inlet, a path through the fire's compartment, an exhaust, with the fire between them. What changes is scale and authorship — the door ventilates by happening; the horizontal vent is the same anatomy at the fire's own level, chosen by the crew and sequenced by Lesson 2's clock. The door's doctrine stands in C-2; the anatomy is spent here.",
+  "citation": "Essentials 8e Ch. 12, pp. 511, 514; the door as inlet stands in Class C-2"
+ },
+ {
+  "id": "c3-deck-012",
+  "class": "C-3",
+  "lesson": 3,
+  "type": "Application",
+  "front": "Rear-bedroom fire, attack entering at the front door: choose the exhaust window, and draw the path in words.",
+  "back": "Exhaust at the fire room's own window, on the fire's side; the front door is the managed inlet behind the attack. The path runs door to fire room to its window, the hot leg leaving at the fire and crossing no search position and no egress. If the search is working a bedroom between them, redraw the path or re-sequence the search — the search never works inside the exhaust leg.",
+  "citation": "Essentials 8e Ch. 12, p. 511; Removing Hot Gases and Smoke, p. 514"
+ },
+ {
+  "id": "c3-deck-013",
+  "class": "C-3",
+  "lesson": 4,
+  "type": "Recall",
+  "front": "State §6.3.12's requisite knowledge — the physics the vertical-ventilation JPR stands on.",
+  "back": "Heat-transfer methods and thermal-layering principles. The roof firefighter works the top of the stratified compartment, and the standard names the physics first: what the hole will meet is the compartment's layer, read from above.",
+  "citation": "NFPA 1010 (2024) §6.3.12 (requisite knowledge)"
+ },
+ {
+  "id": "c3-deck-014",
+  "class": "C-3",
+  "lesson": 4,
+  "type": "Recognition",
+  "front": "The vent hole is proposed two bays off the fire 'because the roof is better there' — and the path it creates crosses the floor being searched. Name the verdict.",
+  "back": "A location error: a hole remote from the seat draws the path through the building — and through the search — instead of exhausting at the fire. Location is over or near the fire, and never where the hole vents into an attic void that spreads the problem sideways. The cut that should have informed the choice is the kerf cut.",
+  "citation": "Essentials 8e Ch. 12, p. 519 (Ventilation Location); the kerf cut, p. 536"
+ },
+ {
+  "id": "c3-deck-015",
+  "class": "C-3",
+  "lesson": 4,
+  "type": "Comparison",
+  "front": "Vertical vs. horizontal ventilation: what does each buy, and what does each risk?",
+  "back": "Vertical buys the exhaust heat wants — straight up, lifting the layer off the floor where the occupants and the attack are — at the price of a crew working over a compartment whose state can change on the interval of their cut. Horizontal buys the opening at the fire's own level, at the price of a path drawn across the floor's rooms. Both are priced by Lesson 2's clock.",
+  "citation": "Essentials 8e Ch. 12, pp. 511, 519; Rapid Fire Development Potential, p. 512"
+ },
+ {
+  "id": "c3-deck-016",
+  "class": "C-3",
+  "lesson": 4,
+  "type": "Application",
+  "front": "Sequence the roof operation against the interior line's readiness — radio calls included.",
+  "back": "The roof crew sounds its way, the kerf cut reads construction and fire position, and the roof reports ready and holds: 'Roof ready, holding for the word.' The interior line reports ready to flow; the word is given; the opening is completed as the water can answer — the simultaneity the textbook prints — with the crew's descent already planned before the cut is finished.",
+  "citation": "Essentials 8e Ch. 12, p. 537 (vertical-vent water simultaneity); the kerf cut, p. 536"
+ },
+ {
+  "id": "c3-deck-017",
+  "class": "C-3",
+  "lesson": 5,
+  "type": "Recall",
+  "front": "Recite PPV's three preconditions — the checklist spoken before the fan starts.",
+  "back": "An exhaust that exists and is sized to the inlet's pressure · the fire located · the attack coordinated with the pressure, not its audience. Exhaust, location, coordination — spoken before the fan starts, every time, in fair weather too.",
+  "citation": "Essentials 8e Ch. 12, pp. 527, 530; NFPA 1010 (2024) §6.3.10 as the coordination counterpart"
+ },
+ {
+  "id": "c3-deck-018",
+  "class": "C-3",
+  "lesson": 5,
+  "type": "Recognition",
+  "front": "Under positive pressure, smoke begins pushing from the eaves and around a second door. Read the exhaust's verdict.",
+  "back": "The exhaust is losing: under-sized for the inlet's pressure, the manufactured atmosphere is driving the fire's products into every void and adjoining space instead of out the chosen opening. The building is reporting that the path chosen for the fan is not the path the pressure is taking.",
+  "citation": "Essentials 8e Ch. 12, pp. 527, 530"
+ },
+ {
+  "id": "c3-deck-019",
+  "class": "C-3",
+  "lesson": 5,
+  "type": "Comparison",
+  "front": "PPV vs. natural horizontal venting: who owns the pressure pattern in each?",
+  "back": "Natural venting spends the fire's own pressure pattern — the crew chooses the openings, but the fire's heat drives the flow. PPV replaces that pattern with one the crew manufactures: a fan at the inlet, an exhaust the crew has chosen. PPV is a flow path with a motor — its quality is entirely the quality of the path chosen for it.",
+  "citation": "Essentials 8e Ch. 12, pp. 527, 530; the flow path stands in Class C-2"
+ },
+ {
+  "id": "c3-deck-020",
+  "class": "C-3",
+  "lesson": 5,
+  "type": "Application",
+  "front": "A located kitchen fire, an exhaust available at its window, the line at the door: run the PPA sequence, calls included.",
+  "back": "Recite the preconditions aloud first — exhaust at the fire's window, open and sized · fire located in the kitchen · line coordinated at the door. The exhaust opens at the fire; the fan starts on the attack's word, under Lesson 2's separation; the pressure clears the attack's corridor as the line advances. A precondition that fails stops the fan, not the recitation.",
+  "citation": "Essentials 8e Ch. 12, pp. 527, 530; the separation stands in Lesson 2"
+ },
+ {
+  "id": "c3-deck-021",
+  "class": "C-3",
+  "lesson": 6,
+  "type": "Recall",
+  "front": "Name TC 11, its pin, and its enabling act.",
+  "back": "TC 11, at S&R Part IV §8.2: ventilating the remote compartment — and its enabling act is isolation. Act one isolates the fire; act two opens the remote compartment. The order is the tactic.",
+  "citation": "S&R Part IV, TC 11 (§8.2)"
+ },
+ {
+  "id": "c3-deck-022",
+  "class": "C-3",
+  "lesson": 6,
+  "type": "Recognition",
+  "front": "The remote window is open and about to be taken wider; the fire room's door, you realize, was never closed. State the path's verdict.",
+  "back": "The tactic is running out of order: remote-first redraws the path through the fire room toward the new exhaust and feeds the fire on the way. Unisolated, the remote opening is an exhaust the fire owns. Stop, close the fire compartment's door — actually closed, and reported — then let isolation make the opening safe.",
+  "citation": "S&R Part IV, TC 11 (§8.2)"
+ },
+ {
+  "id": "c3-deck-023",
+  "class": "C-3",
+  "lesson": 6,
+  "type": "Comparison",
+  "front": "TC 11 in this class vs. TC 11 in C-6: same evidence, two altitudes — what differs?",
+  "back": "Here it is a firefighter's work: two acts in strict order, executed by hand and reported in the incident's map language. In C-6 it is a commander's option — the synthesis, weighed at command altitude. Same TC, same order; the altitude is the boundary, printed in both classes, not left to inference.",
+  "citation": "S&R Part IV, TC 11 (§8.2); the command synthesis stands in Class C-6"
+ },
+ {
+  "id": "c3-deck-024",
+  "class": "C-3",
+  "lesson": 6,
+  "type": "Application",
+  "front": "A charged hallway serves three bedrooms; the fire is in the kitchen, and its door is closable. Play TC 11 as the vent firefighter.",
+  "back": "Isolate first: close the kitchen door, and report it closed in the map's language. Then open the remote compartment — a bedroom or hall space away from the fire — and read whether the target space is clearing, where occupants wait and searches run. The fire gets no opening at its own ceiling, and the whole act is reported as it happens.",
+  "citation": "S&R Part IV, TC 11 (§8.2)"
+ },
+ {
+  "id": "c3-deck-025",
+  "class": "C-3",
+  "lesson": 7,
+  "type": "Recall",
+  "front": "Name TC 12, its pin, and the instrument it tested.",
+  "back": "TC 12, at S&R Part IV §8.3: hydraulic ventilation — a fog stream directed out an opening entrains the compartment's atmosphere and carries it out. A pump-driven exhaust, with no fan to fetch.",
+  "citation": "S&R Part IV, TC 12 (§8.3)"
+ },
+ {
+  "id": "c3-deck-026",
+  "class": "C-3",
+  "lesson": 7,
+  "type": "Recognition",
+  "front": "The fog stream is pressed against the window frame, its cone half outside the opening, and the room is barely clearing. Name the cause.",
+  "back": "Nozzle geometry: entrainment needs the nozzle set back from the opening so the pattern covers it, the cone moving the room's air in bulk. Pressed to the frame, half the cone works outside the building, and the compartment's atmosphere stays where it was.",
+  "citation": "S&R Part IV, TC 12 (§8.3)"
+ },
+ {
+  "id": "c3-deck-027",
+  "class": "C-3",
+  "lesson": 7,
+  "type": "Comparison",
+  "front": "Hydraulic ventilation vs. the fan, post-knockdown: fetching vs. entrainment — what does each do to the room's air?",
+  "back": "The fan is fetched and set: it manufactures pressure and pushes the atmosphere out the chosen exhaust. The fog stream entrains: water already on scene, directed out an opening, carries the compartment's air with it. Both clear; the hydraulic instrument's craft is placement and patience, its clearing read by visibility and instrument rather than by the clock.",
+  "citation": "S&R Part IV, TC 12 (§8.3)"
+ },
+ {
+  "id": "c3-deck-028",
+  "class": "C-3",
+  "lesson": 7,
+  "type": "Application",
+  "front": "Order the first post-knockdown five minutes: clearing, the charged line, void checks — sequenced.",
+  "back": "Clearing starts at the chosen opening, the fog stream set back and covering it; the charged line stays in place while voids still hold heat; void checks run as visibility returns — because the clearing itself moves air across embers that still wait. Overhaul is the work the clearing serves, and the 'fire's out' announcement relaxes nothing.",
+  "citation": "S&R Part IV, TC 12 (§8.3); Essentials 8e Ch. 12, overhaul p. 516 · Situational Awareness p. 517"
+ },
+ {
+  "id": "c3-deck-029",
+  "class": "C-3",
+  "lesson": 8,
+  "type": "Recall",
+  "front": "State Kerber 2010's two experiment pairs — the modern clock, at report strength.",
+  "back": "Experiment 1: the contemporary-furnished room reached flashover at 3:30 against the legacy room's 29:30. Experiment 2: 3:20 against a legacy room that never reached flashover. Report-level figures, held at §6 and Table 12 — the reason Lesson 2's seconds are not pedantry.",
+  "citation": "Kerber 2010, §6, Table 12"
+ },
+ {
+  "id": "c3-deck-030",
+  "class": "C-3",
+  "lesson": 8,
+  "type": "Recognition",
+  "front": "A training handout keys a wind-driven claim to the 2012 series. Which fence does it break?",
+  "back": "The wind fence — twice over. The 2012 residential series owns flow-path findings and no wind doctrine; the wind-driven research is the February 2008 seven-story series, excluded from this class whole, identified at series level only, its pins owed and its findings unborrowed. The handout borrows the wrong series' authority to import a line the class does not teach.",
+  "citation": "The set's wind fence; the series distinction stands in Class C-2, Lesson 8"
+ },
+ {
+  "id": "c3-deck-031",
+  "class": "C-3",
+  "lesson": 8,
+  "type": "Comparison",
+  "front": "The textbook's wind pages vs. the excluded research series: distinguish the grains.",
+  "back": "Essentials Ch. 5 treats Ventilation and Wind Considerations at pp. 175–177 as textbook doctrine, and this class teaches it as such. The research line on wind — the 2008 seven-story series — stands excluded whole, its pins owed, no series finding imported through the textbook pages. Knowing which sentence governs which claim is the class's last skill.",
+  "citation": "Essentials 8e Ch. 5, pp. 175-177 (textbook grain); the set's wind fence"
+ },
+ {
+  "id": "c3-deck-032",
+  "class": "C-3",
+  "lesson": 8,
+  "type": "Application",
+  "front": "Brief your crew on tonight's ventilation plan in ninety seconds, citing every claim at its strength.",
+  "back": "The brief spends each claim at its address: the separation at report strength (§4.8.1) · the modern clock at report strength (§6, Table 12) · the door-control 70% figure at article level, by final disposition — no stronger · the textbook's wind pages as textbook doctrine, with no wind research borrowed · NFPA 1700 named as a guide, never as requirements. A ventilation firefighter's authority is exactly the strength of the evidence they can cite — no more, and proudly no less.",
+  "citation": "The set's fences, collected at Lesson 8; NFPA 1700 (§10.6, Air) as guide"
+ }
+]

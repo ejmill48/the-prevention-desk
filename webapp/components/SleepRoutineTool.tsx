@@ -249,11 +249,11 @@ export default function SleepRoutineTool() {
         <div className="card">
           <h2>If it gets bad</h2>
           <p className="crisis-num" style={{ fontSize: "1.1rem" }}>
-            <b>988 Suicide &amp; Crisis Lifeline</b> — call or text{" "}
+            In crisis, call or text{" "}
             <b>
               <a href="tel:988">988</a>
-            </b>
-            , free, confidential, 24/7. <b>Crisis Text Line</b> — text{" "}
+            </b>{" "}
+            (Suicide &amp; Crisis Lifeline, US) — free, confidential, 24/7. <b>Crisis Text Line</b> — text{" "}
             <b>
               <a href="sms:741741">HOME to 741741</a>
             </b>

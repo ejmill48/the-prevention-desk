@@ -46,7 +46,61 @@
  * mid-page are the old master's cut-downs and are NOT touched by
  * this swap; their baked-in credits stand.
  */
-export const FILM_CUT_ID = "HOMEPAGE-REDO-CUT2-2026-11-10";
+/**
+ * §5 SWAP (Nov 11, 2026) — HOMEPAGE VIDEO REDO, CINEMATIC CUT V6
+ * (seat GO, Nov 11, 2026, 16:55 PST, on Eric's word; the seat's
+ * first-hand frame check passed: the opener shows the real served
+ * homepage under a browser bar reading thepreventiondesk.com
+ * exactly; the 15 s tower shot is V5's, untouched). Master of
+ * record: "Homepage Video REDO - CINEMATIC CUT V6 (Direct Link) -
+ * 2026-11-11.mp4" (56,496,532 B · sha256 b08ee5f9… · 104.200 s ·
+ * delivered at 1280×720 — the 1080 seat therefore carries a
+ * native-resolution encode, NO upscale; both derivatives are
+ * two-pass encodes made for this seat INSIDE the printed budgets:
+ * 1080 ≤ 12 MB · 720 ≤ 6 MB). The poster is the opener's
+ * real-homepage frame. Captions: converted (format only) from the
+ * build source of record (cinematic-build/v2/captions3.srt — the
+ * file build6.py burns into the picture); the cinematic narration
+ * is a different script from the REDO nine, and NO earlier cut's
+ * VTT rides. Printed duration conformed to 104 seconds at every
+ * locus it prints. Record: files/Homepage Film Swap V6 - FIRE
+ * LANDING (App) - 2026-11-11.md.
+ */
+/**
+ * §6 SWAP (Nov 11, 2026) — PRESENTATION FILM, THIRD CUT (seat
+ * settlement, Nov 11, 2026, 16:06 PST, on Eric's ruling at the seat:
+ * the first film is the Presentation Film Third Cut — passed whole,
+ * "checked off"; he does not want a similar second one; the second
+ * film is a COMPLETELY DIFFERENT film and it waits — no second film
+ * is seated by this swap). Master of record: "Presentation Film -
+ * Third Cut (Direct Link) - 2026-11-11.mp4" (30,698,057 B · sha256
+ * cf022cb6… · 66.200 s · delivered at 1280×720 — the 1080 seat
+ * therefore carries a native-resolution encode, NO upscale; both
+ * derivatives are two-pass encodes made for this seat INSIDE the
+ * printed budgets: 1080 ≤ 12 MB · 720 ≤ 6 MB). The poster is the
+ * film's emblem close (61 s — the helmet + mustache emblem over
+ * TRAIN · PREPARE · PREVENT). Chain of record for this cut: CD
+ * DESIGN READ PASS on the First Cut, the Second Cut, and this
+ * Third Cut's changed segments (goal files, brand/
+ * homepage-video-2026-11-10/), then Eric's pass at the seat. The
+ * §5 V6 seating is superseded whole: its prepared artifacts stand
+ * as finished work product (tmp-build/filmswap-v6/), and the
+ * displaced four files + sources are preserved at goal level
+ * (hidden_files/filmswap-thirdcut-preimages-2026-11-11/).
+ * Captions: THIS CUT CARRIES NO CAPTIONS OF ITS OWN — its
+ * subtitles were removed whole at Eric's direction in the Second
+ * Cut and CD verified them off at every sampled frame of this cut;
+ * no earlier cut's VTT rides under it (the §5 cinematic VTT is
+ * displaced with its cut). captions.en.vtt therefore stands as a
+ * header-only placeholder and THE CAPTIONS SEAT IS AN OWED LIMB:
+ * a sidecar transcribed from this cut's own narration is owed
+ * before the seat is called complete; the gate face's standing
+ * "captions on" line is flagged against this state in the seating
+ * record. Printed duration conformed to 66 seconds at every locus
+ * it prints. Record: files/Homepage Film - THIRD CUT SEATING
+ * RECORD (App) - 2026-11-11.md.
+ */
+export const FILM_CUT_ID = "PRESENTATION-FILM-THIRD-CUT-2026-11-11";
 
 export const FILM = {
   poster: "/film/hero-poster.png",
@@ -120,6 +174,18 @@ export const GATE_BRAND = {
    *  GATE_PUBLIC_PATHS below by exact name, in the heroEmblem
    *  form, so the signed-out face can fetch its own background. */
   gatePhoto: "/brand/gate-photo-burn-building-crew.jpg",
+  /** The gate face's circular-seat emblem (Eric's logo ruling via
+   *  the seat, Nov 11, 2026 — the addendum to CD's Gate Face Design
+   *  Note, Idea #1): the helmet + mustache emblem replaces the
+   *  crossed-tools roundel IN THE GATE FACE'S HERO SEAT ONLY. The
+   *  asset is a mechanical export of the Leatherhead PRINT MASTER
+   *  3450 true-cut (files/brand/helmet-mustache-emblem-2026-11-10/;
+   *  sha256 964ee241…, the same master hash-verified in the Printful
+   *  library): cropped to its ink (bbox 10,70 → 3443,3093 of 3450²)
+   *  and resized to 768 px wide — no reinterpretation, no
+   *  alteration. The heroEmblem above keeps its own ruled places
+   *  (the OG share card; the FI-1 tab-map) untouched by this swap. */
+  gateEmblem: "/brand/gate-emblem-helmet-mustache-768.webp",
 } as const;
 
 /** The share card — the root layout's OpenGraph/Twitter image
@@ -205,6 +271,22 @@ export const GATE_PUBLIC_PATHS: readonly string[] = [
      itself stays whole behind the gate; the last 5 of each pack are
      never public. Exact name only. */
   "/quick-10",
+  /* Founding Tester one-step entry (Eric's funnel-cure ruling via
+     the seat, Nov 11, 2026): the Nov 8 Founding Tester posts drew
+     94 measured views and zero entries — no link on the posts, no
+     entry form anywhere; the mechanic was tag/share only. The
+     cure is ONE public link to ONE form: /enter (name + email)
+     posting to /api/public/enter, entries counted in the entry
+     store (migration 0071). A door a signed-out visitor cannot
+     reach does not exist, so the face and its POST route are
+     public by the ruling itself — exact names only; nothing else
+     joins this set on this ruling. The window is bounded: the
+     route refuses at and after the close (Sun Nov 15, 2026,
+     10:06 AM PT) server-side on the shared decision in
+     lib/founding-tester.ts, so this exemption never becomes an
+     open-ended intake. */
+  "/enter",
+  "/api/public/enter",
   ...FILM_PUBLIC_PATHS,
   SOCIAL_CUTS.examSequence,
   SOCIAL_CUTS.examPoster,
@@ -214,7 +296,21 @@ export const GATE_PUBLIC_PATHS: readonly string[] = [
   SOCIAL_CUTS.loopPoster,
   GATE_BRAND.heroEmblem,
   GATE_BRAND.gatePhoto,
+  GATE_BRAND.gateEmblem,
   OG_SHARE_CARD_PATH,
+  /* Header badge cure (CD Step 12 served read, Nov 11, 2026): the
+     site header's L6 badge (components/Logo.tsx + LogoCompact.tsx)
+     renders on every page the root layout serves — including every
+     public face in this set — but the badge file itself stood in no
+     exempt set, so a signed-out visitor's badge request was answered
+     with the gate's 401 HTML and the public faces rendered a broken
+     60×60 image beside the wordmark (pixel-verified on /legal and
+     /enter; the same seat on /pricing, /corrections, /station,
+     /quick-10, /diagnostic/mini). The badge is the Desk's public
+     brand mark — its artwork already serves publicly inside the
+     exempt share card above — so the file joins by exact name only.
+     No other asset joins on this cure. */
+  "/brand/header-badge-dark-96.png",
 ];
 
 /** CC-BY license condition (Hero Placement Spec) — OF RECORD for the
@@ -237,7 +333,7 @@ export const FILM_MUSIC_CREDIT_URL = "http://creativecommons.org/licenses/by/4.0
  */
 export const FILM_POPUP_HEADLINE_DRAFT = "Click play to learn about your career";
 export const FILM_POPUP_LINE_DRAFT =
-  "The Prevention Desk in 86 seconds \u2014 how this Desk trains you, tests you, and walks in with you. No pitch. Just the place.";
+  "The Prevention Desk in 66 seconds \u2014 how this Desk trains you, tests you, and walks in with you. No pitch. Just the place.";
 
 /* ------------------------------------------------------------------ */
 /* The popup frequency rule — ONE rule, both surfaces.                 */

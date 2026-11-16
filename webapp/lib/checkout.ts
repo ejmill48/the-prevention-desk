@@ -341,17 +341,19 @@ export function buyAction(
 /**
  * GIFT OPENING FENCE (QA's L2 pin on Sweep 3, Nov 6, 2026; seat took
  * the disposition in full — posture-only enforcement is not accepted).
- * Digital gifting opens 2026-11-15 (Eric's ruling, Nov 3, 2026:
- * gifting opens Nov 15; digital gifts run to Dec 24). The date lives
- * HERE, in the buy action itself — not in copy, not in the gate, not
- * in the store's posture: before the opening instant, giftBuyAction
- * refuses with kind "window" and giftCheckoutUrl builds nothing, so
- * no change in surrounding posture (the gate lifting at the Launch
- * Sitting, the LS store reopening early for any other reason) can let
- * this path complete a sale before Nov 15. The instant is Pacific
- * midnight: Nov 15, 2026 00:00 America/Los_Angeles = 08:00 UTC.
+ * Digital gifting opens 2026-11-12 (Eric's ruling, Nov 3, 2026 set
+ * the opening at Nov 15, digital gifts running to Dec 24; Eric's
+ * specific word, Nov 12, 2026 — "Move it up" — moved the opening to
+ * today). The date lives HERE, in the buy action itself — not in
+ * copy, not in the gate, not in the store's posture: before the
+ * opening instant, giftBuyAction refuses with kind "window" and
+ * giftCheckoutUrl builds nothing, so no change in surrounding
+ * posture (the gate lifting at the Launch Sitting, the LS store
+ * reopening early for any other reason) can let this path complete
+ * a sale before Nov 12. The instant is Pacific midnight: Nov 12,
+ * 2026 00:00 America/Los_Angeles = 08:00 UTC.
  */
-export const GIFT_OPENING_UTC_MS = Date.UTC(2026, 10, 15, 8, 0, 0);
+export const GIFT_OPENING_UTC_MS = Date.UTC(2026, 10, 12, 8, 0, 0);
 
 export function giftWindowOpen(nowMs: number = Date.now()): boolean {
   return nowMs >= GIFT_OPENING_UTC_MS;
@@ -427,7 +429,7 @@ export function giftBuyAction(
   giftMessage?: string | null,
 ): GiftBuyAction {
   if (!isGiftableProduct(productSlug)) return { kind: "note" };
-  // The opening fence precedes every other verdict: before Nov 15
+  // The opening fence precedes every other verdict: before Nov 12
   // the action itself refuses, whatever the surrounding posture is.
   if (!giftWindowOpen()) return { kind: "window" };
   if (!purchaser) {

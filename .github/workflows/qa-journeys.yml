@@ -1,0 +1,41 @@
+name: QA Journeys
+
+# The App Hunt adoption (seat-approved Nov 15, 2026): QA automation in
+# Actions on the estate's own journey harness. The project carries no
+# browser harness by design (webapp/scripts/journey-public-face.mjs,
+# Phase 22): the journey proves the served-markup + routing level —
+# two boots of the production build (gate-on posture, then gate-off),
+# the front-door assertions, and every internal homepage href followed
+# to a 200. This workflow runs that same script in CI.
+#
+# Known v1 limit, named plainly: the local proof runs with the tree's
+# environment present; if the first CI run surfaces build-time env
+# needs, the fix is repo secrets/variables for the non-secret values —
+# the workflow is the harness either way.
+
+on:
+  pull_request:
+    paths:
+      - "webapp/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  journey-public-face:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: webapp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: webapp/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - name: Journey A — first-time visitor (public face)
+        run: node scripts/journey-public-face.mjs

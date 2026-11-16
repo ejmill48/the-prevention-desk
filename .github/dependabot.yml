@@ -4,4 +4,7 @@ updates:
     directory: "/webapp"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 5
+    # HELD Nov 15, 2026 (seat order): 0 = Dependabot opens no new version-update PRs.
+    # Hold releases when the Vercel preview-build root cause is cured (project rootDirectory = webapp).
+    # The five bump PRs closed under this hold re-propose via @dependabot recreate after the cure.
+    open-pull-requests-limit: 0

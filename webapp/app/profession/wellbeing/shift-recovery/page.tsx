@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import WellbeingTabs from "@/components/WellbeingTabs";
+import WellbeingDoorSync from "@/components/WellbeingDoorSync";
 import ShiftRecoveryTool from "@/components/ShiftRecoveryTool";
 
 export const metadata: Metadata = {
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 const FRAMING =
-  "This corner is support and resources, gathered for first responders and the people who love them. It isn’t therapy, diagnosis, or medical advice, and it doesn’t replace any of them. If you are in crisis, call or text 988 (Suicide & Crisis Lifeline, US) or text HOME to 741741 (Crisis Text Line) — free, confidential, 24/7.";
+  "This corner is support and resources, gathered for first responders and the people who love them. It isn’t therapy, diagnosis, or medical advice, and it doesn’t replace any of them. In crisis, call or text 988 (Suicide & Crisis Lifeline, US) — free, confidential, 24/7. You can also text HOME to 741741 (Crisis Text Line).";
 
 export default function ShiftRecoveryPage() {
   return (
@@ -35,6 +36,7 @@ export default function ShiftRecoveryPage() {
         </p>
       </nav>
       <WellbeingTabs />
+      <WellbeingDoorSync />
 
       <section>
         <h1>
@@ -53,8 +55,14 @@ export default function ShiftRecoveryPage() {
       </section>
 
       <section style={{ paddingTop: 0 }}>
-        <div className="card">
-          <h2>The privacy fact, printed plainly</h2>
+        <details className="roomdoor wbdoor" name="wb-shift-recovery" open>
+          <summary>
+            <h2 style={{ margin: 0 }}>The privacy fact, printed plainly</h2>
+            <span className="roomdoor-chevron" aria-hidden="true">
+              ↓
+            </span>
+          </summary>
+          <div className="roomdoor-body">
           <p>
             <b>Everything you type on this page stays on this device.</b> It is saved in this
             browser, on this machine, and nowhere else. It is not sent to The Prevention Desk,
@@ -70,7 +78,8 @@ export default function ShiftRecoveryPage() {
             clear it when you&apos;re done — the next person at that keyboard will find a
             blank planner.
           </p>
-        </div>
+                  </div>
+        </details>
       </section>
 
       <ShiftRecoveryTool />
@@ -95,7 +104,8 @@ export default function ShiftRecoveryPage() {
       <section>
         <p style={{ maxWidth: 680 }}>
           This corner is support and resources — not therapy, diagnosis, or medical advice. In
-          crisis: call or text <b>988</b>, or text <b>HOME to 741741</b>.
+          crisis, call or text <b>988</b> (Suicide &amp; Crisis Lifeline, US) — free, confidential,
+          24/7. You can also text <b>HOME to 741741</b> (Crisis Text Line).
         </p>
       </section>
     </main>

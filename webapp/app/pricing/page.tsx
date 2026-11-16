@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PRODUCTS, isCfiSaleFenced, productBySlug } from "@/lib/products";
+import { ladderRung } from "@/lib/entitlements";
 import CertCover, { coverFor } from "@/components/CertCover";
 import { addressLineFor, includesLineFor, RENT_LINE } from "@/lib/includes-lines";
 import { ALL_ACCESS_PACKET_SLUGS } from "@/lib/library";
@@ -9,7 +10,6 @@ import { bankShortFor, keyingFor } from "@/lib/desk-facts";
 import { SPRINT_SEAT_LINE } from "@/lib/sprint-seat";
 import { TD_MEMBER_SEAT_LINE } from "@/lib/td-member-seat";
 import { READINESS_LIMITS_LINE } from "@/lib/readiness-limits";
-import RefundShortForm from "@/components/RefundShortForm";
 import type { Product, ProductKind } from "@/lib/types";
 import { Suspense } from "react";
 import { connection } from "next/server";
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   title: "Pricing — The Prevention Desk",
   alternates: { canonical: "/pricing" },
   description:
-    "The Prevention Desk's prices: exam-prep packets, bundles, PLUS membership, crew packs, and department plans — founding prices, published ahead of launch for verification.",
+    "The Prevention Desk's prices: exam-prep packets, bundles, PLUS membership, crew packs, and department plans — founding prices.",
 };
 
 /**
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
  * price, this page included. No checkout lives here; the store opens
  * at launch.
  */
-const SECTIONS: { kind: SectionKind; heading: string; note?: string }[] = [
+const SECTIONS: { kind: SectionKind; heading: string; note?: string; door: string }[] = [
   // The packages (Eric's bundle-first structure ruling, seat,
   // Nov 9, 2026, 17:22 PST; build order 17:24 PST): the shelf
   // leads with its packages — one door per track family, one
@@ -41,9 +41,9 @@ const SECTIONS: { kind: SectionKind; heading: string; note?: string }[] = [
   // The kind is the bundles' own: the section filter below
   // admits exactly the package rows (see PACKAGES below), so the
   // bundles section never double-prints them.
-  { kind: "package", heading: "Packages", note: "One package per track — the track's Study Guide and Exam System as one purchase. The singles stand behind each package door, below." },
-  { kind: "bundle", heading: "Bundles", note: "The fixed bundles that span desks — the Track box first, then the Systems Bundle, then the Guides Bundle." },
-  { kind: "packet", heading: "Exam packets" },
+  { kind: "package", heading: "Packages", door: "One package per track — the track's Study Guide and Exam System as one purchase.", note: "One package per track — the track's Study Guide and Exam System as one purchase. The singles stand behind each package door, below." },
+  { kind: "bundle", heading: "Bundles", door: "The fixed bundles that span desks — the Track box first, then the Systems Bundle, then the Guides Bundle.", note: "The fixed bundles that span desks — the Track box first, then the Systems Bundle, then the Guides Bundle." },
+  { kind: "packet", heading: "Exam packets", door: "The Study Guide and the Exam System for every track." },
   // The intro line (Pathway Simplification Items 2–6; the fee
   // ruled Nov 4, 2026 — $29 per track, whole line): the Learn
   // step's teaching line restates here like every shelf price,
@@ -53,9 +53,10 @@ const SECTIONS: { kind: SectionKind; heading: string; note?: string }[] = [
   {
     kind: "intro-line",
     heading: "The intro line",
+    door: "The Learn step, one line per track: every intro class on the track for one $29 fee.",
     note: "The Learn step, one line per track: every intro class on the track for one $29 fee — free inside All-Access and the Training Division membership, and the fee credits in full toward the same track's Study Guide or Exam System.",
   },
-  { kind: "plus_term", heading: "Prevention Desk PLUS", note: "One payment per term — no auto-renewal." },
+  { kind: "plus_term", heading: "Prevention Desk PLUS", door: "One payment per term — no auto-renewal.", note: "One payment per term — no auto-renewal." },
   // B-4 conform (Oct 29, 2026): the Training Division membership
   // restates here — C-1 Form A makes this page the ONE full
   // restatement, and a ruled public offer ($199/yr) absent here
@@ -69,11 +70,12 @@ const SECTIONS: { kind: SectionKind; heading: string; note?: string }[] = [
   {
     kind: "td_membership",
     heading: "Training Division Membership",
+    door: "One payment of $199 for a full year — no auto-renewal.",
     note: "One payment of $199 for a full year — no auto-renewal.",
   },
-  { kind: "crew", heading: "Crew packs" },
-  { kind: "sprint", heading: "Sprint Challenge", note: "Quarterly cohort seats — waitlist." },
-  { kind: "tool", heading: "Tools" },
+  { kind: "crew", heading: "Crew packs", door: "Exam System seats for your crew — one named person per seat, assigned by you." },
+  { kind: "sprint", heading: "Sprint Challenge", door: "Quarterly cohort seats — waitlist.", note: "Quarterly cohort seats — waitlist." },
+  { kind: "tool", heading: "Tools", door: "The Background Packet Builder — a career tool that stands on its own." },
   // Reading Smoke (ruled Oct 31, 2026): the training-module
   // family restates here like every shelf price — the module's
   // one number on its own card, the family's boundary in the
@@ -84,12 +86,13 @@ const SECTIONS: { kind: SectionKind; heading: string; note?: string }[] = [
   {
     kind: "module",
     heading: "Training modules",
+    door: "Interactive trainers — their own family beside the packets; not part of All-Access.",
     note: "Interactive trainers — their own family beside the packets; not part of All-Access.",
   },
   // Pricing Simplification Move 5 (Oct 28, 2026): the Retake Reset
   // gains its card here — its price prints where its buyers can find
   // it, both figures (the card render below carries the owner line).
-  { kind: "retake-reset", heading: "Retake Reset" },
+  { kind: "retake-reset", heading: "Retake Reset", door: "The readout, the diagnosis, and the plan for a packet you already own." },
   // The Gauge (adopted Oct 29, 2026): the $29 diagnostic door per
   // exam track restates here like every shelf price. Its completion
   // rung never prints on this page — the section filter below drops
@@ -99,13 +102,14 @@ const SECTIONS: { kind: SectionKind; heading: string; note?: string }[] = [
   {
     kind: "gauge",
     heading: "The Gauge — a diagnostic door per exam track",
+    door: "Fifty timed questions drawn from the track's live bank, an automated score report mapped to the exam's domains, and the track's study map.",
     note: "Fifty timed questions drawn from the track's live bank, an automated score report mapped to the exam's domains, and the track's study map. Self-serve end to end, no SME time.",
   },
   // The add-on row (the same ruling): Fire Officer I and
   // Driver/Operator stand as individual add-ons BESIDE the
   // packages, never inside them — presented by the custom block
   // below the sections, in this position.
-  { kind: "addon", heading: "Add-ons" },
+  { kind: "addon", heading: "Add-ons", door: "Fire Officer I and Driver/Operator — individual add-ons beside the packages, never inside one." },
 ];
 
 type SectionKind = ProductKind | "package" | "addon";
@@ -200,15 +204,85 @@ function compositionLineFor(p: Product): string | null {
   return `${shortName}: ${p.includes.join(" + ")}, bought together — $${p.price} (separately $${p.list} at today's prices)`;
 }
 
+/**
+ * Hour 297 conform §2 (CD draft + PLI retention verification,
+ * Nov 10, 2026): the family's one "does not buy" line — the
+ * plain-words negative of facts the catalog already states,
+ * printed in the includes line's own size (.fine), seated
+ * directly under the includes line on every card the draft
+ * names. One line per family; the slug sets are the draft's
+ * own, and the packet families key on the slug's packet role
+ * across both code-year editions (`*-guide` / `*-system` and
+ * their `-2024` forms — the owner rungs, `*-guide-upgrade*` and
+ * `*-system-upgrade*`, are not named by the draft and take no
+ * line). Cards the draft does not name return null — the ICC
+ * package door (§3's labelled blank governs it) and the
+ * figure-free doors among them. The gated EMT shirt bundles
+ * carry their line here so it seats the day their gate opens;
+ * today the section filter drops those rows whole. The three
+ * Departments constants are page constants, not catalog rows;
+ * their §2 lines seat in that section's own render below.
+ */
+function doesNotBuyLineFor(p: Product): string | null {
+  const s = p.slug;
+  if (s === "ff1-package" || s === "emt-package")
+    return "Does not buy PLUS or the Training Division membership — this package is the track's two packets, owned outright.";
+  if (s === "hazmat-package")
+    return "Does not buy HazMat Technician today — Technician joins the package when its packet seats; the package sells from that day.";
+  if (s === "guides-bundle" || s === "guides-bundle-2024")
+    return "Does not buy any Exam System — this bundle is the two Guides only.";
+  if (s === "systems-bundle" || s === "systems-bundle-2024")
+    return "Does not buy any Study Guide — this bundle is the two Systems only.";
+  if (s === "career-track" || s === "career-track-2024")
+    return "Does not buy the Firefighter, EMT, or CFI packets — this box is the two inspector desks.";
+  if (s === "all-access")
+    return "Does not buy the training modules (Reading Smoke · Read the Door), department seats, or the Training Division membership.";
+  if (s === "fi2-exam-room-kit" || s === "ff1-exam-room-kit")
+    return "Does not buy All-Access or any other desk — one desk deep.";
+  if (s === "emt-voucher-bundle")
+    return "Does not buy the training modules or PLUS. The voucher prepays NREMT's exam fee — it is the fee, not a result.";
+  if (
+    s === "emt-material-tee-bundle" ||
+    s === "emt-material-crew-bundle" ||
+    s === "emt-full-boat-bundle"
+  )
+    return "Does not buy shipping or a size step — the code covers the garment's shelf price; any step and the shipping are yours at the store checkout.";
+  if (s === "gethired-run-pack")
+    return "Does not buy an exam packet — this is a career tool. The token's review is the Automated rubric review, not a person's read.";
+  if (s === "background-packet-builder")
+    return "Does not buy an exam packet — this is a career tool.";
+  if (s === "sprint")
+    return "Does not buy a packet, and no 1:1 review — the Sprint is self-serve whole.";
+  if (s === "retake-reset")
+    return "Does not buy a packet — the Reset serves a packet you already own: the readout, the diagnosis, the plan, the drills.";
+  if (p.kind === "packet" && /-guide(-2024)?$/.test(s))
+    return "Does not buy the Exam System — the question bank, the practice exams, and readiness verdict are the System's.";
+  if (p.kind === "packet" && /-system(-2024)?$/.test(s))
+    return "Does not buy the Study Guide — the domain-by-domain teaching text and flashcards are the Guide's.";
+  if (p.kind === "intro-line")
+    return "Does not buy the Guide or the System — this is the track's teaching line only; its fee credits toward them in full.";
+  if (p.kind === "plus_term")
+    return "Does not buy any packet outright — PLUS is access for the term, and when the term ends, the access ends.";
+  if (p.kind === "td_membership")
+    return "Does not buy any exam packet — packets live on the ladder, not inside this membership.";
+  if (p.kind === "crew")
+    return "Does not buy a seat for anyone off the roster — one named person per seat, assigned by you.";
+  if (p.kind === "module")
+    return "Does not buy a packet or a certification — this is a trainer, yours outright.";
+  if (p.kind === "gauge")
+    return "Does not buy the study packet or the completion rung — the Gauge is the diagnostic only.";
+  return null;
+}
+
 
 /** The shelf's package rows, by slug (Eric's structure ruling,
  *  Nov 9, 2026): the priced packages print as cards in the
  *  Packages section; the ICC and HazMat packages print as doors
  *  in the same section. Eric's price tap landed Nov 9, 2026,
  *  17:26 PST — $249 each — filled Nov 10, 2026: the ICC row
- *  stands ungated at $249 in the catalog (its priced card joins
- *  /store/bundles at the serving of this build; its door here
- *  stays figure-free until then), and the HazMat row carries
+ *  stands ungated at $249 in the catalog (its door here prints
+ *  the figure from the catalog at print time — completeness
+ *  conform, Nov 11, 2026), and the HazMat row carries
  *  $249 under its gate still — the Technician condition — with
  *  its door printing the figure and Technician named as
  *  included when it seats (lib/products.ts). */
@@ -218,6 +292,21 @@ const PACKAGES: { slug: string; slot?: boolean; href?: string }[] = [
   { slug: "icc-package", slot: true, href: "/store/bundles" },
   { slug: "hazmat-package", slot: true, href: "/cert/hazmat" },
 ];
+
+/**
+ * Move 2's exclusion, keyed on the rung ROLE (filter-form cure,
+ * Nov 11, 2026): a product is an owner rung when its slug's
+ * edition-free base form stands in the entitlements ladder
+ * (LADDER_RUNGS, read through ladderRung — the single statement
+ * the buy and grant fences read). The 2024 twins end in
+ * "-2024", not "upgrade", so the old suffix test let
+ * fi1-system-upgrade-2024, fi2-system-upgrade-2024, and
+ * fi2-guide-upgrade-2024 print on this public face; keying on
+ * the role catches every edition year by construction.
+ */
+function isOwnerRung(p: Product): boolean {
+  return ladderRung(p.slug.replace(/-\d{4}$/, "")) !== null;
+}
 
 function PricingPageFace() {
   // SS-012 (Nov 4, 2026): the first card on this face whose
@@ -229,7 +318,7 @@ function PricingPageFace() {
   // verdict's first mention (QA placement census, Nov 4, 2026).
   const firstStatingSlug = SECTIONS.flatMap(({ kind }) =>
     PRODUCTS.filter(
-      (p) => p.kind === kind && !p.slug.endsWith("upgrade") && !p.gated,
+      (p) => p.kind === kind && !isOwnerRung(p) && !p.gated,
     ),
   ).find(
     (p) =>
@@ -243,8 +332,8 @@ function PricingPageFace() {
         <h1>Prices, published straight.</h1>
         <p className="lede" style={{ maxWidth: 680 }}>
           Firefighter, EMT, and Fire Inspector exam prep — original questions, cited to
-          the standard, reviewed by working professionals. The store opens at launch;
-          this page publishes the prices ahead of it.
+          the standard, reviewed by working professionals. The store is open. Every
+          price the Desk charges stands on this page.
         </p>
         <p style={{ maxWidth: 680, marginTop: 14, marginBottom: 0 }}>
           <b>First-Due Pricing</b>
@@ -259,7 +348,38 @@ function PricingPageFace() {
           <Link href="/legal#terms">Founding prices stand — the terms live in Legal →</Link>
         </p>
       </section>
-      {SECTIONS.map(({ kind, heading, note: sectionNote }) => {
+      {/* THE COST CONTRAST (seated Nov 15, 2026 by the homepage
+          redesign build — HB-1: the homepage's cost-contrast
+          figures move behind the Pricing Door and stand retained
+          HERE, every figure in its own cell with its payer named,
+          under PLI's conformed fact-retention baseline. The copy
+          is the homepage cost strip's own, moved whole — the
+          strip's figures are labeled components only: no sum, no
+          total, nothing composed. $320 + $104 are third-party
+          fees, never Desk prices.) */}
+      <section aria-label="The cost contrast">
+        <p className="eyebrow" style={{ margin: "0 0 6px" }}>The cost contrast</p>
+        <h2 style={{ fontSize: "1.3rem", margin: "0 0 10px" }}>Failing costs more than prep</h2>
+        <p style={{ margin: 0, maxWidth: "760px" }}>
+          One failed attempt at ICC Fire Inspector II pays the Exam 67 fee again:{" "}
+          <b>$320 — paid to ICC</b>.
+        </p>
+        <p style={{ margin: "10px 0 0", maxWidth: "760px" }}>
+          The Desk&apos;s Guides are <b>$59 once</b> — yours permanently. No monthly bill,
+          ever.
+        </p>
+        <p style={{ margin: "10px 0 0", maxWidth: "760px" }}>
+          Pocket Prep premium runs <b>$15.99 a month</b>, every month — the competitor
+          figure from the Desk&apos;s teardown.
+        </p>
+        <p style={{ margin: "10px 0 0", maxWidth: "760px" }}>
+          Studying for the EMT exam instead? A failed NREMT attempt pays the application
+          fee again: <b>$104 — paid to NREMT</b>.
+        </p>
+      </section>
+      <section className="shelfmenu" style={{ paddingTop: 10 }}>
+        <div className="shelfgrid">
+      {SECTIONS.map(({ kind, heading, note: sectionNote, door }) => {
         // Hour 297 conform §2: the exam-fee truth is the packets'
         // shared ground and prints in the Exam packets section note
         // instead of per card; the EMT voucher bundle's card states
@@ -270,9 +390,13 @@ function PricingPageFace() {
               "Prep is what the Desk sells — your exam itself is booked and paid with your testing authority, separately, always."
             : sectionNote;
         // Pricing Simplification Move 2 (Oct 28, 2026): owner-ladder
-        // SKUs (the *-system-upgrade rungs + fi2-guide-upgrade — every
-        // ladder slug ends in "upgrade") never print on this public
-        // page; ladder prices live on owner surfaces only.
+        // SKUs never print on this public page; ladder prices live
+        // on owner surfaces only. The filter keys on the rung ROLE
+        // (isOwnerRung above: LADDER_RUNGS membership, read on the
+        // slug's edition-free base form) — not on the slug's ending:
+        // the 2024 twins end in "-2024", not "upgrade", and the old
+        // suffix test let three of them print here (filter-form
+        // cure, Nov 11, 2026).
         // Ladder-confusion conform (Oct 29, 2026): gated rows render
         // NOWHERE until their launch gate opens (the catalog's own
         // posture — productsForCert, /products, and the library all
@@ -289,22 +413,68 @@ function PricingPageFace() {
               : PRODUCTS.filter(
                   (p) =>
                     p.kind === kind &&
-                    !p.slug.endsWith("upgrade") &&
+                    !isOwnerRung(p) &&
                     !p.gated &&
                     !PACKAGES.some((d) => d.slug === p.slug),
                 );
         if (items.length === 0 && kind !== "package" && kind !== "addon")
           return null;
+        // Doors, Not Scrolls conform (Nov 12, 2026 — CD's pattern
+        // instrument, Part I; QA Census Tranche 2 row 1): the face
+        // is a MENU of section doors — headline · one-line promise
+        // (the section's `door` line) · ONE state chip · chevron —
+        // and each section's full restatement (its note, its
+        // section-head checkout line, and every card, whole) lives
+        // behind its door. The chip is the section's decision
+        // figure, COMPUTED at print time from the same rendered
+        // set the door holds (the Packages door's set includes the
+        // All-Access top box and the two price-slot doors, which
+        // render inside it), so the face's figures can never drift
+        // from the catalog of record. The Add-ons door carries no
+        // figure — its prices stand on the desks, by the ruling
+        // that seats them there — so its chip counts its desks.
+        // Accordion discipline is the native named-<details>
+        // group: one door open at a time.
+        const doorPrices =
+          kind === "package"
+            ? [
+                ...items.map((p) => p.price),
+                ...PRODUCTS.filter((p) => p.slug === "all-access").map(
+                  (p) => p.price,
+                ),
+                ...PACKAGES.filter((d) => d.slot)
+                  .map((d) => PRODUCTS.find((p) => p.slug === d.slug)?.price)
+                  .filter((n): n is number => typeof n === "number"),
+              ]
+            : items.map((p) => p.price);
+        const chip =
+          kind === "addon"
+            ? "2 desks"
+            : doorPrices.length > 0
+              ? (() => {
+                  const lo = Math.min(...doorPrices);
+                  const hi = Math.max(...doorPrices);
+                  return lo === hi ? `$${lo}` : `$${lo}–$${hi}`;
+                })()
+              : null;
         return (
-          <section key={kind} style={{ paddingTop: 0 }}>
-            <h2>{heading}</h2>
+            <details key={kind} className="shelfdoor" name="pricing-shelf">
+              <summary className="shelfdoor-face">
+                <span className="shelfdoor-main">
+                  <h2>{heading}</h2>
+                  <span className="shelfdoor-line">{door}</span>
+                </span>
+                {chip && <span className="shelfdoor-chip">{chip}</span>}
+                <span className="shelfdoor-chev" aria-hidden="true" />
+              </summary>
+              <div className="shelfdoor-body">
             {note && <p style={{ color: "var(--slate)" }}>{note}</p>}
             {/* Audit-wave cure, finding #5(iii) (CD draft §2,
                 PLI-verified): the checkout door line prints ONCE
                 PER SECTION HEAD, here at the head — never per
                 card. */}
             <p className="fine">
-              <Link href="/checkout">Checkout opens at launch →</Link>
+              <Link href="/checkout">Checkout →</Link>
             </p>
             <div className="cards">
               {(kind === "bundle"
@@ -372,12 +542,13 @@ function PricingPageFace() {
                       §1 the refund component seats directly under the
                       price on every priced card — the component itself,
                       never a copy of its string — and §2 the family's
-                      one "does not buy" line seats in the includes'
-                      own size, directly under the includes line below.
-                      CFI fenced cards take neither (no price prints). */}
-                  {!isCfiSaleFenced(p) && (
-                    <RefundShortForm style={{ marginTop: 6 }} />
-                  )}
+                      one "does not buy" line (doesNotBuyLineFor) seats
+                      in the includes' own size, directly under the
+                      includes line below. The hand-built blocks on
+                      this face (the All-Access top box, the package
+                      doors, the Departments constants) carry the same
+                      seats in their own renders. CFI fenced cards
+                      take neither (no price prints). */}
                   {p.slug === "retake-reset" && (
                     /* Move 5: the owner figure prints as decomposition
                        only — the $29 is what the owner's price IS
@@ -416,6 +587,14 @@ function PricingPageFace() {
                       source the checkout control restates). */}
                   {includesLineFor(p.slug) && (
                     <p className="fine">{includesLineFor(p.slug)}</p>
+                  )}
+                  {/* Hour 297 conform §2 (built Nov 11, 2026):
+                      the family's "does not buy" line, in the
+                      includes line's own size, directly under it.
+                      Fenced cards take no line — no purchase
+                      exists there to bound. */}
+                  {doesNotBuyLineFor(p) && !isCfiSaleFenced(p) && (
+                    <p className="fine">{doesNotBuyLineFor(p)}</p>
                   )}
                   {/* The pathway address line (Pathway
                       Simplification, Nov 4, 2026 — Q-C): a second
@@ -564,11 +743,21 @@ function PricingPageFace() {
                   <article key={p.slug} className="card">
                     <h3 style={{ fontSize: "1.02rem" }}>{p.name}</h3>
                     <div className="price">{`$${p.price}`}</div>
+                    {/* Hour 297 §1 + §2 seats (built Nov 11, 2026),
+                        as on every priced card: the refund component
+                        under the price, the family's "does not buy"
+                        line under the includes line. The Bundles
+                        section prints this same card through the
+                        generic renderer, which carries both seats
+                        there. */}
                     {compositionLineFor(p) && (
                       <p className="fine">{compositionLineFor(p)}</p>
                     )}
                     {includesLineFor(p.slug) && (
                       <p className="fine">{includesLineFor(p.slug)}</p>
+                    )}
+                    {doesNotBuyLineFor(p) && (
+                      <p className="fine">{doesNotBuyLineFor(p)}</p>
                     )}
                     {addressLineFor(p.slug) && (
                       <p className="fine">{addressLineFor(p.slug)}</p>
@@ -585,27 +774,43 @@ function PricingPageFace() {
                     door prints its figure below — the package
                     sells when the HazMat Technician packet seats,
                     and its door names Technician as included for
-                    that day. The ICC package's $249 stands on its
-                    catalog row, which joins /store/bundles when
-                    the composition carrying this build fires; its
-                    door here stays figure-free until that serving,
-                    so no printed figure ever precedes the shelf
-                    it points at. */}
+                    that day. The ICC door prints its figure the
+                    same way (completeness conform, Nov 11, 2026 —
+                    QA's first-hand pin + PLI's Step 12 grade: the
+                    figure of record stood on the catalog row
+                    while the door printed none; a completeness
+                    conform, not a price act — the figure resolves
+                    from lib/products.ts at print time, like every
+                    figure on this face). Hour 297 seats (built
+                    Nov 11, 2026): §3's ICC label — "Price settled —
+                    it prints here when the package joins the bundles
+                    shelf" — is DISCHARGED by the state above: the
+                    label existed to fill an empty price seat
+                    honestly, the seat now carries the figure
+                    itself, and printing the label beside it would
+                    state a falsehood — so the label does not seat.
+                    Both doors carry §1's refund seat (each prints
+                    a figure), and the HazMat door carries its §2
+                    line under its includes list; the ICC door
+                    carries no §2 line — the draft names none for
+                    it. §3's Fire Officer I label seats on the
+                    add-on door below. */}
                 {PACKAGES.filter((d) => d.slot).map((d) => {
                   const p = PRODUCTS.find((x) => x.slug === d.slug);
                   if (!p) return null;
                   return (
                     <article key={p.slug} className="card">
                       <h3 style={{ fontSize: "1.02rem" }}>{p.name}</h3>
-                      {p.slug === "hazmat-package" && (
-                        <div className="price">{`$${p.price}`}</div>
-                      )}
+                      <div className="price">{`$${p.price}`}</div>
                       <p className="oneline">{p.blurb}</p>
                       <ul className="includes">
                         {p.includes.map((i) => (
                           <li key={i}>{i}</li>
                         ))}
                       </ul>
+                      {doesNotBuyLineFor(p) && (
+                        <p className="fine">{doesNotBuyLineFor(p)}</p>
+                      )}
                       <p style={{ marginTop: 12 }}>
                         <Link className="gbtn" href={d.href ?? "/pricing"}>
                           Open the package door →
@@ -629,7 +834,7 @@ function PricingPageFace() {
                   <h3 style={{ fontSize: "1.02rem" }}>Fire Officer I</h3>
                   <p className="oneline">
                     The officer-development desk — an individual add-on beside the
-                    packages, never inside one.
+                    packages, never inside one. Its prices stand on the Fire Officer I desk.
                   </p>
                   <p style={{ marginTop: 12 }}>
                     <Link className="gbtn" href="/cert/fire-officer-1">
@@ -652,16 +857,36 @@ function PricingPageFace() {
                 </article>
               </>
             )}
-          </section>
+              </div>
+            </details>
         );
       })}
-      <section style={{ paddingTop: 0 }}>
-        <h2>Departments</h2>
+        <details className="shelfdoor" name="pricing-shelf">
+          <summary className="shelfdoor-face">
+            <span className="shelfdoor-main">
+              <h2>Departments</h2>
+              <span className="shelfdoor-line">
+                The Bureau Plan, the Class Pass, and the Facilitated Cohort —
+                department offers, published ahead under the readiness hold.
+              </span>
+            </span>
+            <span className="shelfdoor-chip">$119/seat/yr</span>
+            <span className="shelfdoor-chev" aria-hidden="true" />
+          </summary>
+          <div className="shelfdoor-body">
         <div className="cards">
           <article className="card">
             <h3 style={{ fontSize: "1.02rem" }}>Bureau Plan</h3>
             <div className="price">{"$119"}</div>
             <p className="fine">per seat, per year (25+ seats: $99 per seat)</p>
+            {/* Hour 297 §1 + §2 seats for the three Departments
+                constants (built Nov 11, 2026 — the draft names the
+                three constants among §1's seats and gives each a
+                §2 line): the refund component under each price,
+                the family's "does not buy" line under each
+                includes text. The section's full print of the
+                short form below the cards stands — the per-card
+                seats are the conform's addition, not a move. */}
             {/* Move 4: the two department cards are page constants,
                 not catalog rows; their includes lines are sourced
                 from the plans' own face (/departments). */}
@@ -670,6 +895,9 @@ function PricingPageFace() {
               ahead under the readiness hold, and a cohort report follows weekly.
               Seats start at first sign-in.{" "}
               <a href="#after-you-buy">How seats activate →</a>
+            </p>
+            <p className="fine">
+              Does not buy individual packets — seats only, one Exam System seat per name on the roster.
             </p>
           </article>
           <article className="card">
@@ -680,6 +908,9 @@ function PricingPageFace() {
               Includes per-head EMT Guide access for an academy cohort — one roster, one
               invoice. Published ahead under the same readiness hold: offered to
               departments when the hold lifts.
+            </p>
+            <p className="fine">
+              Does not buy the Exam System — per-head EMT Guide access for the cohort only.
             </p>
           </article>
           <article className="card">
@@ -697,14 +928,17 @@ function PricingPageFace() {
               table — the Desk runs the session with your crew. Arranged with the Desk
               and issued by the Desk.
             </p>
+            <p className="fine">
+              Does not buy seats or packets — one facilitated session for one cohort, at your table.
+            </p>
           </article>
         </div>
-        <RefundShortForm style={{ maxWidth: 680, marginTop: 16 }} />
         <p style={{ maxWidth: 680, marginTop: 8 }}>
           The <Link href="/legal#terms">Terms of Use</Link> and{" "}
           <Link href="/legal#privacy">Privacy</Link> are published alongside it.
         </p>
-      </section>
+          </div>
+        </details>
       {/* SS-016 (Pin 5, Nov 4, 2026): the after-purchase path,
           stated whole in one place. Every limb is a fragment the
           estate already serves, gathered — the library is where
@@ -719,8 +953,17 @@ function PricingPageFace() {
           this page's own term note and the extension promise
           printed above. Nothing here promises a mechanic the
           estate does not already state. */}
-      <section id="after-you-buy" style={{ paddingTop: 0 }}>
-        <h2>After you buy</h2>
+        <details id="after-you-buy" className="shelfdoor" name="pricing-shelf">
+          <summary className="shelfdoor-face">
+            <span className="shelfdoor-main">
+              <h2>After you buy</h2>
+              <span className="shelfdoor-line">
+                Where what you buy lands, and when its seats start.
+              </span>
+            </span>
+            <span className="shelfdoor-chev" aria-hidden="true" />
+          </summary>
+          <div className="shelfdoor-body">
         <p style={{ maxWidth: 680 }}>
           What you buy lands in your account library — every packet, bundle, and
           tool opens there. The EMT exam voucher is delivered to your library and
@@ -731,6 +974,9 @@ function PricingPageFace() {
           one payment per term with no
           auto-renewal, and the pass-or-extend promise above governs its terms.
         </p>
+          </div>
+        </details>
+        </div>
       </section>
       {/* Contextual store door (Digital Store build, Nov 2, 2026):
           this page is the price restatement; a reader who would

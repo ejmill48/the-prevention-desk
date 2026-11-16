@@ -22,7 +22,7 @@ export const metadata: Metadata = {
  */
 export default function Page() {
   return (
-    <section>
+    <section className="mbr">
       <Suspense fallback={<p className="lede">Hold on — checking your access…</p>}>
         <Gate />
       </Suspense>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import WellbeingTabs from "@/components/WellbeingTabs";
+import WellbeingDoorSync from "@/components/WellbeingDoorSync";
 import GroundingTool from "@/components/GroundingTool";
 import PrintButton from "@/components/PrintButton";
 
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 const FRAMING =
-  "This corner is support and resources, gathered for first responders and the people who love them. It isn’t therapy, diagnosis, or medical advice, and it doesn’t replace any of them. If you are in crisis, call or text 988 (Suicide & Crisis Lifeline, US) or text HOME to 741741 (Crisis Text Line) — free, confidential, 24/7.";
+  "This corner is support and resources, gathered for first responders and the people who love them. It isn’t therapy, diagnosis, or medical advice, and it doesn’t replace any of them. In crisis, call or text 988 (Suicide & Crisis Lifeline, US) — free, confidential, 24/7. You can also text HOME to 741741 (Crisis Text Line).";
 
 export default function GroundingPage() {
   return (
@@ -36,6 +37,7 @@ export default function GroundingPage() {
         </p>
       </nav>
       <WellbeingTabs />
+      <WellbeingDoorSync />
 
       <section>
         <h1>
@@ -53,15 +55,22 @@ export default function GroundingPage() {
       </section>
 
       <section style={{ paddingTop: 0 }}>
-        <div className="card">
-          <h2>Nothing to save, nothing sent</h2>
+        <details className="roomdoor wbdoor" name="wb-grounding" open>
+          <summary>
+            <h2 style={{ margin: 0 }}>Nothing to save, nothing sent</h2>
+            <span className="roomdoor-chevron" aria-hidden="true">
+              ↓
+            </span>
+          </summary>
+          <div className="roomdoor-body">
           <p>
             <b>This exercise keeps nothing.</b> There is nothing to type, no record is made,
             nothing is stored on this device, and nothing here is measured by any analytics.
             Close the page and it is exactly as you found it. Print below if you want the
             exercise on paper.
           </p>
-        </div>
+                  </div>
+        </details>
       </section>
 
       <GroundingTool />
@@ -70,11 +79,11 @@ export default function GroundingPage() {
         <div className="card">
           <h2>If it gets bad</h2>
           <p className="crisis-num" style={{ fontSize: "1.1rem" }}>
-            <b>988 Suicide &amp; Crisis Lifeline</b> — call or text{" "}
+            In crisis, call or text{" "}
             <b>
               <a href="tel:988">988</a>
-            </b>
-            , free, confidential, 24/7. <b>Crisis Text Line</b> — text{" "}
+            </b>{" "}
+            (Suicide &amp; Crisis Lifeline, US) — free, confidential, 24/7. <b>Crisis Text Line</b> — text{" "}
             <b>
               <a href="sms:741741">HOME to 741741</a>
             </b>
@@ -117,7 +126,8 @@ export default function GroundingPage() {
       <section>
         <p style={{ maxWidth: 680 }}>
           This corner is support and resources — not therapy, diagnosis, or medical advice. In
-          crisis: call or text <b>988</b>, or text <b>HOME to 741741</b>.
+          crisis, call or text <b>988</b> (Suicide &amp; Crisis Lifeline, US) — free, confidential,
+          24/7. You can also text <b>HOME to 741741</b> (Crisis Text Line).
         </p>
       </section>
     </main>

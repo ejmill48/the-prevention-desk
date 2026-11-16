@@ -32,7 +32,7 @@ export const metadata: Metadata = {
  */
 export default function PostersPage() {
   return (
-    <section>
+    <section className="mbr">
       <p className="eyebrow">Library · Free for members</p>
       <h1 style={{ fontSize: "2.4rem", marginBottom: 10 }}>Big Numbers Posters — free for members</h1>
       <p className="lede" style={{ maxWidth: 680, marginBottom: 18 }}>

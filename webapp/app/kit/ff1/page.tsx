@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import BuyButton from "@/components/BuyButton";
-import RefundShortForm from "@/components/RefundShortForm";
 import DoorRow from "@/components/DoorRow";
 import CertCover from "@/components/CertCover";
 import { productBySlug } from "@/lib/products";
@@ -377,7 +376,6 @@ export default function KitFf1Page() {
           <div style={{ marginTop: 12 }}>
             <BuyButton product={kit} />
           </div>
-          <RefundShortForm style={{ color: "var(--slate)", fontSize: 14 }} />
           <p className="cite" style={{ marginTop: 12 }}>
             <b>Licensed to you alone.</b> Your purchase is for one person&apos;s study — it lands
           in your account library for online study only. No downloads, no sharing, no shared

@@ -17,7 +17,11 @@ export const metadata: Metadata = {
  */
 export default async function ResetPasswordPage() {
   await connection();
-  return <ResetPasswordForm />;
+  return (
+    <div className="mbr">
+      <ResetPasswordForm />
+    </div>
+  );
 }
 
 // Cache Components: this route renders fully at request time

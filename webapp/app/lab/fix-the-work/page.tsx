@@ -34,10 +34,13 @@ export const metadata: Metadata = {
 };
 
 export default function FixTheWorkPage() {
-  // LAUNCH STATE (Gate-Off Readiness Ledger, Oct 26, 2026; census item 20):
-  // this game's content awaits Eric's accuracy pass. Removing "fix-the-work"
-  // from LAUNCH_HIDDEN_LAB (lib/launch-state.ts) restores the playable
-  // game below the day the pass lands.
+  // LAUNCH STATE (Gate-Off Readiness Ledger, Oct 26, 2026; census item 20;
+  // RE-LISTED Nov 11, 2026 — GATE IN THE FOLD, seat ruling over the Door
+  // Completeness Audit, after the Nov 7, 2026 unhide): the served pool is
+  // the synthetic test instrument only, and a synthetic-only pool does
+  // not serve in the core. Removing "fix-the-work" from LAUNCH_HIDDEN_LAB
+  // (lib/launch-state.ts) restores the playable game below the day
+  // Division's real content pool seats and passes the accuracy review.
   // PRESENCE CURE (QA batch-2, Oct 29, 2026): while the game is listed,
   // its route renders this honest face — the game named, its
   // accuracy-review state stated, doors out — instead of the generic
@@ -49,23 +52,8 @@ export default function FixTheWorkPage() {
       <section>
         <p className="qotd-domain">Training Lab · Fix the Work</p>
         <h1 style={{ fontSize: "2.2rem", margin: "8px 0 10px" }}>🔧 Fix the Work</h1>
-        <p className="lede" style={{ maxWidth: 720 }}>
-          A fictional classmate hands in a fully worked multi-step chain with
-          errors planted in it. Your job: find the bad step, name the kind of
-          error, repair the chain, and watch it re-resolve.
-        </p>
         <p style={{ maxWidth: 720, color: "var(--slate)" }}>
-          Fix the Work stands in the Lab room — its chains run the Desk&apos;s
-          worked procedures: egress, maximum allowable quantities,
-          pump-discharge pressure.
-        </p>
-        <p style={{ maxWidth: 720, color: "var(--slate)" }}>
-          <strong>Still completing — in accuracy review.</strong> The game is
-          built; its real chains are held while the worked-correct examples
-          they build on are finished (the Watch Me First scripts) and each
-          chain batch passes the Desk&apos;s accuracy review. This route
-          opens as the playable game when the chains pass — until then this
-          face, not a play button, is its honest state.
+          <strong>Still completing — opens when its real chains seat and pass the Desk&apos;s accuracy review.</strong>
         </p>
         <DoorRow
           label="From here"

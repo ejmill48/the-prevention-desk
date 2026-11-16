@@ -63,26 +63,8 @@ export default function RookieHosePage() {
       <section>
         <p className="qotd-domain">Training Lab · Rookie Line — Hose</p>
         <h1 style={{ fontSize: "2.2rem", margin: "8px 0 10px" }}>Rookie Line — Hose Drill and Recall Pack</h1>
-        <p className="lede" style={{ maxWidth: 720 }}>
-          Hose and streams, learned the rookie way: the stream card first,
-          then a recall run, then the drill layer — application, placement
-          geometry, and a safety beat that scores on its own. Every run
-          reads against the First-Year Mark, the end-of-first-year line
-          for the pack.
-        </p>
         <p style={{ maxWidth: 720, color: "var(--slate)" }}>
-          The Hose pack stands on the Firefighter I pathway&apos;s hose,
-          water supply and fire streams family — the lays, the appliances,
-          and the physics the nozzle team lives by.
-        </p>
-        <p style={{ maxWidth: 720, color: "var(--slate)" }}>
-          <strong>Built — behind the Lab&apos;s accuracy gate.</strong> The
-          pack is built whole and its verification chain has landed: the
-          Desk&apos;s check sustained its census and keys, and its
-          presentation conform stands re-verified. Its door opens when its
-          serving release carries it, because the Desk ships finished
-          rooms, not placeholders. Until then this face, not a play button,
-          is its honest state.
+          <strong>Built and passed — opens when its serving release carries it.</strong>
         </p>
         <DoorRow
           label="From here"

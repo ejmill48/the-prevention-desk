@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function ReviewsPage() {
   return (
-    <section>
+    <section className="cnt">
       <p className="qotd-domain">The First Seven · Reviews</p>
       <h1 style={{ fontSize: "2.2rem", margin: "8px 0 10px" }}>First reviews, whole and unedited</h1>
       <Suspense fallback={<p>Loading the reviews…</p>}>

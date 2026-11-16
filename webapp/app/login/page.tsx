@@ -25,7 +25,11 @@ export const metadata: Metadata = {
  */
 export default async function LoginPage() {
   await connection();
-  return <LoginForm />;
+  return (
+    <div className="mbr">
+      <LoginForm />
+    </div>
+  );
 }
 
 // Cache Components: this route renders fully at request time

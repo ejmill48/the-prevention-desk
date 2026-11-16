@@ -44,10 +44,10 @@ export default function InboxPage() {
 
   useEffect(() => { if (user) void load(); }, [user, load]);
 
-  if (!ready) return (<section><h1>📬 Desk Inbox</h1><p className="lede">Stand by — loading your account…</p></section>);
+  if (!ready) return (<section className="mbr"><h1>📬 Desk Inbox</h1><p className="lede">Stand by — loading your account…</p></section>);
   if (!user) {
     return (
-      <section><div className="form-card"><h1>📬 Desk Inbox</h1>
+      <section className="mbr"><div className="form-card"><h1>📬 Desk Inbox</h1>
         <p className="lede" style={{ fontSize: "1.02rem" }}>Your letters live in your private account. Log in to read them.</p>
         <p style={{ marginTop: 18 }}><Link className="btn" href="/login">Log in</Link></p></div></section>
     );
@@ -66,7 +66,7 @@ export default function InboxPage() {
   const open = letters.find((l) => l.id === openId) ?? null;
 
   return (
-    <>
+    <div className="mbr">
       <nav aria-label="Breadcrumb"><p style={{ color: "var(--slate)", fontSize: ".9rem" }}>
         <Link href="/profile">My Career</Link> › <span aria-current="page">Desk Inbox</span></p></nav>
       <section>
@@ -114,6 +114,6 @@ export default function InboxPage() {
           </div>
         </section>
       )}
-    </>
+    </div>
   );
 }

@@ -61,7 +61,6 @@ export default async function JuniorFireAcademyPage({
       <Suspense fallback={<p>Loading…</p>}>
         <ConsentFlow manageToken={typeof manage === "string" && manage.length > 0 ? manage : null} />
       </Suspense>
-      <p className="crisis-num" style={{ fontSize: "1.15rem" }}><b>988 Suicide &amp; Crisis Lifeline</b> — call or text <b><a href="tel:988">988</a></b>, or chat at 988lifeline.org. Free, confidential, 24/7.</p>
     </section>
   );
 }

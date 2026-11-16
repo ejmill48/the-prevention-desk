@@ -61,7 +61,7 @@ function ClaimBlock({ claim }: { claim: SourceClaim }) {
 
 export default function DumpVsDeskPage() {
   return (
-    <>
+    <div className="cnt">
       <section>
         <p className="qotd-domain">Proof, not pitch · Dumps vs. the Desk</p>
         <h1 style={{ fontSize: "2.4rem", margin: "8px 0 10px" }}>
@@ -171,6 +171,6 @@ export default function DumpVsDeskPage() {
           </Link>
         </p>
       </section>
-    </>
+    </div>
   );
 }

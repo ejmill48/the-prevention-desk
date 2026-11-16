@@ -13,7 +13,6 @@ import { READINESS_LIMITS_LINE } from "@/lib/readiness-limits";
 import { isCfiSaleFenced, money, productsForCert } from "@/lib/products";
 import { RESET_PRICE_LINE } from "@/lib/second-attempt";
 import ProfileDoorLink from "@/components/ProfileDoorLink";
-import RefundShortForm from "@/components/RefundShortForm";
 import QotdSection, { QotdFallback } from "@/components/QotdSection";
 import BuyButton from "@/components/BuyButton";
 import LadderGateServer from "@/components/LadderGateServer";
@@ -30,10 +29,11 @@ import BookExam from "@/components/BookExam";
 import Practicals from "@/components/Practicals";
 import DoorRow from "@/components/DoorRow";
 import PreTestSpot from "@/components/PreTestSpot";
-import { ScenicBand } from "@/components/ScenicBand";
+import StepFaces from "@/components/StepFaces";
 import JoinFreeBand from "@/components/JoinFreeBand";
 import NextPath from "@/components/NextPath";
 import CertCover, { coverFor } from "@/components/CertCover";
+import CertHeadMark from "@/components/CertHeadMark";
 import TrackCoin from "@/components/TrackCoin";
 import TrackBand from "@/components/TrackBand";
 import PathwayDevice from "@/components/PathwayDevice";
@@ -131,15 +131,57 @@ const PATHWAY_DOORS: Partial<Record<string, PathwayDoor[]>> = {
   ],
   fi1: [
     { name: '🎓 Intro 3 — Reading Buildings', line: 'Step 0 of the inspector direction', href: '/cert/fi1/intro-3' },
+    /* The egress lesson door (Nov 14, 2026): "Measuring the
+       Means of Egress" — this desk's field-measurement lesson,
+       seated with the General Provisions cluster its bank
+       items examine (Division's FI-I lesson spec). It seats
+       here, directly behind the ladder's Step 0 entry, in the
+       pathway's order. */
+    { name: '📏 Measuring the Means of Egress', line: 'The egress lesson: corridor, door and stair widths and the egress distances, measured in the field against the Chapter 10 limits', href: '/cert/fi1/means-of-egress' },
+    /* Class C-10 cross-doors (Nov 12, 2026): the first class
+       keyed onto the inspector ladder (Division's catalogue
+       keying, PLI sustained whole) doors from all three
+       inspector desks in pathway order, this desk first.
+       Each desk's line states the keying's relation to
+       that ladder in the keying's own grades — no line
+       claims coverage the grades do not carry: this desk
+       holds supporting keys only. */
+    { name: 'Class C-10 — ESS and Lithium-Ion Response', line: 'The ESS class — keyed onto this desk&apos;s ladder with supporting keys on its regulated-materials and administration ground', href: '/bureau/training-officer/class-c-10' },
+  ],
+  /* F2 Pathways cure (Nov 11, 2026): the FI-II desk carried NO
+     pathway entry at all — its "The pathway" heading stood over
+     nothing (QA's Completeness Census: "lesson media ABSENT").
+     The two entries seated here are the desk's own existing
+     stock in path order: the inspector direction's Step 0 (the
+     ladder's entry, cross-doored exactly as the FF-I desk
+     cross-doors it) and the 2021 IBC Module — this desk's
+     second book, doored from its practice home; its line is the
+     study plan's own graded statement of the module's share.
+     No FI-II class layer exists in the class catalogue to seat;
+     that gap is named in the build record, not papered here. */
+  fi2: [
+    { name: '🎓 Intro 3 — Reading Buildings', line: 'Step 0 of the inspector direction', href: '/cert/fi1/intro-3' },
+    { name: '📘 The 2021 IBC Module', line: 'The second book of Exam 67 — about a quarter of the exam is sourced from the 2021 IBC, and the study plan works it across the whole tour', href: '/practice/fi2/ibc' },
+    { name: 'Class C-10 — ESS and Lithium-Ion Response', line: 'The ESS class — its planning lesson lands direct on this desk&apos;s regulated-materials ground, and its keys stand across the ladder on its face', href: '/bureau/training-officer/class-c-10' },
   ],
   cfi: [
     { name: '🎓 Intro 4 — The Certified Fire Inspector', line: 'Step 0 of the CFI track', href: '/cert/cfi/intro-4' },
+    { name: 'Class C-10 — ESS and Lithium-Ion Response', line: 'The ESS class — two of its lessons land direct on this track: plans review, and the damaged-battery quarantine in field inspection', href: '/bureau/training-officer/class-c-10' },
   ],
   emt: [
     { name: '🎓 EMT Intro — The Assessment Mind', line: 'Step 0 of the EMT track', href: '/cert/emt/step-0' },
     { name: 'Class C-12 — EMT Understanding', line: 'EMT Understanding' },
   ],
 };
+
+/* Estate Conform Wave 1 (Nov 15, 2026): the door arrow, in the
+   homepage's own form (app/page.tsx's ARROW) — graphic only,
+   never copy. */
+const ARROW = (
+  <svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true">
+    <path d="M1 6 H20 M14 1 L20 6 L14 11" fill="none" stroke="currentColor" strokeWidth="2.4" />
+  </svg>
+);
 
 export default async function CertPage(props: PageProps<"/cert/[slug]">) {
   const { slug } = await props.params;
@@ -148,19 +190,28 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
   const products = productsForCert(slug);
   /* Organization Pass Lane 3: the wall's legal notes (delivery /
      refund) leave the cards and print once — distinct texts, in
-     wall order — as full-width cite lines under the grid. */
+     wall order — as full-width cite lines under the grid.
+     REFUND LINK CONFORM (Eric's ruling, Nov 14, 2026): the refund
+     notes no longer join this collection — refunds home on /legal
+     only, and the terms section below carries one plain link line
+     in their place. Delivery notes collect exactly as before. */
   const legalNotes: string[] = [];
   for (const p of products) {
-    for (const n of [p.deliveryNote, p.refundNote]) {
-      if (n && !legalNotes.includes(n)) legalNotes.push(n);
-    }
+    const n = p.deliveryNote;
+    if (n && !legalNotes.includes(n)) legalNotes.push(n);
   }
   const hasSystem = products.some((p) => p.slug === `${slug}-system`);
   const domains = domainsFor(slug);
   const bank = bankFor(slug);
 
   return (
-    <>
+    /* Estate Conform Wave 1 (Nov 15, 2026): the dashboard in the
+       homepage language — the .crt scope in globals.css carries
+       the Station Palette tokens for this face (bands · door
+       cards · disclosure doors · the one dark band), per CD's
+       Estate Conform spec. Dress only: content, doors, figures
+       and hrefs stand exactly as built. */
+    <div className="crt">
       <div className="hero">
         {/* Pathway header device (Pathway Theming, adopted Oct 24, 2026):
             the pathway's band opens the desk, edged in this cert's shade;
@@ -171,28 +222,37 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
         </p>
         {/* Picture Plan Item 2 (Oct 30, 2026): the desk's header
             band — the track's signature plate carrying this H1 at
-            its lower-left (CD Treatment Supply Pack #1 §2). The
-            hero's emblem slot below keeps its own duty; the band
-            is the desk's photographic/art header, not a second
-            hero stacked over it. */}
+            its lower-left (CD Treatment Supply Pack #1 §2).
+            CERT-FACE CONFORM (CD's ONE DOOR ruling + survivor
+            schedule, Nov 14, 2026): the band is the dashboard's
+            ONE hero — the scene — and on the conformed faces the
+            cert's emblem seats small and unframed inside the
+            band beside the name (CertHeadMark, the emblem's
+            interior-header home). CFI stands whole under the
+            ruling (its single cover is its door), so its band
+            carries the name alone, exactly as before. */}
         <TrackBand desk={slug}>
-          <h1>{cert.name}</h1>
+          {slug === "cfi" ? (
+            <h1>{cert.name}</h1>
+          ) : (
+            <div className="tb-headrow">
+              <CertHeadMark slug={slug} />
+              <h1>{cert.name}</h1>
+            </div>
+          )}
         </TrackBand>
         <p className="lede">{firstSentence(cert.blurb)}</p>
 
-        {/* Emblem placement P03 (Placement Design §3): the cert's cover at
-            the page head, proof stack in the same first screen below it.
-            Renders only where the adopted cover exists (FI-I + FI-II =
-            Eric's uploaded emblems, designated Oct 22, 2026; EMT
-            Student; HazMat ×2 Eric uploads + the approved D/O emblem,
-            adopted Oct 23, 2026); owed covers are D-06, Eric's gate. */}
-        {/* S-4 succession, as amended by Mark Law Amendment 6 Q4: while a
-            cert has no adopted cover, its track door art holds this
-            display slot in the hero (TrackCoin — a track emblem where
-            art exists; the four R-2 gap doors keep their held coin
-            mapping). The moment a cover enters CertCover's COVERS map,
-            the cover takes the slot — never both. */}
-        {coverFor(slug) ? <CertCover slug={slug} /> : <TrackCoin slug={slug} />}
+        {/* CERT-FACE CONFORM (Nov 14, 2026): the framed emblem
+            slot that stood here is RETIRED on the conformed faces —
+            the emblem's homes are the header mark above and the
+            product face at full ceremonial size. CFI's slot stands
+            untouched: its single cover is its own cert's door.
+            (The slot's prior law — Emblem placement P03 + the S-4 /
+            Amendment 6 succession — is discharged by the ruling
+            for the five conformed faces.) */}
+        {slug === "cfi" &&
+          (coverFor(slug) ? <CertCover slug={slug} /> : <TrackCoin slug={slug} />)}
       </div>
       {/* Guardian banner (QA Fork 2, Oct 26, 2026, seat settlement B by
           delegation): the EMT desk opens with the closure fact — the
@@ -204,25 +264,16 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
           only desk with two verified live exam editions (ET-1 fence). */}
       {slug === "fi1" && <EditionTab cert="fi1" />}
       <CfiPipelineNote cert={slug} />
-      {/* GEN-12 scenic band (placement of record, Oct 25, 2026): one
-          photographic plate per assigned desk, by subject — the PASS
-          device for FF-I (SCBA discipline), The Measure for FI-I (the
-          inspector's first tool). Desks without an assigned plate
-          render nothing; the band is data, not chrome. */}
-      {slug === "ff1" && (
-        <ScenicBand
-          plate="g12-03-pass-device"
-          alt="A black PASS device with a red button and a green status light, clipped to a woven SCBA shoulder strap with a breathing mask soft behind it."
-          caption="The PASS — the personal alert safety system. It rides every SCBA evolution, and checking it is FF-I muscle memory."
-        />
-      )}
-      {slug === "fi1" && (
-        <ScenicBand
-          plate="g12-05-the-measure"
-          alt="A vintage brass tape measure on a scarred workbench, its yellow tape pulled out in a full circle."
-          caption="The measure — the inspector's first tool. What gets measured gets prevented."
-        />
-      )}
+      {/* CERT-FACE CONFORM (Nov 14, 2026): the GEN-12 scenic bands
+          that stood here (the PASS-device plate for FF-I, The
+          Measure for FI-I — placement of record, Oct 25, 2026)
+          are OFF the dashboards whole. Under CD's ruling a topic
+          photo seats inside its lesson at the lesson's head,
+          never stacked on the dashboard; the two lessons are not
+          named in the record, so the lesson seats stand as an
+          open item (the conform's build record carries it) and
+          the plates wait in custody — the dashboards carry the
+          one scene band only. */}
       {/* DoorRow (Organization Pass, Oct 21, 2026): the desk door-index
           strip adopted in the Oct 19 IA pass (P2) — every section below
           carries the id its door names. Ask the Desk is a named door,
@@ -237,7 +288,7 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
           { href: "#products", label: "Products" },
         ]}
       />
-      <section id="exam" style={{ paddingTop: 26 }}>
+      <section id="exam" className="crt-band" style={{ paddingTop: 26 }}>
         <h2>The Exam</h2>
         <h3 style={{ fontSize: "1.3rem", margin: "22px 0 4px" }}>The facts</h3>
       <div className="strip" aria-label="Exam facts">
@@ -271,7 +322,7 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
         </section>
       )}
       <section id="bank" style={{ paddingTop: 0 }}>
-        <details className="word-plus">
+        <details className="word-plus crt-disclosure">
           <summary style={{ fontSize: "1.3rem", fontWeight: 800, lineHeight: 1.15 }}>
             <h3 className="wp-word" style={{ display: "inline", margin: 0, fontSize: "inherit", fontWeight: "inherit" }}>
               What the bank covers
@@ -389,8 +440,15 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
         <BookExam cert={slug} />
       </div>
       </section>
-      <section id="learn" style={{ paddingTop: 26 }}>
+      <section id="learn" className="crt-band" style={{ paddingTop: 26 }}>
         <h2>Learn</h2>
+      {/* The Step Faces menu (Doors, Not Scrolls — limb 2, Nov 12,
+          2026): the track's ten steps as condensed doors at the
+          head of Learn — headline · one line · one action each,
+          full content staged behind each door (Division's supply,
+          7140ab90; copy in lib/step-faces.ts). Pure addition:
+          every section below stands as built. */}
+        <StepFaces track={slug} />
         <h3 style={{ fontSize: "1.3rem", margin: "22px 0 4px" }}>Start here</h3>
       {/* The First Read door (P-4, Eric's pass Oct 25, 2026): the free
           method artifact is this desk's top-of-funnel — EMT only, placed
@@ -491,18 +549,102 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
         </section>
       )}
       {PATHWAY_DOORS[slug] && (
-        <div className="cards" style={{ marginTop: 16 }}>
+        <div className="crt-doors" style={{ marginTop: 16 }}>
           {PATHWAY_DOORS[slug].map((d) =>
             d.href ? (
-              <article key={d.name} className="card">
-                <h3 style={{ fontSize: "1.05rem" }}>{d.name}</h3>
-                <p>{d.line}</p>
-                <p>
-                  <Link className="doorlink" href={d.href}>
-                    Open →
-                  </Link>
-                </p>
-              </article>
+              /* Estate Conform Wave 1 (Nov 15, 2026): the pathway
+                 door in the standing door-card anatomy — the whole
+                 card is the door (plate → title → one line →
+                 destination foot). A door seats a plate only where
+                 custody holds its own subject's graded plate: the
+                 egress lesson's g12-05 measure plate is the one
+                 such seat in this set; every other door's plate
+                 gap is named in the wave's build record, never
+                 filled, never substituted. The four intro lifts
+                 seat below in the same form (Wave 1 Face 1
+                 enhancement, Nov 15, 2026 — CD's Plate Crop Gate
+                 PASS): each intro door carries its own lesson's
+                 crop of record, and Intro 1's ladder names
+                 640/1024 only — its 1280 frame holds no 1600 step. */
+              <Link key={d.name} className="crt-door" href={d.href}>
+                {d.href === "/cert/fi1/means-of-egress" && (
+                  <figure className="crt-door-photo">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- graded custody plate, door-head seat (the homepage door form) */}
+                    <img
+                      src="/brand/gen12/g12-05-the-measure-1024.webp"
+                      srcSet="/brand/gen12/g12-05-the-measure-640.webp 640w, /brand/gen12/g12-05-the-measure-1024.webp 1024w, /brand/gen12/g12-05-the-measure-1600.webp 1600w"
+                      sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 380px"
+                      alt="A tape measure at work on a building's egress — the measure, taken in the field"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption className="crt-scene-label">Generated training scene</figcaption>
+                  </figure>
+                )}
+                {d.href === "/cert/ff1/intro-1" && (
+                  <figure className="crt-door-photo">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- graded custody plate, door-head seat (the homepage door form) */}
+                    <img
+                      src="/brand/intro-doors/intro-1-dense-smoke-1024.webp"
+                      srcSet="/brand/intro-doors/intro-1-dense-smoke-640.webp 640w, /brand/intro-doors/intro-1-dense-smoke-1024.webp 1024w"
+                      sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 380px"
+                      alt="Dense black smoke pushing — the plume and the fire window, a frame from Intro 1's own smoke clip"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption className="crt-scene-label">Generated training scene</figcaption>
+                  </figure>
+                )}
+                {d.href === "/cert/ff2/intro-2" && (
+                  <figure className="crt-door-photo">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- graded custody plate, door-head seat (the homepage door form) */}
+                    <img
+                      src="/brand/intro-doors/intro-2-the-approach-1024.webp"
+                      srcSet="/brand/intro-doors/intro-2-the-approach-640.webp 640w, /brand/intro-doors/intro-2-the-approach-1024.webp 1024w, /brand/intro-doors/intro-2-the-approach-1600.webp 1600w"
+                      sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 380px"
+                      alt="The Approach — the engine, the house, and the advancing crew, from Intro 2's Beat 1"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption className="crt-scene-label">Generated training scene</figcaption>
+                  </figure>
+                )}
+                {d.href === "/cert/fi1/intro-3" && (
+                  <figure className="crt-door-photo">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- graded custody plate, door-head seat (the homepage door form) */}
+                    <img
+                      src="/brand/intro-doors/intro-3-street-and-parapet-1024.webp"
+                      srcSet="/brand/intro-doors/intro-3-street-and-parapet-640.webp 640w, /brand/intro-doors/intro-3-street-and-parapet-1024.webp 1024w, /brand/intro-doors/intro-3-street-and-parapet-1600.webp 1600w"
+                      sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 380px"
+                      alt="Street and Parapet — the building entire, parapet to storefronts, from Intro 3's Beat 1"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption className="crt-scene-label">Generated training scene</figcaption>
+                  </figure>
+                )}
+                {d.href === "/cert/cfi/intro-4" && (
+                  <figure className="crt-door-photo">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- graded custody plate, door-head seat (the homepage door form) */}
+                    <img
+                      src="/brand/intro-doors/intro-4-the-application-1024.webp"
+                      srcSet="/brand/intro-doors/intro-4-the-application-640.webp 640w, /brand/intro-doors/intro-4-the-application-1024.webp 1024w, /brand/intro-doors/intro-4-the-application-1600.webp 1600w"
+                      sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 380px"
+                      alt="The Application — the laptop and the application whole, from Intro 4's Beat 3"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption className="crt-scene-label">Generated training scene</figcaption>
+                  </figure>
+                )}
+                <span className="crt-door-body">
+                  <h3>{d.name}</h3>
+                  <p className="crt-door-line">{d.line}</p>
+                  <span className="crt-door-foot">
+                    Open {ARROW}
+                  </span>
+                </span>
+              </Link>
             ) : (
               /* Desk Conform, Seat 2 (FF-I build sheet, PLI's grade
                  SUSTAINED WITH MARGIN, Nov 9, 2026): a class without a
@@ -515,7 +657,7 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
                  collapse converts to the door form above — a landed
                  face may not remain a collapse (PLI's landing
                  condition ii). */
-              <article key={d.name} className="card">
+              <article key={d.name} className="crt-door crt-door-static">
                 <details className="word-plus">
                   <summary>
                     <span className="wp-word" style={{ fontSize: "1.05rem", fontWeight: 700 }}>{d.name}</span>{" "}
@@ -577,7 +719,23 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
           FF-I/FF-II/EMT plans don't exist yet and their desks carry
           no plan promise at launch. The in-preparation cards this
           section used to render are retired: honest behind the gate,
-          impermissible at gate-off under the Completeness Law. */}
+          impermissible at gate-off under the Completeness Law.
+          F2 PATHWAYS CURE (Nov 11, 2026): the restore that note
+          awaited has landed — Eric's accuracy pass carried both
+          plans whole (Nov 7, 2026) and the draft gate stands
+          flipped (STUDY_PLAN_DRAFT_LIVE, lib/study-plan-drafts.ts)
+          — but this section still rendered a card for FI-II alone,
+          so the FI-I and CFI desks printed this heading over
+          nothing (QA's Completeness Census, both doors named).
+          Their cards seat below in the FI-II card's own form, each
+          with its plan's own facts; the CFI card carries the
+          plan's legacy scope on its face, as the plan prints it.
+          FLIP CONFORM (Nov 13, 2026): Division authored the FF-I ·
+          FF-II · EMT tours and Eric's accuracy pass on all five
+          plans landed the same day — the three slugs stand in
+          STUDY_PLAN_LIVE and their cards seat below in the same
+          form, each with its plan's own facts (closed-book tours:
+          recall reps, per the exam-format basis of record). */}
       {bank.length > 0 && STUDY_PLAN_LIVE.has(slug) && (
         <section id="plan">
           <h3 style={{ fontSize: "1.3rem", margin: "22px 0 4px" }}>🗓️ Your study plan</h3>
@@ -596,17 +754,97 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
               </p>
             </div>
           ) : null}
+          {slug === "fi1" ? (
+            <div className="card" style={{ marginTop: 14 }}>
+              <span className="status">Study plan · Live</span>
+              <h3 style={{ marginTop: 8 }}>The 6-Week Tour — the FI-I study plan</h3>
+              <p>
+                Exam 66 in the order that passes: six weeks of reading, drills, flashcards,
+                and self-timed reps, checked off as you finish — progress saves on this device,
+                where anyone who uses this browser can see and change it; signing out clears
+                it. Week 1 is open to everyone; the full plan is member content.{" "}
+                <Link href="/practice/fi1/study-plan">
+                  <b>Open the study plan →</b>
+                </Link>
+              </p>
+            </div>
+          ) : null}
+          {slug === "cfi" ? (
+            <div className="card" style={{ marginTop: 14 }}>
+              <span className="status">Study plan · Live</span>
+              <h3 style={{ marginTop: 8 }}>The 12-Week Tour — the CFI-I (legacy) study plan</h3>
+              <p>
+                For the legacy CFI-I pipeline — candidates already accepted, and retesters
+                finishing inside their window: twelve weeks of reading, drills, flashcards,
+                and practicum work, checked off as you finish — progress saves on this device,
+                where anyone who uses this browser can see and change it; signing out clears
+                it. Week 1 is open to everyone; the full plan is member content.{" "}
+                <Link href="/practice/cfi/study-plan">
+                  <b>Open the study plan →</b>
+                </Link>
+              </p>
+            </div>
+          ) : null}
+          {slug === "ff1" ? (
+            <div className="card" style={{ marginTop: 14 }}>
+              <span className="status">Study plan · Live</span>
+              <h3 style={{ marginTop: 8 }}>The 8-Week Tour — the FF-I study plan</h3>
+              <p>
+                NFPA 1010 Chapter 6 in the order that passes: eight weeks of area reads,
+                recall drills, flashcards, and self-timed reps across the bank&apos;s
+                13 Areas, checked off as you finish — progress saves on this device,
+                where anyone who uses this browser can see and change it; signing out clears
+                it. Week 1 is open to everyone; the full plan is member content.{" "}
+                <Link href="/practice/ff1/study-plan">
+                  <b>Open the study plan →</b>
+                </Link>
+              </p>
+            </div>
+          ) : null}
+          {slug === "ff2" ? (
+            <div className="card" style={{ marginTop: 14 }}>
+              <span className="status">Study plan · Live</span>
+              <h3 style={{ marginTop: 8 }}>The 8-Week Tour — the FF-II study plan</h3>
+              <p>
+                NFPA 1010 Chapter 7 in the order that passes: eight weeks of area reads,
+                recall drills, flashcards, and self-timed reps across the bank&apos;s
+                ten Areas, checked off as you finish — progress saves on this device,
+                where anyone who uses this browser can see and change it; signing out clears
+                it. Week 1 is open to everyone; the full plan is member content.{" "}
+                <Link href="/practice/ff2/study-plan">
+                  <b>Open the study plan →</b>
+                </Link>
+              </p>
+            </div>
+          ) : null}
+          {slug === "emt" ? (
+            <div className="card" style={{ marginTop: 14 }}>
+              <span className="status">Study plan · Live</span>
+              <h3 style={{ marginTop: 8 }}>The 8-Week Tour — the EMT study plan</h3>
+              <p>
+                AAOS Emergency Care and Transportation of the Sick and Injured (12th ed.)
+                in the order that passes: eight weeks of domain reads, scenario reps,
+                flashcards, and self-timed reps across the bank&apos;s five domains,
+                checked off as you finish — progress saves on this device,
+                where anyone who uses this browser can see and change it; signing out clears
+                it. Week 1 is open to everyone; the full plan is member content.{" "}
+                <Link href="/practice/emt/study-plan">
+                  <b>Open the study plan →</b>
+                </Link>
+              </p>
+            </div>
+          ) : null}
         </section>
       )}
       </section>
-      <section id="practice" style={{ paddingTop: 26 }}>
+      <section id="practice" className="crt-band" style={{ paddingTop: 26 }}>
         <h2>Practice</h2>
       <div id="practicals">
         <Practicals cert={slug} />
       </div>
       {(slug === "ff1" || slug === "ff2" || slug === "emt") && (
         <section id="lab">
-          <details className="word-plus">
+          <details className="word-plus crt-disclosure">
           <summary style={{ fontSize: "1.3rem", fontWeight: 800, lineHeight: 1.15 }}>
             <h3 className="wp-word" style={{ display: "inline", margin: 0, fontSize: "inherit", fontWeight: "inherit" }}>🧪 Training Lab — hands-on, in this pathway</h3>{" "}
             <span className="wp-mark" aria-hidden="true">+</span>
@@ -656,7 +894,7 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
       )}
       {(slug === "fi1" || slug === "fi2" || slug === "cfi") && (
         <section id="lab">
-          <details className="word-plus">
+          <details className="word-plus crt-disclosure">
           <summary style={{ fontSize: "1.3rem", fontWeight: 800, lineHeight: 1.15 }}>
             <h3 className="wp-word" style={{ display: "inline", margin: 0, fontSize: "inherit", fontWeight: "inherit" }}>🧪 Training Lab — hands-on practice</h3>{" "}
             <span className="wp-mark" aria-hidden="true">+</span>
@@ -808,8 +1046,19 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
           subject — the Lab is the subject's hands-on body and the
           pre-test reads as its check; placement only, the shared
           component carries the one form (Eric's direction, Nov 2,
-          2026). */}
-      <PreTestSpot certShort={cert.short} />
+          2026). Pre-Test Step build (Nov 11, 2026): the seat now
+          passes the desk's track, and the spot renders the working
+          step (lib/pretest.ts) — the result doors to this desk's
+          study plan where a plan stands live, else to its
+          practice desk. */}
+      <PreTestSpot
+        certShort={cert.short}
+        track={cert.slug}
+        nextHref={STUDY_PLAN_LIVE.has(slug) ? "#plan" : `/practice/${slug}`}
+        nextLabel={
+          STUDY_PLAN_LIVE.has(slug) ? "Open your study plan" : "Go to your practice desk"
+        }
+      />
         <div className="cta-row">
           {slug === "fi1" && (
             <Link className="btn alt" href="/diagnostic">
@@ -872,28 +1121,24 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
 
         </div>
       </section>
-      <section id="help" style={{ paddingTop: 26 }}>
+      <section id="help" className="crt-band" style={{ paddingTop: 26 }}>
         <h2>Help</h2>
       {/* Edition-checker door (Run #35, Oct 26, 2026): the checker's
           NAMED HOME is every cert desk + /products — the desk is where
           a candidate asks "is my material current?" The DoorRow above
           is fragment-only by contract, so the cross-page door rides as
           its own line directly beneath it, on all six desks. */}
-      <p style={{ margin: "2px 0 0" }}>
-        <Link className="doorlink" href="/edition-checker">
-          📅 Is this edition current? Check the edition your exam keys to →
-        </Link>
-      </p>
+      <Link className="crt-strip" href="/edition-checker">
+        📅 Is this edition current? Check the edition your exam keys to →
+      </Link>
       {/* Code Watch door (QA-06, Oct 26, 2026): the Watch's NAMED
           HOME rides the checker door's line — the desk is where a
           candidate asks "what changed?" The checker answers which
           edition; the Watch is the dated log of the changes
           themselves. One line, all six desks, same idiom. */}
-      <p style={{ margin: "2px 0 0" }}>
-        <Link className="doorlink" href="/code-watch">
-          📰 The Code Watch — exam and code changes, dated as they land →
-        </Link>
-      </p>
+      <Link className="crt-strip" href="/code-watch">
+        📰 The Code Watch — exam and code changes, dated as they land →
+      </Link>
       {/* Second Attempt door (Structure Alignment Batch S-4, Oct 28,
           2026 — ORP-9's inbound door): the U10 sheet §3.2 rules the
           road-back door per main desk; the built hub at /second-attempt
@@ -950,7 +1195,7 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
         </Suspense>
       </section>
       </section>
-      <section id="products-zone" style={{ paddingTop: 26 }}>
+      <section id="products-zone" className="crt-band" style={{ paddingTop: 26 }}>
         <h2>Products</h2>
       {slug === "fi1" && (
         <section style={{ paddingTop: 0 }}>
@@ -1284,7 +1529,7 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
             desk — its standing contents are the license + bundles
             texts below, present unconditionally; the desk's own
             legalNotes join them where its products carry notes. */}
-        <details className="word-plus cite" style={{ marginTop: 14 }}>
+        <details className="word-plus cite crt-disclosure" style={{ marginTop: 14 }}>
           <summary>
             <span className="wp-word">Delivery &amp; refund terms</span>{" "}
             <span className="wp-mark" aria-hidden="true">
@@ -1297,6 +1542,13 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
                 {n}
               </span>
             ))}
+            {/* REFUND LINK CONFORM (Eric's ruling, Nov 14, 2026):
+                the products' refund notes no longer print in this
+                section; one plain link line stands in their place —
+                refunds home on /legal only. */}
+            <span style={{ display: "block", marginTop: 8 }}>
+              <Link href="/legal#refunds">Refund terms — the Legal page</Link>
+            </span>
             {/* Desk Conform (FF-I build sheet, Nov 9, 2026): the
                 desk's license term and its bundles pointer stand
                 whole inside this one terms section — terms print
@@ -1332,15 +1584,6 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
             program: a Day 0 profile, the same automated instrument, and fourteen days of Early
             Training plans built from it.
           </p>
-        )}
-        {/* FI-1 v2 adoption (W-T6, Oct 24, 2026): the ruled refund line
-            stands beside this desk's pricing. FI-1 only — the training
-            proposal the ruling adopted is this desk's. QA Fork 1 (seat
-            ruling B, Oct 26, 2026): the line now renders the ONE short
-            form of record (components/RefundShortForm) — full text lives
-            on /legal only, verbatim everywhere else. */}
-        {slug === "fi1" && (
-          <RefundShortForm className="cite" style={{ marginTop: 16 }} />
         )}
         {/* Organization Pass Lane 3 (Oct 30, 2026; census §5):
             the PLUS card conforms to the wall's fixed slots — its
@@ -1379,12 +1622,16 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
           product desks from this one template — a reader deep on
           one desk who wants the whole shelf gets the store's own
           door. Nothing else on the desk changes. */}
-      <section style={{ paddingTop: 0 }}>
-        <p style={{ maxWidth: 680 }}>
-          Shopping beyond this desk? <Link href="/store">The Digital Store</Link>{" "}
-          organizes the whole shelf by certification — every desk a door,
-          everything for it behind that door.
-        </p>
+      <section className="crt-darkband" style={{ paddingTop: 0 }}>
+        <Link className="crt-darkband-door" href="/store">
+          <span className="crt-darkband-text">
+            Shopping beyond this desk?{" "}
+            <span className="crt-darkband-name">The Digital Store</span>{" "}
+            organizes the whole shelf by certification — every desk a door,
+            everything for it behind that door.
+          </span>
+          {ARROW}
+        </Link>
       </section>
       </section>
       {/* Exactly ONE "Next on your pathway" block (Oct 19 P2 cure,
@@ -1393,6 +1640,6 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
           takes the in-body slot PathwayNext held; the duplicate foot
           render is removed below. */}
       <NextPath slug={slug} />
-    </>
+    </div>
   );
 }

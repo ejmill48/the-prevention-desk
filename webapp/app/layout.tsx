@@ -86,7 +86,7 @@ export const metadata: Metadata = {
   },
   title: "The Prevention Desk — Fire Inspector & Firefighter Exam Prep",
   description:
-    "Original practice questions, study guides, and timed exam systems for ICC Fire Inspector, NFPA CFI, Firefighter I/II, and NREMT EMT. Find it fast. Walk in ready.",
+    "Original practice questions, study guides, and timed exam systems for ICC Fire Inspector, NFPA CFI, Firefighter I/II, and NREMT EMT.",
   // Social/share cards (P7 audit: previously zero OG tags — shares rendered
   // as bare links). The image is the shared 1200x630 brand card, the same
   // asset the site and app serve as og-image.png.
@@ -95,23 +95,24 @@ export const metadata: Metadata = {
     siteName: "The Prevention Desk",
     title: "The Prevention Desk — Fire Inspector & Firefighter Exam Prep",
     description:
-      "Original practice questions, study guides, and timed exam systems for ICC Fire Inspector, NFPA CFI, Firefighter I/II, and NREMT EMT. Find it fast. Walk in ready.",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "The Prevention Desk — Find it fast. Walk in ready." }],
+      "Original practice questions, study guides, and timed exam systems for ICC Fire Inspector, NFPA CFI, Firefighter I/II, and NREMT EMT.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "The Prevention Desk" }],
   },
   twitter: {
     card: "summary_large_image",
     images: ["/og-image.png"],
     title: "The Prevention Desk — Fire Inspector & Firefighter Exam Prep",
     description:
-      "Exam prep built by a fire-service professional. Find it fast. Walk in ready.",
+      "Exam prep built by a fire-service professional.",
   },
 };
 
 /* Structured data (SEO census, Oct 23, 2026) — Organization + WebSite,
    facts the site itself states only: the name, the production origin,
-   the L6 logo of record, the tagline the chrome carries, and the
-   contact email the footer prints. No ratings, reviews, or offers —
-   the estate fabricates none of those anywhere, including here. */
+   the L6 logo of record, and the contact email the footer prints.
+   No ratings, reviews, or offers — the estate fabricates none of
+   those anywhere, including here. (The slogan field stood here until
+   Eric retired the tagline estate-wide, Nov 15, 2026.) */
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -120,7 +121,6 @@ const jsonLd = {
       name: "The Prevention Desk",
       url: "https://thepreventiondesk.com",
       logo: "https://thepreventiondesk.com/brand/gate-hero-l6-upload-1024.png",
-      slogan: "Find it fast. Walk in ready.",
       email: "HereToHelp@thepreventiondesk.com",
       contactPoint: {
         "@type": "ContactPoint",
@@ -231,7 +231,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <LogoCompact />
                 <span className="wordmark">
                   THE PREVENTION DESK
-                  <small>FIND IT FAST. WALK IN READY.</small>
                 </span>
               </Link>
               {/* The header's right zone carries the account door.

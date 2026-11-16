@@ -235,7 +235,7 @@ export default function CorrectionsPage() {
   const retiredCount: number = meta.retiredCount;
   const standsCount: number = meta.standsCount;
   return (
-    <>
+    <div className="cnt">
       <section>
         <p className="qotd-domain">The record · Corrections</p>
         <h1 style={{ fontSize: "2.4rem", margin: "8px 0 10px" }}>Corrections</h1>
@@ -328,6 +328,6 @@ export default function CorrectionsPage() {
           <Link href="/legal#corrections">Legal — Corrections</Link>.
         </p>
       </section>
-    </>
+    </div>
   );
 }

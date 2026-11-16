@@ -6,7 +6,7 @@ import { productBySlug } from "@/lib/products";
 import { isPlusCarryingSlug, retiredPlus10TotalCents, tdMemberSeatPriceCents } from "@/lib/entitlements";
 import { freezeUnspentPackTokens, grantUnlocks, revokeRunPackOnRefund } from "@/lib/gethired.server";
 import { entitlementForOrder, grantForOrder, orderStatusFor, profileDisplayName, recordByobHold, recordDiscountBindingHold, recordGiftHold, recordReservation, reservationStatusFor, resolveGrantBuyer, resolvePackBuyer, revokeForOrder, revokeReservationForOrder, userForOrder } from "@/lib/store.server";
-import { buildGiftAccountMail, buildGiftSignupMail, sendGiftMail } from "@/lib/gift-mail.server";
+import { buildGiftAccountMail, buildGiftSignupMail, giftDeliveryFailureDetail, sendGiftMail } from "@/lib/gift-mail.server";
 import { BYOB_PICKS_CUSTOM_KEY, isByobSlug, parseByobPicks } from "@/lib/byob";
 import { GIFT_PRICE_HELD_STATUS, GIFT_PRODUCT_HELD_STATUS, GIFT_RECIPIENT_HELD_STATUS, isGiftableProduct, parseGiftCustomData } from "@/lib/gifts";
 import type { SessionUser } from "@/lib/types";
@@ -257,7 +257,12 @@ interface LsPayload {
     attributes?: {
       user_email?: string;
       identifier?: string;
+      /** LS's buyer-facing order number (the № 5005412 form the
+       *  receipt prints) — recorded on reservation rows as a claim
+       *  key (keying conform, Nov 12, 2026). */
+      order_number?: number | string;
       total?: number; // cents
+      subtotal?: number; // cents — the tax-invariant line value (the reservation arm's amount key, Nov 12, 2026)
       tax?: number; // cents — LS's tax component of the total (SEC-DF-01)
       status?: string;
       renews_at?: string | null;
@@ -694,20 +699,28 @@ export async function POST(request: Request) {
   // grantForOrder, on any path. Derivation is from the paid variant
   // SOLELY (L1-01): a custom_data product_slug naming a reservation
   // is advisory only, and one that disagrees is logged exactly like
-  // the ordinary mismatch below. The amount law is the Run Pack's
-  // fail-closed shape, stated tax-inclusive (SEC-DF-01, Oct 30,
-  // 2026): the total must be PRESENT, and the total LESS LS's tax
-  // component must equal the line's ruled deposit exactly — the
-  // reservation variant's price IS the deposit, and the buyer's
-  // grand total is that price plus whatever tax LS collected on
-  // it, so a taxed reservation's total legitimately exceeds the
-  // deposit by exactly the tax. The widening is by the tax
-  // component ONLY — total − tax === deposit, integer cents,
-  // zero tolerance: a mismatch, a negative or absent tax, or an
-  // absent total holds (outcome "held", reason
-  // "amount_mismatch"), writes no store row, and reconciles by
-  // hand. The recorded amount is the deposit itself, never the
-  // taxed total. PLUS reservations arrive as subscription_created (a PLUS
+  // the ordinary mismatch below. The amount law (CORRECTED
+  // Nov 12, 2026 — seat ruling on the amount_mismatch hold of LS
+  // order 10018662): the SUBTOTAL must equal the line's ruled
+  // deposit exactly, with total and tax present as sanity bounds
+  // (total ≥ subtotal, tax ≥ 0; all three present, integer
+  // cents). LS reports this store's totals TAX-INCLUSIVE — on
+  // the exhibit order, total 24950 == subtotal 24950 with tax
+  // 2144 carried as the component INSIDE the total — so the
+  // subtotal is the tax-invariant line value: the reservation
+  // variant's price IS the deposit, and it stands in the
+  // subtotal under both tax shapes LS reports (Rec 1, Oct 30,
+  // 2026: subtotal 2950 · tax 277 · total 3227, tax added on
+  // top). The SEC-DF-01 premise this arm was built on
+  // (total − tax === deposit) is FALSIFIED by the exhibit: it
+  // computed 22806 ≠ 24950 and held a legitimate paid deposit,
+  // and it fails every tax-inclusive order the same way. The
+  // widening is by the subtotal line ONLY — zero tolerance: a
+  // mismatched subtotal, an absent or non-integer amount field,
+  // a negative tax, or a total below the subtotal holds
+  // (outcome "held", reason "amount_mismatch"), writes no store
+  // row, and reconciles by hand. The recorded amount is the
+  // deposit itself, never the taxed total. PLUS reservations arrive as subscription_created (a PLUS
   // term is a subscription product at LS; the deposit itself is a
   // one-time payment) — the subscription's later lifecycle events
   // carry their own names and fall to the ignored path above.
@@ -768,15 +781,25 @@ export async function POST(request: Request) {
         reason: "unmapped",
       });
     }
+    const paidSubtotal = attrs.subtotal;
+    const paidTotal = attrs.total;
+    const paidTax = attrs.tax;
     if (
-      typeof attrs.total !== "number" ||
-      typeof attrs.tax !== "number" ||
-      attrs.tax < 0 ||
-      attrs.total - attrs.tax !== reservationLine.depositCents
+      typeof paidSubtotal !== "number" ||
+      !Number.isInteger(paidSubtotal) ||
+      typeof paidTotal !== "number" ||
+      !Number.isInteger(paidTotal) ||
+      typeof paidTax !== "number" ||
+      !Number.isInteger(paidTax) ||
+      paidTax < 0 ||
+      paidTotal < paidSubtotal ||
+      paidSubtotal !== reservationLine.depositCents
     ) {
       console.log(
         `[webhook] ${event} held — reservation order ${reservationOrderId} (${reservationSlug}) paid ` +
-          `${typeof attrs.total === "number" ? attrs.total : "(absent total)"} but the ruled deposit is ` +
+          `subtotal ${typeof paidSubtotal === "number" ? paidSubtotal : "(absent subtotal)"} / ` +
+          `total ${typeof paidTotal === "number" ? paidTotal : "(absent total)"} / ` +
+          `tax ${typeof paidTax === "number" ? paidTax : "(absent tax)"} but the ruled deposit is ` +
           `${reservationLine.depositCents} cents; nothing recorded, nothing granted`,
       );
       await recordWebhookEvent({
@@ -803,6 +826,13 @@ export async function POST(request: Request) {
     });
     await recordReservation({
       orderId: reservationOrderId,
+      // The buyer keys (keying conform, Nov 12, 2026): the numeric
+      // LS id + the buyer-facing order number ride the record so
+      // the (D) claim can resolve the row by any of the three
+      // identifiers a buyer can hold. Absent-safe — recordReservation
+      // omits a key the payload does not carry.
+      lsOrderId: payload.data?.id != null ? String(payload.data.id) : null,
+      orderNumber: attrs.order_number != null ? String(attrs.order_number) : null,
       reservationSlug,
       reservedProductSlug: reservationLine.reservedSlug,
       amountCents: reservationLine.depositCents,
@@ -1436,7 +1466,7 @@ export async function POST(request: Request) {
         await recordOpsError({
           scope: "gift-mail",
           operation: "delivery",
-          detail: `gift delivery for order ${orderId} (${productSlug}) to the recipient recorded as no-sender (pre-launch posture); the grant stands and the delivery is re-sendable at the sitting`,
+          detail: giftDeliveryFailureDetail(orderId, productSlug, result),
         }).catch(() => {});
       }
     } catch (e) {

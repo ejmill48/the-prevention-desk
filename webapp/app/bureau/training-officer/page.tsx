@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 import { connection } from "next/server";
 import TrainingOfficerLookup from "@/components/TrainingOfficerLookup";
 import TrainingPlanRun, { type TonightSession } from "@/components/TrainingPlanRun";
@@ -169,6 +169,12 @@ export const metadata: Metadata = {
 // the eight rooms in the face's standing order, each door
 // printing its topics. The SECTIONS text nav retired into
 // this grid; every room keeps its id below on the page.
+//
+// DOORS & EXPANDERS CONFORM (Nov 12, 2026): the standalone grid
+// retired into the rooms themselves — each room's headline now
+// stands as its own door (the RoomDoor expander below, carrying
+// this label + topics on its summary) and the room's content
+// opens beneath its headline. See the RoomDoor note.
 const SECTIONS = [
   { id: "table-talk", label: "Table Talk", topics: "The seed scenario · the library's reading face · TIM" },
   { id: "ideas", label: "Ideas", topics: "The idea bank — drill seeds · tailboard topics · skills reps" },
@@ -179,6 +185,49 @@ const SECTIONS = [
   { id: "department-seats", label: "Seats & Students", topics: "Roster · sessions · the console" },
   { id: "records", label: "Records", topics: "The cohort read" },
 ] as const;
+
+/**
+ * DOORS & EXPANDERS CONFORM (Nov 12, 2026) — the Page Standard
+ * form of a room on this face, on Eric's direction: "make all
+ * headlines doors or expanding like so they are all condensed
+ * to look at the main headlines with out scrolling," built to
+ * CD's Doors-Not-Scrolls pattern instrument (Part I). A room's
+ * headline IS its door: a native <details> whose summary carries
+ * the headline, the one-line promise (the retired doorgrid's own
+ * topics line), and the chevron — nothing else rides it — with
+ * the room's whole content opening beneath it. Nothing leaves
+ * the face — every card, link, tool, and named state that stood
+ * open below stands behind its headline now. Find Training (the
+ * tab's front door) and a Plan & Run honoring a tonight hand-off
+ * stand open on arrival; every other room stands closed, so the
+ * face reads as its main headlines.
+ */
+function RoomDoor({
+  id,
+  label,
+  topics,
+  defaultOpen = false,
+  children,
+}: {
+  id: string;
+  label: ReactNode;
+  topics?: string;
+  defaultOpen?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <details id={id} className="roomdoor" open={defaultOpen || undefined}>
+      <summary>
+        <h2 style={{ margin: 0 }}>{label}</h2>
+        {topics && <p className="roomdoor-topics">{topics}</p>}
+        <span className="roomdoor-chevron" aria-hidden="true">
+          ↓
+        </span>
+      </summary>
+      <div className="roomdoor-body">{children}</div>
+    </details>
+  );
+}
 
 export default function TrainingOfficerPage({
   searchParams,
@@ -194,6 +243,29 @@ export default function TrainingOfficerPage({
         the crew here — table talk, training ideas, and sessions the crew runs together —
         and start it cold.
       </p>
+      {/* Head visual (Classroom A seating, Nov 13, 2026; CD GATE PASS
+          Nov 13, 2026 — files/brand/Training Classroom Still - CD GATE
+          READ AND SEATING SHAPE (CD) - 2026-11-13.md): the training
+          classroom still as the Training Division door face's head
+          visual, seated on the crop of record — full width, y 0–984
+          of the 1024 frame (1536×984, ≈1.56:1), whiteboard,
+          instructor, and class whole, trim floor only, subjects
+          verified whole at the build. Seated into the doors-conform
+          face (BUILD RECORD, Nov 12, 2026) above its nine rooms; the
+          conform stands whole beneath it. Class: illustrative brand
+          face only — never evidence, a documentary record, a named
+          real person, or an assessment/recognition face. The full
+          frame stands uncropped as stock in brand custody. */}
+      <figure style={{ margin: "0 0 22px" }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/brand/training-classroom-head.jpg"
+          alt="An instructor in navy station wear pointing at a line sketch on a whiteboard while four firefighters sit at classroom desks facing him, an engine visible through the tall windows behind the class"
+          width={1536}
+          height={984}
+          style={{ display: "block", width: "100%", height: "auto", borderRadius: 12, border: "1px solid var(--line, #d8d2c4)" }}
+        />
+      </figure>
       <Suspense fallback={<p className="lede">Hold on — reading your access…</p>}>
         <TrainingOfficerGate searchParams={searchParams} />
       </Suspense>
@@ -409,37 +481,29 @@ function TabFace({
         <Link href="/bureau/training-officer/department-layer/content">Department Content</Link>
       </p>
 
-      <div>
-        <h2 style={{ marginTop: 0 }}>Find Training</h2>
+      <RoomDoor
+        id="find-training"
+        label="Find Training"
+        topics="State the situation — how much time, where, how many, what topic"
+        defaultOpen
+      >
         <p style={{ maxWidth: 680, color: "var(--slate)" }}>
           State the situation — how much time, where, how many, what topic — and the shelf
           hands back what is ready to run. Browse needs no personal data and leaves nothing
           behind on a shared station machine.
         </p>
         <TrainingOfficerLookup items={items} canPlan={planOrgs.length > 0} />
-      </div>
+      </RoomDoor>
 
-      <section aria-label="Training Division — the rooms">
-        <div className="cards">
-          {SECTIONS.map((s) => (
-            <Link key={s.id} className="card linkcard" href={`#${s.id}`} style={{ display: "block" }}>
-              <h3>{s.label}</h3>
-              <p>{s.topics}</p>
-              <p style={{ marginTop: 10, marginBottom: 0, color: "var(--ember)", fontWeight: 700 }}>
-                Enter the room ↓
-              </p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section id="table-talk">
-        <h2>Table Talk</h2>
+      <RoomDoor
+        id="table-talk"
+        label="Table Talk"
+        topics="The seed scenario · the library's reading face · TIM"
+      >
         <p style={{ maxWidth: 680, color: "var(--slate)" }}>
           Short discussion scenarios for the kitchen table: one situation, one point, three
-          questions, a citation, a close. The scenario bank is authored in batches — draft,
-          pre-read, Eric&apos;s accuracy pass, QA re-verification — and a scenario presents
-          only after its pass. The line&apos;s first card stands at the run-ready bar
+          questions, a citation, a close. The scenario bank is authored in batches, and a scenario presents
+          only after Eric&apos;s accuracy pass. The line&apos;s first card stands at the run-ready bar
           below — the format proof; it runs from here and from Find Training above.
         </p>
         {seed && (
@@ -482,10 +546,13 @@ function TabFace({
             gate; nothing of it renders as runnable yet.
           </p>
         </article>
-      </section>
+      </RoomDoor>
 
-      <section id="ideas">
-        <h2>Ideas</h2>
+      <RoomDoor
+        id="ideas"
+        label="Ideas"
+        topics="The idea bank — drill seeds · tailboard topics · skills reps"
+      >
         <p style={{ maxWidth: 680, color: "var(--slate)" }}>
           The idea bank — shorter than a session: a drill seed, a tailboard topic, a skills
           rep, each carrying its objective and its citation for the officer to shape on the
@@ -493,10 +560,13 @@ function TabFace({
           and each takes the same accuracy pass at idea weight. The bank is in build;
           its first ideas land with the Table Talk cadence, behind the same pass gate.
         </p>
-      </section>
+      </RoomDoor>
 
-      <section id="crew-training">
-        <h2>Crew Training</h2>
+      <RoomDoor
+        id="crew-training"
+        label="Crew Training"
+        topics="The topic shelf · Station Mode · Voice Drills"
+      >
         <p style={{ maxWidth: 680, color: "var(--slate)" }}>
           Full sessions the crew does together — the Field Training first set. (This section
           is training content; it is not the Crew seat product.) Every adopted topic is
@@ -549,7 +619,7 @@ function TabFace({
           <h3 style={{ marginTop: 0 }}>📺 Station Mode — the house screen</h3>
           <p>
             The crew-room display: today&apos;s question, today&apos;s Line-Up items,
-            and rotating drill prompts from the free sample banks, in big type on a
+            and drill prompts drawn from the fixed Free Sample Pack, in big type on a
             shared screen, cycling on its own. No sign-in, nothing recorded, nothing
             kept — a member&apos;s own record stays on their own device. Open it on
             the station screen and let it run.
@@ -577,12 +647,15 @@ function TabFace({
             </Link>
           </p>
         </article>
-      </section>
+      </RoomDoor>
 
       <OfficerDevelopmentSection />
 
-      <section id="field-mode">
-        <h2>Field Mode</h2>
+      <RoomDoor
+        id="field-mode"
+        label="Field Mode"
+        topics="Jurisdiction overlays — which book, which layer, which number first"
+      >
         <p style={{ maxWidth: 680, color: "var(--slate)" }}>
           The on-site lookup section: jurisdiction overlays that train which book, which
           layer, and which number to open first, without carrying code text.
@@ -612,10 +685,14 @@ function TabFace({
           ride the launch sitting. Nothing on this face presents a production grant as
           already issued.
         </p>
-      </section>
+      </RoomDoor>
 
-      <section id="plan-run">
-        <h2>Plan &amp; Run</h2>
+      <RoomDoor
+        id="plan-run"
+        label="Plan & Run"
+        topics="Plan tonight · the Studio"
+        defaultOpen={tonightItemId !== null}
+      >
         {membershipOnly ? (
           <p style={{ maxWidth: 680, color: "var(--slate)" }} data-testid="to-planrun-state">
             Planning a session and capturing it are department surfaces — they ride a
@@ -694,9 +771,10 @@ function TabFace({
             </Link>
           </p>
         </article>
-      </section>
+      </RoomDoor>
 
       <RecordsSection
+        asDoor
         membershipOnly={membershipOnly}
         dashboardEntries={dashboardEntries}
         sessionEntries={sessionEntries}
@@ -713,8 +791,11 @@ function TabFace({
 
 function OfficerDevelopmentSection() {
   return (
-    <section id="officer-development">
-      <h2>Officer Development</h2>
+    <RoomDoor
+      id="officer-development"
+      label="Officer Development"
+      topics="The class doors · radio · mayday · command · leadership"
+    >
       <p style={{ maxWidth: 680, color: "var(--slate)" }}>
         Officer Development — the interactive training line: games and reps for the
         officer&apos;s own practice. Here the officer is the player — composing the
@@ -734,7 +815,7 @@ function OfficerDevelopmentSection() {
               The credential this section trains toward now holds its own desk on the
               Firefighter tab, after Firefighter II: the company-officer credential on
               the NFPA 1020 lineage. The desk stands reserved — its spot is held and
-              its question bank is in build, sourced against the NFPA 1020
+              its question bank is banked, behind the accuracy pass, sourced against the NFPA 1020
               job-performance map and the IFSTA officer texts. The practice that
               stands today stands here; the desk is where the credential itself
               will be examined when its bank lands and passes.
@@ -873,6 +954,26 @@ function OfficerDevelopmentSection() {
             </p>
             <p style={{ marginBottom: 0 }}>
               <Link className="btn alt" href="/bureau/training-officer/class-c-8">
+                Open the class →
+              </Link>
+            </p>
+          </article>
+          <article className="card" data-testid="to-od-door-class-c-10" style={{ maxWidth: 680 }}>
+            <h3 style={{ marginTop: 0 }}>Class C-10 — ESS and Lithium-Ion Response</h3>
+            <p>
+              The Desk&apos;s ESS class, standing on its own face: seven lessons
+              on the passed ESS Batteries packet&apos;s ground — thermal runaway,
+              the gas problem, the planning architecture, testing as evidence,
+              response operations, the damaged/defective/recalled chain, and the
+              cycle that keeps the plan alive. It is the first class keyed onto
+              the inspector ladder: each lesson carries its catalogue keys onto
+              the Fire Inspector I, Fire Inspector II, and Certified Fire
+              Inspector tracks on the face, graded as the keying grades them.
+              The class cross-doors from all three inspector desks as well —
+              one class, one face, four doors.
+            </p>
+            <p style={{ marginBottom: 0 }}>
+              <Link className="btn alt" href="/bureau/training-officer/class-c-10">
                 Open the class →
               </Link>
             </p>
@@ -1377,7 +1478,7 @@ function OfficerDevelopmentSection() {
           </article>
         </details>
       </div>
-    </section>
+    </RoomDoor>
   );
 }
 
@@ -1389,8 +1490,11 @@ function DepartmentSeatsSection({
   officerAdmin: boolean;
 }) {
   return (
-    <section id="department-seats">
-      <h2>Seats &amp; Students</h2>
+    <RoomDoor
+      id="department-seats"
+      label="Seats & Students"
+      topics="Roster · sessions · the console"
+    >
       <p style={{ maxWidth: 680, color: "var(--slate)" }}>
         The operating frame for department business inside this tab: seats for your
         department, access for your students, and the individual membership — each at
@@ -1563,20 +1667,21 @@ function DepartmentSeatsSection({
             this section at Eric&apos;s direction: a facilitator guide, four
             scenario cards, and decision keys on one spine, run by a department
             at its own table in about 60–90 minutes. Its machinery stands built
-            at its own face; its authored content is in authoring and rides
-            Eric&apos;s accuracy pass, so the face renders the training&apos;s
-            true state — present, and still completing. Nothing is priced or
-            sold here, and department access stands under its readiness hold,
-            as everywhere in this frame.
+            behind its own face; its authored content is in authoring and rides
+            Eric&apos;s accuracy pass, so the face stands withheld — it renders
+            the training&apos;s true state, present and still completing, and
+            opens as the runnable training when the content lands and passes.
+            Nothing is priced or sold here, and department access stands under
+            its readiness hold, as everywhere in this frame.
           </p>
           <p style={{ marginBottom: 0 }}>
             <Link className="btn alt" href="/bureau/training-officer/ess-table-training">
-              Open the Table Training →
+              See the Table Training&apos;s state →
             </Link>
           </p>
         </article>
       </div>
-    </section>
+    </RoomDoor>
   );
 }
 
@@ -1637,12 +1742,18 @@ function titleByRef(items: TrainingItemDescriptor[]): Map<string, string> {
 function RecordsSection({
   membershipOnly,
   instructorScoped = false,
+  asDoor = false,
   dashboardEntries,
   sessionEntries,
   titles,
 }: {
   membershipOnly: boolean;
   instructorScoped?: boolean;
+  /** Doors & Expanders conform (Nov 12, 2026): on the tab's full
+   *  face the section stands as a RoomDoor; on the instructor's
+   *  scoped face (its only other rendering) it stands open, as
+   *  that face's named surface. */
+  asDoor?: boolean;
   dashboardEntries: OfficerDashboardEntry[];
   sessionEntries: OfficerSessionsEntry[];
   titles: Map<string, string>;
@@ -1657,9 +1768,7 @@ function RecordsSection({
   for (const e of sessionEntries) if (!orgIds.includes(e.orgId)) orgIds.push(e.orgId);
   const dashByOrg = new Map(dashboardEntries.map((e) => [e.orgId, e]));
   const sessByOrg = new Map(sessionEntries.map((e) => [e.orgId, e]));
-  return (
-    <section id="records">
-      <h2>Records</h2>
+  const inner = (
       <div style={{ display: "grid", gap: 12, maxWidth: 680 }}>
         <p style={{ color: "var(--slate)", margin: 0 }}>
           <strong>The department&apos;s own records</strong> — the sessions it ran, read
@@ -1823,6 +1932,15 @@ function RecordsSection({
           and today it stands behind the admin route, as it has since Stage 2.
         </p>
       </div>
+  );
+  return asDoor ? (
+    <RoomDoor id="records" label="Records" topics="The cohort read">
+      {inner}
+    </RoomDoor>
+  ) : (
+    <section id="records">
+      <h2>Records</h2>
+      {inner}
     </section>
   );
 }

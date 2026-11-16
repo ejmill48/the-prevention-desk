@@ -15,7 +15,7 @@ export const metadata: Metadata = {
  */
 export default function AccountDeletedPage() {
   return (
-    <section>
+    <section className="mbr">
       <div className="form-card">
         <h1>Your account has been deleted</h1>
         <p className="lede" style={{ fontSize: "1.02rem" }}>

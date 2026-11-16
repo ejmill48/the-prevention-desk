@@ -1,0 +1,58 @@
+name: QA Journeys
+
+# The App Hunt adoption (seat-approved Nov 15, 2026): QA automation in
+# Actions on the estate's own journey harness. The project carries no
+# browser harness by design (webapp/scripts/journey-public-face.mjs,
+# Phase 22): the journey proves the served-markup + routing level —
+# two boots of the production build (gate-on posture, then gate-off),
+# the front-door assertions, and every internal homepage href followed
+# to a 200. This workflow runs that same script in CI.
+#
+# Environment: the local proof runs with the tree's environment
+# present; the CI build's public configuration stands wired in the
+# job's env block below (Nov 16, 2026) — the workflow is the harness
+# either way.
+
+on:
+  pull_request:
+    paths:
+      - "webapp/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  journey-public-face:
+    runs-on: ubuntu-latest
+    env:
+      # Build-time public configuration, wired Nov 16, 2026 under the
+      # board's merge condition on the CI trio: NEXT_PUBLIC_* values are
+      # client-public by design (they ship in every served page), so they
+      # stand in-file rather than as secrets. Parity set = the ten
+      # NEXT_PUBLIC_* vars set for production on the Vercel project; keep
+      # this block in step when the project's set moves.
+      NEXT_PUBLIC_SUPABASE_URL: "https://pxxcdevkijadvrewuqur.supabase.co"
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB4eGNkZXZraWphZHZyZXd1cXVyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyOTA4NTYsImV4cCI6MjEwNzg2Njg1Nn0.fcaZH2dnJYVRmn92mNON5qa1wTwncUNtM6iH9wd6njc"
+      NEXT_PUBLIC_LS_STORE_ID: "500541"
+      NEXT_PUBLIC_LS_STORE_SLUG: "tpreventiondesk"
+      NEXT_PUBLIC_LS_VARIANTS: "{\"driver-operator-guide\": \"2367802\", \"cfi-guide\": \"2367818\", \"plus-3mo\": \"2367821\", \"plus-6mo\": \"2367825\", \"plus-1yr\": \"2367826\", \"ff1-guide\": \"2368726\", \"ff1-system\": \"2368731\", \"emt-guide\": \"2368734\", \"emt-system\": \"2368738\", \"ff2-guide\": \"2368741\", \"ff2-system\": \"2368747\", \"fi1-guide\": \"2368754\", \"fi1-system\": \"2368758\", \"fi1-guide-2024\": \"2368760\", \"fi1-system-2024\": \"2368763\", \"fi1-system-upgrade-2024\": \"2368781\", \"fi2-guide\": \"2368784\", \"fi2-system\": \"2368789\", \"fi2-guide-2024\": \"2368793\", \"fi2-system-2024\": \"2368795\", \"fi2-system-upgrade-2024\": \"2368798\", \"fi2-guide-upgrade-2024\": \"2368801\", \"cfi-system\": \"2368806\", \"cfps-guide\": \"2368815\", \"cfps-system\": \"2368818\", \"driver-operator-system\": \"2368822\", \"guides-bundle\": \"2368829\", \"systems-bundle\": \"2368832\", \"career-track\": \"2368834\", \"guides-bundle-2024\": \"2368838\", \"systems-bundle-2024\": \"2368847\", \"career-track-2024\": \"2368851\", \"ff1-package\": \"2368853\", \"emt-package\": \"2368855\", \"icc-package\": \"2368857\", \"hazmat-package\": \"2368881\", \"all-access\": \"2368888\", \"emt-voucher-bundle\": \"2368894\"}"
+      NEXT_PUBLIC_LS_VARIANT_UUIDS: "{\"driver-operator-guide\": \"871f54b0-dcac-44b0-a420-ac11a52042ee\", \"cfi-guide\": \"79d73221-31fb-4a13-b71c-0adb6ccf12be\", \"plus-3mo\": \"9affd7d0-6bd7-448f-9d2d-f423c24e2fe3\", \"plus-6mo\": \"b3f26e60-f1f1-4627-ad4d-5afbd173ec8b\", \"plus-1yr\": \"b6d6f880-619b-4f2b-a6aa-09120b8250e6\", \"ff1-guide\": \"279eae6c-c16b-4de0-a1e3-00ae1d761e78\", \"ff1-system\": \"49eccf6c-4ceb-48a7-9bcf-7ca795797b77\", \"emt-guide\": \"6d8759d0-dcc0-44a2-b331-e7c39bbcc45b\", \"emt-system\": \"407ec1dd-45bd-487b-ba70-653ccd2ead17\", \"ff2-guide\": \"9c069b6a-042a-4232-b4f8-9e71a3198aea\", \"ff2-system\": \"598ecf83-a553-49ef-b80b-349d6b30c0eb\", \"fi1-guide\": \"6d44d81d-8867-4787-b5fa-1a8ffd9bc0b8\", \"fi1-system\": \"ddd40490-92fa-49bb-8847-1b23b1056a36\", \"fi1-guide-2024\": \"6568e373-1d3a-468a-b53c-1b2d7c0a4fb9\", \"fi1-system-2024\": \"a21e0250-e8d6-42ae-abf5-6fcdf0cb92b6\", \"fi1-system-upgrade-2024\": \"9e0bee35-ceb9-4c8f-ab0f-b779fc6b262b\", \"fi2-guide\": \"7edc5867-f7d9-4821-a9c6-5944c9640312\", \"fi2-system\": \"1fc3d4a6-46aa-495b-9280-4d98d99b6032\", \"fi2-guide-2024\": \"a99d414e-bff5-413b-bbda-961f2eac4fe2\", \"fi2-system-2024\": \"91e73d9c-a5bb-45a2-83f0-27c9e7bc6e3a\", \"fi2-system-upgrade-2024\": \"a0fa964f-ba25-4eb1-a1c0-a504103d7bd6\", \"fi2-guide-upgrade-2024\": \"a095b87a-a1ad-4014-ad47-a039ec0a6728\", \"cfi-system\": \"a7b6b82e-14b6-46fb-946c-468b9580b694\", \"cfps-guide\": \"b0ced94a-b410-4724-908a-bb5b5ea098d0\", \"cfps-system\": \"87a21c7d-7c8f-4c27-848f-1523d61014a5\", \"driver-operator-system\": \"b040dd43-f306-4ec2-89e7-644e368a93fe\", \"guides-bundle\": \"d064b310-1dc1-40ad-8f53-68aa89c86a3b\", \"systems-bundle\": \"4e183d3d-1e7f-40d9-9512-2adb3770013f\", \"career-track\": \"ac7a1e70-01cd-429a-82aa-3c9d8768b025\", \"guides-bundle-2024\": \"63b9528f-d359-4594-8a17-7e7db13498f3\", \"systems-bundle-2024\": \"fc6a08a7-ee8a-4108-8b9-364a81eab409\", \"career-track-2024\": \"2b95ec40-505b-434b-86c5-103867422a08\", \"ff1-package\": \"55622be2-3c01-42d0-b578-33e5cc84162d\", \"emt-package\": \"2cc0da61-e2d0-42e6-ba51-7eaadb70c097\", \"icc-package\": \"f5753d8e-38bb-4548-813d-1df8b45c33d-4548\", \"hazmat-package\": \"0c7058d7-1853-4fc0-908e-dc0bd0953b7b\", \"all-access\": \"fcdc0be5-64b3-44f6-9e6a-0ba6303c5334\", \"emt-voucher-bundle\": \"c00499a3-1bca-4c23-bca5-4b696d781944\"}"
+      NEXT_PUBLIC_LS_RESERVATION_VARIANTS: "{\"reserve-all-access\":\"2323975\",\"reserve-background-packet-builder\":\"2306426\",\"reserve-byob-2\":\"2306438\",\"reserve-byob-3\":\"2306453\",\"reserve-byob-4\":\"2306458\",\"reserve-byob-5\":\"2306467\",\"reserve-byob-6\":\"2306469\",\"reserve-career-track\":\"2306390\",\"reserve-crew-10\":\"2306491\",\"reserve-crew-5\":\"2306488\",\"reserve-emt-guide\":\"2323947\",\"reserve-emt-system\":\"2306364\",\"reserve-emt-voucher-bundle\":\"2306419\",\"reserve-ff1-exam-room-kit\":\"2306411\",\"reserve-ff1-guide\":\"2323945\",\"reserve-ff1-system\":\"2306361\",\"reserve-ff2-guide\":\"2323948\",\"reserve-ff2-system\":\"2306365\",\"reserve-fi1-guide\":\"2323950\",\"reserve-fi1-system\":\"2306368\",\"reserve-fi2-exam-room-kit\":\"2306409\",\"reserve-fi2-guide\":\"2323952\",\"reserve-fi2-system\":\"2306369\",\"reserve-guides-bundle\":\"2323972\",\"reserve-plus-1yr\":\"2306484\",\"reserve-plus-3mo\":\"2306477\",\"reserve-plus-6mo\":\"2306481\",\"reserve-sprint\":\"2306486\",\"reserve-systems-bundle\":\"2306382\"}"
+      NEXT_PUBLIC_LS_RESERVATION_UUIDS: "{\"reserve-all-access\":\"d8408e67-1c2f-48fb-b454-2d415465f195\",\"reserve-background-packet-builder\":\"fc55558c-9e4b-4f2f-b56d-475dc652c2de\",\"reserve-byob-2\":\"a2d4e191-d14b-4561-9596-5e2477ccc7cd\",\"reserve-byob-3\":\"e6a73a56-5400-4d1f-818b-7b2255f9593a\",\"reserve-byob-4\":\"97583f35-5bdb-4e62-83fd-a3171b2ace43\",\"reserve-byob-5\":\"74f9ccc5-c4fc-459d-b72f-9de24b08f11f\",\"reserve-byob-6\":\"9a91f904-c649-4902-be2f-9de24b08f11f\",\"reserve-career-track\":\"5f39e77f-eb64-4a94-94d6-726f4151788\",\"reserve-crew-10\":\"3cd4413f-df34-4c18-af11-fe39ff3a3c54\",\"reserve-crew-5\":\"977cc9b3-141b-4e37-839c-fa7dc76fd45a\",\"reserve-emt-guide\":\"9cf3d153-bdb7-4d4a-9355-57ade82278ea\",\"reserve-emt-system\":\"1675332b-b1f1-a727-4b9c65cd2ef1f\",\"reserve-emt-voucher-bundle\":\"72a38789-575d-4e5a-9266-336ee1efb475\",\"reserve-ff1-exam-room-kit\":\"64ca102d-5500-4a95-8e85-df7a0d372866\",\"reserve-ff1-guide\":\"39724f9c-9c62-4400-adf7-5bd1483e6ebd\",\"reserve-ff1-system\":\"9505e08c-260d-4cc9-ad6a-8520abe60f21\",\"reserve-ff2-guide\":\"bb87e8bd-815e-4c53-8aeb-615e17b3198a\",\"reserve-ff2-system\":\"c103c653-bd08-4bad-9898-6dd2f07ee817\",\"reserve-fi1-guide\":\"e2683ea8-3865-43aa-bcbf-5971cd4f9261\",\"reserve-fi1-system\":\"50197618-b8d8-4280-851a-7e8df7ab4869\",\"reserve-fi2-exam-room-kit\":\"97a3bc4c-b643-42f4-bc79-79b947e36cae\",\"reserve-fi2-guide\":\"eb014310-0b0f-401d-94a7-5dbb24271fcd\",\"reserve-fi2-system\":\"9e5c4acc-fae2-42d4-b340-fa797000c864\",\"reserve-guides-bundle\":\"1d81a44b-cd15-4586-b574-374254ad8a65\",\"reserve-plus-1yr\":\"126124d7-470c-4e27-ac21-13fcff84cee1\",\"reserve-plus-3mo\":\"a50c5394-fb65-4919-bb60-671ffbfdc93a\",\"reserve-plus-6mo\":\"29b6adad-83ed-4367-bb96-c297152db7b5\",\"reserve-sprint\":\"ae469e15-97f0-4998-855d-705b7ab9da77\",\"reserve-systems-bundle\":\"03298547-1620-482b-aadc-3d0a3d73bd47\"}"
+      NEXT_PUBLIC_LEMONSQUEEZY_PLUS_DISCOUNT_CODE: "PLUS10"
+      NEXT_PUBLIC_CLARITY_ID: "z6371p8n23"
+    defaults:
+      run:
+        working-directory: webapp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: webapp/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - name: Journey A — first-time visitor (public face)
+        run: node scripts/journey-public-face.mjs

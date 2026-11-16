@@ -1,0 +1,38 @@
+name: ESLint (reviewdog)
+
+# The App Hunt adoption (Lane 4 slate, seat Nov 15, 2026): reviewdog
+# posts ESLint findings as pull-request review comments — the free
+# form of the job CodeRabbit charges $24/dev/mo for. Queued behind
+# the Workflows permission grant; lands with the CI pair.
+# Scope discipline: changed files on the PR only (filter_mode
+# added), the webapp's own flat ESLint config, findings as review
+# comments — the check informs, it does not gate the merge in v1.
+
+on:
+  pull_request:
+    paths:
+      - "webapp/**"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  eslint:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: webapp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - uses: reviewdog/action-eslint@v1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          reporter: github-pr-review
+          filter_mode: added
+          fail_level: none
+          eslint_flags: "."

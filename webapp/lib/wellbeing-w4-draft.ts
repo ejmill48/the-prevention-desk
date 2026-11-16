@@ -113,14 +113,14 @@ export const W4_DRAFT_META = {
  * a whole); the line's own text is the already-passed Corner pattern.
  */
 export const W4_FRAMING_LINE =
-  "This corner is support and resources, gathered for first responders and the people who love them. It isn’t therapy, diagnosis, or medical advice, and it doesn’t replace any of them. If you are in crisis, call or text 988 (Suicide & Crisis Lifeline, US) or text HOME to 741741 (Crisis Text Line) — free, confidential, 24/7.";
+  "This corner is support and resources, gathered for first responders and the people who love them. It isn’t therapy, diagnosis, or medical advice, and it doesn’t replace any of them. In crisis, call or text 988 (Suicide & Crisis Lifeline, US) — free, confidential, 24/7. You can also text HOME to 741741 (Crisis Text Line).";
 
 /**
  * Crisis short line — VERBATIM short form closing every built Corner
  * page. Status on W4: DRAFT placement, same note as the framing line.
  */
 export const W4_CRISIS_SHORT_LINE =
-  "This corner is support and resources — not therapy, diagnosis, or medical advice. In crisis: call or text 988, or text HOME to 741741.";
+  "This corner is support and resources — not therapy, diagnosis, or medical advice. In crisis, call or text 988 (Suicide & Crisis Lifeline, US) — free, confidential, 24/7. You can also text HOME to 741741 (Crisis Text Line).";
 
 /** DRAFT — page-purpose line under the H1, staged for Eric's pass. */
 export const W4_PURPOSE_LINE: W4DraftLine = {

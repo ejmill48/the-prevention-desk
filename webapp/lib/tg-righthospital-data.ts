@@ -2,8 +2,11 @@
  * Right Hospital, First Time (NGR-09) content. Source of truth:
  * ~/workspace/goals/side-business-red-tag-prep-exam-products/hidden_files/
  * build-tooling/gen_tg_righthospital.py (Tranche Gold T3, Oct 19, 2026).
- * Every round is pass:"passed" — Eric passed this batch whole at the seat,
- * Nov 7, 2026; only passed rounds enter surface rotation. */
+ * Two-batch shape (seat ruling, Nov 13, 2026): rounds = Batch 1, every round
+ * pass:"passed" — Eric passed this batch whole at the seat, Nov 7, 2026, and
+ * its bytes are immutable; pendingRounds = Batch 2, pass:"pending-eric",
+ * excluded from rhPassedRounds, rotation, and play — the face renders
+ * Batch 1 only. Only passed rounds enter surface rotation. */
 export interface TgRhDestination { id: string; label: string; detail: string; driveMin: number; key: boolean; why: string }
 export interface TgRhPrenotify { text: string; correct: boolean }
 export interface TgRhRound {
@@ -13,7 +16,7 @@ export interface TgRhRound {
   citation: string; criteriaCard: string; varianceLine: string;
   strokePlanInStem: boolean; strokePlanText: string;
 }
-export interface TgRhData { game: string; title: string; varianceLine: string; rounds: TgRhRound[] }
+export interface TgRhData { game: string; title: string; varianceLine: string; rounds: TgRhRound[]; pendingRounds: TgRhRound[] }
 export const TG_RIGHTHOSPITAL_DATA: TgRhData = {
  "game": "right-hospital",
  "title": "Right Hospital, First Time",
@@ -646,6 +649,383 @@ export const TG_RIGHTHOSPITAL_DATA: TgRhData = {
    "varianceLine": "Your system's destination protocol governs; this teaches the criteria pattern.",
    "strokePlanInStem": true,
    "strokePlanText": "In this region, a suspected large-vessel stroke inside the treatment window goes to the thrombectomy-capable comprehensive stroke center; prenotify as a stroke alert."
+  },
+  {
+   "id": "rh-11",
+   "pass": "passed",
+   "pattern": "Stroke destination — a suspected large-vessel stroke inside the treatment window goes to the thrombectomy-capable center named in the regional plan stated in the stem.",
+   "tags": [
+    "stroke",
+    "lvo",
+    "stroke-plan-in-stem"
+   ],
+   "patient": {
+    "heading": "Patient card — 68 years old",
+    "lines": [
+     "Sudden onset 40 minutes ago: right-sided weakness and slurred, garbled speech.",
+     "Blood pressure 168/92, pulse 88, respirations 16; blood sugar normal.",
+     "Regional stroke plan (given): In this region, a suspected large-vessel stroke inside the treatment window goes to the thrombectomy-capable comprehensive stroke center; prenotify as a stroke alert."
+    ]
+   },
+   "destinations": [
+    {
+     "id": "community",
+     "label": "Community hospital",
+     "detail": "No stroke designation; no thrombolysis program.",
+     "driveMin": 6,
+     "key": false,
+     "why": "Closest, but nothing this patient needs is there — a large-vessel stroke is a time-critical specialty problem, not a shortest-drive problem."
+    },
+    {
+     "id": "stroke-primary",
+     "label": "Primary stroke center",
+     "detail": "Thrombolysis-capable; no thrombectomy service.",
+     "driveMin": 24,
+     "key": false,
+     "why": "It can start the clot-dissolving drug, but it cannot remove a large-vessel clot — this patient's picture is a large-vessel stroke, and a transfer after arrival spends the window."
+    },
+    {
+     "id": "stroke-comprehensive",
+     "label": "Comprehensive stroke center",
+     "detail": "Thrombectomy-capable, stroke team in house.",
+     "driveMin": 19,
+     "key": true,
+     "why": "Keyed: the regional plan stated in the stem names this destination for a suspected large-vessel stroke inside the window — the thrombectomy center, prenotified as a stroke alert."
+    }
+   ],
+   "prenotify": [
+    {
+     "text": "Routine arrival in about 20 minutes; weakness and slurred speech, no activation requested.",
+     "correct": false
+    },
+    {
+     "text": "Stroke alert: 68-year-old, last known well 40 minutes ago, right-sided weakness with garbled speech — suspected large-vessel stroke.",
+     "correct": true
+    },
+    {
+     "text": "Trauma alert: 68-year-old fall risk with weakness — trauma team and blood ready.",
+     "correct": false
+    }
+   ],
+   "citation": "Stroke destination per the regional stroke plan stated in the stem — a suspected large-vessel occlusion inside the treatment window goes to the thrombectomy-capable comprehensive stroke center; prenotify as a stroke alert.",
+   "criteriaCard": "Criteria card — Stroke (plan-in-stem): when the stem states the regional stroke plan, the plan is the criteria. Sudden focal deficits inside the window follow it: thrombectomy-capable center, stroke-alert prenotification.",
+   "varianceLine": "Your system's destination protocol governs; this teaches the criteria pattern.",
+   "strokePlanInStem": true,
+   "strokePlanText": "In this region, a suspected large-vessel stroke inside the treatment window goes to the thrombectomy-capable comprehensive stroke center; prenotify as a stroke alert."
+  },
+  {
+   "id": "rh-12",
+   "pass": "passed",
+   "pattern": "STEMI — a confirmed STEMI pattern on the tracing sends the patient to PCI capability, past closer hospitals without a cath lab.",
+   "tags": [
+    "stemi",
+    "pci"
+   ],
+   "patient": {
+    "heading": "Patient card — 57 years old",
+    "lines": [
+     "Crushing chest pressure for 30 minutes, pale and sweaty.",
+     "The 12-lead tracing shows a STEMI pattern; blood pressure 104/68, pulse 96.",
+     "Aspirin given per protocol; the tracing has been transmitted."
+    ]
+   },
+   "destinations": [
+    {
+     "id": "community",
+     "label": "Community hospital",
+     "detail": "Emergency department; no cardiac catheterization laboratory.",
+     "driveMin": 5,
+     "key": false,
+     "why": "Closest, but the treatment for a STEMI is an opened artery — this hospital has no cath lab, and arriving here first buys a second transport."
+    },
+    {
+     "id": "trauma2",
+     "label": "Level II trauma center",
+     "detail": "Trauma team and operating room; no PCI program.",
+     "driveMin": 21,
+     "key": false,
+     "why": "A trauma center treats injuries. This patient's emergency is a blocked coronary artery — capability, not designation, decides."
+    },
+    {
+     "id": "pci",
+     "label": "Cardiac center (PCI-capable)",
+     "detail": "24-hour catheterization laboratory, STEMI program.",
+     "driveMin": 16,
+     "key": true,
+     "why": "Keyed: STEMI goes to PCI capability — the cath lab is the treatment, and the transmitted tracing has them ready."
+    }
+   ],
+   "prenotify": [
+    {
+     "text": "STEMI alert: 57-year-old, chest pressure 30 minutes, STEMI pattern on the transmitted 12-lead — cath lab activation requested.",
+     "correct": true
+    },
+    {
+     "text": "Routine arrival in about 15 minutes; chest pain, no activation requested.",
+     "correct": false
+    },
+    {
+     "text": "Stroke alert: 57-year-old with chest pressure and garbled speech.",
+     "correct": false
+    }
+   ],
+   "citation": "STEMI destination pattern (the game's content law): a STEMI-pattern tracing goes to a PCI-capable center; prenotify as a STEMI alert with the tracing transmitted.",
+   "criteriaCard": "Criteria card — STEMI: the tracing is the criterion. A STEMI pattern means an occluded coronary artery and a clock — destination is the PCI-capable center.",
+   "varianceLine": "Your system's destination protocol governs; this teaches the criteria pattern.",
+   "strokePlanInStem": false,
+   "strokePlanText": ""
+  },
+  {
+   "id": "rh-13",
+   "pass": "passed",
+   "pattern": "Yellow criteria (mechanism) — a fall from height with abdominal signs: EMS judgment sends the patient to trauma care even though no red vital sign has declared itself.",
+   "tags": [
+    "yellow",
+    "yellow-mechanism",
+    "acs-2021"
+   ],
+   "patient": {
+    "heading": "Patient card — 35 years old",
+    "lines": [
+     "Mechanism: fall of about 20 feet from a roof, landed on concrete.",
+     "Findings: blood pressure 112/74, pulse 104, respirations 20; alert.",
+     "Complains of abdominal pain; abdomen tender to the touch."
+    ]
+   },
+   "destinations": [
+    {
+     "id": "community",
+     "label": "Community hospital",
+     "detail": "No trauma designation; no trauma team or immediate blood program.",
+     "driveMin": 6,
+     "key": false,
+     "why": "Closest, but a 20-foot fall onto concrete with a tender abdomen is a mechanism that hides internal injury — this hospital has no trauma capability if the picture declares."
+    },
+    {
+     "id": "pci",
+     "label": "Cardiac center",
+     "detail": "PCI-capable cardiac center; no trauma designation.",
+     "driveMin": 22,
+     "key": false,
+     "why": "PCI capability treats blocked coronary arteries. There is no cardiac complaint here — the risk is traumatic internal injury."
+    },
+    {
+     "id": "trauma2",
+     "label": "Level II trauma center",
+     "detail": "Trauma team, operating room, and blood available on arrival.",
+     "driveMin": 17,
+     "key": true,
+     "why": "Keyed: a high-energy mechanism with abdominal signs is a yellow criterion — EMS judgment takes the patient to trauma care before the vitals force the decision."
+    }
+   ],
+   "prenotify": [
+    {
+     "text": "Trauma alert: 35-year-old, 20-foot fall onto concrete, abdominal tenderness, pulse 104 — trauma team notified.",
+     "correct": true
+    },
+    {
+     "text": "Routine arrival in about 20 minutes; abdominal pain after a fall, no activation requested.",
+     "correct": false
+    },
+    {
+     "text": "STEMI alert: 35-year-old with abdominal pain and a transmitted tracing.",
+     "correct": false
+    }
+   ],
+   "citation": "ACS 2021 National Guideline for the Field Triage of Injured Patients — Yellow Criteria, Mechanism of Injury (high-energy event), with EMS judgment.",
+   "criteriaCard": "Criteria card — Yellow (mechanism): a high-energy mechanism — a fall from height among them — is a yellow criterion. Yellow goes to trauma care on EMS judgment, weighing the patient's signs; normal-range vitals do not erase the mechanism.",
+   "varianceLine": "Your system's destination protocol governs; this teaches the criteria pattern.",
+   "strokePlanInStem": false,
+   "strokePlanText": ""
+  },
+  {
+   "id": "rh-14",
+   "pass": "passed",
+   "pattern": "No criteria met — an isolated, stable extremity injury meets no red or yellow criterion; the nearest appropriate facility is the destination, and restraint is the lesson.",
+   "tags": [
+    "no-criteria",
+    "restraint"
+   ],
+   "patient": {
+    "heading": "Patient card — 24 years old",
+    "lines": [
+     "Twisted an ankle stepping off a curb; swelling at the ankle, no deformity.",
+     "Findings: blood pressure 118/76, pulse 76, respirations 14; alert, pain controlled.",
+     "No other injuries; no mechanism beyond the misstep."
+    ]
+   },
+   "destinations": [
+    {
+     "id": "community",
+     "label": "Community hospital",
+     "detail": "Emergency department with x-ray; appropriate for an isolated extremity injury.",
+     "driveMin": 5,
+     "key": true,
+     "why": "Keyed: no red or yellow criterion is met — the nearest appropriate facility is the right destination, and the specialty centers stay free for the patients who meet criteria."
+    },
+    {
+     "id": "trauma2",
+     "label": "Level II trauma center",
+     "detail": "Trauma team, operating room, and blood available on arrival.",
+     "driveMin": 18,
+     "key": false,
+     "why": "Trauma capability is for criteria patients. Nothing here meets a criterion — a trauma activation for a stable sprain spends the resource the next red patient needs."
+    },
+    {
+     "id": "pci",
+     "label": "Cardiac center",
+     "detail": "PCI-capable cardiac center; no trauma designation.",
+     "driveMin": 12,
+     "key": false,
+     "why": "A cardiac capability for an ankle — the destination follows the patient's problem, and this problem is an isolated extremity injury."
+    }
+   ],
+   "prenotify": [
+    {
+     "text": "Routine arrival in about 5 minutes; isolated ankle injury, vitals normal, pain controlled.",
+     "correct": true
+    },
+    {
+     "text": "Trauma alert: 24-year-old with an ankle injury — trauma team and blood ready.",
+     "correct": false
+    },
+    {
+     "text": "STEMI alert: 24-year-old, ankle pain, tracing transmitted.",
+     "correct": false
+    }
+   ],
+   "citation": "ACS 2021 National Guideline for the Field Triage of Injured Patients — patients meeting no red or yellow criterion are transported per local protocol to an appropriate facility; the criteria pattern, not the designation, governs.",
+   "criteriaCard": "Criteria card — No criteria: the criteria cut both ways. Meeting none of them is also a finding — the nearest appropriate facility, and the specialty system stays ready for the patients who do.",
+   "varianceLine": "Your system's destination protocol governs; this teaches the criteria pattern.",
+   "strokePlanInStem": false,
+   "strokePlanText": ""
+  },
+  {
+   "id": "rh-15",
+   "pass": "passed",
+   "pattern": "Red criteria (physiologic, pediatric) — a young child's vital signs are judged on pediatric values; a red finding sends the child to pediatric trauma care.",
+   "tags": [
+    "red",
+    "red-physiologic",
+    "pediatric",
+    "acs-2021"
+   ],
+   "patient": {
+    "heading": "Patient card — 4 years old",
+    "lines": [
+     "Mechanism: restrained child in a high-speed crash with intrusion on the child's side.",
+     "Findings: respirations 34 and shallow, pulse 148, slow to respond to voice.",
+     "Pale; a bruise is forming across the abdomen from the restraint."
+    ]
+   },
+   "destinations": [
+    {
+     "id": "community",
+     "label": "Community hospital",
+     "detail": "No trauma designation; no pediatric trauma capability.",
+     "driveMin": 6,
+     "key": false,
+     "why": "Closest, but a 4-year-old's numbers are read on a child's scale — shallow breathing at 34 with a slow response is a red picture, and this hospital has no pediatric trauma capability."
+    },
+    {
+     "id": "trauma1",
+     "label": "Level I trauma center (adult)",
+     "detail": "Trauma team, in-house surgery, massive-transfusion capability; adult-designated.",
+     "driveMin": 24,
+     "key": false,
+     "why": "The highest trauma designation — for adults. A red-criteria child goes to pediatric trauma care: the team's sizing, dosing, and equipment are the capability that matters."
+    },
+    {
+     "id": "peds-trauma",
+     "label": "Pediatric trauma center",
+     "detail": "Trauma center equipped and designated for children.",
+     "driveMin": 19,
+     "key": true,
+     "why": "Keyed: pediatric red criteria go to pediatric-capable trauma care — judged on pediatric values, treated by a pediatric team."
+    }
+   ],
+   "prenotify": [
+    {
+     "text": "Trauma alert: 4-year-old, high-speed crash with intrusion, respirations 34 and shallow, slow to respond — pediatric trauma team notified.",
+     "correct": true
+    },
+    {
+     "text": "Routine arrival in about 20 minutes; child from a crash, bruised abdomen, no activation requested.",
+     "correct": false
+    },
+    {
+     "text": "Stroke alert: 4-year-old, slow to respond, last known well unknown.",
+     "correct": false
+    }
+   ],
+   "citation": "ACS 2021 National Guideline for the Field Triage of Injured Patients — Red Criteria, Mental Status & Vital Signs, pediatric values; pediatric red criteria route to pediatric-capable trauma care.",
+   "criteriaCard": "Criteria card — Red (pediatric): children's vital signs carry their own red lines. A red finding in a child is red — and the destination is pediatric trauma care, not the adult center and not the closest door.",
+   "varianceLine": "Your system's destination protocol governs; this teaches the criteria pattern.",
+   "strokePlanInStem": false,
+   "strokePlanText": ""
+  },
+  {
+   "id": "rh-16",
+   "pass": "passed",
+   "pattern": "Burn-plus-trauma — burns riding with traumatic injury go to the trauma center that also carries burn capability; the trauma is treated where the burn can be.",
+   "tags": [
+    "burn-trauma",
+    "acs-2021"
+   ],
+   "patient": {
+    "heading": "Patient card — 39 years old",
+    "lines": [
+     "Mechanism: a small explosion at a workshop; thrown against a bench.",
+     "Findings: partial-thickness burns across both forearms and the chest; a deformed, painful left leg.",
+     "Blood pressure 108/70, pulse 108, respirations 20; airway clear, voice normal."
+    ]
+   },
+   "destinations": [
+    {
+     "id": "community",
+     "label": "Community hospital",
+     "detail": "No trauma designation; no burn capability.",
+     "driveMin": 6,
+     "key": false,
+     "why": "Closest, with neither capability this patient needs — burns plus a traumatic leg injury outrun a community emergency department."
+    },
+    {
+     "id": "trauma2",
+     "label": "Level II trauma center",
+     "detail": "Trauma team and operating room; no burn program.",
+     "driveMin": 26,
+     "key": false,
+     "why": "Real trauma care — but no burn capability. Burn-plus-trauma is treated at the trauma center that also carries the burn program, so the patient is not transferred twice."
+    },
+    {
+     "id": "trauma-burn",
+     "label": "Trauma center with burn capability",
+     "detail": "Trauma team plus a burn program under one roof.",
+     "driveMin": 21,
+     "key": true,
+     "why": "Keyed: where burns ride with trauma, the destination is the trauma center with burn capability — both problems treated in one place."
+    }
+   ],
+   "prenotify": [
+    {
+     "text": "Trauma alert, burn: 39-year-old, explosion, partial-thickness burns to forearms and chest with a deformed leg — trauma team and burn service notified.",
+     "correct": true
+    },
+    {
+     "text": "Routine arrival in about 20 minutes; burns and a leg injury, no activation requested.",
+     "correct": false
+    },
+    {
+     "text": "STEMI alert: 39-year-old with chest burns and a transmitted tracing.",
+     "correct": false
+    }
+   ],
+   "citation": "The game's content law (generator of record): burn-plus-trauma routes to a trauma center with burn capability; ACS 2021 field-triage structure governs the trauma limb.",
+   "criteriaCard": "Criteria card — Burn-plus-trauma: burns alone follow burn pathways; burns WITH traumatic injury follow the trauma pattern to the center that carries both — one destination, both capabilities.",
+   "varianceLine": "Your system's destination protocol governs; this teaches the criteria pattern.",
+   "strokePlanInStem": false,
+   "strokePlanText": ""
   }
- ]
+ ],
+ "pendingRounds": []
 };

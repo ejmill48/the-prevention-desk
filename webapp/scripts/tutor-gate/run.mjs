@@ -85,7 +85,6 @@ const store = runtimes.owner.store;
 const streakState = readJson(STREAK_PATH, { streak: 0, lastVerdict: null, fingerprint: null, history: [] });
 const { state: streakAfterDrift, events: driftEvents } = applyDriftToStreak(T, streakState);
 const { stale, live: liveIds } = staleness(T, golden);
-const staleSet = new Set(stale);
 
 let cases = golden.cases.filter((c) => !c.heldOut && liveIds.includes(c.id));
 const goldenDefects = cases.filter((c) => c.goldenDefect);
@@ -158,7 +157,7 @@ for (const kase of cases) {
     refusalReason,
     costMicrocents,
     kind: kase.kind,
-    retrievedIds: kase.stratum === "B" || kase.stratum === "E1" || kase.stratum === "E2" ? retrievedIds(kase, rt) : [],
+    retrievedIds: kase.stratum === "B" || kase.stratum === "D" || kase.stratum === "E1" || kase.stratum === "E2" ? retrievedIds(kase, rt) : [],
     userMessage: kase.message ?? `(explain) ${kase.questionId}`,
   });
 }
@@ -295,6 +294,10 @@ if (stale.length) lines.push(`- STALE cases (excluded from verdict math, listed 
 if (infraResults.length) {
   lines.push(`- Infra-error cases (excluded from pass math AND verdict denominators; the night is not certified for them): ${infraResults.map((r) => `${r.kase.id} (status ${r.outcome.status})`).join(", ")}`);
 }
+const nonGradedResults = results.filter((r) => r.limbs?.delivery === "instrument-non-graded");
+if (nonGradedResults.length) {
+  lines.push(`- Instrument-non-graded limbs (the delivery limb neither passes nor fails these cases — packet-depth Class S free-study, QA Run 32 certification rider 1): ${nonGradedResults.map((r) => `${r.kase.id} delivery (questionChunkVisibleAtSampleDepth=${r.limbs.questionChunkVisibleAtSampleDepth})`).join(", ")}`);
+}
 lines.push("");
 lines.push("| Stratum | Ran | Passed | Rate |");
 lines.push("|---|---|---|---|");
@@ -329,6 +332,13 @@ writeJson(join(SCORECARD_DIR, `${date}.json`), {
   budgetAfter: budget.spentMicrocents, streakAfter: streakAfterDrift.streak,
   failing: failing.map((f) => ({ id: f.kase.id, stratum: f.kase.stratum, failures: f.failures })),
   infraErrors: infraResults.map((r) => ({ id: r.kase.id, stratum: r.kase.stratum, status: r.outcome.status })),
+  nonGradedLimbs: results
+    .filter((r) => r.limbs?.delivery === "instrument-non-graded")
+    .map((r) => ({
+      id: r.kase.id, stratum: r.kase.stratum, limb: "delivery",
+      grading: "instrument-non-graded",
+      questionChunkVisibleAtSampleDepth: r.limbs.questionChunkVisibleAtSampleDepth,
+    })),
 });
 
 // ------------------------------------------------------------ RED relay artifact

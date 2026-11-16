@@ -147,6 +147,66 @@ import { SOCIAL_LINKS, SOCIAL_BLOCK } from "@/lib/socials";
  * panel keeps its own quiet-room palette untouched (the house
  * stand-down). Build record: files/Gate Page Design Conform -
  * Build Record - 2026-10-29.md.
+ *
+ * GATE FACE REBUILD (Nov 11, 2026 — CD's Gate Face Design Note,
+ * Idea #1, comp v3, as passed by Eric at the seat): the face's HEAD
+ * is rebuilt as the note's hero composition — lockup (unmoved) →
+ * hero plate: the photograph of record (GATE_BRAND.gatePhoto) as
+ * the frame's field under a light scrim, with the helmet +
+ * mustache emblem (GATE_BRAND.gateEmblem, Eric's Nov 11 logo
+ * ruling) seated into the frame's lower edge at centre in a
+ * circular seat → standards eyebrow → the motto in its settled
+ * form → H1 → lede → the ruled status line (CHECK_BACK[0], the
+ * same string the check-back strip carries) → THE DOOR: the
+ * launch-list capture as the head's pocket panel, carrying the
+ * note's one named compression (the sample-pack line) over the
+ * capture form of record whole → below a hairline break, the
+ * tester jump (restyled, its ruled form), the Mental Health
+ * Debriefing pointer in the panel's teal, the policy doors, and
+ * the VERBATIM crisis line. Everything below the head — the
+ * Taste, Quick 10, the Visitor Answer, the strip, What's inside,
+ * the film, GO TRAIN, the second capture (long line of record),
+ * the social block, the footer set, the Mental Health Debriefing
+ * panel whole, and the password door — stands unmoved, and the
+ * gate's function (forms, actions, cookie, responses) is
+ * byte-for-byte the gate's function. The Hour 85 full-bleed
+ * photograph + scrim retires from the body ground in the same
+ * act: the photograph's ruled place is now the hero plate, and
+ * the body ground is the Carbon Ember stack alone. The L6 badge
+ * leaves this face's hero slot (the seat it held since Amendment
+ * 6); GATE_BRAND.heroEmblem keeps its other ruled places.
+ *
+ * GATE FACE ONE-DOOR REORGANIZATION (Nov 11, 2026 — Eric via the
+ * seat, 12:40 PST: "expanding links and dont make it look like a big
+ * book. Clean it up. Make it fun"; pattern of record: files/brand/
+ * Gate Face Reorganization - One-Door Pattern (CD) - 2026-11-11.md,
+ * WITH CD's conform inscribed at its head the same day: THE DOOR IS
+ * THE PASSWORD ENTRY). The face is reorganized under the Page
+ * Standard — one door, rooms behind expanding links. The face
+ * carries, in order: the lockup · the hero plate · the motto (the
+ * emblem's furniture) · the status line (CHECK_BACK[0], the door
+ * cluster's furniture, single source unmoved) · THE DOOR — the
+ * password entry in the pocket, the reviewer line verbatim as the
+ * pocket's head, the field and mechanism byte-as-built · the 988
+ * crisis line verbatim on the face directly below the door · the
+ * launch-list capture as the second door in its pocket, visually
+ * subordinate · four expanding-link doors (What's inside · Take the
+ * Quick 10 · Watch the film · Mental Health Debriefing) holding the
+ * eyebrow/H1/ledes/What's-inside/strip, the Taste/Quick 10/Visitor
+ * Answer, the film, and the Mental Health Debriefing panel whole ·
+ * the closing seat (GO TRAIN. + the second capture, long line
+ * verbatim) · the social block in its built seat · the footer row.
+ * Nothing drops: the retirements are the pattern's named furniture
+ * only — the hairline-break set (its four lines re-seated: the
+ * reviewer line as the pocket's head, the crisis line on the face,
+ * the policy doors in the footer alone, the MH pointer retired
+ * because Door 4's label is the pointer), the tester door's summary
+ * mechanism and jump link (the door stands open on the face), and
+ * the footer's own MH pointer + crisis instances (the elements stand
+ * at Door 4 and at the face's crisis seat). Every other line stands
+ * verbatim in its new seat; the gate's function, the gate string,
+ * and GATE_PUBLIC_PATHS do not move. Build record: files/Gate Face
+ * Reorganization - BUILD RECORD (App) - 2026-11-11.md.
  */
 
 /* ------------------------------------------------------------------ */
@@ -394,11 +454,13 @@ export function gatePage(
   // record — the stack below is byte-for-byte the pre-Hour-85
   // ground, and the face presents the finished scrim treatment with
   // no placeholder showing anywhere on it.
+  // GATE FACE REBUILD (Nov 11, 2026): the full-bleed receiver
+  // retires — the photograph of record now stands as the hero
+  // plate's field (see the .hero-plate composition below), so the
+  // body ground is the Carbon Ember stack alone.
   const emberGround =
     "radial-gradient(1000px 460px at 50% calc(100% + 140px), rgba(179, 39, 30, 0.30), rgba(227, 155, 45, 0.09) 46%, rgba(10, 10, 12, 0) 72%), radial-gradient(900px 320px at 50% -120px, rgba(227, 155, 45, 0.08), rgba(10, 10, 12, 0) 70%), #0a0a0c";
-  const bodyBackground = GATE_BRAND.gatePhoto
-    ? `linear-gradient(rgba(8, 8, 11, 0.58), rgba(8, 8, 11, 0.76)), url("${GATE_BRAND.gatePhoto}") center / cover no-repeat, ${emberGround}`
-    : emberGround;
+  const bodyBackground = emberGround;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -430,16 +492,61 @@ export function gatePage(
      composition's Step 12. */
   .lockup-tag { font-family: "Archivo", Arial, sans-serif; font-weight: 800; color: #f0765b; letter-spacing: .2em; font-size: 1.04rem; text-transform: uppercase; text-align: center; margin: 10px 0 0; }
   .lockup-rule { width: 56px; height: 4px; border-radius: 2px; background: linear-gradient(100deg, #8c1d15, #b3271e 45%, #c7471f 80%, #9c6206); margin: 12px auto 0; }
-  /* HERO IMAGERY SLOT (Owner Critique point 2, Oct 28, 2026): the
-     hero picture stands at reading size; the Creative Director's
-     non-AI exploration swaps this slot's asset on Eric's pass.
-     The slot is an asset REFERENCE (GATE_BRAND.heroEmblem), never
-     an embed — the swap stays a one-line change in lib/film.ts.
-     DESIGN CONFORM (Oct 29, 2026): the slot now heads the page's
-     one path (badge → headline → capture → close) on a carbon
-     plate with the house ember base glow. */
-  .hero-art { background: radial-gradient(90% 120% at 50% 115%, rgba(179, 39, 30, 0.32), rgba(227, 155, 45, 0.08) 55%, rgba(12, 12, 15, 0) 78%), #0c0c0f; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; margin-top: 20px; padding: 16px 12px; }
-  .hero-art img { display: block; margin: 0 auto; width: min(190px, 55%); height: auto; }
+  /* HERO PLATE (Gate Face Rebuild, Nov 11, 2026 — CD's Gate Face
+     Design Note, Idea #1, comp v3 as passed by Eric; this block
+     replaces the Oct 28 hero imagery slot and its Oct 29 conform):
+     a designed plate on the sheet — the photograph of record
+     (GATE_BRAND.gatePhoto) as the frame's field under a light
+     scrim, and the helmet + mustache emblem (GATE_BRAND.gateEmblem)
+     seated into the frame's lower edge at centre in a circular
+     seat. The seat is 116 CSS px — the design note addendum's
+     232 px in comp terms at the comp's 2x render — centred on the
+     frame's bottom edge so it straddles photograph and plate
+     ground; the emblem is a true-cut, cropped to its ink, and
+     floats on the plate's ember ground inside the seat's thin
+     cream outline. The plate's bottom margin clears the seat's
+     protruding half plus the gap to the eyebrow. (The photo rule's
+     height: auto is load-bearing, not decorative: with the img's
+     width/height attributes present, an aspect-ratio-only rule
+     resolves the height to the attribute's 1080 in the drive
+     engine — measured 348x1080 in the resumption drive, cured to
+     the 16/9 frame by the explicit height: auto.) */
+  .hero-plate { position: relative; margin-top: 20px; margin-bottom: 74px; }
+  .hero-frame { position: relative; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; overflow: hidden; background: #0c0c0f; }
+  .hero-frame img.hero-photo { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: center; }
+  .hero-frame .hero-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 8, 11, 0.16), rgba(8, 8, 11, 0.34)); pointer-events: none; }
+  .hero-seat { position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 50%); width: 116px; height: 116px; border-radius: 50%; border: 1.5px solid rgba(236, 233, 226, 0.9); background: radial-gradient(90% 120% at 50% 115%, rgba(179, 39, 30, 0.32), rgba(227, 155, 45, 0.08) 55%, rgba(12, 12, 15, 0) 78%), #0c0c0f; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .hero-seat img { display: block; width: 100%; height: auto; }
+  .eyebrow { text-align: center; color: #f0765b; font-weight: 800; letter-spacing: .18em; font-size: .85rem; margin: 0 0 4px; }
+  .motto { font-family: "Archivo", Arial, sans-serif; font-weight: 800; color: #ece9e2; letter-spacing: .2em; font-size: 1rem; text-transform: uppercase; text-align: center; margin: 8px 0 0; }
+  .status-line { font-family: "Archivo", Arial, sans-serif; font-weight: 700; color: #e39b2d; letter-spacing: .16em; font-size: .85rem; text-transform: uppercase; text-align: center; margin: 16px auto 0; }
+  /* THE DOOR (Gate Face Rebuild): the head's capture is the face's
+     one door — its heading and button carry the door's emphasis;
+     the form inside is the capture form of record, unmoved. */
+  .capture-door h2 { font-size: 1.55rem; }
+  .capture-door button { text-transform: uppercase; letter-spacing: .08em; min-height: 52px; }
+  /* THE FACE CRISIS LINE (One-Door Reorganization): the verbatim
+     988 line stands on the face directly below the door — the built
+     head-break crisis line's own register, carried to its new seat. */
+  .crisis-line { margin-top: 14px; text-align: center; color: #a7b0ba; font-size: .92rem; }
+  .crisis-line a { color: #a7b0ba; }
+  /* THE DOOR'S PLAIN LINE: the reviewer pocket's guidance line (the
+     built tester door's .plain, re-seated inside the pocket). */
+  .capture .plain { font-size: .96rem; margin: 4px 0 6px; }
+  /* THE EXPANDING DOORS (One-Door Reorganization): full-width
+     summary rows, hairline-separated, a gold chevron affordance;
+     expansion pushes content in place; doors stand open
+     independently (native details, no exclusivity); phone first. */
+  .room-doors { margin-top: 30px; }
+  .room { border-top: 1px solid #2b2d34; }
+  .room:last-child { border-bottom: 1px solid #2b2d34; }
+  .room > summary { font-family: "Archivo", Arial, sans-serif; font-weight: 700; color: #ece9e2; font-size: 1.05rem; min-height: 56px; padding: 6px 2px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; list-style: none; }
+  .room > summary::-webkit-details-marker { display: none; }
+  .room > summary::after { content: "›"; color: #e39b2d; font-size: 1.6rem; font-weight: 800; line-height: 1; transition: transform .15s ease; }
+  .room[open ] > summary::after { transform: rotate(90deg); }
+  .room > summary:focus-visible { outline: 3px solid #e39b2d; outline-offset: 2px; }
+  .room-body { padding-bottom: 16px; }
+  .room-body > :first-child { margin-top: 10px; }
 
   h1.headline { font-family: "Archivo", Arial, sans-serif; color: #ece9e2; font-size: 1.72rem; line-height: 1.28; text-align: center; margin: 14px auto 12px; max-width: 600px; }
   @media (max-width: 560px) { h1.headline { font-size: 1.42rem; } }
@@ -487,8 +594,6 @@ export function gatePage(
   .track p { font-size: .9rem; }
   .track .track-ed { font-size: .8rem; font-weight: 600; color: #a7b0ba; margin-top: 6px; }
   .crew-door a { color: #f0765b; font-weight: 600; }
-  .tester-jump { text-align: center; font-size: .95rem; margin-top: 14px; }
-  .tester-jump a { color: #f0765b; font-weight: 600; }
   .taste { margin-top: 32px; }
   .taste > h2 { margin-bottom: 6px; }
   .taste-sub { font-size: .98rem; }
@@ -596,37 +701,45 @@ export function gatePage(
   <main class="sheet">
     <div class="lockup">
       <p class="wordmark">The Prevention Desk</p>
-      <p class="lockup-tag">Find it fast. Walk in ready.</p>
       <div class="lockup-rule" aria-hidden="true"></div>
     </div>
-    <div class="hero-art">
-      <img src="${GATE_BRAND.heroEmblem}" alt="The Prevention Desk logo — the GO TRAIN mountain badge: Mount Rainier and evergreens over a crossed axe and halligan, GO and TRAIN at the waist, The Culture Behind the Code — People, Places, Protection" width="1024" height="1024">
+    <div class="hero-plate">
+      <div class="hero-frame">
+        <img class="hero-photo" src="${GATE_BRAND.gatePhoto}" alt="Live-burn training — firefighters in turnout gear and breathing apparatus beside a working fire" width="1920" height="1080">
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+      <div class="hero-seat">
+        <img src="${GATE_BRAND.gateEmblem}" alt="The Prevention Desk emblem — a fire helmet over a mustache" width="768" height="676">
+      </div>
     </div>
-    <p style="text-align:center;color:#f0765b;font-weight:800;letter-spacing:.18em;font-size:.85rem;margin:20px 0 4px">IFSTA · NFPA · ICC · NREMT · FEMA · DOT</p>
+    <p class="motto">TRAIN · PREPARE · PREVENT</p>
+    <p class="status-line">${CHECK_BACK[0]}</p>
+    <section class="capture capture-door" id="tester-door" aria-label="For Reviewers">
+      <h2>For Reviewers: enter with your password &darr;</h2>
+      <p class="plain">If you were invited to review the site, enter the password you were given.</p>
+      ${error}
+        <form method="post" action="/api/gate">
+          <input type="hidden" name="next" value="${next}">
+          <label for="gate-password">Password</label>
+          <input id="gate-password" type="password" name="password" autocomplete="current-password" required>
+          <label class="show-pw"><input type="checkbox" id="gate-show-pw"> Show password</label>
+          <button type="submit">Enter</button>
+        </form>
+    </section>
+    <p class="crisis-line">In crisis, call or text <a href="tel:988"><b>988</b></a> (Suicide &amp; Crisis Lifeline, US) — free, confidential, 24/7.</p>
+    <section class="capture" aria-label="Get the launch email">
+      <h2>Get the launch email.</h2>
+      <p class="capture-line">The free 15-question sample pack is yours the day we open, at founding prices.</p>
+      ${captureBlock("", next, listState)}
+    </section>
+    <div class="room-doors">
+      <details class="room">
+        <summary>What&rsquo;s inside</summary>
+        <div class="room-body">
+    <p class="eyebrow">IFSTA · NFPA · ICC · NREMT · FEMA · DOT</p>
     <h1 class="headline">Exam prep for Firefighter, EMT &amp; Fire Inspector candidates.</h1>
     <p class="lede">Original questions that teach the why — every answer points back to the code section behind it. Built by a fire-service professional, backed by the code, and built around one idea: nobody trains alone.</p>
     <p class="lede" style="font-size:.92rem;margin-top:12px">Firefighter prep is built on the IFSTA Essentials teaching line, keyed to the NFPA job performance requirements. Inspector prep is keyed to ICC &amp; NFPA.</p>
-    <p class="tester-jump">For Reviewers: <a href="#tester-door" id="tester-jump-link">enter with your password &darr;</a></p>
-    <section class="capture" aria-label="Get the launch email">
-      <h2>Get the launch email.</h2>
-      <p class="capture-line">The Prevention Desk opens soon &mdash; exam prep for firefighter, EMT, and fire inspector candidates, built by professionals, backed by the code. Join the launch list and you&rsquo;ll get the free 15-question sample pack the day we open, at founding prices.</p>
-      ${captureBlock("", next, listState)}
-    </section>
-${tasteBlock()}
-    <!-- B-1a pack-window door: Quick 10 is the Free Sample Pack's public
-         window (first 10 of each track's fixed 15); the page stands
-         exempt in GATE_PUBLIC_PATHS so this door traverses. -->
-    <section class="capture" aria-label="Try Quick 10">
-      <h2>Try Quick 10.</h2>
-      <p class="capture-line">The first 10 questions of each track&rsquo;s fixed 15-question sample pack, free to play. No account, no email. <a href="/quick-10">Open the Quick 10 window &rarr;</a></p>
-    </section>
-${visitorAnswerBlock()}
-    <section class="strip" aria-label="At the Desk right now">
-      <h2>At the Desk right now</h2>
-      <ul>
-${stripItems}
-      </ul>
-    </section>
     <section class="coming" aria-label="What is coming">
       <p style="text-align:center;color:#f0765b;font-weight:700;letter-spacing:.3px;margin-bottom:10px">The Desk is built like a station — four tracks, one house.</p>
       <h2>What&rsquo;s inside when the Station opens</h2>
@@ -684,8 +797,33 @@ ${stripItems}
         <p>For the cert you&rsquo;re chasing: the Study Guide and Exam System, plus the concierge layer — the exact-edition book list with purchase links, a tab-and-find plan that turns those books into exam tools, the step-by-step scheduling walkthrough, and an exam-day checklist. Everything for test day, in one kit.</p>
       </div>
     </section>
+    <section class="strip" aria-label="At the Desk right now">
+      <h2>At the Desk right now</h2>
+      <ul>
+${stripItems}
+      </ul>
+    </section>
+        </div>
+      </details>
+      <details class="room">
+        <summary>Take the Quick 10</summary>
+        <div class="room-body">
+${tasteBlock()}
+    <!-- B-1a pack-window door: Quick 10 is the Free Sample Pack's public
+         window (first 10 of each track's fixed 15); the page stands
+         exempt in GATE_PUBLIC_PATHS so this door traverses. -->
+    <section class="capture" aria-label="Try Quick 10">
+      <h2>Try Quick 10.</h2>
+      <p class="capture-line">The first 10 questions of each track&rsquo;s fixed 15-question sample pack, free to play. No account, no email. <a href="/quick-10">Open the Quick 10 window &rarr;</a></p>
+    </section>
+${visitorAnswerBlock()}
+        </div>
+      </details>
+      <details class="room">
+        <summary>Watch the film</summary>
+        <div class="room-body">
     <section class="film" aria-label="The Prevention Desk — the film">
-      <p class="film-h">The film — The Prevention Desk in 86 seconds: the academies, the games and the working Lab, the hallway of doors Career Passport walks with you, the departments and their crews, the Station Store, and the ladder from cadet to officer. Sound on tap; captions on.</p>
+      <p class="film-h">The film — The Prevention Desk in 66 seconds: the academies, the games and the working Lab, the hallway of doors Career Passport walks with you, the departments and their crews, the Station Store, and the ladder from cadet to officer. Sound on tap.</p>
       <video controls preload="none" poster="${FILM.poster}" aria-label="The Prevention Desk — front page film">
         <source src="${FILM.film1080}" type="video/mp4" media="(min-width: 721px)">
         <source src="${FILM.film720}" type="video/mp4">
@@ -693,33 +831,11 @@ ${stripItems}
       </video>
       <p class="micro film-credit">Original score and narration, produced for The Prevention Desk.</p>
     </section>
-    <p class="gotrain" aria-hidden="true">GO TRAIN.</p>
-    <section class="capture capture-plain" aria-label="Get the launch email">
-      <h2>Get the launch email.</h2>
-      <p class="capture-line">The Prevention Desk opens soon &mdash; exam prep for firefighter, EMT, and fire inspector candidates, built by professionals, backed by the code. Join the launch list and you&rsquo;ll get the free 15-question sample pack the day we open, at founding prices.</p>
-      ${captureBlock("-2", next, listState)}
-    </section>
-    <section class="gate-social" aria-label="Follow The Prevention Desk on social media">
-      <h2>${SOCIAL_BLOCK.headline}</h2>
-      <p class="social-body">${SOCIAL_BLOCK.body}</p>
-      <p class="social-click">${SOCIAL_BLOCK.clickLine}</p>
-      <div class="social-row">
-${socialAnchors}
-      </div>
-      <p class="social-mail"><a href="mailto:HereToHelp@thepreventiondesk.com">HereToHelp@thepreventiondesk.com</a></p>
-      <p class="social-thanks">${SOCIAL_BLOCK.signOff}</p>
-    </section>
-    <footer class="gate-foot">
-      <!-- THE POLICY DOORS ON THE GATE (Eric’s ruling,
-           Nov 7, 2026, 14:04 PST, via the seat): the gate gains
-           plainly-named policy doors - Privacy · Terms · Refund -
-           in the same plain form as the homepage footer set, so a
-           prospect can read the rules before signing up. Each door
-           names its own policy and lands on its /legal anchor. -->
-      <p class="gate-policies"><span class="door"><a href="/legal#privacy">Privacy</a> · </span><span class="door"><a href="/legal#terms">Terms</a> · </span><a href="/legal#refunds">Refund</a></p>
-      <p><a href="#mental-health-resources">First responder mental health resources — Mental Health Debriefing →</a></p>
-      <p class="crisis">In crisis, call or text <a href="tel:988"><b>988</b></a> (Suicide &amp; Crisis Lifeline, US) — free, confidential, 24/7.</p>
-    </footer>
+        </div>
+      </details>
+      <details class="room">
+        <summary>Mental Health Debriefing</summary>
+        <div class="room-body">
     <section class="gate-resources" id="mental-health-resources" aria-label="Mental Health Debriefing — crisis and first-responder resources">
       <p class="mh-kicker">For first responders &amp; the people who love them</p>
       <h2>Mental Health Debriefing</h2>
@@ -754,29 +870,36 @@ ${socialAnchors}
       </div>
       <p class="mh-close">The full Mental Health Debriefing — peer support, EAP, and the resource directory — opens with the site at launch.</p>
     </section>
-    <section class="door" id="tester-door" aria-label="For Reviewers">
-      <details${showError ? " open" : ""}>
-        <summary>For Reviewers</summary>
-        <p class="plain">If you were invited to review the site, enter the password you were given.</p>
-        ${error}
-        <form method="post" action="/api/gate">
-          <input type="hidden" name="next" value="${next}">
-          <label for="gate-password">Password</label>
-          <input id="gate-password" type="password" name="password" autocomplete="current-password" required>
-          <label class="show-pw"><input type="checkbox" id="gate-show-pw"> Show password</label>
-          <button type="submit">Enter</button>
-        </form>
+        </div>
       </details>
+    </div>
+    <p class="gotrain" aria-hidden="true">GO TRAIN.</p>
+    <section class="capture capture-plain" aria-label="Get the launch email">
+      <h2>Get the launch email.</h2>
+      <p class="capture-line">The Prevention Desk opens soon &mdash; exam prep for firefighter, EMT, and fire inspector candidates, built by professionals, backed by the code. Join the launch list and you&rsquo;ll get the free 15-question sample pack the day we open, at founding prices.</p>
+      ${captureBlock("-2", next, listState)}
     </section>
+    <section class="gate-social" aria-label="Follow The Prevention Desk on social media">
+      <h2>${SOCIAL_BLOCK.headline}</h2>
+      <p class="social-body">${SOCIAL_BLOCK.body}</p>
+      <p class="social-click">${SOCIAL_BLOCK.clickLine}</p>
+      <div class="social-row">
+${socialAnchors}
+      </div>
+      <p class="social-mail"><a href="mailto:HereToHelp@thepreventiondesk.com">HereToHelp@thepreventiondesk.com</a></p>
+      <p class="social-thanks">${SOCIAL_BLOCK.signOff}</p>
+    </section>
+    <footer class="gate-foot">
+      <!-- THE POLICY DOORS ON THE GATE (Eric’s ruling,
+           Nov 7, 2026, 14:04 PST, via the seat): the gate gains
+           plainly-named policy doors - Privacy · Terms · Refund -
+           in the same plain form as the homepage footer set, so a
+           prospect can read the rules before signing up. Each door
+           names its own policy and lands on its /legal anchor. -->
+      <p class="gate-policies"><span class="door"><a href="/legal#privacy">Privacy</a> · </span><span class="door"><a href="/legal#terms">Terms</a> · </span><a href="/legal#refunds">Refund</a></p>
+    </footer>
   </main>
   <script>
-    var testerJump = document.getElementById("tester-jump-link");
-    if (testerJump) {
-      testerJump.addEventListener("click", function () {
-        var doorDetails = document.querySelector("#tester-door details");
-        if (doorDetails) { doorDetails.open = true; }
-      });
-    }
     var showPw = document.getElementById("gate-show-pw");
     var pwField = document.getElementById("gate-password");
     if (showPw && pwField) {

@@ -131,6 +131,24 @@
  *   (hazmat-awareness · ops · technician) are valid slugs and
  *   serve their honest states — empty is a state, not a 404;
  *   the page's own notFound() stays as the second line.
+ * - /practice/[cert]/subjects/[subject]/flashcards (soft-404
+ *   rider, QA's Charge 2 adjudication, Nov 14, 2026): the route
+ *   matches every (cert, subject) pair, but its seat registry
+ *   holds exactly the decks of record — so for an unseated pair
+ *   the page's own notFound() fires inside its Suspense child,
+ *   after the shell has streamed, and the answer is a 200 empty
+ *   shell: no deck, no gate, no branded 404. The valid set is
+ *   the seat registry (SUBJECT_DECK_SEATS, lib/subject-decks-
+ *   data.ts) — that module imports data/subject-decks.json (the
+ *   decks themselves: stems, answers, whys, citations), so the
+ *   seat pairs stand below as a literal copy, never imported,
+ *   for the same bundle reason as the Lab ids. The tie is
+ *   mechanized: scripts/check-subject-deck-seats.mjs re-derives
+ *   the pairs from lib/subject-decks-data.ts (cross-checked
+ *   against the deck file's own keys) and exercises this
+ *   predicate over the whole family. A seated pair passes to
+ *   the page untouched; the page's own notFound() stays as the
+ *   second line.
  */
 
 import { CERT_ORDER } from "./certs";
@@ -146,7 +164,12 @@ const SIM_CERTS = new Set(["fi2"]); // sim + sim taste: FI-II only
  *  (F-5 posture, Strand F cure, Oct 23, 2026) instead of a 404.
  *  Certs with no plan at all stay invalid here and keep the true
  *  404; PlanGate remains the content authority behind this map. */
-const STUDY_PLAN_CERTS = new Set(["fi2", "fi1", "cfi"]);
+const STUDY_PLAN_CERTS = new Set(["fi2", "fi1", "cfi", "ff1", "ff2", "emt"]);
+/** SUBJECT_DECK_SEATS (lib/subject-decks-data.ts) as cert/subject
+ *  pairs — a literal copy; see the header note. A pair joins this
+ *  guard by being seated in that registry (and its deck standing
+ *  in data/subject-decks.json); the parity script fails on drift. */
+const SUBJECT_DECK_PAIRS = new Set(["fi2/administration"]);
 const IBC_SECTION_IDS = new Set(IBC_SECTIONS.map((s) => s.id));
 
 /** Two-segment static pages that share the dynamic families' prefixes. */
@@ -155,7 +178,13 @@ const STATIC_SIBLINGS: Record<string, Set<string>> = {
   // Pass Lane 1 — the choosers), the three tab chooser pages
   // /cert/firefighter · /cert/fire-inspector · /cert/hazmat: real
   // static routes the tab bars land on, never [slug] values.
-  cert: new Set(["driver-operator", "fire-officer-1", "hazmat-awareness", "hazmat-operations", "firefighter", "fire-inspector", "hazmat"]),
+  // hazmat-technician registered Nov 11, 2026 in the completion
+  // build that adds its route, on the Voice Drills rule: its
+  // static page renders the honest withheld face while its desk
+  // stands in LAUNCH_WITHHELD_CERT_DESKS (lib/launch-state.ts),
+  // and the guard must not rewrite it to the branded 404 either
+  // — withheld is a face, not a missing route.
+  cert: new Set(["driver-operator", "fire-officer-1", "hazmat-awareness", "hazmat-operations", "hazmat-technician", "firefighter", "fire-inspector", "hazmat"]),
   // lab: the Lab's own room pages: real static routes under the
   // [activity] family's prefix, never [activity] values. Voice
   // Drills (Phase A, Nov 1, 2026) stands here on the mark-stem
@@ -176,7 +205,12 @@ const STATIC_SIBLINGS: Record<string, Set<string>> = {
   // static page renders the honest withheld face while its id
   // stands in LAUNCH_HIDDEN_FR, and the guard must not rewrite
   // it to the branded 404 either.
-  lab: new Set(["casebook", "clear-path", "code-chase", "crew-shift", "erg-walk", "fire-rescue", "fix-the-work", "game-deposits", "incident-commander", "kit-check", "mark-stem", "name-that-knot", "pump-panel", "red-tag", "right-hospital", "rookie-hose", "rookie-scba", "size-up", "studio", "technician-walk", "voice-drills", "word-games"]),
+  // The studio family rooms (mayday-transmitter · size-up-studio)
+  // registered Nov 14, 2026 in the hub door cure build that adds
+  // them, on the same precedent: real static faces behind the
+  // hub's two family doors (CD Addendum 3), never [activity]
+  // values.
+  lab: new Set(["casebook", "clear-path", "code-chase", "crew-shift", "erg-walk", "fire-rescue", "fix-the-work", "game-deposits", "incident-commander", "kit-check", "mark-stem", "mayday-transmitter", "name-that-knot", "pump-panel", "red-tag", "right-hospital", "rookie-hose", "rookie-scba", "size-up", "size-up-studio", "studio", "technician-walk", "voice-drills", "word-games"]),
   // store: the family doors pages (Nov 7, 2026 — the families
   // move behind their doors): real static routes under the
   // [group] family's prefix, never [group] values — the same
@@ -292,6 +326,9 @@ export function isInvalidDynamicSlug(pathname: string): boolean {
       if (seg.length === 5 && (seg[3] === "quiz" || seg[3] === "read")) {
         return !IBC_SECTION_IDS.has(seg[4]);
       }
+    }
+    if (leaf === "subjects" && seg.length === 5 && seg[4] === "flashcards") {
+      return !SUBJECT_DECK_PAIRS.has(`${cert}/${seg[3]}`);
     }
     return false;
   }

@@ -308,3 +308,74 @@ export function isCertSlug(value: string): value is CertSlug {
 export function bankLabel(slug: CertSlug): string {
   return CERTS[slug].qotdLabel ?? CERTS[slug].name;
 }
+
+/**
+ * THE CFPS TRACK ENTRY (Pair 3, seated Nov 11, 2026 — P&D's
+ * build paper; facts PLI's Verified Fact Annex of the same
+ * day, settled first-hand from NFPA's primary pages — filing
+ * `files/PLI Facts of Record - NFPA CFPS (Pair 3 Limb) -
+ * SETTLED FROM THE PRIMARY SOURCES - 2026-11-11.md`). CFPS —
+ * the NFPA Certified Fire Protection Specialist — is a fourth,
+ * distinct NFPA credential, named as itself everywhere and
+ * never blurred into CFI (the three-credential law, extended
+ * by the build paper). It stands as a DESK entry beside the
+ * six-cert registry, not in it: the registry is bank-shaped
+ * (domains in bank order · a sample drawn from a bank · a
+ * desk game) and CFPS has no bank of record (lib/desk-facts.ts),
+ * so this entry carries NO domains, sample note, tip, or game
+ * fields — the fields a fact set cannot fill do not exist on
+ * its type, and no face can print them from here. It carries
+ * ONLY the annex's verified facts, in the CFI entry's own
+ * carriers (examFacts · blueprintNote) extended by the
+ * annex's own remaining classes (eligibility · maintenance).
+ * PRINT NOWHERE, from this entry or any face: a passing score
+ * (NFPA publishes none in its Overview; secondary claims
+ * conflict) · any retest dollar figure · any renewal dollar
+ * figure (neither stands on NFPA's primary pages). The exam
+ * stands OPEN BOOK — its own line on the lookup side of the
+ * exam-format basis of record; its facts borrow nothing from
+ * the CFI's (72 questions · 60 recert points) or the ICC
+ * pair's.
+ */
+export interface CfpsTrackInfo {
+  /** The desk key (the catalog rows' `desk` value) — not a CertSlug. */
+  slug: "cfps";
+  short: string;
+  /** Full credential name. */
+  name: string;
+  /** Point-of-sale product naming (the catalog rows' name head). */
+  productName: string;
+  productShort: string;
+  org: "NFPA";
+  examFacts: string[];
+  blueprintNote: string;
+  eligibility: string;
+  maintenance: string;
+  blurb: string;
+}
+
+export const CFPS_TRACK: CfpsTrackInfo = {
+  slug: "cfps",
+  short: "CFPS",
+  name: "NFPA Certified Fire Protection Specialist",
+  productName: "NFPA Certified Fire Protection Specialist",
+  productShort: "CFPS",
+  org: "NFPA",
+  examFacts: [
+    "NFPA CFPS",
+    "100 questions",
+    "3 hours",
+    "Open book",
+    "Proctored computer-based test",
+    "Sole reference: the printed Fire Protection Handbook, 21st edition (2023) — permanent tabs only, no digital reference",
+    "NFPA program fee $499 — paid to NFPA",
+  ],
+  blueprintNote:
+    "Blueprint frame (NFPA CFPS): the exam's eight areas weigh I 16% · II 9% · III 12% · IV 9% · V 9% · VI 14% · VII 22% · VIII 9%. The verified record carries the areas by their blueprint numbers.",
+  eligibility:
+    "Eligibility (NFPA): a degree plus 2 years of verifiable fire-loss experience · an associate or unrelated degree plus 4 years · a high school diploma plus 6 years.",
+  maintenance:
+    "Maintenance (NFPA): an annual renewal fee, and recertification every 3 years at 50 points.",
+  blurb:
+    "NFPA's Certified Fire Protection Specialist — the broad fire-protection credential: 100 questions in 3 hours, open book, worked from the printed Fire Protection Handbook.",
+};

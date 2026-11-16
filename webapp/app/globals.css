@@ -1648,6 +1648,20 @@ label.optbtn.tei-check input[type="checkbox"]:disabled {
 .id-badge-doorwrap .id-badge { transition: transform 0.15s ease, box-shadow 0.15s ease; }
 .id-badge-doorwrap:hover .id-badge { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(13, 14, 17, .12); }
 .id-badge-door { position: absolute; inset: 0; border-radius: 16px; z-index: 1; }
+/* ITEM 25 — THE DECK CARD IS A DOOR (Eric's find, Nov 14, 2026):
+   the badge-door pattern carried to the Voice Drills picker.
+   The card wraps (.vd-doorwrap) and a stretched link (.vd-door)
+   covers the whole card to the whole-track deck (sec=0 — the
+   destination the card's own data builds); the wrap carries the
+   linkcard lift on hover, and the section doors at the card's
+   foot stand above the door layer (z-index 2), so the whole
+   card is the door and its section buttons stay live doors of
+   their own. */
+.vd-doorwrap { position: relative; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.vd-doorwrap:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(13, 14, 17, .12); }
+.vd-door { position: absolute; inset: 0; border-radius: 10px; z-index: 1; }
+.vd-door:focus-visible { outline: 3px solid var(--ember); outline-offset: -3px; }
+.vd-doorwrap .vd-sections a { position: relative; z-index: 2; }
 /* (The controls-over-the-door z-index rule retired with the
    badge cure, Nov 7, 2026: no buttons stand inside the badge
    now — the controls live under it, in the open.) */
@@ -1778,6 +1792,30 @@ section.tight { padding-top: 30px; padding-bottom: 30px; }
 .faq details { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; }
 .faq summary { font-family: var(--font-display); font-weight: 700; cursor: pointer; font-size: 1.02rem; display: flex; align-items: center; min-height: 48px; /* Homepage v2 port (W-H5): the summary is a full-row 48px target, not text-only. */ }
 .faq details p { color: var(--slate); margin-top: 8px; }
+/* TRAINING DIVISION ROOM DOORS (Doors & Expanders conform,
+   Nov 12, 2026): on the Training Division tab each room's
+   headline is its door — a native details whose summary carries
+   the headline, the room's topics, and its enter line (the
+   retired doorgrid's furniture), with the room opening beneath
+   it. The native marker is suppressed (the word-plus idiom);
+   the headline itself is the affordance. */
+.roomdoor { border-top: 1px solid var(--line); padding-top: 18px; }
+.roomdoor > summary { list-style: none; cursor: pointer; display: block; position: relative; min-height: 48px; padding-right: 44px; }
+.roomdoor > summary::-webkit-details-marker { display: none; }
+.roomdoor-topics { color: var(--slate); margin: 4px 0 0; max-width: 680px; }
+.roomdoor-chevron { position: absolute; top: 2px; right: 6px; color: var(--ember); font-weight: 700; font-size: 1.3rem; line-height: 1; display: inline-block; transition: transform 0.15s ease; }
+.roomdoor[open ] > summary .roomdoor-chevron { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .roomdoor-chevron { transition: none; } }
+.roomdoor-body { margin-top: 16px; }
+/* LEGAL DOORS (Doors, Not Scrolls conform, Nov 12, 2026): /legal's
+   instruments ride the roomdoor form as a disclosure stack — one
+   headline per instrument, the whole text behind its door (CD's
+   pattern instrument, Part I §3). The doors group under one name
+   (one open at a time); components/LegalDoorSync carries the
+   fragment-arrival and grouping behavior to browsers without
+   grouped details. The summary's h2 keeps the section ember bar
+   but sheds the section margin — the door row is compact. */
+.legaldoor > summary h2 { margin: 0; }
 /* THE WORD-AND-PLUS COLLAPSE (Eric's pattern ruling + CD's pattern
    form, Nov 7, 2026): a policy/legal block collapses to its plain
    name + an ember plus and expands in place under its line — native
@@ -1964,7 +2002,7 @@ a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
    block hides .site-header wholesale; this block re-displays it as a
    masthead (brand row only — .tabs/.certbar stay hidden above). */
 @page { margin: 18mm 16mm 20mm;
-  @bottom-left { content: "The Prevention Desk — Find it fast. Walk in ready."; font-family: Inter, Arial, sans-serif; font-size: 8pt; color: #5a6570; }
+  @bottom-left { content: "The Prevention Desk"; font-family: Inter, Arial, sans-serif; font-size: 8pt; color: #5a6570; }
   @bottom-right { content: "HereToHelp@thepreventiondesk.com · Page " counter(page) " of " counter(pages); font-family: Inter, Arial, sans-serif; font-size: 8pt; color: #5a6570; }
 }
 @media print {
@@ -2263,6 +2301,7 @@ body.quiet .site-header .authnav .nav-cta { display: none; }
 .labnote{color:var(--slate);font-size:.92rem}
 .labsteps{margin:10px 0;padding-left:22px}
 .labsteps li{margin:8px 0}
+.labstepplate{display:block;width:100%;max-width:480px;aspect-ratio:3/2;object-fit:cover;border:1px solid #C9D2DB;border-radius:10px;margin:0 0 6px}
 .labchip.placed{opacity:.45;text-decoration:line-through}
 /* === READ THE IMAGER (TIC, Oct 30, 2026) — only the furniture the
    .labstage/.labhot chassis classes do not already carry: the
@@ -2291,6 +2330,29 @@ body.quiet .site-header .authnav .nav-cta { display: none; }
 @keyframes smoke-churn{0%{transform:translate(0,0) scale(.7);opacity:0}12%{opacity:var(--smoke-op,.6)}50%{transform:translate(calc(var(--drift,0px)*-.6),-58px) scale(1.12)}100%{transform:translate(var(--drift,0px),-118px) scale(1.5);opacity:0}}
 @keyframes smoke-march{to{stroke-dashoffset:-18}}
 @media (prefers-reduced-motion: reduce){.smoke-puff,.smoke-inflow{animation-play-state:paused}}
+/* Reading Smoke — the photographic stage (the rebuild; CD's plume
+   specification, Nov 11, 2026). The plume's motion IS the velocity
+   read, as on the drawn stage: --rise/--drift/--grow are set per
+   puff from the truth record through lib/smoke-core.ts's
+   smokePhotoPlume() (plate-space thousandths, converted by the
+   component to viewBox units). A puff's travel never shortens to
+   fit the frame — the stage clips it (the geometry law). The
+   banking layer's bottom edge creeps down inside its glazing clip
+   (the layer is drawn taller than the pane and translated, so its
+   top never leaves the pane's top). The pressure pulse is S2-B's
+   contained-smoke breathing. Under reduced motion all three pause
+   — a still plume is unreadable for velocity, and the face says
+   so, exactly as the drawn kind's law states. */
+.smokephotostage{position:relative;width:100%;max-width:720px;min-height:0;aspect-ratio:3/2;background:#0d1117}
+.smoke-photo-puff{transform-box:fill-box;transform-origin:center;animation-name:smoke-photo-rise;animation-timing-function:linear;animation-iteration-count:infinite}
+.smoke-photo-puff.churn{animation-name:smoke-photo-churn}
+@keyframes smoke-photo-rise{0%{transform:translate(0,0) scale(.72);opacity:0}6%{opacity:var(--smoke-op,.6)}70%{opacity:var(--smoke-op,.6)}100%{transform:translate(var(--drift,0px),calc(var(--rise,300px)*-1)) scale(var(--grow,1.55));opacity:0}}
+@keyframes smoke-photo-churn{0%{transform:translate(0,0) scale(.72);opacity:0}6%{opacity:var(--smoke-op,.6)}70%{opacity:var(--smoke-op,.6)}50%{transform:translate(calc(var(--drift,0px)*-.6),calc(var(--rise,300px)*-.5)) scale(calc(var(--grow,2.3)*.55))}100%{transform:translate(var(--drift,0px),calc(var(--rise,300px)*-1)) scale(var(--grow,2.3));opacity:0}}
+.smoke-photo-bank{animation:smoke-photo-bank 9s ease-in-out infinite alternate}
+@keyframes smoke-photo-bank{from{transform:translateY(-14px)}to{transform:translateY(16px)}}
+.smoke-photo-pulse{animation:smoke-photo-pulse 5.5s ease-in-out infinite alternate}
+@keyframes smoke-photo-pulse{from{opacity:var(--pulse-lo,.82)}to{opacity:var(--pulse-hi,.97)}}
+@media (prefers-reduced-motion: reduce){.smoke-photo-puff,.smoke-photo-bank,.smoke-photo-pulse{animation-play-state:paused}}
 /* The 4 Ls — the four-line call-out card (CD's device: a report
    card of four ruled lines in Eric's order — LIFE · LIFT · LAYOUT
    · LOCATION — the order never rearranges). The card is the
@@ -3212,6 +3274,12 @@ html { scrollbar-color: #3a3d45 transparent; }
 .fc-inner.flipped { transform: rotateY(180deg); }
 .fc-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--pocket); border: 1px solid var(--line); border-top: 8px solid var(--ember); border-radius: 14px; padding: 26px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 14px 34px rgba(0, 0, 0, 0.45); overflow: auto; }
 .fc-back { transform: rotateY(180deg); border-top-color: var(--amber); }
+/* Intro 1's Recall back (mirrored-card cure, Nov 14, 2026): that deck
+   renders its back as a plain paragraph under the front — no .fc-inner
+   rig — so the bare .fc-back counter-rotation mirrored its text. Its
+   own class carries the amber rule the .fc-back border color named,
+   with no transform: the back presents as printed. */
+.fc-reveal { border-top: 2px solid var(--amber); margin-top: 14px; padding-top: 12px; }
 .fc-domain { display: inline-block; background: var(--ink); color: #fff; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 20px; padding: 4px 10px; margin-bottom: 14px; }
 .fc-q { font-size: 1.22rem; font-weight: 600; line-height: 1.45; }
 .fc-hint { color: var(--slate); font-size: 0.9rem; margin-top: 18px; }
@@ -3480,6 +3548,27 @@ html { scrollbar-color: #3a3d45 transparent; }
 .kids-pending-card h3 { margin: 0 0 4px; font-size: 1.1rem; }
 .kids-pending-card p { margin: 0 0 8px; }
 .kids-grownups p { max-width: 72ch; }
+/* KIDS CORNER DOORS (Doors, Not Scrolls conform, Nov 13, 2026):
+   a prose section's headline is its door — a native details whose
+   summary carries the headline, an optional one-line promise, an
+   optional single state chip, and the chevron, with the section's
+   whole content opening beneath its headline, in place (CD's
+   pattern instrument, Part I; components/kids/KidsDoor.tsx). The
+   native marker is suppressed (the word-plus idiom); the headline
+   itself is the affordance. Doors keep their sections' own classes
+   (the kids-grownups / kids-play-shelf card chrome above), so a
+   closed door reads as its card with only its headline showing.
+   Nothing printable rides behind a kids door — the room's print
+   sheets stand whole on their own faces. */
+.kids-door > summary { list-style: none; cursor: pointer; display: block; position: relative; min-height: 48px; padding-right: 44px; }
+.kids-door > summary::-webkit-details-marker { display: none; }
+.kids-door > summary h2 { margin: 0; }
+.kids-door-promise { margin: 4px 0 0; max-width: 72ch; }
+.kids-door-chip { margin: 6px 0 0; font-weight: 800; }
+.kids-door-chevron { position: absolute; top: 2px; right: 6px; color: var(--k-red); font-weight: 700; font-size: 1.3rem; line-height: 1; display: inline-block; transition: transform 0.15s ease; }
+.kids-door[open ] > summary .kids-door-chevron { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .kids-door-chevron { transition: none; } }
+.kids-door-body { margin-top: 14px; }
 .kids-fineprint, .kids-game-fineprint { font-size: 0.92rem; color: #57606a; }
 .kids-foot { margin-top: 26px; text-align: center; }
 
@@ -5116,6 +5205,24 @@ a.minidoor:focus-visible { outline: 3px solid var(--ember-lit); outline-offset: 
   margin: 0;
   font-size: clamp(1.7rem, 4.6vw, 3.1rem);
 }
+/* Cert-face conform (CD's ONE DOOR ruling, Nov 14, 2026): the
+   emblem's interior-header seat — the cert's mark, small and
+   unframed, beside the cert's name inside the band's title block.
+   One seat, one naming: the H1 names the cert; the mark is its
+   keystone. On narrow screens the art/none bands narrow the title
+   block (the 40% rule above); the mark shrinks with it. */
+.tb-headrow {
+  display: flex; align-items: center; gap: 14px;
+}
+.cert-headmark {
+  display: block; flex: none;
+  width: auto; height: auto;
+  max-width: 76px; max-height: 54px;
+}
+@media (max-width: 640px) {
+  .tb-headrow { gap: 10px; }
+  .cert-headmark { max-width: 52px; max-height: 38px; }
+}
 .track-band .tb-note {
   position: absolute; right: 18px; bottom: 14px; margin: 0;
   font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
@@ -5590,6 +5697,51 @@ a.mhdoor-tile:focus-visible { outline: 3px solid var(--ember-lit); outline-offse
    reuses the standing classes (card · labcard · labnote ·
    labchips · optbtn · gbtn · fc-*). */
 .i1-stack { display: grid; gap: 12px; }
+/* The Revisit Index (CD's shape ruling, Nov 14, 2026): Stage 7's
+   baseline block as an index of doors — the head (headline · one
+   promise line · the instruction, printed once) · the set as
+   doors in authored order, each carrying its headline, its state
+   as a chip and nothing more, and the chevron · the rooms behind
+   the doors, content whole inside · the closing at door weight.
+   Compact rows: the whole set stands visible at phone height.
+   House tokens only, so both themes carry the form. */
+.i1-doors { display: grid; gap: 8px; margin-top: 12px; }
+.i1-door {
+  background: var(--panel, #fffdf8);
+  border: 1px solid var(--line, #d8d2c4);
+  border-radius: 10px;
+}
+.i1-door summary {
+  list-style: none; cursor: pointer; display: block; padding: 10px 14px;
+}
+.i1-door summary::-webkit-details-marker { display: none; }
+.i1-door-q { display: block; font-size: 0.98rem; line-height: 1.35; }
+.i1-door-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; margin-top: 8px;
+}
+.i1-chip {
+  border: 1.5px solid var(--slate); border-radius: 999px;
+  padding: 2px 10px; font-size: 0.8rem; font-weight: 700;
+  color: var(--slate); white-space: nowrap;
+}
+.i1-chip.yes { border-color: var(--ember); color: var(--ember); }
+.i1-chev {
+  color: var(--ember); font-weight: 800; display: inline-block;
+  transition: transform 0.15s ease;
+}
+.i1-door[open ] .i1-chev { transform: rotate(90deg); }
+.i1-room { padding: 0 14px 12px; }
+.i1-closing {
+  display: flex; align-items: center; gap: 12px; margin-top: 12px;
+  padding: 12px 14px; border-radius: 10px; text-decoration: none;
+  color: inherit; background: var(--panel, #fffdf8);
+  border: 1px solid var(--line, #d8d2c4);
+}
+.i1-closing-text { flex: 1 1 auto; }
+.i1-closing-h { display: block; font-weight: 800; font-size: 1.02rem; }
+.i1-closing-line { display: block; margin-top: 2px; }
+@media (prefers-reduced-motion: reduce) { .i1-chev { transition: none; } }
 .i1-section h2 { margin-top: 0; }
 .i1-lesson { margin-top: 22px; }
 .i1-list { display: grid; gap: 6px; padding-left: 20px; }
@@ -5634,3 +5786,992 @@ a.mhdoor-tile:focus-visible { outline: 3px solid var(--ember-lit); outline-offse
   body.printing-notebook .notebook-doc { visibility: visible; position: absolute; left: 0; top: 0; width: 100%; border: 0; padding: 88px 0 0; }
   body.printing-notebook .notebook-doc * { visibility: visible; }
 }
+
+/* === LIBRARY DOORS CONFORM (Nov 12, 2026 — Doors, Not Scrolls,
+   Part I): the /library shelf's menu form. A door row carries the
+   instrument's whole anatomy and nothing else — headline, one-line
+   promise, one state chip, the chevron — at a height that keeps the
+   eleven-to-twelve-door index at one phone screen. The back door is
+   the same row form, quieter. === */
+.libmenu { display: grid; gap: 8px; }
+.libkicker { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--slate); margin: 14px 0 2px; }
+.libmenu .libkicker:first-child { margin-top: 2px; }
+.libdoor { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; font: inherit; cursor: pointer; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; color: inherit; }
+.libdoor:hover { border-color: var(--ember); }
+.libdoor:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.libdoor-main { flex: 1 1 auto; min-width: 0; }
+.libdoor-main b { display: block; font-family: var(--font-display); font-size: 0.98rem; color: var(--ink); }
+.libdoor-main span { display: block; font-size: 0.8rem; color: var(--slate); margin-top: 1px; line-height: 1.35; }
+.libdoor-chip { flex: 0 0 auto; font-size: 0.74rem; font-weight: 600; color: var(--slate); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+.libdoor-chev { flex: 0 0 auto; font-size: 1.25rem; line-height: 1; color: var(--slate); }
+.libback { display: inline-flex; align-items: center; min-height: 44px; font: inherit; font-weight: 600; background: none; border: 0; padding: 6px 2px; color: var(--link); cursor: pointer; }
+.libback:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+/* ---------- /pricing shelf doors (Doors, Not Scrolls conform,
+   Nov 12, 2026 — CD pattern instrument Part I; QA Census
+   Tranche 2 row 1): /pricing's sections stand as a menu of
+   doors — headline · one-line promise · one state chip ·
+   chevron — with each section's full restatement behind its
+   door. This block is the conform's whole globals footprint:
+   one delimited block, appended; removing it restores the
+   prior sheet beside the page's own edits. The accordion
+   discipline is native (the named <details> group on the
+   page); these rules carry the door face's anatomy only. */
+.shelfgrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .shelfgrid { grid-template-columns: 1fr 1fr; }
+}
+.shelfdoor {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(13, 14, 17, 0.05);
+}
+.shelfdoor-face {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 13px 16px;
+}
+.shelfdoor-face::-webkit-details-marker { display: none; }
+.shelfdoor-face:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+.shelfdoor-main { flex: 1 1 auto; min-width: 0; }
+.shelfdoor-face h2 { font-size: 1.3rem; margin-bottom: 3px; }
+.shelfdoor-line {
+  display: block;
+  color: var(--slate);
+  font-size: 0.98rem;
+  line-height: 1.35;
+}
+.shelfdoor-chip {
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--ember-d);
+  white-space: nowrap;
+  margin-top: 2px;
+}
+.shelfdoor-chev {
+  flex: none;
+  color: var(--ember);
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1;
+  margin-top: 5px;
+  transition: transform 0.15s ease;
+}
+.shelfdoor-chev::before { content: "▸"; }
+.shelfdoor[open ] .shelfdoor-chev { transform: rotate(90deg); }
+.shelfdoor-body { padding: 2px 18px 20px; }
+@media (max-width: 640px) {
+  .shelfdoor-face { padding: 13px 14px; min-height: 44px; }
+  .shelfdoor-body { padding: 2px 14px 16px; }
+  .shelfdoor-chip { font-size: 0.85rem; padding: 3px 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shelfdoor-chev { transition: none; }
+}
+
+/* ============================================================
+   HOMEPAGE REDESIGN (Nov 15, 2026 — Eric passed CD's design;
+   built from the Figma Homepage page, frame 2:3). The Station
+   Palette lands as this page's tokens, scoped to .hpr so no
+   other face moves: Paper #F7F2E7 · Ink Slate #1C2733 · Fire
+   Red #B3271E · Brass #C8892A · Steel #46617A · card ground
+   #EFE7D6 (Paper deepened one step). Brass is graphic-only
+   (rules, the founding line at bold display weight) — never
+   body text, never a button. */
+.hpr {
+  --hp-paper: #F7F2E7;
+  --hp-ink: #1C2733;
+  --hp-red: #B3271E;
+  --hp-brass: #C8892A;
+  --hp-steel: #46617A;
+  --hp-card: #EFE7D6;
+  background: var(--hp-paper);
+  color: var(--hp-ink);
+}
+.hpr h1, .hpr h2, .hpr h3 { color: var(--hp-ink); }
+.hpr a { color: var(--hp-steel); }
+
+/* Band 2 — hero */
+.hp-hero { padding-top: 40px; }
+.hp-credential {
+  font-family: var(--font-display); font-weight: 800; font-size: 0.875rem;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--hp-steel);
+  margin: 0 0 18px;
+}
+.hp-headline {
+  font-size: clamp(2.4rem, 5.2vw, 4rem); line-height: 1.04; font-weight: 800;
+  letter-spacing: -0.01em; max-width: 20ch; margin: 0;
+}
+.hp-studyline { font-size: 1.06rem; line-height: 1.55; max-width: 38em; margin: 16px 0 0; }
+.hp-hero-doors { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+.hp-btn {
+  display: inline-flex; align-items: center; min-height: 56px; padding: 0 24px;
+  border-radius: 8px; background: var(--hp-red); color: #fff !important;
+  font-family: var(--font-display); font-weight: 700; font-size: 1.06rem;
+  text-decoration: none; border: 2px solid var(--hp-red);
+}
+.hp-btn-outline { background: transparent; color: var(--hp-ink) !important; border-color: var(--hp-ink); }
+.hp-hero-plate { margin: 34px 0 0; }
+.hp-hero-plate img {
+  display: block; width: 100%; aspect-ratio: 5.08 / 1; object-fit: cover;
+  object-position: center 62%; border-radius: 10px;
+}
+.hp-scene-label {
+  display: block; font-size: 0.72rem; letter-spacing: 0.05em;
+  text-transform: uppercase; color: var(--hp-steel); margin-top: 6px;
+}
+
+/* Bands — shared */
+.hp-band { border-top: 1px solid rgba(28, 39, 51, 0.14); }
+.hp-band-title { font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 800; margin: 0 0 18px; }
+.hp-eyebrow {
+  font-family: var(--font-display); font-weight: 800; font-size: 0.8rem;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--hp-red); margin: 0 0 8px;
+}
+
+/* Band 3 — intent doors */
+.hp-intents { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.hp-intent {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--hp-card); border: 1px solid rgba(28, 39, 51, 0.16);
+  border-radius: 10px; padding: 18px; min-height: 84px;
+  font-family: var(--font-display); font-weight: 700; font-size: 1.02rem;
+  color: var(--hp-ink) !important; text-decoration: none;
+}
+.hp-intent:hover { border-top: 3px solid var(--hp-red); }
+
+/* Bands 4–9 — training doors */
+.hp-paths-title {
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 800;
+  letter-spacing: 0.01em; margin: 44px 0 18px;
+}
+.hp-doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 18px; }
+.hp-door {
+  display: flex; flex-direction: column; background: var(--hp-card);
+  border: 1px solid rgba(28, 39, 51, 0.16); border-radius: 12px;
+  overflow: hidden; text-decoration: none; color: var(--hp-ink) !important;
+}
+.hp-door-main { display: flex; flex-direction: column; flex: 1; text-decoration: none; color: inherit !important; }
+.hp-door-photo { position: relative; display: block; margin: 0; }
+.hp-door-photo img { display: block; width: 100%; aspect-ratio: 2.02 / 1; object-fit: cover; }
+/* The door-head scene label seats in the hero's caption form
+   (CD gate cure, Nov 15, 2026): a figcaption line beneath the
+   plate, Steel caps, flush with the plate's edge — the base
+   .hp-scene-label rule carries the form; no inset strip. */
+.hp-door-body { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px 18px; flex: 1; }
+.hp-door-body h3 { font-size: 1.55rem; font-weight: 800; margin: 0; }
+.hp-door-desc { margin: 0; font-size: 1rem; }
+.hp-door-ticks { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 5px; }
+.hp-door-ticks li { font-size: 1rem; padding-left: 18px; position: relative; }
+.hp-door-ticks li::before { content: "›"; position: absolute; left: 2px; color: var(--hp-red); font-weight: 800; }
+.hp-door-foot {
+  margin-top: auto; padding-top: 12px; font-family: var(--font-display);
+  font-weight: 700; color: var(--hp-steel); display: inline-flex; gap: 8px; align-items: center;
+}
+.hp-door-cross {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  border-top: 1px solid rgba(28, 39, 51, 0.16); padding: 12px 18px;
+  font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;
+  color: var(--hp-ink) !important; text-decoration: none;
+}
+
+/* Band 10 — Prevention & Community Education (dark band) */
+.hp-band10 { background: var(--hp-ink); padding: 0; }
+.hp-band10-door {
+  display: grid; grid-template-columns: 560px 1fr; gap: 40px; align-items: center;
+  padding: 40px 6vw; text-decoration: none; color: var(--hp-paper) !important;
+}
+.hp-band10-photo img { display: block; width: 100%; aspect-ratio: 2.15 / 1; object-fit: cover; border-radius: 10px; }
+.hp-band10-photo .hp-scene-label { color: #B9C6D2; }
+.hp-band10-body h2 { color: var(--hp-paper); font-size: clamp(1.9rem, 3.8vw, 2.75rem); font-weight: 800; margin: 0 0 14px; }
+.hp-band10-body p { font-size: 1.06rem; margin: 0; max-width: 34em; }
+
+/* Band 11 — Daily Size-Up */
+.hp-sizeup { display: grid; grid-template-columns: 1fr 520px; gap: 40px; align-items: start; }
+.hp-sizeup-line { margin: 14px 0 0; }
+.hp-sizeup-door { margin: 10px 0 0; font-family: var(--font-display); font-weight: 700; }
+.hp-sizeup-door a { color: var(--hp-steel); }
+.hp-sizeup-plate { margin: 0; }
+.hp-sizeup-plate img { display: block; width: 100%; aspect-ratio: 1.73 / 1; object-fit: cover; border-radius: 10px; }
+.hp-minidoors { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.hp-minidoor {
+  border: 1px solid rgba(28, 39, 51, 0.3); border-radius: 999px; padding: 7px 14px;
+  font-size: 0.9rem; font-weight: 600; color: var(--hp-ink) !important; text-decoration: none;
+}
+.hp-minidoor-staged { color: rgba(28, 39, 51, 0.62) !important; border-style: dashed; }
+.hp-minidoor-state { font-size: 0.78rem; font-style: italic; }
+
+/* Band 12 — How the Desk Works (doors with the text inside) */
+.hp-works-line { max-width: 760px; margin: 0 0 18px; font-size: 1.02rem; }
+.hp-works { display: grid; gap: 12px; }
+.hp-workdoor { background: var(--hp-card); border: 1px solid rgba(28, 39, 51, 0.16); border-radius: 12px; }
+.hp-workdoor summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  padding: 18px 20px; cursor: pointer; list-style: none;
+}
+.hp-workdoor summary::-webkit-details-marker { display: none; }
+.hp-workdoor summary h3 { font-size: 1.3rem; font-weight: 800; margin: 0; }
+.hp-workdoor .wp-mark { color: var(--hp-red); font-size: 1.5rem; font-weight: 800; }
+.hp-workdoor-body { padding: 0 20px 20px; }
+.hp-workdoor-body p { margin: 0 0 10px; max-width: 760px; }
+.hp-workdoor-body p:last-child { margin-bottom: 0; }
+.hp-register { margin: 18px 0 0; max-width: 760px; font-size: 0.98rem; }
+
+/* Band 13 — Test Your Knowledge + the device line */
+.hp-tools {
+  display: flex; justify-content: space-between; align-items: center; gap: 18px;
+  background: var(--hp-card); border: 1px solid rgba(28, 39, 51, 0.16);
+  border-radius: 12px; padding: 20px 22px; text-decoration: none; color: var(--hp-ink) !important;
+}
+.hp-tools-body { display: grid; gap: 6px; }
+.hp-tools-title { font-family: var(--font-display); font-size: 1.55rem; font-weight: 800; }
+.hp-tools-desc { max-width: 620px; }
+.hp-tools-foot { font-family: var(--font-display); font-weight: 700; color: var(--hp-steel); white-space: nowrap; display: inline-flex; gap: 8px; align-items: center; }
+.hp-device-line { margin: 16px 0 0; font-size: 0.98rem; }
+
+/* Band 14 — the Pricing Door */
+.hp-pricing-eyebrow {
+  font-family: var(--font-display); font-weight: 800; font-size: 0.8rem;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--hp-red); margin: 0 0 8px;
+}
+.hp-pricing-line { font-size: 1.06rem; margin: 0; max-width: 40em; }
+.hp-pricing-door { margin: 12px 0 0; font-family: var(--font-display); font-weight: 700; font-size: 1.06rem; }
+.hp-pricing-door a { color: var(--hp-steel); }
+.hp-founding { margin: 26px 0 0; font-weight: 700; color: var(--hp-brass); max-width: 62em; }
+
+/* Band 15 — foot doors */
+.hp-footdoors { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.hp-footdoor {
+  display: flex; flex-direction: column; gap: 10px; background: var(--hp-card);
+  border: 1px solid rgba(28, 39, 51, 0.16); border-radius: 12px; padding: 14px;
+  text-decoration: none; color: var(--hp-ink) !important;
+}
+.hp-footdoor-photo img { display: block; width: 100%; aspect-ratio: 2.04 / 1; object-fit: cover; border-radius: 8px; }
+.hp-footdoor-name { font-family: var(--font-display); font-weight: 700; font-size: 1rem; }
+.hp-footdoor-plain { justify-content: center; min-height: 120px; }
+
+/* Homepage responsive */
+@media (max-width: 1100px) {
+  .hp-doors { grid-template-columns: 1fr 1fr; }
+  .hp-intents { grid-template-columns: 1fr 1fr; }
+  .hp-footdoors { grid-template-columns: repeat(3, 1fr); }
+  .hp-sizeup { grid-template-columns: 1fr; }
+  .hp-band10-door { grid-template-columns: 1fr; gap: 20px; }
+}
+@media (max-width: 700px) {
+  .hp-doors { grid-template-columns: 1fr; }
+  .hp-footdoors { grid-template-columns: 1fr 1fr; }
+  .hp-hero-plate img { aspect-ratio: 2.2 / 1; }
+  .hp-tools { flex-direction: column; align-items: flex-start; }
+}
+
+/* ============================================================
+   ESTATE CONFORM — WAVE 1 · CERT DASHBOARDS (App, Nov 15, 2026).
+   The homepage language on the shared cert dashboard template
+   (app/cert/[slug]/page.tsx), in the homepage's scoped form:
+   Station Palette tokens scoped to this face (.crt), band
+   rhythm with hairline rules, the standing door-card anatomy
+   for the pathway doors, disclosure doors in the boxed
+   word-and-plus form, cross-door strips in the Help band, and
+   ONE Ink Slate dark band (the store door at the face's foot).
+   The legacy classes this template and its seated components
+   build on (.card · .strip · .word-plus · .doorchip · .cite ·
+   .lede · .gbtn · .qotd) are re-grounded inside this scope
+   only — no existing rule is edited, the honeypot rule and
+   the .hpr block stand untouched, and no other face moves.
+   The ruled hero panel (.hero, with its track band) keeps its
+   own dark form: it is a panel, not a band — the face's one
+   dark band is the store door. Brass is graphic-only here,
+   as everywhere on the estate.
+   ============================================================ */
+.crt {
+  --crt-paper: #F7F2E7;
+  --crt-ink: #1C2733;
+  --crt-red: #B3271E;
+  --crt-brass: #C8892A;
+  --crt-steel: #46617A;
+  --crt-card: #EFE7D6;
+  background: var(--crt-paper);
+  color: var(--crt-ink);
+}
+.crt section h1, .crt section h2, .crt section h3, .crt section h4 { color: var(--crt-ink); }
+.crt .lede { color: var(--crt-ink); }
+.crt .hero .lede { color: #c9d2db; }
+.crt a:not([class]) { color: var(--crt-steel); }
+.crt .doorlink { color: var(--crt-steel); }
+.crt .cite { color: var(--crt-steel); }
+
+/* Bands: hairline rule + the Headline form on the standing h2s.
+   No eyebrow is added — an eyebrow would be new copy, and copy
+   is frozen on a dress conform. */
+.crt-band { border-top: 1px solid rgba(28, 39, 51, 0.14); }
+.crt-band > h2 {
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  font-weight: 800;
+  border-left: 0;
+  padding-left: 0;
+  margin: 0 0 18px;
+}
+
+/* The exam-facts strip: a fact-chip band, not prose — it stands
+   open (it also carries the EMS coin's ruled display slot) and
+   is re-grounded, not re-seated. */
+.crt .strip {
+  background: var(--crt-card);
+  color: var(--crt-ink);
+  border: 1px solid rgba(28, 39, 51, 0.16);
+  border-radius: 12px;
+  padding: 18px 22px;
+}
+.crt .strip b { color: var(--crt-ink); }
+
+/* Fragment door chips (DoorRow). */
+.crt .doorchip {
+  background: transparent;
+  border: 1px solid rgba(28, 39, 51, 0.3);
+  color: var(--crt-ink);
+}
+.crt .doorchip:hover { border-color: var(--crt-red); color: var(--crt-ink); }
+
+/* Actions: one Fire Red solid per view (the exam doors' sample
+   door), Ink-outline secondary doors, flat red standing .btns. */
+.crt .btn { box-shadow: none; }
+.crt .btn:hover { box-shadow: none; transform: none; }
+.crt .btn:not(.alt):not(.light) { background: var(--crt-red); }
+.crt .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px; }
+.crt .cta-row .btn, .crt .btn.alt {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 24px;
+  border-radius: 8px;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+}
+.crt .cta-row .btn.light { background: var(--crt-red); border: 2px solid var(--crt-red); color: #fff; }
+.crt .btn.alt { background: transparent; border: 2px solid var(--crt-ink); color: var(--crt-ink); }
+.crt .gbtn { color: var(--crt-ink); border-color: rgba(28, 39, 51, 0.35); }
+
+/* Standing cards on card ground. Longhands only for the border:
+   border-left is never touched here, so the .card.acc-* track
+   edge (6px, the desk's identity mark) survives whole. */
+.crt .card {
+  background: var(--crt-card);
+  border-top: 1px solid rgba(28, 39, 51, 0.16);
+  border-right: 1px solid rgba(28, 39, 51, 0.16);
+  border-bottom: 1px solid rgba(28, 39, 51, 0.16);
+  border-radius: 12px;
+  box-shadow: none;
+}
+.crt .card p { color: var(--crt-ink); }
+.crt .card ul.includes { color: var(--crt-ink); }
+.crt .card .status { color: var(--crt-steel); }
+.crt .card .price { color: var(--crt-red); }
+.crt .card .pairline { color: var(--crt-steel); border-left-color: var(--crt-brass); }
+.crt .badge:not(.free):not(.plus):not(.paid) { background: var(--crt-steel); }
+
+/* Today at the Desk (QotdSection) re-grounded to card ground. */
+.crt .qotd {
+  background: var(--crt-card);
+  border: 1px solid rgba(28, 39, 51, 0.16);
+  color: var(--crt-ink);
+}
+.crt .qotd-label { color: var(--crt-red); }
+.crt .qotd-stem { color: var(--crt-ink); }
+
+/* Disclosure doors: the standing word-and-plus disclosures
+   (bank covers · both Lab seats · delivery & refund terms)
+   take the boxed door form — card ground, hairline, radius.
+   Mechanism and text untouched; they stay default-shut. */
+.crt-disclosure {
+  background: var(--crt-card);
+  border: 1px solid rgba(28, 39, 51, 0.16);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+/* Pathway doors: the standing door-card anatomy — plate →
+   generated-scene caption beneath the plate → title → one
+   line → destination foot; the whole card is the door. */
+.crt-doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.crt-door {
+  display: flex;
+  flex-direction: column;
+  background: var(--crt-card);
+  border: 1px solid rgba(28, 39, 51, 0.16);
+  border-radius: 12px;
+  overflow: hidden;
+  color: var(--crt-ink);
+  text-decoration: none;
+}
+.crt-door-photo { margin: 0; }
+.crt-door-photo img { display: block; width: 100%; aspect-ratio: 2.02 / 1; object-fit: cover; }
+.crt-scene-label {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--crt-steel);
+}
+.crt-door-body { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px 18px; flex: 1; }
+.crt-door-body h3 { font-size: 1.55rem; font-weight: 800; margin: 0; }
+.crt-door-line { margin: 0; }
+.crt-door-foot {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--crt-steel);
+}
+.crt-door-static { padding: 16px 18px 18px; }
+@media (max-width: 1100px) { .crt-doors { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 700px) { .crt-doors { grid-template-columns: 1fr; } }
+
+/* Cross-door strips (Help band): full-width ruled rows, the
+   standing labels verbatim. */
+.crt-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 14px 2px;
+  border-top: 1px solid rgba(28, 39, 51, 0.16);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--crt-ink);
+  text-decoration: none;
+}
+
+/* The face's ONE Ink Slate band: the store door at the foot,
+   the whole band a single door, its text verbatim. */
+.crt-darkband { background: var(--crt-ink); padding: 0; }
+.crt-darkband-door {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 40px 6vw;
+  color: var(--crt-paper);
+  text-decoration: none;
+}
+.crt-darkband-text { font-size: 1.06rem; max-width: 42em; }
+.crt-darkband-name { font-family: var(--font-display); font-weight: 800; }
+
+/* ============================================================
+   ESTATE CONFORM — WAVE 2 · COMMERCE FACES (App, Nov 15, 2026).
+   The homepage language on the twelve Class B commerce faces
+   (/checkout · /claim · /departments · /gift · /membership ·
+   /seat-assignment · /station-store · /store · /store/[group] ·
+   /store/fire-inspector · /store/firefighter · /store/hazmat),
+   in the homepage's scoped form: Station Palette tokens scoped
+   to these faces (.cmr), band rhythm with hairline rules,
+   disclosure doors in the boxed word-and-plus form where a face
+   carries them. The legacy classes these faces and their seated
+   components build on (.card · .btn · .gbtn · .lede · .cite ·
+   .fine · .includes · .fact) are re-grounded inside this scope
+   only — no existing rule is edited, the honeypot rule and the
+   .hpr / .crt blocks stand untouched, and no other face moves.
+   Commerce fences of record: no figure moves, adds, or is
+   restated anywhere in this wave; the transactional faces
+   (/checkout · /claim · /gift) take dress only — wrap, bands,
+   disclosure dress — with every form, handler, and term
+   byte-identical in behavior; GiftTerms is not touched.
+   No dark band is seated: no commerce face carries a
+   full-width door band of the Wave 1 form, and none is
+   invented. Brass is graphic-only here, as everywhere.
+   ============================================================ */
+.cmr {
+  --cmr-paper: #F7F2E7;
+  --cmr-ink: #1C2733;
+  --cmr-red: #B3271E;
+  --cmr-brass: #C8892A;
+  --cmr-steel: #46617A;
+  --cmr-card: #EFE7D6;
+  background: var(--cmr-paper);
+  color: var(--cmr-ink);
+}
+.cmr section h1, .cmr section h2, .cmr section h3, .cmr section h4 { color: var(--cmr-ink); }
+.cmr .lede { color: var(--cmr-ink); }
+.cmr a:not([class]) { color: var(--cmr-steel); }
+.cmr .cite { color: var(--cmr-steel); }
+.cmr .fine { color: var(--cmr-steel); }
+
+/* Bands: hairline rule + the Headline form on the standing h2s.
+   No eyebrow is added — an eyebrow would be new copy, and copy
+   is frozen on a dress conform. */
+.cmr-band { border-top: 1px solid rgba(28, 39, 51, 0.14); }
+.cmr-band > h2 {
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  font-weight: 800;
+  border-left: 0;
+  padding-left: 0;
+  margin: 0 0 18px;
+}
+/* A standing h2 that carries the band itself (the seat-
+   assignment face's two mid-face heads, which stand outside
+   any sub-section): the same hairline + Headline form. */
+.cmr h2.cmr-band {
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  font-weight: 800;
+  border-left: 0;
+  padding-left: 0;
+  padding-top: 26px;
+}
+
+/* Actions: one Fire Red solid per view, Ink-outline secondary
+   doors, flat red standing .btns — the Wave 1 form. */
+.cmr .btn { box-shadow: none; }
+.cmr .btn:hover { box-shadow: none; transform: none; }
+.cmr .btn:not(.alt):not(.light) { background: var(--cmr-red); }
+.cmr .btn.alt { background: transparent; border: 2px solid var(--cmr-ink); color: var(--cmr-ink); }
+.cmr .gbtn { color: var(--cmr-ink); border-color: rgba(28, 39, 51, 0.35); }
+
+/* Standing cards on card ground. Longhands only for the border:
+   border-left is never touched here, so the .card.acc-* track
+   edge (the desk doors' identity mark on the group faces)
+   survives whole. */
+.cmr .card {
+  background: var(--cmr-card);
+  border-top: 1px solid rgba(28, 39, 51, 0.16);
+  border-right: 1px solid rgba(28, 39, 51, 0.16);
+  border-bottom: 1px solid rgba(28, 39, 51, 0.16);
+  border-radius: 12px;
+  box-shadow: none;
+}
+.cmr .card p { color: var(--cmr-ink); }
+.cmr .card ul.includes { color: var(--cmr-ink); }
+.cmr .card .status { color: var(--cmr-steel); }
+.cmr .card .price { color: var(--cmr-red); }
+.cmr ul.includes { color: var(--cmr-ink); }
+
+/* The departments face's Shows / Never-shows pair (.facts /
+   .fact): unstyled hooks in the base sheet — they take the
+   labeled-component form on card ground, stacked as they
+   stand. */
+.cmr .fact {
+  background: var(--cmr-card);
+  border: 1px solid rgba(28, 39, 51, 0.16);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+.cmr .fact + .fact { margin-top: 14px; }
+
+/* Disclosure doors: the standing word-and-plus disclosures
+   (the gift terms summary · the department terms · Running a
+   crew · Department purchasing) take the boxed door form —
+   card ground, hairline, radius. Mechanism and text
+   untouched; they stay default-shut. */
+.cmr-disclosure {
+  background: var(--cmr-card);
+  border: 1px solid rgba(28, 39, 51, 0.16);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+/* ——— G-1 CURES (CD cold read FAIL + three cures, Nov 15, 2026).
+   All three defects were this scope's re-grounding reaching text
+   it should not have recolored; all three cures live inside this
+   block. No page file moved. ——— */
+
+/* Cure 1 — DARK PANELS HOLD THEIR LIGHT FORM. The two store
+   heroes are inline-styled dark panels (background:
+   var(--surface), #14151a) whose headlines this scope's heading
+   rule and inherited ink recolored dark-navy-on-black, and whose
+   prose dimmed with them. The census of dark surfaces in the
+   wave is exactly these two panels (plus the station-store
+   membership tab, a dark chip whose only text is an
+   inline-colored label this scope never touched — it stands).
+   Inside a dark panel, text holds the form it stood in before
+   the conform: headlines near-white (var(--ink-hi)), prose in
+   the standing body tone (var(--body)), classless links in the
+   standing lit link tone (var(--linklt)) — the disposition
+   Wave 1 gave the cert hero panel (.crt .hero .lede). */
+.cmr [style*="--surface"] h1, .cmr [style*="--surface"] h2,
+.cmr [style*="--surface"] h3, .cmr [style*="--surface"] h4 { color: var(--ink-hi); }
+.cmr [style*="--surface"] p { color: var(--body); }
+.cmr [style*="--surface"] a:not([class]) { color: var(--linklt); }
+
+/* Cure 2 — BUTTON ROWS KEEP THEIR INLINE FIT. The base .gbtn
+   carries no display of its own, so inside a card row it
+   rendered as a fragmented inline box — its label breaking
+   mid-text across red fragments that spilled past the card's
+   edge (and this scope had recolored its label Ink on the red
+   heat gradient, 2.33:1 at the gradient's mid stop). In this
+   scope both action forms are atomic inline-blocks, capped at
+   the row's width: the pair wraps as whole buttons, labels
+   whole inside their buttons, nothing spilling; the .gbtn
+   label holds its standing light form (#fff on the gradient,
+   ≥4.8:1 at its lightest stop). */
+.cmr .btn, .cmr .gbtn { display: inline-block; max-width: 100%; }
+.cmr .gbtn { color: #fff; }
+
+/* Cure 3 — THE MUTE MEETS THE FLOOR ON PAPER. Muted text on
+   these faces is carried by inline tones mixed for the old dark
+   ground — var(--slate) (#9ba1ac, 2.33:1 on Paper) on ledes,
+   captions, and closing lines, and var(--body) (#cfcbc2,
+   1.45:1) on the department group face's prose. Inline tones
+   answer only to !important; the re-ground is Steel
+   (var(--cmr-steel): 5.79:1 on Paper, 5.25:1 on card ground)
+   for the slate mute and Ink for body prose — reduced emphasis,
+   never the dark-ground mute. The one legitimate dark-ground
+   use of var(--body) — the two store heroes' ledes, inside
+   their dark panels — is re-held by the panel rule below it
+   (higher specificity, same !important), so the panel form
+   stands whole. Class-carried mutes take the same Steel: the
+   scenic caption, and the breadcrumb's current item (Ink, as
+   the standing emphasis) whose base rule colors it near-white
+   for the dark ground. One structural sibling of Cure 1 rides
+   here: /seat-assignment roots the scope on its own <section>,
+   so the section-descendant heading rule above never reached
+   its headings and they stood near-white on Paper — the root-
+   section form of the heading hold closes that. */
+.cmr [style*="--slate"] { color: var(--cmr-steel) !important; }
+.cmr [style*="--body"] { color: var(--cmr-ink) !important; }
+.cmr [style*="--surface"] [style*="--body"] { color: var(--body) !important; }
+.cmr .scenic figcaption { color: var(--cmr-steel); }
+.cmr nav[aria-label="Breadcrumb"] [aria-current="page"] { color: var(--cmr-ink); }
+section.cmr h1, section.cmr h2, section.cmr h3, section.cmr h4 { color: var(--cmr-ink); }
+
+/* ================================================================
+   WAVE 3 — MEMBER FACES (Estate Conform, CD spec §5 + §1/§2,
+   2026-11-15). The .mbr scope: the homepage language on the member
+   home + library family (PLI Retention Baseline Class F) — Station
+   Palette grounds, band rhythm, re-grounded cards, the one action
+   form. Faces keep ONE DOOR with their rooms behind it; the next
+   useful action stays the most visible thing (§5). Appended only:
+   no base rule is edited, and the .hp honeypot + the .hpr/.crt/.cmr
+   blocks stand untouched above. CD's G-1 lessons are pre-applied:
+   dark panels hold their light text form, buttons keep their
+   inline fit, and the muted tones ride Steel at the 4.5:1 floor
+   from the start (the census-before-cure method).
+   ================================================================ */
+.mbr {
+  --mbr-paper: #f7f2e7;
+  --mbr-card: #efe7d6;
+  --mbr-ink: #1c2733;
+  --mbr-red: #b3271e;
+  --mbr-brass: #c8892a;
+  --mbr-steel: #46617a;
+  background: var(--mbr-paper);
+  color: var(--mbr-ink);
+}
+/* Headings: Ink Slate on the light grounds — both scope forms (the
+   Wave 2 root-section lesson: a face that roots the scope on its
+   own <section> is held by the second form). */
+.mbr section h1, .mbr section h2, .mbr section h3, .mbr section h4 { color: var(--mbr-ink); }
+section.mbr h1, section.mbr h2, section.mbr h3, section.mbr h4 { color: var(--mbr-ink); }
+.mbr .lede { color: var(--mbr-ink); }
+/* Links: Steel; classless links only (classed links keep their
+   component dress). */
+.mbr a:not([class]) { color: var(--mbr-steel); }
+/* The muted voices read Steel on the light grounds — the
+   information voice of §5 (progress, readiness, status). */
+.mbr .cite, .mbr .fine, .mbr .kicker, .mbr .qotd-domain,
+.mbr .labnote, .mbr .status, .mbr .nav-linklike { color: var(--mbr-steel); }
+/* Bands: hairline rule + the Headline form on the standing h2s. */
+.mbr-band { border-top: 1px solid rgba(28, 39, 51, 0.16); padding-top: 28px; margin-top: 28px; }
+.mbr-band > h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2rem;
+  line-height: 1.12;
+  letter-spacing: 0.005em;
+  margin-top: 0;
+}
+/* Actions: one boxed Fire Red form; the outline form is the
+   secondary. Buttons keep their inline fit (Wave 2 Cure 2). */
+.mbr .btn, .mbr .gbtn { display: inline-block; max-width: 100%; }
+.mbr .btn { box-shadow: none; }
+.mbr .btn:hover { box-shadow: none; transform: none; }
+.mbr .btn:not(.alt):not(.light) { background: var(--mbr-red); }
+.mbr .btn.alt { background: transparent; border: 2px solid var(--mbr-ink); color: var(--mbr-ink); }
+.mbr .gbtn { color: #fff; border-color: rgba(28, 39, 51, 0.35); }
+/* Cards re-ground: card ground + hairline + the standing radius.
+   Border longhands only, so the .card.acc-* track edge survives. */
+.mbr .card {
+  background: var(--mbr-card);
+  border-top-color: rgba(28, 39, 51, 0.16);
+  border-right-color: rgba(28, 39, 51, 0.16);
+  border-bottom-color: rgba(28, 39, 51, 0.16);
+  border-left-color: rgba(28, 39, 51, 0.16);
+  border-radius: 12px;
+  box-shadow: none;
+  color: var(--mbr-ink);
+}
+.mbr .card p { color: var(--mbr-ink); }
+.mbr .card .status { color: var(--mbr-steel); }
+.mbr .card .price { color: var(--mbr-red); }
+/* The member form card: the auth + account faces' container —
+   card ground, its standing Fire Red head edge kept. */
+.mbr .form-card {
+  background: var(--mbr-card);
+  border-color: rgba(28, 39, 51, 0.16);
+  color: var(--mbr-ink);
+}
+/* Fields read in their light form: white ground, Ink text. */
+.mbr .field input[type="text"], .mbr .field input[type="email"],
+.mbr .field input[type="password"], .mbr .field input[type="date"],
+.mbr .field input[type="number"], .mbr .field select {
+  background: #fff; border-color: #c9d2db; color: var(--mbr-ink);
+}
+/* Feedback lines keep their light forms (dark text on its tint). */
+.mbr .form-error { background: #fbe3e0; border-color: var(--ember); color: var(--ember-d); }
+.mbr .form-ok { background: #e3f2e1; border-color: #2f6b2f; color: #2f6b2f; }
+/* The lock note: card ground + Brass rule + Ink text. */
+.mbr .locknote { background: var(--mbr-card); border-color: var(--mbr-brass); color: var(--mbr-ink); }
+/* Disclosures: the word-and-plus door in its boxed form. */
+.mbr-disclosure {
+  background: var(--mbr-card);
+  border: 1px solid rgba(28, 39, 51, 0.16);
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+/* The library door rows + the member door component: dark in the
+   base sheet, card ground here — title Ink, line Steel. */
+.mbr .libdoor, .mbr .door {
+  background: var(--mbr-card);
+  border-color: rgba(28, 39, 51, 0.16);
+  color: var(--mbr-ink);
+}
+.mbr .libdoor-main b, .mbr .door b { color: var(--mbr-ink); }
+.mbr .libdoor-main span, .mbr .door span { color: var(--mbr-steel); }
+.mbr .libdoor-chip { color: var(--mbr-steel); border-color: rgba(28, 39, 51, 0.25); }
+.mbr .libdoor-chev { color: var(--mbr-steel); }
+.mbr .libkicker { color: var(--mbr-steel); }
+/* Tables on the light grounds: hairlines in the Ink tone. */
+.mbr .mig-table th, .mbr .mig-table td { border-bottom-color: rgba(28, 39, 51, 0.16); }
+/* Breadcrumb: the current item reads Ink (Wave 2 cure form). */
+.mbr nav[aria-label="Breadcrumb"] [aria-current="page"] { color: var(--mbr-ink); }
+/* Inline muted tones the components carry (Wave 2 Cure 3,
+   pre-applied): slate-typed inline text darkens to Steel on the
+   light grounds; body-typed inline text takes Ink. */
+.mbr [style*="--slate"] { color: var(--mbr-steel) !important; }
+.mbr [style*="--body"] { color: var(--mbr-ink) !important; }
+/* Dark panels keep their light text form (Wave 2 Cure 1,
+   pre-applied): a scope never recolors text inside a dark panel. */
+.mbr [style*="--surface"] h1, .mbr [style*="--surface"] h2,
+.mbr [style*="--surface"] h3, .mbr [style*="--surface"] h4 { color: var(--ink-hi); }
+.mbr [style*="--surface"] p { color: var(--body); }
+.mbr [style*="--surface"] a:not([class]) { color: var(--linklt); }
+.mbr [style*="--surface"] [style*="--body"] { color: var(--body) !important; }
+
+/* F-6 CURE (Charge 9 item 2, QA-sustained Nov 15, 2026): the cert
+   scope's inline slate mutes (the BookExam note on all six desks, the
+   template's own mute, the CFI pipeline note, the HazTech page) sat at
+   2.33:1 on Paper — the Wave 2 Cure-3 class, which the .crt scope
+   never received. The commerce form, CSS-only: the scope's slate
+   token re-grounds at Steel #46617A (5.79:1 on Paper, 5.25:1 on card
+   ground), so every var(--slate) inside .crt computes at the floor.
+   The scope's dark surfaces carry no slate-token text (their text is
+   class-driven and held light by the .crt block) — verified in the
+   cure's rendered census. */
+.crt { --slate: #46617A; }
+
+/* MUTED-CLASS CURE (QA's estate-wide census, Nov 15, 2026 — four
+   carriers, CSS-only, the commerce form):
+   C-1 .checkout-note + C-2 .locknote — the amber-note family rule
+   (line ~3203) colors them var(--ink-soft) #CFCBC2 at 1.32:1 on the
+   light scopes. Re-ground at Steel, the cured mute of record
+   (5.79:1 on Paper, 5.25:1 on card), SCOPED to the light scopes
+   (.crt/.cmr/.mbr — QA's Step 3 amendment, Nov 15, 2026): both classes
+   also stand on dark faces (/gauge, the lab faces) where the family
+   tone is healthy at ≈12:1 and Steel would compute ≈3.05:1 — an
+   unscoped rule would export the defect to faces that were never
+   sick. In the member scope the locknote's color moves from its
+   Wave 3 ink to the same Steel (both at floor; the form is uniform).
+   C-4 .crt .join-band — the Desk List note under the Practicals strip
+   inherits the same tone through the strip (1.45:1 on Paper); a direct
+   rule on the band inside the cert scope reaches what the attribute
+   instruments could not.
+   C-3 .sample-autopsy button — the autopsy area rows are classless
+   buttons inheriting the dark-theme white (1.23:1) on the light card;
+   the component's root card carries the sample-autopsy hook class so
+   this rule reaches the family wherever the component renders. */
+.crt .checkout-note, .cmr .checkout-note, .mbr .checkout-note,
+.crt .locknote, .cmr .locknote, .mbr .locknote { color: #46617A; }
+.crt .join-band { color: #46617A; }
+.sample-autopsy button { color: var(--ink); }
+
+/* ================================================================
+   WAVE 4 — CONTENT FACES (Estate Conform, CD spec §6 + §1,
+   2026-11-15). The .cnt scope: the homepage language on the
+   reading faces (PLI Retention Baseline Class H — about ·
+   code-watch · content-standards · the corrections family ·
+   dump-vs-desk · fire-education · help · legal · one-pager ·
+   reviews · start-here) — Paper ground, Ink Slate text at the
+   Body measure (≤ 42em), Headline titles, Label eyebrows in
+   Fire Red, the Steel information voice, the standing door
+   idioms re-grounded (doorlink · doorchip), the boxed
+   disclosure door (.cnt-disclosure), and hairline band rhythm
+   (.cnt-band) where a face's chapters stand as bands. Appended
+   only: no base rule is edited, and the .hpr/.crt/.cmr/.mbr
+   blocks stand untouched above. CD's G-1 lessons are
+   pre-applied: dark panels hold their light form (the
+   one-pager's costs-carbon crew card is excluded + guarded by
+   name), buttons keep their inline fit, and the muted voices
+   ride Steel at the 4.5:1 floor from the start. Legal faces
+   dress chrome only — no clause, figure, or settled text
+   moves (§6; the conform is classes, never copy).
+   ================================================================ */
+.cnt {
+  --cnt-paper: #F7F2E7;
+  --cnt-card: #EFE7D6;
+  --cnt-ink: #1C2733;
+  --cnt-red: #B3271E;
+  --cnt-brass: #C8892A;
+  --cnt-steel: #46617A;
+  background: var(--cnt-paper);
+  color: var(--cnt-ink);
+}
+/* Headings: Ink Slate, scope-wide — the hold reaches every
+   heading inside the scope whatever its ancestry (Rendered-Gate
+   Cure, Nov 15, 2026: a div-rooted face seats its chapters and
+   cards outside <section>s, where the first form's
+   section-ancestry holds never reached and the base sheet's
+   dark-face tone #ECE9E2 survived on Paper — 23 headings on
+   /fire-education at ≈1.09:1). The dark-panel guards carry
+   higher specificity and still hold: the costs-carbon guard and
+   the [style*="--surface"] guard below keep their light heads,
+   and inline-colored heads (the fire-education hero's h1) keep
+   their inline tones. */
+.cnt h1, .cnt h2, .cnt h3, .cnt h4 { color: var(--cnt-ink); }
+.cnt .lede { color: var(--cnt-ink); }
+/* The reading measure (§6): free-standing prose holds ≤ 42em.
+   Inline measures the faces already carry stand (inline wins);
+   card prose is held by its card. */
+.cnt p, .cnt li { max-width: 42em; }
+/* Eyebrows: Label caps in Fire Red (§1). The record faces'
+   kicker (.qotd-domain) is information, not eyebrow — it reads
+   Steel, the Wave 3 treatment of the same class. */
+.cnt .eyebrow { color: var(--cnt-red); }
+.cnt .qotd-domain { color: var(--cnt-steel); }
+/* Links: Steel; classless links only (classed links keep their
+   component dress). The door idiom takes the same voice. */
+.cnt a:not([class]) { color: var(--cnt-steel); }
+.cnt .doorlink { color: var(--cnt-steel); }
+/* The muted voices read Steel on the light ground. */
+.cnt .cite, .cnt .fine, .cnt .kicker, .cnt .status { color: var(--cnt-steel); }
+/* Bands: hairline rule where a face's chapters stand as bands
+   (.cnt-band), and the Headline form — the ember edge bar comes
+   off — on every chapter title that stands as a section's (or
+   the scope root's) direct child. The record faces keep their
+   tight exemplar stack: their sections take no band class, and
+   their entries carry the hairlines. */
+.cnt-band { border-top: 1px solid rgba(28, 39, 51, 0.16); padding-top: 28px; margin-top: 28px; }
+.cnt section > h2, section.cnt > h2, .cnt > h2 { border-left: 0; padding-left: 0; }
+/* Actions: one boxed Fire Red form; buttons keep their inline
+   fit (Wave 2 Cure 2). */
+.cnt .btn, .cnt .gbtn { display: inline-block; max-width: 100%; }
+.cnt .btn { box-shadow: none; }
+.cnt .btn:hover { box-shadow: none; transform: none; }
+.cnt .btn:not(.alt):not(.light) { background: var(--cnt-red); }
+.cnt .btn.alt { background: transparent; border: 2px solid var(--cnt-ink); color: var(--cnt-ink); }
+.cnt .gbtn { color: var(--cnt-ink); border-color: rgba(28, 39, 51, 0.35); }
+/* Cards re-ground: card ground + hairline + the standing
+   radius. Border longhands only, so the .card.acc-* track edge
+   survives. The class's one dark card — the one-pager's
+   costs-carbon crew card — is excluded by name here and
+   guarded below: it keeps its carbon form whole. */
+.cnt .card:not(.costs-carbon) {
+  background: var(--cnt-card);
+  border-top-color: rgba(28, 39, 51, 0.16);
+  border-right-color: rgba(28, 39, 51, 0.16);
+  border-bottom-color: rgba(28, 39, 51, 0.16);
+  border-left-color: rgba(28, 39, 51, 0.16);
+  border-radius: 12px;
+  box-shadow: none;
+  color: var(--cnt-ink);
+}
+.cnt .card:not(.costs-carbon) p { color: var(--cnt-ink); }
+.cnt .card:not(.costs-carbon) .status { color: var(--cnt-steel); }
+.cnt .card:not(.costs-carbon) .price { color: var(--cnt-red); }
+/* The costs-carbon guard (Wave 2 Cure 1, pre-applied): the
+   crew card's own block sets its grounds and price tones
+   (#F7F4EE heads, amber-lit links on the carbon ground); the
+   scope's heading + link voices must not recolor its text. */
+.cnt .costs-carbon h1, .cnt .costs-carbon h2,
+.cnt .costs-carbon h3, .cnt .costs-carbon h4 { color: #F7F4EE; }
+.cnt .costs-carbon a:not([class]) { color: var(--cx-amber-lit); }
+/* The guard's confinement (Rendered-Gate Cure, Nov 15, 2026):
+   the guard above is descendant-scoped to the card, but the
+   pockets rule (.card { background: var(--pocket) }, a
+   shorthand standing later than the card's own ground rule)
+   resets the card's background-color to transparent — at
+   computed-style grain the guarded tone then read as standing
+   on the scope's Paper. The card's own carbon ground color is
+   restored here, beneath the pocket gradient (which still
+   paints), so the light tone stands on the card's dark
+   interior at computed grain as it does at sight; the card's
+   heads and links keep their guarded tones untouched. */
+.cnt .costs-carbon { background-color: var(--cx-card); }
+/* Disclosure doors: the word-and-plus door in its boxed form —
+   card ground, hairline, radius. */
+.cnt-disclosure {
+  background: var(--cnt-card);
+  border: 1px solid rgba(28, 39, 51, 0.16);
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+/* Fragment door chips (the legal face's DoorRow). */
+.cnt .doorchip {
+  background: transparent;
+  border: 1px solid rgba(28, 39, 51, 0.3);
+  color: var(--cnt-ink);
+}
+.cnt .doorchip:hover { border-color: var(--cnt-red); color: var(--cnt-ink); }
+/* Fields read in their light form (the corrections family's
+   intake + triage forms): white ground, Ink text. */
+.cnt .field input[type="text"], .cnt .field input[type="email"],
+.cnt .field select {
+  background: #fff; border-color: #c9d2db; color: var(--cnt-ink);
+}
+/* Feedback lines keep their light forms (dark text on its tint). */
+.cnt .form-error { background: #fbe3e0; border-color: var(--ember); color: var(--ember-d); }
+.cnt .form-ok { background: #e3f2e1; border-color: #2f6b2f; color: #2f6b2f; }
+/* Breadcrumb: the current item reads Ink (Wave 2 cure form). */
+.cnt nav[aria-label="Breadcrumb"] [aria-current="page"] { color: var(--cnt-ink); }
+/* Inline muted tones the faces carry (Wave 2 Cure 3,
+   pre-applied): slate-typed inline text darkens to Steel on the
+   light ground; body-typed inline text takes Ink. */
+.cnt [style*="--slate"] { color: var(--cnt-steel) !important; }
+.cnt [style*="--body"] { color: var(--cnt-ink) !important; }
+/* The door-link voice for inline ember-lit carriers (G-1 Cure,
+   Nov 15, 2026): the fire-education Debriefing door's
+   "Open the corner" rides an inline var(--ember-lit) — #F0765B,
+   ≈2.2:1 on the card ground, below the floor for a functional
+   link. The attribute instrument (the Cure 3 form) brings it to
+   Steel, the doorlink voice. Census before the rule: exactly
+   one inline --ember-lit carrier stands inside the scope
+   across the 14 faces — this span, on a light ground; no
+   dark-ground carrier exists in scope to be recolored. */
+.cnt [style*="--ember-lit"] { color: var(--cnt-steel) !important; }
+/* Dark panels keep their light text form (Wave 2 Cure 1,
+   pre-applied): a scope never recolors text inside a dark panel. */
+.cnt [style*="--surface"] h1, .cnt [style*="--surface"] h2,
+.cnt [style*="--surface"] h3, .cnt [style*="--surface"] h4 { color: var(--ink-hi); }
+.cnt [style*="--surface"] p { color: var(--body); }
+.cnt [style*="--surface"] a:not([class]) { color: var(--linklt); }
+.cnt [style*="--surface"] [style*="--body"] { color: var(--body) !important; }

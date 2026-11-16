@@ -5,7 +5,7 @@
   "rule": "files/site/flashcards.html is the source of record; the deck object is copied verbatim. The baked page stays in the repo as record; it is never edited by this generator.",
   "source": {
     "file": "files/site/flashcards.html",
-    "sha256": "b493d519ee09af3db87d75568462837b211a93d56631f620e7f26059d1153877"
+    "sha256": "a6c2fe97e8305745cd4b49484beafe917915690643b51ab4e82b6bd81d796c35"
   },
   "decks": {
     "fi2": 15,
@@ -18,6 +18,6 @@
   "totalCards": 90,
   "output": {
     "file": "data/flashcards-decks.json",
-    "sha256": "ab6a0313b8ed2210907cc582d228d63bdaf802dd2add70f162325f71a5515f38"
+    "sha256": "986a4551efdcae6e660fc7a3e4cbff87e08139c5f929c281dfefd77364aebd1e"
   }
 }

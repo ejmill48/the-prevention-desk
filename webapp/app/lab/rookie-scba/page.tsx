@@ -63,25 +63,8 @@ export default function RookieScbaPage() {
       <section>
         <p className="qotd-domain">Training Lab · Rookie Line — SCBA</p>
         <h1 style={{ fontSize: "2.2rem", margin: "8px 0 10px" }}>Rookie Line — SCBA Drill and Recall Pack</h1>
-        <p className="lede" style={{ maxWidth: 720 }}>
-          The set, learned the rookie way: the set card first, then a recall
-          run, then the drill layer — application, placement geometry, and a
-          safety beat that scores on its own. Every run reads against the
-          First-Year Mark, the end-of-first-year line for the pack.
-        </p>
         <p style={{ maxWidth: 720, color: "var(--slate)" }}>
-          The SCBA pack stands on the Firefighter I pathway&apos;s PPE &amp;
-          SCBA family — the set every rookie learns first and leans on
-          longest.
-        </p>
-        <p style={{ maxWidth: 720, color: "var(--slate)" }}>
-          <strong>Built — behind the Lab&apos;s accuracy gate.</strong> The
-          pack is built whole and its verification chain has landed: the
-          Desk&apos;s check sustained its census and keys, and its
-          presentation conform stands re-verified. Its door opens when its
-          serving release carries it, because the Desk ships finished
-          rooms, not placeholders. Until then this face, not a play button,
-          is its honest state.
+          <strong>Built and passed — opens when its serving release carries it.</strong>
         </p>
         <DoorRow
           label="From here"
@@ -108,6 +91,33 @@ export default function RookieScbaPage() {
         safety beat that scores on its own. Every run reads against the
         First-Year Mark, the end-of-first-year line for the pack.
       </p>
+      {/* The Lesson Head Plate (CD's form ruling, Nov 14, 2026): the
+          passed plate seats between the lede and the first pack run,
+          at the face's content measure, natural aspect — the device
+          entire in frame, never cover-cropped — with its one
+          caption line under it, never overlaid. The srcSet ladder
+          is the ScenicBand's gen12 pattern; the band's crop is not
+          borrowed. Division authored the caption. */}
+      <figure style={{ margin: "18px 0 6px", maxWidth: 680 }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/brand/gen12/g12-03-pass-device-1600.webp"
+          srcSet="/brand/gen12/g12-03-pass-device-640.webp 640w, /brand/gen12/g12-03-pass-device-1024.webp 1024w, /brand/gen12/g12-03-pass-device-1600.webp 1600w"
+          sizes="(max-width: 760px) 94vw, 680px"
+          alt="The PASS device riding an SCBA harness"
+          style={{
+            display: "block",
+            width: "100%",
+            height: "auto",
+            borderRadius: 12,
+            border: "1px solid var(--line, #d8d2c4)",
+          }}
+        />
+        <figcaption style={{ fontSize: "0.82rem", color: "var(--slate)", marginTop: 8 }}>
+          The PASS device, riding the SCBA harness — it arms with the pack, and its alarm is a
+          mayday until proven otherwise.
+        </figcaption>
+      </figure>
       <RookiePackRuns
         packId={PACK.id}
         packName={PACK.name}

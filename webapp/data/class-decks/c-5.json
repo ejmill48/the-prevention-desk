@@ -1,0 +1,290 @@
+[
+ {
+  "id": "c5-deck-001",
+  "class": "C-5",
+  "lesson": 1,
+  "type": "Recall",
+  "front": "State, in one sentence, what the S&R program actually measured.",
+  "back": "Where occupants survived and where they did not — room by room, door state by door state, minute by minute — in instrumented single-family burns: occupant outcomes in survivable and unsurvivable spaces.",
+  "citation": "S&R Parts I–III (the occupant-tenability body); the class's JPR spine: NFPA 1010 §6.3.9, search and rescue"
+ },
+ {
+  "id": "c5-deck-002",
+  "class": "C-5",
+  "lesson": 1,
+  "type": "Recognition",
+  "front": "A search brief gives rooms, crew assignments, and a start time — and says nothing about conditions, door states, or time. What's missing?",
+  "back": "The tenability content: which spaces the evidence says are survivable, which are not, and how long the good regions hold. Without it the crew is briefed on a floor plan, not on the map the search is actually raced inside.",
+  "citation": "S&R Parts I–III (the occupant-tenability body)"
+ },
+ {
+  "id": "c5-deck-003",
+  "class": "C-5",
+  "lesson": 1,
+  "type": "Comparison",
+  "front": "Racing the floor plan vs. racing the tenability map: what is being raced in each?",
+  "back": "The floor plan: fixed geometry — the race is distance and coverage. The map: a tenability picture that changes while you move — spaces isolated from the fire's path hold survivable conditions far longer, the fire's compartment and its exhaust leg go unsurvivable early, and the good regions are rented, not owned.",
+  "citation": "S&R Parts I–III (the occupant-tenability body)"
+ },
+ {
+  "id": "c5-deck-004",
+  "class": "C-5",
+  "lesson": 1,
+  "type": "Application",
+  "front": "Smoke is to the floor in the hall and a closed bedroom door stands ahead of you. Read that door on the tenability map.",
+  "back": "The closed door is a border of the map: it isolates the bedroom from the fire's path, so the space behind it sits on the map's survivable side — the side orientation, isolation, and VEIS all work from. The finding is a measured result in studied structures, never a promise about the next room.",
+  "citation": "S&R Parts I–III (the occupant-tenability body); PLI's F-1 discipline on tenability strength"
+ },
+ {
+  "id": "c5-deck-005",
+  "class": "C-5",
+  "lesson": 2,
+  "type": "Recall",
+  "front": "Name the door-initiated search's spine — the four elements the method is built from.",
+  "back": "Reference · pattern · benchmarks · marking: a reference never surrendered from entry to exit, the room swept systematically, communication at the benchmarks, and marking that tells the next crew the room's state without a conversation.",
+  "citation": "NFPA 1700 (2026) §13.5 — door-initiated search §13.5.1.3.2; the pre/during/post structure §§13.5.2–13.5.4, as guidance"
+ },
+ {
+  "id": "c5-deck-006",
+  "class": "C-5",
+  "lesson": 2,
+  "type": "Recognition",
+  "front": "A searcher's account crosses two doorways mid-room, doubles back twice, and 'covers' the same corner three times. Name the failure in progress.",
+  "back": "A pattern failure riding on lost orientation: the room is being wandered instead of swept — walls first, then the interior's islands — and the reference is slipping. The recovery is the method's own: stop, declare it, re-acquire the reference — a lost searcher converts one rescue problem into two.",
+  "citation": "NFPA 1700 (2026) §13.5, as guidance; IFSTA Essentials 8e Ch. 11, at chapter level"
+ },
+ {
+  "id": "c5-deck-007",
+  "class": "C-5",
+  "lesson": 2,
+  "type": "Comparison",
+  "front": "Oriented vs. unoriented search: who finishes the building first?",
+  "back": "The oriented searcher. The unoriented search may move faster minute to minute, but it re-covers ground, misses the islands, and leaves rooms whose state nobody knows. Orientation — wall, line, partner, furniture read by touch — buys the only speed that counts: a building finished, marked, and reported.",
+  "citation": "NFPA 1700 (2026) §13.5, as guidance; bank Area 8 (search patterns and orientation)"
+ },
+ {
+  "id": "c5-deck-008",
+  "class": "C-5",
+  "lesson": 2,
+  "type": "Application",
+  "front": "Mid-pattern, you find a victim. What gets reported, and in what terms, before the removal begins?",
+  "back": "The benchmark report, in the incident's shared language: victim found, the room and position, and the conditions as they stand — spoken before hands go to the removal, so the incident holds the same map the searchers are inside of. Then Lesson 7's removal begins.",
+  "citation": "NFPA 1700 (2026) §§13.5.2–13.5.4, as guidance; bank Area 8 (benchmarks and reporting)"
+ },
+ {
+  "id": "c5-deck-009",
+  "class": "C-5",
+  "lesson": 3,
+  "type": "Recall",
+  "front": "Recite the VEIS sequence in order, and name TC 2's seat.",
+  "back": "Vent · Enter · Isolate · Search. TC 2 — window-initiated search into isolated space, pre-suppression — seats at S&R Part III §5.2, cited as the order-mapping it is.",
+  "citation": "S&R Part III, TC 2 (§5.2, order-mapping); NFPA 1700 (2026) §13.5.1.3.3 (window-initiated), as guidance"
+ },
+ {
+  "id": "c5-deck-010",
+  "class": "C-5",
+  "lesson": 3,
+  "type": "Recognition",
+  "front": "A training video is labeled 'VEIS': window taken, firefighter in, straight to the bed — the room's door standing open behind them. Give the performance its correct name.",
+  "back": "Window entry, not VEIS. The missing act is Isolate — the door was never closed, so the entered room was never converted into an isolated space cut off from the fire's path. Without the act the technique is named for, the label does not apply.",
+  "citation": "S&R Part III, TC 2 (§5.2, order-mapping)"
+ },
+ {
+  "id": "c5-deck-011",
+  "class": "C-5",
+  "lesson": 3,
+  "type": "Comparison",
+  "front": "VEIS vs. the door-initiated search: entry, isolation, and indications, side by side.",
+  "back": "Entry: VEIS goes through the target room's own window; the door-initiated search enters by the structure's entry on a maintained reference. Isolation: VEIS isolates the entered room as its load-bearing act; the door-initiated method isolates as it works (Lesson 4's discipline). Indications: VEIS serves a known or likely occupant location reachable by window, in a room that can be isolated, pre-suppression; the oriented search is the general method when location and geometry are open.",
+  "citation": "S&R Part III, TC 2 (§5.2, order-mapping); NFPA 1700 (2026) §13.5.1.3.2 and §13.5.1.3.3, as guidance"
+ },
+ {
+  "id": "c5-deck-012",
+  "class": "C-5",
+  "lesson": 3,
+  "type": "Application",
+  "front": "A child's bedroom: window accessible, occupant reported inside, the hall untenable. Play VEIS act by act.",
+  "back": "Vent — take the bedroom window, clearing the room's charged atmosphere outward. Enter — through the window, low, sounding the floor. Isolate — close the bedroom door to the hall before anything else; that act makes the room the survivable pocket the search works from. Search — work the room from its protected state; the victim leaves by the window, or shelters in the isolated room if removal must wait (Lesson 8's subject).",
+  "citation": "S&R Part III, TC 2 (§5.2, order-mapping)"
+ },
+ {
+  "id": "c5-deck-013",
+  "class": "C-5",
+  "lesson": 4,
+  "type": "Recall",
+  "front": "Name TC 3's seat — and TC 4's different seat.",
+  "back": "TC 3, Isolation of Spaces, seats at S&R Part III §5.3, primary in this class. TC 4 — isolating the fire compartment — seats primary in C-8: the compartment-level decision is the board's; this class trains the hands that execute it and names the support role rather than blurring it.",
+  "citation": "S&R Part III, TC 3 (§5.3, order-mapping); TC 4's primary seat stands in Class C-8"
+ },
+ {
+  "id": "c5-deck-014",
+  "class": "C-5",
+  "lesson": 4,
+  "type": "Recognition",
+  "front": "A searcher reports a room 'isolated' — its door standing ajar on debris. Name the failure.",
+  "back": "A verification failure: the closure was claimed, never verified. The specification is closed, verified — latched or held, not swung at — and reported when it matters. An isolation that exists only in the searcher's intention does not appear on the tenability map.",
+  "citation": "S&R Part III, TC 3 (§5.3, order-mapping)"
+ },
+ {
+  "id": "c5-deck-015",
+  "class": "C-5",
+  "lesson": 4,
+  "type": "Comparison",
+  "front": "Isolating a space vs. isolating the fire compartment: altitude and act.",
+  "back": "Isolating spaces is execution — this class: every door, every transition, closed and verified by the hands doing the search. Isolating the fire compartment is an operational decision — TC 4, the board's altitude in C-8 — though the hands that carry it out are trained here. Same verb, two altitudes; the class teaches its own and names the other.",
+  "citation": "S&R Part III, TC 3 (§5.3, order-mapping); the TC 4 decision stands in Class C-8"
+ },
+ {
+  "id": "c5-deck-016",
+  "class": "C-5",
+  "lesson": 4,
+  "type": "Application",
+  "front": "A cleared room's door will not latch. The field expedients — and the report that must accompany them.",
+  "back": "Close it and keep it closed — held, by whatever means the room offers — because the standard is the isolation, not the latch. Then report the state exactly: door closed, not latching, held — so the next crew and the board hold a true map of which isolations are mechanical and which are maintained.",
+  "citation": "S&R Part III, TC 3 (§5.3, order-mapping)"
+ },
+ {
+  "id": "c5-deck-017",
+  "class": "C-5",
+  "lesson": 5,
+  "type": "Recall",
+  "front": "Name TC 5, its seat, and the variable it prices.",
+  "back": "TC 5 — Proximity of Entry Point From Fire Compartment — seats at S&R Part III §5.5. Its variable is the entry point's proximity to the fire compartment: the distance that is also the searcher's distance from safety, the victim's distance from the exit, and the length of charged hallway every act must cross.",
+  "citation": "S&R Part III, TC 5 (§5.5, order-mapping)"
+ },
+ {
+  "id": "c5-deck-018",
+  "class": "C-5",
+  "lesson": 5,
+  "type": "Recognition",
+  "front": "'We always go in the front door.' Name what that sentence skips.",
+  "back": "The pricing. Habit chose the entry without weighing it: no account of the occupant report's strength, the map's current state, or the crew's isolation discipline — the three currencies an entry choice spends. An unpriced entry is still a decision; it is just one nobody made on purpose.",
+  "citation": "S&R Part III, TC 5 (§5.5, order-mapping)"
+ },
+ {
+  "id": "c5-deck-019",
+  "class": "C-5",
+  "lesson": 5,
+  "type": "Comparison",
+  "front": "Proximal entry vs. remote entry: the exposures on each side.",
+  "back": "Proximal — a window into the bedroom cluster, a door near the reported occupant: shorter unsearched exposure and a shorter removal path, at the price of working beside the fire's own conditions. Remote: cooler working space, bought with a longer, more complex interior route and more doors to govern. Neither is doctrine; the choice is priced, per incident.",
+  "citation": "S&R Part III, TC 5 (§5.5, order-mapping)"
+ },
+ {
+  "id": "c5-deck-020",
+  "class": "C-5",
+  "lesson": 5,
+  "type": "Application",
+  "front": "Mid-search, the occupant report moves: now the rear bedroom. Re-price the entry, aloud.",
+  "back": "State the new geometry against the old: distance from the crew's position to the rear bedroom, the map's current state on that route, and the isolation discipline the move will spend. Then speak it — the revised working direction and an entry report in the incident's shared language — so the board and the other crews hold the same map the searchers are inside of.",
+  "citation": "S&R Part III, TC 5 (§5.5, order-mapping)"
+ },
+ {
+  "id": "c5-deck-021",
+  "class": "C-5",
+  "lesson": 6,
+  "type": "Recall",
+  "front": "Recite the search method menu as this estate holds it.",
+  "back": "Targeted search · the oriented room-by-room primary · wide-area/team search · the secondary search · VEIS. Two of them are this class's anchored methods (Lessons 2 and 3); the rest of the menu is chosen by indication, not habit. The thermal imager rides inside these methods as an aid — reading it is C-4's subject (R-2), not merged here.",
+  "citation": "Bank Area 8's method descriptors of record; NFPA 1700 (2026) §13.5's method frame, as guidance"
+ },
+ {
+  "id": "c5-deck-022",
+  "class": "C-5",
+  "lesson": 6,
+  "type": "Recognition",
+  "front": "A secondary search is run at primary tempo — fast, light, rescue-paced. Name the confusion.",
+  "back": "An instrument confusion. The secondary is a different instrument wearing a similar name: slower, complete, conducted in changed conditions, its purpose certainty rather than rescue speed. Run at primary tempo it is a repeat performance of the primary at lower energy — neither fast enough to rescue nor complete enough to certify.",
+  "citation": "Bank Area 8's method descriptors of record (secondary search)"
+ },
+ {
+  "id": "c5-deck-023",
+  "class": "C-5",
+  "lesson": 6,
+  "type": "Comparison",
+  "front": "Targeted vs. oriented search: what does each spend, and what does each risk?",
+  "back": "Targeted spends the crew's speed on a reported location — its strength is the report's reliability; its characteristic failure is searching the wrong room beautifully. The oriented primary spends time on system — marked, complete, room by room — and is the default when location is unknown; its risk is pace where a reliable report was worth spending on.",
+  "citation": "Bank Area 8's method descriptors of record"
+ },
+ {
+  "id": "c5-deck-024",
+  "class": "C-5",
+  "lesson": 6,
+  "type": "Application",
+  "front": "A large open-plan space, occupant location unknown, a two-person crew. Name the method and its inside-crew grammar.",
+  "back": "Wide-area/team search — the geometry the room-by-room pattern cannot hold, worked by the team on a shared reference, with its own coordination grammar inside the crew: reference maintained between partners, benchmarks spoken, coverage divided by agreement rather than by rooms. Method named, indication stated, benchmarks set — before the entry.",
+  "citation": "Bank Area 8 (wide-area/team search); NFPA 1700 (2026) §13.5, as guidance"
+ },
+ {
+  "id": "c5-deck-025",
+  "class": "C-5",
+  "lesson": 7,
+  "type": "Recall",
+  "front": "Name TC 7 and TC 8, their seats, and their subjects.",
+  "back": "TC 7 — Elevation and Speed During Egress, at S&R Part III §5.7. TC 8 — Removal Pathway, at §5.8. Together they govern the trip out: how high the victim rides, how fast the removal moves, and which route it takes.",
+  "citation": "S&R Part III, TC 7 (§5.7) · TC 8 (§5.8), order-mapping; NFPA 1700 (2026) §13.6 (Rescue), as guidance"
+ },
+ {
+  "id": "c5-deck-026",
+  "class": "C-5",
+  "lesson": 7,
+  "type": "Recognition",
+  "front": "A removal photograph: the victim carried at shoulder height through smoke. Give the verdict.",
+  "back": "An elevation failure. The atmosphere stratifies, so the victim's elevation during removal is their exposure — carried high, the victim rides in the layer a victim dragged low stays beneath. In charged conditions the drag is not a lesser carry; it is the technique the physics selects.",
+  "citation": "S&R Part III, TC 7 (§5.7)"
+ },
+ {
+  "id": "c5-deck-027",
+  "class": "C-5",
+  "lesson": 7,
+  "type": "Comparison",
+  "front": "The way in vs. the pathway out: when do they differ, and why?",
+  "back": "Whenever the incident has moved since entry. The way in is not automatically the way out: Lesson 5's proximal window may now be the shortest survivable path, or a cleared, isolated corridor may beat a shorter charged one. The pathway out is chosen and prepared — doors governed, obstacles called, the receiving crew told what is coming.",
+  "citation": "S&R Part III, TC 8 (§5.8, order-mapping)"
+ },
+ {
+  "id": "c5-deck-028",
+  "class": "C-5",
+  "lesson": 7,
+  "type": "Application",
+  "front": "Package an unconscious adult for a low drag through a doorway your team must isolate behind you. The sequence.",
+  "back": "Rig the drag the practical layer teaches — webbing or blanket, built for the low profile the physics demands. Move at the fastest sustainable speed, victim low, through the doorway; the team closes and verifies the door behind the carry, isolating the path spent. The receiving end has already been told what is coming.",
+  "citation": "Bank Area 8 (victim removal — drags and carries); S&R Part III, TCs 7–8 (§§5.7–5.8, order-mapping)"
+ },
+ {
+  "id": "c5-deck-029",
+  "class": "C-5",
+  "lesson": 8,
+  "type": "Recall",
+  "front": "Name TC 9, its seat, and the protected-space play's three acts.",
+  "back": "TC 9 — Delayed Removal with Isolation in Protected Space — seats at S&R Part III §5.9. The play: isolate the victim in place (door closed, space defended, victim low) · report the position with precision · own it — a name on the board, a crew responsible for the door, a re-entry trigger agreed in advance.",
+  "citation": "S&R Part III, TC 9 (§5.9, order-mapping)"
+ },
+ {
+  "id": "c5-deck-030",
+  "class": "C-5",
+  "lesson": 8,
+  "type": "Recognition",
+  "front": "A victim is left in a closed bedroom 'to wait for the attack' — and no report is made. Name the failure.",
+  "back": "Abandonment in delay's clothing. Delayed removal is a rescue only under its discipline: the position reported, the victim owned on the board, a crew responsible for the door, the trigger to move agreed. Unreported, the play's every safeguard is missing and the closed door hides the omission.",
+  "citation": "S&R Part III, TC 9 (§5.9, order-mapping)"
+ },
+ {
+  "id": "c5-deck-031",
+  "class": "C-5",
+  "lesson": 8,
+  "type": "Comparison",
+  "front": "Delay chosen from evidence vs. delay chosen from exhaustion: the tells.",
+  "back": "From evidence: the pathway is, for the moment, worse than the room — priced from conditions, with suppression's timing in view and a stated trigger to move. From exhaustion or uncertainty: the crew is spent or unsure, and the room is chosen because moving feels worse. The first is TC 9's judgment; the second is its counter-discipline — delay is never chosen from the crew's state.",
+  "citation": "S&R Part III, TC 9 (§5.9, order-mapping)"
+ },
+ {
+  "id": "c5-deck-032",
+  "class": "C-5",
+  "lesson": 8,
+  "type": "Application",
+  "front": "The attack reports knockdown; the hall outside your protected space is clearing. Make the call.",
+  "back": "Re-price the pathway against the room: the moment the pathway prices better than the room, delay ends and Lesson 7's removal goes — victim low, fastest sustainable speed, on the prepared path. The hands report the move as it happens; the timing decision itself is the board's (TC 1 seats in C-8) — what it needed from the search was an exact location, an honest conditions report, and a defended door, and it had all three.",
+  "citation": "S&R Part III, TC 9 (§5.9, order-mapping); TC 1's operational decision stands in Class C-8"
+ }
+]

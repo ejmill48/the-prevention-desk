@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import WellbeingTabs from "@/components/WellbeingTabs";
+import WellbeingDoorSync from "@/components/WellbeingDoorSync";
 
 /**
  * W5 — For Families (Stage 1 test build, D-7, Oct 22, 2026).
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
 };
 
 const FRAMING =
-  "This corner is support and resources, gathered for first responders and the people who love them. It isn’t therapy, diagnosis, or medical advice, and it doesn’t replace any of them. If you are in crisis, call or text 988 (Suicide & Crisis Lifeline, US) or text HOME to 741741 (Crisis Text Line) — free, confidential, 24/7.";
+  "This corner is support and resources, gathered for first responders and the people who love them. It isn’t therapy, diagnosis, or medical advice, and it doesn’t replace any of them. In crisis, call or text 988 (Suicide & Crisis Lifeline, US) — free, confidential, 24/7. You can also text HOME to 741741 (Crisis Text Line).";
 
 export default function FamiliesPage() {
   return (
@@ -53,6 +54,7 @@ export default function FamiliesPage() {
         </p>
       </nav>
       <WellbeingTabs />
+      <WellbeingDoorSync />
       <section>
         <h1 style={{ fontSize: "2.6rem", marginBottom: 10 }}>🏠 For Families</h1>
         <p className="lede">
@@ -68,8 +70,14 @@ export default function FamiliesPage() {
       </section>
 
       <section style={{ paddingTop: 0 }}>
-        <article className="card">
-          <h2>What the job does to a household</h2>
+        <details className="roomdoor wbdoor" name="wb-families">
+          <summary>
+            <h2 style={{ margin: 0 }}>What the job does to a household</h2>
+            <span className="roomdoor-chevron" aria-hidden="true">
+              ↓
+            </span>
+          </summary>
+          <div className="roomdoor-body">
           <p>
             Start with the logistics, because they explain a lot of the rest. The
             schedule runs the house: 24-hour shifts, overtime that lands without
@@ -88,12 +96,19 @@ export default function FamiliesPage() {
             fire service&apos;s family materials — it is not a mystery about your
             household, and it is not something your household caused.
           </p>
-        </article>
+                  </div>
+        </details>
       </section>
 
       <section style={{ paddingTop: 0 }}>
-        <article className="card">
-          <h2>Noticing in your person</h2>
+        <details className="roomdoor wbdoor" name="wb-families">
+          <summary>
+            <h2 style={{ margin: 0 }}>Noticing in your person</h2>
+            <span className="roomdoor-chevron" aria-hidden="true">
+              ↓
+            </span>
+          </summary>
+          <div className="roomdoor-body">
           <p>
             You will usually see change before anyone at the station does, because you
             see the unguarded hours. The noticing discipline is the same one used
@@ -115,12 +130,19 @@ export default function FamiliesPage() {
             ever worried about suicide, the direct question is the right one, at
             home exactly as at the station.
           </p>
-        </article>
+                  </div>
+        </details>
       </section>
 
       <section style={{ paddingTop: 0 }}>
-        <article className="card">
-          <h2>Families get support too</h2>
+        <details className="roomdoor wbdoor" name="wb-families">
+          <summary>
+            <h2 style={{ margin: 0 }}>Families get support too</h2>
+            <span className="roomdoor-chevron" aria-hidden="true">
+              ↓
+            </span>
+          </summary>
+          <div className="roomdoor-body">
           <p>
             Household members are inside the fence of most of these systems, not
             outside it. An EAP typically extends to members of the employee&apos;s
@@ -141,12 +163,19 @@ export default function FamiliesPage() {
             carries the job&apos;s weight in its own way, and the organizations above
             say so themselves — that is why their doors name families explicitly.
           </p>
-        </article>
+                  </div>
+        </details>
       </section>
 
       <section style={{ paddingTop: 0 }}>
-        <article className="card">
-          <h2>Kids and the job</h2>
+        <details className="roomdoor wbdoor" name="wb-families">
+          <summary>
+            <h2 style={{ margin: 0 }}>Kids and the job</h2>
+            <span className="roomdoor-chevron" aria-hidden="true">
+              ↓
+            </span>
+          </summary>
+          <div className="roomdoor-body">
           <p>
             Children in responder households absorb the job&apos;s shape early: the
             schedule, the goodbyes, the occasional story that makes the dinner table
@@ -164,7 +193,8 @@ export default function FamiliesPage() {
             parent, with anything — that is a family-support conversation, and the
             doors in the block above serve households, including yours, directly.
           </p>
-        </article>
+                  </div>
+        </details>
       </section>
 
       <section style={{ paddingTop: 0 }}>
@@ -218,7 +248,7 @@ export default function FamiliesPage() {
       <section style={{ paddingTop: 0 }}>
         <p>
           This corner is support and resources — not therapy, diagnosis, or medical
-          advice. In crisis: call or text <b>988</b>, or text <b>HOME to 741741</b>.
+          advice. In crisis, call or text <b>988</b> (Suicide &amp; Crisis Lifeline, US) — free, confidential, 24/7. You can also text <b>HOME to 741741</b> (Crisis Text Line).
         </p>
       </section>
     </>

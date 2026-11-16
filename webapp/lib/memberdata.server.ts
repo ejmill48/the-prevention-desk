@@ -1,5 +1,5 @@
-import type { CertSlug, ExamEdition, ExamEditions, MemberDateEntry, Profile, SessionUser } from "./types";
-import { sanitizeExamEditions } from "./memberdata";
+import type { BaselineUnitSlug, CertSlug, ExamEdition, ExamEditions, MemberBaselines, MemberDateEntry, Profile, SessionUser } from "./types";
+import { sanitizeBaselines, sanitizeExamEditions } from "./memberdata";
 import { supabaseConfigured } from "./auth.supabase";
 import { supabaseAdmin, supabaseAdminConfigured } from "./supabase.server";
 import { DevFileStore } from "./store.server";
@@ -372,6 +372,73 @@ export async function setExamEdition(
   }
 }
 
+/* Member baselines ------------------------------------------------------- */
+
+/**
+ * The member's Stage 1 baseline answers (migration 0074:
+ * profiles.baselines) — the baseline follows the member (the seat's
+ * ruling, Nov 14, 2026). Reads degrade to the empty map (the unit
+ * faces fall back to the device mirror — honest, never a
+ * manufactured answer). Writes REPORT failure (null) so the client
+ * never treats an unsaved record as saved; the device mirror still
+ * stands either way and the next signed-in mount carries it up.
+ */
+export async function getBaselines(user: SessionUser): Promise<MemberBaselines> {
+  try {
+    if (!supabaseConfigured()) {
+      const profile = await new DevFileStore().getProfile(user.id);
+      return sanitizeBaselines(profile?.baselines);
+    }
+    if (!supabaseAdminConfigured()) {
+      noAdmin("baselines");
+      return {};
+    }
+    const { data, error } = await supabaseAdmin()
+      .from("profiles")
+      .select("baselines")
+      .eq("id", user.id)
+      .maybeSingle();
+    if (error) {
+      console.error(`[member] baselines read failed for ${user.id}: ${error.message}`);
+      return {};
+    }
+    return sanitizeBaselines((data as { baselines?: unknown } | null)?.baselines);
+  } catch (e) {
+    console.error(`[member] baselines read failed for ${user.id}: ${e instanceof Error ? e.message : String(e)}`);
+    return {};
+  }
+}
+
+export async function setBaseline(
+  user: SessionUser,
+  unit: BaselineUnitSlug,
+  answers: string[],
+): Promise<MemberBaselines | null> {
+  try {
+    const next: MemberBaselines = { ...(await getBaselines(user)), [unit]: answers };
+    if (!supabaseConfigured()) {
+      await new DevFileStore().updateProfile(user.id, { baselines: next });
+      return next;
+    }
+    if (!supabaseAdminConfigured()) {
+      noAdmin("baseline save");
+      return null;
+    }
+    const { error } = await supabaseAdmin()
+      .from("profiles")
+      .update({ baselines: next })
+      .eq("id", user.id);
+    if (error) {
+      console.error(`[member] baseline save failed for ${user.id}: ${error.message}`);
+      return null;
+    }
+    return next;
+  } catch (e) {
+    console.error(`[member] baseline save failed for ${user.id}: ${e instanceof Error ? e.message : String(e)}`);
+    return null;
+  }
+}
+
 /* Profile (export read) ---------------------------------------------------- */
 
 interface ProfileRow {
@@ -381,6 +448,7 @@ interface ProfileRow {
   target_certs: string[] | null;
   exam_date: string | null;
   exam_editions?: unknown;
+  baselines?: unknown;
   interest?: string | null;
   story_started?: string | null;
   story_now?: string | null;
@@ -424,6 +492,7 @@ export async function getProfileForExport(user: SessionUser): Promise<Profile | 
       interest: r.interest ?? null,
       examDate: r.exam_date ?? null,
       examEditions: sanitizeExamEditions(r.exam_editions),
+      baselines: sanitizeBaselines(r.baselines),
       // Professional record (0025): enrichment row data joins the
       // by-request export like every other row set — story + goal
       // ride the profile read (credential + application reads live

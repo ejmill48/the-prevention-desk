@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import * as Sentry from "@sentry/nextjs";
 
 /**
  * Global error boundary (S-3, Remediation package, Oct 22, 2026).
@@ -27,6 +28,10 @@ export default function GlobalError({
   reset?: () => void;
 }) {
   useEffect(() => {
+    // Sentry wiring build, Nov 11, 2026: root-layout crashes also go
+    // to Sentry (project "webapp") as an additional sink; the estate
+    // report below is unchanged.
+    Sentry.captureException(error);
     try {
       const err = error instanceof Error ? error : null;
       const digest =

@@ -15,6 +15,18 @@ export type ExamEdition = "2021" | "2024";
  *  cert means unset, and unset reads as the 2021 posture everywhere. */
 export type ExamEditions = Partial<Record<CertSlug, ExamEdition>>;
 
+/** The Intro units that carry a Stage 1 baseline (the five Intro
+ *  units' UNIT_SLUGs of record). */
+export type BaselineUnitSlug = "intro-1" | "intro-2" | "intro-3" | "intro-4" | "intro-5";
+
+/** A member's Stage 1 baseline answers, keyed by unit slug — sparse
+ *  by design: an absent unit means no baseline stands for it yet.
+ *  Each value is the unit's answers in authored (question) order.
+ *  The record follows the member (migration 0074); the fence for
+ *  which units appear and how many answers each holds is
+ *  lib/memberdata.ts BASELINE_UNIT_COUNTS. */
+export type MemberBaselines = Partial<Record<BaselineUnitSlug, string[]>>;
+
 /** The question banks' review-status vocabulary, as authored (census
  * Nov 10, 2026 — every distinct `reviewStatus` string in
  * data/questions/**, plus the code-assigned "pending" of the TEI
@@ -135,6 +147,12 @@ export interface Profile {
    *  verified live exam editions may appear (lib/memberdata.ts
    *  EDITIONS_BY_CERT is the fence — today FI-I alone). */
   examEditions: ExamEditions;
+  /** Stage 1 baseline answers per Intro unit (Baseline Pair,
+   *  migration 0074): the member's own before-picture answers,
+   *  e.g. { "intro-1": ["…", "…", "…", "…"] }. An absent unit =
+   *  no baseline stands for it. PRIVATE row data under ED-10
+   *  separation, never read by any entitlement gate. */
+  baselines: MemberBaselines;
   /** Professional record story + snapshots (Package 5 P2, migration
    *  0025): member-declared plain text on the member's own row —
    *  PRIVATE row data under ED-10 separation, never read by any
@@ -357,6 +375,18 @@ export interface OrderRecord {
     depositCents: number;
     fullPriceCents: number;
   } | null;
+  /** Reservation order-ID claim stamp ((D), Nov 12, 2026 —
+   *  lib/store.server.ts claimReservationByOrderId): present only
+   *  on a reservation row a signed-in buyer attached to their
+   *  account by proving the receipt triple (order id + amount
+   *  paid + checkout email as typed). The attach changed ONLY the
+   *  row's userId; this stamp is its audit. Supabase rows carry
+   *  the same facts in raw (reservation_claimed_at /
+   *  claimed_via). */
+  reservationClaim?: {
+    claimedAt: string; // ISO
+    via: "order-id-claim";
+  } | null;
 }
 
 export interface SessionUser {
@@ -483,7 +513,18 @@ export type GradeMode = "sample" | "system" | "sim" | "simtaste" | "cite" | "ins
  * them. The HazMat banks live in lib/questions.ts under these desk keys
  * — the same keys the desk routes, career record, and skill sheets use.
  */
-export type HazmatDesk = "hazmat-awareness" | "hazmat-operations";
+export type HazmatDesk = "hazmat-awareness" | "hazmat-operations" | "hazmat-technician";
+
+/**
+ * The Technician member joined the union Nov 11, 2026 (the
+ * completion build on the Door Completeness Audit + the seat's
+ * ruling): its Tranche 1 bank stood banked with no loader, so the
+ * desk key now resolves in lib/questions.ts like its siblings.
+ * The union widening loads the machinery only — the desk's DOOR
+ * is withheld (lib/launch-state.ts, LAUNCH_WITHHELD_CERT_DESKS)
+ * until PLI verifies the stock as served and the held item
+ * (haztech-050, outside the bank) resolves.
+ */
 
 /**
  * The Driver/Operator desk (Wave 1 bank load, Nov 1, 2026 — Expansion
@@ -549,6 +590,110 @@ export interface ClassC1PretestGradeResult {
   total: number;
   correct: number;
   pct: number; // 0–100 raw
+  domains: DomainScore[];
+  review: GradeReviewItem[];
+}
+
+/**
+ * The FI-I egress check grade wire shape (POST /api/grade,
+ * mode "fi1-egress-check" — the Class C-1 pre-test branch's
+ * shape, on the FI-I desk lesson "Measuring the Means of
+ * Egress," built Nov 14, 2026). The check is the lesson's
+ * closing instrument (Division's FI-I lesson spec §3): a
+ * formative draw of 10 from the fi1 bank's 17-item egress
+ * cluster, graded on the server, returned and never recorded
+ * in the CertSlug-typed attempts store. Grading fences to the
+ * cluster, so keys return only for items the member actually
+ * attempted.
+ */
+export interface Fi1EgressCheckGradeResult {
+  mode: "fi1-egress-check";
+  total: number;
+  correct: number;
+  pct: number; // 0–100 raw
+  domains: DomainScore[];
+  review: GradeReviewItem[];
+}
+
+/**
+ * A pre-test track (the Pre-Test Step build, Nov 11, 2026 — the
+ * 4 AM Plan's cure for QA's Completeness Census headline: "The
+ * pre-test step works NOWHERE"). Every banked track the estate
+ * carries, in one key space: the six CertSlugs, the three HazMat
+ * desks, the Driver/Operator desk, and Fire Officer I. A track's
+ * presence here states only that a bank resolves for it — whether
+ * its pre-test SERVES is lib/pretest.ts's track table (the doors
+ * withheld by ruling — Fire Officer I, HazMat Technician — carry
+ * their withheld state there, and their faces never render a live
+ * step). CFPS stands outside this union deliberately: no CFPS
+ * bank exists, so there is no track to key and no door state to
+ * serve.
+ */
+export type PretestTrack = CertSlug | HazmatDesk | DriverOperatorDesk | "fo1";
+
+/**
+ * The cert-door pre-test grade wire shape (POST /api/grade,
+ * mode "pretest" — the Class C-1 branch's precedent estate-wide:
+ * its own payload, its own access rule, its own engine). A
+ * formative baseline — a mirror, not a gate, unscored for
+ * standing — returned, never recorded in the CertSlug-typed
+ * attempts store. Grading fences to the track's drawn ten, so
+ * keys return only for the items the member actually attempted,
+ * only after the attempt.
+ */
+export interface PretestGradeResult {
+  track: PretestTrack;
+  mode: "pretest";
+  total: number;
+  correct: number;
+  pct: number; // 0–100 raw
+  domains: DomainScore[];
+  review: GradeReviewItem[];
+}
+
+/**
+ * A Training Library package's practice grade (Package
+ * Machinery — Form 1 build, Nov 11, 2026). Part 4 of a seated
+ * package grades in its own mode for the pretest's reason: its
+ * own payload (the package id), its own access rule (the
+ * package face's member gate), its own engine (the grader
+ * fences to the package's own fifteen). A package's practice
+ * is formative lesson work — returned, never recorded in the
+ * CertSlug-typed attempts store. `domains` carries the items'
+ * bank families (the package type's `family` field), so the
+ * section read names the bank's own families.
+ */
+export interface PackageGradeResult {
+  packageId: string;
+  mode: "package";
+  total: number;
+  correct: number;
+  pct: number; // 0–100 raw
+  domains: DomainScore[];
+  review: GradeReviewItem[];
+}
+
+/**
+ * An Academy module check's graded result (Academy Seating
+ * Machinery build, Nov 12, 2026 — the design of record §4.2,
+ * room 4). The check graded against the named module's roster
+ * fence, resolved server-side from the desk's bank: `total`
+ * is the roster size (a check-less module never reaches the
+ * grader), `band` is the band of record at pct grain
+ * (lib/academy-types.ts's academyBandFor), and the review is
+ * the bank's stock, returned only after the attempt (the
+ * exam-sets rule). The grade route adds `recorded` when the
+ * completion write lands — the grader itself never claims a
+ * record.
+ */
+export interface AcademyGradeResult {
+  moduleId: string;
+  academy: string;
+  mode: "academy";
+  total: number;
+  correct: number;
+  pct: number;
+  band: string;
   domains: DomainScore[];
   review: GradeReviewItem[];
 }

@@ -58,24 +58,8 @@ export default function RightHospitalPage() {
       <section>
         <p className="eyebrow">Play &amp; Practice · EMT · Right Hospital, First Time</p>
         <h1 style={{ fontSize: "2.2rem", margin: "8px 0 10px" }}>🏥 Right Hospital, First Time</h1>
-        <p className="lede" style={{ maxWidth: 720 }}>
-          Closest hospital is the beginner&apos;s answer; most appropriate is
-          the job. Each round is a patient card and three destination cards —
-          capability type and drive time, never a map — then the one-line
-          prenotification the receiving center needs.
-        </p>
         <p style={{ maxWidth: 720, color: "var(--slate)" }}>
-          Right Hospital stands on the EMT desk&apos;s lab shelf —
-          destination decisions, keyed to the national field-triage
-          structure.
-        </p>
-        <p style={{ maxWidth: 720, color: "var(--slate)" }}>
-          <strong>Still completing — in accuracy review.</strong> The game is
-          built and its first rounds are written; every round sits with the
-          Desk&apos;s accuracy review, and only passed rounds are ever
-          handed to the game. This route opens as the playable game the day
-          the pass lands — until then this face, not a play button, is its
-          honest state.
+          <strong>Still completing — opens when its authored rounds load.</strong>
         </p>
         <DoorRow
           label="From here"

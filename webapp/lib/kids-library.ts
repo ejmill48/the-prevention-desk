@@ -28,7 +28,7 @@
 export const LIBRARY_META = {
   version: "draft-0.1 (Oct 23, 2026)",
   reviewStatus:
-    "DRAFT — the library's original material awaits Eric's accuracy pass (Gate Block G); items that door to lessons or stories carry those items' published status.",
+    "The library's original material is still completing its accuracy review; items that door to lessons or stories carry those items' published status.",
 };
 
 /**
@@ -116,7 +116,7 @@ export const BINGO_CALLER: string[] = [
 
 export const BINGO_META = {
   status: "draft" as const,
-  note: "DRAFT — staged under the Gate Block G D-4 lean (printable classroom resource, not an in-room game); the ruling itself is Eric's at the sitting.",
+  note: "A printable classroom resource, not an in-room game.",
   howToPlay:
     "Print the four cards and cut out markers (buttons, beans, or paper squares). The caller reads one item at a time from the caller's list and holds up the matching picture card; players cover the picture when it appears on their card. First full row, column, or diagonal covered calls “Safety!” — there are no prizes and no losers; when a card fills a row, the caller reads the row's items back and the class says what each one is for.",
 };
@@ -300,7 +300,7 @@ export const WORD_SEARCHES: WordSearchPuzzle[] = [
 
 export const WORD_SEARCH_META = {
   status: "draft" as const,
-  note: "DRAFT — built under the Gate Block G D-5 path (a printable classroom resource in this library, never an in-room game; the path opened when the word-games fork was ruled SHIP F-1(b) on Oct 23, 2026) and staged for Eric's accuracy pass with the rest of the library.",
+  note: "A printable classroom resource in this library, never an in-room game.",
 };
 
 /* ------------------------------------------------------------------ */

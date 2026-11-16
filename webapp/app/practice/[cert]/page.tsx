@@ -81,7 +81,7 @@ export default async function SamplePracticePage(props: PageProps<"/practice/[ce
       </TrackBand>
       <p className="lede">
         {info.sampleNote} Answer, get the explanation and the citation on the spot, and see your
-        per-domain score at the end. Want the full bank with timed modes? That&apos;s the{" "}
+        per-domain score at the end. Want the full bank with full practice exams at your own pace? That&apos;s the{" "}
         <Link href={`/practice/${cert}/system`}>Exam System</Link>.
       </p>
       {/* Worked-sample door (Proof-Artifact Wave 1, Artifact C,

@@ -16,6 +16,7 @@ import {
   drillAnswer, drillStart, mastered, scoreCloser, scoreNameRun, shuffle,
   timedUnlocked, verdict, type DrillState, type LabRecord, type NameEntry,
 } from "@/lib/lab-core";
+import { plateArtForMode } from "@/lib/label-art-variants";
 
 const LS_Q = "pd_lab_queue_v1", LS_R = "pd_lab_rec_v1", LS_RUN = "pd_lab_run_v1";
 function lsGet<T>(k: string, d: T): T {
@@ -301,7 +302,14 @@ export default function LabLabeling({ pack }: { pack: LabPack }) {
   const frameStyle = (() => {
     if (!seg || (mode !== "learn" && mode !== "drill")) return undefined;
     const b = seg.box.split(/\s+/).map(Number);
-    const s = Math.min(vb[2] / b[2], vb[3] / b[3]);
+    /* Segment view FILLS AND CROPS (cover), never fits (QA's played
+     * pin, Nov 14, 2026): the fit formula scale(min(vbW/boxW,
+     * vbH/boxH)) is the identity on every full-width band — the
+     * ladder's three segments computed 1.0 and the pump panel's
+     * 1.05, so the tabs could never move the picture. The cover
+     * scale (max) frames the segment's band in the stage and crops
+     * the overflow; whole-diagram segments (box == vb) stay at 1. */
+    const s = Math.max(vb[2] / b[2], vb[3] / b[3]);
     return { transform: `scale(${s})`, transformOrigin: `${((b[0] + b[2] / 2) / vb[2]) * 100}% ${((b[1] + b[3] / 2) / vb[3]) * 100}%` };
   })();
   const promptText =
@@ -351,7 +359,12 @@ export default function LabLabeling({ pack }: { pack: LabPack }) {
 
       <div className="labstage" style={{ aspectRatio: `${vb[2]} / ${vb[3]}` }}>
         <div className="labinner" style={frameStyle}>
-          <svg viewBox={pack.vb} role="img" aria-label={pack.title + " diagram"} dangerouslySetInnerHTML={{ __html: pack.art }} />
+          {/* The plate art is mode-switched (lib/label-art-variants):
+              the answered plate serves in Learn only; Drill · Recall
+              · Apply · Timed serve the unlabeled variant where the
+              plate carries one, so no name prints on the plate in a
+              test mode. */}
+          <svg viewBox={pack.vb} role="img" aria-label={pack.title + " diagram"} dangerouslySetInnerHTML={{ __html: plateArtForMode(pack.art, mode) }} />
           {parts.filter((p) => !p.nopin).map((p) => (
             <button key={p.id} type="button" className="labhot"
               style={{ left: `${(p.x / vb[2]) * 100}%`, top: `${(p.y / vb[3]) * 100}%` }}

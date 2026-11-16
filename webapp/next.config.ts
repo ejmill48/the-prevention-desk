@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { withSentryConfig } from "@sentry/nextjs/config";
 
 /**
  * Security headers (Desk Manager hardening, Oct 16, 2026).
@@ -52,7 +53,11 @@ const securityHeaders = [
       // allowance (the shelf player, the films); blob: is the only
       // new allowance.
       "media-src 'self' blob:",
-      "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.clarity.ms https://c.bing.com",
+      // *.ingest.us.sentry.io (Sentry wiring build, Nov 11, 2026):
+      // the browser SDK posts error envelopes to the project
+      // "webapp" ingest host; without it the estate's own CSP
+      // refused the envelope and browser errors never left the page.
+      "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.clarity.ms https://c.bing.com https://*.ingest.us.sentry.io",
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",
@@ -64,6 +69,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // AVIF first (Setup Wave, Nov 15, 2026): the image optimizer offers AVIF
+  // where the browser takes it, WebP behind it — smaller door plates and
+  // hero bands estate-wide with no source change.
+  images: { formats: ["image/avif", "image/webp"] },
   experimental: {
     // 32 MB since Oct 27, 2026 (D-OB-1 Interview Practice): the
     // proxy buffers/clones every request body, and Next's default
@@ -250,6 +259,38 @@ const nextConfig: NextConfig = {
         destination: "/profile/success/:path*",
         permanent: true,
       },
+      // Practice-Door Form C (Eric's ruling, Nov 14, 2026): the
+      // three practice doors whose certs stand as static pages
+      // (driver-operator · hazmat-awareness · hazmat-operations —
+      // none of them a [slug] cert) were guessed at the /practice
+      // prefix, where the slug guard (lib/route-validity.ts) reads
+      // the segment as a cert slug, finds no such cert, and answers
+      // the branded 404 — a real door behind a wrong address. The
+      // legacy addresses resolve by PERMANENT redirect (308) to the
+      // real practice pages under their certs' own homes, on the
+      // /field-mode precedent: the redirects live HERE because a
+      // config redirect answers the 308 at the routing layer,
+      // before rendering and ahead of the gate proxy, while a
+      // page-level redirect would stream inside a 200 shell under
+      // Cache Components. Exact sources only — no wildcard, so a
+      // genuinely bogus /practice/<x> still falls to the guard and
+      // meets the branded 404, and no other path's behavior moves.
+      // Like every redirect here, the destinations stay gated.
+      {
+        source: "/practice/driver-operator",
+        destination: "/cert/driver-operator/practice",
+        permanent: true,
+      },
+      {
+        source: "/practice/hazmat-awareness",
+        destination: "/cert/hazmat-awareness/practice",
+        permanent: true,
+      },
+      {
+        source: "/practice/hazmat-operations",
+        destination: "/cert/hazmat-operations/practice",
+        permanent: true,
+      },
       { source: "/faq", destination: "/help", permanent: false },
       { source: "/support", destination: "/help", permanent: false },
       { source: "/contact", destination: "/help", permanent: false },
@@ -264,4 +305,17 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// Sentry wiring build, Nov 11, 2026 (seat charge; F4 limb): the
+// wrapper adds the SDK's build-time instrumentation around the
+// config above without changing any of its behavior. Source-map
+// UPLOAD is disabled ("disable-upload": debug IDs are still
+// injected) — the estate holds no Sentry auth token and upload is
+// not part of this charge, so builds never attempt it. org/project
+// name the receiving project ("webapp", org the-prevention-desk)
+// for the day a token exists.
+export default withSentryConfig(nextConfig, {
+  org: "the-prevention-desk",
+  project: "webapp",
+  silent: true,
+  sourcemaps: { disable: "disable-upload" },
+});

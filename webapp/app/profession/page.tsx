@@ -71,7 +71,7 @@ export default function ProfessionPage() {
             <p>
               The apparatus-operator credential — the promotion-track rung of the
               firefighter ladder — has its own desk: what it is, who tests for it,
-              and how certification actually happens. Its written bank is in build,
+              and how certification actually happens. Its written bank is banked,
               and the desk says plainly what stands today.
             </p>
             <p>

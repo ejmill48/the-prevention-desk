@@ -53,10 +53,7 @@ export default function TgMarkStem({ sets, evidence, capNote }: {
       <div>
         {head}
         <div style={{ border: "2px solid var(--ink)", borderRadius: 10, padding: "14px 16px", margin: "14px 0", background: "#F7F4EE", maxWidth: 720 }}>
-          <p><b>First sets are in accuracy review.</b> The Desk prints nothing it hasn&rsquo;t passed: the
-          pilot key marks for the EMT and Inspector sets are drafted and waiting on the accuracy pass.
-          When a set passes, it opens here — marked stems, covered answers, and the
-          reading-vs-knowledge autopsy, exactly as described above.</p>
+          <p><b>Still completing</b> — the first sets open here when they pass the Desk&rsquo;s accuracy review.</p>
         </div>
       </div>
     );

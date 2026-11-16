@@ -1,0 +1,290 @@
+[
+ {
+  "id": "c1-deck-001",
+  "class": "C-1",
+  "lesson": 1,
+  "type": "Recall",
+  "front": "Name the four products of combustion that matter operationally.",
+  "back": "Heat, light, smoke, and fire gases. The two that fill the building — smoke and fire gases — are the ones that drive the firefighter's decisions.",
+  "citation": "Essentials 8e Ch. 5, pp. 139-140"
+ },
+ {
+  "id": "c1-deck-002",
+  "class": "C-1",
+  "lesson": 1,
+  "type": "Recognition",
+  "front": "Which product of combustion binds the blood's oxygen carriers far more readily than oxygen itself?",
+  "back": "Carbon monoxide. It is carried in the smoke and fire gases, acts invisibly, and is a chief reason the products of combustion incapacitate before flame ever arrives.",
+  "citation": "Essentials 8e Ch. 5, pp. 139-140"
+ },
+ {
+  "id": "c1-deck-003",
+  "class": "C-1",
+  "lesson": 1,
+  "type": "Comparison",
+  "front": "Smoke as exhaust vs. smoke as fuel — what changes in your decisions?",
+  "back": "As exhaust, smoke is a byproduct to vent. As fuel — its true state, unburned particles and gases in transit — the layer overhead is an ignitable fuel package: it is read for its energy, kept from its ignition conditions, and never treated as harmless.",
+  "citation": "Essentials 8e Ch. 5, pp. 139-140"
+ },
+ {
+  "id": "c1-deck-004",
+  "class": "C-1",
+  "lesson": 1,
+  "type": "Application",
+  "front": "A hallway is charged with dark smoke and no visible flame. Chemically, what is the layer above your head?",
+  "back": "A fuel layer: unburned products of combustion — particles and toxic gases (carbon monoxide, hydrogen cyanide, irritants) — holding the energy that will ignite when it finds air and temperature. It is treated as fuel, not weather.",
+  "citation": "Essentials 8e Ch. 5, pp. 139-140"
+ },
+ {
+  "id": "c1-deck-005",
+  "class": "C-1",
+  "lesson": 2,
+  "type": "Recall",
+  "front": "Name the three modes of heat transfer and each one's mechanism.",
+  "back": "Conduction: through a solid. Radiation: across space as electromagnetic energy, no medium or contact needed. Convection: carried by moving fluid — the dominant mover inside a compartment.",
+  "citation": "Essentials 8e Ch. 5 (conduction pp. 147-148 · radiation pp. 149-150 · convection at chapter level)"
+ },
+ {
+  "id": "c1-deck-006",
+  "class": "C-1",
+  "lesson": 2,
+  "type": "Recognition",
+  "front": "A steel column on the far side of a fire wall is hot to a gloved hand, with no flame contact. Which mode?",
+  "back": "Conduction — heat traveling through the solid itself, the reason exposures ignite and surfaces betray a fire on their far side without any flame crossing.",
+  "citation": "Essentials 8e Ch. 5, pp. 147-148"
+ },
+ {
+  "id": "c1-deck-007",
+  "class": "C-1",
+  "lesson": 2,
+  "type": "Comparison",
+  "front": "Radiation vs. convection: what does each require to travel?",
+  "back": "Radiation requires nothing but line of sight and intensity — it crosses empty space. Convection requires a moving fluid to carry the heat — stop the fluid's motion and convection stops with it.",
+  "citation": "Essentials 8e Ch. 5, pp. 149-150; convection at chapter level"
+ },
+ {
+  "id": "c1-deck-008",
+  "class": "C-1",
+  "lesson": 2,
+  "type": "Application",
+  "front": "You may cool one thing to slow extension: the hot gases, the far fuel package, or the steel beam. Name the mode each choice attacks.",
+  "back": "The gases: convection. The far fuel package: radiation (cooling what radiant flux is preheating). The beam: conduction. Naming the mode tells you whether your water can reach the mechanism at all.",
+  "citation": "Essentials 8e Ch. 5, pp. 147-150"
+ },
+ {
+  "id": "c1-deck-009",
+  "class": "C-1",
+  "lesson": 3,
+  "type": "Recall",
+  "front": "What actually moves smoke through a building?",
+  "back": "Pressure differences. The fire heats gases; hot gases expand and rise; the resulting pressure pattern pushes products out high and draws air in low. Smoke has no engine of its own.",
+  "citation": "Essentials 8e Ch. 5, pp. 142-143"
+ },
+ {
+  "id": "c1-deck-010",
+  "class": "C-1",
+  "lesson": 3,
+  "type": "Recognition",
+  "front": "At a doorway, smoke pushes out at the top and air flows in at the bottom. Where is the neutral plane?",
+  "back": "Between the two flows — at the height where outflow and inflow divide. Above it gases leave; below it air enters; its height is the read.",
+  "citation": "Essentials 8e Ch. 5, p. 164"
+ },
+ {
+  "id": "c1-deck-011",
+  "class": "C-1",
+  "lesson": 3,
+  "type": "Comparison",
+  "front": "A high neutral plane vs. a low one — tenability and time.",
+  "back": "High plane: a clear lower layer, tenable space, time to work. Low plane: the layer has banked down, tenable space is shrinking, conditions are going — the compartment is spending the crew's time faster.",
+  "citation": "Essentials 8e Ch. 5, pp. 163-164"
+ },
+ {
+  "id": "c1-deck-012",
+  "class": "C-1",
+  "lesson": 3,
+  "type": "Application",
+  "front": "Over thirty seconds at a doorway, the neutral plane visibly drops. What is the fire telling you, and what do you do with it?",
+  "back": "The hot layer is deepening and the compartment is deteriorating — development is advancing. Report it, reassess entry and position against the timeline, and treat the dropping plane as the fire's own progress report.",
+  "citation": "Essentials 8e Ch. 5, pp. 163-164"
+ },
+ {
+  "id": "c1-deck-013",
+  "class": "C-1",
+  "lesson": 4,
+  "type": "Recall",
+  "front": "Walk the stages of compartment fire development in order.",
+  "back": "Ignition → Growth → Flashover (the transition) → Fully Developed → Decay. The growth regime is fuel-controlled; the fully developed regime is ventilation-controlled.",
+  "citation": "Essentials 8e Ch. 5, pp. 159-165"
+ },
+ {
+  "id": "c1-deck-014",
+  "class": "C-1",
+  "lesson": 4,
+  "type": "Recognition",
+  "front": "Flames roll throughout the compartment's volume and the fire's size rises and falls as openings change. Stage and regime?",
+  "back": "Fully developed, and ventilation-controlled — the fire is burning at the rate its air supply allows, not at the rate its fuel would permit.",
+  "citation": "Essentials 8e Ch. 5, pp. 159-165"
+ },
+ {
+  "id": "c1-deck-015",
+  "class": "C-1",
+  "lesson": 4,
+  "type": "Comparison",
+  "front": "Fuel-controlled vs. ventilation-controlled: what limits each?",
+  "back": "Fuel-controlled: the fuel available to burn — air is in surplus. Ventilation-controlled: the air supply — fuel is in surplus. The hinge between them is flashover.",
+  "citation": "Essentials 8e Ch. 5, pp. 159-165"
+ },
+ {
+  "id": "c1-deck-016",
+  "class": "C-1",
+  "lesson": 4,
+  "type": "Application",
+  "front": "You arrive during the growth stage: layer forming, lower layer still clear. What does the stage map say about your clock?",
+  "back": "You are ahead of the hinge — but the clock runs toward flashover, not away from it. The clear lower layer is borrowed time; work and observation both price it as temporary.",
+  "citation": "Essentials 8e Ch. 5, pp. 159-165"
+ },
+ {
+  "id": "c1-deck-017",
+  "class": "C-1",
+  "lesson": 5,
+  "type": "Recall",
+  "front": "Define flashover by its mechanism, in one sentence.",
+  "back": "The hot layer's radiant heat ignites the room's exposed fuel surfaces near-simultaneously, transitioning the compartment from a fire in a room to a room on fire.",
+  "citation": "Essentials 8e Ch. 5, p. 166"
+ },
+ {
+  "id": "c1-deck-018",
+  "class": "C-1",
+  "lesson": 5,
+  "type": "Recognition",
+  "front": "Flames begin curling and running through the smoke layer overhead. What is it called, and what does it announce?",
+  "back": "Rollover — the layer's gases igniting. It announces flashover approaching: the layer is at ignition temperature and radiating at full strength.",
+  "citation": "Essentials 8e Ch. 5, p. 166"
+ },
+ {
+  "id": "c1-deck-019",
+  "class": "C-1",
+  "lesson": 5,
+  "type": "Comparison",
+  "front": "Flashover vs. backdraft: the room's state and the trigger, side by side.",
+  "back": "Flashover: a fuel-controlled room transitions on heat — radiant flux ignites all exposed fuels; trigger is the layer's temperature. Backdraft: an oxygen-starved room of hot fuel-rich gases transitions on air — the trigger is an opening admitting oxygen.",
+  "citation": "Essentials 8e Ch. 5, pp. 166, 169-170"
+ },
+ {
+  "id": "c1-deck-020",
+  "class": "C-1",
+  "lesson": 5,
+  "type": "Application",
+  "front": "Your crew is mid-search as the layer's heat at floor level builds sharply. The doctrine, in one order.",
+  "back": "Get out / get low and out now — flashover is beaten on the clock, not in the moment: PPE buys seconds measured against escape, not endurance. The read (building heat at floor level) is the order's trigger.",
+  "citation": "Essentials 8e Ch. 5, p. 166"
+ },
+ {
+  "id": "c1-deck-021",
+  "class": "C-1",
+  "lesson": 6,
+  "type": "Recall",
+  "front": "Backdraft's three preconditions, plus its trigger.",
+  "back": "Heat retained in the compartment · fuel-rich gases accumulated from incomplete combustion · oxygen starved below the burning ratio — and the trigger: air admitted through an opening, letting the mixture find its ratio and an ignition source.",
+  "citation": "Essentials 8e Ch. 5, pp. 169-170"
+ },
+ {
+  "id": "c1-deck-022",
+  "class": "C-1",
+  "lesson": 6,
+  "type": "Recognition",
+  "front": "Smoke pulses rhythmically at a building's cracks and eaves. What produces the rhythm?",
+  "back": "The compartment breathing: pressure pulses as the hot, fuel-rich atmosphere expands against its seals and draws at its leaks — a backdraft indicator read as part of the set, never alone.",
+  "citation": "Essentials 8e Ch. 5, pp. 169-170"
+ },
+ {
+  "id": "c1-deck-023",
+  "class": "C-1",
+  "lesson": 6,
+  "type": "Comparison",
+  "front": "Backdraft vs. flashover, completed pair: which needs the firefighter's help?",
+  "back": "Backdraft. Flashover develops on the fire's own timeline; a backdraft waits for its missing ingredient — oxygen — and an opening made by responders is the usual way it gets it. Position and air discipline are the defense.",
+  "citation": "Essentials 8e Ch. 5, pp. 166, 169-170"
+ },
+ {
+  "id": "c1-deck-024",
+  "class": "C-1",
+  "lesson": 6,
+  "type": "Application",
+  "front": "You just opened a door into a charged compartment and air is rushing inward past your legs. The next ten seconds, in order.",
+  "back": "Get out of the exhaust path — move off the opening's line, warn the crew, and let no one stand where the compartment will exhale. Do not re-close yourself into the flow path; control the air from position, per the tactics classes.",
+  "citation": "Essentials 8e Ch. 5, pp. 169-170"
+ },
+ {
+  "id": "c1-deck-025",
+  "class": "C-1",
+  "lesson": 7,
+  "type": "Recall",
+  "front": "Name Kerber's three size-up reads for the ventilation-limited fire.",
+  "back": "Smoke forced from gaps, then diminishing (the fire is starving, not dying) · the tunneling/inrush sign (air drawn visibly in) · no smoke showing does not mean no fire.",
+  "citation": "Kerber 2014, Bringing Science to the Street (passages of record)"
+ },
+ {
+  "id": "c1-deck-026",
+  "class": "C-1",
+  "lesson": 7,
+  "type": "Recognition",
+  "front": "Smoke pushing at a house's gaps eases off over a minute of observation. Dying, or starving?",
+  "back": "Starving — the fire is transitioning to ventilation-limited: its behavior will now be set by the next opening made or found, which is the more dangerous state to misread as improvement.",
+  "citation": "Kerber 2014, Bringing Science to the Street (passages of record)"
+ },
+ {
+  "id": "c1-deck-027",
+  "class": "C-1",
+  "lesson": 7,
+  "type": "Comparison",
+  "front": "Fuel-limited arrival picture vs. ventilation-limited arrival picture.",
+  "back": "Fuel-limited: visible fire burning freely, smoke venting with energy, size set by fuel. Ventilation-limited: a tight building, little or nothing showing, the fire organized around its air supply — quiet outside, fully developed inside.",
+  "citation": "Kerber 2014; Essentials 8e Ch. 5, pp. 159-165"
+ },
+ {
+  "id": "c1-deck-028",
+  "class": "C-1",
+  "lesson": 7,
+  "type": "Application",
+  "front": "Your entry door will become the fire's new vent. What two coordinations does that fact demand before it opens?",
+  "back": "Ventilation coordinated with suppression (the door's opening timed with water ready to flow) and crew position accounted against the flow path the door creates — the full doctrine is C-2's; the demand is named here.",
+  "citation": "Kerber 2014; the flow-path doctrine stands in Class C-2"
+ },
+ {
+  "id": "c1-deck-029",
+  "class": "C-1",
+  "lesson": 8,
+  "type": "Recall",
+  "front": "State the tested comparison's direction: growth, time to flashover, smoke.",
+  "back": "In Kerber's matched-room tests, the contemporary (synthetic) fuel package grew faster, reached flashover in a fraction of the legacy room's time, and produced smoke of greater volume and toxicity — the tested direction, never a guarantee for any single room.",
+  "citation": "Kerber 2010, §6 pp. 64-75, Table 12 p. 75 (DOI 10.54206/102376/GIEQ2593)"
+ },
+ {
+  "id": "c1-deck-030",
+  "class": "C-1",
+  "lesson": 8,
+  "type": "Recognition",
+  "front": "Which claim in the modern-fuels lesson carries the MED-confidence label, and why?",
+  "back": "The order-of-magnitude smoke figure (roughly ten times the smoke) — it stands in the estate's record from a secondary mapping (UL New Science 2017 via the FT-FSRI mapping) with its canonical pin still open, so it prints labeled, not as a settled constant.",
+  "citation": "UL New Science 2017 via the FT-FSRI mapping — MED confidence, canonical pin open"
+ },
+ {
+  "id": "c1-deck-031",
+  "class": "C-1",
+  "lesson": 8,
+  "type": "Comparison",
+  "front": "Legacy room vs. contemporary room on the development timeline.",
+  "back": "Same stages, compressed clock: the contemporary room traverses growth to flashover in a fraction of the legacy room's time — every tactical timeline built on legacy assumptions expires early in a modern fuel load.",
+  "citation": "Kerber 2010, §6 pp. 64-75"
+ },
+ {
+  "id": "c1-deck-032",
+  "class": "C-1",
+  "lesson": 8,
+  "type": "Application",
+  "front": "A working fire in a newly built, synthetically furnished home: what does the modern-fuels evidence do to your assumptions before the first line is stretched?",
+  "back": "It shortens every clock: assume the development timeline is the tested rooms' schedule, not tradition's — size-up urgency, ventilation-suppression coordination, and interior commitments all price the faster fire.",
+  "citation": "Kerber 2010 (tested direction, with its qualification)"
+ }
+]

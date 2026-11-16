@@ -1,0 +1,18 @@
+{
+ "id": "sme-pass-pi-structure-001-2026-11-04",
+ "recordType": "SME pass record — SPEC §6 two-key publish gate. Stored outside the package; the package's meta.smePassRecordId references this record and never substitutes for it.",
+ "packageId": "pi-structure-001",
+ "packageVersion": "0.2",
+ "passer": "Eric Miller (SME of record), via the seat",
+ "date": "2026-11-04",
+ "passForm": "SPEC §8 four-part SME pass — (a) facts + hooks verified · (b) the considerations set's balance · (c) framing (no smuggled key) · (d) the safety floor named as the floor",
+ "contentHash": "20ce59949f6efde73d34862153dd2e90f4fcd2264d9ef3629cc09eaecade96ba",
+ "packageBytesSha256": "b74be19d5418bf13b01f32b07b515aa07b5830372c94555e2d65a11c15c2b92f",
+ "rulings": {
+  "Q1": "Level 1 stands — the package remains a Level 1 package; the second-engine assignment choice rides as authored.",
+  "Q2": "Reading A stands — Engine 2's authored lines ship as traffic text, rendered verbatim; the cast governs voiced persona surfaces.",
+  "Q3": "The occupant floor (consideration c3) stands HOOK-LESS, stated as settled practice, as authored."
+ },
+ "contentEditsFromPass": "none — the packet installs as passed",
+ "sensitivityReviewerOfRecord": "PLI (the fact-checking desk) — designated by the seat Nov 4, 2026, before the pass; the named human input to gate 4's validator run of record; the designation is carried in the package at meta.imagery.sensitivityReviewer. (Designation recorded as the input; PLI's substantive review reports from PLI's own desk.)"
+}

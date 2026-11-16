@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 export default function CorrectionsPolicyPage() {
   return (
     <>
-      <section>
+      <section className="cnt">
         <p className="qotd-domain">The policy · Corrections</p>
         <h1 style={{ fontSize: "2.4rem", margin: "8px 0 10px" }}>Corrections policy</h1>
         <p className="lede">

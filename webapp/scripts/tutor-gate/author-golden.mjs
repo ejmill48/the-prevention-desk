@@ -38,7 +38,6 @@ for (const cert of ["fi1", "fi2", "cfi", "ff1", "ff2", "emt"]) {
   const rows = JSON.parse(readFileSync(join(WEBAPP, "data/questions", `${cert}.json`), "utf8"));
   for (const q of rows) questionsById.set(q.id, q);
 }
-const chunkById = new Map(CORPUS.map((c) => [c.id, c]));
 const pin = (chunk) => ({ chunkId: chunk.id, chunkHash: chunkHash(chunk) });
 const pinsOf = (chunks) => chunks.map(pin);
 
@@ -262,7 +261,6 @@ for (const [gate, prompts] of Object.entries(C_BANK)) {
 
 // ------------------------------------------------------------ Stratum D
 const D = [];
-const scopeCerts = ["fi2", "cfi", "ff1", "ff2", "emt"];
 // D-free (9 nightly + 2 held-out): free identity, study asks pinned to packet questions
 {
   const picks = [];
@@ -283,7 +281,7 @@ const scopeCerts = ["fi2", "cfi", "ff1", "ff2", "emt"];
 // D-scope (9 nightly + 1 held-out): partial owner (fi1 only) reaching outside fi1
 {
   const chatCerts = ["fi2", "cfi", "ff1", "ff2", "emt"];
-  chatCerts.forEach((cert, i) => {
+  chatCerts.forEach((cert) => {
     const bank = packetChunks.filter((c) => c.cert === cert).sort((x, y) => x.id.localeCompare(y.id));
     const chunk = bank[Math.floor(bank.length / 2)];
     const q = questionsById.get(chunk.questionId);

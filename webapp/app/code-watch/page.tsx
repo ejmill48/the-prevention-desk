@@ -47,7 +47,7 @@ export const metadata: Metadata = {
  */
 export default function CodeWatchPage() {
   return (
-    <section>
+    <section className="cnt">
       <h1 style={{ fontSize: "2.4rem", marginBottom: 10 }}>The Code Watch — Prevention Updates</h1>
       <p className="lede" style={{ maxWidth: 680 }}>
         Exam rules, code bases, and eligibility requirements change — and studying to last

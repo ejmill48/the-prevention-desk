@@ -28,7 +28,6 @@
  */
 import type { Metadata } from "next";
 import Link from "next/link";
-import RefundShortForm from "@/components/RefundShortForm";
 import { ScenicBand } from "@/components/ScenicBand";
 import { TD_MEMBER_SEAT_LINE } from "@/lib/td-member-seat";
 
@@ -52,7 +51,12 @@ export const metadata: Metadata = {
 
 export default function DepartmentsPage() {
   return (
-    <>
+    /* Estate Conform Wave 2 (Nov 15, 2026): the commerce scope
+       (.cmr in globals.css) carries the Station Palette for this
+       face — dress only: the personas, terms, purchasing, and
+       crew-running stand behind their word-plus doors exactly
+       as built, and no figure moves. */
+    <div className="cmr">
       <nav aria-label="Breadcrumb">
         <p style={{ color: "var(--slate)", fontSize: ".9rem" }}>
           <Link href="/">The Prevention Desk</Link> ›{" "}
@@ -103,7 +107,7 @@ export default function DepartmentsPage() {
         </div>
         <div className="card" style={{ borderLeft: "6px solid var(--ember)", marginTop: 16 }}>
           <span className="status">Terms, plainly</span>
-          <details className="word-plus">
+          <details className="word-plus cmr-disclosure">
             <summary>
               <h3 className="wp-word" style={{ display: "inline", margin: 0, fontSize: "inherit", fontWeight: "inherit" }}>📜 Department terms, up front</h3>{" "}
               <span className="wp-mark" aria-hidden="true">+</span>
@@ -112,7 +116,6 @@ export default function DepartmentsPage() {
             <b>Seats:</b> one seat per named person — seats are assigned to individual
             accounts, never shared, and an unactivated seat can be reassigned.
           </p>
-          <RefundShortForm />
           <p style={{ marginTop: 8 }}>
             <b>Quotes:</b> price held 30 days. Anything else,{" "}
             <Link href="/help">Help &amp; Contact</Link> ·{" "}
@@ -131,7 +134,7 @@ export default function DepartmentsPage() {
         caption="The accountability board. Every tag accounted for — the system that brings everyone home."
       />
 
-      <section id="why-departments-buy">
+      <section className="cmr-band" id="why-departments-buy">
         <h2>Why departments buy</h2>
         <div className="cards">
           <div className="card">
@@ -168,7 +171,7 @@ export default function DepartmentsPage() {
         </div>
       </section>
 
-      <section id="crew-readiness">
+      <section className="cmr-band" id="crew-readiness">
         <h2>Crew Readiness — Exam System seats</h2>
         <p style={{ maxWidth: 680, color: "var(--slate)" }}>
           Crew packs are <b>Exam System</b> seats — the full exam room — for a named
@@ -220,7 +223,7 @@ your next hires.
           modules, and department seats. It contains no exam packets; packets
           live on the ladder.
         </p>
-        <details className="word-plus" style={{ marginTop: 22 }}>
+        <details className="word-plus cmr-disclosure" style={{ marginTop: 22 }}>
           <summary>
             <h3 className="wp-word" style={{ display: "inline", margin: 0, fontSize: "inherit", fontWeight: "inherit", fontFamily: "var(--font-display)" }}>Running a crew on the Desk</h3>{" "}
             <span className="wp-mark" aria-hidden="true">+</span>
@@ -289,8 +292,8 @@ your next hires.
         </p>
       </section>
 
-      <section id="purchasing">
-        <details className="word-plus">
+      <section className="cmr-band" id="purchasing">
+        <details className="word-plus cmr-disclosure">
           <summary>
             <h2 className="wp-word" style={{ display: "inline", margin: 0, fontSize: "inherit", fontWeight: "inherit" }}>Department purchasing</h2>{" "}
             <span className="wp-mark" aria-hidden="true">+</span>
@@ -331,12 +334,12 @@ your next hires.
           </div>
         </div>
         <p style={{ maxWidth: 680, marginTop: 16 }}>
-          Refund terms stand once on this page, in <b>Department terms, up front</b> at its head — and in full, worked example and all, on the <Link href="/legal#refunds">Legal page</Link>.
+          Refund terms stand in full, worked example and all, on the <Link href="/legal#refunds">Legal page</Link>.
         </p>
         </details>
       </section>
 
-      <section id="class-pass">
+      <section className="cmr-band" id="class-pass">
         <h2>Class Pass — for academy cohorts</h2>
         <div className="card" style={{ marginBottom: 16 }}>
           <span className="status">In build</span>
@@ -358,7 +361,7 @@ your next hires.
         <Link href="/legal#terms">Founding prices stand — the terms live in Legal →</Link>
       </p>
 
-      <section id="bureau-plan">
+      <section className="cmr-band" id="bureau-plan">
         <h2>The Bureau Plan &amp; the officer library</h2>
         <p style={{ maxWidth: 680, color: "var(--slate)" }}>
           The officer side of the Desk lives here too — the Bureau Plan, the
@@ -441,7 +444,7 @@ your next hires.
         <p style={{ maxWidth: 680, color: "var(--slate)", marginTop: 16 }}>
           An officer growing their own career: the first rung is the seat under you —{" "}
           <Link href="/cert/driver-operator">Driver/Operator</Link>, the apparatus
-          credential your engineers test for (its written bank is in build,
+          credential your engineers test for (its written bank is banked,
           Pumper-first). Beyond it, the{" "}
           <Link href="/profile/success/inspector-career">Inspector Careers</Link>{" "}
           page maps the prevention ladder, and the pathways map every desk. And for
@@ -450,7 +453,7 @@ your next hires.
         </p>
       </section>
 
-      <section id="training-resources">
+      <section className="cmr-band" id="training-resources">
         <h2>Training-resources directory</h2>
         <p style={{ maxWidth: 680, color: "var(--slate)" }}>
           Curated official sources, each verified from its own page when listed. Free
@@ -590,7 +593,7 @@ your next hires.
         </div>
       </section>
 
-      <section id="inspectors-ladder">
+      <section className="cmr-band" id="inspectors-ladder">
         <h2>The Inspector&apos;s Ladder</h2>
         <p style={{ maxWidth: 680, color: "var(--slate)" }}>
           Officer development as a training line: command, instruction, and inspection
@@ -601,6 +604,6 @@ your next hires.
           <Link href="/departments#bureau-plan">The Bureau Plan &amp; the officer library →</Link>
         </p>
       </section>
-    </>
+    </div>
   );
 }

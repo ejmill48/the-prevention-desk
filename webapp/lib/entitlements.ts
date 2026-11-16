@@ -664,6 +664,15 @@ export const LADDER_RUNGS: Record<string, LadderRung> = {
   "fi2-system-upgrade": { prerequisite: "fi2-guide", delivers: "fi2-system" },
   "cfi-system-upgrade": { prerequisite: "cfi-guide", delivers: "cfi-system" },
   "fi2-guide-upgrade": { prerequisite: "fi1-guide", delivers: "fi2-guide" },
+  // The CFPS owner rung (Pair 3, seated Nov 11, 2026 — Catalog
+  // Roadmap, Eric, Oct 16, 2026, F-13-corrected Oct 17, 2026):
+  // FI-II guide owners take the CFPS Guide at $55, delivered by
+  // in-product code from the FI-II Guide once CFPS ships. THE
+  // OWNER CLASS IS FI-II GUIDE OWNERS ONLY — the F-13
+  // correction struck a wider class naming a CFI-II program
+  // that closed to new applicants June 30, 2026; no rung for
+  // that class exists or is promised.
+  "cfps-guide-upgrade": { prerequisite: "fi2-guide", delivers: "cfps-guide" },
   // The Gauge completions (adopted Oct 29, 2026): a Gauge owner
   // completes to the track's full Exam System at $70 — door +
   // completion is exactly the $99 shelf price; no discount is

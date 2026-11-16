@@ -1,0 +1,290 @@
+[
+ {
+  "id": "c8-deck-001",
+  "class": "C-8",
+  "lesson": 1,
+  "type": "Recall",
+  "front": "Name TC 1, its seat, and its owner.",
+  "back": "TC 1 — the timing of suppression and search — seats at S&R Part III §5.1, cited as the order-mapping it is. Its owner is the board: when search goes against suppression's timeline is the operation's first coordination act, owned at officer altitude. C-5's Lesson 8 named this seat from inside the protected space; this class completes it.",
+  "citation": "S&R Part III, TC 1 (§5.1, order-mapping) — primary C-8 seat; C-5 Lesson 8's dual-seat awareness completed here"
+ },
+ {
+  "id": "c8-deck-002",
+  "class": "C-8",
+  "lesson": 1,
+  "type": "Recognition",
+  "front": "An after-action praises a 'fast, aggressive start': search and attack launched together, with no timing discussion anywhere on the record. Name what the praise is covering.",
+  "back": "The unmade decision. Simultaneity by default is not a timing choice — it is the absence of one: the incident's first minutes spent without anyone pricing what the launch order protects and what it spends. TC 1 exists so the timing is chosen, stated, and re-ownable — not inherited from urgency.",
+  "citation": "S&R Part III, TC 1 (§5.1, order-mapping)"
+ },
+ {
+  "id": "c8-deck-003",
+  "class": "C-8",
+  "lesson": 1,
+  "type": "Comparison",
+  "front": "Search held for full knockdown vs. search sequenced against suppression's milestones: what does each spend, and what does each protect?",
+  "back": "Held for knockdown protects crews from the map's worst regions — and spends survivable minutes the occupants do not have. Sequenced against milestones — water on the fire, the fire compartment isolated, the path managed — prices both sides: search works where the tenability map still pays, including VEIS-class targeted entries whose isolation makes them independent of suppression's state, while suppression catches up. The default simultaneity prices neither side.",
+  "citation": "S&R Part III, TC 1 (§5.1, order-mapping); the tenability map stands in Class C-5, Lesson 1"
+ },
+ {
+  "id": "c8-deck-004",
+  "class": "C-8",
+  "lesson": 1,
+  "type": "Application",
+  "front": "Mid-attack, a crew reports a victim located in an isolated bedroom, sheltering in place under the protected-space play. Re-own TC 1, in orders.",
+  "back": "The report rewrites the timing math — the decision is re-owned, not merely continued. State the new sequence aloud: suppression's next milestone and when it lands, what the protected space needs to hold until removal prices better than the room, who owns the door, and the trigger that ends the delay. Every crew inside hears the revised timeline the board is now promising them.",
+  "citation": "S&R Part III, TC 1 (§5.1, order-mapping); the protected-space play stands in Class C-5, Lesson 8"
+ },
+ {
+  "id": "c8-deck-005",
+  "class": "C-8",
+  "lesson": 2,
+  "type": "Recall",
+  "front": "Recite the board's VEIS assignment — the components that make it an assignment rather than a technique.",
+  "back": "A crew · a target room · the isolation standard named · a removal path resourced — ladder and route · the abort conditions stated in the order itself. C-5 put VEIS in a firefighter's hands as four acts (Vent · Enter · Isolate · Search); the board's object is this assignment. Missing any component, what went through the window was improvisation wearing the technique's name.",
+  "citation": "S&R Part III, TC 2 (dual seat, order-mapping); NFPA 1010 (2024) §7.3.2, the coordination JPR frame; the technique stands in Class C-5, Lesson 3"
+ },
+ {
+  "id": "c8-deck-006",
+  "class": "C-8",
+  "lesson": 2,
+  "type": "Recognition",
+  "front": "Three crews are inside, each running the search method its own officer prefers; the coverage picture exists in no one's head. Name the failure.",
+  "back": "Self-deployment — the brave muddle this lesson exists to prevent. Methods were performed but none were allocated: spaces risk being searched twice by assumption, or zero times by the same error. The board's product is a coverage picture — who is where, doing which method, against which report — maintained aloud, at benchmarks, for the whole operation.",
+  "citation": "S&R Part III, TC 2 (dual seat, order-mapping); NFPA 1010 (2024) §7.3.2, the coordination JPR frame"
+ },
+ {
+  "id": "c8-deck-007",
+  "class": "C-8",
+  "lesson": 2,
+  "type": "Comparison",
+  "front": "VEIS assigned vs. VEIS improvised: what do the victim's odds ride on in each?",
+  "back": "Assigned: the report's strength priced, the target room's isolation expected and checked, a ladder and removal path waiting, abort conditions pre-stated — the technique's odds are carried by the resourcing around it. Improvised: the same four acts ride on one crew's momentum, with no isolation expectation, no removal plan, and no stated point at which the attempt is abandoned. The acts are identical; the odds are not.",
+  "citation": "S&R Part III, TC 2 (dual seat, order-mapping); the method menu stands in Class C-5, Lesson 6"
+ },
+ {
+  "id": "c8-deck-008",
+  "class": "C-8",
+  "lesson": 2,
+  "type": "Application",
+  "front": "Your assigned VEIS crew reports back: target room empty — and its door was standing open. Order the reallocation.",
+  "back": "The report has collapsed: the room was never isolated as the assignment expected, so the assignment's premise is gone. Abort the VEIS assignment on its own stated conditions, re-picture the coverage aloud — that room's state is now known, not assumed — and reallocate the crew against the standing reports as a new assignment, its components stated, not a drift toward the next window.",
+  "citation": "S&R Part III, TC 2 (dual seat, order-mapping); NFPA 1010 (2024) §7.3.2, the coordination JPR frame"
+ },
+ {
+  "id": "c8-deck-009",
+  "class": "C-8",
+  "lesson": 3,
+  "type": "Recall",
+  "front": "Name TC 4, its seat, and its altitude — and what sits beneath it.",
+  "back": "TC 4 — isolating the fire compartment — seats at S&R Part III §5.4, primary in this class, at operation altitude: the compartment chosen, the closing assigned and verified through the command structure, and its effect integrated into the attack, the searches adjoining, and the ventilation plan. Beneath it sits C-5's Lesson 4 — a searching firefighter closing and verifying doors, space by space: the execution this decision spends.",
+  "citation": "S&R Part III, TC 4 (§5.4, order-mapping) — primary C-8 seat; execution stands in Class C-5, Lesson 4"
+ },
+ {
+  "id": "c8-deck-010",
+  "class": "C-8",
+  "lesson": 3,
+  "type": "Recognition",
+  "front": "An IAP's ventilation plan presumes the fire compartment is isolated. Asked for the isolation picture, no one can produce it. What has the plan been built on?",
+  "back": "An isolation nobody has. A compartment state — closed, open, or impossible — that no one can state is a planning fiction, and every order priced against it inherits the fiction: the vent plan, the searches in adjoining spaces, the attack's advance. The lesson's standard: at any moment the board states the building's picture compartment by compartment, or the operation does not have one.",
+  "citation": "S&R Part III, TC 4 (§5.4, order-mapping); NFPA 1700 (2026) §9.11 (the Incident Action Plan), as guidance"
+ },
+ {
+  "id": "c8-deck-011",
+  "class": "C-8",
+  "lesson": 3,
+  "type": "Comparison",
+  "front": "Isolation as found vs. isolation as decided: what does the operation add?",
+  "back": "As found: whatever doors happen to stand closed behind passing crews — unchosen, unverified, unintegrated. As decided: the fire's compartment chosen first, then its exposures in the path's order; the closings assigned and verified rather than assumed from a crew's passage; and the new map's effect re-priced into attack, search, and ventilation. Same doors — an operation is what the decision adds.",
+  "citation": "S&R Part III, TC 4 (§5.4, order-mapping)"
+ },
+ {
+  "id": "c8-deck-012",
+  "class": "C-8",
+  "lesson": 3,
+  "type": "Application",
+  "front": "Brief the isolation picture for a two-compartment fire, in the board's grammar, in ninety seconds.",
+  "back": "Compartment by compartment, in the incident's shared language: the fire compartment — its state (closed, open, or impossible, and why); each adjoining space — its state, and who verified it; then the decisions the picture forces elsewhere — the ventilation option it opens or closes (a compartment that cannot be isolated is exactly the geography TC 11's remote option exists for), and the search timing it reprices. Any compartment whose state is unknown is briefed as unknown — never smoothed into the picture.",
+  "citation": "S&R Part III, TC 4 (§5.4, order-mapping); NFPA 1700 (2026) §9.11 (the Incident Action Plan), as guidance"
+ },
+ {
+  "id": "c8-deck-013",
+  "class": "C-8",
+  "lesson": 4,
+  "type": "Recall",
+  "front": "Name TC 6 and TC 12, their seats, and the phase they serve.",
+  "back": "TC 6 — ventilation of spaces, post-suppression — seats at S&R Part III §5.6. TC 12 — hydraulic ventilation, post-suppression — seats at S&R Part IV §8.3. Both serve the post-suppression phase, and this class's altitude on them is ownership: C-3 taught TC 12's tactic, C-6 its synthesis; C-8 owns the phase they run in.",
+  "citation": "S&R Part III, TC 6 (§5.6, order-mapping) · Part IV, TC 12 (§8.3, section-pinned); the tactic stands in Class C-3, the synthesis in Class C-6"
+ },
+ {
+  "id": "c8-deck-014",
+  "class": "C-8",
+  "lesson": 4,
+  "type": "Recognition",
+  "front": "Knockdown is declared. Two crews begin opening voids, one fan is running unordered, and masks are coming off. Name what you are watching.",
+  "back": "Phase drift, in its characteristic tells: work begun without phase orders (the voids), an instrument running unordered (the fan), and the safety grammar relaxing at the moment of relief (the masks). The fire is out; the phase's hazards — toxic atmosphere, hidden fire, tired crews — are not. The counter is a phase declared, owned, and ordered like the attack was.",
+  "citation": "S&R Part III, TC 6 (§5.6, order-mapping) · Part IV, TC 12 (§8.3, section-pinned)"
+ },
+ {
+  "id": "c8-deck-015",
+  "class": "C-8",
+  "lesson": 4,
+  "type": "Comparison",
+  "front": "Clearing a space for comfort vs. clearing it against benchmarks: what releases the space in each?",
+  "back": "For comfort: a feeling — the air looks better, the crew is hot, the fan has run a while. Against benchmarks: atmosphere criteria declared in the phase orders, stating when a space stands ready for the secondary search and for investigators. Comfort clearing spends the phase's safety on morale; benchmark clearing makes the secondary search's conditions a fact the board can state — and origin areas stay protected while the clearing proceeds around them.",
+  "citation": "S&R Part III, TC 6 (§5.6, order-mapping) · Part IV, TC 12 (§8.3, section-pinned)"
+ },
+ {
+  "id": "c8-deck-016",
+  "class": "C-8",
+  "lesson": 4,
+  "type": "Application",
+  "front": "Set the atmosphere benchmarks that release the secondary search into a cleared space — and name who measures them.",
+  "back": "The phase owner declares the criteria in the phase orders before clearing begins: what will be measured, the reading a space must reach, and the named crew or role that measures and reports it into the picture. The release rides on the measurement, not on the fan's run time — and it is planned at the incident's start, in the IAP before the fire is out, not discovered in the last hour.",
+  "citation": "S&R Part III, TC 6 (§5.6, order-mapping) · Part IV, TC 12 (§8.3, section-pinned); NFPA 1700 (2026) §9.11 (the Incident Action Plan), as guidance"
+ },
+ {
+  "id": "c8-deck-017",
+  "class": "C-8",
+  "lesson": 5,
+  "type": "Recall",
+  "front": "Name TC 10 and TC 11, their seats, and this class's altitude on them.",
+  "back": "TC 10 — simultaneous exterior/interior suppression — seats at S&R Part IV §8.1. TC 11 — remote-compartment ventilation with isolation — seats at Part IV §8.2. C-6 taught what Part IV's findings mean; C-8's altitude is construction: the staffing, simultaneity mechanics, and radio choreography that build the plays before they are ordered.",
+  "citation": "S&R Part IV, TC 10 (§8.1) · TC 11 (§8.2), section-pinned; the synthesis stands in Class C-6, Lessons 4–5"
+ },
+ {
+  "id": "c8-deck-018",
+  "class": "C-8",
+  "lesson": 5,
+  "type": "Recognition",
+  "front": "Command orders 'TC 11 at the rear bedrooms.' No isolation report has been received from the crews inside. Name the failure.",
+  "back": "A sequence failure: the remote opening ordered before its precondition existed. TC 11 is sequenced at operation scale — isolation assignments verified reported-closed before the remote opening is ordered, the vent crew and the search plan re-briefed on the redrawn map, the effect read at the target spaces and reported back. Ordered out of sequence, the play spends its isolation before it has any.",
+  "citation": "S&R Part IV, TC 11 (§8.2), section-pinned"
+ },
+ {
+  "id": "c8-deck-019",
+  "class": "C-8",
+  "lesson": 5,
+  "type": "Comparison",
+  "front": "A named play vs. an improvisation: state the IAP's test.",
+  "back": "A named play enters the plan triggered, resourced, and verified — 'on the second crew's arrival, TC 11 at the rear bedrooms' — with its preconditions checked and its abort agreed. The same acts improvised mid-incident by three companies are a hope wearing a tactic's name. The test is the IAP line itself: if it cannot be written with trigger, assignments, verification, and abort, it is not yet a play.",
+  "citation": "S&R Part IV, TC 10 (§8.1) · TC 11 (§8.2), section-pinned; NFPA 1700 (2026) §9.11 (the Incident Action Plan), as guidance"
+ },
+ {
+  "id": "c8-deck-020",
+  "class": "C-8",
+  "lesson": 5,
+  "type": "Application",
+  "front": "TC 10 is proposed: the exterior crew is ready; the interior crew's position is 'somewhere on the first floor.' Run the board's preconditions aloud, and rule on the play.",
+  "back": "The preconditions fail, and the play does not go. Simultaneity is a construction: fire compartment identified — the interior crew's position known to the exterior crew in exact terms, not a floor — both crews' readiness confirmed before the first stream opens — communications checked — the abort signal agreed before it is needed. 'Somewhere on the first floor' fails the position precondition outright; the finding's benefit exists only inside its coordination, and this order has none yet.",
+  "citation": "S&R Part IV, TC 10 (§8.1), section-pinned"
+ },
+ {
+  "id": "c8-deck-021",
+  "class": "C-8",
+  "lesson": 6,
+  "type": "Recall",
+  "front": "Recite NFPA 1400's consolidation — its members — and name where live fire lives inside it.",
+  "back": "NFPA 1400 (2026), Standard on Fire Service Training, carries the whole training enterprise in one standard, consolidated from seven predecessors: 1402 · 1403 · 1404 · 1407 · 1408 · 1410 · 1451. The ex-1403 live-fire discipline lives on in its live-fire block, Chapters 16–21 — the block every Part B lesson stands on.",
+  "citation": "NFPA 1400 (2026), Standard on Fire Service Training — the consolidation; live-fire block, Chs. 16–21"
+ },
+ {
+  "id": "c8-deck-022",
+  "class": "C-8",
+  "lesson": 6,
+  "type": "Recognition",
+  "front": "A department's burn-day packet, dated this year, cites '1403 compliant' throughout. Name what is right in it, and what is dated.",
+  "back": "Right: the lineage — departments' SOGs, forms, and habits still speak 1403, and its discipline is the live-fire block's ancestor; the training officer works bilingual in the frame's two dialects through the changeover. Dated: 1403 cited as the current frame. The governing standard is NFPA 1400 (2026), live fire at Chapters 16–21 — the packet should carry the current frame, with the lineage named where translation is needed.",
+  "citation": "NFPA 1400 (2026), Chs. 16–21; the provider's dual frame (1403 (2018) §4.3.2 beside 1400 §16.3.2, on course/121's page)"
+ },
+ {
+  "id": "c8-deck-023",
+  "class": "C-8",
+  "lesson": 6,
+  "type": "Comparison",
+  "front": "NFPA 1400's frame vs. NFPA 1700's: state the two documents' different authorities.",
+  "back": "1400 is a requirements frame — the training standard, whose live-fire block states what a burn must satisfy. 1700 is a guide — it organizes the firefighting evidence and guides decisions without imposing requirements. Part A cited 1700 as guidance throughout, and Part B states 1400's requirements as facts in the Desk's words, its text never reproduced. Confusing which kind of document you are holding misprices both.",
+  "citation": "NFPA 1400 (2026), Chs. 16–21 · NFPA 1700 (2026), as guidance throughout"
+ },
+ {
+  "id": "c8-deck-024",
+  "class": "C-8",
+  "lesson": 6,
+  "type": "Application",
+  "front": "Your AHJ asks which standard governs Saturday's acquired-structure burn. Give the answer, with lineage.",
+  "back": "NFPA 1400 (2026), Standard on Fire Service Training — its live-fire block, Chapters 16–21 — governs the evolution. The lineage, because the AHJ's own files will speak the old dialect: the block is where NFPA 1403's live-fire discipline lives on after the consolidation (1402 · 1403 · 1404 · 1407 · 1408 · 1410 · 1451 into 1400). A '1403' reference in the packet is a translation task, not a different standard.",
+  "citation": "NFPA 1400 (2026), Chs. 16–21; the dual frame on course/121's page (1403 (2018) §4.3.2 · 1400 §16.3.2)"
+ },
+ {
+  "id": "c8-deck-025",
+  "class": "C-8",
+  "lesson": 7,
+  "type": "Recall",
+  "front": "Name §16.3.2's place in the frame — the point the Academy's own map prints for this gate.",
+  "back": "NFPA 1400 (2026) §16.3.2 — the participant-prerequisites point of record: the provision the Academy's prerequisites map prints for exactly who may enter a live-fire evolution, dual-framed beside its predecessor, 1403 (2018) §4.3.2. The standard's first safety device is not a hose line — it is the roster this provision gates.",
+  "citation": "NFPA 1400 (2026) §16.3.2; course/121, Prerequisites for Live Fire Training Participants"
+ },
+ {
+  "id": "c8-deck-026",
+  "class": "C-8",
+  "lesson": 7,
+  "type": "Recognition",
+  "front": "Burn morning: one participant's verification is missing from the roster. 'He's solid — we'll file it Monday.' Name the failure.",
+  "back": "A gate failure disguised as paperwork. The gate's discipline is documentary as much as physical: a verification that will exist Monday does not exist at ignition, and the investigation after any training injury reads the gate first. The set's rule is absolute and unsentimental — where a prerequisite fails, the participant does not burn that day. A gate that exists only as the training officer's memory protects no one, including the training officer.",
+  "citation": "course/121, Prerequisites for Live Fire Training Participants; NFPA 1400 (2026) §16.3.2"
+ },
+ {
+  "id": "c8-deck-027",
+  "class": "C-8",
+  "lesson": 7,
+  "type": "Comparison",
+  "front": "The prerequisites gate as formality vs. the gate as the training officer's signature act.",
+  "back": "As formality: a roster collected and filed, its verifications unexamined — the gate exists on paper and protects no one. As signature act: every participant verified before the fire is lit, each verification evidenced, and enforcement carried as professionalism rather than exclusion — a culture the training officer builds in every evolution that runs before this one. The frame prices the gate by which of these it is on the day something goes wrong.",
+  "citation": "course/121; NFPA 1400 (2026) §16.3.2"
+ },
+ {
+  "id": "c8-deck-028",
+  "class": "C-8",
+  "lesson": 7,
+  "type": "Application",
+  "front": "Build the roster evidence column for Saturday's evolution: what stands beside each name?",
+  "back": "Beside each name, the gate's three blocks evidenced, not asserted. Knowledge: the participant's foundational fire training stands complete and current — live fire is an application environment, not a classroom for first principles. Tactics readiness: the skills the evolution will spend — search, hose handling, PPE/SCBA discipline — demonstrated before they are tested in heat. Health and safety: medical and fitness readiness, the PPE's condition and fit, the participant's own state on the day. The column is kept with the burn's records, auditable after the fact.",
+  "citation": "course/121 (115 min; four blocks including a tactics block and a health/safety block); NFPA 1400 (2026) §16.3.2 · 1403 (2018) §4.3.2"
+ },
+ {
+  "id": "c8-deck-029",
+  "class": "C-8",
+  "lesson": 8,
+  "type": "Recall",
+  "front": "Name the burn's safety-system roles — and state the stop authority's terms.",
+  "back": "An instructor-in-charge owning the operation · a safety officer independent of the instruction, whose stop authority is announced before ignition and honored without appeal in the moment · an ignition role separated from the crews being taught, so no one both lights the fire and grades its students · accountability that never lapses because 'it's only training' · medical readiness and rehab standing by as a phase, not a phone number.",
+  "citation": "NFPA 1400 (2026), the live-fire block Chs. 16–21, at block level — the frame's implied system, at the grain the estate's pins hold"
+ },
+ {
+  "id": "c8-deck-030",
+  "class": "C-8",
+  "lesson": 8,
+  "type": "Recognition",
+  "front": "On Saturday's burn, the firefighter lighting the fire is also grading the students inside it. Name the structural defect.",
+  "back": "Ignition and instruction in the same hands. The ignition function is separated from instruction by design: the two roles' demands collide exactly when conditions move, and it is the system's separation — not the individual's care — that keeps the collision from costing someone. A burn staffed so one person holds both has the defect built in before the first match.",
+  "citation": "NFPA 1400 (2026), Chs. 16–21, at block level"
+ },
+ {
+  "id": "c8-deck-031",
+  "class": "C-8",
+  "lesson": 8,
+  "type": "Comparison",
+  "front": "A burn run as an event vs. a burn run as an operation: what differs, structurally?",
+  "back": "An event has a start time and a crowd. An operation has named roles whose authority is real, phases with gates between them, accountability throughout, and records that close the day. The difference is what the day manufactures: training is where the service builds its habits, so burn-day discipline is fireground discipline in rehearsal — the training officer who runs the frame loosely is teaching looseness, whatever the lesson plan says.",
+  "citation": "NFPA 1400 (2026), Chs. 16–21, at block level"
+ },
+ {
+  "id": "c8-deck-032",
+  "class": "C-8",
+  "lesson": 8,
+  "type": "Application",
+  "front": "Phase-gate Saturday's burn: name each gate, its owner, and its evidence.",
+  "back": "Structure and fuel gate — owner: the instructor-in-charge, with the safety officer; evidence: the structure or facility and its fuel load verified against the frame before participants arrive. Roster gate — owner: the training officer; evidence: Lesson 7's roster, every verification standing beside every name. Evolution gate — the run inside its briefed limits: fuel, ignition points, egress, communications. Close gate — owner: the instructor-in-charge; evidence: attendance, verifications, incidents and near-misses filed where the next evolution's planning will read them. And the day claims nothing it has not read: the Fairfax County live-fire experiments stand enumerated, not read at report level (H-4) — evidence when that read lands, never decoration.",
+  "citation": "NFPA 1400 (2026), Chs. 16–21, at block level; Lesson 7's prerequisites gate; H-4 stands PARTIAL in the set's record"
+ }
+]

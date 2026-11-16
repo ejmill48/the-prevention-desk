@@ -65,7 +65,13 @@ export default function SizeUp({ scenario: sc, smoke, condLabel, assigned }: {
             <svg viewBox="0 0 400 300" role="img" aria-label={cur.name} style={{ width: "100%" }} dangerouslySetInnerHTML={{ __html: cur.art }} />
           </div>
           <p>{cur.obs}</p>
-          <p className="labnote">Illustration — an original Desk scene drawing, labeled as illustration. Scene art is a teaching drawing, never a photograph of a real incident (§5).</p>
+          {/* LABEL CURE (CD ruling, Nov 14, 2026): the "teaching
+              drawing" line struck whole — the seated art is the
+              generated photographic re-make, and the face's label
+              tells that truth in the estate's standing Kling form
+              (the InspectionSceneRunner label: generated scenes,
+              labeled in-course as such). */}
+          <p className="labnote">Generated training scene — a generated ranch house, seated for training. Read what the frame shows; the key is built from the frame itself.</p>
           <button type="button" className="gbtn alt" onClick={() => setSide(null)}>Back to the walk ({visited.length}/4 sides)</button>
         </div>
       )}

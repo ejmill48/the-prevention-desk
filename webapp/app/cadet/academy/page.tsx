@@ -119,11 +119,6 @@ export default function CadetAcademyPage() {
           <Link href="/cadet">← Back to Fire/EMS Cadets</Link>
         </p>
       </section>
-    <section>
-      <div className="card">
-        <p className="crisis-num" style={{ fontSize: "1.15rem" }}><b>988 Suicide &amp; Crisis Lifeline</b> — call or text <b><a href="tel:988">988</a></b>, or chat at 988lifeline.org. Free, confidential, 24/7.</p>
-      </div>
-    </section>
 
     </>
   );

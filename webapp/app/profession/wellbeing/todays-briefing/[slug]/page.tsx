@@ -122,7 +122,7 @@ export default async function BriefingArticlePage(
         </article>
         <p style={{ marginTop: 16 }}>
           This corner is support and resources — not therapy, diagnosis, or medical
-          advice. In crisis: call or text <b>988</b>, or text <b>HOME to 741741</b>.
+          advice. In crisis, call or text <b>988</b> (Suicide &amp; Crisis Lifeline, US) — free, confidential, 24/7. You can also text <b>HOME to 741741</b> (Crisis Text Line).
         </p>
       </section>
     </>

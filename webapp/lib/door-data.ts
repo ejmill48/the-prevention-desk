@@ -19,8 +19,19 @@
  * configuration set — every door's configuration truth, every keyed
  * call, every failure-mode note, the anatomy leg's job descriptions —
  * is authored/GREY SME content and loads ONLY after Eric's accuracy
- * pass. It stands EMPTY below (scenes: [], items: []) behind a gate
- * carried as data. The FIXTURE set ships in this file: synthetic door
+ * pass. THE PASS CLEARED Nov 12, 2026 (passed as staged, no scene
+ * struck — the authored 31 starter questions, the Plate 1 key read
+ * (Q7) included), and the load seats the passed set: DOOR_SET.scenes
+ * POINTS AT the staged file's exports (lib/door-data-staged.ts) —
+ * the load is an import, so the passed bytes never move and never
+ * drift. The pointing is assembled in the serving assembler
+ * (lib/lab-lookup.ts), not in this file, for one mechanical reason:
+ * the staged scenes key their tool sets from this file's
+ * DOOR_TOOL_SETS at their own module init, so this file cannot
+ * import the staged file without a module cycle (the TIC load
+ * could point inside lib/tic-data.ts itself — its staged file
+ * imports types only). The gate record below carries the passed
+ * state as data. The FIXTURE set ships in this file: synthetic door
  * configurations authored as TEST DATA, whose reads and call verdicts
  * are known by construction (each fixture carries its own truth
  * table), used to verify the renderer, the player, and the scorers —
@@ -28,7 +39,9 @@
  * nothing and key to no teaching point.
  *
  * THE GATE LIST (Eric's, three live items — none settled by the
- * build): (1) GREY authored door doctrine (the authored set above);
+ * build): (1) GREY authored door doctrine (the authored set above —
+ * DISCHARGED by the accuracy pass, Nov 12, 2026; the set stands
+ * loaded);
  * (2) FE-2's line — the SOG-governs sentence; its wording was the
  * founder's to draw, and he drew it: adopted Oct 31, 2026 (Option 3
  * (Firmest), verbatim), it stands in the slot's data below
@@ -74,6 +87,18 @@ export interface DoorCallRead {
   note: string;
 }
 
+/** One read target pinned on a photographic plate's own pixels —
+ *  the seat of record from the QA-measured table (thousandths of
+ *  frame width/height from the plate's top-left). Adopted onto
+ *  this file at the load (Nov 12, 2026) from the staged file's
+ *  extension (lib/door-data-staged.ts), in the TIC Step 6 form. */
+export interface DoorPlatePin {
+  id: string;
+  label: string;
+  x: number;
+  y: number;
+}
+
 export interface DoorSceneDef {
   id: string;
   title: string;
@@ -95,6 +120,28 @@ export interface DoorSceneDef {
   callReads: Record<DoorMethod, DoorCallRead>;
   sourceLine: string;
   provenance: LabProvenance;
+  /** The photographic plate seat — adopted onto the def at the
+   *  load (Nov 12, 2026) from the staged extension
+   *  (lib/door-data-staged.ts's DoorStagedSceneDef, where the
+   *  three fields are required): the seated WebP's public path,
+   *  the custody PNG's sha256, and the QA-measured pin seats in
+   *  the plate's own frame. Optional on the def because the
+   *  fixture scenes carry no plate; every authored (staged)
+   *  scene carries all three. The plate elements the single-leaf
+   *  config has no field for stand in the record exactly where
+   *  the tranches key them — as these pins + the scene's trap +
+   *  its call notes — and no config field was invented for them
+   *  at the load: the closer (Plates 1, 3, 4 pins) · the vision
+   *  lite (Plate 4's pin) · the second locking point (Plate 4's
+   *  lever + thumbturn pin · Plate 5's deadbolt pin) · the
+   *  inactive leaf's flush bolts (Plate 3's head + foot pins;
+   *  no DoorSecurity member names them — "carriage-bolts" would
+   *  teach a wrong name) · the panic device's rim class (Plate
+   *  2: the config's lock keys "rim-mortise" as authored, its
+   *  bar + latch housing stand as pins). */
+  plateSrc?: string;
+  platePin?: string;
+  pins?: DoorPlatePin[];
 }
 
 /** The fixed tool-set list the CALL commits from (fixture form). */
@@ -171,7 +218,13 @@ export interface DoorSet {
   /** The accuracy gate, carried as data so the face prints its true
    *  state from the same source the build record cites. */
   gate: { step: number; state: "open" | "passed"; note: string };
-  /** AUTHORED scenes — EMPTY behind Eric's accuracy pass. */
+  /** AUTHORED scenes — the passed plate set, loaded Nov 12, 2026.
+   *  The serving assembler (lib/lab-lookup.ts) points this field
+   *  at lib/door-data-staged.ts's DOOR_STAGED_SCENES at its module
+   *  init — see this file's header for the module-cycle reason
+   *  the pointing cannot be a literal here. The literal below is
+   *  the pre-assembly state only; every serving consumer reads
+   *  the set through the assembler. */
   scenes: DoorSceneDef[];
   /** Fixture (test-data) scenes + anatomy the instrument is
    *  verified on. */
@@ -185,7 +238,7 @@ export interface DoorSet {
 const DOOR_PROVENANCE: LabProvenance = {
   authority: "NFPA 1010 (2024) §6.3.4 — force entry into a structure (requisite knowledge: door, window, and wall construction · operation of doors, windows, and locks · dangers of forcing entry). The requisite skills are hands-on and are not taught or scored here.",
   source: "IFSTA Essentials of Fire Fighting 8e, Ch. 10, Forcible Entry (p. 387) — tools pp. 391–405 · doors p. 406 · through-the-lock p. 419 · walls p. 428.",
-  closers: "Authored door configurations, keyed calls, and anatomy job lines stand GREY behind the founder's accuracy pass; fixture doors are test data and teach nothing.",
+  closers: "Authored door configurations, keyed calls, and anatomy job lines loaded after the founder's accuracy pass (Nov 12, 2026); fixture doors are test data and teach nothing.",
 };
 
 const FIXTURE_PROVENANCE: LabProvenance = {
@@ -402,14 +455,19 @@ export const DOOR_SET: DoorSet = {
   title: "Read the Door — Forcible-Entry Reading",
   pair: "NFPA 1010 §6.3.4",
   pairline: "Builds the reading the Firefighter I forcible-entry JPR tests hands-on — the read and the call here; the force itself is proven on props and acquired structures, not on a screen.",
-  brief: "A door whose configuration is never stated: file the read (swing · material · locks · added security), commit the method call and first move, then take the cutaway reveal and the coverage readout against the door's documented truth. Plus the tool-anatomy leg — name the irons' members and their jobs.",
+  brief: "A door whose configuration is never stated: file the read (swing · material · locks · added security), commit the method call and first move, then take the cutaway reveal and the coverage readout against the door's documented truth. Plus the tool-anatomy leg — name the irons' members and their jobs. Keyed to the Firefighter I JPR, NFPA 1010 (2024) §6.3.4.",
   domain: "Firefighter I — Forcible Entry (NFPA 1010 §6.3.4, requisite knowledge)",
   provenance: DOOR_PROVENANCE,
   gate: {
     step: 1,
-    state: "open",
-    note: "The authored door set — real configurations, their keyed calls, and the failure-mode notes — stands GREY behind the founder's accuracy pass (the shared (a)+(c) packet: one pinpoint set, one pass). Until it lands, the instrument verifies on fixture doors: synthetic test data whose reads are known by construction. Fixtures teach nothing, and no authored configuration serves as settled instruction before the pass. Two named items ride the same pass: FE-2's line (the SOG-governs sentence for the call screen — its wording is the founder's to draw, and the call screen carries a named placeholder for it, not an invented line) and FE-3's thesis bound (the packet's scope sentence, bounded at the same pass).",
+    state: "passed",
+    note: "The authored door set — real configurations, their keyed calls, and the failure-mode notes — passed the founder's accuracy pass (Nov 12, 2026; the shared (a)+(c) packet: one pinpoint set, one pass, the set passed as presented with no scene struck, the Plate 1 key read included) and stands loaded: five plate scenes · 31 starter questions · 28 pin seats of record. FE-2's line was drawn by the founder ahead of the pass (adopted Oct 31, 2026, verbatim) and stands in its slot below; FE-3's thesis bound rode the same pass.",
   },
+  /* The pre-assembly literal: the serving assembler
+   * (lib/lab-lookup.ts) points this field at
+   * lib/door-data-staged.ts's DOOR_STAGED_SCENES at its module
+   * init — the load. See the header for the module-cycle reason
+   * the pointing lives there and not here. */
   scenes: [],
   fixtures: {
     scenes: FIXTURE_SCENES,

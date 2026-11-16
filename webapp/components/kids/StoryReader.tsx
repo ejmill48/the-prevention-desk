@@ -9,6 +9,7 @@ import {
   STORY_TURN_SPOTS,
 } from "@/components/kids/KidsArt";
 import { STORIES, type KidsStory } from "@/lib/kids-stories";
+import KidsDoor from "@/components/kids/KidsDoor";
 
 /**
  * Story reader — Safety Stories (prompt Phase 2 card 8 + Phase 21
@@ -114,8 +115,7 @@ export default function StoryReader({ story }: { story: KidsStory }) {
         </div>
       </div>
 
-      <section className="kids-grownups" aria-label="For grown-ups: about this story">
-        <h2>For grown-ups</h2>
+      <KidsDoor className="kids-grownups" ariaLabel="For grown-ups: about this story" title="For grown-ups">
         <p>
           <b>What this story teaches:</b> {story.objectives}
         </p>
@@ -128,7 +128,7 @@ export default function StoryReader({ story }: { story: KidsStory }) {
           No audio track exists yet or is claimed; the Listen button
           reads the printed story with your device&apos;s own voice.
         </p>
-      </section>
+      </KidsDoor>
     </div>
   );
 }

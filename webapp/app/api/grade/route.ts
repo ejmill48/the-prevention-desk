@@ -1,6 +1,11 @@
 import { NextResponse } from "next/server";
 import { isCertSlug } from "@/lib/certs";
-import { gradeAttempt, gradeClassC1PretestAttempt, gradeDriverOperatorAttempt, gradeHazmatAttempt } from "@/lib/grading";
+import { gradeAcademyAttempt, gradeAttempt, gradeClassC1PretestAttempt, gradeDriverOperatorAttempt, gradeFi1EgressCheckAttempt, gradeHazmatAttempt, gradePackageAttempt, gradePretestAttempt } from "@/lib/grading";
+import { isPretestServedTrack, isPretestTrack } from "@/lib/pretest";
+import { packageById } from "@/lib/training-packages";
+import { academyBankPin, moduleById, modulesForAcademy } from "@/lib/academies";
+import { academyModuleState } from "@/lib/academy-types";
+import { listAcademyProgress, recordAcademyCompletion } from "@/lib/academy-progress.server";
 import { hasTrainingDivisionMembership } from "@/lib/entitlements";
 import { isHazmatDesk } from "@/lib/questions";
 import { entitlementsDegradedResponse, getServerAccess } from "@/lib/entitlements.server";
@@ -45,6 +50,58 @@ import type { AnswerInput, GradeResult } from "@/lib/types";
  * without the Training Division membership → 403. Grading
  * fences to the submitted draw inside the C-1 population
  * (lib/grading.ts gradeClassC1PretestAttempt).
+ * FI-I egress check mode (the "Measuring the Means of Egress"
+ * lesson's check, Nov 14, 2026) rides the same seam in the
+ * Class C-1 shape:
+ *        POST { mode: "fi1-egress-check",
+ *               answers: [{ questionId, chosen }] }
+ * The lesson face serves to a signed-in member, so the
+ * branch's access rule is the face's own: signed-out → 401.
+ * Grading fences to the submitted set inside the fi1 bank's
+ * 17-item egress cluster (lib/grading.ts
+ * gradeFi1EgressCheckAttempt).
+ * Cert-door pre-test mode (Pre-Test Step build, Nov 11, 2026)
+ * rides the same seam in the HazMat shape, one track field
+ * naming any banked track in lib/pretest.ts's table:
+ *        POST { mode: "pretest", track,
+ *               answers: [{ questionId, chosen }] }
+ * The spot stands on the desk face itself, so the branch's
+ * access rule is the face's own pattern — the member-free
+ * desks' rule: a signed-in member (signed-out → 401), and the
+ * track must stand SERVED in the table (a withheld door's
+ * pre-test refuses here exactly as its face withholds).
+ * Grading fences to the track's drawn ten
+ * (lib/grading.ts gradePretestAttempt).
+ * Training Library package mode (Package Machinery — Form 1
+ * build, Nov 11, 2026) rides the same seam in the pre-test
+ * shape, one packageId field naming a seated package in
+ * lib/training-packages.ts's registry:
+ *        POST { mode: "package", packageId,
+ *               answers: [{ questionId, chosen }] }
+ * The practice stands inside the package's lesson face, so
+ * the branch's access rule is the face's own: a signed-in
+ * member (signed-out → 401). Grading fences to the package's
+ * own fifteen (lib/grading.ts gradePackageAttempt), so keys
+ * return only for the items the member actually attempted —
+ * and the review teaches from the package's own stock, never
+ * its bank.
+ * Academy module check mode (Academy Seating Machinery build,
+ * Nov 12, 2026) rides the same seam in the package shape, one
+ * moduleId field naming a seated module in lib/academies.ts's
+ * registry:
+ *        POST { mode: "academy", moduleId,
+ *               answers: [{ questionId, chosen }] }
+ * The check stands inside the module's lesson face, behind the
+ * Academy's chain: the branch re-reads the member's completion
+ * record and refuses a LOCKED module here exactly as its face
+ * serves no check (403) — the face's gate is presentation, this
+ * is the fence. Grading fences to the module's roster
+ * (lib/grading.ts gradeAcademyAttempt). A completed attempt
+ * RECORDS the module's completion in academy_progress
+ * (migration 0072 — module ID · bank pin · learner) and the
+ * response carries `recorded` for what the write did: the face
+ * prints "recorded" only on a true return (the completeness
+ * rider's honesty rule).
  * The HazMat banks are member-free content with no products: the
  * branch's access rule is a signed-in member (signed-out → 401, the
  * inspection precedent), and grading fences to the submitted draw, so
@@ -72,7 +129,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
   }
 
-  const { cert, mode, answers, dwell, submissionId, scenarioId, desk } = (body ?? {}) as {
+  const { cert, mode, answers, dwell, submissionId, scenarioId, desk, track, packageId, moduleId } = (body ?? {}) as {
     cert?: unknown;
     mode?: unknown;
     answers?: unknown;
@@ -80,6 +137,9 @@ export async function POST(request: Request) {
     submissionId?: unknown;
     scenarioId?: unknown;
     desk?: unknown;
+    track?: unknown;
+    packageId?: unknown;
+    moduleId?: unknown;
   };
 
   /* HazMat practice branch (Q-4, Oct 29, 2026). Its own payload, its
@@ -186,6 +246,215 @@ export async function POST(request: Request) {
       .map((a) => sanitizeAnswerInput(a))
       .filter((a): a is AnswerInput => a !== null);
     return NextResponse.json(gradeClassC1PretestAttempt(clean));
+  }
+
+  /* FI-I egress check branch (the "Measuring the Means of
+   * Egress" lesson's check, Nov 14, 2026). The Class C-1
+   * branch's shape, with the lesson face's own access rule:
+   * the face serves to a signed-in member, so the grade does
+   * too — signed-out → 401. The check is the lesson's closing
+   * formative read, so the grade is returned, never recorded
+   * in the CertSlug-typed attempts store. Grading fences to
+   * the submitted set inside the bank's 17-item egress
+   * cluster, so keys return only for items the member
+   * actually attempted. */
+  if (mode === "fi1-egress-check") {
+    if (!Array.isArray(answers)) {
+      return NextResponse.json({ error: "answers must be an array." }, { status: 400 });
+    }
+    if (answers.length > 200) {
+      return NextResponse.json({ error: "Too many answers." }, { status: 400 });
+    }
+    const access = await getServerAccess();
+    if (!access.user) {
+      return NextResponse.json(
+        { error: "Measuring the Means of Egress is member content — sign in to run its check." },
+        { status: 401 },
+      );
+    }
+    const degraded = entitlementsDegradedResponse(access);
+    if (degraded) return degraded;
+    const clean = answers
+      .map((a) => sanitizeAnswerInput(a))
+      .filter((a): a is AnswerInput => a !== null);
+    return NextResponse.json(gradeFi1EgressCheckAttempt(clean));
+  }
+
+  /* Cert-door pre-test branch (Pre-Test Step build, Nov 11,
+   * 2026). The HazMat branch's shape, for the same reason: the
+   * spot stands on the desk face itself — no pre-test product
+   * or entitlement exists — and the attempts store is
+   * CertSlug-mode typed, so a pre-test grade is returned, never
+   * recorded there. The track names any row of
+   * lib/pretest.ts's table; its door state is the serving
+   * fence: a track whose door stands withheld (Fire Officer I,
+   * HazMat Technician) refuses here exactly as its face
+   * withholds, before any access read. Access: a signed-in
+   * member — signed-out → 401 (the HazMat precedent:
+   * member-only by construction). Grading fences to the
+   * track's drawn ten (lib/grading.ts gradePretestAttempt), so
+   * this route hands back keys only for the drawn items the
+   * member actually attempted — never the bank. */
+  if (mode === "pretest") {
+    if (typeof track !== "string" || !isPretestTrack(track)) {
+      return NextResponse.json({ error: "Unknown pre-test track." }, { status: 400 });
+    }
+    if (!isPretestServedTrack(track)) {
+      return NextResponse.json(
+        { error: "That pre-test opens with its desk." },
+        { status: 400 },
+      );
+    }
+    if (!Array.isArray(answers)) {
+      return NextResponse.json({ error: "answers must be an array." }, { status: 400 });
+    }
+    if (answers.length > 200) {
+      return NextResponse.json({ error: "Too many answers." }, { status: 400 });
+    }
+    const access = await getServerAccess();
+    if (!access.user) {
+      return NextResponse.json(
+        { error: "Pre-tests are for members — join free to take yours." },
+        { status: 401 },
+      );
+    }
+    const degraded = entitlementsDegradedResponse(access);
+    if (degraded) return degraded;
+    const clean = answers
+      .map((a) => sanitizeAnswerInput(a))
+      .filter((a): a is AnswerInput => a !== null);
+    return NextResponse.json(gradePretestAttempt(track, clean));
+  }
+
+  /* Training Library package branch (Package Machinery —
+   * Form 1 build, Nov 11, 2026). The pre-test branch's shape,
+   * for the same reason: Part 4 stands inside the package's
+   * lesson face — no package product or entitlement exists —
+   * and the attempts store is CertSlug-typed, so a package
+   * grade is returned, never recorded there. The packageId
+   * names a row of lib/training-packages.ts's registry; an
+   * unseated package refuses here exactly as its face does
+   * not exist, before any access read. Access: a signed-in
+   * member — signed-out → 401 (the HazMat precedent:
+   * member-only by construction). Grading fences to the
+   * package's own fifteen (lib/grading.ts
+   * gradePackageAttempt), so this route hands back keys only
+   * for the items the member actually attempted — never the
+   * package. */
+  if (mode === "package") {
+    if (typeof packageId !== "string" || !packageById(packageId)) {
+      return NextResponse.json({ error: "Unknown package." }, { status: 400 });
+    }
+    if (!Array.isArray(answers)) {
+      return NextResponse.json({ error: "answers must be an array." }, { status: 400 });
+    }
+    if (answers.length > 200) {
+      return NextResponse.json({ error: "Too many answers." }, { status: 400 });
+    }
+    const access = await getServerAccess();
+    if (!access.user) {
+      return NextResponse.json(
+        { error: "Package practice is for members — join free to work the package." },
+        { status: 401 },
+      );
+    }
+    const degraded = entitlementsDegradedResponse(access);
+    if (degraded) return degraded;
+    const clean = answers
+      .map((a) => sanitizeAnswerInput(a))
+      .filter((a): a is AnswerInput => a !== null);
+    return NextResponse.json(gradePackageAttempt(packageId, clean));
+  }
+
+  /* Academy module check branch (Academy Seating Machinery
+   * build, Nov 12, 2026). The package branch's shape, with the
+   * Academy's two extra limbs: the CHAIN (the branch re-reads
+   * the member's completion record and refuses a locked module
+   * — the face never serves its check, and the route does not
+   * grade it either) and the RECORD (a completed attempt writes
+   * the module's completion into academy_progress, migration
+   * 0072, and the response says whether the write landed).
+   * Access: a signed-in member — signed-out → 401 (the package
+   * precedent: the check stands inside a member face). */
+  if (mode === "academy") {
+    const mod = typeof moduleId === "string" ? moduleById(moduleId) : null;
+    if (!mod) {
+      return NextResponse.json({ error: "Unknown module." }, { status: 400 });
+    }
+    if (mod.check.length === 0) {
+      return NextResponse.json(
+        { error: "This module carries no check — it completes at its lesson's exit." },
+        { status: 400 },
+      );
+    }
+    if (!Array.isArray(answers)) {
+      return NextResponse.json({ error: "answers must be an array." }, { status: 400 });
+    }
+    if (answers.length > 200) {
+      return NextResponse.json({ error: "Too many answers." }, { status: 400 });
+    }
+    const access = await getServerAccess();
+    if (!access.user) {
+      return NextResponse.json(
+        { error: "Academy checks are for members — sign in to work the module." },
+        { status: 401 },
+      );
+    }
+    const degraded = entitlementsDegradedResponse(access);
+    if (degraded) return degraded;
+
+    let rows;
+    try {
+      rows = await listAcademyProgress(access.user.id, mod.academy);
+    } catch {
+      return NextResponse.json(
+        { error: "Your Academy record could not be read — nothing was graded or recorded. Try again." },
+        { status: 500 },
+      );
+    }
+    const ordered = modulesForAcademy(mod.academy);
+    const completed = new Set(rows.map((r) => r.moduleId));
+    if (academyModuleState(ordered, mod, completed) === "locked") {
+      const gate = ordered.find((m) => m.number < mod.number && !completed.has(m.id));
+      return NextResponse.json(
+        {
+          error: gate
+            ? `Module T-${mod.number} opens when Module T-${gate.number} stands complete on your Academy record.`
+            : `Module T-${mod.number} is not open on your Academy record yet.`,
+        },
+        { status: 403 },
+      );
+    }
+
+    const clean = answers
+      .map((a) => sanitizeAnswerInput(a))
+      .filter((a): a is AnswerInput => a !== null);
+    const result = gradeAcademyAttempt(mod.id, clean);
+
+    /* D1: a completed attempt records the module's completion —
+     * no score gate; the band reads the score, it does not gate
+     * the record. A run that graded nothing (an empty or wholly
+     * foreign submission) records nothing. The write's failure
+     * is reported, never smoothed: the grade stands, `recorded`
+     * says false, and the face names it. */
+    let recorded = false;
+    if (result.total > 0) {
+      try {
+        await recordAcademyCompletion({
+          userId: access.user.id,
+          academy: mod.academy,
+          moduleId: mod.id,
+          score: result.pct,
+          band: result.band,
+          lessonOnly: false,
+          bankPin: academyBankPin(mod.academy),
+        });
+        recorded = true;
+      } catch {
+        recorded = false;
+      }
+    }
+    return NextResponse.json({ ...result, recorded });
   }
 
   if (typeof cert !== "string" || !isCertSlug(cert)) {

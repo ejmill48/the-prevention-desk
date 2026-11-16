@@ -89,7 +89,10 @@ async function LabGate({ params }: { params: Promise<{ activity: string }> }) {
    * door restores by deleting the LAUNCH_HIDDEN_LAB entry when its
    * serving composition carries it. The Call's listing is the same
    * posture (stock SME-passed whole, Entry 4988) — its branch of
-   * the face below names its own unit. */
+   * the face below names its own unit. Read the Door's and Reading
+   * Smoke's listings (Nov 11, 2026, GATE IN THE FOLD) are the other
+   * kind: fixture-only sets under Eric's completeness condition —
+   * no pass stands behind them, and their branches below say so. */
   if (LAUNCH_HIDDEN_LAB.has(activity)) {
     return (
       <>
@@ -101,35 +104,28 @@ async function LabGate({ params }: { params: Promise<{ activity: string }> }) {
         </nav>
         <p className="qotd-domain">Training Lab</p>
         <h1 style={{ fontSize: "2rem", margin: "8px 0 10px" }}>{title}</h1>
-        <p className="lede">{blurb}</p>
-        <p className="pairline">{pairline}</p>
+        {found.kind !== "smoke" && <p className="lede">{blurb}</p>}
+        {found.kind !== "smoke" && <p className="pairline">{pairline}</p>}
         <p style={{ maxWidth: 720, color: "var(--slate)" }}>
-          <strong>Built, and passed as designed.</strong>{" "}
-          {found.kind === "occupancy" ? (
+          {found.kind === "door" ? (
             <>
-              The Occupancy, Worked stands built in the Lab at Level 1 — one room,
-              one visit, the five sources, the budget, the ranking — and its first
-              scene opens when its finding pool completes the Desk&apos;s accuracy
-              pass and its serving release carries it, because the Desk ships
-              finished rooms, not placeholders. Until then this face, not a play
-              button, is its honest state.
+              <strong>Still completing — its authored stock is in authoring.</strong>{" "}
+              Read the Door stands built in the Lab — the frame, the anatomy
+              trainer, and the call — but its authored scenes are still in
+              authoring: what stands in the set today is test fixtures, and
+              fixtures are not teaching content, so the door does not open
+              on them. It opens when the authored stock loads and the scene
+              chain passes it — the fact grade, the play-through, and
+              Eric&apos;s sight — because the Desk ships finished rooms,
+              not placeholders. Until then this face, not a play button,
+              is its honest state.
             </>
-          ) : found.kind === "call" ? (
-            <>
-              The Call has completed the Desk&apos;s accuracy pass — its
-              first stock of six calls stands built in the Lab, passed
-              whole — and its door opens when its serving release carries
-              it, because the Desk ships finished rooms, not placeholders.
-              Until then this face, not a play button, is its honest state.
-            </>
+          ) : found.kind === "smoke" ? (
+            <strong>Still completing — opens when its authored stock loads.</strong>
+          ) : found.kind === "occupancy" ? (
+            <strong>Built and passed — opens when its finding pool completes the Desk&apos;s accuracy pass and its serving release carries it.</strong>
           ) : (
-            <>
-              The Assessment Interview has completed the Desk&apos;s accuracy
-              pass and stands built in the Lab — its door opens when its
-              serving release carries it, because the Desk ships finished
-              rooms, not placeholders. Until then this face, not a play
-              button, is its honest state.
-            </>
+            <strong>Built and passed — opens when its serving release carries it.</strong>
           )}
         </p>
         <DoorRow
@@ -139,10 +135,15 @@ async function LabGate({ params }: { params: Promise<{ activity: string }> }) {
                 { href: "/lab", label: "Back to the Training Lab" },
                 { href: "/cert/fi1", label: "The Fire Inspector I desk" },
               ]
-            : [
-                { href: "/lab", label: "Back to the Training Lab" },
-                { href: "/cert/emt", label: "The EMT desk" },
-              ]}
+            : found.kind === "door" || found.kind === "smoke"
+              ? [
+                  { href: "/lab", label: "Back to the Training Lab" },
+                  { href: "/cert/ff1", label: "The Firefighter I desk" },
+                ]
+              : [
+                  { href: "/lab", label: "Back to the Training Lab" },
+                  { href: "/cert/emt", label: "The EMT desk" },
+                ]}
         />
       </>
     );
@@ -213,8 +214,8 @@ async function LabGate({ params }: { params: Promise<{ activity: string }> }) {
       </nav>
       <p className="qotd-domain">Training Lab</p>
       <h1 style={{ fontSize: "2rem", margin: "8px 0 10px" }}>{title}</h1>
-      <p className="lede">{blurb}</p>
-      <p className="pairline">{pairline}</p>
+      {found.kind !== "smoke" && <p className="lede">{blurb}</p>}
+      {found.kind !== "smoke" && <p className="pairline">{pairline}</p>}
       {found.kind === "pack" && found.data.kind === "label" && <LabLabeling pack={found.data} />}
       {found.kind === "pack" && found.data.id === "ladder" && <LabRookieRuns />}
       {found.kind === "pack" && found.data.jobskillsline && <p className="pairline">{found.data.jobskillsline}</p>}

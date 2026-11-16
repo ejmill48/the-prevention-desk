@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import WellbeingTabs from "@/components/WellbeingTabs";
+import WellbeingDoorSync from "@/components/WellbeingDoorSync";
 
 /**
  * W1 — Briefing home, re-composed to the Phase 2 architecture
@@ -60,12 +61,13 @@ export default function WellbeingPage() {
         <Link href="/profession/wellbeing">Mental Health Debriefing</Link> › <span aria-current="page">Overview</span></p>
       </nav>
       <WellbeingTabs />
+      <WellbeingDoorSync />
       <section>
         <h1 style={{ fontSize: "2.6rem", marginBottom: 10 }}>💚 Mental Health Debriefing</h1>
         <p style={{ fontSize: "1.2rem", color: "var(--slate)", marginTop: 0 }}>
           <i>Strong Enough to Serve. Supported Enough to Thrive.</i>
         </p>
-        <p className="lede" dangerouslySetInnerHTML={{ __html: "<b>This corner is support and resources, gathered for first responders and the people who love them. It isn’t therapy, diagnosis, or medical advice, and it doesn’t replace any of them. If you are in crisis, call or text <b>988</b> (Suicide &amp; Crisis Lifeline, US) or text <b>HOME to 741741</b> (Crisis Text Line) — free, confidential, 24/7.</b>" }} />
+        <p className="lede" dangerouslySetInnerHTML={{ __html: "<b>This corner is support and resources, gathered for first responders and the people who love them. It isn’t therapy, diagnosis, or medical advice, and it doesn’t replace any of them. In crisis, call or text <b>988</b> (Suicide &amp; Crisis Lifeline, US) — free, confidential, 24/7. You can also text <b>HOME to 741741</b> (Crisis Text Line).</b>" }} />
         <p>
           What this corner is: a quiet, gathered shelf — the real resources, the real
           phone numbers, in one place, kept current. What it isn&apos;t: counseling. The Desk doesn&apos;t counsel anyone through
@@ -84,7 +86,7 @@ export default function WellbeingPage() {
               911 · 988 · Crisis Text Line — lives on this face,
               one tap behind the homepage's Debriefing door. */}
           <p className="crisis-num" style={{ fontSize: "1.15rem" }}><b>If someone is in immediate danger, call <a href="tel:911">911</a> first.</b></p>
-          <p className="crisis-num" style={{ fontSize: "1.15rem" }}><b>988 Suicide &amp; Crisis Lifeline</b> — call or text <b><a href="tel:988">988</a></b>, or chat at 988lifeline.org. Free, confidential, 24/7.</p>
+          <p className="crisis-num" style={{ fontSize: "1.15rem" }}>In crisis, call or text <a href="tel:988"><b>988</b></a> (Suicide &amp; Crisis Lifeline, US) — free, confidential, 24/7.</p>
           <p className="crisis-num" style={{ fontSize: "1.15rem" }}><b>Crisis Text Line</b> — text <b><a href="sms:741741">HOME to 741741</a></b> to reach a live, trained counselor. Free, confidential, 24/7.</p>
           <p className="crisis-num" style={{ fontSize: "1.15rem" }}><b>Veterans Crisis Line</b> — dial <b><a href="tel:988">988</a> then press 1</b>, text <b><a href="sms:838255">838255</a></b>, or chat at veteranscrisisline.net. You don&apos;t need to be enrolled in VA care.</p>
         </article>
@@ -98,14 +100,23 @@ export default function WellbeingPage() {
           Crisis Text Line's third printing retired with the shelf;
           the lede fence and the crisis card stand. */}
       <section style={{ paddingTop: 0 }}>
-        <h2>Who this is for</h2>
-        <p>
-          Firefighters. EMTs and paramedics. Inspectors and everyone in prevention. Candidates
-          carrying the pressure of the process. Dispatchers, who hear it all and are rarely
-          asked. And the families — spouses, partners, parents, kids — who carry this
-          job home with the people they love. If you found this page, it is for you; nobody
-          checks a credential at this door.
-        </p>
+        <details className="roomdoor wbdoor" name="wb-hub">
+          <summary>
+            <h2 style={{ margin: 0 }}>Who this is for</h2>
+            <span className="roomdoor-chevron" aria-hidden="true">
+              ↓
+            </span>
+          </summary>
+          <div className="roomdoor-body">
+            <p>
+              Firefighters. EMTs and paramedics. Inspectors and everyone in prevention. Candidates
+              carrying the pressure of the process. Dispatchers, who hear it all and are rarely
+              asked. And the families — spouses, partners, parents, kids — who carry this
+              job home with the people they love. If you found this page, it is for you; nobody
+              checks a credential at this door.
+            </p>
+          </div>
+        </details>
       </section>
       <section style={{ paddingTop: 0 }}>
         <h2>In this corner</h2>
@@ -141,20 +152,30 @@ export default function WellbeingPage() {
         </div>
         <h3>Write to the Desk</h3>
         <div className="cards">
-          <article className="card"><h3>✉️ Write to the Desk</h3><p>And one more door, for the weight that isn&apos;t a crisis: if it&apos;s the process — the exam, the wait, the money, the pressure of carrying this — you can write to us at HereToHelp@thepreventiondesk.com. People from this work read it and answer. It is not a crisis line and it isn&apos;t monitored around the clock — if you are in crisis, call or text 988 first, always.</p></article>
+          <article className="card"><h3>✉️ Write to the Desk</h3><p>And one more door, for the weight that isn&apos;t a crisis: if it&apos;s the process — the exam, the wait, the money, the pressure of carrying this — you can write to us at HereToHelp@thepreventiondesk.com. People from this work read it and answer. It is not a crisis line and it isn&apos;t monitored around the clock. If you are in crisis, use the crisis line on this page — this desk is email, and email waits.</p></article>
         </div>
       
-        <p>
-          Not in crisis, but not okay? Most support for people in this work runs through{" "}
-          <b>peer support</b> (trained people from the job, in your corner informally) and your
-          department&apos;s or employer&apos;s <b>EAP</b> (Employee Assistance Program —
-          free, confidential counseling sessions for you and your household). Both are
-          explained on the{" "}
-          <Link href="/profession/wellbeing/support-systems">Support Systems</Link> page,
-          with the national organizations behind them listed in the{" "}
-          <Link href="/profession/wellbeing/resources">Resource Directory</Link>.
-        </p>
-        <p dangerouslySetInnerHTML={{ __html: "This corner is support and resources — not therapy, diagnosis, or medical advice. In crisis: call or text <b>988</b>, or text <b>HOME to 741741</b>." }} />
+        <details className="roomdoor wbdoor" name="wb-hub">
+          <summary>
+            <h2 style={{ margin: 0 }}>Not in crisis, but not okay?</h2>
+            <span className="roomdoor-chevron" aria-hidden="true">
+              ↓
+            </span>
+          </summary>
+          <div className="roomdoor-body">
+            <p>
+              Not in crisis, but not okay? Most support for people in this work runs through{" "}
+              <b>peer support</b> (trained people from the job, in your corner informally) and your
+              department&apos;s or employer&apos;s <b>EAP</b> (Employee Assistance Program —
+              free, confidential counseling sessions for you and your household). Both are
+              explained on the{" "}
+              <Link href="/profession/wellbeing/support-systems">Support Systems</Link> page,
+              with the national organizations behind them listed in the{" "}
+              <Link href="/profession/wellbeing/resources">Resource Directory</Link>.
+            </p>
+          </div>
+        </details>
+        <p dangerouslySetInnerHTML={{ __html: "This corner is support and resources — not therapy, diagnosis, or medical advice. In crisis, call or text <b>988</b> (Suicide &amp; Crisis Lifeline, US) — free, confidential, 24/7. You can also text <b>HOME to 741741</b> (Crisis Text Line)." }} />
       </section>
     </>
   );

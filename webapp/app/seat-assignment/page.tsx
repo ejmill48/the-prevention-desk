@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import RefundShortForm from "@/components/RefundShortForm";
 
 /**
  * How crew seats are assigned (CP-6) — the post-purchase seat mechanics
@@ -33,7 +32,12 @@ export const metadata: Metadata = {
 
 export default function SeatAssignmentPage() {
   return (
-    <section>
+    /* Estate Conform Wave 2 (Nov 15, 2026): the commerce scope
+       (.cmr in globals.css) — dress only: the sequence, the
+       field list, and every figure stand exactly as built. The
+       face's two mid-face heads stand outside any sub-section,
+       so they carry the band themselves. */
+    <section className="cmr">
       <nav aria-label="Breadcrumb">
         <p style={{ color: "var(--slate)", fontSize: ".9rem" }}>
           {/* DEPARTMENTS DOORS CONFORM (pair settlement, Oct 30,
@@ -65,7 +69,7 @@ export default function SeatAssignmentPage() {
         </p>
       </div>
 
-      <h2 style={{ margin: "26px 0 14px" }}>Step by step</h2>
+      <h2 className="cmr-band" style={{ margin: "26px 0 14px" }}>Step by step</h2>
       <div className="cards" style={{ marginBottom: 8 }}>
         <article className="card">
           <span className="status">Step 1</span>
@@ -114,7 +118,7 @@ export default function SeatAssignmentPage() {
         </article>
       </div>
 
-      <h2 style={{ margin: "26px 0 14px" }}>What you see</h2>
+      <h2 className="cmr-band" style={{ margin: "26px 0 14px" }}>What you see</h2>
       <p style={{ maxWidth: 680, marginBottom: 14 }}>
         The activation confirmation when your roster goes live, and a{" "}
         <b>cohort progress report</b> — weekly, and on request. The report is a dated
@@ -171,7 +175,6 @@ export default function SeatAssignmentPage() {
 
       <div className="card" style={{ marginBottom: 20 }}>
         <h3>Unused seats and refunds</h3>
-        <RefundShortForm />
       </div>
 
       <p style={{ color: "var(--slate)" }}>

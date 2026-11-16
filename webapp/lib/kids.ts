@@ -167,7 +167,7 @@ export const SPOT_HAZARD_META = {
     "Recognize common household fire hazards in cartoon rooms and practice the one safe response: tell a trusted adult.",
   version: "dev-0.2 (Oct 23, 2026) — all five rooms built",
   reviewStatus:
-    "Dev build. Teaching lines drawn from the packet's canon-verified set; Eric's accuracy pass (Gate Block G) still gates publication.",
+    "Teaching lines drawn from the packet's canon-verified set.",
   instructions:
     "Look around each room. Tap or click anything that could hurt someone or start a fire. When you find them all, the room is checked!",
 };
@@ -411,6 +411,116 @@ export const SPOT_HAZARD_ROOMS: KidsRoom[] = [
         name: "The class plant",
         note: "The plant sits on the windowsill getting sunshine. It is a decoration, not a hazard. Good checking!",
         spot: { x: 80, y: 36, w: 7, h: 14 },
+      },
+    ],
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Game 5 — Junior Fire Inspector: its own inspection rooms (NF-5)     */
+/*                                                                     */
+/* Junior works Ember's checklist in the same two venue frames (a      */
+/* home kitchen, a classroom) but inspects its OWN rooms: every        */
+/* hazard is a state an inspector verifies, authored for this game     */
+/* alone (Division's NF-5 cure content, Nov 13, 2026). No hazard,      */
+/* name, explanation, or canon line repeats any Spot room, and         */
+/* SPOT_HAZARD_ROOMS above is never imported by the Junior face.       */
+/* ------------------------------------------------------------------ */
+
+export const JUNIOR_INSPECTOR_ROOMS: KidsRoom[] = [
+  {
+    id: "kitchen",
+    name: "A Home Kitchen",
+    intro: "Ember's first stop is a family's kitchen. Work the checklist — check each thing the way an inspector would.",
+    hazards: [
+      {
+        id: "junior-kitchen-handles",
+        name: "Pot handles sticking out over the edge",
+        explanation:
+          "The pot handles stick out past the stove's edge, where a sleeve or a small hand could bump them and spill hot food. Inspectors check that handles are turned in, toward the back of the stove.",
+        action: TELL_A_GROWN_UP,
+        spot: { x: 38, y: 52, w: 20, h: 18 },
+        canon: "NFPA cooking safety — turn pot and pan handles inward, away from the stove's edge.",
+      },
+      {
+        id: "junior-kitchen-strip",
+        name: "A power strip plugged into another power strip",
+        explanation:
+          "One strip is plugged into the other, chain-style, with lots of plugs crowded in. Strips are made to plug straight into the wall — chaining them can overload them and start a fire.",
+        action: TELL_A_GROWN_UP,
+        spot: { x: 68, y: 66, w: 14, h: 16 },
+        canon: "NFPA electrical safety — power strips plug directly into wall outlets, never into each other.",
+      },
+      {
+        id: "junior-kitchen-alarm",
+        name: "The smoke alarm's cover is open and its battery is out",
+        explanation:
+          "This smoke alarm can't watch over the kitchen — its battery is sitting beside it. An alarm only protects a home when it is whole, closed, and powered.",
+        action: "Tell a grown-up right away: “The smoke alarm needs its battery.” The grown-up will put it back and test the alarm.",
+        spot: { x: 12, y: 4, w: 10, h: 13 },
+        canon: "NFPA smoke alarm safety — alarms need working batteries; a disabled alarm protects no one.",
+      },
+    ],
+    decoys: [
+      {
+        id: "junior-kitchen-extinguisher",
+        name: "The fire extinguisher",
+        note: "Good checking! The extinguisher stands by the door, easy to reach, with nothing piled in front of it. That is where it belongs.",
+        spot: { x: 84, y: 58, w: 9, h: 24 },
+      },
+      {
+        id: "junior-kitchen-timer",
+        name: "The stove timer",
+        note: "Good looking! The timer is set while food cooks — a cook who uses a timer never forgets what's on the stove.",
+        spot: { x: 52, y: 44, w: 9, h: 10 },
+      },
+    ],
+  },
+  {
+    id: "classroom",
+    name: "A Classroom",
+    intro: "Next, a classroom. Same checklist habit: check each thing carefully, and tell the grown-up in charge.",
+    hazards: [
+      {
+        id: "junior-classroom-sign",
+        name: "The exit sign over the door is dark",
+        explanation:
+          "The sign that shows the way out is not lit. In smoke or darkness, a lit exit sign is how everyone finds the door. Inspectors check that every exit sign glows.",
+        action: TELL_A_GROWN_UP,
+        spot: { x: 84, y: 8, w: 13, h: 12 },
+        canon: "NFPA life safety — exit signs stay lit so the way out is always visible.",
+      },
+      {
+        id: "junior-classroom-plugs",
+        name: "Too many plugs in one strip at the teacher's desk",
+        explanation:
+          "The desk's strip is crowded — a heater, a charger, and more all in one strip. Too many plugs in one strip can overload it. Big heaters belong straight in the wall.",
+        action: TELL_A_GROWN_UP,
+        spot: { x: 30, y: 64, w: 16, h: 14 },
+        canon: "NFPA electrical safety — do not overload power strips; heaters plug directly into wall outlets.",
+      },
+      {
+        id: "junior-classroom-extinguisher",
+        name: "A book cart parked in front of the fire extinguisher",
+        explanation:
+          "The extinguisher is behind the book cart, where nobody could grab it fast. Extinguishers are checked on every inspection: they must be visible, and the way to them must be clear.",
+        action: TELL_A_GROWN_UP,
+        spot: { x: 58, y: 58, w: 16, h: 26 },
+        canon: "NFPA fire extinguisher safety — keep extinguishers visible and the path to them clear.",
+      },
+    ],
+    decoys: [
+      {
+        id: "junior-classroom-map",
+        name: "The fire drill map by the door",
+        note: "Good checking! The map hangs right by the door, showing the class its way out. That is exactly where it belongs.",
+        spot: { x: 76, y: 30, w: 9, h: 16 },
+      },
+      {
+        id: "junior-classroom-sprinkler",
+        name: "The sprinkler in the ceiling",
+        note: "Good looking! Nothing hangs on the sprinkler and nothing is stacked under it. Sprinklers need clear space to do their job.",
+        spot: { x: 46, y: 3, w: 8, h: 11 },
       },
     ],
   },

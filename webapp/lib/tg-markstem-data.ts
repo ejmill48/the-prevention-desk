@@ -59,9 +59,9 @@ export const TG_MARKSTEM_DATA: TgMarkStemData = {
      "domain": "General Provisions for Fire Safety",
      "stem": "The tag on a portable fire extinguisher shows no entries for the past eight months. Beyond the annual maintenance performed by a service company, extinguishers must receive a visual inspection at intervals of not more than:",
      "options": [
-      "6 months",
-      "1 week",
-      "5 years",
+      "6 months (semiannually)",
+      "1 week (7 days)",
+      "5 years (60 months)",
       "31 days (monthly)"
      ],
      "answerIndex": 3,
@@ -97,7 +97,7 @@ export const TG_MARKSTEM_DATA: TgMarkStemData = {
      ],
      "answerIndex": 3,
      "explanation": "The frequencies step with fuel load: solid-fuel cooking monthly, high-volume operations quarterly, moderate-volume semiannually, and low-volume annually. Grease accumulation in the duct — not the hood's appearance — is what the inspection interval controls.",
-     "citation": "2021 IFC Table 606.3.1",
+     "citation": "2021 IFC Table 606.3.3.1",
      "keyMarks": [
       {
        "start": 23,
@@ -352,9 +352,9 @@ export const TG_MARKSTEM_DATA: TgMarkStemData = {
      "domain": "Primary Assessment",
      "stem": "A 7-year-old was struck by a car while riding a bicycle. She is anxious and crying. Her skin is pale, cool, and mottled; her pulse is 138 and weak; respirations are 30; capillary refill is 3 seconds. Her blood pressure is 96/58. She is most likely:",
      "options": [
-      "In decompensated shock, because her blood pressure is low for her age",
-      "Not in shock, because children do not develop shock from bleeding",
-      "Having an anxiety attack that will resolve on its own",
+      "In decompensated shock, because her blood pressure of 96/58 is low for a 7-year-old and proves compensation has failed",
+      "Not in shock at all, because children do not develop shock from bleeding the way adults with the same injuries do",
+      "Having an anxiety attack brought on by the crash and the pain, which will resolve on its own — once she calms down, is reassured, and the pain eases",
       "In compensated shock — her body is maintaining blood pressure at the cost of everything else"
      ],
      "answerIndex": 3,
@@ -389,10 +389,10 @@ export const TG_MARKSTEM_DATA: TgMarkStemData = {
      "domain": "Primary Assessment",
      "stem": "A snowmobiler was pulled from a frozen lake after roughly 20 minutes in the water. He is unresponsive, apneic, and pulseless, with a body temperature too low for your thermometer to read. Regarding resuscitation, you should:",
      "options": [
-      "Withhold CPR — a core temperature this low is incompatible with life",
+      "Withhold CPR — a core temperature this low is incompatible with life, and resuscitation would only prolong the inevitable",
       "Handle him very gently, begin CPR, and transport — hypothermic patients have survived prolonged arrest with good outcomes",
-      "Rub his arms and legs vigorously to restore circulation before starting CPR",
-      "Give him hot coffee by mouth once he is in the ambulance"
+      "Rub his arms and legs vigorously to restore circulation and warm his core before starting CPR, so compressions can work",
+      "Give him hot coffee by mouth once he is in the ambulance, since internal warming is the fastest way to revive him"
      ],
      "answerIndex": 1,
      "explanation": "Profound hypothermia protects the brain while it stops the heart — the origin of the saying that a patient \"isn't dead until he's warm and dead.\" Gentle handling matters because a cold heart is irritable and rough movement can trigger a fatal rhythm. Nothing by mouth for an unresponsive patient, ever.",
@@ -426,10 +426,10 @@ export const TG_MARKSTEM_DATA: TgMarkStemData = {
      "domain": "Secondary Assessment",
      "stem": "A 26-year-old woman reports sudden, severe pain low on the left side of her abdomen. Her last menstrual period was 8 weeks ago. She is pale and sweaty with a pulse of 118 and a blood pressure of 100/64. This presentation most suggests:",
      "options": [
-      "A kidney stone",
-      "Appendicitis",
+      "A kidney stone passing down the ureter, causing the one-sided pain and the stress response behind her fast pulse",
+      "Appendicitis, with inflammation of the appendix producing the sudden severe lower abdominal pain she describes",
       "A ruptured ectopic pregnancy with internal bleeding",
-      "A urinary tract infection"
+      "A urinary tract infection that has spread upward from the bladder to involve the kidney on the left side"
      ],
      "answerIndex": 2,
      "explanation": "Missed period plus sudden one-sided pelvic/abdominal pain plus signs of shock in a woman of childbearing age is ruptured ectopic pregnancy until proven otherwise — the bleeding is internal and can be life-threatening. Treat for shock, keep her NPO, and transport rapidly to a surgical-capable facility.",
@@ -500,10 +500,10 @@ export const TG_MARKSTEM_DATA: TgMarkStemData = {
      "domain": "Patient Treatment & Transport",
      "stem": "A 5-month-old has had vomiting and diarrhea for two days. She has not had a wet diaper in about 12 hours, her fontanelle looks sunken, her mouth is dry, and she is listless. Your assessment and care should be to:",
      "options": [
-      "Give her oral rehydration solution by bottle and have the parents reassess at home",
-      "Delay transport to obtain a complete feeding history first",
+      "Give her oral rehydration solution by bottle at the parents' home (small, frequent sips) and have the parents reassess her there in a few hours before deciding about the hospital",
+      "Delay transport until you have obtained a complete feeding history — every feeding, every diaper, for two days — since the history determines how serious this dehydration is",
       "Recognize serious dehydration in an infant — support airway and breathing, keep her warm, and transport rapidly (requesting ALS per protocol)",
-      "Give oral glucose gel, since irritability and listlessness mean hypoglycemia"
+      "Give oral glucose gel along her gum line, since irritability and listlessness in an infant mean hypoglycemia until proven otherwise"
      ],
      "answerIndex": 2,
      "explanation": "Infants dehydrate fast and compensate poorly: no wet diapers for half a day, a sunken fontanelle, dry mucous membranes, and listlessness is a serious volume problem in a 15-pound patient. The EMT interventions are recognition, ABCs, warmth, and speed — she needs hospital fluids, and an ALS intercept if your system offers one. Oral fluids at home (A) undertreats a listless infant who may not protect her airway, a feeding history (B) can be gathered en route, and glucose (D) treats a diagnosis the stem never made.",
@@ -574,10 +574,10 @@ export const TG_MARKSTEM_DATA: TgMarkStemData = {
      "domain": "Primary Assessment",
      "stem": "Bystanders tell you a man's seizure has been going continuously for about 7 minutes. He is still convulsing when you arrive. Your priorities are to:",
      "options": [
-      "Insert a bite block or oral airway between his teeth so he does not swallow his tongue",
-      "Have bystanders help hold his limbs still until the convulsion stops",
+      "Insert a bite block or an oral airway between his teeth at once — wedging his jaw open if you must — so he does not swallow his tongue during the convulsion",
+      "Have the bystanders help you hold his arms and legs still until the convulsion stops on its own, pinning him flat so he cannot hurt himself or anyone else nearby",
       "Protect him from injury, manage his airway and oxygenation, suction as needed, check glucose, note the duration, and transport rapidly — a seizure past 5 minutes is status epilepticus",
-      "Wait beside him until the seizure stops on its own before doing anything, however long it takes"
+      "Wait beside him until the seizure stops on its own before doing anything, however long it takes — seizures burn themselves out if you simply give them time"
      ],
      "answerIndex": 2,
      "explanation": "Five minutes of continuous convulsing is the working definition of status epilepticus — a true emergency of oxygen consumption, acidosis, and rising temperature — so care is active during the seizure: protect from injury, position and suction the airway, oxygenate, check glucose, and move toward a hospital (C). Nothing goes between the teeth (A) — the tongue cannot be swallowed, but teeth and airways break; limbs are protected, never pinned (B); and \"wait it out\" (D) is precisely the delay that makes status dangerous.",
@@ -605,10 +605,10 @@ export const TG_MARKSTEM_DATA: TgMarkStemData = {
      "domain": "Patient Treatment & Transport",
      "stem": "A woman delivered a baby at home 10 minutes ago. She is now bleeding heavily from the vagina, and when you palpate her abdomen her fundus (top of the uterus) feels soft and boggy rather than firm. You should:",
      "options": [
-      "Pack the vagina tightly with towels to stop the bleeding",
+      "Pack the vagina tightly with towels (and gauze, and anything absorbent at hand) to stop the bleeding at its source before you begin transport",
       "Massage the fundus until it firms up, keep the baby skin-to-skin (nursing helps the uterus contract), and transport rapidly",
-      "Have her stand and walk around to help the placenta deliver",
-      "Delay transport until the placenta delivers on scene, however long it takes"
+      "Have her stand up and walk around the room to help the placenta deliver, since delivery will slow the bleeding",
+      "Delay transport at the home until the placenta delivers on scene, however long that takes, then reassess her bleeding"
      ],
      "answerIndex": 1,
      "explanation": "Postpartum hemorrhage is usually a tone problem: a soft, boggy uterus is a relaxed muscle that cannot clamp its own vessels, and fundal massage (B) mechanically stimulates it to contract and firm — nursing the baby helps the same way, releasing the mother's own oxytocin. Packing the vagina (A) hides the bleeding without stopping it and injures tissue; standing and walking (C) spends blood pressure she is losing; and waiting on the placenta (D) parks a hemorrhaging patient at home — it delivers en route if it delivers at all.",
@@ -634,6 +634,264 @@ export const TG_MARKSTEM_DATA: TgMarkStemData = {
       }
      ],
      "pass": "pending-eric"
+    }
+   ]
+  },
+  {
+   "id": "field-set",
+   "desk": "field",
+   "name": "Field Set — FF-I + EMT (Set 3)",
+   "pass": "passed",
+   "items": [
+    {
+     "id": "ff1-039",
+     "bank": "ff1",
+     "cert": "ff1",
+     "domain": "Area 4 — PPE & SCBA",
+     "stem": "The structural firefighting protective ensemble includes all of the following EXCEPT:",
+     "options": [
+      "A standard-issue dust mask in place of respiratory protection",
+      "A personal alert safety system (PASS) device",
+      "Helmet with eye protection",
+      "Protective hood, coat, and pants with thermal and moisture barriers"
+     ],
+     "answerIndex": 0,
+     "explanation": "The ensemble is a system: helmet, hood, coat, pants, boots, gloves, SCBA, and PASS. A dust mask filters particles and provides zero protection against the gases and oxygen-deficient atmosphere of a structure fire — respiratory protection at Firefighter I means the SCBA, every time the atmosphere is or may be hazardous.",
+     "citation": "NFPA 1010 §6.3 (personal protective equipment)",
+     "keyMarks": [
+      {
+       "start": 78,
+       "end": 84,
+       "text": "EXCEPT",
+       "why": "the negative stem: three options belong to the ensemble; the mark tells the student to hunt the one that does not."
+      }
+     ],
+     "pass": "passed"
+    },
+    {
+     "id": "ff1-044",
+     "bank": "ff1",
+     "cert": "ff1",
+     "domain": "Area 4 — PPE & SCBA",
+     "stem": "During the pre-use SCBA inspection, the firefighter verifies all of the following EXCEPT:",
+     "options": [
+      "The cylinder is fully charged and the remote/console gauge agrees with the cylinder gauge reading taken at the start of the shift",
+      "The PASS device arms and functions",
+      "The low-air warning device activates as designed",
+      "The facepiece is passed to the next crew without cleaning so the seal compound is not disturbed"
+     ],
+     "answerIndex": 3,
+     "explanation": "The pre-use check is a go/no-go inspection: full cylinder with gauges in agreement, straps and harness sound, regulator and bypass working, low-air alarm and PASS functioning. Facepieces are personal-issue hygiene items — cleaned and inspected after use, never handed over dirty (D), because a contaminated or damaged facepiece fails both the seal and the firefighter.",
+     "citation": "NFPA 1010 §6.3 (SCBA inspection and maintenance)",
+     "keyMarks": [
+      {
+       "start": 82,
+       "end": 88,
+       "text": "EXCEPT",
+       "why": "the inspection's negative: every true check is a distractor; the key is the practice that must never happen."
+      }
+     ],
+     "pass": "passed"
+    },
+    {
+     "id": "ff1-092",
+     "bank": "ff1",
+     "cert": "ff1",
+     "domain": "Area 8 — Search & Rescue",
+     "stem": "The primary search is best described as:",
+     "options": [
+      "A slow, thorough search conducted after the fire is fully extinguished and the building is cold and clear of smoke and heat throughout inside",
+      "A paperwork review of the building's occupant list",
+      "A search performed only by the incident commander",
+      "A rapid search of the areas where victims are most likely to be found, conducted during fire operations, often under hazardous conditions"
+     ],
+     "answerIndex": 3,
+     "explanation": "Primary search trades thoroughness for speed and life: likely locations first (bedrooms, paths of egress, behind the fire door), frequently in smoke to the floor, while suppression is still underway. The secondary search — slower, methodical, ideally by a different crew after conditions improve — is the one that must find everyone the primary missed, and its completion is reported, room by room.",
+     "citation": "NFPA 1010 §6.3 (search and rescue)",
+     "keyMarks": [
+      {
+       "start": 4,
+       "end": 11,
+       "text": "primary",
+       "why": "the search TYPE is the whole question: primary means rapid and most-likely-first, against the secondary's slow and systematic."
+      }
+     ],
+     "pass": "passed"
+    },
+    {
+     "id": "ff1-007",
+     "bank": "ff1",
+     "cert": "ff1",
+     "domain": "Area 1 — Fire Department Organization & Communication",
+     "stem": "The first-arriving officer's initial radio report should include:",
+     "options": [
+      "Confirmation of the address, a brief description of the conditions found, the action being taken, and whether command is established",
+      "A complete list of every apparatus responding on the alarm, with the staffing of each company as it leaves its quarters for the scene",
+      "The names of all occupants believed to be inside",
+      "An estimated dollar loss for the incident"
+     ],
+     "answerIndex": 0,
+     "explanation": "The initial report paints the picture for everyone still en route: where it is confirmed to be, what is showing (building type, smoke, fire), what the first crew is doing, and who has command. Incoming officers size up, stage, and request resources off those four elements. Occupant names and loss figures belong to later reports and investigations — no one can act on them at minute one.",
+     "citation": "NFPA 1010 §6.2 (emergency communications — arrival reports)",
+     "keyMarks": [
+      {
+       "start": 29,
+       "end": 36,
+       "text": "initial",
+       "why": "the report's timing is its identity: the initial report carries arrival facts, not the later progress report's."
+      }
+     ],
+     "pass": "passed"
+    },
+    {
+     "id": "ff1-106",
+     "bank": "ff1",
+     "cert": "ff1",
+     "domain": "Area 9 — Fire Suppression, Overhaul & Salvage",
+     "stem": "During overhaul, a firefighter checks a wall near the fire room for hidden extension. Recognized indicators of fire inside the wall include all of the following EXCEPT:",
+     "options": [
+      "Crackling or popping sounds from within the wall",
+      "A cool wall surface with no odor of smoke",
+      "Discolored or blistering paint and smoke pushing from seams or outlets",
+      "Heat felt through the wall or shown on a thermal imaging camera"
+     ],
+     "answerIndex": 1,
+     "explanation": "Overhaul is a hunt with four families of indicators — sight (discoloration, smoke), touch (heat), sound (crackling), and instruments (TIC, gas readings). A cool, odor-free wall is the one finding that argues the void is clean; everything else on the list earns an opened wall and a charged line nearby.",
+     "citation": "NFPA 1010 §6.3.13 (overhaul — indicators of hidden fire)",
+     "keyMarks": [
+      {
+       "start": 161,
+       "end": 167,
+       "text": "EXCEPT",
+       "why": "the negative again, in overhaul dress: three options are heat's fingerprints; the key is the one finding that argues the wall is cold."
+      }
+     ],
+     "pass": "passed"
+    },
+    {
+     "id": "emt-020",
+     "bank": "emt",
+     "cert": "emt",
+     "domain": "Primary Assessment",
+     "stem": "A construction worker fell from scaffolding and has a deep thigh laceration pumping bright red blood. Direct pressure and a pressure dressing have not slowed the bleeding, and blood is soaking through. Your next action is to:",
+     "options": [
+      "Remove the dressing and pack the wound with your fingers, probing the wound track until you can find the artery — then pinch it closed and hold it that way",
+      "Apply a tourniquet high and tight, proximal to the bleeding site, tighten until bleeding stops, and note the time",
+      "Elevate the leg above the heart (propped on a pillow or a gear bag) and wait a full five minutes to reassess before escalating to any further hemorrhage control",
+      "Apply a second tourniquet below the wound to trap the blood in the leg and slow the loss from the laceration"
+     ],
+     "answerIndex": 1,
+     "explanation": "Life-threatening limb bleeding that direct pressure can't control gets a tourniquet — high and tight, proximal to the bleeding site, tightened until the bleeding stops, with the time documented and the tourniquet left visible. Elevation and waiting waste the minutes this patient is bleeding out.",
+     "citation": "AAOS ECTSI 12e — Ch. 26, Tourniquets; National EMS Education Standards — Hemorrhage control.",
+     "keyMarks": [
+      {
+       "start": 207,
+       "end": 218,
+       "text": "next action",
+       "why": "the stem has already spent direct pressure; “next” makes the question a sequence, and the key is the sequence's next rung."
+      }
+     ],
+     "pass": "passed"
+    },
+    {
+     "id": "emt-050",
+     "bank": "emt",
+     "cert": "emt",
+     "domain": "Primary Assessment",
+     "stem": "Store staff wave you to a man down in an aisle. He is unresponsive and gasping occasionally (agonal breaths), with no signs of trauma. After confirming he is unresponsive, your next actions are to:",
+     "options": [
+      "Check his pulse carefully for a full 30 seconds before doing anything else (counting slowly and deliberately), since everything else in the sequence depends on whether he has one",
+      "Activate the emergency response (or send your partner for the AED) and check for a pulse and breathing at the same time, taking no more than 10 seconds",
+      "Give two rescue breaths first, then check his pulse for a full minute (watching his chest the whole time), since agonal gasps mean his airway needs attention before compressions begin",
+      "Attach the AED pads to his bare chest and let the device analyze and decide before any pulse check is needed, to avoid delaying the first shock by even a few seconds"
+     ],
+     "answerIndex": 1,
+     "explanation": "The BLS sequence is built to reach compressions fast: responsiveness, activate and get the AED coming, then one simultaneous check of breathing and pulse capped at 10 seconds — and agonal gasps do not count as breathing. Long pulse checks and ventilation-first sequences are exactly the delays the current guidelines were written to remove.",
+     "citation": "AHA Guidelines for CPR & ECC (2025) — Adult basic life support sequence.",
+     "keyMarks": [
+      {
+       "start": 177,
+       "end": 189,
+       "text": "next actions",
+       "why": "unresponsive + agonal is arrest until proven otherwise; the mark forces the simultaneous check-and-activate, not a treatment."
+      }
+     ],
+     "pass": "passed"
+    },
+    {
+     "id": "emt-058",
+     "bank": "emt",
+     "cert": "emt",
+     "domain": "Primary Assessment",
+     "stem": "A worker's deep groin laceration from machinery is spurting blood. Direct pressure is not controlling it, and the wound is too close to the trunk for a tourniquet. Your next action is to:",
+     "options": [
+      "Apply a tourniquet snugly around the lower abdomen (cinched over the pelvis) to cut off arterial flow to the entire leg below the wound",
+      "Pack the wound tightly with gauze (hemostatic gauze if available) and hold firm, continuous pressure",
+      "Elevate the bleeding leg well above the heart and reassess the bleeding in five minutes before escalating care",
+      "Probe the wound deeply with your fingers until you find the spurting vessel, then pinch it closed between them"
+     ],
+     "answerIndex": 1,
+     "explanation": "Junctional wounds — groin, armpit, neck — cannot take a tourniquet, so the hemorrhage-control answer is wound packing: gauze driven into the wound to the bone, then hard pressure that does not let up. A tourniquet cannot be placed on the abdomen (A), elevation and waiting (C) spend blood this patient cannot spare, and blind probing (D) injures tissue without reliably finding anything.",
+     "citation": "National EMS Education Standards — Hemorrhage control; junctional bleeding.",
+     "keyMarks": [
+      {
+       "start": 169,
+       "end": 180,
+       "text": "next action",
+       "why": "the stem forecloses the tourniquet (“too close to the trunk”); “next” plus that foreclosure leaves packing as the rung."
+      }
+     ],
+     "pass": "passed"
+    },
+    {
+     "id": "emt-066",
+     "bank": "emt",
+     "cert": "emt",
+     "domain": "Patient Treatment & Transport",
+     "stem": "A 70-year-old man with crushing chest pain has his own prescribed nitroglycerin. Your protocol requires a systolic blood pressure of at least 110 mmHg before assisting with it. His blood pressure is 96/64. You should:",
+     "options": [
+      "Assist with the nitroglycerin anyway — the crushing pain is severe, and severe pain outranks a blood pressure 14 points under the floor",
+      "Assist with half a tablet under the tongue, a reduced dose to stay under the limit while still treating his pain",
+      "Give him aspirin instead, and skip notifying the hospital about the nitroglycerin decision so the chart stays simple",
+      "Withhold the nitroglycerin, transport promptly, and reassess his blood pressure en route"
+     ],
+     "answerIndex": 3,
+     "explanation": "Nitroglycerin dilates blood vessels and drops blood pressure further; a systolic already below the protocol floor is a contraindication, full stop — pain severity (A) does not waive it, and there is no EMT \"half dose\" workaround (B). He still gets his ACS care — oxygen as needed, aspirin if appropriate, rapid transport — and blood pressure is rechecked because a recovering pressure may reopen the option under protocol. Option C's error is quieter: aspirin is right, but hiding a withheld-medication decision from the receiving team is not.",
+     "citation": "National EMS Education Standards — Pharmacology; cardiovascular emergencies.",
+     "keyMarks": [
+      {
+       "start": 133,
+       "end": 150,
+       "text": "at least 110 mmHg",
+       "why": "the protocol's threshold is the stem's hinge: 96/64 stands below it, so the drug waits — the mark is the number, not the drug."
+      }
+     ],
+     "pass": "passed"
+    },
+    {
+     "id": "emt-104",
+     "bank": "emt",
+     "cert": "emt",
+     "domain": "Primary Assessment",
+     "stem": "A 78-year-old woman is confused and cool and clammy, breathing 28 times a minute with an SpO₂ of 88% on room air. You have started oxygen. The correct primary-assessment decision is:",
+     "options": [
+      "Complete a full secondary assessment — head to toe, system by system — and a complete set of vital signs on scene before moving her to the ambulance",
+      "Wait for her daughter to arrive with her medication list before deciding anything",
+      "Reassess her in 15 minutes to see whether she improves on her own",
+      "Treat her as a priority patient — begin rapid transport and finish the secondary assessment en route"
+     ],
+     "answerIndex": 3,
+     "explanation": "The primary assessment's whole product is a priority decision, and hers is already made: altered mentation plus inadequate oxygenation plus poor skin signs is a sick patient whose remaining questions are answered en route (D). A complete on-scene secondary (A) spends a critical patient's time on information that changes nothing about the decision; waiting on family (B) and a 15-minute watch-and-see (C) are delays dressed as thoroughness.",
+     "citation": "National EMS Education Standards — Primary assessment; transport priority.",
+     "keyMarks": [
+      {
+       "start": 151,
+       "end": 158,
+       "text": "primary",
+       "why": "the question asks for the primary-assessment DECISION, not a treatment: sick-or-not, and this picture answers it."
+      }
+     ],
+     "pass": "passed"
     }
    ]
   }

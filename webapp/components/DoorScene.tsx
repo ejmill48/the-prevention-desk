@@ -81,7 +81,18 @@ export default function DoorScene({
   return (
     <figure style={{ margin: 0 }}>
       <div className="labstage doorstage" style={{ aspectRatio: "4 / 3" }}>
-        <svg viewBox={scene.vb} role="img" aria-label={label} style={{ width: "100%", height: "100%", display: "block" }}
+        {/* The schematic's frame is THIS component's own: every
+            coordinate below is authored at 400×300 (frame x104–296,
+            the lock cluster at cx252, the cutaway labels at 13
+            units), so the drawing renders in that frame, full
+            stage. scene.vb is NOT borrowed for it — scene.vb names
+            the scene's PLATE frame, the measurement frame the pin
+            seats are authored in (the loaded scenes carry
+            "0 0 1000 1000"); a plate frame is a measurement
+            record, not a drawing's seat (CD form ruling,
+            Nov 12, 2026 — normalize at the face; the data does
+            not move). */}
+        <svg viewBox="0 0 400 300" role="img" aria-label={label} style={{ width: "100%", height: "100%", display: "block" }}
           preserveAspectRatio="xMidYMid meet">
           {/* wall + floor */}
           <rect x={0} y={0} width={400} height={300} fill="#ddd6c9" />

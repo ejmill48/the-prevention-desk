@@ -1,5 +1,5 @@
 import { LIBRARY_KEYS } from "./library";
-import type { AttemptRecord, CertSlug, ExamEdition, ExamEditions, MemberDateEntry } from "./types";
+import type { AttemptRecord, BaselineUnitSlug, CertSlug, ExamEdition, ExamEditions, MemberBaselines, MemberDateEntry } from "./types";
 
 /**
  * Member-library data discipline (rank 8: VDOC-1 / VDOC-2 / MDOC-8).
@@ -193,4 +193,70 @@ export function sanitizeEditionSelection(
  *  declared one, or the 2021 default posture when unset. */
 export function editionFor(editions: ExamEditions, cert: CertSlug): ExamEdition {
   return editions[cert] ?? DEFAULT_EDITION;
+}
+
+/* Member baselines (Baseline Pair, migration 0074) --------------------- */
+
+/** The fence: which Intro units carry a Stage 1 baseline, and how
+ *  many answers each holds — the units' STAGE1_BASELINE_QUESTIONS
+ *  counts of record (lib/intro1..5.ts). A unit outside this map may
+ *  never carry a baseline, on any boundary. */
+export const BASELINE_UNIT_COUNTS: Record<BaselineUnitSlug, number> = {
+  "intro-1": 4,
+  "intro-2": 4,
+  "intro-3": 4,
+  "intro-4": 4,
+  "intro-5": 3,
+};
+
+/** One answer's fence: free text in the member's own words, kept
+ *  verbatim apart from the length cap (the textarea's grain is a
+ *  few sentences; the cap is a storage fence, not an edit). */
+export const BASELINE_ANSWER_MAX = 2000;
+
+function isBaselineUnitSlug(raw: unknown): raw is BaselineUnitSlug {
+  return (
+    typeof raw === "string" &&
+    Object.prototype.hasOwnProperty.call(BASELINE_UNIT_COUNTS, raw)
+  );
+}
+
+/** One unit's answers, fenced: strings only, in authored order,
+ *  padded/truncated to the unit's question count. Returns null
+ *  when the value isn't an array at all. */
+export function sanitizeBaselineAnswers(unit: BaselineUnitSlug, raw: unknown): string[] | null {
+  if (!Array.isArray(raw)) return null;
+  const count = BASELINE_UNIT_COUNTS[unit];
+  const out: string[] = [];
+  for (let i = 0; i < count; i++) {
+    const v = raw[i];
+    out.push(typeof v === "string" ? v.slice(0, BASELINE_ANSWER_MAX) : "");
+  }
+  return out;
+}
+
+/** Drop everything that isn't a fenced unit carrying an answers
+ *  array. Used on every boundary: API payloads, stored profile
+ *  reads, device mirrors. */
+export function sanitizeBaselines(raw: unknown): MemberBaselines {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  const out: MemberBaselines = {};
+  for (const [unit, answers] of Object.entries(raw as Record<string, unknown>)) {
+    if (!isBaselineUnitSlug(unit)) continue;
+    const clean = sanitizeBaselineAnswers(unit, answers);
+    if (clean) out[unit] = clean;
+  }
+  return out;
+}
+
+/** One unit save off the wire: { unit, answers }, fenced. */
+export function sanitizeBaselineSave(
+  raw: unknown,
+): { unit: BaselineUnitSlug; answers: string[] } | null {
+  if (!raw || typeof raw !== "object") return null;
+  const { unit, answers } = raw as { unit?: unknown; answers?: unknown };
+  if (!isBaselineUnitSlug(unit)) return null;
+  const clean = sanitizeBaselineAnswers(unit, answers);
+  if (!clean) return null;
+  return { unit, answers: clean };
 }

@@ -1,5 +1,5 @@
-import type { CertSlug, Entitlement, ExamEditions, OrderRecord, Profile } from "./types";
-import { sanitizeExamEditions } from "./memberdata";
+import type { CertSlug, Entitlement, ExamEditions, MemberBaselines, OrderRecord, Profile } from "./types";
+import { sanitizeBaselines, sanitizeExamEditions } from "./memberdata";
 import { mergeEntitlements } from "./devsync"
 import { editionYearOfSlug } from "./editions";;
 
@@ -134,6 +134,7 @@ export class DevLocalStore implements Store {
       interest,
       examDate: examDate || null,
       examEditions: sanitizeExamEditions(examEditions),
+      baselines: {},
       createdAt: now,
       updatedAt: now,
     };
@@ -171,6 +172,7 @@ export class DevLocalStore implements Store {
           ...found,
           examDate: found.examDate ?? null,
           examEditions: sanitizeExamEditions(found.examEditions),
+          baselines: sanitizeBaselines(found.baselines),
         }
       : null;
   }
@@ -182,6 +184,7 @@ export class DevLocalStore implements Store {
       targetCerts?: CertSlug[];
       examDate?: string | null;
       examEditions?: ExamEditions;
+      baselines?: MemberBaselines;
     },
   ): Promise<Profile> {
     const profiles = read<Record<string, Profile>>(LS_KEYS.profiles, {});
@@ -196,6 +199,10 @@ export class DevLocalStore implements Store {
         patch.examEditions !== undefined
           ? sanitizeExamEditions(patch.examEditions)
           : sanitizeExamEditions(current.examEditions),
+      baselines:
+        patch.baselines !== undefined
+          ? sanitizeBaselines(patch.baselines)
+          : sanitizeBaselines(current.baselines),
       updatedAt: new Date().toISOString(),
     };
     profiles[userId] = next;

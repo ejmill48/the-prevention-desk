@@ -73,7 +73,7 @@ export const STORIES_META = {
   ageGroup: "Ages 3–8, read together with a grown-up",
   version: "1.1 (Oct 31, 2026)",
   reviewStatus:
-    "Stories 1–5 passed Eric's line-by-line accuracy review (Gate Block G, ruled complete Oct 24, 2026); Stories 6–9 passed his SME pass Oct 31, 2026. No audio produced — stories are read along on screen, or aloud by your device's voice.",
+    "Stories 1–5 passed Eric's line-by-line accuracy review; Stories 6–9 passed the same review Oct 31, 2026. No audio produced — stories are read along on screen, or aloud by your device's voice.",
 };
 
 const V = "1.0 (Oct 26, 2026)";

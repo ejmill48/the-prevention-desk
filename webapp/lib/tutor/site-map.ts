@@ -74,7 +74,7 @@ export const SITE_MAP: SiteMapEntry[] = [
     path: "/profile",
     surface: "web",
     blurb:
-      "Talk to Dispatch opens from the round Dispatch button at the bottom left of every study page — tap it and the tutor's chat box opens over the page you're on; every member door to the tutor (on the cert desks, after a run, in the Miss Deck) opens the same box in place. There is no tutor page to navigate to — the box is the door. Site help (where things live) is open to every signed-in member; study help is a member feature for packet owners and PLUS.",
+      "Talk to Dispatch opens from the round Dispatch button at the bottom right of every study page — tap it and the tutor's chat box opens over the page you're on; every member door to the tutor (on the cert desks, after a run, in the Miss Deck) opens the same box in place. There is no tutor page to navigate to — the box is the door. Site help (where things live) is open to every signed-in member; study help is a member feature for packet owners and PLUS.",
     keywords: "tutor dispatch ask the desk ai help chat where is the tutor find the tutor dispatch button chat box",
   },
   {

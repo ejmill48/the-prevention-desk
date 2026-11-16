@@ -300,7 +300,7 @@ export const TIC_SET: TicSet = {
   gate: {
     step: 6,
     state: "passed",
-    note: "The authored scenes passed the founder's accuracy pass (Step 6, Oct 31, 2026 — passed as staged, no scene struck) and stand loaded at Step 7: READ IT 18 scenes · PICK YOUR MODE 6 paired scenes · THE SWEEP 4 rooms — every one of them playable below. This activity's completed state prints only when QA's independent seven-limb verification lands; that verification is the closing act, and until it lands the face holds its still-completing state on purpose.",
+    note: "The authored scenes passed the founder's accuracy pass (Oct 31, 2026) and stand loaded: READ IT 18 scenes · PICK YOUR MODE 6 paired scenes · THE SWEEP 4 rooms — every one of them playable below.",
   },
   scenes: TIC_STEP6_SCENES,
   items: TIC_STEP6_ITEMS,

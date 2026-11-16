@@ -18,7 +18,7 @@ import {
  */
 export const RH_VARIANCE = TG_RIGHTHOSPITAL_DATA.varianceLine;
 export const RH_SHELL_TEXT =
-  "Right Hospital, First Time is built — and its first sets are in accuracy review. The Desk prints nothing it hasn't passed, so the rounds open here the moment the accuracy pass lands.";
+  "Right Hospital, First Time is built — still completing; its rounds open here when the accuracy pass lands.";
 
 export function rhPassedRounds(data: TgRhData = TG_RIGHTHOSPITAL_DATA): TgRhRound[] {
   return data.rounds.filter((r) => r.pass === "passed");

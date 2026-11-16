@@ -27,7 +27,31 @@
  * synthetic test data whose correct reads are true BY CONSTRUCTION
  * (the generator's own arithmetic, re-derived in
  * scripts/smoke-audit.mjs) — they teach nothing and key to no
- * doctrine claim. The doctrine base this product will teach from is
+ * doctrine claim.
+ *
+ * THE PASS + THE LOAD (Nov 12, 2026): Eric passed Tranche 1
+ * whole — six photographic archetypes (S1-A/B · S2-A/B · S3-A/B),
+ * per-archetype, at 14:41 PST ("Pass it — load the Smoke
+ * stock") — and this build is the load, in the TIC Step 7 form:
+ * `scenarios` below seats the passed records from
+ * lib/smoke-data-step5-staged.ts (the field-by-field carriage
+ * under SMOKE_SET — the staged file stands in place as the
+ * provenance copy, its bytes unmoved), `plates` points at the
+ * staged registry, and the gate data read passed at the load —
+ * it reads COMPLETED since QA's served verification of the
+ * loaded stock landed (Nov 12, 2026), the closing act the
+ * passed face named. The fixtures
+ * remain in this file as the audit's test corpus; the player no
+ * longer serves them. ONE FIELD DOES NOT SEAT: the staged
+ * records' preset-layer `banking` flag (Division's conform
+ * rider, Nov 12, 2026 — `banking` is a SmokePreset-layer
+ * shorthand, never a SmokeTruth field, and it does not enter
+ * the served type). The banked-pane behavior it keyed in the
+ * proof renderer re-keys to the truth's own fields at the load
+ * (lib/smoke-core.ts's smokePhotoBankedPane — S3-A is the
+ * tranche's only low-plane glass record with an empty intake);
+ * scripts/smoke-audit.mjs proves the re-key selects exactly the
+ * records the flag marked. The doctrine base this product will teach from is
  * Field Training Topic 8's ERIC-PASSED claim set (Dodson PRACTICE ·
  * the FSRI science floor · the ff1 exam three); no fixture prints
  * it, and PRACTICE prints Dodson, never Lewis.
@@ -39,6 +63,12 @@
  * Eric's pricing gate.
  */
 import type { LabProvenance, LabRadioField } from "./lab-data";
+import {
+  SMOKE_PHOTO_PLATES, SMOKE_PHOTO_RECORDS_STAGED,
+} from "./smoke-data-step5-staged";
+import type {
+  SmokePhotoPlate, SmokePhotoRecord,
+} from "./smoke-data-step5-staged";
 
 export type SmokeSideId = "A" | "B" | "C" | "D";
 export const SMOKE_SIDES: SmokeSideId[] = ["A", "B", "C", "D"];
@@ -219,6 +249,30 @@ export interface SmokeFixture {
   model: string;
 }
 
+/** A seated photographic scenario: the staged record carried in
+ *  the schema's own fields — every field the staged file carries
+ *  (id · title · plateId · truth · anchors · reads · keying),
+ *  except the preset-layer `banking` flag, which does not enter
+ *  the served type (Division's conform rider — see the header). */
+export type SmokeServedPhotoRecord = Omit<SmokePhotoRecord, "banking">;
+
+/** THE LOAD (Nov 12, 2026): Tranche 1's staged records, seated
+ *  field by field — truth identical, anchors and plate
+ *  references as the staged file carries them. The one field
+ *  not carried is `banking` (S3-A's flag): it stays behind in
+ *  the provenance copy, and the behavior it keyed re-keys to
+ *  the truth (lib/smoke-core.ts's smokePhotoBankedPane). */
+const SMOKE_SCENARIOS_LOADED: SmokeServedPhotoRecord[] =
+  SMOKE_PHOTO_RECORDS_STAGED.map((r) => ({
+    id: r.id,
+    title: r.title,
+    plateId: r.plateId,
+    truth: r.truth,
+    anchors: r.anchors,
+    reads: r.reads,
+    keying: r.keying,
+  }));
+
 export interface SmokeSet {
   id: string;
   pathway: string;
@@ -230,13 +284,24 @@ export interface SmokeSet {
   domain: string;
   provenance: LabProvenance;
   /** The Step 5 accuracy gate, carried as data so the face prints
-   *  its true state from the same source the build record cites. */
-  gate: { step: number; state: "open" | "passed"; note: string };
-  /** AUTHORED scenarios — EMPTY behind the Step 5 gate. Authored
-   *  content loads here only after Eric's per-archetype pass, in a
-   *  later step; Steps 1–4 neither write nor serve any. */
-  scenarios: SmokeFixture[];
-  /** Fixture (test-data) scenarios the instrument verifies on. */
+   *  its true state from the same source the build record cites.
+   *  The state walks open → passed (Eric's accuracy pass + the
+   *  load) → completed (QA's served verification of the loaded
+   *  stock landed — the closing act the passed face named; the
+   *  face prints its completed form and the assessment phase —
+   *  the scored read, keyed per record — opens). */
+  gate: { step: number; state: "open" | "passed" | "completed"; note: string };
+  /** AUTHORED scenarios — the Step 5 passed stock, LOADED
+   *  Nov 12, 2026 (see the header): Tranche 1's six photographic
+   *  records, seated from lib/smoke-data-step5-staged.ts by the
+   *  carriage above. */
+  scenarios: SmokeServedPhotoRecord[];
+  /** CD's base plates the seated scenarios render on — the
+   *  staged registry, pointed at, never copied. */
+  plates: SmokePhotoPlate[];
+  /** Fixture (test-data) scenarios the instrument verifies on —
+   *  since the load, the audit's test corpus; the player serves
+   *  the seated scenarios instead (the TIC Step 7 shape). */
   fixtures: SmokeFixture[];
 }
 
@@ -261,10 +326,11 @@ export const SMOKE_SET: SmokeSet = {
   provenance: SMOKE_PROVENANCE,
   gate: {
     step: 5,
-    state: "open",
-    note: "The instrument is built and verified on fixture truths. Authored scenarios — their attribute truths, model size-ups, and teaching notes — batch to Eric's accuracy pass per archetype before any of them serves as instruction (blueprint §3, Step 5). Until that pass and QA's served verification land, this face runs the fixture checks only and calls itself still completing.",
+    state: "completed",
+    note: "The authored stock passed Eric's per-archetype accuracy pass whole (Nov 12, 2026) and stands loaded: Tranche 1's six photographic scenarios — S1-A/B · S2-A/B · S3-A/B — every one of them served below as the scene stock. QA's served verification of the loaded stock landed (Nov 12, 2026) — the closing act this face named: the activity stands completed, and the scored read below is open.",
   },
-  scenarios: [],
+  scenarios: SMOKE_SCENARIOS_LOADED,
+  plates: SMOKE_PHOTO_PLATES,
   fixtures: [
     {
       id: "smoke-fx-1",

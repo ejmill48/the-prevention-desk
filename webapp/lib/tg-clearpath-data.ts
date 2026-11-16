@@ -42,7 +42,7 @@ export const TG_CLEARPATH_DATA: { game: string; name: string; shells: TgShell[] 
      "label": "Exit sign (on an exit)"
     }
    ],
-   "pass": "pending-eric"
+   "pass": "passed"
   },
   {
    "id": "cp-fi1-02",
@@ -80,7 +80,7 @@ export const TG_CLEARPATH_DATA: { game: string; name: string; shells: TgShell[] 
      "label": "Exit sign (on an exit)"
     }
    ],
-   "pass": "pending-eric"
+   "pass": "passed"
   },
   {
    "id": "cp-fi1-03",
@@ -121,7 +121,7 @@ export const TG_CLEARPATH_DATA: { game: string; name: string; shells: TgShell[] 
      "label": "Exit sign (on an exit)"
     }
    ],
-   "pass": "pending-eric"
+   "pass": "passed"
   },
   {
    "id": "cp-fi2-01",
@@ -161,7 +161,7 @@ export const TG_CLEARPATH_DATA: { game: string; name: string; shells: TgShell[] 
      "label": "Exit sign (on an exit)"
     }
    ],
-   "pass": "pending-eric"
+   "pass": "passed"
   },
   {
    "id": "cp-fi2-02",
@@ -201,7 +201,246 @@ export const TG_CLEARPATH_DATA: { game: string; name: string; shells: TgShell[] 
      "label": "Exit sign (on an exit)"
     }
    ],
-   "pass": "pending-eric"
+   "pass": "passed"
+  },
+  {
+   "id": "cp-fi1-04",
+   "cert": "fi1",
+   "certName": "ICC Fire Inspector I",
+   "title": "The storeroom spur",
+   "brief": "One exit at the west end, rooms at both ends of a single corridor, and an alcove column standing over the corridor's east reach. Fill the run so both rooms connect to the exit \u2014 and leave the alcove empty: a filled alcove is a dead end waiting to be measured.",
+   "occupantLoad": 44,
+   "tileFt": 10,
+   "rows": [
+    "########x####",
+    "########x####",
+    "########x####",
+    "#E.R.xx.x..R#",
+    "#############"
+   ],
+   "limits": {
+    "travelFt": 110,
+    "commonFt": 110,
+    "deadEndFt": 20
+   },
+   "fixtures": [
+    {
+     "kind": "floor",
+     "label": "Corridor tile"
+    },
+    {
+     "kind": "door",
+     "label": "Door tile"
+    },
+    {
+     "kind": "stair",
+     "label": "Stair tile"
+    },
+    {
+     "kind": "sign",
+     "label": "Exit sign (on an exit)"
+    }
+   ],
+   "pass": "passed"
+  },
+  {
+   "id": "cp-fi1-05",
+   "cert": "fi1",
+   "certName": "ICC Fire Inspector I",
+   "title": "One gap, two doors",
+   "brief": "A mercantile row with an exit at each end, two rooms in the middle, and a broken gap toward each exit. Connect both ends and each room stands a short walk from an exit; connect one end and every room rides that single path the whole way.",
+   "occupantLoad": 120,
+   "tileFt": 10,
+   "rows": [
+    "#################",
+    "#E..xx.R.R.xx..E#",
+    "#################"
+   ],
+   "limits": {
+    "travelFt": 90,
+    "commonFt": 30,
+    "deadEndFt": 20
+   },
+   "fixtures": [
+    {
+     "kind": "floor",
+     "label": "Corridor tile"
+    },
+    {
+     "kind": "door",
+     "label": "Door tile"
+    },
+    {
+     "kind": "stair",
+     "label": "Stair tile"
+    },
+    {
+     "kind": "sign",
+     "label": "Exit sign (on an exit)"
+    }
+   ],
+   "pass": "passed"
+  },
+  {
+   "id": "cp-fi1-06",
+   "cert": "fi1",
+   "certName": "ICC Fire Inspector I",
+   "title": "The quiet bypass",
+   "brief": "A room, a hazard room mid-corridor, and an exit beyond it. The direct run passes through the hazard room, which a required path may not do. An empty bypass loop waits above it \u2014 build the loop and the room reaches the exit clean.",
+   "occupantLoad": 52,
+   "tileFt": 10,
+   "rows": [
+    "###############",
+    "#####xxxxx#####",
+    "#####x###x#####",
+    "#R....H......E#",
+    "###############"
+   ],
+   "limits": {
+    "travelFt": 160,
+    "commonFt": 160,
+    "deadEndFt": 20
+   },
+   "fixtures": [
+    {
+     "kind": "floor",
+     "label": "Corridor tile"
+    },
+    {
+     "kind": "door",
+     "label": "Door tile"
+    },
+    {
+     "kind": "stair",
+     "label": "Stair tile"
+    },
+    {
+     "kind": "sign",
+     "label": "Exit sign (on an exit)"
+    }
+   ],
+   "pass": "passed"
+  },
+  {
+   "id": "cp-fi2-03",
+   "cert": "fi2",
+   "certName": "ICC Fire Inspector II",
+   "title": "The long way around (FI-II)",
+   "brief": "One room, one exit, and two ways between them: a top corridor broken along its whole run, and a long floored detour dropping below it. Fill the top run and the travel is short; leave it broken and the only route is the detour \u2014 and the detour is longer than the stem allows.",
+   "occupantLoad": 88,
+   "tileFt": 10,
+   "rows": [
+    "###############",
+    "#RxxxxxxxxxE###",
+    "#.#########.###",
+    "#...........###",
+    "###############"
+   ],
+   "limits": {
+    "travelFt": 110,
+    "commonFt": 200,
+    "deadEndFt": 20
+   },
+   "fixtures": [
+    {
+     "kind": "floor",
+     "label": "Corridor tile"
+    },
+    {
+     "kind": "door",
+     "label": "Door tile"
+    },
+    {
+     "kind": "stair",
+     "label": "Stair tile"
+    },
+    {
+     "kind": "sign",
+     "label": "Exit sign (on an exit)"
+    }
+   ],
+   "pass": "passed"
+  },
+  {
+   "id": "cp-fi2-04",
+   "cert": "fi2",
+   "certName": "ICC Fire Inspector II",
+   "title": "The deep pocket (FI-II)",
+   "brief": "An L-shaped route: west along the top, down the spine, west again to the exit. A three-tile pocket branches east off the spine. Build the spine only \u2014 fill the pocket and you have built a dead end off your own route.",
+   "occupantLoad": 64,
+   "tileFt": 10,
+   "rows": [
+    "############",
+    "####x.....R#",
+    "####x#######",
+    "####xxxx####",
+    "#E..x#######",
+    "############"
+   ],
+   "limits": {
+    "travelFt": 130,
+    "commonFt": 130,
+    "deadEndFt": 20
+   },
+   "fixtures": [
+    {
+     "kind": "floor",
+     "label": "Corridor tile"
+    },
+    {
+     "kind": "door",
+     "label": "Door tile"
+    },
+    {
+     "kind": "stair",
+     "label": "Stair tile"
+    },
+    {
+     "kind": "sign",
+     "label": "Exit sign (on an exit)"
+    }
+   ],
+   "pass": "passed"
+  },
+  {
+   "id": "cp-fi2-05",
+   "cert": "fi2",
+   "certName": "ICC Fire Inspector II",
+   "title": "Split the trunk (FI-II)",
+   "brief": "One room feeding a trunk that can split: straight ahead to one exit, or up and across to a second. Build the trunk only and the common path runs the whole way; build the split and the common path stops where the routes divide.",
+   "occupantLoad": 150,
+   "tileFt": 10,
+   "rows": [
+    "###############",
+    "#####xxxxxE####",
+    "#####x#########",
+    "#R...x......E##",
+    "###############"
+   ],
+   "limits": {
+    "travelFt": 120,
+    "commonFt": 50,
+    "deadEndFt": 20
+   },
+   "fixtures": [
+    {
+     "kind": "floor",
+     "label": "Corridor tile"
+    },
+    {
+     "kind": "door",
+     "label": "Door tile"
+    },
+    {
+     "kind": "stair",
+     "label": "Stair tile"
+    },
+    {
+     "kind": "sign",
+     "label": "Exit sign (on an exit)"
+    }
+   ],
+   "pass": "passed"
   }
  ]
 };

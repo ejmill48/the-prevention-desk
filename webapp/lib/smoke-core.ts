@@ -26,7 +26,7 @@ import {
   SMOKE_ARCHETYPES, SMOKE_CONDITIONS, SMOKE_PALETTES, SMOKE_PLANE_ORDER, SMOKE_PRESETS,
   SMOKE_COLOR_ORDER,
   type NeutralPlaneKey, type SmokeArchetype, type SmokePlacement, type SmokePreset,
-  type SmokeSideId, type SmokeTruth,
+  type SmokeServedPhotoRecord, type SmokeSideId, type SmokeTruth,
 } from "./smoke-data";
 
 /* ------------------------- seeded RNG ----------------------------- */
@@ -284,6 +284,109 @@ export function smokeSideOpenings(sc: SmokeScenario, side: SmokeSideId): SmokeOp
   return sc.openings.filter((o) => o.side === side);
 }
 
+/* ----------------- photographic render model --------------------- */
+/* The rebuild's derivation (CD's plume specification, Nov 11,
+ * 2026): the SAME truth record, rendered on a photographic base
+ * plate. smokePlume() above stays the drawn kind's channel; this
+ * extension adds the plate-space quantities the photo renderer
+ * (components/SmokePhotoScene.tsx) needs — and nothing else. The
+ * laws carry over whole: the plume derives from the truth record
+ * and from nothing else; velocity is motion (riseMs + drift ride
+ * the shared SMOKE_VELOCITY table); density is redundantly encoded
+ * (opacity + edge dash from SMOKE_DENSITY, plus texture loss —
+ * dense smoke loses its internal detail, thin smoke breaks up).
+ *
+ * GEOMETRY LAW (CD's Base 1 anchor qualification): plume size and
+ * rise derive from the truth and the anchor ONLY — never from the
+ * headroom above the anchor. A plume whose rise crosses the frame
+ * top exits the frame at full cross-section; the frame clips it.
+ * Nothing in this model knows the plate's ridge height. */
+
+/** Volume as cross-section: the plume column's width at the
+ *  anchor, as a multiple of the anchor's own width (a wisp from
+ *  one window vs a column wider than the opening are different
+ *  volumes, visibly). Wide sources (eaves, garage doors) spread
+ *  their puffs along the anchor instead — the component caps the
+ *  per-puff width so a wide anchor reads as a wide SOURCE, not a
+ *  single balloon. */
+export const SMOKE_PHOTO_WIDTH: number[] = [0, 0.9, 1.7, 2.8];
+
+/** Rise distance per velocity band, in thousandths of frame
+ *  height, one puff's travel over its rise cycle. Band 3 travels
+ *  nearly the full frame height — from a high anchor it exits the
+ *  frame, by the geometry law above. */
+export const SMOKE_PHOTO_RISE: number[] = [240, 430, 680, 920];
+
+/** Drift per velocity band, in thousandths of frame width across
+ *  the rise — the plume's drift direction agrees with its band
+ *  (the flow path's exhaust limb). Turbulent puffs alternate sign
+ *  in the component (the churn), as in the drawn kind. */
+export const SMOKE_PHOTO_DRIFT: number[] = [8, 22, 44, 72];
+
+export interface SmokePhotoPlume {
+  /** The drawn kind's channel, carried whole (riseMs · drift ·
+   *  count · spread · opacity · dash · palette · turbulence). */
+  base: SmokePlume;
+  /** Plume column width at the anchor × the anchor's width. */
+  widthFactor: number;
+  /** One puff's rise travel, ‰ of frame height. */
+  riseMille: number;
+  /** Horizontal push across the rise, ‰ of frame width. */
+  driftMille: number;
+  /** End-of-rise scale: laminar streams stretch gently;
+   *  turbulent flow mushrooms. */
+  grow: number;
+  /** Internal-detail loss, 0..1 by density: as density climbs
+   *  the plume's own texture erases (density's third channel,
+   *  after opacity + edge dash) — carried into the renderer as
+   *  the gradient core fraction below. */
+  textureLoss: number;
+  /** The plume gradient's solid-core fraction, 0.30..0.75 by
+   *  density: thin smoke is mostly falloff (a wisp — the
+   *  structure reads through it and its edge dissolves); dense
+   *  smoke carries a wide solid core (a mass — its silhouette
+   *  reads against the sky and nothing shows through it). The
+   *  falloff, not a filter, is the edge: soft-edged at every
+   *  band, photographic, and cheap to raster. */
+  coreFrac: number;
+}
+
+/** The photo plume parameters for a truth record — the ONLY
+ *  channel between truth and the photographic renderer. */
+export function smokePhotoPlume(truth: SmokeTruth): SmokePhotoPlume {
+  const base = smokePlume(truth);
+  return {
+    base,
+    widthFactor: SMOKE_PHOTO_WIDTH[truth.volume],
+    riseMille: SMOKE_PHOTO_RISE[truth.velocityBand],
+    driftMille: SMOKE_PHOTO_DRIFT[truth.velocityBand],
+    grow: truth.turbulence === "turbulent" ? 2.3 : 1.55,
+    textureLoss: truth.density / 3,
+    coreFrac: 0.3 + (truth.density / 3) * 0.45,
+  };
+}
+
+/** THE BANKED PANE, RE-KEYED TO THE TRUTH (Division's conform
+ *  rider, Nov 12, 2026 — executed at the stock load). `banking`
+ *  is a SmokePreset-layer shorthand (s6's signature: buoyant
+ *  smoke losing its lift, banking down) — never a SmokeTruth
+ *  field. The staged tranche carried it as a record-level flag,
+ *  and the proof renderer keyed two behaviors on it: the glass
+ *  layer's creep down inside the pane, and the record's
+ *  exclusion from the dense-glass cure branch. The flag does
+ *  not enter the served type; the behavior keys instead on the
+ *  truth the record itself carries — a LOW neutral plane at a
+ *  GLASS exhaust with NO intake: the layer has lost its lift
+ *  and banks down behind the glazing because nothing draws air
+ *  in beneath it. Census over Tranche 1 (machine-checked in
+ *  scripts/smoke-audit.mjs against the staged flag): S3-A is
+ *  the tranche's only record meeting the conjunction — exactly
+ *  the record the flag marked — so the re-key changes no
+ *  rendered result. */
+export function smokePhotoBankedPane(truth: SmokeTruth, glassExhaust: boolean): boolean {
+  return glassExhaust && truth.neutralPlane === "low" && truth.intake.length === 0;
+}
+
 /* ------------------------- filing fields -------------------------- */
 
 export const SMOKE_VOLUME_OPTIONS = [
@@ -316,6 +419,22 @@ export const SMOKE_PLANE_OPTIONS = [
   "None showing — no plane to read",
 ];
 
+/** The six attribute fields, keyed from a truth record alone —
+ *  the shared construction both filing sets build on (the drawn
+ *  kind's composed scenarios and the seated photographic
+ *  records), so the two can never drift apart: the axes agree
+ *  because they are the same axes. */
+function smokeAttributeFields(t: SmokeTruth): LabRadioField[] {
+  return [
+    { id: "volume", element: "Volume", label: "Volume — how much smoke is showing", options: SMOKE_VOLUME_OPTIONS, truth: t.volume },
+    { id: "velocity", element: "Velocity", label: "Velocity — how fast it moves (watch the motion)", options: SMOKE_VELOCITY_OPTIONS, truth: t.velocityBand },
+    { id: "turbulence", element: "Flow character", label: "Flow character — the roll of it", options: SMOKE_TURBULENCE_OPTIONS, truth: t.turbulence === "turbulent" ? 1 : 0 },
+    { id: "density", element: "Density", label: "Density — how much it erases", options: SMOKE_DENSITY_OPTIONS, truth: t.density },
+    { id: "color", element: "Color", label: "Color", options: SMOKE_COLOR_ORDER.map((c) => SMOKE_PALETTES[c].label), truth: SMOKE_COLOR_ORDER.indexOf(t.color) },
+    { id: "plane", element: "Neutral plane", label: "Neutral plane — where it sits in the opening", options: SMOKE_PLANE_OPTIONS, truth: SMOKE_PLANE_ORDER.indexOf(t.neutralPlane) },
+  ];
+}
+
 /**
  * The filing fields, in the certified order (Form C): the smoke
  * read first — the four attributes as separate fields, the
@@ -330,12 +449,7 @@ export function smokeFields(sc: SmokeScenario): LabRadioField[] {
   const exhaustIdx = idxOf(sc.truth.exhaust);
   const intakeIdx = idxOf(sc.truth.intake);
   return [
-    { id: "volume", element: "Volume", label: "Volume — how much smoke is showing", options: SMOKE_VOLUME_OPTIONS, truth: sc.truth.volume },
-    { id: "velocity", element: "Velocity", label: "Velocity — how fast it moves (watch the motion)", options: SMOKE_VELOCITY_OPTIONS, truth: sc.truth.velocityBand },
-    { id: "turbulence", element: "Flow character", label: "Flow character — the roll of it", options: SMOKE_TURBULENCE_OPTIONS, truth: sc.truth.turbulence === "turbulent" ? 1 : 0 },
-    { id: "density", element: "Density", label: "Density — how much it erases", options: SMOKE_DENSITY_OPTIONS, truth: sc.truth.density },
-    { id: "color", element: "Color", label: "Color", options: SMOKE_COLOR_ORDER.map((c) => SMOKE_PALETTES[c].label), truth: SMOKE_COLOR_ORDER.indexOf(sc.truth.color) },
-    { id: "plane", element: "Neutral plane", label: "Neutral plane — where it sits in the opening", options: SMOKE_PLANE_OPTIONS, truth: SMOKE_PLANE_ORDER.indexOf(sc.truth.neutralPlane) },
+    ...smokeAttributeFields(sc.truth),
     {
       id: "exhaust", element: "Exhaust openings", label: "Flow path — exhaust: smoke leaving (mark all)",
       options: [...openingOptions, "Nothing showing at any opening"], multi: true,
@@ -345,6 +459,40 @@ export function smokeFields(sc: SmokeScenario): LabRadioField[] {
       id: "intake", element: "Intake openings", label: "Flow path — intake: air entering (mark all)",
       options: [...openingOptions, "No intake opening identified"], multi: true,
       truth: intakeIdx.length ? intakeIdx : [openingOptions.length],
+    },
+  ];
+}
+
+/* ----------------- photographic filing fields ------------------- */
+/* THE ASSESSMENT PHASE (Step 6 — opened at the gate's completion,
+ * Nov 12, 2026): the scored read for a SEATED photographic
+ * record, keyed to the record itself. The drawn kind files
+ * against a composed scenario (smokeFields above); a seated
+ * record carries no composition — it carries its own passed
+ * truth + its own anchors — so its fields key from the record:
+ * the six attribute fields are the shared construction over the
+ * record's truth, and the flow-path fields offer the record's
+ * anchors by their labels (every exhaust/intake id the truth
+ * names stands in the record's anchor list — machine-checked
+ * in scripts/smoke-audit.mjs). Scoring is smokeScore,
+ * unchanged: the same three readout classes, the same cues. */
+export function smokePhotoFields(record: SmokeServedPhotoRecord): LabRadioField[] {
+  const anchorOptions = record.anchors.map((a) => a.label);
+  const idxOf = (ids: string[]) =>
+    ids.map((id) => record.anchors.findIndex((a) => a.id === id)).filter((i) => i >= 0);
+  const exhaustIdx = idxOf(record.truth.exhaust);
+  const intakeIdx = idxOf(record.truth.intake);
+  return [
+    ...smokeAttributeFields(record.truth),
+    {
+      id: "exhaust", element: "Exhaust openings", label: "Flow path — exhaust: smoke leaving (mark all)",
+      options: [...anchorOptions, "Nothing showing at any opening"], multi: true,
+      truth: exhaustIdx.length ? exhaustIdx : [anchorOptions.length],
+    },
+    {
+      id: "intake", element: "Intake openings", label: "Flow path — intake: air entering (mark all)",
+      options: [...anchorOptions, "No intake opening identified"], multi: true,
+      truth: intakeIdx.length ? intakeIdx : [anchorOptions.length],
     },
   ];
 }
@@ -408,6 +556,27 @@ export function smokeModelLines(sc: SmokeScenario): string[] {
     `Neutral plane: ${SMOKE_PLANE_OPTIONS[SMOKE_PLANE_ORDER.indexOf(t.neutralPlane)]}`,
     `Exhaust: ${t.exhaust.length ? t.exhaust.map(name).join(" · ") : "nothing showing"} · Intake: ${t.intake.length ? t.intake.map(name).join(" · ") : "none identified"}`,
     `The fire's room (the generator's placement — the reveal, never told on the walk): ${sc.placement.room}, Side ${sc.placement.side}${sc.placement.floor ? ", upper floor" : ""} · Conditions: ${sc.condition}`,
+  ];
+}
+
+/** The model reveal for a seated photographic record — its truth
+ *  restated, generated from the record itself (never authored
+ *  prose): the attribute lines name the record's own bands, and
+ *  the flow-path line names its exhaust/intake anchors by their
+ *  labels. (No placement line: a seated record carries no
+ *  generator placement to reveal.) */
+export function smokePhotoModelLines(record: SmokeServedPhotoRecord): string[] {
+  const t = record.truth;
+  const name = (id: string) => {
+    const a = record.anchors.find((x) => x.id === id);
+    return a ? a.label : id;
+  };
+  return [
+    `Volume: ${SMOKE_VOLUME_OPTIONS[t.volume]}`,
+    `Velocity: ${SMOKE_VELOCITY_OPTIONS[t.velocityBand]} · Flow character: ${SMOKE_TURBULENCE_OPTIONS[t.turbulence === "turbulent" ? 1 : 0]}`,
+    `Density: ${SMOKE_DENSITY_OPTIONS[t.density]} · Color: ${SMOKE_PALETTES[t.color].label}`,
+    `Neutral plane: ${SMOKE_PLANE_OPTIONS[SMOKE_PLANE_ORDER.indexOf(t.neutralPlane)]}`,
+    `Exhaust: ${t.exhaust.length ? t.exhaust.map(name).join(" · ") : "nothing showing"} · Intake: ${t.intake.length ? t.intake.map(name).join(" · ") : "none identified"}`,
   ];
 }
 

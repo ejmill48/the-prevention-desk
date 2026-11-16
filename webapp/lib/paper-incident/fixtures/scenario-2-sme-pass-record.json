@@ -1,0 +1,18 @@
+{
+ "id": "sme-pass-pi-structure-002-2026-11-04",
+ "recordType": "SME pass record — SPEC §6 two-key publish gate. Stored outside the package; the package's meta.smePassRecordId references this record and never substitutes for it.",
+ "packageId": "pi-structure-002",
+ "packageVersion": "0.1",
+ "passer": "Eric Miller (SME of record), via the seat",
+ "date": "2026-11-04",
+ "passForm": "Eric's two passes, both Nov 4, 2026 — (a) the SUBSTANCE pass on the package's substance as authored · (b) the FORM pass (16:30, at the seat) on the completed form as presented whole (route (b) completion against Scenario 1's installed fixture)",
+ "contentHash": "aa153b485ab082a4d74248d1bede8c350922c6f6f77a4e75331941a3e69ae62c",
+ "packageBytesSha256": "aa153b485ab082a4d74248d1bede8c350922c6f6f77a4e75331941a3e69ae62c",
+ "rulings": {
+  "floor": "c3 floor MARKED, hook-less — consideration c3 carries the floor marker (floor: true in the passed bytes); the package's hook list stands empty, as passed.",
+  "authoredAdditions": "The four authored additions are kept as passed."
+ },
+ "contentEditsFromPass": "none — the package installs as passed",
+ "factCheckOfRecord": "PLI fact-check CLEARED — substance fidelity holds: the completed form is faithful to the substance Eric passed.",
+ "sensitivityReviewerOfRecord": "PLI (the fact-checking desk) — designated by the seat Nov 4, 2026; sensitivity review FILED Nov 4, 2026 (Paper Incident - Sensitivity Review (PLI, Reviewer of Record) - All Three Packages - 2026-11-04.md): NO sensitivity objection on the passed substance. Forward terms ride with the verdict: PLI's imagery-side review remains owed when gate 2's frames are produced (the verdict covers substance and briefs, not images), and any edit that resolves a fate re-opens the review before it ships."
+}

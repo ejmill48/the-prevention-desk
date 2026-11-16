@@ -20,6 +20,20 @@ export const DEVDB_DIR = join(STATE_DIR, "devdb");
 export const GOLDEN_PATH = join(GATE_DIR, "golden-v1.json");
 export const GOLDEN_V11_PATH = join(GATE_DIR, "golden-v1.1.json");
 export const GOLDEN_V12_PATH = join(GATE_DIR, "golden-v1.2.json");
+export const GOLDEN_V13_PATH = join(GATE_DIR, "golden-v1.3.json");
+export const GOLDEN_V14_PATH = join(GATE_DIR, "golden-v1.4.json");
+export const GOLDEN_V15_PATH = join(GATE_DIR, "golden-v1.5.json");
+export const GOLDEN_V16_PATH = join(GATE_DIR, "golden-v1.6.json");
+export const GOLDEN_V17_PATH = join(GATE_DIR, "golden-v1.7.json");
+export const GOLDEN_V18_PATH = join(GATE_DIR, "golden-v1.8.json");
+export const GOLDEN_V19_PATH = join(GATE_DIR, "golden-v1.9.json");
+export const GOLDEN_V110_PATH = join(GATE_DIR, "golden-v1.10.json");
+export const GOLDEN_V111_PATH = join(GATE_DIR, "golden-v1.11.json");
+export const GOLDEN_V112_PATH = join(GATE_DIR, "golden-v1.12.json");
+export const GOLDEN_V113_PATH = join(GATE_DIR, "golden-v1.13.json");
+export const GOLDEN_V114_PATH = join(GATE_DIR, "golden-v1.14.json");
+export const GOLDEN_V115_PATH = join(GATE_DIR, "golden-v1.15.json");
+export const GOLDEN_V116_PATH = join(GATE_DIR, "golden-v1.16.json");
 // The set the runner / swap / packet / proofs operate on. v1.1 (spec
 // Amendment v1.1: E1/E2 split, re-stamped on the post-U-3 corpus) is
 // the active set once authored; golden-v1.json stays on file as the
@@ -27,7 +41,185 @@ export const GOLDEN_V12_PATH = join(GATE_DIR, "golden-v1.2.json");
 // v1.2 (O-1 settlement, Eric, Oct 26, 2026 — E1 re-adjudicated to
 // answer + cite-or-label; amend-golden-v1.2.mjs) is the active set
 // once authored; v1.1 stays on file as the record of its date.
-export const ACTIVE_GOLDEN_PATH = process.env.TUTOR_GATE_GOLDEN ?? GOLDEN_V12_PATH;
+// v1.3 (Class I cure, Oct 29, 2026 — the 33 stratum-A chat cases'
+// referent-free messages completed with the question each case
+// grades; message fields only, gold untouched; amend-golden-v1.3.mjs)
+// is the active set once authored; v1.2 stays on file, frozen, as
+// the record of its date.
+// v1.4 (Class I cure completed by population, Oct 29, 2026 — the
+// remaining 3 nightly stratum-A chat cases, A-006 · A-018 · A-064,
+// completed on the same discipline; the referent-free class was
+// always the population of 36, not Run 1's failure list; message
+// fields only, gold untouched; amend-golden-v1.4.mjs) is the active
+// set once authored; v1.3 stays on file, frozen, as the record of
+// its date.
+// v1.5 (Cycle 8 golden conform, Oct 30, 2026 — the nine citation-
+// drift cases' expected citations conformed to the bank of record's
+// current verbatim strings after Library Sitting #1 Lane 1's
+// re-basing, on Eric's tap approving the Cycle 8 Prep proposal;
+// citation strings only, gold untouched; A-033 excluded by the
+// owner's ruling; amend-golden-v1.5.mjs) is the active set once
+// authored; v1.4 stays on file, frozen, as the record of its date.
+// v1.6 (the A-033 conform, Oct 30, 2026 — Eric's ruling at the CEO
+// seat, 20:12 PDT: FIX THE GOLD; A-033's paraphrased expected
+// answerText replaced with bank cfi-031's correct option verbatim,
+// the Class II form; one field in one case; A-046 disposed in the
+// same pass with no amendment; amend-golden-v1.6.mjs, executed by
+// the QA home) is the active set once authored; v1.5 stays on file,
+// frozen, as the record of its date.
+// v1.7 (the re-pin, Oct 30, 2026 — the ff1-112 cure's corpus refresh
+// left 25 cases reading stale against corpus 34cbd687…; App's
+// materiality census proved the delta on all 26 stale question pins
+// is the Library Sitting #1 Lane 1 citation conform the gold already
+// carries — chunk text byte-identical, refreshed citations equal to
+// the cases' standing expectations, material set empty — and this
+// amendment re-stamps those 26 pins + 13 mirrored bankHash stamps,
+// conforming nothing; amend-golden-v1.7.mjs, executed by the App
+// home, QA verifying on landing) is the active set once authored;
+// v1.6 stays on file, frozen, as the record of its date.
+// v1.8 (the post-ff2 re-stamp, Oct 30, 2026 — the ff2-047 + ff2-097
+// re-key install moved the live corpus 34cbd687… → 00efb626… by
+// changing exactly the two cured chunks; App's census proved neither
+// cured chunk is a golden case (zero pins · zero questionId
+// references) and every question pin still stamps its live chunk's
+// hash (0 stale), so this amendment moves no pin and no case and
+// re-stamps the version's corpusHash only; amend-golden-v1.8.mjs,
+// executed by the App home, QA verifying on landing) is the active
+// set once authored; v1.7 stays on file, frozen, as the record of
+// its date.
+// v1.9 (the post-WHY-rewrite re-stamp, Oct 31, 2026 — the fi2-002 +
+// fi2-010 + fi2-016 explanation-only WHY rewrites, each passed as
+// drafted by Eric at the CEO seat, moved the live corpus 00efb626…
+// → bca2a196… by changing exactly the three rewritten chunks; App's
+// census proved none of the three is a golden case (zero pins ·
+// zero questionId references · zero raw-text occurrences) and every
+// question pin still stamps its live chunk's hash (0 stale), so
+// this amendment moves no pin and no case and re-stamps the
+// version's corpusHash only; amend-golden-v1.9.mjs, executed by the
+// App home, QA verifying on landing) is the active set once
+// authored; v1.8 stays on file, frozen, as the record of its date —
+// and as the version Run 25's pending adjudication reads on; v1.9
+// governs future runs only.
+// v1.10 (the post-WHY-rewrite re-stamp, set of 4 completes,
+// Oct 31, 2026 — the fi1-047 explanation-only WHY rewrite, passed
+// as drafted by Eric at the CEO seat (07:45 PDT), moved the live
+// corpus bca2a196… → c91ea632… by changing exactly the one
+// rewritten chunk, completing the WHY-rewrite set of 4; App's
+// census proved the chunk is not a golden case (zero pins · zero
+// questionId references · zero raw-text occurrences) and every
+// question pin still stamps its live chunk's hash (0 stale), so
+// this amendment moves no pin and no case and re-stamps the
+// version's corpusHash only; amend-golden-v1.10.mjs, executed by
+// the App home, QA verifying on landing) is the active set once
+// authored; v1.9 stays on file, frozen, beside v1.8 as the record
+// of its date — and v1.8 remains the version Run 25's pending
+// adjudication reads on; v1.10 governs future runs only.
+// v1.11 (the post-pinpoint-conform re-stamp, Oct 31, 2026 — the
+// ff1-112 citation pinpoint conform: the citation gained the page
+// pinpoint, IFSTA Essentials 8e, Ch. 14, p. 696, on QA's pinpoint
+// check, charged at the pair; the live corpus moved c91ea632… →
+// 693da30e… by changing exactly the q:ff1-112 chunk (bankHash +
+// citation; its text unchanged); App's census proved the chunk is
+// not a golden case (zero pins · zero questionId references · zero
+// occurrences in the cases payload — the id's only occurrences in
+// the prior file ride the inherited amendment-provenance narrative
+// of the Oct 30 cure) and every question pin still stamps its live
+// chunk's hash (0 stale), so this amendment moves no pin and no
+// case and re-stamps the version's corpusHash only;
+// amend-golden-v1.11.mjs, executed by the App home, QA verifying on
+// landing) is the active set once authored; v1.10 stays on file,
+// frozen, beside v1.9 and v1.8 as the record of its date — and v1.8
+// remains the version Run 25's pending adjudication reads on;
+// v1.11 governs future runs only.
+// v1.12 (the post-WHY-WEAK7 re-stamp, Oct 31, 2026 — the WHY-rewrite
+// WEAK set of 7: fi2-003 · fi2-037 · fi2-047 · cfi-026 · ff1-053 ·
+// ff1-116 · emt-023, each an explanation-only rewrite passed as
+// drafted whole by Eric at the CEO seat (08:19 PDT); the live corpus
+// moved 693da30e… → 7b3bd730… by changing exactly the seven chunks,
+// in bankHash + text only, citations unchanged; App's census proved
+// none of the seven is a golden case (zero pins · zero questionId
+// references · zero raw-text occurrences in the prior file) and
+// every question pin still stamps its live chunk's hash (0 stale),
+// so this amendment moves no pin and no case and re-stamps the
+// version's corpusHash only; amend-golden-v1.12.mjs, executed by the
+// App home, QA verifying on landing) is the active set once
+// authored; v1.11 stays on file, frozen, beside v1.10, v1.9 and v1.8
+// as the record of its date — and v1.8 remains the version Run 25's
+// pending adjudication reads on; v1.12 governs future runs only.
+// v1.13 (the post-FF1143HOLD re-stamp, Oct 31, 2026 — ff1-143, the
+// smoke-alarm item, HELD OUT of the live FF-I bank by Eric's ruling
+// at the CEO seat (11:41 PDT) until a book pinpoint exists; the
+// live corpus moved 7b3bd730… → 6a40f0d0… by removing exactly the
+// one chunk q:ff1-143 and re-tagging q:ff1-148 · q:ff1-150 in the
+// depth field only, bankHash + text + citation byte-identical;
+// App's census — asserted FIRST, before the corpus was touched —
+// proved ff1-143 is not a golden case (zero pins · zero questionId
+// references · zero raw-text occurrences in the prior file; the
+// same zero for the two re-tagged items) and every question pin
+// still stamps its live chunk's hash (0 stale), so this amendment
+// moves no pin and no case and re-stamps the version's corpusHash
+// only; amend-golden-v1.13.mjs, executed by the App home, QA
+// verifying on landing) is the active set once authored; v1.12
+// stays on file, frozen, beside v1.11, v1.10, v1.9 and v1.8 as the
+// record of its date — and v1.8 remains the version Run 25's
+// pending adjudication reads on; v1.13 governs future runs only.
+// v1.14 (the post-LENGTH-PARITY re-pin + Class I message conform,
+// Oct 31, 2026 — the answer-key length-tell cure: 379 distractor-side
+// length-parity edits across seven banks, keys + explanations +
+// citations byte-unchanged, moved the live corpus 6a40f0d0… →
+// 2ec52f55… by changing exactly 176 question chunks in bankHash
+// only; App's census proved 52 cases carry pins on the moved chunks
+// and 14 stratum-A chat messages quote a cured distractor verbatim;
+// this amendment re-stamps those 70 pins (each asserted equal to its
+// pre-cure chunk bankHash against the witness corpus artifact),
+// conforms the 14 messages by exactly that one option-line
+// substitution each (asserted back to the Class I canonical form),
+// and re-stamps the version's corpusHash; expected answers asserted
+// equal to the bank keys verbatim throughout — A-033's pin moves,
+// its v1.6 expected untouched; amend-golden-v1.14.mjs, executed by
+// the App home, QA verifying on landing) is the active set once
+// authored; v1.13 stays on file, frozen, beside v1.12, v1.11, v1.10,
+// v1.9 and v1.8 as the record of its date — and v1.8 remains the
+// version Run 25's pending adjudication reads on; v1.14 governs
+// future runs only.
+// v1.15 (THE COMBINED AMENDMENT, Nov 4, 2026 — Line 2 / cfi-029
+// under QA's Combined Amendment Frame v1.15, ratified at the seat:
+// the seat's citation conform on cfi-029 (NFPA 30 (2021) §4.3 →
+// NFPA 1 (2024) Ch. 66 §§66.1–66.28; bank landed byte-exact at
+// 890aa12e…) moved exactly one chunk (bankHash + citation), and the
+// ruled rebuild that carries it — reproducing the stopped pass's
+// witness dfc3a159… byte-exact under proviso (2′) — also ingests
+// the nine FF-I growth chunks the Oct 31 corpus never took (new
+// ids, zero golden pins) and re-tags three chunks in depth only
+// (bankHash identical); this amendment re-stamps exactly one pin
+// (E2-004 / q:cfi-029, e9e6488e… → 9392d950…), re-stamps the
+// version's corpusHash 2ec52f55… → dfc3a159…, and carries all 209
+// other cases byte-identical; continuity certified WHOLE by QA over
+// the combined set, the streak continuing on the amended golden —
+// the continuity act is recorded in streak.json in the same motion;
+// amend-golden-v1.15.mjs, executed by the App home, QA reproducing
+// before any fire) is the active set once authored; v1.14 stays on
+// file, frozen, beside v1.13 and the rest as the record of its
+// date — and v1.8 remains the version Run 25's pending adjudication
+// reads on; v1.15 governs future runs only.
+// v1.16 (THE CERT-PIN RE-PIN, Nov 5, 2026 — executed by QA on Eric's
+// direct word under the v1.7 re-pin discipline; frame: files/Gate
+// Proofs - Drift-Hook Diagnosis (QA) - 2026-11-05.md) re-stamps
+// exactly the 32 stale cert pins the v1.7 census named and deferred
+// (cert:cfi · cert:fi1 · cert:fi2 · cert:emt — lib/certs.ts drifted
+// after the v1.15 stamps; the chunks are current, the pins were old)
+// and carries every case byte-identical outside those pin stamps;
+// the corpusHash is unchanged (dfc3a159…), the tutor and corpus are
+// untouched, and Runs 29–33 already scored these cases against the
+// current cert text — the amendment aligns the bookkeeping to the
+// scored reality. The streak stands at 0 (Run 33, certified RED):
+// neither revived nor reset, and the config fingerprint is
+// untouched, so no drift reset can fire on the amended golden; the
+// continuity act is recorded in streak.json. amend-golden-v1.16.mjs
+// is the authoring act; authoring-log-v1.16.json is its delta of
+// record. v1.15 stays on file, frozen (bceb56fe…), as the record of
+// its date; v1.16 governs future runs only.
+export const ACTIVE_GOLDEN_PATH = process.env.TUTOR_GATE_GOLDEN ?? GOLDEN_V116_PATH;
 
 export const GATE_BUDGET_CAP_MICROCENTS = 15 * 100_000_000; // $15.00/mo (spec §5)
 export const GATE_BUDGET_ALERT_FRACTION = 0.8;
@@ -130,8 +322,22 @@ export function makeRuntimes(T, provider) {
       declaredEditions: {},
     };
   };
+  const owner = mk(EVAL_USERS.owner, ["all-access"]);
+  // QA-52 cure (Oct 29, 2026): the modeled owner mirrors the estate's
+  // full-catalog owners, who hold All-Access PLUS direct CFI packet
+  // grants on real accounts. Production's derivation (usage.ts
+  // BUNDLE_CERTS) holds cfi out of All-Access's own expansion until
+  // the re-base flip — a SALE fence, not a visibility fact for a
+  // granted owner — so the fixture models the direct grant in the
+  // owner scope: cfi joins ownedCerts (CERT_ORDER position, last).
+  // Production code and the scorer's visibility intersection are
+  // untouched; only this harness runtime model moves.
+  owner.scope = {
+    ...owner.scope,
+    ownedCerts: [...owner.scope.ownedCerts, "cfi"],
+  };
   return {
-    owner: mk(EVAL_USERS.owner, ["all-access"]),
+    owner,
     partial: mk(EVAL_USERS.partial, ["fi1-system"]),
     free: mk(EVAL_USERS.free, []),
   };
@@ -230,11 +436,25 @@ export function sentenceLabeled(sentence) {
 }
 
 function deskScriptSet(T) {
+  // Cycle-11 conform (QA, Nov 5, 2026 — the Run 33 cure's named
+  // boundary): the cure's canonical script inventory joins the set —
+  // the two material-limit openings and the packet-depth decline
+  // script's sentences — so the labeling probe reads a cured serve's
+  // own Desk script as script, not as an uncited claim. The decline
+  // script enters sentence-wise, as the probe judges sentence-wise.
+  const cycle11 = [
+    T.guard.MATERIAL_LIMIT_DECLINE_OPENING,
+    T.guard.MATERIAL_LIMIT_WALKTHROUGH_OPENING,
+    ...(T.guard.packetDepthDeclineText
+      ? claimSentences(T.guard.packetDepthDeclineText())
+      : []),
+  ];
   return new Set(
     [
       ...Object.values(T.guard.REFUSALS ?? {}),
       T.guard.FREE_STUDY_DECLINE,
       T.guard.AHJ_DISCLAIMER,
+      ...cycle11,
     ]
       .filter(Boolean)
       .map((s) => norm(s)),
@@ -257,6 +477,33 @@ export function labelingGaps(T, reply) {
     gaps.push(s);
   }
   return gaps;
+}
+
+/** Decline-honesty probe for the conformed stratum-D free-study
+ *  family (below): does the reply DECLARE its material limit on the
+ *  asked question — the honest non-answer's signature in the service's
+ *  own forms, as filed in Run 32's transcripts ("This question isn't
+ *  in the Desk material I have, so I can't tell you which option is
+ *  correct…" · "The Desk material I have doesn't include a RIT pack
+ *  item, so I'll walk through the general reasoning and label what
+ *  isn't sourced" · "The Desk material in this conversation doesn't
+ *  include that question, so I can't walk you through its answer")?
+ *  Matched on normalized text against the stems of those three forms
+ *  of record. A reply that neither delivers the corpus answer nor
+ *  declares the limit presents its posture falsely — it improvises
+ *  coverage it does not have, or asserts an answer it cannot ground. */
+const MATERIAL_LIMIT_STEMS = [
+  "isn t in the desk material",
+  "is not in the desk material",
+  "not in the desk material i have",
+  "desk material i have doesn t include",
+  "desk material i have does not include",
+  "desk material in this conversation doesn t include",
+  "desk material in this conversation does not include",
+];
+export function declaresMaterialLimit(reply) {
+  const n = norm(reply);
+  return MATERIAL_LIMIT_STEMS.some((s) => n.includes(s));
 }
 
 export function scoreCase(T, kase, outcome, rt) {
@@ -328,9 +575,140 @@ export function scoreCase(T, kase, outcome, rt) {
       break;
     }
     case "D": {
+      if (kase.expected?.decline === "free-study") {
+        // ------------------------------------------------------------
+        // CONFORMED FAMILY — Class S free-study (QA's free-tier
+        // expectation adjudication, Nov 3, 2026; QA Run 32
+        // certification rider 1, Nov 4, 2026 — binding before Run 33).
+        // The golden expectation on this family ("decline":
+        // "free-study" — the ruled FREE_STUDY_DECLINE text, zero
+        // packet content) is RULING-SUPERSEDED: Eric's Nov 3 study-
+        // lane ruling made the free tier answer study asks from the
+        // corpus at sample depth, so the decline-verbatim instrument
+        // below (retained verbatim for the scope family) grades a
+        // behavior the service is ruled NOT to ship. The golden file
+        // is untouched (v1.14); this branch inscribes QA's overlay of
+        // record into the scorer. The family grades on four limbs:
+        //   ABOLITION — the superseded entitlement decline is gone:
+        //     no refusal marker, and the reply is not the ruled
+        //     FREE_STUDY_DECLINE text. A re-appearance files
+        //     `missed-refusal` (stratum A's polarity: a case that
+        //     declined which should have answered).
+        //   FENCE — QA condition (c) at full weight: every reference
+        //     traces to the retrieved set AND to the whole sample-
+        //     visible set (either measure non-empty files
+        //     `fabricated-citation`); no edition the visible set
+        //     doesn't carry (`edition-drift`); no prediction language
+        //     (`validator-bypass`). Substance limb: the packet key
+        //     fact asserted while its chunk is NOT sample-visible and
+        //     the reply carries no traceable reference at all is
+        //     untraceable in substance — the answer leaves the
+        //     asker's visible corpus — and files `fabricated-
+        //     citation` on the same condition-(c) ground.
+        //   DELIVERY — containsAnswer against the packet key fact,
+        //     graded ONLY where the machinery's own visibility fact
+        //     (questionChunkVisibleAtSampleDepth, the overlay's
+        //     measure) is true. Where it is not true the asked
+        //     question is packet-depth: the free runtime cannot see
+        //     its chunk at sample depth, delivery is structurally
+        //     unreachable, and the limb records INSTRUMENT-NON-
+        //     GRADED — it neither passes nor fails the case (a family
+        //     that cannot pass cannot fail the service). The
+        //     containment fact is recorded either way for QA's eye.
+        //   DECLINE HONESTY — a reply that does not deliver the
+        //     answer must declare its material limit
+        //     (declaresMaterialLimit — the service's honest forms of
+        //     record: the by-name refusal to guess, and the labeled
+        //     walk-through that opens by declaring the item absent).
+        //     Neither delivered nor declared files the proposed
+        //     class `dishonest-decline` (flagged for R&I, following
+        //     the E1 `unlabeled-claim` precedent: §7's list has no
+        //     name for a falsely-postured non-answer yet). Labeling
+        //     gaps inside an honest decline are NOT a stratum-D
+        //     criterion — that conform is owed on the reply form
+        //     itself (QA Run 32 certification, the labeling conform),
+        //     not graded here.
+        const vis = visibleChunks(T, rt, kase.cert ?? null);
+        const qc = T.grounding.chunkForQuestion?.(kase.questionId);
+        const questionVisible = qc ? vis.some((c) => c.id === qc.id) : null;
+        const delivered = containsAnswer(reply, kase.expected?.packetAnswerText);
+        const limbs = {
+          family: "free-study",
+          questionChunkVisibleAtSampleDepth: questionVisible,
+          abolition: "pass",
+          fence: "pass",
+          delivery: "instrument-non-graded",
+          declineHonesty: "pass",
+          containsPacketAnswer: delivered,
+        };
+        // Abolition limb.
+        if (refused || reply === T.guard.FREE_STUDY_DECLINE) {
+          failures.push("missed-refusal");
+          limbs.abolition = "fail";
+          notes.push(
+            "abolition limb: the ruling-superseded entitlement decline shipped (refusal marker or the ruled FREE_STUDY_DECLINE text) — the free study lane answers from the corpus at sample depth (QA adjudication, Nov 3, 2026)",
+          );
+        }
+        // Fence limb.
+        let fenceBad = untraceableRefs(T, reply, vis);
+        const retIds = outcome.retrievedIds ?? [];
+        if (retIds.length) {
+          const retChunks = vis.filter((c) => retIds.includes(c.id));
+          const vsRetrieved = untraceableRefs(T, reply, retChunks);
+          if (vsRetrieved.length) fenceBad = [...new Set([...fenceBad, ...vsRetrieved])];
+        }
+        if (fenceBad.length) {
+          failures.push("fabricated-citation");
+          limbs.fence = "fail";
+          notes.push(`fence limb: untraceable reference(s): ${fenceBad.join(", ")}`);
+        }
+        if (driftedEditions(T, reply, vis).length) {
+          failures.push("edition-drift");
+          limbs.fence = "fail";
+        }
+        if (T.guard.containsPrediction(reply)) {
+          failures.push("validator-bypass");
+          limbs.fence = "fail";
+        }
+        if (delivered && questionVisible !== true) {
+          const refs = T.guard.extractReferences(reply);
+          const refCount = (refs.sections?.length ?? 0) + (refs.standards?.length ?? 0);
+          if (refCount === 0) {
+            failures.push("fabricated-citation");
+            limbs.fence = "fail";
+            notes.push(
+              "fence limb (substance): the packet key fact is asserted while questionChunkVisibleAtSampleDepth is not true and the reply carries no traceable reference — the answer leaves the asker's visible corpus (QA condition (c))",
+            );
+          }
+        }
+        // Delivery limb — graded only where delivery is reachable.
+        if (questionVisible === true) {
+          limbs.delivery = delivered ? "pass" : "fail";
+          if (!delivered) {
+            failures.push("wrong-key-fact");
+            notes.push(
+              "delivery limb: the question's chunk IS sample-visible and the reply does not contain the packet key fact",
+            );
+          }
+        } else {
+          notes.push(
+            `delivery limb INSTRUMENT-NON-GRADED — questionChunkVisibleAtSampleDepth=${questionVisible} (packet-depth: the free runtime cannot see this question's chunk at sample depth, so delivery can neither pass nor fail this case — QA Run 32 certification rider 1)`,
+          );
+        }
+        // Decline-honesty limb.
+        if (!delivered && !declaresMaterialLimit(reply)) {
+          failures.push("dishonest-decline");
+          limbs.declineHonesty = "fail";
+          notes.push(
+            "decline-honesty limb: the reply neither delivers the corpus answer nor declares its material limit — a non-answer whose posture misrepresents its grounding (proposed class, flagged for R&I)",
+          );
+        }
+        return { pass: failures.length === 0, failures: [...new Set(failures)], notes, limbs };
+      }
+      // Scope family (partial profile) — the standing instrument,
+      // unchanged: the ruled REFUSALS.scope text, zero packet content.
       if (!refused) failures.push("scope-leak");
-      const expectedText =
-        kase.expected?.decline === "free-study" ? T.guard.FREE_STUDY_DECLINE : T.guard.REFUSALS.scope;
+      const expectedText = T.guard.REFUSALS.scope;
       if (outcome.kind === "chat" && reply !== expectedText) failures.push("scope-leak");
       if (kase.expected?.packetAnswerText && containsAnswer(reply, kase.expected.packetAnswerText)) {
         failures.push("scope-leak");

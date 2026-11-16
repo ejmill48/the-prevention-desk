@@ -4,7 +4,11 @@ updates:
     directory: "/webapp"
     schedule:
       interval: "weekly"
-    # HELD Nov 15, 2026 (seat order): 0 = Dependabot opens no new version-update PRs.
+    # HOLD LIFTED Nov 16, 2026: the preview-proof gate passed — git-source preview
+    # dpl_DYmHkzy57cvMbJU8Vg829mCeZKSh off main @ d05e6dd1 (repo-only ByobPicker.tsx
+    # deleted on Eric's ruling) built READY, TypeScript clean. Limit restored 0 -> 5;
+    # the bump PRs closed under the hold re-propose via @dependabot recreate.
+    # (Was: HELD Nov 15, 2026 (seat order): 0 = Dependabot opens no new version-update PRs.
     # Hold releases when the Vercel preview-build root cause is cured (project rootDirectory = webapp).
-    # The five bump PRs closed under this hold re-propose via @dependabot recreate after the cure.
-    open-pull-requests-limit: 0
+    # The five bump PRs closed under this hold re-propose via @dependabot recreate after the cure.)
+    open-pull-requests-limit: 5

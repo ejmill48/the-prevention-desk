@@ -18,6 +18,13 @@
 // nowhere. This checker now guards that state: COVERS + DOORS
 // carry the cover for cfi, the served cover is byte-identical to
 // its master, and NO app/component/lib file references cfi-seal.
+//
+// G-14 (Eric's ruling, Oct 29, 2026): the CFI emblem of record is
+// Candidate B — the shield (/brand/nfpa-cfi-emblem.png). The
+// generic Life Safety Track badge no longer stands for CFI: the
+// /products wall tile serves the shield, and this checker guards
+// that state on the driven half. The Seal (D-06) is superseded
+// as emblem of record; its containment above is unchanged.
 import { readFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
@@ -110,7 +117,9 @@ if (driveIdx > 0) {
   }
   const products = await (await fetch(`${base}/products`)).text();
   // The wall's tile contract (Eric's Oct 22, 2026 carve-outs, "these
-  // tiles only"): cfi tile → Life Safety Track badge · ff2 tile →
+  // tiles only"): cfi tile → Life Safety Track badge (superseded
+  // for cfi by G-14, Oct 29, 2026 — the tile now serves the
+  // dedicated CFI shield, Candidate B) · ff2 tile →
   // Fire Track badge · fi1 tile → Training Track badge. The emblems'
   // wall duty flows through the ff1 tile (no carve-out): The Curb
   // serves there via CertCover. The Command Board holds hero/door
@@ -118,7 +127,8 @@ if (driveIdx > 0) {
   // assigned badges, and no emblem leaks onto a tile that is not
   // its own desk's. The Seal holds NO tile duty (Oct 26, 2026).
   check("/products ff1 tile serves The Curb (CertCover)", products.includes("/brand/ff1-curb"));
-  check("/products cfi tile keeps Eric's Life Safety badge carve-out", products.includes("/brand/badge-life-safety-track.png"));
+  check("/products cfi tile serves the G-14 CFI shield (Candidate B)", products.includes("/brand/nfpa-cfi-emblem.png"));
+  check("/products carries no generic Life Safety badge standing for CFI (G-14)", !products.includes("/brand/badge-life-safety-track.png"));
   check("/products ff2 tile keeps Eric's Fire Track badge carve-out", products.includes("/brand/badge-fire-track.png"));
   check("/products carries no cfi-seal anywhere (Seal = emblem/mark duty in art only)", !products.includes("cfi-seal"));
 }

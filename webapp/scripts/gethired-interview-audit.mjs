@@ -51,11 +51,22 @@ check(bank.INTERVIEW_BANK.length === 48, "bank has 48 questions", String(bank.IN
 check(new Set(bank.INTERVIEW_BANK.map((q) => q.id)).size === 48, "bank ids unique");
 for (const fam of bank.INTERVIEW_FAMILIES) check(bank.INTERVIEW_BANK.filter((q) => q.family === fam).length === 6, `family ${fam} has 6 variants`);
 check(bank.INTERVIEW_BANK.every((q) => q.prompt && q.probe && Array.isArray(q.consistencyAnchors) && q.consistencyAnchors.length > 0), "every question has prompt, probe, consistency anchors");
-check(bank.PANEL_MEMBERS.length === 3, "panel has 3 authored role cards");
+/* PANEL SIZE RE-BASED 3 → 2 (A2 conform, Oct 31, 2026): the chief
+ * persona came OUT of the scored panel — the chief's interview is a
+ * separate unscored selection stage (R&I's hiring-process brief),
+ * standing as its own room on the candidate route. The panel of
+ * record is two raters: the Captain + the HR / Community member. */
+check(bank.PANEL_MEMBERS.length === 2, "panel has 2 authored role cards");
+check(bank.PANEL_MEMBERS.every((m) => m.id === "captain" || m.id === "hr_community"), "no chief seat on the scored panel");
 
 // Practice-pool disjointness — pool read from the actual pool files.
 const poolTexts = [];
-for (const f of [path.join(ROOT, "files/site/interviews.html"), path.join(WEBAPP, "app/profession/success/interviews/page.tsx")]) {
+/* POOL PATH CONFORM (A2 battery, Oct 31, 2026): the second pool file's
+ * pointer read app/profession/success/... — the interviews face lives
+ * at app/profile/success/interviews/page.tsx in the current tree, and
+ * the stale pointer crashed this census (ENOENT) before any check ran.
+ * Path only; the census itself is unchanged. */
+for (const f of [path.join(ROOT, "files/site/interviews.html"), path.join(WEBAPP, "app/profile/success/interviews/page.tsx")]) {
   const t = fs.readFileSync(f, "utf8");
   for (const m of t.matchAll(/<h3>([^<]{10,200}\?)<\/h3>/g)) poolTexts.push(m[1].replace(/&[^;]+;/g, " "));
 }
@@ -182,7 +193,7 @@ try {
   check(created.status === 200 && created.data.ok && created.data.session, "Band-4 POST → session", JSON.stringify(created.data).slice(0, 200));
   const sess = created.data.session;
   check(sess.questions.length === 5 && sess.closingOptions.length === 2 && sess.questions[0].family === "Commitment & Preparation", "session: 5 fixed + 2 closing options, slot 1 family holds");
-  check(sess.panel.length === 3 && !("totalScore" in sess) && !JSON.stringify(sess).includes("advanceMin"), "session carries panel cards and NO scoring internals");
+  check(sess.panel.length === 2 && !("totalScore" in sess) && !JSON.stringify(sess).includes("advanceMin"), "session carries panel cards and NO scoring internals");
   check(Math.abs(new Date(sess.expiresAt) - new Date(sess.createdAt) - 14 * 24 * 3600 * 1000) < 5000, "session expiry is 14 days out");
   // cross-member denials
   check((await call("GET", "/api/gethired/interview?runId=run-a1", B)).status === 404, "cross-member GET → 404");

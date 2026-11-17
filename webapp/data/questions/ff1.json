@@ -606,7 +606,7 @@
    "Wood stud walls identical to a Type V house frame"
   ],
   "answerIndex": 2,
-  "explanation": "Heavy timber trades many small members for a few massive ones: big wood chars at a slow, predictable rate and keeps working while it chars, which is why legacy mill buildings earn respect rather than the automatic suspicion lightweight trusses deserve (Q21). It is not a house frame scaled up (D) — the member sizes, connections, and fire behavior are a different system entirely.",
+  "explanation": "Heavy timber trades many small members for a few massive ones: big wood chars at a slow, predictable rate and keeps working while it chars, which is why legacy mill buildings earn respect rather than the automatic suspicion lightweight trusses deserve (ff1-029). It is not a house frame scaled up (D) — the member sizes, connections, and fire behavior are a different system entirely.",
   "citation": "NFPA 1010 §6.3 (building construction types — Type IV)",
   "flagged": false,
   "reviewStatus": "verified"
@@ -624,7 +624,7 @@
    "Are found only in Type I buildings"
   ],
   "answerIndex": 0,
-  "explanation": "Ordinary construction hides a second, invisible building inside the visible one: fire that enters a joist channel or cockloft travels horizontally and vertically behind intact-looking walls and ceilings and breaks out rooms away. That is why overhaul in Type III buildings opens ceilings and checks voids with a thermal imager as a matter of course, not thoroughness theater. Q22 keys the Type III definition; this item keys its characteristic spread hazard — a different fact, exercised on every main-street fire.",
+  "explanation": "Ordinary construction hides a second, invisible building inside the visible one: fire that enters a joist channel or cockloft travels horizontally and vertically behind intact-looking walls and ceilings and breaks out rooms away. That is why overhaul in Type III buildings opens ceilings and checks voids with a thermal imager as a matter of course, not thoroughness theater. ff1-030 keys the Type III definition; this item keys its characteristic spread hazard — a different fact, exercised on every main-street fire.",
   "citation": "NFPA 1010 §6.3 (building construction — concealed spaces and fire spread)",
   "flagged": false,
   "reviewStatus": "verified"
@@ -660,7 +660,7 @@
    "Fire cannot reach them because they are above the ceiling"
   ],
   "answerIndex": 1,
-  "explanation": "An I-joist gets its strength from a web that is only a fraction as thick as a solid joist: expose that thin web to a basement fire and the floor's working section is consumed in minutes, sometimes with the floor above still showing normal conditions. The bank's truss item (Q21) keys roof assemblies; this item keys the floor counterpart — the pair of lightweight systems a firefighter actually stands and works on.",
+  "explanation": "An I-joist gets its strength from a web that is only a fraction as thick as a solid joist: expose that thin web to a basement fire and the floor's working section is consumed in minutes, sometimes with the floor above still showing normal conditions. The bank's truss item (ff1-029) keys roof assemblies; this item keys the floor counterpart — the pair of lightweight systems a firefighter actually stands and works on.",
   "citation": "NFPA 1010 §6.3 (structural systems and hazards — engineered floor systems)",
   "flagged": false,
   "reviewStatus": "verified"
@@ -2334,7 +2334,7 @@
    "A decorative finish for a rope's end"
   ],
   "answerIndex": 0,
-  "explanation": "The figure-eight family is the fire service's loop vocabulary: follow-through for tying around an object, on a bight for a ready-made loop — doubled rope, visible dressing, and a knot inspectors can verify at a glance. It never cinches down like a noose (C), and joining dissimilar ropes belongs to the sheet bend (B's job, keyed at F2W-42).",
+  "explanation": "The figure-eight family is the fire service's loop vocabulary: follow-through for tying around an object, on a bight for a ready-made loop — doubled rope, visible dressing, and a knot inspectors can verify at a glance. It never cinches down like a noose (C), and joining dissimilar ropes belongs to the sheet bend (B's job, keyed at ff1-131).",
   "citation": "NFPA 1010 §6.3 (knots — figure eight family)",
   "flagged": false,
   "reviewStatus": "verified"
@@ -2352,7 +2352,7 @@
    "Join two ropes together — including ropes of different diameters — when a longer working length is needed"
   ],
   "answerIndex": 3,
-  "explanation": "Joining is the sheet bend's one trade: it grips even across a size mismatch that defeats a square knot, which also makes it the knot reached for when a hoisting line or a tag line must be extended mid-evolution. Q88's rationale names it as the joining family in passing; this item keys it directly, because \"which knot joins two ropes\" is among the most reliably tested knot facts at this level.",
+  "explanation": "Joining is the sheet bend's one trade: it grips even across a size mismatch that defeats a square knot, which also makes it the knot reached for when a hoisting line or a tag line must be extended mid-evolution. ff1-130's rationale names it as the joining family in passing; this item keys it directly, because \"which knot joins two ropes\" is among the most reliably tested knot facts at this level.",
   "citation": "NFPA 1010 §6.3 (knots — sheet bend)",
   "flagged": false,
   "reviewStatus": "verified"

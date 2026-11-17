@@ -1543,7 +1543,7 @@
   "cert": "emt",
   "domain": "Secondary Assessment",
   "subsection": null,
-  "stem": "A 6-year-old fell off his bicycle and scraped his arm. He is alert and playful. His vital signs are: heart rate 102, respirations 22, blood pressure 100/62. These values are:",
+  "stem": "A 6-year-old fell off his bicycle and scraped his arm. He is alert and playful. His vital signs are: heart rate 102, respirations 18, blood pressure 100/62. These values are:",
   "options": [
    "Within normal limits for a child his age",
    "Abnormal — a normal heart rate for any child is 60–80",
@@ -1551,8 +1551,8 @@
    "Normal adult values, which are the standard for all ages"
   ],
   "answerIndex": 0,
-  "explanation": "School-age children run faster than adults: a heart rate around 70–110 (awake), respirations about 18–25, and a systolic pressure near 100 are unremarkable for a 6-year-old — and his playful behavior agrees with the numbers. Option B applies an adult heart-rate range to a child, D commits the same error with a slogan, and C reads shock into a set of normal values in a comfortable, perfusing child — overcalling vitals is its own kind of error on this exam.",
-  "citation": "National EMS Education Standards — Pediatric vital signs; secondary assessment.",
+  "explanation": "School-age children run faster than adults: a heart rate of 70–120, respirations 15–20, and a systolic pressure near 100 are unremarkable for a 6-year-old — and his playful behavior agrees with the numbers. Option B applies an adult heart-rate range to a child, D commits the same error with a slogan, and C reads shock into a set of normal values in a comfortable, perfusing child — overcalling vitals is its own kind of error on this exam.",
+  "citation": "AAOS Emergency Care and Transportation of the Sick and Injured, 12e, Ch. 7 (Life Span Development), vital-signs-by-age table; National EMS Education Standards — secondary assessment",
   "flagged": false,
   "reviewStatus": "verified",
   "testPlan": "NREMT EMT Test Plan"

@@ -121,7 +121,7 @@
   ],
   "answerIndex": 2,
   "explanation": "Backing is a leading cause of apparatus damage and injury, and the control is a spotter the operator can actually see, with agreed stop signals. If the spotter disappears from the mirrors, the apparatus stops — that rule is part of the same discipline.",
-  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 11 JPRs (maneuvering/backing); NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 2",
+  "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 11 JPRs (maneuvering/backing)",
   "flagged": false,
   "reviewStatus": "eric-approved"
  },
@@ -1827,7 +1827,7 @@
   "subsection": "Maintenance"
  },
  {
-  "answerIndex": 0,
+  "answerIndex": 1,
   "cert": "driver-operator",
   "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 4 (principles of water)",
   "domain": "Water & Pump Theory",
@@ -1892,7 +1892,7 @@
    "Higher, because pressure builds as water rises in a system, the column above pressing down less than the column below",
    "Higher by exactly the static pressure of the lower gauge, the two readings summing to the system's total — the upper reading is the lower reading plus the pressure of the forty feet between them, because pressure accumulates downward and the system's total is the sum of its parts read at any two taps",
    "The same pressure: a still system's pressure is uniform from bottom to top whatever the height — a gauge reads the system, and the system is one body of water at one pressure; the height of the tap changes the gauge's elevation, not the pressure of the water it is fastened to",
-   "Higher by exactly the static pressure of the lower gauge, the two readings summing to the system's total — pressure being a property of the whole column, read whole at the top"
+   "Lower — it has forty fewer feet of water column standing over it, so it reads less by the static pressure of the column between the two gauges"
   ],
   "reviewStatus": "authored — D/O-G3 Thin-Bank Growth Batch 3",
   "stem": "A pressure gauge fastened at the base of an open standpipe — no water moving anywhere in the building — reads the pressure of the still water column. If the same gauge is read again from a tap forty feet higher in the same still system, it will read:",
@@ -2087,7 +2087,7 @@
   "flagged": false,
   "id": "do-116",
   "options": [
-   "A spot that keeps the incident's remaining access open — later apparatus, the aerial, and ambulances still have to arrive and work — and does not trap the first engine or block the street the incident may still need — company cohesion is a working tool: two engines in arm's reach share a tool cache, a crew pool, and a water supply, and the incident is run from the pair of panels as one pumping station",
+   "A spot that keeps the incident's remaining access open — later apparatus, the aerial, and ambulances still have to arrive and work — and does not trap the first engine or block the street the incident may still need.",
    "Wherever the second engine's hydrant lead is shortest, regardless of what its spot blocks, since water supply is the only positioning question a second engine answers — the two pumps share tools, a tool cache staged between them, and a crew pool that passes freely from one apparatus to the other all incident long",
    "As close behind the first engine as the street allows, so the two pumps can share tools and the crews can pass between them without crossing the street — the second engine's question is a water question: the shortest lead to its hydrant is the shortest path to a supplied pump, and access for later companies is arranged by those companies when they arrive — the hydrant's position settles the spot, and the street takes whatever shape the water question leaves it",
    "Directly across the street from the first engine, facing it, so the two pump panels face each other and both operators can see each other's gauges — facing panels make one operator's gauges the other's check, discrepancies are caught across the street in real time, and the arrangement is the standard one wherever two engines work a single frontage"

@@ -22,7 +22,7 @@ export default function RootLayout() {
           options={{
             title: 'Home',
             tabBarIcon: ({ color, size }) => (
-              <Ionicons name="home" size={size} color={color} />
+              <Ionicons name="home" size={size} color={color === null || typeof color === 'number' ? undefined : color} />
             ),
           }}
         />
@@ -31,7 +31,7 @@ export default function RootLayout() {
           options={{
             title: 'Training',
             tabBarIcon: ({ color, size }) => (
-              <Ionicons name="library" size={size} color={color} />
+              <Ionicons name="library" size={size} color={color === null || typeof color === 'number' ? undefined : color} />
             ),
           }}
         />
@@ -40,7 +40,7 @@ export default function RootLayout() {
           options={{
             title: 'Simulations',
             tabBarIcon: ({ color, size }) => (
-              <Ionicons name="chatbubbles" size={size} color={color} />
+              <Ionicons name="chatbubbles" size={size} color={color === null || typeof color === 'number' ? undefined : color} />
             ),
           }}
         />
@@ -49,7 +49,7 @@ export default function RootLayout() {
           options={{
             title: 'Career',
             tabBarIcon: ({ color, size }) => (
-              <Ionicons name="briefcase" size={size} color={color} />
+              <Ionicons name="briefcase" size={size} color={color === null || typeof color === 'number' ? undefined : color} />
             ),
           }}
         />
@@ -58,7 +58,7 @@ export default function RootLayout() {
           options={{
             title: 'Profile',
             tabBarIcon: ({ color, size }) => (
-              <Ionicons name="person" size={size} color={color} />
+              <Ionicons name="person" size={size} color={color === null || typeof color === 'number' ? undefined : color} />
             ),
           }}
         />

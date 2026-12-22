@@ -37,6 +37,15 @@ import type { CertSlug } from "./types";
  * line and the bank line) carry 161 in this composition;
  * the sheet-of-record conform is the Division's to file.
  *
+ * COUNT SUPERSEDED AGAIN (Nov 26, 2026, the staged-pools
+ * reconciliation of record, PLI's filing, verified first-hand
+ * at QA and App): the bank now stands at **202 LIVE — 158
+ * conformed + 44 growth** banked through the PLI-gated growth
+ * programme. Bank file sha256 2116330d…. Both printings below
+ * carry 202 in this composition (the bank line in its
+ * "158 base + 44 growth" decomposition); the Nov 15 paragraph
+ * above stands as history, superseded.
+ *
  * NO ESTATE TOTAL PRINTS: the sheet carries none (the Coverage
  * Map's 746 BANKED spans a wider corpus — a different
  * referent), and a face needing a figure the sheet does not
@@ -79,6 +88,32 @@ export function keyingFor(cert: CertSlug): string {
   return KEYING_BY_CERT[cert];
 }
 
+/** The 2024-code-year keying for the inspector certs. ICC runs
+ *  Exams 66 and 67 at two code years concurrently, and the 2024
+ *  year keys to the 2024 cycle — 2024 IFC + 2024 IBC, with IFSTA
+ *  FICE 9e standing at both years (lib/source-facts, gov-exam66-
+ *  2024 / gov-exam67-2024). A product sold as a 2024-code-year
+ *  edition (its editionYear) prints this line; the banks' 2021
+ *  citation record above stands untouched — this line names the
+ *  edition the product is built for, the same statement the
+ *  product's own edition note makes. (Cleanup cure, Dec 12,
+ *  2026: the four served 2024-code-year ICC cards repeated the
+ *  2021 line verbatim.) */
+const KEYING_2024_BY_CERT: Partial<Record<CertSlug, string>> = {
+  fi1: "2024 IFC + 2024 IBC · IFSTA Fire Inspection and Code Enforcement, 9th edition",
+  fi2: "2024 IFC + 2024 IBC · IFSTA Fire Inspection and Code Enforcement, 9th edition",
+};
+
+export function keyingForEdition(
+  cert: CertSlug,
+  editionYear?: number | null,
+): string {
+  if (editionYear === 2024) {
+    return KEYING_2024_BY_CERT[cert] ?? KEYING_BY_CERT[cert];
+  }
+  return KEYING_BY_CERT[cert];
+}
+
 /**
  * The count clause for a desk face — the sheet's figure with
  * its state, as the clause that follows "the bank holds".
@@ -89,8 +124,8 @@ export function keyingFor(cert: CertSlug): string {
 const BANK_LINE_BY_CERT: Record<CertSlug, string> = {
   fi1: "139 questions across the four blueprint areas (18 · 71 · 35 · 15)",
   fi2: "56 questions — and the timed practice bank holds 102 more, counted as its own bank",
-  cfi: "50 questions",
-  ff1: "161 questions live — 152 base + 9 growth",
+  cfi: "390 questions",
+  ff1: "202 questions live — 158 base + 44 growth",
   ff2: "99 questions",
   emt: "150 questions",
 };
@@ -108,8 +143,8 @@ export function bankLineFor(cert: CertSlug): string {
 const BANK_SHORT_BY_CERT: Record<CertSlug, string> = {
   fi1: "139 questions in the bank",
   fi2: "56 questions in the bank, and 102 in the timed practice bank",
-  cfi: "50 questions in the bank",
-  ff1: "161 questions live in the bank",
+  cfi: "390 questions in the bank",
+  ff1: "202 questions live in the bank",
   ff2: "99 questions in the bank",
   emt: "150 questions in the bank",
 };

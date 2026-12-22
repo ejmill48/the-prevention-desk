@@ -65,6 +65,13 @@ export type ReviewStatus =
  *  - "order" — arrange the options into sequence, keyed by `correctOrder`
  *    (option indices in correct sequence — a permutation of all options).
  *    Scored all-or-nothing: the sequence must match exactly.
+ *  - "sort" — Drag-and-Drop (TEI spec, adopted Nov 26, 2026): assign every
+ *    option to one category from `labels`, keyed by `labelKey` (parallel
+ *    to `options`; the label index of each option's category).
+ *  - "classify" — Option/Check Box (same spec): classify every row
+ *    (option) against the `labels` columns, keyed by the same `labelKey`
+ *    convention. Scored all-or-nothing: the assignment vector must equal
+ *    `labelKey` position for position; partial placement is wrong.
  *
  * A bank record OMITS `type` for single-answer items (absence = "single"),
  * which keeps every pre-TEI bank file valid unchanged. For TEI items,
@@ -72,7 +79,7 @@ export type ReviewStatus =
  * real key lives ONLY in the type-specific field — see lib/tei.ts for the
  * validation + grading rules.
  */
-export type QuestionType = "single" | "multi" | "order";
+export type QuestionType = "single" | "multi" | "order" | "sort" | "classify";
 
 export interface Question {
   id: string;
@@ -89,12 +96,33 @@ export interface Question {
   flagged: boolean;
   reviewStatus: ReviewStatus;
   source?: string;
+  /** Explain Your Answer extension (Division's spec, PLI PASS
+   * Nov 25, 2026; Build-Out Phase 2). Optional + additive only —
+   * appended per item as authored, never required, and absence is
+   * invisible on every face. Post-answer surfaces ONLY (§1.4).
+   * whyWrong: parallel to options; null at answerIndex, a string
+   * at every other position; whole-or-none per item. Records with
+   * answerIndex < 0 (select-all) take NO extension. */
+  whyWrong?: (string | null)[];
+  /** The memory anchor for the keyed fact (≤ 25 words, one line). */
+  memoryTip?: string;
+  /** A related item's id, in the same bank (same objective,
+   * different proposition). Rendered from the bank, never stored text. */
+  relatedId?: string;
   /** Absent = "single". Present only on TEI items. */
   type?: QuestionType;
   /** multi only: every correct option index (the complete set). */
   answerIndices?: number[];
   /** order only: option indices in the correct sequence (a permutation). */
   correctOrder?: number[];
+  /** sort/classify only: the category (sort) or column (classify) names,
+   *  in display order. PRESENTATION data — it names the bins, never what
+   *  belongs in them, so it may ride the public projection. */
+  labels?: string[];
+  /** sort/classify only: the key — parallel to `options`, the index into
+   *  `labels` of each option's correct category/column. KEY data:
+   *  server-side only, never on PublicQuestion. */
+  labelKey?: number[];
 }
 
 /** A question with everything a solver could grade from stripped out.
@@ -110,6 +138,11 @@ export interface PublicQuestion {
   stem: string;
   options: string[];
   type: QuestionType;
+  /** sort/classify only: the category/column names (presentation data —
+   *  the bins the member sorts into). `labelKey` is NEVER part of this
+   *  shape. Absent on every other type, so those projections stay
+   *  byte-identical. */
+  labels?: string[];
 }
 
 export interface Profile {
@@ -227,7 +260,7 @@ export interface GrantRecord {
   slugsAlreadyActive: string[];
 }
 
-export type ProductKind = "packet" | "bundle" | "plus_term" | "crew" | "sprint" | "tool" | "diagnostic" | "field-mode" | "retake-reset" | "td_membership" | "gauge" | "module" | "intro-line" | "companion";
+export type ProductKind = "packet" | "bundle" | "plus_term" | "crew" | "sprint" | "tool" | "diagnostic" | "field-mode" | "retake-reset" | "td_membership" | "gauge" | "module" | "intro-line" | "companion" | "bureau" | "drawn-run" | "membership" | "study-plan" | "certified-plan" | "plan-upgrade";
 
 export interface Product {
   slug: string;
@@ -277,8 +310,12 @@ export interface Product {
    *  "shirt-bundle" = the material + shirt bundles (Ruling Sheet, Oct 21,
    *  2026; Option A adopted at the seat Oct 22, 2026): renders only when
    *  the EMT-1 garment gates open (§7 design approval + sample order +
-   *  physical proof + the issued-and-redeemed-in-test mechanic proof). */
-  gated?: "emt-line" | "shirt-bundle" | "pilot-path" | "price-slot";
+   *  physical proof + the issued-and-redeemed-in-test mechanic proof).
+   *  "bank-pending" = the product's question bank does not exist yet
+   *  (Eric's ruling, Nov 22, 2026, on the CFPS Exam System): the row
+   *  renders nowhere and returns to the faces only when its bank is
+   *  real. */
+  gated?: "emt-line" | "shirt-bundle" | "pilot-path" | "price-slot" | "bank-pending" | "fold" | "bundle-fold";
   blurb: string;
   includes: string[];
 }
@@ -342,6 +379,20 @@ export interface OrderRecord {
    *  stored in this field's shape. */
   byob?: {
     picks: string[];
+  } | null;
+  /** Bureau hold detail (Nov 26, 2026 — Eric's ruling: seats
+   *  issued by the Desk on purchase): present only on dev rows
+   *  recorded under held_bureau_issuance. seats is the checkout
+   *  quantity; amountVerified is the intake amount fence's
+   *  verdict (paid subtotal against $119 × seats); state
+   *  "held_issuance" is the row's standing until the Desk issues
+   *  or a refund flips it. The dev-face twin of what the Supabase
+   *  face carries in raw (bureau_hold / seats / amount_verified /
+   *  issuance). */
+  bureau?: {
+    seats: number;
+    amountVerified: boolean;
+    state: "held_issuance";
   } | null;
   /** BYOB held-claim detail (Oct 27, 2026 — provisioning verify
    *  F-1 cure): present only on dev rows recorded under
@@ -431,6 +482,16 @@ export interface GradeResult {
   domains: DomainScore[];
   review: GradeReviewItem[];
   /**
+   * Study Engine provenance (Nov 21, 2026; migration 0075): the pin of
+   * the bank this run graded from — "<cert>/<mode>:<sha256-12>" over
+   * the bank's item ids + keys, computed at grade time in
+   * lib/grading.ts. Recorded on the attempt row (attempts.bank_version)
+   * so later derivations can fence by bank version. Optional so
+   * non-bank graders (inspection, pretests, packages) construct their
+   * results exactly as before.
+   */
+  bankVersion?: string | null;
+  /**
    * Inspection mode only (Walk the Inspection, Oct 27, 2026): the
    * scenario report's own readout — points against the maximum, the
    * found/cited/false-alarm counts, the verdict band, and the
@@ -491,6 +552,16 @@ export interface GradeReviewItem {
   correct: boolean;
   explanation: string;
   citation: string | null;
+  /** EYA only (Phase 2, Nov 25, 2026): the extension's three fields,
+   *  present ONLY on single-answer review items whose bank record
+   *  carries them — the same presence discipline as the TEI fields
+   *  below, so an unextended item's grade response is byte-identical
+   *  to the pre-EYA contract. `relatedStem` is the related item's
+   *  stem text, resolved by the grader from its own bank (the client
+   *  never holds the paid banks, so the id alone could not print). */
+  whyWrong?: (string | null)[];
+  memoryTip?: string;
+  relatedStem?: string;
   /** TEI only: the item's format. */
   type?: QuestionType;
   /** multi only: the student's submitted set (original bank index space). */
@@ -501,6 +572,15 @@ export interface GradeReviewItem {
   order?: number[];
   /** order only: the key sequence. */
   correctOrder?: number[];
+  /** sort/classify only: the category/column names (presentation data,
+   *  echoed so the review can name the bins). */
+  labels?: string[];
+  /** sort/classify only: the student's submitted assignment vector
+   *  (parallel to options, original bank index space; -1 = unplaced). */
+  assignment?: number[];
+  /** sort/classify only: the key assignment vector (the record's
+   *  `labelKey`, revealed only after grading, like every key). */
+  correctAssignment?: number[];
 }
 
 export type GradeMode = "sample" | "system" | "sim" | "simtaste" | "cite" | "inspection";
@@ -566,6 +646,69 @@ export interface HazmatGradeResult {
 export interface DriverOperatorGradeResult {
   desk: DriverOperatorDesk;
   mode: "driver-operator";
+  total: number;
+  correct: number;
+  pct: number; // 0–100 raw
+  domains: DomainScore[];
+  review: GradeReviewItem[];
+}
+
+/**
+ * The NIMS practice grade wire shape (POST /api/grade, mode
+ * "nims" — the Driver/Operator branch's precedent: member-tier,
+ * returned, never recorded in the CertSlug-typed attempts store).
+ */
+export interface NimsGradeResult {
+  desk: "nims";
+  mode: "nims";
+  total: number;
+  correct: number;
+  pct: number; // 0–100 raw
+  domains: DomainScore[];
+  review: GradeReviewItem[];
+}
+
+/**
+ * The Systems Literacy practice grade wire shape (POST
+ * /api/grade, mode "systems-literacy" — the NIMS branch's form).
+ */
+export interface SystemsLiteracyGradeResult {
+  desk: "systems-literacy";
+  mode: "systems-literacy";
+  total: number;
+  correct: number;
+  pct: number; // 0–100 raw
+  domains: DomainScore[];
+  review: GradeReviewItem[];
+}
+
+/**
+ * The Departments practice grade wire shape (POST /api/grade,
+ * mode "departments" — the NIMS branch's form).
+ */
+export interface JfaGradeResult {
+  desk: "jfa";
+  mode: "jfa";
+  total: number;
+  correct: number;
+  pct: number; // 0–100 raw
+  domains: DomainScore[];
+  review: GradeReviewItem[];
+}
+
+export interface CadetGradeResult {
+  desk: "cadet";
+  mode: "cadet";
+  total: number;
+  correct: number;
+  pct: number; // 0–100 raw
+  domains: DomainScore[];
+  review: GradeReviewItem[];
+}
+
+export interface DepartmentsGradeResult {
+  desk: "departments";
+  mode: "departments";
   total: number;
   correct: number;
   pct: number; // 0–100 raw
@@ -936,10 +1079,36 @@ export interface ExamRunState {
   answers: Record<string, number>;
   multiAnswers: Record<string, number[]>;
   orderAnswers: Record<string, number[]>;
+  /** sort/classify placements (TEI parity build, Nov 28, 2026): the
+   *  per-option label vectors, in bank index space. Optional — saves
+   *  from before the label forms carry none and resume as unplaced. */
+  labelAnswers?: Record<string, number[]>;
   /** Order-item engagement (F-GAME S3-7): an item counts as answered
    *  only once re-placed — persisted so a resumed run keeps the same
    *  honesty the live run had. */
   orderTouched: Record<string, boolean>;
+  /** Study Engine confidence marks, carried with the run (the
+   *  persistence cure, Nov 22, 2026): the member's OWN pressed marks
+   *  (components/ConfidenceControl), saved at press time beside the
+   *  answers so a resume — or any state re-application — restores
+   *  them with the answers. Pressed marks only: nothing here is
+   *  ever reconstructed or defaulted, and a mark the member never
+   *  pressed never appears. Absent on saves from before the cure;
+   *  readers treat an absent field as no marks, as unmarked. */
+  confidence?: Record<string, ConfidenceMark>;
+  /** The sim's drawn set, carried with the run (the resume re-draw
+   *  cure, Nov 22, 2026): the drawn questions' ids, in draw order.
+   *  The sim pages re-roll their draw on every request, so the saved
+   *  shuffle seed alone rebuilt the run over a DIFFERENT draw and an
+   *  answered question could fall out of its own run. With the ids
+   *  saved, a resume rebuilds the run over the very set the member
+   *  left (the page hands the engine the draw universe to select
+   *  from). The ids — not the draw seed — because the draw's strata
+   *  membership is not public data (IBC membership rides citations
+   *  the public set never carries), so a seed re-draw client-side
+   *  could not be exact; the id list is the draw itself. Absent on
+   *  saves from before the cure, which resume as they always did. */
+  drawIds?: string[];
   index: number;
   dwell: Record<string, number>;
   secondsLeft: number | null;
@@ -1033,6 +1202,9 @@ export interface QuestionFlagRecord {
   createdAt: string; // ISO — when the flag was filed
 }
 
+/** The Study Engine confidence mark's three ruled states (Nov 21, 2026). */
+export type ConfidenceMark = "guessing" | "somewhat" | "confident";
+
 export interface AnswerInput {
   questionId: string;
   /** single: the chosen option index (original bank index space);
@@ -1043,6 +1215,24 @@ export interface AnswerInput {
   /** order: option indices in the student's chosen sequence (original
    *  bank index space). */
   order?: number[];
+  /** sort/classify: the student's per-option label vector — parallel to
+   *  the bank record's `options`, each entry a label index or -1 for
+   *  unplaced (original bank index space). */
+  assignment?: number[];
+  /** Study Engine capture (Nov 21, 2026; migration 0075): the member's
+   *  OPTIONAL 3-state confidence mark on this answer, set in the
+   *  QuizEngine only. Absent = unmarked — never inferred. Persisted on
+   *  the attempt_answers row by the write seam; never graded. */
+  confidence?: ConfidenceMark;
+  /** Study Engine capture (Nov 21, 2026; migration 0075): whether the
+   *  member changed their selection before submitting this answer. */
+  answerChanged?: boolean;
+  /** Weakness Engine capture (Nov 26, 2026; migration 0079): the
+   *  per-question response time — milliseconds from the question's
+   *  first display to the member's first answer on it. The field
+   *  R-8 deferred, shipped on Eric's §9-item-5 ruling; T-5 MISREAD
+   *  derives on it. Absent = unmeasured — never inferred. */
+  responseMs?: number | null;
 }
 
 /** The library-facing view of a buyer's EMT Voucher Bundle code

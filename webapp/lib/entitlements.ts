@@ -41,7 +41,15 @@ export function ownsProduct(list: Entitlement[], slug: string, now: Date = new D
 export function isPlusCarryingSlug(slug: string): boolean {
   const p = productBySlug(slug);
   if (!p) return false;
-  return p.kind === "plus_term" || p.kind === "td_membership";
+  // THE FOLD (Nov 27, 2026): the fold's Membership (kind
+  // "membership", $159.99/yr) is the PLUS-class successor — it
+  // joins this predicate, so every PLUS gate estate-wide (the
+  // tutor fence, the Trouble Deck, the archives, the PLUS lab
+  // tier, the watch gate) reads a Membership holder exactly as
+  // it reads a PLUS term holder. PLUS terms themselves stand
+  // for their holders until their terms lapse; the fold
+  // retires the SKUs, never the rows.
+  return p.kind === "plus_term" || p.kind === "td_membership" || p.kind === "membership";
 }
 
 /** PLUS member: an unexpired PLUS-carrying term entitlement (a PLUS
@@ -51,6 +59,45 @@ export function isPlus(list: Entitlement[], now: Date = new Date()): boolean {
     if (!isActive(e, now)) return false;
     return isPlusCarryingSlug(e.productSlug);
   });
+}
+
+/** THE FOLD'S PER-CERT PLAN READ (Nov 27, 2026): the member's plan
+ *  tier for one cert — "certified" while a Certified conferral for
+ *  the cert stands active, else "study" while a Study conferral
+ *  stands, else null. ONE state by construction: Certified is read
+ *  first and wins, so a member whose Study row and Certified row
+ *  both stand (the upgrade's grant form — the Certified row bound
+ *  to the upgrade order, the Study row untouched) reads exactly
+ *  one tier, never two stacked plans. Plan rows are permanent
+ *  (no term); isActive still applies, so a refund-expired row
+ *  reads as no plan. The flip's grant/refund arms live in
+ *  lib/store.server.ts; this predicate only states what the rows
+ *  in hand mean. */
+export function planTierFor(
+  list: Entitlement[],
+  cert: CertSlug,
+  now: Date = new Date(),
+): "certified" | "study" | null {
+  return planTierForTrack(list, cert, now);
+}
+
+/** THE SEVENTH LINE'S TRACK READ (Nov 28, 2026 — the seat's
+ *  ruling, Nov 27, 2026, 21:46 PST): the same one-state plan
+ *  read keyed to a TRACK rather than a cert — the
+ *  Driver/Operator desk's line ("do"), whose plans confer
+ *  through the desk's own pair, keyed to the driver-operator
+ *  bank. planTierFor above is this read at a cert key; the
+ *  flip fence and the grant expansion below speak the track
+ *  form so the seventh line flips and grants exactly as the
+ *  six cert lines do. */
+export function planTierForTrack(
+  list: Entitlement[],
+  track: string,
+  now: Date = new Date(),
+): "certified" | "study" | null {
+  if (ownsProduct(list, `certified-${track}`, now)) return "certified";
+  if (ownsProduct(list, `study-${track}`, now)) return "study";
+  return null;
 }
 
 /** The ACCESS predicate: the account holds any active entitlement at
@@ -257,6 +304,14 @@ export function canAccessSystem(list: Entitlement[], cert: CertSlug, now: Date =
   // RLS clause is the sitting's scoping work, as with the clauses
   // above; this predicate is the governing seam meanwhile.
   if (ownsProduct(list, `${cert}-gauge-upgrade`, now)) return true;
+  // THE FOLD (Nov 27, 2026): the cert's Certified plan confers the
+  // full gated bank — the Exam System's layer is the plan's exam
+  // layer by the Sales Sheet's own shape (Certified = Study plus
+  // the full gated bank, timed practice, the Tool Roll verdict,
+  // and the run-through). A post-fold Gauge completion lands here
+  // too: its grant is a Certified conferral (lib/store.server.ts),
+  // while pre-fold gauge-upgrade rows keep the clause above.
+  if (ownsProduct(list, `certified-${cert}`, now)) return true;
   // The Jump Bags and the EMT Voucher Bundle include their cert's Exam
   // System (Packet Integration catch, Oct 17, 2026: the profile already
   // handed those buyers an "Open the Exam System" link this predicate —
@@ -354,6 +409,35 @@ export function ownsFf1SystemDirect(list: Entitlement[], now: Date = new Date())
 /** The Timed Run is a PLUS feature (All-Access includes the practice layer). */
 export function canAccessSim(list: Entitlement[], now: Date = new Date()): boolean {
   return isPlus(list, now) || ownsProduct(list, "all-access", now);
+}
+
+/** The Size-Up Simulator gate (Eric's ruling, Dec 8, 2026, carried
+ *  at §8 of CD's design package): the simulator gates at the
+ *  Certified tier and everything containing it — Certified ·
+ *  Membership · PLUS/All-Access. A Certified conferral is any
+ *  active certified-<track> row (the tier is the plan family, not
+ *  one cert's plan — the simulator is cert-blind), and everything
+ *  containing it is the standing canAccessSim set (the PLUS class:
+ *  Membership · PLUS terms · Training Division membership, plus
+ *  All-Access). A scene whose `free` flag stands runs free on
+ *  the sample seat (the house carried the flag until its removal
+ *  from the website library, Dec 11, 2026; no scene carries it
+ *  now); that seat is the scene's own `free` flag in
+ *  lib/sizeup-sim-scenes.ts, not this predicate. */
+export function canAccessSizeUpSimulator(list: Entitlement[], now: Date = new Date()): boolean {
+  if (canAccessSim(list, now)) return true;
+  return list.some((e) => isActive(e, now) && e.productSlug.startsWith("certified-"));
+}
+
+/** The cert-scoped Timed Run read (THE FOLD, Nov 27, 2026): the
+ *  standing canAccessSim set, plus the cert's Certified plan —
+ *  Certified confers timed practice FOR ITS CERT, so the per-cert
+ *  seats (the sim + cite faces and their grade/run gates) read
+ *  this predicate, and a Certified holder of one cert gains no
+ *  other cert's timed surfaces. Cert-blind seats keep reading
+ *  canAccessSim above, unchanged. */
+export function canAccessSimForCert(list: Entitlement[], cert: CertSlug, now: Date = new Date()): boolean {
+  return canAccessSim(list, now) || ownsProduct(list, `certified-${cert}`, now);
 }
 
 /**
@@ -610,15 +694,39 @@ export function diagnosticSlugForEdition(edition: DiagnosticEdition): string {
  * THE GAUGE (adopted Oct 29, 2026): the $29 self-serve diagnostic
  * door opens for the account that holds the track's Gauge — the
  * door entitlement itself, or the completion rung (a completer
- * keeps the run they proved themselves on). Nothing else implies
- * it: no bundle, PLUS term, or packet opens a Gauge, and a Gauge
- * opens no packet — the Exam System a completer reaches arrives
- * through canAccessSystem's gauge-upgrade clause, not this one.
+ * keeps the run they proved themselves on). One bundle exception
+ * stands by Eric's ruling (Dec 12, 2026, wired in Composition E):
+ * the track's Package carries its Gauge — the package clause in
+ * the body below. Nothing else implies it: no other bundle, PLUS
+ * term, or packet opens a Gauge, and a Gauge opens no packet —
+ * the Exam System a completer reaches arrives through
+ * canAccessSystem's gauge-upgrade clause, not this one.
  */
 export function canAccessGauge(list: Entitlement[], cert: CertSlug, now: Date = new Date()): boolean {
   return (
-    ownsProduct(list, `${cert}-gauge`, now) || ownsProduct(list, `${cert}-gauge-upgrade`, now)
+    ownsProduct(list, `${cert}-gauge`, now) ||
+    ownsProduct(list, `${cert}-gauge-upgrade`, now) ||
+    // The packages carry their track's Gauge (Eric's pricing
+    // ruling, Dec 12, 2026 — the Gauge folds into the FF-I and EMT
+    // Packages at the original $168; Composition E wires the
+    // grant). Only those two package slugs exist in this shape —
+    // `${cert}-package` matches no other cert's bundle.
+    ownsProduct(list, `${cert}-package`, now)
   );
+}
+
+/**
+ * THE LITTLE-BUY DRAWN RUNS (SIZE-UP + HOTSHOT, Nov 26, 2026):
+ * a drawn-run purchase confers exactly ONE run, so the conferral
+ * read is a COUNT, not a boolean — each active entitlement row
+ * for the product's slug is one run the account may mint, and
+ * lib/drawn-runs.server.ts nets the count against the sessions
+ * the account has already minted on that track. Repeat purchases
+ * stack as rows and confer further runs; nothing else implies a
+ * run (no bundle, PLUS term, or packet carries one).
+ */
+export function drawnRunGrantCount(list: Entitlement[], slug: string, now: Date = new Date()): number {
+  return activeEntitlements(list, now).filter((e) => e.productSlug === slug).length;
 }
 
 export function canAccessDiagnostic(
@@ -682,11 +790,100 @@ export const LADDER_RUNGS: Record<string, LadderRung> = {
   "ff2-gauge-upgrade": { prerequisite: "ff2-gauge", delivers: "ff2-system" },
   "fi1-gauge-upgrade": { prerequisite: "fi1-gauge", delivers: "fi1-system" },
   "fi2-gauge-upgrade": { prerequisite: "fi2-gauge", delivers: "fi2-system" },
+  // THE FOLD'S PLAN STEP (Nov 27, 2026 — the desk seat cure):
+  // the Study owner's step to Certified is a ladder rung in the
+  // same form — prerequisite the cert's Study plan, delivers
+  // the cert's Certified plan. The webhook's flip fence has
+  // enforced this prerequisite server-side since the fold; the
+  // rung entry makes purchaseGate state it too, so the step's
+  // door (the cert desk's Products wall, through the standing
+  // LadderGateServer wrap) renders for exactly its buyer class
+  // and never enters a non-owner's payload. QA's per-plan
+  // checkout proof found the step rendered nowhere; this entry
+  // + the deskData seat are its cure.
+  "upgrade-ff1": { prerequisite: "study-ff1", delivers: "certified-ff1" },
+  "upgrade-ff2": { prerequisite: "study-ff2", delivers: "certified-ff2" },
+  "upgrade-emt": { prerequisite: "study-emt", delivers: "certified-emt" },
+  "upgrade-fi1": { prerequisite: "study-fi1", delivers: "certified-fi1" },
+  "upgrade-fi2": { prerequisite: "study-fi2", delivers: "certified-fi2" },
+  "upgrade-cfi": { prerequisite: "study-cfi", delivers: "certified-cfi" },
+  // The seventh line's step (Nov 28, 2026): the Driver/Operator
+  // desk's Study owner's step to its Certified plan, in the
+  // same form — the desk's plan doors read it through the same
+  // LadderGateServer wrap, so the step renders for exactly its
+  // buyer class.
+  "upgrade-do": { prerequisite: "study-do", delivers: "certified-do" },
 };
 
 /** The ladder rung a slug is, or null when the slug is not a ladder SKU. */
 export function ladderRung(slug: string): LadderRung | null {
   return LADDER_RUNGS[slug] ?? null;
+}
+
+/** THE FOLD'S PLAN-UPGRADE SHAPE (Nov 27, 2026): the cert a
+ *  plan-upgrade slug (`upgrade-{cert}`) flips, or null when the
+ *  slug is not a plan upgrade. */
+export function planUpgradeCert(slug: string): CertSlug | null {
+  const track = planUpgradeTrack(slug);
+  return track !== null && track !== "do" ? (track as CertSlug) : null;
+}
+
+/** THE SEVENTH LINE'S UPGRADE SHAPE (Nov 28, 2026): the TRACK
+ *  a plan-upgrade slug flips — the six certs, or "do" for the
+ *  Driver/Operator desk's line (upgrade-do → certified-do).
+ *  The flip fence and the grant expansion read this form, so
+ *  the seventh line's flip is fenced and expanded exactly as
+ *  the cert lines' flips are. */
+export function planUpgradeTrack(slug: string): string | null {
+  if (!slug.startsWith("upgrade-")) return null;
+  const track = slug.slice("upgrade-".length);
+  return track === "fi1" || track === "fi2" || track === "cfi" || track === "ff1" || track === "ff2" || track === "emt" || track === "do"
+    ? track
+    : null;
+}
+
+/** THE FLIP'S FENCE (Nov 27, 2026): a plan upgrade seats ONLY
+ *  where an active Study conferral for its cert stands — the
+ *  grant path's real fence (lib/store.server.ts, beside the
+ *  ladder fence, in both grant paths and both claim-heals),
+ *  and the buy surface's offer reads planTierFor to the same
+ *  shape. Non-upgrade slugs always pass. */
+export function planFlipPrerequisiteHeld(
+  list: Entitlement[],
+  productSlug: string,
+  now: Date = new Date(),
+): boolean {
+  const track = planUpgradeTrack(productSlug);
+  if (!track) return true;
+  return ownsProduct(list, `study-${track}`, now);
+}
+
+/** THE FOLD'S GRANT EXPANSIONS (Nov 27, 2026): the conferral
+ *  rows a purchase grants, where they differ from the standing
+ *  one-row-for-the-purchased-slug form — null for every other
+ *  product (the standing form). Two shapes:
+ *   · `upgrade-{cert}` grants the Certified row INSTEAD of a
+ *     bare upgrade row (the BYOB form: the purchased SKU is a
+ *     key, not a conferral). The Certified row binds to the
+ *     upgrade order, so an upgrade refund expires exactly it
+ *     and the tier read falls back to Study — one state, read
+ *     by planTierFor, never two stacked plans.
+ *   · `{cert}-gauge-upgrade` grants its own row BESIDE a
+ *     Certified row on the same order: the rung row keeps its
+ *     standing clauses (canAccessGauge, canAccessSystem), and
+ *     the Certified row is the fold's deliverable — $29 +
+ *     $75.99 completes into the Certified plan. A rung refund
+ *     expires both rows together. */
+export function planGrantExpansion(productSlug: string): string[] | null {
+  const flipTrack = planUpgradeTrack(productSlug);
+  if (flipTrack) return [`certified-${flipTrack}`];
+  if (productSlug.endsWith("-gauge-upgrade")) {
+    const cert = productSlug.slice(0, -"-gauge-upgrade".length);
+    if (cert === "fi1" || cert === "fi2" || cert === "cfi" || cert === "ff1" || cert === "ff2" || cert === "emt") {
+      return [productSlug, `certified-${cert}`];
+    }
+  }
+  return null;
 }
 
 /** The shelf price — the only packet price in the estate. PLUS is

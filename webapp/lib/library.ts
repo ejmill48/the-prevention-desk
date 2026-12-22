@@ -87,19 +87,48 @@ export function studyLinksFor(slug: string): { href: string; label: string }[] {
   if (cert && slug === `${cert}-gauge-upgrade`) {
     return [systemLink(cert)];
   }
+  // THE FOLD (Nov 27, 2026): the per-cert plans' doors — Study
+  // doors to its cert's desk (the guide's home); Certified adds
+  // the Exam System's door; the upgrade row is transient (the
+  // flip's Certified row is the standing conferral) and doors
+  // to the desk while it stands.
+  if (cert && slug === `study-${cert}`) {
+    return [deskLink(cert)];
+  }
+  if (cert && slug === `certified-${cert}`) {
+    return [deskLink(cert), systemLink(cert)];
+  }
+  if (cert && slug === `upgrade-${cert}`) {
+    return [deskLink(cert)];
+  }
+  // The seventh plan line's doors (Nov 28, 2026): the D/O plans
+  // door to the Driver/Operator desk; Certified adds the bank's
+  // practice door, the desk's system face.
+  if (slug === "study-do" || slug === "upgrade-do") {
+    return [{ href: "/cert/driver-operator", label: "Open the Driver/Operator desk — guide home →" }];
+  }
+  if (slug === "certified-do") {
+    return [
+      { href: "/cert/driver-operator", label: "Open the Driver/Operator desk — guide home →" },
+      { href: "/cert/driver-operator/practice", label: "Open the Driver/Operator practice — the full bank →" },
+    ];
+  }
   switch (slug) {
+    case "membership":
+      // The fold's Membership: its library door is its own face.
+      return [{ href: "/membership", label: "Open your Membership →" }];
     case "fi2-guide-upgrade":
       return [deskLink("fi2")];
     case "fi2-exam-room-kit":
-      return [{ href: "/kit/fi2", label: "Open your Jump Bag concierge layer →" }, systemLink("fi2")];
+      return [{ href: "/kit/fi2", label: "Open your Exam Room Kit concierge layer →" }, systemLink("fi2")];
     case "ff1-package":
-      return [{ href: "/kit/ff1", label: "Open your Jump Bag concierge layer →" }, systemLink("ff1")];
+      return [{ href: "/kit/ff1", label: "Open your Exam Room Kit concierge layer →" }, systemLink("ff1")];
     case "emt-package":
       return [deskLink("emt"), systemLink("emt")];
     case "icc-package":
       return [deskLink("fi1"), systemLink("fi1"), deskLink("fi2"), systemLink("fi2")];
     case "ff1-exam-room-kit":
-      return [{ href: "/kit/ff1", label: "Open your Jump Bag concierge layer →" }, systemLink("ff1")];
+      return [{ href: "/kit/ff1", label: "Open your Exam Room Kit concierge layer →" }, systemLink("ff1")];
     case "emt-voucher-bundle":
     case "emt-material-tee-bundle":
     case "emt-material-crew-bundle":
@@ -166,7 +195,7 @@ export function studyLinksFor(slug: string): { href: string; label: string }[] {
           { href: "/qotd/archive", label: "Open the QOTD archive →" },
         ];
       }
-      return [{ href: "/products", label: "See it in the catalog →" }];
+      return [{ href: "/store", label: "See it in the catalog →" }];
   }
 }
 
@@ -215,6 +244,35 @@ export const ALL_ACCESS_PACKET_SLUGS: readonly string[] = [
 /** Bundle → the per-cert product slugs it covers, for the library's
  *  "yours via …" access label. Mirrors studyLinksFor's mapping. */
 const COVERS: Record<string, string[]> = {
+  // THE FOLD (Nov 27, 2026): the plans' packet coverage. A Study
+  // plan covers its cert's Study Guide + Flashcards (the guide
+  // product IS the pair); a Certified plan covers the same guide
+  // plus the cert's Exam System (its system item ALSO resolves
+  // through canAccessSystem's Certified clause — the cover here
+  // names the via and suppresses the redundant offers).
+  // Membership covers every track's guide — the all-track Guide
+  // library the Sales Sheet names; its PLUS layer rides the
+  // isPlus successor, not this map. The upgrade rows carry no
+  // cover: the flip's Certified row is the conferral.
+  "membership": ["fi1-guide", "fi2-guide", "cfi-guide", "ff1-guide", "ff2-guide", "emt-guide"],
+  "study-fi1": ["fi1-guide"],
+  "study-fi2": ["fi2-guide"],
+  "study-cfi": ["cfi-guide"],
+  "study-ff1": ["ff1-guide"],
+  "study-ff2": ["ff2-guide"],
+  "study-emt": ["emt-guide"],
+  "certified-fi1": ["fi1-guide", "fi1-system"],
+  "certified-fi2": ["fi2-guide", "fi2-system"],
+  "certified-cfi": ["cfi-guide", "cfi-system"],
+  "certified-ff1": ["ff1-guide", "ff1-system"],
+  "certified-ff2": ["ff2-guide", "ff2-system"],
+  "certified-emt": ["emt-guide", "emt-system"],
+  // The seventh plan line (Nov 28, 2026): the Driver/Operator
+  // desk's plans confer through the desk's own pair, in the
+  // cert lines' shape — Study covers the Guide, Certified
+  // covers the Guide + the Exam System.
+  "study-do": ["driver-operator-guide"],
+  "certified-do": ["driver-operator-guide", "driver-operator-system"],
   "guides-bundle": ["fi1-guide", "fi2-guide"],
   "systems-bundle": ["fi1-system", "fi2-system", "ff1-system"],
   "career-track": ["fi1-guide", "fi1-system", "fi2-guide", "fi2-system", "ff1-system"],
@@ -233,8 +291,11 @@ const COVERS: Record<string, string[]> = {
   // The packages (Nov 9, 2026): a package covers its track's
   // Guide + System pair — the ICC package the inspector pair's
   // four packets, the Career Track's own spread.
-  "ff1-package": ["ff1-guide", "ff1-system"],
-  "emt-package": ["emt-guide", "emt-system"],
+  // The packages carry their track's Gauge beside the pair (Eric's
+  // pricing ruling, Dec 12, 2026; Composition E wires the grant —
+  // the access seam is canAccessGauge's package clause).
+  "ff1-package": ["ff1-guide", "ff1-system", "ff1-gauge"],
+  "emt-package": ["emt-guide", "emt-system", "emt-gauge"],
   "icc-package": ["fi1-guide", "fi1-system", "fi2-guide", "fi2-system"],
   // The intro line joins All-Access's coverage beside the packet
   // snapshot (Pathway Simplification, Shape B-1, Nov 4, 2026): the
@@ -328,7 +389,12 @@ export function buildLibraryCatalog(
   ];
 
   for (const p of PRODUCTS) {
-    if (p.gated) continue;
+    // Composition F (Dec 13, 2026): bundle-fold rows keep their
+    // library items — the fold closes their SALE doors, never an
+    // owner's door: bundle owners reach the Guide/System content
+    // through these items (BUNDLE_CONTENTS confers the singles).
+    // Every other gate still skips, as before.
+    if (p.gated && p.gated !== "bundle-fold") continue;
     const cert = p.cert ?? null;
     const item: LibraryItem = {
       key: `product:${p.slug}`,
@@ -338,7 +404,7 @@ export function buildLibraryCatalog(
       access: p.kind === "plus_term" ? "plus" : "product",
       productSlug: p.slug,
       doors: studyLinksFor(p.slug),
-      catalogHref: "/products",
+      catalogHref: "/store",
       terms: [
         p.slug.replaceAll("-", " "),
         p.blurb,
@@ -388,7 +454,7 @@ export function buildLibraryCatalog(
       type: "Tool",
       access: "member",
       doors: [{ href: "/app/demo.html", label: "Open your flashcard decks — in the Desk app →" }],
-      catalogHref: "/products",
+      catalogHref: "/store",
       terms: [...certTerms(c), "flashcards", "deck", "starter deck", "cards"],
     });
     items.push({
@@ -402,6 +468,79 @@ export function buildLibraryCatalog(
       catalogHref: `/cert/${c}`,
       terms: [...certTerms(c), "flashcards", "deck", "full deck", "cards", "study guide"],
     });
+  }
+
+  // Starter decks, five desks (Eric's ruling + Division's charge +
+  // CD's seating line, Nov 21, 2026): the five non-CERT_ORDER desks
+  // take the same Library row form. The starter row seats for all
+  // five; the full-deck row seats only where a Study Guide product
+  // exists to name (Driver/Operator) — the HazMat family desks keep
+  // their ruled no-products posture until their packets seat, and
+  // Fire Officer I carries no guide product, so no full-deck row is
+  // printed for them (named in the build record).
+  const FIVE_DECKS: {
+    slug: string;
+    name: string;
+    face: string;
+    terms: string[];
+    guideSlug?: string;
+  }[] = [
+    {
+      slug: "driver-operator",
+      name: "Driver/Operator",
+      face: "/driver-operator",
+      terms: ["driver operator", "driver/operator", "pump operator", "apparatus"],
+      guideSlug: "driver-operator-guide",
+    },
+    {
+      slug: "hazmat-awareness",
+      name: "HazMat Awareness",
+      face: "/hazmat-awareness",
+      terms: ["hazmat awareness", "hazardous materials awareness"],
+    },
+    {
+      slug: "hazmat-operations",
+      name: "HazMat Operations",
+      face: "/hazmat-operations",
+      terms: ["hazmat operations", "hazardous materials operations"],
+    },
+    {
+      slug: "hazmat-technician",
+      name: "HazMat Technician",
+      face: "/hazmat-technician",
+      terms: ["hazmat technician", "hazardous materials technician"],
+    },
+    {
+      slug: "fire-officer-1",
+      name: "Fire Officer I",
+      face: "/fire-officer-1",
+      terms: ["fire officer i", "fire officer 1", "officer"],
+    },
+  ];
+  for (const d of FIVE_DECKS) {
+    items.push({
+      key: `deck:${d.slug}`,
+      title: `${d.name} flashcard deck — starter deck`,
+      cert: null,
+      type: "Tool",
+      access: "member",
+      doors: [{ href: "/app/demo.html", label: "Open your flashcard decks — in the Desk app →" }],
+      catalogHref: "/store",
+      terms: [...d.terms, "flashcards", "deck", "starter deck", "cards"],
+    });
+    if (d.guideSlug) {
+      items.push({
+        key: `deck-full:${d.slug}`,
+        title: `${d.name} flashcard deck — 15-card deck (in the Study Guide)`,
+        cert: null,
+        type: "Tool",
+        access: "product",
+        productSlug: d.guideSlug,
+        doors: [{ href: "/app/demo.html", label: "Open your flashcard decks — in the Desk app →" }],
+        catalogHref: d.face,
+        terms: [...d.terms, "flashcards", "deck", "full deck", "cards", "study guide"],
+      });
+    }
   }
 
   items.push(
@@ -501,7 +640,7 @@ export function buildLibraryCatalog(
       type: "Archive",
       access: "plus",
       doors: [{ href: "/practice/fi2/sim", label: "Open the Timed Run →" }],
-      catalogHref: "/products",
+      catalogHref: "/store",
       terms: [...certTerms("fi2"), "exam sim", "timed", "simulation"],
       ...(BANK_REVIEWS.fi2 ? { bankReview: BANK_REVIEWS.fi2 } : {}),
     },
@@ -512,7 +651,7 @@ export function buildLibraryCatalog(
       type: "Archive",
       access: "plus",
       doors: [{ href: "/qotd/archive", label: "Open the QOTD archive →" }],
-      catalogHref: "/products",
+      catalogHref: "/store",
       terms: ["qotd", "archive", "daily question", "back catalog"],
     },
   );

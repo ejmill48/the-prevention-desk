@@ -1,4 +1,13 @@
 import { CERTS } from "./certs";
+import {
+  HOTSHOT_TRACKS,
+  RUN_NAME,
+  RUN_PRICE,
+  SIZEUP_TRACKS,
+  drawnRunSlug,
+  type DrawnRunFamily,
+  type DrawnRunTrack,
+} from "./drawn-runs";
 import type { CertSlug, Product } from "./types";
 
 /**
@@ -131,7 +140,7 @@ function certProducts(cert: CertSlug): Product[] {
   // 66 lists in two code years, and this desk teaches the 2021 year.
   const editionNote =
     cert === "fi1"
-      ? " Built on the 2021 IFC, the 2021 IBC, and IFSTA Fire Inspection and Code Enforcement, 9th edition — the references for the 2021 code-year Exam 66."
+      ? " Built on the 2021 IFC and the 2021 IBC — the printed references for the 2021 code-year Exam 66 — and prepared with IFSTA Fire Inspection and Code Enforcement, 9th edition, a preparation text only."
       : "";
 
   // THE YEAR EDITIONS (Inspector Year-Pick rider — Eric's ruling,
@@ -150,7 +159,7 @@ function certProducts(cert: CertSlug): Product[] {
   // redesigned here.
   const editionNote2024 =
     cert === "fi1"
-      ? " Built on the 2024 IFC, the 2024 IBC, and IFSTA Fire Inspection and Code Enforcement, 9th edition — the references for the 2024 code-year Exam 66."
+      ? " Built on the 2024 IFC and the 2024 IBC — the printed references for the 2024 code-year Exam 66 — and prepared with IFSTA Fire Inspection and Code Enforcement, 9th edition, a preparation text only."
       : "";
   const editionProducts: Product[] =
     cert === "fi1" || cert === "fi2"
@@ -160,6 +169,7 @@ function certProducts(cert: CertSlug): Product[] {
             name: `${pName} — Study Guide + Flashcards (2024 code year)`,
             kind: "packet",
             cert,
+            ...bundleFoldGate(cert),
             editionYear: 2024,
             price: 59,
             blurb:
@@ -176,6 +186,7 @@ function certProducts(cert: CertSlug): Product[] {
             name: `${pName} — Exam System (2024 code year)`,
             kind: "packet",
             cert,
+            ...bundleFoldGate(cert),
             editionYear: 2024,
             price: systemPriceFor(cert),
             blurb:
@@ -210,13 +221,33 @@ function certProducts(cert: CertSlug): Product[] {
   ];
 }
 
+/**
+ * THE BUNDLE FOLD (Composition F — Eric's keystone ruling, Dec 12,
+ * 2026: "Plans are the product — packets fold into the bundles"):
+ * on these tracks the Guide/System singles stop selling standalone
+ * — the gate closes every sale door (pricing · desks · store ·
+ * gifts, all of which filter on `gated`) while the catalog keeps
+ * resolving the rows: bundles confer them, owners keep them, and
+ * the library admits the gate by name (lib/library.ts). CFI joined
+ * the set on Eric's ruling (Dec 13, 2026): its PLANS become its
+ * product (Study $59.99 / Certified $104.99 — the rows stand in
+ * the plan maps), superseding Composition D's packet-form
+ * presentation for the track. Fire Officer I holds no generated
+ * rows here; its seats stand on Eric's word, outstanding.
+ * The owner-ladder rungs (system-upgrade rows) are never
+ * gated: legacy single owners keep their rung claims.
+ */
+const BUNDLE_FOLD_CERTS: ReadonlySet<CertSlug> = new Set(["ff1", "ff2", "emt", "fi1", "fi2", "cfi"]);
+const bundleFoldGate = (cert: CertSlug): { gated?: "bundle-fold" } =>
+  BUNDLE_FOLD_CERTS.has(cert) ? { gated: "bundle-fold" as const } : {};
+
 function certProductsBase(cert: CertSlug): Product[] {
   const info = CERTS[cert];
   const pName = info.productName ?? info.name;
   const pShort = info.productShort ?? info.short;
   const editionNote =
     cert === "fi1"
-      ? " Built on the 2021 IFC, the 2021 IBC, and IFSTA Fire Inspection and Code Enforcement, 9th edition — the references for the 2021 code-year Exam 66."
+      ? " Built on the 2021 IFC and the 2021 IBC — the printed references for the 2021 code-year Exam 66 — and prepared with IFSTA Fire Inspection and Code Enforcement, 9th edition, a preparation text only."
       : "";
   const baseProducts: Product[] = [
     {
@@ -224,6 +255,7 @@ function certProductsBase(cert: CertSlug): Product[] {
       name: `${pName} — Study Guide + Flashcards`,
       kind: "packet",
       cert,
+      ...bundleFoldGate(cert),
       ...(cert === "fi1" || cert === "fi2" ? { editionYear: 2021 as const } : {}),
       price: cert === "cfi" ? CFI_PAIR.guide : 59,
       blurb:
@@ -237,7 +269,7 @@ function certProductsBase(cert: CertSlug): Product[] {
       ...(cert === "fi1"
         ? {
             deliveryNote:
-              "Climbing the whole inspector ladder one packet at a time? The Full Career Track covers both inspector desks today for $187 — one purchase instead of four.",
+              "Climbing the whole inspector ladder one step at a time? The Full Career Track covers both inspector desks today for $187 — one purchase instead of four.",
           }
         : {}),
     },
@@ -246,6 +278,7 @@ function certProductsBase(cert: CertSlug): Product[] {
       name: `${pName} — Exam System`,
       kind: "packet",
       cert,
+      ...bundleFoldGate(cert),
       ...(cert === "fi1" || cert === "fi2" ? { editionYear: 2021 as const } : {}),
       price: systemPriceFor(cert),
       blurb:
@@ -309,8 +342,14 @@ function gaugeProducts(cert: CertSlug): Product[] {
   const info = CERTS[cert];
   const pName = info.productName ?? info.name;
   const pShort = info.productShort ?? info.short;
-  const shelf = systemPriceFor(cert);
-  const completion = shelf - 29;
+  // THE FOLD (Eric, Nov 26, 2026): the completion rung re-strikes
+  // to $75.99 flat on every track — $29 + $75.99 = $104.99, the
+  // Certified plan's price. The rung now completes the Gauge into
+  // the track's Certified plan (which carries the Exam System's
+  // layer), not to the System's shelf. The pre-fold arithmetic
+  // (shelf - 29) stands in git history; owners who completed
+  // under it keep what they hold.
+  const completion = 75.99;
   return [
     {
       slug: `${cert}-gauge`,
@@ -324,19 +363,18 @@ function gaugeProducts(cert: CertSlug): Product[] {
         "Timed 50-question diagnostic drawn from the live bank",
         "Automated score report mapped to the exam's domains",
         "Your study map — weakest domains first, with the doors to the material that trains them",
-        "Owners complete to the full Exam System at the Gauge owner completion price — the two together cost exactly the Exam System's shelf price",
+        "Owners complete into the Certified plan at the Gauge owner completion price — the two together cost exactly the Certified plan's price",
       ],
     },
     {
       slug: `${cert}-gauge-upgrade`,
-      name: `${pName} — Exam System (Gauge Owner Completion)`,
+      name: `${pName} — Certified Plan (Gauge Owner Completion)`,
       kind: "packet",
       cert,
       price: completion,
-      list: shelf,
       blurb:
-        `You ran the ${pShort} Gauge. Complete it into the full Exam System for $${completion} — with the $29 Gauge, that is the $${shelf} shelf price exactly. Owner pricing — no coupon needed.`,
-      includes: ["Everything in the Exam System", "Unlocks automatically on your account"],
+        `You ran the ${pShort} Gauge. Complete it into the Certified plan for $${completion} — with the $29 Gauge, that is the $104.99 Certified price exactly. Owner pricing — no coupon needed.`,
+      includes: ["Everything in the Certified plan for this track", "Unlocks automatically on your account"],
     },
   ];
 }
@@ -392,11 +430,11 @@ function introLineProducts(cert: CertSlug): Product[] {
       cert,
       price: 29,
       blurb:
-        `The Learn step for ${pShort}: the track's intro classes as one teaching line — the material that teaches the ground the track's packet then tests. ` +
+        `The Learn step for ${pShort}: the track's intro classes as one teaching line — the material that teaches the ground the track's Exam System then tests. ` +
         `Free inside All-Access and inside the Training Division membership; bought on its own, its fee credits in full toward this track's Study Guide or Exam System.`,
       includes: [
         "Every intro class on this track, as one line — one fee for the whole line, never per class",
-        "The Learn step of the ladder: the teaching material for the ground this track's packet tests",
+        "The Learn step of the ladder: the teaching material for the ground this track's Exam System tests",
         "Free inside All-Access and inside the Training Division membership — no separate charge there",
         "Bought outside them, the fee credits in full toward this track's Study Guide or Exam System",
       ],
@@ -527,11 +565,18 @@ const CFPS_PRODUCTS: Product[] = [
     ],
   },
   {
+    // DOWN FROM THE FACES (Eric's ruling at the seat, Nov 22, 2026):
+    // the CFPS bank is zero, so the System is not offered anywhere
+    // the site sells until the bank is real — gated "bank-pending"
+    // renders nowhere (every face filters gated rows) while the
+    // catalog still resolves the slug for the checkout plumbing.
+    // The Guide and the owner row stand and keep selling.
     slug: "cfps-system",
     name: "NFPA Certified Fire Protection Specialist — Exam System",
     kind: "packet",
     desk: "cfps",
     attachTo: ["cfi"],
+    gated: "bank-pending",
     price: CFPS_PAIR.system,
     blurb:
       "The complete practice engine for CFPS: practice questions with explanations, timed modes at the real exam's own shape, and per-domain scoring that shows you exactly where you're weak.",
@@ -556,9 +601,225 @@ const CFPS_PRODUCTS: Product[] = [
   },
 ];
 
+/**
+ * THE LITTLE-BUY DRAWN RUNS (Eric's floor rulings, Nov 26, 2026,
+ * 20:15 + 20:18 PST): SIZE-UP ($4.99, 10 questions — the quick
+ * knowledge check) and HOTSHOT ($49.99, 75 questions, timed, with
+ * a verdict) — one drawn run per purchase over the track's live
+ * verified bank, on the Gauge's single-use conferral precedent.
+ * Their own kind ("drawn-run"; the products-table widening is
+ * migration 0083). The registry + serving sets live in
+ * lib/drawn-runs.ts; sessions + grading in
+ * lib/drawn-runs.server.ts. Copy here is draft for CD's face-copy
+ * judgment in the P-1 pass.
+ */
+function drawnRunProduct(family: DrawnRunFamily, track: DrawnRunTrack): Product {
+  const sizeup = family === "sizeup";
+  return {
+    slug: drawnRunSlug(family, track),
+    name: `${track.name} — ${RUN_NAME[family]}`,
+    kind: "drawn-run",
+    ...(track.cert ? { cert: track.cert } : {}),
+    ...(track.desk ? { desk: track.desk } : {}),
+    price: RUN_PRICE[family],
+    blurb: sizeup
+      ? `Ten questions drawn from the live ${track.short} bank, graded on the spot — the quick knowledge check. See where you stand in minutes, with the why for every answer.`
+      : `Seventy-five questions drawn from the live ${track.short} bank, timed, closing on a verdict — where you stand, domain by domain, before the full Exam System.`,
+    includes: sizeup
+      ? [
+          "10 questions drawn from the live bank",
+          "Graded on the spot, with the why for every answer",
+          "One run per purchase",
+        ]
+      : [
+          "75 questions drawn from the live bank",
+          "Timed, at the Desk's diagnostic pace",
+          "A verdict report — domain by domain",
+          "One run per purchase",
+        ],
+  };
+}
+
+const DRAWN_RUN_PRODUCTS: Product[] = [
+  ...SIZEUP_TRACKS.map((t) => drawnRunProduct("sizeup", t)),
+  ...HOTSHOT_TRACKS.map((t) => drawnRunProduct("hotshot", t)),
+];
+
+/**
+ * THE THREE PLANS — the pricing fold (Eric, Nov 26, 2026,
+ * ~20:30 PST; the Sales Sheet adopted whole 21:30 the same
+ * evening, order of record in the goal files). Membership
+ * $159.99/yr (a 12-month term, never auto-renews) · Study
+ * $59.99/cert · Certified $104.99/cert · the Study → Certified
+ * upgrade +$45 (the two-step $104.99, the outright price — Eric's $45 step ruling, Dec 12, 2026
+ * — the step is $45 flat, Eric's ruling, Dec 12, 2026).
+ *
+ * Every plan row carries gated: "fold": the catalog resolves
+ * the slugs now (the entitlement seam, the webhook arms, and
+ * the checkout plumbing build against real rows), while every
+ * face keeps filtering gated rows out until the fold's face
+ * pass seats the plans on the tier faces by direct read.
+ * Conferral shapes live in lib/entitlements.ts (Membership
+ * through the isPlus successor; per-cert plan reads; the flip
+ * as one state) and the grant arms in lib/store.server.ts.
+ */
+function planProducts(cert: CertSlug): Product[] {
+  const info = CERTS[cert];
+  const pName = info.productName ?? info.name;
+  const pShort = info.productShort ?? info.short;
+  return [
+    {
+      slug: `study-${cert}`,
+      name: `${pName} — Study Plan`,
+      kind: "study-plan",
+      cert,
+      price: 59.99,
+      gated: "fold",
+      blurb:
+        `The ${pShort} study layer: Drills, interactive training, the why behind every answer, and the ${pShort} Study Guide + flashcards. One payment — no term.`,
+      includes: [
+        "Drills and interactive training",
+        "Explanations — the why behind every answer",
+        `The ${pShort} Study Guide + flashcards`,
+        "An extra Gauge run",
+        "3 passports a month for the getting-hired game",
+        "A quiz at the end",
+      ],
+    },
+    {
+      slug: `certified-${cert}`,
+      name: `${pName} — Certified Plan`,
+      kind: "certified-plan",
+      cert,
+      price: 104.99,
+      gated: "fold",
+      blurb:
+        `The Study plan plus the full practice system: the ${pShort} full gated bank, ${paceIncludesLine(cert) === "Timed practice at real exam pace" ? "timed practice at real exam pace" : "own-pace practice with per-domain scoring"}, the Tool Roll verdict, and one full run-through with a breakdown of the answers.`,
+      includes: [
+        "Everything in the Study plan",
+        "The full gated bank for this track",
+        paceIncludesLine(cert),
+        "The Tool Roll verdict",
+        "2 quiz attempts",
+        "One full run-through of the exam, with a breakdown (serves Fire Inspector II today; builds across the tracks)",
+      ],
+    },
+    {
+      slug: `upgrade-${cert}`,
+      name: `${pName} — Certified Plan (Study Owner Upgrade)`,
+      kind: "plan-upgrade",
+      cert,
+      price: 45,
+      gated: "fold",
+      blurb:
+        `Start half, go full: upgrade this track's Study plan to the Certified plan for $45 — $59.99 + $45 = $104.99 in all, the outright Certified price.`,
+      includes: ["Flips the Study plan to Certified — one state, never two stacked plans", "Study allotments already used stay used"],
+    },
+  ];
+}
+
+/**
+ * THE SEVENTH PLAN LINE — DRIVER/OPERATOR (the seat's ruling,
+ * Nov 27, 2026, 21:46 PST): the fold's three plans seat on the
+ * Driver/Operator desk in the same form as the six cert lines —
+ * Study $59.99 · Certified $104.99 · the Study → Certified
+ * upgrade +$45 (the same flat step, by the same
+ * design). D/O is a DESK, not a cert (the pair's seating plan
+ * of record, Nov 9, 2026): the rows key to the desk identifier,
+ * carry no cert, and confer through the desk's own pair —
+ * Study covers the Driver/Operator Study Guide, Certified
+ * covers the Guide + the Exam System (lib/library.ts COVERS) —
+ * keyed to the driver-operator bank. The seam learns the line
+ * through the track forms in lib/entitlements.ts
+ * (planTierForTrack · planUpgradeTrack · the flip fence · the
+ * grant expansion · the ladder rung), and the allotment arm in
+ * lib/plan-allotments.server.ts mints its passports at the
+ * Study/Certified rate. Migration 0087 seeds the rows.
+ */
+function doPlanProducts(): Product[] {
+  return [
+    {
+      slug: "study-do",
+      name: "Driver/Operator — Study Plan",
+      kind: "study-plan",
+      desk: "driver-operator",
+      price: 59.99,
+      gated: "fold",
+      blurb:
+        "The Driver/Operator study layer: the Study Guide organized by the desk's domains, the flashcard deck for daily reps, and the why behind every answer in the bank. One payment — no term.",
+      includes: [
+        "The Driver/Operator Study Guide + flashcards",
+        "Explanations — the why behind every answer",
+        "Drills and interactive training",
+        "3 passports a month for the getting-hired game",
+        "A quiz at the end",
+      ],
+    },
+    {
+      slug: "certified-do",
+      name: "Driver/Operator — Certified Plan",
+      kind: "certified-plan",
+      desk: "driver-operator",
+      price: 104.99,
+      gated: "fold",
+      blurb:
+        "The Study plan plus the full practice system: the full Driver/Operator bank — 200 questions — worked as practice with per-domain scoring that shows you exactly where you're weak.",
+      includes: [
+        "Everything in the Study plan",
+        "The full gated bank for this track — 200 questions",
+        "Own-pace practice — work through at your own pace",
+        "Per-domain score breakdowns",
+        "2 quiz attempts",
+      ],
+    },
+    {
+      slug: "upgrade-do",
+      name: "Driver/Operator — Certified Plan (Study Owner Upgrade)",
+      kind: "plan-upgrade",
+      desk: "driver-operator",
+      price: 45,
+      gated: "fold",
+      blurb:
+        "Start half, go full: upgrade this track's Study plan to the Certified plan for $45 — $59.99 + $45 = $104.99 in all, the outright Certified price.",
+      includes: ["Flips the Study plan to Certified — one state, never two stacked plans", "Study allotments already used stay used"],
+    },
+  ];
+}
+
+const PLAN_PRODUCTS: Product[] = [
+  {
+    slug: "membership",
+    name: "Membership — The Prevention Desk",
+    kind: "membership",
+    price: 159.99,
+    termDays: 365,
+    gated: "fold",
+    blurb:
+      "The whole Desk for a year: every track's study guides, the member questions layer, the Trouble Deck, the tutor, one Gauge run, and a passport a month. One payment, a 12-month term, never auto-renews.",
+    includes: [
+      "Study guides — every track (the full library)",
+      "The Desk app",
+      "Member questions — the Question of the Day layer + archives",
+      "The Trouble Deck",
+      "The tutor — Talk to Dispatch",
+      "One Gauge run (the timed diagnostic)",
+      "1 passport a month (the getting-hired game)",
+      "Professional profile — your My Career record and its Career Passport",
+      "Resume builder — stands in the Get Hired family",
+      "Application help — the Practice Application and the graded application round",
+      "Tips & tricks — a memory tip rides the bank; the hiring set stands in the Get Hired family",
+      "Advice — the tutor and the game's coach commentary",
+    ],
+  },
+  ...CERT_LIST.flatMap(planProducts),
+  ...doPlanProducts(),
+];
+
 export const PRODUCTS: Product[] = [
   ...CERT_LIST.flatMap(certProducts),
   ...GAUGE_TRACKS.flatMap(gaugeProducts),
+  ...DRAWN_RUN_PRODUCTS,
+  ...PLAN_PRODUCTS,
   ...INTRO_LINE_TRACKS_OF_RECORD.flatMap(introLineProducts),
   ...COMPANION_PRODUCTS,
   ...CFPS_PRODUCTS,
@@ -619,7 +880,7 @@ export const PRODUCTS: Product[] = [
       "Fire Inspector II Guide + Exam System",
     ],
     deliveryNote:
-      "Climbing the whole inspector ladder one packet at a time? The Full Career Track covers both inspector desks today for $187 — one purchase instead of four.",
+      "Climbing the whole inspector ladder one step at a time? The Full Career Track covers both inspector desks today for $187 — one purchase instead of four.",
   },
   {
     slug: "guides-bundle-2024",
@@ -655,13 +916,75 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
+    // THE FIELD GUIDES (Eric's pricing ruling, Dec 7, 2026 —
+    // "$59 per guide, FI editions together, $95 the full set"):
+    // the carried working references, priced apart from the study
+    // packets. The FI guide is ONE product with both editions
+    // (2021 + 2024) inside it, as its shelving stands. The set is
+    // its own product — NOT the study Guides Bundle above, whose
+    // slug and entitlements are the study guides'; the ruling
+    // adopts that bundle's price FORM ($95), not its identity.
+    slug: "fi-field-guide",
+    name: "Fire Inspector Field Operations Guide",
+    kind: "packet",
+    // Composition F (Dec 13, 2026): the field-guide singles fold
+    // into the Full Set — the Set is the only field-guide door;
+    // the singles' rows stand for the Set's conferral + owners.
+    gated: "bundle-fold",
+    price: 59,
+    blurb: "The carried working reference for inspectors — both editions, 2021 and 2024, in one guide.",
+    includes: ["2021 edition (2021 IFC / IBC)", "2024 edition (2024 IFC / IBC)", "12 tabs of tables, checklists, and cited rules"],
+  },
+  {
+    slug: "emt-field-guide",
+    name: "EMT Aid Car Field Reference",
+    kind: "packet",
+    gated: "bundle-fold",
+    price: 59,
+    blurb: "The pocket field reference for the aid car — assessment, rhythms, medications, and quick calculations.",
+    includes: ["10 tabs of tables, checklists, and cited rules", "Built on the National EMS Education Standards and AHA 2025 guidelines"],
+  },
+  {
+    slug: "do-field-guide",
+    name: "Fire Apparatus Driver/Operator Field Guide",
+    kind: "packet",
+    gated: "bundle-fold",
+    price: 59,
+    blurb: "The apparatus operator's field guide — pumps, hydraulics, water supply, and the fireground.",
+    includes: ["12 tabs of tables, checklists, and cited rules", "Built on NFPA 1010 (2024)"],
+    deliveryNote:
+      "The Driver/Operator guide shelves with one named class standing open on its face — the PADO-custody holds, 22 items that verify only at the IFSTA PADO Handbook full text. They close at that full-text close, and no entry seats on them until it lands.",
+  },
+  {
+    slug: "field-guides-set",
+    name: "Field Guide Full Set — Fire Inspector + EMT + Driver/Operator",
+    kind: "bundle",
+    price: 95,
+    list: 177,
+    blurb: "All three field guides, one price.",
+    includes: [
+      "Fire Inspector Field Operations Guide (2021 + 2024 editions)",
+      "EMT Aid Car Field Reference",
+      "Fire Apparatus Driver/Operator Field Guide",
+    ],
+    deliveryNote:
+      "The set carries all three guides. The Driver/Operator guide shelves with its named PADO-custody holds standing open until their full-text close; the set holds your founding price on all three.",
+  },
+  {
     // THE PACKAGES (Eric's bundle-first structure ruling, seat,
     // Nov 9, 2026, 17:22 PST; build order 17:24 PST — "Build the
     // packages"): the shelf's packages lead, singles behind them
-    // as the upgrade path. FF-I and EMT packages at the Career
-    // Track prices of record for their tracks ($197; cascade #2,
-    // Oct 16, 2026 — Track $197 on the FF-I/EMT tracks, $187
-    // elsewhere). A package confers its track's Study Guide +
+    // as the upgrade path. FF-I and EMT packages first stood at the
+    // Career Track prices of record for their tracks ($197; cascade
+    // #2, Oct 16, 2026 — Track $197 on the FF-I/EMT tracks, $187
+    // elsewhere). REPRICED by Eric, Nov 21, 2026: both packages are
+    // $168 — the packages no longer ride the track price.
+    // CORRECTION (Nov 22, 2026, Stores Sweep F-3, seat ruling): no
+    // FF-I or EMT Career Track product ever existed in this
+    // catalog — the only Career Track product is the Inspector
+    // track at $187. The "$197 FF-I/EMT Track" form was a phantom
+    // and is struck from every seat that printed it; do not
+    // re-derive it from the cascade note above. A package confers its track's Study Guide +
     // Exam System pair; its access wiring rides the bundles'
     // clauses (lib/entitlements.ts canAccessSystem · lib/library.ts
     // COVERS · lib/tutor/usage.ts BUNDLE_CERTS).
@@ -669,12 +992,13 @@ export const PRODUCTS: Product[] = [
     name: "Firefighter I Package — Study Guide + Exam System",
     kind: "bundle",
     cert: "ff1",
-    price: 197,
+    price: 168,
     blurb:
-      "The Firefighter I track as one package: the Study Guide + Flashcards and the full Exam System, one purchase instead of two.",
+      "The Firefighter I track as one package: the Study Guide + Flashcards, the full Exam System, and the Gauge, one purchase instead of three.",
     includes: [
       "Firefighter I Study Guide + Flashcards",
       "Firefighter I Exam System",
+      "The Gauge — the timed readiness run",
     ],
   },
   {
@@ -682,12 +1006,13 @@ export const PRODUCTS: Product[] = [
     name: "EMT Package — Study Guide + Exam System",
     kind: "bundle",
     cert: "emt",
-    price: 197,
+    price: 168,
     blurb:
-      "The NREMT EMT track as one package: the Study Guide + Flashcards and the full Exam System, one purchase instead of two.",
+      "The NREMT EMT track as one package: the Study Guide + Flashcards, the full Exam System, and the Gauge, one purchase instead of three.",
     includes: [
       "NREMT EMT Study Guide + Flashcards",
       "NREMT EMT Exam System",
+      "The Gauge — the timed readiness run",
     ],
   },
   {
@@ -711,6 +1036,12 @@ export const PRODUCTS: Product[] = [
     name: "ICC Package — Fire Inspector I + II, Guides + Systems",
     kind: "bundle",
     price: 249,
+    // Composition E (Dec 13, 2026 — PLI's note on pin 7b22a8a9):
+    // the parts total seats so the bundle's composition statement
+    // prints with its saving like every bundle under Eric's
+    // standard — FI-I Guide $59 + System $99 + FI-II Guide $59 +
+    // System $99 = $316 against the $249 price (save $67).
+    list: 316,
     blurb:
       "Both ICC Fire Inspector desks as one package: the Inspector I and Inspector II Study Guides and Exam Systems, one purchase instead of four.",
     includes: [
@@ -738,16 +1069,24 @@ export const PRODUCTS: Product[] = [
     // Academy runs three separate levels (Awareness · Operations
     // · Technician) ahead of them.
     slug: "hazmat-package",
-    name: "HazMat Package — Awareness + Operations + Technician",
+    // Eric's HazMat ruling (Dec 12, 2026) + his off-sale ruling
+    // (Dec 13, 2026), conformed in Composition F: the package is
+    // Awareness + Operations ONLY — Technician is out — at $168,
+    // stated as IN BUILD with no selling form anywhere: the
+    // packets behind it do not exist yet, and its sale seat opens
+    // when the Awareness + Operations packets land. The Nov 9,
+    // 2026 form above ($249 · Technician included when it seats)
+    // is superseded whole. The row stays gated "price-slot" (it
+    // renders only as the /pricing door) until the packets exist.
+    name: "HazMat Package — Awareness + Operations",
     kind: "bundle",
-    price: 249,
+    price: 168,
     gated: "price-slot",
     blurb:
-      "The full HazMat family as one package: HazMat Awareness and HazMat Operations now, and HazMat Technician included — it joins the package when its packet seats.",
+      "The HazMat family as one package — Awareness + Operations, in build. The package stands at $168 and opens for sale when both packets exist; a $49 Firefighter I add-on stands beside it when it opens.",
     includes: [
-      "HazMat Awareness packet",
-      "HazMat Operations packet",
-      "HazMat Technician — included; joins the package when its packet seats",
+      "HazMat Awareness packet — in build",
+      "HazMat Operations packet — in build",
     ],
   },
   {
@@ -768,6 +1107,10 @@ export const PRODUCTS: Product[] = [
     name: "Driver/Operator — Study Guide",
     kind: "packet",
     desk: "driver-operator",
+    // Composition F (Dec 13, 2026): D/O's packets fold into its
+    // plans — the desk sells its Study/Certified plans (which lead
+    // it already); the packet rows stand for conferral + owners.
+    gated: "bundle-fold",
     price: 59,
     blurb:
       "The Driver/Operator study guide, organized by the desk's domains, with the flashcard deck for daily reps.",
@@ -781,6 +1124,7 @@ export const PRODUCTS: Product[] = [
     name: "Driver/Operator — Exam System",
     kind: "packet",
     desk: "driver-operator",
+    gated: "bundle-fold",
     price: 99,
     blurb:
       "The complete practice engine for Driver/Operator: the full question bank, own-pace practice, and per-domain scoring that shows you exactly where you're weak.",
@@ -832,7 +1176,7 @@ export const PRODUCTS: Product[] = [
     // The Jump Bag (ruled Oct 17, 2026): FI-II Guide + System + the
     // concierge layer at /kit/fi2. Bundle-class.
     slug: "fi2-exam-room-kit",
-    name: "ICC Fire Inspector II — The Jump Bag",
+    name: "ICC Fire Inspector II — Exam Room Kit",
     kind: "bundle",
     cert: "fi2",
     price: 179,
@@ -853,7 +1197,7 @@ export const PRODUCTS: Product[] = [
     // FI-II Kit): FF-I Guide + System + the concierge layer at /kit/ff1.
     // Bundle-class.
     slug: "ff1-exam-room-kit",
-    name: "Firefighter I — The Jump Bag",
+    name: "Firefighter I — Exam Room Kit",
     kind: "bundle",
     cert: "ff1",
     price: 179,
@@ -987,7 +1331,7 @@ export const PRODUCTS: Product[] = [
     includes: [
       "50-question Timed Run — Fire Inspector II, at real Exam 67 pace (Tool Roll scaled-75 readout)",
       "The full FI-II Exam Bank flashcard deck — in the Desk app",
-      "The PLUS games — Lookup Racer in the Desk app, plus the Training Lab's word games — two fire-code crosswords and a daily word search — plus the puzzle and QOTD archives, all on the same PLUS account",
+      "The PLUS games — Lookup Racer in the Desk app — plus the puzzle and QOTD archives, all on the same PLUS account",
       "Tool Roll readiness verdict on every run — per-domain scores and your weakest domain, named",
     ],
   },
@@ -1004,7 +1348,7 @@ export const PRODUCTS: Product[] = [
       // anywhere; the term cards ENUMERATE, on the 3-month card's
       // standing pattern. The entries below carry the detail.
       "Six months of PLUS: the 50-question Timed Run, the full FI-II flashcard deck, the PLUS games, and the Tool Roll verdict on every run",
-      "The PLUS games — Lookup Racer, plus the Training Lab's word games — two fire-code crosswords and a daily word search",
+      "The PLUS games — Lookup Racer in the Desk app",
       "50-question Timed Run — Fire Inspector II, at real Exam 67 pace",
       "The full FI-II Exam Bank flashcard deck — in the Desk app",
       "Tool Roll readiness verdict on every run — per-domain scores and your weakest domain, named",
@@ -1021,7 +1365,7 @@ export const PRODUCTS: Product[] = [
       // Pathway Simplification (Nov 4, 2026): the everything-cure, as
       // on the 6-month card above — the term ENUMERATES its contents.
       "A full year of PLUS: the 50-question Timed Run, the full FI-II flashcard deck, the PLUS games, and the Tool Roll verdict on every run",
-      "The PLUS games — Lookup Racer, plus the Training Lab's word games — two fire-code crosswords and a daily word search",
+      "The PLUS games — Lookup Racer in the Desk app",
       "50-question Timed Run — Fire Inspector II, at real Exam 67 pace",
       "The full FI-II Exam Bank flashcard deck — in the Desk app",
       "Tool Roll readiness verdict on every run — per-domain scores and your weakest domain, named",
@@ -1058,11 +1402,10 @@ export const PRODUCTS: Product[] = [
     kind: "td_membership",
     price: 199,
     termDays: 365,
-    blurb: "The Training Division, for one officer's own account — the department training officer's practice home, with PLUS itself inside it. One payment of $199 for a full year — no auto-renewal. It contains no exam packets; packets live on the ladder.",
+    blurb: "The Training Division, for one officer's own account — the department training officer's practice home, with PLUS itself inside it. One payment of $199 for a full year — no auto-renewal. It contains no exam packets; packets live on the ladder — and the Exam Systems' rent form rides inside it, as term access for the membership's term.",
     includes: [
       "PLUS itself, for the whole membership term — the PLUS games and the timed runs",
       "The Training Division practice home — Find Training, Table Talk, Crew Training, Officer Development, Field Mode, Plan & Run, and Records",
-      "15% off department seat purchases while your membership is active (member-of-record accounts)",
     ],
   },
   {
@@ -1072,10 +1415,12 @@ export const PRODUCTS: Product[] = [
     // Commercial Number - Money Recommendation - 2026-10-31.md):
     // $179 standalone · included in the Training Division
     // membership · the department facilitated form rides the ruled
-    // Facilitated Cohort at $495/cohort (max 10) — that form is a
+    // Facilitated Cohort at $495/cohort (max 10) — that form was a
     // /pricing Departments constant, Desk-issued on the pilot path
-    // like the Diagnostic's cohorts; it is NOT a catalog row and
-    // carries no checkout.
+    // like the Diagnostic's cohorts; it was NOT a catalog row and
+    // carried no checkout. DELETED from the buyer pages whole on
+    // Eric's ruling, Dec 12, 2026 — nothing replaces it; do not
+    // re-seat the card or the line.
     // FAMILY BOUNDARY (ruled with the price): training modules
     // stand as their own family BESIDE All-Access — this product
     // is NOT inside the twelve packets, and All-Access's
@@ -1167,6 +1512,39 @@ export const PRODUCTS: Product[] = [
     list: 990,
     blurb: "Ten Exam System seats — the department option. Train the whole bureau on one purchase. You send the roster; our team assigns each seat into that person's own account.",
     includes: ["10 Exam System seats (any titles)", "Team-run seat assignment from your roster — one named person per seat"],
+  },
+  {
+    // THE BUREAU PLAN (Eric's semantics ruling, Nov 26, 2026, via
+    // the seat: "seats issued by the Desk on purchase"). $119 per
+    // seat per year — the figure of record (one-pager · gate page ·
+    // /departments card). The purchase path HOLDS FOR DESK
+    // ISSUANCE: the checkout reserves the seat and the Desk issues
+    // it through the bureau org machinery on the buyer's roster —
+    // no automatic grant, no auto org creation (the webhook's
+    // bureau arm, lib/store.server.ts recordBureauHold, records
+    // the paid order under held_bureau_issuance and grants
+    // NOTHING). A seat's year runs from its activation at
+    // issuance, never from the purchase — termDays 365 expresses
+    // the issued term's length, applied by the Desk at issuance.
+    // Its own kind ("bureau") beside "crew": a crew pack's seats
+    // are Exam System titles assigned from a roster; a bureau seat
+    // is a department seat in the bureau machinery, issued per
+    // seat at the per-seat price (quantity at checkout = seats).
+    // The products-table kind CHECK widening for "bureau" is
+    // migration 0082. Presentation of record: the Bureau Plan card
+    // on /departments (its copy already carries the issuance form
+    // whole) and the one-pager.
+    slug: "bureau-plan",
+    name: "Bureau Plan",
+    kind: "bureau",
+    price: 119,
+    termDays: 365,
+    blurb: "The department's annual seat plan — $119 per seat per year. Buying reserves the seat; the Desk issues it on your roster, and the seat's year runs from its activation at issuance.",
+    includes: [
+      "One Bureau Plan seat for a full year from its activation at issuance",
+      "Desk issuance on your roster — one named person per seat, in that person's own account",
+      "The seat activates when the Desk issues it; an unissued seat is a reserved seat, never an active one",
+    ],
   },
   {
     // Get Hired Run Pack (T-1, adopted Oct 19, 2026): a CONSUMABLE token

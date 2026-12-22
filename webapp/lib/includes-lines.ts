@@ -102,7 +102,7 @@ export const INCLUDES_LINE: Record<string, string> = {
   "career-track":
     "Includes Fire Inspector I Guide + System · Fire Inspector II Guide + System.",
   "all-access":
-    "Includes Study Guides + Exam Systems for Firefighter I & II, NREMT EMT, and Fire Inspector I & II — yours today. The NFPA CFI pair joins automatically at the NFPA 1030 (2024) re-base. The intro teaching line on every track is free inside.",
+    "Includes Study Guides + Exam Systems for Firefighter I & II, NREMT EMT, Fire Inspector I & II, and NFPA CFI — yours today. The intro teaching line on every track is free inside.",
   // The intro line (Pathway Simplification Items 2–6; the fee
   // ruled Nov 4, 2026 — $29 per track, whole line): a faithful
   // compression of each row's catalog includes of record
@@ -129,13 +129,13 @@ export const INCLUDES_LINE: Record<string, string> = {
   "ff1-exam-room-kit":
     "Includes the Firefighter I Study Guide + Flashcards and Exam System, the exact-edition materials list, the find-your-testing-authority walkthrough, the JPR study map, and a written + skills-day checklist.",
   "ff1-package":
-    "Includes the Firefighter I Study Guide + Flashcards and the full Exam System — the track's two packets as one package.",
+    "Includes the Firefighter I Study Guide + Flashcards, the full Exam System, and the Gauge — the track's Guide, System, and readiness run as one package.",
   "emt-package":
-    "Includes the NREMT EMT Study Guide + Flashcards and the full Exam System — the track's two packets as one package.",
+    "Includes the NREMT EMT Study Guide + Flashcards, the full Exam System, and the Gauge — the track's Guide, System, and readiness run as one package.",
   "icc-package":
-    "Includes the Fire Inspector I and Fire Inspector II Study Guides + Flashcards and Exam Systems — both inspector desks' four packets as one package.",
+    "Includes the Fire Inspector I and Fire Inspector II Study Guides + Flashcards and Exam Systems — both inspector desks' Guides and Systems as one package.",
   "hazmat-package":
-    "Includes the HazMat Awareness and HazMat Operations packets, and HazMat Technician — it joins the package when its packet seats.",
+    "Includes the HazMat Awareness and HazMat Operations packets — in build; the package opens when both packets exist.",
   "emt-voucher-bundle":
     "Includes the NREMT EMT Study Guide + Flashcards and Exam System, plus a genuine NREMT EMT exam voucher — the $104 NREMT exam fee, prepaid — delivered to your library and Day 0 email.",
   "emt-material-tee-bundle":
@@ -219,9 +219,12 @@ export function includesLineFor(slug: string): string | undefined {
  * mechanism), plus the figure-free door cards in the Digital Store
  * (the address carries no figure, so C-1 is untouched). Steps:
  * Check (free) = 1 · Learn (the Guide) = 2 · Master (the System) = 3
- * · Every Packet (All-Access) = 4. The CFI pair's address states its
- * flip form: it joins All-Access at the re-base, it is not inside
- * today. The top step's address carries PLI's standing exclusion
+ * · Every Packet (All-Access) = 4. The CFI pair's address stated its
+ * flip form while the fence stood (it joined All-Access at the
+ * re-base, not inside before it); the flip landed with the §A-20
+ * re-base (Nov 22, 2026) and the address now states the standing
+ * form, inside All-Access, like every other cert (conform Nov 23,
+ * 2026). The top step's address carries PLI's standing exclusion
  * line verbatim — wherever the step prints, the exclusion prints.
  */
 const LADDER_NAME: Record<string, string> = {
@@ -248,7 +251,7 @@ export const ADDRESS_LINE: Record<string, string> = {
       const name = LADDER_NAME[cert];
       const inside =
         cert === "cfi"
-          ? "joins All-Access at the NFPA 1030 (2024) re-base flip"
+          ? "inside All-Access"
           : "inside All-Access";
       return [
         [`${cert}-guide`, `Step 2 of 4 on the ${name} ladder · ${inside} · not in Training Division`],
@@ -283,12 +286,12 @@ export const ADDRESS_LINE: Record<string, string> = {
   "ff1-exam-room-kit":
     "One desk deep — the Firefighter I Guide and System plus the concierge layer · not in All-Access · not in Training Division",
   "ff1-package":
-    "The Firefighter I track as one package — its Guide and System are Steps 2 and 3 on the Firefighter I ladder, and inside All-Access · not in Training Division",
+    "The Firefighter I track as one package — its Guide and System are Steps 2 and 3 on the Firefighter I ladder, and inside All-Access; the Gauge rides in this package only · not in Training Division",
   "emt-package":
-    "The EMT track as one package — its Guide and System are Steps 2 and 3 on the NREMT EMT ladder, and inside All-Access · not in Training Division",
+    "The EMT track as one package — its Guide and System are Steps 2 and 3 on the NREMT EMT ladder, and inside All-Access; the Gauge rides in this package only · not in Training Division",
   "icc-package": INSPECTOR_BUNDLE_TERMS,
   "hazmat-package":
-    "The HazMat family as one package — Awareness, Operations, and Technician when it seats · not in All-Access · not in Training Division",
+    "The HazMat family as one package — Awareness and Operations · not in All-Access · not in Training Division",
   "emt-voucher-bundle":
     "The EMT Guide and System — Steps 2 and 3 on the NREMT EMT ladder, and inside All-Access — with the bundle's extras · not in Training Division",
   "emt-material-tee-bundle":
@@ -305,7 +308,7 @@ export const ADDRESS_LINE: Record<string, string> = {
   "plus-1yr":
     "The rent form of Step 3 on every ladder · contained in the Training Division membership · not a packet, and not in All-Access",
   "training-division-membership":
-    "The Professional Door — a separate shelf from the ladder · contains no exam packets; packets live on the ladder",
+    "The Professional Door — a separate shelf from the ladder · contains no exam packets; packets live on the ladder · the Exam Systems' rent form contained in it — term access, ending with the term",
   "crew-5": "Department seats — behind the Professional Door · not on the ladder",
   "crew-10": "Department seats — behind the Professional Door · not on the ladder",
   sprint: "A cohort seat beside the ladder · not a packet · not in All-Access",
@@ -326,8 +329,11 @@ export function addressLineFor(slug: string): string | undefined {
  * conformed form, verbatim): prints at the decision points where
  * the own/rent choice presents — the Exam System cards and the PLUS
  * term cards, on /pricing and at the checkout restatement. "Rent"
- * never prints without the term's end beside it; the CFI fence is
- * stated in the line itself, exactly as the entitlement runs today.
+ * never prints without the term's end beside it. While the CFI fence
+ * stood, the line stated it ("every desk except CFI, until its
+ * re-base"); the fence discharged with the §A-20 re-base (Nov 22,
+ * 2026) — isSystemMembershipFenced returns false and PLUS confers
+ * CFI — and the exception came out of the line (conform Nov 23, 2026).
  */
 export const RENT_LINE =
-  "Own this System outright — or rent the Exam Systems with PLUS (every desk except CFI, until its re-base) for a term. When a PLUS term ends, the access ends.";
+  "Own this System outright — or rent the Exam Systems through Training Division membership, which includes PLUS, for its term. When the term ends, the access ends.";

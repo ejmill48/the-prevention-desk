@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { Product } from "@/lib/types";
-import { addressLineFor } from "@/lib/includes-lines";
+import { addressLineFor, includesLineFor } from "@/lib/includes-lines";
+import { whoLineFor } from "@/lib/card-lines";
+import { keyingForEdition } from "@/lib/desk-facts";
 import CertCover, { coverFor } from "@/components/CertCover";
 import { PATHWAYS, pathwayForProduct } from "@/lib/pathways";
 import SprintWaitlistForm, {
@@ -18,9 +20,25 @@ import SprintWaitlistForm, {
    where the card stands, never what it says. */
 
 export function doorFor(product: Product): { href: string; label: string } {
-  return product.cert
-    ? { href: `/cert/${product.cert}`, label: "Open the desk →" }
-    : { href: "/pricing", label: "See it on Pricing →" };
+  if (!product.cert) {
+    return { href: "/pricing", label: "See it on Pricing →" };
+  }
+  /* The door names its product (Wayfinding Conformance,
+     Addendum 1, Nov 26, 2026): seven cards on one store face
+     carried the identical "Open the desk →" for seven different
+     products, and the buyer guessed which door was the Exam
+     System. The distinguishing segment derives from the
+     product's own name — the part after the last " — ", its
+     parenthetical dropped; a name without the dash form
+     contributes its own head. The destination is unchanged. */
+  const tail = product.name.includes(" — ")
+    ? product.name.split(" — ").pop()!
+    : product.name;
+  const segment = tail.replace(/\s*\(.*\)\s*$/, "").trim();
+  return {
+    href: `/cert/${product.cert}`,
+    label: segment ? `Open the desk — ${segment} →` : "Open the desk →",
+  };
 }
 
 export function DoorCard({
@@ -82,6 +100,29 @@ export function DoorCard({
           never prints on the index; the product presents by name and
           door, and its figures live on its transaction surfaces. */}
       {!product.blurb.includes("$") && <p>{product.blurb}</p>}
+      {/* THE CARD'S THREE ANSWERS (Wayfinding Conformance,
+          Class-1 lines, Nov 26, 2026): the blurb above says what
+          it is; the who line (lib/card-lines, derived from the
+          product's cert or kind) and the one-sentence includes
+          line (the shared source /pricing prints) answer who
+          it's for and what's included, in plain words, on the
+          card. The keyed edition prints for packet cards from
+          the same source the cert faces carry. */}
+      {whoLineFor(product) && (
+        <p className="fine" style={{ marginTop: 8 }}>
+          {whoLineFor(product)}
+        </p>
+      )}
+      {includesLineFor(product.slug) && (
+        <p className="fine" style={{ marginTop: 6 }}>
+          {includesLineFor(product.slug)}
+        </p>
+      )}
+      {product.kind === "packet" && product.cert && (
+        <p className="fine" style={{ marginTop: 6 }}>
+          Keyed edition: {keyingForEdition(product.cert, product.editionYear)}
+        </p>
+      )}
       {/* SS-015 (Pin 5, Nov 4, 2026): the packet faces state the
           access duration in the standing words — the form of
           record on the kit faces and the homepage ("One-time
@@ -223,5 +264,37 @@ export function labelFor(p: Product): string {
       // track's group page; the pair and first-purchase rows
       // carry the same kind and label.
       return "Companion program";
+    case "bureau":
+      // The Bureau Plan (Eric's semantics ruling, Nov 26, 2026):
+      // the department seat plan — its door renders on
+      // /departments as the plan's own card, not on a store shelf;
+      // the case exists so the kind union stays exhaustive.
+      return "Department seat plan — annual term";
+    case "drawn-run":
+      // The little-buy drawn runs (SIZE-UP + HOTSHOT, Nov 26,
+      // 2026): one drawn run per purchase over the track's live
+      // bank — the door renders on the family's own index face;
+      // the case exists so the kind union stays exhaustive.
+      return "Drawn run — one per purchase";
+    case "membership":
+      // The fold's Membership (Eric, Nov 26, 2026): the PLUS
+      // successor at $159.99/yr — its doors render on the tier
+      // faces the fold's face pass builds; the case exists so
+      // the kind union stays exhaustive.
+      return "Membership — annual term";
+    case "study-plan":
+      // The fold's per-cert Study plan ($59.99): the cert's
+      // study layer, one payment, no term.
+      return "Study plan — one cert";
+    case "certified-plan":
+      // The fold's per-cert Certified plan ($104.99): the Study
+      // plan plus the exam layer, one payment, no term.
+      return "Certified plan — one cert";
+    case "plan-upgrade":
+      // The fold's Study → Certified upgrade (+$45): seats
+      // only where an active Study conferral for the cert
+      // stands; the case exists so the kind union stays
+      // exhaustive.
+      return "Plan upgrade — Study to Certified";
   }
 }

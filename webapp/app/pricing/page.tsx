@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FoundingGate, FoundingLine } from "@/components/FoundingGate";
 import { PRODUCTS, isCfiSaleFenced, productBySlug } from "@/lib/products";
 import { ladderRung } from "@/lib/entitlements";
 import CertCover, { coverFor } from "@/components/CertCover";
+import FoundingBanner from "@/components/FoundingBanner";
+import BuyButton from "@/components/BuyButton";
+import { whoLineFor } from "@/lib/card-lines";
 import { addressLineFor, includesLineFor, RENT_LINE } from "@/lib/includes-lines";
 import { ALL_ACCESS_PACKET_SLUGS } from "@/lib/library";
 import { INTRO_LINE_FEE, introComponentInAllAccess } from "@/lib/intro-line";
-import { bankShortFor, keyingFor } from "@/lib/desk-facts";
+import { bankShortFor, keyingFor, keyingForEdition } from "@/lib/desk-facts";
 import { SPRINT_SEAT_LINE } from "@/lib/sprint-seat";
-import { TD_MEMBER_SEAT_LINE } from "@/lib/td-member-seat";
 import { READINESS_LIMITS_LINE } from "@/lib/readiness-limits";
 import type { Product, ProductKind } from "@/lib/types";
 import { Suspense } from "react";
@@ -20,7 +23,7 @@ export const metadata: Metadata = {
   title: "Pricing — The Prevention Desk",
   alternates: { canonical: "/pricing" },
   description:
-    "The Prevention Desk's prices: exam-prep packets, bundles, PLUS membership, crew packs, and department plans — founding prices.",
+    "The Prevention Desk's prices: the three plans, exam-prep packets, bundles, crew packs, and department plans — founding prices.",
 };
 
 /**
@@ -34,6 +37,19 @@ export const metadata: Metadata = {
  * at launch.
  */
 const SECTIONS: { kind: SectionKind; heading: string; note?: string; door: string }[] = [
+  // THE FOLD (Nov 27, 2026): the shelf leads with the three
+  // plans — the fold's tier faces on this page. Their rows carry
+  // the catalog's "fold" gate: the section filter below admits
+  // exactly those rows for exactly these kinds, so the plans
+  // print here (and on the tier faces that read them directly)
+  // and nowhere else a gated row would be dropped. PLUS retires
+  // as a purchasable section in the same stroke — its holders'
+  // terms stand to their own dates; the pass-or-extend clause
+  // that printed under the PLUS terms CARRIES into Membership
+  // and prints under the Membership door below.
+  { kind: "membership", heading: "Membership", door: "The whole Desk for a year — one payment, no auto-renewal.", note: "One payment of $159.99 for a 12-month term — no auto-renewal. When the year ends, the membership's doors close; what you bought is yours, and your record and banked passports stay." },
+  { kind: "study-plan", heading: "Study plans", door: "One cert's study layer — one payment, no term.", note: "One payment per cert — the plan is yours, with no term. Start half, go full: a Study plan upgrades to its Certified plan for +$45 on the cert's own desk." },
+  { kind: "certified-plan", heading: "Certified plans", door: "The Study plan plus the exam layer — one payment, no term.", note: "One payment per cert — the plan is yours, with no term. $59.99 + $45 = $104.99: stepping up from Study costs the same in all as buying Certified first." },
   // The packages (Eric's bundle-first structure ruling, seat,
   // Nov 9, 2026, 17:22 PST; build order 17:24 PST): the shelf
   // leads with its packages — one door per track family, one
@@ -41,9 +57,15 @@ const SECTIONS: { kind: SectionKind; heading: string; note?: string; door: strin
   // The kind is the bundles' own: the section filter below
   // admits exactly the package rows (see PACKAGES below), so the
   // bundles section never double-prints them.
-  { kind: "package", heading: "Packages", door: "One package per track — the track's Study Guide and Exam System as one purchase.", note: "One package per track — the track's Study Guide and Exam System as one purchase. The singles stand behind each package door, below." },
+  { kind: "package", heading: "Packages", door: "One package per track — the track's Study Guide and Exam System as one purchase.", note: "One package per track — the track's Study Guide and Exam System as one purchase." },
   { kind: "bundle", heading: "Bundles", door: "The fixed bundles that span desks — the Track box first, then the Systems Bundle, then the Guides Bundle.", note: "The fixed bundles that span desks — the Track box first, then the Systems Bundle, then the Guides Bundle." },
-  { kind: "packet", heading: "Exam packets", door: "The Study Guide and the Exam System for every track." },
+  // The "Exam packets" section stood here until Composition F
+  // (Dec 13, 2026 — Eric's keystone: plans are the product,
+  // packets fold into the bundles). The singles' rows stand
+  // gated "bundle-fold" in the catalog: no section renders them,
+  // and the shelf's packet doors are the bundles above. CFI's
+  // packet cards render through their own seats on its desk
+  // while its fold shape stands at the seat.
   // The intro line (Pathway Simplification Items 2–6; the fee
   // ruled Nov 4, 2026 — $29 per track, whole line): the Learn
   // step's teaching line restates here like every shelf price,
@@ -54,9 +76,8 @@ const SECTIONS: { kind: SectionKind; heading: string; note?: string; door: strin
     kind: "intro-line",
     heading: "The intro line",
     door: "The Learn step, one line per track: every intro class on the track for one $29 fee.",
-    note: "The Learn step, one line per track: every intro class on the track for one $29 fee — free inside All-Access and the Training Division membership, and the fee credits in full toward the same track's Study Guide or Exam System.",
+    note: "The Learn step, one line per track: every intro class on the track for one $29 fee — free inside the Training Division membership and for All-Access holders, and the fee credits in full toward the same track's Study Guide or Exam System.",
   },
-  { kind: "plus_term", heading: "Prevention Desk PLUS", door: "One payment per term — no auto-renewal.", note: "One payment per term — no auto-renewal." },
   // B-4 conform (Oct 29, 2026): the Training Division membership
   // restates here — C-1 Form A makes this page the ONE full
   // restatement, and a ruled public offer ($199/yr) absent here
@@ -131,7 +152,29 @@ type SectionKind = ProductKind | "package" | "addon";
  * branch below from the catalog at print time.
  */
 function compositionLineFor(p: Product): string | null {
-  if (p.kind !== "bundle" || !p.list || p.list <= p.price) return null;
+  if (p.kind !== "bundle") return null;
+  // The Exam Room Kits (Composition E, Dec 13, 2026 — Eric's kit
+  // settlement + CD's passed form): the kits carry no compare-at
+  // figure — the concierge layer rides inside at the one price,
+  // never priced apart, so the statement names everything inside
+  // and claims no saving. It seats ahead of the list gate below,
+  // which governs the discount bundles only.
+  if (p.slug === "fi2-exam-room-kit") {
+    return (
+      `ICC Fire Inspector II — Exam Room Kit: the Study Guide + Flashcards, ` +
+      `the Exam System, and the concierge layer — the exact-edition ` +
+      `materials list, a Tab & Find plan for the books, a scheduling ` +
+      `walkthrough, and an exam-day checklist — $${p.price}.`
+    );
+  }
+  if (p.slug === "ff1-exam-room-kit") {
+    return (
+      `Firefighter I — Exam Room Kit: the Study Guide + Flashcards, ` +
+      `the Exam System, and the concierge layer — the exact-edition ` +
+      `materials list, the find-your-testing-authority walkthrough, ` +
+      `the JPR study map, and a written + skills-day checklist — $${p.price}.`
+    );
+  }
   if (p.slug === "all-access") {
     // Item 6 at the fee of record (Nov 4, 2026): the printed sum is
     // the CONFERRED sum PLUS the intro line's component — the line
@@ -169,39 +212,57 @@ function compositionLineFor(p: Product): string | null {
       `(separately $${total} at today's prices)`
     );
   }
-  // The packages (Nov 9, 2026): a package's statement names its
-  // pair plainly — the charged price against the pair's own
-  // packet prices, computed here like every statement on this
-  // face. The Career Track price of record stands above the
-  // pair's sum on both tracks by Eric's ruling; no discount is
-  // claimed or implied — the statement names components and the
-  // one price only.
+  // The packages: a package's statement names its parts plainly
+  // — the charged price against the parts' own prices, computed
+  // here like every statement on this face. (The Nov 9, 2026
+  // no-discount form is superseded by Eric's bundle standard,
+  // Dec 12, 2026: the saving is stated. The Career Track's own
+  // statement rides the generic branch below.)
   if (p.slug === "ff1-package" || p.slug === "emt-package") {
+    // Composition E (Dec 13, 2026 — Eric's bundle standard + his
+    // Gauge fold, CD's passed form): the statement names the
+    // package's three parts and states the contrast — the parts
+    // computed at print (Guide + System + the Gauge at $29).
     const cert = p.cert;
     const guide = PRODUCTS.find((x) => x.slug === `${cert}-guide`);
     const system = PRODUCTS.find((x) => x.slug === `${cert}-system`);
-    if (!guide || !system) return null;
-    return `${p.name.split(" — ")[0]}: the Study Guide + Flashcards and the Exam System, bought together — $${p.price}`;
+    const gauge = PRODUCTS.find((x) => x.slug === `${cert}-gauge`);
+    if (!guide || !system || !gauge) return null;
+    const separate = guide.price + system.price + gauge.price;
+    return (
+      `${p.name.split(" — ")[0]}: the Study Guide + Flashcards, the Exam System, ` +
+      `and the Gauge, bought together — $${p.price} ` +
+      // QA's E grain, discharged in Composition F on CD's passed
+      // form (Dec 13, 2026): the packages' statement carries the
+      // explicit saving clause, like every other bundle's.
+      `(separately $${separate} at today's prices — you save $${separate - p.price})`
+    );
   }
   const shortName = p.name.split(" — ")[0];
   if (p.slug === "emt-voucher-bundle") {
-    // C7 presentation conform (Nov 4, 2026 — Money's presentation
-    // note, verified at the seat): the $104 NREMT exam fee is a
-    // voucher-value disclosure, never a Desk price, and must not
-    // present as one. This bundle's straight sum ($272) is the
-    // Guide + the System + NREMT's fee — printing it as a
-    // "separately" sum would price NREMT's fee as a component of
-    // the Desk's own prices. So this bundle's statement names its
-    // components, frames the fee as the fee, and prints its one
-    // price — no separately sum. (Q-A's named-shortcut form holds:
-    // the components are named and the charged price stands plain;
-    // the sum is what goes.)
+    // The seat's Voucher settlement (Dec 12, 2026) supersedes the
+    // Nov 4 C7 form: the card states the saving as a
+    // bought-separately total — the $104 named as the voucher's
+    // value (NREMT's fee, covered), never as a component of the
+    // Desk's own prices; Eric's bundle standard governs that the
+    // saving is stated. The sum computes at print: the EMT Guide +
+    // the EMT System + the $104 voucher value.
+    const guide = PRODUCTS.find((x) => x.slug === "emt-guide");
+    const system = PRODUCTS.find((x) => x.slug === "emt-system");
+    const separate = (guide?.price ?? 0) + (system?.price ?? 0) + 104;
     return (
-      `${shortName}: the Study Guide + Flashcards and the Exam System, plus the ` +
-      `NREMT exam voucher — the $104 exam fee, prepaid — bought together — $${p.price}`
+      `${shortName}: the Study Guide + Flashcards, the Exam System, and the ` +
+      `$104 NREMT exam voucher — $${separate} bought separately, $${p.price} here`
     );
   }
-  return `${shortName}: ${p.includes.join(" + ")}, bought together — $${p.price} (separately $${p.list} at today's prices)`;
+  // The generic bundle statement (Composition E, Dec 13, 2026 —
+  // Eric's bundle standard, CD's passed form): the saving is
+  // stated, computed at print, in the same form on every bundle.
+  // The list gate stands here, ahead of the generic return only —
+  // the named branches above (All-Access, the packages, the
+  // Voucher Bundle) compute their own sums and never read `list`.
+  if (!p.list || p.list <= p.price) return null;
+  return `${shortName}: ${p.includes.join(" + ")}, bought together — $${p.price} (separately $${p.list} at today's prices — you save $${p.list - p.price})`;
 }
 
 /**
@@ -226,15 +287,18 @@ function compositionLineFor(p: Product): string | null {
 function doesNotBuyLineFor(p: Product): string | null {
   const s = p.slug;
   if (s === "ff1-package" || s === "emt-package")
-    return "Does not buy PLUS or the Training Division membership — this package is the track's two packets, owned outright.";
+    return "Does not buy PLUS or the Training Division membership — this package is the track's Study Guide and Exam System, and the Gauge, owned outright.";
   if (s === "hazmat-package")
-    return "Does not buy HazMat Technician today — Technician joins the package when its packet seats; the package sells from that day.";
+    // Eric's HazMat rulings (Dec 12 + Dec 13, 2026), conformed in
+    // Composition F: the door's fine line carries the in-build
+    // posture with both of Eric's figures named — no selling form.
+    return "In build — not for sale today: the package stands at $168 (Awareness + Operations), with a $49 Firefighter I add-on beside it, and opens when both packets exist. HazMat Technician is not in this package.";
   if (s === "guides-bundle" || s === "guides-bundle-2024")
     return "Does not buy any Exam System — this bundle is the two Guides only.";
   if (s === "systems-bundle" || s === "systems-bundle-2024")
     return "Does not buy any Study Guide — this bundle is the two Systems only.";
   if (s === "career-track" || s === "career-track-2024")
-    return "Does not buy the Firefighter, EMT, or CFI packets — this box is the two inspector desks.";
+    return "Does not buy the Firefighter, EMT, or CFI tracks' Guides or Systems — this box is the two inspector desks.";
   if (s === "all-access")
     return "Does not buy the training modules (Reading Smoke · Read the Door), department seats, or the Training Division membership.";
   if (s === "fi2-exam-room-kit" || s === "ff1-exam-room-kit")
@@ -330,24 +394,163 @@ function PricingPageFace() {
       <section>
         <p className="eyebrow">THE PREVENTION DESK — PRICING</p>
         <h1>Prices, published straight.</h1>
+      {/* START HERE — THE FLAGSHIP CARD (Wayfinding
+          Conformance, Addendum 2, Nov 26, 2026): the Panel's
+          412 walk found this face opening with a full phone
+          viewport of prose — no product, no price. The flagship
+          Exam System (the first FF-I system in this page's own
+          card order) stands here, priced, with its buy door, so
+          the first screen carries a product and its price; it
+          stands directly under the headline, ahead of the
+          lede — the face answers with a product first, and the
+          full shelf stands behind its doors below. The same
+          product's full card stands in its section as before. */}
+      {(() => {
+        const flagship = PRODUCTS.find(
+          (p) =>
+            p.kind === "packet" &&
+            p.cert === "ff1" &&
+            p.slug.endsWith("-system") &&
+            !isOwnerRung(p) &&
+            !p.gated,
+        );
+        if (!flagship) return null;
+        return (
+          <section aria-label="Start here" style={{ marginTop: 26 }}>
+            <p className="eyebrow">Start here</p>
+            <article className="card" style={{ maxWidth: 560 }}>
+              <h3 style={{ fontSize: "1.02rem" }}>{flagship.name}</h3>
+              {!flagship.blurb.includes("$") && <p>{flagship.blurb}</p>}
+              <div className="price">{`$${flagship.price}`}</div>
+              {includesLineFor(flagship.slug) && (
+                <p className="fine">{includesLineFor(flagship.slug)}</p>
+              )}
+              {whoLineFor(flagship) && (
+                <p className="fine">{whoLineFor(flagship)}</p>
+              )}
+              {flagship.cert && (
+                <p className="fine">Keyed edition: {keyingFor(flagship.cert)}</p>
+              )}
+              <div style={{ marginTop: 12 }}>
+                <BuyButton product={flagship} />
+              </div>
+            </article>
+          </section>
+        );
+      })()}
         <p className="lede" style={{ maxWidth: 680 }}>
           Firefighter, EMT, and Fire Inspector exam prep — original questions, cited to
-          the standard, reviewed by working professionals. The store is open. Every
-          price the Desk charges stands on this page.
+          the standard, reviewed by working professionals. Prices on this page are the
+          Desk's published prices; founding-reservation deposits are named as deposits
+          where they apply.
         </p>
         <p style={{ maxWidth: 680, marginTop: 14, marginBottom: 0 }}>
           <b>First-Due Pricing</b>
         </p>
         <p style={{ maxWidth: 680, marginTop: 4 }}>
           <b>
-            Founding prices — for the founders who join now and grow with us. When
-            prices step up, founders keep theirs.
+            <FoundingLine />
           </b>
         </p>
         <p style={{ maxWidth: 680, marginTop: 8, color: "var(--slate)" }}>
           <Link href="/legal#terms">Founding prices stand — the terms live in Legal →</Link>
         </p>
+        {/* The explainer's link seat (CD's face design, Nov 26,
+            2026): "What you're buying →" stands at the pricing
+            door's head, so a buyer meets the whole path before
+            money moves. */}
+        <p style={{ maxWidth: 680, marginTop: 8 }}>
+          <Link href="/what-youre-buying">What you&apos;re buying →</Link>
+        </p>
+        {/* THE FOUNDING DOOR (Eric's ruling via the seat,
+            Nov 26, 2026: OPEN IT NOW): this face doors to
+            /checkout's founding reservations — the one public
+            door to that section, live ahead of the Dec 5
+            window; the banner's window lighting below stands
+            as ruled for the push itself. The door states the
+            instrument's terms as /legal prints them; the
+            reservation act itself lives on /checkout. */}
+        <section aria-label="Founding reservations" style={{ marginTop: 26 }}>
+          <p className="eyebrow">Founding reservations</p>
+          <FoundingGate
+            open={
+              <article className="card" style={{ maxWidth: 560 }}>
+                <h3 style={{ fontSize: "1.02rem" }}>Hold a packet at its founding price</h3>
+                <p>
+                  A founding reservation holds one packet at its founding price with a
+                  deposit paid today: half the founding price — the Exam Systems at
+                  $54.50 on the $109 Firefighter I and EMT Systems and $49.50 on the
+                  $99 tracks, All-Access at $249.50. The balance is due at launch.
+                  A reservation grants no access until the balance is paid. Until
+                  launch, the deposit comes back in full on request.
+                </p>
+                <p className="fine">Founding prices close December 12.</p>
+                <p style={{ marginTop: 12 }}>
+                  <Link className="btn" href="/checkout">Reserve at founding prices →</Link>
+                </p>
+              </article>
+            }
+            closed={
+              <article className="card" style={{ maxWidth: 560 }}>
+                <h3 style={{ fontSize: "1.02rem" }}>The founding window has closed</h3>
+                <p>
+                  Founding prices closed December 12, 2026, and reservations are
+                  closed. Founders keep their founding prices — a reservation&apos;s
+                  balance falls due at launch, on the terms in Legal. Every packet
+                  stands on the shelf below at its standing price, and each
+                  packet&apos;s own desk takes direct purchase today.
+                </p>
+              </article>
+            }
+          />
+        </section>
+        <section aria-label="Field guides" style={{ marginTop: 26 }}>
+          <p className="eyebrow">Field guides</p>
+          <article className="card" style={{ maxWidth: 560 }}>
+            <h3 style={{ fontSize: "1.02rem" }}>The carried working references — the Full Set at $95</h3>
+            <p>
+              Three field guides, one format: lookup tables, decision checklists,
+              and stated rules, every entry cited on itself. The{" "}
+              <Link href="/guides/fire-inspector">Fire Inspector Field Operations Guide</Link>{" "}
+              carries both editions — 2021 and 2024 — in the one guide. The{" "}
+              <Link href="/guides/emt">EMT Aid Car Field Reference</Link> and the{" "}
+              <Link href="/guides/driver-operator">Fire Apparatus Driver/Operator Field Guide</Link>{" "}
+              complete the set; the Driver/Operator guide shelves with one named class
+              standing open on its face — the PADO-custody holds, 22 items that verify
+              only at the IFSTA PADO Handbook full text — named there, not cured, until
+              that full-text close lands. The three stand together as the Field Guide
+              Full Set — the only field-guide door (Composition F, Dec 13, 2026: the
+              singles fold into the Set).
+            </p>
+            <FoundingGate
+              open={
+                <p>
+                  The three together stand as the Field Guide Full Set at $95. Founding
+                  reservations run at exactly half: $29.50 a guide, $47.50 the set —
+                  the balance at launch, the deposit back in full on request until then.
+                </p>
+              }
+              closed={
+                <p>
+                  The three together stand as the Field Guide Full Set at $95.
+                </p>
+              }
+            />
+            <FoundingGate
+              open={
+                <p style={{ marginTop: 12 }}>
+                  <Link className="btn" href="/checkout">Reserve a field guide →</Link>
+                </p>
+              }
+              closed={null}
+            />
+          </article>
+        </section>
       </section>
+      {/* THE FOUNDING-CLOSE BANNER (Revenue Plan Tap 3): seats
+          here, at the head of the pricing door, and renders only
+          inside its Dec 5–12, 2026 window by its own gate. */}
+      <FoundingBanner />
       {/* THE COST CONTRAST (seated Nov 15, 2026 by the homepage
           redesign build — HB-1: the homepage's cost-contrast
           figures move behind the Pricing Door and stand retained
@@ -357,7 +560,7 @@ function PricingPageFace() {
           strip's figures are labeled components only: no sum, no
           total, nothing composed. $320 + $104 are third-party
           fees, never Desk prices.) */}
-      <section aria-label="The cost contrast">
+      <section className="cost-contrast" aria-label="The cost contrast">
         <p className="eyebrow" style={{ margin: "0 0 6px" }}>The cost contrast</p>
         <h2 style={{ fontSize: "1.3rem", margin: "0 0 10px" }}>Failing costs more than prep</h2>
         <p style={{ margin: 0, maxWidth: "760px" }}>
@@ -380,12 +583,15 @@ function PricingPageFace() {
       <section className="shelfmenu" style={{ paddingTop: 10 }}>
         <div className="shelfgrid">
       {SECTIONS.map(({ kind, heading, note: sectionNote, door }) => {
-        // Hour 297 conform §2: the exam-fee truth is the packets'
-        // shared ground and prints in the Exam packets section note
-        // instead of per card; the EMT voucher bundle's card states
-        // the exception on its face.
+        // Hour 297 conform §2: the exam-fee truth is the exam
+        // products' shared ground and prints in the lead section's
+        // note instead of per card; the EMT voucher bundle's card
+        // states the exception on its face. (The seat was the Exam
+        // packets section until Composition F folded it, Dec 13,
+        // 2026; the truth re-seats on the Packages section, which
+        // now leads the exam products.)
         const note =
-          kind === "packet"
+          kind === "package"
             ? (sectionNote ? sectionNote + " " : "") +
               "Prep is what the Desk sells — your exam itself is booked and paid with your testing authority, separately, always."
             : sectionNote;
@@ -414,7 +620,30 @@ function PricingPageFace() {
                   (p) =>
                     p.kind === kind &&
                     !isOwnerRung(p) &&
-                    !p.gated &&
+                    // THE FOLD (Nov 27, 2026): the plans' rows
+                    // carry the "fold" gate and print in their
+                    // three sections above — the only kinds that
+                    // carry it, so admitting it here seats the
+                    // plans and nothing else. All-Access retires
+                    // as a purchasable SKU in the same stroke:
+                    // its card leaves this shelf (its holders
+                    // keep the pass whole); the composition and
+                    // does-not-buy lines keyed to its slug stand
+                    // for the faces that still render its card.
+                    (!p.gated || p.gated === "fold") &&
+                    p.slug !== "all-access" &&
+                    // CFI's plans list among the plan certs (Eric's
+                    // ruling, Dec 13, 2026 — Composition F): CFI's
+                    // plans are its product; Composition D's
+                    // packet-form exclusion is superseded.
+                    // CFPS pull conform (the seat, Nov 26, 2026 — the
+                    // Panel's contents-level census): the pull's
+                    // carve-out covers the CFPS rows on the books
+                    // (catalog records, unpublished, untouched) — not
+                    // a served selling line. The $79 Guide packet no
+                    // longer prints on this public face; the rows
+                    // stay in the catalog whole.
+                    p.desk !== "cfps" &&
                     !PACKAGES.some((d) => d.slug === p.slug),
                 );
         if (items.length === 0 && kind !== "package" && kind !== "addon")
@@ -439,9 +668,6 @@ function PricingPageFace() {
           kind === "package"
             ? [
                 ...items.map((p) => p.price),
-                ...PRODUCTS.filter((p) => p.slug === "all-access").map(
-                  (p) => p.price,
-                ),
                 ...PACKAGES.filter((d) => d.slot)
                   .map((d) => PRODUCTS.find((p) => p.slug === d.slug)?.price)
                   .filter((n): n is number => typeof n === "number"),
@@ -458,7 +684,20 @@ function PricingPageFace() {
                 })()
               : null;
         return (
-            <details key={kind} className="shelfdoor" name="pricing-shelf">
+            <details
+              key={kind}
+              id={
+                kind === "membership"
+                  ? "membership"
+                  : kind === "study-plan"
+                    ? "study-plans"
+                    : kind === "certified-plan"
+                      ? "certified-plans"
+                      : undefined
+              }
+              className="shelfdoor"
+              name="pricing-shelf"
+            >
               <summary className="shelfdoor-face">
                 <span className="shelfdoor-main">
                   <h2>{heading}</h2>
@@ -473,9 +712,13 @@ function PricingPageFace() {
                 PLI-verified): the checkout door line prints ONCE
                 PER SECTION HEAD, here at the head — never per
                 card. */}
-            <p className="fine">
-              <Link href="/checkout">Checkout →</Link>
-            </p>
+            {/* The section-head generic Checkout line stood
+                here — RETIRED (Wayfinding Conformance, Addendum 1,
+                Nov 26, 2026): it doored to a generic /checkout
+                holding no product. Every priced card below now
+                carries its own working buy door (the BuyButton),
+                which is the path, per card, as the Checkout
+                Wiring Fix first charged. */}
             <div className="cards">
               {(kind === "bundle"
                 ? [...items].sort((a, b) => {
@@ -515,6 +758,14 @@ function PricingPageFace() {
                     />
                   ) : null}
                   <h3 style={{ fontSize: "1.02rem" }}>{p.name}</h3>
+                  {/* THE CARD'S THREE ANSWERS (Wayfinding
+                      Conformance, Class-1 lines, Nov 26, 2026):
+                      what it is — the catalog blurb, under the
+                      DoorCard's figure guard (a blurb stating a
+                      figure never prints as prose here); who
+                      it's for and what's included stand with the
+                      includes line below. */}
+                  {!p.blurb.includes("$") && <p>{p.blurb}</p>}
                   {isCfiSaleFenced(p) ? (
                     /* B-1 conform (Oct 29, 2026): the CFI price-free
                        fence extends to every public face — executed
@@ -588,6 +839,9 @@ function PricingPageFace() {
                   {includesLineFor(p.slug) && (
                     <p className="fine">{includesLineFor(p.slug)}</p>
                   )}
+                  {whoLineFor(p) && (
+                    <p className="fine">{whoLineFor(p)}</p>
+                  )}
                   {/* Hour 297 conform §2 (built Nov 11, 2026):
                       the family's "does not buy" line, in the
                       includes line's own size, directly under it.
@@ -636,7 +890,7 @@ function PricingPageFace() {
                       not only per Gauge. */}
                   {p.kind === "packet" && p.slug.endsWith("-system") && p.cert && (
                     <p className="fine">
-                      {bankShortFor(p.cert)} · keyed to {keyingFor(p.cert)}.
+                      {bankShortFor(p.cert)} · keyed to {keyingForEdition(p.cert, p.editionYear)}.
                     </p>
                   )}
                   {/* SS-015 (Pin 5, Nov 4, 2026): packet and bundle
@@ -648,6 +902,16 @@ function PricingPageFace() {
                   {(p.kind === "packet" || p.kind === "bundle") &&
                     !isCfiSaleFenced(p) && (
                       <p className="fine">One-time purchase — yours permanently.</p>
+                    )}
+                  {/* The keyed edition, named plainly (Class-1
+                      line 2): packet cards the SS-011 bank line
+                      above doesn't reach (it seats on -system
+                      cards only) carry the keying here, from the
+                      same source the cert faces print. */}
+                  {p.kind === "packet" &&
+                    p.cert &&
+                    !p.slug.endsWith("-system") && (
+                      <p className="fine">Keyed edition: {keyingForEdition(p.cert, p.editionYear)}</p>
                     )}
                   {/* Checkout Wiring Fix (Nov 9, 2026 — Eric's
                       order, limb (3)): every printed price carries
@@ -667,22 +931,28 @@ function PricingPageFace() {
                       retired. The Checkout Wiring Fix's charge
                       (every price carries its path) is discharged
                       by the section-head print. */}
+                  {/* THE BUY DOOR (Wayfinding Conformance,
+                      Addendum 1, Nov 26, 2026): superseding the
+                      section-head discharge above — every priced
+                      card on this face carries its own working
+                      buy door, the same BuyButton the cert desks
+                      carry. Fenced CFI cards take none: no
+                      purchase exists there. */}
+                  {!isCfiSaleFenced(p) && (
+                    <div style={{ marginTop: 12 }}>
+                      <BuyButton product={p} />
+                    </div>
+                  )}
                 </article>
               ))}
             </div>
 
-            {kind === "crew" && (
-              /* Pricing Simplification Move 7 (Oct 28, 2026): the TD
-                 15% prints one line on the crew faces — the verbatim
-                 ruled sentence (lib/td-member-seat), once on this
-                 page, under the Crew packs cards where seat
-                 purchases present. The Departments section below
-                 carries plan constants, not crew-kind seat
-                 purchases, and gains no line. */
-              <p className="fine" style={{ marginTop: 10 }}>
-                {TD_MEMBER_SEAT_LINE}
-              </p>
-            )}
+            {/* The TD member seat line RETIRED on the crew section
+                (seat charge, Nov 26, 2026): the 15% line came off
+                every face — no TD discount code exists on the rail
+                (the code env was never configured in production), so
+                the line promised what checkout cannot apply. See
+                lib/td-member-seat. */}
             {kind === "td_membership" && (
               /* B-4 conform (Oct 29, 2026): the boundary honesty, in
                  the forms the estate already prints it — the hub's
@@ -705,19 +975,27 @@ function PricingPageFace() {
                   packets; packets live on the ladder.
                 </p>
                 <p className="fine" style={{ marginTop: 10 }}>
+                  PLUS is not sold on its own. It comes with Training Division
+                  membership — that is the only way in.
+                </p>
+                <p className="fine" style={{ marginTop: 10 }}>
                   Departments: Training Division membership runs through Training
-                  Division. Department offers stand under their readiness hold —
-                  nothing here is offered to departments today; the membership&apos;s
-                  full terms stand on its own face, under Training Division.
+                  Division. Department purchasing stands open on the Departments
+                  face — crew packs and the Bureau Plan sell there today; the
+                  membership&apos;s full terms stand on its own face, under
+                  Training Division.
                 </p>
               </>
             )}
-            {kind === "plus_term" && (
+            {kind === "membership" && (
               <>
                 {/* U9 V5 pass-or-extend (PASSED AS DRAFTED Oct 26, 2026;
                     headline surfaces ruled Oct 27, 2026): the headline
                     prints WITH its bounds in the same breath — the passed
-                    clause text entire, one unit under the term cards. */}
+                    clause text entire, one unit under the term cards.
+                    THE FOLD (Nov 27, 2026): the clause CARRIES into
+                    Membership — it prints under the Membership door
+                    now, as it printed under the PLUS terms. */}
                 <h3 style={{ fontSize: "1.02rem", marginTop: 22, marginBottom: 6 }}>
                   Pass, or your access extends until you do.
                 </h3>
@@ -730,41 +1008,46 @@ function PricingPageFace() {
                 <p style={{ maxWidth: 680, marginTop: 0 }}>
                   <Link href="/legal#refunds">The full clause stands in Refunds →</Link>
                 </p>
+                {/* The reconciliation block (Eric's ruling, Dec 12,
+                    2026 — both stay, reconciled in ONE plain block;
+                    CD passed the text as written the same day;
+                    Composition E seats it): Membership the year
+                    plan, All-Access the one payment, and the pick
+                    stated in one breath. The figures are the two
+                    offers' own: $159.99/yr against $499 once, the
+                    parts math on the packets-alone basis Eric's
+                    block states ($1,008) — the composition print's
+                    conferred-sum basis ($1,182) stands in its own
+                    seat and is not this block's figure. */}
+                <h3 style={{ fontSize: "1.02rem", marginTop: 22, marginBottom: 6 }}>
+                  Membership or All-Access — which one is yours?
+                </h3>
+                <p style={{ maxWidth: 680, marginTop: 0 }}>
+                  Membership — $159.99 for a year. Every track&apos;s study guides, the
+                  member questions, the Trouble Deck, the tutor, one Gauge run, and a
+                  passport a month. One payment for a 12-month term; it never
+                  auto-renews.
+                </p>
+                <p style={{ maxWidth: 680, marginTop: 0 }}>
+                  All-Access — $499 once. All 12 Guides and Systems — every track&apos;s pair
+                  — plus the intro line on every track: $1,008 of
+                  Guides and Systems bought separately. Yours outright, no term.
+                </p>
+                <p style={{ maxWidth: 680, marginTop: 0 }}>
+                  Pick Membership for a year of the study layer and the Desk&apos;s
+                  tools. Pick All-Access to own the full practice systems on every
+                  track, for good.
+                </p>
               </>
             )}
             {kind === "package" && (
               <>
-                {/* All-Access as the top box (the ruling's order):
-                    the pass that spans every track stands at the
-                    head of the Packages section, ahead of the
-                    per-track doors. Its card renders from the
-                    catalog like every card on this face. */}
-                {PRODUCTS.filter((p) => p.slug === "all-access").map((p) => (
-                  <article key={p.slug} className="card">
-                    <h3 style={{ fontSize: "1.02rem" }}>{p.name}</h3>
-                    <div className="price">{`$${p.price}`}</div>
-                    {/* Hour 297 §1 + §2 seats (built Nov 11, 2026),
-                        as on every priced card: the refund component
-                        under the price, the family's "does not buy"
-                        line under the includes line. The Bundles
-                        section prints this same card through the
-                        generic renderer, which carries both seats
-                        there. */}
-                    {compositionLineFor(p) && (
-                      <p className="fine">{compositionLineFor(p)}</p>
-                    )}
-                    {includesLineFor(p.slug) && (
-                      <p className="fine">{includesLineFor(p.slug)}</p>
-                    )}
-                    {doesNotBuyLineFor(p) && (
-                      <p className="fine">{doesNotBuyLineFor(p)}</p>
-                    )}
-                    {addressLineFor(p.slug) && (
-                      <p className="fine">{addressLineFor(p.slug)}</p>
-                    )}
-                    <p className="fine">One-time purchase — yours permanently.</p>
-                  </article>
-                ))}
+                {/* All-Access stood here as the top box until
+                    THE FOLD (Nov 27, 2026) retired it as a
+                    purchasable SKU: its card leaves the shelf
+                    with the PLUS section above. Its holders keep
+                    the pass whole — retirement closes a buy door,
+                    never a library. */}
                 {/* The price-slot doors (Eric's structure ruling,
                     Nov 9, 2026): the ICC and HazMat packages stand
                     as doors in this section. Eric's price tap
@@ -803,6 +1086,17 @@ function PricingPageFace() {
                       <h3 style={{ fontSize: "1.02rem" }}>{p.name}</h3>
                       <div className="price">{`$${p.price}`}</div>
                       <p className="oneline">{p.blurb}</p>
+                      {/* The bundle composition statement seats on
+                          the slot doors too (Composition E, Dec 13,
+                          2026 — PLI's note): the ICC door's statement
+                          prints here with its saving, in the same
+                          seat the generic cards use (above the
+                          includes). The HazMat door's statement is
+                          null by the function's own gates, so this
+                          seat prints nothing there. */}
+                      {compositionLineFor(p) && (
+                        <p className="fine">{compositionLineFor(p)}</p>
+                      )}
                       <ul className="includes">
                         {p.includes.map((i) => (
                           <li key={i}>{i}</li>
@@ -866,8 +1160,8 @@ function PricingPageFace() {
             <span className="shelfdoor-main">
               <h2>Departments</h2>
               <span className="shelfdoor-line">
-                The Bureau Plan, the Class Pass, and the Facilitated Cohort —
-                department offers, published ahead under the readiness hold.
+                The Bureau Plan sells today; the Class Pass stands published ahead
+                under the readiness hold.
               </span>
             </span>
             <span className="shelfdoor-chip">$119/seat/yr</span>
@@ -891,8 +1185,9 @@ function PricingPageFace() {
                 not catalog rows; their includes lines are sourced
                 from the plans' own face (/departments). */}
             <p className="fine">
-              Includes an Exam System seat for each name on your roster. Published
-              ahead under the readiness hold, and a cohort report follows weekly.
+              Includes an Exam System seat for each name on your roster. Open
+              today — checkout holds the seat and the Desk issues it on your
+              roster — and a cohort report follows weekly.
               Seats start at first sign-in.{" "}
               <a href="#after-you-buy">How seats activate →</a>
             </p>
@@ -902,34 +1197,14 @@ function PricingPageFace() {
           </article>
           <article className="card">
             <h3 style={{ fontSize: "1.02rem" }}>Class Pass</h3>
-            <div className="price">{"$29"}</div>
-            <p className="fine">per head, minimum 10</p>
             <p className="fine">
-              Includes per-head EMT Guide access for an academy cohort — one roster, one
+              Per-head EMT Guide access for academy cohorts — not orderable yet;
+              departments on the Desk List hear when it opens. One roster, one
               invoice. Published ahead under the same readiness hold: offered to
               departments when the hold lifts.
             </p>
             <p className="fine">
               Does not buy the Exam System — per-head EMT Guide access for the cohort only.
-            </p>
-          </article>
-          <article className="card">
-            <h3 style={{ fontSize: "1.02rem" }}>Facilitated Cohort</h3>
-            <div className="price">{"$495"}</div>
-            <p className="fine">per cohort, up to 10</p>
-            {/* Reading Smoke's department form (ruled Oct 31, 2026):
-                the Facilitated Cohort of record, seated here as a
-                page constant like its two sibling cards — Money's
-                terms (flat per cohort, max 10) in the pilot path's
-                own posture: cohorts are arranged with the Desk and
-                issued by it; no checkout attaches to this card. */}
-            <p className="fine">
-              The Reading Smoke table training, facilitated at your department&apos;s own
-              table — the Desk runs the session with your crew. Arranged with the Desk
-              and issued by the Desk.
-            </p>
-            <p className="fine">
-              Does not buy seats or packets — one facilitated session for one cohort, at your table.
             </p>
           </article>
         </div>
@@ -967,11 +1242,15 @@ function PricingPageFace() {
         <p style={{ maxWidth: 680 }}>
           What you buy lands in your account library — every packet, bundle, and
           tool opens there. The EMT exam voucher is delivered to your library and
-          by Day 0 email. The CFI pair is part of All-Access — it confers with the pass like every other packet. Crew and Bureau seats start
-          when the member first signs in, not when the invoice clears. On a
+          by Day 0 email. All-Access holders keep their pass whole — it confers
+          as it always has. Crew and Bureau seats start
+          when the member first signs in, not when the invoice clears. Crew seats
+          carry no purchase or renewal clock — a seat remains the member&apos;s own
+          Exam System access for the life of the pack — and a Bureau seat&apos;s
+          year runs from its activation. On a
           purchase order, the seat is reserved when the member accepts it and
-          activates when the payment clears and the Desk records it. PLUS is
-          one payment per term with no
+          activates when the payment clears and the Desk records it. Membership
+          is one payment per 12-month term with no
           auto-renewal, and the pass-or-extend promise above governs its terms.
         </p>
           </div>

@@ -26,9 +26,10 @@ export default function PackJourneyIndexPage() {
       </nav>
       <h1>Pack lessons — draft journeys</h1>
       <p>
-        Journey state: <strong>DRAFT</strong> — Integration Pack 1 + 2 lessons (PLI-graded drafts),
-        <strong> SME not passed</strong> · <strong>not verified-complete</strong> · citations
-        unverified · practice only, nothing here is scored.
+        Journey state: <strong>DRAFT UNVERIFIED</strong> — Integration Pack 1 + 2 lessons
+        (PLI-graded drafts), <strong>SME not passed</strong> · <strong>not verified-complete</strong>{" "}
+        · citations unverified · practice only, nothing here is scored
+        (scoredSimulationEligible: false).
       </p>
       {academies.map((academy) => (
         <section key={academy}>

@@ -7,6 +7,11 @@
  * (FI2 collision pair, FI2-M1-L02, EMT clinical hold, HazTech
  * dev-only all excluded upstream).
  *
+ * CFI RESEAT (Dec 22, 2026): CFI-M1-L01, CFI-M1-L02, and CFI-M2-L01
+ * are the canonical NFPA Certified Fire Inspector lessons, seated by
+ * scripts/cfi-inspector-reseat.json (see that file for provenance);
+ * the packs' Investigator versions are quarantined out of this track.
+ *
  * STATE (carried whole from the packs): every lesson is DRAFT
  * UNVERIFIED — SME not passed, verified-complete 0/152, citations
  * UNVERIFIED unless named, scoredSimulationEligible: false.
@@ -857,77 +862,26 @@ export const PACK_LESSONS: PackLesson[] = [
   "id": "CFI-M1-L01",
   "slug": "cfi-m1-l01",
   "pack": 1,
-  "academy": "Certified Fire Investigator",
-  "title": "Origin and Cause: Scientific Method",
-  "basis": "NFPA 1030 frame; citations UNVERIFIED",
+  "academy": "NFPA Certified Fire Inspector (CFI)",
+  "title": "NFPA 1030 (2024) Ch. 7 Competency Framework",
+  "basis": "NFPA 1030 (2024) Ch. 7 · NFPA 1 (2024) · IFSTA Fire Inspection and Code Enforcement, 9th Ed. (2023) — citations UNVERIFIED",
   "objectives": [
-   "Scientific method",
-   "Scene security",
-   "Hypothesis testing"
+   "Explain the source of an inspector's lawful authority: fire inspection as an exercise of police power, with authority derived from AHJ enabling legislation (state statute, municipal ordinance, or county resolution) adopting specific code editions — and state the consequence that, without local adoption, a model code or standard is recommended practice rather than enforceable law.",
+   "Describe the NFPA 1030 (2024) consolidation: legacy fire prevention professional-qualification standards unified in one document, single-level Fire Inspector job performance requirements placed in Chapter 7, older multi-tier splits eliminated, and strengthened legal-literacy JPRs covering evidentiary integrity, constitutional limits, and testimony.",
+   "Name the CFI declared code set at its editions of record — NFPA 1 (2024), NFPA 13 (2022), NFPA 25 (2023), NFPA 72 (2022), NFPA 101 (2024), with IFSTA 9th Edition (2023) as the instructional basis written to NFPA 1030 Ch. 7 — and keep every citation inside that set.",
+   "Apply the domain frame for Module 1 work: use NFPA 1 and NFPA 101 administrative authority as the operating authority for inspection actions, and maintain legally defensible inspection records and right-of-entry protocols as the documentation standard every field action must satisfy."
   ],
   "sections": [
    {
-    "heading": "Method",
-    "text": "Recognize problem, collect data, analyze, hypothesize, test, select final hypothesis (detail UNVERIFIED)."
-   },
-   {
-    "heading": "Security",
-    "text": "Secure scene, document before overhaul disturbs evidence; side lettering A front, B left, C back, D right."
-   },
-   {
-    "heading": "Testing",
-    "text": "Hypotheses must survive testing against all data; elimination alone is insufficient."
+    "heading": "Section 1: Legal Authority, Duties, and Certification Scope (IFSTA Ch. 1; NFPA 1030 Ch. 7)",
+    "text": "Fire inspection is an exercise of the government's police power to protect public health, safety, and welfare. Under IFSTA Fire Inspection and Code Enforcement, 9th Edition, Chapter 1, an inspector derives lawful authority from enabling legislation adopted by the Authority Having Jurisdiction (AHJ) — typically state statutes, municipal ordinances, or county resolutions that adopt specific editions of codes such as NFPA 1, Fire Code (2024) and NFPA 101, Life Safety Code (2024). Without local adoption, a model code or standard functions purely as a recommended practice rather than enforceable law (PRIMARY-READ framework rule). NFPA 1030 (2024) consolidates legacy fire prevention professional qualification standards into a unified document, placing the single-level Fire Inspector job performance requirements (JPRs) in Chapter 7. Candidates preparing for the NFPA Certified Fire Inspector (CFI) credential complete a 3-hour, open-book, 72-question examination alongside a field practicum workbook and proctor affidavit (PRIMARY-READ from official certification overview). The consolidation eliminates older multi-tier splits inside the inspector certification track and adds strengthened legal-literacy JPRs covering evidentiary integrity, constitutional limits, and testimony."
    }
   ],
-  "workedExample": {
-   "given": "Burn patterns point to B-side (left) room, witness claims kitchen origin.",
-   "steps": [
-    "Document both, test each hypothesis against patterns and timeline."
-   ],
-   "answer": "Evidence governs, not first claim."
-  },
-  "commonErrors": [
-   "Confirmation bias",
-   "Overhaul before documentation",
-   "Negative corpus reasoning"
-  ],
-  "flashcards": [
-   {
-    "front": "Scientific method",
-    "back": "Hypothesis tested against data"
-   },
-   {
-    "front": "B side",
-    "back": "Left"
-   }
-  ],
+  "workedExample": null,
+  "commonErrors": [],
+  "flashcards": [],
   "quizItems": [],
-  "bankItems": [
-   {
-    "stem": "Final hypothesis must:",
-    "choices": [
-     "Fit one witness",
-     "Survive testing against data",
-     "Be fastest",
-     "Match insurance view"
-    ],
-    "key": 1,
-    "rationale": "Tested against all data.",
-    "citation": "UNVERIFIED"
-   },
-   {
-    "stem": "B side is:",
-    "choices": [
-     "Front",
-     "Left",
-     "Back",
-     "Right"
-    ],
-    "key": 1,
-    "rationale": "A front B left C back D right.",
-    "citation": "UNVERIFIED"
-   }
-  ]
+  "bankItems": []
  },
  {
   "id": "FF1-M1-L01",
@@ -2699,91 +2653,30 @@ export const PACK_LESSONS: PackLesson[] = [
   "id": "CFI-M1-L02",
   "slug": "cfi-m1-l02",
   "pack": 2,
-  "academy": "Certified Fire Investigator",
-  "title": "Evidence Handling and Scene Documentation",
-  "basis": "CFI basis citations UNVERIFIED",
+  "academy": "NFPA Certified Fire Inspector (CFI)",
+  "title": "NFPA 1 Enforcement, Consent & Administrative Warrants",
+  "basis": "NFPA 1030 (2024) Ch. 7 · NFPA 1 (2024) · IFSTA Fire Inspection and Code Enforcement, 9th Ed. (2023) — citations UNVERIFIED",
   "objectives": [
-   "Scene documentation sequence",
-   "Evidence recognition and custody",
-   "Contamination control"
+   "Distinguish the three lawful entry pathways and their limits: voluntary consent from the owner, occupant, or authorized agent; imminent hazard / exigent circumstances permitting immediate intervention against an active, immediate threat; and an administrative inspection warrant when consent is refused on a routine, non-emergency inspection — and state the standing rule that an inspector never forces entry into private property without legal authorization.",
+   "Record consent defensibly: log the name, title, date, and time of the person granting access, and exit peacefully the moment consent is withdrawn, seeking legal authorization instead of continuing.",
+   "Execute the refusal pathway: coordinate with legal counsel to obtain an administrative warrant from a court or magistrate on a showing of reasonable legislative or administrative standards, and differentiate that instrument from a criminal search warrant, which requires probable cause of a specific violation or crime.",
+   "Apply due process to every enforcement action: provide written notice of each violation citing the exact adopted code section, state a reasonable abatement timeframe proportional to the hazard, inform the responsible party of formal appeal rights, and enforce impartially — no gifts, no single-vendor recommendations, no overlooked violations for acquaintances."
   ],
   "sections": [
    {
-    "heading": "Document first",
-    "text": "Photograph and note before moving anything; the first record is the one later stages rely on."
+    "heading": "Right of Entry and Fourth Amendment Boundaries",
+    "text": "Inspectors may never force entry into private commercial or residential property without legal authorization. Three lawful pathways authorize entry: Consent — the owner, occupant, or authorized agent voluntarily grants access; best practice requires recording the name, title, date, and time of consent in the inspection log, and consent may be withdrawn at any moment, at which point the inspector must exit peacefully and seek legal authorization. Imminent Hazard / Exigent Circumstances — when an active, immediate threat to life or property exists, such as an actively blocked assembly exit during a crowded event, an uncontrolled flammable liquid spill, or an odor of natural gas, emergency authority permits immediate intervention to abate the acute danger. Administrative Inspection Warrant — when consent is refused during a routine, non-emergency inspection, the inspector coordinates with legal counsel to obtain an administrative warrant from a court or magistrate showing reasonable legislative or administrative standards for conducting the inspection; criminal search warrants are distinct and require probable cause of a specific violation or crime."
    },
    {
-    "heading": "Custody",
-    "text": "Every item handled gets a custody trail; gaps in the trail attack the evidence, not just the paperwork."
-   },
-   {
-    "heading": "Contamination",
-    "text": "Control who and what enters the scene; added debris and traffic destroy patterns."
+    "heading": "Liability, Due Process, and Ethics",
+    "text": "Inspectors hold a duty to enforce adopted codes impartially, consistently, and without conflict of interest. Accepting gifts, recommending a single commercial vendor or contractor, or overlooking a violation for a personal acquaintance compromises both public safety and the legal defensibility of the AHJ's entire inspection program. Due process requires providing written notice of every violation, citing the exact adopted code section, stating a reasonable abatement timeframe proportional to the hazard, and informing the responsible party of formal appeal rights. When testifying at administrative hearings or court proceedings, an inspector succeeds through preparation rather than advocacy: review the original field notes, timestamped photographs, cited code edition (never citing an unadopted future edition), certified mail receipts, and re-inspection log; answer only the question asked, avoid speculation, and maintain a neutral, objective demeanor."
    }
   ],
-  "workedExample": {
-   "given": "Investigator arrives after suppression; overhaul has moved debris in the room of origin.",
-   "steps": [
-    "Document current state immediately",
-    "Interview suppression crews on what moved",
-    "Note the disturbance in the record"
-   ],
-   "answer": "Document and disclose the disturbance; never reconstruct silently."
-  },
-  "commonErrors": [
-   "Reconstructing the scene without noting it",
-   "Skipping photos because crews already entered",
-   "Handling evidence without custody records"
-  ],
-  "flashcards": [
-   {
-    "front": "Chain of custody",
-    "back": "Documented trail of evidence handling"
-   },
-   {
-    "front": "Spoliation",
-    "back": "Destruction or alteration of evidence (detail UNVERIFIED)"
-   }
-  ],
-  "quizItems": [
-   {
-    "stem": "First documentation step on arrival is:",
-    "choices": [
-     "Move debris to see patterns",
-     "Photograph and note the state as found",
-     "Interview the owner first",
-     "Collect samples immediately"
-    ],
-    "key": 1,
-    "rationale": ""
-   }
-  ],
-  "bankItems": [
-   {
-    "stem": "A gap in the custody trail chiefly endangers:",
-    "choices": [
-     "The report's length",
-     "The evidence's credibility",
-     "The scene size",
-     "Nothing"
-    ],
-    "key": 1,
-    "rationale": "Custody gaps undermine whether the evidence can be trusted.",
-    "citation": "UNVERIFIED"
-   },
-   {
-    "stem": "Suppression disturbance of a scene should be:",
-    "choices": [
-     "Hidden",
-     "Documented and disclosed",
-     "Recreated exactly",
-     "Ignored"
-    ],
-    "key": 1,
-    "rationale": "Disturbances are recorded openly, never silently rebuilt.",
-    "citation": "UNVERIFIED"
-   }
-  ]
+  "workedExample": null,
+  "commonErrors": [],
+  "flashcards": [],
+  "quizItems": [],
+  "bankItems": []
  },
  {
   "id": "FF1-M3-L01",
@@ -3149,91 +3042,33 @@ export const PACK_LESSONS: PackLesson[] = [
   "id": "CFI-M2-L01",
   "slug": "cfi-m2-l01",
   "pack": 2,
-  "academy": "Certified Fire Investigator",
-  "title": "Investigation Case Analysis from Bank Items (title UNVERIFIED)",
-  "basis": "NFPA 921 frame (basis of record); citations UNVERIFIED",
+  "academy": "NFPA Certified Fire Inspector (CFI)",
+  "title": "Navigating Paired New & Existing NFPA 101 Chapters",
+  "basis": "NFPA 101 · IFSTA Fire Inspection and Code Enforcement, 9th Ed. (2023) — citations UNVERIFIED",
   "objectives": [
-   "Reading bank items as case fragments",
-   "Difficulty-gradient awareness",
-   "Hypothesis discipline in analysis"
+   "Confirm, before applying any criterion, whether the building falls under a New or Existing NFPA 101 occupancy chapter, and state why the pairing matters: NFPA 101 carries separate chapters for new and existing occupancies across Assembly, Educational, Health Care, Business, Mercantile, Industrial, and Storage uses, unlike model building codes focused on new construction.",
+   "Classify a building's occupancy from the NFPA 101 classification set the body carries (Assembly, Educational, Day-Care, Health Care, Ambulatory Health Care, Detention and Correctional, Residential and its subtypes, Residential Board and Care, Mercantile, Business, Industrial, Storage), because accurate classification drives every subsequent life-safety requirement.",
+   "Determine whether coexisting uses are handled as mixed occupancy (most restrictive requirements applied throughout) or separated occupancy (required fire-resistance-rated barriers between uses), and name which approach a given building follows before auditing either use."
   ],
   "sections": [
    {
-    "heading": "Items as fragments",
-    "text": "Each staged bank item is a compressed case fragment: facts given, facts missing, and the one discriminating question."
+    "heading": "2.1 Paired New vs. Existing Occupancy Chapters",
+    "text": "A defining structural feature of NFPA 101 is its parallel chapter structure for New versus Existing occupancies (NFPA 101 Ch. 12–42 [UNVERIFIED]): Assembly — New (Ch. 12) vs. Existing (Ch. 13); Educational — New (Ch. 14) vs. Existing (Ch. 15); Health Care — New (Ch. 18) vs. Existing (Ch. 19); Mercantile — New (Ch. 36) vs. Existing (Ch. 37); Business — New (Ch. 38) vs. Existing (Ch. 39); Industrial / Storage — Ch. 40 & Ch. 42. Always confirm whether a building qualifies as New or Existing before checking travel distance, corridor rating, dead-end limits, or vertical opening protection — applying a New chapter requirement to an Existing compliant building is a classic CFI exam and field error."
    },
    {
-    "heading": "Gradient awareness",
-    "text": "Difficulty tagging separates recall from analysis; analysis items demand a hypothesis tested against the facts, not a guess."
+    "heading": "2.2 Means of Egress & Vertical Opening Protection Under NFPA 101",
+    "text": "Core Egress Principles (NFPA 101 Ch. 7 [UNVERIFIED]): free and unobstructed exit access, exits, and exit discharge; no locks preventing egress from the inside without keys/tools; compliant exit signage and emergency illumination. Exit Enclosures & Combustible Storage: zero combustible storage permitted inside enclosed exit stairwells or beneath stair landings, and zero non-essential building service penetrations (NFPA 101 Sec. 7.1.3.2 / 7.2.2.5.3 [UNVERIFIED]). Fire-Rated Door Assemblies (NFPA 80 [UNVERIFIED]): annual inspection and testing of swinging fire doors checks intact listing labels, zero open holes/breaks, self-closing and positive latching operation, compliant perimeter clearances, and zero door wedges or unapproved hold-open devices."
    },
    {
-    "heading": "Discipline",
-    "text": "Hold competing hypotheses until evidence discriminates; the scientific method governs case analysis end to end."
+    "heading": "2.3 Interior Finish & Compartmentation",
+    "text": "NFPA 101 classifies interior wall/ceiling finishes by flame spread and smoke development (Class A, Class B, Class C — verify exact Chapter 10 test criteria [UNVERIFIED]), enforcing stricter Class A/B ratings inside enclosed exit stairs and exit passageways to prevent rapid smoke contamination of escape paths."
    }
   ],
-  "workedExample": {
-   "given": "An item set where burn patterns support two origin hypotheses equally.",
-   "steps": [
-    "List what each hypothesis predicts",
-    "Name the evidence that would discriminate",
-    "Withhold conclusion until that evidence exists"
-   ],
-   "answer": "Undetermined pending discriminating evidence is a valid, defensible position."
-  },
-  "commonErrors": [
-   "Locking onto the first hypothesis",
-   "Treating recall answers as analysis",
-   "Forcing a conclusion the facts don't carry"
-  ],
-  "flashcards": [
-   {
-    "front": "Discriminating evidence",
-    "back": "Evidence whose presence or absence separates competing hypotheses"
-   },
-   {
-    "front": "Undetermined",
-    "back": "A defensible cause classification when evidence is insufficient"
-   }
-  ],
-  "quizItems": [
-   {
-    "stem": "A recall item and an analysis item differ in:",
-    "choices": [
-     "Length only",
-     "Whether a hypothesis must be tested against facts",
-     "Font",
-     "Point value only"
-    ],
-    "key": 1,
-    "rationale": ""
-   }
-  ],
-  "bankItems": [
-   {
-    "stem": "When two hypotheses fit the facts equally, the investigator:",
-    "choices": [
-     "Picks the likelier story",
-     "Seeks discriminating evidence and withholds conclusion",
-     "Asks the owner",
-     "Closes as accidental"
-    ],
-    "key": 1,
-    "rationale": "The scientific method requires evidence that separates hypotheses.",
-    "citation": "UNVERIFIED"
-   },
-   {
-    "stem": "Difficulty-gradient tagging exists to:",
-    "choices": [
-     "Make items look rigorous",
-     "Separate recall from analysis so study targets the gap",
-     "Hide weak items",
-     "Rank students"
-    ],
-    "key": 1,
-    "rationale": "Tagging shows learners where analysis, not memory, is being tested.",
-    "citation": "UNVERIFIED"
-   }
-  ]
+  "workedExample": null,
+  "commonErrors": [],
+  "flashcards": [],
+  "quizItems": [],
+  "bankItems": []
  },
  {
   "id": "DO-M2-L01",

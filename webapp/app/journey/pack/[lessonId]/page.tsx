@@ -110,7 +110,11 @@ export default async function PackLessonPage({
 
       <section>
         <h2>Practice (draft — not scored)</h2>
-        <PackPractice items={[...lesson.quizItems, ...lesson.bankItems]} />
+        {lesson.quizItems.length + lesson.bankItems.length > 0 ? (
+          <PackPractice items={[...lesson.quizItems, ...lesson.bankItems]} />
+        ) : (
+          <p>No practice items are seated for this lesson yet.</p>
+        )}
       </section>
 
       <p>

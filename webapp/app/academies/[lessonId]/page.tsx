@@ -12,7 +12,6 @@ import {
 } from "@/lib/canonical";
 import CanonicalLessonReader from "@/components/CanonicalLessonReader";
 
-export const dynamic = "force-static";
 
 /** Track → canonical bank file (re-seated Dec 21–22, 2026). */
 const BANK_BY_TRACK: Record<string, string> = {

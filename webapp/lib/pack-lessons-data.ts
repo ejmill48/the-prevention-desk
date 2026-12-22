@@ -12,8 +12,10 @@
  * scripts/cfi-inspector-reseat.json); CFI-M1-L01 seats the graded
  * replacement authored from Session 05 under the index Doc's pins
  * (PLI Replacement PASS, 397th, Dec 22, 2026) after an interim
- * held-gap state. The packs' Investigator versions are quarantined
- * out of this track; wired lessons total 42.
+ * held-gap state, plus its graded assessment set (PLI 399th:
+ * quiz 3, flashcards 6, bank draft 6). The packs' Investigator
+ * versions are quarantined out of this track; wired lessons
+ * total 42.
  *
  * STATE (carried whole from the packs): every lesson is DRAFT
  * UNVERIFIED — SME not passed, verified-complete 0/152, citations
@@ -911,9 +913,141 @@ export const PACK_LESSONS: PackLesson[] = [
    "Citing an unadopted future edition of a code when testifying (§1 testimony paragraph)",
    "Accepting gifts, recommending a single commercial vendor or contractor, or overlooking a violation for a personal acquaintance (§1 Liability, Due Process & Ethics)"
   ],
-  "flashcards": [],
-  "quizItems": [],
-  "bankItems": []
+  "flashcards": [
+   {
+    "front": "A question arises about how often a building's sprinkler system must be inspected, tested, and maintained. The inspector identifies the controlling document as:",
+    "back": "NFPA 25, the standard for inspection, testing, and maintenance of water-based fire protection systems — Knowing which document controls an issue is itself a tested skill. NFPA 13 governs how sprinkler systems are designed and installed; NFPA 25 governs keeping an installed system in service — inspection, testing, and maintenance frequencies and procedures live there."
+   },
+   {
+    "front": "When applying a referenced code or standard, the inspector enforces:",
+    "back": "The edition adopted by the jurisdiction (with the AHJ's amendments), regardless of whether a newer edition has been published — Codes speak through the edition the jurisdiction adopted: the inspector enforces the adopted edition and the AHJ's amendments, because that is the law of the jurisdiction — newer editions inform but do not bind until adopted. The owner's preference, the publisher's marketing, and the inspector's personal library each lack the authority adoption confers."
+   },
+   {
+    "front": "An inspector photographs violations during an inspection. For the photographs to serve as reliable documentation, the inspector must:",
+    "back": "Preserve the original unaltered images with date, time, and location documented in the inspection record — A photograph becomes evidence through its chain: captured in context, preserved unaltered as the original, and logged with when/where/by whom — filters and edits, however innocent, hand opposing counsel an authenticity argument the finding did not need. Cropped working copies may be made, but the original is the record, memory is not a log, and deleting originals after printing destroys the file's verifiability."
+   },
+   {
+    "front": "An inspector discovers a factual error in an inspection report issued last month. The correct method of correction is to:",
+    "back": "Issue a dated addendum or amended report that identifies the correction, leaving the original report intact in the file — An issued report is a record, and records are corrected by addition, not by quiet revision: the addendum preserves what was originally issued (which parties may already have relied on) and shows transparently what changed and why. Rewriting and reissuing without notice destroys that chain; verbal corrections correct nothing on paper; and discarding the original converts a correction into a concealment."
+   },
+   {
+    "front": "An inspector's handwritten field notes from an inspection must be:",
+    "back": "Retained as part of the inspection record, legible and consistent with the issued report — Field notes are the report's foundation and share its status: retained with the inspection record (retention schedules and discovery both reach them), organized, and consistent with the report they support. Discarding notes after typing, keeping them personally, and editing them to match a corrected report each break the record the report claims to rest on."
+   },
+   {
+    "front": "A 1985 office building, legally built under the codes of its time and never renovated, is being inspected. The owner argues that because the current building code would require features the building lacks, the inspection 'can't be done fairly.' The inspector's governing basis for the inspection is:",
+    "back": "The adopted fire code's provisions for existing occupancies, which apply to the building as it lawfully exists — The fire code (NFPA 1 / NFPA 101) expressly reaches existing occupancies and applies its existing-occupancy requirements to them; 'grandfathered' describes protection from new-construction retroactivity, not from the fire code. The inspector's fairness answer is that the existing-occupancy provisions — written for exactly this building — are the measuring stick."
+   }
+  ],
+  "quizItems": [
+   {
+    "stem": "A model code such as NFPA 1 becomes enforceable in a community when it is:",
+    "choices": [
+     "Published by NFPA and offered for sale to any jurisdiction that wants to use it in its inspections",
+     "Sold in the jurisdiction's bookstores and stocked by its public libraries",
+     "Adopted by the authority having jurisdiction through the jurisdiction's legislative process",
+     "Referenced in a magazine article read by the jurisdiction's fire officials"
+    ],
+    "key": 2,
+    "rationale": "Model codes and standards have no legal force on their own. They become law only when the jurisdiction adopts them — and the adopted edition (not necessarily the newest) is the one the inspector enforces."
+   },
+   {
+    "stem": "An inspector arrives at a business during operating hours for a lawful inspection and the manager refuses entry, saying 'come back with a warrant.' The inspector's correct course is to:",
+    "choices": [
+     "Leave, document the refusal, and notify the AHJ so entry can be pursued through the administrative warrant process",
+     "Enter anyway, because fire inspections are exempt from warrant requirements in all cases",
+     "Issue a stop-work order against the business until entry is granted",
+     "Wait in the public area and inspect whatever is visible from it, closing the inspection as complete"
+    ],
+    "key": 0,
+    "rationale": "The inspector's authority runs through the AHJ and the law, not through physical insistence. Consent or an administrative warrant are the lawful doors; a documented refusal followed by the warrant process protects both the inspection's findings and any enforcement built on them from being thrown out."
+   },
+   {
+    "stem": "An inspector is subpoenaed to testify about an inspection conducted two years earlier. Proper preparation is to:",
+    "choices": [
+     "Testify from memory without reviewing any records",
+     "Review and bring the inspection records, and testify to the facts documented in them",
+     "Offer an opinion on which party caused the fire",
+     "Ask the property owner to summarize what happened before testifying"
+    ],
+    "key": 1,
+    "rationale": "The subpoenaed inspector is a fact witness with a file: testimony is confined to what was observed and recorded, and the contemporaneous records — brought and reviewed — are what make the testimony reliable under cross-examination. Opinions about the parties' motives, refreshed memory from the owner's account, and reconstructed-but-undocumented findings each leave the record the inspector actually made."
+   }
+  ],
+  "bankItems": [
+   {
+    "stem": "During a walkthrough, an inspector discovers that a tenant has converted a storage room into a spray-finishing operation. The inspector's correct administrative action is to:",
+    "choices": [
+     "Order the business closed immediately in all cases, whatever the operation's size or the hazards actually present",
+     "Ignore it — spray finishing is a building-code matter only, outside the fire inspector's enforcement responsibilities",
+     "Recognize that the new operation requires a permit and communicate the permit requirements to the responsible party",
+     "Issue the permit on the spot if the operation looks safe, and record the approval in the inspection report afterward"
+    ],
+    "key": 2,
+    "rationale": "Recognizing when a condition or operation triggers a permit — and communicating that requirement accurately — is a core Inspector I duty. The inspector identifies and communicates; the permit itself is issued through the jurisdiction's process, and regulated operations like spray finishing are squarely fire-code territory.",
+    "citation": "NFPA 1030 (2024) §7.2.4; NFPA 1 (2024) §1.13 \"Permits and Approvals\""
+   },
+   {
+    "stem": "A restaurant's operational permit for a place of assembly was issued to the previous tenant. The new tenant, operating the same restaurant in the same space, asks whether the permit transfers with the lease. The inspector's correct position is that operational permits:",
+    "choices": [
+     "Are issued to a specific person or business for a specific operation, and a change of ownership or operator requires a new permit",
+     "Transfer automatically to a successor tenant when the use of the space does not change",
+     "Transfer if the landlord notifies the fire department within 30 days of the change",
+     "Remain valid for one full renewal cycle after any change of ownership"
+    ],
+    "key": 0,
+    "rationale": "An operational permit authorizes a named operation by a named party under stated conditions — it is not a property right that rides the lease. A new operator is a new responsible party, and the AHJ must evaluate and issue in their name; the 'same use' argument confuses the occupancy classification (which may be unchanged) with the permit's holder (which is not).",
+    "citation": "NFPA 1 (2024), Ch. 1 (permits); NFPA 1030 (2024) §7.2 (Administration)"
+   },
+   {
+    "stem": "A business owner tells the inspector the cited requirement is unreasonable and asks her to withdraw the violation 'as a professional courtesy' before he has to 'call someone downtown.' The inspector's correct response is to:",
+    "choices": [
+     "Explain that the citation stands on the adopted code, and inform the owner of the formal appeals process and the body that hears it",
+     "Withdraw the violation and note the file that it was resolved by discussion",
+     "Suspend enforcement of that section until her supervisor reviews the owner's complaint",
+     "Offer to reduce the violation to a warning in exchange for a written promise to comply"
+    ],
+    "key": 0,
+    "rationale": "The inspector enforces the adopted code; she cannot bargain citations away, and informal withdrawal under pressure destroys the record's integrity. The owner's remedy is real and it is the appeals process — telling him exactly how to use it is both the professional answer and the due-process answer.",
+    "citation": "NFPA 1 (2024), Ch. 1 (appeals); NFPA 1030 (2024) §7.2 (Administration)"
+   },
+   {
+    "stem": "An applicant obtained a hazardous-materials operational permit by listing the material as a low-hazard product; inspection reveals a different, high-hazard material in far greater quantity. The AHJ's authority in this situation includes:",
+    "choices": [
+     "Only a warning, because the permit was validly issued",
+     "Revoking the permit, because it was obtained on false statements and its conditions are violated — with the holder afforded the process the code provides",
+     "Doubling the permit fee retroactively",
+     "Transferring the permit to the building owner instead"
+    ],
+    "key": 1,
+    "rationale": "A permit is the AHJ's permission under stated, truthful conditions; material misrepresentation defeats the basis on which it issued. Revocation — through the notice and hearing process the code prescribes — is the proportionate instrument, and the paperwork discipline matters because revocation, like issuance, is reviewable.",
+    "citation": "NFPA 1 (2024), Ch. 1 (permits — revocation); NFPA 1030 (2024) §7.2"
+   },
+   {
+    "stem": "An owner proposes an alternative material and arrangement the code does not literally describe, claiming equal safety. The inspector's correct handling of the request is:",
+    "choices": [
+     "Deny it; anything not literally in the code is prohibited",
+     "Approve it on the spot if the claim sounds reasonable",
+     "Route it to the AHJ for decision on documented evidence, since the codes permit alternatives where an equivalent level of safety is demonstrated — the decision and its basis become part of the record",
+     "Require the owner to obtain a new code edition that includes it"
+    ],
+    "key": 2,
+    "rationale": "Equivalency is a real code door — NFPA 1 and NFPA 101 both carry it — but it opens on evidence, not argument, and the key is held by the AHJ, not the field inspector. Documented equivalency decisions are how codes absorb innovation without surrendering the safety level the text was written to hold.",
+    "citation": "NFPA 1 (2024), Ch. 1 (equivalency); NFPA 101 (2024), Ch. 1 (§1.4 equivalency); NFPA 1030 (2024) §7.2"
+   },
+   {
+    "stem": "A building owner is adding a commercial kitchen hood system and asks the inspector whether anything else is needed before installation. The inspector should recognize and communicate that this work typically requires:",
+    "choices": [
+     "A plan review before installation, so the system can be checked against the applicable codes before it is built",
+     "Nothing — kitchen equipment is unregulated, and the installer may proceed without any approval from the jurisdiction",
+     "A plan review only if a fire occurs, so the installed system can be checked against the code after the incident",
+     "Review by the insurance company instead of the jurisdiction, with the insurer's approval filed in place of a permit"
+    ],
+    "key": 0,
+    "rationale": "Part of the Inspector I role is recognizing when a situation requires plan review and communicating that requirement up front. Review before installation is the entire point — it is far cheaper to catch a noncompliant design on paper than to order a finished system torn out.",
+    "citation": "NFPA 1030 (2024) §7.2.3"
+   }
+  ]
  },
  {
   "id": "FF1-M1-L01",

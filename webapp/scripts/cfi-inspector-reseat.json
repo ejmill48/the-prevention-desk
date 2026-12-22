@@ -13,6 +13,46 @@
       "authored_from": "Session 05 CFI lesson §1 WHOLE (session05-cfi-lesson_cfi.md, 31,598 B, SHA-256 8a7abe1e...) under the index Doc's pins (expanded_152_lessons_index.json.txt, 188,574 B, SHA-256 0afcbdcb...)",
       "grade": "PLI Replacement PASS, 397th landing (Dec 22, 2026) — cleared for wiring",
       "wiring_normalization": "Academy seated as 'NFPA Certified Fire Inspector (CFI)' to keep one track group with CFI-M1-L02 / CFI-M2-L01; the authored package's string is 'NFPA Certified Fire Inspector' (the Doc-pin form). Title, basis, objectives, body, worked example, and common errors are the authored bytes unaltered."
+    },
+    "assessment_set": {
+      "file": "/home/hatch/workspace/goals/side-business-red-tag-prep-exam-products/hidden_files/cfi-m1-l01-assessment-set/cfi-m1-l01-assessment-set.json",
+      "bytes": 41764,
+      "sha256": "19abb18c48065181a3fb73eb8f8926f4a62702f024d46ec779160701f1a9085b",
+      "grade": "PLI Assessment Set PASS, 399th landing (Dec 22, 2026) — cleared for seating",
+      "commission": "PLI 398th ruling — cut from the slot's register-mapped bank, pack shape quiz 3 / flashcards 6 / bank draft 6, each item carrying its bank ID; set serves the slot's 4 seated objectives (OBJ-1..OBJ-4); Investigator-side origin-and-cause material hard-excluded",
+      "counts": {
+        "quiz": 3,
+        "flashcards": 6,
+        "bankItemsDraft": 6,
+        "total": 15
+      },
+      "bank_ids": [
+        "cfi-007",
+        "cfi-104",
+        "cfi-174",
+        "cfi-005",
+        "cfi-198",
+        "cfi-178",
+        "cfi-197",
+        "cfi-221",
+        "cfi-106",
+        "cfi-002",
+        "cfi-101",
+        "cfi-102",
+        "cfi-127",
+        "cfi-152",
+        "cfi-003"
+      ],
+      "source_pins": {
+        "bank_file": "webapp/data/questions/cfi.json",
+        "bank_bytes": 987457,
+        "bank_sha256": "a346f19f78ef98de1e58ae6d26020ce0572689922c4afef718b6f0ec954b2903",
+        "bank_items_total": 410,
+        "mapping_of_record": "files/152-LESSON MAP - ITEM-TO-LESSON MAPPING (Division) - 2026-12-18.csv · 36803 B · sha256 6eaa16606e474985797bd7fea66703ead737d4518caa14d4a021eef7505c8546",
+        "narrowing_filing": "files/BROAD NARROWING PROPOSALS (Division) - 2026-12-21.md · 15771 B · sha256 8ade38ceab05f472d521af8fb8c41370f91463162a0061fa7020fbaf3a64c264",
+        "objectives_draft": "files/CFI-M1 SEATED OBJECTIVES DRAFT (Division) - 2026-12-21.md · 9764 B · sha256 a8fc087cf6558046c400cf8d5ff15e533ffa94ae4e32070fe20e3ab23f9e31ad"
+      },
+      "transformation": "Bank-native items converted to pack shape at seating: quiz/bank keep stem, choices, key (answerIndex), rationale (explanation), and bank citation; flashcards seat front=stem and back=correct option + explanation. bankId and servesObjective are retained on each overlay item for provenance; the generator serves the established pack fields."
     }
   },
   "lessons": {
@@ -64,9 +104,171 @@
         "Citing an unadopted future edition of a code when testifying (§1 testimony paragraph)",
         "Accepting gifts, recommending a single commercial vendor or contractor, or overlooking a violation for a personal acquaintance (§1 Liability, Due Process & Ethics)"
       ],
-      "flashcards": [],
-      "quizItems": [],
-      "bankItemsDraft": []
+      "flashcards": [
+        {
+          "front": "A question arises about how often a building's sprinkler system must be inspected, tested, and maintained. The inspector identifies the controlling document as:",
+          "back": "NFPA 25, the standard for inspection, testing, and maintenance of water-based fire protection systems — Knowing which document controls an issue is itself a tested skill. NFPA 13 governs how sprinkler systems are designed and installed; NFPA 25 governs keeping an installed system in service — inspection, testing, and maintenance frequencies and procedures live there.",
+          "bankId": "cfi-005",
+          "servesObjective": "OBJ-3"
+        },
+        {
+          "front": "When applying a referenced code or standard, the inspector enforces:",
+          "back": "The edition adopted by the jurisdiction (with the AHJ's amendments), regardless of whether a newer edition has been published — Codes speak through the edition the jurisdiction adopted: the inspector enforces the adopted edition and the AHJ's amendments, because that is the law of the jurisdiction — newer editions inform but do not bind until adopted. The owner's preference, the publisher's marketing, and the inspector's personal library each lack the authority adoption confers.",
+          "bankId": "cfi-198",
+          "servesObjective": "OBJ-3"
+        },
+        {
+          "front": "An inspector photographs violations during an inspection. For the photographs to serve as reliable documentation, the inspector must:",
+          "back": "Preserve the original unaltered images with date, time, and location documented in the inspection record — A photograph becomes evidence through its chain: captured in context, preserved unaltered as the original, and logged with when/where/by whom — filters and edits, however innocent, hand opposing counsel an authenticity argument the finding did not need. Cropped working copies may be made, but the original is the record, memory is not a log, and deleting originals after printing destroys the file's verifiability.",
+          "bankId": "cfi-178",
+          "servesObjective": "OBJ-2"
+        },
+        {
+          "front": "An inspector discovers a factual error in an inspection report issued last month. The correct method of correction is to:",
+          "back": "Issue a dated addendum or amended report that identifies the correction, leaving the original report intact in the file — An issued report is a record, and records are corrected by addition, not by quiet revision: the addendum preserves what was originally issued (which parties may already have relied on) and shows transparently what changed and why. Rewriting and reissuing without notice destroys that chain; verbal corrections correct nothing on paper; and discarding the original converts a correction into a concealment.",
+          "bankId": "cfi-197",
+          "servesObjective": "OBJ-2"
+        },
+        {
+          "front": "An inspector's handwritten field notes from an inspection must be:",
+          "back": "Retained as part of the inspection record, legible and consistent with the issued report — Field notes are the report's foundation and share its status: retained with the inspection record (retention schedules and discovery both reach them), organized, and consistent with the report they support. Discarding notes after typing, keeping them personally, and editing them to match a corrected report each break the record the report claims to rest on.",
+          "bankId": "cfi-221",
+          "servesObjective": "OBJ-4"
+        },
+        {
+          "front": "A 1985 office building, legally built under the codes of its time and never renovated, is being inspected. The owner argues that because the current building code would require features the building lacks, the inspection 'can't be done fairly.' The inspector's governing basis for the inspection is:",
+          "back": "The adopted fire code's provisions for existing occupancies, which apply to the building as it lawfully exists — The fire code (NFPA 1 / NFPA 101) expressly reaches existing occupancies and applies its existing-occupancy requirements to them; 'grandfathered' describes protection from new-construction retroactivity, not from the fire code. The inspector's fairness answer is that the existing-occupancy provisions — written for exactly this building — are the measuring stick.",
+          "bankId": "cfi-106",
+          "servesObjective": "OBJ-1"
+        }
+      ],
+      "quizItems": [
+        {
+          "stem": "A model code such as NFPA 1 becomes enforceable in a community when it is:",
+          "choices": [
+            "Published by NFPA and offered for sale to any jurisdiction that wants to use it in its inspections",
+            "Sold in the jurisdiction's bookstores and stocked by its public libraries",
+            "Adopted by the authority having jurisdiction through the jurisdiction's legislative process",
+            "Referenced in a magazine article read by the jurisdiction's fire officials"
+          ],
+          "key": 2,
+          "rationale": "Model codes and standards have no legal force on their own. They become law only when the jurisdiction adopts them — and the adopted edition (not necessarily the newest) is the one the inspector enforces.",
+          "bankId": "cfi-007",
+          "servesObjective": "OBJ-1"
+        },
+        {
+          "stem": "An inspector arrives at a business during operating hours for a lawful inspection and the manager refuses entry, saying 'come back with a warrant.' The inspector's correct course is to:",
+          "choices": [
+            "Leave, document the refusal, and notify the AHJ so entry can be pursued through the administrative warrant process",
+            "Enter anyway, because fire inspections are exempt from warrant requirements in all cases",
+            "Issue a stop-work order against the business until entry is granted",
+            "Wait in the public area and inspect whatever is visible from it, closing the inspection as complete"
+          ],
+          "key": 0,
+          "rationale": "The inspector's authority runs through the AHJ and the law, not through physical insistence. Consent or an administrative warrant are the lawful doors; a documented refusal followed by the warrant process protects both the inspection's findings and any enforcement built on them from being thrown out.",
+          "bankId": "cfi-104",
+          "servesObjective": "OBJ-4"
+        },
+        {
+          "stem": "An inspector is subpoenaed to testify about an inspection conducted two years earlier. Proper preparation is to:",
+          "choices": [
+            "Testify from memory without reviewing any records",
+            "Review and bring the inspection records, and testify to the facts documented in them",
+            "Offer an opinion on which party caused the fire",
+            "Ask the property owner to summarize what happened before testifying"
+          ],
+          "key": 1,
+          "rationale": "The subpoenaed inspector is a fact witness with a file: testimony is confined to what was observed and recorded, and the contemporaneous records — brought and reviewed — are what make the testimony reliable under cross-examination. Opinions about the parties' motives, refreshed memory from the owner's account, and reconstructed-but-undocumented findings each leave the record the inspector actually made.",
+          "bankId": "cfi-174",
+          "servesObjective": "OBJ-2"
+        }
+      ],
+      "bankItemsDraft": [
+        {
+          "stem": "During a walkthrough, an inspector discovers that a tenant has converted a storage room into a spray-finishing operation. The inspector's correct administrative action is to:",
+          "choices": [
+            "Order the business closed immediately in all cases, whatever the operation's size or the hazards actually present",
+            "Ignore it — spray finishing is a building-code matter only, outside the fire inspector's enforcement responsibilities",
+            "Recognize that the new operation requires a permit and communicate the permit requirements to the responsible party",
+            "Issue the permit on the spot if the operation looks safe, and record the approval in the inspection report afterward"
+          ],
+          "key": 2,
+          "rationale": "Recognizing when a condition or operation triggers a permit — and communicating that requirement accurately — is a core Inspector I duty. The inspector identifies and communicates; the permit itself is issued through the jurisdiction's process, and regulated operations like spray finishing are squarely fire-code territory.",
+          "bankId": "cfi-002",
+          "servesObjective": "OBJ-4",
+          "citation": "NFPA 1030 (2024) §7.2.4; NFPA 1 (2024) §1.13 \"Permits and Approvals\""
+        },
+        {
+          "stem": "A restaurant's operational permit for a place of assembly was issued to the previous tenant. The new tenant, operating the same restaurant in the same space, asks whether the permit transfers with the lease. The inspector's correct position is that operational permits:",
+          "choices": [
+            "Are issued to a specific person or business for a specific operation, and a change of ownership or operator requires a new permit",
+            "Transfer automatically to a successor tenant when the use of the space does not change",
+            "Transfer if the landlord notifies the fire department within 30 days of the change",
+            "Remain valid for one full renewal cycle after any change of ownership"
+          ],
+          "key": 0,
+          "rationale": "An operational permit authorizes a named operation by a named party under stated conditions — it is not a property right that rides the lease. A new operator is a new responsible party, and the AHJ must evaluate and issue in their name; the 'same use' argument confuses the occupancy classification (which may be unchanged) with the permit's holder (which is not).",
+          "bankId": "cfi-101",
+          "servesObjective": "OBJ-4",
+          "citation": "NFPA 1 (2024), Ch. 1 (permits); NFPA 1030 (2024) §7.2 (Administration)"
+        },
+        {
+          "stem": "A business owner tells the inspector the cited requirement is unreasonable and asks her to withdraw the violation 'as a professional courtesy' before he has to 'call someone downtown.' The inspector's correct response is to:",
+          "choices": [
+            "Explain that the citation stands on the adopted code, and inform the owner of the formal appeals process and the body that hears it",
+            "Withdraw the violation and note the file that it was resolved by discussion",
+            "Suspend enforcement of that section until her supervisor reviews the owner's complaint",
+            "Offer to reduce the violation to a warning in exchange for a written promise to comply"
+          ],
+          "key": 0,
+          "rationale": "The inspector enforces the adopted code; she cannot bargain citations away, and informal withdrawal under pressure destroys the record's integrity. The owner's remedy is real and it is the appeals process — telling him exactly how to use it is both the professional answer and the due-process answer.",
+          "bankId": "cfi-102",
+          "servesObjective": "OBJ-4",
+          "citation": "NFPA 1 (2024), Ch. 1 (appeals); NFPA 1030 (2024) §7.2 (Administration)"
+        },
+        {
+          "stem": "An applicant obtained a hazardous-materials operational permit by listing the material as a low-hazard product; inspection reveals a different, high-hazard material in far greater quantity. The AHJ's authority in this situation includes:",
+          "choices": [
+            "Only a warning, because the permit was validly issued",
+            "Revoking the permit, because it was obtained on false statements and its conditions are violated — with the holder afforded the process the code provides",
+            "Doubling the permit fee retroactively",
+            "Transferring the permit to the building owner instead"
+          ],
+          "key": 1,
+          "rationale": "A permit is the AHJ's permission under stated, truthful conditions; material misrepresentation defeats the basis on which it issued. Revocation — through the notice and hearing process the code prescribes — is the proportionate instrument, and the paperwork discipline matters because revocation, like issuance, is reviewable.",
+          "bankId": "cfi-127",
+          "servesObjective": "OBJ-1",
+          "citation": "NFPA 1 (2024), Ch. 1 (permits — revocation); NFPA 1030 (2024) §7.2"
+        },
+        {
+          "stem": "An owner proposes an alternative material and arrangement the code does not literally describe, claiming equal safety. The inspector's correct handling of the request is:",
+          "choices": [
+            "Deny it; anything not literally in the code is prohibited",
+            "Approve it on the spot if the claim sounds reasonable",
+            "Route it to the AHJ for decision on documented evidence, since the codes permit alternatives where an equivalent level of safety is demonstrated — the decision and its basis become part of the record",
+            "Require the owner to obtain a new code edition that includes it"
+          ],
+          "key": 2,
+          "rationale": "Equivalency is a real code door — NFPA 1 and NFPA 101 both carry it — but it opens on evidence, not argument, and the key is held by the AHJ, not the field inspector. Documented equivalency decisions are how codes absorb innovation without surrendering the safety level the text was written to hold.",
+          "bankId": "cfi-152",
+          "servesObjective": "OBJ-3",
+          "citation": "NFPA 1 (2024), Ch. 1 (equivalency); NFPA 101 (2024), Ch. 1 (§1.4 equivalency); NFPA 1030 (2024) §7.2"
+        },
+        {
+          "stem": "A building owner is adding a commercial kitchen hood system and asks the inspector whether anything else is needed before installation. The inspector should recognize and communicate that this work typically requires:",
+          "choices": [
+            "A plan review before installation, so the system can be checked against the applicable codes before it is built",
+            "Nothing — kitchen equipment is unregulated, and the installer may proceed without any approval from the jurisdiction",
+            "A plan review only if a fire occurs, so the installed system can be checked against the code after the incident",
+            "Review by the insurance company instead of the jurisdiction, with the insurer's approval filed in place of a permit"
+          ],
+          "key": 0,
+          "rationale": "Part of the Inspector I role is recognizing when a situation requires plan review and communicating that requirement up front. Review before installation is the entire point — it is far cheaper to catch a noncompliant design on paper than to order a finished system torn out.",
+          "bankId": "cfi-003",
+          "servesObjective": "OBJ-4",
+          "citation": "NFPA 1030 (2024) §7.2.3"
+        }
+      ]
     },
     "CFI-M1-L02": {
       "academy": "NFPA Certified Fire Inspector (CFI)",

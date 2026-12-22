@@ -80,8 +80,10 @@ const out = `/**
  * scripts/cfi-inspector-reseat.json); CFI-M1-L01 seats the graded
  * replacement authored from Session 05 under the index Doc's pins
  * (PLI Replacement PASS, 397th, Dec 22, 2026) after an interim
- * held-gap state. The packs' Investigator versions are quarantined
- * out of this track; wired lessons total 42.
+ * held-gap state, plus its graded assessment set (PLI 399th:
+ * quiz 3, flashcards 6, bank draft 6). The packs' Investigator
+ * versions are quarantined out of this track; wired lessons
+ * total 42.
  *
  * STATE (carried whole from the packs): every lesson is DRAFT
  * UNVERIFIED — SME not passed, verified-complete 0/152, citations

@@ -1,0 +1,3608 @@
+[
+ {
+  "id": "fi2-001",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Fire apparatus access, water supply, and premises identification",
+  "stem": "A fire apparatus access road serving a new commercial building must provide a minimum unobstructed width of:",
+  "options": [
+   "15 feet",
+   "20 feet",
+   "24 feet",
+   "26 feet"
+  ],
+  "answerIndex": 1,
+  "explanation": "The fire code sets a 20-foot minimum unobstructed width for apparatus access roads (with 13 feet 6 inches of vertical clearance). The 26-foot figure is the trap — it applies to aerial apparatus access roads, not standard access roads.",
+  "citation": "2021 IFC §503.2.1",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-002",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Fire apparatus access, water supply, and premises identification",
+  "stem": "Measured by an approved route around the exterior of the building, a fire apparatus access road must extend to within what distance of all portions of the facility and all portions of the exterior walls of the first story?",
+  "options": [
+   "100 feet",
+   "120 feet",
+   "150 feet",
+   "200 feet"
+  ],
+  "answerIndex": 2,
+  "explanation": "150 feet is a reach number. An access road has to put apparatus close enough that crews can get hose lines and ladders to every exterior wall and work the whole building from where the engine sits — beyond about 150 feet, lays get long, friction loss climbs, and parts of the building are effectively out of reach. That's also why the code lets the fire code official approve an increase for fully sprinklered buildings: the sprinklers are doing the early fire control that the closer apparatus position would otherwise have to provide.",
+  "citation": "2021 IFC §503.1.1",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-003",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Fire apparatus access, water supply, and premises identification",
+  "stem": "Approved address numbers on a building must be plainly legible and visible from the street or road fronting the property. The minimum size is:",
+  "options": [
+   "4 inches high with a 1/2-inch stroke width",
+   "3 inches high with a 3/8-inch stroke width",
+   "6 inches high with a 1/2-inch stroke width",
+   "4 inches high with a 1/4-inch stroke width"
+  ],
+  "answerIndex": 0,
+  "explanation": "Address numbers aren't for the mail — they're for a crew reading them from a moving apparatus, at night, in rain or smoke, trying to stop at the right house the first time. Four inches with a half-inch stroke is the size that stays legible at street distance under those conditions; undersized numbers cost the one thing a working incident can't refund, which is time spent hunting for the address. That's why missing or undersized numbers are among the most common deficiencies an inspector writes — and among the easiest for an owner to fix.",
+  "citation": "2021 IFC §505.1",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-004",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Automatic sprinkler and standpipe systems",
+  "stem": "An automatic sprinkler system is required in a Group A-2 (restaurant/banquet) fire area when the fire area exceeds ______ square feet, or when the occupant load is ______ or more.",
+  "options": [
+   "12,000 sq ft / 300 occupants",
+   "5,000 sq ft / 300 occupants",
+   "12,000 sq ft / 100 occupants",
+   "5,000 sq ft / 100 occupants"
+  ],
+  "answerIndex": 3,
+  "explanation": "Group A-2 has the lowest sprinkler trigger of the assembly groups: 5,000 square feet or 100 occupants (a fire area located on a floor other than the level of exit discharge is a third trigger). The 12,000/300 pair belongs to Groups A-1, A-3, and A-4 — the classic mix-up.",
+  "citation": "2021 IFC §903.2.1.2",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-005",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Automatic sprinkler and standpipe systems",
+  "stem": "An automatic sprinkler system must be provided throughout a Group E (educational) fire area where the fire area exceeds:",
+  "options": [
+   "5,000 square feet",
+   "12,000 square feet",
+   "10,000 square feet",
+   "20,000 square feet"
+  ],
+  "answerIndex": 1,
+  "explanation": "The Group E threshold is 12,000 square feet (a fire area located below the level of exit discharge is the other trigger). Keep it separate from the A-2 threshold of 5,000 square feet.",
+  "citation": "2021 IFC §903.2.3",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-006",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Automatic sprinkler and standpipe systems",
+  "stem": "Which statement correctly states the automatic sprinkler requirement for Group R occupancies?",
+  "options": [
+   "Sprinklers are required only in Group R-1 hotels",
+   "Sprinklers are required only in Group R buildings more than three stories tall",
+   "Sprinklers are required throughout all Group R fire areas",
+   "Sprinklers are required only where the occupant load exceeds 16"
+  ],
+  "answerIndex": 2,
+  "explanation": "Group R is an across-the-board sprinkler occupancy — the requirement applies throughout all Group R fire areas, regardless of which R subgroup or how small the building is.",
+  "citation": "2021 IFC §903.2.8",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-007",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Automatic sprinkler and standpipe systems",
+  "stem": "Class I standpipe systems are required in a building where the floor level of the highest story is more than ______ above, or the floor level of the lowest story is more than ______ below, the lowest level of fire department vehicle access.",
+  "options": [
+   "30 feet / 30 feet",
+   "25 feet / 25 feet",
+   "40 feet / 40 feet",
+   "50 feet / 50 feet"
+  ],
+  "answerIndex": 0,
+  "explanation": "Thirty feet in either direction from fire department vehicle access is the standpipe trigger. The rule protects firefighters from having to hand-lay hose up multiple floors or down into deep basements.",
+  "citation": "2021 IFC §905.3.1",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-008",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Fire extinguishers and fire alarm systems",
+  "stem": "For portable fire extinguishers provided for Class A hazards, the maximum permitted travel distance from any point in the protected area to an extinguisher is:",
+  "options": [
+   "30 feet",
+   "50 feet",
+   "100 feet",
+   "75 feet"
+  ],
+  "answerIndex": 3,
+  "explanation": "Class A travel distance is 75 feet. Candidates lose this one by importing the Class B distances (30 or 50 feet depending on extinguisher rating) into a Class A question.",
+  "citation": "2021 IFC Table 906.3(1)",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-009",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Fire extinguishers and fire alarm systems",
+  "stem": "A Class K extinguisher protecting a commercial cooking operation must be located so that the maximum travel distance to the extinguisher does not exceed:",
+  "options": [
+   "50 feet",
+   "30 feet",
+   "75 feet",
+   "100 feet"
+  ],
+  "answerIndex": 1,
+  "explanation": "Class K (wet chemical, for cooking oils and fats) has the tightest travel distance in the extinguisher rules: 30 feet. A standard ABC dry-chemical unit does not satisfy the Class K requirement for commercial cooking appliances.",
+  "citation": "2021 IFC §906.1, Item 2; §906.4",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-010",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Fire extinguishers and fire alarm systems",
+  "stem": "A manual fire alarm system is required in Group A occupancies where the occupant load of the assembly occupancy is:",
+  "options": [
+   "300 or more",
+   "50 or more",
+   "100 or more",
+   "500 or more"
+  ],
+  "answerIndex": 0,
+  "explanation": "Assembly occupancies change the problem: hundreds of people, most of them unfamiliar with the building and its exits, all needing to move at once. At 300 occupants the code stops relying on automatic detection alone and requires manual pull stations, so the person who first sees the fire can start notification for the whole building immediately — the minutes that buys are the minutes a crowd that size needs to get out. At 1,000 or more, the alarm adds voice instruction, because a crowd that large can't be managed by a bell alone.",
+  "citation": "2021 IFC §907.2.1",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-011",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Means of egress — occupant load, exits, and arrangement",
+  "stem": "A mercantile sales floor has 4,800 square feet of gross floor area. Using the occupant load factor for mercantile areas in Table 1004.5 (60 square feet per occupant, gross), the occupant load is:",
+  "options": [
+   "32",
+   "48",
+   "80",
+   "96"
+  ],
+  "answerIndex": 2,
+  "explanation": "4,800 ÷ 60 = 80 occupants. Show your units on every calculation question: the wrong answers come from grabbing the business factor (150), the storage factor (300), or an exercise-room factor (50) off the same table.",
+  "citation": "2021 IFC/IBC Table 1004.5",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-012",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Means of egress — occupant load, exits, and arrangement",
+  "stem": "An office tenant improvement covers 22,500 square feet of gross floor area. Using the business-area occupant load factor in Table 1004.5 (150 square feet per occupant, gross), the occupant load is:",
+  "options": [
+   "100",
+   "225",
+   "250",
+   "150"
+  ],
+  "answerIndex": 3,
+  "explanation": "22,500 ÷ 150 = 150 occupants. The 225 answer is the classic trap: it comes from the outdated 100-square-foot business factor used in older code editions.",
+  "citation": "2021 IFC/IBC Table 1004.5",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-013",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Means of egress — occupant load, exits, and arrangement",
+  "stem": "A story of a building has a calculated occupant load of 620. What is the minimum number of exits, or access to exits, required from that story?",
+  "options": [
+   "Two",
+   "Three",
+   "Four",
+   "One, if the building is sprinklered"
+  ],
+  "answerIndex": 1,
+  "explanation": "The exit-count steps are 1–500 occupants = 2 exits; 501–1,000 = 3 exits; more than 1,000 = 4 exits. Sprinkler protection does not reduce the number of exits required from a story at this occupant load.",
+  "citation": "2021 IBC §1006.3.3, Table 1006.3.3 (minimum number of exits or access to exits per story)",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-014",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Means of egress — occupant load, exits, and arrangement",
+  "stem": "What is the maximum exit access travel distance for a Group B occupancy in a building equipped throughout with an automatic sprinkler system?",
+  "options": [
+   "300 feet",
+   "200 feet",
+   "250 feet",
+   "400 feet"
+  ],
+  "answerIndex": 0,
+  "explanation": "Group B allows 200 feet unsprinklered and 300 feet sprinklered — one of the largest sprinkler trade-offs in the travel distance table. Most other common occupancies (A, E, M, R) top out at 250 feet sprinklered.",
+  "citation": "2021 IFC/IBC Table 1017.2",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-015",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Means of egress — occupant load, exits, and arrangement",
+  "stem": "A corridor serves an occupant load of 60. What is the minimum required corridor width?",
+  "options": [
+   "36 inches",
+   "60 inches",
+   "44 inches",
+   "72 inches"
+  ],
+  "answerIndex": 2,
+  "explanation": "Once a corridor serves more than 50 occupants, the minimum width steps up from 36 inches to 44 inches. The width calculated from occupant load under the egress-sizing rules must also be checked — the greater of the two governs.",
+  "citation": "2021 IBC §1020.3, Table 1020.3 (minimum corridor width)",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-016",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Interior finish, open burning, and impaired systems",
+  "stem": "Interior wall and ceiling finish materials are classified by flame spread index. A Class A finish has a flame spread index of:",
+  "options": [
+   "76–200",
+   "201–500",
+   "26–75",
+   "0–25"
+  ],
+  "answerIndex": 3,
+  "explanation": "Interior finish is the fuel that's already spread over every wall and ceiling in the room — how fast flame races across it decides how fast the room becomes untenable. The flame spread index comes from the tunnel test (ASTM E84), scaled from 0 for cement board to 100 for red oak. Class A (0–25) is the slowest-spreading group, and it's what's required where occupants have the least time and fewest ways out. All three classes cap smoke-developed index at 450 for the same reason: it's the smoke, not the flame front, that incapacitates people first. Read the bands as speed limits on fire growth across a surface — A is the slowest traffic, C the fastest the code allows indoors.",
+  "citation": "2021 IFC §803.1.2",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-017",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Interior finish, open burning, and impaired systems",
+  "stem": "A recreational fire (such as a backyard fire pit burning clean wood) must not exceed ______ in diameter, and must not be conducted within ______ of a structure or combustible material unless the fire is contained in an approved manner such as a barbecue pit.",
+  "options": [
+   "3 feet / 50 feet",
+   "3 feet / 25 feet",
+   "5 feet / 25 feet",
+   "2 feet / 15 feet"
+  ],
+  "answerIndex": 1,
+  "explanation": "Recreational fires are capped at 3 feet in diameter and 2 feet in height, with a 25-foot setback. The 50-foot setback and 5-foot pile belong to bonfires — the distractor pair candidates most often substitute.",
+  "citation": "2021 IFC §307.4.2",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-018",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Interior finish, open burning, and impaired systems",
+  "stem": "During a repair, a required automatic sprinkler system will be out of service for several hours. After notifying the fire department, the fire code official requires the building to be evacuated or:",
+  "options": [
+   "Provided with an approved fire watch until the system is returned to service",
+   "Permanently closed and its occupancy terminated until a new sprinkler permit is applied for and issued",
+   "Provided with double the normal number of portable fire extinguishers, distributed through the building for the duration of the repair",
+   "Operated for the duration with the fire alarm system disconnected, so the impaired sprinkler work does not trigger false alarms"
+  ],
+  "answerIndex": 0,
+  "explanation": "When a required fire protection system is out of service, the code's two options are evacuation or an approved fire watch maintained until the system is back in service. Extra extinguishers are not an accepted substitute for a required system.",
+  "citation": "2021 IFC §901.7",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-019",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Occupancy classification",
+  "stem": "A 40-person training room is provided as an accessory space inside a large office building. With an occupant load of less than 50, this assembly use is classified as:",
+  "options": [
+   "Group A-3 (assembly — worship, recreation, and similar uses)",
+   "Group A-2 (assembly — food and drink consumption)",
+   "Group E (educational)",
+   "Group B, or as part of the primary occupancy"
+  ],
+  "answerIndex": 3,
+  "explanation": "Small assembly spaces with an occupant load of less than 50 are not classified as Group A — they are classified as Group B or as part of the occupancy they serve. Classifying from the room's label (\"training = assembly\") instead of its occupant load is the standard error.",
+  "citation": "2021 IBC §303.1.2",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-020",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Occupancy classification",
+  "stem": "A motel provides sleeping accommodations for guests who are primarily transient. The motel is classified as:",
+  "options": [
+   "Group R-2",
+   "Group R-3",
+   "Group R-1",
+   "Group R-4"
+  ],
+  "answerIndex": 2,
+  "explanation": "The R subgroups turn on who sleeps there and how long: R-1 is transient (hotels, motels, boarding houses), R-2 is primarily permanent (apartments, dormitories), R-4 is residential care/assisted living for 6–16 persons.",
+  "citation": "2021 IBC §310.2 (see also the Group R definitions in §202)",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-021",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Occupancy classification",
+  "stem": "An enclosed parking garage used only for the storage of motor vehicles is classified as:",
+  "options": [
+   "Group S-2",
+   "Group S-1",
+   "Group U",
+   "Group B"
+  ],
+  "answerIndex": 0,
+  "explanation": "Parking garages are the textbook Group S-2 (low-hazard storage) example. S-1 is moderate-hazard storage — vehicle repair garages and combustible storage belong there, not vehicle parking.",
+  "citation": "2021 IBC §311.3",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-022",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Occupancy classification",
+  "stem": "A child day care facility provides care for 40 children who are 2½ years of age or younger. Every care room is located on the level of exit discharge, and each care room has an exit door that opens directly to the exterior. This facility is classified as:",
+  "options": [
+   "Group I-4",
+   "Group E",
+   "Group I-1",
+   "Group R-3"
+  ],
+  "answerIndex": 1,
+  "explanation": "This is one of the exam's favorite edge cases. Care for more than five but not more than 100 children 2½ years or younger is normally institutional (I-4) — but when every care room is on the level of exit discharge with its own exit door directly outside, the facility is classified as Group E instead.",
+  "citation": "2021 IBC §308.5.1",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-023",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Occupancy classification",
+  "stem": "A nursing home provides 24-hour care to residents who are incapable of self-preservation. The facility is classified as:",
+  "options": [
+   "Group I-1",
+   "Group I-4",
+   "Group R-4",
+   "Group I-2"
+  ],
+  "answerIndex": 3,
+  "explanation": "Capability for self-preservation is the dividing line in the care occupancies. Residents incapable of self-preservation receiving care on a 24-hour basis = Group I-2 (hospitals, nursing homes). I-1 covers supervised care for persons capable of slow self-preservation; I-4 is day care.",
+  "citation": "2021 IBC §308.3",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-024",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Occupancy classification",
+  "stem": "For accessory occupancies, the aggregate area of all accessory occupancies on a story must not exceed ______ of the floor area of that story.",
+  "options": [
+   "5 percent",
+   "25 percent",
+   "10 percent",
+   "50 percent"
+  ],
+  "answerIndex": 2,
+  "explanation": "The accessory-occupancy allowance is 10 percent of the story's floor area (each accessory space must also fit within the allowable area for the main occupancy). Exceeding 10 percent pushes the design into mixed-occupancy analysis instead.",
+  "citation": "2021 IBC §508.2.1",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-025",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Incidental and mixed uses",
+  "stem": "A boiler room in which the largest piece of fuel-fired equipment has an input rating over 400,000 Btu per hour is an incidental use. Table 509 requires it to be protected by:",
+  "options": [
+   "A 1-hour fire-resistance-rated separation, or protection with an automatic sprinkler system",
+   "A 2-hour fire barrier separating the boiler room from the rest of the building on every side, with no sprinkler alternative",
+   "Smoke partitions only, limiting the passage of smoke without any fire-resistance rating or sprinkler protection",
+   "No separation and no protection of any kind, because incidental uses are exempt from Table 509's protection requirements"
+  ],
+  "answerIndex": 0,
+  "explanation": "Most Table 509 incidental uses (boiler and furnace rooms over the Btu threshold, storage rooms over 100 square feet, laundry rooms, waste collection rooms) offer the same either/or: 1-hour separation or sprinkler protection. Read the table entry itself — a few entries require the rating without the sprinkler option.",
+  "citation": "2021 IBC Table 509.1 (incidental uses)",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-026",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Incidental and mixed uses",
+  "stem": "In a building sprinklered throughout, a separated mixed occupancy pairs a Group A-2 fire area with a Group B fire area. The required fire-resistance rating of the separation between them is:",
+  "options": [
+   "Not permitted (NP)",
+   "1 hour",
+   "2 hours",
+   "No separation required"
+  ],
+  "answerIndex": 1,
+  "explanation": "Table 508.4 gives two columns — sprinklered (S) and nonsprinklered (NS). A-2 to B is 1 hour sprinklered and 2 hours nonsprinklered. Candidates most often fail this item by reading the wrong column for the building in the stem.",
+  "citation": "2021 IBC Table 508.4",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-027",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Construction types",
+  "stem": "In Type I-A construction, the minimum fire-resistance rating required for floor construction is:",
+  "options": [
+   "1 hour",
+   "1½ hours",
+   "3 hours",
+   "2 hours"
+  ],
+  "answerIndex": 3,
+  "explanation": "Type I-A is the most protected construction type: 3-hour primary structural frame, 3-hour bearing walls, 2-hour floor construction, and 1½-hour roof construction. The 3-hour answer is the trap — it belongs to the frame and bearing walls, not the floors.",
+  "citation": "2021 IBC Table 601",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-028",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Construction types",
+  "stem": "Type III construction is correctly described as construction in which:",
+  "options": [
+   "All building elements — exterior walls, interior walls, floors, and roof — are of noncombustible materials throughout",
+   "The exterior walls are of wood construction and the interior building elements are of noncombustible materials",
+   "The exterior walls are of noncombustible materials, and the interior building elements are of any material permitted by the code",
+   "The building elements are heavy timber throughout, with minimum member sizes substituted for fire-resistance ratings"
+  ],
+  "answerIndex": 2,
+  "explanation": "Type III is the \"ordinary construction\" pattern: noncombustible (or fire-retardant-treated) exterior walls with combustible interior elements allowed. Type I is the all-noncombustible answer, and heavy timber describes Type IV.",
+  "citation": "2021 IBC §602.3",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-029",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Construction types",
+  "stem": "A factory produces ceramic products from noncombustible materials. The factory is classified as:",
+  "options": [
+   "Group F-2",
+   "Group F-1",
+   "Group S-1",
+   "Group H-3"
+  ],
+  "answerIndex": 0,
+  "explanation": "The F subgroups split on hazard: F-1 is moderate-hazard factory (combustible processing such as woodworking or furniture), while F-2 is low-hazard factory working noncombustible materials — ceramic products, brick and masonry, foundries, glass products, gypsum, and ice are the standard F-2 examples.",
+  "citation": "2021 IBC §306.3",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-030",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Hazardous materials fundamentals",
+  "stem": "A flammable liquid with a flash point below 73.4°F (22.8°C) and a boiling point at or below 100°F (37.8°C) is classified as:",
+  "options": [
+   "Class IB",
+   "Class IA",
+   "Class IC",
+   "Class II"
+  ],
+  "answerIndex": 1,
+  "explanation": "Class I liquids all flash below 100°F; flash point and boiling point together split them. Class IA flashes below 73.4°F and boils at or below 100°F (the most volatile), Class IB flashes below 73.4°F but boils above 100°F, and Class IC flashes between 73.4°F and 100°F.",
+  "citation": "2021 IFC §202 (definitions of flammable liquid classes)",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-031",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Hazardous materials fundamentals",
+  "stem": "Before any increases allowed by the table's footnotes (sprinklers, approved storage cabinets, and similar), the base maximum allowable quantity for storage of Class IB flammable liquids in closed containers is ______ per control area.",
+  "options": [
+   "30 gallons",
+   "60 gallons",
+   "240 gallons",
+   "120 gallons"
+  ],
+  "answerIndex": 3,
+  "explanation": "The MAQ table gives Class IB and IC liquids a 120-gallon storage quantity per control area; Class IA is limited to 30 gallons. Exceeding the MAQ is what pushes a building (or portion of it) toward Group H classification or requires additional control areas.",
+  "citation": "2021 IFC Table 5003.1.1",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-032",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Hazardous materials fundamentals",
+  "stem": "Control areas — the bounded spaces within a building where hazardous materials are stored and used in quantities not exceeding the MAQs — must be separated from each other and from the rest of the building by fire barriers or horizontal assemblies with a fire-resistance rating of not less than:",
+  "options": [
+   "1 hour",
+   "30 minutes",
+   "2 hours",
+   "3 hours"
+  ],
+  "answerIndex": 0,
+  "explanation": "One-hour separation is the baseline construction requirement that makes the control-area concept work: each control area gets its own MAQ allowance because the areas are compartmented from one another.",
+  "citation": "2021 IFC §5003.8.3",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-033",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Hazardous materials fundamentals",
+  "stem": "During welding operations under a hot work program, a trained fire watch must be posted for the duration of the work and must continue for at least ______ after the work is concluded.",
+  "options": [
+   "15 minutes",
+   "60 minutes",
+   "30 minutes",
+   "2 hours"
+  ],
+  "answerIndex": 2,
+  "explanation": "The fire code's baseline post-work fire watch is 30 minutes, and the fire code official (or the responsible manager under a hot work program) may extend it based on the hazards. The 60-minute answer is the common field habit imported from NFPA 51B programs and some local amendments — the exam keys on the model code's 30 minutes.",
+  "citation": "2021 IFC §3504.2.1",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-034",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Material-specific requirements",
+  "stem": "Aerosol products are classified by the total chemical heat of combustion of the product. A Level 1 aerosol product is one whose heat of combustion does not exceed:",
+  "options": [
+   "5,000 Btu per pound",
+   "13,000 Btu per pound",
+   "20,000 Btu per pound",
+   "8,600 Btu per pound"
+  ],
+  "answerIndex": 3,
+  "explanation": "The three levels step at 8,600 and 13,000 Btu per pound: Level 1 is at or below 8,600, Level 2 runs above 8,600 up to 13,000, and Level 3 is above 13,000. The level drives storage arrangement, sprinkler design, and permit thresholds.",
+  "citation": "2021 IFC §202 (aerosol product definitions); classification in Ch. 51",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-035",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Material-specific requirements",
+  "stem": "An inspector finds compressed gas cylinders stored upright but leaning loosely against a wall with nothing restraining them. The deficiency is that compressed gas containers and cylinders must be:",
+  "options": [
+   "Secured to prevent falling due to accidental contact, vibration, or shaking",
+   "Painted in the color code for their contents, so the gas in each cylinder can be identified from a distance",
+   "Stored outdoors in all cases, on a rack in a fenced area, whatever the gas and whatever the building",
+   "Fitted with pressure gauges at all times, so the contents remaining in each cylinder can be read at a glance"
+  ],
+  "answerIndex": 0,
+  "explanation": "Physical protection and restraint of cylinders is a core compressed-gas requirement — an unsecured cylinder that falls and shears its valve becomes a projectile. Color coding and gauges are industry practice topics, not the cited deficiency here.",
+  "citation": "2021 IFC §5303.5.3",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-036",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Material-specific requirements",
+  "stem": "\"High-piled combustible storage\" generally means storage of combustible materials in piles, racks, or shelves where the top of the storage exceeds ______, or ______ for high-hazard commodities.",
+  "options": [
+   "8 feet / 4 feet",
+   "12 feet / 6 feet",
+   "10 feet / 5 feet",
+   "15 feet / 8 feet"
+  ],
+  "answerIndex": 1,
+  "explanation": "Twelve feet (6 feet for high-hazard commodities) is the threshold that brings a storage arrangement under the high-piled storage chapter, with its permit, aisle, and sprinkler-design requirements.",
+  "citation": "2021 IFC §202 (definition); Ch. 32",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-037",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Material-specific requirements",
+  "stem": "A tent or temporary membrane structure with an area in excess of ______ must not be erected, operated, or maintained without first obtaining approval and a permit from the fire code official.",
+  "options": [
+   "200 square feet",
+   "700 square feet",
+   "400 square feet",
+   "1,000 square feet"
+  ],
+  "answerIndex": 2,
+  "explanation": "A tent puts a crowd under a combustible membrane with a handful of exits and ignition sources — cooking, heating, lighting — brought in for the day. Below 400 square feet the gathering is small enough to self-evacuate on a shout; above it, the fire code official reviews the setup *before* the event: the membrane's flame propagation documentation, exits, and separation, while there's still time to fix them. The threshold is where 'temporary' stops meaning 'low-risk' — approval moves the inspection ahead of the fire instead of after it.",
+  "citation": "2021 IFC §3103.2",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-038",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Material-specific requirements",
+  "stem": "Fireworks classified as 1.3G are:",
+  "options": [
+   "Consumer fireworks that may be sold to the public at retail stands during the fireworks season",
+   "Novelty items — snaps, sparklers, and similar small devices — exempt from the fire code's fireworks chapter",
+   "Prohibited in all occupancies and all jurisdictions without exception, including permitted public displays",
+   "Display fireworks, whose storage and use for a public display require a permit"
+  ],
+  "answerIndex": 3,
+  "explanation": "The DOT classification drives the fire code treatment: 1.3G (the former Class B) is display-grade material handled under permit for public displays, while 1.4G (former Class C) is consumer fireworks. Confusing the two categories is a frequent exam and field error.",
+  "citation": "2021 IFC Ch. 56 (see §5601.2 and §5608.2)",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-039",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Storage and dispensing operations",
+  "stem": "At an attended self-service motor fuel-dispensing facility, the emergency fuel shutoff switch must be located not less than ______ and not more than ______ from the dispensing devices.",
+  "options": [
+   "20 feet / 100 feet",
+   "10 feet / 50 feet",
+   "15 feet / 75 feet",
+   "25 feet / 150 feet"
+  ],
+  "answerIndex": 0,
+  "explanation": "The shutoff must be close enough to reach in an emergency but far enough to stand outside the immediate hazard: at least 20 feet away, no more than 100 feet away, clearly identified and conspicuous.",
+  "citation": "2021 IFC §2303.2",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-040",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Storage and dispensing operations",
+  "stem": "The maximum capacity of an approved storage cabinet used for flammable liquids is:",
+  "options": [
+   "60 gallons",
+   "240 gallons",
+   "120 gallons",
+   "500 gallons"
+  ],
+  "answerIndex": 2,
+  "explanation": "No single flammable liquids storage cabinet may hold more than 120 gallons (and cabinet count per fire area is also limited, with separation required between cabinet groups). Candidates lose this by recalling the 120-gallon MAQ figure correctly but attaching it to the wrong rule — or vice versa.",
+  "citation": "2021 IFC §5704.3.2.2",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-041",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "Codes, standards, and legal foundations",
+  "stem": "The owner of a commercial occupancy refuses to allow the fire code official to enter and inspect the premises. The official's proper course of action is to:",
+  "options": [
+   "Enter the premises with a police escort and conduct the inspection without further process, since the right of entry is absolute",
+   "Condemn the building on the spot and placard it, since refusal of entry is itself an unsafe condition under the code",
+   "Take no action of any kind, since fire inspections require the owner's consent in all cases and a refusal ends the matter permanently",
+   "Seek recourse through the legal remedies available, such as obtaining an inspection warrant"
+  ],
+  "answerIndex": 3,
+  "explanation": "Inspectors have a right of entry to inspect at reasonable times, but a refusal is not overcome by force — the code directs the official to the remedies provided by law, which in practice means an administrative inspection warrant. Documenting the refusal is part of the file.",
+  "citation": "2021 IFC §104.3",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-042",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "The inspector's role, preparation, and conduct",
+  "stem": "Where construction work is subject to inspection by the fire code official, the work must not proceed beyond the point indicated in each successive inspection without:",
+  "options": [
+   "First obtaining the approval of the fire code official",
+   "The property owner's verbal permission to proceed, given to the contractor on site",
+   "Posting a performance bond with the jurisdiction, in the amount the permit specifies",
+   "Notifying the project architect of record that the work is ready to be covered up"
+  ],
+  "answerIndex": 0,
+  "explanation": "Approval gates the work: each successive inspection point must be approved before the work it covers is concealed or the project moves past it. Approvals also do not authorize violating the code — an inspector's sign-off on a violation does not make it legal.",
+  "citation": "2021 IFC §108.2.2",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-043",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "Codes, standards, and legal foundations",
+  "stem": "Under Chapter 1 of the fire code, the fire code official is authorized to:",
+  "options": [
+   "Prosecute arson suspects in criminal court on behalf of the jurisdiction",
+   "Establish the insurance rates and premiums for properties located in the jurisdiction, based on their inspection records",
+   "Investigate the cause, origin, and circumstances of fires, explosions, and other hazardous conditions",
+   "Issue building permits for new construction and for additions to existing buildings in the jurisdiction"
+  ],
+  "answerIndex": 2,
+  "explanation": "Cause-and-origin investigation authority sits with the fire code official in the administrative chapter — it is an investigative and documentation function. Prosecution belongs to law enforcement and prosecutors; building permits belong to the building official.",
+  "citation": "2021 IFC §104.11",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-044",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "Codes, standards, and legal foundations",
+  "stem": "A written notice of violation issued to a responsible person must allow ______ for the person to comply before further enforcement action.",
+  "options": [
+   "A fixed period of exactly 24 hours",
+   "A reasonable period of time",
+   "A minimum of 90 days in all cases",
+   "No time — penalties attach immediately upon issuance"
+  ],
+  "answerIndex": 1,
+  "explanation": "The code requires the notice to allow a reasonable period for voluntary compliance; what is reasonable scales with the hazard (an imminent life-safety hazard justifies a much shorter fuse than a paperwork deficiency). It is unlawful to continue a violation beyond the period set in the notice.",
+  "citation": "2021 IFC §112.3",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-045",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "Codes, standards, and legal foundations",
+  "stem": "A person who wishes to appeal a decision, notice, or order of the fire code official must file the application for appeal within ______ after the notice or order was served.",
+  "options": [
+   "20 days",
+   "10 days",
+   "30 days",
+   "60 days"
+  ],
+  "answerIndex": 0,
+  "explanation": "Twenty days is the filing window in the model code's board of appeals section — and a missed deadline is fatal to the appeal regardless of its merits, which is why inspectors document the service date so carefully.",
+  "citation": "2021 IFC §111; App. A §A101.2",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-046",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "Codes, standards, and legal foundations",
+  "stem": "The board of appeals is authorized to hear and decide appeals and to grant modifications in appropriate cases, but the board does NOT have authority to:",
+  "options": [
+   "Hear an appeal of a fire code official's decision",
+   "Modify the application of a code provision where the intent of the code is still met",
+   "Set the time period for an appellant to comply",
+   "Waive the requirements of the fire code"
+  ],
+  "answerIndex": 3,
+  "explanation": "The limits-of-authority rule is a boundary candidates must know cold: the board can interpret and, within limits, modify application — it cannot waive the code. An inspector whose notice is \"waived\" by a board should be looking at whether the action was actually a lawful modification.",
+  "citation": "2021 IFC §111.2",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-047",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "Codes, standards, and legal foundations",
+  "stem": "Where work is being performed contrary to the fire code or in a dangerous or unsafe manner, the fire code official may issue a stop work order. The order must be:",
+  "options": [
+   "Delivered verbally to any person found on the site, including a laborer or a delivery driver",
+   "In writing, and served on the person performing the work or the person in charge of the work",
+   "Posted only at the offices of the jurisdiction, on the public notice board in the lobby",
+   "Issued by the board of appeals after a hearing on the merits of the work being performed"
+  ],
+  "answerIndex": 1,
+  "explanation": "A stop work order has to survive an argument. In writing, it fixes exactly which work stops and the code basis for stopping it — no 'he said' about scope — and served on the person doing or directing the work, it makes the order enforceable and starts that person's appeal rights running. A verbal order to whoever happens to be standing there evaporates the moment it's disputed. Work covered by the order stays stopped until the fire code official authorizes it to resume.",
+  "citation": "2021 IFC §113.2",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-048",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "Codes, standards, and legal foundations",
+  "stem": "An inspector finds a structure in an unsafe condition that presents an imminent danger to occupants. Under the unsafe-buildings provisions, the fire code official may require:",
+  "options": [
+   "Cosmetic repairs to the structure within one year, prioritized at the owner's convenience",
+   "Transfer of the property to a new owner, who assumes responsibility for correcting the condition",
+   "The occupants to vacate the structure, with the structure placarded against occupancy until the danger is corrected",
+   "No action of any kind until the structure's next regularly scheduled inspection cycle comes around"
+  ],
+  "answerIndex": 2,
+  "explanation": "Imminent danger is the condition that justifies the strongest administrative tool short of demolition: ordering the structure vacated and placarded. Using it requires the condition to be genuinely dangerous — and the documentation to prove it.",
+  "citation": "2021 IFC §114.2",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-049",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "Codes, standards, and legal foundations",
+  "stem": "A fire alarm contractor wants permission to install and modify a fire alarm system, while a warehouse operator wants permission to conduct hot work operations. The alarm installation requires a ______ permit, and the hot work requires an ______ permit.",
+  "options": [
+   "Operational / construction",
+   "Construction / operational",
+   "Annual / temporary",
+   "Special / general"
+  ],
+  "answerIndex": 1,
+  "explanation": "The permit system has two families: construction permits authorize installing or modifying systems and equipment (alarms, sprinklers, special suppression), while operational permits authorize conducting an operation or maintaining a condition the code regulates (hot work, hazardous materials storage, tents, places of assembly).",
+  "citation": "2021 IFC §105.5–§105.6",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "id": "fi2-050",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "The inspector's role, preparation, and conduct",
+  "stem": "A citizen complains that exit doors at a restaurant are chained shut during business hours. Following sound inspection procedure, the inspector verifies the complaint in person and confirms the violation. The correct enforcement step is to:",
+  "options": [
+   "Issue a written notice identifying the deficiency, the code basis, the correction required, and a compliance date, and then schedule a reinspection",
+   "Order the restaurant permanently closed on the spot, with no written notice or record of the violation, the complaint, or the inspector's verification",
+   "Post the citizen's complaint, the restaurant's name, and photographs of the chained doors on the department's social media accounts to warn the public",
+   "Take no enforcement action unless and until an injury or a fire has occurred at the restaurant that can be traced to the chained exit doors"
+  ],
+  "answerIndex": 0,
+  "explanation": "Complaint handling runs on the same documentation discipline as a routine inspection: verify the condition yourself, put the deficiency and its code basis in writing, set a compliance date proportionate to the hazard (a chained exit is an imminent life-safety item, not a 30-day courtesy item), and reinspect. The written record is what survives an appeal.",
+  "citation": "IFSTA, Fire Inspection and Code Enforcement, 9th ed. (inspection procedures and documentation)",
+  "flagged": false,
+  "reviewStatus": "verified"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "fi2",
+  "citation": "2021 IBC §307.1; 2021 IFC §5003.1",
+  "domain": "Regulated Materials and Processes",
+  "explanation": "Quantities of hazardous materials exceeding the maximum allowable quantity per control area drive the classification: the area is a Group H occupancy, with the construction, protection, and operational requirements that follow — a permit alone does not cure an exceedance.",
+  "flagged": false,
+  "id": "fi2-draft-001",
+  "options": [
+   "It may remain in its current occupancy if a hazardous materials operational permit is obtained",
+   "It is permitted as long as the total building inventory stays below the aggregate limits for the occupancy",
+   "It must be classified as a Group H occupancy and comply with the requirements for that occupancy",
+   "It must be reclassified as an incidental use and separated by a 1-hour fire barrier"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "A tenant's control area stores and uses flammable liquids in quantities above the maximum allowable quantity per control area, and none of the code's exceptions or increases apply. How must that portion of the building be treated?",
+  "subsection": "Hazardous materials fundamentals",
+  "passProvenance": "Session 1 (Oct 24, 2026): delegation-ruled, lane-verified per item; Eric check-off standing, reversible at his word"
+ },
+ {
+  "answerIndex": 0,
+  "cert": "fi2",
+  "citation": "2021 IFC Table 5003.1.1(1), footnotes a and b",
+  "domain": "Regulated Materials and Processes",
+  "explanation": "The MAQ table's footnotes allow the tabulated quantities to be increased 100 percent for full sprinkler protection and by another 100 percent for liquids in approved storage cabinets or day boxes — the two increases stack, which is the calculation reviewers most often have to walk a designer through.",
+  "flagged": false,
+  "id": "fi2-draft-002",
+  "options": [
+   "The tabulated quantities may be increased 100 percent where the building is sprinklered throughout, and by a further 100 percent for liquids stored in approved storage cabinets or day boxes",
+   "The tabulated quantities may be doubled exactly once, for sprinkler protection only; storing liquids in approved cabinets or day boxes, however listed, does not change the allowance in any amount",
+   "The footnotes allow a 50 percent increase where the building is sprinklered throughout and a further 25 percent increase for liquids in approved cabinets, so the two increases together reach 75 percent",
+   "No increases of any kind are permitted under the table's footnotes; the tabulated quantity for a control area is an absolute ceiling in every case, sprinklered or not, cabinet or not"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "A designer is working out how much flammable liquid a sprinklered control area may hold and asks you about the increases built into the maximum allowable quantity table's footnotes. Which statement is correct?",
+  "subsection": "Hazardous materials fundamentals",
+  "passProvenance": "Session 1 (Oct 24, 2026): delegation-ruled, lane-verified per item; Eric check-off standing, reversible at his word"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "fi2",
+  "citation": "2021 IFC §5003.9.8",
+  "domain": "Regulated Materials and Processes",
+  "explanation": "Incompatible materials in storage and use must be segregated so an incident involving one cannot draw in the other — accomplished by a noncombustible partition, by the prescribed horizontal separation distance (20 feet), or by storing them in separate approved cabinets or rooms.",
+  "flagged": false,
+  "id": "fi2-draft-003",
+  "options": [
+   "They may share the area freely, in direct contact, provided each material individually stays below its own maximum allowable quantity for the control area",
+   "They must be segregated — by a noncombustible barrier, by the prescribed separation distance, or in separate approved cabinets or rooms",
+   "They must be separated only by open aisle space — at least 4 feet of it, kept clear at all times — between the two groups of drums, with nothing else required",
+   "They must be relocated out of the room into entirely separate buildings; no arrangement of barriers, distances, or cabinets inside one room is ever permitted for incompatible materials"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "Inside a storage room you find drums of an oxidizer staged directly against drums of a flammable liquid. Beyond citing the quantities, what arrangement does the code require for incompatible materials stored in the same area?",
+  "subsection": "Hazardous materials fundamentals",
+  "passProvenance": "Session 1 (Oct 24, 2026): delegation-ruled, lane-verified per item; Eric check-off standing, reversible at his word"
+ },
+ {
+  "answerIndex": 3,
+  "cert": "fi2",
+  "citation": "2021 IFC §202 (definition of oxidizer classes)",
+  "domain": "Regulated Materials and Processes",
+  "explanation": "The oxidizer classes run by severity: Class 1 increases burning rates, Class 2 adds spontaneous-ignition potential, Class 3 adds self-sustained decomposition, and Class 4 can undergo an explosive reaction due to contamination or exposure to heat or confinement — the class drives the material's MAQ and storage requirements.",
+  "flagged": false,
+  "id": "fi2-draft-004",
+  "options": [
+   "Class 1 — it increases the burning rate of combustible materials but is stable in its pure form",
+   "Class 2 — it increases burning rates and can cause spontaneous ignition of combustibles",
+   "Class 3 — it causes a severe increase in burning rates and can undergo vigorous self-sustained decomposition",
+   "Class 4 — it can undergo an explosive reaction, which drives the most restrictive storage and quantity limits"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "A safety data sheet describes a material as an oxidizer that, in its pure form or when contaminated, can undergo an explosive reaction when exposed to heat or confinement. Which oxidizer class is being described, and why does the classification matter to the inspector?",
+  "subsection": "Hazardous materials fundamentals",
+  "passProvenance": "Session 1 (Oct 24, 2026): delegation-ruled, lane-verified per item; Eric check-off standing, reversible at his word"
+ },
+ {
+  "answerIndex": 1,
+  "cert": "fi2",
+  "citation": "2021 IFC §202 (definitions of toxic and highly toxic materials)",
+  "domain": "Regulated Materials and Processes",
+  "explanation": "The toxic/highly toxic line is drawn on acute lethality data: a material with an oral LD50 of 50 mg/kg or less (or the parallel dermal and inhalation thresholds) is highly toxic, which carries far smaller allowable quantities and added safeguards than the toxic category.",
+  "flagged": false,
+  "id": "fi2-draft-005",
+  "options": [
+   "As a toxic material, because its LD50 falls between 50 and 500 mg/kg",
+   "As a highly toxic material, because its oral LD50 is 50 mg/kg or less",
+   "As a health hazard only if it is also a compressed gas",
+   "As an unstable material, because acute lethality is measured by reactivity"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "Reviewing an inventory statement, you see a solid chemical whose reported oral LD50 is 40 milligrams per kilogram of body weight. How is this material categorized for code purposes?",
+  "subsection": "Hazardous materials fundamentals",
+  "passProvenance": "Session 1 (Oct 24, 2026): delegation-ruled, lane-verified per item; Eric check-off standing, reversible at his word"
+ },
+ {
+  "answerIndex": 2,
+  "cert": "fi2",
+  "citation": "2021 IFC §5001.5 (hazardous materials management plan and inventory statement)",
+  "domain": "Regulated Materials and Processes",
+  "explanation": "The HMIS is data — each material, its hazard class, where it is stored and used, and in what quantity. The HMMP is the operating plan the fire code official may additionally require for a facility: the management, handling, training, and emergency procedures that show the inventory will be run safely.",
+  "flagged": false,
+  "id": "fi2-draft-006",
+  "options": [
+   "It is the same document as the inventory statement under a second name — one filing carrying two titles — so filing either one with the code official satisfies both requirements, and facilities use the terms interchangeably",
+   "It replaces the inventory statement whenever the facility's quantities of any material exceed the maximum allowable quantity, so that above the threshold only the management plan is filed — and kept current — and the inventory statement falls away",
+   "It is a separate plan the code official may require, setting out how the materials will be stored, handled, and managed — procedures, training, and emergency arrangements — while the inventory statement reports what is on site, where, and how much",
+   "It is a federal EPA filing under the emergency planning statutes that the fire code official merely collects — and forwards — on the agency's behalf, and its contents are set by federal form rather than by the fire code"
+  ],
+  "reviewStatus": "eric-approved",
+  "stem": "A facility manager has filed the hazardous materials inventory statement and asks what else the code official can require for a complex operation. What is the hazardous materials management plan, and how does it differ from the inventory statement?",
+  "subsection": "Hazardous materials fundamentals",
+  "passProvenance": "Session 1 (Oct 24, 2026): delegation-ruled, lane-verified per item; Eric check-off standing, reversible at his word"
+ },
+ {
+  "id": "fi2-051",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Automatic sprinkler and standpipe systems",
+  "stem": "An automatic sprinkler system is required throughout a Group A-1 fire area where the fire area exceeds:",
+  "options": [
+   "12,000 square feet",
+   "5,000 square feet",
+   "24,000 square feet",
+   "50,000 square feet"
+  ],
+  "answerIndex": 0,
+  "explanation": "Section 903.2.1.1 lists four Group A-1 sprinkler triggers; a fire area exceeding 12,000 square feet is one of them. The 5,000-square-foot figure is the Group A-2 fire-area trigger, and 24,000 square feet belongs to the factory and storage triggers.",
+  "citation": "2021 IFC §903.2.1.1",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-052",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Fire extinguishers and fire alarm systems",
+  "stem": "A Group E school has an occupant load of 42. Under the exception to the Group E alarm requirements, which statement is correct?",
+  "options": [
+   "A manual fire alarm system is required regardless of occupant load",
+   "A manual fire alarm system is not required where the occupant load is 50 or fewer",
+   "An emergency voice/alarm communication system replaces sprinklers at this occupant load",
+   "The sprinkler requirement is waived where the occupant load is 50 or fewer"
+  ],
+  "answerIndex": 1,
+  "explanation": "Section 907.2.3 requires a manual fire alarm system and an emergency voice/alarm communication system in Group E, but Exception 1 waives the manual fire alarm system where the occupant load is 50 or fewer. The sprinkler requirement stands on its own section and is untouched by the exception.",
+  "citation": "2021 IFC §907.2.3, Exception 1",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-053",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Means of egress — occupant load, exits, and arrangement",
+  "stem": "What is the maximum exit access travel distance for a Group A occupancy in a building NOT equipped throughout with an automatic sprinkler system?",
+  "options": [
+   "150 feet",
+   "250 feet",
+   "200 feet",
+   "300 feet"
+  ],
+  "answerIndex": 2,
+  "explanation": "Table 1017.2 sets the Group A row at 200 feet without sprinklers and 250 feet with sprinklers. The 300-foot figure is the sprinklered Group B cell of the same table.",
+  "citation": "2021 IFC Table 1017.2",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-054",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Automatic sprinkler and standpipe systems",
+  "stem": "An automatic sprinkler system is required in a Group F-2 fire area where the fire area exceeds:",
+  "options": [
+   "12,000 square feet",
+   "5,000 square feet",
+   "48,000 square feet",
+   "24,000 square feet"
+  ],
+  "answerIndex": 3,
+  "explanation": "Group F-2 is the code's lightest factory category, and its single sprinkler trigger is a fire area exceeding 24,000 square feet. The 12,000-square-foot figure is the general Group S-1 fire-area trigger.",
+  "citation": "2021 IFC §903.2.5",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-055",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Automatic sprinkler and standpipe systems",
+  "stem": "An automatic sprinkler system is required throughout a Group S-1 fire area used for the storage of commercial motor vehicles where that fire area exceeds:",
+  "options": [
+   "5,000 square feet",
+   "12,000 square feet",
+   "24,000 square feet",
+   "2,500 square feet"
+  ],
+  "answerIndex": 0,
+  "explanation": "Section 903.2.9 carries four Group S-1 triggers; the commercial motor vehicle storage trigger trips at a fire area over 5,000 square feet, well below the 12,000-square-foot general S-1 fire-area trigger.",
+  "citation": "2021 IFC §903.2.9",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-056",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Fire extinguishers and fire alarm systems",
+  "stem": "In public mode signaling, audible notification appliances must produce a sound level not less than ______ above the maximum sound level having a duration of at least 60 seconds.",
+  "options": [
+   "10 dBA",
+   "5 dBA",
+   "15 dBA",
+   "3 dBA"
+  ],
+  "answerIndex": 1,
+  "explanation": "Section 907.5.2.1.1 measures audibility two ways — 15 dBA above the average ambient sound level, or 5 dBA above the maximum sound level of at least 60 seconds' duration — and takes whichever is greater. This item keys the second measure.",
+  "citation": "2021 IFC §907.5.2.1.1",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-057",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Fire extinguishers and fire alarm systems",
+  "stem": "Visible notification appliances are required to be provided in which locations?",
+  "options": [
+   "Only in sleeping rooms",
+   "Only in corridors",
+   "Public areas and common areas",
+   "Every room and space in the building, without exception"
+  ],
+  "answerIndex": 2,
+  "explanation": "Section 907.5.2.3 places visible notification appliances in public and common areas, where occupants at large need the visual signal; the code does not extend the requirement to every private room and space.",
+  "citation": "2021 IFC §907.5.2.3",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-058",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Fire extinguishers and fire alarm systems",
+  "stem": "A dwelling unit has a fuel-burning appliance located inside a bedroom's attached bathroom. Carbon monoxide detection is required:",
+  "options": [
+   "Only outside the separate sleeping area",
+   "Only inside the bathroom with the appliance",
+   "Nowhere, because the appliance is in a bathroom rather than the bedroom",
+   "Within the bedroom itself, as well as outside the separate sleeping area"
+  ],
+  "answerIndex": 3,
+  "explanation": "Section 915.2.1 requires detection outside each separate sleeping area in the immediate vicinity of the bedrooms, and adds a second seat: within a bedroom where a fuel-burning appliance is located in the bedroom or in its attached bathroom.",
+  "citation": "2021 IFC §915.2.1",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-059",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Fire apparatus access, water supply, and premises identification",
+  "stem": "Fire apparatus access roads must be designed and maintained to:",
+  "options": [
+   "Support the imposed loads of fire apparatus and provide all-weather driving capabilities",
+   "Support the imposed loads of passenger vehicles only",
+   "Be paved for their full length in all cases",
+   "Carry only the loads of the building's delivery vehicles"
+  ],
+  "answerIndex": 0,
+  "explanation": "Section 503.2.3 is a performance rule: the surface must carry the apparatus that will actually respond, in the weather in which it will respond. Width and turnaround rules sit in the sections beside it.",
+  "citation": "2021 IFC §503.2.3",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-060",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Interior finish, open burning, and impaired systems",
+  "stem": "Charcoal burners and other open-flame cooking devices must NOT be operated:",
+  "options": [
+   "Within 25 feet of combustible construction",
+   "On combustible balconies or within 10 feet of combustible construction",
+   "On any balcony, whether combustible or not",
+   "Within 10 feet of any building opening"
+  ],
+  "answerIndex": 1,
+  "explanation": "Section 308.1.4 draws the line at combustible balconies and a 10-foot separation from combustible construction, with exceptions for one- and two-family dwellings, sprinklered balconies and decks, and small LP-gas devices. The 25-foot figure belongs to recreational fires.",
+  "citation": "2021 IFC §308.1.4",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-061",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Interior finish, open burning, and impaired systems",
+  "stem": "Under the fire code's sky lantern provision, a person must NOT:",
+  "options": [
+   "Possess a sky lantern on the premises",
+   "Release a sky lantern that remains tethered",
+   "Release or cause to be released an untethered sky lantern",
+   "Sell sky lanterns at an outdoor event"
+  ],
+  "answerIndex": 2,
+  "explanation": "Section 308.1.6.3 is aimed at the free-floating device: an untethered sky lantern carries its open flame wherever the wind takes it, which is the hazard the prohibition addresses.",
+  "citation": "2021 IFC §308.1.6.3",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-062",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Means of egress — occupant load, exits, and arrangement",
+  "stem": "The required fire-resistance rating of an exit passageway must be not less than:",
+  "options": [
+   "1 hour in all cases",
+   "2 hours in all cases",
+   "The rating of the corridor it connects to",
+   "The rating of the interior exit stairway or ramp it connects to"
+  ],
+  "answerIndex": 3,
+  "explanation": "An exit passageway is the horizontal extension of the vertical exit enclosure, so its rating follows the interior exit stairway or ramp it serves rather than the corridor system that feeds it.",
+  "citation": "2021 IBC §1024",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-063",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Means of egress — occupant load, exits, and arrangement",
+  "stem": "A corridor in a Group B occupancy serves an occupant load of 60, and the building is NOT equipped with an automatic sprinkler system. The corridor's required fire-resistance rating is:",
+  "options": [
+   "1 hour",
+   "0 hours (no rating required)",
+   "0.5 hour",
+   "2 hours"
+  ],
+  "answerIndex": 0,
+  "explanation": "Table 1020.2 puts the A, B, E, F, M, S and U row at 1 hour without sprinklers where the corridor serves more than 30 occupants, dropping to 0 hours when the building is sprinklered. The 0.5-hour figure is the sprinklered Group R cell.",
+  "citation": "2021 IBC Table 1020.2",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-064",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Automatic sprinkler and standpipe systems",
+  "stem": "Alarm, supervisory and trouble signals from an automatic sprinkler system must be:",
+  "options": [
+   "Combined into a single common signal for all three conditions",
+   "Distinctly different from one another and automatically transmitted to an approved supervising station",
+   "Transmitted to the supervising station only during the annual test",
+   "Distinctly different, but held at the panel until acknowledged"
+  ],
+  "answerIndex": 1,
+  "explanation": "Section 903.4.1 requires the three signal types to be distinctly different and automatically transmitted to an approved supervising station, or, where approved, sounded at a constantly attended location.",
+  "citation": "2021 IFC §903.4.1",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-065",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Means of egress — occupant load, exits, and arrangement",
+  "stem": "For a Group A space served by a single exit or exit access doorway, the maximum occupant load of the space is:",
+  "options": [
+   "29 occupants",
+   "50 occupants",
+   "49 occupants",
+   "99 occupants"
+  ],
+  "answerIndex": 2,
+  "explanation": "Table 1006.2.1 gives the A, E and M row a maximum of 49 occupants for a space with one exit. The 29-occupant figure is the Group S row of the same table.",
+  "citation": "2021 IBC Table 1006.2.1",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-066",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Automatic sprinkler and standpipe systems",
+  "stem": "Sprinkler waterflow alarm devices must be activated by water flow equivalent to:",
+  "options": [
+   "The flow of two sprinklers of the largest orifice size installed",
+   "The full design flow of the system",
+   "Any flow sustained for five minutes",
+   "The flow of a single sprinkler of the smallest orifice size installed in the system"
+  ],
+  "answerIndex": 3,
+  "explanation": "Section 903.4.2 ties the alarm to the smallest credible demand — one sprinkler of the smallest orifice in the system — so the device proves itself on the least flow a real fire would produce.",
+  "citation": "2021 IFC §903.4.2",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-067",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Hazardous materials fundamentals",
+  "stem": "At the first story above grade plane, the maximum number of control areas permitted in a building is:",
+  "options": [
+   "Four",
+   "Two",
+   "Three",
+   "One"
+  ],
+  "answerIndex": 0,
+  "explanation": "Table 5003.8.3.2 carries two separate limits: a percentage column, which caps the share of the maximum allowable quantity by floor, and a number column, which caps how many control areas may exist on a floor. At the first story above grade plane, the number column allows four.",
+  "citation": "2021 IFC Table 5003.8.3.2",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-068",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Storage and dispensing operations",
+  "stem": "Which statement correctly states the rule for Class I flammable liquids in basements?",
+  "options": [
+   "Class I liquids may be stored in basements without limit",
+   "Class I liquids must not be stored in basements",
+   "Class I liquids may be stored in basements only in listed safety cans",
+   "Only Class IA liquids are barred from basement storage"
+  ],
+  "answerIndex": 1,
+  "explanation": "The flammable-liquids chapter bars Class I liquids from basement storage outright; their vapors are heavier than air and collect at the lowest level, exactly where a basement puts them.",
+  "citation": "2021 IFC §5704.3",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-069",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Hazardous materials fundamentals",
+  "stem": "A liquid with a flash point of 85°F (29°C) is classified as:",
+  "options": [
+   "A Class IB flammable liquid",
+   "A Class II combustible liquid",
+   "A Class IC flammable liquid",
+   "A Class IA flammable liquid"
+  ],
+  "answerIndex": 2,
+  "explanation": "The Class I bands step at 73.4°F and 100°F: Class IC covers a flash point at or above 73.4°F and below 100°F. Class II combustible liquids do not begin until 100°F.",
+  "citation": "2021 IFC §202 (Class IC flammable liquid definition)",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-070",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Hazardous materials fundamentals",
+  "stem": "A liquid with a flash point of 165°F (74°C) is classified as:",
+  "options": [
+   "A Class II combustible liquid",
+   "A Class IIIB combustible liquid",
+   "A Class IC flammable liquid",
+   "A Class IIIA combustible liquid"
+  ],
+  "answerIndex": 3,
+  "explanation": "The combustible-liquid bands step at 140°F and 200°F: Class IIIA covers a flash point at or above 140°F and below 200°F. Class II ends at 140°F, and Class IIIB begins at 200°F.",
+  "citation": "2021 IFC §202 (Class IIIA combustible liquid definition)",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-071",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Material-specific requirements",
+  "stem": "An aerosol product has a total chemical heat of combustion of 11,500 Btu per pound. It is classified as:",
+  "options": [
+   "A Level 2 aerosol product",
+   "A Level 1 aerosol product",
+   "A Level 3 aerosol product",
+   "An unclassified aerosol product"
+  ],
+  "answerIndex": 0,
+  "explanation": "The aerosol levels step at 8,600 and 13,000 Btu per pound: Level 1 is at or below 8,600, Level 2 runs above 8,600 up to and including 13,000, and Level 3 is above 13,000.",
+  "citation": "2021 IFC §202 (aerosol product definitions)",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-072",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Material-specific requirements",
+  "stem": "Aerosol cartons in storage cannot be identified as to the product they contain. For storage purposes, the unidentified cartons must be classified as:",
+  "options": [
+   "Level 1 aerosol products",
+   "Level 3 aerosol products",
+   "Level 2 aerosol products",
+   "Level 2 aerosol products unless stored above 8 feet"
+  ],
+  "answerIndex": 1,
+  "explanation": "Where cartons cannot be identified, the classification rule assigns the most hazardous level — Level 3 — so the storage arrangement is designed for the worst product the cartons could hold.",
+  "citation": "2021 IFC §5103.1",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-073",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Hazardous materials fundamentals",
+  "stem": "A Class 1 oxidizer is best defined as an oxidizer that:",
+  "options": [
+   "Moderately increases the burning rate of combustible materials with which it comes in contact",
+   "Causes a severe increase in burning rate and can explode when contaminated",
+   "Does not moderately increase the burning rate of combustible materials with which it comes in contact",
+   "Can undergo a vigorous self-sustained decomposition in its pure form"
+  ],
+  "answerIndex": 2,
+  "explanation": "The oxidizer classes climb with effect: Class 1 does not moderately increase burning rate, Class 2 moderately increases it, Class 3 causes a severe increase, and Class 4 can undergo vigorous self-sustained decomposition. This item keys the bottom of the ladder.",
+  "citation": "2021 IFC §202 (oxidizer class definitions)",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-074",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Material-specific requirements",
+  "stem": "A display fireworks site uses shells up to 6 inches in internal mortar diameter. The minimum separation distance from the discharge site to spectators is:",
+  "options": [
+   "210 feet",
+   "300 feet",
+   "840 feet",
+   "420 feet"
+  ],
+  "answerIndex": 3,
+  "explanation": "Table 5608.1 sets the spectator separation at 70 feet for each inch of internal mortar diameter of the largest shell. Six inches at 70 feet per inch gives 420 feet.",
+  "citation": "2021 IFC Table 5608.1",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-075",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Material-specific requirements",
+  "stem": "Which type of dry cleaning plant is prohibited outright by the fire code?",
+  "options": [
+   "Type I plants, which use Class I solvents",
+   "Type II plants, which use Class II solvents",
+   "Type IV plants",
+   "Type V plants"
+  ],
+  "answerIndex": 0,
+  "explanation": "Section 2104.1 prohibits Type I dry cleaning plants; the remaining plant types are regulated by design and protection requirements rather than banned. Limited quantities of Class I solvents stored or used as that section allows do not by themselves create a Type I plant.",
+  "citation": "2021 IFC §2104.1",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-076",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Material-specific requirements",
+  "stem": "A dry cleaning plant uses more than one class of solvent. The plant is classified based on:",
+  "options": [
+   "The numerically highest solvent class used",
+   "The numerically lowest solvent class used",
+   "The solvent used in the greatest quantity",
+   "The class of the solvent in the wash wheel only"
+  ],
+  "answerIndex": 1,
+  "explanation": "Section 2103.2.1 classifies a multi-solvent plant by its numerically lowest solvent class, which places the plant under the requirements written for its most hazardous solvent family.",
+  "citation": "2021 IFC §2103.2.1",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-077",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Storage and dispensing operations",
+  "stem": "The doors of an approved flammable-liquids storage cabinet must be:",
+  "options": [
+   "Single-point latched and closed by hand after each use",
+   "Kept open while the cabinet is in daily use",
+   "Well fitted, self-closing, and fitted with a three-point latch",
+   "Removable where the storage room is sprinklered"
+  ],
+  "answerIndex": 2,
+  "explanation": "Section 5704.3.2 is the cabinet's construction rule — well-fitted, self-closing doors with a three-point latch. The cabinet's 120-gallon capacity limit is a separate provision of the same section family.",
+  "citation": "2021 IFC §5704.3.2",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-078",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Hazardous materials fundamentals",
+  "stem": "Spill control is required in rooms, buildings or areas used for the storage of hazardous material liquids where an individual vessel has a capacity of more than ______ or the aggregate capacity of multiple vessels exceeds ______.",
+  "options": [
+   "30 gallons; 500 gallons",
+   "55 gallons; 100 gallons",
+   "120 gallons; 1,000 gallons",
+   "55 gallons; 1,000 gallons"
+  ],
+  "answerIndex": 3,
+  "explanation": "Section 5004.2.1 trips spill control on either measure: a single vessel over 55 gallons, or an aggregate over 1,000 gallons. The floors must then contain a spill from the largest single vessel.",
+  "citation": "2021 IFC §5004.2.1",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-079",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Hazardous materials fundamentals",
+  "stem": "Unless otherwise exempted by the fire code official, visible hazard identification signs as specified in NFPA 704 must be placed:",
+  "options": [
+   "On stationary containers and aboveground tanks, and at entrances to locations where hazardous materials are stored, dispensed, used or handled in quantities requiring a permit",
+   "Only on the building's main entrance",
+   "Only on containers larger than 55 gallons",
+   "On every individual container, carton and package"
+  ],
+  "answerIndex": 0,
+  "explanation": "Section 5003.5 fixes the sign seats: the stationary containers and aboveground tanks themselves, plus the entrances to locations holding permit quantities. Individual packages are handled by the marking rule in the next section.",
+  "citation": "2021 IFC §5003.5",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-080",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Hazardous materials fundamentals",
+  "stem": "Rooms or cabinets containing compressed gases must be conspicuously labeled:",
+  "options": [
+   "\"HIGH PRESSURE\"",
+   "\"COMPRESSED GAS\"",
+   "\"OXIDIZING GAS\"",
+   "With the chemical names of every gas present"
+  ],
+  "answerIndex": 1,
+  "explanation": "Section 5003.5.1 requires individual containers, cartons and packages to be conspicuously marked or labeled, and gives rooms and cabinets containing compressed gases their own fixed label: COMPRESSED GAS.",
+  "citation": "2021 IFC §5003.5.1",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-081",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Hazardous materials fundamentals",
+  "stem": "Hazard identification signs and markings required by Sections 5003.5 and 5003.5.1 must:",
+  "options": [
+   "Be replaced at every change of occupancy",
+   "Be removed whenever the material is in daily use",
+   "Not be obscured or removed, be durable, and be in English as a primary language or in symbols allowed by the code",
+   "Be printed in the primary language of the building's occupants"
+  ],
+  "answerIndex": 2,
+  "explanation": "Section 5003.6 keeps required signs working: they must not be obscured or removed, must be durable, and their size, color and lettering must be approved.",
+  "citation": "2021 IFC §5003.6",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-082",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Hazardous materials fundamentals",
+  "stem": "An unauthorized discharge of hazardous materials occurs at a facility. The person, firm or corporation responsible for the discharge must:",
+  "options": [
+   "Notify the jurisdiction within 30 days and await its direction",
+   "Remedy the discharge only where the jurisdiction shares the cost",
+   "Contain the discharge; remediation is the jurisdiction's responsibility",
+   "Institute and complete all actions necessary to remedy the effects of the discharge, at no cost to the jurisdiction"
+  ],
+  "answerIndex": 3,
+  "explanation": "The discharge rule puts the whole remedy on the responsible party — sudden or gradual, the actions necessary to remedy the effects are theirs to institute and complete, and the jurisdiction bears none of the cost.",
+  "citation": "2021 IFC §5003.3",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-083",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Occupancy classification",
+  "stem": "Group I-3 occupancy applies to buildings inhabited by more than five persons who are:",
+  "options": [
+   "Under restraint or security, and generally incapable of self-preservation due to security measures not under their control",
+   "Receiving custodial care and incapable of responding to an emergency without staff assistance",
+   "Receiving medical treatment on an inpatient basis",
+   "Aged 2½ years or younger and receiving day care"
+  ],
+  "answerIndex": 0,
+  "explanation": "Section 308.4 names the Group I-3 family — correctional centers, detention centers, jails, prerelease centers, prisons and reformatories — where the restraint itself, not a medical condition, is what limits the occupants.",
+  "citation": "2021 IBC §308.4",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-084",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Incidental and mixed uses",
+  "stem": "A paint shop that is not classified as Group H, located in an occupancy other than Group F, must be separated as an incidental use by:",
+  "options": [
+   "1-hour construction in all cases",
+   "2-hour fire-resistance-rated construction, or 1-hour construction and an automatic sprinkler system",
+   "2-hour construction, with no sprinkler alternative",
+   "No separation, where the shop is less than 100 square feet"
+  ],
+  "answerIndex": 1,
+  "explanation": "Table 509.1 gives paint shops the table's heavier choice: a full 2 hours, or 1 hour where an automatic sprinkler system is also provided.",
+  "citation": "2021 IBC Table 509.1",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-085",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Incidental and mixed uses",
+  "stem": "A laundry room of 140 square feet must be separated as an incidental use by:",
+  "options": [
+   "2-hour fire-resistance-rated construction",
+   "1-hour construction, with no sprinkler alternative",
+   "1-hour fire-resistance-rated construction, or an automatic sprinkler system",
+   "No separation at any size"
+  ],
+  "answerIndex": 2,
+  "explanation": "Table 509.1 reaches laundry rooms over 100 square feet and offers the table's standard trade: 1 hour of rated construction, or sprinkler protection instead.",
+  "citation": "2021 IBC Table 509.1",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-086",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Incidental and mixed uses",
+  "stem": "A furnace room contains a piece of equipment with an input rating of 350,000 Btu per hour. Under Table 509.1, the room's incidental-use separation requirement is:",
+  "options": [
+   "1-hour fire-resistance-rated construction, or an automatic sprinkler system",
+   "2-hour fire-resistance-rated construction",
+   "1-hour fire-resistance-rated construction and an automatic sprinkler system together",
+   "No separation is required — the room does not reach the row's incidental-use threshold"
+  ],
+  "answerIndex": 3,
+  "explanation": "Table 509.1's furnace-room row reaches a furnace room only where a piece of equipment exceeds 400,000 Btu per hour input. At 350,000 Btu per hour the room never enters the table on that row, so the row's 1-hour-or-sprinklers trade is never triggered.",
+  "citation": "2021 IBC Table 509.1",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-087",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Incidental and mixed uses",
+  "stem": "A waste and linen collection room of 160 square feet must be separated as an incidental use by:",
+  "options": [
+   "1-hour fire-resistance-rated construction, or an automatic sprinkler system",
+   "2-hour fire-resistance-rated construction",
+   "1-hour construction and an automatic sprinkler system together",
+   "No separation where the room opens directly to the exterior"
+  ],
+  "answerIndex": 0,
+  "explanation": "Table 509.1 reaches waste and linen collection rooms over 100 square feet — a fuel load of soiled linen is the hazard — and offers the 1-hour-or-sprinklers trade.",
+  "citation": "2021 IBC Table 509.1",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-088",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Incidental and mixed uses",
+  "stem": "In a Group I-2 occupancy, a laboratory that is not classified as Group H must be separated as an incidental use by:",
+  "options": [
+   "1-hour construction OR an automatic sprinkler system",
+   "1-hour fire-resistance-rated construction AND an automatic sprinkler system",
+   "2-hour fire-resistance-rated construction alone",
+   "No separation; laboratories are not incidental uses"
+  ],
+  "answerIndex": 1,
+  "explanation": "The Group I-2 laboratory row of Table 509.1 is written with 'and,' not 'or': the room takes both the 1-hour separation and sprinkler protection, unlike the trade offered on the table's other rows.",
+  "citation": "2021 IBC Table 509.1",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-089",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Incidental and mixed uses",
+  "stem": "In an ambulatory care facility, a storage room of 130 square feet must be separated as an incidental use by:",
+  "options": [
+   "2-hour fire-resistance-rated construction",
+   "An automatic sprinkler system alone",
+   "1-hour fire-resistance-rated construction",
+   "No separation below 200 square feet"
+  ],
+  "answerIndex": 2,
+  "explanation": "Table 509.1 reaches storage rooms greater than 100 square feet in ambulatory care facilities and Group I-2 occupancies, and this row carries the 1-hour rating with no sprinkler trade printed.",
+  "citation": "2021 IBC Table 509.1",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-090",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Incidental and mixed uses",
+  "stem": "Under the horizontal building separation allowance, the horizontal assembly separating the building above from the building below must have a fire-resistance rating of not less than:",
+  "options": [
+   "2 hours",
+   "1 hour",
+   "4 hours",
+   "3 hours"
+  ],
+  "answerIndex": 3,
+  "explanation": "Section 510.2 builds the podium bargain on a 3-hour horizontal assembly, with the building below — including the assembly itself — of Type IA construction.",
+  "citation": "2021 IBC §510.2",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-091",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Incidental and mixed uses",
+  "stem": "An atrium space must be separated from adjacent spaces by:",
+  "options": [
+   "A fire barrier having a minimum 1-hour fire-resistance rating, or a horizontal assembly of equivalent construction",
+   "A fire barrier having a minimum 2-hour fire-resistance rating",
+   "A smoke partition, which carries no fire-resistance rating",
+   "No separation, where the atrium is provided with smoke control"
+  ],
+  "answerIndex": 0,
+  "explanation": "Section 404.6 encloses the atrium with a 1-hour fire barrier or an equivalent horizontal assembly. The atrium's smoke control system is a separate requirement of the same section family and does not replace the enclosure.",
+  "citation": "2021 IBC §404.6",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-092",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Incidental and mixed uses",
+  "stem": "In a building of Type IIB construction equipped throughout with an automatic sprinkler system, the fire partitions separating dwelling units and sleeping units from each other must have a minimum fire-resistance rating of:",
+  "options": [
+   "1 hour",
+   "0.5 hour",
+   "2 hours",
+   "0 hours (no rating required)"
+  ],
+  "answerIndex": 1,
+  "explanation": "Sections 420.2 and 708.3 set the dwelling and sleeping unit partition at 1 hour generally, but in Types IIB, IIIB and VB construction the rating drops to one-half hour where the building is sprinklered throughout.",
+  "citation": "2021 IBC §420.2",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-093",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Construction types",
+  "stem": "A shaft enclosure connecting five stories must have a fire-resistance rating of:",
+  "options": [
+   "1 hour",
+   "3 hours",
+   "2 hours",
+   "0.5 hour"
+  ],
+  "answerIndex": 2,
+  "explanation": "Section 713.4 steps the shaft rating on story count: 2 hours where the shaft connects four or more stories, and 1 hour where it connects three or fewer.",
+  "citation": "2021 IBC §713.4",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-094",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Construction types",
+  "stem": "The required fire-resistance rating of a smoke barrier is:",
+  "options": [
+   "0.5 hour",
+   "2 hours",
+   "No fire-resistance rating is required",
+   "1 hour"
+  ],
+  "answerIndex": 3,
+  "explanation": "Section 709.3 rates every smoke barrier at 1 hour, with a single exception for smoke barriers of minimum 0.10-inch steel in Group I-3 buildings. A smoke partition, a different assembly, is the one that carries no rating.",
+  "citation": "2021 IBC §709.3",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-095",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Occupancy classification",
+  "stem": "Bulk storage of tires is classified as:",
+  "options": [
+   "Group S-1",
+   "Group S-2",
+   "Group H",
+   "Group F-1"
+  ],
+  "answerIndex": 0,
+  "explanation": "The Group S-1 list in Section 311.2 names bulk storage of tires expressly — a high-heat-release storage fire, which is what puts it in the moderate-hazard storage group rather than S-2.",
+  "citation": "2021 IBC §311.2",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-096",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Occupancy classification",
+  "stem": "A plant that manufactures clothing is classified as:",
+  "options": [
+   "Group F-2",
+   "Group F-1",
+   "Group S-1",
+   "Group B"
+  ],
+  "answerIndex": 1,
+  "explanation": "Section 306.2's Group F-1 list names clothing manufacturers among the moderate-hazard factory uses, alongside furniture makers and woodworking shops.",
+  "citation": "2021 IBC §306.2",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-097",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Occupancy classification",
+  "stem": "A community college building used for instruction of students above the 12th grade is classified as:",
+  "options": [
+   "Group E",
+   "Group A-3",
+   "Group B",
+   "Group I"
+  ],
+  "answerIndex": 2,
+  "explanation": "Section 304.1's Group B list includes educational occupancies for students above the 12th grade, including higher education laboratories. Group E stops at the 12th grade.",
+  "citation": "2021 IBC §304.1",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-098",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Occupancy classification",
+  "stem": "A standalone tenant space used for assembly purposes has an occupant load of 44 persons. The space is classified as:",
+  "options": [
+   "Group A-2",
+   "Group A-3",
+   "Group E",
+   "Group B"
+  ],
+  "answerIndex": 3,
+  "explanation": "Section 303.1.1 classifies a building or tenant space used for assembly purposes with an occupant load of less than 50 persons as a Group B occupancy. The accessory-room version of the rule sits in the next subsection.",
+  "citation": "2021 IBC §303.1.1",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-099",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Occupancy classification",
+  "stem": "A room used for assembly purposes is 700 square feet in area and is accessory to another occupancy. The room is NOT classified as an Assembly occupancy; it is classified as:",
+  "options": [
+   "Group B, or as part of the occupancy to which it is accessory",
+   "Group A, in all cases",
+   "Group U",
+   "A separate occupancy, classified by its own use"
+  ],
+  "answerIndex": 0,
+  "explanation": "Section 303.1.2 takes small assembly spaces out of Group A on either of two tests — an occupant load under 50, or, as here, an area under 750 square feet accessory to another occupancy.",
+  "citation": "2021 IBC §303.1.2",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-100",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Occupancy classification",
+  "stem": "An assembly space is associated with a Group E occupancy. Under the classification rules, that assembly space:",
+  "options": [
+   "Must be classified as Group A-3",
+   "Is not considered a separate occupancy",
+   "Must be classified as Group B",
+   "Must be separated from the Group E occupancy by 2-hour construction"
+  ],
+  "answerIndex": 1,
+  "explanation": "Section 303.1.3 keeps assembly uses associated with a Group E occupancy inside the school's classification rather than splitting them off as a separate occupancy.",
+  "citation": "2021 IBC §303.1.3",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-101",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Incidental and mixed uses",
+  "stem": "Between an accessory occupancy and the main occupancy it serves, the fire separation required is:",
+  "options": [
+   "1-hour fire-resistance-rated construction",
+   "2-hour fire-resistance-rated construction",
+   "No separation is required",
+   "The separation required by Table 508.4"
+  ],
+  "answerIndex": 2,
+  "explanation": "Section 508.2.4 requires no separation between an accessory occupancy and its main occupancy. The accessory size limit — 10 percent of the story area — is the separate limb of the same subsection family.",
+  "citation": "2021 IBC §508.2.4",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-102",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Construction types",
+  "stem": "Types I and II construction are those types in which the building elements listed in Table 601 are:",
+  "options": [
+   "Of combustible materials, where the building is sprinklered",
+   "Of fire-retardant-treated wood throughout",
+   "Rated not less than 2 hours throughout",
+   "Of noncombustible materials, except as permitted in Section 603 and elsewhere in this code"
+  ],
+  "answerIndex": 3,
+  "explanation": "Section 602.2 defines the two noncombustible construction types by their materials, with Section 603 carrying the limited list of combustible materials the code still permits inside them.",
+  "citation": "2021 IBC §602.2",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-103",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "Codes, standards, and legal foundations",
+  "stem": "Under the official-records provision, the fire code official must keep official records of:",
+  "options": [
+   "Applications received, permits and certificates issued, fees collected, reports of inspections, and notices and orders issued",
+   "Permits and certificates of occupancy only",
+   "Records approved for retention by the jurisdiction's attorney only",
+   "Records only until the certificate of occupancy is issued"
+  ],
+  "answerIndex": 0,
+  "explanation": "Section 104.6 makes the official's file the jurisdiction's memory: applications, permits and certificates, fees, inspection reports, and the notices and orders issued under the code.",
+  "citation": "2021 IFC §104.6",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-104",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "The inspector's role, preparation, and conduct",
+  "stem": "Where the fire code official requires a technical opinion and report to decide a code question, that opinion and report must be provided:",
+  "options": [
+   "By the jurisdiction, at the jurisdiction's expense",
+   "By the owner or the owner's authorized agent, without charge to the jurisdiction",
+   "By the board of appeals, as a condition of any appeal",
+   "By the fire code official personally"
+  ],
+  "answerIndex": 1,
+  "explanation": "Section 104.7.2 puts the cost of technical assistance on the party whose project raises the question: the owner or agent furnishes the opinion and report, and the jurisdiction is not charged for it.",
+  "citation": "2021 IFC §104.7.2",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-105",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "The inspector's role, preparation, and conduct",
+  "stem": "The fire code official may appoint a deputy, other related technical officers, inspectors and other employees:",
+  "options": [
+   "At the official's sole discretion, with no concurrence required",
+   "Only from among the members of the board of appeals",
+   "With the concurrence of the chief appointing authority",
+   "Only following a public election"
+  ],
+  "answerIndex": 2,
+  "explanation": "Section 103.3 conditions the appointment power on the chief appointing authority's concurrence — the official staffs the department, but not unilaterally.",
+  "citation": "2021 IFC §103.3",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-106",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "Codes, standards, and legal foundations",
+  "stem": "A fire code official, member of the board of appeals, officer or employee who acts for the jurisdiction in good faith and without malice in the discharge of official duties:",
+  "options": [
+   "Is personally liable for any damage that results",
+   "Is liable only where a permit had been issued",
+   "Is liable unless the jurisdiction votes to indemnify",
+   "Shall not be rendered personally liable, civilly or criminally"
+  ],
+  "answerIndex": 3,
+  "explanation": "Section 103.4 shields the individual acting in good faith and without malice; the protection is written into the code so enforcement decisions are made on the code's terms, not on personal exposure.",
+  "citation": "2021 IFC §103.4",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-107",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "The inspector's role, preparation, and conduct",
+  "stem": "The fire code official is appointed by the chief appointing authority and must NOT be removed from office:",
+  "options": [
+   "Except for cause, and after full opportunity to be heard on specific and relevant charges",
+   "At any time, with or without cause",
+   "Except by a vote of the board of appeals",
+   "Except at the end of a fixed four-year term"
+  ],
+  "answerIndex": 0,
+  "explanation": "Section 103.2 gives the office tenure against casual removal: cause, stated in specific and relevant charges, with a full opportunity to be heard.",
+  "citation": "2021 IFC §103.2",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-108",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "Codes, standards, and legal foundations",
+  "stem": "Where a conflict occurs between a provision of the fire code and a provision of a referenced code or standard, the provision that applies is:",
+  "options": [
+   "The provision of the referenced standard, in all cases",
+   "The provision of the fire code",
+   "Whichever provision is less restrictive",
+   "Whichever document was published most recently"
+  ],
+  "answerIndex": 1,
+  "explanation": "Section 102.7.1 resolves the conflict in the fire code's own favor: where its provisions and a referenced document disagree, the fire code's provisions apply.",
+  "citation": "2021 IFC §102.7.1",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-109",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "Codes, standards, and legal foundations",
+  "stem": "The issuance of a permit based on construction documents means that:",
+  "options": [
+   "Any violation shown in the documents stands approved",
+   "The documents are closed to further review once the permit issues",
+   "The permit is not an approval of any violation of the code, and the official may still require correction of errors in the documents",
+   "The permit holder is relieved of complying with the code"
+  ],
+  "answerIndex": 2,
+  "explanation": "Section 105.4 keeps a permit from becoming a waiver: issuance is not a permit for, or an approval of, any violation, and errors in the construction documents remain correctable.",
+  "citation": "2021 IBC §105.4",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-110",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "Codes, standards, and legal foundations",
+  "stem": "The building official is authorized to suspend or revoke a permit that was:",
+  "options": [
+   "Issued more than 180 days before the revocation",
+   "Transferred from the original applicant to a new owner",
+   "Issued for a building that has since changed occupancy",
+   "Issued in error, or on the basis of incorrect, inaccurate or incomplete information"
+  ],
+  "answerIndex": 3,
+  "explanation": "Section 105.6 grounds suspension or revocation in the permit's own defects — error, or information that was incorrect, inaccurate or incomplete when the permit issued.",
+  "citation": "2021 IBC §105.6",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-111",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "Codes, standards, and legal foundations",
+  "stem": "An application for a permit is deemed abandoned where a permit has not been issued within ______ after the date of filing, unless the building official grants an extension.",
+  "options": [
+   "180 days",
+   "90 days",
+   "30 days",
+   "One year"
+  ],
+  "answerIndex": 0,
+  "explanation": "Section 105.3.2 runs the clock on the application, not the permit: 180 days after filing without issuance, the application is deemed abandoned. An issued permit's own expiration is a different provision.",
+  "citation": "2021 IBC §105.3.2",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-112",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "The inspector's role, preparation, and conduct",
+  "stem": "The department of fire prevention is established within the jurisdiction under the direction of the fire code official. Its function is:",
+  "options": [
+   "Fire suppression and emergency medical response",
+   "The implementation, administration and enforcement of the fire code",
+   "Plan review on behalf of the building department",
+   "Prosecution of code violations in court"
+  ],
+  "answerIndex": 1,
+  "explanation": "Section 103.1 defines the department by its code function — implementation, administration and enforcement — under the fire code official's direction.",
+  "citation": "2021 IFC §103.1",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-113",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "Codes, standards, and legal foundations",
+  "stem": "The design and construction of new buildings and structures must comply with:",
+  "options": [
+   "The fire code alone, without reference to the building code",
+   "NFPA 101, in place of the building code",
+   "The International Building Code, through the fire code's application provision",
+   "Whichever code the designer selects"
+  ],
+  "answerIndex": 2,
+  "explanation": "Section 102.4 routes new construction to the building code: design and construction of new structures comply with the IBC, and alterations and changes of use follow it where its scope reaches them.",
+  "citation": "2021 IFC §102.4",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-114",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "Codes, standards, and legal foundations",
+  "stem": "One set of approved construction documents must be retained by the building official for a period of not less than ______ from the date of completion of the permitted work, or as required by state or local laws.",
+  "options": [
+   "30 days",
+   "90 days",
+   "Five years",
+   "180 days"
+  ],
+  "answerIndex": 3,
+  "explanation": "Section 107.5 sets the retention floor at 180 days from completion of the permitted work, unless state or local law requires longer.",
+  "citation": "2021 IBC §107.5",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-115",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "Codes, standards, and legal foundations",
+  "stem": "The building official is authorized to authorize disconnection of utility service to a building, structure or system regulated by the code:",
+  "options": [
+   "In case of emergency where necessary to eliminate an immediate hazard to life or property, or where the utility connection was made without the required approval",
+   "Whenever a permit fee remains unpaid",
+   "At the written request of an adjoining property owner",
+   "Only after the board of appeals has heard the matter"
+  ],
+  "answerIndex": 0,
+  "explanation": "Section 112.3 gives two grounds — an emergency presenting an immediate hazard, or a connection made without the approval Sections 112.1 and 112.2 require — and requires notice to the serving utility and, wherever possible, the owner and occupant.",
+  "citation": "2021 IBC §112.3",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-116",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "The inspector's role, preparation, and conduct",
+  "stem": "To affect compliance with the fire code, the fire code official is authorized to:",
+  "options": [
+   "Issue notices only where the owner requests one",
+   "Issue such notices or orders as are required to affect compliance",
+   "Issue orders only through the board of appeals",
+   "Issue a criminal citation in every case of violation"
+  ],
+  "answerIndex": 1,
+  "explanation": "Section 104.5 is the source of the inspector's everyday instrument: the notices and orders required to bring a premises into compliance issue from the fire code official.",
+  "citation": "2021 IFC §104.5",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-117",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "Codes, standards, and legal foundations",
+  "stem": "Work regulated by the building code must NOT be done beyond the point indicated in each successive inspection:",
+  "options": [
+   "For more than 48 hours after the inspection",
+   "Until the final inspection has been scheduled",
+   "Without first obtaining the approval of the building official",
+   "Without applying for a new permit"
+  ],
+  "answerIndex": 2,
+  "explanation": "Section 110.6 makes each inspection a gate: the portion inspected is either approved as completed or marked for correction, and work does not proceed past that point on its own momentum.",
+  "citation": "2021 IBC §110.6",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-118",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "Codes, standards, and legal foundations",
+  "stem": "Which of the following does the fire code state as one of its own purposes?",
+  "options": [
+   "To guarantee that no fire loss will occur in a complying building",
+   "To establish insurance rates for regulated occupancies",
+   "To certify the competence of individual fire inspectors",
+   "To provide a reasonable level of safety to fire fighters and emergency responders during emergency operations"
+  ],
+  "answerIndex": 3,
+  "explanation": "Section 101.3 states the code's intent in terms of reasonable levels — of life safety and property protection from fire, explosion and dangerous conditions, and expressly of safety to fire fighters and emergency responders during emergency operations.",
+  "citation": "2021 IFC §101.3",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-119",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "Codes, standards, and legal foundations",
+  "stem": "The building official is authorized, in writing, to suspend or revoke a certificate of occupancy where:",
+  "options": [
+   "The certificate was issued in error or on the basis of incorrect information supplied, or the building or structure is in violation of the code",
+   "The building is sold to a new owner",
+   "The certificate has been in effect for more than one year",
+   "The occupant load of the building changes by any amount"
+  ],
+  "answerIndex": 0,
+  "explanation": "Section 111.4 reaches the certificate itself — issued in error, built on incorrect information, or overtaken by a building in violation — and requires the suspension or revocation to be made in writing.",
+  "citation": "2021 IBC §111.4",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-120",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Means of egress — occupant load, exits, and arrangement",
+  "stem": "A door opening in a means of egress must provide a minimum clear height of:",
+  "options": [
+   "78 inches",
+   "80 inches",
+   "76 inches",
+   "84 inches"
+  ],
+  "answerIndex": 1,
+  "explanation": "Section 1010.1.1 sets the clear height of a door opening at not less than 80 inches above the finished floor, alongside the section's clear-width rules. Both of the section's width limbs — the standard 32-inch minimum clear width and the 41½-inch width for Group I-2 doors used for the movement of beds — are keyed on the FI-I track and stand in the QOTD pool there; this item keys the section's height limb, which no seated bank keys.",
+  "citation": "2021 IBC §1010.1.1",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-121",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Fire extinguishers and fire alarm systems",
+  "stem": "A Group R-2 apartment building contains 18 dwelling units. No unit is located three or more stories above, or more than one story below, the level of exit discharge. A manual fire alarm system is:",
+  "options": [
+   "Not required, because no unit is vertically separated from the level of exit discharge",
+   "Required only where the building exceeds three stories in height",
+   "Required only where an interior corridor serves the dwelling units",
+   "Required, because the building contains more than 16 dwelling units or sleeping units"
+  ],
+  "answerIndex": 3,
+  "explanation": "Section 907.2.9.1 lists three independent triggers for a manual fire alarm system in Group R-2, and the third is a building containing more than 16 dwelling units or sleeping units. Any one trigger requires the system, subject to the section's stated exceptions — the two vertical-separation conditions are alternatives to the unit count, not prerequisites for it.",
+  "citation": "2021 IFC §907.2.9.1",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-122",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Fire extinguishers and fire alarm systems",
+  "stem": "For a commercial cooking fire-extinguishing system, the manual actuation device must be located at or near a means of egress from the cooking area, at a distance from the kitchen exhaust system of:",
+  "options": [
+   "Not less than 10 feet and not more than 20 feet",
+   "Not less than 5 feet and not more than 10 feet",
+   "Not more than 25 feet, with no minimum distance",
+   "Within 10 feet, measured along the cooking line"
+  ],
+  "answerIndex": 0,
+  "explanation": "Section 904.13.1 fixes the manual actuation device between 10 and 20 feet from the kitchen exhaust system, at or near a means of egress from the cooking area, installed 42 to 48 inches above the floor and clearly identifying the hazard protected. The device must be reachable on the way out, but far enough from the hazard that the operator is not standing in it to pull. (2021 numbering: earlier editions carried this provision at §904.12.1.)",
+  "citation": "2021 IFC §904.13.1",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-123",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Fire extinguishers and fire alarm systems",
+  "stem": "When a commercial cooking fire-extinguishing system is actuated — automatically or by its manual device — actuation of the system must also:",
+  "options": [
+   "Shut down the exhaust hood so smoke is contained over the cooking line",
+   "Unlock the doors in the means of egress from the cooking area",
+   "Automatically shut down the fuel and electrical power supply to the cooking equipment",
+   "Notify the fire department through the monitoring service within 90 seconds"
+  ],
+  "answerIndex": 2,
+  "explanation": "Section 904.13.2 requires actuation of a commercial cooking fire-extinguishing system to automatically shut down the fuel and electrical power supply to the cooking equipment — agent on the fire does no lasting good while burners and heating elements keep feeding it heat. The manual device that triggers the same system from the egress path is the subject of §904.13.1, keyed by fi2-122 in this tranche; the two provisions are siblings within Section 904.13 and stand registered as a family on this filing's face.",
+  "citation": "2021 IFC §904.13.2",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-124",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Hazardous materials fundamentals",
+  "stem": "A chemical that will ignite spontaneously in air at a temperature of 130°F (54.4°C) or below is classified as:",
+  "options": [
+   "Water-reactive",
+   "Unstable (reactive)",
+   "Pyrophoric",
+   "Self-heating"
+  ],
+  "answerIndex": 2,
+  "explanation": "The Section 202 definition of pyrophoric turns on spontaneous ignition in air at a temperature of 130°F (54.4°C) or below — no external ignition source and no added heat. Self-heating materials are defined by their heating reaction with air rather than ignition at that temperature, and water-reactive materials key on contact with water, not on air temperature.",
+  "citation": "2021 IFC §202 (Pyrophoric)",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-125",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Hazardous materials fundamentals",
+  "stem": "A control area is located on the third story above grade plane. Under Table 5003.8.3.2, the maximum percentage of the maximum allowable quantity permitted per control area at that floor level is:",
+  "options": [
+   "50 percent",
+   "75 percent",
+   "100 percent",
+   "12.5 percent"
+  ],
+  "answerIndex": 0,
+  "explanation": "Table 5003.8.3.2 steps the allowance down as control areas rise: 100 percent of the maximum allowable quantity per control area at the first story above grade plane, 75 percent at the second, and 50 percent at the third, where two control areas are permitted per floor behind 1-hour fire barriers. The 12.5 percent figure belongs to the fourth through sixth stories. The +69 set keyed the table's first-story control-area count; this item keys a different row and a different column of the same table.",
+  "citation": "2021 IFC Table 5003.8.3.2",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-126",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Hazardous materials fundamentals",
+  "stem": "An indoor hazardous materials storage area is provided with mechanical exhaust ventilation. The ventilation rate must be not less than:",
+  "options": [
+   "6 air changes per hour",
+   "0.5 cubic foot per minute per square foot of floor area",
+   "1 cubic foot per minute per linear foot of storage frontage",
+   "1 cubic foot per minute per square foot of floor area over the storage area"
+  ],
+  "answerIndex": 3,
+  "explanation": "Section 5004.3.1 sets the mechanical ventilation rate at not less than 1 cubic foot per minute per square foot of floor area over the storage area, and the system must operate continuously or by an alternative approved design. The rate is figured on floor area — not on room volume, which is what an air-changes measure would use, and not on storage frontage.",
+  "citation": "2021 IFC §5004.3.1",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-127",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Material-specific requirements",
+  "stem": "Before a permit is granted for a tent or membrane structure, the owner or agent must file a certificate from an approved testing laboratory indicating that the tent, membrane structure and their appurtenances — sidewalls, drops and tarpaulins — meet the flame propagation performance of which test method of NFPA 701?",
+  "options": [
+   "Test Method 1",
+   "Test Method 2",
+   "Either test method, at the testing laboratory's election",
+   "NFPA 701 does not apply to sidewalls and drops"
+  ],
+  "answerIndex": 1,
+  "explanation": "Section 3104.2 requires the certificate to show the tent, membrane structure and their appurtenances meeting the flame propagation performance of Test Method 2 of NFPA 701. Bunting and combustible decorative materials are the parts measured against Test Method 1 or Test Method 2, as applicable — the structure and its appurtenances do not get that choice.",
+  "citation": "2021 IFC §3104.2",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-128",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Hazardous materials fundamentals",
+  "stem": "A welder is asked to cut into a steel tank that previously held a flammable liquid. Under the hot work fire safety requirements, hot work must NOT be performed on the tank until it has been:",
+  "options": [
+   "Thoroughly cleaned, inerted or purged",
+   "Emptied and left open to vent for one hour",
+   "Refilled with water to displace any vapors",
+   "Approved in writing by the tank's manufacturer"
+  ],
+  "answerIndex": 0,
+  "explanation": "Section 3504.1.7 bars hot work on containers or equipment that contain or have contained flammable liquids, gases or solids until they have been thoroughly cleaned, inerted or purged. Draining alone leaves flammable vapor in the tank, and the provision's only stated exception is hot tapping by approved personnel. The bank's fi2-033 keys the same chapter's fire watch provision (§3504.2.1); this item keys the container-preparation provision, a different rule in the same section family.",
+  "citation": "2021 IFC §3504.1.7",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-129",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Occupancy classification",
+  "stem": "A public library building, with reading rooms open to the public, is classified as:",
+  "options": [
+   "Group B",
+   "Group A-2",
+   "Group E",
+   "Group A-3"
+  ],
+  "answerIndex": 3,
+  "explanation": "Section 303.4 lists libraries among the Group A-3 uses — assembly uses intended for worship, recreation or amusement and other assembly uses not classified elsewhere in Group A, alongside museums, lecture halls and places of religious worship. A library is not a Group B use merely because it contains offices, and Group E covers education through the 12th grade, not a public lending library.",
+  "citation": "2021 IBC §303.4",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-130",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Occupancy classification",
+  "stem": "A foster care facility provides nursing and medical care on a 24-hour basis to more than five persons who are incapable of self-preservation. It does not provide emergency care, surgery, obstetrics or in-patient stabilization units. The facility is classified as:",
+  "options": [
+   "Group I-1, Condition 2",
+   "Group I-2, Condition 1",
+   "Group I-2, Condition 2",
+   "Group R-4"
+  ],
+  "answerIndex": 1,
+  "explanation": "Section 308.4 covers buildings used for medical care on a 24-hour basis for more than five persons who are incapable of self-preservation, and Section 308.4.1 splits the group by the care provided: Condition 1 facilities provide nursing and medical care but do not provide emergency care, surgery, obstetrics or in-patient stabilization units for psychiatric or detoxification — nursing homes and foster care facilities are its named examples; Condition 2 facilities could provide those services, hospitals among them. Group I-1 is custodial care for persons capable of self-preservation, and Group R-4 is supervised residential care; neither fits occupants who are incapable of self-preservation receiving medical care. The pool keys Group I-2 at group grain for a nursing home; this item keys the Condition 1 determination, which no seated bank or pool entry keys.",
+  "citation": "2021 IBC §308.4",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-131",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Occupancy classification",
+  "stem": "A permanent residential building contains two dwelling units and no other occupancy. The building is classified as:",
+  "options": [
+   "Group R-2",
+   "Group R-4",
+   "Group R-3",
+   "Group R-1"
+  ],
+  "answerIndex": 2,
+  "explanation": "Section 310.4 includes buildings that do not contain more than two dwelling units within Group R-3. Group R-2 begins where a residential building contains sleeping units or more than two dwelling units occupied primarily by permanent residents; Group R-1 is the transient residential group and Group R-4 covers supervised residential care and assisted living.",
+  "citation": "2021 IBC §310.4",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-132",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Occupancy classification",
+  "stem": "For a parking garage to qualify as an open parking garage, the area of the openings in the exterior walls on a tier must be not less than ______ of the total perimeter wall area of that tier.",
+  "options": [
+   "20 percent",
+   "40 percent",
+   "50 percent",
+   "10 percent"
+  ],
+  "answerIndex": 0,
+  "explanation": "Section 406.5.2 sets two different opening tests for an open parking garage: the area of openings in exterior walls on a tier must be not less than 20 percent of the total perimeter wall area of the tier, and the aggregate length of the openings must be not less than 40 percent of the perimeter of the tier. The 40 percent figure measures opening length, not opening area — the two numbers are not interchangeable.",
+  "citation": "2021 IBC §406.5.2",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-133",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Occupancy classification",
+  "stem": "A motor fuel-dispensing facility with a small sales room, where customers pay for fuel and buy convenience goods, is classified as:",
+  "options": [
+   "Group B",
+   "Group S-1",
+   "Group A-2",
+   "Group M"
+  ],
+  "answerIndex": 3,
+  "explanation": "Section 309.1 includes motor fuel-dispensing facilities in Group M, alongside department stores, drug stores, markets, retail or wholesale stores and sales rooms — uses for the display and sale of merchandise, involving stocks of goods, wares or merchandise accessible to the public. The fuel-dispensing operation does not make the use a storage occupancy, and the small sales room does not convert the use to Group B.",
+  "citation": "2021 IBC §309.1",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-134",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Construction types",
+  "stem": "Two buildings on adjoining lots share a single wall that sits on the lot line between them and serves both buildings. Under the party wall provision, that wall must be:",
+  "options": [
+   "A fire partition, and it may contain unprotected openings",
+   "Constructed as a fire wall in accordance with Section 706, without openings, creating separate buildings",
+   "Rated 1 hour and constructed as a fire barrier",
+   "Unrated, because each building keeps its own exterior wall rating"
+  ],
+  "answerIndex": 1,
+  "explanation": "Section 706.1.1 requires any wall located on a lot line between adjacent buildings, used or adapted for joint service between the two buildings, to be constructed as a fire wall in accordance with Section 706; party walls are constructed without openings and create separate buildings. A fire partition or a 1-hour fire barrier does not do the fire wall's building-separation work.",
+  "citation": "2021 IBC §706.1.1",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-135",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "The inspector's role, preparation, and conduct",
+  "stem": "An owner shows that a special individual reason makes the strict letter of the fire code impractical in one specific case, and the proposed modification complies with the code's intent and purpose without lessening health, life or fire safety. The fire code official may:",
+  "options": [
+   "Waive the requirement for that occupancy class across the jurisdiction",
+   "Refer the request to the board of appeals, which alone may modify the code",
+   "Grant a modification for that individual case, recording the details of the action in the department's files",
+   "Deny the request, because the official has no authority to depart from the strict letter of the code"
+  ],
+  "answerIndex": 2,
+  "explanation": "Section 104.8 gives the fire code official authority to grant modifications for individual cases where practical difficulties exist, on the findings the stem recites — a special individual reason, compliance with the code's intent and purpose, and no lessening of health, life and fire safety — with the details of the action recorded and entered in the department files. A modification is case-specific relief; it is not a waiver of the requirement, and it does not belong exclusively to the board of appeals.",
+  "citation": "2021 IFC §104.8",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-136",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "Codes, standards, and legal foundations",
+  "stem": "A tenant finishes a build-out and wants to open before the certificate of occupancy is issued. Under Section 111.1, the space:",
+  "options": [
+   "Shall not be used or occupied, and a change of occupancy shall not be made, until the building official has issued a certificate of occupancy",
+   "May be occupied once the final inspection has been requested",
+   "May be occupied for stocking and training, which are not occupancy",
+   "May be occupied once the permit fees are paid in full"
+  ],
+  "answerIndex": 0,
+  "explanation": "Section 111.1 bars the use or occupancy of a building or structure, in whole or in part, and bars a change of occupancy, until the building official has issued a certificate of occupancy. The same section adds that issuing the certificate is not an approval of a violation of the provisions of the code or of other ordinances of the jurisdiction.",
+  "citation": "2021 IBC §111.1",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-137",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "Codes, standards, and legal foundations",
+  "stem": "After inspecting a completed building and finding no violations of the code or other ordinances, the building official issues the certificate of occupancy. Which of the following is among the items the certificate must contain?",
+  "options": [
+   "The contractor's license number and bond amount",
+   "The fire code official's inspection schedule for the building's first year",
+   "The assessed value of the building for tax purposes",
+   "The design occupant load, the type of construction, and whether an automatic sprinkler system that is provided is required"
+  ],
+  "answerIndex": 3,
+  "explanation": "Section 111.2 lists the certificate's contents: the permit number, the address of the structure, the name and address of the owner or the owner's authorized agent, a description of the portion covered, a statement that the portion has been inspected for compliance, the name of the building official, the edition of the code under which the permit was issued, the use and occupancy, the type of construction, the design occupant load, whether an automatic sprinkler system that is provided is required, and any special stipulations and conditions of the building permit.",
+  "citation": "2021 IBC §111.2",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-138",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "Codes, standards, and legal foundations",
+  "stem": "When the building official issues a permit, the construction documents must be approved, in writing or by stamp, as:",
+  "options": [
+   "\"Approved as Noted\"",
+   "\"Reviewed for Code Compliance\"",
+   "\"Accepted for Construction\"",
+   "\"Final — No Further Review\""
+  ],
+  "answerIndex": 1,
+  "explanation": "Section 107.3.1 fixes the approval legend: construction documents are approved in writing or by stamp as 'Reviewed for Code Compliance.' One set of the reviewed documents is retained by the building official; the other set is returned to the applicant, kept at the site of work, and open to inspection by the building official or a duly authorized representative.",
+  "citation": "2021 IBC §107.3.1",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-139",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "Codes, standards, and legal foundations",
+  "stem": "A contractor drywalls over newly installed work the morning before the scheduled inspection, and offers to cut inspection openings only if the jurisdiction pays for the patching. Under Section 110.1:",
+  "options": [
+   "The jurisdiction bears the cost of any openings cut for inspection",
+   "The work may stay covered if the contractor certifies it complied when installed",
+   "The work was required to remain visible and able to be accessed for inspection purposes until approved, and neither the building official nor the jurisdiction is liable for the expense entailed in removal or replacement required to allow inspection",
+   "The inspection converts to a records review, because the work is already complete"
+  ],
+  "answerIndex": 2,
+  "explanation": "Section 110.1 makes construction or work for which a permit is required subject to inspection, and requires it to remain visible and able to be accessed for inspection purposes until approved; it is the duty of the owner or the owner's authorized agent to cause the work to remain accessible, and neither the building official nor the jurisdiction is liable for expense entailed in the removal or replacement of material required to allow inspection. Covering work early does not convert the inspection into a paperwork exercise. Section 110.6 separately bars proceeding beyond a successive inspection point without approval — a distinct limb keyed by the +69 set's fi2-117.",
+  "citation": "2021 IBC §110.1",
+  "flagged": false,
+  "reviewStatus": "authored — awaiting PLI verification + Eric's SME pass"
+ },
+ {
+  "id": "fi2-140",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "Codes, standards, and legal foundations",
+  "stem": "An owner proposes an alternative material and method that is not specifically prescribed by the fire code. Under Section 104.9, the fire code official may approve the alternative where:",
+  "options": [
+   "The owner shows the alternative is equivalent to what the code prescribes in quality, strength, effectiveness, fire resistance, durability and safety",
+   "The alternative costs less than the prescribed method",
+   "The jurisdiction has used the same alternative on a previous project",
+   "A registered design professional stamps the proposal, without any showing of equivalence"
+  ],
+  "answerIndex": 0,
+  "explanation": "Section 104.9 lets the official approve alternatives not specifically prescribed by the code, but only where the proposed design is satisfactory and complies with the code's intent — and the material, method or work offered is, for the purpose intended, at least the equivalent of what is prescribed in quality, strength, effectiveness, fire resistance, durability and safety. Cost and past practice are not the test; equivalence is.",
+  "citation": "2021 IFC §104.9",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-141",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "Codes, standards, and legal foundations",
+  "stem": "A contractor asks what a section of the fire code means as applied to his project. The authority to render interpretations of the code rests with:",
+  "options": [
+   "The board of appeals, in every case",
+   "The fire code official, acting in conformance with the intent and purpose of the code",
+   "The contractor's design professional",
+   "The state fire marshal, exclusively"
+  ],
+  "answerIndex": 1,
+  "explanation": "Section 104.2 authorizes the fire code official to render interpretations of the code and to adopt policies and procedures to clarify its application. Those interpretations, policies and procedures must conform to the intent and purpose of the code — the official interprets; the official does not rewrite.",
+  "citation": "2021 IFC §104.2",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-142",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "Codes, standards, and legal foundations",
+  "stem": "A warehouse owner wants to convert part of the building into a day care. Under Section 102.3, a change of use or occupancy of an existing structure:",
+  "options": [
+   "Requires no approval if the building's construction type does not change",
+   "Is permitted automatically where the new use is on a lower floor",
+   "Shall not be made unless the change is approved by the fire code official and the structure is made to comply with the requirements for the new use or occupancy",
+   "Only requires a new business license"
+  ],
+  "answerIndex": 2,
+  "explanation": "A change of use or occupancy is one of the highest-risk moments in an existing building: the new use can carry a completely different hazard and occupant profile. Section 102.3 therefore bars the change unless it is approved and the structure is brought into compliance with the requirements for the new use or occupancy.",
+  "citation": "2021 IFC §102.3",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-143",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "Codes, standards, and legal foundations",
+  "stem": "A permit is issued for tenant improvement work, but the contractor never starts. Under Section 105.5, the permit becomes invalid where the work authorized is not commenced within:",
+  "options": [
+   "60 days after issuance",
+   "90 days after issuance",
+   "One year after issuance",
+   "180 days after issuance"
+  ],
+  "answerIndex": 3,
+  "explanation": "Permits are not open-ended. Section 105.5 makes a permit invalid if the authorized work is not commenced within 180 days after issuance, or if the work is suspended or abandoned for 180 days after it commences — in each case the official may grant written extensions for justifiable cause.",
+  "citation": "2021 IBC §105.5",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-144",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "Codes, standards, and legal foundations",
+  "stem": "A stop work order has been served on a framing crew, but the crew keeps working the next morning on parts of the job the order does not cover. Under Section 113.3:",
+  "options": [
+   "Any person who continues any work after a stop work order has been served — except the work directed to be performed to remove a violation or unsafe condition — is liable to a fine as provided by law",
+   "Work may continue on unaffected areas without restriction",
+   "The order expires automatically after 24 hours",
+   "Only the property owner, never the crew, can be cited"
+  ],
+  "answerIndex": 0,
+  "explanation": "Section 113.3 makes continuance unlawful: once a stop work order is served, no work covered by it may proceed, and the only work permitted is the work the official directs to remove the violation or unsafe condition. Continuing other work after service exposes the person to the fine the law provides.",
+  "citation": "2021 IFC §113.3",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-145",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "The inspector's role, preparation, and conduct",
+  "stem": "At the start of an inspection, before beginning the walkthrough, the inspector's first professional step at the door is to:",
+  "options": [
+   "Begin photographing the premises immediately",
+   "Present official identification and state the purpose of the inspection to the owner or occupant in charge",
+   "Ask the occupant to leave the area being inspected",
+   "Issue the notice of violation for anything visible from the entrance"
+  ],
+  "answerIndex": 1,
+  "explanation": "Sound inspection procedure starts with identification and purpose: the inspector presents credentials, explains why the inspection is being conducted, and establishes who is in charge on the occupant's side. That opening sets the professional tone for everything that follows and protects the inspection legally and practically.",
+  "citation": "IFSTA, Fire Inspection and Code Enforcement, 9th ed. (inspection procedures — identification and purpose)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-146",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "The inspector's role, preparation, and conduct",
+  "stem": "Which statement correctly distinguishes a pre-incident plan from a fire inspection?",
+  "options": [
+   "A pre-incident plan is written by the property owner; an inspection is performed only by the fire chief",
+   "A pre-incident plan replaces the need for inspections in sprinklered buildings",
+   "A pre-incident plan gathers tactical information responders will use during an emergency at that property; an inspection verifies compliance with the fire code and drives correction of violations",
+   "They are the same document under two names"
+  ],
+  "answerIndex": 2,
+  "explanation": "The two activities visit the same buildings for different purposes. The inspection is a compliance activity — find violations, document them, and get them corrected. The pre-incident plan is an operations activity — record the building's layout, hazards, water supply and access so crews can fight a fire there effectively. Findings from one routinely feed the other, but neither substitutes for the other.",
+  "citation": "IFSTA, Fire Inspection and Code Enforcement, 9th ed. (pre-incident planning vs. inspection)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-147",
+  "cert": "fi2",
+  "domain": "General Inspection Administration",
+  "subsection": "The inspector's role, preparation, and conduct",
+  "stem": "Why must an inspection report be completed accurately and filed promptly after the inspection?",
+  "options": [
+   "Filing deadlines are set by the report software vendor",
+   "A late report automatically voids any violation found",
+   "The report is only an internal memory aid for the inspector",
+   "It is a legal record of the inspection that can be subpoenaed and relied on in enforcement proceedings, and it drives the reinspection that verifies correction"
+  ],
+  "answerIndex": 3,
+  "explanation": "The inspection report is the durable product of the inspection: it documents conditions found, violations cited and the compliance timeline, it schedules and supports the reinspection, and it can be subpoenaed and used in court. An inaccurate or late report weakens enforcement and leaves the correction loop open.",
+  "citation": "IFSTA, Fire Inspection and Code Enforcement, 9th ed. (inspection documentation and records)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-148",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Automatic sprinkler and standpipe systems",
+  "stem": "Where an automatic sprinkler system is installed in accordance with Section 903.3.1.1, the design and installation standard the system must meet is:",
+  "options": [
+   "NFPA 13",
+   "NFPA 13R",
+   "NFPA 13D",
+   "NFPA 25"
+  ],
+  "answerIndex": 0,
+  "explanation": "Section 903.3.1.1 is the general rule: sprinkler systems required or provided under the code are designed and installed in accordance with NFPA 13. The 13R and 13D standards are narrower residential routes the code allows only in the specific occupancies Sections 903.3.1.2 and 903.3.1.3 name; NFPA 25 governs inspection, testing and maintenance of an installed system, not its design.",
+  "citation": "2021 IFC §903.3.1.1",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-149",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Automatic sprinkler and standpipe systems",
+  "stem": "An automatic sprinkler system installed in accordance with NFPA 13R is permitted by Section 903.3.1.2 in buildings of which occupancy group?",
+  "options": [
+   "Group A",
+   "Group R",
+   "Group H",
+   "Group S"
+  ],
+  "answerIndex": 1,
+  "explanation": "NFPA 13R is the residential sprinkler standard, and Section 903.3.1.2 allows it in Group R occupancies within the height and story limits the section states. It is a life-safety-oriented system tuned to residential occupancies — it is never a substitute for NFPA 13 in assembly, hazardous or storage occupancies.",
+  "citation": "2021 IFC §903.3.1.2",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-150",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Automatic sprinkler and standpipe systems",
+  "stem": "Section 903.3.1.3 permits an automatic sprinkler system installed in accordance with NFPA 13D in:",
+  "options": [
+   "High-rise residential buildings",
+   "Group R-1 hotels of any height",
+   "One- and two-family dwellings and townhouses, and Group R-3 and R-4 occupancies within the section's limits",
+   "Dormitories classified as Group R-2"
+  ],
+  "answerIndex": 2,
+  "explanation": "NFPA 13D is the dwelling standard: Section 903.3.1.3 allows it in one- and two-family dwellings and townhouses, and in the small residential care settings the section names. Larger and taller residential occupancies step up to NFPA 13R or full NFPA 13 protection.",
+  "citation": "2021 IFC §903.3.1.3",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-151",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Automatic sprinkler and standpipe systems",
+  "stem": "A Class II standpipe system is designed to provide:",
+  "options": [
+   "2½-inch hose connections for fire department use only",
+   "A standpipe riser with no hose connections",
+   "Garden-hose reels for untrained occupants",
+   "1½-inch hose stations for use by trained personnel or the fire department during initial response"
+  ],
+  "answerIndex": 3,
+  "explanation": "Class II systems provide 1½-inch hose stations so trained personnel — building staff with training, or the fire department — can attack a fire during the initial response. Class I is the 2½-inch fire-department-only system; Class III combines both.",
+  "citation": "2021 IFC §905.2 (Class II standpipe systems)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-152",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Automatic sprinkler and standpipe systems",
+  "stem": "A Class III standpipe system provides:",
+  "options": [
+   "Both Class I and Class II hose connections — 2½-inch connections for the fire department and 1½-inch hose stations for trained personnel",
+   "Only 1½-inch hose stations",
+   "Only 2½-inch hose connections",
+   "Hose connections on the exterior of the building only"
+  ],
+  "answerIndex": 0,
+  "explanation": "Class III is the combination system: it provides both the Class I 2½-inch fire department connections and the Class II 1½-inch hose stations, serving heavy fire department streams and trained-personnel first response from the same riser.",
+  "citation": "2021 IFC §905.2 (Class III standpipe systems)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-153",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Fire apparatus access, water supply, and premises identification",
+  "stem": "Where a portion of a building constructed after the code's adoption is more than ______ from a hydrant on a fire apparatus access road, measured by an approved route around the exterior of the building, on-site fire hydrants and mains must be provided.",
+  "options": [
+   "200 feet",
+   "400 feet",
+   "300 feet",
+   "600 feet"
+  ],
+  "answerIndex": 1,
+  "explanation": "Section 507.5.1 draws the line at 400 feet: once any portion of the facility is more than 400 feet from a hydrant on an apparatus access road — measured around the building, the way hose actually lays — the development must provide its own hydrants and mains. (A longer distance is allowed for small residential occupancies and fully sprinklered buildings under the section's exceptions.)",
+  "citation": "2021 IFC §507.5.1",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-154",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Fire apparatus access, water supply, and premises identification",
+  "stem": "A dead-end fire apparatus access road in excess of ______ in length must be provided with an approved area for turning fire apparatus around.",
+  "options": [
+   "100 feet",
+   "200 feet",
+   "150 feet",
+   "300 feet"
+  ],
+  "answerIndex": 2,
+  "explanation": "Dead ends trap apparatus. Section 503.2.5 requires an approved turnaround — sized and configured under Appendix D's table — wherever a dead-end access road runs more than 150 feet, so an engine is never forced to back out a long lane under emergency conditions.",
+  "citation": "2021 IFC §503.2.5",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-155",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Fire apparatus access, water supply, and premises identification",
+  "stem": "Where fire apparatus access roads are required, Section 503.3 requires them to be marked:",
+  "options": [
+   "Only where the fire code official has received a complaint",
+   "With paint supplied by the fire department",
+   "Marking is optional for roads wider than 26 feet",
+   "With approved signs or other approved notices or markings, kept visible so the access road is identifiable and kept clear"
+  ],
+  "answerIndex": 3,
+  "explanation": "An access road nobody can identify gets parked on. Section 503.3 requires required apparatus access roads to be marked with approved signs or other approved notices or markings — the familiar fire-lane signage and curb treatment — so the route stays recognizable and enforceable.",
+  "citation": "2021 IFC §503.3",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-156",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Fire extinguishers and fire alarm systems",
+  "stem": "Portable fire extinguishers must be selected, installed and maintained in accordance with:",
+  "options": [
+   "NFPA 10 and Section 906",
+   "NFPA 13 and Section 903",
+   "The extinguisher manufacturer's marketing materials",
+   "Local custom, with no referenced standard"
+  ],
+  "answerIndex": 0,
+  "explanation": "Section 906.2 sends extinguisher selection, installation and maintenance to NFPA 10, the standard for portable fire extinguishers, together with the fire code's own Section 906 requirements on placement, size and travel distance. The inspector cites both: the code for where and how many, NFPA 10 for condition and servicing.",
+  "citation": "2021 IFC §906.2",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-157",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Fire extinguishers and fire alarm systems",
+  "stem": "Single- and multiple-station smoke alarms are required by Section 907.2.11 in which occupancies?",
+  "options": [
+   "All occupancies without exception",
+   "Group R-1, R-2, R-3 and R-4 occupancies and Group I-1 occupancies, in the sleeping areas the section specifies",
+   "Only unsprinklered Group B occupancies",
+   "Only in buildings over three stories"
+  ],
+  "answerIndex": 1,
+  "explanation": "Smoke alarms are the residential early-warning layer: Section 907.2.11 requires single- and multiple-station smoke alarms in the residential and residential-care occupancies — Groups R-1, R-2, R-3 and R-4, and Group I-1 — where people sleep, separate from any building fire alarm system.",
+  "citation": "2021 IFC §907.2.11",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-158",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Fire extinguishers and fire alarm systems",
+  "stem": "Within a dwelling unit, smoke alarms must be installed in all of the following locations EXCEPT:",
+  "options": [
+   "Inside each bedroom",
+   "Outside each separate sleeping area, in the immediate vicinity of the bedrooms",
+   "Inside the kitchen, directly above the range",
+   "On each additional story of the dwelling, including basements"
+  ],
+  "answerIndex": 2,
+  "explanation": "Section 907.2.11.2 fixes the locations: inside each bedroom, outside each separate sleeping area in the immediate vicinity of the bedrooms, and on each additional story including basements. Kitchens are deliberately not on the list — an alarm directly over a range would nuisance-alarm until the occupant disabled it, defeating the system.",
+  "citation": "2021 IFC §907.2.11.2",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-159",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Means of egress — occupant load, exits, and arrangement",
+  "stem": "Under Section 1005.3, the capacity of means of egress components is computed using capacity factors of:",
+  "options": [
+   "0.2 inch per occupant for stairways and 0.3 inch per occupant for other components",
+   "0.5 inch per occupant for all components",
+   "1 inch per occupant for all components",
+   "0.3 inch per occupant for stairways and 0.2 inch per occupant for other egress components"
+  ],
+  "answerIndex": 3,
+  "explanation": "Stairs move people more slowly than level components, so the code charges them more width per person: 0.3 inch per occupant for stairways and 0.2 inch per occupant for other egress components, before the exceptions for sprinklered buildings with emergency voice systems are considered. Multiply the occupant load by the factor and you have the required width.",
+  "citation": "2021 IBC §1005.3",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-160",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Means of egress — occupant load, exits, and arrangement",
+  "stem": "The minimum clear width of a door opening in a means of egress, measured between the face of the door open 90 degrees and the stop, is:",
+  "options": [
+   "32 inches",
+   "28 inches",
+   "30 inches",
+   "36 inches"
+  ],
+  "answerIndex": 0,
+  "explanation": "Thirty-two inches of clear width is the floor for egress doors — enough for a person in a wheelchair to pass and for occupants to flow without catching. (The door leaf itself is usually wider; the 32 inches is measured clear, with the door open at 90 degrees.)",
+  "citation": "2021 IBC §1010.1.1",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-161",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Means of egress — occupant load, exits, and arrangement",
+  "stem": "Under Section 1010.1.2.1, side-hinged swinging egress doors must swing in the direction of egress travel where:",
+  "options": [
+   "The building is sprinklered",
+   "The door serves a room or area with an occupant load of 50 or more, or a Group H occupancy",
+   "The door is equipped with a closer",
+   "The occupant load of the room is 10 or fewer"
+  ],
+  "answerIndex": 1,
+  "explanation": "A crowd pushing against a door that swings toward them can pin it shut. Section 1010.1.2.1 therefore requires doors to swing with the flow of egress travel where the room or area's occupant load is 50 or more, and in Group H occupancies regardless of load.",
+  "citation": "2021 IBC §1010.1.2.1",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-162",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Means of egress — occupant load, exits, and arrangement",
+  "stem": "Panic hardware is required on doors equipped with a panic latch where the door serves:",
+  "options": [
+   "Any room with an occupant load over 10",
+   "Only Group H occupancies",
+   "A Group A or E occupancy with an occupant load of 50 or more",
+   "Storage rooms in Group S occupancies"
+  ],
+  "answerIndex": 2,
+  "explanation": "Panic hardware lets a pressing crowd open the door by body pressure on the bar instead of fumbling for a knob or lever. Section 1010.1.10 requires it on doors with panic latches serving Group A and Group E occupancies with occupant loads of 50 or more — the assembly and school settings where crowd pressure at doors is the design case.",
+  "citation": "2021 IBC §1010.1.10",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-163",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Means of egress — occupant load, exits, and arrangement",
+  "stem": "For a stairway in a means of egress, Section 1011.5.2 sets the maximum riser height and minimum tread depth at:",
+  "options": [
+   "8 inches maximum riser; 10 inches minimum tread",
+   "7¾ inches maximum riser; 10 inches minimum tread",
+   "6 inches maximum riser; 12 inches minimum tread",
+   "7 inches maximum riser; 11 inches minimum tread"
+  ],
+  "answerIndex": 3,
+  "explanation": "The 7-and-11 geometry is the code's standard stair: a maximum 7-inch riser height and a minimum 11-inch tread depth keep the stride natural and the misstep rate low for a descending crowd, including occupants who cannot see their feet in smoke or a press of people.",
+  "citation": "2021 IBC §1011.5.2",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-164",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Means of egress — occupant load, exits, and arrangement",
+  "stem": "Under Section 1013.1, exits and exit access doors must be marked by:",
+  "options": [
+   "Approved exit signs, visible from any direction of egress travel, where the exit or the path to it is not immediately visible to occupants",
+   "Painted arrows on the floor",
+   "Signs only where the occupant load exceeds 500",
+   "The building directory in the lobby"
+  ],
+  "answerIndex": 0,
+  "explanation": "Occupants under stress follow signs, not memory. Section 1013.1 requires approved exit signs at exits and exit access doors wherever the exit or the path of egress travel away from it is not immediately visible — and the signs must be placed so no point in the exit access is more than the listed view distance from the nearest visible sign.",
+  "citation": "2021 IBC §1013.1",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-165",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Means of egress — occupant load, exits, and arrangement",
+  "stem": "The emergency power system for means of egress illumination must be capable of supplying the illumination for not less than:",
+  "options": [
+   "30 minutes",
+   "90 minutes",
+   "60 minutes",
+   "4 hours"
+  ],
+  "answerIndex": 1,
+  "explanation": "Ninety minutes is the code's endurance figure for emergency illumination: the emergency power system must be able to carry egress lighting for at least 90 minutes without refueling or recharging, long enough to complete evacuation and initial fire department operations in most buildings.",
+  "citation": "2021 IFC §1008.3",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-166",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Means of egress — occupant load, exits, and arrangement",
+  "stem": "An interior exit stairway enclosure must have a fire-resistance rating of not less than:",
+  "options": [
+   "1 hour in all cases",
+   "2 hours in all cases",
+   "2 hours where the stair connects four or more stories, and 1 hour where it connects fewer than four stories",
+   "No rating where the building is sprinklered"
+  ],
+  "answerIndex": 2,
+  "explanation": "The stair enclosure is the protected spine of the evacuation, and its rating scales with how much of the building depends on it: Section 1023.2 requires 2-hour enclosures where the stairway connects four or more stories, and 1 hour where it connects fewer. Sprinklers do not erase the enclosure requirement.",
+  "citation": "2021 IBC §1023.2",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-167",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Means of egress — occupant load, exits, and arrangement",
+  "stem": "Under Section 1028.1, exits must discharge directly to:",
+  "options": [
+   "The building's parking lot in all cases",
+   "An adjoining tenant space",
+   "The loading dock",
+   "A public way, or to a yard, court or open space of the required width and size that provides access to a public way"
+  ],
+  "answerIndex": 3,
+  "explanation": "Egress is not complete at the door leaf. Section 1028.1 requires the exit discharge to lead directly to a public way — or to a yard, court or open space big enough, and arranged, to get occupants to one — so people who have escaped the building are not trapped against its walls.",
+  "citation": "2021 IBC §1028.1",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-168",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Means of egress — occupant load, exits, and arrangement",
+  "stem": "What is the maximum exit access travel distance for a Group M occupancy in a building NOT equipped throughout with an automatic sprinkler system?",
+  "options": [
+   "200 feet",
+   "150 feet",
+   "250 feet",
+   "300 feet"
+  ],
+  "answerIndex": 0,
+  "explanation": "Table 1017.2 sets Group M travel distance at 200 feet in an unsprinklered building and 250 feet where the building is sprinklered throughout. Mercantile floors combine high fuel loads with occupants who do not know the exits, which is why the unsprinklered figure stays at the general 200-foot line.",
+  "citation": "2021 IFC/IBC Table 1017.2",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-169",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Interior finish, open burning, and impaired systems",
+  "stem": "A Class C interior wall and ceiling finish has a flame spread index of:",
+  "options": [
+   "0–25",
+   "76–200",
+   "26–75",
+   "201–500"
+  ],
+  "answerIndex": 1,
+  "explanation": "Section 803.1.2 grades finishes by flame spread index: Class A is 0–25, Class B is 26–75, and Class C is 76–200 — each class also carrying a smoke-developed index limit of 450. The class a space requires depends on the occupancy and where in the egress path the finish sits.",
+  "citation": "2021 IFC §803.1.2",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-170",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Interior finish, open burning, and impaired systems",
+  "stem": "Class A, B and C interior finishes are each limited to a smoke-developed index of not more than:",
+  "options": [
+   "150",
+   "300",
+   "450",
+   "600"
+  ],
+  "answerIndex": 2,
+  "explanation": "Flame spread is only half the finish hazard; smoke production is the other half. Section 803.1.2 caps the smoke-developed index at 450 for all three finish classes, so a material cannot qualify as Class A on flame spread while pouring out smoke.",
+  "citation": "2021 IFC §803.1.2",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-171",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Fire extinguishers and fire alarm systems",
+  "stem": "Fire department connections must be located:",
+  "options": [
+   "Inside the building's electrical room",
+   "Wherever the installing contractor finds convenient",
+   "Only on the roof of buildings over three stories",
+   "On the street side of the building, fully visible and recognizable from the street or nearest point of fire department vehicle access"
+  ],
+  "answerIndex": 3,
+  "explanation": "The FDC is useless if the engine company cannot find it in the dark and smoke. Section 912.2 requires fire department connections to sit on the street side of the building, fully visible and recognizable from the street or the nearest point of apparatus access, so crews can connect without searching.",
+  "citation": "2021 IFC §912.2",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-172",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Interior finish, open burning, and impaired systems",
+  "stem": "Under Section 901.6, who is responsible for the inspection, testing and maintenance of fire protection and life safety systems, and to what standard must it be done?",
+  "options": [
+   "The owner is responsible, and systems must be inspected, tested and maintained in accordance with the referenced standards and the fire code",
+   "The fire department performs all testing at no charge",
+   "The installing contractor remains responsible for the life of the system",
+   "No testing is required after final acceptance"
+  ],
+  "answerIndex": 0,
+  "explanation": "Acceptance is the beginning, not the end, of a system's life. Section 901.6 makes the owner responsible for inspecting, testing and maintaining fire protection and life safety systems in accordance with the referenced standards (NFPA 25 for sprinklers, NFPA 72 for alarms, and so on) — the inspector's recurring job is verifying that this maintenance actually happened and is documented.",
+  "citation": "2021 IFC §901.6",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-173",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "General Provisions for Fire Safety",
+  "stem": "In Group E occupancies, emergency evacuation drills must be conducted:",
+  "options": [
+   "Quarterly",
+   "Monthly",
+   "Semiannually",
+   "Only once, at the start of the school year"
+  ],
+  "answerIndex": 1,
+  "explanation": "Schools drill often because their occupants are children who must learn the routine until it is automatic. Table 405.2 sets the Group E frequency at monthly — the most frequent drill schedule in the table, matched to the vulnerability of the occupants.",
+  "citation": "2021 IFC Table 405.2 (emergency evacuation drill frequencies)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-174",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "General Provisions for Fire Safety",
+  "stem": "Fire safety and evacuation plans must be reviewed and updated:",
+  "options": [
+   "Every five years",
+   "Only after a fire occurs in the building",
+   "Annually, and as necessitated by changes in staff assignments, occupancy or the building's physical arrangement",
+   "Review is optional once the plan is approved"
+  ],
+  "answerIndex": 2,
+  "explanation": "A plan written for last year's staff and floor plan fails this year's occupants. Section 404.4 requires fire safety and evacuation plans to be reviewed or updated annually, and whenever the people, the occupancy or the building arrangement the plan depends on changes.",
+  "citation": "2021 IFC §404.4",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-175",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Means of egress — occupant load, exits, and arrangement",
+  "stem": "Dead-end corridors are limited to a maximum length of:",
+  "options": [
+   "50 feet in all occupancies",
+   "75 feet where the corridor is sprinklered",
+   "No limit applies to dead-end corridors",
+   "20 feet, except where the code's exceptions allow up to 50 feet in specified sprinklered occupancies"
+  ],
+  "answerIndex": 3,
+  "explanation": "A dead end is an egress trap: an occupant who enters it in smoke must retrace every step. Section 1020.4 caps dead-end corridors at 20 feet, with exceptions permitting up to 50 feet in certain occupancies where the building is sprinklered throughout.",
+  "citation": "2021 IBC §1020.4",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-176",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Means of egress — occupant load, exits, and arrangement",
+  "stem": "Guards along open-sided walking surfaces must be not less than ______ in height.",
+  "options": [
+   "42 inches",
+   "36 inches",
+   "38 inches",
+   "48 inches"
+  ],
+  "answerIndex": 0,
+  "explanation": "Section 1015.2 sets guard height at not less than 42 inches, measured vertically from the walking surface or the line connecting the tread nosings. The height is set above an average adult's center of gravity so a person stumbling against the guard tips back onto the walking surface, not over it.",
+  "citation": "2021 IBC §1015.2",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-177",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Means of egress — occupant load, exits, and arrangement",
+  "stem": "Handrails must be installed at a height of not less than ______ and not more than ______ above the stair nosings.",
+  "options": [
+   "30 inches; 34 inches",
+   "34 inches; 38 inches",
+   "36 inches; 42 inches",
+   "28 inches; 40 inches"
+  ],
+  "answerIndex": 1,
+  "explanation": "Section 1014.2 fixes the graspable band: handrails sit not less than 34 inches and not more than 38 inches above the stair nosings, uniformly for the run of the stair, so a descending occupant's hand finds the rail at the same height at every step.",
+  "citation": "2021 IBC §1014.2",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-178",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Automatic sprinkler and standpipe systems",
+  "stem": "An automatic sprinkler system is required throughout a Group A-3 fire area where the fire area exceeds ______ or the occupant load of the fire area is ______ or more.",
+  "options": [
+   "5,000 square feet; 100",
+   "9,000 square feet; 200",
+   "12,000 square feet; 300",
+   "20,000 square feet; 500"
+  ],
+  "answerIndex": 2,
+  "explanation": "Section 903.2.1.3 sets the A-3 triggers at a fire area over 12,000 square feet or an occupant load of 300 or more (the section also reaches A-3 areas on floors other than the level of exit discharge and areas used as exhibition/display). Assembly occupancies concentrate people; the thresholds bring suppression in before the crowd and the fire area both get large.",
+  "citation": "2021 IFC §903.2.1.3",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-179",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Fire extinguishers and fire alarm systems",
+  "stem": "A manual fire alarm system is required in Group B occupancies where:",
+  "options": [
+   "Any Group B building exceeds two stories",
+   "The occupant load of any single room exceeds 30",
+   "The building contains an atrium",
+   "The combined occupant load of all floors is 500 or more, or the occupant load is more than 100 persons above or below the lowest level of exit discharge"
+  ],
+  "answerIndex": 3,
+  "explanation": "Section 907.2.2 ties the Group B alarm trigger to scale and vertical separation: a combined occupant load of 500 or more on all floors, or more than 100 people working above or below the lowest level of exit discharge — the point where word of mouth stops being a credible warning system.",
+  "citation": "2021 IFC §907.2.2",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-180",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Fire extinguishers and fire alarm systems",
+  "stem": "In a building with an occupied floor located more than 75 feet above the lowest level of fire department vehicle access, Section 907.2.13 requires:",
+  "options": [
+   "Automatic smoke detection, fire alarm and an emergency voice/alarm communication system, as the section specifies",
+   "No systems beyond portable extinguishers",
+   "A manual alarm system only",
+   "Smoke alarms in each tenant space only"
+  ],
+  "answerIndex": 0,
+  "explanation": "Height defeats both evacuation speed and fire department access, so Section 907.2.13 layers the protection for high-rise buildings: automatic smoke detection, a fire alarm system and an emergency voice/alarm communication system, so occupants can be directed floor by floor instead of all at once.",
+  "citation": "2021 IFC §907.2.13",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-181",
+  "cert": "fi2",
+  "domain": "General Provisions for Fire Safety",
+  "subsection": "Means of egress — occupant load, exits, and arrangement",
+  "stem": "Areas of refuge are NOT required where:",
+  "options": [
+   "The building has an elevator",
+   "The building is equipped throughout with an automatic sprinkler system installed in accordance with Section 903.3.1.1 or 903.3.1.2",
+   "The occupant load is under 50",
+   "The building is of Type II construction"
+  ],
+  "answerIndex": 1,
+  "explanation": "Areas of refuge give occupants who cannot use stairs a protected place to wait for assisted rescue. Section 1009.6 excepts buildings sprinklered throughout under Section 903.3.1.1 or 903.3.1.2: with full suppression controlling the fire, the code accepts the sprinklered floor itself in place of a separate refuge enclosure.",
+  "citation": "2021 IBC §1009.6",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-182",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Occupancy classification",
+  "stem": "Institutional Group I-1 occupancy includes buildings where more than five persons are cared for on a 24-hour basis who:",
+  "options": [
+   "Are incapable of self-preservation and receive medical care",
+   "Are held under restraint or security",
+   "Live in a supervised residential environment that provides personal care services, and are capable of self-preservation",
+   "Receive outpatient treatment only"
+  ],
+  "answerIndex": 2,
+  "explanation": "Group I-1 is the supervised residential care classification: more than five people living in a supervised environment receiving personal care services on a 24-hour basis — assisted living is the everyday example — where the occupants are capable of self-preservation. Incapable occupants receiving care move the building to I-2; restraint moves it to I-3.",
+  "citation": "2021 IBC §308.2",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-183",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Occupancy classification",
+  "stem": "Group H-1 occupancies are those presenting a:",
+  "options": [
+   "Deflagration hazard only",
+   "Health hazard only",
+   "Moderate physical hazard",
+   "Detonation hazard — materials such as explosives that pose a detonation risk"
+  ],
+  "answerIndex": 3,
+  "explanation": "The H groups grade physical hazard severity. H-1 sits at the top: occupancies presenting a detonation hazard, built around materials such as explosives. H-2 covers deflagration and accelerated-burning hazards, H-3 readily combustible and flammable materials, H-4 health hazards, and H-5 semiconductor fabrication with hazardous production materials.",
+  "citation": "2021 IBC §307.3",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-184",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Occupancy classification",
+  "stem": "A residential care home houses 12 persons, excluding staff, who reside on a 24-hour basis in a supervised residential environment and receive personal care services. The home is classified as:",
+  "options": [
+   "Group R-4",
+   "Group I-1",
+   "Group R-2",
+   "Group I-2"
+  ],
+  "answerIndex": 0,
+  "explanation": "Group R-4 is the small residential care class: more than five but not more than 16 persons, excluding staff, residing on a 24-hour basis in a supervised residential environment receiving personal care services. Above 16 residents the same model steps up to Group I-1; occupants incapable of self-preservation move it toward the I-2 line.",
+  "citation": "2021 IBC §310.5",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-185",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Occupancy classification",
+  "stem": "Group R-2 occupancy applies to residential buildings containing sleeping units or more than two dwelling units where the occupants are:",
+  "options": [
+   "Primarily transient, staying 30 days or fewer",
+   "More permanent in nature — apartment houses, dormitories and similar residential buildings",
+   "Receiving 24-hour medical care",
+   "Children in a day care setting"
+  ],
+  "answerIndex": 1,
+  "explanation": "The R groups divide on transiency and care. R-2 is the permanent residential class — apartment houses, dormitories, fraternities and similar buildings where people live rather than visit. Transient lodging is R-1; care settings move to R-4 or the I groups depending on capability and numbers.",
+  "citation": "2021 IBC §310.3",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-186",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Occupancy classification",
+  "stem": "An indoor ice arena with spectator seating, used for viewing indoor sporting events and activities, is classified as:",
+  "options": [
+   "Group A-3",
+   "Group A-5",
+   "Group A-4",
+   "Group B"
+  ],
+  "answerIndex": 2,
+  "explanation": "Group A-4 covers assembly intended for viewing indoor sporting events and activities with spectator seating — arenas, pools and courts inside a building. The same sports use outdoors is A-5; worship, recreation and exhibition halls sit in A-3.",
+  "citation": "2021 IBC §303.5",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-187",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Occupancy classification",
+  "stem": "A private garage or carport serving a dwelling, and private workshops and storage buildings accessory to a residential occupancy, are classified as:",
+  "options": [
+   "Group S-2",
+   "Group R-3",
+   "Group B",
+   "Group U"
+  ],
+  "answerIndex": 3,
+  "explanation": "Group U is the utility and miscellaneous class: buildings and structures of an accessory character not classified in any specific occupancy — private garages and carports, sheds, stables, towers and similar structures. The classification is real, not a leftover: U occupancies still carry the code's general requirements for their construction and use.",
+  "citation": "2021 IBC §312.1",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-188",
+  "cert": "fi2",
+  "domain": "Occupancies",
+  "subsection": "Occupancy classification",
+  "stem": "Group A-5 occupancy applies to assembly uses intended for:",
+  "options": [
+   "Participation in or viewing of outdoor activities — such as amusement parks and sports stadiums",
+   "Worship and recreation",
+   "Viewing films and performing arts",
+   "Exhibiting and displaying"
+  ],
+  "answerIndex": 0,
+  "explanation": "A-5 is the outdoor assembly class: amusement parks, bleachers, grandstands and stadiums — places where the assembly happens outside the building envelope, which changes the egress and fire-protection picture the inspector evaluates.",
+  "citation": "2021 IBC §303.6",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-189",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Material-specific requirements",
+  "stem": "Temporary membrane structures and tents must not be located within ______ of property lines or buildings, except as the separation provision's exceptions allow.",
+  "options": [
+   "10 feet",
+   "20 feet",
+   "30 feet",
+   "50 feet"
+  ],
+  "answerIndex": 1,
+  "explanation": "Section 3103.8.2 sets the separation at 20 feet from property lines and buildings, so a fire in a tent — a membrane with essentially no fire resistance — does not immediately expose the permanent buildings around it, and apparatus can work the space between.",
+  "citation": "2021 IFC §3103.8.2",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-190",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Hazardous materials fundamentals",
+  "stem": "A liquid is a flammable liquid where its closed-cup flash point is:",
+  "options": [
+   "Below 140°F (60°C)",
+   "Below 73.4°F (22.8°C) in all cases",
+   "Below 100°F (38°C), with a vapor pressure not exceeding the definition's limit",
+   "Any temperature at which it produces vapor"
+  ],
+  "answerIndex": 2,
+  "explanation": "The flammable/combustible line is drawn at 100°F: a liquid with a closed-cup flash point below 100°F (and within the definition's vapor-pressure limit) is a flammable liquid, subdivided into Classes IA, IB and IC; at 100°F and above it is a combustible liquid, Classes II, IIIA and IIIB. Nearly every quantity limit in Chapter 50 and 57 keys off which side of that line the liquid falls.",
+  "citation": "2021 IFC §202 (definition of flammable liquid)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-191",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Hazardous materials fundamentals",
+  "stem": "A Class 2 oxidizer is an oxidizer that:",
+  "options": [
+   "Does not increase the burning rate of combustible materials",
+   "Can undergo an explosive reaction in its pure form",
+   "Is only a health hazard, with no fire effect",
+   "Causes a moderate increase in the burning rate of combustible materials with which it comes in contact"
+  ],
+  "answerIndex": 3,
+  "explanation": "The oxidizer classes grade how aggressively the material feeds a fire: Class 1 does not moderately increase burning rate, Class 2 causes a moderate increase, Class 3 a severe increase, and Class 4 can undergo an explosive reaction. The class drives the quantity limits and storage arrangements the inspector enforces.",
+  "citation": "2021 IFC §202 (oxidizer class definitions)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-192",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Hazardous materials fundamentals",
+  "stem": "A cryogenic fluid is a fluid having a boiling point lower than:",
+  "options": [
+   "−130°F (−90°C) at 14.7 psia",
+   "32°F (0°C) at 14.7 psia",
+   "−58°F (−50°C) at 14.7 psia",
+   "212°F (100°C) at 14.7 psia"
+  ],
+  "answerIndex": 0,
+  "explanation": "The cryogenic line is drawn deep: a fluid with a boiling point below −130°F at atmospheric pressure — liquid nitrogen, oxygen, argon and their kin. The extreme cold, the enormous liquid-to-gas expansion ratios and oxygen enrichment or displacement are the hazards Chapter 55 is built around.",
+  "citation": "2021 IFC §202 (definition of cryogenic fluid)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-193",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Material-specific requirements",
+  "stem": "LP-gas containers must be located:",
+  "options": [
+   "On roofs, to keep them away from occupants",
+   "Outside of buildings, except where the code expressly permits otherwise — and they must not be installed on roofs",
+   "In basements, where they are protected from weather",
+   "Anywhere the installer prefers, without restriction"
+  ],
+  "answerIndex": 1,
+  "explanation": "Section 6103.2 keeps LP-gas containers outside buildings (outside the exceptions the code states) and off roofs entirely: a leaking container must vent to open air, not into or onto the structure, and emergency access to the container's valves must never depend on entering the building it endangers.",
+  "citation": "2021 IFC §6103.2",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ },
+ {
+  "id": "fi2-194",
+  "cert": "fi2",
+  "domain": "Regulated Materials and Processes",
+  "subsection": "Hazardous materials fundamentals",
+  "stem": "A solid chemical has a reported oral LD50 of 300 milligrams per kilogram of body weight. For code purposes the material is categorized as:",
+  "options": [
+   "A highly toxic material",
+   "Not a toxic material of any category",
+   "A toxic material — its oral LD50 is more than 50 and not more than 500 mg/kg",
+   "A Class 3 oxidizer"
+  ],
+  "answerIndex": 2,
+  "explanation": "The toxic categories are dose lines: highly toxic tops out at an oral LD50 of 50 mg/kg; a material with an oral LD50 above 50 and up to 500 mg/kg is a toxic material. At 300 mg/kg this chemical sits squarely in the toxic band — regulated, but under the toxic limits rather than the far stricter highly toxic ones.",
+  "citation": "2021 IFC §202 (definitions of toxic and highly toxic materials)",
+  "flagged": false,
+  "reviewStatus": "eric-approved"
+ }
+]

@@ -1,0 +1,382 @@
+[
+ {
+  "id": "nims-001",
+  "cert": "nims",
+  "domain": "Area 1 — Fire Department Organization & Communication",
+  "subsection": null,
+  "stem": "Under the principle of unity of command, each firefighter:",
+  "options": [
+   "Reports to and receives assignments from one designated supervisor",
+   "Asking the company officer — the immediate supervisor who issued the assignment",
+   "Logged into the accountability system and given their assignment through the command structure — no freelancing",
+   "Receive and track resources in staging, report their status to command or operations, and release them only when an assignment is given"
+  ],
+  "answerIndex": 0,
+  "explanation": "Unity of command means one boss: each person reports to a single supervisor, which keeps assignments, accountability, and communications from colliding. A firefighter who takes tasks from several officers creates freelancing and breaks the accountability chain.",
+  "citation": "NFPA 1010 §6.1/§6.2 (general requirements; organization)",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "pin": "Deck card 1 · Group A · bank item ff1-001"
+ },
+ {
+  "id": "nims-002",
+  "cert": "nims",
+  "domain": "Area 1 — Fire Department Organization & Communication",
+  "subsection": null,
+  "stem": "The recommended span of control for a supervisor at an emergency incident is:",
+  "options": [
+   "75%.",
+   "Three to seven people, with five considered optimal",
+   "CEUs awarded under IACET standards, printed on each course's own page.",
+   "IS-100.C → IS-700.B → IS-200.C → IS-800.D."
+  ],
+  "answerIndex": 1,
+  "explanation": "Incident management doctrine sets span of control at three to seven subordinates, five being the working optimum. Beyond that, a supervisor cannot track locations, assignments, and air status — which is how firefighters get lost in the system.",
+  "citation": "NFPA 1010 §6.1 (incident management system fundamentals)",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "pin": "Deck card 2 · Group A · bank item ff1-002"
+ },
+ {
+  "id": "nims-003",
+  "cert": "nims",
+  "domain": "Area 1 — Fire Department Organization & Communication",
+  "subsection": null,
+  "stem": "Declaring \"emergency traffic\" on the radio means:",
+  "options": [
+   "Call for a personnel accountability report — each division or crew leader confirms every member of the crew is accounted for",
+   "A personnel accountability report for your crew — every member accounted for — and that your apparatus and equipment are back in service, or their status has been reported",
+   "All non-urgent transmissions stop so a priority safety message can be delivered and heard",
+   "A briefing covering current conditions, actions taken and under way, and resources committed and still needed — and the transfer is announced so all companies know who commands"
+  ],
+  "answerIndex": 2,
+  "explanation": "Emergency traffic is the fireground's right-of-way signal: it clears routine radio chatter so an urgent message — a mayday, an evacuation order, a collapse warning — is not stepped on or missed. Other traffic resumes when the priority message is acknowledged and the channel is released; until then, if it is not urgent, it waits.",
+  "citation": "NFPA 1010 §6.2 (emergency communications — emergency traffic)",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "pin": "Deck card 4 · Group A · bank item ff1-008"
+ },
+ {
+  "id": "nims-004",
+  "cert": "nims",
+  "domain": "Area 1 — Fire Department Organization & Communication",
+  "subsection": null,
+  "stem": "When command of an incident is transferred to an arriving senior officer, the outgoing commander must first provide:",
+  "options": [
+   "You — command transfers only when the incoming officer accepts it after the briefing; until then the original commander remains in command",
+   "Personal opinions about the property owner's cooperation",
+   "Unified command — the agency officers with jurisdiction set one set of objectives and one incident action plan together, while each agency keeps authority over its own personnel",
+   "A briefing covering current conditions, actions taken and under way, and resources committed and still needed — and the transfer is announced so all companies know who commands"
+  ],
+  "answerIndex": 3,
+  "explanation": "Transfer of command is a handoff of a moving incident: without the conditions-actions-needs picture, the incoming commander starts from zero while crews keep working on the old plan. The announcement matters as much as the briefing — companies must know whose orders govern and whose voice declares emergencies on the channel.",
+  "citation": "NFPA 1010 §6.1/§6.2 (incident management — transfer of command)",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "pin": "Deck card 6 · Group A · bank item ff1-012"
+ },
+ {
+  "id": "nims-005",
+  "cert": "nims",
+  "domain": "Area 1 — Incident Management & Acting Officer Basics",
+  "subsection": null,
+  "stem": "You are the acting officer on the first-arriving engine at a working house fire. A neighbor tells you the elderly resident is probably home — her car is in the driveway and the house is dark. Fire is showing from the kitchen and extending into the hallway, and the attached garage is threatened but not yet involved. With two crews available, your first assignments are:",
+  "options": [
+   "Transmit an arrival and size-up report, announce that you are assuming command, and begin assigning arriving crews",
+   "The first crew makes a primary search of the sleeping areas while the second crew stretches a line to the kitchen fire and cuts off the hallway extension",
+   "A personnel accountability report for your crew — every member accounted for — and that your apparatus and equipment are back in service, or their status has been reported",
+   "Receive and track resources in staging, report their status to command or operations, and release them only when an assignment is given"
+  ],
+  "answerIndex": 1,
+  "explanation": "The priorities assign the crews: with a resident unaccounted for, life safety takes the first crew — the search cannot wait for knockdown, because the survivable window inside is measured in minutes. The extending fire is the stabilization problem, so the second crew's line goes on the fire and cuts off the hallway, which also protects the search already underway. The garage is property conservation — real work, but third in order; it gets a crew when the first two priorities are staffed, not before.",
+  "citation": "NFPA 1010 §7.3 (incident priorities)",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "pin": "Deck card 9 · Group A · bank item ff2-003"
+ },
+ {
+  "id": "nims-006",
+  "cert": "nims",
+  "domain": "Area 1 — Incident Management & Acting Officer Basics",
+  "subsection": null,
+  "stem": "You are the acting officer of a two-person crew, and two mutual-aid engines with no officers are arriving at a growing incident that has exceeded what you can supervise directly. The correct move is to:",
+  "options": [
+   "You — command transfers only when the incoming officer accepts it after the briefing; until then the original commander remains in command",
+   "Call for a personnel accountability report — each division or crew leader confirms every member of the crew is accounted for",
+   "Request the command help and resources the incident needs, and organize crews into divisions or groups with designated leaders to restore a workable span of control",
+   "Asking the company officer — the immediate supervisor who issued the assignment"
+  ],
+  "answerIndex": 2,
+  "explanation": "Span of control — three to seven subordinates, five optimal — is a hard supervisory limit, not a preference. When an incident outgrows it, the fix is structure (divisions and groups with leaders) and an early request for the resources the incident actually needs.",
+  "citation": "NFPA 1010 §7.3 (span of control and incident organization)",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "pin": "Deck card 10 · Group A · bank item ff2-004"
+ },
+ {
+  "id": "nims-007",
+  "cert": "nims",
+  "domain": "Area 1 — Incident Management & Acting Officer Basics",
+  "subsection": null,
+  "stem": "Fire, law enforcement, and EMS all have lawful responsibilities at a major highway incident, and no single agency chief can direct the others. The command arrangement that fits this situation is:",
+  "options": [
+   "A briefing covering current conditions, actions taken and under way, and resources committed and still needed — and the transfer is announced so all companies know who commands",
+   "Receive and track resources in staging, report their status to command or operations, and release them only when an assignment is given",
+   "Logged into the accountability system and given their assignment through the command structure — no freelancing",
+   "Unified command — the agency officers with jurisdiction set one set of objectives and one incident action plan together, while each agency keeps authority over its own personnel"
+  ],
+  "answerIndex": 3,
+  "explanation": "Unified command exists for multi-jurisdiction incidents: one objectives set and one plan, built jointly, with each agency retaining its own authority. A single commander cannot lawfully direct other agencies, separate command posts produce competing objectives, and rotating command destroys continuity.",
+  "citation": "NFPA 1010 §7.3 (unified command)",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "pin": "Deck card 13 · Group A · bank item ff2-051"
+ },
+ {
+  "id": "nims-008",
+  "cert": "nims",
+  "domain": "Area 1 — Incident Management & Acting Officer Basics",
+  "subsection": null,
+  "stem": "Resources are accumulating at a highway incident faster than command can assign them. The staging area manager's job is to:",
+  "options": [
+   "Receive and track resources in staging, report their status to command or operations, and release them only when an assignment is given",
+   "Logged into the accountability system and given their assignment through the command structure — no freelancing",
+   "Call for a personnel accountability report — each division or crew leader confirms every member of the crew is accounted for",
+   "Unified command — the agency officers with jurisdiction set one set of objectives and one incident action plan together, while each agency keeps authority over its own personnel"
+  ],
+  "answerIndex": 0,
+  "explanation": "Staging is controlled inventory: resources are checked in, tracked, and released only on assignment through the command structure. Self-assignment by request order is freelancing with extra steps, and releasing or inspecting units is not the staging function.",
+  "citation": "NFPA 1010 §7.3 (staging and resource management)",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "pin": "Deck card 14 · Group A · bank item ff2-052"
+ },
+ {
+  "id": "nims-009",
+  "cert": "nims",
+  "domain": "Area 1 — Incident Management & Acting Officer Basics",
+  "subsection": null,
+  "stem": "Interior crews have just exited the building after a major strategy change from offensive to defensive operations. The incident commander's correct accountability action is to:",
+  "options": [
+   "A personnel accountability report for your crew — every member accounted for — and that your apparatus and equipment are back in service, or their status has been reported",
+   "Call for a personnel accountability report — each division or crew leader confirms every member of the crew is accounted for",
+   "The incident commander knows who is on scene, where they are assigned, and can verify everyone is out when conditions change",
+   "Logged into the accountability system and given their assignment through the command structure — no freelancing"
+  ],
+  "answerIndex": 1,
+  "explanation": "A personnel accountability report is called at tactical benchmarks — strategy changes, a mayday, an explosion or collapse, crews exiting — precisely because silence proves nothing. Roll-calling individual radios is slow and still does not confirm crew integrity the way a crew leader's report does.",
+  "citation": "NFPA 1010 §7.3 (personnel accountability)",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "pin": "Deck card 15 · Group A · bank item ff2-053"
+ },
+ {
+  "id": "nims-010",
+  "cert": "nims",
+  "domain": "Area 1 — Incident Management & Acting Officer Basics",
+  "subsection": null,
+  "stem": "A chief arrives at your incident, listens to your transfer briefing, and says she wants two more minutes of information before she decides. Until she accepts command, the incident is commanded by:",
+  "options": [
+   "A briefing covering current conditions, actions taken and under way, and resources committed and still needed — and the transfer is announced so all companies know who commands",
+   "Unified command — the agency officers with jurisdiction set one set of objectives and one incident action plan together, while each agency keeps authority over its own personnel",
+   "You — command transfers only when the incoming officer accepts it after the briefing; until then the original commander remains in command",
+   "Receive and track resources in staging, report their status to command or operations, and release them only when an assignment is given"
+  ],
+  "answerIndex": 2,
+  "explanation": "Arrival does not transfer command; acceptance does. The briefing informs the decision, and until the incoming officer accepts, responsibility stays exactly where it was — there is never a vacancy in command.",
+  "citation": "NFPA 1010 §7.3 (transfer of command)",
+  "flagged": false,
+  "reviewStatus": "verified",
+  "pin": "Deck card 16 · Group A · bank item ff2-054"
+ },
+ {
+  "id": "nims-011",
+  "cert": "nims",
+  "domain": "Intro 8 §1 — Whose Ground It Is",
+  "subsection": null,
+  "stem": "What is EMI — the Emergency Management Institute?",
+  "options": [
+   "FEMA's National Disaster & Emergency Management University (NDEMU) — EMI is one of its three schools, beside the School of Disaster Leadership and the School of National Resilience.",
+   "FEMA's online, self-paced distance-learning program: interactive courses, taken from any connection, and free — no tuition, no course fee.",
+   "FEMA does not publish its IS exams' question counts. Anyone who tells you exactly what's on the exam is guessing or worse.",
+   "FEMA's national schoolhouse for emergency management — in FEMA's words, the national focal point for the development and delivery of emergency management training, for federal, state, and local government, volunteer organizations, and the private sector."
+  ],
+  "answerIndex": 3,
+  "explanation": "Its campus is the National Emergency Training Center in Emmitsburg, Maryland.",
+  "citation": "Intro 8 (Orientation) — FEMA EMI: The Federal Ground (Eric's SME pass, Nov 5, 2026; PLI fact-check discharged) · Source-Pin Pack — Intro 8 (FEMA NDEMU ISP brochure & FEMA program pages, read Nov 5, 2026)",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "pin": "Deck card 19 · Group B · Intro 8 (Orientation) — Intro 8 §1 — Whose Ground It Is · Source-Pin Pack (FEMA NDEMU ISP brochure & FEMA program pages, read Nov 5, 2026)"
+ },
+ {
+  "id": "nims-012",
+  "cert": "nims",
+  "domain": "Intro 8 §1 — Whose Ground It Is",
+  "subsection": null,
+  "stem": "Who maintains ICS and NIMS?",
+  "options": [
+   "FEMA. The Incident Command System and the National Incident Management System are federal frameworks, maintained by FEMA.",
+   "FEMA's National Disaster & Emergency Management University (NDEMU) — EMI is one of its three schools, beside the School of Disaster Leadership and the School of National Resilience.",
+   "FEMA does not publish its IS exams' question counts. Anyone who tells you exactly what's on the exam is guessing or worse.",
+   "Behind the NIMS TRAINING door in the Training Division — free. The Desk's preparation lives there; each course and its exam are taken at FEMA."
+  ],
+  "answerIndex": 0,
+  "explanation": "That is why ICS certification runs through FEMA, full stop — the Desk teaches and orients; the credential is FEMA's to give.",
+  "citation": "Intro 8 (Orientation) — FEMA EMI: The Federal Ground (Eric's SME pass, Nov 5, 2026; PLI fact-check discharged) · Source-Pin Pack — Intro 8 (FEMA NDEMU ISP brochure & FEMA program pages, read Nov 5, 2026)",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "pin": "Deck card 21 · Group B · Intro 8 (Orientation) — Intro 8 §1 — Whose Ground It Is · Source-Pin Pack (FEMA NDEMU ISP brochure & FEMA program pages, read Nov 5, 2026)"
+ },
+ {
+  "id": "nims-013",
+  "cert": "nims",
+  "domain": "Intro 8 §2 — The Two Doors",
+  "subsection": null,
+  "stem": "What is FEMA's Independent Study Program (ISP)?",
+  "options": [
+   "Resident courses at Emmitsburg and field-delivered courses brought to agencies — application-based, aimed at practitioners in role, and scheduled like a school, not a website.",
+   "FEMA's online, self-paced distance-learning program: interactive courses, taken from any connection, and free — no tuition, no course fee.",
+   "FEMA's national schoolhouse for emergency management — in FEMA's words, the national focal point for the development and delivery of emergency management training, for federal, state, and local government, volunteer organizations, and the private sector.",
+   "FEMA does not publish its IS exams' question counts. Anyone who tells you exactly what's on the exam is guessing or worse."
+  ],
+  "answerIndex": 1,
+  "explanation": "You work the lessons at your pace and take the course's final exam online; on passing you hold a FEMA certificate of completion.",
+  "citation": "Intro 8 (Orientation) — FEMA EMI: The Federal Ground (Eric's SME pass, Nov 5, 2026; PLI fact-check discharged) · Source-Pin Pack — Intro 8 (FEMA NDEMU ISP brochure & FEMA program pages, read Nov 5, 2026)",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "pin": "Deck card 22 · Group B · Intro 8 (Orientation) — Intro 8 §2 — The Two Doors · Source-Pin Pack (FEMA NDEMU ISP brochure & FEMA program pages, read Nov 5, 2026)"
+ },
+ {
+  "id": "nims-014",
+  "cert": "nims",
+  "domain": "Intro 8 §2 — The Two Doors",
+  "subsection": null,
+  "stem": "What is FEMA's published pass mark for IS final exams?",
+  "options": [
+   "CEUs awarded under IACET standards, printed on each course's own page.",
+   "Three to seven people, with five considered optimal",
+   "75%.",
+   "An Introduction to the National Incident Management System — the framework ICS sits inside. 3.5 hours · 0.4 CEUs · no prerequisites · 8 lessons."
+  ],
+  "answerIndex": 2,
+  "explanation": "FEMA does not publish its IS exams' question counts — preparation means learning the material, which is the only kind that survives any form of the test.",
+  "citation": "Intro 8 (Orientation) — FEMA EMI: The Federal Ground (Eric's SME pass, Nov 5, 2026; PLI fact-check discharged) · Source-Pin Pack — Intro 8 (FEMA NDEMU ISP brochure & FEMA program pages, read Nov 5, 2026)",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "pin": "Deck card 25 · Group B · Intro 8 (Orientation) — Intro 8 §2 — The Two Doors · Source-Pin Pack (FEMA NDEMU ISP brochure & FEMA program pages, read Nov 5, 2026)"
+ },
+ {
+  "id": "nims-015",
+  "cert": "nims",
+  "domain": "Intro 8 §3 — How You Actually Start",
+  "subsection": null,
+  "stem": "What is a FEMA SID?",
+  "options": [
+   "Your SID transcript — every completion recorded under your FEMA Student ID.",
+   "A FEMA certificate of completion — downloadable — with the completion recorded on your EMI record.",
+   "1) Get your FEMA Student ID (SID) at cdp.dhs.gov/femasid. 2) Enroll in the course through the Independent Study site. 3) Work at training.fema.gov/is — the course, its lessons, and its final exam all live there.",
+   "Your FEMA Student ID — a permanent personal number that stands in for your Social Security number on all FEMA training records. Get it at cdp.dhs.gov/femasid."
+  ],
+  "answerIndex": 3,
+  "explanation": "One number for your whole career: every course, exam, and certificate you earn at FEMA hangs on it.",
+  "citation": "Intro 8 (Orientation) — FEMA EMI: The Federal Ground (Eric's SME pass, Nov 5, 2026; PLI fact-check discharged) · Source-Pin Pack — Intro 8 (FEMA NDEMU ISP brochure & FEMA program pages, read Nov 5, 2026)",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "pin": "Deck card 28 · Group B · Intro 8 (Orientation) — Intro 8 §3 — How You Actually Start · Source-Pin Pack (FEMA NDEMU ISP brochure & FEMA program pages, read Nov 5, 2026)"
+ },
+ {
+  "id": "nims-016",
+  "cert": "nims",
+  "domain": "Intro 8 §4 — The Desk's Four, on EMI's Ground",
+  "subsection": null,
+  "stem": "IS-100.C — name it, and where does it stand in the chain?",
+  "options": [
+   "Introduction to the Incident Command System — the foundation course, and the first of the Desk's four. Start here, whatever your role.",
+   "An Introduction to the National Incident Management System — the framework ICS sits inside. 3.5 hours · 0.4 CEUs · no prerequisites · 8 lessons.",
+   "Basic Incident Command System for Initial Response — ICS at the working level of a single incident and an initial response organization. 8 lessons · 4 hours · 0.4 CEUs · prerequisite IS-100.C.",
+   "National Response Framework, An Introduction — the outermost frame: how local, state, and federal response assemble at scale. 3 hours · 0.3 CEUs · four lessons."
+  ],
+  "answerIndex": 0,
+  "explanation": "FEMA's Student Manual (March 2025) runs 5 lessons: what ICS is, how it's organized, how you'll work inside it.",
+  "citation": "Intro 8 (Orientation) — FEMA EMI: The Federal Ground (Eric's SME pass, Nov 5, 2026; PLI fact-check discharged) · Source-Pin Pack — Intro 8 (FEMA NDEMU ISP brochure & FEMA program pages, read Nov 5, 2026) · ICS Prep Scoping of record (FEMA course pages & Student Manuals censused first-hand, Nov 3, 2026)",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "pin": "Deck card 31 · Group B · Intro 8 (Orientation) — Intro 8 §4 — The Desk's Four, on EMI's Ground · Source-Pin Pack (FEMA NDEMU ISP brochure & FEMA program pages, read Nov 5, 2026)"
+ },
+ {
+  "id": "nims-017",
+  "cert": "nims",
+  "domain": "Intro 8 §4 — The Desk's Four, on EMI's Ground",
+  "subsection": null,
+  "stem": "IS-700.B — name it, and its published facts.",
+  "options": [
+   "Introduction to the Incident Command System — the foundation course, and the first of the Desk's four. Start here, whatever your role.",
+   "An Introduction to the National Incident Management System — the framework ICS sits inside. 3.5 hours · 0.4 CEUs · no prerequisites · 8 lessons.",
+   "Basic Incident Command System for Initial Response — ICS at the working level of a single incident and an initial response organization. 8 lessons · 4 hours · 0.4 CEUs · prerequisite IS-100.C.",
+   "National Response Framework, An Introduction — the outermost frame: how local, state, and federal response assemble at scale. 3 hours · 0.3 CEUs · four lessons."
+  ],
+  "answerIndex": 1,
+  "explanation": "Second in the Desk's chain: how the whole country's response machinery fits together.",
+  "citation": "Intro 8 (Orientation) — FEMA EMI: The Federal Ground (Eric's SME pass, Nov 5, 2026; PLI fact-check discharged) · Source-Pin Pack — Intro 8 (FEMA NDEMU ISP brochure & FEMA program pages, read Nov 5, 2026) · ICS Prep Scoping of record (FEMA course pages & Student Manuals censused first-hand, Nov 3, 2026)",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "pin": "Deck card 32 · Group B · Intro 8 (Orientation) — Intro 8 §4 — The Desk's Four, on EMI's Ground · Source-Pin Pack (FEMA NDEMU ISP brochure & FEMA program pages, read Nov 5, 2026)"
+ },
+ {
+  "id": "nims-018",
+  "cert": "nims",
+  "domain": "Intro 8 §4 — The Desk's Four, on EMI's Ground",
+  "subsection": null,
+  "stem": "IS-200.C — name it, and its published facts.",
+  "options": [
+   "Introduction to the Incident Command System — the foundation course, and the first of the Desk's four. Start here, whatever your role.",
+   "An Introduction to the National Incident Management System — the framework ICS sits inside. 3.5 hours · 0.4 CEUs · no prerequisites · 8 lessons.",
+   "Basic Incident Command System for Initial Response — ICS at the working level of a single incident and an initial response organization. 8 lessons · 4 hours · 0.4 CEUs · prerequisite IS-100.C.",
+   "National Response Framework, An Introduction — the outermost frame: how local, state, and federal response assemble at scale. 3 hours · 0.3 CEUs · four lessons."
+  ],
+  "answerIndex": 2,
+  "explanation": "The course for members who will hold a role in the structure, not just work under it.",
+  "citation": "Intro 8 (Orientation) — FEMA EMI: The Federal Ground (Eric's SME pass, Nov 5, 2026; PLI fact-check discharged) · Source-Pin Pack — Intro 8 (FEMA NDEMU ISP brochure & FEMA program pages, read Nov 5, 2026) · ICS Prep Scoping of record (FEMA course pages & Student Manuals censused first-hand, Nov 3, 2026)",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "pin": "Deck card 33 · Group B · Intro 8 (Orientation) — Intro 8 §4 — The Desk's Four, on EMI's Ground · Source-Pin Pack (FEMA NDEMU ISP brochure & FEMA program pages, read Nov 5, 2026)"
+ },
+ {
+  "id": "nims-019",
+  "cert": "nims",
+  "domain": "Intro 8 §4 — The Desk's Four, on EMI's Ground",
+  "subsection": null,
+  "stem": "IS-800.D — name it, and its published facts.",
+  "options": [
+   "Introduction to the Incident Command System — the foundation course, and the first of the Desk's four. Start here, whatever your role.",
+   "An Introduction to the National Incident Management System — the framework ICS sits inside. 3.5 hours · 0.4 CEUs · no prerequisites · 8 lessons.",
+   "Basic Incident Command System for Initial Response — ICS at the working level of a single incident and an initial response organization. 8 lessons · 4 hours · 0.4 CEUs · prerequisite IS-100.C.",
+   "National Response Framework, An Introduction — the outermost frame: how local, state, and federal response assemble at scale. 3 hours · 0.3 CEUs · four lessons."
+  ],
+  "answerIndex": 3,
+  "explanation": "FEMA recommends IS-700 first — which is why IS-800.D closes the chain.",
+  "citation": "Intro 8 (Orientation) — FEMA EMI: The Federal Ground (Eric's SME pass, Nov 5, 2026; PLI fact-check discharged) · Source-Pin Pack — Intro 8 (FEMA NDEMU ISP brochure & FEMA program pages, read Nov 5, 2026) · ICS Prep Scoping of record (FEMA course pages & Student Manuals censused first-hand, Nov 3, 2026)",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "pin": "Deck card 34 · Group B · Intro 8 (Orientation) — Intro 8 §4 — The Desk's Four, on EMI's Ground · Source-Pin Pack (FEMA NDEMU ISP brochure & FEMA program pages, read Nov 5, 2026)"
+ },
+ {
+  "id": "nims-020",
+  "cert": "nims",
+  "domain": "The ICS Settlement (Eric, Nov 3, 2026)",
+  "subsection": null,
+  "stem": "Who issues ICS certificates?",
+  "options": [
+   "FEMA — never this Desk. The courses, the exams, and the certificates are FEMA's, taken at FEMA, under the member's own FEMA Student ID.",
+   "It attests that you completed FEMA's course and passed FEMA's exam — the record departments and agencies ask for when they chart NIMS training compliance. It is not a license.",
+   "Behind the NIMS TRAINING door in the Training Division — free. The Desk's preparation lives there; each course and its exam are taken at FEMA.",
+   "A FEMA certificate of completion — downloadable — with the completion recorded on your EMI record."
+  ],
+  "answerIndex": 0,
+  "explanation": "The Desk prepares and orients, and issues no ICS certificate, ever.",
+  "citation": "Intro 8 (Orientation), header + §7 · the ICS settlement (Eric, Nov 3, 2026)",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "pin": "Deck card 39 · Group B · Intro 8 (Orientation) — The ICS Settlement (Eric, Nov 3, 2026) · Source-Pin Pack (FEMA NDEMU ISP brochure & FEMA program pages, read Nov 5, 2026)"
+ }
+]

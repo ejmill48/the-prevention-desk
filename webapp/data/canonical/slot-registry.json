@@ -1,0 +1,1421 @@
+{
+ "registry": "canonical-slots",
+ "stamp": "re-baselined Dec 21-22, 2026 \u2014 original pin registry lost with the construction tree; bodies re-seated from Division assembled set (canonical-rebaseline-dec21.zip SHA 2f0a919f\u2026)",
+ "sme_verified_complete": "0/152",
+ "slots": [
+  {
+   "slot": "FF1-M1-L01",
+   "track": "Firefighter I",
+   "title": "Fire Service Culture & Accountability",
+   "grain": "per-lesson extract",
+   "pin": "baba8ad3d96bdd1e23700c266994f794d949f920d1b3b00a920c5b67d4448b67",
+   "bodySeated": true
+  },
+  {
+   "slot": "FF1-M1-L02",
+   "track": "Firefighter I",
+   "title": "Structural PPE Inspection & Donning",
+   "grain": "per-lesson extract",
+   "pin": "3c8acb8e0c60e2e59ca6dce614c10c6224b683ead1fe83fd5aa5241b30c42fee",
+   "bodySeated": true
+  },
+  {
+   "slot": "FF1-M1-L03",
+   "track": "Firefighter I",
+   "title": "SCBA Air Management & EOSTI Protocol",
+   "grain": "per-lesson extract",
+   "pin": "7b3a6b21c83f338f720151971e9340a3bb773a245e7a1125f97cdc0225733afc",
+   "bodySeated": true
+  },
+  {
+   "slot": "FF1-M2-L01",
+   "track": "Firefighter I",
+   "title": "Ventilation-Limited Fire Dynamics & Flow Paths",
+   "grain": "module-grain (whole module file)",
+   "pin": "521416cc45bd023996fa58c3484015e577c1e712bd4f6334bb5cb688c06e73f3",
+   "bodySeated": true
+  },
+  {
+   "slot": "FF1-M2-L02",
+   "track": "Firefighter I",
+   "title": "Construction Types I\u2013V & Collapse Indicators",
+   "grain": "module-grain (whole module file)",
+   "pin": "521416cc45bd023996fa58c3484015e577c1e712bd4f6334bb5cb688c06e73f3",
+   "bodySeated": true
+  },
+  {
+   "slot": "FF1-M2-L03",
+   "track": "Firefighter I",
+   "title": "Standardized Side A/B/C/D Orientation",
+   "grain": "module-grain (whole module file)",
+   "pin": "521416cc45bd023996fa58c3484015e577c1e712bd4f6334bb5cb688c06e73f3",
+   "bodySeated": true
+  },
+  {
+   "slot": "FF1-M3-L01",
+   "track": "Firefighter I",
+   "title": "Attack Line Selection, Flaking & Advancement",
+   "grain": "module-grain (whole module file)",
+   "pin": "b79088bfd2f9a0dac3bbd76976b24eadb0299ff6ee6496a6a321517c13c78412",
+   "bodySeated": true
+  },
+  {
+   "slot": "FF1-M3-L02",
+   "track": "Firefighter I",
+   "title": "Ground Ladder Placement, 75-Degree Angle & Rescue",
+   "grain": "module-grain (whole module file)",
+   "pin": "b79088bfd2f9a0dac3bbd76976b24eadb0299ff6ee6496a6a321517c13c78412",
+   "bodySeated": true
+  },
+  {
+   "slot": "FF1-M3-L03",
+   "track": "Firefighter I",
+   "title": "Primary Search, VEIS & Victim Removal",
+   "grain": "module-grain (whole module file)",
+   "pin": "b79088bfd2f9a0dac3bbd76976b24eadb0299ff6ee6496a6a321517c13c78412",
+   "bodySeated": true
+  },
+  {
+   "slot": "FF1-M4-L01",
+   "track": "Firefighter I",
+   "title": "Coordinated Tactical Ventilation",
+   "grain": "module-grain (whole module file)",
+   "pin": "6a28763e9855761805820601520f68127fff1d32b08612050c46b57e0b859a88",
+   "bodySeated": true
+  },
+  {
+   "slot": "FF1-M4-L02",
+   "track": "Firefighter I",
+   "title": "Water Supply & Hydrant Hookups",
+   "grain": "module-grain (whole module file)",
+   "pin": "6a28763e9855761805820601520f68127fff1d32b08612050c46b57e0b859a88",
+   "bodySeated": true
+  },
+  {
+   "slot": "FF1-M4-L03",
+   "track": "Firefighter I",
+   "title": "Overhaul Air Monitoring & FF-I Capstone",
+   "grain": "module-grain (whole module file)",
+   "pin": "6a28763e9855761805820601520f68127fff1d32b08612050c46b57e0b859a88",
+   "bodySeated": true
+  },
+  {
+   "slot": "FF1-EXP-13",
+   "track": "Firefighter I",
+   "title": "Expansion lesson 13 of 18 (reweighted map, scope to author from bank domains)",
+   "grain": "GAP",
+   "pin": null,
+   "bodySeated": false
+  },
+  {
+   "slot": "FF1-EXP-14",
+   "track": "Firefighter I",
+   "title": "Expansion lesson 14 of 18 (reweighted map, scope to author from bank domains)",
+   "grain": "GAP",
+   "pin": null,
+   "bodySeated": false
+  },
+  {
+   "slot": "FF1-EXP-15",
+   "track": "Firefighter I",
+   "title": "Expansion lesson 15 of 18 (reweighted map, scope to author from bank domains)",
+   "grain": "GAP",
+   "pin": null,
+   "bodySeated": false
+  },
+  {
+   "slot": "FF1-EXP-16",
+   "track": "Firefighter I",
+   "title": "Expansion lesson 16 of 18 (reweighted map, scope to author from bank domains)",
+   "grain": "GAP",
+   "pin": null,
+   "bodySeated": false
+  },
+  {
+   "slot": "FF1-EXP-17",
+   "track": "Firefighter I",
+   "title": "Expansion lesson 17 of 18 (reweighted map, scope to author from bank domains)",
+   "grain": "GAP",
+   "pin": null,
+   "bodySeated": false
+  },
+  {
+   "slot": "FF1-EXP-18",
+   "track": "Firefighter I",
+   "title": "Expansion lesson 18 of 18 (reweighted map, scope to author from bank domains)",
+   "grain": "GAP",
+   "pin": null,
+   "bodySeated": false
+  },
+  {
+   "slot": "FF2-M1-L01",
+   "track": "Firefighter II",
+   "title": "CAN Progress Reports & Command Transfers",
+   "grain": "module-grain (whole module file)",
+   "pin": "895e3d5189e7f8a282c7dda942b7fa16546295cccf6e413bd4f6e058a10eee8c",
+   "bodySeated": true
+  },
+  {
+   "slot": "FF2-M1-L02",
+   "track": "Firefighter II",
+   "title": "Coordinating Interior Attack with Vertical Ventilation",
+   "grain": "module-grain (whole module file)",
+   "pin": "895e3d5189e7f8a282c7dda942b7fa16546295cccf6e413bd4f6e058a10eee8c",
+   "bodySeated": true
+  },
+  {
+   "slot": "FF2-M1-L03",
+   "track": "Firefighter II",
+   "title": "Fireground Rapid Intervention Readiness",
+   "grain": "module-grain (whole module file)",
+   "pin": "895e3d5189e7f8a282c7dda942b7fa16546295cccf6e413bd4f6e058a10eee8c",
+   "bodySeated": true
+  },
+  {
+   "slot": "FF2-M2-L01",
+   "track": "Firefighter II",
+   "title": "Scene Traffic Protection & Cribbing Stabilization",
+   "grain": "module-grain (whole module file)",
+   "pin": "fe1b48a972f5f218b519d85824d77748fe0fa2f9afe45531321426dcd0fc7123",
+   "bodySeated": true
+  },
+  {
+   "slot": "FF2-M2-L02",
+   "track": "Firefighter II",
+   "title": "SRS Peel-and-Peek & Hybrid/EV High-Voltage Safety",
+   "grain": "module-grain (whole module file)",
+   "pin": "fe1b48a972f5f218b519d85824d77748fe0fa2f9afe45531321426dcd0fc7123",
+   "bodySeated": true
+  },
+  {
+   "slot": "FF2-M2-L03",
+   "track": "Firefighter II",
+   "title": "Hydraulic Rescue Tool Sequencing",
+   "grain": "module-grain (whole module file)",
+   "pin": "fe1b48a972f5f218b519d85824d77748fe0fa2f9afe45531321426dcd0fc7123",
+   "bodySeated": true
+  },
+  {
+   "slot": "FF2-M3-L01",
+   "track": "Firefighter II",
+   "title": "Class B Foam Selection & Proportioning",
+   "grain": "module-grain (whole module file)",
+   "pin": "886770ad3a665ebee6f3eae4c707293b2b86821df98fba1520f9c7011dd1b6f8",
+   "bodySeated": true
+  },
+  {
+   "slot": "FF2-M3-L02",
+   "track": "Firefighter II",
+   "title": "Roll-On, Bank-Down & Rain-Down Techniques",
+   "grain": "module-grain (whole module file)",
+   "pin": "886770ad3a665ebee6f3eae4c707293b2b86821df98fba1520f9c7011dd1b6f8",
+   "bodySeated": true
+  },
+  {
+   "slot": "FF2-M3-L03",
+   "track": "Firefighter II",
+   "title": "Pressurized Gas & Electrical Hazard Control",
+   "grain": "module-grain (whole module file)",
+   "pin": "886770ad3a665ebee6f3eae4c707293b2b86821df98fba1520f9c7011dd1b6f8",
+   "bodySeated": true
+  },
+  {
+   "slot": "FF2-M4-L01",
+   "track": "Firefighter II",
+   "title": "Protecting Suspect Origin & Chain of Custody",
+   "grain": "module-grain (whole module file)",
+   "pin": "0ba96fd2b21b7897b7b09deca7d5bdd85a2b807119117962cbc9b8e48b4ae4f6",
+   "bodySeated": true
+  },
+  {
+   "slot": "FF2-M4-L02",
+   "track": "Firefighter II",
+   "title": "Annual Hose & Appliance Service Testing",
+   "grain": "module-grain (whole module file)",
+   "pin": "0ba96fd2b21b7897b7b09deca7d5bdd85a2b807119117962cbc9b8e48b4ae4f6",
+   "bodySeated": true
+  },
+  {
+   "slot": "FF2-M4-L03",
+   "track": "Firefighter II",
+   "title": "Pre-Incident Survey & FF-II Capstone",
+   "grain": "module-grain (whole module file)",
+   "pin": "0ba96fd2b21b7897b7b09deca7d5bdd85a2b807119117962cbc9b8e48b4ae4f6",
+   "bodySeated": true
+  },
+  {
+   "slot": "FF2-EXP-13",
+   "track": "Firefighter II",
+   "title": "Expansion lesson 13 of 14 (reweighted map, scope to author from bank domains)",
+   "grain": "GAP",
+   "pin": null,
+   "bodySeated": false
+  },
+  {
+   "slot": "FF2-EXP-14",
+   "track": "Firefighter II",
+   "title": "Expansion lesson 14 of 14 (reweighted map, scope to author from bank domains)",
+   "grain": "GAP",
+   "pin": null,
+   "bodySeated": false
+  },
+  {
+   "slot": "FI1-M1-L01",
+   "track": "Fire Inspector I",
+   "title": "2021 IFC Administrative Scope & Adopted Amendments",
+   "grain": "per-lesson extract",
+   "pin": "ed8f684768e9a4c345bf59b94d35503093ce1e6ebdf7a0c1867187a420ec9a76",
+   "bodySeated": true
+  },
+  {
+   "slot": "FI1-M1-L02",
+   "track": "Fire Inspector I",
+   "title": "Right of Entry, Permits & Legal Notice Basics",
+   "grain": "per-lesson extract",
+   "pin": "99f50e00df7d61ac7b44d4a31a1b1230283e56bc926c6ff0e9f931094ca14d1f",
+   "bodySeated": true
+  },
+  {
+   "slot": "FI1-M1-L03",
+   "track": "Fire Inspector I",
+   "title": "Writing Objective, Fact-Based Inspection Reports",
+   "grain": "per-lesson extract",
+   "pin": "3dbe1021f960d73834eca5c62c326f4db25920563ad9998e4685917892285296",
+   "bodySeated": true
+  },
+  {
+   "slot": "FI1-M2-L01",
+   "track": "Fire Inspector I",
+   "title": "Exit Access, Exit & Exit Discharge Continuity",
+   "grain": "per-lesson extract",
+   "pin": "552b86b3fdf895bd38c59b0dca3f2b3f713d9daed1201351313c14f11a491115",
+   "bodySeated": true
+  },
+  {
+   "slot": "FI1-M2-L02",
+   "track": "Fire Inspector I",
+   "title": "Single-Motion Egress Door Hardware & Panic Hardware",
+   "grain": "per-lesson extract",
+   "pin": "5a3a1863776a70e00567b8adb3ec95fb23d8247821c27656a5a4b49feeee7af5",
+   "bodySeated": true
+  },
+  {
+   "slot": "FI1-M2-L03",
+   "track": "Fire Inspector I",
+   "title": "Exit Signage, Illumination & Exterior Clearance",
+   "grain": "per-lesson extract",
+   "pin": "1ad190625f61dbdc1b99a5349146fe110f60b4349e34f90e2a15a4b40f0fa62b",
+   "bodySeated": true
+  },
+  {
+   "slot": "FI1-M3-L01",
+   "track": "Fire Inspector I",
+   "title": "IBC/IFC Occupancy Group Recognition (A, B, E, M, S)",
+   "grain": "per-lesson extract",
+   "pin": "149151fbc8f3ca3ef99693e260d1454bd6f490fa984ecc01ef109d6011541cfc",
+   "bodySeated": true
+  },
+  {
+   "slot": "FI1-M3-L02",
+   "track": "Fire Inspector I",
+   "title": "Portable Extinguisher Selection, Mounting & Tag Audits",
+   "grain": "per-lesson extract",
+   "pin": "fafb558a83494c66b7ea21c43e4d5535221fcec4f7ba2aa132f1fea440b70a20",
+   "bodySeated": true
+  },
+  {
+   "slot": "FI1-M3-L03",
+   "track": "Fire Inspector I",
+   "title": "Sprinkler Deflector Clearance & Riser Room Access",
+   "grain": "per-lesson extract",
+   "pin": "666db4f45dcd2844e8e251912702a3ac0423b6d7ae1ac49562784cf6e5e2c1ee",
+   "bodySeated": true
+  },
+  {
+   "slot": "FI1-M4-L01",
+   "track": "Fire Inspector I",
+   "title": "Electrical Clearances, Extension Cords & Heating",
+   "grain": "per-lesson extract",
+   "pin": "99677bff3231db37ae18ed2aebcf0501c750bbab34ba2e293cd6644e07c4c8e0",
+   "bodySeated": true
+  },
+  {
+   "slot": "FI1-M4-L02",
+   "track": "Fire Inspector I",
+   "title": "Combustible Storage & Housekeeping Hazards",
+   "grain": "per-lesson extract",
+   "pin": "8c257af1473e3c17996fb95b0f19a1d1fe62fa47348ea66cada909ac408d3a30",
+   "bodySeated": true
+  },
+  {
+   "slot": "FI1-M4-L03",
+   "track": "Fire Inspector I",
+   "title": "Follow-Up Re-Inspection & FI-I Capstone",
+   "grain": "per-lesson extract",
+   "pin": "3c6306213faf091921e5722537d5dbea0f8a2c6551ec037033575ffebb1ec35b",
+   "bodySeated": true
+  },
+  {
+   "slot": "FI1-EXP-13",
+   "track": "Fire Inspector I",
+   "title": "Expansion lesson 13 of 16 (reweighted map, scope to author from bank domains)",
+   "grain": "GAP",
+   "pin": null,
+   "bodySeated": false
+  },
+  {
+   "slot": "FI1-EXP-14",
+   "track": "Fire Inspector I",
+   "title": "Expansion lesson 14 of 16 (reweighted map, scope to author from bank domains)",
+   "grain": "GAP",
+   "pin": null,
+   "bodySeated": false
+  },
+  {
+   "slot": "FI1-EXP-15",
+   "track": "Fire Inspector I",
+   "title": "Expansion lesson 15 of 16 (reweighted map, scope to author from bank domains)",
+   "grain": "GAP",
+   "pin": null,
+   "bodySeated": false
+  },
+  {
+   "slot": "FI1-EXP-16",
+   "track": "Fire Inspector I",
+   "title": "Expansion lesson 16 of 16 (reweighted map, scope to author from bank domains)",
+   "grain": "GAP",
+   "pin": null,
+   "bodySeated": false
+  },
+  {
+   "slot": "FI2-M1-L01",
+   "track": "Fire Inspector II (Flagship Academy)",
+   "title": "Net vs. Gross Floor Area & Multi-Space Load Totals",
+   "grain": "per-lesson extract",
+   "pin": "e03a1fbbe16905aafdae6d7fa47e8f24b46f6b36c93561e4f6f2028c9334632e",
+   "bodySeated": true
+  },
+  {
+   "slot": "FI2-M1-L02",
+   "track": "Fire Inspector II (Flagship Academy)",
+   "title": "Required Exit Count & Diagonal Separation (1/2 vs. 1/3 Rule)",
+   "grain": "per-lesson extract",
+   "pin": "32d16e1fb2760aca4bfad9746e2e8d7f546f203feacf5a16d70cc4e4d51a64d1",
+   "bodySeated": true
+  },
+  {
+   "slot": "FI2-M1-L03",
+   "track": "Fire Inspector II (Flagship Academy)",
+   "title": "Egress Capacity Width, Common Path & Dead-End Audits",
+   "grain": "per-lesson extract",
+   "pin": "a497e0659a6dc5230fc5c82493bc2189e612ee9ca96fec4403fab10c91b8e29e",
+   "bodySeated": true
+  },
+  {
+   "slot": "FI2-M2-L01",
+   "track": "Fire Inspector II (Flagship Academy)",
+   "title": "Separated vs. Non-Separated Mixed Occupancy Rules",
+   "grain": "per-lesson extract",
+   "pin": "01ca15d3fcf183b2ede861e9b89a63eb379bf28279d8fd7f304b549ad5bddf6b",
+   "bodySeated": true
+  },
+  {
+   "slot": "FI2-M2-L02",
+   "track": "Fire Inspector II (Flagship Academy)",
+   "title": "Fire Barriers, Fire Partitions, Smoke Barriers & Opening Protectives",
+   "grain": "per-lesson extract",
+   "pin": "95e2e74644369312bb2d8a235600b3fcde2515094df95380b6c7855070045125",
+   "bodySeated": true
+  },
+  {
+   "slot": "FI2-M2-L03",
+   "track": "Fire Inspector II (Flagship Academy)",
+   "title": "Through-Penetration Firestopping & Construction Types I\u2013V",
+   "grain": "per-lesson extract",
+   "pin": "0f4355b911827aa9c0fca449a1b2aaa58325aed844135f191bb6d9c92d6ecc13",
+   "bodySeated": true
+  },
+  {
+   "slot": "FI2-M3-L01",
+   "track": "Fire Inspector II (Flagship Academy)",
+   "title": "2021 IFC Ch. 50 Hazard Classes & MAQ Tables",
+   "grain": "per-lesson extract",
+   "pin": "96c0255b5538ccbba8f6390c75f764d8fd9707c76d4bea02238b0b4415d9b5f9",
+   "bodySeated": true
+  },
+  {
+   "slot": "FI2-M3-L02",
+   "track": "Fire Inspector II (Flagship Academy)",
+   "title": "Control Area Aggregation, Cabinet/Sprinkler Modifiers & Group H Triggers",
+   "grain": "per-lesson extract",
+   "pin": "bc7101dd9370096984fc8e16989d2b0ee368f6e27b9c0a16fb478ff7dca99184",
+   "bodySeated": true
+  },
+  {
+   "slot": "FI2-M3-L03",
+   "track": "Fire Inspector II (Flagship Academy)",
+   "title": "Secondary Containment, Ventilation & Incompatible Separation",
+   "grain": "per-lesson extract",
+   "pin": "c5323ae0f62d24f9f426dabd928106ba712f6badc4bbc5f4df702155cb70030d",
+   "bodySeated": true
+  },
+  {
+   "slot": "FI2-M4-L01",
+   "track": "Fire Inspector II (Flagship Academy)",
+   "title": "Witnessing Sprinkler Hydrostatic, Main-Drain & Waterflow Tests",
+   "grain": "per-lesson extract",
+   "pin": "6e7aaa8d7e7352d4d628c27d350f69419288f82e927cd2e838088c720839dbeb",
+   "bodySeated": true
+  },
+  {
+   "slot": "FI2-M4-L02",
+   "track": "Fire Inspector II (Flagship Academy)",
+   "title": "Fire Alarm NAC/SLC/Supervisory & Kitchen Hood Interlock Acceptance",
+   "grain": "per-lesson extract",
+   "pin": "a20140467d99ab6089ee016d31a445547b0d50cbb3382243927ebfa5ffaed143",
+   "bodySeated": true
+  },
+  {
+   "slot": "FI2-M4-L03",
+   "track": "Fire Inspector II (Flagship Academy)",
+   "title": "Code Modifications, Appeals & FI-II Full Capstone",
+   "grain": "per-lesson extract",
+   "pin": "0a0994f68974e4f0c075f86c8161323b3495a891d18e6302203d28cb164e4a5a",
+   "bodySeated": true
+  },
+  {
+   "slot": "FI2-EXP-13",
+   "track": "Fire Inspector II (Flagship Academy)",
+   "title": "Expansion lesson 13 of 18 (reweighted map, scope to author from bank domains)",
+   "grain": "GAP",
+   "pin": null,
+   "bodySeated": false
+  },
+  {
+   "slot": "FI2-EXP-14",
+   "track": "Fire Inspector II (Flagship Academy)",
+   "title": "Expansion lesson 14 of 18 (reweighted map, scope to author from bank domains)",
+   "grain": "GAP",
+   "pin": null,
+   "bodySeated": false
+  },
+  {
+   "slot": "FI2-EXP-15",
+   "track": "Fire Inspector II (Flagship Academy)",
+   "title": "Expansion lesson 15 of 18 (reweighted map, scope to author from bank domains)",
+   "grain": "GAP",
+   "pin": null,
+   "bodySeated": false
+  },
+  {
+   "slot": "FI2-EXP-16",
+   "track": "Fire Inspector II (Flagship Academy)",
+   "title": "Expansion lesson 16 of 18 (reweighted map, scope to author from bank domains)",
+   "grain": "GAP",
+   "pin": null,
+   "bodySeated": false
+  },
+  {
+   "slot": "FI2-EXP-17",
+   "track": "Fire Inspector II (Flagship Academy)",
+   "title": "Expansion lesson 17 of 18 (reweighted map, scope to author from bank domains)",
+   "grain": "GAP",
+   "pin": null,
+   "bodySeated": false
+  },
+  {
+   "slot": "FI2-EXP-18",
+   "track": "Fire Inspector II (Flagship Academy)",
+   "title": "Expansion lesson 18 of 18 (reweighted map, scope to author from bank domains)",
+   "grain": "GAP",
+   "pin": null,
+   "bodySeated": false
+  },
+  {
+   "slot": "CFI-M1-L01",
+   "track": "NFPA Certified Fire Inspector",
+   "title": "NFPA 1030 (2024) Ch. 7 Competency Framework",
+   "grain": "module-grain (whole module file)",
+   "pin": "e06de5d26fa36a4edd2cf2bdfb70b50f06e495f4016b44df2716f34f8c6b4abe",
+   "bodySeated": true
+  },
+  {
+   "slot": "CFI-M1-L02",
+   "track": "NFPA Certified Fire Inspector",
+   "title": "NFPA 1 Enforcement, Consent & Administrative Warrants",
+   "grain": "module-grain (whole module file)",
+   "pin": "e06de5d26fa36a4edd2cf2bdfb70b50f06e495f4016b44df2716f34f8c6b4abe",
+   "bodySeated": true
+  },
+  {
+   "slot": "CFI-M1-L03",
+   "track": "NFPA Certified Fire Inspector",
+   "title": "Strict Separation: NFPA Codes vs. ICC Model Codes",
+   "grain": "module-grain (whole module file)",
+   "pin": "e06de5d26fa36a4edd2cf2bdfb70b50f06e495f4016b44df2716f34f8c6b4abe",
+   "bodySeated": true
+  },
+  {
+   "slot": "CFI-M2-L01",
+   "track": "NFPA Certified Fire Inspector",
+   "title": "Navigating Paired New & Existing NFPA 101 Chapters",
+   "grain": "module-grain (whole module file)",
+   "pin": "62d969dff61f8e78db8d0d152c8bfa8c72cec35d6d395ab5dd48af5e530013d2",
+   "bodySeated": true
+  },
+  {
+   "slot": "CFI-M2-L02",
+   "track": "NFPA Certified Fire Inspector",
+   "title": "Means of Egress Capacity, Travel Distance & Vertical Openings",
+   "grain": "module-grain (whole module file)",
+   "pin": "62d969dff61f8e78db8d0d152c8bfa8c72cec35d6d395ab5dd48af5e530013d2",
+   "bodySeated": true
+  },
+  {
+   "slot": "CFI-M2-L03",
+   "track": "NFPA Certified Fire Inspector",
+   "title": "Interior Finish, Compartmentation & Fire Door Assemblies",
+   "grain": "module-grain (whole module file)",
+   "pin": "62d969dff61f8e78db8d0d152c8bfa8c72cec35d6d395ab5dd48af5e530013d2",
+   "bodySeated": true
+  },
+  {
+   "slot": "CFI-M3-L01",
+   "track": "NFPA Certified Fire Inspector",
+   "title": "NFPA 13 Installation Basics & NFPA 25 Owner ITM Duties",
+   "grain": "module-grain (whole module file)",
+   "pin": "5ba566120259fb5bbeb19c4e8eccb024fa0a38271f7419369ad62e56bc31269a",
+   "bodySeated": true
+  },
+  {
+   "slot": "CFI-M3-L02",
+   "track": "NFPA Certified Fire Inspector",
+   "title": "NFPA 25 Quarterly, Annual & 5-Year Internal Inspections",
+   "grain": "module-grain (whole module file)",
+   "pin": "5ba566120259fb5bbeb19c4e8eccb024fa0a38271f7419369ad62e56bc31269a",
+   "bodySeated": true
+  },
+  {
+   "slot": "CFI-M3-L03",
+   "track": "NFPA Certified Fire Inspector",
+   "title": "NFPA 72 Fire Alarm Testing, Troubles & Impairment Tagging",
+   "grain": "module-grain (whole module file)",
+   "pin": "5ba566120259fb5bbeb19c4e8eccb024fa0a38271f7419369ad62e56bc31269a",
+   "bodySeated": true
+  },
+  {
+   "slot": "CFI-M4-L01",
+   "track": "NFPA Certified Fire Inspector",
+   "title": "NFPA 30 Flammable Liquids & Compressed Gases",
+   "grain": "module-grain (whole module file)",
+   "pin": "45f476e75015898cfbeb43a8bd68f88acee1112f3efcfc88545d66f24e815ee4",
+   "bodySeated": true
+  },
+  {
+   "slot": "CFI-M4-L02",
+   "track": "NFPA Certified Fire Inspector",
+   "title": "Hot Work Permits, Cooking Operations & Special Events",
+   "grain": "module-grain (whole module file)",
+   "pin": "45f476e75015898cfbeb43a8bd68f88acee1112f3efcfc88545d66f24e815ee4",
+   "bodySeated": true
+  },
+  {
+   "slot": "CFI-M4-L03",
+   "track": "NFPA Certified Fire Inspector",
+   "title": "Multi-System Existing Occupancy CFI Capstone",
+   "grain": "module-grain (whole module file)",
+   "pin": "45f476e75015898cfbeb43a8bd68f88acee1112f3efcfc88545d66f24e815ee4",
+   "bodySeated": true
+  },
+  {
+   "slot": "CFI-EXP-13",
+   "track": "NFPA Certified Fire Inspector",
+   "title": "Expansion lesson 13 of 14 (reweighted map, scope to author from bank domains)",
+   "grain": "GAP",
+   "pin": null,
+   "bodySeated": false
+  },
+  {
+   "slot": "CFI-EXP-14",
+   "track": "NFPA Certified Fire Inspector",
+   "title": "Expansion lesson 14 of 14 (reweighted map, scope to author from bank domains)",
+   "grain": "GAP",
+   "pin": null,
+   "bodySeated": false
+  },
+  {
+   "slot": "EMT-M1-L01",
+   "track": "EMT Basic",
+   "title": "Standard Precautions, Scene Safety & MOI/NOI",
+   "grain": "module-grain (whole module file)",
+   "pin": "09c7e6e94f0363f83f8929ae4b574122a9140dcfdde3714bbc3d44b1e9ca104a",
+   "bodySeated": true
+  },
+  {
+   "slot": "EMT-M1-L02",
+   "track": "EMT Basic",
+   "title": "Exsanguinating Hemorrhage Control (Tourniquets & Packing)",
+   "grain": "module-grain (whole module file)",
+   "pin": "09c7e6e94f0363f83f8929ae4b574122a9140dcfdde3714bbc3d44b1e9ca104a",
+   "bodySeated": true
+  },
+  {
+   "slot": "EMT-M1-L03",
+   "track": "EMT Basic",
+   "title": "Airway Positioning, Jaw-Thrust & Primary Impression",
+   "grain": "module-grain (whole module file)",
+   "pin": "09c7e6e94f0363f83f8929ae4b574122a9140dcfdde3714bbc3d44b1e9ca104a",
+   "bodySeated": true
+  },
+  {
+   "slot": "EMT-M2-L01",
+   "track": "EMT Basic",
+   "title": "SAMPLE/OPQRST Structured Clinical History",
+   "grain": "module-grain (whole module file)",
+   "pin": "a0316a709ccb6e977701b4a5ad91027cae4de99f297886ddaf436e618c8314c2",
+   "bodySeated": true
+  },
+  {
+   "slot": "EMT-M2-L02",
+   "track": "EMT Basic",
+   "title": "Compensated vs. Decompensated Shock Recognition",
+   "grain": "module-grain (whole module file)",
+   "pin": "a0316a709ccb6e977701b4a5ad91027cae4de99f297886ddaf436e618c8314c2",
+   "bodySeated": true
+  },
+  {
+   "slot": "EMT-M2-L03",
+   "track": "EMT Basic",
+   "title": "Age-Specific Pediatric & Geriatric Vital Norms",
+   "grain": "module-grain (whole module file)",
+   "pin": "a0316a709ccb6e977701b4a5ad91027cae4de99f297886ddaf436e618c8314c2",
+   "bodySeated": true
+  },
+  {
+   "slot": "EMT-M3-L01",
+   "track": "EMT Basic",
+   "title": "OPA/NPA Adjuncts, Suctioning & BVM Ventilation",
+   "grain": "module-grain (whole module file)",
+   "pin": "820bda8e85ff3cffd41f42c46030e08fef82e0d1caccbd7e075edd7bbe976138",
+   "bodySeated": true
+  },
+  {
+   "slot": "EMT-M3-L02",
+   "track": "EMT Basic",
+   "title": "EMT-Scope Medications (O2, Epi Auto-Injector, ASA, NTG, Albuterol per protocol)",
+   "grain": "module-grain (whole module file)",
+   "pin": "820bda8e85ff3cffd41f42c46030e08fef82e0d1caccbd7e075edd7bbe976138",
+   "bodySeated": true
+  },
+  {
+   "slot": "EMT-M3-L03",
+   "track": "EMT Basic",
+   "title": "High-Performance CPR & Rapid AED Defibrillation",
+   "grain": "module-grain (whole module file)",
+   "pin": "820bda8e85ff3cffd41f42c46030e08fef82e0d1caccbd7e075edd7bbe976138",
+   "bodySeated": true
+  },
+  {
+   "slot": "EMT-M4-L01",
+   "track": "EMT Basic",
+   "title": "Load-and-Go vs. Stay-and-Play Transport Decisions",
+   "grain": "module-grain (whole module file)",
+   "pin": "5ea08148dbb7e0c2eed7425b536f865468d6b36287fa41b6756c3eb604d39976",
+   "bodySeated": true
+  },
+  {
+   "slot": "EMT-M4-L02",
+   "track": "EMT Basic",
+   "title": "Concise Radio Reports & Hospital Transfer of Care",
+   "grain": "module-grain (whole module file)",
+   "pin": "5ea08148dbb7e0c2eed7425b536f865468d6b36287fa41b6756c3eb604d39976",
+   "bodySeated": true
+  },
+  {
+   "slot": "EMT-M4-L03",
+   "track": "EMT Basic",
+   "title": "MCI Triage, Ambulance Safety & EMT Capstone",
+   "grain": "module-grain (whole module file)",
+   "pin": "5ea08148dbb7e0c2eed7425b536f865468d6b36287fa41b6756c3eb604d39976",
+   "bodySeated": true
+  },
+  {
+   "slot": "EMT-EXP-13",
+   "track": "EMT Basic",
+   "title": "Expansion lesson 13 of 20 (reweighted map, scope to author from bank domains)",
+   "grain": "GAP",
+   "pin": null,
+   "bodySeated": false
+  },
+  {
+   "slot": "EMT-EXP-14",
+   "track": "EMT Basic",
+   "title": "Expansion lesson 14 of 20 (reweighted map, scope to author from bank domains)",
+   "grain": "GAP",
+   "pin": null,
+   "bodySeated": false
+  },
+  {
+   "slot": "EMT-EXP-15",
+   "track": "EMT Basic",
+   "title": "Expansion lesson 15 of 20 (reweighted map, scope to author from bank domains)",
+   "grain": "GAP",
+   "pin": null,
+   "bodySeated": false
+  },
+  {
+   "slot": "EMT-EXP-16",
+   "track": "EMT Basic",
+   "title": "Expansion lesson 16 of 20 (reweighted map, scope to author from bank domains)",
+   "grain": "GAP",
+   "pin": null,
+   "bodySeated": false
+  },
+  {
+   "slot": "EMT-EXP-17",
+   "track": "EMT Basic",
+   "title": "Expansion lesson 17 of 20 (reweighted map, scope to author from bank domains)",
+   "grain": "GAP",
+   "pin": null,
+   "bodySeated": false
+  },
+  {
+   "slot": "EMT-EXP-18",
+   "track": "EMT Basic",
+   "title": "Expansion lesson 18 of 20 (reweighted map, scope to author from bank domains)",
+   "grain": "GAP",
+   "pin": null,
+   "bodySeated": false
+  },
+  {
+   "slot": "EMT-EXP-19",
+   "track": "EMT Basic",
+   "title": "Expansion lesson 19 of 20 (reweighted map, scope to author from bank domains)",
+   "grain": "GAP",
+   "pin": null,
+   "bodySeated": false
+  },
+  {
+   "slot": "EMT-EXP-20",
+   "track": "EMT Basic",
+   "title": "Expansion lesson 20 of 20 (reweighted map, scope to author from bank domains)",
+   "grain": "GAP",
+   "pin": null,
+   "bodySeated": false
+  },
+  {
+   "slot": "HM_AWARENESS-M1-L01",
+   "track": "HazMat Awareness",
+   "title": "Six Recognition Clues from a Safe Distance",
+   "grain": "module-grain (whole module file)",
+   "pin": "89c523492442ad989da67f8cd558e52912297b7dd088033c6893be81db0087ff",
+   "bodySeated": true
+  },
+  {
+   "slot": "HM_AWARENESS-M1-L02",
+   "track": "HazMat Awareness",
+   "title": "DOT Hazard Classes 1\u20139, Placards & Labels",
+   "grain": "module-grain (whole module file)",
+   "pin": "89c523492442ad989da67f8cd558e52912297b7dd088033c6893be81db0087ff",
+   "bodySeated": true
+  },
+  {
+   "slot": "HM_AWARENESS-M1-L03",
+   "track": "HazMat Awareness",
+   "title": "NFPA 704 Diamond & GHS Signal Markings",
+   "grain": "module-grain (whole module file)",
+   "pin": "89c523492442ad989da67f8cd558e52912297b7dd088033c6893be81db0087ff",
+   "bodySeated": true
+  },
+  {
+   "slot": "HM_AWARENESS-M2-L01",
+   "track": "HazMat Awareness",
+   "title": "4-Digit UN/NA Lookup (Yellow) & Name Lookup (Blue)",
+   "grain": "module-grain (whole module file)",
+   "pin": "8cefd09ed6fd8e5bf60cb16d7a44e6fcebc7231e4cb113cdf05438f2f260317d",
+   "bodySeated": true
+  },
+  {
+   "slot": "HM_AWARENESS-M2-L02",
+   "track": "HazMat Awareness",
+   "title": "Orange Safety Guides & Guide 111 Default Rules",
+   "grain": "module-grain (whole module file)",
+   "pin": "8cefd09ed6fd8e5bf60cb16d7a44e6fcebc7231e4cb113cdf05438f2f260317d",
+   "bodySeated": true
+  },
+  {
+   "slot": "HM_AWARENESS-M2-L03",
+   "track": "HazMat Awareness",
+   "title": "Green-Highlighted TIH Materials & Table 1 Distances",
+   "grain": "module-grain (whole module file)",
+   "pin": "8cefd09ed6fd8e5bf60cb16d7a44e6fcebc7231e4cb113cdf05438f2f260317d",
+   "bodySeated": true
+  },
+  {
+   "slot": "HM_OPERATIONS-M1-L01",
+   "track": "HazMat Operations",
+   "title": "Analyze-Plan-Implement-Evaluate-Terminate (APIET)",
+   "grain": "module-grain (whole module file)",
+   "pin": "f6fd58c7f187ed2adf44e1f48873c7baa46184f21c2a578537feb8e9c79f8fd6",
+   "bodySeated": true
+  },
+  {
+   "slot": "HM_OPERATIONS-M1-L02",
+   "track": "HazMat Operations",
+   "title": "Hot, Warm & Cold Zone Geometry & Wind Monitoring",
+   "grain": "module-grain (whole module file)",
+   "pin": "f6fd58c7f187ed2adf44e1f48873c7baa46184f21c2a578537feb8e9c79f8fd6",
+   "bodySeated": true
+  },
+  {
+   "slot": "HM_OPERATIONS-M1-L03",
+   "track": "HazMat Operations",
+   "title": "Defensive Operations Scope vs. Offensive Tech Boundary",
+   "grain": "module-grain (whole module file)",
+   "pin": "f6fd58c7f187ed2adf44e1f48873c7baa46184f21c2a578537feb8e9c79f8fd6",
+   "bodySeated": true
+  },
+  {
+   "slot": "HM_OPERATIONS-M2-L01",
+   "track": "HazMat Operations",
+   "title": "Diking, Damming, Diverting & Retention",
+   "grain": "module-grain (whole module file)",
+   "pin": "d8d01829b2b45039c085da7e6c5899acd65dc322fb2402f20767e6c2b89325d7",
+   "bodySeated": true
+  },
+  {
+   "slot": "HM_OPERATIONS-M2-L02",
+   "track": "HazMat Operations",
+   "title": "Absorption, Vapor Dispersion & Remote Shutoffs",
+   "grain": "module-grain (whole module file)",
+   "pin": "d8d01829b2b45039c085da7e6c5899acd65dc322fb2402f20767e6c2b89325d7",
+   "bodySeated": true
+  },
+  {
+   "slot": "HM_OPERATIONS-M2-L03",
+   "track": "HazMat Operations",
+   "title": "Material Compatibility & Waterway Protection",
+   "grain": "module-grain (whole module file)",
+   "pin": "d8d01829b2b45039c085da7e6c5899acd65dc322fb2402f20767e6c2b89325d7",
+   "bodySeated": true
+  },
+  {
+   "slot": "HM_OPERATIONS-M3-L01",
+   "track": "HazMat Operations",
+   "title": "Why Structural Turnout Gear Fails Chemical Vapors",
+   "grain": "module-grain (whole module file)",
+   "pin": "8c1ff8a3f12fe71d79097db730c988c109f8745463a243ec06656c95ce5ab887",
+   "bodySeated": true
+  },
+  {
+   "slot": "HM_OPERATIONS-M3-L02",
+   "track": "HazMat Operations",
+   "title": "Emergency Gross Decon & Clothing Removal Priority",
+   "grain": "module-grain (whole module file)",
+   "pin": "8c1ff8a3f12fe71d79097db730c988c109f8745463a243ec06656c95ce5ab887",
+   "bodySeated": true
+  },
+  {
+   "slot": "HM_OPERATIONS-M3-L03",
+   "track": "HazMat Operations",
+   "title": "Water-Reactive Screening & Runoff Containment",
+   "grain": "module-grain (whole module file)",
+   "pin": "8c1ff8a3f12fe71d79097db730c988c109f8745463a243ec06656c95ce5ab887",
+   "bodySeated": true
+  },
+  {
+   "slot": "HM_OPERATIONS-M4-L01",
+   "track": "HazMat Operations",
+   "title": "Evidence Preservation & Illicit Lab Indicators",
+   "grain": "module-grain (whole module file)",
+   "pin": "50eeef87e315e09a94b9b499590747119b20b923c1e8a814cde789d7c10ce548",
+   "bodySeated": true
+  },
+  {
+   "slot": "HM_TECHNICIAN-M1-L01",
+   "track": "HazMat Technician",
+   "title": "Vapor Density, Specific Gravity, Flash Point & LEL/UEL",
+   "grain": "module-grain (whole module file)",
+   "pin": "ee2b7398f305ebe27dd4dbd0468bb4c3e36db8e6f1b0e7224a2e5385c9108549",
+   "bodySeated": true
+  },
+  {
+   "slot": "HM_TECHNICIAN-M1-L02",
+   "track": "HazMat Technician",
+   "title": "Multi-Gas Meter Physics (O2 Dependency on Catalytic LEL)",
+   "grain": "module-grain (whole module file)",
+   "pin": "ee2b7398f305ebe27dd4dbd0468bb4c3e36db8e6f1b0e7224a2e5385c9108549",
+   "bodySeated": true
+  },
+  {
+   "slot": "HM_TECHNICIAN-M1-L03",
+   "track": "HazMat Technician",
+   "title": "PIDs, pH Paper, Colorimetric Tubes & Stratified Sampling",
+   "grain": "module-grain (whole module file)",
+   "pin": "ee2b7398f305ebe27dd4dbd0468bb4c3e36db8e6f1b0e7224a2e5385c9108549",
+   "bodySeated": true
+  },
+  {
+   "slot": "HM_TECHNICIAN-M2-L01",
+   "track": "HazMat Technician",
+   "title": "Level A Totally Encapsulating vs. Level B Splash Selection",
+   "grain": "module-grain (whole module file)",
+   "pin": "61fba03a10316146824ebc1c387102e92fe5867963a8a79324d81d99679b3eef",
+   "bodySeated": true
+  },
+  {
+   "slot": "HM_TECHNICIAN-M2-L02",
+   "track": "HazMat Technician",
+   "title": "Permeation/Degradation Charts & Suit Pressure Testing",
+   "grain": "module-grain (whole module file)",
+   "pin": "61fba03a10316146824ebc1c387102e92fe5867963a8a79324d81d99679b3eef",
+   "bodySeated": true
+  },
+  {
+   "slot": "HM_TECHNICIAN-M2-L03",
+   "track": "HazMat Technician",
+   "title": "Pre/Post-Entry Medical Monitoring & Technical Decon Lines",
+   "grain": "module-grain (whole module file)",
+   "pin": "61fba03a10316146824ebc1c387102e92fe5867963a8a79324d81d99679b3eef",
+   "bodySeated": true
+  },
+  {
+   "slot": "HM_TECHNICIAN-M3-L01",
+   "track": "HazMat Technician",
+   "title": "MC-306/DOT-406, MC-307, MC-331 & Railcar Anatomy",
+   "grain": "module-grain (whole module file)",
+   "pin": "20329dc395ed8e208dbc977ffeeff3c6745039d086dfd15919b0c537d0fdde88",
+   "bodySeated": true
+  },
+  {
+   "slot": "HM_TECHNICIAN-M3-L02",
+   "track": "HazMat Technician",
+   "title": "Chlorine Institute Kits A, B & C Deployment",
+   "grain": "module-grain (whole module file)",
+   "pin": "20329dc395ed8e208dbc977ffeeff3c6745039d086dfd15919b0c537d0fdde88",
+   "bodySeated": true
+  },
+  {
+   "slot": "HM_TECHNICIAN-M3-L03",
+   "track": "HazMat Technician",
+   "title": "Flammable Transfer Grounding & Bonding Physics",
+   "grain": "module-grain (whole module file)",
+   "pin": "20329dc395ed8e208dbc977ffeeff3c6745039d086dfd15919b0c537d0fdde88",
+   "bodySeated": true
+  },
+  {
+   "slot": "HM_TECHNICIAN-M4-L01",
+   "track": "HazMat Technician",
+   "title": "Hot Zone Withdrawal, Technical Decon & Rehab",
+   "grain": "module-grain (whole module file)",
+   "pin": "f1c81203d95cbfd45ec2e75489afc5fa108c9adeca244619ba15ba765fc74730",
+   "bodySeated": true
+  },
+  {
+   "slot": "HM_TECHNICIAN-M4-L02",
+   "track": "HazMat Technician",
+   "title": "Incident Debriefing, Exposure Logs & Waste Transfer",
+   "grain": "module-grain (whole module file)",
+   "pin": "f1c81203d95cbfd45ec2e75489afc5fa108c9adeca244619ba15ba765fc74730",
+   "bodySeated": true
+  },
+  {
+   "slot": "HM_TECHNICIAN-M4-L03",
+   "track": "HazMat Technician",
+   "title": "HazMat Technician Full Offensive Capstone",
+   "grain": "module-grain (whole module file)",
+   "pin": "f1c81203d95cbfd45ec2e75489afc5fa108c9adeca244619ba15ba765fc74730",
+   "bodySeated": true
+  },
+  {
+   "slot": "DO-M1-L01",
+   "track": "Driver/Operator",
+   "title": "Daily Preventive Maintenance & Air-Brake Pop-Out Tests",
+   "grain": "module-grain (whole module file)",
+   "pin": "114b91c6289cb7277d08e46867a98f81ee2064d3638d0d630e1c2b81037afd18",
+   "bodySeated": true
+  },
+  {
+   "slot": "DO-M1-L02",
+   "track": "Driver/Operator",
+   "title": "Intersection Clearing, Weight Transfer & Backing Spotters",
+   "grain": "module-grain (whole module file)",
+   "pin": "114b91c6289cb7277d08e46867a98f81ee2064d3638d0d630e1c2b81037afd18",
+   "bodySeated": true
+  },
+  {
+   "slot": "DO-M1-L03",
+   "track": "Driver/Operator",
+   "title": "Fireground Spotting & 1.5x Collapse Zone Discipline",
+   "grain": "module-grain (whole module file)",
+   "pin": "114b91c6289cb7277d08e46867a98f81ee2064d3638d0d630e1c2b81037afd18",
+   "bodySeated": true
+  },
+  {
+   "slot": "DO-M2-L01",
+   "track": "Driver/Operator",
+   "title": "Pump Discharge Pressure (PDP = NP + FL + EL + APL)",
+   "grain": "module-grain (whole module file)",
+   "pin": "7534551040ecf08284a527129d4f7a031dd1d125e2cd4efecdcbc65c6cd1dae0",
+   "bodySeated": true
+  },
+  {
+   "slot": "DO-M2-L02",
+   "track": "Driver/Operator",
+   "title": "Friction Loss Coefficients, Appliances & Elevation (+/- 0.5 psi/ft)",
+   "grain": "module-grain (whole module file)",
+   "pin": "7534551040ecf08284a527129d4f7a031dd1d125e2cd4efecdcbc65c6cd1dae0",
+   "bodySeated": true
+  },
+  {
+   "slot": "DO-M2-L03",
+   "track": "Driver/Operator",
+   "title": "Two-Stage Transfer Valve (Parallel Volume vs. Series Pressure)",
+   "grain": "module-grain (whole module file)",
+   "pin": "7534551040ecf08284a527129d4f7a031dd1d125e2cd4efecdcbc65c6cd1dae0",
+   "bodySeated": true
+  },
+  {
+   "slot": "DO-M3-L01",
+   "track": "Driver/Operator",
+   "title": "Tank-to-Hydrant Smooth Transition Without Water Hammer",
+   "grain": "module-grain (whole module file)",
+   "pin": "6c304985fa55f3f21e72a68fc01b7b586488da9b621bc9150d1fcc10dff33a9a",
+   "bodySeated": true
+  },
+  {
+   "slot": "DO-M3-L02",
+   "track": "Driver/Operator",
+   "title": "Residual Intake Pressure Monitoring & Cavitation Recovery",
+   "grain": "module-grain (whole module file)",
+   "pin": "6c304985fa55f3f21e72a68fc01b7b586488da9b621bc9150d1fcc10dff33a9a",
+   "bodySeated": true
+  },
+  {
+   "slot": "DO-M3-L03",
+   "track": "Driver/Operator",
+   "title": "Static Drafting, Priming & Relay Pumping Coordination",
+   "grain": "module-grain (whole module file)",
+   "pin": "6c304985fa55f3f21e72a68fc01b7b586488da9b621bc9150d1fcc10dff33a9a",
+   "bodySeated": true
+  },
+  {
+   "slot": "DO-M4-L01",
+   "track": "Driver/Operator",
+   "title": "Firm Bearing, Outrigger Pads & Avoiding Subsurface Vaults",
+   "grain": "module-grain (whole module file)",
+   "pin": "f9f6dc014a6beab016de53764f1e1a80efc11e8ded6f18f3a4b0d5c3abae7bb2",
+   "bodySeated": true
+  },
+  {
+   "slot": "DO-M4-L02",
+   "track": "Driver/Operator",
+   "title": "Overhead Power-Line Standoff (10 ft+ Minimum) & Scrub Area",
+   "grain": "module-grain (whole module file)",
+   "pin": "f9f6dc014a6beab016de53764f1e1a80efc11e8ded6f18f3a4b0d5c3abae7bb2",
+   "bodySeated": true
+  },
+  {
+   "slot": "DO-M4-L03",
+   "track": "Driver/Operator",
+   "title": "Elevated Master Stream Limits & D/O Capstone",
+   "grain": "module-grain (whole module file)",
+   "pin": "f9f6dc014a6beab016de53764f1e1a80efc11e8ded6f18f3a4b0d5c3abae7bb2",
+   "bodySeated": true
+  },
+  {
+   "slot": "FO1-M1-L01",
+   "track": "Fire Officer I",
+   "title": "Supervising Former Peers & Ethical Role Modeling",
+   "grain": "module-grain (whole module file)",
+   "pin": "9d97166c3c0696f9e4affccf2f18b2237ea0b85c3e79907f8d1d5814e1b10387",
+   "bodySeated": true
+  },
+  {
+   "slot": "FO1-M1-L02",
+   "track": "Fire Officer I",
+   "title": "Unity of Command, Span of Control (3\u20137) & Delegation",
+   "grain": "module-grain (whole module file)",
+   "pin": "9d97166c3c0696f9e4affccf2f18b2237ea0b85c3e79907f8d1d5814e1b10387",
+   "bodySeated": true
+  },
+  {
+   "slot": "FO1-M1-L03",
+   "track": "Fire Officer I",
+   "title": "Progressive Discipline, Private Coaching & Objective Records",
+   "grain": "module-grain (whole module file)",
+   "pin": "9d97166c3c0696f9e4affccf2f18b2237ea0b85c3e79907f8d1d5814e1b10387",
+   "bodySeated": true
+  },
+  {
+   "slot": "FO1-M2-L01",
+   "track": "Fire Officer I",
+   "title": "Structured Initial Radio Size-Up (Side A/B/C/D)",
+   "grain": "module-grain (whole module file)",
+   "pin": "3e12210747a4824e3b2c8b3bb25791726a317f8337c6b381d6472a1c4e3f1968",
+   "bodySeated": true
+  },
+  {
+   "slot": "FO1-M2-L02",
+   "track": "Fire Officer I",
+   "title": "360-Degree Walkaround & Walk-Out Basement Detection",
+   "grain": "module-grain (whole module file)",
+   "pin": "3e12210747a4824e3b2c8b3bb25791726a317f8337c6b381d6472a1c4e3f1968",
+   "bodySeated": true
+  },
+  {
+   "slot": "FO1-M2-L03",
+   "track": "Fire Officer I",
+   "title": "Risk Management Tenets & Transfer of Command",
+   "grain": "module-grain (whole module file)",
+   "pin": "3e12210747a4824e3b2c8b3bb25791726a317f8337c6b381d6472a1c4e3f1968",
+   "bodySeated": true
+  },
+  {
+   "slot": "FO1-M3-L01",
+   "track": "Fire Officer I",
+   "title": "Four-Step Instructional Method (Prep/Present/Apply/Eval)",
+   "grain": "module-grain (whole module file)",
+   "pin": "dbf1eb320d0108fc6d0b01a82cceb9e192484f3007d04e5ac13a8edd0c7971d3",
+   "bodySeated": true
+  },
+  {
+   "slot": "FO1-M3-L02",
+   "track": "Fire Officer I",
+   "title": "Bureau Drill Capture & Immutable Training Documentation",
+   "grain": "module-grain (whole module file)",
+   "pin": "dbf1eb320d0108fc6d0b01a82cceb9e192484f3007d04e5ac13a8edd0c7971d3",
+   "bodySeated": true
+  },
+  {
+   "slot": "FO1-M3-L03",
+   "track": "Fire Officer I",
+   "title": "Non-Punitive Post-Incident Analysis (PIA) & Safety Reviews",
+   "grain": "module-grain (whole module file)",
+   "pin": "dbf1eb320d0108fc6d0b01a82cceb9e192484f3007d04e5ac13a8edd0c7971d3",
+   "bodySeated": true
+  },
+  {
+   "slot": "FO1-M4-L01",
+   "track": "Fire Officer I",
+   "title": "Company-Level Equipment Requests & Documentation",
+   "grain": "module-grain (whole module file)",
+   "pin": "a873e77e9b0d54d92826cd5cae81c8fb58be6bb6a10cb542fc8fc24fb532c692",
+   "bodySeated": true
+  },
+  {
+   "slot": "FO1-M4-L02",
+   "track": "Fire Officer I",
+   "title": "Community Risk Reduction & Pre-Incident Inspections",
+   "grain": "module-grain (whole module file)",
+   "pin": "a873e77e9b0d54d92826cd5cae81c8fb58be6bb6a10cb542fc8fc24fb532c692",
+   "bodySeated": true
+  },
+  {
+   "slot": "FO1-M4-L03",
+   "track": "Fire Officer I",
+   "title": "Fire Officer I Oral-Board & Tactical Capstone",
+   "grain": "module-grain (whole module file)",
+   "pin": "a873e77e9b0d54d92826cd5cae81c8fb58be6bb6a10cb542fc8fc24fb532c692",
+   "bodySeated": true
+  }
+ ],
+ "gaps": [
+  {
+   "slot": "FF1-EXP-13",
+   "track": "Firefighter I",
+   "title": "Expansion lesson 13 of 18 (reweighted map, scope to author from bank domains)",
+   "searched": "Expansion slot (held set): no body authored in any Session package 01-17 in ~/workspace/user/files/ and no extract in goal custody journey-slices; expansion authoring awaits Eric sequencing",
+   "status": "NAMED GAP \u2014 work order, not silently skipped"
+  },
+  {
+   "slot": "FF1-EXP-14",
+   "track": "Firefighter I",
+   "title": "Expansion lesson 14 of 18 (reweighted map, scope to author from bank domains)",
+   "searched": "Expansion slot (held set): no body authored in any Session package 01-17 in ~/workspace/user/files/ and no extract in goal custody journey-slices; expansion authoring awaits Eric sequencing",
+   "status": "NAMED GAP \u2014 work order, not silently skipped"
+  },
+  {
+   "slot": "FF1-EXP-15",
+   "track": "Firefighter I",
+   "title": "Expansion lesson 15 of 18 (reweighted map, scope to author from bank domains)",
+   "searched": "Expansion slot (held set): no body authored in any Session package 01-17 in ~/workspace/user/files/ and no extract in goal custody journey-slices; expansion authoring awaits Eric sequencing",
+   "status": "NAMED GAP \u2014 work order, not silently skipped"
+  },
+  {
+   "slot": "FF1-EXP-16",
+   "track": "Firefighter I",
+   "title": "Expansion lesson 16 of 18 (reweighted map, scope to author from bank domains)",
+   "searched": "Expansion slot (held set): no body authored in any Session package 01-17 in ~/workspace/user/files/ and no extract in goal custody journey-slices; expansion authoring awaits Eric sequencing",
+   "status": "NAMED GAP \u2014 work order, not silently skipped"
+  },
+  {
+   "slot": "FF1-EXP-17",
+   "track": "Firefighter I",
+   "title": "Expansion lesson 17 of 18 (reweighted map, scope to author from bank domains)",
+   "searched": "Expansion slot (held set): no body authored in any Session package 01-17 in ~/workspace/user/files/ and no extract in goal custody journey-slices; expansion authoring awaits Eric sequencing",
+   "status": "NAMED GAP \u2014 work order, not silently skipped"
+  },
+  {
+   "slot": "FF1-EXP-18",
+   "track": "Firefighter I",
+   "title": "Expansion lesson 18 of 18 (reweighted map, scope to author from bank domains)",
+   "searched": "Expansion slot (held set): no body authored in any Session package 01-17 in ~/workspace/user/files/ and no extract in goal custody journey-slices; expansion authoring awaits Eric sequencing",
+   "status": "NAMED GAP \u2014 work order, not silently skipped"
+  },
+  {
+   "slot": "FF2-EXP-13",
+   "track": "Firefighter II",
+   "title": "Expansion lesson 13 of 14 (reweighted map, scope to author from bank domains)",
+   "searched": "Expansion slot (held set): no body authored in any Session package 01-17 in ~/workspace/user/files/ and no extract in goal custody journey-slices; expansion authoring awaits Eric sequencing",
+   "status": "NAMED GAP \u2014 work order, not silently skipped"
+  },
+  {
+   "slot": "FF2-EXP-14",
+   "track": "Firefighter II",
+   "title": "Expansion lesson 14 of 14 (reweighted map, scope to author from bank domains)",
+   "searched": "Expansion slot (held set): no body authored in any Session package 01-17 in ~/workspace/user/files/ and no extract in goal custody journey-slices; expansion authoring awaits Eric sequencing",
+   "status": "NAMED GAP \u2014 work order, not silently skipped"
+  },
+  {
+   "slot": "FI1-EXP-13",
+   "track": "Fire Inspector I",
+   "title": "Expansion lesson 13 of 16 (reweighted map, scope to author from bank domains)",
+   "searched": "Expansion slot (held set): no body authored in any Session package 01-17 in ~/workspace/user/files/ and no extract in goal custody journey-slices; expansion authoring awaits Eric sequencing",
+   "status": "NAMED GAP \u2014 work order, not silently skipped"
+  },
+  {
+   "slot": "FI1-EXP-14",
+   "track": "Fire Inspector I",
+   "title": "Expansion lesson 14 of 16 (reweighted map, scope to author from bank domains)",
+   "searched": "Expansion slot (held set): no body authored in any Session package 01-17 in ~/workspace/user/files/ and no extract in goal custody journey-slices; expansion authoring awaits Eric sequencing",
+   "status": "NAMED GAP \u2014 work order, not silently skipped"
+  },
+  {
+   "slot": "FI1-EXP-15",
+   "track": "Fire Inspector I",
+   "title": "Expansion lesson 15 of 16 (reweighted map, scope to author from bank domains)",
+   "searched": "Expansion slot (held set): no body authored in any Session package 01-17 in ~/workspace/user/files/ and no extract in goal custody journey-slices; expansion authoring awaits Eric sequencing",
+   "status": "NAMED GAP \u2014 work order, not silently skipped"
+  },
+  {
+   "slot": "FI1-EXP-16",
+   "track": "Fire Inspector I",
+   "title": "Expansion lesson 16 of 16 (reweighted map, scope to author from bank domains)",
+   "searched": "Expansion slot (held set): no body authored in any Session package 01-17 in ~/workspace/user/files/ and no extract in goal custody journey-slices; expansion authoring awaits Eric sequencing",
+   "status": "NAMED GAP \u2014 work order, not silently skipped"
+  },
+  {
+   "slot": "FI2-EXP-13",
+   "track": "Fire Inspector II (Flagship Academy)",
+   "title": "Expansion lesson 13 of 18 (reweighted map, scope to author from bank domains)",
+   "searched": "Expansion slot (held set): no body authored in any Session package 01-17 in ~/workspace/user/files/ and no extract in goal custody journey-slices; expansion authoring awaits Eric sequencing",
+   "status": "NAMED GAP \u2014 work order, not silently skipped"
+  },
+  {
+   "slot": "FI2-EXP-14",
+   "track": "Fire Inspector II (Flagship Academy)",
+   "title": "Expansion lesson 14 of 18 (reweighted map, scope to author from bank domains)",
+   "searched": "Expansion slot (held set): no body authored in any Session package 01-17 in ~/workspace/user/files/ and no extract in goal custody journey-slices; expansion authoring awaits Eric sequencing",
+   "status": "NAMED GAP \u2014 work order, not silently skipped"
+  },
+  {
+   "slot": "FI2-EXP-15",
+   "track": "Fire Inspector II (Flagship Academy)",
+   "title": "Expansion lesson 15 of 18 (reweighted map, scope to author from bank domains)",
+   "searched": "Expansion slot (held set): no body authored in any Session package 01-17 in ~/workspace/user/files/ and no extract in goal custody journey-slices; expansion authoring awaits Eric sequencing",
+   "status": "NAMED GAP \u2014 work order, not silently skipped"
+  },
+  {
+   "slot": "FI2-EXP-16",
+   "track": "Fire Inspector II (Flagship Academy)",
+   "title": "Expansion lesson 16 of 18 (reweighted map, scope to author from bank domains)",
+   "searched": "Expansion slot (held set): no body authored in any Session package 01-17 in ~/workspace/user/files/ and no extract in goal custody journey-slices; expansion authoring awaits Eric sequencing",
+   "status": "NAMED GAP \u2014 work order, not silently skipped"
+  },
+  {
+   "slot": "FI2-EXP-17",
+   "track": "Fire Inspector II (Flagship Academy)",
+   "title": "Expansion lesson 17 of 18 (reweighted map, scope to author from bank domains)",
+   "searched": "Expansion slot (held set): no body authored in any Session package 01-17 in ~/workspace/user/files/ and no extract in goal custody journey-slices; expansion authoring awaits Eric sequencing",
+   "status": "NAMED GAP \u2014 work order, not silently skipped"
+  },
+  {
+   "slot": "FI2-EXP-18",
+   "track": "Fire Inspector II (Flagship Academy)",
+   "title": "Expansion lesson 18 of 18 (reweighted map, scope to author from bank domains)",
+   "searched": "Expansion slot (held set): no body authored in any Session package 01-17 in ~/workspace/user/files/ and no extract in goal custody journey-slices; expansion authoring awaits Eric sequencing",
+   "status": "NAMED GAP \u2014 work order, not silently skipped"
+  },
+  {
+   "slot": "CFI-EXP-13",
+   "track": "NFPA Certified Fire Inspector",
+   "title": "Expansion lesson 13 of 14 (reweighted map, scope to author from bank domains)",
+   "searched": "Expansion slot (held set): no body authored in any Session package 01-17 in ~/workspace/user/files/ and no extract in goal custody journey-slices; expansion authoring awaits Eric sequencing",
+   "status": "NAMED GAP \u2014 work order, not silently skipped"
+  },
+  {
+   "slot": "CFI-EXP-14",
+   "track": "NFPA Certified Fire Inspector",
+   "title": "Expansion lesson 14 of 14 (reweighted map, scope to author from bank domains)",
+   "searched": "Expansion slot (held set): no body authored in any Session package 01-17 in ~/workspace/user/files/ and no extract in goal custody journey-slices; expansion authoring awaits Eric sequencing",
+   "status": "NAMED GAP \u2014 work order, not silently skipped"
+  },
+  {
+   "slot": "EMT-EXP-13",
+   "track": "EMT Basic",
+   "title": "Expansion lesson 13 of 20 (reweighted map, scope to author from bank domains)",
+   "searched": "Expansion slot (held set): no body authored in any Session package 01-17 in ~/workspace/user/files/ and no extract in goal custody journey-slices; expansion authoring awaits Eric sequencing",
+   "status": "NAMED GAP \u2014 work order, not silently skipped"
+  },
+  {
+   "slot": "EMT-EXP-14",
+   "track": "EMT Basic",
+   "title": "Expansion lesson 14 of 20 (reweighted map, scope to author from bank domains)",
+   "searched": "Expansion slot (held set): no body authored in any Session package 01-17 in ~/workspace/user/files/ and no extract in goal custody journey-slices; expansion authoring awaits Eric sequencing",
+   "status": "NAMED GAP \u2014 work order, not silently skipped"
+  },
+  {
+   "slot": "EMT-EXP-15",
+   "track": "EMT Basic",
+   "title": "Expansion lesson 15 of 20 (reweighted map, scope to author from bank domains)",
+   "searched": "Expansion slot (held set): no body authored in any Session package 01-17 in ~/workspace/user/files/ and no extract in goal custody journey-slices; expansion authoring awaits Eric sequencing",
+   "status": "NAMED GAP \u2014 work order, not silently skipped"
+  },
+  {
+   "slot": "EMT-EXP-16",
+   "track": "EMT Basic",
+   "title": "Expansion lesson 16 of 20 (reweighted map, scope to author from bank domains)",
+   "searched": "Expansion slot (held set): no body authored in any Session package 01-17 in ~/workspace/user/files/ and no extract in goal custody journey-slices; expansion authoring awaits Eric sequencing",
+   "status": "NAMED GAP \u2014 work order, not silently skipped"
+  },
+  {
+   "slot": "EMT-EXP-17",
+   "track": "EMT Basic",
+   "title": "Expansion lesson 17 of 20 (reweighted map, scope to author from bank domains)",
+   "searched": "Expansion slot (held set): no body authored in any Session package 01-17 in ~/workspace/user/files/ and no extract in goal custody journey-slices; expansion authoring awaits Eric sequencing",
+   "status": "NAMED GAP \u2014 work order, not silently skipped"
+  },
+  {
+   "slot": "EMT-EXP-18",
+   "track": "EMT Basic",
+   "title": "Expansion lesson 18 of 20 (reweighted map, scope to author from bank domains)",
+   "searched": "Expansion slot (held set): no body authored in any Session package 01-17 in ~/workspace/user/files/ and no extract in goal custody journey-slices; expansion authoring awaits Eric sequencing",
+   "status": "NAMED GAP \u2014 work order, not silently skipped"
+  },
+  {
+   "slot": "EMT-EXP-19",
+   "track": "EMT Basic",
+   "title": "Expansion lesson 19 of 20 (reweighted map, scope to author from bank domains)",
+   "searched": "Expansion slot (held set): no body authored in any Session package 01-17 in ~/workspace/user/files/ and no extract in goal custody journey-slices; expansion authoring awaits Eric sequencing",
+   "status": "NAMED GAP \u2014 work order, not silently skipped"
+  },
+  {
+   "slot": "EMT-EXP-20",
+   "track": "EMT Basic",
+   "title": "Expansion lesson 20 of 20 (reweighted map, scope to author from bank domains)",
+   "searched": "Expansion slot (held set): no body authored in any Session package 01-17 in ~/workspace/user/files/ and no extract in goal custody journey-slices; expansion authoring awaits Eric sequencing",
+   "status": "NAMED GAP \u2014 work order, not silently skipped"
+  }
+ ]
+}

@@ -1,0 +1,382 @@
+[
+ {
+  "id": "syslit-001",
+  "cert": "systems-literacy",
+  "domain": "V1 — The sprinkler itself",
+  "subsection": null,
+  "stem": "Pendent",
+  "options": [
+   "Hangs below the pipe, throws water down — the common ceiling sprinkler.",
+   "The orifice's size as a number: pressure in, flow out; bigger K, more water at the same pressure.",
+   "A faster heat-responsive element (a measured RTI class) — speed, not flow.",
+   "A test orifice simulating one flowing sprinkler, proving the alarm side."
+  ],
+  "answerIndex": 0,
+  "explanation": "Orientation: upright (sits on top of the pipe, throws water up against its deflector) · pendent (hangs below the pipe, throws water down) · sidewall (mounted on a wall, throws water out into the room) · concealed (hidden behind a cover plate that drops away first).",
+  "citation": "Intro 5 (Micro) — Sprinkler Vocabulary: Speaking Water-Based Protection (Eric's SME pass, Nov 5, 2026; PLI fact-check discharged, no corrections) · lib/intro5.ts — INTRO5_FLASHCARDS i5-c01 · Source-Pin Pack — Intro 5 (Nov 5, 2026): vocabulary framed on NFPA 13 (2022); Desk-authored plain-language teaching — no standard's verbatim text, no section numbers asserted",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "pin": "Unit flashcard i5-c01 · Intro 5 (Micro) flashcard set · lib/intro5.ts"
+ },
+ {
+  "id": "syslit-002",
+  "cert": "systems-literacy",
+  "domain": "V1 — The sprinkler itself",
+  "subsection": null,
+  "stem": "K-factor",
+  "options": [
+   "Hangs below the pipe, throws water down — the common ceiling sprinkler.",
+   "The orifice's size as a number: pressure in, flow out; bigger K, more water at the same pressure.",
+   "A faster heat-responsive element (a measured RTI class) — speed, not flow.",
+   "The patch of floor the design assumes is flowing; density × design area = the promised flow."
+  ],
+  "answerIndex": 1,
+  "explanation": "And the K-factor: the size of the sprinkler's orifice, stated as the number that turns pressure into flow — the bigger the K, the more water at the same pressure.",
+  "citation": "Intro 5 (Micro) — Sprinkler Vocabulary: Speaking Water-Based Protection (Eric's SME pass, Nov 5, 2026; PLI fact-check discharged, no corrections) · lib/intro5.ts — INTRO5_FLASHCARDS i5-c02 · Source-Pin Pack — Intro 5 (Nov 5, 2026): vocabulary framed on NFPA 13 (2022); Desk-authored plain-language teaching — no standard's verbatim text, no section numbers asserted",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "pin": "Unit flashcard i5-c02 · Intro 5 (Micro) flashcard set · lib/intro5.ts"
+ },
+ {
+  "id": "syslit-003",
+  "cert": "systems-literacy",
+  "domain": "V3 — The water path and its hardware",
+  "subsection": null,
+  "stem": "Control valve",
+  "options": [
+   "Fire department connection: where the engine company pumps in to support the system.",
+   "A test orifice simulating one flowing sprinkler, proving the alarm side.",
+   "The valve that can shut the system down — supervised, because closed-and-silent is the classic impairment.",
+   "Any state where the system cannot do its job — managed with tags and notice, or silent and dangerous."
+  ],
+  "answerIndex": 2,
+  "explanation": "the valve that can shut the system down; its position is supervised, commonly by a tamper switch, because a closed control valve is the classic silent impairment",
+  "citation": "Intro 5 (Micro) — Sprinkler Vocabulary: Speaking Water-Based Protection (Eric's SME pass, Nov 5, 2026; PLI fact-check discharged, no corrections) · lib/intro5.ts — INTRO5_FLASHCARDS i5-c05 · Source-Pin Pack — Intro 5 (Nov 5, 2026): vocabulary framed on NFPA 13 (2022), with NFPA 14 (standpipes) and NFPA 20 (fire pumps) as the pin pack names them; Desk-authored plain-language teaching — no standard's verbatim text, no section numbers asserted",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "pin": "Unit flashcard i5-c05 · Intro 5 (Micro) flashcard set · lib/intro5.ts"
+ },
+ {
+  "id": "syslit-004",
+  "cert": "systems-literacy",
+  "domain": "V3 — The water path and its hardware",
+  "subsection": null,
+  "stem": "FDC",
+  "options": [
+   "The valve that can shut the system down — supervised, because closed-and-silent is the classic impairment.",
+   "A test orifice simulating one flowing sprinkler, proving the alarm side.",
+   "A standpipe outlet with a fire-department thread and no hose: Class I — the firefighters' class.",
+   "Fire department connection: where the engine company pumps in to support the system."
+  ],
+  "answerIndex": 3,
+  "explanation": "the fire department connection (FDC) — the inlet where the engine company pumps in to support the system",
+  "citation": "Intro 5 (Micro) — Sprinkler Vocabulary: Speaking Water-Based Protection (Eric's SME pass, Nov 5, 2026; PLI fact-check discharged, no corrections) · lib/intro5.ts — INTRO5_FLASHCARDS i5-c06 · Source-Pin Pack — Intro 5 (Nov 5, 2026): vocabulary framed on NFPA 13 (2022), with NFPA 14 (standpipes) and NFPA 20 (fire pumps) as the pin pack names them; Desk-authored plain-language teaching — no standard's verbatim text, no section numbers asserted",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "pin": "Unit flashcard i5-c06 · Intro 5 (Micro) flashcard set · lib/intro5.ts"
+ },
+ {
+  "id": "syslit-005",
+  "cert": "systems-literacy",
+  "domain": "V4 — The working words",
+  "subsection": null,
+  "stem": "Design area",
+  "options": [
+   "The patch of floor the design assumes is flowing; density × design area = the promised flow.",
+   "Density over design area, read at the riser: the flow the building was promised, in two numbers.",
+   "The orifice's size as a number: pressure in, flow out; bigger K, more water at the same pressure.",
+   "The supply at rest / the supply while flowing — the honest pair."
+  ],
+  "answerIndex": 0,
+  "explanation": "Design area (the remote area): the patch of floor the design assumes is actually burning and flowing — density times design area is the system's promised flow.",
+  "citation": "Intro 5 (Micro) — Sprinkler Vocabulary: Speaking Water-Based Protection (Eric's SME pass, Nov 5, 2026; PLI fact-check discharged, no corrections) · lib/intro5.ts — INTRO5_FLASHCARDS i5-c07 · Source-Pin Pack — Intro 5 (Nov 5, 2026): vocabulary framed on NFPA 13 (2022); Desk-authored plain-language teaching — no standard's verbatim text, no section numbers asserted",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "pin": "Unit flashcard i5-c07 · Intro 5 (Micro) flashcard set · lib/intro5.ts"
+ },
+ {
+  "id": "syslit-006",
+  "cert": "systems-literacy",
+  "domain": "V4 — The working words",
+  "subsection": null,
+  "stem": "Impairment",
+  "options": [
+   "The valve that can shut the system down — supervised, because closed-and-silent is the classic impairment.",
+   "Any state where the system cannot do its job — managed with tags and notice, or silent and dangerous.",
+   "Look · operate · restore — three verbs, three evidences (NFPA 25).",
+   "Water waiting vs air waiting — immediacy vs freeze protection."
+  ],
+  "answerIndex": 1,
+  "explanation": "Impairment: any state where the system cannot do its job — planned (for work, with notice and tags) or emergency (a failure, with the same discipline faster).",
+  "citation": "Intro 5 (Micro) — Sprinkler Vocabulary: Speaking Water-Based Protection (Eric's SME pass, Nov 5, 2026; PLI fact-check discharged, no corrections) · lib/intro5.ts — INTRO5_FLASHCARDS i5-c08 · Source-Pin Pack — Intro 5 (Nov 5, 2026): vocabulary framed on NFPA 13 (2022); Desk-authored plain-language teaching — no standard's verbatim text, no section numbers asserted",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "pin": "Unit flashcard i5-c08 · Intro 5 (Micro) flashcard set · lib/intro5.ts"
+ },
+ {
+  "id": "syslit-007",
+  "cert": "systems-literacy",
+  "domain": "V3 — The water path and its hardware",
+  "subsection": null,
+  "stem": "Inspector's test connection",
+  "options": [
+   "Fire department connection: where the engine company pumps in to support the system.",
+   "The valve that can shut the system down — supervised, because closed-and-silent is the classic impairment.",
+   "A test orifice simulating one flowing sprinkler, proving the alarm side.",
+   "A pressure switch signals the panel as water begins to move: the system reporting flow — the alarm side, proven at the test connection."
+  ],
+  "answerIndex": 2,
+  "explanation": "the inspector's test connection — a small test orifice that simulates one sprinkler flowing, to prove the alarm side works",
+  "citation": "Intro 5 (Micro) — Sprinkler Vocabulary: Speaking Water-Based Protection (Eric's SME pass, Nov 5, 2026; PLI fact-check discharged, no corrections) · lib/intro5.ts — INTRO5_FLASHCARDS i5-c09 · Source-Pin Pack — Intro 5 (Nov 5, 2026): vocabulary framed on NFPA 13 (2022), with NFPA 14 (standpipes) and NFPA 20 (fire pumps) as the pin pack names them; Desk-authored plain-language teaching — no standard's verbatim text, no section numbers asserted",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "pin": "Unit flashcard i5-c09 · Intro 5 (Micro) flashcard set · lib/intro5.ts"
+ },
+ {
+  "id": "syslit-008",
+  "cert": "systems-literacy",
+  "domain": "V3 — The water path and its hardware",
+  "subsection": null,
+  "stem": "Static / residual",
+  "options": [
+   "The patch of floor the design assumes is flowing; density × design area = the promised flow.",
+   "The orifice's size as a number: pressure in, flow out; bigger K, more water at the same pressure.",
+   "Density over design area, read at the riser: the flow the building was promised, in two numbers.",
+   "The supply at rest / the supply while flowing — the honest pair."
+  ],
+  "answerIndex": 3,
+  "explanation": "The supply at rest vs the supply while flowing — the pair that describes a water supply honestly; a strong static with a collapsed residual is a supply that promises more than it delivers.",
+  "citation": "Intro 5 (Micro) — Sprinkler Vocabulary: Speaking Water-Based Protection (Eric's SME pass, Nov 5, 2026; PLI fact-check discharged, no corrections) · lib/intro5.ts — INTRO5_FLASHCARDS i5-c10 · Source-Pin Pack — Intro 5 (Nov 5, 2026): vocabulary framed on NFPA 13 (2022), with NFPA 14 (standpipes) and NFPA 20 (fire pumps) as the pin pack names them; Desk-authored plain-language teaching — no standard's verbatim text, no section numbers asserted",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "pin": "Unit flashcard i5-c10 · Intro 5 (Micro) flashcard set · lib/intro5.ts"
+ },
+ {
+  "id": "syslit-009",
+  "cert": "systems-literacy",
+  "domain": "V2 — The system types",
+  "subsection": null,
+  "stem": "Preaction vs deluge",
+  "options": [
+   "Closed sprinklers + detection's agreement vs open sprinklers + detection's command.",
+   "Water waiting vs air waiting — immediacy vs freeze protection.",
+   "The full standard · residential to four stories · one- and two-family dwellings — scope, not size.",
+   "Look · operate · restore — three verbs, three evidences (NFPA 25)."
+  ],
+  "answerIndex": 0,
+  "explanation": "Preaction — detection must agree first. Deluge — no elements at all; when it goes, everything goes.",
+  "citation": "Intro 5 (Micro) — Sprinkler Vocabulary: Speaking Water-Based Protection (Eric's SME pass, Nov 5, 2026; PLI fact-check discharged, no corrections) · lib/intro5.ts — INTRO5_FLASHCARDS i5-c12 · Source-Pin Pack — Intro 5 (Nov 5, 2026): vocabulary framed on NFPA 13 (2022); Desk-authored plain-language teaching — no standard's verbatim text, no section numbers asserted",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "pin": "Unit flashcard i5-c12 · Intro 5 (Micro) flashcard set · lib/intro5.ts"
+ },
+ {
+  "id": "syslit-010",
+  "cert": "systems-literacy",
+  "domain": "V2 — The system types",
+  "subsection": null,
+  "stem": "Wet vs dry",
+  "options": [
+   "Closed sprinklers + detection's agreement vs open sprinklers + detection's command.",
+   "Water waiting vs air waiting — immediacy vs freeze protection.",
+   "Air or nitrogen in the pipes; heat opens a sprinkler, air escapes, the valve trips, water follows — freeze protection at the price of delay.",
+   "The full standard · residential to four stories · one- and two-family dwellings — scope, not size."
+  ],
+  "answerIndex": 1,
+  "explanation": "Wet — water, waiting. Dry — air, holding back a valve, so pipes can live where water would freeze.",
+  "citation": "Intro 5 (Micro) — Sprinkler Vocabulary: Speaking Water-Based Protection (Eric's SME pass, Nov 5, 2026; PLI fact-check discharged, no corrections) · lib/intro5.ts — INTRO5_FLASHCARDS i5-c13 · Source-Pin Pack — Intro 5 (Nov 5, 2026): vocabulary framed on NFPA 13 (2022); Desk-authored plain-language teaching — no standard's verbatim text, no section numbers asserted",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "pin": "Unit flashcard i5-c13 · Intro 5 (Micro) flashcard set · lib/intro5.ts"
+ },
+ {
+  "id": "syslit-011",
+  "cert": "systems-literacy",
+  "domain": "V2 — The system types",
+  "subsection": null,
+  "stem": "13 vs 13R vs 13D",
+  "options": [
+   "Closed sprinklers + detection's agreement vs open sprinklers + detection's command.",
+   "Water waiting vs air waiting — immediacy vs freeze protection.",
+   "The full standard · residential to four stories · one- and two-family dwellings — scope, not size.",
+   "Air or nitrogen in the pipes; heat opens a sprinkler, air escapes, the valve trips, water follows — freeze protection at the price of delay."
+  ],
+  "answerIndex": 2,
+  "explanation": "different occupancies, different standards, different design intents — the number after 13 is a scope, not a size",
+  "citation": "Intro 5 (Micro) — Sprinkler Vocabulary: Speaking Water-Based Protection (Eric's SME pass, Nov 5, 2026; PLI fact-check discharged, no corrections) · lib/intro5.ts — INTRO5_FLASHCARDS i5-c14 · Source-Pin Pack — Intro 5 (Nov 5, 2026): vocabulary framed on NFPA 13 (2022); Desk-authored plain-language teaching — no standard's verbatim text, no section numbers asserted",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "pin": "Unit flashcard i5-c14 · Intro 5 (Micro) flashcard set · lib/intro5.ts"
+ },
+ {
+  "id": "syslit-012",
+  "cert": "systems-literacy",
+  "domain": "V4 — The working words",
+  "subsection": null,
+  "stem": "The placard's promise",
+  "options": [
+   "The patch of floor the design assumes is flowing; density × design area = the promised flow.",
+   "The supply at rest / the supply while flowing — the honest pair.",
+   "The orifice's size as a number: pressure in, flow out; bigger K, more water at the same pressure.",
+   "Density over design area, read at the riser: the flow the building was promised, in two numbers."
+  ],
+  "answerIndex": 3,
+  "explanation": "That over that stated area, the system will deliver at least that rate of water per square foot — the demand the system was built to meet, printed where the system begins.",
+  "citation": "Intro 5 (Micro) — Sprinkler Vocabulary: Speaking Water-Based Protection (Eric's SME pass, Nov 5, 2026; PLI fact-check discharged, no corrections) · lib/intro5.ts — INTRO5_FLASHCARDS i5-c16 · Source-Pin Pack — Intro 5 (Nov 5, 2026): vocabulary framed on NFPA 13 (2022); Desk-authored plain-language teaching — no standard's verbatim text, no section numbers asserted",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "pin": "Unit flashcard i5-c16 · Intro 5 (Micro) flashcard set · lib/intro5.ts"
+ },
+ {
+  "id": "syslit-013",
+  "cert": "systems-literacy",
+  "domain": "V2 — The system types",
+  "subsection": null,
+  "stem": "The data center",
+  "options": [
+   "Accidental discharge is the disaster: preaction — detection must agree before water is admitted.",
+   "Closed sprinklers + detection's agreement vs open sprinklers + detection's command.",
+   "Air or nitrogen in the pipes; heat opens a sprinkler, air escapes, the valve trips, water follows — freeze protection at the price of delay.",
+   "Water waiting vs air waiting — immediacy vs freeze protection."
+  ],
+  "answerIndex": 0,
+  "explanation": "Preaction: the pipe holds air (supervised, sometimes pressurized); a separate detection event must agree before the valve admits water — built for places where an accidental discharge is its own disaster.",
+  "citation": "Intro 5 (Micro) — Sprinkler Vocabulary: Speaking Water-Based Protection (Eric's SME pass, Nov 5, 2026; PLI fact-check discharged, no corrections) · lib/intro5.ts — INTRO5_FLASHCARDS i5-c17 · Source-Pin Pack — Intro 5 (Nov 5, 2026): vocabulary framed on NFPA 13 (2022); Desk-authored plain-language teaching — no standard's verbatim text, no section numbers asserted",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "pin": "Unit flashcard i5-c17 · Intro 5 (Micro) flashcard set · lib/intro5.ts"
+ },
+ {
+  "id": "syslit-014",
+  "cert": "systems-literacy",
+  "domain": "V1 — The sprinkler itself",
+  "subsection": null,
+  "stem": "Read the sprinkler",
+  "options": [
+   "A standpipe outlet with a fire-department thread and no hose: Class I — the firefighters' class.",
+   "Bulb color + orientation + a QR marking: state its four facts — orientation, response, temperature rating, K.",
+   "A pressure switch signals the panel as water begins to move: the system reporting flow — the alarm side, proven at the test connection.",
+   "Hangs below the pipe, throws water down — the common ceiling sprinkler."
+  ],
+  "answerIndex": 1,
+  "explanation": "Read one the way the field reads it — by its four facts.",
+  "citation": "Intro 5 (Micro) — Sprinkler Vocabulary: Speaking Water-Based Protection (Eric's SME pass, Nov 5, 2026; PLI fact-check discharged, no corrections) · lib/intro5.ts — INTRO5_FLASHCARDS i5-c18 · Source-Pin Pack — Intro 5 (Nov 5, 2026): vocabulary framed on NFPA 13 (2022); Desk-authored plain-language teaching — no standard's verbatim text, no section numbers asserted",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "pin": "Unit flashcard i5-c18 · Intro 5 (Micro) flashcard set · lib/intro5.ts"
+ },
+ {
+  "id": "syslit-015",
+  "cert": "systems-literacy",
+  "domain": "V3 — The water path and its hardware",
+  "subsection": null,
+  "stem": "Name the class",
+  "options": [
+   "Bulb color + orientation + a QR marking: state its four facts — orientation, response, temperature rating, K.",
+   "A pressure switch signals the panel as water begins to move: the system reporting flow — the alarm side, proven at the test connection.",
+   "A standpipe outlet with a fire-department thread and no hose: Class I — the firefighters' class.",
+   "Fire department connection: where the engine company pumps in to support the system."
+  ],
+  "answerIndex": 2,
+  "explanation": "standpipes — the building's own hose outlets, classed by who they're for (Class I fire department · Class II occupant hoses · Class III both)",
+  "citation": "Intro 5 (Micro) — Sprinkler Vocabulary: Speaking Water-Based Protection (Eric's SME pass, Nov 5, 2026; PLI fact-check discharged, no corrections) · lib/intro5.ts — INTRO5_FLASHCARDS i5-c19 · Source-Pin Pack — Intro 5 (Nov 5, 2026): vocabulary framed on NFPA 13 (2022), with NFPA 14 (standpipes) and NFPA 20 (fire pumps) as the pin pack names them; Desk-authored plain-language teaching — no standard's verbatim text, no section numbers asserted",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "pin": "Unit flashcard i5-c19 · Intro 5 (Micro) flashcard set · lib/intro5.ts"
+ },
+ {
+  "id": "syslit-016",
+  "cert": "systems-literacy",
+  "domain": "V3 — The water path and its hardware",
+  "subsection": null,
+  "stem": "Spot the voice",
+  "options": [
+   "Bulb color + orientation + a QR marking: state its four facts — orientation, response, temperature rating, K.",
+   "A standpipe outlet with a fire-department thread and no hose: Class I — the firefighters' class.",
+   "A test orifice simulating one flowing sprinkler, proving the alarm side.",
+   "A pressure switch signals the panel as water begins to move: the system reporting flow — the alarm side, proven at the test connection."
+  ],
+  "answerIndex": 3,
+  "explanation": "waterflow and pressure switches — the system's voice to the alarm panel",
+  "citation": "Intro 5 (Micro) — Sprinkler Vocabulary: Speaking Water-Based Protection (Eric's SME pass, Nov 5, 2026; PLI fact-check discharged, no corrections) · lib/intro5.ts — INTRO5_FLASHCARDS i5-c20 · Source-Pin Pack — Intro 5 (Nov 5, 2026): vocabulary framed on NFPA 13 (2022), with NFPA 14 (standpipes) and NFPA 20 (fire pumps) as the pin pack names them; Desk-authored plain-language teaching — no standard's verbatim text, no section numbers asserted",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "pin": "Unit flashcard i5-c20 · Intro 5 (Micro) flashcard set · lib/intro5.ts"
+ },
+ {
+  "id": "syslit-017",
+  "cert": "systems-literacy",
+  "domain": "V1 — The sprinkler itself",
+  "subsection": null,
+  "stem": "A sprinkler marked \"quick response\" differs from a standard-response sprinkler in what, exactly?",
+  "options": [
+   "A faster heat-responsive element (a measured RTI class) — speed, not flow.",
+   "The orifice's size as a number: pressure in, flow out; bigger K, more water at the same pressure.",
+   "Hangs below the pipe, throws water down — the common ceiling sprinkler.",
+   "The supply at rest / the supply while flowing — the honest pair."
+  ],
+  "answerIndex": 0,
+  "explanation": "The operating speed of the element — the quick-response sprinkler opens sooner under the same heat. The orientation, the water supply, and the fire do not change; response is a property of the sprinkler, not of the system.",
+  "citation": "Intro 5 (Micro) — Sprinkler Vocabulary: Speaking Water-Based Protection (Eric's SME pass, Nov 5, 2026; PLI fact-check discharged, no corrections) · lib/intro5.ts — STAGE1_BASELINE_QUESTIONS — baseline question 1 · Source-Pin Pack — Intro 5 (Nov 5, 2026): vocabulary framed on NFPA 13 (2022); Desk-authored plain-language teaching — no standard's verbatim text, no section numbers asserted",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "pin": "Stage 1 baseline question 1 · Intro 5 (Micro) · lib/intro5.ts — keyed fact is unit flashcard i5-c03; explanation is the V1 lesson check's why"
+ },
+ {
+  "id": "syslit-018",
+  "cert": "systems-literacy",
+  "domain": "V2 — The system types",
+  "subsection": null,
+  "stem": "A warehouse in a cold climate keeps burst pipes impossible and accepts a short delay before water arrives. Which type is it describing, and what fills its pipes tonight?",
+  "options": [
+   "Water waiting vs air waiting — immediacy vs freeze protection.",
+   "Air or nitrogen in the pipes; heat opens a sprinkler, air escapes, the valve trips, water follows — freeze protection at the price of delay.",
+   "Closed sprinklers + detection's agreement vs open sprinklers + detection's command.",
+   "Accidental discharge is the disaster: preaction — detection must agree before water is admitted."
+  ],
+  "answerIndex": 1,
+  "explanation": "Dry pipe — pressurized air or nitrogen fills the piping; the delay is the air leaving and the valve tripping, and it is the price of freeze protection.",
+  "citation": "Intro 5 (Micro) — Sprinkler Vocabulary: Speaking Water-Based Protection (Eric's SME pass, Nov 5, 2026; PLI fact-check discharged, no corrections) · lib/intro5.ts — INTRO5_LESSONS v2 check · Source-Pin Pack — Intro 5 (Nov 5, 2026): vocabulary framed on NFPA 13 (2022); Desk-authored plain-language teaching — no standard's verbatim text, no section numbers asserted",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "pin": "Lesson V2 check · Intro 5 (Micro) · lib/intro5.ts — keyed fact is unit flashcard i5-c04"
+ },
+ {
+  "id": "syslit-019",
+  "cert": "systems-literacy",
+  "domain": "V3 — The water path and its hardware",
+  "subsection": null,
+  "stem": "An inspector finds a control valve closed and chained, no tag, no notice. In this unit's vocabulary, what is the system — and what kind of failure is it?",
+  "options": [
+   "The valve that can shut the system down — supervised, because closed-and-silent is the classic impairment.",
+   "Look · operate · restore — three verbs, three evidences (NFPA 25).",
+   "A control valve found closed, chained, untagged: an unmanaged impairment — the protection is gone and nobody was told.",
+   "Water waiting vs air waiting — immediacy vs freeze protection."
+  ],
+  "answerIndex": 2,
+  "explanation": "Impaired — shut down without the impairment discipline around it. It is the field's classic silent failure: the hardware is intact, the protection is gone, and only the vocabulary — and the supervision — makes it visible.",
+  "citation": "Intro 5 (Micro) — Sprinkler Vocabulary: Speaking Water-Based Protection (Eric's SME pass, Nov 5, 2026; PLI fact-check discharged, no corrections) · lib/intro5.ts — INTRO5_LESSONS v3 check · Source-Pin Pack — Intro 5 (Nov 5, 2026): vocabulary framed on NFPA 13 (2022), with NFPA 14 (standpipes) and NFPA 20 (fire pumps) as the pin pack names them; Desk-authored plain-language teaching — no standard's verbatim text, no section numbers asserted",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "pin": "Lesson V3 check · Intro 5 (Micro) · lib/intro5.ts — keyed fact is unit flashcard i5-c15"
+ },
+ {
+  "id": "syslit-020",
+  "cert": "systems-literacy",
+  "domain": "V4 — The working words",
+  "subsection": null,
+  "stem": "A report reads \"system inspected\" for a visit where the main drain was opened and flow readings taken. What is wrong with the sentence?",
+  "options": [
+   "Any state where the system cannot do its job — managed with tags and notice, or silent and dangerous.",
+   "The valve that can shut the system down — supervised, because closed-and-silent is the classic impairment.",
+   "The supply at rest / the supply while flowing — the honest pair.",
+   "Look · operate · restore — three verbs, three evidences (NFPA 25)."
+  ],
+  "answerIndex": 3,
+  "explanation": "The verb: opening the drain and taking readings is a test, not an inspection. The sentence understates — and mis-records — the evidence the visit actually produced.",
+  "citation": "Intro 5 (Micro) — Sprinkler Vocabulary: Speaking Water-Based Protection (Eric's SME pass, Nov 5, 2026; PLI fact-check discharged, no corrections) · lib/intro5.ts — INTRO5_LESSONS v4 check · Source-Pin Pack — Intro 5 (Nov 5, 2026): the verb discipline is NFPA 25's (2023); Desk-authored plain-language teaching — no standard's verbatim text, no section numbers asserted",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "pin": "Lesson V4 check · Intro 5 (Micro) · lib/intro5.ts — keyed fact is unit flashcard i5-c11"
+ }
+]

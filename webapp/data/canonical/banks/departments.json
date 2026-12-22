@@ -1,0 +1,382 @@
+[
+ {
+  "id": "dept-001",
+  "cert": "departments",
+  "domain": "Lesson 1 — The Year on One Page",
+  "subsection": "Recall",
+  "stem": "Name the training calendar's three inputs, in order.",
+  "options": [
+   "Dated requirements · the drill shelf at its true grain · events at theirs",
+   "What it is · who it’s for · the door · the officer’s use · its verification grain",
+   "2 minutes brief (the JPR read aloud, the setup shown) · 15 minutes work (every member performs; the officer evaluates against the completion standard) · 3 minutes debrief (one miss named, one fix stated, the standard re-read)",
+   "Member · date · activity (picked from the department’s own shelf) · duration in minutes · category (from the department’s named set) · verification state — reported → verified"
+  ],
+  "answerIndex": 0,
+  "explanation": "Dates first, the shelf at its true grain, gaps from evidence — a calendar built in that order cannot stand stale, and cannot slot a thing at a grain it does not stand in.",
+  "citation": "Departments Door Lesson Set 1, Lesson 1 (pins: C-I-1 Limb 2 · Company Drills — First Outlines · the Tabletop Kit)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged — awaiting Eric's SME pass",
+  "pin": "Deck card 1 · Departments Door Deck · Lesson Set 1, Lesson 1 — The Year on One Page · Recall seed (set pins: C-I-1 Limb 2 · Company Drills — First Outlines · the Tabletop Kit · the §9.3.3 cycle from Fire Officer I Lesson Set 1, Lesson 4)"
+ },
+ {
+  "id": "dept-002",
+  "cert": "departments",
+  "domain": "Lesson 1 — The Year on One Page",
+  "subsection": "Recognition",
+  "stem": "A calendar page slots a tabletop run into a 20-minute drill block. Which input was misread, and at what grain?",
+  "options": [
+   "Dated requirements · the drill shelf at its true grain · events at theirs",
+   "The third input — events. A tabletop run is an event: a facilitated session with evaluators and a follow-up tail, not a 20-minute drill.",
+   "A built calendar is sequenced from the evaluated results of the prior training — the shortfalls the checks actually found. A copied calendar is sequenced from last year's intentions.",
+   "First, the already-expired credential's recertification — it stands at the head of the radar. Then the two same-quarter expiries, each scheduled from its expiry date backwards, with its renewal lead time in front of it."
+  ],
+  "answerIndex": 1,
+  "explanation": "The calendar that slots a kit run as a drill has misread its own shelf — events are slotted at their own grain, or the year is built on a fiction.",
+  "citation": "Departments Door Lesson Set 1, Lesson 1 (pins: C-I-1 Limb 2 · Company Drills — First Outlines · the Tabletop Kit)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged — awaiting Eric's SME pass",
+  "pin": "Deck card 2 · Departments Door Deck · Lesson Set 1, Lesson 1 — The Year on One Page · Recognition seed (set pins: C-I-1 Limb 2 · Company Drills — First Outlines · the Tabletop Kit · the §9.3.3 cycle from Fire Officer I Lesson Set 1, Lesson 4)"
+ },
+ {
+  "id": "dept-003",
+  "cert": "departments",
+  "domain": "Lesson 1 — The Year on One Page",
+  "subsection": "Comparison",
+  "stem": "A built calendar vs a copied one — what evidence is each sequenced from?",
+  "options": [
+   "The third input — events. A tabletop run is an event: a facilitated session with evaluators and a follow-up tail, not a 20-minute drill.",
+   "First, the already-expired credential's recertification — it stands at the head of the radar. Then the two same-quarter expiries, each scheduled from its expiry date backwards, with its renewal lead time in front of it.",
+   "A built calendar is sequenced from the evaluated results of the prior training — the shortfalls the checks actually found. A copied calendar is sequenced from last year's intentions.",
+   "A department target measures verified hours only. Both numbers print, labeled, because reported hours are the member’s claim and verified hours are the department’s proof — the pair shows the claim and its standing at once."
+  ],
+  "answerIndex": 2,
+  "explanation": "Objectives developed · performance supervised · results evaluated — the evaluated results of the last cycle are the new calendar’s gap list.",
+  "citation": "NFPA 1020 §9.3.3 development cycle, consumed from Fire Officer I Lesson Set 1, Lesson 4",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged — awaiting Eric's SME pass",
+  "pin": "Deck card 3 · Departments Door Deck · Lesson Set 1, Lesson 1 — The Year on One Page · Comparison seed (set pins: C-I-1 Limb 2 · Company Drills — First Outlines · the Tabletop Kit · the §9.3.3 cycle from Fire Officer I Lesson Set 1, Lesson 4)"
+ },
+ {
+  "id": "dept-004",
+  "cert": "departments",
+  "domain": "Lesson 1 — The Year on One Page",
+  "subsection": "Application",
+  "stem": "The expiry radar shows two credentials expiring inside the same quarter and one already expired. Lay the year's first three entries — and name what each is keyed to.",
+  "options": [
+   "Dated requirements · the drill shelf at its true grain · events at theirs",
+   "The third input — events. A tabletop run is an event: a facilitated session with evaluators and a follow-up tail, not a 20-minute drill.",
+   "The event entry itself — the facilitated session with its evaluators — and the 30-day follow-up entry, owned by the facilitator, dated from the scheduling act. The calendar carries the follow-up date from the day the event is scheduled, not from the day someone remembers it.",
+   "First, the already-expired credential's recertification — it stands at the head of the radar. Then the two same-quarter expiries, each scheduled from its expiry date backwards, with its renewal lead time in front of it."
+  ],
+  "answerIndex": 3,
+  "explanation": "A recertification is scheduled from its expiry backwards, never discovered in its expiry month — the radar sorts soonest first, expired at the head, because that order is the calendar’s first discipline.",
+  "citation": "C-I-1 Records, Limb 2 (the expiry radar: sorted by expiry, soonest first, expired at the head)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged — awaiting Eric's SME pass",
+  "pin": "Deck card 4 · Departments Door Deck · Lesson Set 1, Lesson 1 — The Year on One Page · Application seed (set pins: C-I-1 Limb 2 · Company Drills — First Outlines · the Tabletop Kit · the §9.3.3 cycle from Fire Officer I Lesson Set 1, Lesson 4)"
+ },
+ {
+  "id": "dept-005",
+  "cert": "departments",
+  "domain": "Lesson 2 — Records That Prove It Happened",
+  "subsection": "Recall",
+  "stem": "Name the hour-ledger entry's six fields.",
+  "options": [
+   "Member · date · activity (picked from the department’s own shelf) · duration in minutes · category (from the department’s named set) · verification state — reported → verified",
+   "What it is · who it’s for · the door · the officer’s use · its verification grain",
+   "Dated requirements · the drill shelf at its true grain · events at theirs",
+   "2 minutes brief (the JPR read aloud, the setup shown) · 15 minutes work (every member performs; the officer evaluates against the completion standard) · 3 minutes debrief (one miss named, one fix stated, the standard re-read)"
+  ],
+  "answerIndex": 0,
+  "explanation": "Every field is a state, a date, a name, or a number — the ledger has no free-text notes field anywhere, and that absence is the design, not a gap in it.",
+  "citation": "C-I-1 — The Records Design Pass (Division, Nov 21, 2026), ruled whole by Eric, Nov 21, 2026",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged — awaiting Eric's SME pass",
+  "pin": "Deck card 5 · Departments Door Deck · Lesson Set 1, Lesson 2 — Records That Prove It Happened · Recall seed (set pins: C-I-1 — The Records Design Pass (Division, Nov 21, 2026), ruled whole by Eric (R-1 · R-2 · R-3 · R-4))"
+ },
+ {
+  "id": "dept-006",
+  "cert": "departments",
+  "domain": "Lesson 2 — Records That Prove It Happened",
+  "subsection": "Recognition",
+  "stem": "“Member was out — caring for a sick parent, per the member” is typed into an activity field. Which limb of the discipline does it break, and what is the lawful entry?",
+  "options": [
+   "Member · date · activity (picked from the department’s own shelf) · duration in minutes · category (from the department’s named set) · verification state — reported → verified",
+   "It breaks the discipline’s single sentence: a record holds states, dates, and the names of things — never reasons. A private circumstance is none of the four field kinds. The lawful entry holds the absence itself — member, date, and the activity as the shelf names it — with no reason attached.",
+   "A verified entry is locked: the correction is a new entry carrying the right duration, plus a void state on the old entry. The old entry is never silently edited and never deleted — it stands visible as a void.",
+   "A department target measures verified hours only. Both numbers print, labeled, because reported hours are the member’s claim and verified hours are the department’s proof — the pair shows the claim and its standing at once."
+  ],
+  "answerIndex": 1,
+  "explanation": "Before any entry is made, the maker asks which of the four field kinds it is — state, date, name, number — and anything that is none of those does not get entered, anywhere, by anyone.",
+  "citation": "C-I-1 — The Records Design Pass (Division, Nov 21, 2026), ruled whole by Eric, Nov 21, 2026",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged — awaiting Eric's SME pass",
+  "pin": "Deck card 6 · Departments Door Deck · Lesson Set 1, Lesson 2 — Records That Prove It Happened · Recognition seed (set pins: C-I-1 — The Records Design Pass (Division, Nov 21, 2026), ruled whole by Eric (R-1 · R-2 · R-3 · R-4))"
+ },
+ {
+  "id": "dept-007",
+  "cert": "departments",
+  "domain": "Lesson 2 — Records That Prove It Happened",
+  "subsection": "Comparison",
+  "stem": "Reported vs verified hours under R-1 — which number does a target measure, and why do both print?",
+  "options": [
+   "A built calendar is sequenced from the evaluated results of the prior training — the shortfalls the checks actually found. A copied calendar is sequenced from last year's intentions.",
+   "[record] promises verification first-hand in the Desk’s own filings, on the dates named. [tonight] promises a first-hand read on the night of filing, labeled as exactly that. Existence grain — entry 12’s — promises only that the door exists; its deep read is owed at the directory’s first refresh.",
+   "A department target measures verified hours only. Both numbers print, labeled, because reported hours are the member’s claim and verified hours are the department’s proof — the pair shows the claim and its standing at once.",
+   "It breaks the discipline’s single sentence: a record holds states, dates, and the names of things — never reasons. A private circumstance is none of the four field kinds. The lawful entry holds the absence itself — member, date, and the activity as the shelf names it — with no reason attached."
+  ],
+  "answerIndex": 2,
+  "explanation": "R-1: hours print as two labeled numbers, reported and verified, everywhere — a single blended number would hide exactly the gap the officer needs to see.",
+  "citation": "C-I-1 R-1, as ruled whole by Eric, Nov 21, 2026",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged — awaiting Eric's SME pass",
+  "pin": "Deck card 7 · Departments Door Deck · Lesson Set 1, Lesson 2 — Records That Prove It Happened · Comparison seed (set pins: C-I-1 — The Records Design Pass (Division, Nov 21, 2026), ruled whole by Eric (R-1 · R-2 · R-3 · R-4))"
+ },
+ {
+  "id": "dept-008",
+  "cert": "departments",
+  "domain": "Lesson 2 — Records That Prove It Happened",
+  "subsection": "Application",
+  "stem": "A verified entry carries a wrong duration. Make the correction in its exact form — name both entries’ states.",
+  "options": [
+   "It breaks the discipline’s single sentence: a record holds states, dates, and the names of things — never reasons. A private circumstance is none of the four field kinds. The lawful entry holds the absence itself — member, date, and the activity as the shelf names it — with no reason attached.",
+   "Member · date · activity (picked from the department’s own shelf) · duration in minutes · category (from the department’s named set) · verification state — reported → verified",
+   "A department target measures verified hours only. Both numbers print, labeled, because reported hours are the member’s claim and verified hours are the department’s proof — the pair shows the claim and its standing at once.",
+   "A verified entry is locked: the correction is a new entry carrying the right duration, plus a void state on the old entry. The old entry is never silently edited and never deleted — it stands visible as a void."
+  ],
+  "answerIndex": 3,
+  "explanation": "The ledger is a record, and records show their corrections — a silent edit would make every other entry’s standing unverifiable.",
+  "citation": "C-I-1 — The Records Design Pass (correction as new entry + void), ruled whole Nov 21, 2026",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged — awaiting Eric's SME pass",
+  "pin": "Deck card 8 · Departments Door Deck · Lesson Set 1, Lesson 2 — Records That Prove It Happened · Application seed (set pins: C-I-1 — The Records Design Pass (Division, Nov 21, 2026), ruled whole by Eric (R-1 · R-2 · R-3 · R-4))"
+ },
+ {
+  "id": "dept-009",
+  "cert": "departments",
+  "domain": "Lesson 3 — Provisioning the Drill",
+  "subsection": "Recall",
+  "stem": "Name the drill envelope’s three numbers — and what each holds.",
+  "options": [
+   "2 minutes brief (the JPR read aloud, the setup shown) · 15 minutes work (every member performs; the officer evaluates against the completion standard) · 3 minutes debrief (one miss named, one fix stated, the standard re-read)",
+   "Dated requirements · the drill shelf at its true grain · events at theirs",
+   "What it is · who it’s for · the door · the officer’s use · its verification grain",
+   "Member · date · activity (picked from the department’s own shelf) · duration in minutes · category (from the department’s named set) · verification state — reported → verified"
+  ],
+  "answerIndex": 0,
+  "explanation": "The envelope is the Company Drills’ standing clock — brief, work, debrief — and a drill that cannot fit it is not a company drill; it belongs to the drill-block line.",
+  "citation": "Company Drills — First Outlines (the 20-minute envelope), PLI pre-read Nov 20, 2026",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged — awaiting Eric's SME pass",
+  "pin": "Deck card 9 · Departments Door Deck · Lesson Set 1, Lesson 3 — Provisioning the Drill · Recall seed (set pins: Company Drills — First Outlines (PLI pre-read pinpoints, Nov 20, 2026))"
+ },
+ {
+  "id": "dept-010",
+  "cert": "departments",
+  "domain": "Lesson 3 — Provisioning the Drill",
+  "subsection": "Recognition",
+  "stem": "A drill’s subject needs forty minutes of work. Company drill or drill-block line — and whose call is it?",
+  "options": [
+   "2 minutes brief (the JPR read aloud, the setup shown) · 15 minutes work (every member performs; the officer evaluates against the completion standard) · 3 minutes debrief (one miss named, one fix stated, the standard re-read)",
+   "The drill-block line. A drill that cannot fit the 20-minute envelope is not a company drill — and the call is the provisioner’s, made at provisioning, before the brief: provisioning begins by refusing to shrink a drill-block subject into a company envelope.",
+   "Against the standard, the debrief names one miss and one fix measured against what done looks like, and re-reads the standard. Against the clock, the debrief measures only that time ran out — and a debrief thinned for time teaches the crew the standard was decorative.",
+   "The brief cannot show the setup, so the crew starts unbriefed on what is staged — and the work’s time is spent twice, once building and once performing. The preventing act is working the form backwards: the setup is staged in place and checked before the brief begins, because the 2-minute brief shows a setup that already exists."
+  ],
+  "answerIndex": 1,
+  "explanation": "Shrinking the subject to fit the clock teaches the crew the standard was decorative; the envelope holds, and the subject moves to the line built for it.",
+  "citation": "Company Drills — First Outlines (the 20-minute envelope), PLI pre-read Nov 20, 2026",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged — awaiting Eric's SME pass",
+  "pin": "Deck card 10 · Departments Door Deck · Lesson Set 1, Lesson 3 — Provisioning the Drill · Recognition seed (set pins: Company Drills — First Outlines (PLI pre-read pinpoints, Nov 20, 2026))"
+ },
+ {
+  "id": "dept-011",
+  "cert": "departments",
+  "domain": "Lesson 3 — Provisioning the Drill",
+  "subsection": "Comparison",
+  "stem": "Evaluating against the standard vs against the clock — what does each do to the debrief?",
+  "options": [
+   "The drill-block line. A drill that cannot fit the 20-minute envelope is not a company drill — and the call is the provisioner’s, made at provisioning, before the brief: provisioning begins by refusing to shrink a drill-block subject into a company envelope.",
+   "The brief cannot show the setup, so the crew starts unbriefed on what is staged — and the work’s time is spent twice, once building and once performing. The preventing act is working the form backwards: the setup is staged in place and checked before the brief begins, because the 2-minute brief shows a setup that already exists.",
+   "Against the standard, the debrief names one miss and one fix measured against what done looks like, and re-reads the standard. Against the clock, the debrief measures only that time ran out — and a debrief thinned for time teaches the crew the standard was decorative.",
+   "The hot-wash closes the event while it is warm: what the room decided, what it missed, what it would do differently — stated by the room, captured by the facilitator. The 30-day follow-up closes the run: a named owner — the department’s facilitator — returns to what the event produced and checks what became of it."
+  ],
+  "answerIndex": 2,
+  "explanation": "The standard, not the clock, is what the work is evaluated against — which is why provisioning reads the completion standard first and provisions for it.",
+  "citation": "Company Drills — First Outlines (the outline form: setup · run · completion standard · debrief)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged — awaiting Eric's SME pass",
+  "pin": "Deck card 11 · Departments Door Deck · Lesson Set 1, Lesson 3 — Provisioning the Drill · Comparison seed (set pins: Company Drills — First Outlines (PLI pre-read pinpoints, Nov 20, 2026))"
+ },
+ {
+  "id": "dept-012",
+  "cert": "departments",
+  "domain": "Lesson 3 — Provisioning the Drill",
+  "subsection": "Application",
+  "stem": "The setup is still being assembled when the brief should start. Name the two costs — and the provisioning act that prevents both.",
+  "options": [
+   "The drill-block line. A drill that cannot fit the 20-minute envelope is not a company drill — and the call is the provisioner’s, made at provisioning, before the brief: provisioning begins by refusing to shrink a drill-block subject into a company envelope.",
+   "Against the standard, the debrief names one miss and one fix measured against what done looks like, and re-reads the standard. Against the clock, the debrief measures only that time ran out — and a debrief thinned for time teaches the crew the standard was decorative.",
+   "2 minutes brief (the JPR read aloud, the setup shown) · 15 minutes work (every member performs; the officer evaluates against the completion standard) · 3 minutes debrief (one miss named, one fix stated, the standard re-read)",
+   "The brief cannot show the setup, so the crew starts unbriefed on what is staged — and the work’s time is spent twice, once building and once performing. The preventing act is working the form backwards: the setup is staged in place and checked before the brief begins, because the 2-minute brief shows a setup that already exists."
+  ],
+  "answerIndex": 3,
+  "explanation": "Provisioning works the form backwards — standard, run, setup, debrief — so staging is finished before the clock starts, not improvised inside it.",
+  "citation": "Company Drills — First Outlines (provisioning by the backwards form)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged — awaiting Eric's SME pass",
+  "pin": "Deck card 12 · Departments Door Deck · Lesson Set 1, Lesson 3 — Provisioning the Drill · Application seed (set pins: Company Drills — First Outlines (PLI pre-read pinpoints, Nov 20, 2026))"
+ },
+ {
+  "id": "dept-013",
+  "cert": "departments",
+  "domain": "Lesson 4 — Running the Tabletop",
+  "subsection": "Recall",
+  "stem": "Name the Tabletop Kit's three components, in running order.",
+  "options": [
+   "The Situation Manual · the Evaluation Guides · the Hot-Wash",
+   "What it is · who it’s for · the door · the officer’s use · its verification grain",
+   "Dated requirements · the drill shelf at its true grain · events at theirs",
+   "2 minutes brief (the JPR read aloud, the setup shown) · 15 minutes work (every member performs; the officer evaluates against the completion standard) · 3 minutes debrief (one miss named, one fix stated, the standard re-read)"
+  ],
+  "answerIndex": 0,
+  "explanation": "The kit is the department’s deliverable — the one training product the department hands to itself whole — and it runs in that order: situation, evaluation, hot-wash.",
+  "citation": "The Tabletop Kit (adopted Nov 22, 2026, §A-13; full texts PLI PASS WHOLE)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged — awaiting Eric's SME pass",
+  "pin": "Deck card 13 · Departments Door Deck · Lesson Set 1, Lesson 4 — Running the Tabletop · Recall seed (set pins: The Tabletop Kit (§A-13; full texts PLI PASS WHOLE) · Resources Directory entry 5 (HSEEP base, by reference))"
+ },
+ {
+  "id": "dept-014",
+  "cert": "departments",
+  "domain": "Lesson 4 — Running the Tabletop",
+  "subsection": "Recognition",
+  "stem": "An evaluator scores the room against the facilitator's preferred outcome. Which part of the form is broken — and what should the guide have captured?",
+  "options": [
+   "The Situation Manual · the Evaluation Guides · the Hot-Wash",
+   "The Evaluation Guides’ part. The guides are worked against the decisions the room made and the reasoning it stated, observed and recorded as it happened — a tabletop scored on reaching the facilitator’s outcome has measured the facilitator, not the room.",
+   "The hot-wash closes the event while it is warm: what the room decided, what it missed, what it would do differently — stated by the room, captured by the facilitator. The 30-day follow-up closes the run: a named owner — the department’s facilitator — returns to what the event produced and checks what became of it.",
+   "The event entry itself — the facilitated session with its evaluators — and the 30-day follow-up entry, owned by the facilitator, dated from the scheduling act. The calendar carries the follow-up date from the day the event is scheduled, not from the day someone remembers it."
+  ],
+  "answerIndex": 1,
+  "explanation": "The facilitator’s discipline is to let the room’s decisions drive what the situation becomes; the evaluator’s discipline is to record those decisions, not grade them against a preferred answer.",
+  "citation": "The Tabletop Kit — the Evaluation Guides’ form (Content Sort of Record §2)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged — awaiting Eric's SME pass",
+  "pin": "Deck card 14 · Departments Door Deck · Lesson Set 1, Lesson 4 — Running the Tabletop · Recognition seed (set pins: The Tabletop Kit (§A-13; full texts PLI PASS WHOLE) · Resources Directory entry 5 (HSEEP base, by reference))"
+ },
+ {
+  "id": "dept-015",
+  "cert": "departments",
+  "domain": "Lesson 4 — Running the Tabletop",
+  "subsection": "Comparison",
+  "stem": "The hot-wash vs the 30-day follow-up — what does each close, and who owns each?",
+  "options": [
+   "Against the standard, the debrief names one miss and one fix measured against what done looks like, and re-reads the standard. Against the clock, the debrief measures only that time ran out — and a debrief thinned for time teaches the crew the standard was decorative.",
+   "The Evaluation Guides’ part. The guides are worked against the decisions the room made and the reasoning it stated, observed and recorded as it happened — a tabletop scored on reaching the facilitator’s outcome has measured the facilitator, not the room.",
+   "The hot-wash closes the event while it is warm: what the room decided, what it missed, what it would do differently — stated by the room, captured by the facilitator. The 30-day follow-up closes the run: a named owner — the department’s facilitator — returns to what the event produced and checks what became of it.",
+   "The event entry itself — the facilitated session with its evaluators — and the 30-day follow-up entry, owned by the facilitator, dated from the scheduling act. The calendar carries the follow-up date from the day the event is scheduled, not from the day someone remembers it."
+  ],
+  "answerIndex": 2,
+  "explanation": "A tabletop whose follow-up has no owner ends when the room empties; the kit’s form makes the follow-up part of the deliverable.",
+  "citation": "The Tabletop Kit (the 30-day follow-up, facilitator-owned; §A-13)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged — awaiting Eric's SME pass",
+  "pin": "Deck card 15 · Departments Door Deck · Lesson Set 1, Lesson 4 — Running the Tabletop · Comparison seed (set pins: The Tabletop Kit (§A-13; full texts PLI PASS WHOLE) · Resources Directory entry 5 (HSEEP base, by reference))"
+ },
+ {
+  "id": "dept-016",
+  "cert": "departments",
+  "domain": "Lesson 4 — Running the Tabletop",
+  "subsection": "Application",
+  "stem": "You are scheduling the tabletop on the department calendar. Name every entry the scheduling act itself creates — including the one thirty days out.",
+  "options": [
+   "First, the already-expired credential's recertification — it stands at the head of the radar. Then the two same-quarter expiries, each scheduled from its expiry date backwards, with its renewal lead time in front of it.",
+   "The hot-wash closes the event while it is warm: what the room decided, what it missed, what it would do differently — stated by the room, captured by the facilitator. The 30-day follow-up closes the run: a named owner — the department’s facilitator — returns to what the event produced and checks what became of it.",
+   "The Evaluation Guides’ part. The guides are worked against the decisions the room made and the reasoning it stated, observed and recorded as it happened — a tabletop scored on reaching the facilitator’s outcome has measured the facilitator, not the room.",
+   "The event entry itself — the facilitated session with its evaluators — and the 30-day follow-up entry, owned by the facilitator, dated from the scheduling act. The calendar carries the follow-up date from the day the event is scheduled, not from the day someone remembers it."
+  ],
+  "answerIndex": 3,
+  "explanation": "The follow-up is part of the deliverable, so scheduling the event creates its tail in the same act — Lesson 1’s calendar holds both entries.",
+  "citation": "The Tabletop Kit · Departments Lesson Set 1, Lesson 1 (the calendar’s third input: events at their grain)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged — awaiting Eric's SME pass",
+  "pin": "Deck card 16 · Departments Door Deck · Lesson Set 1, Lesson 4 — Running the Tabletop · Application seed (set pins: The Tabletop Kit (§A-13; full texts PLI PASS WHOLE) · Resources Directory entry 5 (HSEEP base, by reference))"
+ },
+ {
+  "id": "dept-017",
+  "cert": "departments",
+  "domain": "Lesson 5 — Doors That Open",
+  "subsection": "Recall",
+  "stem": "Name the Directory entry form's five fields.",
+  "options": [
+   "What it is · who it’s for · the door · the officer’s use · its verification grain",
+   "Member · date · activity (picked from the department’s own shelf) · duration in minutes · category (from the department’s named set) · verification state — reported → verified",
+   "Dated requirements · the drill shelf at its true grain · events at theirs",
+   "The Situation Manual · the Evaluation Guides · the Hot-Wash"
+  ],
+  "answerIndex": 0,
+  "explanation": "An officer reads an entry in under a minute and knows whether it is worth their crew’s time — the five fields are the whole discipline of the entry.",
+  "citation": "Training Resources Directory — Twelve Verified Entries (Division, Nov 20, 2026), PLI spot-check Nov 20, 2026",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged — awaiting Eric's SME pass",
+  "pin": "Deck card 17 · Departments Door Deck · Lesson Set 1, Lesson 5 — Doors That Open · Recall seed (set pins: Training Resources Directory — Twelve Verified Entries (Division, Nov 20, 2026), PLI spot-check Nov 20, 2026)"
+ },
+ {
+  "id": "dept-018",
+  "cert": "departments",
+  "domain": "Lesson 5 — Doors That Open",
+  "subsection": "Recognition",
+  "stem": "An entry's door now opens on a different offering than its line names. What is its maintenance state — and what act does it trigger?",
+  "options": [
+   "[record] promises verification first-hand in the Desk’s own filings, on the dates named. [tonight] promises a first-hand read on the night of filing, labeled as exactly that. Existence grain — entry 12’s — promises only that the door exists; its deep read is owed at the directory’s first refresh.",
+   "The entry no longer stands as its line claims, and it triggers the maintenance act: the door is re-read against the line, and an entry whose door fails a read comes off the shelf the same day — it is never left standing on a claim it no longer keeps.",
+   "From your own read of its door tonight: what it is · who it’s for · the door · the officer’s use · its verification grain. If a field cannot be filled from a read you have done, the entry carries the lower grain — or it does not go on the shelf.",
+   "What it is · who it’s for · the door · the officer’s use · its verification grain"
+  ],
+  "answerIndex": 1,
+  "explanation": "A directory with a dead or drifted door teaches officers to stop trusting directories — a smaller shelf that opens every time beats a bigger one that doesn’t.",
+  "citation": "Training Resources Directory (the maintenance rule), PLI spot-check Nov 20, 2026",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged — awaiting Eric's SME pass",
+  "pin": "Deck card 18 · Departments Door Deck · Lesson Set 1, Lesson 5 — Doors That Open · Recognition seed (set pins: Training Resources Directory — Twelve Verified Entries (Division, Nov 20, 2026), PLI spot-check Nov 20, 2026)"
+ },
+ {
+  "id": "dept-019",
+  "cert": "departments",
+  "domain": "Lesson 5 — Doors That Open",
+  "subsection": "Comparison",
+  "stem": "[record] vs [tonight] vs existence grain — what does each promise a reader, and what does each owe?",
+  "options": [
+   "A department target measures verified hours only. Both numbers print, labeled, because reported hours are the member’s claim and verified hours are the department’s proof — the pair shows the claim and its standing at once.",
+   "The entry no longer stands as its line claims, and it triggers the maintenance act: the door is re-read against the line, and an entry whose door fails a read comes off the shelf the same day — it is never left standing on a claim it no longer keeps.",
+   "[record] promises verification first-hand in the Desk’s own filings, on the dates named. [tonight] promises a first-hand read on the night of filing, labeled as exactly that. Existence grain — entry 12’s — promises only that the door exists; its deep read is owed at the directory’s first refresh.",
+   "From your own read of its door tonight: what it is · who it’s for · the door · the officer’s use · its verification grain. If a field cannot be filled from a read you have done, the entry carries the lower grain — or it does not go on the shelf."
+  ],
+  "answerIndex": 2,
+  "explanation": "The grain label is the honesty mechanism: no entry stands on less than the grain its line states, and a line that outruns its read stands labeled — neither smoothed into verified nor silently dropped.",
+  "citation": "Training Resources Directory (the verification grains; entry 12 at existence grain)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged — awaiting Eric's SME pass",
+  "pin": "Deck card 19 · Departments Door Deck · Lesson Set 1, Lesson 5 — Doors That Open · Comparison seed (set pins: Training Resources Directory — Twelve Verified Entries (Division, Nov 20, 2026), PLI spot-check Nov 20, 2026)"
+ },
+ {
+  "id": "dept-020",
+  "cert": "departments",
+  "domain": "Lesson 5 — Doors That Open",
+  "subsection": "Application",
+  "stem": "Write the five fields for a resource your crew used this month.",
+  "options": [
+   "What it is · who it’s for · the door · the officer’s use · its verification grain",
+   "The entry no longer stands as its line claims, and it triggers the maintenance act: the door is re-read against the line, and an entry whose door fails a read comes off the shelf the same day — it is never left standing on a claim it no longer keeps.",
+   "[record] promises verification first-hand in the Desk’s own filings, on the dates named. [tonight] promises a first-hand read on the night of filing, labeled as exactly that. Existence grain — entry 12’s — promises only that the door exists; its deep read is owed at the directory’s first refresh.",
+   "From your own read of its door tonight: what it is · who it’s for · the door · the officer’s use · its verification grain. If a field cannot be filled from a read you have done, the entry carries the lower grain — or it does not go on the shelf."
+  ],
+  "answerIndex": 3,
+  "explanation": "Vetting is the officer’s version of the directory’s own act: you read the door yourself before you send a crew through it.",
+  "citation": "Training Resources Directory (the entry form, worked whole at entry 8)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged — awaiting Eric's SME pass",
+  "pin": "Deck card 20 · Departments Door Deck · Lesson Set 1, Lesson 5 — Doors That Open · Application seed (set pins: Training Resources Directory — Twelve Verified Entries (Division, Nov 20, 2026), PLI spot-check Nov 20, 2026)"
+ }
+]

@@ -1,0 +1,230 @@
+[
+ {
+  "id": "fi2-qp-001",
+  "cert": "fi2",
+  "domain": "Administration",
+  "subsection": "IFC scope (§101.2)",
+  "stem": "A plans examiner asks which conditions the International Fire Code's provisions reach. Under §101.2, the code applies to:",
+  "options": [
+   "Only conditions in buildings under construction",
+   "Conditions hazardous to life, property or public welfare in the occupancy of structures and premises, and conditions affecting firefighter and emergency responder safety during emergency operations",
+   "Only conditions the fire code official designates case by case",
+   "Only conditions in occupancies that require an operational permit"
+  ],
+  "answerIndex": 1,
+  "explanation": "Section 101.2 states the code's scope in five limbs, including conditions hazardous to life, property or public welfare in occupancy, fire hazards from occupancy or operation, and conditions affecting firefighter and responder safety during emergency operations. The scope is set by the code itself — not by construction status, permits, or case-by-case designation.",
+  "citation": "2024 IFC §101.2 (Scope)",
+  "flagged": false,
+  "reviewStatus": "candidate",
+  "sourceBook": "2024 IFC"
+ },
+ {
+  "id": "fi2-qp-002",
+  "cert": "fi2",
+  "domain": "Administration",
+  "subsection": "Appendices (§101.2.1)",
+  "stem": "An inspector cites a requirement found only in an appendix of the fire code. Under §101.2.1, that appendix provision applies:",
+  "options": [
+   "Automatically, as part of the adopted code",
+   "Only where it is more restrictive than the body of the code",
+   "Only where the appendix is specifically adopted",
+   "Only in jurisdictions with the occupancy types the appendix addresses"
+  ],
+  "answerIndex": 2,
+  "explanation": "Appendix provisions are not part of the code's requirements unless specifically adopted. Adoption of the code body does not adopt its appendices, and restrictiveness does not substitute for adoption.",
+  "citation": "2024 IFC §101.2.1 (Appendices)",
+  "flagged": false,
+  "reviewStatus": "candidate",
+  "sourceBook": "2024 IFC"
+ },
+ {
+  "id": "fi2-qp-003",
+  "cert": "fi2",
+  "domain": "Administration",
+  "subsection": "Purpose (§101.3)",
+  "stem": "Which of the following is NOT among the stated intent and purpose of the fire code under §101.3?",
+  "options": [
+   "To establish minimum requirements consistent with nationally recognized good practice",
+   "To provide a reasonable level of life safety and property protection from fire and explosion hazards",
+   "To provide safety to firefighters and emergency responders during emergency operations",
+   "To punish persons who intentionally set fires"
+  ],
+  "answerIndex": 3,
+  "explanation": "Section 101.3 states the code's intent: minimum requirements, a reasonable level of life safety and property protection, and safety for firefighters and responders. Punishing arson is a matter for criminal law, not the code's stated purpose.",
+  "citation": "2024 IFC §101.3 (Purpose)",
+  "flagged": false,
+  "reviewStatus": "candidate",
+  "sourceBook": "2024 IFC"
+ },
+ {
+  "id": "fi2-qp-004",
+  "cert": "fi2",
+  "domain": "Administration",
+  "subsection": "Referenced codes and standards (§102.7)",
+  "stem": "A section of the fire code references an NFPA standard listed in Chapter 80. Under §102.7, the referenced standard applies:",
+  "options": [
+   "As advisory guidance the fire code official may follow or set aside",
+   "As part of the requirements of the code, to the extent each reference prescribes",
+   "Only after separate formal adoption by the jurisdiction",
+   "Only where the code's own text is silent on the subject"
+  ],
+  "answerIndex": 1,
+  "explanation": "Referenced codes and standards are part of the code's requirements to the prescribed extent of each reference. They are neither advisory nor dependent on a separate adoption act, and the reference — not silence in the code text — sets their reach.",
+  "citation": "2024 IFC §102.7 (Referenced codes and standards)",
+  "flagged": false,
+  "reviewStatus": "candidate",
+  "sourceBook": "2024 IFC"
+ },
+ {
+  "id": "fi2-qp-005",
+  "cert": "fi2",
+  "domain": "Administration",
+  "subsection": "Conflicting provisions (§102.10)",
+  "stem": "A general requirement in the code and a specific requirement covering the same condition point to different outcomes. Under §102.10:",
+  "options": [
+   "The most restrictive requirement governs",
+   "The general requirement governs, as the broader rule",
+   "The specific requirement governs",
+   "The fire code official chooses either requirement"
+  ],
+  "answerIndex": 2,
+  "explanation": "Where a general and a specific requirement conflict, the specific requirement governs. The most-restrictive limb of §102.10 governs a different case — conflicts between different sections — and the choice is the code's, not the official's discretion.",
+  "citation": "2024 IFC §102.10 (Conflicting provisions)",
+  "flagged": false,
+  "reviewStatus": "candidate",
+  "sourceBook": "2024 IFC"
+ },
+ {
+  "id": "fi2-qp-006",
+  "cert": "fi2",
+  "domain": "Administration",
+  "subsection": "Determination of compliance (§104.2)",
+  "stem": "Under §104.2, which of the following is the fire code official NOT authorized to do?",
+  "options": [
+   "Render interpretations of the code",
+   "Adopt policies to clarify the application of the code's provisions",
+   "Adopt procedures to clarify the application of the code's provisions",
+   "Waive a requirement specifically provided for in the code"
+  ],
+  "answerIndex": 3,
+  "explanation": "Section 104.2 authorizes interpretations and the adoption of policies and procedures to clarify the code's application — and expressly provides that such interpretations, policies and procedures shall not waive requirements specifically provided for in the code.",
+  "citation": "2024 IFC §104.2 (Determination of compliance)",
+  "flagged": false,
+  "reviewStatus": "candidate",
+  "sourceBook": "2024 IFC"
+ },
+ {
+  "id": "fi2-qp-007",
+  "cert": "fi2",
+  "domain": "Administration",
+  "subsection": "Technical assistance (§104.2.2)",
+  "stem": "Reviewing an unusual installation, the fire code official needs engineering substantiation before approving it. Under §104.2.2, the official is authorized to require the owner or agent to provide:",
+  "options": [
+   "A technical opinion and report",
+   "Additional copies of the code and referenced standards",
+   "A cost estimate for the proposed work",
+   "Additional fire apparatus for the responding station"
+  ],
+  "answerIndex": 0,
+  "explanation": "Section 104.2.2 authorizes the fire code official to require a technical opinion and report from the owner or agent where the official needs substantiation to determine compliance.",
+  "citation": "2024 IFC §104.2.2 (Technical assistance)",
+  "flagged": false,
+  "reviewStatus": "candidate",
+  "sourceBook": "2024 IFC"
+ },
+ {
+  "id": "fi2-qp-008",
+  "cert": "fi2",
+  "domain": "Administration",
+  "subsection": "Tests (§104.2.3.5)",
+  "stem": "Tests are proposed to demonstrate that a material complies with the code. Under §104.2.3.5, which of the following is NOT a requirement?",
+  "options": [
+   "The tests are performed at a scale sufficient to predict end-use performance",
+   "The tests are performed by a party acceptable to the fire code official",
+   "The fire code official personally witnesses the tests",
+   "The tests demonstrate compliance with the code's requirements for the material"
+  ],
+  "answerIndex": 2,
+  "explanation": "Section 104.2.3.5 requires tests at a scale sufficient to predict end-use performance, performed by a party acceptable to the fire code official. Nothing in the section requires the official to personally witness the testing.",
+  "citation": "2024 IFC §104.2.3.5 (Tests)",
+  "flagged": false,
+  "reviewStatus": "candidate",
+  "sourceBook": "2024 IFC"
+ },
+ {
+  "id": "fi2-qp-009",
+  "cert": "fi2",
+  "domain": "Administration",
+  "subsection": "Modifications (§104.2.4.1)",
+  "stem": "Practical difficulties make literal compliance with a code provision impossible on a particular project, and the proposed alternative meets the code's intent. Under §104.2.4.1, the fire code official may grant a modification for:",
+  "options": [
+   "All similar cases throughout the jurisdiction",
+   "The individual case",
+   "Any project by the same applicant",
+   "The occupancy classification as a whole"
+  ],
+  "answerIndex": 1,
+  "explanation": "Modifications under §104.2.4.1 are granted for individual cases, on the section's findings — practical difficulties, conformity with the code's intent and purpose, and no lessening of health, life and fire safety requirements. A modification is not a jurisdiction-wide or class-wide rule.",
+  "citation": "2024 IFC §104.2.4.1 (Individual cases)",
+  "flagged": false,
+  "reviewStatus": "candidate",
+  "sourceBook": "2024 IFC"
+ },
+ {
+  "id": "fi2-qp-010",
+  "cert": "fi2",
+  "domain": "Administration",
+  "subsection": "Inspection entry and warrant (§104.4.1)",
+  "stem": "An owner refuses the fire code official entry to an occupied building for a code-enforcement inspection. Under §104.4.1, the official's course is to:",
+  "options": [
+   "Enter and inspect without permission",
+   "Order the building vacated until entry is allowed",
+   "Shut down the business operating in the building",
+   "Obtain a proper inspection warrant or other lawful remedy"
+  ],
+  "answerIndex": 3,
+  "explanation": "Where entry is refused, §104.4.1 frames the official's authority around a proper inspection warrant or other lawful remedy — not forced entry, a vacate order, or a business shutdown as leverage.",
+  "citation": "2024 IFC §104.4.1 (Warrant)",
+  "flagged": false,
+  "reviewStatus": "candidate",
+  "sourceBook": "2024 IFC"
+ },
+ {
+  "id": "fi2-qp-011",
+  "cert": "fi2",
+  "domain": "Administration",
+  "subsection": "Official records (§104.7)",
+  "stem": "Under §104.7, the fire code official shall keep official records for not less than:",
+  "options": [
+   "3 years",
+   "5 years, or as long as the structure or activity to which the records relate remains in existence",
+   "7 years",
+   "10 years"
+  ],
+  "answerIndex": 1,
+  "explanation": "Section 104.7 sets the retention floor at 5 years, extending to as long as the structure or activity the records regulate remains in existence.",
+  "citation": "2024 IFC §104.7 (Official records)",
+  "flagged": false,
+  "reviewStatus": "candidate",
+  "sourceBook": "2024 IFC"
+ },
+ {
+  "id": "fi2-qp-012",
+  "cert": "fi2",
+  "domain": "Administration",
+  "subsection": "Permit expiration (§105.3.1)",
+  "stem": "Work under a construction permit commenced, then stopped. Under §105.3.1, the permit becomes invalid when the work is:",
+  "options": [
+   "Suspended for 90 days",
+   "Suspended or abandoned for 180 days after the work commenced",
+   "Incomplete at the end of the calendar year",
+   "Still incomplete when a new edition of the code is adopted"
+  ],
+  "answerIndex": 1,
+  "explanation": "Section 105.3.1 invalidates a construction permit where work is not commenced within 180 days of issuance, or where work is suspended or abandoned for 180 days after commencement. The clock is the 180-day suspension, not the calendar or the code cycle.",
+  "citation": "2024 IFC §105.3.1 (Expiration)",
+  "flagged": false,
+  "reviewStatus": "candidate",
+  "sourceBook": "2024 IFC"
+ }
+]

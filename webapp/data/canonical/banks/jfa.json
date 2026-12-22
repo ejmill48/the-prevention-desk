@@ -1,0 +1,458 @@
+[
+ {
+  "id": "jfa-001",
+  "cert": "junior-fire-academy",
+  "domain": "Lesson 1 — Welcome to the Junior Fire Academy",
+  "subsection": "Recall",
+  "stem": "What are a firefighter's three jobs?",
+  "options": [
+   "Put out fires · rescue people and pets · teach families how to stop fires before they start",
+   "Line B. Departments run the real programmes. This academy is the learning you do at home.",
+   "This academy teaches you at home: learn it true, practice it with your grown-ups, teach it to your family. A fire department runs the real junior firefighter programme, with real firefighters, in real stations.",
+   "Nobody joins a real junior firefighter programme online. Real programmes are run by local fire departments — a website can teach you, but it cannot enroll you."
+  ],
+  "answerIndex": 0,
+  "explanation": "Teaching is the job that makes the other two jobs rarer.",
+  "citation": "Kids Corner Lesson 1, \"Meet Your Firefighters\" (packet §9 NH-01…NH-05)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 1 · Junior Fire Academy Starter Deck · Lesson Set 1, Lesson 1 — Welcome to the Junior Fire Academy · Recall seed (set pins: Kids Corner Lesson 1 (packet §9 NH-01…NH-05) · the Kids Corner face (the honesty line))"
+ },
+ {
+  "id": "jfa-002",
+  "cert": "junior-fire-academy",
+  "domain": "Lesson 1 — Welcome to the Junior Fire Academy",
+  "subsection": "Recognition",
+  "stem": "Which line is the honest line? A: \"This website can sign you up as a junior firefighter.\" B: \"We don't run a junior firefighter program and can't enroll you — your local fire department does.\"",
+  "options": [
+   "Put out fires · rescue people and pets · teach families how to stop fires before they start",
+   "Line B. Departments run the real programmes. This academy is the learning you do at home.",
+   "This academy teaches you at home: learn it true, practice it with your grown-ups, teach it to your family. A fire department runs the real junior firefighter programme, with real firefighters, in real stations.",
+   "Nobody joins a real junior firefighter programme online. Real programmes are run by local fire departments — a website can teach you, but it cannot enroll you."
+  ],
+  "answerIndex": 1,
+  "explanation": "This academy will never hide the honest line.",
+  "citation": "Kids Corner face (the honesty line, printed)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 2 · Junior Fire Academy Starter Deck · Lesson Set 1, Lesson 1 — Welcome to the Junior Fire Academy · Recognition seed (set pins: Kids Corner Lesson 1 (packet §9 NH-01…NH-05) · the Kids Corner face (the honesty line))"
+ },
+ {
+  "id": "jfa-003",
+  "cert": "junior-fire-academy",
+  "domain": "Lesson 1 — Welcome to the Junior Fire Academy",
+  "subsection": "Comparison",
+  "stem": "What does this academy do — and what does a fire department do?",
+  "options": [
+   "Put out fires · rescue people and pets · teach families how to stop fires before they start",
+   "Line B. Departments run the real programmes. This academy is the learning you do at home.",
+   "This academy teaches you at home: learn it true, practice it with your grown-ups, teach it to your family. A fire department runs the real junior firefighter programme, with real firefighters, in real stations.",
+   "Nobody joins a real junior firefighter programme online. Real programmes are run by local fire departments — a website can teach you, but it cannot enroll you."
+  ],
+  "answerIndex": 2,
+  "explanation": "A fact you can teach is a fact you own — that is a junior cadet's whole method.",
+  "citation": "Kids Corner Lesson 1, \"Meet Your Firefighters\" (packet §9 NH-01…NH-05) · Kids Corner face (the honesty line, printed)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 3 · Junior Fire Academy Starter Deck · Lesson Set 1, Lesson 1 — Welcome to the Junior Fire Academy · Comparison seed (set pins: Kids Corner Lesson 1 (packet §9 NH-01…NH-05) · the Kids Corner face (the honesty line))"
+ },
+ {
+  "id": "jfa-004",
+  "cert": "junior-fire-academy",
+  "domain": "Lesson 1 — Welcome to the Junior Fire Academy",
+  "subsection": "Application",
+  "stem": "A video says: \"Join our junior firefighters online!\" What do you already know that the video is skipping?",
+  "options": [
+   "Put out fires · rescue people and pets · teach families how to stop fires before they start",
+   "Line B. Departments run the real programmes. This academy is the learning you do at home.",
+   "This academy teaches you at home: learn it true, practice it with your grown-ups, teach it to your family. A fire department runs the real junior firefighter programme, with real firefighters, in real stations.",
+   "Nobody joins a real junior firefighter programme online. Real programmes are run by local fire departments — a website can teach you, but it cannot enroll you."
+  ],
+  "answerIndex": 3,
+  "explanation": "The honest line, one more time: we don't run a junior firefighter program and can't enroll you — your local fire department does.",
+  "citation": "Kids Corner face (the honesty line, printed)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 4 · Junior Fire Academy Starter Deck · Lesson Set 1, Lesson 1 — Welcome to the Junior Fire Academy · Application seed (set pins: Kids Corner Lesson 1 (packet §9 NH-01…NH-05) · the Kids Corner face (the honesty line))"
+ },
+ {
+  "id": "jfa-005",
+  "cert": "junior-fire-academy",
+  "domain": "Lesson 2 — Alarms Are Guards",
+  "subsection": "Recall",
+  "stem": "Name the three places smoke alarms belong.",
+  "options": [
+   "In every bedroom · outside every sleeping area · on every floor",
+   "The beep — BEEP! BEEP! BEEP! — means smoke: get out and stay out. The chirp — one small sound, again and again — means the alarm needs help: tell a grown-up.",
+   "The cadet reminds, counts, and tells: you keep the month, you call the monthly test, you count the guards. Grown-ups push the test button, and grown-ups take alarms down, open them, and fix them.",
+   "You tell a grown-up: the basement floor has no smoke alarm. Every floor needs a guard — and telling a grown-up is the captain's job."
+  ],
+  "answerIndex": 0,
+  "explanation": "Count them the next time you walk your home. A floor without a guard is a floor nobody is watching at 2 a.m.",
+  "citation": "Kids Corner Lesson 2, \"Smoke Alarms Save Lives\" (packet §3 SA-01…SA-07 + SA-09 — NFPA smoke alarm safety tips)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 5 · Junior Fire Academy Starter Deck · Lesson Set 1, Lesson 2 — Alarms Are Guards · Recall seed (set pins: Kids Corner Lesson 2 (packet §3 SA-01…SA-07 + SA-09 — NFPA smoke alarm safety tips))"
+ },
+ {
+  "id": "jfa-006",
+  "cert": "junior-fire-academy",
+  "domain": "Lesson 2 — Alarms Are Guards",
+  "subsection": "Recognition",
+  "stem": "Beep or chirp — which orders what?",
+  "options": [
+   "In every bedroom · outside every sleeping area · on every floor",
+   "The beep — BEEP! BEEP! BEEP! — means smoke: get out and stay out. The chirp — one small sound, again and again — means the alarm needs help: tell a grown-up.",
+   "The cadet reminds, counts, and tells: you keep the month, you call the monthly test, you count the guards. Grown-ups push the test button, and grown-ups take alarms down, open them, and fix them.",
+   "You tell a grown-up: the basement floor has no smoke alarm. Every floor needs a guard — and telling a grown-up is the captain's job."
+  ],
+  "answerIndex": 1,
+  "explanation": "The beep is the family's emergency. The chirp is the family's errand.",
+  "citation": "Kids Corner Lesson 2, \"Smoke Alarms Save Lives\" (packet §3 SA-01…SA-07 + SA-09 — NFPA smoke alarm safety tips)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 6 · Junior Fire Academy Starter Deck · Lesson Set 1, Lesson 2 — Alarms Are Guards · Recognition seed (set pins: Kids Corner Lesson 2 (packet §3 SA-01…SA-07 + SA-09 — NFPA smoke alarm safety tips))"
+ },
+ {
+  "id": "jfa-007",
+  "cert": "junior-fire-academy",
+  "domain": "Lesson 2 — Alarms Are Guards",
+  "subsection": "Comparison",
+  "stem": "Around an alarm, what are the cadet's jobs — and what are the grown-up's jobs?",
+  "options": [
+   "In every bedroom · outside every sleeping area · on every floor",
+   "The beep — BEEP! BEEP! BEEP! — means smoke: get out and stay out. The chirp — one small sound, again and again — means the alarm needs help: tell a grown-up.",
+   "The cadet reminds, counts, and tells: you keep the month, you call the monthly test, you count the guards. Grown-ups push the test button, and grown-ups take alarms down, open them, and fix them.",
+   "You tell a grown-up: the basement floor has no smoke alarm. Every floor needs a guard — and telling a grown-up is the captain's job."
+  ],
+  "answerIndex": 2,
+  "explanation": "A captain's authority is the reminder — and it is real authority.",
+  "citation": "Kids Corner Lesson 2, \"Smoke Alarms Save Lives\" (packet §3 SA-01…SA-07 + SA-09 — NFPA smoke alarm safety tips)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 7 · Junior Fire Academy Starter Deck · Lesson Set 1, Lesson 2 — Alarms Are Guards · Comparison seed (set pins: Kids Corner Lesson 2 (packet §3 SA-01…SA-07 + SA-09 — NFPA smoke alarm safety tips))"
+ },
+ {
+  "id": "jfa-008",
+  "cert": "junior-fire-academy",
+  "domain": "Lesson 2 — Alarms Are Guards",
+  "subsection": "Application",
+  "stem": "You count the guards, and the basement floor has none. What do you say, and to whom?",
+  "options": [
+   "In every bedroom · outside every sleeping area · on every floor",
+   "The beep — BEEP! BEEP! BEEP! — means smoke: get out and stay out. The chirp — one small sound, again and again — means the alarm needs help: tell a grown-up.",
+   "The cadet reminds, counts, and tells: you keep the month, you call the monthly test, you count the guards. Grown-ups push the test button, and grown-ups take alarms down, open them, and fix them.",
+   "You tell a grown-up: the basement floor has no smoke alarm. Every floor needs a guard — and telling a grown-up is the captain's job."
+  ],
+  "answerIndex": 3,
+  "explanation": "Most homes' alarms go untested because nobody's job was the remembering. The captain's job is the remembering — and the telling.",
+  "citation": "Kids Corner Lesson 2, \"Smoke Alarms Save Lives\" (packet §3 SA-01…SA-07 + SA-09 — NFPA smoke alarm safety tips)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 8 · Junior Fire Academy Starter Deck · Lesson Set 1, Lesson 2 — Alarms Are Guards · Application seed (set pins: Kids Corner Lesson 2 (packet §3 SA-01…SA-07 + SA-09 — NFPA smoke alarm safety tips))"
+ },
+ {
+  "id": "jfa-009",
+  "cert": "junior-fire-academy",
+  "domain": "Lesson 3 — The Escape Plan, Drawn Right",
+  "subsection": "Recall",
+  "stem": "What four things must your drawn escape plan show?",
+  "options": [
+   "Every door · every window · arrows from every room to outside · a star where your family meets",
+   "A spot outside, in front of your home: a big tree, a mailbox, a light pole, or a neighbor's house.",
+   "A working window can be your second way out. A stuck window is not a way out — it is only a picture of one.",
+   "The plan says every room needs two ways out, so that room's plan is not finished yet. The fix is a grown-up's job. Your job is to spot it and say it."
+  ],
+  "answerIndex": 0,
+  "explanation": "The plan is finished when the family has walked it — from a bedroom door, at a walking pace, all the way to the star.",
+  "citation": "Kids Corner Lesson 4, \"Two Ways Out\" (packet §1 EP-03/EP-04/EP-05/EP-09 · §2 WS-01/WS-02/WS-03 — NFPA escape planning tips; USFA Pictographs: Fire Escape Plans)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 9 · Junior Fire Academy Starter Deck · Lesson Set 1, Lesson 3 — The Escape Plan, Drawn Right · Recall seed (set pins: Kids Corner Lesson 4 (packet §1 EP-03/EP-04/EP-05/EP-09 · §2 WS-01/WS-02/WS-03) · Kids Corner Lesson 3 (packet §3 SA-02 · §1 EP-16/EP-17))"
+ },
+ {
+  "id": "jfa-010",
+  "cert": "junior-fire-academy",
+  "domain": "Lesson 3 — The Escape Plan, Drawn Right",
+  "subsection": "Recognition",
+  "stem": "Which meeting place is a good one?",
+  "options": [
+   "Every door · every window · arrows from every room to outside · a star where your family meets",
+   "A spot outside, in front of your home: a big tree, a mailbox, a light pole, or a neighbor's house.",
+   "A working window can be your second way out. A stuck window is not a way out — it is only a picture of one.",
+   "The plan says every room needs two ways out, so that room's plan is not finished yet. The fix is a grown-up's job. Your job is to spot it and say it."
+  ],
+  "answerIndex": 1,
+  "explanation": "When everyone gets out, everyone goes to the meeting place — and stays there, so the grown-ups can count heads.",
+  "citation": "Kids Corner Lesson 4 (packet §1 EP-03/EP-04/EP-05/EP-09 · §2 WS-01/WS-02/WS-03)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 10 · Junior Fire Academy Starter Deck · Lesson Set 1, Lesson 3 — The Escape Plan, Drawn Right · Recognition seed (set pins: Kids Corner Lesson 4 (packet §1 EP-03/EP-04/EP-05/EP-09 · §2 WS-01/WS-02/WS-03) · Kids Corner Lesson 3 (packet §3 SA-02 · §1 EP-16/EP-17))"
+ },
+ {
+  "id": "jfa-011",
+  "cert": "junior-fire-academy",
+  "domain": "Lesson 3 — The Escape Plan, Drawn Right",
+  "subsection": "Comparison",
+  "stem": "A stuck window vs a working window — what is each one?",
+  "options": [
+   "Every door · every window · arrows from every room to outside · a star where your family meets",
+   "A spot outside, in front of your home: a big tree, a mailbox, a light pole, or a neighbor's house.",
+   "A working window can be your second way out. A stuck window is not a way out — it is only a picture of one.",
+   "The plan says every room needs two ways out, so that room's plan is not finished yet. The fix is a grown-up's job. Your job is to spot it and say it."
+  ],
+  "answerIndex": 2,
+  "explanation": "Every room needs two ways out: the door, and a window can be the second. Checking that windows open easily is a grown-up's hands; spotting and reporting is yours.",
+  "citation": "Kids Corner Lesson 4 (packet §1 EP-03/EP-04/EP-05/EP-09 · §2 WS-01/WS-02/WS-03)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 11 · Junior Fire Academy Starter Deck · Lesson Set 1, Lesson 3 — The Escape Plan, Drawn Right · Comparison seed (set pins: Kids Corner Lesson 4 (packet §1 EP-03/EP-04/EP-05/EP-09 · §2 WS-01/WS-02/WS-03) · Kids Corner Lesson 3 (packet §3 SA-02 · §1 EP-16/EP-17))"
+ },
+ {
+  "id": "jfa-012",
+  "cert": "junior-fire-academy",
+  "domain": "Lesson 3 — The Escape Plan, Drawn Right",
+  "subsection": "Application",
+  "stem": "The baby's room has one door and one window that is painted shut. What does the plan say — and whose job is the fix?",
+  "options": [
+   "Every door · every window · arrows from every room to outside · a star where your family meets",
+   "A spot outside, in front of your home: a big tree, a mailbox, a light pole, or a neighbor's house.",
+   "A working window can be your second way out. A stuck window is not a way out — it is only a picture of one.",
+   "The plan says every room needs two ways out, so that room's plan is not finished yet. The fix is a grown-up's job. Your job is to spot it and say it."
+  ],
+  "answerIndex": 3,
+  "explanation": "And the rule over the whole plan: never go back inside — not for toys, not for pets, not for anything.",
+  "citation": "Kids Corner Lesson 4 (packet §1/§2) · Kids Corner Lesson 3 (packet §3 SA-02 · §1 EP-16/EP-17)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 12 · Junior Fire Academy Starter Deck · Lesson Set 1, Lesson 3 — The Escape Plan, Drawn Right · Application seed (set pins: Kids Corner Lesson 4 (packet §1 EP-03/EP-04/EP-05/EP-09 · §2 WS-01/WS-02/WS-03) · Kids Corner Lesson 3 (packet §3 SA-02 · §1 EP-16/EP-17))"
+ },
+ {
+  "id": "jfa-013",
+  "cert": "junior-fire-academy",
+  "domain": "Lesson 4 — Call 911 Like a Pro",
+  "subsection": "Recall",
+  "stem": "What are the caller's four jobs on a 9-1-1 call?",
+  "options": [
+   "Say what is happening · say your name · say your address · stay on the line until the helper says you can hang up",
+   "Before the call: get out first — nobody calls from inside a burning house. On the call: say what is happening, your name, and your address, and stay on the line.",
+   "Right: stay on the line and say it was a mistake — you will not be in trouble. Wrong: hang up fast — hanging up sends help to check on you.",
+   "Your name and your address — practiced aloud with a grown-up, on a toy phone, until they come out of you without thinking."
+  ],
+  "answerIndex": 0,
+  "explanation": "Speak slowly and clearly. It is okay to be scared; helping you is the helper's job.",
+  "citation": "Kids Corner Lesson 5, \"Call 911\" (packet §8 C9-01…C9-12 — Ready Kids / Ready PA; Riverside County Sheriff 911 for Kids; NFPA Home Fire Escape Plan sheet)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 13 · Junior Fire Academy Starter Deck · Lesson Set 1, Lesson 4 — Call 911 Like a Pro · Recall seed (set pins: Kids Corner Lesson 5 (packet §8 C9-01…C9-12; sequence law per packet §8))"
+ },
+ {
+  "id": "jfa-014",
+  "cert": "junior-fire-academy",
+  "domain": "Lesson 4 — Call 911 Like a Pro",
+  "subsection": "Recognition",
+  "stem": "Which acts happen before the call, and which on it?",
+  "options": [
+   "Say what is happening · say your name · say your address · stay on the line until the helper says you can hang up",
+   "Before the call: get out first — nobody calls from inside a burning house. On the call: say what is happening, your name, and your address, and stay on the line.",
+   "Right: stay on the line and say it was a mistake — you will not be in trouble. Wrong: hang up fast — hanging up sends help to check on you.",
+   "Your name and your address — practiced aloud with a grown-up, on a toy phone, until they come out of you without thinking."
+  ],
+  "answerIndex": 1,
+  "explanation": "For a fire, the order never changes: out first — then call, from outside or a neighbor's home.",
+  "citation": "Kids Corner Lesson 5, \"Call 911\" (packet §8 C9-01…C9-12 — Ready Kids / Ready PA; Riverside County Sheriff 911 for Kids; NFPA Home Fire Escape Plan sheet)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 14 · Junior Fire Academy Starter Deck · Lesson Set 1, Lesson 4 — Call 911 Like a Pro · Recognition seed (set pins: Kids Corner Lesson 5 (packet §8 C9-01…C9-12; sequence law per packet §8))"
+ },
+ {
+  "id": "jfa-015",
+  "cert": "junior-fire-academy",
+  "domain": "Lesson 4 — Call 911 Like a Pro",
+  "subsection": "Comparison",
+  "stem": "A mistaken 9-1-1 call — handled right vs handled wrong.",
+  "options": [
+   "Say what is happening · say your name · say your address · stay on the line until the helper says you can hang up",
+   "Before the call: get out first — nobody calls from inside a burning house. On the call: say what is happening, your name, and your address, and stay on the line.",
+   "Right: stay on the line and say it was a mistake — you will not be in trouble. Wrong: hang up fast — hanging up sends help to check on you.",
+   "Your name and your address — practiced aloud with a grown-up, on a toy phone, until they come out of you without thinking."
+  ],
+  "answerIndex": 2,
+  "explanation": "And if you cannot talk, stay on the line and make a noise, so the helper knows you are there.",
+  "citation": "Kids Corner Lesson 5, \"Call 911\" (packet §8 C9-01…C9-12 — Ready Kids / Ready PA; Riverside County Sheriff 911 for Kids; NFPA Home Fire Escape Plan sheet)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 15 · Junior Fire Academy Starter Deck · Lesson Set 1, Lesson 4 — Call 911 Like a Pro · Comparison seed (set pins: Kids Corner Lesson 5 (packet §8 C9-01…C9-12; sequence law per packet §8))"
+ },
+ {
+  "id": "jfa-016",
+  "cert": "junior-fire-academy",
+  "domain": "Lesson 4 — Call 911 Like a Pro",
+  "subsection": "Application",
+  "stem": "The helper asks your address and your mind goes blank. What did this lesson make you practice until it can't go blank?",
+  "options": [
+   "Say what is happening · say your name · say your address · stay on the line until the helper says you can hang up",
+   "Before the call: get out first — nobody calls from inside a burning house. On the call: say what is happening, your name, and your address, and stay on the line.",
+   "Right: stay on the line and say it was a mistake — you will not be in trouble. Wrong: hang up fast — hanging up sends help to check on you.",
+   "Your name and your address — practiced aloud with a grown-up, on a toy phone, until they come out of you without thinking."
+  ],
+  "answerIndex": 3,
+  "explanation": "Practice the words with a toy phone. Never practice on a real call.",
+  "citation": "Kids Corner Lesson 5, \"Call 911\" (packet §8 C9-01…C9-12 — Ready Kids / Ready PA; Riverside County Sheriff 911 for Kids; NFPA Home Fire Escape Plan sheet)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 16 · Junior Fire Academy Starter Deck · Lesson Set 1, Lesson 4 — Call 911 Like a Pro · Application seed (set pins: Kids Corner Lesson 5 (packet §8 C9-01…C9-12; sequence law per packet §8))"
+ },
+ {
+  "id": "jfa-017",
+  "cert": "junior-fire-academy",
+  "domain": "Lesson 5 — Know the Gear, Know the Crew",
+  "subsection": "Recall",
+  "stem": "Name the four gear parts and their jobs.",
+  "options": [
+   "Helmet — protects the head · thick coat and pants — guard against heat · mask — seals tight to the face · air pack — gives clean air to breathe in smoke",
+   "Firefighters work the fire and get people out · EMTs work at the side of someone who is hurt or sick · the helper on the phone works on the line — sending the truck and staying with you",
+   "The helmet protects the firefighter's head. The air pack gives the firefighter clean air to breathe in smoke.",
+   "Under all that gear is a helper who came to get you out safely. Never hide from a firefighter — go to them."
+  ],
+  "answerIndex": 0,
+  "explanation": "The names are the true names — the same ones you learned when you were little, because they were never baby names.",
+  "citation": "Kids Corner Lesson 1 (packet §9 NH-01…NH-05 · §6 CC-06/CC-07/CC-17 — NAEYC Play Safe! Be Safe! (USFA) gear guidance; NFPA 1971/1981 ensemble components)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 17 · Junior Fire Academy Starter Deck · Lesson Set 1, Lesson 5 — Know the Gear, Know the Crew · Recall seed (set pins: Kids Corner Lesson 1 (packet §9 NH-01…NH-05 · §6 CC-06/CC-07/CC-17; NFPA 1971/1981) · Kids Corner Lesson 8 (packet §6 · §8 C9-03))"
+ },
+ {
+  "id": "jfa-018",
+  "cert": "junior-fire-academy",
+  "domain": "Lesson 5 — Know the Gear, Know the Crew",
+  "subsection": "Recognition",
+  "stem": "Which crew member works which post?",
+  "options": [
+   "Helmet — protects the head · thick coat and pants — guard against heat · mask — seals tight to the face · air pack — gives clean air to breathe in smoke",
+   "Firefighters work the fire and get people out · EMTs work at the side of someone who is hurt or sick · the helper on the phone works on the line — sending the truck and staying with you",
+   "The helmet protects the firefighter's head. The air pack gives the firefighter clean air to breathe in smoke.",
+   "Under all that gear is a helper who came to get you out safely. Never hide from a firefighter — go to them."
+  ],
+  "answerIndex": 1,
+  "explanation": "One crew, three posts: outside the house, at the patient's side, and on the line.",
+  "citation": "Kids Corner Lesson 8, \"Meet the EMTs\" (packet §6 apparatus/role descriptions · §8 C9-03) · Kids Corner Lesson 1 (packet §9)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 18 · Junior Fire Academy Starter Deck · Lesson Set 1, Lesson 5 — Know the Gear, Know the Crew · Recognition seed (set pins: Kids Corner Lesson 1 (packet §9 NH-01…NH-05 · §6 CC-06/CC-07/CC-17; NFPA 1971/1981) · Kids Corner Lesson 8 (packet §6 · §8 C9-03))"
+ },
+ {
+  "id": "jfa-019",
+  "cert": "junior-fire-academy",
+  "domain": "Lesson 5 — Know the Gear, Know the Crew",
+  "subsection": "Comparison",
+  "stem": "The helmet's job vs the air pack's job — what does each do?",
+  "options": [
+   "Helmet — protects the head · thick coat and pants — guard against heat · mask — seals tight to the face · air pack — gives clean air to breathe in smoke",
+   "Firefighters work the fire and get people out · EMTs work at the side of someone who is hurt or sick · the helper on the phone works on the line — sending the truck and staying with you",
+   "The helmet protects the firefighter's head. The air pack gives the firefighter clean air to breathe in smoke.",
+   "Under all that gear is a helper who came to get you out safely. Never hide from a firefighter — go to them."
+  ],
+  "answerIndex": 2,
+  "explanation": "The mask seals tight to the face, so only clean air gets in.",
+  "citation": "Kids Corner Lesson 1 (packet §9 NH-01…NH-05 · §6 CC-06/CC-07/CC-17; NFPA 1971/1981 ensemble components)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 19 · Junior Fire Academy Starter Deck · Lesson Set 1, Lesson 5 — Know the Gear, Know the Crew · Comparison seed (set pins: Kids Corner Lesson 1 (packet §9 NH-01…NH-05 · §6 CC-06/CC-07/CC-17; NFPA 1971/1981) · Kids Corner Lesson 8 (packet §6 · §8 C9-03))"
+ },
+ {
+  "id": "jfa-020",
+  "cert": "junior-fire-academy",
+  "domain": "Lesson 5 — Know the Gear, Know the Crew",
+  "subsection": "Application",
+  "stem": "Your little cousin says the firefighter looked like a monster. Give the two true sentences this lesson built.",
+  "options": [
+   "Helmet — protects the head · thick coat and pants — guard against heat · mask — seals tight to the face · air pack — gives clean air to breathe in smoke",
+   "Firefighters work the fire and get people out · EMTs work at the side of someone who is hurt or sick · the helper on the phone works on the line — sending the truck and staying with you",
+   "The helmet protects the firefighter's head. The air pack gives the firefighter clean air to breathe in smoke.",
+   "Under all that gear is a helper who came to get you out safely. Never hide from a firefighter — go to them."
+  ],
+  "answerIndex": 3,
+  "explanation": "The gear makes a firefighter look big and different, and the mask can make their voice sound strange. Hiding never keeps you safe.",
+  "citation": "Kids Corner Lesson 1 (packet §9 NH-01…NH-05)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 20 · Junior Fire Academy Starter Deck · Lesson Set 1, Lesson 5 — Know the Gear, Know the Crew · Application seed (set pins: Kids Corner Lesson 1 (packet §9 NH-01…NH-05 · §6 CC-06/CC-07/CC-17; NFPA 1971/1981) · Kids Corner Lesson 8 (packet §6 · §8 C9-03))"
+ },
+ {
+  "id": "jfa-021",
+  "cert": "junior-fire-academy",
+  "domain": "Lesson 6 — Kitchen and Candle Watch",
+  "subsection": "Recall",
+  "stem": "3 feet and 12 inches — which number guards what?",
+  "options": [
+   "3 feet is the kid-free zone around the stove. 12 inches is how far candles stay from anything that can burn.",
+   "The spotter spots and says — that is the cadet's job, and it is the job that happens in time. Handlers are grown-ups: they move things, handle candles, and fix what is wrong.",
+   "Both are telling, in time. The beep tells the family about smoke while there is still time to get out. The spotter tells a grown-up about a hazard while there is still time to fix it.",
+   "You say it to a grown-up in that house: a towel is hanging over a lit burner. You do not touch the towel, the stove, or the burner."
+  ],
+  "answerIndex": 0,
+  "explanation": "And grown-ups blow candles out when they leave the room — a candle burning in an empty room is a fire with a head start.",
+  "citation": "Kids Corner Lesson 6, \"Kitchen Fire Safety\" (NFPA cooking safety tips) · Kids Corner Lesson 7, \"Matches, Lighters & Candles\" (packet §7 ML-01…ML-05 — USFA / Sesame Street Fire Safety Educator Guide; NFPA candle safety)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 21 · Junior Fire Academy Starter Deck · Lesson Set 1, Lesson 6 — Kitchen and Candle Watch · Recall seed (set pins: Kids Corner Lesson 6 (NFPA cooking safety tips) · Kids Corner Lesson 7 (packet §7 ML-01…ML-05 — USFA / Sesame Street Fire Safety Educator Guide; NFPA candle safety))"
+ },
+ {
+  "id": "jfa-022",
+  "cert": "junior-fire-academy",
+  "domain": "Lesson 6 — Kitchen and Candle Watch",
+  "subsection": "Recognition",
+  "stem": "Which acts are the spotter's — and which are a handler's?",
+  "options": [
+   "3 feet is the kid-free zone around the stove. 12 inches is how far candles stay from anything that can burn.",
+   "The spotter spots and says — that is the cadet's job, and it is the job that happens in time. Handlers are grown-ups: they move things, handle candles, and fix what is wrong.",
+   "Both are telling, in time. The beep tells the family about smoke while there is still time to get out. The spotter tells a grown-up about a hazard while there is still time to fix it.",
+   "You say it to a grown-up in that house: a towel is hanging over a lit burner. You do not touch the towel, the stove, or the burner."
+  ],
+  "answerIndex": 1,
+  "explanation": "You do not move the towel or blow out the candle yourself — you say it, and fetch the grown-up.",
+  "citation": "Kids Corner Lesson 6 (NFPA cooking safety tips) · Kids Corner Lesson 7 (packet §7 ML-01…ML-05)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 22 · Junior Fire Academy Starter Deck · Lesson Set 1, Lesson 6 — Kitchen and Candle Watch · Recognition seed (set pins: Kids Corner Lesson 6 (NFPA cooking safety tips) · Kids Corner Lesson 7 (packet §7 ML-01…ML-05 — USFA / Sesame Street Fire Safety Educator Guide; NFPA candle safety))"
+ },
+ {
+  "id": "jfa-023",
+  "cert": "junior-fire-academy",
+  "domain": "Lesson 6 — Kitchen and Candle Watch",
+  "subsection": "Comparison",
+  "stem": "The beep's job vs the spotter's job — how are they the same?",
+  "options": [
+   "3 feet is the kid-free zone around the stove. 12 inches is how far candles stay from anything that can burn.",
+   "The spotter spots and says — that is the cadet's job, and it is the job that happens in time. Handlers are grown-ups: they move things, handle candles, and fix what is wrong.",
+   "Both are telling, in time. The beep tells the family about smoke while there is still time to get out. The spotter tells a grown-up about a hazard while there is still time to fix it.",
+   "You say it to a grown-up in that house: a towel is hanging over a lit burner. You do not touch the towel, the stove, or the burner."
+  ],
+  "answerIndex": 2,
+  "explanation": "A warning only works if it arrives in time — the beep's telling and the spotter's telling are the same act at two posts.",
+  "citation": "Kids Corner Lesson 2, \"Smoke Alarms Save Lives\" (packet §3 SA-01…SA-07 + SA-09 — NFPA smoke alarm safety tips) · Kids Corner Lesson 6 (NFPA cooking safety tips)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 23 · Junior Fire Academy Starter Deck · Lesson Set 1, Lesson 6 — Kitchen and Candle Watch · Comparison seed (set pins: Kids Corner Lesson 6 (NFPA cooking safety tips) · Kids Corner Lesson 7 (packet §7 ML-01…ML-05 — USFA / Sesame Street Fire Safety Educator Guide; NFPA candle safety))"
+ },
+ {
+  "id": "jfa-024",
+  "cert": "junior-fire-academy",
+  "domain": "Lesson 6 — Kitchen and Candle Watch",
+  "subsection": "Application",
+  "stem": "At a friend's house, a towel hangs on the oven door handle over a lit burner. What do you say, to whom — and what do you not touch?",
+  "options": [
+   "3 feet is the kid-free zone around the stove. 12 inches is how far candles stay from anything that can burn.",
+   "The spotter spots and says — that is the cadet's job, and it is the job that happens in time. Handlers are grown-ups: they move things, handle candles, and fix what is wrong.",
+   "Both are telling, in time. The beep tells the family about smoke while there is still time to get out. The spotter tells a grown-up about a hazard while there is still time to fix it.",
+   "You say it to a grown-up in that house: a towel is hanging over a lit burner. You do not touch the towel, the stove, or the burner."
+  ],
+  "answerIndex": 3,
+  "explanation": "Keep anything that can burn away from the stovetop — and the cadet's post is spotter, never handler.",
+  "citation": "Kids Corner Lesson 6, \"Kitchen Fire Safety\" (NFPA cooking safety tips — keep anything that can burn away from the stovetop)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 24 · Junior Fire Academy Starter Deck · Lesson Set 1, Lesson 6 — Kitchen and Candle Watch · Application seed (set pins: Kids Corner Lesson 6 (NFPA cooking safety tips) · Kids Corner Lesson 7 (packet §7 ML-01…ML-05 — USFA / Sesame Street Fire Safety Educator Guide; NFPA candle safety))"
+ }
+]

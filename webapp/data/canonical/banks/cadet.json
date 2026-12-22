@@ -1,0 +1,458 @@
+[
+ {
+  "id": "cadet-001",
+  "cert": "cadet",
+  "domain": "Lesson 1 — The Service, and the Seat You're Aiming At",
+  "subsection": "Recall",
+  "stem": "Name the four kinds of fire service work.",
+  "options": [
+   "Putting out fires · rescuing people and pets · answering medical calls alongside EMTs · teaching families how to stop fires before they start",
+   "The cadet. A cadet is pre-hire — in the academy or headed there. Once you're hired, you're the probie, serving the probationary year.",
+   "The Desk provides knowledge you carry in. The AHJ and its academy provide certification — a written and skills evaluation — and run the real programmes.",
+   "Who ran your written and skills evaluation? Which authority — which AHJ and academy — issued the certificate?"
+  ],
+  "answerIndex": 0,
+  "explanation": "Firefighting is the smallest part of the week — prevention is a firefighter's work, not a sideline; the Desk itself exists because an inspector's teaching is fire service work.",
+  "citation": "Kids Corner Lesson 1, \"Meet Your Firefighters\" (packet §9 NH-01…NH-05) · consumed at bridge grain",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 1 · Cadet Academy Starter Deck · Lesson Set 1, Lesson 1 — The Service, and the Seat You're Aiming At · Recall seed (set pins: Kids Corner Lesson 1 (packet §9 NH-01…NH-05) · the Cadet hub face · the \"Going to the Academy?\" face · the Kids Corner face (honesty line))"
+ },
+ {
+  "id": "cadet-002",
+  "cert": "cadet",
+  "domain": "Lesson 1 — The Service, and the Seat You're Aiming At",
+  "subsection": "Recognition",
+  "stem": "Cadet or probie — which seat is pre-hire?",
+  "options": [
+   "The Desk provides knowledge you carry in. The AHJ and its academy provide certification — a written and skills evaluation — and run the real programmes.",
+   "The cadet. A cadet is pre-hire — in the academy or headed there. Once you're hired, you're the probie, serving the probationary year.",
+   "Who ran your written and skills evaluation? Which authority — which AHJ and academy — issued the certificate?",
+   "Putting out fires · rescuing people and pets · answering medical calls alongside EMTs · teaching families how to stop fires before they start"
+  ],
+  "answerIndex": 1,
+  "explanation": "The seats have names because they are different jobs: the cadet's job is to arrive ready; the probie's job is to prove, daily, that the hire was right.",
+  "citation": "Cadet hub face (the cadet/probie distinction, printed)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 2 · Cadet Academy Starter Deck · Lesson Set 1, Lesson 1 — The Service, and the Seat You're Aiming At · Recognition seed (set pins: Kids Corner Lesson 1 (packet §9 NH-01…NH-05) · the Cadet hub face · the \"Going to the Academy?\" face · the Kids Corner face (honesty line))"
+ },
+ {
+  "id": "cadet-003",
+  "cert": "cadet",
+  "domain": "Lesson 1 — The Service, and the Seat You're Aiming At",
+  "subsection": "Comparison",
+  "stem": "What does the Desk provide — and what does an AHJ provide?",
+  "options": [
+   "Who ran your written and skills evaluation? Which authority — which AHJ and academy — issued the certificate?",
+   "Putting out fires · rescuing people and pets · answering medical calls alongside EMTs · teaching families how to stop fires before they start",
+   "The Desk provides knowledge you carry in. The AHJ and its academy provide certification — a written and skills evaluation — and run the real programmes.",
+   "The cadet. A cadet is pre-hire — in the academy or headed there. Once you're hired, you're the probie, serving the probationary year."
+  ],
+  "answerIndex": 2,
+  "explanation": "The Desk does not run a junior firefighter program and cannot enroll you — your local fire department does. Explorer posts, cadet programmes, and academies belong to departments and authorities.",
+  "citation": "Cadet hub face · \"Going to the Academy?\" face (certification as written + skills evaluation through the AHJ and academy, printed)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 3 · Cadet Academy Starter Deck · Lesson Set 1, Lesson 1 — The Service, and the Seat You're Aiming At · Comparison seed (set pins: Kids Corner Lesson 1 (packet §9 NH-01…NH-05) · the Cadet hub face · the \"Going to the Academy?\" face · the Kids Corner face (honesty line))"
+ },
+ {
+  "id": "cadet-004",
+  "cert": "cadet",
+  "domain": "Lesson 1 — The Service, and the Seat You're Aiming At",
+  "subsection": "Application",
+  "stem": "A friend says a website certified him. What two questions expose the claim?",
+  "options": [
+   "Putting out fires · rescuing people and pets · answering medical calls alongside EMTs · teaching families how to stop fires before they start",
+   "The cadet. A cadet is pre-hire — in the academy or headed there. Once you're hired, you're the probie, serving the probationary year.",
+   "The Desk provides knowledge you carry in. The AHJ and its academy provide certification — a written and skills evaluation — and run the real programmes.",
+   "Who ran your written and skills evaluation? Which authority — which AHJ and academy — issued the certificate?"
+  ],
+  "answerIndex": 3,
+  "explanation": "Certification is a written and skills evaluation run through the cadet's AHJ and academy — not through any website. A claim with no evaluation and no issuing authority behind it is not a certification.",
+  "citation": "\"Going to the Academy?\" face (printed)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 4 · Cadet Academy Starter Deck · Lesson Set 1, Lesson 1 — The Service, and the Seat You're Aiming At · Application seed (set pins: Kids Corner Lesson 1 (packet §9 NH-01…NH-05) · the Cadet hub face · the \"Going to the Academy?\" face · the Kids Corner face (honesty line))"
+ },
+ {
+  "id": "cadet-005",
+  "cert": "cadet",
+  "domain": "Lesson 2 — Fire Behavior, First Truths",
+  "subsection": "Recall",
+  "stem": "Name the fire tetrahedron's four elements.",
+  "options": [
+   "Heat · fuel · oxygen · the self-sustaining chemical chain reaction",
+   "The triangle lists heat, fuel, and oxygen. The tetrahedron adds a fourth element — the self-sustaining chemical chain reaction — because a fire feeds its own chemistry forward.",
+   "The oxygen. The flame consumes the air inside the glass and no new oxygen reaches it — and without oxygen the chain reaction cannot sustain itself. Heat and fuel remain, but the process stops.",
+   "The fourth element: the self-sustaining chemical chain reaction — the one the tetrahedron adds to the triangle."
+  ],
+  "answerIndex": 0,
+  "explanation": "The fire triangle names the first three. The tetrahedron adds the fourth — the fire feeding its own chemistry forward.",
+  "citation": "NFPA 1010 §6.3 (bank ff1-013, the fire tetrahedron)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 5 · Cadet Academy Starter Deck · Lesson Set 1, Lesson 2 — Fire Behavior, First Truths · Recall seed (set pins: bank ff1-013 (NFPA 1010 §6.3) · Kids Corner Lesson 2 (packet §3 SA-09) · the \"Going to the Academy?\" face)"
+ },
+ {
+  "id": "cadet-006",
+  "cert": "cadet",
+  "domain": "Lesson 2 — Fire Behavior, First Truths",
+  "subsection": "Recognition",
+  "stem": "Which element does the chain reaction name?",
+  "options": [
+   "The oxygen. The flame consumes the air inside the glass and no new oxygen reaches it — and without oxygen the chain reaction cannot sustain itself. Heat and fuel remain, but the process stops.",
+   "The fourth element: the self-sustaining chemical chain reaction — the one the tetrahedron adds to the triangle.",
+   "Heat · fuel · oxygen · the self-sustaining chemical chain reaction",
+   "The triangle lists heat, fuel, and oxygen. The tetrahedron adds a fourth element — the self-sustaining chemical chain reaction — because a fire feeds its own chemistry forward."
+  ],
+  "answerIndex": 1,
+  "explanation": "A fire is a process, not an object — and interrupting the process is the whole logic of extinguishment and of prevention alike.",
+  "citation": "NFPA 1010 §6.3 (bank ff1-013)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 6 · Cadet Academy Starter Deck · Lesson Set 1, Lesson 2 — Fire Behavior, First Truths · Recognition seed (set pins: bank ff1-013 (NFPA 1010 §6.3) · Kids Corner Lesson 2 (packet §3 SA-09) · the \"Going to the Academy?\" face)"
+ },
+ {
+  "id": "cadet-007",
+  "cert": "cadet",
+  "domain": "Lesson 2 — Fire Behavior, First Truths",
+  "subsection": "Comparison",
+  "stem": "Triangle vs tetrahedron — what changed?",
+  "options": [
+   "Heat · fuel · oxygen · the self-sustaining chemical chain reaction",
+   "The fourth element: the self-sustaining chemical chain reaction — the one the tetrahedron adds to the triangle.",
+   "The triangle lists heat, fuel, and oxygen. The tetrahedron adds a fourth element — the self-sustaining chemical chain reaction — because a fire feeds its own chemistry forward.",
+   "The oxygen. The flame consumes the air inside the glass and no new oxygen reaches it — and without oxygen the chain reaction cannot sustain itself. Heat and fuel remain, but the process stops."
+  ],
+  "answerIndex": 2,
+  "explanation": "The model scales: a closed door slowing smoke, heat, and fire is the same physics, met again at the FF-I desk at full grain.",
+  "citation": "NFPA 1010 §6.3 (bank ff1-013) · Kids Corner Lesson 2 (packet §3 SA-09 — the closed-door fact)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 7 · Cadet Academy Starter Deck · Lesson Set 1, Lesson 2 — Fire Behavior, First Truths · Comparison seed (set pins: bank ff1-013 (NFPA 1010 §6.3) · Kids Corner Lesson 2 (packet §3 SA-09) · the \"Going to the Academy?\" face)"
+ },
+ {
+  "id": "cadet-008",
+  "cert": "cadet",
+  "domain": "Lesson 2 — Fire Behavior, First Truths",
+  "subsection": "Application",
+  "stem": "A candle under a glass dies. Walk the model: which element leaves, and what fails with it?",
+  "options": [
+   "The fourth element: the self-sustaining chemical chain reaction — the one the tetrahedron adds to the triangle.",
+   "The triangle lists heat, fuel, and oxygen. The tetrahedron adds a fourth element — the self-sustaining chemical chain reaction — because a fire feeds its own chemistry forward.",
+   "Heat · fuel · oxygen · the self-sustaining chemical chain reaction",
+   "The oxygen. The flame consumes the air inside the glass and no new oxygen reaches it — and without oxygen the chain reaction cannot sustain itself. Heat and fuel remain, but the process stops."
+  ],
+  "answerIndex": 3,
+  "explanation": "Interrupting any one element interrupts the process — that is the whole logic of extinguishment, at candle grain.",
+  "citation": "NFPA 1010 §6.3 (bank ff1-013) — the set's own model, applied",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 8 · Cadet Academy Starter Deck · Lesson Set 1, Lesson 2 — Fire Behavior, First Truths · Application seed (set pins: bank ff1-013 (NFPA 1010 §6.3) · Kids Corner Lesson 2 (packet §3 SA-09) · the \"Going to the Academy?\" face)"
+ },
+ {
+  "id": "cadet-009",
+  "cert": "cadet",
+  "domain": "Lesson 3 — The Gear, Named True",
+  "subsection": "Recall",
+  "stem": "Name the four gear parts this lesson teaches, and each part's job.",
+  "options": [
+   "Helmet — protects the head · coat and pants (the turnout ensemble) — guard against heat · mask — seals tight to the face, so only clean air gets in · air pack (SCBA) — gives clean air to breathe in smoke",
+   "Under all that gear is a helper who came to get you out safely. You never hide from a firefighter — hiding does not keep you safe.",
+   "The mask.",
+   "The helmet protects the head. The air pack gives the firefighter clean air to breathe in smoke — a finite supply, which is why time inside is a managed quantity and never an assumption."
+  ],
+  "answerIndex": 0,
+  "explanation": "Every name is the name the service uses, and every job is the job the part actually does — gear recognition taught true.",
+  "citation": "Kids Corner Lesson 1 (packet §9 NH-01…NH-05 · §6 CC-06/CC-07/CC-17 — NAEYC Play Safe! Be Safe! (USFA) gear guidance; NFPA 1971/1981 ensemble components)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 9 · Cadet Academy Starter Deck · Lesson Set 1, Lesson 3 — The Gear, Named True · Recall seed (set pins: Kids Corner Lesson 1 (packet §9 NH-01…NH-05 · §6 CC-06/CC-07/CC-17; NFPA 1971/1981) · bank ff1-043 · bank ff1-042 (topic grain))"
+ },
+ {
+  "id": "cadet-010",
+  "cert": "cadet",
+  "domain": "Lesson 3 — The Gear, Named True",
+  "subsection": "Recognition",
+  "stem": "Which part seals tight to the face?",
+  "options": [
+   "Helmet — protects the head · coat and pants (the turnout ensemble) — guard against heat · mask — seals tight to the face, so only clean air gets in · air pack (SCBA) — gives clean air to breathe in smoke",
+   "The mask.",
+   "The helmet protects the head. The air pack gives the firefighter clean air to breathe in smoke — a finite supply, which is why time inside is a managed quantity and never an assumption.",
+   "Under all that gear is a helper who came to get you out safely. You never hide from a firefighter — hiding does not keep you safe."
+  ],
+  "answerIndex": 1,
+  "explanation": "The seal is the point: sealed tight, only clean air from the air pack gets in.",
+  "citation": "Kids Corner Lesson 1 (packet §9 NH-01…NH-05 · §6 CC-06/CC-07/CC-17; NFPA 1971/1981 ensemble components)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 10 · Cadet Academy Starter Deck · Lesson Set 1, Lesson 3 — The Gear, Named True · Recognition seed (set pins: Kids Corner Lesson 1 (packet §9 NH-01…NH-05 · §6 CC-06/CC-07/CC-17; NFPA 1971/1981) · bank ff1-043 · bank ff1-042 (topic grain))"
+ },
+ {
+  "id": "cadet-011",
+  "cert": "cadet",
+  "domain": "Lesson 3 — The Gear, Named True",
+  "subsection": "Comparison",
+  "stem": "What does the helmet do — and what does the air pack do?",
+  "options": [
+   "The mask.",
+   "Under all that gear is a helper who came to get you out safely. You never hide from a firefighter — hiding does not keep you safe.",
+   "The helmet protects the head. The air pack gives the firefighter clean air to breathe in smoke — a finite supply, which is why time inside is a managed quantity and never an assumption.",
+   "Helmet — protects the head · coat and pants (the turnout ensemble) — guard against heat · mask — seals tight to the face, so only clean air gets in · air pack (SCBA) — gives clean air to breathe in smoke"
+  ],
+  "answerIndex": 2,
+  "explanation": "The gear is a maintained system, not a costume: after each use, and whenever contamination is suspected, PPE is inspected and cleaned (bank ff1-043).",
+  "citation": "Kids Corner Lesson 1 (packet §9/§6) · bank ff1-042 (SCBA at topic grain — NFPA 1010 §6.3) · bank ff1-043 (PPE inspection and care — NFPA 1010 §6.3)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 11 · Cadet Academy Starter Deck · Lesson Set 1, Lesson 3 — The Gear, Named True · Comparison seed (set pins: Kids Corner Lesson 1 (packet §9 NH-01…NH-05 · §6 CC-06/CC-07/CC-17; NFPA 1971/1981) · bank ff1-043 · bank ff1-042 (topic grain))"
+ },
+ {
+  "id": "cadet-012",
+  "cert": "cadet",
+  "domain": "Lesson 3 — The Gear, Named True",
+  "subsection": "Application",
+  "stem": "A younger sibling says the firefighter looks scary. Give the two-sentence true answer this lesson built.",
+  "options": [
+   "The helmet protects the head. The air pack gives the firefighter clean air to breathe in smoke — a finite supply, which is why time inside is a managed quantity and never an assumption.",
+   "Helmet — protects the head · coat and pants (the turnout ensemble) — guard against heat · mask — seals tight to the face, so only clean air gets in · air pack (SCBA) — gives clean air to breathe in smoke",
+   "The mask.",
+   "Under all that gear is a helper who came to get you out safely. You never hide from a firefighter — hiding does not keep you safe."
+  ],
+  "answerIndex": 3,
+  "explanation": "The gear makes a firefighter look big and different, and their voice can sound strange through the mask — facts that stay true at every age.",
+  "citation": "Kids Corner Lesson 1 (packet §9 NH-01…NH-05)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 12 · Cadet Academy Starter Deck · Lesson Set 1, Lesson 3 — The Gear, Named True · Application seed (set pins: Kids Corner Lesson 1 (packet §9 NH-01…NH-05 · §6 CC-06/CC-07/CC-17; NFPA 1971/1981) · bank ff1-043 · bank ff1-042 (topic grain))"
+ },
+ {
+  "id": "cadet-013",
+  "cert": "cadet",
+  "domain": "Lesson 4 — Safety Is a Culture Before It Is a Rule",
+  "subsection": "Recall",
+  "stem": "State smoke-alarm placement, in full.",
+  "options": [
+   "In every bedroom, outside every sleeping area, and on every floor.",
+   "A is the canon. B is the corruption: never go back in, for anything — there is no 'small enough.'",
+   "A rule describes the act. Culture decides whether the act happens on the tired day.",
+   "Say out loud what the chirp is — an alarm asking for help, not background noise. Then make it a household-round item: alarms present and tested with a grown-up, the escape plan drawn and known, the meeting place named — on a rhythm, not after a scare."
+  ],
+  "answerIndex": 0,
+  "explanation": "And when a smoke alarm sounds, or you see or smell smoke: get outside, and stay outside — never go back in, for anything.",
+  "citation": "Kids Corner Lesson 2 (packet §3 SA-01…SA-07 — NFPA smoke alarm safety tips) · Kids Corner Lesson 3 (packet §3 SA-02)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 13 · Cadet Academy Starter Deck · Lesson Set 1, Lesson 4 — Safety Is a Culture Before It Is a Rule · Recall seed (set pins: Kids Corner Lesson 3 (packet §3 SA-02 · §1 EP-16/EP-17) · Kids Corner Lesson 2 (packet §3 SA-01…SA-07 + SA-09) · Desk doctrine, labeled as such in the set)"
+ },
+ {
+  "id": "cadet-014",
+  "cert": "cadet",
+  "domain": "Lesson 4 — Safety Is a Culture Before It Is a Rule",
+  "subsection": "Recognition",
+  "stem": "Which statement is the canon — and which is a corruption of it? A: \"Get outside and stay outside — never go back in, for anything.\" B: \"Get outside — then go back for anything valuable if the fire still looks small.\"",
+  "options": [
+   "A rule describes the act. Culture decides whether the act happens on the tired day.",
+   "A is the canon. B is the corruption: never go back in, for anything — there is no 'small enough.'",
+   "Say out loud what the chirp is — an alarm asking for help, not background noise. Then make it a household-round item: alarms present and tested with a grown-up, the escape plan drawn and known, the meeting place named — on a rhythm, not after a scare.",
+   "In every bedroom, outside every sleeping area, and on every floor."
+  ],
+  "answerIndex": 1,
+  "explanation": "The canon is the Kids Corner canon, carried whole at this band because a cadet now carries it for a household.",
+  "citation": "Kids Corner Lesson 3, \"Get Outside, Stay Outside\" (packet §3 SA-02 · §1 EP-16/EP-17)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 14 · Cadet Academy Starter Deck · Lesson Set 1, Lesson 4 — Safety Is a Culture Before It Is a Rule · Recognition seed (set pins: Kids Corner Lesson 3 (packet §3 SA-02 · §1 EP-16/EP-17) · Kids Corner Lesson 2 (packet §3 SA-01…SA-07 + SA-09) · Desk doctrine, labeled as such in the set)"
+ },
+ {
+  "id": "cadet-015",
+  "cert": "cadet",
+  "domain": "Lesson 4 — Safety Is a Culture Before It Is a Rule",
+  "subsection": "Comparison",
+  "stem": "Rule vs culture — one line each.",
+  "options": [
+   "Say out loud what the chirp is — an alarm asking for help, not background noise. Then make it a household-round item: alarms present and tested with a grown-up, the escape plan drawn and known, the meeting place named — on a rhythm, not after a scare.",
+   "In every bedroom, outside every sleeping area, and on every floor.",
+   "A rule describes the act. Culture decides whether the act happens on the tired day.",
+   "A is the canon. B is the corruption: never go back in, for anything — there is no 'small enough.'"
+  ],
+  "answerIndex": 2,
+  "explanation": "The fire service runs on a speak-up culture: the person who sees the hazard says so, at any rank — Desk doctrine, taught as doctrine: silence about a hazard is the one contribution nobody is allowed to make.",
+  "citation": "Desk doctrine, labeled as such on Lesson 4's face · Kids Corner Lesson 3 (packet §3 SA-02)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 15 · Cadet Academy Starter Deck · Lesson Set 1, Lesson 4 — Safety Is a Culture Before It Is a Rule · Comparison seed (set pins: Kids Corner Lesson 3 (packet §3 SA-02 · §1 EP-16/EP-17) · Kids Corner Lesson 2 (packet §3 SA-01…SA-07 + SA-09) · Desk doctrine, labeled as such in the set)"
+ },
+ {
+  "id": "cadet-016",
+  "cert": "cadet",
+  "domain": "Lesson 4 — Safety Is a Culture Before It Is a Rule",
+  "subsection": "Application",
+  "stem": "The alarm chirps at a friend's house and everyone ignores it. What does the cadet do, in order?",
+  "options": [
+   "In every bedroom, outside every sleeping area, and on every floor.",
+   "A is the canon. B is the corruption: never go back in, for anything — there is no 'small enough.'",
+   "A rule describes the act. Culture decides whether the act happens on the tired day.",
+   "Say out loud what the chirp is — an alarm asking for help, not background noise. Then make it a household-round item: alarms present and tested with a grown-up, the escape plan drawn and known, the meeting place named — on a rhythm, not after a scare."
+  ],
+  "answerIndex": 3,
+  "explanation": "Culture is what happens between emergencies; the cadet's standing duty at home is the household round.",
+  "citation": "Kids Corner Lesson 2 (packet §3 SA-01…SA-07) · Lesson 4's household round (Desk doctrine)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 16 · Cadet Academy Starter Deck · Lesson Set 1, Lesson 4 — Safety Is a Culture Before It Is a Rule · Application seed (set pins: Kids Corner Lesson 3 (packet §3 SA-02 · §1 EP-16/EP-17) · Kids Corner Lesson 2 (packet §3 SA-01…SA-07 + SA-09) · Desk doctrine, labeled as such in the set)"
+ },
+ {
+  "id": "cadet-017",
+  "cert": "cadet",
+  "domain": "Lesson 5 — Getting Help, and Leading the Call Home",
+  "subsection": "Recall",
+  "stem": "State the 9-1-1 call sequence, in order.",
+  "options": [
+   "Get out first · call 9-1-1 from outside, or from a neighbor's home · speak slowly and clearly — give your name and your address · stay on the line — do not hang up until the helper on the phone says you can",
+   "Right: stay on the line and say it was a mistake — you will not be in trouble. Wrong: hanging up without a word.",
+   "1) Get out. 2) Go to the family meeting place and stay outside. 3) Call 9-1-1 from outside or a neighbor's home. 4) Give your name and your address, slowly and clearly. 5) Stay on the line until the helper says you can hang up.",
+   "Before the call: getting out of the house. On the call: speaking slowly and clearly, giving your name and your address, and staying on the line until the helper says you can hang up."
+  ],
+  "answerIndex": 0,
+  "explanation": "The number is for real emergencies only — a fire, or someone who is hurt and needs help fast.",
+  "citation": "Kids Corner Lesson 5, \"Call 911\" (packet §8 C9-01…C9-12 — Ready Kids / Ready PA; Riverside County Sheriff 911 for Kids; NFPA Home Fire Escape Plan sheet)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 17 · Cadet Academy Starter Deck · Lesson Set 1, Lesson 5 — Getting Help, and Leading the Call Home · Recall seed (set pins: Kids Corner Lesson 5 (packet §8 C9-01…C9-12) · Kids Corner Lesson 2 (the monthly test))"
+ },
+ {
+  "id": "cadet-018",
+  "cert": "cadet",
+  "domain": "Lesson 5 — Getting Help, and Leading the Call Home",
+  "subsection": "Recognition",
+  "stem": "Which acts belong before the call, and which on it?",
+  "options": [
+   "1) Get out. 2) Go to the family meeting place and stay outside. 3) Call 9-1-1 from outside or a neighbor's home. 4) Give your name and your address, slowly and clearly. 5) Stay on the line until the helper says you can hang up.",
+   "Before the call: getting out of the house. On the call: speaking slowly and clearly, giving your name and your address, and staying on the line until the helper says you can hang up.",
+   "Get out first · call 9-1-1 from outside, or from a neighbor's home · speak slowly and clearly — give your name and your address · stay on the line — do not hang up until the helper on the phone says you can",
+   "Right: stay on the line and say it was a mistake — you will not be in trouble. Wrong: hanging up without a word."
+  ],
+  "answerIndex": 1,
+  "explanation": "Practice happens as a read-along script or on a toy phone — never a live call, never a simulated dial.",
+  "citation": "Kids Corner Lesson 5 (packet §8 C9-01…C9-12)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 18 · Cadet Academy Starter Deck · Lesson Set 1, Lesson 5 — Getting Help, and Leading the Call Home · Recognition seed (set pins: Kids Corner Lesson 5 (packet §8 C9-01…C9-12) · Kids Corner Lesson 2 (the monthly test))"
+ },
+ {
+  "id": "cadet-019",
+  "cert": "cadet",
+  "domain": "Lesson 5 — Getting Help, and Leading the Call Home",
+  "subsection": "Comparison",
+  "stem": "A mistaken 9-1-1 call — handled right vs handled wrong.",
+  "options": [
+   "Get out first · call 9-1-1 from outside, or from a neighbor's home · speak slowly and clearly — give your name and your address · stay on the line — do not hang up until the helper on the phone says you can",
+   "Before the call: getting out of the house. On the call: speaking slowly and clearly, giving your name and your address, and staying on the line until the helper says you can hang up.",
+   "Right: stay on the line and say it was a mistake — you will not be in trouble. Wrong: hanging up without a word.",
+   "1) Get out. 2) Go to the family meeting place and stay outside. 3) Call 9-1-1 from outside or a neighbor's home. 4) Give your name and your address, slowly and clearly. 5) Stay on the line until the helper says you can hang up."
+  ],
+  "answerIndex": 2,
+  "explanation": "Under stress nobody rises to a fancier version; the simple script, known cold, is the professional one.",
+  "citation": "Kids Corner Lesson 5 (packet §8 C9-01…C9-12)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 19 · Cadet Academy Starter Deck · Lesson Set 1, Lesson 5 — Getting Help, and Leading the Call Home · Comparison seed (set pins: Kids Corner Lesson 5 (packet §8 C9-01…C9-12) · Kids Corner Lesson 2 (the monthly test))"
+ },
+ {
+  "id": "cadet-020",
+  "cert": "cadet",
+  "domain": "Lesson 5 — Getting Help, and Leading the Call Home",
+  "subsection": "Application",
+  "stem": "The alarm sounds at 2 a.m. Narrate your next five acts, in order, at walking pace.",
+  "options": [
+   "Before the call: getting out of the house. On the call: speaking slowly and clearly, giving your name and your address, and staying on the line until the helper says you can hang up.",
+   "Right: stay on the line and say it was a mistake — you will not be in trouble. Wrong: hanging up without a word.",
+   "Get out first · call 9-1-1 from outside, or from a neighbor's home · speak slowly and clearly — give your name and your address · stay on the line — do not hang up until the helper on the phone says you can",
+   "1) Get out. 2) Go to the family meeting place and stay outside. 3) Call 9-1-1 from outside or a neighbor's home. 4) Give your name and your address, slowly and clearly. 5) Stay on the line until the helper says you can hang up."
+  ],
+  "answerIndex": 3,
+  "explanation": "The cadet's two standing jobs around the call: know your own address cold, and keep the household's monthly alarm test on the calendar.",
+  "citation": "Kids Corner Lesson 5 (packet §8 C9-01…C9-12) · Kids Corner Lesson 3 (packet §3 SA-02)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 20 · Cadet Academy Starter Deck · Lesson Set 1, Lesson 5 — Getting Help, and Leading the Call Home · Application seed (set pins: Kids Corner Lesson 5 (packet §8 C9-01…C9-12) · Kids Corner Lesson 2 (the monthly test))"
+ },
+ {
+  "id": "cadet-021",
+  "cert": "cadet",
+  "domain": "Lesson 6 — The Road In, Honestly",
+  "subsection": "Recall",
+  "stem": "Name the three before-day-one acts the Academy face charges.",
+  "options": [
+   "Train for the actual physical-ability events, not generic fitness · keep your paperwork complete and internally consistent — the same facts, the same dates, everywhere they appear · follow your own academy's and department's lists for gear, books, and day-one instructions",
+   "The checker sees an inconsistency: applications are checked for completeness and internal consistency. Before you submit, reconcile every fact and every date across every document until they all agree.",
+   "Your own academy's and department's list. Gear, books, and day-one instructions come from your academy and your department — follow theirs, not a stranger's checklist.",
+   "The Desk teaches to the NFPA 1010 (2024) Chapter 6 job performance requirements. In Washington, the state certifies to NFPA 1001 (2019)."
+  ],
+  "answerIndex": 0,
+  "explanation": "Fitness is a stage, not a surprise — and your academy sends its own list, not a stranger's.",
+  "citation": "\"Going to the Academy?\" face (printed)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 21 · Cadet Academy Starter Deck · Lesson Set 1, Lesson 6 — The Road In, Honestly · Recall seed (set pins: the \"Going to the Academy?\" face · the Cadet hub face · the Academy face's standards lines (NFPA 1010 (2024) Ch. 6 · WA NFPA 1001 (2019)))"
+ },
+ {
+  "id": "cadet-022",
+  "cert": "cadet",
+  "domain": "Lesson 6 — The Road In, Honestly",
+  "subsection": "Recognition",
+  "stem": "Which list governs your gear — yours or a stranger's?",
+  "options": [
+   "Train for the actual physical-ability events, not generic fitness · keep your paperwork complete and internally consistent — the same facts, the same dates, everywhere they appear · follow your own academy's and department's lists for gear, books, and day-one instructions",
+   "Your own academy's and department's list. Gear, books, and day-one instructions come from your academy and your department — follow theirs, not a stranger's checklist.",
+   "The Desk teaches to the NFPA 1010 (2024) Chapter 6 job performance requirements. In Washington, the state certifies to NFPA 1001 (2019).",
+   "The checker sees an inconsistency: applications are checked for completeness and internal consistency. Before you submit, reconcile every fact and every date across every document until they all agree."
+  ],
+  "answerIndex": 1,
+  "explanation": "The Academy face prints the rule plainly: your academy sends its own list.",
+  "citation": "\"Going to the Academy?\" face (printed)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 22 · Cadet Academy Starter Deck · Lesson Set 1, Lesson 6 — The Road In, Honestly · Recognition seed (set pins: the \"Going to the Academy?\" face · the Cadet hub face · the Academy face's standards lines (NFPA 1010 (2024) Ch. 6 · WA NFPA 1001 (2019)))"
+ },
+ {
+  "id": "cadet-023",
+  "cert": "cadet",
+  "domain": "Lesson 6 — The Road In, Honestly",
+  "subsection": "Comparison",
+  "stem": "NFPA 1010 (2024) as the Desk teaches vs NFPA 1001 (2019) as Washington certifies — what is each?",
+  "options": [
+   "Your own academy's and department's list. Gear, books, and day-one instructions come from your academy and your department — follow theirs, not a stranger's checklist.",
+   "The checker sees an inconsistency: applications are checked for completeness and internal consistency. Before you submit, reconcile every fact and every date across every document until they all agree.",
+   "The Desk teaches to the NFPA 1010 (2024) Chapter 6 job performance requirements. In Washington, the state certifies to NFPA 1001 (2019).",
+   "Train for the actual physical-ability events, not generic fitness · keep your paperwork complete and internally consistent — the same facts, the same dates, everywhere they appear · follow your own academy's and department's lists for gear, books, and day-one instructions"
+  ],
+  "answerIndex": 2,
+  "explanation": "Two layers, both printed on the face — your academy tests to your authority's standard, so know which standard your authority holds, or know that you must ask.",
+  "citation": "Academy face (standards lines, printed)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 23 · Cadet Academy Starter Deck · Lesson Set 1, Lesson 6 — The Road In, Honestly · Comparison seed (set pins: the \"Going to the Academy?\" face · the Cadet hub face · the Academy face's standards lines (NFPA 1010 (2024) Ch. 6 · WA NFPA 1001 (2019)))"
+ },
+ {
+  "id": "cadet-024",
+  "cert": "cadet",
+  "domain": "Lesson 6 — The Road In, Honestly",
+  "subsection": "Application",
+  "stem": "Your application says one date; your resume says another. What does the checker see — and what do you do before you submit?",
+  "options": [
+   "The Desk teaches to the NFPA 1010 (2024) Chapter 6 job performance requirements. In Washington, the state certifies to NFPA 1001 (2019).",
+   "Train for the actual physical-ability events, not generic fitness · keep your paperwork complete and internally consistent — the same facts, the same dates, everywhere they appear · follow your own academy's and department's lists for gear, books, and day-one instructions",
+   "Your own academy's and department's list. Gear, books, and day-one instructions come from your academy and your department — follow theirs, not a stranger's checklist.",
+   "The checker sees an inconsistency: applications are checked for completeness and internal consistency. Before you submit, reconcile every fact and every date across every document until they all agree."
+  ],
+  "answerIndex": 3,
+  "explanation": "Paperwork is provenance — the same facts, the same dates, everywhere they appear; disagreeing documents are how candidacies end.",
+  "citation": "\"Going to the Academy?\" face (printed)",
+  "flagged": false,
+  "reviewStatus": "PLI-discharged · deck PLI fact-check PASS — awaiting Eric's SME pass",
+  "pin": "Deck card 24 · Cadet Academy Starter Deck · Lesson Set 1, Lesson 6 — The Road In, Honestly · Application seed (set pins: the \"Going to the Academy?\" face · the Cadet hub face · the Academy face's standards lines (NFPA 1010 (2024) Ch. 6 · WA NFPA 1001 (2019)))"
+ }
+]

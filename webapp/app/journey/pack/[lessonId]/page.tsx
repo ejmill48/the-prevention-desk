@@ -1,0 +1,121 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import PackPractice from "@/components/PackPractice";
+import { PACK_LESSONS, packLessonBySlug } from "@/lib/pack-lessons-data";
+
+export function generateStaticParams() {
+  return PACK_LESSONS.map((l) => ({ lessonId: l.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lessonId: string }>;
+}): Promise<Metadata> {
+  const { lessonId } = await params;
+  const lesson = packLessonBySlug(lessonId);
+  if (!lesson) return {};
+  return {
+    title: `${lesson.id} — ${lesson.title} (Draft) — The Prevention Desk`,
+    alternates: { canonical: `/journey/pack/${lesson.slug}` },
+    description: `Draft pack lesson ${lesson.id}: ${lesson.title} — PLI-graded draft, SME not passed, not verified-complete.`,
+  };
+}
+
+/**
+ * One Integration Pack draft lesson as a journey: body sections,
+ * objectives, worked example, common errors, flashcards, and a
+ * practice reader (quiz + bank drafts, keys with rationales).
+ * DRAFT state printed on the face, per the packs' own labels.
+ */
+export default async function PackLessonPage({
+  params,
+}: {
+  params: Promise<{ lessonId: string }>;
+}) {
+  const { lessonId } = await params;
+  const lesson = packLessonBySlug(lessonId);
+  if (!lesson) notFound();
+  return (
+    <main>
+      <nav aria-label="Breadcrumb">
+        <Link href="/journey/pack">Pack lessons (draft)</Link> {" / "}
+        {lesson.academy} {" / "}
+        {lesson.id}
+      </nav>
+      <h1>
+        {lesson.id} — {lesson.title}
+      </h1>
+      <p>
+        Journey state: <strong>DRAFT LESSON</strong> — Integration Pack {lesson.pack}, PLI-graded
+        draft · <strong>SME not passed</strong> · <strong>not verified-complete</strong> · citations
+        unverified · practice only (not scored).
+      </p>
+      <p>Basis: {lesson.basis}</p>
+
+      <h2>Objectives (draft)</h2>
+      <ul>
+        {lesson.objectives.map((o) => (
+          <li key={o.slice(0, 32)}>{o}</li>
+        ))}
+      </ul>
+
+      {lesson.sections.map((s) => (
+        <section key={s.heading}>
+          <h2>{s.heading}</h2>
+          <article style={{ whiteSpace: "pre-wrap" }}>{s.text}</article>
+        </section>
+      ))}
+
+      {lesson.workedExample && (
+        <section>
+          <h2>Worked example</h2>
+          <p>
+            <strong>Given:</strong> {lesson.workedExample.given}
+          </p>
+          <ol>
+            {lesson.workedExample.steps.map((step) => (
+              <li key={step.slice(0, 32)}>{step}</li>
+            ))}
+          </ol>
+          <p>
+            <strong>Answer:</strong> {lesson.workedExample.answer}
+          </p>
+        </section>
+      )}
+
+      {lesson.commonErrors.length > 0 && (
+        <section>
+          <h2>Common errors</h2>
+          <ul>
+            {lesson.commonErrors.map((e) => (
+              <li key={e.slice(0, 32)}>{e}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {lesson.flashcards.length > 0 && (
+        <section>
+          <h2>Flashcards</h2>
+          {lesson.flashcards.map((f) => (
+            <details key={f.front}>
+              <summary>{f.front}</summary>
+              <p>{f.back}</p>
+            </details>
+          ))}
+        </section>
+      )}
+
+      <section>
+        <h2>Practice (draft — not scored)</h2>
+        <PackPractice items={[...lesson.quizItems, ...lesson.bankItems]} />
+      </section>
+
+      <p>
+        Progress: not started — draft lessons record no progress and no score.
+      </p>
+    </main>
+  );
+}

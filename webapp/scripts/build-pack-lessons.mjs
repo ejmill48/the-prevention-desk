@@ -1,8 +1,13 @@
 /**
  * Builds lib/pack-lessons-data.ts from Integration Pack 1 + 2 (Gemini
  * assembly, PLI-graded drafts) in App custody:
- *   ~/workspace/tmp-build/integration-pack-1/pack.json (12 lessons,
- *     SHA a2668a7e… — verified at intake, Dec 21, 2026)
+ *   ~/workspace/tmp-build/integration-pack-1-cured/pack.json (12 lessons,
+ *     SHA f932ed92… — the CURED re-issue, Dec 22, 2026: PLI adjudication
+ *     389th struck CFI-M1-L01 quizItems[0] (one item seated twice across
+ *     the pack schemas; the bank record survives); PLI Cure PASS 390th /
+ *     Cured Pack 1 PASS 391st made this file the regeneration source of
+ *     record. The original pack (SHA a2668a7e…) stands untouched in
+ *     integration-pack-1/ as the pre-cure record.)
  *   ~/workspace/tmp-build/integration-pack-2/pack.json (30 lessons,
  *     SHA 09362dca… — verified at intake, Dec 21, 2026)
  * Every lesson is a DRAFT: SME not passed, not verified-complete,
@@ -12,7 +17,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const SRC = [
-  { pack: 1, path: "/home/hatch/workspace/tmp-build/integration-pack-1/pack.json" },
+  { pack: 1, path: "/home/hatch/workspace/tmp-build/integration-pack-1-cured/pack.json" },
   { pack: 2, path: "/home/hatch/workspace/tmp-build/integration-pack-2/pack.json" },
 ];
 

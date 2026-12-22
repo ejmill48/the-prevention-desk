@@ -901,19 +901,7 @@ export const PACK_LESSONS: PackLesson[] = [
     "back": "Left"
    }
   ],
-  "quizItems": [
-   {
-    "stem": "Final hypothesis must:",
-    "choices": [
-     "Fit one witness",
-     "Survive testing against data",
-     "Be fastest",
-     "Match insurance view"
-    ],
-    "key": 1,
-    "rationale": ""
-   }
-  ],
+  "quizItems": [],
   "bankItems": [
    {
     "stem": "Final hypothesis must:",

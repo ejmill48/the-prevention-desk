@@ -29,10 +29,19 @@ const SRC = [
 const RESEAT = JSON.parse(readFileSync(new URL("./cfi-inspector-reseat.json", import.meta.url), "utf8"));
 const reseated = new Set();
 
+// HELD SLOTS (Dec 22, 2026 — Main's refinement adopting Gemini's identity-
+// cure spec): CFI-M1-L01's replacement must be authored from the canonical
+// Google Doc of record and graded by PLI + Slappy2 BEFORE wiring. Until
+// then the slot is an explicit gap: not served, not substituted. (The
+// reseat overlay's L01 entry is dormant, not deleted — it records what
+// was briefly seated under the earlier charge and then held.)
+const HELD = new Set(["CFI-M1-L01"]);
+
 const lessons = [];
 for (const { pack, path } of SRC) {
   const doc = JSON.parse(readFileSync(path, "utf8"));
   for (const raw of doc.lessons) {
+    if (HELD.has(raw.id)) continue;
     const l = RESEAT.lessons[raw.id] ? (reseated.add(raw.id), { ...RESEAT.lessons[raw.id], id: raw.id }) : raw;
     lessons.push({
       id: l.id,
@@ -53,6 +62,7 @@ for (const { pack, path } of SRC) {
 }
 
 for (const id of Object.keys(RESEAT.lessons)) {
+  if (HELD.has(id)) continue;
   if (!reseated.has(id)) throw new Error(`reseat target not found in packs: ${id}`);
 }
 
@@ -65,10 +75,13 @@ const out = `/**
  * (FI2 collision pair, FI2-M1-L02, EMT clinical hold, HazTech
  * dev-only all excluded upstream).
  *
- * CFI RESEAT (Dec 22, 2026): CFI-M1-L01, CFI-M1-L02, and CFI-M2-L01
- * are the canonical NFPA Certified Fire Inspector lessons, seated by
- * scripts/cfi-inspector-reseat.json (see that file for provenance);
- * the packs' Investigator versions are quarantined out of this track.
+ * CFI RESEAT (Dec 22, 2026): CFI-M1-L02 and CFI-M2-L01 seat the
+ * canonical NFPA Certified Fire Inspector lessons (overlay:
+ * scripts/cfi-inspector-reseat.json); CFI-M1-L01 is HELD as an
+ * explicit gap — its replacement is authored from the canonical
+ * Google Doc of record and graded before wiring (Main's refinement,
+ * Dec 22, 2026). The packs' Investigator versions are quarantined
+ * out of this track; wired lessons total 41 while the slot is held.
  *
  * STATE (carried whole from the packs): every lesson is DRAFT
  * UNVERIFIED — SME not passed, verified-complete 0/152, citations

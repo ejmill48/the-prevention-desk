@@ -7,10 +7,13 @@
  * (FI2 collision pair, FI2-M1-L02, EMT clinical hold, HazTech
  * dev-only all excluded upstream).
  *
- * CFI RESEAT (Dec 22, 2026): CFI-M1-L01, CFI-M1-L02, and CFI-M2-L01
- * are the canonical NFPA Certified Fire Inspector lessons, seated by
- * scripts/cfi-inspector-reseat.json (see that file for provenance);
- * the packs' Investigator versions are quarantined out of this track.
+ * CFI RESEAT (Dec 22, 2026): CFI-M1-L02 and CFI-M2-L01 seat the
+ * canonical NFPA Certified Fire Inspector lessons (overlay:
+ * scripts/cfi-inspector-reseat.json); CFI-M1-L01 is HELD as an
+ * explicit gap — its replacement is authored from the canonical
+ * Google Doc of record and graded before wiring (Main's refinement,
+ * Dec 22, 2026). The packs' Investigator versions are quarantined
+ * out of this track; wired lessons total 41 while the slot is held.
  *
  * STATE (carried whole from the packs): every lesson is DRAFT
  * UNVERIFIED — SME not passed, verified-complete 0/152, citations
@@ -857,31 +860,6 @@ export const PACK_LESSONS: PackLesson[] = [
     "citation": "UNVERIFIED"
    }
   ]
- },
- {
-  "id": "CFI-M1-L01",
-  "slug": "cfi-m1-l01",
-  "pack": 1,
-  "academy": "NFPA Certified Fire Inspector (CFI)",
-  "title": "NFPA 1030 (2024) Ch. 7 Competency Framework",
-  "basis": "NFPA 1030 (2024) Ch. 7 · NFPA 1 (2024) · IFSTA Fire Inspection and Code Enforcement, 9th Ed. (2023) — citations UNVERIFIED",
-  "objectives": [
-   "Explain the source of an inspector's lawful authority: fire inspection as an exercise of police power, with authority derived from AHJ enabling legislation (state statute, municipal ordinance, or county resolution) adopting specific code editions — and state the consequence that, without local adoption, a model code or standard is recommended practice rather than enforceable law.",
-   "Describe the NFPA 1030 (2024) consolidation: legacy fire prevention professional-qualification standards unified in one document, single-level Fire Inspector job performance requirements placed in Chapter 7, older multi-tier splits eliminated, and strengthened legal-literacy JPRs covering evidentiary integrity, constitutional limits, and testimony.",
-   "Name the CFI declared code set at its editions of record — NFPA 1 (2024), NFPA 13 (2022), NFPA 25 (2023), NFPA 72 (2022), NFPA 101 (2024), with IFSTA 9th Edition (2023) as the instructional basis written to NFPA 1030 Ch. 7 — and keep every citation inside that set.",
-   "Apply the domain frame for Module 1 work: use NFPA 1 and NFPA 101 administrative authority as the operating authority for inspection actions, and maintain legally defensible inspection records and right-of-entry protocols as the documentation standard every field action must satisfy."
-  ],
-  "sections": [
-   {
-    "heading": "Section 1: Legal Authority, Duties, and Certification Scope (IFSTA Ch. 1; NFPA 1030 Ch. 7)",
-    "text": "Fire inspection is an exercise of the government's police power to protect public health, safety, and welfare. Under IFSTA Fire Inspection and Code Enforcement, 9th Edition, Chapter 1, an inspector derives lawful authority from enabling legislation adopted by the Authority Having Jurisdiction (AHJ) — typically state statutes, municipal ordinances, or county resolutions that adopt specific editions of codes such as NFPA 1, Fire Code (2024) and NFPA 101, Life Safety Code (2024). Without local adoption, a model code or standard functions purely as a recommended practice rather than enforceable law (PRIMARY-READ framework rule). NFPA 1030 (2024) consolidates legacy fire prevention professional qualification standards into a unified document, placing the single-level Fire Inspector job performance requirements (JPRs) in Chapter 7. Candidates preparing for the NFPA Certified Fire Inspector (CFI) credential complete a 3-hour, open-book, 72-question examination alongside a field practicum workbook and proctor affidavit (PRIMARY-READ from official certification overview). The consolidation eliminates older multi-tier splits inside the inspector certification track and adds strengthened legal-literacy JPRs covering evidentiary integrity, constitutional limits, and testimony."
-   }
-  ],
-  "workedExample": null,
-  "commonErrors": [],
-  "flashcards": [],
-  "quizItems": [],
-  "bankItems": []
  },
  {
   "id": "FF1-M1-L01",

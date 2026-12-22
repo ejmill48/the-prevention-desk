@@ -35,7 +35,7 @@ const reseated = new Set();
 // then the slot is an explicit gap: not served, not substituted. (The
 // reseat overlay's L01 entry is dormant, not deleted — it records what
 // was briefly seated under the earlier charge and then held.)
-const HELD = new Set(["CFI-M1-L01"]);
+const HELD = new Set([]); // CFI-M1-L01 un-held Dec 22, 2026: replacement graded PASS (PLI 397th) and wired from the overlay.
 
 const lessons = [];
 for (const { pack, path } of SRC) {
@@ -77,11 +77,11 @@ const out = `/**
  *
  * CFI RESEAT (Dec 22, 2026): CFI-M1-L02 and CFI-M2-L01 seat the
  * canonical NFPA Certified Fire Inspector lessons (overlay:
- * scripts/cfi-inspector-reseat.json); CFI-M1-L01 is HELD as an
- * explicit gap — its replacement is authored from the canonical
- * Google Doc of record and graded before wiring (Main's refinement,
- * Dec 22, 2026). The packs' Investigator versions are quarantined
- * out of this track; wired lessons total 41 while the slot is held.
+ * scripts/cfi-inspector-reseat.json); CFI-M1-L01 seats the graded
+ * replacement authored from Session 05 under the index Doc's pins
+ * (PLI Replacement PASS, 397th, Dec 22, 2026) after an interim
+ * held-gap state. The packs' Investigator versions are quarantined
+ * out of this track; wired lessons total 42.
  *
  * STATE (carried whole from the packs): every lesson is DRAFT
  * UNVERIFIED — SME not passed, verified-complete 0/152, citations

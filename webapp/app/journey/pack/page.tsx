@@ -31,18 +31,6 @@ export default function PackJourneyIndexPage() {
         · citations unverified · practice only, nothing here is scored
         (scoredSimulationEligible: false).
       </p>
-      <section>
-        <h2>Held slot — not yet integrated</h2>
-        <ul>
-          <li>
-            CFI-M1-L01 — NFPA 1030 (2024) Ch. 7 Competency Framework (NFPA Certified
-            Fire Inspector): no lesson is served for this slot yet. The body previously
-            served here was removed under an identity cure on Dec 22, 2026; the
-            canonical lesson is being prepared from its source of record and will be
-            seated once graded.
-          </li>
-        </ul>
-      </section>
       {academies.map((academy) => (
         <section key={academy}>
           <h2>{academy}</h2>

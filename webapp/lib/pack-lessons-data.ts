@@ -9,11 +9,11 @@
  *
  * CFI RESEAT (Dec 22, 2026): CFI-M1-L02 and CFI-M2-L01 seat the
  * canonical NFPA Certified Fire Inspector lessons (overlay:
- * scripts/cfi-inspector-reseat.json); CFI-M1-L01 is HELD as an
- * explicit gap — its replacement is authored from the canonical
- * Google Doc of record and graded before wiring (Main's refinement,
- * Dec 22, 2026). The packs' Investigator versions are quarantined
- * out of this track; wired lessons total 41 while the slot is held.
+ * scripts/cfi-inspector-reseat.json); CFI-M1-L01 seats the graded
+ * replacement authored from Session 05 under the index Doc's pins
+ * (PLI Replacement PASS, 397th, Dec 22, 2026) after an interim
+ * held-gap state. The packs' Investigator versions are quarantined
+ * out of this track; wired lessons total 42.
  *
  * STATE (carried whole from the packs): every lesson is DRAFT
  * UNVERIFIED — SME not passed, verified-complete 0/152, citations
@@ -860,6 +860,60 @@ export const PACK_LESSONS: PackLesson[] = [
     "citation": "UNVERIFIED"
    }
   ]
+ },
+ {
+  "id": "CFI-M1-L01",
+  "slug": "cfi-m1-l01",
+  "pack": 1,
+  "academy": "NFPA Certified Fire Inspector (CFI)",
+  "title": "NFPA 1030 (2024) Ch. 7 Competency Framework",
+  "basis": "NFPA 1030 (2024) Ch. 7; instructional basis per source of record: IFSTA Fire Inspection and Code Enforcement, 9th Edition (2023), Ch. 1 for this lesson's matter. ICC strictly separate — no ICC material used.",
+  "objectives": [
+   "Explain the source of an inspector's lawful authority: fire inspection as an exercise of police power, with authority derived from AHJ enabling legislation (state statute, municipal ordinance, or county resolution) adopting specific code editions — and state the consequence that, without local adoption, a model code or standard is recommended practice rather than enforceable law.",
+   "Describe the NFPA 1030 (2024) consolidation: legacy fire prevention professional-qualification standards unified in one document, single-level Fire Inspector job performance requirements placed in Chapter 7, older multi-tier splits eliminated, and strengthened legal-literacy JPRs covering evidentiary integrity, constitutional limits, and testimony.",
+   "Name the CFI declared code set at its editions of record — NFPA 1 (2024), NFPA 13 (2022), NFPA 25 (2023), NFPA 72 (2022), NFPA 101 (2024), with IFSTA 9th Edition (2023) as the instructional basis written to NFPA 1030 Ch. 7 — and keep every citation inside that set.",
+   "Apply the domain frame for Module 1 work: use NFPA 1 and NFPA 101 administrative authority as the operating authority for inspection actions, and maintain legally defensible inspection records and right-of-entry protocols as the documentation standard every field action must satisfy."
+  ],
+  "sections": [
+   {
+    "heading": "Section 1 — Legal Authority, Duties, and Certification Scope (IFSTA Ch. 1; NFPA 1030 Ch. 7): Police Power and AHJ Adoption",
+    "text": "Fire inspection is an exercise of the government's police power to protect public health, safety, and welfare. Under IFSTA Fire Inspection and Code Enforcement, 9th Edition, Chapter 1, an inspector derives lawful authority from enabling legislation adopted by the Authority Having Jurisdiction (AHJ) — typically state statutes, municipal ordinances, or county resolutions that adopt specific editions of codes such as NFPA 1, Fire Code (2024) and NFPA 101, Life Safety Code (2024). Without local adoption, a model code or standard functions purely as a recommended practice rather than enforceable law (PRIMARY-READ framework rule, as labeled in the source)."
+   },
+   {
+    "heading": "NFPA 1030 (2024) Consolidation — Chapter 7",
+    "text": "NFPA 1030 (2024) consolidates legacy fire prevention professional qualification standards into a unified document, placing the single-level Fire Inspector job performance requirements (JPRs) in Chapter 7. The consolidation eliminates older multi-tier splits inside the inspector certification track and adds strengthened legal-literacy JPRs covering evidentiary integrity, constitutional limits, and testimony."
+   },
+   {
+    "heading": "Right of Entry and Fourth Amendment Boundaries",
+    "text": "Inspectors may never force entry into private commercial or residential property without legal authorization. Three lawful pathways authorize entry: (1) Consent — the owner, occupant, or authorized agent voluntarily grants access; best practice requires recording the name, title, date, and time of consent in the inspection log; consent may be withdrawn at any moment, at which point the inspector must exit peacefully and seek legal authorization. (2) Imminent Hazard / Exigent Circumstances — when an active, immediate threat to life or property exists, such as an actively blocked assembly exit during a crowded event, an uncontrolled flammable liquid spill, or an odor of natural gas, emergency authority permits immediate intervention to abate the acute danger. (3) Administrative Inspection Warrant — when consent is refused during a routine, non-emergency inspection, the inspector coordinates with legal counsel to obtain an administrative warrant from a court or magistrate showing reasonable legislative or administrative standards for conducting the inspection; criminal search warrants are distinct and require probable cause of a specific violation or crime."
+   },
+   {
+    "heading": "Liability, Due Process, and Ethics",
+    "text": "Inspectors hold a duty to enforce adopted codes impartially, consistently, and without conflict of interest. Accepting gifts, recommending a single commercial vendor or contractor, or overlooking a violation for a personal acquaintance compromises both public safety and the legal defensibility of the AHJ's entire inspection program. Due process requires providing written notice of every violation, citing the exact adopted code section, stating a reasonable abatement timeframe proportional to the hazard, and informing the responsible party of formal appeal rights."
+   },
+   {
+    "heading": "Testimony",
+    "text": "When testifying at administrative hearings or court proceedings, an inspector succeeds through preparation rather than advocacy. Review the original field notes, timestamped photographs, cited code edition (never citing an unadopted future edition), certified mail receipts, and re-inspection log. Answer only the question asked, avoid speculation, and maintain neutral, objective demeanor."
+   }
+  ],
+  "workedExample": {
+   "given": "Consent is refused during a routine, non-emergency inspection (Session 05 §1, Administrative Inspection Warrant pathway).",
+   "steps": [
+    "Do not force entry — inspectors may never force entry into private commercial or residential property without legal authorization.",
+    "Exit peacefully and seek legal authorization.",
+    "Coordinate with legal counsel to obtain an administrative warrant from a court or magistrate, showing reasonable legislative or administrative standards for conducting the inspection.",
+    "Keep the instrument distinct: a criminal search warrant is a different instrument and requires probable cause of a specific violation or crime."
+   ],
+   "answer": "Entry proceeds only under the administrative inspection warrant obtained through legal counsel; the refusal pathway is the warrant, never forced entry."
+  },
+  "commonErrors": [
+   "Forcing entry after consent is refused on a routine inspection (§1: exit peacefully; obtain an administrative inspection warrant)",
+   "Citing an unadopted future edition of a code when testifying (§1 testimony paragraph)",
+   "Accepting gifts, recommending a single commercial vendor or contractor, or overlooking a violation for a personal acquaintance (§1 Liability, Due Process & Ethics)"
+  ],
+  "flashcards": [],
+  "quizItems": [],
+  "bankItems": []
  },
  {
   "id": "FF1-M1-L01",

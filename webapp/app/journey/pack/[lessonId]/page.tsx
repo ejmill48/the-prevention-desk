@@ -5,7 +5,9 @@ import PackPractice from "@/components/PackPractice";
 import { PACK_LESSONS, packLessonBySlug } from "@/lib/pack-lessons-data";
 
 export function generateStaticParams() {
-  return PACK_LESSONS.map((l) => ({ lessonId: l.slug }));
+  // devOnly lessons (HazTech, Pack 3) are withheld from the faces:
+  // no static params, and the page below refuses them as well.
+  return PACK_LESSONS.filter((l) => !l.devOnly).map((l) => ({ lessonId: l.slug }));
 }
 
 export async function generateMetadata({
@@ -36,7 +38,7 @@ export default async function PackLessonPage({
 }) {
   const { lessonId } = await params;
   const lesson = packLessonBySlug(lessonId);
-  if (!lesson) notFound();
+  if (!lesson || lesson.devOnly) notFound();
   return (
     <main>
       <nav aria-label="Breadcrumb">
@@ -48,8 +50,11 @@ export default async function PackLessonPage({
         {lesson.id} — {lesson.title}
       </h1>
       <p>
-        Journey state: <strong>DRAFT LESSON</strong> — Integration Pack {lesson.pack}, PLI-graded
-        draft · <strong>SME not passed</strong> · <strong>not verified-complete</strong> · citations
+        Journey state: <strong>DRAFT LESSON</strong> — Integration Pack {lesson.pack},{" "}
+        {lesson.pack === 3
+          ? "assembled from the mapped pools of record (Division's mapping · the canonical banks), not PLI-graded"
+          : "PLI-graded draft"}{" "}
+        · <strong>SME not passed</strong> · <strong>not verified-complete</strong> · citations
         unverified · practice only (not scored).
       </p>
       <p>Basis: {lesson.basis}</p>

@@ -304,7 +304,8 @@ export const FI2_M3_LESSONS = [
   "objectives": [
    "Verify that a current SDS binder or immediate digital access is available for every chemical stored in the control area (§5003.4 [UNVERIFIED]).",
    "Separate incompatible materials by an approved means the body names — approved distance, noncombustible partitions, or separate cabinets (§5003.9.8 [UNVERIFIED]) — across the body's named pairs: acids from bases, oxidizers from flammables, and water-reactives from wet-pipe areas.",
-   "Verify spill control and secondary containment — berms, diked pallets, or recessed floors (§5004.2 [UNVERIFIED]) — where individual container or aggregate liquid quantities trigger the containment rules; the trigger thresholds themselves are not stated in the body and stand PENDING (gap note below)."
+   "Verify spill control and secondary containment — berms, diked pallets, or recessed floors (§5004.2 [UNVERIFIED]) — where individual container or aggregate liquid quantities trigger the containment rules; the trigger thresholds themselves are not stated in the body and stand PENDING (gap note below).",
+   "Verify mechanical exhaust ventilation where hazardous materials are stored or used and the body requires it (§5004.3 [UNVERIFIED]): continuous exhaust at a minimum of 1 cfm/ft², with exhaust pickups positioned within 12 in of the floor to capture heavier-than-air vapors — confirmed in the field by an anemometer or capture-hood flow check; ceiling-only exhaust does not meet the low-level pickup the body names."
   ],
   "quizItems": [
    {
@@ -346,9 +347,9 @@ export const FI2_M3_LESSONS = [
     "key": 0,
     "rationale": "Pickups sit within 12 in of the floor to capture heavier-than-air vapors where they accumulate; ceiling-only exhaust is the deficiency the body's scenario and commonErrors name.",
     "bankId": "DRAFT-FI2M3L03-Q03",
-    "servesObjective": "BODY-ONLY (ventilation — no seated objective; see authoring_discipline)",
+    "servesObjective": "OBJ-4",
     "citation": "2021 IFC §5004.3 (as carried in the cured body; UNVERIFIED beyond PLI's read)",
-    "bodyOnly": "BODY-ONLY (ventilation) — seated under titled scope per PLI ruling (404th)"
+    "bodyOnly": "Ventilation — seats against FI2-M3-L03#OBJ-4 (SME-passed by Eric, Dec 22, 2026; PLI 405th draft PASS)"
    }
   ],
   "flashcards": [
@@ -371,7 +372,7 @@ export const FI2_M3_LESSONS = [
    {
     "front": "What minimum continuous mechanical exhaust rate does the body state where ventilation is required (§5004.3)?",
     "back": "1 cfm per square foot of floor area, continuous.",
-    "bodyOnly": "BODY-ONLY (ventilation) — seated under titled scope per PLI ruling (404th)"
+    "bodyOnly": "Ventilation — seats against FI2-M3-L03#OBJ-4 (SME-passed by Eric, Dec 22, 2026; PLI 405th draft PASS)"
    },
    {
     "front": "In the worked example (4 x 55-gal drums + 1 x 275-gal tote), which vessel drives the containment calculation?",
@@ -404,9 +405,9 @@ export const FI2_M3_LESSONS = [
     "key": 1,
     "rationale": "The body requires pickups within 12 in of the floor for heavier-than-air vapors, at a minimum of 1 cfm/ft2 continuous; ceiling-only exhaust is the named deficiency (scenario violation (3); commonErrors limb 2).",
     "bankId": "DRAFT-FI2M3L03-B02",
-    "servesObjective": "BODY-ONLY (ventilation — no seated objective; see authoring_discipline)",
+    "servesObjective": "OBJ-4",
     "citation": "2021 IFC §5004.3 (as carried in the cured body; UNVERIFIED beyond PLI's read)",
-    "bodyOnly": "BODY-ONLY (ventilation) — seated under titled scope per PLI ruling (404th)"
+    "bodyOnly": "Ventilation — seats against FI2-M3-L03#OBJ-4 (SME-passed by Eric, Dec 22, 2026; PLI 405th draft PASS)"
    },
    {
     "stem": "For the body's worked example — 4 x 55-gal drums plus 1 x 275-gal tote — the required secondary containment is:",
@@ -465,6 +466,6 @@ export const FI2_M3_LESSONS = [
     "citation": "2021 IFC §5004.2.2.3 (cured form, as read by PLI at primary text, Dec 22, 2026; carried in the cured body)"
    }
   ],
-  "seatNote": "Assessment set seated as graded (PLI 404th, Dec 22, 2026): 15 of 15, authored new against the cured body. Three ventilation items (Q03 · F05 · B02) seat against this lesson's titled scope under PLI's BODY-ONLY ruling — the objectives draft carries no ventilation objective yet; Division authors it at the record's next touch. Practice only — scoredSimulationEligible: false."
+  "seatNote": "Assessment set seated as graded (PLI 404th, Dec 22, 2026): 15 of 15, authored new against the cured body. Three ventilation items (Q03 · F05 · B02) first seated against this lesson's titled scope under PLI's BODY-ONLY ruling now seat against passed objective FI2-M3-L03#OBJ-4 (Eric SME pass, Dec 22, 2026; PLI 405th). Practice only — scoredSimulationEligible: false."
  }
 ];

@@ -1,0 +1,48 @@
+name: e2e-journeys
+
+# Playwright + axe-core standing rig (adopted on QA's trial verdict,
+# Dec 23, 2026): the three journey flows + axe landmark/accessibility
+# checks run in CI on the rebuild line. Complements qa-journeys.yml
+# (markup-level) and percy.yml (visual) — this one drives a real browser.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [isolated/inc12-rebuild-2026-12-21]
+    paths:
+      - "webapp/app/**"
+      - "webapp/components/**"
+      - "webapp/lib/**"
+      - "webapp/e2e/**"
+      - "webapp/playwright.config.ts"
+      - ".github/workflows/e2e.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: webapp
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+      NEXT_PUBLIC_LS_STORE_ID: ${{ vars.NEXT_PUBLIC_LS_STORE_ID }}
+      NEXT_PUBLIC_LS_STORE_SLUG: ${{ vars.NEXT_PUBLIC_LS_STORE_SLUG }}
+      NEXT_PUBLIC_GOATCOUNTER_CODE: ${{ vars.NEXT_PUBLIC_GOATCOUNTER_CODE }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: webapp/package-lock.json
+      - run: npm ci
+      - name: Install Playwright chromium
+        run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: Journey flows + axe
+        run: npx playwright test

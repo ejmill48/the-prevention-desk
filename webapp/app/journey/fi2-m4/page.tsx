@@ -98,15 +98,16 @@ export default function JourneyFi2M4Page() {
       <section>
         <h2>Capstone Exit Assessment ({FI2_M4_CAPSTONE.length})</h2>
         <p>
-          One integrative exit set for this module, graded PASS at PLI (479th): 13 items verbatim
+          One integrative exit set for this module, graded PASS at PLI (479th) and PASSED by Eric
+          Dec 23, 2026: 13 items verbatim
           from the FI-II bank and 5 authored scenario items (fi2-m4-cap-01…05, marked AUTHORED —
-          authored against the module&apos;s §4.3 only; they grade at content grain on Eric&apos;s
-          pass and are not presented as bank-verified). The set integrates L02 + L03 + the §104/§111
+          authored against the module&apos;s §4.3 only; they are not presented as bank-verified). The set integrates L02 + L03 + the §104/§111
           administration family; L01&apos;s witnessing objectives carry no items in this set — the
           L01 mapped pool is zero and its companion candidate was not admitted, so the gap is named
           here, not padded. Citation note: fi2-140 conforms to 2021 IFC §104.10 and fi2-135 to
           §104.9 at the bank&apos;s next touch (PLI 479th); both items print with their banked
-          citations until then. Eric&apos;s pass closes the capstone.
+          citations until then. With this pass, FI2-M4 stands complete whole — three lessons
+          VERIFIED plus the exit assessment passed.
         </p>
         <PackPractice items={FI2_M4_CAPSTONE} />
         <p>Progress: not started — practice only; no score is recorded.</p>

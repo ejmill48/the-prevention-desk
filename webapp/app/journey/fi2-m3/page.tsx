@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FI2_M3_LESSONS } from "@/lib/journey-fi2-m3-data";
 import Markdown from "@/components/Markdown";
+import PackPractice from "@/components/PackPractice";
 
 export const metadata: Metadata = {
   title: "Fire Inspector II — Module 3 Journey — The Prevention Desk",
@@ -43,11 +44,28 @@ export default function JourneyFi2M1Page() {
               ))}
             </ul>
             <Markdown text={lesson.body} />
-            <p>
-              Practice: {lesson.practiceItemCount} linked core items ·{" "}
-              <Link href="/practice">Open the practice reader</Link>
-            </p>
-            <p>Progress: not started — completion records after the SME pass opens scoring.</p>
+            {lesson.flashcards.length > 0 && (
+              <section>
+                <h3>Flashcards</h3>
+                {lesson.flashcards.map((f) => (
+                  <details key={f.front}>
+                    <summary>{f.front}</summary>
+                    <p>{f.back}</p>
+                    {"bodyOnly" in f && f.bodyOnly ? <p>{f.bodyOnly}</p> : null}
+                  </details>
+                ))}
+              </section>
+            )}
+            <section>
+              <h3>Practice (draft — not scored)</h3>
+              {lesson.quizItems.length + lesson.bankItems.length > 0 ? (
+                <PackPractice items={[...lesson.quizItems, ...lesson.bankItems]} />
+              ) : (
+                <p>No practice items are seated for this lesson yet.</p>
+              )}
+            </section>
+            <p>{lesson.seatNote}</p>
+            <p>Progress: not started — practice only; no score is recorded.</p>
           </li>
         ))}
       </ol>

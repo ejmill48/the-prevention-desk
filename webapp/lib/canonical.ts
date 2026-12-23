@@ -62,7 +62,7 @@ function keyIndex(raw: RawItem, options: string[]): number {
     | number
     | string
     | undefined;
-  if (typeof numeric === "number" && Number.isFinite(numeric)) return numeric;
+  if (typeof numeric === "number" && Number.isInteger(numeric)) return numeric;
   if (typeof numeric === "string" && /^\d+$/.test(numeric.trim())) {
     return parseInt(numeric.trim(), 10);
   }
@@ -85,7 +85,7 @@ export function normalizeItem(raw: RawItem): CanonicalItem | null {
   const options = optionsArray(raw);
   if (!options || options.length < 2) return null;
   const key = keyIndex(raw, options);
-  if (key < 0 || key >= options.length) return null;
+  if (!Number.isInteger(key) || key < 0 || key >= options.length) return null;
   return {
     id: String(raw.id ?? ""),
     stem,
@@ -118,7 +118,11 @@ export function normalizeBank(raw: unknown): CanonicalItem[] {
  */
 export function practiceSample(items: CanonicalItem[], seed = 0): CanonicalItem[] {
   const valid = items.filter(
-    (i) => i.stem.trim() && i.keyIndex >= 0 && i.keyIndex < i.options.length,
+    (i) =>
+      i.stem.trim() &&
+      Number.isInteger(i.keyIndex) &&
+      i.keyIndex >= 0 &&
+      i.keyIndex < i.options.length,
   );
   const start = valid.length > 8 ? seed % (valid.length - 7) : 0;
   return valid.slice(start, start + 8);

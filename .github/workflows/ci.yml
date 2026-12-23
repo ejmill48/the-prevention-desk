@@ -96,3 +96,36 @@ jobs:
 
       - name: Dependency audit (fails on high or critical)
         run: npm audit --audit-level=high
+
+  # Coverage + Codecov upload (added Dec 23, 2026 — setup-and-use run:
+  # Eric's ruling that the Student Pack apps be configured for use, not
+  # claimed only). Its own job, same discipline as the audit job: the
+  # coverage signal stands alone. The suite is the canonical-guard
+  # node:test suite (webapp/scripts/canonical-guard.test.mjs); the
+  # lcov it emits is what Codecov ingests. codecov.yml at the repo
+  # root holds the informational posture — coverage reports, it does
+  # not gate merges.
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: webapp
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run the test suite with coverage
+        run: npm run test:coverage
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v5
+        with:
+          files: webapp/coverage/lcov.info
+          token: ${{ secrets.CODECOV_TOKEN }}
+          fail_ci_if_error: false

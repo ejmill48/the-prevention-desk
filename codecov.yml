@@ -1,0 +1,14 @@
+# Codecov configuration (setup-and-use run, Dec 23, 2026).
+# Informational posture: coverage is reported, never a merge gate,
+# until the test surface grows beyond the canonical-guard suite.
+coverage:
+  status:
+    project:
+      default:
+        informational: true
+    patch:
+      default:
+        informational: true
+ignore:
+  - "webapp/scripts"
+  - "webapp/node_modules"

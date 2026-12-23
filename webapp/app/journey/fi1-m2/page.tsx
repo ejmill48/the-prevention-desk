@@ -30,7 +30,7 @@ export default function JourneyFi1M2Page() {
         <Link href="/journey/fi1-m2">Fire Inspector I</Link> {" / Module 2"}
       </nav>
       <h1>Fire Inspector I — Module 2</h1>
-      <p>Incident Command Support &amp; Coordinated Interior Attack (IFSTA Essentials of Fire Fighting, 8th edition).</p>
+      <p>Means of Egress Field Inspection (2021 IFC Chapter 10).</p>
       <p>
         Journey state: <strong>objectives SME-passed</strong> (Eric, Dec 22, 2026) ·{" "}
         <strong>lessons NOT VERIFIED</strong> — lesson-grain gates remain open.

@@ -33,7 +33,7 @@ export default function JourneyFi2M4Page() {
         <Link href="/journey/fi2-m4">Fire Inspector II</Link> {" / Module 4"}
       </nav>
       <h1>Fire Inspector II — Module 4</h1>
-      <p>Incident Command Support &amp; Coordinated Interior Attack (IFSTA Essentials of Fire Fighting, 8th edition).</p>
+      <p>Acceptance testing, code modifications &amp; appeals — the Fire Inspector II capstone module.</p>
       <p>
         Journey state: <strong>objectives SME-passed</strong> (Eric, Dec 22, 2026) ·{" "}
         <strong>lessons VERIFIED</strong> — Eric passed all three lessons

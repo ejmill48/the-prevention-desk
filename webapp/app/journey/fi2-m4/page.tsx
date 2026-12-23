@@ -16,8 +16,12 @@ export const metadata: Metadata = {
  * Bodies + practice: the Gemini FI2-M4 package of record, PLI
  * primary audit PASS (449th), L02 from the PLI 410th cure file
  * (8/8). Objectives: Division draft, PLI PASS, Eric SME pass
- * Dec 21, 2026 — OBJECTIVES only; lessons NOT VERIFIED (Eric's
- * lesson-grain SME is the remaining verified-complete gate).
+ * Dec 21, 2026 — OBJECTIVES SME-passed; lessons then NOT VERIFIED.
+ * Dec 23, 2026 — Eric passed all three lessons (lesson-grain SME
+ * pass, from the exercised pass packet on dpl_4DAxqFDf): lessons
+ * VERIFIED, verified-complete 12 of 152, last FI-II gate closed.
+ * The named shortfalls stay named on the faces (L01 core practice
+ * empty · L03 title gaps) — the pass covers the lessons as audited.
  * L01 practice stands empty and L03 thin, as the package carries
  * them — stated on the face, not padded.
  */
@@ -32,7 +36,8 @@ export default function JourneyFi2M4Page() {
       <p>Incident Command Support &amp; Coordinated Interior Attack (IFSTA Essentials of Fire Fighting, 8th edition).</p>
       <p>
         Journey state: <strong>objectives SME-passed</strong> (Eric, Dec 22, 2026) ·{" "}
-        <strong>lessons NOT VERIFIED</strong> — lesson-grain gates remain open.
+        <strong>lessons VERIFIED</strong> — Eric passed all three lessons
+        Dec 23, 2026 (lesson-grain SME pass).
       </p>
       <ol>
         {FI2_M4_LESSONS.map((lesson) => (

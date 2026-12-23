@@ -548,3 +548,276 @@ export const FI2_M4_LESSONS: Fi2M4Lesson[] = [
     ]
   }
 ];
+
+export const FI2_M4_CAPSTONE: { stem: string; choices: string[]; key: number; rationale: string; citation?: string; bankId?: string; servesObjective?: string; origin: string }[] = [
+  {
+    "stem": "An owner proposes an alternative material and method that is not specifically prescribed by the fire code. Under Section 104.9, the fire code official may approve the alternative where:",
+    "choices": [
+      "The owner shows the alternative is equivalent to what the code prescribes in quality, strength, effectiveness, fire resistance, durability and safety",
+      "The alternative costs less than the prescribed method",
+      "The jurisdiction has used the same alternative on a previous project",
+      "A registered design professional stamps the proposal, without any showing of equivalence"
+    ],
+    "key": 0,
+    "rationale": "Section 104.9 lets the official approve alternatives not specifically prescribed by the code, but only where the proposed design is satisfactory and complies with the code's intent — and the material, method or work offered is, for the purpose intended, at least the equivalent of what is prescribed in quality, strength, effectiveness, fire resistance, durability and safety. Cost and past practice are not the test; equivalence is.",
+    "citation": "2021 IFC §104.9",
+    "bankId": "fi2-140",
+    "servesObjective": "L03-OBJ-1",
+    "origin": "VERBATIM"
+  },
+  {
+    "stem": "An owner shows that a special individual reason makes the strict letter of the fire code impractical in one specific case, and the proposed modification complies with the code's intent and purpose without lessening health, life or fire safety. The fire code official may:",
+    "choices": [
+      "Waive the requirement for that occupancy class across the jurisdiction",
+      "Refer the request to the board of appeals, which alone may modify the code",
+      "Grant a modification for that individual case, recording the details of the action in the department's files",
+      "Deny the request, because the official has no authority to depart from the strict letter of the code"
+    ],
+    "key": 2,
+    "rationale": "Section 104.8 gives the fire code official authority to grant modifications for individual cases where practical difficulties exist, on the findings the stem recites — a special individual reason, compliance with the code's intent and purpose, and no lessening of health, life and fire safety — with the details of the action recorded and entered in the department files. A modification is case-specific relief; it is not a waiver of the requirement, and it does not belong exclusively to the board of appeals.",
+    "citation": "2021 IFC §104.8",
+    "bankId": "fi2-135",
+    "servesObjective": "L03-OBJ-1",
+    "origin": "VERBATIM"
+  },
+  {
+    "stem": "Where the fire code official requires a technical opinion and report to decide a code question, that opinion and report must be provided:",
+    "choices": [
+      "By the jurisdiction, at the jurisdiction's expense",
+      "By the owner or the owner's authorized agent, without charge to the jurisdiction",
+      "By the board of appeals, as a condition of any appeal",
+      "By the fire code official personally"
+    ],
+    "key": 1,
+    "rationale": "Section 104.7.2 puts the cost of technical assistance on the party whose project raises the question: the owner or agent furnishes the opinion and report, and the jurisdiction is not charged for it.",
+    "citation": "2021 IFC §104.7.2",
+    "bankId": "fi2-104",
+    "servesObjective": "L03-OBJ-2",
+    "origin": "VERBATIM"
+  },
+  {
+    "stem": "Under the official-records provision, the fire code official must keep official records of:",
+    "choices": [
+      "Applications received, permits and certificates issued, fees collected, reports of inspections, and notices and orders issued",
+      "Permits and certificates of occupancy only",
+      "Records approved for retention by the jurisdiction's attorney only",
+      "Records only until the certificate of occupancy is issued"
+    ],
+    "key": 0,
+    "rationale": "Section 104.6 makes the official's file the jurisdiction's memory: applications, permits and certificates, fees, inspection reports, and the notices and orders issued under the code.",
+    "citation": "2021 IFC §104.6",
+    "bankId": "fi2-103",
+    "servesObjective": "L03-OBJ-3",
+    "origin": "VERBATIM"
+  },
+  {
+    "stem": "A contractor asks what a section of the fire code means as applied to his project. The authority to render interpretations of the code rests with:",
+    "choices": [
+      "The board of appeals, in every case",
+      "The fire code official, acting in conformance with the intent and purpose of the code",
+      "The contractor's design professional",
+      "The state fire marshal, exclusively"
+    ],
+    "key": 1,
+    "rationale": "Section 104.2 authorizes the fire code official to render interpretations of the code and to adopt policies and procedures to clarify its application. Those interpretations, policies and procedures must conform to the intent and purpose of the code — the official interprets; the official does not rewrite.",
+    "citation": "2021 IFC §104.2",
+    "bankId": "fi2-141",
+    "servesObjective": "L03-OBJ-3",
+    "origin": "VERBATIM"
+  },
+  {
+    "stem": "A person who wishes to appeal a decision, notice, or order of the fire code official must file the application for appeal within ______ after the notice or order was served.",
+    "choices": [
+      "20 days",
+      "10 days",
+      "30 days",
+      "60 days"
+    ],
+    "key": 0,
+    "rationale": "Twenty days is the filing window in the model code's board of appeals section — and a missed deadline is fatal to the appeal regardless of its merits, which is why inspectors document the service date so carefully.",
+    "citation": "2021 IFC §111; App. A §A101.2",
+    "bankId": "fi2-045",
+    "servesObjective": "APPEALS-111",
+    "origin": "VERBATIM"
+  },
+  {
+    "stem": "The board of appeals is authorized to hear and decide appeals and to grant modifications in appropriate cases, but the board does NOT have authority to:",
+    "choices": [
+      "Hear an appeal of a fire code official's decision",
+      "Modify the application of a code provision where the intent of the code is still met",
+      "Set the time period for an appellant to comply",
+      "Waive the requirements of the fire code"
+    ],
+    "key": 3,
+    "rationale": "The limits-of-authority rule is a boundary candidates must know cold: the board can interpret and, within limits, modify application — it cannot waive the code. An inspector whose notice is \"waived\" by a board should be looking at whether the action was actually a lawful modification.",
+    "citation": "2021 IFC §111.2",
+    "bankId": "fi2-046",
+    "servesObjective": "APPEALS-111",
+    "origin": "VERBATIM"
+  },
+  {
+    "stem": "A fire alarm contractor wants permission to install and modify a fire alarm system, while a warehouse operator wants permission to conduct hot work operations. The alarm installation requires a ______ permit, and the hot work requires an ______ permit.",
+    "choices": [
+      "Operational / construction",
+      "Construction / operational",
+      "Annual / temporary",
+      "Special / general"
+    ],
+    "key": 1,
+    "rationale": "The permit system has two families: construction permits authorize installing or modifying systems and equipment (alarms, sprinklers, special suppression), while operational permits authorize conducting an operation or maintaining a condition the code regulates (hot work, hazardous materials storage, tents, places of assembly).",
+    "citation": "2021 IFC §105.5–§105.6",
+    "bankId": "fi2-049",
+    "servesObjective": "BODY-ONLY",
+    "origin": "VERBATIM"
+  },
+  {
+    "stem": "For a commercial cooking fire-extinguishing system, the manual actuation device must be located at or near a means of egress from the cooking area, at a distance from the kitchen exhaust system of:",
+    "choices": [
+      "Not less than 10 feet and not more than 20 feet",
+      "Not less than 5 feet and not more than 10 feet",
+      "Not more than 25 feet, with no minimum distance",
+      "Within 10 feet, measured along the cooking line"
+    ],
+    "key": 0,
+    "rationale": "Section 904.13.1 fixes the manual actuation device between 10 and 20 feet from the kitchen exhaust system, at or near a means of egress from the cooking area, installed 42 to 48 inches above the floor and clearly identifying the hazard protected. The device must be reachable on the way out, but far enough from the hazard that the operator is not standing in it to pull. (2021 numbering: earlier editions carried this provision at §904.12.1.)",
+    "citation": "2021 IFC §904.13.1",
+    "bankId": "fi2-122",
+    "servesObjective": "L02-OBJ-3",
+    "origin": "VERBATIM"
+  },
+  {
+    "stem": "A manual fire alarm system is required in Group A occupancies where the occupant load of the assembly occupancy is:",
+    "choices": [
+      "300 or more",
+      "50 or more",
+      "100 or more",
+      "500 or more"
+    ],
+    "key": 0,
+    "rationale": "Assembly occupancies change the problem: hundreds of people, most of them unfamiliar with the building and its exits, all needing to move at once. At 300 occupants the code stops relying on automatic detection alone and requires manual pull stations, so the person who first sees the fire can start notification for the whole building immediately — the minutes that buys are the minutes a crowd that size needs to get out. At 1,000 or more, the alarm adds voice instruction, because a crowd that large can't be managed by a bell alone.",
+    "citation": "2021 IFC §907.2.1",
+    "bankId": "fi2-010",
+    "servesObjective": "L02-OBJ-2",
+    "origin": "VERBATIM"
+  },
+  {
+    "stem": "A manual fire alarm system is required in Group B occupancies where:",
+    "choices": [
+      "Any Group B building exceeds two stories",
+      "The occupant load of any single room exceeds 30",
+      "The building contains an atrium",
+      "The combined occupant load of all floors is 500 or more, or the occupant load is more than 100 persons above or below the lowest level of exit discharge"
+    ],
+    "key": 3,
+    "rationale": "Section 907.2.2 ties the Group B alarm trigger to scale and vertical separation: a combined occupant load of 500 or more on all floors, or more than 100 people working above or below the lowest level of exit discharge — the point where word of mouth stops being a credible warning system.",
+    "citation": "2021 IFC §907.2.2",
+    "bankId": "fi2-179",
+    "servesObjective": "L02-OBJ-2",
+    "origin": "VERBATIM"
+  },
+  {
+    "stem": "A Group E school has an occupant load of 42. Under the exception to the Group E alarm requirements, which statement is correct?",
+    "choices": [
+      "A manual fire alarm system is required regardless of occupant load",
+      "A manual fire alarm system is not required where the occupant load is 50 or fewer",
+      "An emergency voice/alarm communication system replaces sprinklers at this occupant load",
+      "The sprinkler requirement is waived where the occupant load is 50 or fewer"
+    ],
+    "key": 1,
+    "rationale": "Section 907.2.3 requires a manual fire alarm system and an emergency voice/alarm communication system in Group E, but Exception 1 waives the manual fire alarm system where the occupant load is 50 or fewer. The sprinkler requirement stands on its own section and is untouched by the exception.",
+    "citation": "2021 IFC §907.2.3, Exception 1",
+    "bankId": "fi2-052",
+    "servesObjective": "BODY-ONLY",
+    "origin": "VERBATIM"
+  },
+  {
+    "stem": "A Group R-2 apartment building contains 18 dwelling units. No unit is located three or more stories above, or more than one story below, the level of exit discharge. A manual fire alarm system is:",
+    "choices": [
+      "Not required, because no unit is vertically separated from the level of exit discharge",
+      "Required only where the building exceeds three stories in height",
+      "Required only where an interior corridor serves the dwelling units",
+      "Required, because the building contains more than 16 dwelling units or sleeping units"
+    ],
+    "key": 3,
+    "rationale": "Section 907.2.9.1 lists three independent triggers for a manual fire alarm system in Group R-2, and the third is a building containing more than 16 dwelling units or sleeping units. Any one trigger requires the system, subject to the section's stated exceptions — the two vertical-separation conditions are alternatives to the unit count, not prerequisites for it.",
+    "citation": "2021 IFC §907.2.9.1",
+    "bankId": "fi2-121",
+    "servesObjective": "BODY-ONLY",
+    "origin": "VERBATIM"
+  },
+  {
+    "stem": "During a site visit, a property owner proposes an alternate material that is not specifically prescribed by the fire code and asks the Inspector II to approve it verbally on the spot so the project can stay on schedule. What must the Inspector II do?",
+    "choices": [
+      "Refuse the verbal approval — an Inspector II does not grant verbal field waivers; the proposal follows the written equivalency route",
+      "Approve it verbally, provided the inspector notes the approval in the inspection report afterward",
+      "Approve it verbally if the material appears equivalent to the prescribed material",
+      "Reject the material outright, because alternate materials are prohibited by the fire code"
+    ],
+    "key": 0,
+    "rationale": "Module_04 §4.3 states the rule directly: when a property owner proposes an alternate material or method, an Inspector II does not grant verbal field waivers. The code provides a route for alternates — a written equivalency submittal — but the field conversation is not it.",
+    "citation": "2021 IFC §104.9 / §104.10 [UNVERIFIED] as carried in module_04 §4.3 — AUTHORED by Division (Dec 23, 2026) against module_04 §4.3 only; PLI first read owed",
+    "bankId": "fi2-m4-cap-01",
+    "servesObjective": "L03-OBJ-1",
+    "origin": "AUTHORED"
+  },
+  {
+    "stem": "An owner submits a one-page letter stating that a proposed alternate method \"is equivalent to the code\" and asking for approval. Standing alone, why is the submittal incomplete, and what must back it?",
+    "choices": [
+      "It is complete as filed; a signed owner statement is sufficient backing",
+      "It must be backed by engineering analysis, test reports, or a fire-protection engineering evaluation in a written equivalency submittal",
+      "It must be accompanied by the manufacturer’s sales literature for the proposed method",
+      "It must be notarized and filed with the board of appeals before it can be considered"
+    ],
+    "key": 1,
+    "rationale": "Section 4.3 fixes the backing: a written equivalency submittal backed by engineering analysis, test reports, or a fire-protection engineering evaluation. An unsupported assertion of equivalence is the verbal waiver in written dress.",
+    "citation": "2021 IFC §104.9 / §104.10 [UNVERIFIED] as carried in module_04 §4.3 — AUTHORED by Division (Dec 23, 2026) against module_04 §4.3 only; PLI first read owed",
+    "bankId": "fi2-m4-cap-02",
+    "servesObjective": "L03-OBJ-2",
+    "origin": "AUTHORED"
+  },
+  {
+    "stem": "A complete written equivalency submittal for an alternate method has been received and reviewed. Who grants the formal approval, and in what form?",
+    "choices": [
+      "The Inspector II, by signing the inspection record at the next site visit",
+      "The Fire Code Official, by formal written approval",
+      "The board of appeals, in every case, at a public hearing",
+      "The plans examiner, by an informal email to the applicant"
+    ],
+    "key": 1,
+    "rationale": "The submittal is routed to the Fire Code Official for formal written approval (§4.3). The Inspector II’s role is to require the submittal and route it — the approval is the Fire Code Official’s, and it is written.",
+    "citation": "2021 IFC §104.9 / §104.10 [UNVERIFIED] as carried in module_04 §4.3 — AUTHORED by Division (Dec 23, 2026) against module_04 §4.3 only; PLI first read owed",
+    "bankId": "fi2-m4-cap-03",
+    "servesObjective": "L03-OBJ-3",
+    "origin": "AUTHORED"
+  },
+  {
+    "stem": "After the Fire Code Official issues a determination on an alternate-methods submittal, what record duty attaches to the determination?",
+    "choices": [
+      "Only the approval letter is filed; the underlying submittal may be discarded",
+      "Full audit traceability of the determination must be preserved",
+      "The determination is recorded only where the proposal was denied",
+      "The inspector keeps the determination in personal working notes until the project closes"
+    ],
+    "key": 1,
+    "rationale": "Section 4.3 closes the route with the record: the determination is preserved with full audit traceability — the submittal, its backing, and the written approval together form the auditable chain.",
+    "citation": "2021 IFC §104.9 / §104.10 [UNVERIFIED] as carried in module_04 §4.3 — AUTHORED by Division (Dec 23, 2026) against module_04 §4.3 only; PLI first read owed",
+    "bankId": "fi2-m4-cap-04",
+    "servesObjective": "L03-OBJ-3",
+    "origin": "AUTHORED"
+  },
+  {
+    "stem": "While witnessing acceptance testing, the installing contractor asks the Inspector II to accept a substituted component that is not the prescribed one, so the test can be signed off that day. What is the correct course?",
+    "choices": [
+      "Witness the test and sign off, noting the substitution as approved on the test certificate",
+      "Give a verbal field waiver for this test only, and require paperwork afterward",
+      "Refuse the field approval — the substitution is an alternate-material/method proposal and follows the written equivalency route to the Fire Code Official; it is not approved as part of the witnessing",
+      "Cancel the acceptance permanently, because a substitution request voids the installation"
+    ],
+    "key": 2,
+    "rationale": "The setting does not change the rule: an Inspector II does not grant verbal field waivers (§4.3). A substituted component is a proposed alternate material or method; it requires a written equivalency submittal routed to the Fire Code Official for formal written approval, and the witnessing role confers no approval authority over it.",
+    "citation": "2021 IFC §104.9 / §104.10 [UNVERIFIED] as carried in module_04 §4.3 — AUTHORED by Division (Dec 23, 2026) against module_04 §4.3 only; PLI first read owed",
+    "bankId": "fi2-m4-cap-05",
+    "servesObjective": "L03-OBJ-1",
+    "origin": "AUTHORED"
+  }
+];

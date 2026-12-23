@@ -1,4 +1,3 @@
-version: 2
 snapshots:
   - url: http://localhost:3123/
     name: Home

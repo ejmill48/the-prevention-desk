@@ -22,6 +22,10 @@
  * versions are quarantined out of this track; wired lessons
  * total 42.
  *
+ * POOL TOP-UP (Pack 4): 18 lessons carry topUp {pool, added} —
+ * their banks seat the full mapped pool (minus PLI strikes);
+ * the pack face names the top-up on those lessons.
+ *
  * STATE (carried whole from the packs): every lesson is DRAFT
  * UNVERIFIED — SME not passed, verified-complete 0/152, citations
  * UNVERIFIED unless named, scoredSimulationEligible: false.
@@ -50,6 +54,7 @@ export interface PackLesson {
   quizItems: PackPracticeItem[];
   bankItems: PackPracticeItem[];
   devOnly: boolean;
+  topUp?: { pool: number; added: number };
 }
 
 export const PACK_LESSONS: PackLesson[] = [
@@ -519,9 +524,169 @@ export const PACK_LESSONS: PackLesson[] = [
     "key": 1,
     "rationale": "A front B left C back D right.",
     "citation": "UNVERIFIED"
+   },
+   {
+    "stem": "On a wood or metal ground ladder, the rope used to raise the fly section of an extension ladder is called the:",
+    "choices": [
+     "Heel strap",
+     "Tormentor",
+     "Halyard",
+     "Pawl line"
+    ],
+    "key": 2,
+    "rationale": "Ladder parts have one-word names because a ladder raise runs on shouted commands in noise and stress — 'take up the halyard' has to mean exactly one thing to everyone on the tip. The halyard is the rope that raises and lowers the fly section in a controlled climb; once the fly is at height, the pawls (dogs) drop in and lock it to the bed section. The vocabulary is the safety system: beams are the side rails, rungs the crosspieces — a crew that names parts loosely raises ladders loosely.",
+    "citation": "NFPA 1010 §6.3 (ladder components)"
+   },
+   {
+    "stem": "A ground ladder is set at the proper climbing angle when the horizontal distance from the building to the ladder butt is approximately:",
+    "choices": [
+     "Equal to the full length of the ladder laid out along the ground beside the building",
+     "Zero — the butt must touch the building",
+     "One-quarter of the ladder's working length",
+     "One-half of the ladder's working length"
+    ],
+    "key": 2,
+    "rationale": "The quarter-length rule produces the roughly 75-degree climbing angle: steep enough that the ladder won't slide out at the tip, shallow enough that it won't peel away from the wall under a climber's weight. Too flat stresses the beams and invites kick-out; too steep makes climbing unsafe.",
+    "citation": "NFPA 1010 §6.3 (ladder placement and climbing angle)"
+   },
+   {
+    "stem": "When a ground ladder is raised for roof access, the tip should extend:",
+    "choices": [
+     "To the peak of the roof",
+     "Below the eave so it cannot be seen from the street or from the ground below",
+     "Flush with the roof edge",
+     "At least several rungs (about 3–5 feet) above the roofline or eave"
+    ],
+    "key": 3,
+    "rationale": "Extending the tip above the roofline gives firefighters a visible handhold and a grab point for stepping on and off — the most dangerous seconds of the climb — and makes the ladder findable in smoke when it's time to come down. A flush tip forces a blind grope over the edge.",
+    "citation": "NFPA 1010 §6.3 (ladder placement for roof access)"
+   },
+   {
+    "stem": "When climbing a ladder while carrying a tool, the firefighter should:",
+    "choices": [
+     "Climb quickly to minimize time on the ladder",
+     "Carry the tool on the shoulder with both hands free to wave at the officer on the ground below, signaling that the climb is going well so far today",
+     "Climb with the tool held away from the ladder in one hand, three points of contact maintained where possible, and slide a hand along the beam",
+     "Face outward for a better view of the fireground"
+    ],
+    "key": 2,
+    "rationale": "Ladder climbing is slow, deliberate, and in contact: face the ladder, maintain contact with the beams (sliding a hand along the underside when a hand is occupied by a tool), and never rush. Most ladder injuries come from hurried descents with loads — the tool can be hoisted by rope when carrying it compromises the climb.",
+    "citation": "NFPA 1010 §6.3 (climbing ladders)"
+   },
+   {
+    "stem": "The heat-sensor label found on many ground ladders is there to:",
+    "choices": [
+     "Display the ladder's manufacture date",
+     "Certify the ladder for work around electrical hazards",
+     "State the ladder's duty rating in pounds",
+     "Change appearance after exposure to a predetermined heat level, warning that the ladder may have heat damage and must be inspected — and tested if indicated — before being returned to service"
+    ],
+    "key": 3,
+    "rationale": "Heat damage is invisible in wood and metal alike: a ladder can look serviceable after being cooked past its safe limits. The sensor label is the ladder's memory — if it has changed, the ladder comes out of service for inspection regardless of how it looks. Labels do not rate loads (C) or certify electrical safety (B), and dating the ladder is the specification plate's job (A).",
+    "citation": "NFPA 1010 §6.3 (ladder inspection and maintenance)"
+   },
+   {
+    "stem": "Crews choose a flat raise rather than a beam raise primarily when:",
+    "choices": [
+     "Only one firefighter is available to raise the ladder, and a flat raise is the one-person method taught for it",
+     "The ladder must be carried through a doorway first",
+     "Overhead obstructions — wires, eaves, tree limbs — limit the room to swing the ladder upright on one beam",
+     "The ground under the ladder is frozen"
+    ],
+    "key": 2,
+    "rationale": "The beam raise pivots the ladder up on a single beam, sweeping a wide arc overhead; where that arc is blocked, the flat raise brings the ladder up lying flat and rolls it into position with a smaller overhead footprint. Both are standard evolutions — the choice is made by the space, not by preference — and a one-firefighter raise (A) is its own technique, not a reason to pick either.",
+    "citation": "NFPA 1010 §6.3 (ladder raises)"
+   },
+   {
+    "stem": "When a ground ladder is placed to a window for entry or rescue, the tip should be positioned:",
+    "choices": [
+     "Several rungs above the top of the window frame",
+     "At or just below the windowsill, so the sill becomes the step-off point and the opening stays clear for entry and victim removal",
+     "Centered in the middle of the window opening",
+     "Against the wall a few feet to the side of the window, so the ladder does not block the opening at all for entry or exit by the crew inside"
+    ],
+    "key": 1,
+    "rationale": "Window work reverses the roof rule: the firefighter or victim transitions through the opening, so the ladder must not block it. Tip at sill level gives a clean step from ladder to sill and lets a victim be brought straight out onto the ladder. A tip parked in the middle of the opening (C) turns the ladder into the obstacle at the exact moment of the rescue.",
+    "citation": "NFPA 1010 §6.3 (ladder placement for window access)"
+   },
+   {
+    "stem": "A roof ladder is distinguished by hooks at its tip, and those hooks are used to:",
+    "choices": [
+     "Hook over the ridge (peak) of a pitched roof so the ladder lies secured on the slope, giving firefighters a stable work platform instead of sliding on shingles",
+     "Snag the gutter so the ladder cannot be raised past the eave, holding it at the roof's edge for the crew working there on the slope of the roof above the eave line",
+     "Lock two extension ladders together end to end",
+     "Anchor the ladder to a parapet for vertical ventilation only"
+    ],
+    "key": 0,
+    "rationale": "A pitched roof offers no footing: the roof ladder is carried up a ground or aerial ladder, rolled up the slope, and its spring-loaded hooks flipped over the ridge so body weight works from a hooked platform. It is a single-section ladder with one job (the ridge), which is why it is never the tool for window work or a flat-roof raise.",
+    "citation": "NFPA 1010 §6.3 (ladder types — roof ladder)"
+   },
+   {
+    "stem": "A firefighter can field-check that a raised ground ladder is at the proper climbing angle by:",
+    "choices": [
+     "Counting the rungs between the butt and the building",
+     "Asking the officer to look at it from across the street",
+     "Measuring the butt distance with a tape before every climb",
+     "Standing on the bottom rung facing the ladder with feet at the heels and arms extended straight ahead — the palms should rest comfortably on a rung or beam at shoulder height"
+    ],
+    "key": 3,
+    "rationale": "The body is the angle gauge: at the roughly 75-degree angle the quarter-length rule (Q37) produces, a climber standing at the base reaches straight out and lands palms on the ladder; reaching up means too steep, reaching down means too flat. The check costs three seconds at the moment it matters — after the raise, before the climb — when the tape measure in C is back on the engine.",
+    "citation": "NFPA 1010 §6.3 (ladder placement — climbing-angle check)"
+   },
+   {
+    "stem": "After the fly section of an extension ladder is raised to the needed height and before anyone climbs, the firefighter must confirm that:",
+    "choices": [
+     "The halyard has been removed from the ladder",
+     "The tip is touching the building along its whole width",
+     "The pawls (dogs) are fully engaged over a rung and the halyard is secured, so the fly cannot drop or creep under a climber's load",
+     "Both beams are exactly level with each other on uneven ground, checked with a level before the first climber steps on the ladder to climb"
+    ],
+    "key": 2,
+    "rationale": "The fly section hangs on two small locking pawls; if they are resting on top of a rung instead of hooked under it, the section can slip the moment weight and vibration arrive. Q36 names the parts; this item keys the verification habit — pawls seated, halyard tied off — because a ladder that shortens itself under a climber fails at the worst possible second.",
+    "citation": "NFPA 1010 §6.3 (ladder operations — raising and locking the fly)"
+   },
+   {
+    "stem": "Tormentor poles (stay poles) are used with long pole (Bangor) extension ladders to:",
+    "choices": [
+     "Reach into a window ahead of the entry crew, opening the way into the room before the ladder is climbed by anyone on the crew that day at the fire",
+     "Serve as the ladder's main load-bearing beams",
+     "Replace the halyard for raising the fly section",
+     "Stabilize the ladder from the sides during the raise and while it stands, keeping a long, flexible ladder from twisting or toppling sideways"
+    ],
+    "key": 3,
+    "rationale": "Past a certain length, an extension ladder is a tall, narrow structure that wants to roll sideways; a firefighter on each tormentor pole braces it against that roll during the raise and as a standing safeguard. The poles carry no climbing load (B) and raise nothing (C) — they are outriggers worked by people, and a long ladder raised without them is a crew gambling against leverage.",
+    "citation": "NFPA 1010 §6.3 (ladder operations — pole ladders and tormentor poles)"
+   },
+   {
+    "stem": "Heeling (footing) a ground ladder means a firefighter at the butt:",
+    "choices": [
+     "Tests the rungs by bouncing on the first one",
+     "Ties the halyard off at the base",
+     "Carries the ladder's tip to the building",
+     "Stands on or braces the base — heels against the butt spurs, weight anchoring the ladder — so it cannot kick out or slide while it is raised and climbed"
+    ],
+    "key": 3,
+    "rationale": "A ground ladder's most dangerous moment is geometric: raised against a wall, its butt wants to skid away from the building under a climber's load, and its rails want to walk. The heeling firefighter is the anchor made human — feet planted at the spurs, body weight pinning the base into the ground — converting a friction problem into a held position. It is the least visible job on the fireground and the one the climber's life is quietly standing on.",
+    "citation": "IFSTA, Essentials of Fire Fighting, 8th ed. (heeling a ladder); NFPA 1010 (2024)"
+   },
+   {
+    "stem": "Fire has extended into the attic of a house, and the only way up is a small scuttle hole in a closet ceiling at the end of a narrow hall. The ladder carried for exactly this problem is the folding (attic) ladder, because it:",
+    "choices": [
+     "Extends on a halyard, so one ladder covers both the scuttle and the second-floor windows",
+     "Carries hooks at its tip that anchor it over the scuttle's frame, like a roof ladder on a ridge",
+     "Folds at its hinged rungs so the two beams close together into a slim profile — narrow enough to be carried through tight halls and closets and pushed up through the scuttle — and once its tip is through the opening, the beams are spread apart to lock the rungs open for the climb",
+     "Is raised with tormentor poles that steady its length in the room below"
+    ],
+    "key": 2,
+    "rationale": "At roughly ten feet, the folding ladder is not the longest ladder on the rig or the strongest — it is the one that fits the route: interior halls, a closet door, and a hole in the ceiling that no fixed ladder can be maneuvered through. The hinge is the whole design; the ladder travels folded like a single beam and becomes a ladder only in the last moment, above the scuttle. The roof ladder's hooks, the extension ladder's halyard, and the Bangor's poles each solve a different access problem, all of them outside the building.",
+    "citation": "IFSTA, Essentials of Fire Fighting, 8th ed. (ground ladders — folding ladder); NFPA 1010 (2024) §6.3"
    }
   ],
-  "devOnly": false
+  "devOnly": false,
+  "topUp": {
+   "pool": 14,
+   "added": 13
+  }
  },
  {
   "id": "DO-M4-L02",
@@ -696,9 +861,61 @@ export const PACK_LESSONS: PackLesson[] = [
     "key": 1,
     "rationale": "Coordination prevents worsening.",
     "citation": "UNVERIFIED"
+   },
+   {
+    "stem": "During overhaul, a firefighter checks a wall near the fire room for hidden extension. Recognized indicators of fire inside the wall include all of the following EXCEPT:",
+    "choices": [
+     "Crackling or popping sounds from within the wall",
+     "A cool wall surface with no odor of smoke",
+     "Discolored or blistering paint and smoke pushing from seams or outlets",
+     "Heat felt through the wall or shown on a thermal imaging camera"
+    ],
+    "key": 1,
+    "rationale": "Overhaul is a hunt with four families of indicators — sight (discoloration, smoke), touch (heat), sound (crackling), and instruments (TIC, gas readings). A cool, odor-free wall is the one finding that argues the void is clean; everything else on the list earns an opened wall and a charged line nearby.",
+    "citation": "NFPA 1010 §6.3.13 (overhaul — indicators of hidden fire)"
+   },
+   {
+    "stem": "A carbon dioxide (CO₂) extinguisher is best suited to:",
+    "choices": [
+     "A deep-seated fire in a mattress or upholstered furniture",
+     "A grease fire in a commercial deep fryer",
+     "A fire in magnesium or other combustible metal",
+     "Class B and C fires where leaving no residue matters — it displaces oxygen and knocks down flame on liquids and energized equipment, but has short range and is easily defeated outdoors by wind"
+    ],
+    "key": 3,
+    "rationale": "CO₂'s selling point is what it doesn't leave behind: no powder in the server rack, no water in the switchgear. Its limits are just as firm — it cools almost nothing, so deep-seated Class A fuel (A) rekindles behind it; the fryer belongs to Class K wet chemical (B); combustible metals need Class D agents (C); and a breeze strips its gas blanket before it can work outdoors.",
+    "citation": "NFPA 1010 §6.3 (portable extinguishers — carbon dioxide)"
+   },
+   {
+    "stem": "During overhaul, a firefighter uncovers what looks like evidence of an incendiary fire — for example, an accelerant container near an unusual burn pattern. The correct action is to:",
+    "choices": [
+     "Stop disturbing that area, leave it as found, and notify the company officer or command so it can be protected and documented for investigators",
+     "Carry the container out to the street for safekeeping, where the investigator can collect it on arrival that day at the scene of the fire itself",
+     "Wash the area down thoroughly to remove the hazard",
+     "Photograph it and share the photo with the crew group chat"
+    ],
+    "key": 0,
+    "rationale": "Overhaul destroys evidence by design — every wall opened and load of debris moved rewrites the scene. The firefighter's duty flips the moment something looks criminal: hands off, protect the area (a salvage cover over — not moved onto — the spot, traffic routed around it), and word up the chain immediately. Moving the container (B) breaks the chain of custody, and washing the area (C) is exactly the destruction investigators cannot undo.",
+    "citation": "NFPA 1010 §6.3.13 (overhaul — evidence preservation)"
+   },
+   {
+    "stem": "During overhaul, fire is suspected in the ceiling void above a room, but the ceiling itself shows little damage. The tool the firefighter takes to open that ceiling from below is the pike pole, because a pike pole's work is to:",
+    "choices": [
+     "Pry doors from their frames with its pointed tip",
+     "Pull — its hook pulls ceiling and wall material down and drags debris toward the firefighter, opening concealed spaces so hidden fire is exposed where the crew can reach it, worked from below at the pole's length",
+     "Sound the floor for weakened joists before the crew advances",
+     "Vent the roof by punching a line of holes along the ridge"
+    ],
+    "key": 1,
+    "rationale": "The pike pole is the overhaul crew's long arm. Its hook bites the lath, plaster, or drywall overhead and the pull brings the ceiling down in sections, exposing the void where fire travels unseen — while the firefighter stands below the fall of debris, at the distance the handle provides. Forcing, sounding, and venting each have their own tools; the pole's one trade is pulling a building's hidden spaces open.",
+    "citation": "IFSTA, Essentials of Fire Fighting, 8th ed. (overhaul tools — pike pole); NFPA 1010 (2024) §6.3"
    }
   ],
-  "devOnly": false
+  "devOnly": false,
+  "topUp": {
+   "pool": 5,
+   "added": 4
+  }
  },
  {
   "id": "FI1-M1-L01",
@@ -785,9 +1002,613 @@ export const PACK_LESSONS: PackLesson[] = [
     "key": 0,
     "rationale": "Standard term, UNVERIFIED citation.",
     "citation": "UNVERIFIED"
+   },
+   {
+    "stem": "A nationally developed model fire code has no legal force in a community until it is:",
+    "choices": [
+     "Published in final form by the model code organization that developed it",
+     "Adopted by the authority having jurisdiction through the local legislative process",
+     "Purchased by the fire department and placed on the department's reference shelf",
+     "Referenced by name in a nationally recognized standard published by a standards body"
+    ],
+    "key": 1,
+    "rationale": "Model codes are proposals, not law. A code — and any standard it references — becomes enforceable only when the jurisdiction adopts it, usually with local amendments. Inspectors enforce the adopted edition, not the newest one on the publisher's shelf.",
+    "citation": "IFSTA, Fire Inspection and Code Enforcement, 9th ed. (code adoption); 2021 IFC §101.2"
+   },
+   {
+    "stem": "In the language of the fire code, the word \"shall\" is interpreted to mean that the requirement is:",
+    "choices": [
+     "Mandatory",
+     "Recommended but optional",
+     "Mandatory only for new construction",
+     "Subject to the owner's discretion"
+    ],
+    "key": 0,
+    "rationale": "Code language is precise: \"shall\" imposes a mandatory obligation, while \"should\" and \"may\" signal recommendations and permissions. Reading a \"shall\" provision as optional is one of the most basic — and most consequential — errors a new inspector can make.",
+    "citation": "IFSTA, Fire Inspection and Code Enforcement, 9th ed. (code language — \"shall\" denotes a mandatory requirement)"
+   },
+   {
+    "stem": "A business owner argues that the fire code cannot apply to his building because it was built in 1968, \"before the code existed.\" The inspector's correct position is that:",
+    "choices": [
+     "The owner is correct in substance — the fire code's requirements apply only to buildings constructed after the code was first adopted in the jurisdiction, and a 1968 building predates them all",
+     "The fire code applies to existing buildings and conditions; it addresses ongoing life-safety hazards and the maintenance of fire protection features regardless of when the building was built",
+     "The fire code begins to apply to an existing building only after a fire has occurred in it, an investigation has been opened, and the fire's cause has been traced to a condition the code addresses",
+     "The building code, not the fire code, governs all existing buildings and their conditions, and the inspector should refer the owner — and the file — to the building department for any further action"
+    ],
+    "key": 1,
+    "rationale": "This is the fire code's defining difference from the building code. The building code mainly governs construction; the fire code governs conditions — it applies to existing occupancies, requires fire protection systems to be maintained, and is used to correct hazards that endanger occupants today, in buildings of any age.",
+    "citation": "2021 IFC §102.1"
+   },
+   {
+    "stem": "An inspector finds shrubs and a parked delivery van crowding a fire hydrant so closely that a hose connection could not be made. Regardless of the other obstructions, the fire code requires a clear space around the circumference of a fire hydrant of at least:",
+    "choices": [
+     "3 feet",
+     "5 feet",
+     "18 inches",
+     "10 feet"
+    ],
+    "key": 0,
+    "rationale": "A 3-foot clear space must be maintained all the way around a hydrant so firefighters can connect hose and operate the hydrant without moving vehicles or cutting vegetation first. Material and planting that obstruct access get written up under the same access principle.",
+    "citation": "2021 IFC §507.5.5"
+   },
+   {
+    "stem": "Where required by the fire code official, fire apparatus access roads that must be kept clear are identified for the public by:",
+    "choices": [
+     "Yellow curb paint alone, applied along the access road, with no signage of any kind",
+     "Approved signs or other approved notices reading substantially \"No Parking — Fire Lane\"",
+     "A note in the property's lease documents — initialed by each tenant when the lease is signed — telling tenants where they may not park",
+     "Traffic cones placed by the property manager at the ends of the access road each morning"
+    ],
+    "key": 1,
+    "rationale": "A fire lane only works if drivers know it is one. The code requires approved marking — signs or notices carrying the fire-lane message — so the prohibition is enforceable and visible. Paint without the approved notice, or movable cones, does not meet the requirement.",
+    "citation": "2021 IFC §503.3"
+   },
+   {
+    "stem": "A gated warehouse complex can only be entered through a locked security gate, and responding firefighters have no way in. To solve this access problem, the fire code requires, where access to a structure or area is restricted because of secured openings, an approved:",
+    "choices": [
+     "Spare key left under a mat at the gate (the conventional hiding place), where the first-arriving crew can find it when they reach the complex",
+     "Copy of the gate code filed with the alarm company, to be relayed to crews by phone",
+     "Key box (such as a Knox box) installed in an approved location, containing the keys needed for access",
+     "Padlock the fire department can cut with bolt cutters, replaced by the owner at his expense after each use"
+    ],
+    "key": 2,
+    "rationale": "The key box is the code's standing solution to secured premises: an approved, tamper-resistant box, located where the fire code official directs, holding keys to gates, doors, and systems so crews get in without forcing entry. Informal arrangements — hidden keys, shared codes — are not approved substitutes.",
+    "citation": "2021 IFC §506.1"
+   },
+   {
+    "stem": "A wall-mounted portable fire extinguisher has a gross weight of 30 pounds. It must be installed so that its top is not more than ______ above the floor.",
+    "choices": [
+     "3½ feet",
+     "5 feet",
+     "6 feet",
+     "4 feet"
+    ],
+    "key": 1,
+    "rationale": "Extinguishers weighing 40 pounds or less mount with the top no higher than 5 feet; heavier units drop to 3½ feet so they can still be lifted off the bracket safely. In all cases the bottom of the extinguisher stays at least 4 inches above the floor.",
+    "citation": "2021 IFC §906.9.1"
+   },
+   {
+    "stem": "Manual fire alarm boxes (pull stations) must be located so that they are conspicuous and unobstructed, and positioned within what distance of each exit doorway?",
+    "choices": [
+     "5 feet",
+     "10 feet",
+     "25 feet",
+     "Any distance on the same floor"
+    ],
+    "key": 0,
+    "rationale": "Pull stations live at the exits because that is the path people take to escape: a person discovering a fire activates the alarm on the way out. The code places each box within 5 feet of the entrance to each exit, mounted between 42 and 48 inches above the floor.",
+    "citation": "2021 IFC §907.4.2.2"
+   },
+   {
+    "stem": "A combustible liquid with a flash point at or above 100°F (38°C) and below 140°F (60°C) is classified as:",
+    "choices": [
+     "Class IA",
+     "Class IIIA",
+     "Class II",
+     "Class IC"
+    ],
+    "key": 2,
+    "rationale": "The liquid classes run on flash point: Class I liquids flash below 100°F, Class II covers 100°F up to (but not including) 140°F, Class IIIA covers 140°F to below 200°F, and Class IIIB is 200°F and above. Class II is the band for common liquids like kerosene and many paints and solvents.",
+    "citation": "2021 IFC §202 (definitions of combustible and flammable liquid classes)"
+   },
+   {
+    "stem": "During an inspection of a shop that stores and uses regulated hazardous materials, the inspector asks the manager for the safety data sheets (SDS). The requirement is that safety data sheets must be:",
+    "choices": [
+     "Readily available on the premises for the hazardous materials regulated by the code",
+     "Kept only at the company's headquarters office, in the safety department's central file",
+     "Available only to the company's own safety officer, who produces them on request",
+     "Posted in full on each individual container of regulated material in the shop"
+    ],
+    "key": 0,
+    "rationale": "The SDS is the inspector's and the first responder's source for what a material is, how it behaves in a fire, and how to handle a release. Sheets locked away at a distant headquarters are useless at 2 a.m. — the code requires them readily available where the materials are.",
+    "citation": "2021 IFC §407.2"
+   },
+   {
+    "stem": "Before issuing a hot work permit, the inspector evaluates the area where welding will occur. Combustible materials within ______ of the hot work operation must be moved, or protected with approved covers or shields where moving them is not possible.",
+    "choices": [
+     "10 feet",
+     "15 feet",
+     "25 feet",
+     "35 feet"
+    ],
+    "key": 3,
+    "rationale": "The 35-foot rule defines the hot work area: sparks and slag travel, and everything combustible inside that radius is either relocated or shielded before work starts. (Do not confuse this with the separate post-work fire watch duration, which is a different requirement.)",
+    "citation": "2021 IFC §3504.1.1"
+   },
+   {
+    "stem": "An inspector approving a large rental tent for a festival examines the tent material documentation. Tents and membrane structures must be constructed of flame-resistant material, evidenced by:",
+    "choices": [
+     "A verbal assurance from the rental company (given by its driver at delivery) that the fabric was flame-treated before the tent was shipped to the festival site",
+     "A permanently affixed label on the material (or certification) identifying that it meets the required flame propagation performance",
+     "A receipt or rental agreement showing the tent was purchased or rented from an approved vendor carried on the jurisdiction's list of tent suppliers",
+     "The material's color and weight, judged on site against the inspector's own experience with flame-resistant and untreated tent fabrics"
+    ],
+    "key": 1,
+    "rationale": "Flame performance of tent fabric cannot be judged by looking at it — the code requires documented proof, by label or certification, that the material has been tested and treated to meet the flame propagation criteria. No documentation, no approval.",
+    "citation": "2021 IFC §3104.2"
+   },
+   {
+    "stem": "A \"safety can\" used for storing and handling flammable liquids is an approved closed container having a capacity of not more than:",
+    "choices": [
+     "5 gallons",
+     "10 gallons",
+     "2½ gallons",
+     "1 gallon"
+    ],
+    "key": 0,
+    "rationale": "A safety can is a set of protections built into one small container: a spring-closing lid and spout cover that keep vapor in, a flame arrester that stops a flash from traveling back inside, and a cap that relieves pressure instead of letting the can rupture. Those protections only scale so far — five gallons is about what one person can carry, tip, and control, and it's the largest single failure the design can make safe. Past that, the code stops trusting a portable can and moves the quantity into approved cabinets, cans in storage rooms, and separation — containment sized to the amount.",
+    "citation": "2021 IFC §202 (definition of \"safety can\")"
+   },
+   {
+    "stem": "Compressed gas cylinders are stored in a shop's cylinder room. Several cylinders not currently connected for use are missing their valve protection caps. The requirement is that:",
+    "choices": [
+     "Caps are optional for cylinders stored indoors, in a dedicated cylinder room with the door kept closed, since falling distances are shorter inside",
+     "Only full cylinders require caps; empty cylinders may be stored with their valves exposed",
+     "Valve protection caps must be in place on cylinders except when the cylinders are in use or connected for use",
+     "Caps may be replaced with heavy tape wrapped over the valve outlet in several layers when caps are lost or damaged"
+    ],
+    "key": 2,
+    "rationale": "The cap protects the most fragile and dangerous part of the cylinder: a valve sheared off by a fall turns the cylinder into an unguided rocket. Caps stay on whenever the cylinder is not actually connected and in service — full, empty, indoors, or out.",
+    "citation": "2021 IFC §5303.6.1 / §5303.6.2"
+   },
+   {
+    "stem": "Oxygen cylinders for a welding shop are stored on the same rack as fuel-gas cylinders. Storage of these incompatible gases in the same area is permitted only where they are separated by:",
+    "choices": [
+     "A painted line on the floor of the cylinder storage room, in a contrasting color, marking where the oxygen group's area ends and the fuel-gas group's area begins",
+     "A distance of not less than 20 feet, or a noncombustible barrier at least 5 feet high with a fire-resistance rating of at least ½ hour",
+     "At least one cylinder of a different, neutral gas — nitrogen, for example — stored on the rack between the two groups, so the incompatible cylinders never stand directly side by side",
+     "No separation of the two groups at all, in any arrangement, provided the storage room is protected throughout by an automatic sprinkler system installed for the hazard"
+    ],
+    "key": 1,
+    "rationale": "Oxygen intensifies fire; fuel gas feeds it. Storing them together without separation means a single leak or fire event involves both sides of the reaction. The code's fix is distance (20 feet) or a rated barrier (5 feet high, ½-hour) between the groups. Sourcing, precisely: the 20-foot separation is the IFC's method (§5303.7.1, routing to §5003.9.8); the 5-foot, ½-hour barrier specification is the federal workplace rule for oxygen/fuel-gas storage (OSHA 29 CFR 1910.253(b)(4)(iii)) — the two are taught and enforced as a pair.",
+    "citation": "2021 IFC §5303.7.1 / §5003.9.8"
+   },
+   {
+    "stem": "A fast-food restaurant stores bulk carbon dioxide (CO₂) cylinders totaling more than 100 pounds for its beverage system in a back room. Because CO₂ is an odorless asphyxiant that pools at floor level, a system of this size requires:",
+    "choices": [
+     "Nothing at all — CO₂ is nonflammable (an asphyxiant only), and nonflammable gases are unregulated wherever and in whatever quantity they are stored in a business",
+     "Only a warning sign on the door of the back room identifying the gas and the cylinders stored inside it, so that employees know what is behind the door",
+     "Relocation of all beverage CO₂ cylinders to an outdoor storage area, in all cases and regardless of the total quantity the system keeps on the premises",
+     "A gas detection system with an alarm (and ventilation as required) to warn occupants of a dangerous CO₂ buildup"
+    ],
+    "key": 3,
+    "rationale": "Beverage CO₂ systems are one of the most overlooked hazards a Fire Inspector I will meet: a leaking manifold in a small storage room can displace oxygen without any smell or warning. Above the 100-pound threshold the code requires detection and alarm so the room announces the hazard before someone walks into it.",
+    "citation": "2021 IFC §5307.3.2"
+   },
+   {
+    "stem": "A manufacturer proposes an alternative sprinkler arrangement the code does not literally describe, claiming it protects as well as the required design. As the field inspector you may:",
+    "choices": [
+     "Approve the arrangement verbally on the spot if it looks reasonable during the walkthrough, and note the verbal approval in the inspection report so the file reflects that the design was reviewed and accepted",
+     "Reject the proposal automatically and close the matter in the file — the code never permits alternative designs, materials, or methods under any circumstances, however strong the manufacturer's supporting evidence",
+     "Approve the arrangement yourself, as the assigned field inspector, if the manufacturer offers a full written warranty covering the installation's performance for the life of the system",
+     "Not approve it on the spot — alternative materials, designs, and methods require approval by the fire code official, supported by evidence that the proposal is at least equivalent in safety and performance"
+    ],
+    "key": 3,
+    "rationale": "The code has an equivalency door, but it opens at the fire code official's desk, on documented evidence — not at a walkthrough, and not on a sales warranty. The field inspector's job is to document the proposal and route it, which is neither a pocket approval nor a blanket refusal.",
+    "citation": "2021 IFC §104.11 (alternative materials, design and methods of construction and equipment)"
+   },
+   {
+    "stem": "A new commercial building's fire apparatus access road must have a minimum unobstructed width of:",
+    "choices": [
+     "12 feet",
+     "15 feet",
+     "26 feet",
+     "20 feet"
+    ],
+    "key": 3,
+    "rationale": "Twenty feet of clear width — not counting shoulders — is the baseline that lets apparatus pass, set up, and be passed by other vehicles. Twelve and fifteen feet are substandard guesses, and 26 feet is a figure associated with specific aerial-access conditions, not the general rule.",
+    "citation": "2021 IFC §503.2.1"
+   },
+   {
+    "stem": "Fire apparatus access roads must maintain a minimum unobstructed vertical clearance of:",
+    "choices": [
+     "10 feet",
+     "12 feet",
+     "13 feet 6 inches",
+     "14 feet 6 inches"
+    ],
+    "key": 2,
+    "rationale": "Thirteen feet six inches clears the tallest apparatus, including aerial devices in travel position, under canopies, wires, and tree limbs. This is why overhanging obstructions along a fire lane are cited as access violations, not landscaping notes.",
+    "citation": "2021 IFC §503.2.1"
+   },
+   {
+    "stem": "Unless an exception applies, an approved fire apparatus access road must extend to within ______ of all portions of the building and its exterior walls.",
+    "choices": [
+     "150 feet",
+     "50 feet",
+     "100 feet",
+     "300 feet"
+    ],
+    "key": 0,
+    "rationale": "The 150-foot rule ties the road to the building: hose and crews must be able to reach every exterior wall from where the apparatus can stand. Measuring it is a routine plan-review and field check on new construction and site changes.",
+    "citation": "2021 IFC §503.1.1"
+   },
+   {
+    "stem": "Vegetable-oil fryers in a commercial kitchen must be protected by an extinguisher of which class, listed for cooking-media fires?",
+    "choices": [
+     "Class A",
+     "Class B",
+     "Class K",
+     "Class C"
+    ],
+    "key": 2,
+    "rationale": "Class K extinguishers are formulated for the high-temperature cooking oils in commercial kitchens, cooling and sealing the fuel in a way ABC dry chemical cannot sustain. Fryer fires are exactly the hazard this class was created for, and finding only an ABC unit at the cook line is a standard citation.",
+    "citation": "2021 IFC §906.4.2 (Class K for deep fat fryers)"
+   },
+   {
+    "stem": "For a light (low) hazard occupancy, the maximum travel distance to a Class A portable fire extinguisher is:",
+    "choices": [
+     "75 feet",
+     "50 feet",
+     "30 feet",
+     "100 feet"
+    ],
+    "key": 0,
+    "rationale": "Seventy-five feet is the Class A travel-distance ceiling in the distribution table — measured along the actual path of travel, not in a straight line through walls. The 50-foot figure belongs to other classes of hazard, which is how this distinction gets tested.",
+    "citation": "2021 IFC Table 906.3(1)"
+   },
+   {
+    "stem": "A tenant shows you a smoke alarm that chirps despite a new battery, and its date stamp shows it was manufactured eleven years ago. The correct guidance is:",
+    "choices": [
+     "Keep replacing the battery every year on the usual schedule — smoke alarms do not expire, and a chirp that survives a battery change is only a mounting or contact issue to be cleaned",
+     "Replace the alarm — smoke alarms are retired per the manufacturer's instructions, commonly ten years from manufacture, because sensing chambers degrade with age",
+     "Move the chirping alarm into a bathroom, where the humidity from showers will clear the chirp, and leave it there in service protecting the hallway from its new location",
+     "Disable the chirp by removing the alarm from its bracket and storing it in a drawer until it can be tested properly at next year's annual inspection of the unit"
+    ],
+    "key": 1,
+    "rationale": "An aged alarm can pass a button test — which checks the sounder, not the sensor — and still fail in a real fire. Age-based replacement is the manufacturer's rule carried into inspection practice; the pinpoint edition language is left at family level for the accuracy pass.",
+    "citation": "2021 IFC §907.10 (smoke alarm maintenance)"
+   },
+   {
+    "stem": "A flammable liquid with a flash point below 73°F (22.8°C) and a boiling point below 100°F (38°C) is classified as:",
+    "choices": [
+     "Class IB",
+     "Class IC",
+     "Class IA",
+     "Class II"
+    ],
+    "key": 2,
+    "rationale": "The Class I subdivisions separate on boiling point: IA liquids both flash below 73°F and boil below 100°F, making them the most volatile common liquids (gasoline-range behavior). IB and IC keep the low flash point but boil higher, and Class II does not flash until 100°F.",
+    "citation": "2021 IFC §202 (definition: flammable liquid classes)"
+   },
+   {
+    "stem": "The maximum allowable quantity (MAQ) concept in hazardous materials regulation means that:",
+    "choices": [
+     "Each material has a per-control-area quantity threshold; storage or use beyond that threshold triggers the code's higher level of regulation, including Group H classification where applicable",
+     "A facility may store any quantity of any regulated material it chooses once it has bought a single hazardous materials permit covering every material on the site, since the permit itself is the control the code relies on",
+     "Quantities stored below the threshold are wholly unregulated for every material in every circumstance, whatever the material or the occupancy, so an inspector finding small quantities has nothing to examine or cite",
+     "The threshold for each material is set by the facility's own safety officer, who adjusts it to the operation's needs and documents it in the facility's internal safety plan"
+    ],
+    "key": 0,
+    "rationale": "MAQs are the code's volume dial: below the threshold, general provisions govern; above it, the material drives the occupancy and its construction, separation, and protection requirements. The thresholds are the code's numbers, not the occupant's choice.",
+    "citation": "2021 IFC §5003.1.1, Tables 5003.1.1(1)–(4) (MAQ per control area)"
+   },
+   {
+    "stem": "An inspector finds drums of oxidizer stored in direct contact with drums of flammable liquid in a general storage room. Even if every quantity is small, the core violation is:",
+    "choices": [
+     "Oxidizers must always be stored on the left side of a storage room — flammable liquids on the right — so that responders entering the room can read its arrangement from the door",
+     "Drums of different materials must be painted different colors and stenciled, so the contents of each drum can be identified at a glance during an emergency",
+     "No violation exists while total quantities stay below the maximum allowable quantity",
+     "Incompatible materials must be segregated or separated as the code requires — materials that can react dangerously with each other may not share unseparated storage"
+    ],
+    "key": 3,
+    "rationale": "Quantities govern how much regulation applies; compatibility governs whether materials may sit together at all. An oxidizer feeding a flammable-liquid fire is a reaction waiting for a leak, and color coding or room position is not separation.",
+    "citation": "2021 IFC §5003.9.8 (separation of incompatible materials)"
+   },
+   {
+    "stem": "Compressed gas cylinders are stored upright in a warehouse corner, several standing free with nothing restraining them. The requirement being violated is that cylinders must be:",
+    "choices": [
+     "Secured against falling — nested, chained, strapped, or otherwise restrained in an approved manner whenever they are stored or in use and not connected to a system",
+     "Lying flat on the warehouse floor so that they cannot fall over — racked in long rows, their valves all facing the same direction — so an inspector can walk the rows and check them",
+     "Stored with their valve protection caps removed and hung on hooks beside them, so that any cylinder in the rack can be connected to a system quickly in an emergency",
+     "Kept at least one inch apart from each other at all times while stored, with the one-inch gap verified between every pair of cylinders standing in the storage area"
+    ],
+    "key": 0,
+    "rationale": "A falling cylinder breaks at its weakest point — the valve — and becomes a rocket. Securing is required for stored and in-service cylinders alike, and laying cylinders flat is its own storage violation for most gases, not a solution.",
+    "citation": "2021 IFC §5303.5.3 (securing compressed gas containers, cylinders and tanks)"
+   },
+   {
+    "stem": "Whether a consumer aerosol product is regulated as a Level 1, Level 2, or Level 3 aerosol is determined by:",
+    "choices": [
+     "The size of the can alone — its net weight of product and propellant together, read from the fill statement printed on the can's label by the manufacturer",
+     "The color band printed on the product's label, which the manufacturer assigns by product family and by the market the product is sold into",
+     "The chemical heat of combustion of the product's contents — the total energy the product can release — which sets its fire behavior and therefore its storage protection requirements",
+     "Whether the product is manufactured, labeled, and sold for home consumer use or for commercial and institutional use, as shown by the directions panel and the size of the container it is sold in"
+    ],
+    "key": 2,
+    "rationale": "Aerosol levels are an energy classification: the propellant and contents together determine how the can behaves in a fire and how much protection its storage needs. Can size and marketing channel say nothing about that behavior.",
+    "citation": "2021 IFC §5103.1, Table 5103.1 (aerosol classification)"
+   },
+   {
+    "stem": "A furniture refinishing shop sprays flammable finishes with a spray gun in an open corner of the work floor. The governing requirement is that spraying flammable or combustible liquids must be conducted:",
+    "choices": [
+     "Inside an approved spray room or spray booth with the required ventilation, ignition-source control, and fire protection — open-area spraying of flammable finishes is not permitted",
+     "Anywhere in the shop where the floor is concrete and the walls are masonry — a wholly noncombustible room — since that construction removes the fire hazard that spraying flammable finishes creates",
+     "Only after the building's other occupants have gone home for the day and the shop's own doors are closed, so the vapor exposure is limited to the refinishing shop's employees",
+     "Outdoors only, on a paved area behind the shop, regardless of the weather on the day, the wind, or the exposures and property lines surrounding the outdoor spraying location"
+    ],
+    "key": 0,
+    "rationale": "Spray application atomizes the fuel and spreads its vapor through exactly the air the ignition sources occupy; the booth exists to contain both. A concrete floor addresses none of that, and moving the same operation outdoors by habit is not the approved substitute the code describes.",
+    "citation": "2021 IFC §2404.2 (location of spray-finishing operations)"
+   },
+   {
+    "stem": "Manual fire alarm boxes (pull stations) must be mounted so the operable part is between ______ above the finished floor.",
+    "choices": [
+     "24 and 36 inches",
+     "54 and 60 inches",
+     "42 and 48 inches",
+     "Any height, provided the station is red"
+    ],
+    "key": 2,
+    "rationale": "The 42-to-48-inch band puts the station within reach of standing adults and wheelchair users alike, at a consistent height people can find by expectation in smoke. A station mounted at chest-of-a-tall-man height fails the accessibility purpose of the rule.",
+    "citation": "2021 IFC §907.4.2.2"
+   },
+   {
+    "stem": "A maintenance shop keeps its flammable and combustible liquids in a listed flammable-liquids storage cabinet. Among the cabinet rules the inspector verifies is that:",
+    "choices": [
+     "A cabinet may hold unlimited quantities of flammable and combustible liquids (any amount that fits on its shelves) provided it is made of steel of the required gauge and its doors close properly",
+     "The quantity stored in a single cabinet is limited (not more than 120 gallons combined total), the cabinet is listed and labeled, and its doors are kept closed",
+     "Cabinet doors should be propped open during all work hours so that the cabinet's interior is ventilated, heat cannot build up inside it, and its contents are easy for the staff to reach",
+     "Cabinets of this listed type are required only in occupancies classified Group H, where flammable liquids in quantity are a defining hazard of the occupancy itself"
+    ],
+    "key": 1,
+    "rationale": "The cabinet buys time, not unlimited storage: its listed construction, its closed self-latching doors, and its quantity ceiling are what make the protection real. Propping the doors converts the cabinet into an open shelf with better paint.",
+    "citation": "2021 IFC §5704.3.2"
+   },
+   {
+    "stem": "A notice of violation must be served on the responsible party. Where personal service on that party cannot be accomplished, the fire code provides that service may be completed by:",
+    "choices": [
+     "Delivering the notice to the property's tenants instead of the responsible party",
+     "Posting the notice at the property and giving it to the local newspaper for publication",
+     "Delivering the notice to the fire code official's supervisor, at the department's headquarters office, for safekeeping until the party returns",
+     "Mailing the notice to the responsible party's last known address and posting a copy in a conspicuous place on the property"
+    ],
+    "key": 3,
+    "rationale": "Section 112.3.1 supplies the fallback when personal service fails: mailing to the responsible party's last known address together with posting a copy in a conspicuous place on the affected property completes service, so an unreachable party cannot stall enforcement by avoiding the inspector.",
+    "citation": "2021 IFC §112.3.1 (service of notices — posting and mailing)"
+   },
+   {
+    "stem": "An inspector arrives to find framing and sprinkler piping being installed in direct violation of the approved plans, and the work is continuing. Chapter 1 of the fire code arms the fire code official in this situation with the authority to:",
+    "choices": [
+     "Confiscate the contractor's tools until the violation is corrected",
+     "Order all work on the project stopped by issuing a stop work order, which remains in effect until the violation is corrected and the official authorizes the work to proceed",
+     "Fine the contractor on the spot in an amount the inspector sets",
+     "Revoke the building's certificate of occupancy, for the whole building, every tenant space included, permanently, with no path to reinstatement whatever corrections are later made"
+    ],
+    "key": 1,
+    "rationale": "The stop work order is Chapter 1's tool for work proceeding contrary to the code or in an unsafe manner: the official orders the work stopped, and it stays stopped until the violation is corrected and proceeding is authorized — the remedy targets the work, not the workers' property or an on-the-spot fine.",
+    "citation": "2021 IFC §113 (stop work orders)"
+   },
+   {
+    "stem": "After an evacuation, a building is placarded as unsafe and ordered to remain vacant. A week later the inspector finds the placard torn down and a tenant moved back in. Under Chapter 1, the placard on an unsafe structure:",
+    "choices": [
+     "Is the fire code official's notice that the structure is unsafe, and it must remain posted until the official removes it; the structure must not be reoccupied while it stands",
+     "Is a courtesy warning, printed on light stock and carrying no legal force, that occupants may disregard once repairs are scheduled, whether or not the repairs are ever actually begun or made",
+     "Binds only the owner, so a tenant who reoccupies is not in violation",
+     "Expires automatically 30 days after it is posted"
+    ],
+    "key": 0,
+    "rationale": "The unsafe-structure placard is the official's posted notice, not a suggestion: it remains in place until the fire code official removes it, the structure stays vacant while it stands, and removing the placard or reoccupying on one's own authority defeats the order the placard carries.",
+    "citation": "2021 IFC §114 (unsafe structures and equipment — placarding)"
+   },
+   {
+    "stem": "An owner received a notice of violation, was rechecked after the correction date, and still has not corrected the cited conditions or obtained more time. Chapter 1 treats continued failure to comply as:",
+    "choices": [
+     "A closed matter once the first correction date passes without correction",
+     "A violation the jurisdiction must restart from the beginning with a brand-new first notice and a fresh correction period",
+     "An offense subject to the code's penalties, with each day the violation continues constituting a separate offense",
+     "Grounds to forgive the violation if the owner promises eventual compliance"
+    ],
+    "key": 2,
+    "rationale": "Chapter 1's penalty provision keeps the pressure on an uncorrected violation: failure to comply exposes the responsible party to the jurisdiction's penalties, and the violation is a separate offense for each day it continues — it does not expire, restart, or wash out on a promise.",
+    "citation": "2021 IFC §112.4 (failure to comply — penalties)"
+   },
+   {
+    "stem": "During a final inspection, the fire code official finds that a permit was obtained by misstating the occupancy the space would actually be used for. Chapter 1 gives the fire code official the authority in this situation to:",
+    "choices": [
+     "Do nothing, because an issued permit can never be taken back",
+     "Revoke the permit, because it was issued in error or on the basis of incorrect information",
+     "Transfer the permit to the occupancy that was actually built",
+     "Extend the permit year after year until the stated occupancy matches the real one, however long that takes"
+    ],
+    "key": 1,
+    "rationale": "Permits rest on the information they were issued from: a permit issued in error, or based on incorrect, inaccurate, or incomplete information, may be revoked by the fire code official — the permit does not become untouchable merely because it was issued.",
+    "citation": "2021 IFC §105.3 (permit revocation — permits issued in error or on incorrect information)"
+   },
+   {
+    "stem": "An owner asks to keep a historic storefront feature that cannot literally meet a prescriptive requirement of the fire code, offering a documented alternative that maintains the code's level of protection. The Chapter 1 door the fire code official may use is:",
+    "choices": [
+     "An unwritten variance the official grants informally, with nothing placed in the record",
+     "A permanent exemption from that section of the code, in all its applications and to every requirement the section contains, for all historic buildings, designated or not, in the district, now and in the future, with no showing required in any individual case",
+     "A referral of the request to the board of appeals, which is the only body that can consider it",
+     "A modification, granted where the special individual reason makes strict letter compliance impractical and the modification is in compliance with the intent and purpose of the code and does not lessen health, life, and fire safety"
+    ],
+    "key": 3,
+    "rationale": "The modification is the official's documented relief valve for the individual hard case: where a special reason makes strict compliance impractical, the official may modify the requirement — but only where the intent and purpose of the code is still met and health, life, and fire safety are not lessened, and the decision belongs in the record.",
+    "citation": "2021 IFC §104.10 (modifications)"
+   },
+   {
+    "stem": "A facility's hazardous materials management plan (HMMP) is best described as:",
+    "choices": [
+     "A permit the fire department issues to itself for inspecting the facility",
+     "The same document, filed with the original and carrying no content of its own beyond the inventory's own entries as the hazardous materials inventory statement, listing the same materials in the same quantities and locations, and kept with the same currency, under a second name, differing from the original in its title alone and in nothing else it contains",
+     "The facility's own plan for how its hazardous materials are handled — covering such matters as storage arrangements, monitoring, training, and emergency response — which the facility prepares and keeps available to the fire code official",
+     "A state-issued license authorizing the facility to manufacture hazardous materials"
+    ],
+    "key": 2,
+    "rationale": "The HMMP is the facility's management document: it lays out how the facility handles its hazardous materials — storage, monitoring, personnel training, and emergency arrangements — and is kept current and available to the fire code official. It is distinct from the inventory statement, which lists the materials themselves.",
+    "citation": "2021 IFC §5001.5 (hazardous materials management plan — HMMP)"
+   },
+   {
+    "stem": "Approved cabinets used for storing flammable liquids are limited in capacity, are constructed to limit internal fire spread, and must be kept with their self-closing doors shut. The cabinet rule most often missed in the field is that the cabinet is:",
+    "choices": [
+     "An approved container arrangement for limited quantities — not a storage room — and quantities beyond the cabinet and control-area limits still bring the room's construction requirements into play",
+     "A substitute for the room's required sprinkler protection",
+     "Rated to be placed anywhere, including inside an exit enclosure",
+     "Permitted to hold unlimited quantities of flammable liquids, in containers of every size the cabinet will physically take, so long as the liquids are in closed containers whether those containers are the original shipping containers or ones filled on the premises"
+    ],
+    "key": 0,
+    "rationale": "A storage cabinet buys a compliant way to keep limited quantities at hand; it does not convert the space into a storage room or waive the quantity framework — once amounts pass the cabinet and control-area limits, the room itself must meet the storage-room requirements.",
+    "citation": "2021 IFC §5704.3.4 (flammable liquids — storage cabinets)"
+   },
+   {
+    "stem": "At a facility with bulk LP-gas storage, the inspector's siting check focuses on the containers' placement relative to:",
+    "choices": [
+     "The property's front entrance, so deliveries are convenient",
+     "The prevailing wind direction across the site, in every season and at every hour, alone, with no other placement factor — separation, exposure, or access — weighed at any point in the siting of the containers",
+     "The location of the facility's dumpster enclosure",
+     "Buildings, adjoining property that can be built upon, and public ways — the separations that keep a container fire or release from becoming the neighbors' emergency"
+    ],
+    "key": 3,
+    "rationale": "LP-gas container siting is a separation discipline: the distances to buildings, buildable adjoining property, and public ways are what keep a leak or container fire at the container instead of involving exposures — convenience of delivery is not a siting criterion.",
+    "citation": "2021 IFC Ch. 61 (LP-gas — container siting and separation)"
+   },
+   {
+    "stem": "Dispensing of flammable liquids into a vehicle at a repair garage is taking place from a portable tank carried in the back of a pickup. The controlling principle for dispensing operations is that flammable liquids are dispensed:",
+    "choices": [
+     "Anywhere on the premises, inside or out, at any hour of the operation and by any employee, provided a fire extinguisher is somewhere in the building, or anywhere on the grounds",
+     "Freely by gravity from any container the owner provides",
+     "Only with approved dispensing devices and equipment, in approved locations, with the transfer controlled against spills, static, and ignition sources",
+     "Only outdoors, and never under any roof"
+    ],
+    "key": 2,
+    "rationale": "Dispensing is a controlled transfer, not a pour: approved devices, approved locations, and control of the spill, static, and ignition hazards that a transfer creates are the conditions that make dispensing a permitted operation rather than an open handling of flammable liquid wherever it happens.",
+    "citation": "2021 IFC §5705 (flammable and combustible liquids — dispensing)"
+   },
+   {
+    "stem": "An inspector reviewing a new atmospheric tank installation for flammable liquids verifies that the tank is installed:",
+    "choices": [
+     "With its normal vent blocked when the tank is used for waste oil",
+     "With no venting at all, since a sealed tank cannot leak vapor",
+     "Resting directly on grade, on bare soil or gravel, with no foundation of any kind under the tank, to keep it as low as possible, and as close to the ground as it can sit",
+     "As a listed or approved tank, on suitable foundations, with normal and emergency venting and the required overfill and spill protection in place"
+    ],
+    "key": 3,
+    "rationale": "An atmospheric tank installation is a package: the listed tank, its foundation, normal venting for breathing and filling, emergency relief venting for fire exposure, and overfill and spill protection are all part of what makes the installation compliant — venting is never an optional extra to be blocked or omitted.",
+    "citation": "2021 IFC §5704.2 (flammable and combustible liquids — tank storage)"
+   },
+   {
+    "stem": "A fabrication shop's hot work program is reviewed. Beyond the welder's own precautions at the point of work, the program-level duty the fire code places on the facility is that hot work is conducted:",
+    "choices": [
+     "Under an approved hot work program — with a designated person responsible for authorizing hot work in permitted areas and seeing the program's conditions carried out",
+     "Only by the facility's own employees, never by outside contractors, whether brought in for shutdowns, repairs, or construction, and even when those contractors run their own hot work programs at their home shops",
+     "Without any permit where the building is sprinklered",
+     "Only during the hours the fire department is notified the work will occur"
+    ],
+    "key": 0,
+    "rationale": "The code regulates hot work as a program, not just a task: a designated responsible person authorizes where and when hot work happens and owns the program's conditions — the fire watch and the 35-foot clearing at the point of work operate inside that authorization structure.",
+    "citation": "2021 IFC §3501.3 (hot work program — responsible person)"
+   },
+   {
+    "stem": "A supply store proposes storing consumer fireworks for seasonal retail sale. Before the stock arrives, the inspector verifies that the operation is covered by:",
+    "choices": [
+     "The store's ordinary business license alone, renewed each year at city hall, since consumer fireworks are a retail commodity like any other seasonal merchandise on its shelves",
+     "A construction permit for a new fireworks building, which every fireworks sale requires",
+     "An operational permit for the fireworks storage and retail sale, with the storage kept within the chapter's limits for quantities, arrangement, and protection",
+     "No approval of any kind, because the fire code does not reach retail fireworks"
+    ],
+    "key": 2,
+    "rationale": "Fireworks retail is a permitted regulated operation: the operational permit, and the chapter's quantity, arrangement, and protection limits for the storage and sale, are what separate a lawful seasonal display stock from an unpermitted explosives store inside a mercantile occupancy.",
+    "citation": "2021 IFC Ch. 56 (fireworks — storage and retail sale permits)"
+   },
+   {
+    "stem": "A plant stores cryogenic argon in bulk. The inspector recognizes the cryogenic chapter's provisions are engaged not by the gas's toxicity, but because a cryogenic fluid is defined by:",
+    "choices": [
+     "Its ability and tendency to corrode the container that holds it, attacking the metal at every wetted surface — walls, seams, and fittings — until the container weakens and eventually fails in service",
+     "Its storage in cylinders rather than in tanks",
+     "Its flammability when mixed with air",
+     "Its extremely low temperature — a boiling point far below ordinary ambient temperature — which drives the chapter's requirements for containers, venting, and exposure protection"
+    ],
+    "key": 3,
+    "rationale": "Cryogenics is a temperature regime before it is a chemistry list: fluids boiling far below ambient temperature bring container, venting, embrittlement, and pressure-relief concerns whatever the gas, and the chapter's provisions attach on that basis — the asphyxiation hazard of an inert release is a separate, additional check.",
+    "citation": "2021 IFC Ch. 55 (cryogenic fluids — general requirements)"
+   },
+   {
+    "stem": "A solvent is offered for classification as a flammable liquid on the strength of a flash point reported by its manufacturer. Before the classification can rest on that number, the fire code requires the flash point to be:",
+    "choices": [
+     "Determined by the test methods the code specifies for flash point — the closed-cup methods named in the definition — because open-cup and closed-cup measurements of the same liquid differ",
+     "Determined by an open-cup test method, because the code accepts whichever standard method produced the reported number",
+     "Accepted as reported, without question or further inquiry, on the manufacturer's safety data sheet, in whatever form the number was produced, because the code requires no particular test method behind the number",
+     "Unclassified, because flash point alone never classifies a liquid"
+    ],
+    "key": 0,
+    "rationale": "A flash point is a method-defined number: the code’s liquid classification rests on flash points determined by the specified closed-cup test methods, and an open-cup figure for the same liquid reads higher — so a classification is only as sound as the method behind the number offered for it.",
+    "citation": "2021 IFC §202 (flammable liquid definitions — flash point determined by specified test methods)"
+   },
+   {
+    "stem": "A warehouse stores drums of an oxidizer. The feature that makes an oxidizer a distinct regulated class is that it:",
+    "choices": [
+     "Burns with a visible flame of its own in all conditions",
+     "Yields oxygen or otherwise promotes combustion, so it can make other materials burn more readily or more fiercely — which is why its storage is controlled for separation from combustibles and incompatible materials",
+     "Is regulated only when stored in quantities over one ton",
+     "Presents to inspectors and occupants alike only a health hazard — to the skin, the eyes, and the lungs of the people handling it — and never a fire hazard of any kind, in any quantity, in any occupancy, under any storage arrangement the facility uses"
+    ],
+    "key": 1,
+    "rationale": "An oxidizer's danger is what it does to other materials' fires: by yielding oxygen or otherwise supporting combustion, it intensifies burning — so the control instinct is separation from combustibles and incompatibles, the same compatibility logic the mixed-storage provisions apply.",
+    "citation": "2021 IFC §202 (oxidizer definition) and Ch. 63 (oxidizers)"
+   },
+   {
+    "stem": "A shopping center's private fire hydrants have not been serviced in years, and one is buried behind landscaping. Responsibility for their condition rests with:",
+    "choices": [
+     "Private hydrants are maintained by the water utility by definition",
+     "The property owner maintains private hydrants — access, service, and periodic flow testing — because responding crews will rely on them as planned water supply",
+     "Private hydrants need no testing, no servicing, and no maintenance of any kind,; they are decorative versions of public ones, installed for appearance and insurance credit only",
+     "Maintenance is required only after a hydrant fails at a fire"
+    ],
+    "key": 1,
+    "rationale": "A private hydrant is the owner's fire protection equipment with a public consequence: the owner maintains it — kept accessible, serviced, flow-tested on the code's cycle, and identified (commonly by its color/marking convention as a private hydrant) — because the engine company that drafts from it at 3 a.m. inherits whatever condition the owner's maintenance left. A dead private hydrant on the pre-plan is a water-supply lie.",
+    "citation": "2021 IFC §507 (private fire hydrants — maintenance, testing, and marking)"
+   },
+   {
+    "stem": "A hot work program's fire watch requirement under the IFC is:",
+    "choices": [
+     "The fire watch may leave when the welding stops",
+     "A fire watch is required only for cutting, torch work, brazing, and other spark-producing operations of every kind, never for welding or grinding taking place anywhere in the building",
+     "The fire watch is the welder, watching their own work",
+     "The fire watch is maintained during hot work and for at least 30 minutes after it ends, because smoldering ignition typically declares itself after the work stops"
+    ],
+    "key": 3,
+    "rationale": "Hot work fires characteristically start after the torch stops — smoldering material ignited by slag declares itself late. The fire watch therefore covers the work itself and continues at least 30 minutes after operations end, with the watcher equipped to extinguish and assigned to nothing that takes their eyes off the area.",
+    "citation": "2021 IFC Ch. 35 (hot work — fire watch during and after operations)"
+   },
+   {
+    "stem": "A food-processing plant uses liquid nitrogen, a cryogenic fluid, inside an enclosed room. The life-safety hazard the inspector should be most alert to from a nitrogen leak in that room is:",
+    "choices": [
+     "Nitrogen is highly flammable in liquid and vapor form alike, and can ignite from a static spark or any other small ignition source",
+     "Oxygen displacement — the expanding gas can push breathable oxygen below safe levels with no odor or other warning",
+     "Nitrogen corrodes sprinkler piping on contact",
+     "Nitrogen vapor disables fire alarm devices wherever it spreads"
+    ],
+    "key": 1,
+    "rationale": "Cryogenic liquids expand enormously when they vaporize, and an inert gas like nitrogen simply dilutes the room's air. Occupants get no smell, color, or irritation warning before oxygen falls below safe levels, which is why indoor cryogenic use draws asphyxiation controls such as ventilation and oxygen monitoring.",
+    "citation": "2021 IFC Ch. 55 (cryogenic fluids)"
    }
   ],
-  "devOnly": false
+  "devOnly": false,
+  "topUp": {
+   "pool": 50,
+   "added": 50
+  }
  },
  {
   "id": "FO1-M1-L01",
@@ -1150,9 +1971,649 @@ export const PACK_LESSONS: PackLesson[] = [
     "key": 1,
     "rationale": "A front B left C back D right.",
     "citation": "UNVERIFIED"
+   },
+   {
+    "stem": "Under the principle of unity of command, each firefighter:",
+    "choices": [
+     "Reports to and receives assignments from one designated supervisor",
+     "Reports directly to the incident commander at all times, bypassing the company officer",
+     "May take assignments from any officer on the fireground",
+     "Chooses assignments based on seniority"
+    ],
+    "key": 0,
+    "rationale": "Unity of command means one boss: each person reports to a single supervisor, which keeps assignments, accountability, and communications from colliding. A firefighter who takes tasks from several officers creates freelancing and breaks the accountability chain.",
+    "citation": "NFPA 1010 §6.1/§6.2 (general requirements; organization)"
+   },
+   {
+    "stem": "The recommended span of control for a supervisor at an emergency incident is:",
+    "choices": [
+     "Unlimited, provided radios are available",
+     "One to two firefighters",
+     "Ten to fifteen people, which is manageable when the crew is experienced",
+     "Three to seven people, with five considered optimal"
+    ],
+    "key": 3,
+    "rationale": "Incident management doctrine sets span of control at three to seven subordinates, five being the working optimum. Beyond that, a supervisor cannot track locations, assignments, and air status — which is how firefighters get lost in the system.",
+    "citation": "NFPA 1010 §6.1 (incident management system fundamentals)"
+   },
+   {
+    "stem": "A firefighter working inside a structure becomes disoriented and low on air. The correct radio transmission is to:",
+    "choices": [
+     "Activate the PASS device and stop communicating",
+     "Leave the building first and report in person at the command post, conserving the radio channel for command traffic",
+     "Transmit a \"mayday,\" then give location, unit, name, assignment/air status, and what is needed",
+     "Wait quietly to conserve air until the company officer calls"
+    ],
+    "key": 2,
+    "rationale": "A mayday is declared the moment a firefighter is in trouble — trapped, lost, injured, or low on air with no clear exit. The follow-up information (who, where, assignment, air, needs) is what lets rapid intervention crews go straight to the right place. Silence is the one choice that guarantees a slower rescue.",
+    "citation": "NFPA 1010 §6.2 (emergency communications)"
+   },
+   {
+    "stem": "A personnel accountability system at a working fire exists primarily so that:",
+    "choices": [
+     "Mutual-aid companies can be billed accurately for their time on scene, which is why every company checks in on arrival at the fire that day",
+     "The incident commander knows who is on scene, where they are assigned, and can verify everyone is out when conditions change",
+     "Apparatus inventories can be completed",
+     "Overtime hours can be calculated after the incident"
+    ],
+    "key": 1,
+    "rationale": "Accountability is a survival system: tags, passports, or electronic tracking tell command who is inside and where, and a personnel accountability report (PAR) confirms every crew is accounted for before or after a strategy change, evacuation order, or mayday. Firefighters stay in the system — checking in, staying with their crew, and never freelancing.",
+    "citation": "NFPA 1010 §6.1/§6.3 (accountability and scene safety)"
+   },
+   {
+    "stem": "Before the apparatus responds to an alarm, every rider must be:",
+    "choices": [
+     "Seated and belted in an approved riding position",
+     "Standing on the tailboard holding the handrail",
+     "Dressed in full PPE, which substitutes for a seat belt",
+     "In position only if the response is emergent"
+    ],
+    "key": 0,
+    "rationale": "Riding seated and belted is a hard rule, not a preference: most firefighter injuries and deaths in transit come from apparatus crashes and ejections, and no call — emergent or not — justifies an unbelted rider. PPE protects at the scene; the seat belt protects on the way.",
+    "citation": "NFPA 1010 §6.1 (response safety)"
+   },
+   {
+    "stem": "Department radio policy requires \"clear text\" (plain language) instead of ten-codes on the fireground primarily because:",
+    "choices": [
+     "Ten-codes are prohibited by federal radio law",
+     "Plain language is understood across agencies at mutual-aid incidents, where ten-code meanings differ from department to department",
+     "Radios transmit words more clearly than numbers, and a spoken word is harder to mishear than a spoken number on a noisy fireground channel",
+     "Clear text allows firefighters to talk faster"
+    ],
+    "key": 1,
+    "rationale": "A \"10-50\" or \"signal 9\" means different things in different jurisdictions; at a mutual-aid or multi-agency incident, a code that means one thing to the sender and another to the receiver is a safety hazard, not a shortcut. Plain language — \"working fire,\" \"send a second alarm\" — arrives with the same meaning at every headset, which is why incident management doctrine standardized on it.",
+    "citation": "NFPA 1010 §6.2 (emergency communications — clear text)"
+   },
+   {
+    "stem": "The first-arriving officer's initial radio report should include:",
+    "choices": [
+     "Confirmation of the address, a brief description of the conditions found, the action being taken, and whether command is established",
+     "A complete list of every apparatus responding on the alarm, with the staffing of each company as it leaves its quarters for the scene",
+     "The names of all occupants believed to be inside",
+     "An estimated dollar loss for the incident"
+    ],
+    "key": 0,
+    "rationale": "The initial report paints the picture for everyone still en route: where it is confirmed to be, what is showing (building type, smoke, fire), what the first crew is doing, and who has command. Incoming officers size up, stage, and request resources off those four elements. Occupant names and loss figures belong to later reports and investigations — no one can act on them at minute one.",
+    "citation": "NFPA 1010 §6.2 (emergency communications — arrival reports)"
+   },
+   {
+    "stem": "Declaring \"emergency traffic\" on the radio means:",
+    "choices": [
+     "The channel is being recorded for training",
+     "Only the incident commander may transmit for the rest of the incident, and all companies stay off the channel entirely",
+     "All non-urgent transmissions stop so a priority safety message can be delivered and heard",
+     "All companies must switch to a different tactical channel"
+    ],
+    "key": 2,
+    "rationale": "Emergency traffic is the fireground's right-of-way signal: it clears routine radio chatter so an urgent message — a mayday, an evacuation order, a collapse warning — is not stepped on or missed. Other traffic resumes when the priority message is acknowledged and the channel is released; until then, if it is not urgent, it waits.",
+    "citation": "NFPA 1010 §6.2 (emergency communications — emergency traffic)"
+   },
+   {
+    "stem": "A firefighter who is unclear about an assignment received at a working incident should get clarification by:",
+    "choices": [
+     "Going directly to the incident commander so nothing is lost in relay, even if the officer is busy elsewhere",
+     "Asking the company officer — the immediate supervisor who issued the assignment",
+     "Asking whichever officer happens to be nearest",
+     "Waiting until the assignment becomes obvious from watching other crews"
+    ],
+    "key": 1,
+    "rationale": "The chain of command is the clarification path: the officer who issued the task owns it, knows its intent, and is accountable for the firefighter carrying it out. Bypassing that officer to reach the incident commander (A) breaks the chain the whole system runs on and floods command with crew-level traffic; asking a nearer officer (C) reintroduces the multi-boss problem unity of command exists to prevent.",
+    "citation": "NFPA 1010 §6.1/§6.2 (organization; chain of command)"
+   },
+   {
+    "stem": "Repeating an assignment back to the officer who gave it (\"Engine 2, copy — advancing the line to the second floor\") is a required communication habit because the repeat-back:",
+    "choices": [
+     "Fills radio airtime so no other crew transmits over the assignment, keeping the channel occupied until the work starts",
+     "Is only a courtesy and may be skipped when the fireground is busy",
+     "Transfers responsibility for the assignment to the officer",
+     "Confirms the message was received and understood as intended, and exposes any misunderstanding before crews act on it"
+    ],
+    "key": 3,
+    "rationale": "Radio traffic is heard through noise, masks, and stress; a repeat-back is the error check that proves the words that arrived are the words that were sent. It does not transfer responsibility (C) — the crew still owns the task — and it is never optional filler (A, B): the busier the fireground, the more a garbled assignment costs.",
+    "citation": "NFPA 1010 §6.2 (emergency communications — message acknowledgment)"
+   },
+   {
+    "stem": "The three incident priorities that order every fireground decision, in their correct sequence, are:",
+    "choices": [
+     "Life safety, incident stabilization, then property conservation",
+     "Property conservation, life safety, then incident stabilization",
+     "Incident stabilization, property conservation, then life safety",
+     "Life safety and property conservation equally, then incident stabilization"
+    ],
+    "key": 0,
+    "rationale": "Life safety — of occupants first, then firefighters — outranks everything; stabilization (stopping the incident from growing) comes second; property conservation is a real mission but third, pursued with the resources the first two priorities leave. The bank's salvage item (Q73) teaches property conservation as a mission; this item keys the ordering, which is what decides conflicts when a crew cannot do all three at once.",
+    "citation": "NFPA 1010 §6.1 (incident priorities)"
+   },
+   {
+    "stem": "When command of an incident is transferred to an arriving senior officer, the outgoing commander must first provide:",
+    "choices": [
+     "A written incident action plan before any transfer can occur",
+     "Only the number of apparatus on scene",
+     "A briefing covering current conditions, actions taken and under way, and resources committed and still needed — and the transfer is announced so all companies know who commands",
+     "A verbal transfer only after the incident is fully stabilized, with the written plan to follow when the incident is over and the companies have gone back in service that day or the next"
+    ],
+    "key": 2,
+    "rationale": "Transfer of command is a handoff of a moving incident: without the conditions-actions-needs picture, the incoming commander starts from zero while crews keep working on the old plan. The announcement matters as much as the briefing — companies must know whose orders govern and whose voice declares emergencies on the channel. Transfers happen mid-incident by design (D), and a formal written plan is a larger-incident tool, not the precondition for a working briefing (A).",
+    "citation": "NFPA 1010 §6.1/§6.2 (incident management — transfer of command)"
+   },
+   {
+    "stem": "The fire tetrahedron adds which element to the traditional fire triangle of heat, fuel, and oxygen?",
+    "choices": [
+     "A continuous water supply maintained at the fire for as long as it burns",
+     "Smoke production",
+     "The uninhibited chemical chain reaction",
+     "Carbon dioxide"
+    ],
+    "key": 2,
+    "rationale": "The triangle explains ignition; the tetrahedron explains sustained burning. Interrupting the self-sustaining chemical chain reaction — as dry-chemical and clean-agent extinguishers do — is a fourth way to kill a fire alongside cooling, smothering, and fuel removal.",
+    "citation": "NFPA 1010 §6.3 (fire behavior fundamentals)"
+   },
+   {
+    "stem": "Flashover is best described as:",
+    "choices": [
+     "The ignition of a single piece of furniture by direct flame contact, which then spreads fire to the rest of the room around it in time with the heat",
+     "The moment a window fails and smoke ignites outside the building",
+     "The rapid transition in a compartment when heated surfaces and gases cause all exposed combustible surfaces to ignite nearly simultaneously",
+     "A fire that burns through the roof under its own power"
+    ],
+    "key": 2,
+    "rationale": "In the growth stage, the hot gas layer radiates enough heat downward that everything in the room reaches ignition temperature at once — that near-simultaneous ignition is flashover, and it is unsurvivable in ordinary PPE for more than seconds. Warning signs include rollover (flames dancing in the smoke layer) and rapidly increasing heat pushing firefighters to the floor.",
+    "citation": "NFPA 1010 §6.3 (fire behavior — compartment fire development)"
+   },
+   {
+    "stem": "A fire involving ordinary combustibles such as wood, paper, and cloth is classified as a:",
+    "choices": [
+     "Class A fire",
+     "Class B fire",
+     "Class C fire",
+     "Class K fire"
+    ],
+    "key": 0,
+    "rationale": "The classes sort fuel: A — ordinary combustibles (water works by cooling); B — flammable liquids and gases; C — energized electrical equipment; D — combustible metals; K — cooking oils and fats. Matching agent to class is the first extinguisher decision a firefighter makes.",
+    "citation": "NFPA 1010 §6.3 (fire classification)"
+   },
+   {
+    "stem": "A steel beam heated by a fire in one room transfers heat to an adjoining room by direct contact through the metal. This method of heat transfer is:",
+    "choices": [
+     "Radiation",
+     "Reflection",
+     "Conduction",
+     "Convection"
+    ],
+    "key": 2,
+    "rationale": "Conduction is heat moving through a material by direct contact — beams, pipes, and metal decking carry fire into spaces no flame has touched, which is why overhaul checks the other side of heated steel. Convection moves heat in gases or liquids; radiation travels in waves through space and is the main driver of exposure fires.",
+    "citation": "NFPA 1010 §6.3 (heat transfer)"
+   },
+   {
+    "stem": "A fire is in its incipient (ignition) stage when it is:",
+    "choices": [
+     "Fully developed and extending beyond the room of origin into the rest of the structure and the floors above it",
+     "Spreading from room to room through void spaces",
+     "Ventilation-limited and producing heavy black smoke",
+     "Still small and limited to the material first ignited, with near-normal oxygen levels and little heat buildup"
+    ],
+    "key": 3,
+    "rationale": "The incipient stage is the fire's first minutes: the fuel package just ignited, the room's oxygen is essentially untouched, and temperatures outside the immediate flame are close to ambient. This is the only stage at which a portable extinguisher and one firefighter are a realistic answer — once growth begins, the timeline belongs to handlines and crews.",
+    "citation": "NFPA 1010 §6.3 (fire behavior — stages of fire development)"
+   },
+   {
+    "stem": "\"Rollover\" during a compartment fire refers to:",
+    "choices": [
+     "Flames rolling across the ceiling within the hot gas layer — a warning sign that flashover may be near",
+     "Fire burning down through the floor into the level below, weakening the floor as it goes underfoot in the room",
+     "Smoke banking all the way down to the floor",
+     "A hose stream pushing fire into the adjoining room"
+    ],
+    "key": 0,
+    "rationale": "As the hot gas layer heats, unburned fuel gases in it begin to ignite in waves and fingers of flame that roll across the ceiling — rollover (flameover). It is the fire announcing that the layer is at ignition temperature: flashover can follow in seconds, and crews seeing rollover cool the layer with short stream pulses, improve their position, or get out. It is a gas-layer event, not a floor failure (B), a smoke condition (C), or a stream effect (D).",
+    "citation": "NFPA 1010 §6.3 (fire behavior — compartment fire development)"
+   },
+   {
+    "stem": "Pyrolysis is best defined as:",
+    "choices": [
+     "The visible flame produced when gases burn",
+     "The chemical decomposition of a fuel by heat, releasing the combustible gases that actually burn",
+     "The transfer of heat through moving air currents",
+     "The temperature at which a fuel ignites with no pilot flame — the point where heat alone sets it off"
+    ],
+    "key": 1,
+    "rationale": "Solid fuels do not burn as solids — heat first has to pyrolyze them, breaking them down into gases, and it is those gases that flame. That is why cooling the fuel surface stops a fire at its source: stop pyrolysis and you stop gas production. Option D describes autoignition temperature; option C is convection; option A is the flame itself, the end of the process rather than the decomposition that feeds it.",
+    "citation": "NFPA 1010 §6.3 (fire behavior fundamentals — pyrolysis)"
+   },
+   {
+    "stem": "The neutral plane inside a burning compartment is:",
+    "choices": [
+     "The layer of cool smoke resting at the ceiling",
+     "The point where the fire started",
+     "The boundary between the hot, rising gas layer above and the cooler air below — and a neutral plane that drops lower means conditions are worsening",
+     "The height at which sprinklers are expected to activate — the plane sits just below the ceiling, where the sprinkler heads are mounted in the room on fire"
+    ],
+    "key": 2,
+    "rationale": "At a doorway or vent, hot gases leave above the neutral plane while fresh air enters below it. Firefighters read it constantly: a high neutral plane with a thin smoke layer means a manageable fire; a neutral plane sinking toward the floor means the compartment is filling with heat and fuel-rich gas and tenability is disappearing. It is a working gauge, read at every opening.",
+    "citation": "NFPA 1010 §6.3 (fire behavior — smoke and gas movement)"
+   },
+   {
+    "stem": "Heat transfer by the movement of heated gases or liquids — the mechanism that carries hot fire gases across a ceiling, up a stairwell, and into uninvolved rooms — is:",
+    "choices": [
+     "Convection",
+     "Conduction",
+     "Radiation",
+     "Reflection"
+    ],
+    "key": 0,
+    "rationale": "Convection is heat riding a moving fluid: buoyant hot gases rise, spread at the ceiling, and bank down or travel shafts and corridors — which is why fires extend vertically and why stairwells become chimneys. The bank's Q13 keys conduction (contact transfer through solids); this item keys the gas-movement mechanism that drives most structural fire spread and most vent decisions.",
+    "citation": "NFPA 1010 §6.3 (heat transfer — convection)"
+   },
+   {
+    "stem": "The flash point of a flammable liquid is the lowest temperature at which the liquid:",
+    "choices": [
+     "Ignites spontaneously with no ignition source present, the moment it reaches that temperature in air alone on a hot day",
+     "Boils and generates its maximum vapor pressure",
+     "Gives off enough vapor to form an ignitable mixture with air near its surface — ignition still requires a source",
+     "Decomposes chemically into flammable gases"
+    ],
+    "key": 2,
+    "rationale": "Flash point is a vapor-production threshold, not an ignition event: at the flash point the liquid is making ignitable vapor, but a spark or flame must still arrive. Spontaneous ignition with no source (A) is the autoignition temperature — the figure Q16 used as a distractor; here the two definitions are keyed apart, because confusing them misjudges how close a fuel is to burning.",
+    "citation": "NFPA 1010 §6.3 (fire behavior fundamentals — flash point)"
+   },
+   {
+    "stem": "Reading smoke from outside a burning building, the four attributes firefighters assess are volume, velocity (pressure), density, and color. Of these, smoke velocity — how fast and forcefully smoke is pushing from openings — is most useful because it indicates:",
+    "choices": [
+     "The exact room where the fire started — velocity names the room of origin outright, and the first crew can read it from the street before making entry at all",
+     "The rate of heat release inside and helps locate the fire — fast, turbulent smoke under pressure signals a hot, well-involved fire close to that opening",
+     "Whether the occupants have escaped",
+     "The chemical identity of the burning fuel"
+    ],
+    "key": 1,
+    "rationale": "Smoke is the fire's exhaust, and its behavior reports the engine: lazy, wispy smoke suggests an early or distant fire, while dense smoke pumping under pressure means a large heat release is driving it — and the opening nearest the fastest smoke is usually nearest the fire. Velocity cannot name the room (A) or the fuel (D); color and density speak more to fuel and stage, which is why all four attributes are read together rather than any one alone.",
+    "citation": "NFPA 1010 §6.3 (fire behavior — reading smoke)"
+   },
+   {
+    "stem": "A compartment fire enters the decay stage when:",
+    "choices": [
+     "It first ignites a single fuel package",
+     "Rollover begins in the hot gas layer",
+     "It becomes fully developed across the whole compartment, with every exposed surface in the room burning at once and temperatures at their peak for the incident that follows it",
+     "Fuel is substantially consumed or oxygen runs short, so heat release and temperatures fall — though hot fuel and gases can still re-intensify the fire if conditions change"
+    ],
+    "key": 3,
+    "rationale": "Decay is the fire running out of something — fuel or air — and winding down in intensity. It is not \"out\": deep-seated fuel keeps pyrolyzing, and a fresh air supply can push a decaying fire back toward full involvement, which is why decay-stage buildings still get an attack line and a search discipline rather than a victory lap. The bank keys the incipient stage at Q14; this item completes the keyed sequence at the other end of fire development.",
+    "citation": "NFPA 1010 §6.3 (fire behavior — stages of fire development)"
+   },
+   {
+    "stem": "A direct attack applies water:",
+    "choices": [
+     "Into the hot gas layer at the ceiling from outside the room, cooling the gases rather than the fuel itself",
+     "Only from the floor below the fire",
+     "Directly onto the burning fuel to cool it below its ignition temperature",
+     "Onto the roof above the fire room"
+    ],
+    "key": 2,
+    "rationale": "Direct attack is fuel-focused: the stream reaches the seat of the fire and cools the fuel itself, which is the fastest way to stop pyrolysis and gas production. It contrasts with an indirect attack, which steams a sealed, unoccupied compartment from an opening, and a combination attack that uses both — and choosing wrongly (steaming a room with savable victims or searchable space) is the classic error.",
+    "citation": "NFPA 1010 §6.3.10 (fire attack methods)"
+   },
+   {
+    "stem": "A Class K extinguisher extinguishes a commercial cooking-oil fire primarily by:",
+    "choices": [
+     "Saponification — its wet-chemical agent reacts with the hot oil to form a soapy foam blanket that suppresses vapors and prevents re-ignition",
+     "Freezing the oil below its flash point",
+     "Smothering it with carbon dioxide gas",
+     "Blowing the oil out of the appliance with pressure until the fryer is empty and the oil is on the floor around the cooking line in the kitchen"
+    ],
+    "key": 0,
+    "rationale": "Modern cooking oils burn hot enough to re-flash through ordinary agents. The Class K wet chemical cools and chemically converts the oil surface into a sealed, soapy layer — saponification — which is why deep fryers get a K extinguisher within travel distance and why water on a grease fire (violent steam spatter) is a never.",
+    "citation": "NFPA 1010 §6.3 (portable extinguishers — Class K)"
+   },
+   {
+    "stem": "Salvage operations protect property at a fire primarily by:",
+    "choices": [
+     "Delaying ventilation until the investigator arrives, holding the smoke in the building so the scene stays as the fire left it for the investigation that follows it there",
+     "Removing all contents from the building in every case",
+     "Throwing undamaged furniture out of windows to save time",
+     "Covering contents with salvage covers, grouping belongings, removing water, and otherwise limiting damage from water, smoke, and weather after (or during) the fire"
+    ],
+    "key": 3,
+    "rationale": "Property conservation is a core fireground mission, not housekeeping: a well-thrown salvage cover over a family's belongings can save more value in a minute than the attack saved in ten. Water removal, covering roof openings, and protecting evidence areas are all part of returning the premises in the best condition the fire allowed.",
+    "citation": "NFPA 1010 §6.3.14 (salvage and property conservation)"
+   },
+   {
+    "stem": "When a building is equipped with an automatic sprinkler system and a fire department connection (FDC), the first-arriving engine's support role is to:",
+    "choices": [
+     "Connect supply lines to the FDC and charge it to supplement the system's water supply and pressure, per department procedure",
+     "Shut the sprinkler system down to save water",
+     "Ignore the FDC unless the fire reaches the second floor",
+     "Use the FDC as a hydrant to fill the booster tank before stretching any attack line into the building from the street outside"
+    ],
+    "key": 0,
+    "rationale": "A working sprinkler is holding the fire; the engine's job is to make sure it keeps working — FDC charged at proper pressure, someone assigned to the control valve to confirm it is open and stays open. Shutting a sprinkler down before the fire is controlled by handlines trades a working system for hope.",
+    "citation": "NFPA 1010 §6.3 (supporting fire protection systems)"
+   },
+   {
+    "stem": "Modern fire attack teaching, based on UL fire research, holds that an attack crew's entry point and first water at a structure fire are governed by:",
+    "choices": [
+     "Advancing from the unburned side whenever possible, so the hose stream pushes fire, heat, and steam away from unburned areas and occupants",
+     "Applying water on the fire as quickly as possible, and choosing the entry point based on wind, size-up, and a 360° survey of conditions",
+     "Completing ventilation before any water is applied, so the stream does not push fire through the building",
+     "Advancing from the burned side in every case, so the crew never crosses in front of the fire"
+    ],
+    "key": 1,
+    "rationale": "Essentials 8e (Ch. 14, Fire Suppression) retired the unburned-side rule. UL Firefighter Safety Research Institute studies found the old guideline ineffective and detrimental: positioning for an unburned-side advance delayed water while the fire grew, and properly applied water does not push fire through a building the way the old piston theory claimed. The current teaching is to get water on the fire as quickly as possible — an exterior application through an opening can reset conditions ahead of entry — and to choose the entry point from the conditions found: wind, size-up, and the 360° survey. (A) is the superseded guideline itself. (C) makes ventilation a precondition; it is coordinated with attack, never a reason to hold water. (D) swaps one fixed side for another; no entry side is correct in all conditions. Ch. 14 serves NFPA 1010 §6.3.10, the fire-attack JPR.",
+    "citation": "IFSTA Essentials 8e, Ch. 14, p. 696 (Fire Suppression — fire attack)"
+   },
+   {
+    "stem": "At a vehicle fire, the attack crew should approach:",
+    "choices": [
+     "From the side, at roughly a 45-degree angle to the front or rear corners — never standing squarely in front of or behind the vehicle, where pressurized bumper struts, tires, and lift supports can fail and launch",
+     "Directly from the rear, behind the fuel tank",
+     "From downhill and downwind of the vehicle",
+     "Straight at the passenger door on the driver's side"
+    ],
+    "key": 0,
+    "rationale": "A burning car's stored energy points fore and aft: hydraulic bumper struts and hatch lifts can shoot out along the vehicle's axis, and tires blow out sideways through the wheel wells — the corners are the comparatively safe lanes, with the crew also working uphill and upwind of fuel runoff and smoke (the opposite of C). The tank itself is rarely the first failure; the pressurized hardware is.",
+    "citation": "NFPA 1010 §6.3 (vehicle fire attack)"
+   },
+   {
+    "stem": "\"Gas cooling\" — short, controlled pulses of a fog pattern into the hot gas layer overhead, sometimes called penciling — is used during an advance to:",
+    "choices": [
+     "Fill the compartment with steam until the fire suffocates",
+     "Soak the contents so overhaul will be unnecessary",
+     "Push the gas layer out of the building ahead of the crew",
+     "Cool the superheated gases and suspend them safely above the crew without applying so much water that the thermal layering is destroyed and steam is driven down onto the firefighters"
+    ],
+    "key": 3,
+    "rationale": "The layer above the crew is fuel at temperature; cooling it in short bursts keeps it from igniting (rollover, Q15) while the crew moves to the seat of the fire. The dose is the discipline: too much water converts to steam that expands down and around the crew and wrecks the visibility the cooling was meant to protect (the failure A describes as a goal). It manages the layer (contrast C) — it does not move it out or soak the room (B).",
+    "citation": "NFPA 1010 §6.3.10 (fire streams — gas cooling technique)"
+   },
+   {
+    "stem": "While operating at a vehicle crash on a busy roadway, the firefighter's scene-safety priorities include:",
+    "choices": [
+     "Working in the travel lanes facing traffic to stay visible",
+     "Removing the high-visibility vest once the patient is packaged",
+     "Directing traffic personally from the center of the intersection for the whole time the crews are working at the scene of the crash on the roadway",
+     "Apparatus positioned to shield the work area, high-visibility apparel worn, and all personnel working on the protected side of the apparatus"
+    ],
+    "key": 3,
+    "rationale": "Struck-by incidents are a leading killer of responders: traffic incident management discipline — blocking apparatus as a shield, hi-vis on every person outside the cab, working in the protected shadow of the block, and minimizing time exposed to live lanes — is now core Firefighter I content, not an afterthought.",
+    "citation": "NFPA 1010 §6.1/§6.3 (traffic incident management and scene safety)"
+   },
+   {
+    "stem": "For a home safety visit, the correct guidance on carbon monoxide (CO) is:",
+    "choices": [
+     "CO is much lighter than air, so detectors only work at ceiling level",
+     "A standard smoke alarm also detects carbon monoxide",
+     "CO has a distinctive rotten-egg smell that warns occupants",
+     "CO is colorless and odorless, so alarms are needed outside sleeping areas and on every level — and flu-like symptoms that ease when you leave the house are a classic warning sign to get out and call for help"
+    ],
+    "key": 3,
+    "rationale": "CO is the silent partner of every fuel-burning appliance: no color, no odor (the rotten-egg smell in C is the odorant added to natural gas, a different hazard), and symptoms — headache, dizziness, nausea — that families mistake for the flu until the pattern (everyone sick at home, better at work or school) gives it away. Detectors outside bedrooms and on each level, and treating the alarm as a get-out signal rather than a nuisance, are the visit's whole message.",
+    "citation": "Essentials 8e, Book 2 Ch. 7 (fire and life safety education — carbon monoxide); NFPA 72 (2022) (household carbon monoxide alarms)"
+   },
+   {
+    "stem": "The \"Close Before You Doze\" message teaches occupants that sleeping with the bedroom door closed:",
+    "choices": [
+     "Makes no measurable difference to fire or smoke spread",
+     "Is dangerous because it blocks the occupant's escape route",
+     "Dramatically slows heat and smoke, keeping the room behind the door tenable far longer — test fires consistently show a survivable room behind a closed door while the open hallway is unsurvivable",
+     "Matters only in homes without smoke alarms"
+    ],
+    "key": 2,
+    "rationale": "A closed door is a fire barrier a child can operate: it starves the fire of the room's air and blocks the smoke and heat hunting at ceiling level, buying the minutes that alarms and ladders need. It pairs with — never replaces (D) — working smoke alarms, and it costs the prevention visit nothing to teach. The escape concern (B) inverts the evidence: the closed door is what keeps the escape window or the rescue ladder reachable.",
+    "citation": "Essentials 8e, Book 2 Ch. 7 (fire and life safety education — closed-door safety)"
+   },
+   {
+    "stem": "Teaching a homeowner to use a portable fire extinguisher, the firefighter teaches P.A.S.S. — and the conditions for trying at all:",
+    "choices": [
+     "Aim at the top of the flames and empty the extinguisher on any fire, whatever its size, until the extinguisher is empty and the fire is out or the room is fully involved with fire",
+     "Pull, Aim at the middle of the smoke, Squeeze, Sweep — from as close as possible",
+     "Practice on the fire first, Assess the damage, Stand in the doorway, Spray the ceiling",
+     "Pull the pin, Aim at the base of the flames, Squeeze the handles, Sweep side to side — and only on a small, contained fire, with the exit at your back and someone calling 911"
+    ],
+    "key": 3,
+    "rationale": "P.A.S.S. is the mechanics — agent on the base of the fuel, not the flame tops (A, B) — but the judgment around it is the real lesson: extinguisher fires are trash-can fires, fought with a way out behind you and help already called. A fire that has spread beyond its starting object, or a room filling with smoke, is a close-the-door-and-leave fire. Note for the sharp-eyed: this P.A.S.S. (extinguisher technique) is a different item entirely from the PASS device on a firefighter's SCBA.",
+    "citation": "Essentials 8e, Book 2 Ch. 7 (fire and life safety education — portable extinguisher use)"
+   },
+   {
+    "stem": "A home escape plan taught on a safety visit (the EDITH — Exit Drills In The Home — message) must include, as its core elements:",
+    "choices": [
+     "Two ways out of every room, a designated outside meeting place where everyone gathers, and actually practicing the drill — including at night",
+     "A list of valuables to carry out on the way to the door",
+     "Instructions to open windows and wait inside for the fire department, staying by the window to signal the crews on arrival at the house that night",
+     "A plan known only to the adults in the home"
+    ],
+    "key": 0,
+    "rationale": "Escape plans fail on the details nobody rehearsed: the second exit nobody tried to open, the child who doesn't know where to go, the family regrouping in three places while firefighters search for people already out. Two ways out, one meeting place, practiced — the plan that survives is the one legs have already walked, which is why children are drilled participants, not excluded from it (D).",
+    "citation": "Essentials 8e, Book 2 Ch. 7 (fire and life safety education — home escape planning/EDITH)"
+   },
+   {
+    "stem": "\"Stop, drop, and roll\" is taught as the correct response when:",
+    "choices": [
+     "A smoke alarm sounds at night",
+     "A person's clothing catches fire — stop moving, drop to the ground, cover the face, and roll to smother the flames; running feeds the fire and worsens burns",
+     "A pan of oil ignites on the stove",
+     "A child finds matches in the home"
+    ],
+    "key": 1,
+    "rationale": "Clothing fire is the one household emergency where the victim's instinct — run, wave arms, stay upright — is the injury multiplier: flames climb toward the face and airway, and motion fans them. The drill replaces instinct with a floor-level smother that any child can do, and pairs with cooling and covering the burn afterward. The stove fire (C) belongs to the lid-and-extinguisher lesson, not the body drill.",
+    "citation": "Essentials 8e, Book 2 Ch. 7 (fire and life safety education — clothing fires)"
+   },
+   {
+    "stem": "When a home's smoke alarm sounds and fire or smoke is present, the message a safety visit drills into occupants is:",
+    "choices": [
+     "Gather belongings first so nothing valuable is lost",
+     "Open all the windows to clear the smoke before leaving",
+     "Hide in a closet or bathroom until the alarm stops",
+     "Get out immediately and stay out — close doors behind you as you leave, go to the meeting place, and call 911 from outside or a neighbor's phone; never re-enter a burning building for any reason"
+    ],
+    "key": 3,
+    "rationale": "Every element works a known failure: belongings-gathering (A) spends the survivable minutes; open windows (B) feed and spread the fire the occupants are fleeing; hiding (C) is the child's instinct the alarm lesson exists to override — the bank's Q69 keys that behavior from the searcher's side. \"Stay out\" is absolute because re-entry — for pets, phones, papers — is a recurring line in fatal-fire reports, and it is said to the family in exactly that plain language.",
+    "citation": "Essentials 8e, Book 2 Ch. 7 (fire and life safety education — alarm response); NFPA 72 (2022) (household smoke alarms)"
+   },
+   {
+    "stem": "An opening made during forcible entry can change fire conditions for crews inside primarily because it:",
+    "choices": [
+     "Admits air and creates a flow path that can accelerate fire growth",
+     "Lowers the temperature in the fire room below the ignition point",
+     "Blocks the smoke layer from banking down to floor level",
+     "Vents heat directly upward out of the structure's roof line"
+    ],
+    "key": 0,
+    "rationale": "Every new opening is a change to the building's ventilation profile: air in and a path for heat and smoke out can grow the fire toward the opening and the crews beyond it. That is why the dangers of forcing entry sit in the standard's requisite knowledge — the entry call and the ventilation picture are the same decision, coordinated, not two separate ones.",
+    "citation": "NFPA 1010 (2024) §6.3.4 (forcible entry — dangers of forcing entry); IFSTA Essentials 8e Ch. 10 (p. 387 ff.)"
+   },
+   {
+    "stem": "A fire involves burning magnesium shavings in a machine shop. The extinguishing agent class designed for combustible-metal fires of this kind is:",
+    "choices": [
+     "A standard ABC dry-chemical extinguisher",
+     "Class A — water-based agents",
+     "Class D — special dry powder formulated for combustible metals",
+     "Class K — wet chemical"
+    ],
+    "key": 2,
+    "rationale": "Combustible metals are their own fire class because they defeat the ordinary agents: burning magnesium reacts violently with water and burns through standard dry chemical's assumptions. Class D dry powder is formulated to smother and conduct heat away from the specific metal without feeding the reaction. Reaching for the ABC extinguisher on a metal fire is the reflex this item exists to interrupt.",
+    "citation": "IFSTA, Essentials of Fire Fighting, 8th ed. (fire classes — Class D); NFPA 1010 (2024)"
+   },
+   {
+    "stem": "A backdraft is best defined as:",
+    "choices": [
+     "A rollover of flame across the ceiling of a well-ventilated compartment",
+     "An explosive or rapid ignition of heated fire gases that occurs when oxygen is suddenly introduced into a ventilation-limited compartment whose contents are heated above their ignition temperature",
+     "The collapse of a smoke column in high wind",
+     "A flashover that occurs in a basement"
+    ],
+    "key": 1,
+    "rationale": "The backdraft's ingredients are a sealed, superheated room and a sudden door: the compartment holds gases above their ignition point, starved of the one element they lack, and the firefighter who opens the opening supplies it. The definition is the defense — a ventilation-limited fire is not a dying fire, and the door is not opened casually in front of it.",
+    "citation": "IFSTA, Essentials of Fire Fighting, 8th ed. (fire behavior — backdraft); NFPA 1010 (2024)"
+   },
+   {
+    "stem": "Stack effect in a tall building during a fire is:",
+    "choices": [
+     "The vertical movement of air and smoke driven by temperature differences between the building's interior and the outside — warm interior air rising through shafts in cold weather — which can move smoke far from the fire floor through stair and elevator shafts",
+     "A ventilation tactic using stacked fans",
+     "The pressure created by multiple hose streams in a stairwell",
+     "The tendency of hot gases to collect at the lowest floor"
+    ],
+    "key": 0,
+    "rationale": "The building breathes on its own physics whether the fire department plans for it or not: in cold weather the heated interior column rises through every vertical shaft, carrying smoke to floors that have no fire and no reason to expect it. Crews who know the stack is running search the shafts' top floors as a matter of course; crews who don't are surprised by smoke in places their size-up never put it.",
+    "citation": "IFSTA, Essentials of Fire Fighting, 8th ed. (smoke movement — stack effect); NFPA 1010 (2024)"
+   },
+   {
+    "stem": "Reading smoke at a working fire, the officer notes smoke pushing out under pressure in turbulent, boiling pulses. Turbulent smoke of that character is read as indicating:",
+    "choices": [
+     "A fire in its early, low-heat stage, remote from the opening",
+     "High heat energy near the opening — conditions approaching flashover in the compartment venting",
+     "A fire that has already burned itself out",
+     "Steam from suppression water only, with no fire meaning"
+    ],
+    "key": 1,
+    "rationale": "Smoke is the fire's exhaust and its bulletin. Laminar smoke drifting lazily has given up its heat on a long journey; smoke that boils out turbulently is still carrying the fire's energy and has traveled a short, hot path to the opening — the compartment behind it is near flashover. Velocity and turbulence are the smoke attributes that locate the fire and grade its stage before a crew commits through the door.",
+    "citation": "IFSTA, Essentials of Fire Fighting, 8th ed. (reading smoke); NFPA 1010 (2024)"
+   },
+   {
+    "stem": "Wildland fire training pairs two memorized sets as the firefighter's standing safety frame. The correct pairing is:",
+    "choices": [
+     "18 Standard Fire Orders and 10 Watch Out Situations",
+     "12 Standard Fire Orders and 12 Watch Out Situations",
+     "5 Standard Fire Orders and 10 Watch Out Situations",
+     "10 Standard Fire Orders and 18 Watch Out Situations"
+    ],
+    "key": 3,
+    "rationale": "The orders are the standing instructions — the ten behaviours every wildland firefighter carries onto every fire — and the watch-outs are the eighteen situations that have killed firefighters who recognized them too late. The pair is the curriculum's memory architecture: orders tell you how to work; watch-outs tell you when the work has become the trap.",
+    "citation": "NWCG / IFSTA, Essentials of Fire Fighting, 8th ed. (10 Standard Fire Orders · 18 Watch Out Situations); NFPA 1010 (2024)"
+   },
+   {
+    "stem": "A wildland firefighter's personal fire shelter is correctly described as:",
+    "choices": [
+     "A shelter the crew enters to rest during long shifts",
+     "Optional equipment for experienced firefighters",
+     "Standard protection for working close to the flame front",
+     "A last-resort survival device, deployed only when escape and safety zones have failed — its need means the plan already has"
+    ],
+    "key": 3,
+    "rationale": "The shelter's place in the doctrine is precise and grim: it is not protection for working fire — it is the final layer when LCES has broken down and entrapment is happening. Carrying it is mandatory; planning around it is forbidden. The firefighter who treats the shelter as equipment for getting closer has inverted its meaning — it exists for the day everything else was not enough.",
+    "citation": "NWCG (fire shelter — last resort) via IFSTA, Essentials of Fire Fighting, 8th ed.; NFPA 1010 (2024)"
+   },
+   {
+    "stem": "In wildland firing operations, a backfire is correctly defined as a fire:",
+    "choices": [
+     "That escapes the control line unintentionally",
+     "Set intentionally along the inner edge of a control line, under a firing plan, to consume fuel in the path of the advancing main fire and widen the line's protection",
+     "Lit by the main fire's own spot fires ahead of the front",
+     "Set at the rear of the incident to protect the staging area"
+    ],
+    "key": 1,
+    "rationale": "The backfire is the boldest tool in the wildland kit: a deliberate fire, lit from the security of a control line and drawn toward the main fire by its own indrafts, eating the fuel the wildfire was coming to eat. Everything about it is planned — the line, the timing, the holding forces — because an unplanned fire in that same ground is called an escape. The word names the intention and the plan, not the flame.",
+    "citation": "NWCG (backfire) via IFSTA, Essentials of Fire Fighting, 8th ed.; NFPA 1010 (2024)"
+   },
+   {
+    "stem": "The fire is out, but one sprinkler in the room is still flowing and flooding the contents below it. The crew needs to stop that single head's discharge now, without shutting down the whole system. The tool made for exactly this is:",
+    "choices": [
+     "A pipe wrench, used to unscrew the operating head from its fitting",
+     "The system's main control valve, closed and left closed until a sprinkler fitter arrives",
+     "Sprinkler wedges (or a sprinkler stop) — driven into the fused head's frame at its orifice to plug the discharge at that head alone, stopping the water damage while the rest of the system stays live and protecting the building",
+     "A salvage cover held over the head to catch its discharge until the water can be shut off at the street"
+    ],
+    "key": 2,
+    "rationale": "A fused sprinkler does not know the fire is out; it runs until the system is drained or the head itself is plugged. The wedges answer at the head: driven into the frame from opposite sides, they cork the orifice in seconds, and the loss stops where it started. Closing the main control valve also stops the water — by disarming the entire building's protection for the rest of the incident and everything that follows until it is restored — which is why the wedges ride in the salvage kit and the valve is the last resort, not the first.",
+    "citation": "IFSTA, Essentials of Fire Fighting, 8th ed. (stopping sprinkler discharge — wedges and stops); NFPA 1010 (2024) §6.3"
+   },
+   {
+    "stem": "A charged attack line springs a small leak from a cut in the hose, short of the fire floor, and the crew cannot shut the line down to swap the section yet. The appliance made to keep that line in service is the hose jacket, which:",
+    "choices": [
+     "Compresses the hose flat between its jaws to stop the flow entirely while the burst section is cut out",
+     "Slides over the line before it is charged, armoring the hose against abrasion at edges and corners",
+     "Splices a replacement length into the lay by joining the two cut ends inside a rigid sleeve",
+     "Clamps around the hose over the leak and seals it — small cuts and breaks, and it can also bridge couplings that are damaged or mismatched — so the line keeps flowing until the section can be taken out and replaced"
+    ],
+    "key": 3,
+    "rationale": "The jacket and the clamp are the pair that gets confused, and they do opposite work: the hose clamp squeezes the line shut — it is the tool for extending a lay or changing a section without shutting down at the pump — while the jacket leaves the water moving and spends itself on the hole. A burst section is still replaced at the first real chance; the jacket buys the minutes between the leak and that chance without surrendering the line's water.",
+    "citation": "IFSTA, Essentials of Fire Fighting, 8th ed. (hose tools — hose jacket and hose clamp); NFPA 1010 (2024) §6.3"
+   },
+   {
+    "stem": "Carbon monoxide gets most of the attention at structure fires, but modern furnishings have put a second toxic gas beside it in the smoke. That gas — produced when nitrogen-bearing synthetics such as polyurethane foam and nylon burn, and acting with CO to overcome victims — is:",
+    "choices": [
+     "Hydrogen cyanide — a chemical asphyxiant that blocks the body's cells from using the oxygen the blood delivers, so it incapacitates alongside carbon monoxide rather than merely adding to the smoke's irritation",
+     "Carbon dioxide — dangerous only because it displaces oxygen in a sealed room",
+     "Hydrogen chloride — the acid gas from burning PVC, and the principal cause of rapid incapacitation in furnishings fires",
+     "Phosgene — generated when refrigerant meets flame, and the main toxic product of modern synthetic furnishings"
+    ],
+    "key": 0,
+    "rationale": "The toxic-twins pairing is carbon monoxide and hydrogen cyanide, and the modern fuel load is why the second twin matters now: polyurethane foam, nylon, acrylics, and similar nitrogen-bearing synthetics yield HCN as they burn, and HCN attacks oxygen use at the cellular level while CO attacks its transport — two asphyxiant mechanisms arriving in the same smoke, which is part of why occupants of furnished rooms are overcome so quickly. Hydrogen chloride is a real product of PVC, but it works as an irritant and corrosive, not as the systemic asphyxiant paired with CO; phosgene belongs to refrigerant and chlorinated-solvent contacts, not the furnishings fire. The corpus keys CO's family and the smoke-reading items (ff1-304) but no seat names the cyanide limb.",
+    "citation": "IFSTA, Essentials of Fire Fighting, 8th ed. (fire behavior — products of combustion); UL FSRI research as carried in the training literature; NFPA 1010 (2024) §6.3"
+   },
+   {
+    "stem": "Veteran firefighters observe that the time available to search a burning home has collapsed compared with early in their careers. The fire-behavior change behind that observation is:",
+    "choices": [
+     "Modern furnishings burn more slowly than natural materials because synthetics melt and self-extinguish, so fires take longer to grow but produce smoke for longer",
+     "Modern synthetic furnishings release heat far faster than the natural materials they replaced: in UL's comparison burns, a room furnished with modern synthetics reached flashover in roughly three to five minutes, against roughly twenty-nine minutes for a legacy-furnished room — so the growth clock, and the tenable time inside it, has shrunk by nearly an order of magnitude",
+     "Fire growth rates are unchanged; only the smoke's colour and density have changed, which makes fires look faster than they are",
+     "Legacy rooms reached flashover faster because natural fuels like wood and cotton are intrinsically more flammable than any synthetic"
+    ],
+    "key": 1,
+    "rationale": "The comparison is the modern fire environment in one number pair: same room, same ignition, and the synthetic fuel package — foam cushions, synthetic fabrics, plastics — drives its fire to flashover in the time the natural-furnished room was still in its growth stage, because heat release rate, not ignitability alone, sets the clock. Everything tactical follows from that arithmetic: less time to search before conditions become unsurvivable, less time for an occupant to self-rescue, and a fire that is further along its curve when the first line is stretched. The corpus keys the fire-behavior definitions and the reading of smoke (ff1-014 · ff1-019 · ff1-300 · ff1-304) but no seat states the modern-versus-legacy growth comparison.",
+    "citation": "UL Firefighter Safety Research Institute (room-fire growth comparisons), as carried in IFSTA, Essentials of Fire Fighting, 8th ed. (modern fire behavior); NFPA 1010 (2024) §6.3"
+   },
+   {
+    "stem": "Crews knock down a roaring chimney fire — the flue clears, the roar stops, and the creosote fire is out. Before anyone leaves, the officer's remaining concern is not the flue. It is:",
+    "choices": [
+     "Whether the chimney cap and spark screen survived the heat and can stay in place",
+     "Extension: fire may already have escaped the flue through cracked mortar joints or a failed liner into the attic, the cockloft, and the wall voids along the chimney's path — so the chimney's full length is checked, floor by floor with the thermal imager, before the incident is closed",
+     "Whether the firebox load will rekindle the flue — the only remaining task is to watch the fireplace until it cools",
+     "Carbon monoxide in the basement furnace room, checked once at the door before the crews clear"
+    ],
+    "key": 1,
+    "rationale": "A chimney fire burns inside a masonry or lined shaft that runs through the most concealed geometry in the house, and chimneys deteriorate exactly where nobody can see it: mortar falls out of joints, liners crack, and clearances to framing shrink as buildings settle. Flue temperatures in a creosote fire are high enough to use those openings, so the standard of care after the flue is knocked down is the extension search — a company in the attic and cockloft, the walls along the chimney checked on every floor with the thermal imager and a mirror — because the fire that has already left the flue announces itself late. The flue-side work rides with it: chains dropped to knock burning creosote down, dry-chemical chimney bombs drawn up the flue rather than a hoseline stream (the thermal shock of a stream can crack a hot liner), and the firebox load removed to a metal container outside. No seat in the corpus keys the chimney fire at all.",
+    "citation": "IFSTA, Essentials of Fire Fighting, 8th ed. (fire control — chimney fires); NFPA 1010 (2024) §6.3"
+   },
+   {
+    "stem": "An open-top crude-oil storage tank has been burning for hours, and the crews are positioned against a boilover. The mechanism they are watching for is:",
+    "choices": [
+     "A heat wave — a layer of fuel heated well above water's boiling point — travels downward through the burning crude faster than the fuel surface itself burns away; when the heat wave reaches the water layer settled at the tank's bottom, the water flashes to steam and expands violently, throwing burning oil up and out of the tank",
+     "Water applied to the fuel surface late in the fire sinks through the crude and boils on contact — a boilover is a slopover occurring at tank scale",
+     "Vapour pressure builds under the tank's fixed roof until the roof fails and the contents vent upward in a fireball",
+     "The foam blanket exhausts, the surface re-ignites across its whole area, and the fire burns quietly down to the water layer, which then boils off without expelling fuel"
+    ],
+    "key": 0,
+    "rationale": "A boilover needs three conditions together: an open-top tank fire, a fuel of wide boiling range such as crude oil, and a water layer at the tank's bottom. Burning distils the crude — light ends burn off the surface while a hot zone of heavier fuel, heated well above 212°F, forms below it and descends at roughly 1 to 1.7 feet per hour, faster than the surface is consumed — which is why the event arrives hours into the fire, as the stem states, and not at ignition. When the heat wave meets the bottom water, the water flashes to steam, expanding on the order of fifteen-hundred-fold, and the eruption carries the burning fuel above it out of the tank. The distractors are the phenomenon's own neighbours in their true homes: a slopover is the small, immediate expulsion when water is introduced at the surface of a shallow fire; a frothover involves hot viscous fuel over water that is not yet burning; and the roof-failure fireball belongs to pressure-vessel events, not to an open-top tank.",
+    "citation": "IFSTA, Essentials of Fire Fighting, 8th ed. (flammable liquids — tank fire behaviour: boilover, slopover, frothover); NFPA 1010 (2024) §6.3"
+   },
+   {
+    "stem": "A fuel-spill fire calls for the dry-chemical agent with the strongest knockdown on flammable liquids. The common agents sort out as:",
+    "choices": [
+     "Sodium bicarbonate — ordinary dry chemical — is the strongest of the family on Class B fires, roughly twice as effective as the potassium agent pound for pound",
+     "Monoammonium phosphate is the strongest Class B agent and the only dry chemical rated for flammable-liquid fires",
+     "The dry chemicals perform identically on Class B fires; the agents' colours are a marketing distinction with no performance meaning",
+     "Potassium bicarbonate — Purple-K — is roughly twice as effective on Class B fires as sodium bicarbonate, the ordinary dry chemical; monoammonium phosphate, the multipurpose ABC agent, earns its Class A rating by a different virtue, melting and flowing over ordinary combustibles to coat them"
+    ],
+    "key": 3,
+    "rationale": "Purple-K is potassium bicarbonate (about 78–82 percent, coloured violet so the agent can be identified at a glance), developed by the U.S. Naval Research Laboratory in 1959 for oil and gasoline fires; on Class B fires it is roughly twice as effective as sodium bicarbonate and several times as effective as carbon dioxide, and it is the dry chemical certified for aircraft rescue and fire fighting use. Sodium bicarbonate — ordinary or regular dry chemical — is the family's first agent and its baseline, rated for Class B and C only. Monoammonium phosphate's distinction runs the other way: it is the multipurpose agent because it melts at about 350°F and flows over Class A fuel, leaving a coating that keeps air from it — versatility, not superior Class B knockdown. The families are never mixed in one extinguisher: phosphate and bicarbonate agents react together and destroy each other's effectiveness.",
+    "citation": "IFSTA, Essentials of Fire Fighting, 8th ed. (extinguishing agents — dry chemicals); NFPA 10 (dry chemical agent families); NFPA 1010 (2024) §6.3"
    }
   ],
-  "devOnly": false
+  "devOnly": false,
+  "topUp": {
+   "pool": 53,
+   "added": 53
+  }
  },
  {
   "id": "FO1-M3-L01",
@@ -1331,9 +2792,181 @@ export const PACK_LESSONS: PackLesson[] = [
     "key": 1,
     "rationale": "Crew integrity: enter and exit together.",
     "citation": "UNVERIFIED"
+   },
+   {
+    "stem": "Under sound air-management practice, a firefighter working in an IDLH atmosphere should plan to exit:",
+    "choices": [
+     "Only when the company officer's cylinder reaches the same level, so the crew exits together on one member's gauge",
+     "Before the low-air warning activates, leaving the reserve air for escape if something goes wrong",
+     "When the low-air alarm has sounded for at least two minutes",
+     "When the cylinder is completely empty"
+    ],
+    "key": 1,
+    "rationale": "The low-air alarm is an emergency reserve signal, not an exit cue. Crews monitor their gauges, communicate air status, and leave in time to be out before the alarm — so the reserve is available for a lost, trapped, or downed-firefighter event on the way out. Running the bottle dry inside converts a routine exit into a mayday.",
+    "citation": "NFPA 1010 §6.3 (SCBA use and air management)"
+   },
+   {
+    "stem": "Which statement about SCBA is correct?",
+    "choices": [
+     "SCBA eliminates the need for a buddy system",
+     "SCBA supplies breathing air for a limited duration and adds weight and reduced peripheral vision — it protects the respiratory tract, within those limits",
+     "SCBA protects the wearer from all chemical, biological, and radiological hazards at a scene, in any concentration, for as long as the air supply lasts in the cylinder",
+     "A firefighter can safely share a facepiece with a victim to lead them out"
+    ],
+    "key": 1,
+    "rationale": "SCBA is respiratory protection with real boundaries: finite air supply, roughly 25–35 pounds of weight depending on the unit, restricted vision and communication, and no dermal protection against absorbed chemicals. Firefighters who know the limits plan around them; the two-in/two-out buddy discipline exists because of them.",
+    "citation": "NFPA 1010 §6.3 (SCBA limitations)"
+   },
+   {
+    "stem": "During the pre-use SCBA inspection, the firefighter verifies all of the following EXCEPT:",
+    "choices": [
+     "The cylinder is fully charged and the remote/console gauge agrees with the cylinder gauge reading taken at the start of the shift",
+     "The PASS device arms and functions",
+     "The low-air warning device activates as designed",
+     "The facepiece is passed to the next crew without cleaning so the seal compound is not disturbed"
+    ],
+    "key": 3,
+    "rationale": "The pre-use check is a go/no-go inspection: full cylinder with gauges in agreement, straps and harness sound, regulator and bypass working, low-air alarm and PASS functioning. Facepieces are personal-issue hygiene items — cleaned and inspected after use, never handed over dirty (D), because a contaminated or damaged facepiece fails both the seal and the firefighter.",
+    "citation": "NFPA 1010 §6.3 (SCBA inspection and maintenance)"
+   },
+   {
+    "stem": "The \"two-in/two-out\" rule requires that, before and while firefighters work inside an IDLH atmosphere:",
+    "choices": [
+     "At least two firefighters enter and work together in communication with each other, and at least two equipped firefighters remain outside, dedicated and ready to perform rescue",
+     "Two firefighters may enter alone whenever the fire appears small, with the outside pair called only if conditions worsen and the inside crew asks for them by radio from inside the building itself",
+     "Each firefighter inside carries two PASS devices",
+     "The outside firefighters begin overhaul to save time while waiting"
+    ],
+    "key": 0,
+    "rationale": "Two-in/two-out is the rescue arithmetic of interior work: a buddy inside who can call the mayday and start the move, and a standby pair outside whose only job is to be ready to go in — not committed to tasks that would delay a rescue (D) and not waived because the fire \"looks small\" (B), since small-looking fires are the ones that change. It derives from the respiratory-protection rules (OSHA 29 CFR 1910.134(g)) that departments build their IDLH procedures on.",
+    "citation": "NFPA 1010 §6.3 (SCBA use — two-in/two-out)"
+   },
+   {
+    "stem": "The bypass (purge) valve on an SCBA regulator is used to:",
+    "choices": [
+     "Refill the cylinder from a cascade system",
+     "Dump the cylinder's air quickly at the end of a shift, so the cylinder can be stored empty in the rack until the next working fire calls for it",
+     "Manually deliver air into the facepiece if the regulator malfunctions — an emergency function the firefighter must be able to find by feel",
+     "Extend the cylinder's rated service time"
+    ],
+    "key": 2,
+    "rationale": "The bypass opens a direct path from cylinder to facepiece when the demand regulator fails. It burns air fast, so it is a get-out tool, not a comfort adjustment (and never a refill or dump control — A and B are handled at the fill station and by normal breathing). Every wearer locates it blind, in gloves, during donning drills, because the day it is needed there will be no visibility to find it by sight.",
+    "citation": "NFPA 1010 §6.3 (SCBA components and emergency procedures)"
+   },
+   {
+    "stem": "A beard or heavy stubble in the sealing area of an SCBA facepiece is prohibited for interior firefighting because:",
+    "choices": [
+     "It breaks the facepiece-to-skin seal, letting contaminated air leak inward past the mask with every breath",
+     "It interferes with the PASS device's audible alarm by muffling the speaker under the coat collar at the neck of the ensemble",
+     "It adds more than a minute to donning time",
+     "It voids the cylinder's hydrostatic test"
+    ],
+    "key": 0,
+    "rationale": "Positive-pressure SCBA still depends on a face seal the hair physically props open: leakage paths at the seal let smoke and gases in around the mask skirt, and no amount of strap tension seals over a beard. Fit testing and the clean-shaven rule exist because the seal is the system — everything else the SCBA does assumes it.",
+    "citation": "NFPA 1010 §6.3 (SCBA use — facepiece seal and fit)"
+   },
+   {
+    "stem": "The heads-up display (HUD) inside an SCBA facepiece exists so the wearer can:",
+    "choices": [
+     "Receive text messages from the incident commander",
+     "Continuously monitor cylinder air status from lights in the facepiece, without stopping work to find and read a gauge",
+     "See through smoke the way a thermal imaging camera does",
+     "Adjust the regulator's pressure from inside the mask while working, turning the flow up or down as the work in the fire room demands"
+    ],
+    "key": 1,
+    "rationale": "Air management (Q28) fails when checking air is a chore that interrupts work; the HUD makes the air supply a peripheral-vision habit — a glance that happens dozens of times an entry. It is an air gauge, nothing more exotic: it does not image heat (C — that is a TIC), carry messages (A), or control the regulator (D).",
+    "citation": "NFPA 1010 §6.3 (SCBA components — heads-up display)"
+   },
+   {
+    "stem": "A rapid intervention pack (RIT pack) carried to a downed firefighter contains, as its core capability:",
+    "choices": [
+     "A hydraulic rescue tool for disentanglement",
+     "A spare accountability tag board for the second crew",
+     "A thermal imaging camera and a search rope only",
+     "An independent air supply — cylinder, regulator, and facepiece, often with a transfill hose — to put breathing air on a trapped firefighter whose own SCBA has failed or emptied"
+    ],
+    "key": 3,
+    "rationale": "The downed firefighter's emergency is usually air before it is extraction: the RIT pack replaces the failed supply at the victim's location, buying the time the disentanglement and drag (which may need tools, A) will take. It is the hardware half of the two-in/two-out arithmetic keyed at Q32 — the standby crew's readiness is measured in how fast air from this pack reaches the victim.",
+    "citation": "NFPA 1010 §6.3 (SCBA use — rapid intervention air supply)"
+   },
+   {
+    "stem": "A firefighter's PASS device is verified as part of the SCBA check. The device's function in the accountability system is to:",
+    "choices": [
+     "Transmit the firefighter's exact GPS location to command continuously",
+     "Sound an audible alarm when the wearer remains motionless beyond its set interval (and when manually activated), signaling a firefighter who may be down or in distress",
+     "Replace the personnel accountability report at benchmarks",
+     "Record the wearer's air consumption for the incident report"
+    ],
+    "key": 1,
+    "rationale": "The PASS is the last voice of a firefighter who cannot use their own: motion sensing that alarms on stillness, plus a manual alarm the wearer can trigger. It does not locate anyone and it does not report PARs — it makes noise so a rescue can start. Verifying it at the SCBA check is verifying that the last voice works before it is needed.",
+    "citation": "IFSTA, Essentials of Fire Fighting, 8th ed. (PASS); NFPA 1010 (2024) §6.3"
+   },
+   {
+    "stem": "Under sound air management, an interior crew's exit decision is governed by:",
+    "choices": [
+     "The member with the lowest air supply — the crew enters together, works together, and exits together on the lowest cylinder",
+     "The company officer's cylinder alone",
+     "A fixed ten-minute working time for all crews",
+     "Each member leaving individually as their own alarm sounds"
+    ],
+    "key": 0,
+    "rationale": "A crew is one organism inside: the lowest cylinder is the crew's clock, because the exit is made together, at the pace of the member who will reach the door with the least to spare. Crews that let each member run their own air string out into individuals separated in the dark — and accountability becomes archaeology. The lowest gauge speaks for everybody.",
+    "citation": "IFSTA, Essentials of Fire Fighting, 8th ed. (air management); NFPA 1010 (2024) §6.3"
+   },
+   {
+    "stem": "A fully composite SCBA cylinder (carbon-wrapped) reaches the end of its permitted service life at:",
+    "choices": [
+     "25 years, if hydrostatic tests pass",
+     "No limit, provided it passes hydrostatic testing",
+     "10 years from manufacture",
+     "15 years from manufacture, after which it must be removed from service regardless of condition"
+    ],
+    "key": 3,
+    "rationale": "Composite cylinders trade weight for a finite life: the wrap that makes them light ages whether the cylinder works or sits, so the standard retires them at fifteen years outright — no test extends them. A cylinder past its life date wearing a fresh hydrostatic sticker is still a retired cylinder, and catching the manufacture date is part of the SCBA check that matters.",
+    "citation": "IFSTA, Essentials of Fire Fighting, 8th ed. (SCBA cylinders); NFPA 1010 (2024) §6.3; DOT composite cylinder service life"
+   },
+   {
+    "stem": "The universal air connection (UAC) fitted to SCBA allows a rapid-intervention crew to:",
+    "choices": [
+     "Vent the cylinder rapidly for hydrostatic testing",
+     "Replace the PASS device on mutual-aid apparatus",
+     "Refill any brand of cylinder from any other brand at the incident — the connection standardizes emergency transfill between SCBA regardless of manufacturer",
+     "Connect the wearer's radio to the incident network automatically"
+    ],
+    "key": 2,
+    "rationale": "The UAC exists for the worst arithmetic on the fireground: a downed firefighter whose cylinder is emptying, wearing a different brand of SCBA than the rescue crew carries. The standardized connection lets the RIC transfill air from a rescue pack or a crew member's cylinder without removing the trapped firefighter's regulator — interoperability bought in advance, in a fitting, for the day brands mix at a mayday.",
+    "citation": "NFPA 1981 (UAC requirement) via IFSTA, Essentials of Fire Fighting, 8th ed.; NFPA 1010 (2024) §6.3"
+   },
+   {
+    "stem": "An SCBA's emergency breathing support system (EBSS) — the buddy-breathing connection — exists so that:",
+    "choices": [
+     "Two firefighters can share the air of one working SCBA through the connection when one set has failed or emptied — a bridge to exit or to a RIT supply, at the cost of draining the donor's air roughly twice as fast",
+     "A firefighter can refill a cylinder from a hydrant",
+     "The facepiece can be removed while air continues",
+     "It filters smoke when the cylinder is empty"
+    ],
+    "key": 0,
+    "rationale": "Buddy breathing is arithmetic under stress: one cylinder, two lungs' worth of demand, and a hard decision about how far the pair can travel on the donor's remaining air. The EBSS makes the share possible; the crew's discipline makes it survivable — connect, communicate, and move, because the gauge is now falling for two. It is a bridge, never a plan: the destination is out, or the RIT pack's independent supply, and every second of delay is spent from the same shrinking account.",
+    "citation": "NFPA 1981 / IFSTA, Essentials of Fire Fighting, 8th ed. (EBSS); NFPA 1010 (2024)"
+   },
+   {
+    "stem": "Well into an interior attack, a firefighter's SCBA low-air alarm — the end-of-service time indicator (EOSTI) — begins to sound. Under the current NFPA 1981, that alarm is set to activate when the cylinder's pressure falls to approximately:",
+    "choices": [
+     "One-third of the cylinder's full rated pressure — about 33 percent remaining",
+     "One-half of the cylinder's full rated pressure",
+     "25 percent of full pressure — the setpoint the standard has always used",
+     "10 percent of full pressure, leaving a small emergency reserve"
+    ],
+    "key": 0,
+    "rationale": "The figure moved on purpose: older SCBA alarmed at 25 percent, and the 2013 edition of NFPA 1981 raised the EOSTI setpoint to 33 percent (with the heads-up display stepping 100 · 75 · 50 · 33 to match), because a quarter of a hard-worked cylinder can be only minutes of air. The setpoint is the alarm's, not the crew's exit cue — sound air management still plans the exit before the alarm sounds, leaving what the alarm guards as the escape reserve, the discipline the air-management items key; this item keys the number the device itself is built to.",
+    "citation": "NFPA 1981 (2018) (EOSTI setpoint); IFSTA, Essentials of Fire Fighting, 8th ed. (SCBA); NFPA 1010 (2024) §6.3"
    }
   ],
-  "devOnly": false
+  "devOnly": false,
+  "topUp": {
+   "pool": 14,
+   "added": 14
+  }
  },
  {
   "id": "DO-M1-L03",
@@ -1595,9 +3228,145 @@ export const PACK_LESSONS: PackLesson[] = [
     "key": 1,
     "rationale": "Limits air/flow.",
     "citation": "UNVERIFIED"
+   },
+   {
+    "stem": "The primary search is best described as:",
+    "choices": [
+     "A slow, thorough search conducted after the fire is fully extinguished and the building is cold and clear of smoke and heat throughout inside",
+     "A paperwork review of the building's occupant list",
+     "A search performed only by the incident commander",
+     "A rapid search of the areas where victims are most likely to be found, conducted during fire operations, often under hazardous conditions"
+    ],
+    "key": 3,
+    "rationale": "Primary search trades thoroughness for speed and life: likely locations first (bedrooms, paths of egress, behind the fire door), frequently in smoke to the floor, while suppression is still underway. The secondary search — slower, methodical, ideally by a different crew after conditions improve — is the one that must find everyone the primary missed, and its completion is reported, room by room.",
+    "citation": "NFPA 1010 §6.3 (search and rescue)"
+   },
+   {
+    "stem": "In the VEIS technique (vent, enter, isolate, search), the step that protects the searching firefighter most directly is:",
+    "choices": [
+     "Searching the closet before the bed in every room, which is the step that keeps the searcher safe in the vented room at night on the search floor",
+     "Isolating the room — closing its door to the rest of the structure — so the vented room does not become a flow path that draws fire into it",
+     "Venting the window from the ladder before entry",
+     "Entering with the hose line"
+    ],
+    "key": 1,
+    "rationale": "Opening a window makes the room a low-pressure destination for heat and fire unless it is sealed from the hallway. Closing the door converts the room into a tenable search space and slows the fire's access to the vent point. VEIS without isolation is how a rescue technique turns into a trap.",
+    "citation": "NFPA 1010 §6.3 (VEIS)"
+   },
+   {
+    "stem": "A thermal imaging camera (TIC) helps a search crew by:",
+    "choices": [
+     "Measuring the exact air temperature of a room",
+     "Displaying differences in surface heat as an image — useful for locating victims, the fire, and layout — while not replacing a physical, hands-on search",
+     "Detecting carbon monoxide concentrations",
+     "Seeing through walls to locate victims in the next room and guide the crew to them by voice from the doorway of the room being searched first by the crew inside it"
+    ],
+    "key": 1,
+    "rationale": "A TIC reads surface-temperature contrast: a victim's body against a cooler floor, the outline of furniture, the seat of hidden fire. It cannot see through walls, its image can white-out in high heat or mislead with reflections, and victims under covers may not register at all — so the camera guides the search; hands still do it.",
+    "citation": "NFPA 1010 §6.3 (thermal imaging in search)"
+   },
+   {
+    "stem": "In an oriented search, one firefighter's specific job is to:",
+    "choices": [
+     "Remain at a fixed reference point — a wall, doorway, or the hoseline — maintaining the crew's orientation and contact while partners search off that point and return to it",
+     "Search the room alone so the crew can cover twice the area",
+     "Stay outside at the accountability board",
+     "Carry the thermal imager so the rest of the crew does not need one"
+    ],
+    "key": 0,
+    "rationale": "Disorientation kills search crews; the oriented member is the crew's compass — a known position, a wall or line to work from and return to, and a voice the searching firefighters navigate by. Searching alone (B) breaks the buddy system that the whole method exists to protect, and the orientation role is an inside job (C) done by a searching crew member, not the accountability officer.",
+    "citation": "NFPA 1010 §6.3 (search and rescue — oriented search)"
+   },
+   {
+    "stem": "Under a common search-marking convention, a chalk mark made on or beside a room's door communicates:",
+    "choices": [
+     "That the building has been condemned",
+     "A single slash for a search in progress in that room, completed to a full \"X\" when that room's search is finished",
+     "That victims were found in the room",
+     "That only the incident commander may enter the room until the incident is over and the building is released to the owner again"
+    ],
+    "key": 1,
+    "rationale": "Marking systems keep multiple crews from re-searching cleared rooms while missing unsearched ones: the first slash goes on when a crew enters to search, and the X is closed when the room is done. The system only works if every crew uses it the same way and the completion is honest — an X on a half-searched room is worse than no mark at all.",
+    "citation": "NFPA 1010 §6.3 (search and rescue — search marking)"
+   },
+   {
+    "stem": "Searches of bedrooms must include closets, under beds, bathtubs, and other hiding places primarily because:",
+    "choices": [
+     "Valuables are usually stored in those locations",
+     "Fire typically extends into closets first",
+     "Children commonly hide from fire, smoke, and strangers rather than coming toward rescuers — a room is not clear until the hiding places have been physically checked",
+     "The secondary search is allowed to skip bedrooms"
+    ],
+    "key": 2,
+    "rationale": "Adult instincts say run to the door; children's instincts say hide from the scary thing — in closets, under beds, in tubs, behind furniture. Victims are found in exactly those spots, silent, after a room was \"looked at\" from the doorway. A search is hands sweeping the hiding places, not eyes scanning the open floor, and the secondary search (D) re-checks bedrooms rather than skipping them.",
+    "citation": "NFPA 1010 §6.3 (search and rescue — victim behavior)"
+   },
+   {
+    "stem": "The secondary search is best described as:",
+    "choices": [
+     "A second rapid pass made by the primary crew on their way out",
+     "A search of the exterior grounds only",
+     "A slow, systematic search of the entire occupancy — ideally by a different crew, after fire control or improved conditions — in which every room and hiding place is checked and completion is reported to command",
+     "A search conducted only if a victim is reported missing"
+    ],
+    "key": 2,
+    "rationale": "The two searches divide the work by conditions: the primary (Q63) buys speed in the worst conditions and accepts gaps; the secondary closes those gaps methodically once the building allows it, which is why a fresh crew — without the primary crew's mental map of \"already checked\" — is preferred. It runs on every working occupancy fire as a matter of completeness (not only on a missing-person report, D), and its all-clear is a formal report, not a shrug at the door.",
+    "citation": "NFPA 1010 §6.3 (search and rescue — secondary search)"
+   },
+   {
+    "stem": "A wide-area (team) search with a search rope is the method chosen when:",
+    "choices": [
+     "Searching a single small bedroom",
+     "The crew has no thermal imaging camera available",
+     "Victims are known to be at a window",
+     "A large open area — a warehouse floor, big-box store, or assembly space — must be searched, where wall-following patterns break down and crews can become lost in open floor"
+    ],
+    "key": 3,
+    "rationale": "Oriented and wall-based methods (Q67) need references; a big open floor has none in the middle. The rope becomes the reference: an anchored main line with firefighters searching on tethers at intervals, swept in arcs, so the crew covers acreage while staying attached to the way out. Using it in a bedroom (A) rigs a rope maze for a room a two-person pattern clears in a minute.",
+    "citation": "NFPA 1010 §6.3 (search and rescue — wide-area/team search)"
+   },
+   {
+    "stem": "Search progress is reported to the incident commander using benchmarks — \"primary all clear,\" \"secondary all clear\" — because those reports:",
+    "choices": [
+     "Are courtesies that command may ignore",
+     "Formally close the life-safety question for an area, letting command commit crews to suppression and overhaul there and redirect search resources to areas not yet cleared",
+     "Transfer legal liability for the search to the commander",
+     "Mean the incident can be terminated immediately"
+    ],
+    "key": 1,
+    "rationale": "Command runs the incident on reports: an all-clear changes what may happen next in that space (aggressive overhaul, investigators in, crews reassigned), and the absence of the report is itself information — that area is still an open life-safety problem. The benchmarks are operational triggers, not paperwork (A) or liability transfers (C), and \"all clear\" addresses victims only — the fire may still be very much in progress (D).",
+    "citation": "NFPA 1010 §6.3 (search and rescue — search benchmarks and reporting)"
+   },
+   {
+    "stem": "During a wall-following search pattern, the crew member maintains physical contact with the same wall throughout the room primarily so that:",
+    "choices": [
+     "The crew can move faster than a free-ranging search",
+     "The path in can be retraced exactly to get out — the wall is a continuous guide that works in zero visibility, and switching walls mid-room is how crews lose their exit",
+     "Furniture is less likely to be knocked over",
+     "The thermal imaging camera reads the wall temperature as a reference, giving the crew a heat picture of the wall it follows through the room in the dark and the smoke inside"
+    ],
+    "key": 1,
+    "rationale": "In blackout conditions the wall is the map: enter on one hand, keep that reference, and the doorway you came through stays findable by reversing the pattern. Q67 keys the oriented search's anchor member; this item keys the individual discipline underneath it — a consistent pattern rather than wandering coverage — because most \"lost in a room\" events start with a well-meant shortcut across the middle.",
+    "citation": "NFPA 1010 §6.3 (search and rescue — search patterns and orientation)"
+   },
+   {
+    "stem": "Before advancing across a floor above a fire — or into any room where the floor's condition is unknown — the searching firefighter should:",
+    "choices": [
+     "Sound the floor ahead with a tool and distribute weight (staying near walls where support is strongest), treating spongy, sagging, or silent-under-impact flooring as a stop sign",
+     "Cross quickly so weight is on any weak spot only briefly",
+     "Jump once in the doorway to test the floor's strength",
+     "Assume floors are safe until visible flame appears through them"
+    ],
+    "key": 0,
+    "rationale": "Fire attacks floors from underneath, out of sight: the firefighter's only instruments are the tool's report and the feel through boots and knees. A floor that sounds wrong or gives under a probe has given its warning — crossing fast (B) just arrives at the failure point sooner, and the jump test (C) applies maximum load to the exact spot being doubted.",
+    "citation": "NFPA 1010 §6.3 (search and rescue — floor integrity and safety)"
    }
   ],
-  "devOnly": false
+  "devOnly": false,
+  "topUp": {
+   "pool": 12,
+   "added": 11
+  }
  },
  {
   "id": "FO1-M2-L02",
@@ -1949,9 +3718,253 @@ export const PACK_LESSONS: PackLesson[] = [
     "key": 1,
     "rationale": "Life safety first.",
     "citation": "UNVERIFIED"
+   },
+   {
+    "stem": "Command of a working fire is being transferred to the incoming chief. A proper transfer-of-command briefing covers the incident status and conditions, the objectives and strategy in progress, assignments and resources committed or en route, and known safety hazards. It does NOT include:",
+    "choices": [
+     "Current incident status and conditions",
+     "Objectives, strategy, and assignments in progress",
+     "Resources committed, resources en route, and known safety hazards",
+     "Personal opinions about the property owner's cooperation"
+    ],
+    "key": 3,
+    "rationale": "A transfer briefing is a factual handoff — situation, objectives, assignments, resources, hazards — delivered face-to-face when possible and complete only when the incoming officer accepts command. Commentary about the owner is not a briefing element and does not belong in one.",
+    "citation": "NFPA 1010 §7.3 (transfer of command)"
+   },
+   {
+    "stem": "The incident report for a working fire is due, and the call was complicated. The rule for that report is that it must be:",
+    "choices": [
+     "Complete, factual, and finished within the department's required timeframe — incident reports are official records that investigators, insurers, and courts may read",
+     "Written from memory sometime next month",
+     "Kept brief by leaving out anything that might reflect badly on the crew, so the report reads clean for anyone who reviews the incident later on file at the station or in court",
+     "Delegated to the newest firefighter as writing practice"
+    ],
+    "key": 0,
+    "rationale": "The report is the incident's permanent record: times, conditions found, actions taken, and observations — complete and factual, including the parts that did not go well. An edited memory poisons investigations and after-action reviews alike.",
+    "citation": "NFPA 1010 §7.2.1 (incident reporting)"
+   },
+   {
+    "stem": "Command asks your crew, working inside, for a progress report. A useful interior report follows the LCAN format:",
+    "choices": [
+     "Guesses, assumptions, and neighbor comments",
+     "Colors, apparatus numbers, and arrival times",
+     "Costs, attitudes, and news value — what the incident has cost, how the crews feel, and what the neighbors are saying about it",
+     "Location, Conditions, Actions, Needs — where you are, what you are seeing, what you are doing, and what you need"
+    ],
+    "key": 3,
+    "rationale": "Essentials 8e (FF-II Ch. 1, Incident Scene Operations) teaches the progress report as LCAN — Location, Conditions, Actions, Needs. The CAN form drops the element command needs first: where the reporting crew is. An LCAN report gives command decision-grade information in seconds: location, conditions found, actions underway, and the resources or relief needed. Clear, structured radio traffic is a team-leader skill, and Firefighter II is where it is tested. FF-II Ch. 1 serves NFPA 1010 §7.2, the communications JPR.",
+    "citation": "IFSTA Essentials 8e, FF-II Ch. 1 (Incident Scene Operations — LCAN progress report)"
+   },
+   {
+    "stem": "A television reporter at a fatal fire asks you what caused it. The correct response is to:",
+    "choices": [
+     "Share your best theory — the public deserves an answer",
+     "Give the suspected cause as long as you say it is unofficial, so the station understands it is only your opinion",
+     "Decline to speculate and refer the reporter to the incident commander or the public information officer",
+     "Escort the reporter through the scene so the station can get footage"
+    ],
+    "key": 2,
+    "rationale": "Cause is the investigator's determination, made from evidence — and a firefighter's offhand theory on camera can compromise an investigation and wound a grieving family. Media inquiries route to the commander or PIO, every time.",
+    "citation": "IFSTA Essentials 8e, Ch. 2"
+   },
+   {
+    "stem": "During cleanup you find a section of attack line with a cut jacket that nobody noticed during the fire. Before the apparatus goes back in service, you should:",
+    "choices": [
+     "Report the damage, document it, and take the length out of service for testing or repair per department procedure",
+     "Roll it and put it back on the hose bed — it held during the fire, so it can go back in service until the next test",
+     "Mention it to the next shift if you happen to see them",
+     "Discard it quietly so no one gets in trouble"
+    ],
+    "key": 0,
+    "rationale": "Damage found at cleanup is how departments prevent the next fireground failure. Report it, write it down, take the length out of service, and let inspection and testing decide its fate — the same documentation discipline that runs hose records, incident reports, and the whole Firefighter II job.",
+    "citation": "NFPA 1010 Ch. 7 (preparedness and maintenance)"
+   },
+   {
+    "stem": "A chief arrives at your incident, listens to your transfer briefing, and says she wants two more minutes of information before she decides. Until she accepts command, the incident is commanded by:",
+    "choices": [
+     "The chief, automatically, from the moment she arrived on scene — rank takes command on arrival whether or not a briefing has happened yet at all",
+     "No one — command is vacant during any transfer discussion",
+     "You — command transfers only when the incoming officer accepts it after the briefing; until then the original commander remains in command",
+     "The senior firefighter of the first-arriving company"
+    ],
+    "key": 2,
+    "rationale": "Arrival does not transfer command; acceptance does. The briefing informs the decision, and until the incoming officer accepts, responsibility stays exactly where it was — there is never a vacancy in command.",
+    "citation": "NFPA 1010 §7.3 (transfer of command)"
+   },
+   {
+    "stem": "A week after an incident, you discover an error in a report you already submitted. The correct way to fix the official record is to:",
+    "choices": [
+     "Retrieve the original and quietly rewrite the incorrect section so the file reads correctly from the start for everyone",
+     "File a supplement or addendum that identifies the error and states the correction, leaving the original report intact",
+     "Delete the original report and submit a clean replacement",
+     "Leave the error; submitted reports can never be corrected"
+    ],
+    "key": 1,
+    "rationale": "Official records are corrected transparently: the original stands, and the addendum shows what changed, when, and by whom. A silently rewritten record destroys the credibility of every other record the department keeps.",
+    "citation": "NFPA 1010 Ch. 7 (incident reporting)"
+   },
+   {
+    "stem": "In incident reports and size-up discussions, describing a crew member's actions as 'freelancing' means the member was:",
+    "choices": [
+     "Working independently, outside the incident action plan and without an assignment or accountability — regardless of how hard or well-intentioned the work was",
+     "Working a second job while off duty",
+     "Volunteering without pay on a day off",
+     "Assigned to the staging area with no task yet"
+    ],
+    "key": 0,
+    "rationale": "Freelancing names an accountability failure, not a motivation failure: a firefighter command cannot locate, supervise, or protect. The term carries no judgment about effort — some of the hardest work on a fireground is still freelancing if nobody assigned it.",
+    "citation": "NFPA 1550 §21.5"
+   },
+   {
+    "stem": "After a dramatic rescue, a firefighter wants to post scene photographs from a personal phone to a personal social media account. Under standard department practice and professional ethics, the correct course is:",
+    "choices": [
+     "Post them if no faces are visible",
+     "Post them after the incident report is filed",
+     "Do not post them — incident imagery is department-controlled documentation, and posting it can violate the privacy of the people the department served; only authorized releases go out, through the public information function",
+     "Post them to a private account, which makes them non-public"
+    ],
+    "key": 2,
+    "rationale": "The people in those photographs did not consent to become content, and 'private account' screenshots travel. Scene documentation belongs to the incident record and the department's release process — the same referral-to-the-PIO discipline that governs reporters' questions.",
+    "citation": "UNVERIFIED"
+   },
+   {
+    "stem": "During a face-to-face transfer of command, the outgoing incident commander must brief the incoming commander on:",
+    "choices": [
+     "Situation status (what has happened and conditions found), actions taken and resources committed, and current needs or problems",
+     "A list of every radio transmission made since dispatch made since dispatch, whether or not command asked to hear them",
+     "The outgoing officer's rank and years of service and the department he serves in, so the incoming commander knows the seniority of the officer being relieved",
+     "Only the address and the alarm level — and nothing about the incident itself"
+    ],
+    "key": 0,
+    "rationale": "Transfer works only when the incoming commander receives the whole picture in one disciplined pass — what the incident is doing, what is already committed and where, and what is needed next. Radio-chatter summaries, rank alone, and a bare 'you have it' each leave the incoming officer commanding a picture they have not actually been given.",
+    "citation": "NFPA 1010 (2024) §7.1.1"
+   },
+   {
+    "stem": "When an acting officer determines that additional resources are needed (§7.2.2 — request support), the request must communicate:",
+    "choices": [
+     "A general call for 'everything available' and hope the right resources are sent",
+     "The specific resource needed (type and kind), the quantity, the urgency or time needed, and where it should report or stage",
+     "The name of the officer making the request and their rank so the request carries the weight of rank behind it, and nothing about what is actually needed",
+     "A request for mutual aid only, never for additional alarms, so staging and accountability are left to chance"
+    ],
+    "key": 1,
+    "rationale": "A support request that names the resource (type and kind), the count, the urgency, and where it should report lets command and dispatch fill it without a second conversation; 'send everything' and rank-based requests waste the resource system, and a request without a reporting location sends help to the wrong place even when the right units roll.",
+    "citation": "NFPA 1010 (2024) §7.2.2"
+   },
+   {
+    "stem": "The narrative portion of an incident report (§7.2.1) must be:",
+    "choices": [
+     "Only the checkboxes — the narrative is optional; a written narrative adds nothing the checkboxes do not already say, so the narrative section is left blank as a matter of routine",
+     "A factual, complete, and chronological account of the incident and the unit's actions, without personal opinions or conclusions",
+     "A persuasive argument for the department's position in any dispute before the facts are in",
+     "Completed only when someone is injured or charged, however serious the incident was"
+    ],
+    "key": 1,
+    "rationale": "The incident report is a legal and operational record: complete, chronological, and confined to observed fact — opinions and conclusions corrupt its evidentiary value and its usefulness to the next reader. The narrative is where the facts live (not the checkboxes), it is written whether or not anyone is charged, and the involved officer's own account is the most valuable, not a conflict to avoid.",
+    "citation": "NFPA 1010 (2024) §7.2.1"
+   },
+   {
+    "stem": "Under the incident management system's communications discipline, radio traffic uses:",
+    "choices": [
+     "Ten-codes are preferred because they are shorter on every incident, including multi-agency ones",
+     "Agency-specific codes should be used so mutual-aid companies can identify the speaker's home agency, stamping every transmission with the agency that sent it",
+     "Clear text (plain language) — avoiding ten-codes and agency-specific jargon so all agencies understand the message",
+     "Codes are required to keep radio traffic confidential and efficiency requires it"
+    ],
+    "key": 2,
+    "rationale": "Plain language is an interoperability rule, not a style preference: on a multi-agency incident, a ten-code that means one thing in one county and something else in the next is a hazard wearing a uniform — NIMS communications run on clear text so every listener decodes the same message. Codes are not encryption, brevity does not require them, and dispatch does not own a translation duty.",
+    "citation": "IFSTA Essentials 8e (FF-II volume)"
+   },
+   {
+    "stem": "A MAYDAY transmission is called:",
+    "choices": [
+     "Whenever a company completes its assignment early and the officer wants it announced, so the whole incident hears that the company is clear and available",
+     "When a water supply is established and the event is announced with it",
+     "When command is transferred and the transfer is announced on the air",
+     "When a firefighter is lost, trapped, disoriented, injured, running out of air, or otherwise in immediate danger and needs rescue"
+    ],
+    "key": 3,
+    "rationale": "The MAYDAY threshold is personal, not tactical: it is called when the firefighter's own survival is in question (lost, trapped, out of or nearly out of air, injured, or cut off), because the rescue system needs the whole incident's remaining time to work. Routine progress, water supply status, and command's transfers each have their own transmissions — spending the emergency signal on them dulls it for the call it exists for.",
+    "citation": "NFPA 1010 (2024) §7.2.1"
+   },
+   {
+    "stem": "When a firefighter discovers defective equipment or apparatus during checks, it must be:",
+    "choices": [
+     "Reported in writing through the department's reporting process so the problem is documented and routed for repair",
+     "Mentioned verbally to the next crew at shift change, and the mention is the record",
+     "Fixed personally without documentation, whatever the defect, because documentation would slow the repair down, and the paperwork skipped entirely",
+     "Logged at the end of the year with all other defects, so the year's defects are handled all at once"
+    ],
+    "key": 0,
+    "rationale": "An unreported defect is a defect scheduled for the next crew's emergency: the written report routes the problem to maintenance while it is a repair, not an accident — verbal mentions evaporate at shift change, self-repair beyond scope creates its own liability, and end-of-year batching defeats the entire system.",
+    "citation": "NFPA 1010 (2024) §7.2.1"
+   },
+   {
+    "stem": "If an error is discovered in a completed incident report, the correct correction method is to:",
+    "choices": [
+     "Rewrite the original report and backdate it so the record reads as if the error never happened, and destroy the first version so no trace of it remains",
+     "Add a dated and signed addendum or correction that references the original, leaving the original entry intact",
+     "Correct it verbally with the officer and the correction lives in conversation",
+     "Delete the report and start over and write a clean one from memory"
+    ],
+    "key": 1,
+    "rationale": "The original record is evidence; the addendum is how honest correction works on evidence — dated, signed, and appended, so the record shows both what was first written and what changed, and why. Rewriting and backdating fabricate a record that was never made, and oral corrections correct nothing that can be checked later.",
+    "citation": "NFPA 1010 (2024) §7.2.1"
+   },
+   {
+    "stem": "On a two-stage fire pump, the transfer valve's PRESSURE (series) position routes both impellers in series, which trades volume for pressure. The VOLUME (parallel) position is chosen when the operation needs:",
+    "choices": [
+     "Foam proportioning at any flow",
+     "The highest possible pressure at low flow",
+     "Maximum flow at moderate pressure — both impellers pumping side by side into the discharge",
+     "Priming from a static source"
+    ],
+    "key": 2,
+    "rationale": "The two-stage pump is two machines sharing a casing, and the transfer valve picks which one shows up: series stacks the impellers so the second re-pressurizes the first's output — pressure work, like long high-rise lays; parallel runs them side by side — volume work, like master streams and big water. The operator's error is symmetrical and common: fighting for pressure in volume position, or starving a big line in pressure position, when the valve was the answer all along.",
+    "citation": "IFSTA, Essentials of Fire Fighting, 8th ed. (two-stage pumps); NFPA 1010 (2024) §7.3"
+   },
+   {
+    "stem": "In a relay, pumpers are spaced so each can pass water forward without starving the next. The working rule for the pressure each receiving pumper should keep at its intake is:",
+    "choices": [
+     "As close to zero as possible, so the sending pumper does all the work",
+     "A residual (intake) pressure of at least about 20 psi maintained at each receiving pumper — enough margin that a flow increase downstream does not pull the intake into cavitation",
+     "At least 100 psi at every intake, matched to the discharge setting",
+     "Whatever the hydrant alone provides, with no adjustment by the relay pumpers"
+    ],
+    "key": 1,
+    "rationale": "A relay is a chain of margins. Each pumper must receive water with pressure to spare — about 20 psi residual at the intake is the taught floor — because the moment a downstream line opens wider, the demand travels back up the chain at once; an intake already at the edge drops toward vacuum, the pump cavitates, and the chain fails at its weakest pressure rather than its strongest pump. Spacing in a relay is set by this floor as much as by friction loss: pumpers stand close enough that every intake keeps its margin.",
+    "citation": "IFSTA Driver/Operator Handbook, 4th ed., Ch. 11 (relay pumping); NFPA 1010 (2024) §7.3"
+   },
+   {
+    "stem": "At a rural dump site, the shuttle's pace is set less by the road than by how fast each tender can empty into the portable tank and leave. The gravity dump valve serves that pace because it:",
+    "choices": [
+     "Empties the tank by gravity through a large dump valve — 10-inch-class valves are the common form — discharging the tender's whole load into the portable tank in on the order of a minute rather than the many minutes pumping off through the fire pump would take, so the tender's turnaround, not its pump, sets the shuttle cycle",
+     "Is a small drain valve at the tank's low point, used only to empty the tank for winterizing and maintenance",
+     "Pressurizes the portable tank so the attack pumper drafts from it under positive pressure",
+     "Moves water from one portable tank to another by venturi action when the tanks sit at different levels"
+    ],
+    "key": 0,
+    "rationale": "The dump valve is a hole with a gate, and that is its virtue: opened at the dump site, gravity does in about a minute what a pump does in many, and in a shuttle the tender that empties fastest cycles most — the operation's flow is built out of turnaround times. The last distractor names the jet siphon, which is a different appliance doing a different job (moving water between portable tanks, keyed at ff2-176); the drain-valve reading confuses the dump with the tank's small maintenance drain. This item is flagged for PLI adjudication on this filing's face: it is family-adjacent to the shuttle seats, and it is presented for the gate's ruling rather than seated on the sweep alone.",
+    "citation": "IFSTA Driver/Operator Handbook, 4th ed. (mobile water supply — gravity dump valves); NFPA 1010 (2024) §7.3"
+   },
+   {
+    "stem": "You need to raise Command on the tactical channel to deliver a report. The opening of a properly formed transmission is:",
+    "choices": [
+     "\"Command, from Engine 2\" — the unit being called is named first, then your own unit, and you wait for Command to answer before sending the message",
+     "\"Engine 2, to Command\" — your own unit first, then the unit you are calling, so the command post knows who wants them before they hear their own name",
+     "The message itself, with no call-up at all — on a working tactical channel, units are expected to transmit their reports as soon as there is a break in traffic",
+     "\"Command, Command, Command,\" repeated to make sure the command post is listening, followed by the whole message in the same transmission"
+    ],
+    "key": 0,
+    "rationale": "The called-first order exists because of how people actually listen on a busy channel: every firefighter monitors for their own designator. Hearing it first alerts the called unit in time to catch who is calling; under the older self-first order, the called unit routinely caught its name too late to hear the caller's, and the exchange doubled itself in \"say again, who is calling me\" traffic. The USFA/IAFF Voice Radio Communications Guide teaches the called-first form — and the pause for an answer before the message, which is what tells the caller the called unit is actually attending.",
+    "citation": "USFA/IAFF, Voice Radio Communications Guide for the Fire Service (2016) — message format (called unit first); IFSTA Essentials 8e, FF-II Ch. 1 (Incident Scene Operations); NFPA 1010 (2024) §7.2"
    }
   ],
-  "devOnly": false
+  "devOnly": false,
+  "topUp": {
+   "pool": 22,
+   "added": 20
+  }
  },
  {
   "id": "HM_OPERATIONS-M1-L01",
@@ -2038,9 +4051,349 @@ export const PACK_LESSONS: PackLesson[] = [
     "key": 1,
     "rationale": "Decon in warm zone.",
     "citation": "UNVERIFIED"
+   },
+   {
+    "stem": "Surveying an incident from the cold zone, the Operations-level hazard identification you build the action plan on is assembled from:",
+    "choices": [
+     "Walking the scene and handling containers to read their specification plates",
+     "Container shape and markings, labels/placards, shipping papers, and monitoring or detection information gathered from a safe distance",
+     "The driver's verbal description alone",
+     "Waiting for a technician-level entry team to arrive before identifying anything at all, however long the incident stands unassessed and unworked"
+    ],
+    "key": 1,
+    "rationale": "Identifying potential hazards at the Operations level is a distance discipline: container identification, markings, papers, and any available monitoring data — exactly the behaviors the WA operations packet examines in its container-identification sheets (HMO 3–6). Hands-on container contact to read plates is technician work and an exposure, and identification cannot wait for the entry team because the plan depends on it.",
+    "citation": "NFPA 470 §7.2; WA SFMO HMO packet, HMO 3–6 (Analyze the Incident — container identification), held at sources/wa-hmo-packet.pdf"
+   },
+   {
+    "stem": "The incident action plan assigns your crew to staff the decontamination corridor and support the entry team. Before any entry work begins, your implementation steps include:",
+    "choices": [
+     "Donning the assigned PPE and respiratory protection correctly and being checked, with decon staffed and ready before entry starts",
+     "Sending the entry team in first and setting up decon while they work inside, staffing the corridor only after the first rotation is already in",
+     "Skipping the PPE check to save air time",
+     "Assigning decon after the first rotation exits"
+    ],
+    "key": 0,
+    "rationale": "Implementation is sequencing: PPE donned and inspected (the WA packet's HMO 8 sheet examines exactly this don/doff discipline) and the decon corridor staffed before entry — a responder who exits contaminated to an unbuilt corridor has no plan, only a delay. Decon-after-entry reverses the order the plan exists to enforce.",
+    "citation": "NFPA 470 §7.4; WA SFMO HMO packet, HMO 8 (Don/Doff PPE and Respiratory Protection), held at sources/wa-hmo-packet.pdf"
+   },
+   {
+    "stem": "Implementing the action plan at a working hazmat incident, the control zones your crew establishes and enforces are:",
+    "choices": [
+     "A single perimeter at the apparatus",
+     "Hot (exclusion), warm (contamination reduction), and cold (support) zones, with the decon corridor in the warm zone",
+     "Zones are optional at Operations-level incidents — a courtesy rather than a control, to be set up when time and staffing permit",
+     "One zone per responding agency"
+    ],
+    "key": 1,
+    "rationale": "The three-zone layout is how an action plan becomes geography: exclusion where the hazard is, contamination reduction where decon happens, and support where command and staging live. Access control at the zone boundaries is an Operations-level implementation task — it is what keeps the cold zone cold.",
+    "citation": "NFPA 470 §7.4 (action plan implementation — control zones)"
+   },
+   {
+    "stem": "The incident action plan assigns your crew to establish control zones. What does a correctly implemented zone setup include?",
+    "choices": [
+     "One zone — wherever the product is — with everyone else simply 'staying back' at whatever distance looks right to each company officer on scene",
+     "Zones drawn on the command board only; the ground doesn't need them",
+     "The hot zone placed wherever the first engine parked",
+     "Hot, warm, and cold zones marked and communicated, with the decon corridor in the warm zone and command/support functions in the cold zone"
+    ],
+    "key": 3,
+    "rationale": "Zones are physical, not diagrammatic: exclusion (hot), contamination-reduction (warm, holding the decon corridor), and support (cold) — marked, communicated, and enforced, because every PPE and decon decision keys off which zone a member is in. An informal 'stay back' has no boundary to enforce.",
+    "citation": "NFPA 470 §7.4 — Action Plan Implementation (control zones) (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))"
+   },
+   {
+    "stem": "Before the crew starts its assigned defensive task, the safety briefing covers the task, the PPE, the decon path, and emergency signals. A member realizes her assigned task would take her past the warm-zone line in the PPE she's wearing. What is the correct move?",
+    "choices": [
+     "Proceed — the briefing is done, so the plan as briefed is approved, and questions about an assignment belong at the after-action critique, not raised on the fireground at all",
+     "Swap tasks silently with another member",
+     "Stop and raise it — the plan is implemented through the briefing precisely so a mismatch between task, zone, and PPE is caught before anyone crosses a line",
+     "Cross quickly and report it afterward"
+    ],
+    "key": 2,
+    "rationale": "Implementation includes the check the briefing exists for: task, zone, and PPE must match, and a member who spots a mismatch stops the line before it is crossed. Silent swaps break accountability, and 'report it afterward' reports an exposure instead of preventing one.",
+    "citation": "NFPA 470 §7.4 — Action Plan Implementation; §9.2 (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))"
+   },
+   {
+    "stem": "Your crew is staffing the decon corridor. A firefighter from another company walks toward the warm zone entrance without checking in. Implementing the plan means:",
+    "choices": [
+     "Holding the line — zone entry runs through the plan's access control, and the corridor crew enforces it regardless of whose patch it is",
+     "Letting him pass — he's from a partner company, he's worked this corridor before, and holding him up helps no one on a busy working incident",
+     "Following him in to keep an eye on him",
+     "Reporting it at the end of the incident"
+    ],
+    "key": 0,
+    "rationale": "Access control is part of implementing the plan: nobody crosses into a controlled zone outside the plan's entry process, because accountability, PPE checks, and the decon path all depend on knowing who is in. Rank and familiarity don't waive it, and following him in doubles the problem.",
+    "citation": "NFPA 470 §7.4 — Action Plan Implementation (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))"
+   },
+   {
+    "stem": "The plan's defensive dike is built, but the spill's leading edge has shifted with a wind-driven rain squall and is now bypassing the dike's left end. Implementing the plan correctly means:",
+    "choices": [
+     "Staying with the original dike — the plan is the plan",
+     "Abandoning all controls and starting over",
+     "Waiting for the squall to pass before touching anything",
+     "Extending or repositioning the control and reporting the changed condition up the chain — implementation follows the incident, and a bypassed control is reported, not admired"
+    ],
+    "key": 3,
+    "rationale": "Implementation is active, not frozen: conditions that defeat a control are corrected within the crew's level and reported, because command's picture of the incident is built from those reports. Loyalty to the original placement protects the drawing, not the waterway.",
+    "citation": "NFPA 470 §7.4 — Action Plan Implementation; §7.6 (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))"
+   },
+   {
+    "stem": "Two Operations crews are working the same incident — one on drain protection, one building the decon corridor. What keeps the implementation coherent?",
+    "choices": [
+     "Each crew freelances its own area under its own officer's plan; coordination between companies only slows the work down and duplicates effort on a job this size",
+     "The senior crew takes over both jobs",
+     "A single incident action plan with assigned objectives, a common communications plan, and accountability — both crews implementing the same plan, not two plans",
+     "Whoever arrives first owns the whole incident"
+    ],
+    "key": 2,
+    "rationale": "Implementation at Operations runs inside the incident command structure: one plan, assigned objectives, shared communications, and accountability across crews. Freelancing produces uncoordinated zones, duplicated work, and members nobody is tracking.",
+    "citation": "NFPA 470 §7.4 — Action Plan Implementation (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))"
+   },
+   {
+    "stem": "A member assigned to a defensive task near the warm zone begins feeling dizzy and reports it. The plan's implementation requires:",
+    "choices": [
+     "Moving him through decon as needed to the cold zone for medical evaluation, and reporting the change in crew capability — a member down is both a medical event and a plan event",
+     "Letting him sit down inside the warm zone until it passes",
+     "Reassigning him to a desk job inside the hot zone",
+     "Nothing until the task is finished"
+    ],
+    "key": 0,
+    "rationale": "A symptomatic member is treated as an exposure until cleared: out through the decon path, evaluated in the cold zone, and reported — because the crew's capability and the plan's assignments changed with him. Keeping him in a controlled zone, in any role, keeps the exposure in the zone with him.",
+    "citation": "NFPA 470 §7.4 — Action Plan Implementation; §7.5 (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))"
+   },
+   {
+    "stem": "The action plan says the Operations crew will 'perform emergency decontamination for the entry team's first rotation.' What has the plan actually committed the crew to have standing?",
+    "choices": [
+     "A garden hose and a bucket",
+     "A phone number for a contract decon company that can be called out when the entry team is ready to exit, plus a garden hose in the meantime if one is wanted",
+     "Nothing until the entry team asks",
+     "A staffed, supplied decon corridor in the warm zone, ready before the entry begins — personnel, water, solutions and containment as the plan specifies"
+    ],
+    "key": 3,
+    "rationale": "An assignment to perform emergency decon is a readiness commitment: the corridor exists, staffed and supplied, before the first entrant needs it — not improvised at the moment of exit and not outsourced to a phone call. The hose-and-bucket answer understates a life-safety function.",
+    "citation": "NFPA 470 §7.4 — Action Plan Implementation; §7.5 (470 framework; WA's published Operations packet is keyed to NFPA 1072 (2017))"
+   },
+   {
+    "stem": "Implementing the incident action plan requires:",
+    "choices": [
+     "Announcing the plan over the radio to everyone at once, reading the assignment list a single time on the command channel and letting each company sort out its own objective, its limits, and its reporting line from the broadcast",
+     "Assigning specific tasks to specific resources with objectives, limits, and reporting relationships — maintaining accountability and a manageable span of control",
+     "Letting crews self-select tasks as they arrive",
+     "Assigning all tasks to the first-arriving company"
+    ],
+    "key": 1,
+    "rationale": "Implementation is assignment with accountability: each task goes to a named resource with its objective, its limits, and its reporting line — span of control kept workable (the classic three-to-seven range) — so the plan's pieces are owned rather than assumed. Unassigned tasks in a hazmat plan are how objectives quietly fail while everyone is busy.",
+    "citation": "NFPA 470 (2022) §7.4"
+   },
+   {
+    "stem": "During implementation, the incident safety officer has the authority to:",
+    "choices": [
+     "Advise the IC after the incident, collecting the observations during the incident and presenting them to the commander once the operation has concluded and the report is being written",
+     "Document hazards for the post-incident report only",
+     "Stop any unsafe operation or act immediately, and notify the incident commander of the intervention",
+     "Authority limited to structural firefighting incidents"
+    ],
+    "key": 2,
+    "rationale": "The safety officer carries the incident's stop-work authority: an unsafe act or condition observed is halted on the spot, with the intervention reported to command — the one role whose veto does not wait for a meeting. Rank, schedule, and the entry team's enthusiasm do not override it.",
+    "citation": "NFPA 470 (2022) §7.4"
+   },
+   {
+    "stem": "Staging during plan implementation functions as:",
+    "choices": [
+     "Companies park wherever space is available",
+     "Resources respond directly to the hot zone on arrival, driving directly to the scene of the release on arrival and reporting to the entry team leader there, so that no resource waits anywhere away from the work itself",
+     "Staging is used only at multi-alarm fires",
+     "A staging area under a staging area manager, where resources check in and remain available for assignment — preventing freelancing and preserving accountability"
+    ],
+    "key": 3,
+    "rationale": "Staging is the plan's reservoir: resources held in a designated area under a staging manager, checked in and available for immediate assignment — so the IC deploys from a known inventory instead of discovering apparatus parked around the scene. Self-deployment drains the reservoir and the accountability system at once.",
+    "citation": "NFPA 470 (2022) §7.4"
+   },
+   {
+    "stem": "Before an entry team enters the hot zone, the implementation requires that:",
+    "choices": [
+     "A backup (rescue) team in equal PPE stands ready AND decontamination is established before the entry team enters",
+     "The entry team carries extra air so no backup is needed",
+     "A rapid intervention team is assigned only after entry begins, once the entry team is already inside and the need for a rescue capability has been confirmed by events in the hazard area",
+     "Entry can begin while decon is being set up, to save time"
+    ],
+    "key": 0,
+    "rationale": "Entry is a three-part system, never a solo act: the entry team works, a fully dressed backup team stands ready to rescue them, and the decon corridor stands ready to receive all of them — an entry begun before its backup and decon exist has no answer for its own first emergency. The rule is the hazmat expression of two-in/two-out, with the corridor added.",
+    "citation": "NFPA 470 (2022) §7.4"
+   },
+   {
+    "stem": "The communications element of plan implementation includes:",
+    "choices": [
+     "All traffic on one channel",
+     "Radio checks only when something goes wrong, with entry teams otherwise maintaining radio silence between the start of an entry and its completion in order to conserve batteries and channel space",
+     "Designated channels, scheduled check-ins with entry teams (accountability and air status), and a known emergency-traffic procedure",
+     "Entry teams switch off radios to save battery"
+    ],
+    "key": 2,
+    "rationale": "Implementation runs on a communications plan: designated channels for command and tactical traffic, scheduled personnel accountability and air-status checks with the entry team, and a mayday/emergency traffic procedure everyone knows — communications improvised per crew dissolve exactly when the incident gets loud. The entry team's check-in interval is part of the plan, not a courtesy.",
+    "citation": "NFPA 470 (2022) §7.4"
+   },
+   {
+    "stem": "Implementing a protective action (evacuation or shelter-in-place) requires:",
+    "choices": [
+     "Broadcasting the order once on social media",
+     "Notifying the affected population with clear instructions, executing and verifying the action (accountability checks as assigned), and reporting completion to command",
+     "Assuming residents will hear about it",
+     "Notifying only the media, who inform the public, relying on news reports and social media reposts to carry the instructions to the affected population in time for the action to be carried out and verified"
+    ],
+    "key": 1,
+    "rationale": "A protective action is implemented, not announced: the population in the action area is notified with what-to-do instructions, the movement or sheltering is executed and verified (door-to-door or accountability checks where assigned), and completion is reported back so the plan knows the action is real. Issuing the order is the first line of the task, not its completion.",
+    "citation": "NFPA 470 (2022) §7.4"
+   },
+   {
+    "stem": "Two members of different crews swap assignments informally mid-incident because their tasks look interchangeable. The implementation defect in the swap is:",
+    "choices": [
+     "It breaks accountability — assignments run through the plan and the chain so command knows who is where, doing what, under whose supervision",
+     "None, provided both members tell their own officers afterward",
+     "It is defective only if one of the two tasks is in the hot zone",
+     "It is defective only when the incident has a written plan; on a verbal plan, swaps are free, and no notice to either member's officer is required"
+    ],
+    "key": 0,
+    "rationale": "Implementation is the plan made physical, and its coherence rests on accountability: tasks are assigned to specific resources with objectives, limits, and reporting relationships, so that at any moment command can say who is where. An informal swap — however sensible the two tasks look — silently falsifies that picture: the accountability system now reports two members in places they are not. The swap may be a good idea; it becomes implementation only when it runs through the chain that owns the assignments.",
+    "citation": "NFPA 470 (2022) §7.4"
+   },
+   {
+    "stem": "Crews muster at staging and one crew, seeing its likely assignment, self-dispatches toward the hot zone to save time. Implementing the plan correctly, staging's discipline is:",
+    "choices": [
+     "Self-dispatch is acceptable whenever the assignment is obvious, since staging exists only for unassigned work, whenever the crew's officer judges the assignment certain",
+     "Staging applies only to mutual-aid resources; home crews proceed directly to the work",
+     "The first crew to arrive at staging owns the next assignment and may take it without checking in",
+     "Resources remain in staging, checked in and available, until assigned — staging is a managed pool under a staging area manager, not a waiting room to leave at will"
+    ],
+    "key": 3,
+    "rationale": "Staging is an implementation control, not a parking arrangement: resources check in, remain available under the staging area manager, and move only on assignment. The self-dispatching crew — even to the assignment it would have received — freelances: command's resource picture loses it, its accountability check-in never happened, and the plan's sequencing (decon standing, backup ready, zones set) can be silently outrun by a crew that meant well. The discipline protects the sequencing, not the paperwork.",
+    "citation": "NFPA 470 (2022) §7.4"
+   },
+   {
+    "stem": "An entry team is working in the hot zone on SCBA under the plan. The rule that governs how long the team stays in, and how it comes out, is:",
+    "choices": [
+     "Each member works until his own low-air alarm sounds, then exits individually through decon as his personal supply runs down, with the team reforming outside as members arrive, each reporting his own exit to command as he clears the corridor",
+     "The team stays until its assigned task is finished, because the plan's task, once begun inside the zone, sets the work period and the air is managed around the task",
+     "The team's work period is tracked against time and air supply, and the team withdraws together — exiting through decon when the first member's air reaches the planned exit point, so no member's exit depends on an empty cylinder",
+     "The team leader alone judges the exit by the feel of the work, reporting the team's air status to command only after the team has cleared the zone and decontaminated"
+    ],
+    "key": 2,
+    "rationale": "An entry on air is a timed assignment: the plan tracks the team's elapsed time and air status, and the exit is a team act — the crew comes out together through decon when the first cylinder reaches the agreed exit point, leaving reserve air for the exit itself and for trouble on the way out. Members drifting out one by one on their own alarms breaks accountability and strands the last member working on the least air; and a task, however close to done, does not outrank the air supply that makes it possible.",
+    "citation": "NFPA 470 (2022) §7.4"
+   },
+   {
+    "stem": "Mid-entry, the emergency signal sounds and the withdrawal order is given. Implementing the withdrawal correctly means the entry team:",
+    "choices": [
+     "Finishes the immediate step of its task before withdrawing, so the work inside the zone is not left in a worse state than the team found it on entry, with the step completed and its result reported to command before the team turns for the corridor and the exit route out",
+     "Exits the hot zone immediately, passes through decontamination, and is accounted for at the control point — the withdrawal complete only when every member is out, decontaminated, and reported",
+     "Withdraws to the warm-zone line and holds there in full PPE until command confirms whether the emergency signal was genuine or a false activation",
+     "Exits by the fastest route out of the area, bypassing decontamination whenever the emergency behind the signal appears time-critical for the crew"
+    ],
+    "key": 1,
+    "rationale": "A withdrawal order is executed, not weighed: the team comes out at once by its planned route, and decon is not skipped — a contaminated member carried past the corridor spreads the hazard into the cold zone with him. Nor is the withdrawal complete when the last boot crosses the line: it closes on accountability, every member out, decontaminated, and reported through the chain. Finishing 'one more step' spends the reserve the signal was sounded to protect, and holding at the line keeps the team inside the very hazard it was ordered out of.",
+    "citation": "NFPA 470 (2022) §7.4"
+   },
+   {
+    "stem": "Entry teams are working in the hot zone under the action plan. The record kept at the entry control point, against which every exit is checked, tracks for each team inside:",
+    "choices": [
+     "Only the team leader's name, since the team enters and leaves as one body",
+     "The decon corridor's staffing, so the corridor can be warned when a team starts out",
+     "The members inside, their assignment, their air supply, and their entry time — the standing account that tells command who is in, how long they have been in, and what they went in to do",
+     "The product's readings at the corridor, which are the numbers the incident will be judged by, taken at the corridor's meter and classifying the release for the report that closes the incident"
+    ],
+    "key": 2,
+    "rationale": "Accountability at the entry point is a working ledger, not a roster: the control point logs who is inside, the assignment they entered on, the air they carried in, and the time they crossed — because the decisions made from that log (when to call a team out, whom the backup team is going for, whether an exit is complete) are computed from exactly those entries. An exit is verified against the log, not against memory: a team is out when the account that opened at its entry is closed.",
+    "citation": "NFPA 470 (2022) §7.4"
+   },
+   {
+    "stem": "A task inside the hot zone looks small enough for one responder, and a single suited member volunteers to take it. Under the action plan's entry discipline, the entry is made:",
+    "choices": [
+     "In pairs at minimum — two members enter together, maintain contact with each other throughout, and no member works alone inside the hot zone, whatever the task's size",
+     "Solo, provided the member carries both a radio and a PASS device",
+     "Solo, provided the task is within sight of the entry control point",
+     "With one member inside and the buddy watching from the warm zone, which counts as the pair, the buddy's position at the line counting as contact maintained, and the pair completed when the watcher steps in at the task's end"
+    ],
+    "key": 0,
+    "rationale": "The pair is the smallest unit of entry because the hot zone's failures are single-member failures: a suit breach, a fall, a lost air supply, a disorientation — each leaves a solo member with no one positioned to act in the first minute, when the act is possible. Radio and PASS call for help; they do not give it. The buddy inside is the rescue that is already there, the witness to conditions, and the second set of hands — which is why the discipline attaches to the entry itself, not to the apparent size of the task.",
+    "citation": "NFPA 470 (2022) §7.4"
+   },
+   {
+    "stem": "At the pre-entry check, each entering member's personal alert safety system (PASS) is dealt with as part of the entry discipline. The requirement is that the device:",
+    "choices": [
+     "Is carried in a pocket, available if the member decides the situation warrants it",
+     "Is checked only for the team leader, whose device speaks for the team, the pair's alarm coverage being a team property rather than a member's own",
+     "Stays off during entry to save its battery for a genuine emergency, the member switching it on when conditions inside begin to deteriorate, holding it in reserve so its alarm is a deliberate act the member chooses rather than a condition the system reaches on its own",
+     "Is activated and verified working before entry — the device is part of the entry ensemble, switched on and confirmed at the check, not armed after trouble starts"
+    ],
+    "key": 3,
+    "rationale": "A PASS protects only in the state it was designed for: armed before entry and verified at the check, so that a motionless member's alarm is a condition the system reaches on its own. A device in a pocket, switched off, or assumed working is decoration — its whole purpose is the case where the member cannot act, which is exactly the case where an unactivated device will never be switched on. The check is quick and it is done at the door, where a failed device still costs nothing but a swap.",
+    "citation": "NFPA 470 (2022) §7.4"
+   },
+   {
+    "stem": "Conditions deteriorate and command orders the emergency evacuation signal sounded. The action plan's procedure that follows the signal is:",
+    "choices": [
+     "Crews finish their current task quickly and then withdraw in an orderly way",
+     "All crews exit the hazard area at once, and a personnel accountability report — a roll call against the accountability system — is conducted at the assembly point to prove every member is out",
+     "Crew leaders report by radio from inside whether they can comply",
+     "Only the crews in the deteriorating sector withdraw; the rest hold position pending a second signal, the signal being read as a sector order unless command repeats it as a general withdrawal for the whole incident"
+    ],
+    "key": 1,
+    "rationale": "The evacuation signal is the plan's fastest order and its least negotiable: it means exit now, not exit when convenient — a deteriorating condition is by definition one whose timeline command cannot promise. But exit alone does not close the act: crews assemble and the accountability report is taken against the entry account, because the next decision — whether a rescue must be mounted, and for whom — can only be made on a proven count of who is out. A radio assurance from inside is the condition the signal exists to end, not a substitute for the roll call.",
+    "citation": "NFPA 470 (2022) §7.4"
+   },
+   {
+    "stem": "Command implements shelter-in-place for the neighborhood in the plume's path. The instructions the affected population is given for sheltering are:",
+    "choices": [
+     "Open the windows on the side of the building away from the release, so indoor air can exchange and the concentration inside cannot build, and run the bathroom and kitchen exhaust fans to draw the cleaner outside air through the house",
+     "Get inside and stay inside — close all doors and windows, shut off ventilating, heating and cooling systems, seal cracks around doors, windows and vents, stay away from windows, and remain inside until told it is safe to leave",
+     "Gather in the lowest room of the building with the ventilation system running on recirculate, to keep the air inside moving and filtered, with the doors to the upper floors closed and towels laid at the door of the room chosen",
+     "Wait in closed vehicles as the shelter of first choice, engines off and vents shut, since a vehicle seals faster than a house and its occupants can leave the moment conditions change"
+    ],
+    "key": 1,
+    "rationale": "ERG 2024, Protective Actions, p. 283 prints the shelter-in-place directions as a list — close doors and windows, shut off all ventilating, heating and cooling systems, seal cracks with duct tape or wet cloths, stay far from windows, tune in to local media, remain inside until told it is safe to leave — and adds that vehicles 'can offer some protection for a short period' but are 'not nearly as effective as buildings,' which is why the vehicle option is a distractor and not the key. Severances: hazops-097 and hazops-114 key the CHOICE between evacuation and shelter; hazops-105 keys that the population is notified with instructions and completion reported; the instructions' content is keyed nowhere — netted.",
+    "citation": "ERG 2024, Protective Actions, p. 283 — verified against the held copy + NFPA 470 (2022) §7.4"
+   },
+   {
+    "stem": "During an incident, crews find a package they suspect is an explosive device. The ERG's CBRN initial actions set the communications discipline around the device:",
+    "choices": [
+     "Radios and cell phones may be used freely once the package is behind substantial cover, at whatever distance the crew is working",
+     "Transmissions are limited to the command post, which may be established as close as 30 meters (100 feet) from the device so command can see it",
+     "Avoid using cell phones, radios, and other electronic equipment within 100 meters (300 feet) of the suspect device",
+     "Only cell phones are restricted near the device; portable radios are cleared for use at any distance because their power is lower"
+    ],
+    "key": 2,
+    "rationale": "ERG 2024, Criminal or Terrorist Use of Chemical, Biological and Radiological Agents — Initial Response Actions, p. 360: among the first actions at a suspect device, 'avoid using cell phones, radios etc. within 100 meters (300 ft) of a suspect device.' Severance: hazops-163 keys the same section's incident-signature read (p. 361); the communications standoff is a different direction on a different page of the section, and neither the distance nor the device discipline appears anywhere in the bank — netted.",
+    "citation": "ERG 2024, Criminal or Terrorist Use of Chemical, Biological and Radiological Agents, p. 360 — verified against the held copy + NFPA 470 (2022) §7.4"
+   },
+   {
+    "stem": "At a suspected CBRN incident, the ERG's initial response actions direct responders to isolate the contaminated areas and:",
+    "choices": [
+     "Begin immediate wide-area decontamination of every surface inside the isolation zone, so that analysis teams can enter the area without protective equipment",
+     "Remove all containers and packages from the scene to a secure evidence locker at the command post before any analysis of the material is attempted",
+     "Release the scene to the property owner once the casualties have been transported, since analysis of the material is a laboratory function performed elsewhere",
+     "Secure the scene for analysis of the material — the contaminated areas are isolated and the scene held intact for analysis, not merely kept empty of people"
+    ],
+    "key": 3,
+    "rationale": "ERG 2024, Criminal or Terrorist Use of Chemical, Biological and Radiological Agents — Initial Response Actions, p. 360, last action in the list: 'Isolate contaminated areas and secure the scene for analysis of material.' The item seats at NFPA 470 §9.4's mission-specific home (evidence preservation and public safety sampling) — the first §9.4-grain item in the bank, carried under the §7.4 domain string the bank's CBRN items use. Netted: 'analysis of material' appears nowhere in any corpus; the pool's 'secure the scene' hits are EMT scene-safety items, a different proposition in a different incident class. Severance: hazops-161 keys the same list's communications standoff (100 m) — a different line of the same list; hazops-163 keys the section's incident signatures.",
+    "citation": "ERG 2024, Criminal or Terrorist Use of Chemical, Biological and Radiological Agents, p. 360 — verified against the held copy + NFPA 470 (2022) §7.4 / §9.4"
+   },
+   {
+    "stem": "Among the ERG's initial actions at a suspected CBRN or terrorist event — a list that also isolates contaminated areas, secures the scene for analysis, and keeps cell phones and radios 100 m from a suspect device — responders are cautioned about one further hazard of the scene itself:",
+    "choices": [
+     "That every container at the scene is to be treated as a secondary device and destroyed in place by the first arriving unit before rescue work begins",
+     "That a secondary device is to be searched for and removed by the entry team as its first task, so the scene can be declared safe for the rescue that follows",
+     "That the absence of a second explosion within the first operational period establishes that no secondary device is present, and the caution stands down on that evidence",
+     "The potential presence of secondary devices — for example, improvised explosive devices (IEDs) — placed to harm the response itself"
+    ],
+    "key": 3,
+    "rationale": "ERG 2024, Criminal or Terrorist Use of Chemical, Biological and Radiological Agents — Initial Response Actions, p. 360: 'Be cautious about the potential presence of secondary devices (e.g., improvised explosive devices (IEDs)).' The last of Batch 2 §5's reserves, with its severance judged at this authoring as the reserve directed: the one corpus hit is an EMT draft item (emt-draft-075) that keys the device's DEFINITION — a second explosive intended to harm responders after the first blast; this item keys the ERG's prescribed caution as an initial action at a suspected CBRN event, the conduct, not the definition, and the draft item is a pilot-corpus record, not a seated bank item. Severances within the same list: hazops-161 keys the list's communications standoff (100 m) and hazops-171 keys its scene-security line — three lines of one list keyed at three items, none stating another.",
+    "citation": "ERG 2024, Criminal or Terrorist Use of Chemical, Biological and Radiological Agents — Initial Response Actions, p. 360 — verified against the held copy + NFPA 470 (2022) §7.4"
    }
   ],
-  "devOnly": false
+  "devOnly": false,
+  "topUp": {
+   "pool": 28,
+   "added": 28
+  }
  },
  {
   "id": "DO-M1-L01",
@@ -2127,9 +4480,157 @@ export const PACK_LESSONS: PackLesson[] = [
     "key": 1,
     "rationale": "Readiness verified.",
     "citation": "UNVERIFIED"
+   },
+   {
+    "stem": "During a routine apparatus check, the driver/operator finds a tire with a cut that exposes the cord in the sidewall. The correct action is to:",
+    "choices": [
+     "Take the apparatus out of service and report the defect through the department's repair process",
+     "Reduce the tire pressure and continue in service until the next weekly check, watching the cut for growth",
+     "Move the tire to an inside dual position and monitor it",
+     "Mark the tire and re-check it at the next fuel stop"
+    ],
+    "key": 0,
+    "rationale": "A sidewall cut that reaches the cord is a structural failure of the tire, not a wear note. Safety defects that can cause a failure en route take the apparatus out of service and into the department's documented repair process; the operator does not downgrade, relocate, or watch-and-wait a failed tire.",
+    "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 1 (apparatus checks)"
+   },
+   {
+    "stem": "Why are apparatus inspection and maintenance records kept even for checks where nothing was found wrong?",
+    "choices": [
+     "They satisfy a manufacturer warranty clause only",
+     "They document that required checks were performed and build the apparatus's service history",
+     "They are used to rank operators at annual review",
+     "They replace the need for a documented out-of-service process, since the record itself takes the apparatus out of service"
+    ],
+    "key": 1,
+    "rationale": "A completed check with no defects is still evidence: it proves the inspection happened on schedule and gives the shop a history when a pattern of small faults starts to form. Records support maintenance decisions and the department's duty-of-care documentation.",
+    "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 1 (apparatus checks and records)"
+   },
+   {
+    "stem": "Low air pressure in the apparatus braking system is first brought to the operator's attention by:",
+    "choices": [
+     "A loss of steering assist",
+     "The engine's high-idle indicator",
+     "The parking brake applying itself at highway speed when the pressure falls on the road",
+     "A warning device that activates before pressure falls to a dangerous level"
+    ],
+    "key": 3,
+    "rationale": "Air brake systems are built to warn before they fail: a low-air warning activates while there is still pressure to stop safely, and the operator treats it as a stop-and-report event, not a note for later. Spring brakes applying on their own are the last-resort failure the warning exists to prevent.",
+    "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 1 (apparatus systems checks)"
+   },
+   {
+    "stem": "Coolant, oil, and other fluid levels found slightly low at a daily check, with no visible leak, should be:",
+    "choices": [
+     "Ignored until a warning light appears on the panel during a response, which is when the level is dealt with",
+     "Topped off only at the weekly check",
+     "Topped off to the specified level and noted, so a developing loss shows up as a pattern",
+     "Drained and refilled completely"
+    ],
+    "key": 2,
+    "rationale": "Daily checks exist to catch trends early. Restoring a level to specification and noting it turns one small finding into usable evidence: if the level drops again, the pattern — not the single reading — is what sends the apparatus to the shop.",
+    "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 1 (apparatus checks and maintenance)"
+   },
+   {
+    "stem": "Preventive maintenance on fire apparatus is scheduled:",
+    "choices": [
+     "Only by mileage, because road miles are the measure that tracks every wear item an apparatus accumulates in service",
+     "By whichever interval comes first among time, mileage, and engine hours, because apparatus wear accrues on all three clocks and many pumps work hardest while the odometer barely moves",
+     "By the manufacturer's delivery date alone, because the warranty clock is the one interval the shop is required to honor",
+     "When the operator notices performance changes, because a condition-based programme catches what fixed intervals overrun, and a missed interval is simply made up at the next scheduled visit to the shop"
+    ],
+    "key": 1,
+    "rationale": "A pumper can spend an afternoon at full throttle on the fireground and add almost nothing to its odometer. Wear follows engine hours and calendar time as faithfully as miles — seals age, fluids degrade, and pump hours accumulate standing still — so the maintenance clock that expires first is the one that governs, and a programme keyed to any single measure systematically under-services exactly the work apparatus does most.",
+    "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 1 (apparatus checks and maintenance)"
+   },
+   {
+    "stem": "During the daily check, the operator notices the engine oil reads slightly low and sees a fresh wet spot on the bay floor beneath the engine. The correct handling is to:",
+    "choices": [
+     "Top off the oil and say nothing unless it happens again tomorrow, because a first occurrence is within normal consumption for an engine of its age, a leak announces itself in time if there is one to announce, and the second occurrence is the reportable one",
+     "Place the apparatus out of service at once for any wet spot, however small, because fluid on the floor is an automatic out-of-service criterion, and no apparatus returns to service from a fluid finding until the shop clears it in writing",
+     "Top off the oil, clean the floor, and check again at the end of the shift to see whether the spot returns",
+     "Top off the oil to its specified level, record the finding with the wet spot in the check documentation, and report it through the repair process — a found leak is documented and reported, while the topped-off level keeps the apparatus serviceable"
+    ],
+    "key": 3,
+    "rationale": "A level slightly low with evidence of a leak is two findings, not one: the level, which the operator corrects to specification, and the leak itself, which is a developing defect the shop must see in the record while it is still small. Topping off silently erases the pattern the records exist to catch; grounding the apparatus for every weep, at the other extreme, takes a serviceable engine out on a criterion the defect list does not carry. Document, report, correct the level — and let the recorded pattern do its work.",
+    "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 1 (apparatus checks)"
+   },
+   {
+    "stem": "The operator shuts the engine down and, a minute later, watches the air pressure gauges fall steadily instead of holding. What the falling gauges are reporting is:",
+    "choices": [
+     "Normal behavior: stored air always bleeds down within a minute of shutdown as the system equalizes, holding pressure engine-off is a property no real air system has, a crew that chases the fall as a leak will chase it on every apparatus in the fleet, and the correct response to the falling gauges is to note the rate and move on to the next check on the sheet",
+     "A gauge fault, because a healthy system's gauges freeze at their last reading when the engine stops, and a falling needle on a stopped engine is a gauge to be replaced at the next service, not a system to be opened",
+     "The air dryer cycling its purge valve, which is supposed to dump the system's stored air after every shutdown and then bleed the tanks down gradually until the next start, so a slow fall over the first minutes is the dryer finishing its cycle, not a system fault",
+     "An air leak somewhere in the system — a chafed line, a fitting, or a valve passing air it should hold — because with the compressor stopped nothing is making air, so the stored air is escaping, and the rate of the fall is the measure of the leak the check exists to find"
+    ],
+    "key": 3,
+    "rationale": "With the engine stopped, the compressor is no longer making air, so the gauges become a leak detector: a tight system holds its stored pressure, and a steady fall means air is leaving through a leak in lines, valves, or chambers. The shutdown pressure check exists precisely for this reading — running, a leak can hide behind the compressor's output; stopped, it has nowhere to hide. The dryer's purge is a brief spit of moisture at the dryer, not a system-wide bleed-down.",
+    "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 1 (apparatus systems checks)"
+   },
+   {
+    "stem": "A compartment door's latch is found bent at the weekly check; the door closes but does not latch securely. Under the maintenance system, the operator's correct course is to:",
+    "choices": [
+     "Bend the latch back by hand and return the apparatus to full service, since a door that closes is a door that works and no report is needed for a field repair — a hand-straightened latch that holds through a station test has been repaired in every sense the check system cares about, and entering it in the repair record only queues it behind defects that matter",
+     "Ground the apparatus permanently until the manufacturer replaces the door, a bent latch being structural damage beyond any interim measure — and no interim securing, restricted loading, or documented report substitutes for a manufacturer's door, because a bent latch announces damage the eye cannot fully judge from the check sheet",
+     "Leave the door as found and let the next crew decide, because maintenance findings belong to the crew that will live with them longest — the finding rides forward as their inheritance, and spending this crew's shift on a door that closes is how small defects crowd out the checks that keep the apparatus rolling",
+     "Record the finding, report it through the repair process, and secure the door by an approved interim means or restrict what rides behind it until the latch is repaired — a door that can swing open in transit is a road hazard, not a nuisance"
+    ],
+    "key": 3,
+    "rationale": "A door that closes without latching can open under way and spill equipment onto the roadway — a hazard to traffic and a loss the incident feels when the tool is not there. The maintenance system asks three things of the operator: record the finding so it cannot evaporate, report it into the repair process, and control the risk in the meantime — an approved interim securing, or nothing riding behind that door — rather than either ignoring it or treating a latch as a total loss.",
+    "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 1 (apparatus checks and maintenance)"
+   },
+   {
+    "stem": "During the annual pump service test, the pump is run at its rated capacity and at the overload points the test prescribes, and its flows and pressures are recorded. The apparatus passes the test when:",
+    "choices": [
+     "The operator judges the pump sounds right at each point, the gauges being read only to confirm what the ear reports — half performance is not failure but wear honestly measured, and the test credits it the way the fireground does: a pump giving half its rating still gives water, and its record says what it gives",
+     "It completes the full test duration without overheating, whatever flows and pressures it records, endurance being the test's only measure — the test's measure is stamina: a pump that holds its points for the full prescribed run without heat distress has shown the quality the fireground actually spends, whatever its peak figures read",
+     "It delivers the performance the test compares it against — the rated flows at their specified pressures — because the test exists to prove the pump still performs to the standard it was built and accepted under, and the recorded figures are the proof",
+     "The operator judges the pump sounds right at each point, the gauges being read only to confirm what the ear reports — the ear being the older instrument, and the figures a formality behind it"
+    ],
+    "key": 2,
+    "rationale": "The service test is a comparison, not an endurance run: the pump is flowed at prescribed points and its measured performance is set against the rated standard it must still meet. Figures are recorded precisely because the pass is in the figures — a pump that turns all day at half its rated delivery has demonstrated the failure the test exists to catch, however healthy it sounds.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 14 (pumping apparatus testing)"
+   },
+   {
+    "stem": "Tire condition at the daily check is more than tread and damage. The inflation part of the tire check is done correctly when the operator:",
+    "choices": [
+     "Checks the pressure after the morning's first response, while the tires are warm, so the reading reflects working conditions",
+     "Inflates the tires to the maximum pressure molded on the sidewall, whatever load the apparatus carries",
+     "Checks the pressure cold — before the apparatus has been driven — and holds it at the pressure the manufacturer specifies for the tire and load, because the tire's load rating assumes that pressure and a tire run soft builds heat that destroys it from inside",
+     "Lets a slightly soft tire ride until the weekly check, since a few pounds low does no harm on a short response"
+    ],
+    "key": 2,
+    "rationale": "Tire pressure is read cold because driving heats the air and inflates the reading, and the figure that matters is the manufacturer's specification for the load — the sidewall maximum is a limit, not a target. An underinflated tire flexes, heats, and fails from the inside out, often without visible warning.",
+    "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 1 (apparatus checks)"
+   },
+   {
+    "stem": "A brake defect that shows itself for the first time at highway speed, fully loaded, is a defect found too late. The operator's habit that finds brake trouble while it can still be managed is to:",
+    "choices": [
+     "Rely on the daily check's pedal feel and air-pressure readings, which prove the brakes before the apparatus moves",
+     "Make the first hard brake application at the first red light, where traffic expects apparatus to stop",
+     "Pump the brakes several times during the response to keep them seated and responsive",
+     "Test the brakes at low speed soon after leaving the station — a firm, early check while the apparatus is still slow and the street is still the operator's to choose — so a pulling, fading, or failed brake is discovered with room to stop"
+    ],
+    "key": 3,
+    "rationale": "Static checks prove the system's state at rest; only a moving test proves the brakes as a system under the apparatus's weight. Done early and slow, the test costs nothing and converts a possible highway failure into a stopped apparatus and a report.",
+    "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 2 (driving emergency vehicles)"
+   },
+   {
+    "stem": "On the apparatus's air brake system, water is a standing enemy that arrives by the compressor itself: the air it squeezes carries moisture, and that moisture condenses and collects in the system's storage tanks. The check-system task that answers it is:",
+    "choices": [
+     "Nothing — the air dryer removes moisture from the system, so the storage tanks never collect water to be dealt with",
+     "Adding antifreeze to the reservoirs on the check's schedule, so the collected water stays liquid and harmless through freezing weather",
+     "Running the compressor longer at the morning check to blow the collected moisture out through the brakes themselves",
+     "Draining the air reservoirs at their drain valves on the check's schedule — the collected water is let out before it can be carried into brake valves and chambers, where it corrodes the parts the brakes depend on and, in freezing weather, can ice a valve shut"
+    ],
+    "key": 3,
+    "rationale": "Compressed air gives up its moisture as it cools in the tanks, and the tanks are where that water waits. Left standing, it is picked up by the air the brakes use and delivered to valves and chambers — as corrosion in ordinary weather and as ice in freezing weather, either way inside the system the crew's stopping depends on. The drain valves exist so the water leaves by the operator's hand, on the check, instead of by the brakes' failure later. A dryer reduces what the air carries; it does not retire the tanks' collection or the draining that answers it.",
+    "citation": "NFPA 1010 (2024) Ch. 11 — Driver/Operator General; IFSTA PADO Handbook 4th ed. Ch. 1 (apparatus systems checks)"
    }
   ],
-  "devOnly": false
+  "devOnly": false,
+  "topUp": {
+   "pool": 12,
+   "added": 12
+  }
  },
  {
   "id": "FF1-M1-L02",
@@ -2216,9 +4717,145 @@ export const PACK_LESSONS: PackLesson[] = [
     "key": 1,
     "rationale": "A front B left C back D right.",
     "citation": "UNVERIFIED"
+   },
+   {
+    "stem": "The structural firefighting protective ensemble includes all of the following EXCEPT:",
+    "choices": [
+     "A standard-issue dust mask in place of respiratory protection",
+     "A personal alert safety system (PASS) device",
+     "Helmet with eye protection",
+     "Protective hood, coat, and pants with thermal and moisture barriers"
+    ],
+    "key": 0,
+    "rationale": "The ensemble is a system: helmet, hood, coat, pants, boots, gloves, SCBA, and PASS. A dust mask filters particles and provides zero protection against the gases and oxygen-deficient atmosphere of a structure fire — respiratory protection at Firefighter I means the SCBA, every time the atmosphere is or may be hazardous.",
+    "citation": "NFPA 1010 §6.3 (personal protective equipment)"
+   },
+   {
+    "stem": "The PASS device protects the firefighter by:",
+    "choices": [
+     "Automatically transmitting the firefighter's air pressure to the pump panel so the engineer can watch it from outside",
+     "Releasing a dye marker visible through smoke",
+     "Cooling the firefighter when temperatures rise",
+     "Sounding a loud audible alarm when the firefighter remains motionless for a set period, so rescuers can locate them"
+    ],
+    "key": 3,
+    "rationale": "PASS senses the absence of motion (typically after roughly 30 seconds) and escalates to a full audible alarm that search teams can follow by ear. It only works if it is armed — turned on with the SCBA, every entry — and firefighters who hear a PASS alarm treat it as a mayday until proven otherwise.",
+    "citation": "NFPA 1010 §6.3 (PASS devices)"
+   },
+   {
+    "stem": "After each use, and whenever contamination is suspected, a firefighter's PPE should be:",
+    "choices": [
+     "Inspected, cleaned per the manufacturer's instructions, and removed from service if damage or contamination beyond field cleaning is found",
+     "Washed once a year regardless of use",
+     "Shared with the next crew to speed turnout",
+     "Hung in the apparatus bay to air out until the next shift — airing is all the care a set needs between working fires at the station or on the apparatus"
+    ],
+    "key": 0,
+    "rationale": "Post-use inspection catches the cuts, charring, failed closures, and contaminated gear that turn the next fire into an injury — and modern practice treats smoke contamination itself as an exposure to be cleaned, not a badge of experience. Damaged or contaminated items are tagged out, not worn.",
+    "citation": "NFPA 1010 §6.3 (PPE inspection and care)"
+   },
+   {
+    "stem": "In a structural turnout coat, the layer that provides most of the thermal insulation is the:",
+    "choices": [
+     "Outer shell — the tough outer layer that sheds water and resists abrasion and flame",
+     "Thermal liner, working with the air spaces in the ensemble",
+     "Moisture barrier",
+     "Reflective trim"
+    ],
+    "key": 1,
+    "rationale": "The three layers divide the work: the outer shell resists flame, abrasion, and cuts; the moisture barrier blocks water and many liquid chemicals (and bloodborne pathogens) from reaching the body; the thermal liner — a batt of insulation — is what actually slows heat transfer, which is why a wet, compressed, or damaged liner quietly downgrades the whole coat. Trim (D) is visibility, not a protective layer.",
+    "citation": "NFPA 1010 §6.3 (personal protective equipment — ensemble construction)"
+   },
+   {
+    "stem": "The drag rescue device (DRD) built into a structural firefighting coat is:",
+    "choices": [
+     "A reflective stripe pattern that makes the coat visible in smoke to the crews searching the building for a downed firefighter, marking where the firefighter lies in the room",
+     "A radio harness sewn into the chest",
+     "A deployable handle and harness loop at the back of the neck that lets a rescuer grab and drag a downed firefighter without first rigging webbing or searching for straps",
+     "A spare-air hose stored in the coat's bellows pocket"
+    ],
+    "key": 2,
+    "rationale": "Moving a downed, unconscious firefighter in full gear is a grip problem: the DRD puts a purpose-built drag handle at the top of the coat, deployed by pulling the tab, so the first rescuer on scene starts the move in seconds. Q87 of the bank keys rope choices for drags; the DRD is the gear-integrated counterpart — the reason rescuers reach for the collar first on a firefighter victim.",
+    "citation": "NFPA 1010 §6.3 (personal protective equipment — drag rescue device)"
+   },
+   {
+    "stem": "Before making entry, partners check each other's protective ensembles at the interfaces — hood to facepiece, collar, wrists, and coat-to-pant overlap — primarily because:",
+    "choices": [
+     "It is a uniform-appearance inspection for the department's image, so the crew looks sharp when command sees them at the door of the building",
+     "Burn injuries concentrate where the ensemble's layers gap or overlap incorrectly, and a wearer cannot see or feel all of their own gaps",
+     "The officer must sign a form before any entry",
+     "Interfaces only matter during overhaul, not entry"
+    ],
+    "key": 1,
+    "rationale": "The ensemble protects as a continuous system, and its failures are geometric: a hood pulled off an ear, a glove cuff short of the coat sleeve, a collar gap at the neck. Those spots burn first, and they are precisely the spots the wearer cannot inspect on themselves — hence the partner check as a standing entry ritual rather than a courtesy.",
+    "citation": "NFPA 1010 §6.3 (personal protective equipment — ensemble interfaces)"
+   },
+   {
+    "stem": "Before a PASS device sounds its full alarm, it first sounds a pre-alert — a quieter warning to the wearer — so that:",
+    "choices": [
+     "A firefighter who is working but still — reading a gauge, holding a position — can move and reset the timer before the full alarm commits the incident to a mayday response",
+     "The battery is conserved for the full alarm",
+     "The incident commander can silence it remotely",
+     "The crew can find the wearer before the alarm starts"
+    ],
+    "key": 0,
+    "rationale": "The pre-alert is the device negotiating with reality: firefighters hold still for good reasons, and a PASS that screamed at every pause would train its wearers to resent it. The warning stage gives the still-but-working firefighter a few seconds to move and clear the timer — so when the full alarm does sound, the incident believes it. An alarm system's credibility is built in the stage before the alarm.",
+    "citation": "NFPA 1982 (PASS pre-alert) via IFSTA, Essentials of Fire Fighting, 8th ed.; NFPA 1010 (2024)"
+   },
+   {
+    "stem": "A firefighter comparing two turnout composites sees TPP ratings of 35 and 41 on their labels. What does the TPP number actually report?",
+    "choices": [
+     "How quickly the composite lets body heat escape — the wearer's heat-stress budget, with a higher number meaning faster heat buildup",
+     "The thickness of the three-layer composite in calibrated units, so a higher number simply means heavier gear",
+     "The composite's tested resistance to heat transfer: the time the three layers hold out before enough heat passes to predict a second-degree burn, measured under a standard exposure of 2.0 cal/cm² per second and multiplied by that exposure — so 35, NFPA 1971's minimum for coat and trouser composites, works out to roughly 17.5 seconds of protection at flashover-level heat flux",
+     "The temperature at which the outer shell begins to char and break down"
+    ],
+    "key": 2,
+    "rationale": "TPP is a stopwatch, not a thermometer or a scale: the composite is exposed to combined radiant and convective heat at 2.0 cal/cm²·s — flashover conditions — and the rating is the seconds-to-predicted-second-degree-burn multiplied by that flux, which is why the rating divided by two gives the protection time in seconds. NFPA 1971 sets the floor at 35 for the garment composite, and most service composites cluster in the upper 30s and low 40s because protection past that point is bought with weight and heat stress. The rating is easily confused with total heat loss, the companion measure of how well the ensemble sheds the wearer's own heat — a different test answering the opposite question. No seat in the corpus keys the TPP rating or its floor.",
+    "citation": "NFPA 1971 (2018) (thermal protective performance — garment composite); IFSTA, Essentials of Fire Fighting, 8th ed. (PPE); NFPA 1010 (2024) §6.3"
+   },
+   {
+    "stem": "Beside the TPP rating on a turnout composite's label sits a second score: THL, total heat loss. What does THL report, and what floor does NFPA 1971 set for it?",
+    "choices": [
+     "A second burn-protection score on the same test as TPP, with the same minimum of 35",
+     "The temperature at which the thermal liner begins to lose its insulating value, with a floor of 130 degrees",
+     "How readily the composite lets the wearer's own heat and moisture escape — the heat-strain side of the ensemble, measured on a sweating hot plate — and the garment composite must reach at least 205 W/m²",
+     "The composite's total weight per unit area, capped so the ensemble stays light enough to work in"
+    ],
+    "key": 2,
+    "rationale": "THL is TPP's counterweight, and the standard floors both because the two pull against each other. TPP (keyed at ff1-344) measures protection arriving from outside; THL measures the wearer's metabolic heat and moisture escaping through the same composite, tested on a sweating hot plate per ASTM F1868 and reported in watts per square metre. NFPA 1971 §7.2.2 sets the garment composite's floor at 205 W/m² — raised from 130 in the 2007 edition, which is where the 130 figure in the field comes from and why it is no longer the floor. A composite that wins on TPP by sealing the firefighter in fails on THL and pays the difference in heat strain; the pair of floors is the standard holding the balance. Batch 19's ff1-344 named THL only as the confusion to avoid, figure-free; this item keys the figure that naming left unspent.",
+    "citation": "NFPA 1971 (2018) §7.2.2 (total heat loss — garment composite; test per ASTM F1868); IFSTA, Essentials of Fire Fighting, 8th ed. (PPE); NFPA 1010 (2024) §6.3"
+   },
+   {
+    "stem": "A firefighter exits a working structure fire with a contaminated ensemble. Under NFPA 1851, preliminary exposure reduction (PER) happens where, and in what order?",
+    "choices": [
+     "Back at the station, after the ensemble is doffed and hung: a rinse, then a brush-down, then routine inspection",
+     "On scene, but only after the SCBA and coat are removed, so the brush and rinse can reach the layers underneath",
+     "Wet mitigation always precedes dry: the ensemble is rinsed first, then brushed, then bagged",
+     "On scene, immediately after exiting and while still on SCBA air: dry mitigation (debris brushed off with a soft brush) or wet mitigation (a gentle low-pressure, low-volume rinse) is performed before any ensemble element — SCBA included — is removed; if both are used, dry precedes wet; the gear is then isolated and bagged for the cleaning that follows"
+    ],
+    "key": 3,
+    "rationale": "PER is NFPA 1851's on-scene first move — the term the standard uses in place of 'gross decontamination' — and its sequence is the substance: it is done immediately after exiting, before anything comes off, with the firefighter remaining on SCBA air so the particulates the brushing dislodges are not breathed. Dry mitigation is a soft-bristle brush; wet mitigation is a gentle rinse at low pressure and low volume (a mild detergent is permitted; heavy scrubbing and high-velocity jets such as a power washer are not), and where both are used the dry pass comes first. The ensemble is then isolated and bagged — and kept out of apparatus passenger areas — for the advanced cleaning that follows back at the station. PER reduces the exposure; it does not replace the cleaning, which is the station-side care keyed at ff1-043. No seat in the corpus states the PER procedure.",
+    "citation": "NFPA 1851 (2020) §7.2 (preliminary exposure reduction); IFSTA, Essentials of Fire Fighting, 8th ed. (PPE care); NFPA 1010 (2024) §6.3"
+   },
+   {
+    "stem": "Under NFPA 1851 (2020), the advanced cleaning of a structural firefighting ensemble — the thorough machine cleaning beyond on-scene exposure reduction — is due:",
+    "choices": [
+     "Once a year, performed at the annual advanced inspection; the 2020 edition kept the yearly cleaning interval the earlier editions carried",
+     "At least every six months — a minimum of two advanced cleanings in any 12-month period, one of them performed at the time of the annual advanced inspection — and sooner whenever the ensemble has been exposed to products of combustion, which the standard treats as contamination",
+     "Only when a routine inspection finds soiling the member can see or smell; the standard sets no calendar interval for advanced cleaning",
+     "Every two years, on the same cycle as the standard's cleaning-verification testing"
+    ],
+    "key": 1,
+    "rationale": "The 2020 edition of NFPA 1851 doubled the cleaning clock: advanced cleaning moved from the earlier editions' annual interval to at least every six months — two advanced cleanings in a 12-month period, one of them at the annual advanced inspection — performed in a programmable washer/extractor, with top-loading machines prohibited. The calendar is the floor, not the whole rule: an exposure to products of combustion is contamination under the standard and calls for advanced cleaning on the event, not at the next scheduled date. The neighbouring figures stand in their own homes and are not this item's: the advanced inspection runs on a 12-month interval, and Batch 20's ff1-351 keys preliminary exposure reduction, the on-scene step that precedes advanced cleaning without replacing it; ff1-043 keys the post-use inspection and care that route a damaged or contaminated ensemble out of service.",
+    "citation": "NFPA 1851 (2020), Ch. 7 (cleaning — advanced cleaning frequency); IFSTA, Essentials of Fire Fighting, 8th ed. (PPE care); NFPA 1010 (2024) §6.3"
    }
   ],
-  "devOnly": false
+  "devOnly": false,
+  "topUp": {
+   "pool": 12,
+   "added": 11
+  }
  },
  {
   "id": "FF2-M1-L02",
@@ -2394,9 +5031,145 @@ export const PACK_LESSONS: PackLesson[] = [
     "key": 1,
     "rationale": "A front B left C back D right.",
     "citation": "UNVERIFIED"
+   },
+   {
+    "stem": "You arrive first at a parking lot where a single drum is leaking an unknown liquid. Nobody is close to it and you have no information about what the drum contains. What is the correct Awareness-level first move?",
+    "choices": [
+     "Walk up to the drum and read the small print on its side, then radio what it says so dispatch can identify the material from the label's wording while you stand beside it",
+     "Recognize that a hazardous-materials problem may exist, keep a safe distance, and start identifying it from that distance",
+     "Tip the drum upright so it stops leaking",
+     "Open the drum so you can see and smell what is inside"
+    ],
+    "key": 1,
+    "rationale": "The Awareness job starts with recognizing that a problem exists and identifying it from a safe distance — that is the whole level. 'Walk up and read the small print' trades identification for exposure and puts you inside the problem before you know what it is. 'Tip the drum upright' is hands-on product control, beyond Awareness, and can spread the release. 'Open the drum and smell it' is the most dangerous version of the same error: it adds a deliberate inhalation/contact exposure and still may not identify the material.",
+    "citation": "NFPA 470 Ch. 5 § 5.2 — Recognition and Identification."
+   },
+   {
+    "stem": "At a delivery-vehicle incident, the driver is standing well away from the vehicle, uninjured, and has the shipping papers. How should an Awareness-level responder use that source?",
+    "choices": [
+     "Send the driver back to the vehicle to bring out more paperwork",
+     "Enter the cargo area yourself so you can compare the papers with the load, checking placards and package labels against the paperwork firsthand",
+     "Ignore the papers, because only a placard counts as identification",
+     "Get the papers' information from the driver at a safe location, without sending anyone back into the problem area"
+    ],
+    "key": 3,
+    "rationale": "Shipping papers are an identification source, and the safe way to use them here is to get their information from the driver where he already is — outside the problem area; nobody crosses or re-enters a hazard area to deliver information. 'Send the driver back' re-exposes an uninjured person to retrieve paper. 'Enter the cargo area yourself' puts the responder in the load space before identification is complete. 'Only a placard counts' is false: papers, placards, labels, and container clues are used together to build identification.",
+    "citation": "NFPA 470 Ch. 5 § 5.2 — Recognition and Identification."
+   },
+   {
+    "stem": "Which pairing correctly places the two kinds of diamond-shaped hazard markings an Awareness responder reads from a distance?",
+    "choices": [
+     "Placards appear only on individual packages that are shipped in bulk; labels appear only on whole vehicles and bulk containers at the dock",
+     "Both placards and labels are painted on the side of a building",
+     "Placards are displayed on transport vehicles and bulk containers; labels are displayed on individual packages",
+     "Placards and labels mean the same thing and are interchangeable terms"
+    ],
+    "key": 2,
+    "rationale": "Size and placement are the distinction: placards go on vehicles and bulk containers, labels go on individual packages — which is why you can often read a placard from a distance and should not count on reading a package label the same way. 'Placards only on packages / labels only on vehicles' reverses the pairing. 'Painted on a building' describes neither transport marking. 'Interchangeable terms' erases a distinction the identification step depends on.",
+    "citation": "NFPA 470 Ch. 5 § 5.2 — Recognition and Identification."
+   },
+   {
+    "stem": "A crew member says he can identify the material in a leaking container because he got close enough to smell a sweet odour. A bystander adds that it 'just smells like almonds, so it's fine.' What is wrong with using odour to identify the material?",
+    "choices": [
+     "Nothing — odour is the fastest reliable identifier at Awareness level",
+     "Smell is acceptable identification as long as only one breath is taken",
+     "Identification must not be bought with exposure: smell is an exposure, not an identification — odour can mislead, some materials are odourless or damage the sense of smell, and clues are gathered from a safe distance",
+     "Odour works, but only if a second responder or a second bystander confirms it"
+    ],
+    "key": 2,
+    "rationale": "Identification at Awareness level is done from a safe distance, with eyes, optics, markings, papers, and the ERG — never by deliberately smelling an unknown material, and a bystander's odour report does not name a material either. 'Nothing is wrong' normalises an exposure that can injure before it informs. 'One breath' and 'a second person confirms it' both keep the same unsafe method and just ration or duplicate it; a second exposure does not validate the first.",
+    "citation": "NFPA 470 Ch. 5 § 5.2 — Recognition and Identification."
+   },
+   {
+    "stem": "Which set of clues, used together, is the sound Awareness-level basis for saying what a problem is?",
+    "choices": [
+     "Container shape, placards or labels, shipping-paper information, and the occupancy or location involved, with visible release signs seen from a distance",
+     "The colour of the liquid alone, checked against the colour charts for the materials the facility is known to store on site and reported as the identification",
+     "One bystander's guess about what the truck usually carries",
+     "The colour of the smoke alone"
+    ],
+    "key": 0,
+    "rationale": "Identification is corroboration: container, markings, papers, and occupancy or location each narrow the picture, and together they support a working identification an ERG lookup can test. 'Liquid colour alone' and 'smoke colour alone' are single weak clues that many different materials can share. 'A bystander's guess about usual cargo' is hearsay about a load that may not be today's load. Single-clue answers fail for the same reason — none of them can be checked against anything. [IFSTA framing pending — Intertwine 2026-10-21]",
+    "citation": "NFPA 470 Ch. 5 § 5.2 — Recognition and Identification."
+   },
+   {
+    "stem": "The placard number and the shipping papers point to two different materials. What is the Awareness-level handling of that conflict?",
+    "choices": [
+     "Use whichever source you read first and discard the other",
+     "Average the two and look up the material in between",
+     "Go to the container and settle it by reading the package labels up close, since the label on the package itself outranks both the placard and the papers",
+     "Report both pieces of information, keep your distance, and treat the identification as unresolved until it can be sorted out"
+    ],
+    "key": 3,
+    "rationale": "Conflicting identifiers are information, not a tie to break by preference: both are reported, distance is kept, and the identification is carried as unresolved. 'Use the first and discard the other' throws away the very fact that something is wrong. 'Average the two' invents a third material that may not exist. 'Settle it up close' pays for paperwork certainty with a responder's exposure — the conflict is resolved by responders equipped for it, with both versions in hand.",
+    "citation": "NFPA 470 Ch. 5 § 5.2 — Recognition and Identification."
+   },
+   {
+    "stem": "Which occupancy/location pairing most raises your HazMat suspicion on arrival?",
+    "choices": [
+     "A delivery van at a loading dock with its doors closed and a strong solvent smell rolling out from under the rear door seal",
+     "A pickup truck at a fuel island",
+     "A school bus parked at a school",
+     "A tanker offloading at a farm chemical shed, with a sheen spreading from a hose connection"
+    ],
+    "key": 3,
+    "rationale": "Occupancy, location, and activity are recognition clues: bulk transfer at a chemical storage location plus a visible sheen spreading from a connection is a presence-and-release picture that should raise suspicion and start the Awareness sequence. 'A delivery van with closed doors,' 'a pickup at a fuel island,' and 'a school bus at a school' are ordinary scenes for those occupancies and carry no release sign on the facts given. [IFSTA framing pending — Intertwine 2026-10-21]",
+    "citation": "NFPA 470 Ch. 5 § 5.2 — Recognition and Identification."
+   },
+   {
+    "stem": "The only way to read a placard's number from where the area is isolated is with binoculars. Using them is:",
+    "choices": [
+     "A delay — you should walk in until you can read it unaided, because an identification made through optics does not count as a proper identification at this level",
+     "Cheating — identification must be unaided",
+     "Permitted only for officers, not for Awareness personnel",
+     "Exactly the intended method: optics let you identify from the safe side of the isolation — distance is the protection, and optics bring the marking to you"
+    ],
+    "key": 3,
+    "rationale": "Optics are how identification and distance coexist: binoculars bring the placard to you instead of taking you to the placard. 'Walk in until you can read it' spends distance — the responder's main protection — to save seconds. 'Identification must be unaided' invents a rule that would make most distant placards unreadable by design. 'Officers only' invents a rank restriction on the Awareness level's basic working method.",
+    "citation": "NFPA 470 Ch. 5 § 5.2 — Recognition and Identification."
+   },
+   {
+    "stem": "A container has no placard visible from your position, no number can be read with binoculars, and after checking every source available from a safe distance the material still cannot be identified. What is the correct identification conclusion, and what happens to the response?",
+    "choices": [
+     "Everything stops until identification is complete",
+     "The material remains unidentified — report it as unknown, hold distance, and let protective actions and notification go ahead on that basis, with incoming responders told plainly that it is unidentified",
+     "You may treat an unidentified material as low hazard by default, because nothing is placarded — an unmarked container is worked as an ordinary spill until someone proves otherwise on scene or in the office that day",
+     "You should enter to obtain the one missing clue"
+    ],
+    "key": 1,
+    "rationale": "'Unknown' is itself the identification conclusion the §5.2 duty provides for: identify the material, or report it as unidentified. Protective actions and notification proceed without waiting for a name, and the fact that the material is unidentified is stated plainly — no certainty is borrowed from nearby vehicles, paint schemes, or a missing placard. 'Everything stops' leaves the public unprotected while paperwork matures. 'Low hazard by default / nothing placarded means non-hazardous' assumes the friendliest reading of no evidence. 'Enter for the missing clue' pays for a name with an exposure, again.",
+    "citation": "NFPA 470 Ch. 5 § 5.2 — Recognition and Identification."
+   },
+   {
+    "stem": "At a roadside scene, several people who were near a leaking tote are coughing and tearing up, a third person is down, and a small animal nearby is dead. No container marking is visible. These facts are best read as:",
+    "choices": [
+     "Coincidence until a container is found",
+     "People-as-indicators of a release — clues that a hazardous-materials problem may exist, which strengthen the HazMat call, prompt distance and the rest of the Awareness sequence, and are one more reason nobody else enters the area",
+     "A medical call only, with no HazMat dimension",
+     "Proof of exactly which material is involved, and authorisation for an Awareness rescue entry"
+    ],
+    "key": 1,
+    "rationale": "Patterned symptoms in several people, a person down, and an animal death near a container is a recognition picture: it does not name a material, but it is more than enough to trigger distance, protective actions, and notification — symptomatic people raise, never lower, the distance discipline, and Awareness responders do not make entry rescues in an unidentified atmosphere. 'Coincidence until a container is found' waits for the one clue that may never be safely visible. 'A medical call only' treats the patients and ignores the source still producing them. 'Proof of which material / rescue entry authorised' over-reads clues that establish existence, not identity, and converts them into the entry they argue against. [IFSTA framing pending — Intertwine 2026-10-21]",
+    "citation": "NFPA 470 Ch. 5 § 5.2 — Recognition and Identification."
+   },
+   {
+    "stem": "From your position you can see a row of horizontal cylindrical tanks with rounded ends at a facility, with piping and a vapour release at one fitting. What can the container's shape honestly contribute to identification?",
+    "choices": [
+     "The exact name of the contents",
+     "Nothing — container shape is never an identification clue",
+     "A container-profile clue: that form points to contents likely stored under pressure — a bulk liquid/gas carrier profile — which shapes the hazard picture while the specific material is identified from markings, papers, or facility information",
+     "Proof that the release is safe to approach from the side"
+    ],
+    "key": 2,
+    "rationale": "Container shape and profile are real but limited distance clues: that form points to pressurised bulk storage, which changes how you think about the release, while the specific material still has to come from markings, papers, or the facility. 'The exact name' asks shape to do a name's job. 'Shape is never a clue' throws away one of the recognition inputs the level is taught to use — profiles read from distance require no closing, opening, or handling. 'Safe to approach from the side' converts a hazard clue into an approach instruction — the opposite of what the clue is for.",
+    "citation": "NFPA 470 Ch. 5 § 5.2 — Recognition and Identification."
    }
   ],
-  "devOnly": false
+  "devOnly": false,
+  "topUp": {
+   "pool": 11,
+   "added": 11
+  }
  },
  {
   "id": "DO-M1-L02",
@@ -2574,9 +5347,73 @@ export const PACK_LESSONS: PackLesson[] = [
     "key": 2,
     "rationale": "A front, B left, C back, D right.",
     "citation": "UNVERIFIED"
+   },
+   {
+    "stem": "A room has been closed up and burning with limited ventilation: dense black smoke under pressure, little visible flame, smoke-stained windows, and air being pulled inward at small gaps. These are warning signs of:",
+    "choices": [
+     "A Class D fire involving combustible metals in the compartment",
+     "A backdraft when oxygen is suddenly introduced",
+     "Flashover",
+     "A fully extinguished fire"
+    ],
+    "key": 1,
+    "rationale": "A ventilation-limited fire leaves the compartment full of heated, fuel-rich gases starved of oxygen. Opening the wrong door or breaking the wrong window feeds it air all at once, and the mixture can ignite explosively — a backdraft (smoke explosion). The correct response is coordinated ventilation and charged lines before or as openings are made, never a lone, unannounced entry.",
+    "citation": "NFPA 1010 §6.3 (fire behavior — ventilation-limited fires)"
+   },
+   {
+    "stem": "Normal air contains about 21% oxygen. As a compartment fire consumes oxygen and levels fall toward roughly 16% or below, the fire will typically:",
+    "choices": [
+     "Burn noticeably hotter and faster as the available oxygen is used up by the fire around it, flaming harder the lower the oxygen falls in the room",
+     "Ignite the smoke layer immediately",
+     "Turn its smoke white and thin",
+     "Die down in open flaming — while still producing large amounts of toxic, fuel-rich smoke that can ignite if air is suddenly admitted"
+    ],
+    "key": 3,
+    "rationale": "Flaming combustion needs oxygen; starve the fire of it and visible flame subsides — but the fuel keeps pyrolyzing in the heat, so the compartment fills with carbon monoxide and unburned gases. That is precisely the setup that punishes an uncoordinated opening: the fire looks \"down\" while it is actually loaded. Less flame in a sealed building is a condition to respect, not a victory to announce.",
+    "citation": "NFPA 1010 §6.3 (fire behavior — ventilation-limited fires)"
+   },
+   {
+    "stem": "Until a charged attack line is in position and ready, a crew making entry should practice door control, meaning:",
+    "choices": [
+     "Remove the door from its hinges for a faster exit",
+     "Wedge the door fully open so it cannot close on the hoseline, and leave it wedged for the whole interior operation until the fire is out and overhauled by the crew inside",
+     "Open the door once, fully, and leave it open",
+     "Keep the entry door as closed as possible — limiting the air track feeding the fire and slowing the flow path that an open door creates toward the crew's opening"
+    ],
+    "key": 3,
+    "rationale": "A modern fuel load in a closed house is usually ventilation-limited: the door the crew opens becomes the fire's air supply and its exhaust track, and fire will grow toward that opening on the new air. Controlling the door — opening only as much as needed, only when the line is ready — keeps the fire's growth on the crew's schedule instead of the fire's. Wedging it wide open (B) or removing it (A) hands the fire unlimited air and a permanent flow path.",
+    "citation": "NFPA 1010 §6.3 (ventilation — door control and flow path)"
+   },
+   {
+    "stem": "Before committing firefighters onto a roof for vertical ventilation, the roof is sounded — struck with a tool — because sounding tells the crew:",
+    "choices": [
+     "Nothing useful — sounding is a tradition, not a test",
+     "How loud the roof is, which estimates its age",
+     "Whether the decking is solid underfoot or spongy and fire-weakened — a roof that sounds and feels soft is telling the crew it may not hold them",
+     "Where the trusses are, exactly, every time"
+    ],
+    "key": 2,
+    "rationale": "Fire attacks a roof from underneath, where the crew cannot see it: decking can be burned to a shell that looks intact from above. Sounding is the crew's way of asking the structure a question before trusting it with their weight — solid decking answers firm; fire-weakened decking answers hollow and spongy. The tool strike is a load test at walking scale, and its answer decides where feet go.",
+    "citation": "IFSTA, Essentials of Fire Fighting, 8th ed. (roof sounding); NFPA 1010 (2024)"
+   },
+   {
+    "stem": "A louver cut for vertical ventilation is made by:",
+    "choices": [
+     "Removing the entire roof field between two trusses",
+     "Cutting only through the roofing paper, never the deck",
+     "Cutting one large square hole in a single pass",
+     "Cutting a series of parallel kerfs within a framed opening so the decking strips fold down like louver slats — opening the hole in sections while keeping the cut controlled"
+    ],
+    "key": 3,
+    "rationale": "The louver answers a control problem: a ventilation hole must open fully, but the firefighter making it is standing on the structure being cut. Working in parallel strips inside a framed outline lets the crew open the hole section by section, folding each strip down as it frees — the roof opens progressively, the cutters keep their footing and their outline, and the hole's size stays a decision instead of an accident.",
+    "citation": "IFSTA, Essentials of Fire Fighting, 8th ed. (louver cut); NFPA 1010 (2024)"
    }
   ],
-  "devOnly": false
+  "devOnly": false,
+  "topUp": {
+   "pool": 5,
+   "added": 5
+  }
  },
  {
   "id": "FF1-M2-L02",
@@ -2665,9 +5502,157 @@ export const PACK_LESSONS: PackLesson[] = [
     "key": 1,
     "rationale": "Secondary follows knockdown and is thorough.",
     "citation": "UNVERIFIED"
+   },
+   {
+    "stem": "The most common type of construction for single-family homes — a wood frame with no inherent fire resistance — is classified as:",
+    "choices": [
+     "Type V, wood frame",
+     "Type IV, heavy timber",
+     "Type III, ordinary",
+     "Type I, fire-resistive"
+    ],
+    "key": 0,
+    "rationale": "Type V is wood frame: the structure itself is fuel. It is the construction firefighters meet most often in residential work and the one that tolerates the least fire involvement before structural failure — a fact that shapes how aggressively crews can work inside.",
+    "citation": "NFPA 1010 §6.3 (building construction types)"
+   },
+   {
+    "stem": "In balloon-frame construction, the feature that most changes fire behavior compared with modern platform framing is:",
+    "choices": [
+     "The absence of a basement",
+     "Wiring run through steel conduit",
+     "The use of brick veneer on the exterior, which changes how the walls carry heat and how the building is classified for the response plan",
+     "Wall studs that run continuously from the foundation to the roof, leaving open channels that let fire travel vertically inside walls"
+    ],
+    "key": 3,
+    "rationale": "Balloon framing (common in older homes) has no built-in firestopping at each floor: fire in a first-floor wall can run the open stud channel straight to the attic, appearing two floors away from where it started. Platform framing builds one floor at a time, and the top and bottom plates act as natural firestops. Finding balloon framing changes the overhaul priority — check walls on every floor and the attic.",
+    "citation": "NFPA 1010 §6.3 (wood-frame construction)"
+   },
+   {
+    "stem": "Lightweight wood trusses are a serious fireground concern primarily because they:",
+    "choices": [
+     "Cannot be penetrated by hose streams",
+     "Are illegal in residential construction",
+     "Are always installed without building permits, so no record of them exists at the building department and no crew can learn of them before a fire",
+     "Fail early under fire conditions — the metal gusset plates holding their chords together lose grip as the wood chars, often with little warning"
+    ],
+    "key": 3,
+    "rationale": "A truss is an engineered system of small members joined by toothed metal gusset plates. Fire attacking the shallow chords or heating the plates (which sit at the wood's surface) can collapse the whole assembly far faster than solid joists — and trusses fail as a system, not one joist at a time. Suspected truss involvement is reported up the chain immediately and argues against roof operations over a working fire.",
+    "citation": "NFPA 1010 §6.3 (structural systems and hazards)"
+   },
+   {
+    "stem": "Type III (ordinary) construction is characterized by:",
+    "choices": [
+     "A steel frame fully protected with spray-on fireproofing on every member, inside and out of the building",
+     "Interior and exterior walls both of solid heavy timber",
+     "Prefabricated metal panels over foam insulation",
+     "Exterior walls of masonry (noncombustible) with interior structural members, floors, and roof of wood"
+    ],
+    "key": 3,
+    "rationale": "Ordinary construction is the classic main-street building: brick or block walls that look substantial, hiding combustible wood joists inside — often resting in pockets in the masonry wall, so a floor collapse can pull the wall down with it. The masonry shell is not a promise about the interior.",
+    "citation": "NFPA 1010 §6.3 (building construction types)"
+   },
+   {
+    "stem": "Type II (noncombustible) construction uses structural members of noncombustible or limited-combustible material, but its unprotected steel is a fireground concern because steel:",
+    "choices": [
+     "Loses strength as it heats — on the order of half its strength near 1,000°F — and lengthens and pushes against its connections as it expands",
+     "Melts almost immediately at ordinary room-fire temperatures",
+     "Cannot be cooled or protected with hose streams once it is heated, so crews must simply let it fail and fall back when it begins to move in the fire",
+     "Burns like wood once its paint ignites"
+    ],
+    "key": 0,
+    "rationale": "Steel does not burn and does not need to melt to fail: heated steel weakens progressively (course materials commonly cite roughly half its room-temperature strength lost near 1,000°F), and a long beam also grows in length as it heats, shoving walls and connections. Unlike wood, which telegraphs failure by charring, unprotected steel can sag or twist with little surface evidence — one reason Type II warehouse fires punish crews that overstay under a loaded roof.",
+    "citation": "NFPA 1010 §6.3 (building construction types — Type II and steel behavior)"
+   },
+   {
+    "stem": "Older commercial buildings with bowstring truss roofs are a recognized collapse concern because:",
+    "choices": [
+     "They are always framed with unprotected lightweight wood",
+     "The curved top chord always conceals a cockloft fire",
+     "The wide, open floor area depends on a truss system that, once weakened by fire, can fail suddenly across the whole span — a pattern behind multiple firefighter line-of-duty deaths in mercantile buildings",
+     "A ventilation crew can never work on one under any conditions"
+    ],
+    "key": 2,
+    "rationale": "The bowstring's virtue — a big column-free sales floor — is its hazard: the entire roof rides on a small number of trusses spanning wall to wall, so fire destroying one truss or its connections can drop the roof across the whole occupancy at once, often early and without the localized sagging of conventional joists. Recognizing the profile from the street (the arched roofline) is Firefighter I size-up information that gets reported, not admired.",
+    "citation": "NFPA 1010 §6.3 (structural systems and hazards — truss roofs)"
+   },
+   {
+    "stem": "Type I (fire-resistive) construction is designed so that:",
+    "choices": [
+     "Nothing inside the building can burn",
+     "The structural frame is protected so the building itself remains stable for a rated period; fires in Type I buildings are typically contents fires — though heat and smoke still travel through shafts, openings, and unprotected penetrations from floor to floor",
+     "Sprinklers are unnecessary in any Type I occupancy",
+     "Interior crews never need SCBA because the construction is noncombustible"
+    ],
+    "key": 1,
+    "rationale": "Fire-resistive construction protects the skeleton, not the contents: the furniture, stock, and finishes burn exactly like they would anywhere else, producing the same smoke and heat — the building just stands while it happens. Shafts, pipe chases, and open doors still move that smoke vertically through a high-rise, which is why \"fire-resistive\" never means \"safe to breathe\" (D) and why sprinkler and standpipe systems remain central to the type (C).",
+    "citation": "NFPA 1010 §6.3 (building construction types — Type I)"
+   },
+   {
+    "stem": "Type IV (heavy timber) construction is built from:",
+    "choices": [
+     "Unprotected lightweight wood trusses throughout",
+     "A fully protected steel frame with concrete floors, concrete walls, and a concrete roof deck over the whole of the building's structure and frame and its stairs and shafts too",
+     "Large-dimension solid wood members that char slowly and predictably, traditionally with masonry exterior walls — the \"mill construction\" of older factories and warehouses",
+     "Wood stud walls identical to a Type V house frame"
+    ],
+    "key": 2,
+    "rationale": "Heavy timber trades many small members for a few massive ones: big wood chars at a slow, predictable rate and keeps working while it chars, which is why legacy mill buildings earn respect rather than the automatic suspicion lightweight trusses deserve (ff1-029). It is not a house frame scaled up (D) — the member sizes, connections, and fire behavior are a different system entirely.",
+    "citation": "NFPA 1010 §6.3 (building construction types — Type IV)"
+   },
+   {
+    "stem": "In ordinary (Type III) construction, concealed void spaces — cocklofts, pipe chases, and the spaces between ceiling and floor above — are a primary fireground hazard because they:",
+    "choices": [
+     "Let fire spread unseen past the room of origin and reappear in distant parts of the building, defeating crews who only open up where flame is visible",
+     "Are required to be filled solid with concrete",
+     "Improve the building's fire resistance rating, because the voids are counted as protected space in the rating the building carries on file with the city today",
+     "Are found only in Type I buildings"
+    ],
+    "key": 0,
+    "rationale": "Ordinary construction hides a second, invisible building inside the visible one: fire that enters a joist channel or cockloft travels horizontally and vertically behind intact-looking walls and ceilings and breaks out rooms away. That is why overhaul in Type III buildings opens ceilings and checks voids with a thermal imager as a matter of course, not thoroughness theater. ff1-030 keys the Type III definition; this item keys its characteristic spread hazard — a different fact, exercised on every main-street fire.",
+    "citation": "NFPA 1010 §6.3 (building construction — concealed spaces and fire spread)"
+   },
+   {
+    "stem": "On the fireground, the building's contents — furniture, stock, stored materials — plus the occupants themselves are classified as:",
+    "choices": [
+     "Part of the dead load, because they are inside the structure and the structure carries them permanently",
+     "A load the building code ignores entirely",
+     "Counterweights that stabilize the structure",
+     "Live load — weight the structure carries in addition to its own permanent weight (the dead load)"
+    ],
+    "key": 3,
+    "rationale": "Loads decide how much punishment a fire-weakened structure can still take: dead load is the building itself and its permanent fixtures; live load is everything added and changeable — contents, people, and, during a fire, the considerable weight of water the crews are putting in. A stock-heavy occupancy (D's case) stresses a weakened floor far sooner than the same building empty, which is why contents are size-up information, not scenery.",
+    "citation": "NFPA 1010 §6.3 (building construction fundamentals — loads)"
+   },
+   {
+    "stem": "Modern residential floor systems built with engineered wood I-joists are a recognized collapse concern because:",
+    "choices": [
+     "The solid-sawn web is thicker than a conventional joist",
+     "The thin manufactured web (often OSB) between the top and bottom flanges can burn through quickly when exposed to fire from below, so the floor assembly can fail early — well ahead of solid dimensional lumber",
+     "They are installed only in commercial buildings",
+     "Fire cannot reach them because they are above the ceiling"
+    ],
+    "key": 1,
+    "rationale": "An I-joist gets its strength from a web that is only a fraction as thick as a solid joist: expose that thin web to a basement fire and the floor's working section is consumed in minutes, sometimes with the floor above still showing normal conditions. The bank's truss item (ff1-029) keys roof assemblies; this item keys the floor counterpart — the pair of lightweight systems a firefighter actually stands and works on.",
+    "citation": "NFPA 1010 §6.3 (structural systems and hazards — engineered floor systems)"
+   },
+   {
+    "stem": "A true fire wall's fireground significance is that it:",
+    "choices": [
+     "Is a rated, structurally independent wall designed to stop fire from passing between sections of a building or between attached buildings — a boundary crews can plan around when deciding where fire can and cannot travel",
+     "Is any wall that has been painted with fire-retardant paint",
+     "Must be removed by the first crew to open the building",
+     "Guarantees fire can never cross it under any circumstances"
+    ],
+    "key": 0,
+    "rationale": "A fire wall is a planned fire boundary — self-supporting even if the construction on one side collapses — so finding one in the building's layout tells command where a defensive stand is realistic. The guarantee in D is exactly what the wall is not: unprotected openings, penetrations, and a fire that goes over or around the top defeat it, which is why crews verify the boundary instead of trusting the label.",
+    "citation": "NFPA 1010 §6.3 (building construction — fire walls and separations)"
    }
   ],
-  "devOnly": false
+  "devOnly": false,
+  "topUp": {
+   "pool": 12,
+   "added": 12
+  }
  },
  {
   "id": "FI1-M3-L01",
@@ -2756,9 +5741,1117 @@ export const PACK_LESSONS: PackLesson[] = [
     "key": 1,
     "rationale": "Document and refer; no field approval.",
     "citation": "UNVERIFIED"
+   },
+   {
+    "stem": "The sprinkler system's inspection, testing, and maintenance records cannot be produced by the building owner, who says the contractor \"handles all that.\" The correct finding is that:",
+    "choices": [
+     "No violation exists, provided the system itself appears undamaged on a walkthrough, its control valves are open, and its gauges read in the normal range on the day of the inspection",
+     "Records of the system are the service contractor's own property under its service agreement and need not be available to the building owner, much less produced for the fire inspector",
+     "The fire department must obtain the records from the contractor directly, through its own records request, since the owner cannot be cited for documents a contractor holds",
+     "Fire protection systems must be maintained in operating condition, and records of inspections, tests, and maintenance must be retained and made available to the fire code official"
+    ],
+    "key": 3,
+    "rationale": "Maintenance is the owner's obligation, and the records are the proof. An inspector who cannot see current inspection and test records cannot verify the system is being maintained — that is itself a citable deficiency, not a paperwork technicality.",
+    "citation": "2021 IFC §901.6"
+   },
+   {
+    "stem": "Arriving at a building's fire department connection (FDC), an inspector finds it hidden behind overgrown landscaping, with both inlet caps missing. The deficiency is that an FDC must be:",
+    "choices": [
+     "Painted red at all times, in a bright signal red, with the paint renewed whenever it fades or chips",
+     "Located on the rear of the building, away from the street the engines arrive on",
+     "Maintained visible and accessible, with its caps in place to keep debris out of the inlets",
+     "Connected to a charged hose line at all times, kept charged and coupled to the connection around the clock, ready for the engine company's arrival"
+    ],
+    "key": 2,
+    "rationale": "The FDC is the connection the engine company will need in the first minutes of a fire. It must be located so it can be seen and reached, identified by its signage, and kept capped — open inlets collect debris that gets pumped straight into the sprinkler or standpipe system.",
+    "citation": "2021 IFC §912"
+   },
+   {
+    "stem": "In an existing apartment building (Group R-2), single-station smoke alarms are required:",
+    "choices": [
+     "Only in dwelling units built after the year 2000, when the current smoke alarm placement rules took effect and began to be enforced in new apartment construction",
+     "Inside each sleeping room, outside each separate sleeping area in the immediate vicinity of the bedrooms, and on each additional story of the dwelling unit",
+     "Only in the hallways outside the bedrooms of each unit, where a single well-placed alarm can serve all of the sleeping rooms opening onto that floor's hallway",
+     "Only where a local amendment to the fire code requires them, since the base code is silent on smoke alarms in existing apartment buildings that predate the requirement"
+    ],
+    "key": 1,
+    "rationale": "The three-location pattern is the smoke alarm rule inspectors verify most: in the sleeping room itself, immediately outside the sleeping rooms, and on every level. Existing residential occupancies are covered by the fire code's existing-buildings chapter — \"the building predates the rule\" is not a defense.",
+    "citation": "2021 IFC §1103.8"
+   },
+   {
+    "stem": "Exit signs are required to have letters of the word \"Exit\" that are not less than:",
+    "choices": [
+     "4 inches high",
+     "8 inches high",
+     "6 inches high",
+     "12 inches high"
+    ],
+    "key": 2,
+    "rationale": "Six-inch letters with a ¾-inch stroke are the minimum that keeps the sign legible down a corridor in smoke conditions. Undersized, unlit, or burned-out exit signs are among the most frequently cited — and most easily verified — deficiencies on any inspection.",
+    "citation": "2021 IFC §1013.6.1"
+   },
+   {
+    "stem": "The emergency lighting system for a means of egress must be capable of providing illumination for a minimum duration of:",
+    "choices": [
+     "30 minutes",
+     "60 minutes",
+     "45 minutes",
+     "90 minutes"
+    ],
+    "key": 3,
+    "rationale": "Ninety minutes is the required endurance for emergency egress illumination (and exit sign power) — long enough to evacuate and to hold the egress path during the early stages of an incident on battery or generator power. A system that dies at 20 minutes fails its test even if every fixture lights.",
+    "citation": "2021 IFC/IBC §1008.3.4"
+   },
+   {
+    "stem": "A side-hinged egress door serves a room with a calculated occupant load of 75. The door must swing:",
+    "choices": [
+     "Against the direction of egress travel, to save space",
+     "In the direction of egress travel",
+     "Either direction — swing is not regulated at this occupant load",
+     "Only if the door is equipped with a closer"
+    ],
+    "key": 1,
+    "rationale": "At an occupant load of 50 or more (and in high-hazard occupancies at any load), egress doors must swing in the direction of travel, so crowd pressure pushes the door open instead of pinning it shut. Below the threshold, swing direction is generally unregulated for ordinary rooms.",
+    "citation": "2021 IFC §1010.1.2.1"
+   },
+   {
+    "stem": "Which condition complies with the fire code for a lock on an egress door in an occupied public building?",
+    "choices": [
+     "A padlock and hasp with a chain securing the door during business hours, removed only at closing time",
+     "A deadbolt that requires a key to open from the inside, by anyone who needs to leave in an emergency, with the key kept in a break-glass box beside the door",
+     "Hardware that allows the door to be opened readily from the egress side without a key, special knowledge, or special effort",
+     "A latch that requires a special tool to release, with the tool kept at the manager's office across the building for emergencies"
+    ],
+    "key": 2,
+    "rationale": "The egress rule is absolute in occupied buildings: a person inside must be able to open the door immediately, with one intuitive motion and nothing in their pocket or memory. Chains, keyed deadbolts, and tool-operated hardware on an occupied exit are imminent-hazard violations, not maintenance items.",
+    "citation": "2021 IFC §1010.2"
+   },
+   {
+    "stem": "In every Group A (assembly) occupancy, the occupant load of the space must be:",
+    "choices": [
+     "Kept in the manager's private records only, available to inspectors on request during office hours",
+     "Reported to the fire department once a year, on the anniversary of the occupancy's opening",
+     "Posted in a conspicuous place near the main exit or exit access doorway from the space",
+     "Printed on the business license issued to the occupancy, which is displayed at the entrance"
+    ],
+    "key": 2,
+    "rationale": "Posting the occupant load at the main exit lets staff, patrons, and inspectors verify at a glance that the room is not over capacity. An inspector who finds 300 people in a room posted for 180 has an objective, documentable violation.",
+    "citation": "2021 IFC §1004.9"
+   },
+   {
+    "stem": "A restaurant dining room has 1,500 square feet of net floor area. Using the occupant load factor for assembly without fixed seats (unconcentrated) in Table 1004.5 — 15 square feet per occupant, net — the occupant load is:",
+    "choices": [
+     "100",
+     "75",
+     "150",
+     "50"
+    ],
+    "key": 0,
+    "rationale": "1,500 ÷ 15 = 100 occupants. Net factors divide the actual occupied area; using the standing-space factor (5 net) or a concentrated-seating factor (7 net) instead of the unconcentrated 15 is how this calculation gets missed.",
+    "citation": "2021 IFC/IBC Table 1004.5"
+   },
+   {
+    "stem": "An inspector finds boxes, a mop sink cart, and a spare high chair stored in the exit access corridor of a restaurant, narrowing it well below its required width. The violation is that:",
+    "choices": [
+     "Means of egress components, including exit access corridors and exit enclosures, must be maintained free of obstructions and shall not be used for storage",
+     "Storage in exit access corridors is permitted during business hours provided the owner or a manager is present somewhere in the building and the stored items are removed at closing time each night",
+     "Corridor storage is purely a building-code matter, settled at construction and enforced by the building department, that the fire inspector cannot cite on a routine walkthrough of an occupied restaurant",
+     "Only the storage of flammable liquids in exit corridors is prohibited by the fire code; ordinary boxes, carts, and spare furniture may be stored there provided a partial path remains open"
+    ],
+    "key": 0,
+    "rationale": "Egress is a maintained condition, not a construction feature that is checked once. Corridors, exit enclosures, and exit passageways must stay clear and usable for their full required width at all times the building is occupied — any storage, of anything, violates that.",
+    "citation": "2021 IFC §1003.6"
+   },
+   {
+    "stem": "Under the fire drill frequency table, fire evacuation drills in Group E (educational) occupancies must be conducted:",
+    "choices": [
+     "Annually",
+     "Monthly",
+     "Quarterly",
+     "Only after a false alarm"
+    ],
+    "key": 1,
+    "rationale": "Schools drill monthly — students and staff must be able to empty the building on practiced routine, and the frequency reflects how completely the occupant population turns over. Drill records (date, time, evacuation time) are part of what the inspector reviews.",
+    "citation": "2021 IFC Table 405.3"
+   },
+   {
+    "stem": "Means of egress illumination must be maintained so that the means of egress is illuminated:",
+    "choices": [
+     "Only during the evening and nighttime hours, when natural light is absent",
+     "Only when the fire alarm system has activated and power has been cut",
+     "Only in buildings over three stories in height, where stairs are enclosed",
+     "At all times the building or space is occupied"
+    ],
+    "key": 3,
+    "rationale": "Egress lighting is not a nighttime feature — fires cut power and fill corridors with smoke at noon as readily as at midnight. The illumination requirement applies whenever the space served is occupied.",
+    "citation": "2021 IFC §1008.2"
+   },
+   {
+    "stem": "A retail clothing store occupies the ground floor of a shopping center. The store is classified as:",
+    "choices": [
+     "Group S-1 (moderate-hazard storage)",
+     "Group M (mercantile)",
+     "Group B (business)",
+     "Group A-2 (assembly — food and drink consumption)"
+    ],
+    "key": 1,
+    "rationale": "Group M covers occupancies used for the display and sale of merchandise — department stores, retail and wholesale stores, markets, and drug stores. Classify by what the space is used for, not by the building it sits in.",
+    "citation": "2021 IBC §309.1"
+   },
+   {
+    "stem": "A theater building contains a stage and seats 400 patrons for plays and concerts. The theater is classified as:",
+    "choices": [
+     "Group A-1",
+     "Group A-3",
+     "Group A-4",
+     "Group A-5"
+    ],
+    "key": 0,
+    "rationale": "The A subgroups split on the performance type: A-1 is assembly with a performance stage (theaters, concert halls, television studios), A-2 is food/drink consumption, A-3 is worship/recreation/amusement, A-4 is indoor spectator sports, and A-5 is outdoor assembly. The stage is the A-1 identifier.",
+    "citation": "2021 IBC §303.2"
+   },
+   {
+    "stem": "On a residential lot there is a detached private garage, a carport, and a small agricultural barn. These accessory structures are classified as:",
+    "choices": [
+     "Group S-2 (low-hazard storage)",
+     "Group R-3 (residential, one- and two-family)",
+     "Group U (utility and miscellaneous)",
+     "Group S-1 (moderate-hazard storage)"
+    ],
+    "key": 2,
+    "rationale": "Group U is the catch-all for accessory and miscellaneous structures — private garages, carports, barns, sheds, greenhouses, and similar buildings not classified in another occupancy. Group U does not mean \"unregulated\"; it means the specialized U provisions apply.",
+    "citation": "2021 IBC §312.1"
+   },
+   {
+    "stem": "An assisted living facility provides 24-hour supervision and personal care to 24 residents, all of whom are capable of responding to an emergency and evacuating with minimal assistance (slow self-preservation). The facility is classified as:",
+    "choices": [
+     "Group R-4",
+     "Group I-2",
+     "Group R-2",
+     "Group I-1"
+    ],
+    "key": 3,
+    "rationale": "The care occupancies turn on the residents' capability and the head count. More than 16 persons receiving care on a 24-hour basis who are capable of self-preservation = Group I-1. Sixteen or fewer in a residential-style setting points to R-4, and residents incapable of self-preservation point to I-2.",
+    "citation": "2021 IBC §308.2"
+   },
+   {
+    "stem": "An elementary school provides instruction for children from kindergarten through sixth grade. The school is classified as:",
+    "choices": [
+     "Group A-3 (assembly — worship, recreation, libraries)",
+     "Group E (educational)",
+     "Group I-4 (institutional — day care for the youngest children)",
+     "Group B (business)"
+    ],
+    "key": 1,
+    "rationale": "Group E covers educational use by six or more persons at any one time through the 12th grade. Day care for children older than 2½ years is also Group E — keep it separate from I-4, which is institutional day care for the youngest children.",
+    "citation": "2021 IBC §305.1"
+   },
+   {
+    "stem": "A suite in an office building is occupied by a law firm with attorneys' offices, a conference room, and administrative staff. The suite is classified as:",
+    "choices": [
+     "Group B (business)",
+     "Group M (mercantile)",
+     "Group A-3 (assembly)",
+     "Group S-1 (storage)"
+    ],
+    "key": 0,
+    "rationale": "Group B is the business occupancy: offices for professional services, administration, and similar uses. Its occupant load factor (150 square feet per occupant, gross) and its relatively generous travel distances both follow from this classification.",
+    "citation": "2021 IBC §304.1"
+   },
+   {
+    "stem": "A four-story apartment building houses tenants who live in their units on a permanent, long-term basis. The building is classified as:",
+    "choices": [
+     "Group R-1",
+     "Group R-3",
+     "Group R-2",
+     "Group I-1"
+    ],
+    "key": 2,
+    "rationale": "The R subgroups turn on transiency: R-1 is transient lodging (hotels and motels), R-2 is primarily permanent occupancy (apartment houses, dormitories, fraternities and sororities). Long-term tenants in apartment units = R-2.",
+    "citation": "2021 IBC §310.4"
+   },
+   {
+    "stem": "A warehouse is used to store furniture and household appliances awaiting distribution. The storage use is classified as:",
+    "choices": [
+     "Group S-2",
+     "Group F-2",
+     "Group B",
+     "Group S-1"
+    ],
+    "key": 3,
+    "rationale": "The S subgroups split on the hazard of what is stored: S-1 is moderate-hazard storage (furniture, appliances, books, and similar combustible contents), while S-2 is low-hazard storage of noncombustible materials (cement in bags, metal products, parking garages). Contents, not the building shell, drive the call.",
+    "citation": "2021 IBC §311.2"
+   },
+   {
+    "stem": "A child care center provides care during the day for 30 children, all of whom are older than 2½ years of age. The facility is classified as:",
+    "choices": [
+     "Group I-4 (institutional day care)",
+     "Group E (educational)",
+     "Group R-3 (residential)",
+     "Group A-3 (assembly)"
+    ],
+    "key": 1,
+    "rationale": "Age is the pivot in child care classification. Care for children older than 2½ years is an educational use (Group E); the institutional Group I-4 classification is reserved for care of children 2½ years or younger, who cannot self-evacuate. (Small home-based care for five or fewer children can fall to R-3 instead.)",
+    "citation": "2021 IBC §305.2"
+   },
+   {
+    "stem": "A building's sprinkler system has been shut down for repairs with no record of notification and no impairment measures in place. The governing requirement is that when a fire protection system is out of service:",
+    "choices": [
+     "Nothing further is required of anyone, provided the contractor finishes the repairs and restores the system within the same calendar week the shutdown began",
+     "The building's insurance company alone must be notified — promptly and in writing — that the system is out of service for repairs, so the policy record reflects the impairment",
+     "Only the building's tenants need to be told about the shutdown, by a note taped to the main entrance door for the duration of the repairs, so they can be careful",
+     "The fire code official must be notified and impairment measures implemented — such as a fire watch or evacuation of the affected area — until the system is restored"
+    ],
+    "key": 3,
+    "rationale": "An out-of-service system is a managed condition, not a private arrangement: notify the fire code official and put compensating measures — fire watch is the common one — in place for the duration. Insurance notification never substitutes for the code's impairment procedure.",
+    "citation": "2021 IFC §901.7"
+   },
+   {
+    "stem": "A business occupancy's open office floor has 4,500 square feet of gross floor area. Using the occupant load factor for business uses in Table 1004.5 — 150 square feet per occupant, gross — the occupant load is:",
+    "choices": [
+     "45",
+     "15",
+     "60",
+     "30"
+    ],
+    "key": 3,
+    "rationale": "4,500 ÷ 150 = 30 occupants. Business is one of the gross-factor uses: the divisor applies to the whole floor area, not a netted-out workspace area, and using the assembly factors (15 or 7) inflates the result far past the key.",
+    "citation": "2021 IFC/IBC Table 1004.5"
+   },
+   {
+    "stem": "In a sprinklered Group B (business) building, the maximum exit access travel distance permitted by the travel-distance table is:",
+    "choices": [
+     "200 feet",
+     "250 feet",
+     "300 feet",
+     "400 feet"
+    ],
+    "key": 2,
+    "rationale": "Sprinklers buy distance: the table allows 300 feet of exit access travel in a sprinklered business occupancy against 200 feet unsprinklered. Candidates who forget which column the building is in miss this in both directions.",
+    "citation": "2021 IFC/IBC Table 1017.2"
+   },
+   {
+    "stem": "A single exit door serving an office must provide a minimum clear opening width of:",
+    "choices": [
+     "32 inches",
+     "28 inches",
+     "30 inches",
+     "36 inches"
+    ],
+    "key": 0,
+    "rationale": "Thirty-two inches of clear width — measured with the door open 90 degrees, between the face of the door and the stop — is the floor for egress doors. A nominal 36-inch door is how that clear width is usually achieved, which is why the two numbers are so often confused.",
+    "citation": "2021 IFC §1010.1.1"
+   },
+   {
+    "stem": "The 'common path of egress travel' is best defined as:",
+    "choices": [
+     "The corridor or aisle in the building that is shared by the greatest number of tenants on a floor, measured by the occupant load the corridor serves at its busiest hour",
+     "The path an occupant or an inspector walks from the building's main entrance, through the lobby, past the elevators and the security desk, to the fire alarm control panel and the annunciator in the fire command room",
+     "The portion of the exit access where occupants are required to move in one direction only, before they reach a point where two separate paths to two different exits become available",
+     "Any hallway or passageway in the building that is also used for deliveries, mail distribution, and service access by the building's staff during business hours"
+    ],
+    "key": 2,
+    "rationale": "The common path is the single-route segment — the distance during which one blocked corridor traps the occupant. It is measured and limited separately from total travel distance precisely because it is the segment with no alternative.",
+    "citation": "2021 IFC §202 (definition: common path of egress travel)"
+   },
+   {
+    "stem": "A corridor serving an occupant load of more than 50 in a business occupancy must have a minimum clear width of:",
+    "choices": [
+     "36 inches",
+     "32 inches",
+     "60 inches",
+     "44 inches"
+    ],
+    "key": 3,
+    "rationale": "Forty-four inches is the standard corridor floor once the served load passes 50 — wide enough for two streams of people and a firefighter moving against them. The 36-inch figure applies to smaller loads and residential corridors, which is the confusion this item is built on.",
+    "citation": "2021 IFC §1020.3, Table 1020.3 (minimum corridor width)"
+   },
+   {
+    "stem": "A coffee shop with seating for 120 customers who eat and drink on the premises is classified as:",
+    "choices": [
+     "Group A-1",
+     "Group A-3",
+     "Group A-2",
+     "Group B"
+    ],
+    "key": 2,
+    "rationale": "Food and drink consumption defines A-2: restaurants, cafeterias, bars, and coffee shops with dining. The size in this stem matters: under 2021 IBC §303.1.1, a tenant space used for assembly purposes with an occupant load of less than 50 is classified as Group B instead — but that small-space exception does not reach a shop seating 120 customers, so the A-2 classification controls and Group B is not defensible here. The stage of A-1 and the worship/recreation character of A-3 are also absent.",
+    "citation": "2021 IBC §303.3"
+   },
+   {
+    "stem": "A building used for religious worship, with a fellowship hall used for lectures and community recreation, is classified as:",
+    "choices": [
+     "Group A-1",
+     "Group A-3",
+     "Group A-2",
+     "Group A-4"
+    ],
+    "key": 1,
+    "rationale": "A-3 is the worship, recreation, and amusement subgroup — churches, lecture halls, libraries, museums, and community halls. Without a performance stage it is not A-1, and without food-and-drink service as the primary use it is not A-2.",
+    "citation": "2021 IBC §303.4"
+   },
+   {
+    "stem": "An indoor ice arena where spectators watch hockey from fixed seating around the rink is classified as:",
+    "choices": [
+     "Group A-3",
+     "Group A-5",
+     "Group A-1",
+     "Group A-4"
+    ],
+    "key": 3,
+    "rationale": "A-4 covers indoor spectator sports and viewing areas — arenas, pools, and courts with spectator seating. Outdoors would move it to A-5; the roof and the rink keep this one in A-4.",
+    "citation": "2021 IBC §303.5"
+   },
+   {
+    "stem": "An outdoor stadium with grandstands for viewing field sports, open to the sky, is classified as:",
+    "choices": [
+     "Group A-4",
+     "Group A-3",
+     "Group A-5",
+     "Group S-2"
+    ],
+    "key": 2,
+    "rationale": "A-5 is the outdoor assembly subgroup — stadiums, grandstands, amusement parks, and outdoor viewing. The single fact that moves it out of A-4 is that the assembly happens outdoors.",
+    "citation": "2021 IBC §303.6"
+   },
+   {
+    "stem": "A plant that manufactures wood furniture — cutting, machining, and assembling lumber into finished chairs and tables — is classified as:",
+    "choices": [
+     "Group F-1 (moderate-hazard factory industrial)",
+     "Group F-2 (low-hazard factory industrial)",
+     "Group S-1 (moderate-hazard storage)",
+     "Group H-3 (high-hazard — flammable and combustible liquids)"
+    ],
+    "key": 0,
+    "rationale": "F-1 is the moderate-hazard factory group, and woodworking is its classic example: combustible material is worked, not merely stored (which would be S-1) — but the process hazard stays below the Group H threshold. F-2 is reserved for low-hazard work on noncombustible materials.",
+    "citation": "2021 IBC §306.2"
+   },
+   {
+    "stem": "A plant that fabricates metal furniture and machines metal parts, working essentially noncombustible materials, is classified as:",
+    "choices": [
+     "Group F-1 (moderate-hazard factory industrial)",
+     "Group B (business)",
+     "Group S-2 (low-hazard storage)",
+     "Group F-2 (low-hazard factory industrial)"
+    ],
+    "key": 3,
+    "rationale": "The F subgroups split on the materials worked: F-2 covers fabrication of noncombustible, low-hazard products — metal furniture and foundry-type work are the listed examples. The same building making wooden furniture would be F-1.",
+    "citation": "2021 IBC §306.3"
+   },
+   {
+    "stem": "A hospital where patients are treated and housed and are, because of their condition, largely incapable of self-preservation in an emergency is classified as:",
+    "choices": [
+     "Group I-1",
+     "Group I-2",
+     "Group R-4",
+     "Group I-4"
+    ],
+    "key": 1,
+    "rationale": "I-2 is institutional care for people incapable of self-preservation — hospitals and nursing care of that acuity. I-1 covers care residents who can still respond and evacuate with minimal help, and R-4 is the small residential-care setting; capability is the pivot in all three.",
+    "citation": "2021 IBC §308.3"
+   },
+   {
+    "stem": "A multi-level open parking garage where the public parks cars and retrieves them is classified, for its parking use, as:",
+    "choices": [
+     "Group S-1 (moderate-hazard storage)",
+     "Group S-2 (low-hazard storage)",
+     "Group U (utility and miscellaneous)",
+     "Group B (business)"
+    ],
+    "key": 1,
+    "rationale": "Parking garages are the anchor example of S-2 low-hazard storage — the stored contents are essentially the vehicles themselves. S-1 is for moderate-hazard contents like furniture and tires, and Group U covers private residential garages, not public parking structures.",
+    "citation": "2021 IBC §311.3"
+   },
+   {
+    "stem": "A hotel where guests rent rooms for short stays and the occupancy is primarily transient in character is classified as:",
+    "choices": [
+     "Group R-2",
+     "Group R-3",
+     "Group A-3",
+     "Group R-1"
+    ],
+    "key": 3,
+    "rationale": "Transiency is the R-split: R-1 is sleeping accommodation occupied transiently — hotels, motels, boarding houses. R-2 is the same kind of building with primarily permanent tenants, which is why a hotel and an apartment house with identical floor plans classify differently.",
+    "citation": "2021 IBC §310.2 (Residential Group R-1)"
+   },
+   {
+    "stem": "A four-story apartment building's sleeping rooms rely on emergency escape and rescue openings. These openings are required in sleeping rooms:",
+    "choices": [
+     "Only in sleeping rooms on the ground floor of the apartment building — the floor where a window escape to the ground outside needs no ladder — and no assistance from the fire department",
+     "In every room of every dwelling unit in the building, including the bathrooms, kitchens, and closets, so that any room an occupant might be in has an escape and rescue opening",
+     "Only where the apartment building has no automatic sprinkler system, since a building sprinklered throughout has no need of escape openings in its sleeping rooms at any story",
+     "Located below the fourth story, sized and positioned so occupants can escape and rescuers can enter — including a sill height and minimum net clear opening the code specifies"
+    ],
+    "key": 3,
+    "rationale": "Where an interior exit path may be cut off, the window is the second way out and the firefighter's way in. The requirement targets sleeping rooms below the fourth story — above that, ladders and interior systems carry the rescue plan instead.",
+    "citation": "2021 IFC §1031 (§1031.2; §§1031.3.1–1031.3.3)"
+   },
+   {
+    "stem": "An inspector reviewing a proposed building needs the allowable height in feet for its occupancy group and construction type. In the 2021 IBC, that value is found in:",
+    "choices": [
+     "Table 504.3",
+     "Table 506.2",
+     "Table 601",
+     "Table 1004.5"
+    ],
+    "key": 0,
+    "rationale": "Height in feet is Table 504.3's job. Table 506.2 gives allowable area, Table 601 gives element fire-resistance ratings, and Table 1004.5 gives occupant load factors — each table answers a different question, and finding the right one fast is the skill being tested.",
+    "citation": "2021 IBC Table 504.3 (allowable height in feet)"
+   },
+   {
+    "stem": "A candidate's older study guide says a separate section of the 2021 IBC adds 20 feet and one story to a sprinklered building's height and story limits. In the 2021 book, the sprinkler increase for height and stories is actually applied by:",
+    "choices": [
+     "Adding the increase from §504.2, which is the sprinkler increase section carried in Chapter 5",
+     "Multiplying the Table 506.2 area factor for the occupancy by the sprinkler factor (the factor the table provides for sprinklered buildings)",
+     "Reading the S (sprinklered) rows printed directly in Tables 504.3 and 504.4",
+     "Applying the frontage increase of §506.3 to the height and story figures as well as to area"
+    ],
+    "key": 2,
+    "rationale": "The 2021 code prints the increase into the tables themselves: Tables 504.3 and 504.4 carry NS and S rows side by side. Section 504.2 in the 2021 book is the mixed-occupancy rule, not an increase section — the '+20 feet, +1 story' section in older material no longer exists.",
+    "citation": "2021 IBC Tables 504.3 and 504.4 (sprinklered rows)"
+   },
+   {
+    "stem": "Table 504.3 provides no sprinklered (S) row at all for certain occupancies — sprinklers buy them no additional allowable height. Those occupancies are:",
+    "choices": [
+     "Groups A and E (assembly and educational)",
+     "Groups B and M (business and mercantile)",
+     "Groups R-1 and R-2 (residential, transient and nontransient)",
+     "Groups H-1, H-2, H-3 and H-5"
+    ],
+    "key": 3,
+    "rationale": "The high-hazard groups H-1, H-2, H-3 and H-5 have no S row in Table 504.3. Their height limits are set by the hazard itself, and sprinkler protection — though required — does not raise the allowable height the way it does for the common occupancies.",
+    "citation": "2021 IBC Table 504.3 (allowable height in feet)"
+   },
+   {
+    "stem": "In Table 506.2, each allowable area factor is printed in three sprinkler flavors: NS, S1 and SM. The sprinklered factors relate to the nonsprinklered (NS) factor as:",
+    "choices": [
+     "S1 is two times NS; SM is two times NS",
+     "S1 is four times NS; SM is three times NS",
+     "S1 is three times NS; SM is four times NS",
+     "S1 and SM are the same as NS"
+    ],
+    "key": 1,
+    "rationale": "The sprinkler increase is printed into the factors: S1 (one story, sprinklered) is four times the NS factor — a 300-percent increase — and SM (multistory, sprinklered) is three times NS, a 200-percent increase. You never multiply the factors yourself; you read the row that matches the building's condition.",
+    "citation": "2021 IBC Table 506.2 (allowable area factor)"
+   },
+   {
+    "stem": "A mezzanine is proposed inside a large workroom. The aggregate area of mezzanines in the room is limited to what fraction of the floor area of the room they are in?",
+    "choices": [
+     "One-fourth",
+     "One-half",
+     "One-third",
+     "Two-thirds"
+    ],
+    "key": 2,
+    "rationale": "Section 505.2.1 caps mezzanines at one-third of the floor area of the room containing them — past that, the 'mezzanine' is really another story and must be counted as one. Larger fractions exist only under the section's specific exceptions (certain sprinklered Type I or II buildings, and special industrial occupancies), not as the base rule.",
+    "citation": "2021 IBC §505.2.1 (mezzanine area limitation)"
+   },
+   {
+    "stem": "A building has masonry exterior walls with a wood-frame interior structure. This is the classic profile of which construction type?",
+    "choices": [
+     "Type III",
+     "Type II-A",
+     "Type IV",
+     "Type V"
+    ],
+    "key": 0,
+    "rationale": "Type III is noncombustible outside, any permitted material inside (§602.3) — the ordinary-construction profile of masonry bearing walls around a wood interior. Type V is combustible throughout, Type II is noncombustible throughout, and Type IV is mass or heavy timber.",
+    "citation": "2021 IBC §602.3 (Type III construction)"
+   },
+   {
+    "stem": "In Table 601, the required fire-resistance rating for exterior bearing walls in Type III construction is:",
+    "choices": [
+     "1 hour in III-A and 0 hours in III-B",
+     "1 hour in both III-A and III-B",
+     "3 hours in III-A and 2 hours in III-B",
+     "2 hours in both III-A and III-B"
+    ],
+    "key": 3,
+    "rationale": "Type III exterior bearing walls are 2 hours in both subtypes — the A/B difference in Type III lives in the frame, floors and roof (1 hour vs. 0), not in the exterior bearing wall. Extending the A/B pattern down the whole row is the designed error here.",
+    "citation": "2021 IBC Table 601 (fire-resistance rating requirements)"
+   },
+   {
+    "stem": "A small building of unprotected noncombustible construction — steel frame and steel deck with no applied fire protection, rated 0 hours in Table 601 — is:",
+    "choices": [
+     "A violation in itself, because every structural element in every construction type must carry a rating of at least 1 hour",
+     "Type II-B construction, whose limits are enforced by Chapter 5's smaller heights and areas instead of ratings",
+     "Type V-B construction, the unprotected type, since only Type V may have 0-hour structural elements",
+     "Not a recognized construction type at all, since the code's types all require some minimum rating somewhere"
+    ],
+    "key": 1,
+    "rationale": "Type II-B is 'unprotected noncombustible': Table 601 rates its frame, floors and roof at 0, and that is the type, not a deficiency. The building is disciplined by Chapter 5's reduced allowable heights and areas rather than by element ratings.",
+    "citation": "2021 IBC Table 601 (fire-resistance rating requirements)"
+   },
+   {
+    "stem": "In Table 601, the required fire-resistance rating of the primary structural frame in Type I-A construction is:",
+    "choices": [
+     "2 hours",
+     "1 hour",
+     "3 hours",
+     "1½ hours"
+    ],
+    "key": 2,
+    "rationale": "Type I-A is the full package: frame 3 hours, bearing walls 3, floors 2, roof 1½. The 1½-hour figure belongs to the I-A roof, not the frame — reading the wrong row of the right table is the classic Table 601 error.",
+    "citation": "2021 IBC Table 601 (fire-resistance rating requirements)"
+   },
+   {
+    "stem": "During an inspection of a Type I building, an inspector finds fire-retardant-treated wood framing inside a nonbearing partition. The correct evaluation is:",
+    "choices": [
+     "A violation of the construction type — no combustible material of any kind, treated or untreated, is permitted anywhere inside Type I construction, including inside its partitions and walls",
+     "Permitted — §603.1 expressly allows listed combustible materials, including fire-retardant-treated wood in nonbearing partitions, inside noncombustible construction",
+     "Permitted only where the partition in question is protected by the building's automatic sprinkler system, which substitutes for the code's material restrictions in noncombustible construction",
+     "A violation unless the wood found in the partition is heavy timber, which is the one combustible material the code admits inside Type I buildings for structural and finish use"
+    ],
+    "key": 1,
+    "rationale": "Types I and II are not as absolute as their shorthand. Section 603.1 admits a listed set of combustibles — fire-retardant-treated wood in nonbearing partitions and nonbearing exterior walls, insulation at flame spread 25 or less, millwork, and more. Offering a §603.1 item as a violation is the exam's move; the code put it there on purpose.",
+    "citation": "2021 IBC §603.1 (combustible materials in Types I and II construction)"
+   },
+   {
+    "stem": "Type IV-C construction is best described as:",
+    "choices": [
+     "Mass timber permitted fully exposed inside, with the timber elements themselves rated 2 hours and no noncombustible cover required",
+     "Unprotected wood construction with no fire-resistance ratings required of any element, used for low buildings",
+     "Heavy timber construction governed by minimum member sizes only, taken from the traditional heavy timber tables, with no hourly ratings assigned to the elements",
+     "Mass timber fully covered by noncombustible protection at the heaviest ratings the code assigns to any type"
+    ],
+    "key": 0,
+    "rationale": "IV-C waives the noncombustible cover, not the rating: its frame, bearing walls and floors are rated 2 hours by the mass timber itself. The fully protected profile is IV-A; minimum-member-size heavy timber is IV-HT.",
+    "citation": "2021 IBC §602.4 (Type IV construction)"
+   },
+   {
+    "stem": "In Table 601, the required fire-resistance rating for floor construction in Type V-A construction is:",
+    "choices": [
+     "0 hours",
+     "2 hours",
+     "1 hour",
+     "1½ hours"
+    ],
+    "key": 2,
+    "rationale": "Type V-A rates frame, bearing walls, floors and roof at 1 hour; Type V-B rates them at 0. The V-A/V-B split is the whole rating package, one step down from Type II-A's identical numbers in combustible material.",
+    "citation": "2021 IBC Table 601 (fire-resistance rating requirements)"
+   },
+   {
+    "stem": "An inspector needs the required fire-resistance rating of an exterior wall based on how close the building sits to the lot line. In the 2021 IBC, that table is:",
+    "choices": [
+     "Table 601",
+     "Table 705.8",
+     "Table 602",
+     "Table 705.5"
+    ],
+    "key": 3,
+    "rationale": "Exterior wall ratings by fire separation distance are in Table 705.5 — the 2021 book moved the table from its old Table 602 address into Chapter 7. Table 601 rates the building's elements by construction type, and Table 705.8 limits openings, not the wall rating.",
+    "citation": "2021 IBC Table 705.5 (fire-resistance rating requirements for exterior walls)"
+   },
+   {
+    "stem": "Which assembly is the one that divides a building into what the code treats as separate buildings for height, area and construction type?",
+    "choices": [
+     "Fire barrier",
+     "Fire wall",
+     "Fire partition",
+     "Smoke barrier"
+    ],
+    "key": 1,
+    "rationale": "The fire wall (§706) is the building-splitter: rated, continuous from foundation to or through the roof, and built to stand if construction on either side collapses. Barriers separate occupancies and enclose shafts; partitions separate units and corridors; smoke barriers bound smoke compartments — none of them creates separate buildings.",
+    "citation": "2021 IBC §706 (fire walls)"
+   },
+   {
+    "stem": "A Group B occupancy is housed in a Type III-A building. The fire wall rating required by Table 706.4 is:",
+    "choices": [
+     "2 hours",
+     "4 hours",
+     "3 hours",
+     "1 hour"
+    ],
+    "key": 2,
+    "rationale": "Table 706.4 rates fire walls for most common occupancies — A, B, E, I, R and others — at 3 hours. The reduction to 2 hours applies only in Type II or Type V construction; in this Type III building the full 3 hours stands. The 'fire walls are 2 or 4 hours' memory is wrong for the middle of the table.",
+    "citation": "2021 IBC Table 706.4 (fire wall fire-resistance ratings)"
+   },
+   {
+    "stem": "The standard fire-resistance rating of a fire partition — the assembly used for corridor walls and dwelling-unit separations — is:",
+    "choices": [
+     "2 hours",
+     "½ hour in all cases",
+     "No rating",
+     "1 hour"
+    ],
+    "key": 3,
+    "rationale": "A fire partition is rated 1 hour (§708.3), with two built-in reductions: corridor walls may be ½ hour where the corridor table allows, and unit separations in Types II-B, III-B and V-B may be ½ hour in buildings sprinklered throughout. One hour is the base rule the reductions step down from.",
+    "citation": "2021 IBC §708.3 (fire partitions, fire-resistance rating)"
+   },
+   {
+    "stem": "A smoke partition differs from a smoke barrier in that a smoke partition:",
+    "choices": [
+     "Is rated 2 hours instead of 1 hour — twice the fire-resistance rating carried by a smoke barrier — and is continuous through concealed spaces",
+     "Must extend through the roof deck and terminate at the underside of the roof structure above the highest ceiling it serves",
+     "Carries no fire-resistance rating — it only resists the passage of smoke",
+     "Is used only in Group I-2 occupancies, where smoke control matters most to the patients who cannot move themselves"
+    ],
+    "key": 2,
+    "rationale": "The smoke partition (§710) is the unrated cousin: it limits smoke passage and may terminate at a ceiling membrane built to do the same, but it carries no fire-resistance rating. The smoke barrier (§709) is the rated one — 1 hour, continuous through concealed spaces. Same family name, entirely different animal.",
+    "citation": "2021 IBC §710 (smoke partitions)"
+   },
+   {
+    "stem": "Openings in a fire barrier are limited by §707.6. In aggregate, openings must not exceed what share of the wall's length, and a single opening must not exceed what area?",
+    "choices": [
+     "25 percent of the wall's length; 156 square feet",
+     "50 percent of the wall's length; 200 square feet",
+     "10 percent of the wall's length; 100 square feet",
+     "33 percent of the wall's length; 120 square feet"
+    ],
+    "key": 0,
+    "rationale": "Section 707.6 caps the aggregate width of openings in a fire barrier at 25 percent of the wall's length in any portion, and any single opening at 156 square feet — each opening then protected per §716. A rated wall is only as good as the holes the code lets you cut in it.",
+    "citation": "2021 IBC §707.6 (fire barriers, openings)"
+   },
+   {
+    "stem": "A door installed in a 2-hour fire barrier must carry a minimum fire protection rating of:",
+    "choices": [
+     "¾ hour (45 minutes)",
+     "1 hour (60 minutes)",
+     "1½ hours",
+     "3 hours (180 minutes)"
+    ],
+    "key": 2,
+    "rationale": "Table 716.1(2) steps the door down from the wall, not to zero: a 2-hour fire barrier takes a 1½-hour door. The step-downs continue down the table — 1-hour 'other' fire barriers take ¾-hour doors, and corridor fire partitions take 20-minute doors — but the 2-hour wall's door is 1½.",
+    "citation": "2021 IBC Table 716.1(2) (opening fire protection ratings)"
+   },
+   {
+    "stem": "Interior wall and ceiling finish materials are classified by flame spread index under §803.1.2. A Class B finish has a flame spread index of:",
+    "choices": [
+     "0–25",
+     "26–75",
+     "76–200",
+     "201–500"
+    ],
+    "key": 1,
+    "rationale": "The three classes split on flame spread alone: A is 0–25, B is 26–75, C is 76–200. In the 2021 book the classes live at §803.1.2 — §803.1.1 is the NFPA 286 room-corner path, a numbering change from older editions that older study aids miss.",
+    "citation": "2021 IBC §803.1.2 (interior finish classifications)"
+   },
+   {
+    "stem": "Under §803.1.2, the maximum smoke-developed index permitted for interior wall and ceiling finish materials is:",
+    "choices": [
+     "450 for Class A only; 200 for Classes B and C, which are held to the tighter smoke limit",
+     "200 for all three classes — A, B and C alike — as a single uniform smoke cap",
+     "450 for Class C only; 200 for Classes A and B, the reverse of the flame-spread order",
+     "450 for all three classes — A, B and C"
+    ],
+    "key": 3,
+    "rationale": "One number never changes: the smoke-developed cap is 450 for every class. Classes A, B and C differ only in flame spread. A stem that gives Class A a tighter smoke number has invented it.",
+    "citation": "2021 IBC §803.1.2 (interior finish classifications)"
+   },
+   {
+    "stem": "In a sprinklered Group I-2 hospital, Table 803.13 requires interior finishes of what class in interior exit stairways, corridors, and rooms and enclosed spaces?",
+    "choices": [
+     "Class B in all three locations",
+     "Class C in all three locations",
+     "Class A in all three locations",
+     "Class B in exits and corridors, Class C in rooms"
+    ],
+    "key": 0,
+    "rationale": "Group I-2 is the strictest common row of Table 803.13: Class B in all three locations when sprinklered (A, A, B when not). The table tightens toward the exit and toward the occupants who cannot evacuate themselves — and I-2 patients are the extreme of both.",
+    "citation": "2021 IBC Table 803.13 (interior finish requirements)"
+   },
+   {
+    "stem": "For Group R-3 occupancies, Table 803.13 requires interior finish classes of:",
+    "choices": [
+     "Class B in exits and corridors, Class C in rooms, in both sprinklered and nonsprinklered buildings",
+     "Class C in all locations in sprinklered buildings, Class B in all locations in nonsprinklered buildings",
+     "Class C in exits, corridors and rooms — the same in sprinklered and nonsprinklered buildings",
+     "No restrictions — any interior finish class is permitted in any location in an R-3 occupancy"
+    ],
+    "key": 2,
+    "rationale": "R-3 is the flat row: C, C, C under both conditions. It is a useful table-reading check precisely because it breaks the pattern — not every row relaxes with sprinklers, and Group U is the only row with no restrictions at all.",
+    "citation": "2021 IBC Table 803.13 (interior finish requirements)"
+   },
+   {
+    "stem": "Floor finishes are classified by critical radiant flux, not flame spread. Under §804.2, a Class I floor finish has a critical radiant flux of:",
+    "choices": [
+     "0.22 W/cm² or greater",
+     "0.10 W/cm² or greater",
+     "1.00 W/cm² or greater",
+     "0.45 W/cm² or greater"
+    ],
+    "key": 3,
+    "rationale": "Class I is 0.45 W/cm² or greater; Class II is 0.22 or greater (ASTM E648 / NFPA 253). Wall rules do not read on floors: any question that applies an E84 flame-spread class to a carpet has crossed §803 into §804 without noticing.",
+    "citation": "2021 IBC §804.2 (floor finish classification)"
+   },
+   {
+    "stem": "Before any critical-radiant-flux class is applied, every carpet and floor covering in every occupancy must first pass:",
+    "choices": [
+     "The NFPA 286 room corner test (a full-scale room burn), which every floor covering must pass",
+     "The ASTM E84 tunnel test",
+     "The DOC FF-1 'pill test' (or ASTM D2859)",
+     "The UL 723 test"
+    ],
+    "key": 2,
+    "rationale": "The pill test is the floor under the floors: all floor coverings must pass DOC FF-1 (or ASTM D2859) methenamine pill testing, and then the flux minimums apply by location — Class I in Groups I-1, I-2 and I-3, Class II across most other occupancies, with a one-class relaxation where the building is sprinklered throughout.",
+    "citation": "2021 IBC §804.4.1 (floor coverings, pill test)"
+   },
+   {
+    "stem": "In Groups A, B, E, I, M and R-1, combustible decorative materials suspended from walls or ceilings — curtains, drapes and hangings — must comply with NFPA 701 and must not exceed what share of the area of the wall or ceiling to which they are attached?",
+    "choices": [
+     "10 percent",
+     "25 percent",
+     "50 percent",
+     "75 percent"
+    ],
+    "key": 0,
+    "rationale": "Sections 806.2 and 806.4 set the 10-percent cap and the NFPA 701 test together. Larger allowances are exceptions, not the rule: sprinklered Group A auditoriums may reach 75 percent of aggregate wall area, and space inside sprinklered R-2 dormitory units 50 percent. Window coverings sit outside the limit entirely.",
+    "citation": "2021 IBC §§806.2 and 806.4 (decorative materials)"
+   },
+   {
+    "stem": "An automatic sprinkler system is required in a Group A-2 occupancy (restaurant) where the fire area exceeds:",
+    "choices": [
+     "12,000 square feet",
+     "5,000 square feet",
+     "7,500 square feet",
+     "10,000 square feet"
+    ],
+    "key": 1,
+    "rationale": "A-2 is 5,000 square feet and 100 occupants (§903.2.1.2) — the most-missed cell in the chapter, because A-2 feels like it should match A-1's 12,000 / 300. The 2021 text separates them on purpose: eating-and-drinking occupancies fill fast and empty slow.",
+    "citation": "2021 IBC §903.2.1.2 (sprinkler requirements, Group A-2)"
+   },
+   {
+    "stem": "Under §903.2.3, an automatic sprinkler system is required in a Group E fire area where the occupant load is:",
+    "choices": [
+     "100 or more",
+     "200 or more",
+     "300 or more",
+     "500 or more"
+    ],
+    "key": 2,
+    "rationale": "Section 903.2.3 gives Group E three independent triggers: a fire area greater than 12,000 square feet, a fire area located on a floor other than a level of exit discharge, or an occupant load of 300 or more. The 100 figure is Group A-2's occupant-load trigger, and 500 is the Group B and M fire-alarm figure — neither reads on Group E sprinklers.",
+    "citation": "2021 IBC §903.2.3 (sprinkler requirements, Group E)"
+   },
+   {
+    "stem": "A building contains a 3,000-square-foot Group R-2 fire area. Is an automatic sprinkler system required under §903.2.8?",
+    "choices": [
+     "No — Group R sprinkler thresholds in §903.2.8 begin only where a fire area exceeds 5,000 square feet",
+     "Yes — sprinklers are required throughout all buildings with a Group R fire area, with no area threshold",
+     "No — only where the Group R fire area exceeds 12,000 square feet does §903.2.8 require a system",
+     "Yes, but only in Group R buildings more than three stories in height, where the section's story trigger applies"
+    ],
+    "key": 1,
+    "rationale": "Section 903.2.8 requires sprinklers throughout all buildings with a Group R fire area — it sets no area threshold and carries no exception in the section itself. For Group R the code's only question is which installation standard applies — NFPA 13, 13R or 13D under §§903.3.1.1 through 903.3.1.3 and the R-subgroup rules — not whether to sprinkler at all.",
+    "citation": "2021 IBC §903.2.8 (sprinkler requirements, Group R)"
+   },
+   {
+    "stem": "Under §903.2.10, an automatic sprinkler system is required in an open parking garage where the fire area exceeds:",
+    "choices": [
+     "12,000 square feet",
+     "24,000 square feet",
+     "48,000 square feet",
+     "5,000 square feet"
+    ],
+    "key": 2,
+    "rationale": "The open-garage figure is 48,000 square feet per fire area — new in the 2021 edition. Do not import the enclosed-garage trigger: an enclosed parking garage is sprinklered where its fire area exceeds 12,000 square feet or where it is located beneath other groups. The 5,000-square-foot figure belongs to §903.2.10.1 for storage of commercial motor vehicles.",
+    "citation": "2021 IBC §903.2.10 (sprinkler requirements, parking garages)"
+   },
+   {
+    "stem": "Under the 2021 edition of §903.3.1.2, an NFPA 13R sprinkler system is permitted in a Group R building only where:",
+    "choices": [
+     "Four stories or fewer, with the highest floor not more than 60 feet above fire department vehicle access — the single height test the section applied before the 2021 edition, which remains the test for buildings permitted under earlier editions and, the guide claims, still governs",
+     "Six stories or fewer, with the highest story floor 30 feet or less above the lowest level of fire department vehicle access, measured at the front of the building, and no condition of any kind on how far the lowest story sits below that level",
+     "Four stories or fewer above grade plane, with the floor level of the highest story 30 feet or less above, and the floor level of the lowest story 30 feet or less below, the lowest level of fire department vehicle access",
+     "Four stories or fewer, counted from the grade plane on the building's highest side, with no limit at all on how high the highest floor sits above, or how far the lowest floor sits below, the level of fire department vehicle access"
+    ],
+    "key": 2,
+    "rationale": "All three 2021 conditions must be met together: four stories or fewer above grade plane, the floor level of the highest story 30 feet or less above the lowest level of fire department vehicle access, and the floor level of the lowest story 30 feet or less below that same level. The 2021 edition replaced the pre-2021 60-foot building-height cap with this 30-foot / 30-foot fire-department-access test — a building that passes the old 60-foot figure does not automatically pass the new one.",
+    "citation": "2021 IBC §903.3.1.2 (NFPA 13R sprinkler systems)"
+   },
+   {
+    "stem": "Under §905.3.1, Class III standpipe systems are required throughout buildings where:",
+    "choices": [
+     "The building has four or more stories above or below grade plane, or floor levels more than 30 feet above or below fire department vehicle access — the highest story more than 30 feet above the lowest level of access, or the lowest story more than 30 feet below the highest level of access",
+     "The building is classified as a high-rise building under the code's own definition — an occupied floor located more than 75 feet above the lowest level of fire department vehicle access, measured along the access route the department actually uses — whatever its story count above or below grade plane happens to be",
+     "A story with an occupant load of 30 or more is located 55 feet or more above fire department vehicle access, which is the trigger that also brings automatic sprinkler protection, standpipes, and voice alarm systems to that story under their own sections for the occupancies those sections enumerate",
+     "The building is a covered mall building or an open mall building under the mall provisions, whatever its height, its number of stories, or the relation of its floor levels to the level of fire department vehicle access around it"
+    ],
+    "key": 0,
+    "rationale": "Section 905.3.1 keys Class III standpipes to stories and reach — four or more stories above or below grade plane, or a floor more than 30 feet above or below fire department vehicle access — not to the high-rise definition, and not to the 55-foot, occupant-load-30 sprinkler trigger in §903.2.11.3. Where §905.3.1 requires standpipes, Class I standpipes are allowed instead where the building is sprinklered throughout, in Group B and E occupancies, in parking garages, and in basements sprinklered throughout. Covered and open mall buildings under §905.3.3 point back to this same §905.3.1 test.",
+    "citation": "2021 IBC §905.3.1 (standpipe systems — height)"
+   },
+   {
+    "stem": "Under §907.2.11, single- and multiple-station smoke alarms are required regardless of occupant load in:",
+    "choices": [
+     "Groups R-1, R-2 and I-2",
+     "Groups R-2, R-3, R-4 and I-1",
+     "Groups R-3 and R-4 only",
+     "All Group R and Group I occupancies"
+    ],
+    "key": 1,
+    "rationale": "Section 907.2.11.2 lists R-2, R-3, R-4 and I-1, regardless of occupant load, with alarms outside each separate sleeping area in the immediate vicinity of bedrooms, in each room used for sleeping purposes, and in each story within a dwelling unit including basements. Group R-1 is addressed separately in §907.2.11.1, which also requires single- and multiple-station smoke alarms in R-1; Group I-2 is addressed by the automatic smoke-detection requirements of §907.2.6.2.",
+    "citation": "2021 IBC §907.2.11 (smoke alarms)"
+   },
+   {
+    "stem": "Under Table 1006.2.1, a single exit or exit access doorway is permitted from a Group S space only where the occupant load does not exceed:",
+    "choices": [
+     "49",
+     "20",
+     "10",
+     "29"
+    ],
+    "key": 3,
+    "rationale": "The one-exit ceilings step down with the hazard and the occupants' ability to self-evacuate: 49 for the common groups (A, E, M, B, F, U), 29 for Group S, 20 for R-2/R-3/R-4, 10 for the H-4/H-5, I and R-1 groups, and 3 for H-1/H-2/H-3. The space must also stay within its common-path limit — the load ceiling alone does not grant the single exit.",
+    "citation": "2021 IBC Table 1006.2.1 (spaces with a single exit)"
+   },
+   {
+    "stem": "Required exits from a story must be separated from each other by a distance not less than a fraction of the maximum overall diagonal of the area served. In a building sprinklered throughout, that fraction is:",
+    "choices": [
+     "One-third the diagonal",
+     "One-half the diagonal",
+     "One-fourth the diagonal",
+     "One full diagonal"
+    ],
+    "key": 0,
+    "rationale": "Section 1007.1.1 sets the base separation at one-half the diagonal, measured straight-line between exits, and reduces it to one-third where the building is sprinklered throughout — the sprinklers buy time, and time buys distance. Scissor stairs, whatever their door arrangement, count as one exit stairway.",
+    "citation": "2021 IBC §1007.1.1 (exit separation)"
+   },
+   {
+    "stem": "A corridor in a Group E school serves an occupant load of 120. The minimum required corridor width under Table 1020.3 is:",
+    "choices": [
+     "44 inches",
+     "36 inches",
+     "96 inches",
+     "72 inches"
+    ],
+    "key": 3,
+    "rationale": "Table 1020.3 widens corridors where crowds of students move at once: 72 inches in Group E corridors serving 100 or more occupants (and in ambulatory care stretcher corridors). The standard corridor is 44 inches, 36 inches serves fewer than 50, and 96 inches is the Group I-2 bed-movement width.",
+    "citation": "2021 IBC Table 1020.3 (minimum corridor width)"
+   },
+   {
+    "stem": "Two occupancies share a building under the nonseparated mixed-occupancy provisions of §508.3, with no fire separations between them. How are the building's allowable height, stories and area determined?",
+    "choices": [
+     "Each occupancy keeps its own allowances, and the larger of the two governs each shared story between them",
+     "The allowances of the least restrictive occupancy in the mix govern the entire nonseparated area of the building",
+     "The most restrictive allowances of the occupancies involved govern the entire nonseparated area",
+     "The allowances of the occupancies are averaged together, and the averaged figures govern the whole building"
+    ],
+    "key": 2,
+    "rationale": "Nonseparated is not 'unseparated and unregulated': with no rated construction doing the work, the most restrictive provisions govern — the most restrictive Chapter 9 requirements apply throughout, and height, stories and area are figured on the most restrictive occupancy's allowances (§508.3.1, §508.3.2). Easy to build, expensive to comply.",
+    "citation": "2021 IBC §508.3 (nonseparated occupancies)"
+   },
+   {
+    "stem": "An incinerator room is an incidental use under Table 509.1. Its required protection is:",
+    "choices": [
+     "2 hours and sprinkler protection",
+     "1 hour or sprinkler protection",
+     "1 hour and sprinkler protection",
+     "No separation or protection required"
+    ],
+    "key": 0,
+    "rationale": "Read the conjunctions in Table 509.1: most rows offer separation OR sprinklers, but the incinerator row demands both — a 2-hour separation and sprinkler protection. Incidental uses are never classified as their own occupancy (§509.2), and together they are capped at 10 percent of the story's building area (§509.3).",
+    "citation": "2021 IBC Table 509.1 (incidental uses)"
+   },
+   {
+    "stem": "Doors serving Group I-2 rooms where beds are moved — patient sleeping rooms and treatment spaces — require a minimum clear opening width greater than the standard 32 inches. That width is:",
+    "choices": [
+     "41½ inches",
+     "36 inches",
+     "44 inches",
+     "48 inches"
+    ],
+    "key": 0,
+    "rationale": "Section 1010.1.1 sets the standard door at 32 inches clear, then carves the I-2 bed-movement case up to 41½ inches — beds, stretchers and the staff moving them need the extra width every day, not just on fire day. No swinging leaf may exceed 48 inches nominal, which is the ceiling the 41½-inch requirement works under.",
+    "citation": "2021 IBC §1010.1.1 (door clear width)"
+   },
+   {
+    "stem": "A mezzanine edge sits 36 inches above the floor below. A guard is required along the open edge, and its minimum height under §1015.3 is:",
+    "choices": [
+     "36 inches",
+     "48 inches",
+     "34 inches",
+     "42 inches"
+    ],
+    "key": 3,
+    "rationale": "Guards are required along open-sided walking surfaces more than 30 inches above the floor or grade below (§1015.2), at 42 inches minimum height (§1015.3). The 36-inch figure belongs to the Group R-3 and within-unit R-2 relaxations, and 34 inches is the stair-nosing measurement in those same settings — neither applies to this general case.",
+    "citation": "2021 IBC §1015.3 (guards, height)"
+   },
+   {
+    "stem": "A building is a high-rise building — triggering the §403 package of sprinklers, emergency systems and a fire command center — when it has:",
+    "choices": [
+     "A roof more than 75 feet above the lowest level of fire department vehicle access",
+     "An occupied floor more than 75 feet above the lowest level of fire department vehicle access",
+     "An occupied floor more than 120 feet above the lowest level of fire department vehicle access",
+     "More than six stories above grade plane"
+    ],
+    "key": 1,
+    "rationale": "The 2021 definition measures to the occupied floor, from the lowest level of fire department vehicle access — not the roof, and not from the front sidewalk unless that is where the apparatus works. The 120-foot figure is the separate trigger for fire service access elevators (§403.6.1), not the high-rise line itself.",
+    "citation": "2021 IBC Chapter 2 (definition, high-rise building)"
+   },
+   {
+    "stem": "In a Group I-2 hospital, every story used for care, treatment or sleeping is divided into smoke compartments. The maximum size of a smoke compartment under §407.5.1 is:",
+    "choices": [
+     "10,000 square feet",
+     "22,500 square feet",
+     "40,000 square feet",
+     "200 square feet"
+    ],
+    "key": 1,
+    "rationale": "Defend-in-place runs on compartments of not more than 22,500 square feet, with travel to a smoke barrier door limited to 200 feet (§407.5.2) and refuge space in each compartment for the adjoining compartment's patients (§407.5.3). The 40,000-square-foot figure is a narrow Condition 2 exception — single-patient sleeping rooms, or compartments with no sleeping rooms — not the base limit.",
+    "citation": "2021 IBC §407.5.1 (Group I-2 smoke compartments)"
+   },
+   {
+    "stem": "Under §1105.1, what minimum share of a building's public entrances must be accessible?",
+    "choices": [
+     "50 percent",
+     "All of them",
+     "60 percent",
+     "One entrance, regardless of the total"
+    ],
+    "key": 2,
+    "rationale": "At least 60 percent of all public entrances shall be accessible. The rule counts public entrances — three of five must be accessible — not doors generally and not buildings on a site.",
+    "citation": "2021 IBC §1105.1 (public entrances)"
+   },
+   {
+    "stem": "A parking lot provides 450 total spaces. Under Table 1106.2, the minimum number of accessible spaces required is:",
+    "choices": [
+     "2",
+     "4",
+     "20",
+     "9"
+    ],
+    "key": 3,
+    "rationale": "Table 1106.2 scales accessible parking with the lot: 1 space at 1–25 total, 2 at 26–50, 4 at 76–100, 9 at 401–500, then 2 percent of the total from 501 to 1,000, and 20 plus one per 100 over 1,000 beyond that. One of every six accessible spaces, or fraction of six, must be van-accessible (§1106.6).",
+    "citation": "2021 IBC Table 1106.2 (accessible parking spaces)"
+   },
+   {
+    "stem": "An inspector distinguishes a building's standpipe classes during a walk-through. The class definitions are:",
+    "choices": [
+     "Class I is occupant hose, with stations on every floor; Class II is fire department use only, through connections on the exterior; Class III is standpipe without hose",
+     "The classes describe pipe diameter only",
+     "Class III systems have no fire department connection",
+     "Class I provides 2½-inch outlets for fire department use, Class II provides 1½-inch hose stations for occupant use, and Class III provides both"
+    ],
+    "key": 3,
+    "rationale": "The standpipe classes name the user: Class I serves the fire department (2½-inch outlets for fire department hose), Class II serves the building's occupants (1½-inch hose stations), and Class III serves both. Identifying which class a building carries tells the inspector what to verify — outlet types, hose presence and condition where occupant hose is provided, and signage — and tells responding crews what they will find at the outlet.",
+    "citation": "2021 IFC §905.2-family / IBC §905.2 (standpipe classes I, II, and III defined by user and outlet type)"
+   },
+   {
+    "stem": "After one sprinkler head in a building operated and was replaced from a maintenance cabinet, the inspector checks the cabinet itself. The requirement is:",
+    "choices": [
+     "A cabinet stocked with spare sprinkler heads matching the system's types and ratings, plus the proper wrench, maintained on the premises",
+     "Spares are the sprinkler contractor's problem, under the contractor's service agreement alone,; none are kept on site, in any cabinet, closet, or room",
+     "One generic spare head covers every system",
+     "Spare heads matter only in warehouses"
+    ],
+    "key": 0,
+    "rationale": "A sprinkler system is only as restorable as its spares: NFPA 13 requires a stock of spare sprinkler heads — matching the types and temperature ratings installed — with the proper wrench, kept in a cabinet where they will be found after a head operates or is damaged. An inspector who finds no cabinet, the wrong heads, or no wrench is looking at a system whose next activation ends with a shutdown instead of a swap.",
+    "citation": "NFPA 13 (spare sprinkler cabinet — spare heads and wrench); 2021 IFC §903-family maintenance framework"
+   },
+   {
+    "stem": "A new high-rise's fire command center is inspected. The installation's defining content is:",
+    "choices": [
+     "Any room with a fire alarm panel, of whatever size and whatever else the room is used for, qualifies as a command center, whether or not any of the building's other fire systems report to it, can be monitored from it, or can be controlled from it in any way",
+     "Command centers are required only in buildings over 50 stories",
+     "A dedicated, separated room concentrating the building's fire systems — alarm/voice controls, sprinkler and standpipe status, elevator status and controls, smoke control, communications, and plans — required in high-rise and similar large buildings",
+     "The command center is the fire chief's office at headquarters"
+    ],
+    "key": 2,
+    "rationale": "The fire command center is the building's fireground headquarters, required in high-rises and other large/covered-mall buildings: a separated room of minimum size containing the alarm and voice systems' controls, sprinkler and standpipe status, elevator controls and status, smoke control, and the building's communications and plans. The inspector verifies it exists, is accessible, and actually concentrates those systems — a 'command center' that is a broom closet with a panel poster fails the section's purpose.",
+    "citation": "2021 IBC §911 (fire command center — high-rise and covered mall)"
+   },
+   {
+    "stem": "A detached one-family dwelling is proposed on a residential lot. Under §101.2, that dwelling is regulated by which code?",
+    "choices": [
+     "NFPA 101, the Life Safety Code, as adopted by the jurisdiction",
+     "The International Residential Code (IRC)",
+     "The IFC only",
+     "The IBC, without exception"
+    ],
+    "key": 1,
+    "rationale": "Section 101.2 scopes the IBC to buildings and structures generally, then excepts detached one- and two-family dwellings and townhouses not more than three stories with separate means of egress — those are built to the IRC. The inspector still meets the IBC everywhere else; knowing which book governs the house in front of you is the first framing skill.",
+    "citation": "2021 IBC §101.2 (scope and exceptions)"
+   },
+   {
+    "stem": "Under §105.2, which of the following is exempt from a building permit?",
+    "choices": [
+     "A detached garage of any size",
+     "Any detached structure, of any construction, any height, and any use, under 400 square feet in floor area, measured to the outside faces",
+     "A one-story detached accessory structure used as a tool shed, not more than 200 square feet in area",
+     "A 240-square-foot detached storage shed"
+    ],
+    "key": 2,
+    "rationale": "Section 105.2's work-exempt list leads with one-story detached accessory structures used as tool and storage sheds, playhouses and similar uses — capped at 200 square feet. The trap is inflating the number: at 240 square feet the exemption is gone and a permit is required. Exempt from permit never means exempt from the code's other rules, such as setbacks.",
+    "citation": "2021 IBC §105.2 (work exempt from permit)"
+   },
+   {
+    "stem": "Under §110.1, a building or structure shall not be used or occupied, and a change in the existing use or occupancy classification shall not be made, until what has been issued?",
+    "choices": [
+     "A certificate of occupancy",
+     "A letter of substantial completion",
+     "A certificate of insurance",
+     "A final inspection sign-off card"
+    ],
+    "key": 0,
+    "rationale": "Section 110.1 is the gate at the end of construction: no use, no occupancy, and no change of occupancy until the building official has issued a certificate of occupancy. A passed final inspection supports the certificate but is not the certificate itself — the document is what makes occupancy lawful.",
+    "citation": "2021 IBC §110.1 (use and occupancy)"
+   },
+   {
+    "stem": "Before a permit can be reviewed, §107 requires the applicant to submit which of the following?",
+    "choices": [
+     "A performance bond",
+     "An operations and maintenance manual",
+     "A certificate of insurance",
+     "Construction documents"
+    ],
+    "key": 3,
+    "rationale": "Section 107 puts construction documents at the front of every project: the application for permit is accompanied by construction documents prepared as the section requires, and the review is performed on those documents. Bonds and insurance may exist on a project, but they are not the §107 submittal — the drawings and specifications are.",
+    "citation": "2021 IBC §107 (submittal documents)"
+   },
+   {
+    "stem": "Under §104.1, the building official's general authority includes which of the following?",
+    "choices": [
+     "Writing amendments to the code",
+     "Setting permit fees and inspection charges for the jurisdiction and waiving them case by case",
+     "Approving products for listing agencies",
+     "Enforcing the provisions of the code and rendering interpretations of it"
+    ],
+    "key": 3,
+    "rationale": "Section 104.1 charges the building official with enforcing the code and gives authority to render interpretations and adopt policies and procedures to clarify its application. Interpretation is not amendment: the official explains what the adopted text means, but changing the text belongs to the adopting jurisdiction.",
+    "citation": "2021 IBC §104.1 (general authority)"
+   },
+   {
+    "stem": "As defined in Chapter 2, FIRE SEPARATION DISTANCE is measured to which of the following?",
+    "choices": [
+     "An imaginary line between two buildings on the same lot, a lot line, or the centerline of a street, alley or public way",
+     "The nearest fire hydrant",
+     "The closest point, measured at grade level, of the building facade, at its nearest corner, bay, or projection toward the street",
+     "The property's front setback line only"
+    ],
+    "key": 0,
+    "rationale": "The Chapter 2 definition measures fire separation distance from the building face to the closest interior lot line, to the centerline of a street, alley or public way, or to an imaginary line between two buildings on the same lot. That single measured number drives exterior wall ratings and opening limits elsewhere in the code — which is why the definition, not a guess, controls.",
+    "citation": "2021 IBC §202 (definition, fire separation distance)"
+   },
+   {
+    "stem": "Under the Chapter 2 definitions, what distinguishes a DWELLING UNIT from a SLEEPING UNIT?",
+    "choices": [
+     "There is no distinction of any kind, in any chapter or appendix, in the 2021 IBC, and the two terms are used interchangeably throughout the code and its referenced standards",
+     "A dwelling unit has complete, independent living facilities — living, sleeping, eating, cooking and sanitation; a sleeping unit may lack the complete combination",
+     "A dwelling unit never contains a kitchen",
+     "A sleeping unit is always in a hotel"
+    ],
+    "key": 1,
+    "rationale": "Chapter 2 defines a dwelling unit as a single unit providing complete, independent living facilities for one or more persons, including permanent provisions for living, sleeping, eating, cooking and sanitation. A sleeping unit provides sleeping (and can include some living/eating/sanitation or kitchen provisions) but not the complete independent set — the distinction that separates R-2 apartments from R-1 hotel rooms.",
+    "citation": "2021 IBC §202 (definitions, dwelling unit and sleeping unit)"
+   },
+   {
+    "stem": "As defined in Chapter 2, a FIRE AREA is the aggregate floor area enclosed and bounded by which assemblies?",
+    "choices": [
+     "Smoke partitions and smoke barriers",
+     "Rated ceilings and unrated floors",
+     "Fire walls, fire barriers, exterior walls or horizontal assemblies of a building",
+     "Interior partitions of every construction type used in the building, and corridor walls throughout"
+    ],
+    "key": 2,
+    "rationale": "The Chapter 2 definition bounds a fire area with the heavy lines on the plan: fire walls, fire barriers, exterior walls or horizontal assemblies. Partitions and smoke assemblies do not bound a fire area — which matters because sprinkler and alarm thresholds throughout Chapter 9 are written against fire areas, not rooms.",
+    "citation": "2021 IBC §202 (definition, fire area)"
    }
   ],
-  "devOnly": false
+  "devOnly": false,
+  "topUp": {
+   "pool": 92,
+   "added": 92
+  }
  },
  {
   "id": "HM_OPERATIONS-M2-L01",
@@ -3059,9 +7152,133 @@ export const PACK_LESSONS: PackLesson[] = [
     "key": 1,
     "rationale": "Solid streams reach and penetrate further than fog patterns.",
     "citation": "UNVERIFIED"
+   },
+   {
+    "stem": "The primary purposes of fireground ventilation are to:",
+    "choices": [
+     "Cool the exterior of the building for the investigation",
+     "Remove heat and smoke, improve visibility and tenability for search, and help control the fire's path in coordination with suppression",
+     "Replace the need for an interior attack",
+     "Feed the fire oxygen so it burns out faster and the incident ends sooner for the crews, which is the point of opening the building up early"
+    ],
+    "key": 1,
+    "rationale": "Ventilation is atmosphere management: lift the smoke and heat so victims can survive longer and crews can see to search and find the fire — and do it where and when the incident commander wants it. Ventilation that is not coordinated with the attack line can instead pull fire across a building and over a search crew.",
+    "citation": "NFPA 1010 §6.3 (ventilation objectives)"
+   },
+   {
+    "stem": "Vertical ventilation means:",
+    "choices": [
+     "Opening doors and windows on the fire floor",
+     "Using a fan to pressurize the stairwell from the lobby and push air up the stairs to the fire floor above the lobby",
+     "Cutting a trench strip in the floor",
+     "Opening the building at or near the top — roof or highest point — so heated gases and smoke rise and escape"
+    ],
+    "key": 3,
+    "rationale": "Hot gases rise; vertical ventilation gives them a chimney directly over or near the fire, relieving the mushrooming of heat across the ceiling that drives conditions down on interior crews. It demands a roof crew, a charged line position coordinated below, and a second way off the roof — which is why it is ordered, not improvised.",
+    "citation": "NFPA 1010 §6.3 (vertical ventilation)"
+   },
+   {
+    "stem": "In positive-pressure ventilation (PPV), the fan is placed:",
+    "choices": [
+     "On the roof over the fire",
+     "Inside the fire room pointed at the seat of the fire, blowing air directly onto the burning fuel to clear the room for the attack crew behind it in the hall",
+     "Outside the entry opening, set back so its air cone seals the doorway, with an exhaust opening made so contaminated air has a controlled path out",
+     "In the exhaust opening pulling smoke out"
+    ],
+    "key": 2,
+    "rationale": "PPV pressurizes the structure from the intake side: the fan's cone of air covers the door, and air takes the path of least resistance out the designated exhaust. Without a planned exhaust opening — or if the intake is set up before crews are ready — positive pressure can push heat and fire into uninvolved spaces and onto victims, which is why PPV is a coordinated tactic, not a reflex.",
+    "citation": "NFPA 1010 §6.3 (mechanical ventilation)"
+   },
+   {
+    "stem": "Horizontal ventilation is accomplished by:",
+    "choices": [
+     "Opening — or using existing openings — at the fire's level, such as doors and windows, so heat and smoke move laterally out of the structure",
+     "Cutting an opening in the roof over the fire so the heat can escape upward through it and clear the floor below for the crews inside the building too",
+     "Pressurizing the stair tower from the lobby",
+     "Flooding the floor below the fire with water"
+    ],
+    "key": 0,
+    "rationale": "Horizontal ventilation works with the openings a building already has on the fire floor: windows and doors on the leeward side become exhausts, and smoke travels sideways out of them. It is the faster, lower-risk first move in many single-story fires — but every opening made changes the flow path, so which windows get taken, and when, is still a coordinated order, not freelancing with a halligan.",
+    "citation": "NFPA 1010 §6.3 (ventilation — horizontal ventilation)"
+   },
+   {
+    "stem": "In negative-pressure ventilation, fans are placed:",
+    "choices": [
+     "Outside the entry door, blowing inward",
+     "On the roof, pointing down the vent hole",
+     "In the exhaust openings, pulling smoke out of the structure — workable, though the fans sit in the dirty, heated airstream and the method is generally less efficient than positive pressure",
+     "In every window of the building at the same time"
+    ],
+    "key": 2,
+    "rationale": "Negative pressure is the older mechanical method: exhaust-side fans draw smoke toward and out of the openings they seal. It works, but the fan lives in the exhaust stream — heat, soot, and corrosive gases through its motor — and it typically moves less air than a positive-pressure setup at the intake. Option A describes positive-pressure ventilation, the mirror-image tactic.",
+    "citation": "NFPA 1010 §6.3 (mechanical ventilation — negative pressure)"
+   },
+   {
+    "stem": "A trench cut (strip ventilation) differs from the initial heat hole in that a trench cut:",
+    "choices": [
+     "Is cut directly over the seat of the fire",
+     "Is made in the floor of the fire room",
+     "Is a long, narrow opening cut across the roof ahead of the fire's travel — a defensive cut meant to stop horizontal extension through a cockloft or attic, not to vent the fire room itself",
+     "Is only ever cut after the fire is declared under control"
+    ],
+    "key": 2,
+    "rationale": "The two roof cuts have opposite jobs: the heat hole goes over the fire to relieve the compartment (offense); the trench goes in front of the fire's spread path, creating a firebreak and a vent point where the advancing fire will exhaust instead of continuing under the roof deck (defense). Trench work is ordered early when a cockloft fire is running the building — waiting for \"under control\" (D) surrenders the exact extension the cut exists to stop.",
+    "citation": "NFPA 1010 §6.3 (vertical ventilation — trench/strip cuts)"
+   },
+   {
+    "stem": "Before committing to a full-size vent hole, a roof crew makes a small inspection (kerf) cut primarily to:",
+    "choices": [
+     "Cool the roof deck so the saw will not overheat",
+     "Mark the crew's position for the aerial device",
+     "Test whether the roof is strong enough to hold the whole company",
+     "Read conditions below — smoke or heat pushing from the cut, discolored or melted roofing at the blade, and the feel of the deck — to locate the fire and judge whether and where the full opening should be made"
+    ],
+    "key": 3,
+    "rationale": "The kerf cut is the roof crew's probe: a saw-depth slot that reports what the roof is hiding — clear, smoky, or blowing fire — before the crew invests in a large hole in the wrong place or stands over the fire itself. It does not test structural capacity (C): load judgment comes from sounding, construction knowledge, and conditions, not from the kerf.",
+    "citation": "NFPA 1010 §6.3 (vertical ventilation — inspection cuts)"
+   },
+   {
+    "stem": "At a wind-driven fire, the ventilation fact that most changes the crew's decisions is that:",
+    "choices": [
+     "Wind has no meaningful effect on interior fire behavior",
+     "Wind blowing into an opening can drive heat and flame through the structure and down hallways faster than crews can retreat — so openings on the windward side are controlled or avoided, and vent points are chosen with the wind's push in mind",
+     "The correct response is to open every windward window to relieve pressure",
+     "Wind only matters for fires above the tenth floor"
+    ],
+    "key": 1,
+    "rationale": "Wind is a second fan the incident commander did not order: pressure on the windward face turns doors and windows into inlets that can push a room fire down a corridor in seconds. Door control (Q62) and vent timing exist to manage ordinary flow paths; wind multiplies them, which is why the first size-up question at a vent decision is \"which way is it pushing?\" Height is not the threshold (D) — a ground-floor house fire with a failed windward window is the classic case.",
+    "citation": "NFPA 1010 §6.3 (ventilation — wind-driven fires)"
+   },
+   {
+    "stem": "While cutting a roof vent opening, the saw operator works from a position that is:",
+    "choices": [
+     "Between the vent hole and the means of escape (ladder or roof ladder path), with the wind at the operator's back so venting heat and smoke blow away from the crew",
+     "On the far side of the hole from the ladder, so the cut is finished quickly and the operator steps back from the edge of the roof when the cut is done and clear of it",
+     "Directly over the fire, straddling the cut line",
+     "Wherever the roof feels coolest, regardless of the escape route"
+    ],
+    "key": 0,
+    "rationale": "The hole starts venting the second it opens — heat, flame, and smoke come out of it at the crew. Positioning is the protection: escape route behind the operator (never fire between the firefighter and the way off), wind carrying the exhaust away. Straddling the cut (C) parks the operator over the weakest deck at the moment it is opened, and cool deck (D) is not a position if the only way down is past the hole.",
+    "citation": "NFPA 1010 §6.3 (vertical ventilation — roof crew safety)"
+   },
+   {
+    "stem": "Before cutting any new hole, a roof crew's first vertical-ventilation move is to:",
+    "choices": [
+     "Open the building's existing roof features — scuttles, skylights, bulkhead doors, and monitors — because they vent immediately, cost no cutting time, and do no additional damage",
+     "Cut the largest possible hole regardless of existing features, since a bigger hole always vents the building better and faster than any scuttle or skylight can at the roof that day or any day",
+     "Break every skylight from the ground with a ladder pipe",
+     "Remove the entire roof deck over the fire floor"
+    ],
+    "key": 0,
+    "rationale": "Buildings often ship with their vent holes already installed: a popped scuttle or opened skylight over a stairwell gives vertical ventilation in seconds, and every minute not spent cutting is a minute the roof crew is not standing over the fire. Cutting remains the tool when features are absent, wrong-placed, or insufficient (B) — features first is a sequence, not a substitute.",
+    "citation": "NFPA 1010 §6.3 (vertical ventilation — existing openings)"
    }
   ],
-  "devOnly": false
+  "devOnly": false,
+  "topUp": {
+   "pool": 11,
+   "added": 10
+  }
  },
  {
   "id": "FI1-M2-L01",
@@ -3241,9 +7458,1333 @@ export const PACK_LESSONS: PackLesson[] = [
     "key": 1,
     "rationale": "Unknown material gets conservative distances until identified.",
     "citation": "UNVERIFIED"
+   },
+   {
+    "stem": "From a safe distance you read a four-digit identification number on a placard: 1203. What is the first Emergency Response Guidebook (ERG) step for using that number, and which guide does it point to?",
+    "choices": [
+     "Look the number up in the ERG's yellow identification-number index — UN1203 points to Guide 128",
+     "Look the material up in the ERG's blue name index — UN1203 points to Guide 128 that way, so use the name route even though you have the number",
+     "Use the ERG's placard table and take Guide 127 for the placard",
+     "Go straight to the green Table 1 pages and read distances for UN1203"
+    ],
+    "key": 0,
+    "rationale": "The ERG lookup runs index first, guide second: a four-digit ID number is looked up in the yellow ID-number index, and UN1203 points to Guide 128 — the guide then gives the material's significant hazards and initial response guidance. 'Use the blue name index' uses the wrong door in: the name index needs a name, and a readable number is the stronger identifier. 'Take Guide 127 from the placard table' is the placard-only route, for when neither a number nor a name is available — here the number is available, so it governs. 'Go straight to Table 1' skips the index and the guide; Table 1 rows belong to highlighted entries, reached through the lookup, not instead of it.",
+    "citation": "NFPA 470 Ch. 5 § 5.2 — Recognition and Identification. DOT Emergency Response Guidebook (ERG 2024) — yellow index (by ID number); UN1203 → Guide 128."
+   },
+   {
+    "stem": "Shipping papers name the material as anhydrous ammonia, but no identification number is readable anywhere on scene. Which ERG route identifies the guide, and what does a highlighted entry warn you?",
+    "choices": [
+     "Look the number up in the yellow index — anhydrous ammonia is UN1005, Guide 125",
+     "Look the material name up in the blue name index — anhydrous ammonia is UN1005, Guide 125, and the highlighted entry warns that it is a toxic inhalation hazard whose isolation and protective-action distances are in Table 1",
+     "Use the placard table and take Guide 153",
+     "Skip the ERG and rely on the shipper's description of the hazards"
+    ],
+    "key": 1,
+    "rationale": "The ERG has two doors in — by number and by name — and a name with no readable number uses the blue name index, which points to UN1005 and Guide 125; a highlighted name/number entry marks a toxic inhalation hazard whose initial isolation and protective-action distances are in Table 1. 'Use the yellow number index' needs the number this scene does not give you, even though the guide it names is the same. 'Take Guide 153 from the placard table' is the placard-only corrosive route — the wrong route and the wrong material picture when a name is available. 'Rely on the shipper's description' leaves the standard reference unused and the description unverified against the guide.",
+    "citation": "NFPA 470 Ch. 5 § 5.2 — Recognition and Identification. DOT Emergency Response Guidebook (ERG 2024) — blue index (by name) and Table 1 highlighting rule; UN1005 → Guide 125."
+   },
+   {
+    "stem": "You can see a hazard-class diamond placard from your position, but you cannot yet read any number or name on it. What does the placard, by itself, actually tell an Awareness responder?",
+    "choices": [
+     "Exactly which material is involved",
+     "The quantity of material in the container",
+     "The name of the shipper responsible for cleanup — the placard carries the carrier's name so the responsible party can be contacted at once for disposal arrangements",
+     "The general hazard class or division — useful recognition information that narrows the picture, but not a specific identification of the material"
+    ],
+    "key": 3,
+    "rationale": "A placard by itself sorts the problem into a general hazard class or division; it does not name the material, and specific identification still needs the number, the name, or the papers — that class-versus-identity distinction is the point keyed here, and nothing more specific is asserted. 'Exactly which material' over-reads a class marking as an identity. 'The quantity in the container' is information a class placard does not carry. 'The shipper responsible for cleanup' is not placard information at all.",
+    "citation": "NFPA 470 Ch. 5 § 5.2 — Recognition and Identification."
+   },
+   {
+    "stem": "A bobtail placard reads 1075 (liquefied petroleum gas). Reading the ERG by number gives which guide?",
+    "choices": [
+     "Guide 125",
+     "Guide 128",
+     "Guide 122",
+     "Guide 115"
+    ],
+    "key": 3,
+    "rationale": "UN1075 is looked up by number in the yellow ID-number index, and it points to Guide 115. 'Guide 125' is the guide for UN1005 (anhydrous ammonia) — a different material reached by a different identifier. 'Guide 128' is the guide for UN1203 and UN1202 — common fuels, but not what this number says. 'Guide 122' is the guide for UN1072 (oxygen, compressed). The number on the placard, not the shape of the vehicle, selects the guide.",
+    "citation": "NFPA 470 Ch. 5 § 5.2 — Recognition and Identification. DOT Emergency Response Guidebook (ERG 2024) — yellow index (by ID number); UN1075 → Guide 115."
+   },
+   {
+    "stem": "Before you arrive, a facility's pre-incident information and a nurse tank label give you a material name only: Chlorine. Following the ERG name route, which guide applies, and what extra step rides with it?",
+    "choices": [
+     "Look the name up in the blue name index — chlorine is UN1017, Guide 124, and because the entry is highlighted, read its Table 1 isolation and protective-action distances as well",
+     "Look the name up in the yellow number index — chlorine is Guide 128, with no extra step, because the name index and the number index lead to the same guide either way in the end, so the route does not matter",
+     "Use the placard table — chlorine takes Guide 115",
+     "Take Guide 154 from the shipping papers before doing any ERG lookup"
+    ],
+    "key": 0,
+    "rationale": "A name is a name wherever it came from: it goes into the ERG blue name index, and chlorine comes out as UN1017, Guide 124; the entry is highlighted — a toxic inhalation hazard — so its Table 1 distances ride with the guide, and scene clues then confirm or challenge whether that material is actually involved. 'Use the yellow number index' needs a number this scene has not given you, and the guide it names is wrong for chlorine. 'Guide 115 from the placard table' is a flammable-gas guide reached by a route that does not apply when a name is available. 'Guide 154 from the papers' skips the index altogether and names the guide for a corrosive material reached by number (UN1760), not chlorine by name.",
+    "citation": "NFPA 470 Ch. 5 § 5.2 — Recognition and Identification. DOT Emergency Response Guidebook (ERG 2024) — blue index (by name) and Table 1 highlighting rule; UN1017 → Guide 124."
+   },
+   {
+    "stem": "Cylinder markings read 1072 (oxygen, compressed). Which guide does the by-number ERG route give?",
+    "choices": [
+     "Guide 115",
+     "Guide 128",
+     "Guide 122",
+     "Guide 153"
+    ],
+    "key": 2,
+    "rationale": "UN1072 is looked up by number in the yellow ID-number index, and it points to Guide 122. 'Guide 115' is the guide for UN1075 (liquefied petroleum gas). 'Guide 128' is the guide for UN1203 and UN1202. 'Guide 153' is not a by-number answer at all — it is the placard-only guide for a CORROSIVE (Class 8) placard when no number or name is available, which is not this scene.",
+    "citation": "NFPA 470 Ch. 5 § 5.2 — Recognition and Identification. DOT Emergency Response Guidebook (ERG 2024) — yellow index (by ID number); UN1072 → Guide 122."
+   },
+   {
+    "stem": "A red FLAMMABLE (Class 3) placard is visible, but its number panel is blank and no shipping name is available. Per the ERG placard table, which guide applies for now?",
+    "choices": [
+     "Guide 154",
+     "Guide 127",
+     "Guide 128",
+     "Guide 115"
+    ],
+    "key": 1,
+    "rationale": "When neither the ID number nor the name is available, the placard table governs, and ERG 2024 states it directly: use Guide 127 for a FLAMMABLE (Class 3) placard. 'Guide 128' is the by-number answer for common Class 3 fuels such as UN1203 and UN1202 — a different route, and no number is available here. 'Guide 154' is the by-number guide for UN1760, a corrosive material. 'Guide 115' is the by-number guide for UN1075, a flammable gas — again a number route this scene cannot use.",
+    "citation": "NFPA 470 Ch. 5 § 5.2 — Recognition and Identification. DOT Emergency Response Guidebook (ERG 2024) p. 7 — placard table: FLAMMABLE (Class 3) placard → Guide 127."
+   },
+   {
+    "stem": "Put the ERG lookup in its working order for a placarded incident you are handling at Awareness level.",
+    "choices": [
+     "Guide first, then the index, then identification",
+     "Isolation distances first, then guess the material from them — the distances tell you the guide, and the guide tells you the material to report to dispatch as identified",
+     "Notification first, and the ERG only if dispatch asks",
+     "Identification number or name → the matching ERG index → the guide it points to → the isolation and protective-action information the guide directs you to"
+    ],
+    "key": 3,
+    "rationale": "The sequence is identifier, index, guide, then the isolation/protective-action information the guide leads to — each step feeds the next. 'Guide first, then index' reverses the tool's own construction and lands on an unchosen guide. 'Distances first, material from them' also runs backwards, trying to derive identity from a protective measure. 'ERG only if dispatch asks' makes the level's central skill optional and outsourced.",
+    "citation": "NFPA 470 Ch. 5 § 5.2 — Recognition and Identification. DOT Emergency Response Guidebook (ERG 2024) — guide-lookup structure (index → guide → isolation / protective-action guidance)."
+   },
+   {
+    "stem": "A corrosive material's container shows the number 1760 readable at a distance. A trainee wants to use the placard-only corrosive guide. Why is that the wrong route here?",
+    "choices": [
+     "It is not wrong — placard-only is always preferred",
+     "Because corrosive materials have no ERG guide",
+     "Because a readable number beats the placard class: the by-number route applies (UN1760 → Guide 154), while the placard-only corrosive read (Guide 153) is only for when no number or name is available",
+     "Because 1760 is a guide number, not an ID number"
+    ],
+    "key": 2,
+    "rationale": "Route discipline follows the information available: a readable ID number is looked up by number in the yellow index, and UN1760 points to Guide 154. Guide 153 is the ERG placard-table guide for a CORROSIVE (Class 8) placard, reserved for when neither a number nor a name can be had. 'Placard-only is always preferred' reverses that ranking. 'Corrosive materials have no guide' is false — two routes to corrosive guidance are named in this very item. '1760 is a guide number' misreads the placard: it is the four-digit identification number, which is exactly what the by-number route consumes.",
+    "citation": "NFPA 470 Ch. 5 § 5.2 — Recognition and Identification. DOT Emergency Response Guidebook (ERG 2024) p. 7 and yellow index; UN1760 → Guide 154; placard-only CORROSIVE (Class 8) → Guide 153."
+   },
+   {
+    "stem": "You are looking at a rail car from the isolated area. Its placard number, 1202 (diesel fuel / gas oil), is readable, but the placard's class legend is weather-faded. What governs your ERG lookup, and which guide does it give?",
+    "choices": [
+     "The faded legend — guess the class from the placard's colour alone",
+     "Neither source — the scene cannot be worked until both the number and the legend are legible, so hold everything and wait for a clearer view of the placard",
+     "The readable number — look it up by number in the yellow index; a legible ID number is the stronger identifier, and UN1202 points to Guide 128",
+     "The container's shape, which outranks any number"
+    ],
+    "key": 2,
+    "rationale": "The ID number is the key that turns markings into a guide: it goes directly into the ERG's ID-number index regardless of a faded legend, and UN1202 points to Guide 128. 'Guess the class from colour alone' uses a class hint as an identification. 'Wait until both are legible' discards a working identifier for a completeness rule the ERG does not impose — had no number been available, the placard-only route (for a FLAMMABLE placard, Guide 127) would have been the fallback, not inaction. 'Container shape outranks a number' demotes the strongest identifier on the car to a weaker clue that names no material and opens no ERG page.",
+    "citation": "NFPA 470 Ch. 5 § 5.2 — Recognition and Identification. DOT Emergency Response Guidebook (ERG 2024) — yellow index (by ID number); UN1202 → Guide 128."
+   },
+   {
+    "stem": "Midway through an incident, a second container is found to be involved and the wind is carrying product toward a new area. What happens to the identification picture?",
+    "choices": [
+     "It is re-opened: new information is gathered from a safe distance, identification is updated, any newly identified material is run through the ERG lookup, and the change is passed on",
+     "Nothing — identification was completed at arrival",
+     "The original identification is kept, because changing it looks indecisive — the first identification stands for the whole incident unless a chief officer orders it changed in writing on scene",
+     "The second container is ignored until the first is fully resolved"
+    ],
+    "key": 0,
+    "rationale": "Identification is not a one-time arrival act: a newly involved container and a new spread direction change what the problem is, so the picture is updated from a safe distance, any newly identified material gets its own ERG lookup, and the update is notified. 'Completed at arrival' freezes the first impression as the permanent record. 'Kept to avoid looking indecisive' puts appearances ahead of accuracy in front of incoming HazMat responders. 'Ignore the second container' leaves half the problem out of every protective decision that follows.",
+    "citation": "NFPA 470 Ch. 5 § 5.2 — Recognition and Identification. DOT Emergency Response Guidebook (ERG 2024) — guide-lookup structure (index → guide → isolation / protective-action guidance)."
+   },
+   {
+    "stem": "You have identified a highlighted (toxic inhalation hazard) material and completed the ERG lookup. What sets the starting point for how far back people are initially isolated, and where do its protective-action distances come from?",
+    "choices": [
+     "A fixed distance you use for every HazMat incident",
+     "Wherever the crowd has already gathered",
+     "The edge of the property, whatever the material",
+     "ERG Table 1 for this highlighted material — the initial isolation distance in all directions plus the downwind protective-action distances, by spill size and by day or night — adjusted by conditions on scene and direction from command as it is established, with entry denied"
+    ],
+    "key": 3,
+    "rationale": "Initial isolation is material-specific, which is why for a highlighted entry it comes from Table 1: an all-directions isolation figure paired with downwind protective-action distances that turn on spill size and the day or night column, then bent to wind, terrain, and command. 'One fixed distance for everything' treats a minor and a major hazard as the same problem — there is no universal distance. 'Where the crowd gathered' lets the public set its own exposure boundary. 'The property edge' is a legal line, not a hazard line — hazards do not stop at fences in either direction.",
+    "citation": "NFPA 470 Ch. 5 § 5.3 — Initiate Protective Actions. DOT Emergency Response Guidebook (ERG 2024) — Table 1 (highlighted entries: initial isolation and protective-action distances)."
+   },
+   {
+    "stem": "Chlorine (UN1017), small spill, ERG 2024 Table 1. The three figures you read are:",
+    "choices": [
+     "Isolate 100 ft; protect 0.1 mi day, 0.1 mi night",
+     "Isolate 200 ft; protect 0.9 mi day, 0.2 mi night",
+     "Isolate 200 ft; protect 0.2 mi day, 0.9 mi night",
+     "No Table 1 row applies to a small spill — refer straight to Table 3"
+    ],
+    "key": 2,
+    "rationale": "Table 1, chlorine small-spill row: isolate 200 ft in all directions; protect downwind 0.2 mi by day and 0.9 mi by night — night is the larger figure, and the day and night columns are not interchangeable. 'Isolate 100 ft; protect 0.1 mi day, 0.1 mi night' is the anhydrous ammonia small-spill row — the right table, the wrong material. 'Isolate 200 ft; protect 0.9 mi day, 0.2 mi night' keeps the right isolation figure but swaps the day and night columns. 'Refer straight to Table 3' misroutes a small spill: Table 3 is where Table 1 sends large spills.",
+    "citation": "NFPA 470 Ch. 5 § 5.3 — Initiate Protective Actions. DOT Emergency Response Guidebook (ERG 2024) — Table 1, chlorine (UN1017) small spill: isolate 200 ft; protect 0.2 mi day / 0.9 mi night."
+   },
+   {
+    "stem": "Command is weighing whether nearby occupants should be moved out or kept inside a building with doors and windows closed, and the only evacuation route would move people through the plume. At Awareness level, your contribution to that decision is:",
+    "choices": [
+     "To supply what you have — the ERG guide information for the material, the wind and conditions, and who is where — and to initiate the protective action you are directed to initiate; on these facts sheltering keeps people out of the plume that evacuation would cross",
+     "To announce evacuation as always correct for HazMat incidents",
+     "To refuse any part in it, because protective actions are not an Awareness topic",
+     "To move the occupants first and inform command afterwards"
+    ],
+    "key": 0,
+    "rationale": "Protective-action decisions run on material information and conditions: the Awareness responder's part is to bring the ERG-derived information and the scene picture, and to initiate directed actions — the topic is literally this JPR. The evacuate-versus-shelter call turns on plume geometry and route: evacuate where a clean route exists; shelter where evacuation would cross the plume. 'Evacuation is always correct' is false on these facts for exactly that reason, and 'shelter is always correct' would be equally false on the opposite geometry. 'Refuse any part' contradicts the level's own job description. 'Move occupants first, inform later' turns an undirected evacuation into a new exposure route nobody planned.",
+    "citation": "NFPA 470 Ch. 5 § 5.3 — Initiate Protective Actions. DOT Emergency Response Guidebook (ERG 2024) — guide-lookup structure (index → guide → isolation / protective-action guidance)."
+   },
+   {
+    "stem": "Anhydrous ammonia (UN1005), small spill, ERG 2024 Table 1. The three figures are:",
+    "choices": [
+     "Isolate 200 ft; protect 0.2 mi day, 0.9 mi night",
+     "Isolate 200 ft; protect 0.1 mi day, 0.1 mi night",
+     "Isolate 100 ft; protect 0.1 mi day, 0.1 mi night",
+     "No Table 1 row applies to a small spill — refer straight to Table 3"
+    ],
+    "key": 2,
+    "rationale": "Table 1, anhydrous ammonia small-spill row: isolate 100 ft in all directions; protect downwind 0.1 mi by day and 0.1 mi by night — the book prints the same downwind figure for both columns for this row. 'Isolate 200 ft; protect 0.2 mi day, 0.9 mi night' is the chlorine small-spill row — the right table, the wrong material. 'Isolate 200 ft; protect 0.1 mi day, 0.1 mi night' pairs ammonia's protective figures with chlorine's isolation figure. 'Refer straight to Table 3' misroutes a small spill: Table 3 is where Table 1 sends large spills.",
+    "citation": "NFPA 470 Ch. 5 § 5.3 — Initiate Protective Actions. DOT Emergency Response Guidebook (ERG 2024) — Table 1, anhydrous ammonia (UN1005) small spill: isolate 100 ft; protect 0.1 mi day / 0.1 mi night."
+   },
+   {
+    "stem": "Same chlorine (UN1017) entry as the small-spill Table 1 read, but now it is a LARGE spill. Where does Table 1 send you?",
+    "choices": [
+     "Stay on Table 1 and double the small-spill figures, since a large spill is roughly twice a small one in its effect on people downwind",
+     "Use the orange guide's fire distances only",
+     "Hold the small-spill night figure for all large spills",
+     "Table 3 — initial isolation and protective action distances for large spills"
+    ],
+    "key": 3,
+    "rationale": "ERG 2024's Table 1 refers large chlorine spills to Table 3 — and the same referral applies to a large anhydrous ammonia spill. When the table sends you onward, the referral itself is the answer. 'Double the small-spill figures' invents distances by arithmetic the book never performs. 'Orange guide fire distances only' answers a fire question instead of the isolation and protective-action question asked. 'Hold the small-spill night figure' keeps a row the book has told you to leave.",
+    "citation": "NFPA 470 Ch. 5 § 5.3 — Initiate Protective Actions. DOT Emergency Response Guidebook (ERG 2024) — Table 1 → Table 3 referral (large spills, chlorine and anhydrous ammonia rows)."
+   },
+   {
+    "stem": "The wind has shifted since you set your initial isolation, and product is now drifting toward an area that was previously clear — a wind-direction shift that moves the downwind sector onto an occupied area. What does the shift require?",
+    "choices": [
+     "Nothing — the first isolation decision stands for the incident",
+     "Re-checking the protective-action picture — including the ERG-derived guidance for the material — moving the isolation and your own position as conditions now require, and notifying the change",
+     "A smaller isolation, because the incident is now older",
+     "Waiting for the wind to shift back"
+    ],
+    "key": 1,
+    "rationale": "Protective actions are conditions-based, and this is keyed on two held anchors only: ERG Table 1 expresses protection as a downwind distance, so a wind shift moves the downwind protective area onto whoever now sits in it; and the §5.3 duty is to reassess on change — re-opening the isolation, the responder's own position, and the notification, with the material's ERG guidance re-checked against the new picture, and the zone and the public action maintained and handed off on the updated facts. 'The first decision stands' treats a weather-dependent line as permanent. 'Smaller because older' invents a rule that age shrinks hazards. 'Wait for it to shift back' leaves people in the new drift path in the meantime. [IFSTA framing pending — Intertwine 2026-10-21]",
+    "citation": "NFPA 470 Ch. 5 § 5.3 — Initiate Protective Actions. DOT Emergency Response Guidebook (ERG 2024) — guide-lookup structure (index → guide → isolation / protective-action guidance)."
+   },
+   {
+    "stem": "Dispatch asks whether the release you are reporting is a large spill or a small one. Why is that distinction part of your protective-action work, and what defines a 'small spill' for an ERG Table 1 read?",
+    "choices": [
+     "It is not — spill size never changes any decision",
+     "Because large spills may be handled at Awareness level and small ones may not",
+     "Because dispatch charges by the size of the spill",
+     "Because the ERG's protective-action information for a material is given with spill size in view, so an honest size estimate shapes how far protection extends — and a small spill is a release of 55 gal / 208 L or less, the Table 1 small-spill row basis"
+    ],
+    "key": 3,
+    "rationale": "Size is an input to protection, not a billing field: the guide's and Table 1's protective-action information is framed with the scale of the release in view — Table 1 rows are chosen on the book's size basis, 55 gal / 208 L or less for a small spill — so reporting 'small' or 'large' honestly changes the distances and actions downstream. 'Size never changes a decision' is plainly wrong for isolation. 'Large ones at Awareness level' reverses the level logic — neither size converts Awareness personnel into product-control crews. 'Dispatch charges by size' is not a response consideration at all.",
+    "citation": "NFPA 470 Ch. 5 § 5.3 — Initiate Protective Actions. DOT Emergency Response Guidebook (ERG 2024) — Table 1 background: small spills involve 208 liters (55 US gallons) or less."
+   },
+   {
+    "stem": "A non-highlighted material is identified by number. For its initial isolation guidance, the ERG route is:",
+    "choices": [
+     "The orange guide for that material, which carries its isolation and evacuation guidance",
+     "Table 3 — the large-spill table is the default for all non-highlighted materials, whatever the actual spill size on scene",
+     "No guidance exists until the material is highlighted",
+     "Table 1 — every material has a Table 1 row"
+    ],
+    "key": 0,
+    "rationale": "Table 1 is for highlighted (toxic inhalation hazard) entries. For other identified materials, the orange guide page for the material reached through the index carries the public-safety isolation and evacuation guidance. 'Table 3 for all non-highlighted materials' sends every ordinary lookup to the large-spill table Table 1 refers highlighted large spills to. 'No guidance until highlighted' leaves an identified material with no isolation basis, which the guide system does not do. 'Every material has a Table 1 row' erases the highlighting rule that decides which route applies.",
+    "citation": "NFPA 470 Ch. 5 § 5.3 — Initiate Protective Actions. DOT Emergency Response Guidebook (ERG 2024) — orange guides (isolation/evacuation guidance for non-highlighted materials); Table 1 scope (highlighted entries)."
+   },
+   {
+    "stem": "Your ERG lookup is complete for a highlighted material and responders are being started. Which ERG result belongs in your first notification?",
+    "choices": [
+     "None — ERG results are for the first responder's eyes only",
+     "The whole guide, read aloud in full — the guide itself is the result, so dispatch should hear all of its safety, isolation, and fire sections word for word before units roll",
+     "Only the colour of the ERG section you used, or the guide's publication year",
+     "The identified material and the guide that applies to it, with the Table 1 initial isolation and downwind protective-action distances you are acting on"
+    ],
+    "key": 3,
+    "rationale": "Dispatch and incoming units plan from the same lookup: for a highlighted material, the portable results are the material, the applicable guide, and the Table 1 isolation and protective distances in use — distances drive the response and the public action, and reporting the figures you isolated to lets everyone work the same geometry. 'For your eyes only' wastes the lookup at the moment it becomes a shared plan. 'The whole guide read aloud' buries the usable facts in volume and ties up the channel, and a page count or a section colour reports the book's furniture instead of its content. 'Publication year' identifies the edition, not the action being taken.",
+    "citation": "NFPA 470 Ch. 5 § 5.4 — Notification. DOT Emergency Response Guidebook (ERG 2024) — guide-lookup structure (index → guide → isolation / protective-action guidance)."
+   },
+   {
+    "stem": "You identified gasoline (UN1203, Guide 128) but there is no release — the tank is intact after a minor crash. Your notification should:",
+    "choices": [
+     "Not be made; no release means no notification",
+     "Report the identification, the no-release condition, and your isolation position, so the response is scaled on facts",
+     "Report a spill in progress to ensure a full HazMat response, because a no-release report gets the incident downgraded and nobody comes out",
+     "Wait to see whether a leak develops before calling"
+    ],
+    "key": 1,
+    "rationale": "Notification reports the condition as found: identification, intact/no-release condition, and isolation position are facts that scale the response correctly. 'No release, no notification' withholds an identified HazMat presence from the system that must decide the response. 'Report a spill in progress' inflates the picture to buy resources — a false condition corrupts every decision downstream. 'Wait to see whether a leak develops' delays the call past the moment the facts were in hand; a later leak is an update notification, not a reason to have made none.",
+    "citation": "NFPA 470 Ch. 5 § 5.4 — Notification. DOT Emergency Response Guidebook (ERG 2024) — yellow index; UN1203 → Guide 128 (identification as reported)."
+   },
+   {
+    "stem": "Your identification is a toxic inhalation hazard material, with people symptomatic. Which resource request and supporting notifications follow through dispatch, rather than the responder arranging them personally?",
+    "choices": [
+     "None — notification is information only, and Awareness never requests resources",
+     "A press release",
+     "A HazMat response at the Operations/Technician levels the incident needs, and EMS for the exposed — requested through dispatch with your facts attached — plus the supporting notifications dispatch makes from the picture you supplied",
+     "The responder's relief crew for the next shift, or Awareness responders from a neighbouring station only"
+    ],
+    "key": 2,
+    "rationale": "Notification is the trigger, not a diary entry: the facts supplied through dispatch — a toxic inhalation hazard, exposures, distances — are what start HazMat resources at the levels above Awareness, medical support for the exposed, and the supporting notifications around them. 'Information only / Awareness never requests' understates the act this whole JPR exists to perform. 'A press release' is a command public-information product, not a first notification's purpose. 'Relief crew' scheduling is a later staffing matter, and 'Awareness-only mutual aid' requests more of the level that has already reached its ceiling.",
+    "citation": "NFPA 470 Ch. 5 § 5.4 — Notification. DOT Emergency Response Guidebook (ERG 2024) — guide-lookup structure (index → guide → isolation / protective-action guidance)."
+   },
+   {
+    "stem": "Twenty minutes in, conditions and facts change: a shipping-paper check corrects the material's identity and your new ERG lookup produces a different guide — and, on a like incident, a growing vapour cloud shifts toward a school. What does notification require now?",
+    "choices": [
+     "Nothing — the original notification was accurate when made, and updates are the next level's job",
+     "An update notification to dispatch: the corrected identification and new guide, any protective-action change that follows, and the changed conditions — sent as they happen, not when dispatch asks",
+     "A quiet correction to the nearest unit only, with your own position moved silently and logged after the call",
+     "A fresh incident, started from zero, because the material changed"
+    ],
+    "key": 1,
+    "rationale": "Notifications are living documents: when identification changes and the guide changes with it, or when conditions change, dispatch gets the correction and the action consequences as they happen — units may be planning around the first picture. 'Accurate when made' is true and irrelevant; plans run on current facts. 'Quiet correction to the nearest unit' leaves everyone else acting on the superseded picture. 'A fresh incident' discards the response already built instead of updating it.",
+    "citation": "NFPA 470 Ch. 5 § 5.4 — Notification. DOT Emergency Response Guidebook (ERG 2024) — guide-lookup structure (index → guide → isolation / protective-action guidance)."
+   },
+   {
+    "stem": "You are passing your ERG-derived protective-action information to dispatch, and stating that a downwind protective action is in progress. Which form of the information is most useful to transmit?",
+    "choices": [
+     "The guide that applies to the identified material and the initial isolation and protective-action information you are acting on, stated plainly — with, for the protective action, the distance used, its source (the Table 1 row and column or the guide), the direction sector, and whether people are evacuating or sheltering",
+     "'We used the ERG' with no further content, and the action alone with no supporting facts",
+     "A page number with no material attached to it, or a photograph of the placard alone",
+     "Your personal summary that the situation is 'handled', or the names of every person moved"
+    ],
+    "key": 0,
+    "rationale": "What transmits usefully is the lookup's result in usable form — material, applicable guide, and the isolation/protective-action information in force, in plain terms a dispatcher and incoming officers can act on; an action without its geometry (distance, source, sector, method) cannot be extended, corrected, or handed off. 'We used the ERG' reports an activity, not a result, and 'the action alone' leaves its basis unstated. 'A page number alone' is a reference nobody can plan from without the material and the content, and a photograph alone carries none of it in words. ''Handled'' is a verdict no Awareness notification should carry about a live HazMat problem, and a name list is detail that does not make the action usable.",
+    "citation": "NFPA 470 Ch. 5 § 5.4 — Notification. DOT Emergency Response Guidebook (ERG 2024) — guide-lookup structure (index → guide → isolation / protective-action guidance)."
+   },
+   {
+    "stem": "The difference between a UN identification number and an NA identification number is:",
+    "choices": [
+     "UN numbers appear only on rail shipments moving between countries; NA numbers appear only on highway shipments moving within one country",
+     "UN numbers identify materials worldwide, while NA numbers identify materials unique to North American transport",
+     "UN numbers are three digits; NA numbers are four digits",
+     "There is no difference — the terms are interchangeable"
+    ],
+    "key": 1,
+    "rationale": "Both are four-digit identification numbers displayed on placards and orange panels. The UN number is the international identifier, recognized worldwide; the NA number covers materials that are unique to transport in North America. Either number is an Awareness-level key — it unlocks the ERG yellow index and the guide page that follows.",
+    "citation": "NFPA 470 (2022) §5.2.1; IFSTA HMFR 6e Ch. 2, p. 67 (Four-Digit UN/NA Identification Numbers)"
+   },
+   {
+    "stem": "You have read a four-digit identification number from a placard. To find the material's guide page in the ERG, the section you use first is the:",
+    "choices": [
+     "Yellow-bordered ID Number Index",
+     "Blue-bordered Material Name Index",
+     "Orange-bordered Initial Action Guides",
+     "Green-bordered Table of Initial Isolation and Protective Action Distances"
+    ],
+    "key": 0,
+    "rationale": "The ERG is entered by what you know. A four-digit UN/NA number goes to the yellow-bordered index, which is organized by ID number and returns the guide number; the blue index is the entry point when only the material's name is known. The orange guides and green distance tables come after the guide page is identified, not before.",
+    "citation": "NFPA 470 (2022) §5.2.1; IFSTA HMFR 6e Ch. 3, pp. 102–113 (ERG, pp. 104–105)"
+   },
+   {
+    "stem": "In the ERG's green-bordered section, Table 2 covers a specific group of materials. Table 2 lists:",
+    "choices": [
+     "The six most common toxic-inhalation-hazard gases",
+     "Initial isolation distances for all materials, listed by guide number, for use at any incident where the ERG is opened",
+     "Placard-to-guide conversions",
+     "Water-reactive materials that produce toxic gases when spilled in water"
+    ],
+    "key": 3,
+    "rationale": "The green section's tables are specialized: Table 1 carries the general initial isolation and protective action distances, Table 2 covers water-reactive materials that produce toxic gases, and Table 3 covers the six common TIH gases. Picking the wrong table is not a rounding error — it applies another material's distances to your incident.",
+    "citation": "NFPA 470 (2022) §5.2.1; IFSTA HMFR 6e Ch. 3, pp. 110–113 (Green-bordered Table)"
+   },
+   {
+    "stem": "A gas load displays only a FLAMMABLE GAS placard; the material itself cannot be specifically identified. Using the ERG's Table of Markings, Labels and Placards, the initial response guide to use is:",
+    "choices": [
+     "Guide 115",
+     "Guide 118",
+     "Guide 127",
+     "Guide 112"
+    ],
+    "key": 1,
+    "rationale": "The placard table is the ERG's entry point when a material cannot be specifically identified by name or ID number, and it pairs each placard with the guide to start from. The FLAMMABLE GAS placard pairs with Guide 118. Guide 127 is the pairing for the FLAMMABLE (Class 3 liquid) placard, Guide 112 covers the Division 1.1, 1.2, 1.3, and 1.5 explosives placards, and Guide 115 is reached through a material's own index entry, not from this placard. Once the material is identified, its own guide replaces the placard guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; IFSTA HMFR 6e Ch. 2, pp. 66–73 (Markings); DOT ERG 2024 — Table of Markings, Labels and Placards, pp. 8–9"
+   },
+   {
+    "stem": "The cargo is unidentified, so the crew is working from ERG Guide 111. A tank is involved in fire. Guide 111's evacuation instruction for the fire case is to isolate:",
+    "choices": [
+     "100 meters (330 feet) in all directions",
+     "300 meters (1,000 feet) in all directions",
+     "800 meters (1/2 mile) in all directions",
+     "1,600 meters (1 mile) in all directions"
+    ],
+    "key": 2,
+    "rationale": "Guide 111's Evacuation section separates the spill case from the fire case. For a spill or leak the immediate precautionary measure is to isolate at least 100 meters (330 feet) in all directions; when a tank, rail tank car, or highway tank is involved in a fire, the same page directs responders to isolate for 800 meters (1/2 mile) in all directions, and to consider initial evacuation for 800 meters (1/2 mile) in all directions.",
+    "citation": "NFPA 470 (2022) §5.2.1; IFSTA HMFR 6e Ch. 3, pp. 102–113 (ERG); DOT ERG 2024 — Guide 111, Evacuation"
+   },
+   {
+    "stem": "The ERG directs responders who need product information and advice to the 24-hour emergency response telephone numbers listed on its inside back cover. For the United States, the first-listed of those services is:",
+    "choices": [
+     "The National Response Center",
+     "CHEMTREC",
+     "The Nationwide Poison Control Center",
+     "CANUTEC"
+    ],
+    "key": 1,
+    "rationale": "The inside back cover's United States list of 24-hour emergency response telephone numbers opens with CHEMTREC, at 1-800-424-9300; the ERG's notification sequence sends the responder to the emergency response telephone number on the shipping paper and then to the listed services, which can advise on the early stages of the incident and contact the shipper or manufacturer. The National Response Center is the federal spill-reporting point — a different duty — CANUTEC is Canada's service, and the Poison Control Center is listed separately, for exposure advice.",
+    "citation": "NFPA 470 (2022) §5.4.1; IFSTA HMFR 6e Ch. 3, pp. 116–118 (Notify); DOT ERG 2024 — inside back cover (24-hour emergency response telephone numbers)"
+   },
+   {
+    "stem": "The ERG's shipping-papers summary gives a kept location for each transport mode. Aboard a vessel, shipping papers are kept:",
+    "choices": [
+     "In a holder on the bridge of the vessel",
+     "In the cab of the motor vehicle, within the driver's reach",
+     "In the possession of a crew member",
+     "In the possession of the pilot"
+    ],
+    "key": 0,
+    "rationale": "The ERG's inside-front-cover summary lists the papers' kept location by mode: aboard a vessel, the shipping papers are kept in a holder on the bridge of the vessel. The remaining locations belong to the other modes — the cab of the motor vehicle for road, a crew member's possession for rail, and the pilot's possession for aviation — so the mode has to be fixed before the location can be checked.",
+    "citation": "NFPA 470 (2022) §5.2.1; IFSTA HMFR 6e Ch. 2, pp. 84–89 (Transportation Papers); DOT ERG 2024 — inside front cover (Shipping Papers)"
+   },
+   {
+    "stem": "A load displays only an EXPLOSIVES 1.4 placard, and the material cannot be specifically identified. Using the ERG's Table of Markings, Labels and Placards, the initial response guide to use is:",
+    "choices": [
+     "Guide 112",
+     "Guide 111",
+     "Guide 115",
+     "Guide 114"
+    ],
+    "key": 3,
+    "rationale": "The ERG's how-to-use flowchart and its placard table pair the explosives placards by division: Divisions 1.1, 1.2, 1.3, and 1.5 take Guide 112, while Divisions 1.4 and 1.6 take Guide 114. Guide 111 is the mixed-load/unidentified-cargo guide, and Guide 115 is a flammable-gas guide reached through a material's own index entry.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — How to Use This Guidebook, p. 1; Table of Markings, Labels and Placards, pp. 8–9"
+   },
+   {
+    "stem": "A gas load displays only a POISON GAS placard; no identification number or shipping name can be read. Using the ERG's Table of Markings, Labels and Placards, the initial response guide to use is:",
+    "choices": [
+     "Guide 123",
+     "Guide 124",
+     "Guide 119",
+     "Guide 125"
+    ],
+    "key": 0,
+    "rationale": "The placard table pairs the POISON GAS placard with Guide 123, the ERG's Gases — Toxic guide. The neighbouring gas guides are reached by a material's own index entry, not from this placard: Guide 124 serves the toxic and/or corrosive oxidizing gases, Guide 119 the toxic flammable gases, and Guide 125 the toxic and/or corrosive gases.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — Table of Markings, Labels and Placards, pp. 8–9; Guide 123"
+   },
+   {
+    "stem": "Shipping papers identify the material as carbon monoxide, compressed, UN1016. Reading the number in the ERG's yellow identification-number index gives:",
+    "choices": [
+     "Guide 120",
+     "Guide 119",
+     "Guide 124",
+     "Guide 123"
+    ],
+    "key": 1,
+    "rationale": "The yellow index entry reads '1016 — 119 — Carbon monoxide, compressed': Guide 119, the toxic flammable gases guide. Guide 120 is the inert-gases guide (helium's entry, UN1046), Guide 124 serves the toxic and/or corrosive oxidizing gases (chlorine, UN1017), and Guide 123 is the toxic-gases guide the placard table pairs with the POISON GAS placard. The number read, not the family resemblance, fixes the guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — ID Number Index (yellow section), UN1016"
+   },
+   {
+    "stem": "A cylinder load's papers give the identification number 1046 — helium, compressed. The ERG's yellow identification-number index pairs that number with:",
+    "choices": [
+     "Guide 119",
+     "Guide 122",
+     "Guide 120",
+     "Guide 115"
+    ],
+    "key": 2,
+    "rationale": "The yellow index entry reads '1046 — 120 — Helium, compressed': Guide 120 is the inert-gases guide. Guide 122 serves the oxidizing gases (oxygen, UN1072, is keyed to it at hazaw-013), Guide 119 the toxic flammable gases, and Guide 115 the flammable gases — helium's lack of reaction is exactly what its guide number records.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — ID Number Index (yellow section), UN1046"
+   },
+   {
+    "stem": "A refrigeration service load's papers give the identification number 1018 — chlorodifluoromethane, also named Refrigerant gas R-22. The ERG's yellow identification-number index pairs that number with:",
+    "choices": [
+     "Guide 124",
+     "Guide 119",
+     "Guide 111",
+     "Guide 126"
+    ],
+    "key": 3,
+    "rationale": "The yellow index entry reads '1018 — 126 — Chlorodifluoromethane' (the same entry under its Refrigerant gas R-22 name): Guide 126. The neighbouring numbers are the traps — Guide 124 serves the toxic and/or corrosive oxidizing gases, Guide 119 the toxic flammable gases, and Guide 111 is the mixed-load/unidentified-cargo guide, which is the fallback only when a material cannot be identified at all.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — ID Number Index (yellow section), UN1018"
+   },
+   {
+    "stem": "A highway cargo tank has rounded (dished) ends, and its specification reads MC-331, built for design pressures between 100 and 500 psi. The ERG's Road Trailer Identification Chart profiles that tank as the carrier for:",
+    "choices": [
+     "Nonpressure liquid cargo, such as gasoline and diesel",
+     "Liquefied compressed gases, such as LPG and ammonia",
+     "Refrigerated liquefied (cryogenic) gases",
+     "Dry bulk solids, such as cement and fertilizer"
+    ],
+    "key": 1,
+    "rationale": "The chart profiles the MC-331 (TC-331) as the liquefied-compressed-gas tank — LPG and ammonia are its named examples — with rounded heads and a design pressure between 100 and 500 psi. The gasoline and diesel elliptical tank is the MC-306/DOT-406 keyed at hazaware-024, the cryogenic carrier is the MC-338 'giant thermo-bottle,' and dry bulk rides the cone-bin hopper trailer.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — Road Trailer Identification Chart, p. 13"
+   },
+   {
+    "stem": "At a loading rack you see a trailer carrying a bank of long horizontal tubes permanently mounted in a row, with the filling and discharge manifold typically at the rear. The ERG's Road Trailer Identification Chart identifies that unit as a:",
+    "choices": [
+     "Vacuum tanker, read by its hinged rear door",
+     "Dry bulk cargo trailer, read by its cone-shaped bins",
+     "Compressed gas / tube trailer, for pressurized gases such as air, helium, and oxygen",
+     "Intermodal tank for liquefied gases"
+    ],
+    "key": 2,
+    "rationale": "The chart's compressed gas/tube trailer is drawn exactly so: long horizontal tubes permanently mounted on a trailer, the filling and discharge manifold typically located at the rear, carrying pressurized gases — air, helium, and oxygen are its named examples. The two remaining options are the chart's other reads, each keyed to its own silhouette: the vacuum tanker's large hinged rear door and the dry bulk trailer's cone-shaped bins.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — Road Trailer Identification Chart, p. 14"
+   },
+   {
+    "stem": "A cargo tank has been unloaded and stands empty, its placards still in place. A trainee calls it safe because nothing is left in it. The ERG's Safety Precautions answer is:",
+    "choices": [
+     "Correct — an unloaded tank presents no hazard once it has drained",
+     "Correct, provided the hatches stand open for an hour first",
+     "Wrong only for gasoline tanks; other empties are safe",
+     "Use caution with empty containers: they may still present hazards until they are cleaned and purged of all residues"
+    ],
+    "key": 3,
+    "rationale": "The ERG's Safety Precautions page carries the caution in its own words: 'Use CAUTION when handling empty containers because they may still present hazards until they are cleaned and purged of all residues.' Residue and vapour remain after the liquid is gone, in containers of every size — the empty is a recognition problem, not an all-clear.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — Safety Precautions, p. 4"
+   },
+   {
+    "stem": "Shipping papers identify the material as carbon dioxide, UN1013. Reading the number in the ERG's yellow identification-number index gives:",
+    "choices": [
+     "Guide 119",
+     "Guide 120",
+     "Guide 122",
+     "Guide 126"
+    ],
+    "key": 1,
+    "rationale": "The yellow index entry reads '1013 — 120 — Carbon dioxide': Guide 120, the inert-gases guide. The neighbours are other entries' pairings — Guide 119 serves carbon monoxide (UN1016, keyed at hazaware-042), Guide 122 the oxidizing gases (oxygen, UN1072), and Guide 126 the liquefied gases (Refrigerant gas R-22, UN1018). Helium (UN1046) also reads to Guide 120 at its own entry, keyed at hazaware-043; an index guide serves every entry that reads to it, and each pairing is its own proposition.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — ID Number Index (yellow section), UN1013"
+   },
+   {
+    "stem": "A highway trailer looks like a giant thermo-bottle, and its fittings compartment sits in a cabinet at the rear of the tank. The ERG's Road Trailer Identification Chart profiles that unit as a:",
+    "choices": [
+     "Liquefied compressed gas cargo tank (MC-331)",
+     "Nonpressure liquid cargo tank (MC-306/DOT-406)",
+     "Refrigerated liquefied (cryogenic) gas cargo tank (MC-338)",
+     "Compressed gas / tube trailer"
+    ],
+    "key": 2,
+    "rationale": "The chart profiles the MC-338 (TC-338) as the refrigerated-liquefied-gas carrier: 'similar to a giant thermo-bottle,' with the fittings compartment located in a cabinet at the rear of the tank and a maximum allowable working pressure between 25 and 500 psi. The MC-331 beside it on the chart carries liquefied compressed gases at 100–500 psi with rounded heads, the MC-306 is the flat-ended nonpressure liquid tank, and the tube trailer reads as a bank of long horizontal tubes.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — Road Trailer Identification Chart, p. 13"
+   },
+   {
+    "stem": "An intermodal container's orange panel carries the hazard identification number 33 in its top half. In that European-style numbering, the doubled digit tells a responder that:",
+    "choices": [
+     "The load carries two different Class 3 materials",
+     "The number is the container's own serial, not a hazard code",
+     "The hazard is halved, and a trailing zero was dropped in printing",
+     "Doubling a digit indicates an intensification of that particular hazard"
+    ],
+    "key": 3,
+    "rationale": "The ERG's intermodal page reads the system: the hazard identification number sits in the top half of the orange panel (the 4-digit ID number in the bottom half), its digits name hazards — 3 is the flammability of liquids (vapours) and gases — and 'doubling of a digit indicates an intensification of that particular hazard (e.g., 33, 66, 88).' So 33 is a single hazard read at doubled intensity, not two materials; where one digit adequately indicates the hazard, the digit is followed by a zero instead (e.g., 30).",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — Hazard Identification Numbers Displayed on Some Intermodal Containers, p. 18"
+   },
+   {
+    "stem": "Shipping papers identify the material as acetylene, dissolved, UN1001. Reading the number in the ERG's yellow identification-number index gives:",
+    "choices": [
+     "Guide 115",
+     "Guide 116",
+     "Guide 120",
+     "Guide 118"
+    ],
+    "key": 1,
+    "rationale": "The yellow index entry reads '1001 — 116 — Acetylene, dissolved': Guide 116, the flammable-gases (unstable) guide. Guide 115 is liquefied petroleum gas's own entry (UN1075, keyed at hazaw-011), Guide 118 is reached from the FLAMMABLE GAS placard rather than a number, and Guide 120 is the inert-gases guide. The dissolved acetylene entry, not the gas family at large, fixes the guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — ID Number Index (yellow section), UN1001"
+   },
+   {
+    "stem": "Shipping papers identify the material as methanol, UN1230. Reading the number in the ERG's yellow identification-number index gives:",
+    "choices": [
+     "Guide 127",
+     "Guide 128",
+     "Guide 131",
+     "Guide 130"
+    ],
+    "key": 2,
+    "rationale": "The yellow index entry reads '1230 — 131 — Methanol': Guide 131, the flammable-liquids (toxic) guide — the guide whose own page cautions that methanol will burn with an invisible flame. Guide 127 is the FLAMMABLE placard's pairing, Guide 128 serves the gasoline family (UN1203), and Guide 130 is toluene's entry (UN1294), keyed in this same batch at its own number.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — ID Number Index (yellow section), UN1230"
+   },
+   {
+    "stem": "Shipping papers identify the material as toluene, UN1294. Reading the number in the ERG's yellow identification-number index gives:",
+    "choices": [
+     "Guide 130",
+     "Guide 128",
+     "Guide 127",
+     "Guide 131"
+    ],
+    "key": 0,
+    "rationale": "The yellow index entry reads '1294 — 130 — Toluene': Guide 130, the flammable-liquids (water-immiscible) guide. Guide 128 is the gasoline and diesel family's pairing, Guide 127 the FLAMMABLE placard's, and Guide 131 serves the toxic flammable liquids such as methanol (UN1230). Three neighbouring solvent entries, three different guides — the number read is what separates them.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — ID Number Index (yellow section), UN1294"
+   },
+   {
+    "stem": "Shipping papers identify the material as hydrochloric acid, UN1789. Reading the number in the ERG's yellow identification-number index gives:",
+    "choices": [
+     "Guide 154",
+     "Guide 153",
+     "Guide 137",
+     "Guide 157"
+    ],
+    "key": 3,
+    "rationale": "The yellow index entry reads '1789 — 157 — Hydrochloric acid': Guide 157. The neighbouring corrosive pairings belong to other reads — Guide 154 is the by-number guide for the corrosive liquid UN1760 (hazaw-020), Guide 153 is the placard-table guide for a CORROSIVE placard when no number or name is available, and Guide 137 is sulfuric acid's entry (UN1830). A readable number always takes its own entry over the placard read.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — ID Number Index (yellow section), UN1789"
+   },
+   {
+    "stem": "Shipping papers identify the material as sulfuric acid, UN1830. Reading the number in the ERG's yellow identification-number index gives:",
+    "choices": [
+     "Guide 154",
+     "Guide 137",
+     "Guide 157",
+     "Guide 153"
+    ],
+    "key": 1,
+    "rationale": "The yellow index entry reads '1830 — 137 — Sulfuric acid': Guide 137. The two mineral acids split at their own entries — hydrochloric acid (UN1789) reads to Guide 157 — and the remaining options are the corrosive family's other routes: Guide 154 by number for UN1760 and Guide 153 from the CORROSIVE placard alone. Family resemblance does not transfer a pairing; the entry read does.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — ID Number Index (yellow section), UN1830"
+   },
+   {
+    "stem": "Shipping papers identify the material as an infectious substance, affecting humans, UN2814. Reading the number in the ERG's yellow identification-number index gives:",
+    "choices": [
+     "Guide 171",
+     "Guide 151",
+     "Guide 158",
+     "Guide 154"
+    ],
+    "key": 2,
+    "rationale": "The yellow index entry reads '2814 — 158 — Infectious substance, affecting humans': Guide 158, the infectious-substances guide. Guide 171 serves the low-to-moderate-hazard substances, Guide 151 the toxic (non-combustible) substances, and Guide 154 the toxic and/or corrosive family — Class 6 splits at the entry, and the infectious limb has its own guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — ID Number Index (yellow section), UN2814"
+   },
+   {
+    "stem": "Shipping papers identify the material as an environmentally hazardous substance, liquid, n.o.s., UN3082. Reading the number in the ERG's yellow identification-number index gives:",
+    "choices": [
+     "Guide 171",
+     "Guide 169",
+     "Guide 154",
+     "Guide 140"
+    ],
+    "key": 0,
+    "rationale": "The yellow index entry reads '3082 — 171 — Environmentally hazardous substance, liquid, n.o.s.': Guide 171, the substances (low to moderate hazard) guide — the same entry the index gives hazardous waste, liquid, n.o.s. Guide 169 serves the molten metals family, Guide 154 the toxic and/or corrosive substances, and Guide 140 the oxidizers. A Class 9 entry still has its own guide, and the index is where it is found.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — ID Number Index (yellow section), UN3082"
+   },
+   {
+    "stem": "Shipping papers identify the material as an oxidizing solid, n.o.s., UN1479. Reading the number in the ERG's yellow identification-number index gives:",
+    "choices": [
+     "Guide 139",
+     "Guide 143",
+     "Guide 133",
+     "Guide 140"
+    ],
+    "key": 3,
+    "rationale": "The yellow index entry reads '1479 — 140 — Oxidizing solid, n.o.s.': Guide 140, the oxidizers guide. Guide 139 serves the water-reactive substances, Guide 143 the spontaneously combustible family, and Guide 133 the flammable solids — the Class 5 entry is read at its own number, not borrowed from a neighbouring solid's guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — ID Number Index (yellow section), UN1479"
+   },
+   {
+    "stem": "An intermodal container's orange panel shows the hazard identification number X88 in its top half. The letter X prefixed to the number warns a responder that:",
+    "choices": [
+     "The load is an explosive, and the number is its division",
+     "The substance will react dangerously with water",
+     "The corrosivity is doubled and then doubled again",
+     "The number is provisional pending the carrier's confirmation"
+    ],
+    "key": 1,
+    "rationale": "The ERG's intermodal page states the prefix outright: 'A hazard identification number prefixed by the letter “X” indicates that the substance will react dangerously with water (e.g., X88).' The digits still read as digits — 8 is corrosivity, and its doubling marks intensified corrosivity — but the X is a separate warning riding in front of them, and it is the water reaction, not the number's status, that it announces.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — Hazard Identification Numbers Displayed on Some Intermodal Containers, p. 18"
+   },
+   {
+    "stem": "A highway cargo tank shows a circular cross-section with external ring stiffeners, and its tank diameter is relatively small for its length. The ERG's Road Trailer Identification Chart profiles that tank as the:",
+    "choices": [
+     "Liquefied compressed gas tank (MC-331)",
+     "Low-pressure chemical tank (DOT-407)",
+     "Corrosive liquid cargo tank (DOT-412 / MC-312)",
+     "Nonpressure liquid cargo tank (MC-306/DOT-406)"
+    ],
+    "key": 2,
+    "rationale": "The chart profiles the DOT-412 (MC-312) as the corrosives tank: usually for corrosive liquids, circular cross-section, external ring stiffeners, a tank diameter that is relatively small, and a maximum allowable working pressure of at least 15 psi. Its circular neighbour, the DOT-407, is the larger low-pressure chemical tank at a working pressure of at least 25 psi; the small diameter and the corrosive service are the 412's own reads.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — Road Trailer Identification Chart, p. 14"
+   },
+   {
+    "stem": "A highway cargo tank has a circular cross-section, may show external ring stiffeners, and is built to a maximum allowable working pressure of at least 25 psi for toxic, corrosive, and flammable liquids. The ERG's Road Trailer Identification Chart profiles that tank as the:",
+    "choices": [
+     "Low-pressure chemical cargo tank (DOT-407 / MC-307)",
+     "Cryogenic liquid cargo tank (MC-338)",
+     "Liquefied compressed gas cargo tank (MC-331)",
+     "Corrosive liquid cargo tank (DOT-412 / MC-312)"
+    ],
+    "key": 0,
+    "rationale": "The chart profiles the DOT-407 (MC-307) as the low-pressure chemical tank: for toxic, corrosive, and flammable liquids, circular cross-section, may have external ring stiffeners, and a maximum allowable working pressure of at least 25 psi. It separates from its circular neighbour, the DOT-412 corrosives tank, on service and pressure floor — the 412 is the smaller-diameter tank at at least 15 psi — and from the MC-331, whose 100–500 psi band and rounded heads mark the liquefied-gas carrier.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — Road Trailer Identification Chart, p. 13"
+   },
+   {
+    "stem": "A rail tank car is built as a tank within a tank — vacuum-insulated — and its fittings compartment sits in a cabinet at ground level on the car. The ERG's Rail Car Identification Chart profiles that car as a:",
+    "choices": [
+     "Pressure tank car",
+     "General service (non-pressure) tank car",
+     "DOT-117 flammable-liquids tank car",
+     "Cryogenic tank car, for refrigerated liquefied gases"
+    ],
+    "key": 3,
+    "rationale": "The rail chart profiles the cryogenic tank car on exactly those reads: for refrigerated liquefied gases (cryogenic liquids), vacuum-insulated railcars — a tank within a tank — with the fittings compartment located in a cabinet at ground level of the tank, at pressures ranging from 10 to 75 psi. The pressure tank car hides its fittings in a protective housing with no bottom fittings; the general service and DOT-117 cars show their fittings at the top. The ground-level cabinet is the cryogenic car's signature.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — Rail Car Identification Chart, p. 11"
+   },
+   {
+    "stem": "A rail car carries bulk solids — coal, ore, cement, and granular materials. On the ERG's Rail Car Identification Chart, that hopper car's bulk lading is discharged:",
+    "choices": [
+     "Through top manways, by vacuum unloading",
+     "By gravity through the hopper bottom doors, when the doors are opened",
+     "Through a large hinged rear door",
+     "By tipping the entire car on a rotary dumper"
+    ],
+    "key": 1,
+    "rationale": "The rail chart's hopper car entry reads it plainly: for bulk commodities and bulk cargo such as coal, ore, cement, and solid granular materials, with the bulk lading discharged by gravity through the hopper bottom doors when the doors are opened. The hinged rear door belongs to a different silhouette on the road chart — the vacuum tanker — and the hopper's bottom doors are what make the car readable from a distance.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — Rail Car Identification Chart, p. 12"
+   },
+   {
+    "stem": "A tank built to move between ship, rail, and road shows a working pressure that may range anywhere from 20 to 500 psi, and the ERG's Road Trailer Identification Chart lists its cargoes across liquefied compressed gases, refrigerated liquefied gases, solids, and liquids. That unit is an:",
+    "choices": [
+     "Liquefied compressed gas tank (MC-331)",
+     "Compressed gas / tube trailer",
+     "Intermodal tank",
+     "Cryogenic cargo tank (MC-338)"
+    ],
+    "key": 2,
+    "rationale": "The chart's intermodal tank entry carries the wide reads: for liquefied compressed gases, refrigerated liquefied gases, solids and liquids, with a working pressure that may range from 20 to 500 psi and a capacity from 50 to 12,000 gallons. No single-service trailer on the chart spans that range — the MC-331 and MC-338 each serve one gas family, and the tube trailer is a bank of tubes; the breadth itself is the intermodal tank's identifying read.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — Road Trailer Identification Chart, p. 15"
+   },
+   {
+    "stem": "An intermodal container's orange panel shows the hazard identification number 90 in its top half. In that numbering system, the digit 9 warns of:",
+    "choices": [
+     "A risk of spontaneous violent reaction",
+     "Radioactivity, the hazard the digit 7 names on the same panel",
+     "Toxicity or a risk of infection, the hazards the digit 6 names",
+     "Corrosivity, the hazard the digit 8 names on the same panel"
+    ],
+    "key": 0,
+    "rationale": "The ERG's intermodal page reads the digits as hazard names: 9 is the risk of spontaneous violent reaction — its note instances explosion, disintegration, and polymerization with the release of considerable heat or flammable or toxic gases. The neighbouring digits are their own hazards: 7 is radioactivity, 6 is toxicity or risk of infection, and 8 is corrosivity. The trailing zero carries the rule keyed at hazaware-052 — where one digit adequately indicates the hazard, a zero follows it.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — Intermodal / hazard identification number panel, p. 18"
+   },
+   {
+    "stem": "A highway trailer built in a hopper-style configuration is placarded for emulsion and water-gel explosives. The ERG's Road Trailer Identification Chart profiles that unit as a:",
+    "choices": [
+     "Nonpressure liquid cargo tank (MC-306/DOT-406), the oval flat-ended tank for gasoline and diesel",
+     "Corrosive liquid cargo tank (DOT-412 / MC-312), ring-stiffened, small in diameter for its length",
+     "Refrigerated liquefied (cryogenic) gas cargo tank (MC-338), vacuum-insulated like a giant thermo-bottle, its fittings in a cabinet at the rear of the tank",
+     "TC423 trailer, built for emulsion and water-gel explosives at a maximum allowable working pressure of 5 to 15 psi"
+    ],
+    "key": 3,
+    "rationale": "The road chart profiles the TC423 on exactly those reads: a hopper-style trailer for emulsion and water-gel explosives, maximum allowable working pressure 5 to 15 psi, and the chart pairs it with Guide 112. The hopper silhouette is the trap — the dry bulk trailer also reads as bins, but it carries dry solids, not explosive emulsions; the MC-306 is the oval liquid tank, the DOT-412 the ring-stiffened corrosives tank, and the MC-338 the thermo-bottle.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — Road Trailer Identification Chart, pp. 13–15"
+   },
+   {
+    "stem": "A highway cargo tank shows the oval cross-section and flat ends of the nonpressure liquid tank (MC-306/DOT-406). On the ERG's Road Trailer Identification Chart, that tank's maximum allowable working pressure reads:",
+    "choices": [
+     "25 to 500 psi, the MC-338's band",
+     "3 to 5 psi (US/Mexico)",
+     "At least 25 psi, the DOT-407's floor",
+     "100 to 500 psi, the MC-331's band"
+    ],
+    "key": 1,
+    "rationale": "The chart's MC-306/DOT-406 entry gives the tank's working pressure as 3 to 5 psi (US/Mexico), 3 to 15 psi in Canada — the lowest band on the chart, matching a nonpressure tank. Every other figure belongs to a neighbour on the same chart: 100 to 500 psi is the MC-331 liquefied-gas tank, 25 to 500 psi the MC-338 cryogenic tank keyed at hazaware-050, and at least 25 psi the DOT-407 low-pressure chemical tank keyed at hazaware-063. The tank's shape is keyed at hazaware-024; its pressure band is keyed here.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — Road Trailer Identification Chart, p. 13"
+   },
+   {
+    "stem": "A rail car built for general freight — bulk or non-bulk packages — shows a single or double sliding door, and it may be carrying hazardous materials in small packages or 'totes'. On the ERG's Rail Car Identification Chart, that box car is profiled under:",
+    "choices": [
+     "Guide 140",
+     "Guide 131",
+     "Guide 111",
+     "Guide 117"
+    ],
+    "key": 2,
+    "rationale": "The rail chart profiles the box car — general freight, bulk or non-bulk packages, sliding door — under Guide 111, the general guide for freight whose specific contents the profile cannot name; it is the same guide hazaware-025 works from for unidentified cargo. The other guides belong to the chart's tank cars: 117 to the pressure tank car, 131 to the general service tank car, and 140 to the hopper car keyed at hazaware-065.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — Rail Car Identification Chart, p. 12"
+   },
+   {
+    "stem": "The ERG's BLEVE safety precautions describe how a failing tank comes apart. The furthest-reaching projectiles tend to come off:",
+    "choices": [
+     "In the zones 45 degrees on each side of the tank ends",
+     "Straight up, directly over the tank",
+     "Evenly in every direction, with no favoured zone",
+     "Only from the side of the tank facing away from the fire"
+    ],
+    "key": 0,
+    "rationale": "The BLEVE pages aim the caution at the ends: the furthest-reaching projectiles tend to come off in the zones 45 degrees on each side of the tank ends, so the ends are the lines of approach to stay out of. The same pages warn that the times they give are approximate — never risk life based on these times. A BLEVE's warning sign is a different read, keyed at hazops-073; this item keys where the vessel throws.",
+    "citation": "NFPA 470 (2022) §5.3.1; DOT ERG 2024 — BLEVE – Safety Precautions, pp. 357–359"
+   },
+   {
+    "stem": "Cylinder markings give the identification number 1066 (nitrogen, compressed). Reading the ERG by number gives which guide?",
+    "choices": [
+     "Guide 121",
+     "Guide 122",
+     "Guide 120",
+     "Guide 126"
+    ],
+    "key": 2,
+    "rationale": "UN1066 is looked up by number in the yellow ID-number index, and it points to Guide 120 — the guide the index also gives UN1046 (helium), keyed at hazaware-042, and UN1013 (carbon dioxide), keyed at hazaware-049; an index guide serves every entry that reads to it, and each pairing is its own proposition. 'Guide 122' is the by-number answer for UN1072 (oxygen, compressed), keyed at hazaw-013 — the oxidizer beside the inert gas, and the confusion this item exists to separate.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN1066 → Guide 120"
+   },
+   {
+    "stem": "A tube trailer's shipping papers give the identification number 1049 (hydrogen, compressed). The by-number ERG route gives:",
+    "choices": [
+     "Guide 115",
+     "Guide 120",
+     "Guide 116",
+     "Guide 128"
+    ],
+    "key": 0,
+    "rationale": "UN1049 is looked up by number in the yellow ID-number index, and it points to Guide 115 — the flammable-gas guide that UN1075 (liquefied petroleum gas) also takes, keyed at hazaw-011. The number on the papers, not the tube trailer's shape, selects the guide; the inert-gas guide at 120 belongs to entries such as UN1066, and 128 is the by-number guide for UN1203 (gasoline).",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN1049 → Guide 115"
+   },
+   {
+    "stem": "Shipping papers identify the load by number as 1824 (sodium hydroxide, solution). Reading the ERG by number gives:",
+    "choices": [
+     "Guide 157",
+     "Guide 137",
+     "Guide 153",
+     "Guide 154"
+    ],
+    "key": 3,
+    "rationale": "UN1824 is looked up by number in the yellow ID-number index, and it points to Guide 154 — the corrosives-by-number guide that UN1760 also takes, keyed at hazaw-020. The neighbouring acid entries land elsewhere: UN1789 (hydrochloric acid) reads to Guide 157 and UN1830 (sulfuric acid) to Guide 137, both keyed in Batch 2. 'Guide 153' is not a by-number answer at all — it is the placard-only corrosive guide, reserved for when neither a number nor a name can be had.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN1824 → Guide 154"
+   },
+   {
+    "stem": "A freight container's shipping papers give the identification number 3077 (environmentally hazardous substance, solid, n.o.s.). The by-number ERG route gives:",
+    "choices": [
+     "Guide 170",
+     "Guide 171",
+     "Guide 158",
+     "Guide 154"
+    ],
+    "key": 1,
+    "rationale": "UN3077 is looked up by number in the yellow ID-number index, and it points to Guide 171. It is the solid counterpart of Batch 2's UN3082 — the same environmentally-hazardous entry in its liquid form, reading to the same guide — severed at its own index line, as each pairing is its own proposition. 'Guide 158' is the infectious-substances guide, and 'Guide 154' the corrosives-by-number guide; neither is what this number says.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN3077 → Guide 171"
+   },
+   {
+    "stem": "A shipment is identified by number as 3291 (medical waste, n.o.s.). Reading the ERG by number gives:",
+    "choices": [
+     "Guide 171",
+     "Guide 154",
+     "Guide 158",
+     "Guide 163"
+    ],
+    "key": 2,
+    "rationale": "UN3291 is looked up by number in the yellow ID-number index, and it points to Guide 158 — the guide the index also gives UN2814 (infectious substance, affecting humans), keyed in Batch 2. The same entry is listed in the index under its working names — clinical waste, medical waste, and regulated medical waste — and every one of them reads to Guide 158. 'Guide 171' belongs to the environmentally hazardous entries, and 'Guide 163' to a radioactive entry; the waste's number decides.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN3291 → Guide 158"
+   },
+   {
+    "stem": "A shipment of lithium ion batteries is identified by number as 3480. Reading the ERG by number gives:",
+    "choices": [
+     "Guide 147",
+     "Guide 138",
+     "Guide 154",
+     "Guide 171"
+    ],
+    "key": 0,
+    "rationale": "UN3480 is looked up by number in the yellow ID-number index, and its line reads Guide 147 — the guide the ERG's markings table also assigns the lithium-battery entries (UN3480 shipped alone, UN3481 packed with or contained in equipment). No lithium entry is keyed anywhere in the estate before this item; the number's own index line is the whole authority, and it reads 147.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN3480 → Guide 147"
+   },
+   {
+    "stem": "A shipment is identified by number as 2915 (radioactive material, Type A package). The by-number ERG route gives:",
+    "choices": [
+     "Guide 162",
+     "Guide 161",
+     "Guide 164",
+     "Guide 163"
+    ],
+    "key": 3,
+    "rationale": "UN2915 is looked up by number in the yellow ID-number index, and its line reads Guide 163. The radioactive entries sit in a numbered family in the index, each package type on its own line — the neighbouring guide numbers belong to the family's other entries, and the Type A package line reads 163. No radioactive pairing is keyed anywhere in the estate before this item; the index line governs, as it governed Batch 2's helium-form correction.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN2915 → Guide 163"
+   },
+   {
+    "stem": "Drum markings give the identification number 1090 (acetone). Reading the ERG by number gives:",
+    "choices": [
+     "Guide 128",
+     "Guide 127",
+     "Guide 130",
+     "Guide 131"
+    ],
+    "key": 1,
+    "rationale": "UN1090 is looked up by number in the yellow ID-number index, and it points to Guide 127 — the same guide the ERG's placard route assigns a FLAMMABLE (Class 3) placard, keyed at hazops-001; by number and by placard agree here. The neighbouring solvent entries land one guide apart: UN1203 (gasoline) reads to Guide 128, and Batch 2 keyed UN1294 (toluene) to Guide 130 and UN1230 (methanol) to Guide 131.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN1090 → Guide 127"
+   },
+   {
+    "stem": "Reading the ERG's Road Trailer Identification Chart entry for the MC-306 / DOT-406 — the gasoline and diesel trailer — what fitting does the chart place at the top of that tank?",
+    "choices": [
+     "Ring stiffeners running around the outside of the shell",
+     "Rollover protection at the top",
+     "A rear cabinet enclosing the outlet fittings",
+     "A guard rail running the length of the top beside the manway"
+    ],
+    "key": 1,
+    "rationale": "The chart's MC-306 / DOT-406 entry reads, in its own list: for flammable liquids such as gasoline and diesel, an elliptical cross-section, rollover protection at the top, and its pressure band. This item keys the top fitting only: the entry's elliptical shape is keyed at hazaware-024 and its pressure band at hazaware-074, and neither is restated here. Ring stiffeners belong to a different entry on the same chart, and the rear cabinet belongs to another; the chart places neither on this trailer.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — Road Trailer Identification Chart, MC-306 / DOT-406 entry, p. 13"
+   },
+   {
+    "stem": "The crew has identified the material and is working from ERG Guide 117 — Gases, Toxic and Flammable (Extreme Hazard). A tank is involved in fire. Guide 117's evacuation instruction for the fire case is to isolate:",
+    "choices": [
+     "1,600 meters (1 mile) in all directions",
+     "800 meters (1/2 mile) in all directions",
+     "100 meters (330 feet) in all directions",
+     "300 meters (1,000 feet) in all directions"
+    ],
+    "key": 0,
+    "rationale": "Guide 117's Evacuation section separates its cases. For a spill or leak its immediate precautionary measure is at least 100 meters (330 feet); when a tank, rail tank car, or highway tank is involved in a fire, the same page directs responders to isolate for 1,600 meters (1 mile) in all directions, and to consider initial evacuation for 1,600 meters (1 mile) in all directions. The 800-meter figure is not this page's: it is Guide 111's fire figure for unidentified cargo, keyed at hazaware-025 — where 1,600 meters already stands as a distractor. The figure follows the guide in hand, not the fire alone, and the two pages are not interchangeable.",
+    "citation": "NFPA 470 (2022) §5.3.1; DOT ERG 2024 — Guide 117, Evacuation (Fire), pp. 164–165"
+   },
+   {
+    "stem": "A tank truck's shipping papers give the identification number 1219 (isopropanol). The by-number ERG route gives:",
+    "choices": [
+     "Guide 127",
+     "Guide 128",
+     "Guide 131",
+     "Guide 129"
+    ],
+    "key": 3,
+    "rationale": "UN1219 is looked up by number in the yellow ID-number index, and the entry — read on its own line this round — points to Guide 129, for isopropanol and isopropyl alcohol alike. The neighbouring guides belong to other entries on nearby lines: 127 is UN1170's guide, 128 is the gasoline and crude-oil guide, and 131 is keyed at hazaware-089 for UN1230 (methanol). The number on the papers, read in the index, selects the guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN1219 → Guide 129"
+   },
+   {
+    "stem": "Shipping papers identify a load by the number 1040 (ethylene oxide). The by-number ERG route gives:",
+    "choices": [
+     "Guide 115",
+     "Guide 119",
+     "Guide 126",
+     "Guide 117"
+    ],
+    "key": 1,
+    "rationale": "UN1040 is looked up by number in the yellow ID-number index, and its line — read first-hand this round — points to Guide 119 (the entry carries the index's P designation). Guide 115 is the flammable-gas guide keyed for UN1049 and UN1075; 126 is the guide UN1950 takes; 117 is the guide UN1053 takes. The number, not the container, selects the guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN1040 → Guide 119"
+   },
+   {
+    "stem": "A drum shipment's papers give the identification number 1170 (ethanol). The by-number ERG route gives:",
+    "choices": [
+     "Guide 129",
+     "Guide 131",
+     "Guide 127",
+     "Guide 130"
+    ],
+    "key": 2,
+    "rationale": "UN1170 is looked up by number in the yellow ID-number index, and the entry — read on its own line this round — points to Guide 127, for ethanol, ethanol solution, and ethyl alcohol alike. Guide 129 is UN1219's guide; 131 is keyed for UN1230 (methanol); 130 is keyed at hazaware-090 for UN1294 (toluene). The papers' number, read in the index, is what selects the guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN1170 → Guide 127"
+   },
+   {
+    "stem": "Shipping papers give the identification number 1950 (aerosols). The by-number ERG route gives:",
+    "choices": [
+     "Guide 126",
+     "Guide 120",
+     "Guide 115",
+     "Guide 129"
+    ],
+    "key": 0,
+    "rationale": "UN1950 is looked up by number in the yellow ID-number index, and its line — read first-hand this round — points to Guide 126. Guide 120 is the inert and refrigerated-gas guide keyed for entries such as UN1066 and UN2187; 115 is the flammable-gas guide; 129 is UN1219's guide. The number on the papers selects the guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN1950 → Guide 126"
+   },
+   {
+    "stem": "A refrigerated-liquid load's papers give the identification number 2187 (carbon dioxide, refrigerated liquid). The by-number ERG route gives:",
+    "choices": [
+     "Guide 122",
+     "Guide 115",
+     "Guide 126",
+     "Guide 120"
+    ],
+    "key": 3,
+    "rationale": "UN2187 is looked up by number in the yellow ID-number index, and its line — read first-hand this round — points to Guide 120. The same guide serves the compressed form, UN1013, keyed at hazaware-088: the two entries are distinct lines for distinct forms of the material, and each stands on its own index read. Guide 122 is keyed for UN1072 (oxygen, compressed); 115 and 126 belong to other entries entirely.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN2187 → Guide 120"
+   },
+   {
+    "stem": "Shipping papers give the identification number 1053 (hydrogen sulfide). The by-number ERG route gives:",
+    "choices": [
+     "Guide 125",
+     "Guide 119",
+     "Guide 117",
+     "Guide 116"
+    ],
+    "key": 2,
+    "rationale": "UN1053 is looked up by number in the yellow ID-number index, and its line — read first-hand this round — points to Guide 117, the toxic-and-flammable gases guide whose evacuation page is keyed at hazaware-092. Guide 125 is keyed for UN1005 and UN1050; 119 is UN1040's guide; 116 is keyed at hazaware-086 for UN1001 (acetylene). The number on the papers selects the guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN1053 → Guide 117"
+   },
+   {
+    "stem": "A shipment of wet batteries filled with acid is identified on its papers by the number 2794. The by-number ERG route gives:",
+    "choices": [
+     "Guide 157",
+     "Guide 154",
+     "Guide 137",
+     "Guide 151"
+    ],
+    "key": 1,
+    "rationale": "UN2794 is looked up by number in the yellow ID-number index, and its line — read first-hand this round — points to Guide 154. The same line of the index gives the alkali-filled form its own entry at the same guide; this item keys the acid-filled entry as read. Guide 137 is keyed at hazaware-087 for UN1830 (sulfuric acid) — the battery's contents are not the battery's entry — and 157 and 151 belong to other lines of the index.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN2794 → Guide 154"
+   },
+   {
+    "stem": "A tank load's papers give the identification number 1267 (petroleum crude oil). The by-number ERG route gives:",
+    "choices": [
+     "Guide 128",
+     "Guide 127",
+     "Guide 129",
+     "Guide 130"
+    ],
+    "key": 0,
+    "rationale": "UN1267 is looked up by number in the yellow ID-number index, and its line — read first-hand this round — points to Guide 128, the same guide the index gives UN1203 (gasoline), keyed at hazaw-004. Guide 127 is UN1170's guide; 129 is UN1219's; 130 is keyed for UN1294 (toluene). The number on the papers, read in the index, selects the guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN1267 → Guide 128"
+   },
+   {
+    "stem": "An intermodal container's orange panel carries a hazard identification number whose first digit is 2. In the ERG's reading of that numbering system, the digit 2 names:",
+    "choices": [
+     "Flammability of solids, or a self-heating solid substance in bulk",
+     "Oxidizing (fire-intensifying) effect",
+     "Toxicity or a risk of infection",
+     "Emission of gas due to pressure or to a chemical reaction"
+    ],
+    "key": 3,
+    "rationale": "The ERG's intermodal page lists what each digit in the hazard identification number names, and its entry for 2 reads: emission of gas due to pressure or to chemical reaction. The other options are other digits' entries on the same list, misapplied to this one; the digits already keyed in this bank — 3 at hazaware-052 and 9 at hazaware-072 — are different entries again, and each digit stands on its own line of the page.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — intermodal (Kemler) hazard identification numbers, p. 18"
+   },
+   {
+    "stem": "An intermodal container's orange panel carries a hazard identification number whose first digit is 5. In the ERG's reading of that numbering system, the digit 5 names:",
+    "choices": [
+     "Emission of gas due to pressure or to a chemical reaction",
+     "Oxidizing (fire-intensifying) effect",
+     "A risk of spontaneous violent reaction",
+     "Flammability of liquids (vapors) and gases, or a self-heating liquid"
+    ],
+    "key": 1,
+    "rationale": "The ERG's intermodal page lists what each digit in the hazard identification number names, and its entry for 5 reads: oxidizing (fire-intensifying) effect. The remaining options are other digits' entries on the same list — one of them is the entry keyed at hazaware-072 for the digit 9, and another is the entry keyed at hazaware-052 for the digit 3 — each digit stands on its own line of the page, and no digit borrows another's name.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — intermodal (Kemler) hazard identification numbers, p. 18"
+   },
+   {
+    "stem": "The ERG's Road Trailer Identification Chart carries a note about the emergency shut-off valve on road trailers. Where does the chart say that valve is commonly found?",
+    "choices": [
+     "At the rear of the tank, inside the rear cabinet",
+     "At the front of the tank, near the driver door",
+     "At the top of the tank, beside the manway",
+     "Under the midpoint of the trailer, behind a guard"
+    ],
+    "key": 1,
+    "rationale": "The note printed with the ERG's Road Trailer Identification Chart reads: an emergency shut-off valve is commonly found at the front of the tank, near the driver door. This item keys only where the chart locates the valve — a recognition read for the Awareness level. Whether and when to operate a container's shutoff to stop a leak is an Operations-level leak-control decision, keyed at hazops-056, and no part of that act is taught here.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — Road Trailer Identification Chart, note, p. 13"
+   },
+   {
+    "stem": "An intermodal container's orange panel carries a hazard identification number whose first digit is 4. In the ERG's reading of that numbering system, the digit 4 names:",
+    "choices": [
+     "Flammability of liquids (vapors) and gases or self-heating liquid",
+     "Flammability of solids or self-heating solid",
+     "Oxidizing (fire-intensifying) effect",
+     "Emission of gas due to pressure or to chemical reaction"
+    ],
+    "key": 1,
+    "rationale": "The ERG's intermodal page lists what each digit names, and its entry for 4 reads: flammability of solids or self-heating solid. The other options are neighbouring entries on the same list, misapplied to this digit — 3 names the flammability of liquids (vapors) and gases or a self-heating liquid, 5 the oxidizing (fire-intensifying) effect, and 2 the emission of gas due to pressure or to chemical reaction. The digits already keyed in this bank — 2, 3, 5, and 9, with the doubled digit and the X prefix — are different lines of the same page; this line was held as a reserve by Batch 4's filing and is keyed here for the first time, on the page read whole this round.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — Hazard Identification Numbers Displayed on Some Intermodal Containers, p. 18"
+   },
+   {
+    "stem": "For the transport of Class 1 materials, the ERG's intermodal page states that the hazard identification number in the top half of the orange panel is replaced by:",
+    "choices": [
+     "The four-digit identification number assigned to the explosive",
+     "The ERG guide number assigned to the explosive's division",
+     "A doubled digit, marking the explosive's hazard as intensified",
+     "The explosive's division number and compatibility group"
+    ],
+    "key": 3,
+    "rationale": "The intermodal page closes its digit rules with this one, in its own words: 'For the transport of Class 1 materials, the hazard identification number will be replaced by the explosive's division number and compatibility group.' The four-digit identification number keeps its own place — the bottom half of the panel — and the doubled digit is the system's intensification mark, keyed at hazaware-052; neither displaces the hazard number. The guide number is found in the ERG's indexes, not printed on the panel. The page was read whole this round.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — Hazard Identification Numbers Displayed on Some Intermodal Containers, p. 18"
+   },
+   {
+    "stem": "Reading the ERG's Road Trailer Identification Chart entry for the MC-306 / DOT-406 — the gasoline and diesel trailer — where does the chart place that trailer's outlet valves?",
+    "choices": [
+     "In a fittings cabinet at the rear of the tank",
+     "At the front of the tank, near the driver door",
+     "Inside a protective housing at the top of the tank",
+     "At the bottom of the tank — bottom outlet valves"
+    ],
+    "key": 3,
+    "rationale": "The chart's MC-306 / DOT-406 entry lists the trailer's build in its own words: for flammable liquids such as gasoline and diesel, an elliptical cross-section, rollover protection at the top, and bottom outlet valves. The entry's shape is keyed at hazaware-024, its pressure band at hazaware-074, and its top fitting at hazaware-091 — this item keys the outlet limb, which Batch 4's filing severed out of hazaware-091 and held for this batch. The rear fittings cabinet belongs to the chart's MC-338 entry, and the front of the tank is where the chart's own note places the emergency shut-off valve, a different fitting on a different entry.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — Road Trailer Identification Chart, DOT406 / MC306 entry, p. 13"
+   },
+   {
+    "stem": "The ERG's Rail Car Identification Chart explains that the information stenciled on a tank car can be used to identify its product. Which stenciled information does the chart single out as facilitating that identification when supplied to a dispatch center?",
+    "choices": [
+     "The load limit and the empty weight of the car",
+     "The reporting marks and car number",
+     "The tank qualification and pressure relief device information",
+     "The car specification and the commodity name alone"
+    ],
+    "key": 1,
+    "rationale": "The chart's caution names two routes into the stenciled information: the commodity name shown, and 'the other information shown, especially reporting marks and car number which, when supplied to a dispatch center, will facilitate the identification of the product.' The load limit, empty weight, tank qualification and pressure relief device information, and car specification all stand in the chart's list of common markings on rail cars — but the dispatch route is the reporting marks' and car number's own. The chart was read whole this round.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — Rail Car Identification Chart, p. 10"
+   },
+   {
+    "stem": "Shipping papers identify a shipment as batteries, wet, filled with alkali, UN2795. Reading the number in the ERG's yellow identification index gives:",
+    "choices": [
+     "Guide 154",
+     "Guide 153",
+     "Guide 157",
+     "Guide 137"
+    ],
+    "key": 0,
+    "rationale": "UN2795 is looked up by number in the yellow index, and its line — read first-hand this round — reads '2795 · 154 · Batteries, wet, filled with alkali,' the same guide as its acid-filled neighbour UN2794, keyed at hazaware-100. Guide 157 is hydrochloric acid's route (UN1789), 137 is sulfuric acid's (UN1830), and 153 is UN2810's guide, keyed at hazaware-127; none of them is this battery line's. Batch 4's filing held this pairing as a reserve, read on UN2794's index line, and it is keyed here for the first time. The number on the papers selects the guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN2795 → Guide 154"
+   },
+   {
+    "stem": "A shipment of batteries, wet, non-spillable is identified on its papers by the number 2800. The by-number ERG route gives:",
+    "choices": [
+     "Guide 153",
+     "Guide 157",
+     "Guide 154",
+     "Guide 171"
+    ],
+    "key": 2,
+    "rationale": "UN2800's line in the yellow index — read first-hand this round — reads '2800 · 154 · Batteries, wet, non-spillable,' the third battery entry standing on that guide: UN2794's acid-filled batteries are keyed at hazaware-100 and UN2795's alkali-filled at hazaware-123. Guide 171 belongs to the environmentally hazardous substances (UN3077 and UN3082), and 153 and 157 are corrosive-material routes keyed elsewhere in this bank. Batch 4's filing held this pairing as a reserve beside UN2795, and it is keyed here for the first time. The number on the papers selects the guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN2800 → Guide 154"
+   },
+   {
+    "stem": "Shipping papers identify the material as a flammable liquid, n.o.s., UN1993. Reading the number in the ERG's yellow identification index gives:",
+    "choices": [
+     "Guide 127",
+     "Guide 128",
+     "Guide 131",
+     "Guide 130"
+    ],
+    "key": 1,
+    "rationale": "UN1993's index line — read first-hand this round — reads '1993 · 128 · Flammable liquid, n.o.s.,' and the same number's neighbouring lines in the index carry diesel fuel and fuel oil to the same guide; this bank's older items key gasoline (UN1203) to it as well. Guide 127 is the alcohols' route (UN1987, UN1170), 131 is methanol's (UN1230), and 130 is toluene's (UN1294). The number on the papers selects the guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN1993 → Guide 128"
+   },
+   {
+    "stem": "Shipping papers identify the material as alcohols, n.o.s., UN1987. Reading the number in the ERG's yellow identification index gives:",
+    "choices": [
+     "Guide 128",
+     "Guide 131",
+     "Guide 127",
+     "Guide 126"
+    ],
+    "key": 2,
+    "rationale": "UN1987's line — read first-hand this round — reads '1987 · 127 · Alcohols, n.o.s.,' the guide this bank already keys for ethanol (UN1170) and acetone (UN1090). Guide 131 is methanol's (UN1230) — an alcohol by chemistry, but a different line of the index and a different guide — 128 is the gasoline and flammable-liquids route (UN1203, UN1993), and 126 is the aerosols' route (UN1950). The number on the papers selects the guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN1987 → Guide 127"
+   },
+   {
+    "stem": "Shipping papers identify the material as a toxic liquid, organic, n.o.s., UN2810. Reading the number in the ERG's yellow identification index gives:",
+    "choices": [
+     "Guide 153",
+     "Guide 154",
+     "Guide 158",
+     "Guide 157"
+    ],
+    "key": 0,
+    "rationale": "UN2810's line — read first-hand this round — reads '2810 · 153 · Toxic liquid, organic, n.o.s.' Guide 154 is the corrosive route of UN1760 and of the battery lines keyed in this batch, 158 is the infectious substances' guide (UN2814 and UN3291), and 157 is hydrochloric acid's (UN1789). The number on the papers selects the guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN2810 → Guide 153"
+   },
+   {
+    "stem": "A shipment's papers give the identification number 1791 — hypochlorite solution. The by-number ERG route gives:",
+    "choices": [
+     "Guide 157",
+     "Guide 154",
+     "Guide 153",
+     "Guide 137"
+    ],
+    "key": 1,
+    "rationale": "UN1791's line in the yellow index — read first-hand this round — gives Guide 154, and the blue name index agrees, entering sodium hypochlorite at the same number and guide. Its acid neighbours stand one line away and one guide off: 157 is the route of hydrofluoric acid (UN1790) and hydrochloric acid (UN1789), 137 is sulfuric acid's (UN1830), and 153 is UN2810's guide, keyed at hazaware-127. The number on the papers selects the guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN1791 → Guide 154"
+   },
+   {
+    "stem": "Cylinder markings give the identification number 1006 — argon, compressed. Reading the ERG by number gives:",
+    "choices": [
+     "Guide 121",
+     "Guide 122",
+     "Guide 126",
+     "Guide 120"
+    ],
+    "key": 3,
+    "rationale": "UN1006's line — read first-hand this round in both indexes, which agree — reads '1006 · 120 · Argon, compressed.' Guide 120 is the same guide this bank keys for helium (UN1046), carbon dioxide (UN1013), and nitrogen (UN1066). Guide 121 is the correction this item carries on its face: it is the figure this desk's pre-read recollection held for argon, and the 2024 index, read at the line in both its yellow and blue sections, gives 120 — the index governs, as it did for helium at hazaware-043. Guide 122 is oxygen's (UN1072) and 126 is the aerosols' and chlorodifluoromethane's (UN1950, UN1018).",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN1006 → Guide 120"
+   },
+   {
+    "stem": "Shipping papers identify the material as propane, UN1978. Reading the number in the ERG's yellow identification index gives:",
+    "choices": [
+     "Guide 115",
+     "Guide 116",
+     "Guide 117",
+     "Guide 112"
+    ],
+    "key": 0,
+    "rationale": "UN1978's line — read first-hand this round — reads '1978 · 115 · Propane,' the guide this bank keys for liquefied petroleum gas (UN1075) and for hydrogen (UN1049). Guide 116 is acetylene's (UN1001), 117 is hydrogen sulfide's (UN1053), and 112 is the explosives route of the ERG's how-to-use flowchart, for Divisions 1.1, 1.2, 1.3, and 1.5. The number on the papers selects the guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN1978 → Guide 115"
+   },
+   {
+    "stem": "Shipping papers give the identification number 1956 — compressed gas, n.o.s. The by-number ERG route gives:",
+    "choices": [
+     "Guide 120",
+     "Guide 126",
+     "Guide 122",
+     "Guide 118"
+    ],
+    "key": 1,
+    "rationale": "UN1956's line — read first-hand this round — reads '1956 · 126 · Compressed gas, n.o.s.,' the guide this bank keys for aerosols (UN1950) and chlorodifluoromethane (UN1018). Guide 120 belongs to the named inert gases standing on their own lines (UN1006, UN1046, and UN1013), 122 is oxygen's (UN1072), and 118 is the flammable-gas placard route, for when no number can be read; here the number is read, and it selects the guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN1956 → Guide 126"
+   },
+   {
+    "stem": "Shipping papers identify the material as a flammable liquid, toxic, n.o.s., UN1992. Reading the number in the ERG's yellow identification index gives:",
+    "choices": [
+     "Guide 128",
+     "Guide 130",
+     "Guide 127",
+     "Guide 131"
+    ],
+    "key": 3,
+    "rationale": "UN1992's line — read first-hand this round — reads '1992 · 131 · Flammable liquid, toxic, n.o.s.,' the guide this bank keys for methanol (UN1230), the other toxic flammable liquid of the set. Guide 128 is the plain flammable-liquids route (UN1203 and UN1993) — the toxic subsidiary hazard is what moves this line to 131 — 130 is toluene's (UN1294), and 127 is the alcohols' route (UN1987 and UN1170). The number on the papers selects the guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN1992 → Guide 131"
+   },
+   {
+    "stem": "Shipping papers identify the material as methyl mercaptan, UN1064. Reading the number in the ERG's yellow identification index gives:",
+    "choices": [
+     "Guide 118",
+     "Guide 123",
+     "Guide 117",
+     "Guide 115"
+    ],
+    "key": 2,
+    "rationale": "UN1064 is looked up by number in the yellow index, and its line — read first-hand this round — reads '1064 · 117 · Methyl mercaptan,' the blue name index concurring. Its three neighbours on the same index line are keyed in this batch: Guide 118 is methylamine's (UN1061), 123 is methyl bromide's (UN1062), and 115 is methyl chloride's (UN1063). Batch 5 refused this pairing on the read — its line could not be verified that round — and carried it here without prejudice; the line is read now, and the pairing is keyed for the first time. The number on the papers selects the guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN1064 → Guide 117"
+   },
+   {
+    "stem": "Shipping papers identify the material as methylamine, anhydrous, UN1061. Reading the number in the ERG's yellow identification index gives:",
+    "choices": [
+     "Guide 118",
+     "Guide 117",
+     "Guide 123",
+     "Guide 120"
+    ],
+    "key": 0,
+    "rationale": "UN1061's line — read first-hand this round — reads '1061 · 118 · Methylamine, anhydrous.' Guide 117 is its line-neighbour methyl mercaptan's (UN1064), 123 is methyl bromide's (UN1062), and 120 is neon's (UN1065), all read on the same index line this round. The number on the papers selects the guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN1061 → Guide 118"
+   },
+   {
+    "stem": "Shipping papers identify the material as methyl bromide, UN1062. Reading the number in the ERG's yellow identification index gives:",
+    "choices": [
+     "Guide 118",
+     "Guide 115",
+     "Guide 119",
+     "Guide 123"
+    ],
+    "key": 3,
+    "rationale": "UN1062's line — read first-hand this round — reads '1062 · 123 · Methyl bromide.' Guide 118 is methylamine's (UN1061) and 115 is methyl chloride's (UN1063), its neighbours on the same line; 119 is oil gas, compressed (UN1071), read on the same line. The number on the papers selects the guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN1062 → Guide 123"
+   },
+   {
+    "stem": "Shipping papers identify the material as methyl chloride, UN1063. Reading the number in the ERG's yellow identification index gives:",
+    "choices": [
+     "Guide 115",
+     "Guide 118",
+     "Guide 123",
+     "Guide 117"
+    ],
+    "key": 0,
+    "rationale": "UN1063's line — read first-hand this round — reads '1063 · 115 · Methyl chloride.' Guide 118 is methylamine's (UN1061), 123 is methyl bromide's (UN1062), and 117 is methyl mercaptan's (UN1064), all read on the same index line this round. The number on the papers selects the guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN1063 → Guide 115"
+   },
+   {
+    "stem": "Shipping papers identify the material as fire extinguishers with compressed or liquefied gas, UN1044. Reading the number in the ERG's yellow identification index gives:",
+    "choices": [
+     "Guide 125",
+     "Guide 126",
+     "Guide 120",
+     "Guide 115"
+    ],
+    "key": 1,
+    "rationale": "UN1044's line — read first-hand this round — reads '1044 · 126 · Fire extinguishers with compressed or liquefied gas.' Guide 125 belongs to UN1043 (fertilizer ammoniating solution, with free ammonia), 120 to helium (UN1046), and 115 to hydrogen (UN1049) — each read on the surrounding index lines this round. The number on the papers selects the guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN1044 → Guide 126"
+   },
+   {
+    "stem": "Shipping papers identify the material as benzene, UN1114. Reading the number in the ERG's yellow identification index gives:",
+    "choices": [
+     "Guide 129",
+     "Guide 128",
+     "Guide 130",
+     "Guide 131"
+    ],
+    "key": 2,
+    "rationale": "UN1114's line — read first-hand this round — reads '1114 · 130 · Benzene.' Guide 129 is amyl nitrite's (UN1113) and the butanols' (UN1120), 128 is amyl nitrate's (UN1112) and camphor oil's (UN1130), and 131 is carbon disulfide's (UN1131) — each read on the surrounding index lines this round. The number on the papers selects the guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN1114 → Guide 130"
+   },
+   {
+    "stem": "Shipping papers identify the material as xylenes, UN1307. Reading the number in the ERG's yellow identification index gives:",
+    "choices": [
+     "Guide 130",
+     "Guide 128",
+     "Guide 129",
+     "Guide 170"
+    ],
+    "key": 0,
+    "rationale": "UN1307's line — read first-hand this round — reads '1307 · 130 · Xylenes.' Guide 128 is turpentine's (UN1299), 129 is the wood preservatives line's (UN1306), and 170 is zirconium suspended in a flammable liquid (UN1308) — each read on the surrounding index lines this round. The number on the papers selects the guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN1307 → Guide 130"
+   },
+   {
+    "stem": "Shipping papers identify the material as chloropicrin, UN1580. Reading the number in the ERG's yellow identification index gives:",
+    "choices": [
+     "Guide 123",
+     "Guide 119",
+     "Guide 151",
+     "Guide 154"
+    ],
+    "key": 3,
+    "rationale": "UN1580's line — read first-hand this round — reads '1580 · 154 · Chloropicrin.' Guide 123 is its mixture neighbour's (UN1581, chloropicrin and methyl bromide mixture), 119 is the other mixture's (UN1582, chloropicrin and methyl chloride mixture), and 151 is calcium arsenate's line (UN1574), each read on the surrounding index lines this round. This item carries a correction on its face: the figure this desk's pre-read recollection held for chloropicrin was 158, and the 2024 index, read at the line, gives 154 — the index governs, in Batch 1's helium form and Batch 5's argon form. The number on the papers selects the guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN1580 → Guide 154"
+   },
+   {
+    "stem": "Shipping papers identify the material as sodium cyanide, solid, UN1689. Reading the number in the ERG's yellow identification index gives:",
+    "choices": [
+     "Guide 153",
+     "Guide 157",
+     "Guide 152",
+     "Guide 151"
+    ],
+    "key": 1,
+    "rationale": "UN1689's line — read first-hand this round — reads '1689 · 157 · Sodium cyanide, solid.' Guide 153 is sodium azide's (UN1687), 152 is sodium cacodylate's (UN1688), and 151 is strontium arsenite's (UN1691) — each read on the surrounding index lines this round. The number on the papers selects the guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN1689 → Guide 157"
+   },
+   {
+    "stem": "Shipping papers identify the material as trichloroethylene, UN1710. Reading the number in the ERG's yellow identification index gives:",
+    "choices": [
+     "Guide 153",
+     "Guide 151",
+     "Guide 137",
+     "Guide 160"
+    ],
+    "key": 3,
+    "rationale": "UN1710's line — read first-hand this round — reads '1710 · 160 · Trichloroethylene.' Guide 153 is the toluidines line (UN1708), 151 is 2,4-toluenediamine's (UN1709), and 137 is acetic anhydride's (UN1715) — each read on the surrounding index lines this round. The item carries the batch's second correction on its face: the recollection figure for this line was 156, and the index gives 160 — the index governs. The number on the papers selects the guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN1710 → Guide 160"
+   },
+   {
+    "stem": "Shipping papers identify the material as caustic alkali liquid, n.o.s., UN1719. Reading the number in the ERG's yellow identification index gives:",
+    "choices": [
+     "Guide 137",
+     "Guide 154",
+     "Guide 156",
+     "Guide 155"
+    ],
+    "key": 1,
+    "rationale": "UN1719's line — read first-hand this round — reads '1719 · 154 · Caustic alkali liquid, n.o.s.' Guide 137 is acetic anhydride's (UN1715), 156 is acetyl bromide's (UN1716), and 155 is acetyl chloride's (UN1717) — each read on the surrounding index lines this round. The number on the papers selects the guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN1719 → Guide 154"
+   },
+   {
+    "stem": "Shipping papers identify the material as fuel, aviation, turbine engine, UN1863. Reading the number in the ERG's yellow identification index gives:",
+    "choices": [
+     "Guide 130",
+     "Guide 126",
+     "Guide 128",
+     "Guide 138"
+    ],
+    "key": 2,
+    "rationale": "UN1863's line — read first-hand this round — reads '1863 · 128 · Fuel, aviation, turbine engine.' Guide 130 is ethyl crotonate's (UN1862), read on the same line; 126 is hexafluoropropylene's (UN1858) and 138 is magnesium's (UN1869), read on the surrounding lines this round. The number on the papers selects the guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN1863 → Guide 128"
+   },
+   {
+    "stem": "Shipping papers identify the material as pesticide, liquid, toxic, n.o.s., UN2902. Reading the number in the ERG's yellow identification index gives:",
+    "choices": [
+     "Guide 151",
+     "Guide 124",
+     "Guide 131",
+     "Guide 154"
+    ],
+    "key": 0,
+    "rationale": "UN2902's lines — read first-hand this round — read '2902 · 151 · Pesticide, liquid, poisonous, n.o.s.' and 'Pesticide, liquid, toxic, n.o.s.' Guide 124 is bromine chloride's (UN2901), read on the same line; 131 is the flammable pesticide line's (UN2903) and 154 is the chlorophenolates line's (UN2904), read on the following lines. The number on the papers selects the guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN2902 → Guide 151"
+   },
+   {
+    "stem": "Shipping papers identify the material as corrosive liquid, acidic, inorganic, n.o.s., UN3264. Reading the number in the ERG's yellow identification index gives:",
+    "choices": [
+     "Guide 153",
+     "Guide 154",
+     "Guide 128",
+     "Guide 133"
+    ],
+    "key": 1,
+    "rationale": "UN3264's line — read first-hand this round — reads '3264 · 154 · Corrosive liquid, acidic, inorganic, n.o.s.,' one of the 3260s corrosive entries the index routes to Guide 154. Guide 153 is its organic sibling's (UN3265, corrosive liquid, acidic, organic, n.o.s.), 128 is the polyester resin kit line's (UN3269), and 133 is isosorbide-5-mononitrate's (UN3251) — each read on the surrounding index lines this round. The number on the papers selects the guide.",
+    "citation": "NFPA 470 (2022) §5.2.1; DOT ERG 2024 — yellow index (by ID number); UN3264 → Guide 154"
    }
   ],
-  "devOnly": false
+  "devOnly": false,
+  "topUp": {
+   "pool": 110,
+   "added": 110
+  }
  },
  {
   "id": "CFI-M2-L01",
@@ -3365,9 +8906,877 @@ export const PACK_LESSONS: PackLesson[] = [
     "key": 1,
     "rationale": "A fixed order prevents random valve-turning under pressure.",
     "citation": "UNVERIFIED"
+   },
+   {
+    "stem": "A centrifugal fire pump moves water primarily by:",
+    "choices": [
+     "A piston that pushes a fixed volume on each stroke of its travel in the pump",
+     "A gear set that traps water between its teeth",
+     "Gravity feed from an elevated tank",
+     "An impeller that spins water outward, converting velocity into pressure"
+    ],
+    "key": 3,
+    "rationale": "The centrifugal pump throws water outward with a rotating impeller; the volute casing slows that fast-moving water and turns its velocity into pressure. That is why a centrifugal pump's output changes with speed and why it cannot pump air — the principle behind priming.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)"
+   },
+   {
+    "stem": "As the flow demanded from a centrifugal pump increases while engine speed stays the same, the discharge pressure will:",
+    "choices": [
+     "Increase in direct proportion to the flow, rising as more lines are opened wide",
+     "Stay exactly constant at all flows",
+     "Decrease, because the pump is moving more volume with the same energy input",
+     "Fall to zero as soon as a second line opens"
+    ],
+    "key": 2,
+    "rationale": "A centrifugal pump trades pressure for volume along its curve: at a fixed speed, asking for more gallons returns fewer pounds. That trade is why adding lines drops the panel pressure until the operator adds throttle — and why pump ratings are stated at several flow/pressure points.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)"
+   },
+   {
+    "stem": "A pump rated at 1,500 gpm is expected to deliver its full rated capacity at which net pump pressure when drafting?",
+    "choices": [
+     "100 psi",
+     "250 psi",
+     "50 psi",
+     "150 psi"
+    ],
+    "key": 3,
+    "rationale": "Rated capacity is defined at 150 psi net pump pressure from draft; the same pump is expected to deliver 70 percent of capacity at 200 psi and 50 percent at 250 psi. The rating is meaningless without its pressure point — which is why the standard states them together.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics/rating points)"
+   },
+   {
+    "stem": "Cavitation in a fire pump occurs when:",
+    "choices": [
+     "The discharge pressure exceeds the pump's rating",
+     "The intake receives more pressure than the pump needs, flooding the pump with more water than it can move at once under pressure",
+     "The pump tries to move more water than the intake side can supply, and vapor bubbles form and collapse in the pump",
+     "The primer runs longer than thirty seconds"
+    ],
+    "key": 2,
+    "rationale": "Cavitation is starvation, not excess: demand outruns supply, pressure at the impeller eye falls far enough for vapor pockets to form, and their collapse pits the impeller while the panel shows rising RPM with falling pressure and flow. The cure is to reduce demand or improve supply — never more throttle.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)"
+   },
+   {
+    "stem": "A fog nozzle needs 100 psi. It is fed by 150 feet of 1¾-inch hose (C = 15.5) flowing 150 gpm on level ground. The pump discharge pressure should be about:",
+    "choices": [
+     "107 psi",
+     "152 psi",
+     "100 psi",
+     "205 psi"
+    ],
+    "key": 1,
+    "rationale": "FL = 15.5 × (1.5)² × 1.5 = 15.5 × 2.25 × 1.5 ≈ 52 psi. PDP = nozzle pressure + friction loss = 100 + 52 ≈ 152 psi. Ignoring friction loss (100) under-pumps the line by a third; using the 2½-inch coefficient (107) is the wrong-hose error.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)"
+   },
+   {
+    "stem": "A nozzle needing 80 psi sits 30 feet BELOW the pump (a downhill lay). Friction loss in the lay is 20 psi. The pump discharge pressure should be about:",
+    "choices": [
+     "113 psi",
+     "100 psi",
+     "87 psi",
+     "67 psi"
+    ],
+    "key": 2,
+    "rationale": "Elevation works for the pump on a downhill lay: 30 ft × 0.434 ≈ 13 psi gained. PDP = 80 + 20 − 13 ≈ 87 psi. Adding the elevation instead of subtracting it (113) is the sign error this item exists to catch.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)"
+   },
+   {
+    "stem": "A standpipe handline package needs 100 psi at the nozzle, the lay's friction loss is figured at 25 psi, and the nozzle floor is 50 feet above the pump. The pump discharge pressure should be about:",
+    "choices": [
+     "147 psi",
+     "125 psi",
+     "103 psi",
+     "172 psi"
+    ],
+    "key": 0,
+    "rationale": "Elevation: 50 × 0.434 ≈ 22 psi. PDP = 100 + 25 + 22 ≈ 147 psi. Dropping the elevation (125) leaves the top-floor line short; adding a second elevation allowance (172) over-pumps it.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)"
+   },
+   {
+    "stem": "While pumping from a hydrant, the discharge gauge reads 180 psi and the intake gauge reads 60 psi. The net pump pressure is:",
+    "choices": [
+     "240 psi",
+     "90 psi",
+     "120 psi",
+     "180 psi"
+    ],
+    "key": 2,
+    "rationale": "Net pump pressure is the work the pump itself adds: discharge pressure minus intake pressure = 180 − 60 = 120 psi. Net pressure is what pump ratings and service tests are stated in, because it isolates the pump's contribution from what its water supply handed it.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)"
+   },
+   {
+    "stem": "An apartment-pack line needs 100 psi at its fog nozzle, its friction loss is figured at 45 psi, and the nozzle is 24 feet above the pump. The pump discharge pressure should be about:",
+    "choices": [
+     "145 psi",
+     "135 psi",
+     "166 psi",
+     "155 psi"
+    ],
+    "key": 3,
+    "rationale": "Elevation: 24 × 0.434 ≈ 10 psi. PDP = 100 + 45 + 10 ≈ 155 psi. Each distractor drops or inflates one term — the discharge-pressure build is always the same three terms: nozzle pressure, friction loss, elevation (added uphill, subtracted downhill).",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)"
+   },
+   {
+    "stem": "When connecting to a hydrant, the intake hose is connected and the hydrant is opened before the pump is engaged primarily so that:",
+    "choices": [
+     "The pump is supplied with water as soon as it calls for it, instead of pulling against a dry intake",
+     "The hydrant's static pressure can be read off the discharge gauge before the pump is put in gear at all",
+     "The tank can be bypassed for the rest of the incident",
+     "The primer can be saved for drafting operations only"
+    ],
+    "key": 0,
+    "rationale": "Charging the intake first means the pump never turns against air when a line opens. It also lets the operator see the incoming pressure before committing the pump — the sequence (supply connected and flowing, then engage) is the pressurized-source pattern every later transition builds on.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 9 (pump operations from pressurized sources)"
+   },
+   {
+    "stem": "Before attempting to draft, the operator confirms that every unused intake and discharge opening is closed and that connections are airtight because:",
+    "choices": [
+     "A centrifugal pump cannot build discharge pressure with the primer running, so the primer is shut off before any drafting attempt",
+     "Even a small air leak on the intake side can prevent the pump from priming or cause it to lose its prime",
+     "Open discharges are needed to vent steam from the pump",
+     "The hard suction hose is rated only for pressure, not vacuum"
+    ],
+    "key": 1,
+    "rationale": "Priming works by lowering the pressure inside the pump so atmospheric pressure can push water up the suction hose. Any air leak feeds the pump air instead of water — the classic cause of a draft that almost works. Airtight on the intake side is the whole game.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 10 (pump operations from static sources)"
+   },
+   {
+    "stem": "A foam eductor placed in a hoseline works on the venturi principle, which means it:",
+    "choices": [
+     "Requires a separate engine to drive its proportioner from a second apparatus on scene",
+     "Can only be used with the pump bypassed",
+     "Mixes foam concentrate using an external foam tender",
+     "Uses the moving water stream's pressure drop to draw concentrate into the line"
+    ],
+    "key": 3,
+    "rationale": "Water rushing through the eductor's venturi drops in pressure, and that low-pressure zone pulls concentrate up the pickup tube into the stream. The same principle explains the eductor's limits: it needs adequate inlet pressure and pays for the mixing with friction loss downstream.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 13 (foam systems)"
+   },
+   {
+    "stem": "Class A foam applied to an ordinary-combustibles fire helps chiefly by:",
+    "choices": [
+     "Breaking the water's surface tension so it soaks into the fuel instead of running off",
+     "Replacing water entirely as the extinguishing agent",
+     "Cooling the fuel below its ignition temperature instantly on contact, which is the foam's whole effect",
+     "Making the water heavy enough to displace smoke"
+    ],
+    "key": 0,
+    "rationale": "Class A foam is a wetting agent first: lower surface tension lets water penetrate porous fuels — upholstery, bedding, wildland litter — instead of beading and running off. The water still does the cooling; the foam makes the water reach the seat of the fire.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 13 (foam systems)"
+   },
+   {
+    "stem": "An attack line's pressure drops noticeably while its nozzle stays open and no new lines are added. The operator's first checks are of:",
+    "choices": [
+     "The incident commander's tactical plan, which decides how much water the line should have",
+     "Supply and intake conditions — whether the source is keeping up with the demand",
+     "The nozzle team's radio volume",
+     "The apparatus fuel level"
+    ],
+    "key": 1,
+    "rationale": "A falling panel with steady demand is a supply story until proven otherwise: intake pressure sagging, a source being outrun, a supply line kinked or a hydrant not fully open. The operator reads the intake side first, because adding throttle to a starving pump invites cavitation.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 11 (fireground pump operations)"
+   },
+   {
+    "stem": "While pumping from a hydrant, the operator watches the intake (residual) pressure as lines are added because:",
+    "choices": [
+     "It shows the temperature of the incoming water",
+     "It is the number the incident report requires, recorded at the end of the incident for the report file",
+     "It rises as more water is taken from the system",
+     "It shows how much capacity the hydrant system has left before the operator is overrunning the supply"
+    ],
+    "key": 3,
+    "rationale": "Residual pressure is the supply's remaining margin, live on the gauge. As it falls toward the floor the department sets for safe operation, the operator knows the system — not the pump — is becoming the limit, and says so before the lines find out.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 9 (pump operations from pressurized sources)"
+   },
+   {
+    "stem": "A pump that was drafting successfully begins to lose its prime when a large line is opened wide. The most likely explanation is:",
+    "choices": [
+     "The primer needs to run continuously during drafting",
+     "The discharge gauge has failed",
+     "The demand now exceeds what the lift and suction setup can deliver, so air is being pulled in faster than water",
+     "The static source has frozen at the surface"
+    ],
+    "key": 2,
+    "rationale": "A draft is balanced on what the suction side can deliver at that lift. Open demand past that delivery and the pump pulls the intake apart — air enters at the strainer or a fitting and the prime goes. The fix is on the supply side of the balance: reduce demand, improve the setup, or add a supply — not more throttle.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 10 (pump operations from static sources)"
+   },
+   {
+    "stem": "When the incident needs a second engine's pump to supply a standpipe system through the fire department connection, the supplying operator coordinates pressure with:",
+    "choices": [
+     "The building's posted static pressure only, which is the figure the system was designed around when it was built and tested",
+     "The first-arriving engine's tank level",
+     "The crews operating lines from the system, whose nozzle pressures the supplied pressure must serve",
+     "No one — the FDC is pumped at maximum pressure by rule"
+    ],
+    "key": 2,
+    "rationale": "The FDC is a means, not a target: the pressure pumped into it exists to give the floors above working nozzle pressure after elevation and friction take their shares. Coordination with the crews flowing from the system — and the officer directing them — is what sets the number; maximum pressure is never a rule.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 11 (fireground pump operations — standpipe supply)"
+   },
+   {
+    "stem": "Finished foam is produced when three elements come together in order:",
+    "choices": [
+     "Concentrate, a pump, and a charged hoseline, mixed together in the tank before the line is charged with water",
+     "Water, a nozzle, and wind direction",
+     "Foam solution is aerated at the nozzle, after concentrate and water are proportioned into solution",
+     "Heat, fuel, and oxygen in the right proportions"
+    ],
+    "key": 2,
+    "rationale": "The chain is proportion, then aeration: concentrate and water are mixed into foam solution at the set ratio, and only when that solution is aerated — usually at the nozzle — does it become finished foam with a blanket that can hold. Skipping the order confuses solution problems with nozzle problems on the fireground.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 13 (foam systems)"
+   },
+   {
+    "stem": "The capacity figure in a pumper's rating — 1,500 gpm, for example — describes:",
+    "choices": [
+     "The volume of the apparatus's booster tank expressed as a flow, which is why tank size and pump rating are matched at specification, which is why the specification sheet lists the tank size and the pump rating together as one matched figure",
+     "The combined flow of every discharge on the apparatus opened at once, which the rating certifies the plumbing can pass",
+     "What the pump itself is certified to deliver under standard test conditions — a pump performance figure, independent of how much water the apparatus happens to carry",
+     "The flow the water system must supply at the hydrant before the pump may be placed in gear for fireground work"
+    ],
+    "key": 2,
+    "rationale": "The rating belongs to the pump, not to the tank or the discharge plumbing: it certifies the flow the pump delivered against the standard's test conditions, and it is the figure service tests re-verify across the apparatus's life. A big tank behind a small pump still runs dry at the pump's pace, and a small tank behind a big pump is a supply problem, not a rating — confusing the carried water with the pump's certified performance misreads both.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)"
+   },
+   {
+    "stem": "Chain drives, gear drives, and power take-offs all appear between engines and fire pumps. As far as the pump's rated performance is concerned:",
+    "choices": [
+     "The drive type changes nothing about the rating: each is a means of delivering engine power to the same impeller, and a pump meets its certified performance through any of them",
+     "A gear-driven pump out-performs a chain-driven pump of the same rating, because gear teeth cannot slip under load the way a chain can stretch",
+     "A chain drive cannot be used on pumps above the smallest capacity class, because chain strength limits the horsepower that can be transmitted, because chain stretch under sustained load caps the power a chain drive can carry to the impeller",
+     "A power take-off pump cannot be used for drafting, because the PTO drive depends on pressure from a pressurized source to turn the impeller"
+    ],
+    "key": 0,
+    "rationale": "The impeller does not know what turned it. Drive selection is a design and maintenance decision — packaging, noise, service access, cost — made by the builder; the rating certifies what the pump delivers once power reaches it, by whichever drive the apparatus carries. Candidates who assign performance differences to the drive are inventing a hierarchy the standard does not: the same pump, the same rating, three ways of being turned.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)"
+   },
+   {
+    "stem": "Rotary-vane, rotary-gear, and exhaust-type primers differ in mechanism. What all three exist to do is:",
+    "choices": [
+     "Raise the pressure of water already in the pump so the first line can be charged before the main pump takes over the draft, using the pump's own discharge water recirculated through a small auxiliary stage",
+     "Circulate oil through the pump's bearings during long drafting operations, each type drawing from a different reservoir",
+     "Meter priming compound into the suction hose so the water column seals the couplings as it rises toward the pump",
+     "Evacuate air from the pump and suction hose — the vane and gear types by mechanical displacement, the exhaust type by a venturi in the exhaust stream — so atmospheric pressure can lift the water"
+    ],
+    "key": 3,
+    "rationale": "Whatever turns it, a primer is an air pump doing one job: getting air out so the atmosphere can push water in. The mechanisms differ — positive-displacement vanes or gears sweeping air out volume by volume, or exhaust gas through a venturi entraining it — and the maintenance differs with them, but the physics each serves is the primer's single purpose, and none of them moves the water itself.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)"
+   },
+   {
+    "stem": "A pressure relief valve and an engine governor both protect a pump's discharge pressure, but they work differently:",
+    "choices": [
+     "The relief valve senses discharge pressure and opens to bypass water when it passes the valve's setting; the governor senses discharge pressure and changes engine speed to hold it",
+     "The relief valve changes engine speed to hold pressure, while the governor opens a bypass passage whenever discharge pressure climbs past its setting, each device doing the other's work with no loss of protection in the exchange",
+     "Both devices sense intake pressure rather than discharge pressure, and each protects the pump against a supply surge arriving from the hydrant side",
+     "The relief valve protects only during drafting, and the governor protects only from a pressurized source, so the two are never in service on the same operation"
+    ],
+    "key": 0,
+    "rationale": "Both devices watch the same gauge and answer it by opposite means: the relief valve sheds the excess as water, opening a bypass that returns discharge water to the intake side when pressure passes its setting, while the governor sheds it as power, rolling engine speed back so the pump makes less pressure. Knowing which device answered a pressure spike tells the operator what the system just did — bypassed flow or lost RPM — and what to check next.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)"
+   },
+   {
+    "stem": "Two identical 200-foot lengths of 2½-inch hose (C = 2) are wyed off a single discharge, and each line flows 250 gpm. Using FL = C × Q² × L, the friction loss in each line is:",
+    "choices": [
+     "100 psi",
+     "13 psi",
+     "50 psi",
+     "25 psi"
+    ],
+    "key": 3,
+    "rationale": "Each line carries only its own flow: Q = 250/100 = 2.5, so Q² = 6.25; L = 2. FL = 2 × 6.25 × 2 = 25 psi per line. The 100-psi figure runs the combined 500 gpm through one line's arithmetic (2 × 25 × 2) — the classic wyed-line error, since parallel lines split flow rather than add it. The pump's discharge pressure is built on the 25-psi line loss plus the nozzle pressure the lines serve.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)"
+   },
+   {
+    "stem": "While drafting, the discharge gauge reads 165 psi and the intake compound gauge shows 10 inches of mercury vacuum. Taking each inch of mercury as worth about a half psi, the net pump pressure is about:",
+    "choices": [
+     "165 psi",
+     "160 psi",
+     "170 psi",
+     "180 psi"
+    ],
+    "key": 2,
+    "rationale": "On draft, the pump works against a vacuum, not an incoming pressure: the intake side is below atmospheric by 10 in. Hg ≈ 5 psi. Net pump pressure is the whole span the pump produces — from the vacuum it pulled to the pressure it discharges: 165 + 5 ≈ 170 psi. Reading 165 alone ignores the lift work the pump is doing; subtracting the 5 (160) treats the vacuum as if it were helping.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)"
+   },
+   {
+    "stem": "An intake (suction) relief valve on a fire pump protects the intake side by:",
+    "choices": [
+     "Raising the intake pressure whenever the hydrant's residual pressure sags, so the pump never starves while lines are working",
+     "Admitting air into the intake at a controlled rate, which breaks an excessive vacuum before couplings can be damaged by it",
+     "Cooling the pump with tank water whenever the intake temperature rises, so seals are protected during long pressurized operations, drawing cooling water through the intake side whenever the pump is in gear and the tank is full",
+     "Dumping excess incoming water, usually to the ground, when the pressure arriving from the supply rises past the valve's setting, so a surge cannot hammer the pump's seals and the connected hose"
+    ],
+    "key": 3,
+    "rationale": "A hydrant system can deliver more pressure than the intake side should ever see — when another pumper's lines shut down, when a valve slams, when system pressure surges. The intake relief valve is the intake side's own relief: set above the working pressure, it opens on the surge and spills the excess where it can do no harm, instead of letting it arrive whole at the pump's seals and the crew's hose.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 9 (pump operations from pressurized sources)"
+   },
+   {
+    "stem": "In a water shuttle, the flow the shuttle can actually sustain at the fire is set by:",
+    "choices": [
+     "The complete cycle each tender runs — fill time, loaded travel, dump time, and return — because the shuttle delivers only what its cycles average out to over the incident",
+     "The top road speed of the fastest tender in the shuttle, because travel is the longest single element of every tender's round trip",
+     "The tank size of the largest tender alone, because the biggest carrier sets the ceiling that the rest of the shuttle merely fills in — a shuttle built around one large carrier outperforms several smaller ones on every cycle it runs",
+     "The rated capacity of the attack pumper, because the fire end can never accept water faster than its pump is rated to move it"
+    ],
+    "key": 0,
+    "rationale": "A shuttle is a conveyor, and conveyors are rated by cycle, not by the size of one bucket: a tender that fills slowly, dumps slowly, or queues at either end delivers its tank divided by its whole round trip, however fast it drives the middle. That is why shuttle craft concentrates on the fill and dump sites — fast connections, a dump tank that takes water as fast as tenders arrive — where minutes per cycle are actually won.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 11 (fireground pump operations)"
+   },
+   {
+    "stem": "The clapper valves inside a fire department connection's siamese inlets serve to:",
+    "choices": [
+     "Regulate the pressure pumped into the standpipe system, holding it at the setting the first-arriving operator dials into the connection, which the building's standpipe pressure gauge then confirms for the crews working on the floors above",
+     "Require both inlets to be connected and charged before any water can pass, so the system is never supplied from a single line",
+     "Let one supply line be charged before the second is connected — the clapper seals the open inlet against the pressure of the first, so water is not lost while the second line is being made",
+     "Act as the system's main check valve, standing between the standpipe riser and every apparatus connected to the connection"
+    ],
+    "key": 2,
+    "rationale": "The FDC's two inlets rarely arrive together: the first line is connected and charged while the second is still being stretched. The clapper in each inlet swings against the unused opening and seals it, so the first line's water goes up the riser instead of out the open inlet — and when the second line charges, its clapper yields and both lines supply. Without them, a single-line supply to a two-inlet connection would pump the street.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 11 (fireground pump operations — standpipe supply)"
+   },
+   {
+    "stem": "Class B foam extinguishes a flammable-liquid fire primarily by:",
+    "choices": [
+     "Soaking into the fuel and lowering its temperature from within, the way a wetting agent works its way into a porous solid fuel",
+     "Forming a blanket across the fuel surface that seals vapors in and keeps air from the fuel, which is why the blanket is applied gently and its unbroken cover is protected afterward",
+     "Cooling the fuel below its flash point as its primary action, with any vapor suppression following as a secondary effect of the cold surface, with the blanket forming afterward only as a residue of the cooled fuel surface",
+     "Being plunged beneath the fuel surface so the concentrate mixes with the liquid and chemically neutralizes its flaming vapors"
+    ],
+    "key": 1,
+    "rationale": "A liquid fuel burns at its surface, where vapor meets air; the foam blanket is a lid laid on that meeting — it holds the vapor down and keeps the air off, and the fire dies for lack of either reaching the other. Anything that breaks the blanket — a plunged stream, a walked-through pool — reopens the surface and the vapor returns, which is why Class B application is banked and gentle and the finished blanket is treated as part of the extinguishment, not as residue.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 13 (foam systems)"
+   },
+   {
+    "stem": "A pumper's pump is a two-stage design with a rated capacity of 1,250 gpm. That rating applies to:",
+    "choices": [
+     "The pump with its transfer valve in the volume (parallel) position, because rated capacity is a volume figure and the parallel arrangement is the one that delivers the pump's full flow",
+     "The pump in either transfer-valve position, since the rating is measured with the valve wherever the builder chose to set it",
+     "Each stage separately, so the pump's rated capacity is twice the figure on its plate",
+     "The pump with its transfer valve in the pressure (series) position, because a rating must be proven at maximum pressure to be valid — series staging is the pump's severest duty, and a figure certified there is certified everywhere"
+    ],
+    "key": 0,
+    "rationale": "A rating certifies a flow, and flow is what the parallel arrangement maximizes: in volume position both impellers discharge side by side into the same outlet, and the pump delivers its rated capacity. The series position trades that flow for pressure — roughly half the capacity at up to twice the pressure — so a capacity figure read against the series position would misstate what the pump is. The plate figure belongs to the pump whole, in the position that pumps volume.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics/rating points)"
+   },
+   {
+    "stem": "An operator pumping a long lay at high pressure notices the discharge gauge hunting — rising and falling in a regular cycle — after a pressure-regulating device was set. The device most directly implicated, and the behavior to expect of it, is:",
+    "choices": [
+     "The governor: it should hold a rock-steady pressure, so any hunting proves it has failed, the pump must be taken out of service on the spot, and the incident continues on tank water until a relief engine arrives",
+     "The relief valve: set too close to the working pressure, it opens and closes in turn as pressure crosses its setting, spilling and re-seating in the cycle the gauge is showing",
+     "The priming valve: it bleeds air in cycles to keep the pump primed, and the cycling shows on the discharge gauge",
+     "The transfer valve: it shifts stages automatically as pressure rises, and the gauge hunting is the shift happening repeatedly as the pump hunts between its two stages"
+    ],
+    "key": 1,
+    "rationale": "A relief valve set at or below the pressure the pump is working at cannot decide whether to be open: pressure rises past its setting and it spills, pressure falls and it seats, and the gauge traces the argument. The cure is in the setting, not the device — a relief valve is set above the working pressure so it answers surges, not the standing load. The governor holds pressure by engine speed and does not spill water; the transfer valve shifts by the operator's hand; the primer is not in the discharge path at all.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)"
+   },
+   {
+    "stem": "Mid-incident, a pump that was holding pressure begins losing it in steps while its intake supply stays steady, and the operator feels a new roughness through the panel. The mechanical suspect that fits pressure lost in steps with fresh vibration is:",
+    "choices": [
+     "A partially closed intake gate on the supply side, which the steady intake gauge would not necessarily reveal, since a gate throttled partway can pass the standing flow while starving the pump only when demand rises",
+     "A kink settling into a charged hoseline downstream, which sends its back-pressure signature up the line to the panel in steps as the kink seats itself against the coupling",
+     "A worn impeller or enlarged wear-ring clearances inside the pump, letting pressurized water slip backward inside the casing instead of leaving by the discharges — the pump recirculating its own output",
+     "Air being drawn in at the pump's packing, which always announces itself with vibration before any pressure change"
+    ],
+    "key": 2,
+    "rationale": "A centrifugal pump's pressure depends on clearances measured in thousandths: the wear rings seal the impeller's discharge side from its suction side inside the casing. As those clearances open with wear or damage, more of the pump's output slips backward through the gap instead of going out the discharges — delivered pressure falls in steps as the internal leak grows, and the damaged internals run rough. The supply-side suspects are excluded by the problem's own givens: the intake stands steady, and the new vibration is the pump reporting on itself.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)"
+   },
+   {
+    "stem": "A master stream device needs 80 psi at its inlet. It is fed by 300 feet of 3-inch hose (C = 0.8) flowing 350 gpm, and the device sits at street level with the pump. Using FL = C × Q² × L, the pump discharge pressure should be about:",
+    "choices": [
+     "90 psi",
+     "80 psi",
+     "109 psi",
+     "125 psi"
+    ],
+    "key": 2,
+    "rationale": "Q = 350/100 = 3.5, so Q² = 12.25. L = 3. FL = 0.8 × 12.25 × 3 = 29.4 ≈ 29 psi. On level ground there is no elevation term, so PDP = 80 + 29 ≈ 109 psi. The 90-psi figure charges only about 10 psi of friction — roughly a third of the computed loss; 80 psi charges no friction at all, the classic flat-lay oversight; 125 psi charges about 45 psi of friction, roughly one and a half times the computed loss. The build is the standard one: nozzle need plus friction, with elevation added only when the ground gives it something to add.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)"
+   },
+   {
+    "stem": "An engine must draft from a portable tank set up beside it on a fireground with a slight slope. The suction-side arrangement that gives the draft its best chance is:",
+    "choices": [
+     "The tank spotted as close to the pump as the lay allows, with the hard suction kept short, as straight as the ground permits, and free of high points where air can gather against the prime",
+     "The longest suction lay available, so the tank can sit wherever the slope puts it and the hose finds its own level, with the pump drawing through whatever rises and dips the ground gives the lay",
+     "Two suction lines from the same tank wyed into one intake, so the pump draws from twice the openings",
+     "The tank spotted uphill of the pump so gravity assists the prime, whatever the lay's length"
+    ],
+    "key": 0,
+    "rationale": "A draft is a negotiation with the atmosphere, and every foot of suction hose and every trap in it argues against the pump: length adds friction the lift must pay for, and a high point in the lay collects the air the primer just removed. Short, straight, and falling-or-level lays keep the negotiation simple. Uphill spotting confuses the water's weight with its pressure; the prime cares about the column the pump must lift and the air it must clear, not about which way the ground tilts.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 10 (pump operations from static sources)"
+   },
+   {
+    "stem": "While pumping from a hydrant, the operator notices the intake gauge has fallen to near the bottom of its useful range and the discharge pressure is beginning to sag with it. Before the supply collapses entirely, the operator's move is to:",
+    "choices": [
+     "Open the tank refill line and fill the booster tank from the hydrant while continuing to flow, so a reserve is banked against the collapse and drawn down only when the supply finally fails",
+     "Throttle back the discharge — give the supply back some of the flow it cannot sustain — or call for the supply to be supplemented, because the sagging gauges report that demand has reached the supply's limit",
+     "Close the intake gate partway to raise the intake pressure by restriction, which rebuilds the head the pump needs by holding the hydrant's water at the gate",
+     "Open the booster tank's drain to lighten the pump's load while the supply recovers, dumping tank water to the street until the intake gauge climbs back into its working range and the discharges steady, trading the department's only reserve for a gauge reading that the flow it wastes cannot actually produce"
+    ],
+    "key": 1,
+    "rationale": "The two gauges sagging together tell one story: the pump is asking the system for more than the system can give, and the intake is nearly spent. The supply-side answers are the only ones that exist — flow less, or get more supply — chosen while there is still pressure to negotiate with. Restricting the intake starves the pump further; the transfer valve rearranges the pump's own work and creates no water; and a tank filled from a dying supply spends the last of it on storage instead of fire.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 9 (pump operations from pressurized sources)"
+   },
+   {
+    "stem": "A department runs both Class A and Class B concentrates on the same engine, carried in separate, marked tanks. The arrangement exists because:",
+    "choices": [
+     "The two concentrates are interchangeable in a pinch, and the separate tanks exist so the engine carries a working reserve of agent — when one tank runs dry mid-incident the other feeds the proportioner at the same setting until the fire is out",
+     "The concentrates work by different actions and are proportioned at different rates — a wetting agent for ordinary combustibles is not a film-forming blanket agent, and each fire gets the agent its fuel demands",
+     "Class B concentrate is simply Class A concentrate at a higher percentage, so either tank can feed either fire through the proportioner setting, and the marking only speeds up selection at the panel",
+     "Federal law requires the tanks be kept separate even though the concentrates themselves are identical, and the marking only speeds up selection at the panel once an incident is under way"
+    ],
+    "key": 1,
+    "rationale": "The two agents are different tools wearing similar names: Class A concentrate lowers water's surface tension so it soaks into solid fuels; Class B concentrate builds the vapor-sealing blanket and film a liquid fuel fire requires, and the two are proportioned at different rates for different work. Feeding one where the other belongs delivers neither — a wetting agent makes no blanket on a fuel pool, and blanket agent on a deep-seated Class A fire is expensive water. The separate marked tanks keep a hurried panel from making the substitution.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 13 (foam systems)"
+   },
+   {
+    "stem": "With two handlines working from the pump, the officer orders the second line shut down. As its nozzle closes, the operator expects — and must manage — this at the panel:",
+    "choices": [
+     "A pressure rise on the line still flowing, as the output that fed two lines crowds into one — managed by throttling back or by the pressure-regulating devices, so the working crew is not knocked around by its own water",
+     "A pressure fall, because closing a line always drops the pump's discharge pressure as its load lightens",
+     "Nothing: the pump's output redistributes itself and pressures settle to their prior readings without operator action, because a pump's regulating devices absorb line changes on their own and the panel needs no hand on it during a shutdown",
+     "A cavitation warning, because a pump flowing against a closing system always cavitates at the moment of shutdown, when its intake suddenly finds itself pulling against water that has nowhere to go"
+    ],
+    "key": 0,
+    "rationale": "The pump does not know a line closed; it keeps delivering against a smaller exit, and the pressure the two lines shared now stands on one. Unmanaged, the surge arrives at the working nozzle as a harder, wilder stream and a crew fighting its own hoseline. The operator's craft at every line change — opening or closing — is to move the throttle or the regulating devices with the change, so the crew feels the water it asked for and not the water another line stopped taking.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 11 (fireground pump operations)"
+   },
+   {
+    "stem": "The impeller of a centrifugal fire pump is mounted off-center inside a spiral casing — the volute. The volute's widening spiral shape exists to:",
+    "choices": [
+     "Convert the water's velocity into pressure, as the passage widens and the fast-moving water leaving the impeller slows into the expanding spiral",
+     "Let the pump prime itself by trapping a pocket of air at the casing's narrow end — the pocket is the primer's working store, gathered there by the spiral's shape, and a casing built this way needs no separate priming device at all",
+     "Cool the pump by circulating discharge water around the casing during long operations — the spiral is a heat exchanger in form: discharge water is carried once around the casing on its way out, shedding the friction heat of long pumping before it reaches the discharge manifold",
+     "Separate air from water during drafting, venting the air at the top of the spiral — air and water part company in the spiral, the air rising to the casing's top and venting there, which is why a pump of this design can draft from a casing that was never fully primed"
+    ],
+    "key": 0,
+    "rationale": "The impeller's work is velocity: it throws water outward at high speed. Speed alone is not what a hoseline uses — pressure is. The volute's expanding spiral slows the water leaving the impeller in a widening passage, and as velocity falls, pressure rises: the casing is the converter that turns the impeller's speed into the pump's pressure. That is why the casing is a spiral and not a plain round drum.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)"
+   },
+   {
+    "stem": "A centrifugal pump depends on the water already inside it to do its work. When the casing holds only air, the pump cannot move water on its own because:",
+    "choices": [
+     "Air is too light for the impeller to throw with useful force — the impeller can build only a feeble pressure in air, nowhere near enough to lift water up the suction and expel the air — so the pump must be primed: the air evacuated and the casing filled with water first",
+     "The impeller spins at a fixed speed that is too slow to move air at all — governed speed is a compromise set for water's weight, and against air the impeller's vanes simply pass underneath the load, turning without engaging anything the discharge could register",
+     "Air in the casing melts the pump's seals at operating speed, so the pump must never be turned dry even briefly — the seal faces depend on water for their cooling, and dry running destroys them before any water can be brought to the pump",
+     "Air expands in the volute and blocks the discharge passage mechanically, like a plug the water cannot pass — the expanding air fills the volute's spiral the way foam fills a line, and until that plug is physically broken the water behind it cannot reach the eye of the impeller at all"
+    ],
+    "key": 0,
+    "rationale": "A centrifugal impeller throws whatever surrounds it, and the pressure it builds depends on the weight of what it throws. In air it builds almost nothing — far too little to draw water up a suction line and push the air out ahead of it. Priming is therefore not a ritual: the primer evacuates the air, atmospheric pressure pushes water up the suction, and only a casing full of water gives the impeller something with the mass to work on.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)"
+   },
+   {
+    "stem": "A pressure gauge fastened at the base of an open standpipe — no water moving anywhere in the building — reads the pressure of the still water column. If the same gauge is read again from a tap forty feet higher in the same still system, it will read:",
+    "choices": [
+     "Higher, because pressure builds as water rises in a system, the column above pressing down less than the column below",
+     "Higher by exactly the static pressure of the lower gauge, the two readings summing to the system's total — the upper reading is the lower reading plus the pressure of the forty feet between them, because pressure accumulates downward and the system's total is the sum of its parts read at any two taps",
+     "The same pressure: a still system's pressure is uniform from bottom to top whatever the height — a gauge reads the system, and the system is one body of water at one pressure; the height of the tap changes the gauge's elevation, not the pressure of the water it is fastened to",
+     "Lower — it has forty fewer feet of water column standing over it, so it reads less by the static pressure of the column between the two gauges"
+    ],
+    "key": 3,
+    "rationale": "In still water, pressure at a point is the weight of the column standing over that point. The tap forty feet up has forty fewer feet of water above it than the base gauge, so it reads lower — height spends static pressure even when nothing flows. It is the static side of the same gravity account the hydraulics items compute on the fireground: water is heavy, and elevation is paid for in pressure whether the water moves or not.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 4 (principles of water)"
+   },
+   {
+    "stem": "A fog nozzle needs 100 psi. It is fed by 200 feet of 2½-inch hose (C = 2) flowing 250 gpm on level ground. The pump discharge pressure required is about:",
+    "choices": [
+     "163 psi",
+     "131 psi",
+     "150 psi",
+     "125 psi"
+    ],
+    "key": 3,
+    "rationale": "On level ground there is no elevation term, so the discharge pressure is the nozzle's need plus the lay's friction loss. FL = 2 × 2.5² × 2 = 2 × 6.25 × 2 = 25 psi; PDP = 100 + 25 = 125 psi. The distractors are the assembly's slips: 163 psi charges the lay through 300 feet of hose instead of the stated 200, and 150 psi doubles the computed friction loss before adding it; 131 psi charges the lay a touch long, as if it ran past the stated 200 feet; and 100 psi is the nozzle pressure alone, the friction term dropped entirely.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)"
+   },
+   {
+    "stem": "While pumping from a hydrant, the discharge gauge reads 210 psi and the intake gauge reads 30 psi. The net pump pressure — the pressure the pump itself is adding — is:",
+    "choices": [
+     "240 psi",
+     "105 psi",
+     "180 psi",
+     "210 psi"
+    ],
+    "key": 2,
+    "rationale": "Net pump pressure is what the pump adds to the water, so it is the discharge reading minus the intake reading: 210 − 30 = 180 psi. Adding the gauges (240 psi) credits the pump with the hydrant's contribution as well as its own; halving the discharge (105 psi) is an averaging slip; and 210 psi is simply the discharge gauge repeated, which ignores that 30 psi of it arrived with the water.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)"
+   },
+   {
+    "stem": "A second engine arrives and must connect a supply line into the first engine's intake while that engine is flowing lines, without interrupting the attack. Good practice for making the connection without a pressure upset is to:",
+    "choices": [
+     "Have the first engine throttle down to idle while the connection is made, accepting a brief loss of pressure on the working lines as the safe price of the change — a working line cares about water, not about the elegance of how the supply changed hands, and a short sag while the connection is made is a smaller evil than an elaborate changeover done under pressure",
+     "Connect the incoming line to a gated intake, charge it, and bleed the air from it before opening the gate into the pump, so the pump takes the new supply as water, not as a slug of air and a pressure swing",
+     "Open the intake gate first and charge the line afterward, so the pump's own draft pulls the new supply in faster — opening the gate first lets the pump draw on the new line immediately, and any air in the line passes through the pump in seconds and out the working lines without consequence",
+     "Shut down the working lines one at a time until the connection is complete, then recharge them in the order they were shut — the working lines are the incident's fragile part, and each one is rested in turn so the changeover never carries the full attack's pressure on a half-made connection"
+    ],
+    "key": 1,
+    "rationale": "The connection's dangers are air and swing: an unbled line delivers its air to the pump, and an abrupt new supply arrives as a pressure change on lines crews are holding. The gated intake answers both — the line is connected, charged, and bled of air while the gate still isolates it, and only then is the gate opened, so the pump changes supply without the attack lines ever knowing the moment it happened.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 9 (pump operations from pressurized sources)"
+   },
+   {
+    "stem": "At a draft, the hard suction hose is coupled to the pump and the strainer end is in the water. The couplings along the suction lay are checked and tightened with more care than discharge couplings because:",
+    "choices": [
+     "Suction couplings are made to a looser standard than discharge couplings and always leak unless they are double-checked — the hose's own weight works at every coupling along a lay that is lifted and dragged into place, and a joint sound at the panel can be a joint opening at the water's edge by the time the draft is tried",
+     "The suction side works below atmospheric pressure: a coupling that would only drip water outward under discharge pressure instead draws air inward on the suction side, and air drawn in at a joint breaks the draft the pump is holding",
+     "Hard suction hose is heavier than attack hose, so its couplings work loose under their own weight as it is laid — the standard they are made to assumes they will spend their lives under discharge pressure, and the care is a compensation for a tolerance the suction side was never built to hold",
+     "The strainer's weight pulls the first coupling open unless it is tightened beyond hand-tight with a spanner — the strainer end hangs its full weight on the first joint and twists it as the hose settles, so that coupling is worked open by the load it carries unless it is set beyond hand-tight"
+    ],
+    "key": 1,
+    "rationale": "Pressure decides which way a leak runs. Under discharge pressure a poor joint weeps water out — wasteful, but the line works. On the suction side the pressure inside is below the air outside, so the same poor joint breathes air in, and a draft lives or dies on its air boundary: enough air at the joints and the pump cannot hold the column of water it is lifting. Suction couplings therefore get the spanner and the check, every time.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 10 (pump operations from static sources)"
+   },
+   {
+    "stem": "An in-line eductor is set at 3 percent for a Class B concentrate. The figure the 3 percent describes is:",
+    "choices": [
+     "The share of finished foam that must reach the fire in the first three minutes of application — the first three minutes are the blanket's forming window, and the setting is a promise about coverage in that window: three percent of the finished foam must be on the fuel before the window closes",
+     "The expansion ratio of the finished foam, three volumes of foam for every volume of solution — the setting is a conservation rule as much as a mixture rule: the eductor may not take more than three in every hundred parts of the tank's stock in a single evolution, so a second tank is staged before the first is spent",
+     "The expansion ratio of the finished foam — three volumes of foam for every volume of solution — the setting naming the expansion the nozzle's aeration is set to produce, so the figure is read at the foam blanket and not in the line at all",
+     "The proportion of concentrate in the foam solution — three parts of concentrate drawn into every ninety-seven parts of water passing the eductor"
+    ],
+    "key": 3,
+    "rationale": "The eductor's percentage is a recipe for the solution: at a 3 percent setting, the venturi draws three parts of concentrate into every ninety-seven parts of water, and the solution that reaches the nozzle is 3 percent concentrate throughout. It is not a drawdown limit, not an application clock, and not the expansion — the expansion happens later, when the solution is aerated at the nozzle into finished foam many times its own volume.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 13 (foam systems)"
+   },
+   {
+    "stem": "Flowing two lines, the pump operator is ordered to add a third line from the same pump. Before charging it, the preparation that protects the crews already working is to:",
+    "choices": [
+     "Warn the working crews and the officer that a change is coming, and bring the new line up gradually, watching the discharge pressure and adjusting the throttle and governor so the working lines' pressure does not sag or surge as the pump's load changes",
+     "Charge the new line as fast as the gate will open, since a fast fill disturbs the working lines for less time than a slow one — a gate opened fast fills the new line in seconds, and the working lines feel a brief dip rather than a long sag; the quickest change is the kindest one, and the crews are steadier for its being over",
+     "Close one working line while the new line charges, so the pump's total flow never changes during the transition — resting one working line keeps the pump's total flow constant through the change, and a constant load is the only condition under which the working crews' pressure can be promised to hold",
+     "Set the relief valve fully closed before adding any line, so no pressure can escape while the pump is under a changing load — a relief valve closed hard cannot dump the pump's pressure anywhere, so the panel holds its settings through the transition and the added line takes what the discharge gives it"
+    ],
+    "key": 0,
+    "rationale": "Every change at the panel is felt at the nozzles. Opening a third discharge robs pressure from the lines already flowing until the throttle and governor catch up, and a crew advancing on a line that suddenly sags — or surges — is put at risk by the panel, not the fire. The discipline is communication plus gradualism: the crews are told, the gate opens slowly, and the operator works the controls against the gauges until the pump settles at its new load.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 11 (fireground pump operations)"
+   },
+   {
+    "stem": "A foam operation ends and the engine returns to quarters. The post-operation duty that protects the NEXT foam operation — and the pump itself — is to:",
+    "choices": [
+     "Leave the concentrate in the eductor and lines so the system stays primed and ready to proportion at the next fire — concentrate left in the lines keeps the metering wet and the passages sealed against air, and a system stored dry after flushing dries its seals out in the standing it does between fires",
+     "Run the pump dry for five minutes to blow the foam plumbing clear with air — only a fully drained system is a clean system: solution hides in the tank's corners and baffles, and the tank is emptied and left open so nothing stands anywhere in the apparatus overnight",
+     "Flush the eductor, the proportioning plumbing, and every line that carried solution with clean water, because concentrate left standing dries, gels, and corrodes — and a system left dirty proportions wrong or not at all when it is next called on",
+     "Drain the apparatus water tank and leave it empty so no diluted solution remains anywhere in the system"
+    ],
+    "key": 2,
+    "rationale": "Foam concentrate is a chemical the plumbing tolerates in motion and suffers at rest: left standing in an eductor or a proportioning line it thickens, dries at the edges, and attacks seals and metal, and the next operation inherits a metering orifice that no longer meters. Flushing with clean water while the system is still wet from use is quick; restoring a gummed proportioner at the next fire is not an option at all.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 13 (foam systems)"
+   },
+   {
+    "stem": "The gauge on the pump's intake side is not an ordinary pressure gauge. It is a compound gauge — one that reads both pressure and vacuum — because:",
+    "choices": [
+     "Two separate gauges would take too much panel space, so the readings are combined to save room",
+     "The intake side sees higher pressures than the discharge side, and only a compound gauge has the range for it",
+     "The intake side works on both sides of atmospheric pressure: it reads pressure when a hydrant or another pumper feeds the pump, and vacuum when the pump drafts, and the operator must be able to read the intake's state in both conditions on one instrument",
+     "Regulations require a spare reading in case the discharge gauge fails under pressure"
+    ],
+    "key": 2,
+    "rationale": "Intake conditions cross atmospheric pressure in both directions — positive from a pressurized source, negative (vacuum) at a draft. The compound gauge's scale runs through zero into inches of mercury, so the operator can read lift and supply on the same dial.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)"
+   },
+   {
+    "stem": "A pump left running at pressure for a long stretch with every discharge closed — churning the same water in the casing — is being damaged quietly. The harm and its prevention are:",
+    "choices": [
+     "The pump cavitates, because no water is entering it; the prevention is to raise the engine speed until flow resumes",
+     "The pressure climbs without limit until the relief valve lifts; the prevention is to set the relief valve lower",
+     "The impeller wears against the casing from dry contact; the prevention is to add water to the tank",
+     "The churning water heats steadily because the pump's energy has nowhere else to go, and the heat attacks packing and seals; the operator prevents it by keeping a small flow moving through the pump — a discharge cracked open or the circulator working — whenever the pump runs without delivering water"
+    ],
+    "key": 3,
+    "rationale": "With no flow, the energy the impeller adds becomes heat in a fixed volume of water, and temperatures climb until seals and packing suffer. A small continuous flow — even a cracked discharge or the pump's circulator — carries the heat away.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)"
+   },
+   {
+    "stem": "A smooth-bore handline needs 75 psi at the nozzle. It is fed by 150 feet of 2½-inch hose (C = 2) flowing 200 gpm, and the nozzle is 20 feet above the pump. Using FL = C × Q² × L and 0.434 psi per foot of elevation, the pump discharge pressure should be about:",
+    "choices": [
+     "78 psi",
+     "87 psi",
+     "96 psi",
+     "108 psi"
+    ],
+    "key": 2,
+    "rationale": "Build it in parts: friction loss 2 × (2)² × 1.5 = 12 psi; elevation 20 × 0.434 ≈ 9 psi; PDP = 75 + 12 + 9 ≈ 96 psi. The panel number is the nozzle's need plus everything the lay and the rise take.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)"
+   },
+   {
+    "stem": "An in-line eductor that proportioned correctly last month draws no concentrate on today's flow test, though its venturi and pickup tube are clear. The mismatch that most often explains an eductor that will not pick up is:",
+    "choices": [
+     "The concentrate has gone stale from sitting in the pail since the last operation",
+     "The eductor is mounted too close to the pump; it must sit at least 200 feet down the lay",
+     "The water temperature is too cold for the concentrate to be drawn",
+     "The nozzle paired with it does not match the eductor's rated flow — an eductor proportions only when the water moving through it matches the flow it was built for, and a nozzle that flows materially more or less than that rating starves or floods the venturi the pickup depends on"
+    ],
+    "key": 3,
+    "rationale": "Eductor and nozzle are a matched pair: the venturi's draw is built around one rated flow. Change the nozzle without matching the eductor and the pressure drop that pulls concentrate in is no longer the one the device was made to produce.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 13 (foam systems)"
+   },
+   {
+    "stem": "The fire is growing and the pump will be asked for everything it can take from the hydrant. When the supply line is connected for maximum flow, the connection that serves the pump best is:",
+    "choices": [
+     "The pump's large-diameter steamer intake — the big suction connection passes water with the least restriction, while a smaller gated intake throttles what the pump can receive no matter how strong the hydrant is",
+     "A 2½-inch gated intake, because its smaller opening raises the incoming pressure",
+     "Two 2½-inch intakes wyed together, which together always out-flow the steamer connection",
+     "Whichever intake is closest to the hydrant, since distance matters more than connection size"
+    ],
+    "key": 0,
+    "rationale": "Intake size is the supply's first bottleneck: the pump cannot deliver water it cannot receive. The steamer connection exists for maximum flow; smaller intakes serve convenience connections and lesser demands.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 9 (pump operations from pressurized sources)"
+   },
+   {
+    "stem": "When a hydrant is put in service for a fire, the operator opens it:",
+    "choices": [
+     "Halfway, to soften the pressure surge on the pump and the supply hose as the hydrant charges",
+     "Fully — a hydrant is built to work wide open; left partway open, its drain ports stay open too, washing at the hydrant's base and bleeding the barrel, so the hydrant is opened all the way and flow is governed at the pump and the nozzle, not at the hydrant stem",
+     "Just enough to match the flow the incident is using, opening it further only as lines are added",
+     "Fully, then back a quarter-turn, the way a household valve is seated"
+    ],
+    "key": 1,
+    "rationale": "A hydrant's drains close only when the stem is fully open, and open when it is fully shut, to empty the barrel. Part-open is the one position that does damage: drains open under pressure, undermining the base. Surge is managed by opening slowly, not by opening partway.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 9 (pump operations from pressurized sources)"
+   },
+   {
+    "stem": "The pump's drive is shifted from road to pump — engaging the pump — at the incident. The engagement is made correctly when:",
+    "choices": [
+     "The apparatus is rolling slowly, so the gears mesh gently as they come together",
+     "The engine speed is raised first, so the pump spins up as the shift completes",
+     "The apparatus is fully stopped and the shift is made in its proper sequence — engaging a pump drive under way or under load shocks the driveline and the pump's gear train, and a pump engaged wrong can be damaged before it ever moves water",
+     "The shift is made as soon as the apparatus turns onto the incident street, to save time at the panel"
+    ],
+    "key": 2,
+    "rationale": "Pump engagement is a stopped-apparatus operation: the driveline must be at rest and the sequence followed, so the drive takes the load as designed rather than as a shock.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 11 (fireground pump operations)"
+   },
+   {
+    "stem": "At the panel, the operator notices a slow, steady drip of water from the pump's packing glands and wonders whether to tighten them down until the drip stops. The packing's design says:",
+    "choices": [
+     "Any drip at all means the packing has failed, and the pump comes out of service until it is repacked",
+     "A slight drip is the packing working as intended — the passing water cools and lubricates the packing and the shaft — and a gland tightened bone-dry overheats, scores the shaft, and destroys the packing it was meant to save; the drip is reported and watched, not chased to zero",
+     "The glands should be tightened until no water passes, because a dry seal is a sound seal",
+     "The drip means the pump is losing its prime through the shaft and will fail at the next draft"
+    ],
+    "key": 1,
+    "rationale": "Pump packing is a controlled leak, not a perfect seal: it is compressed around a turning shaft, and the small flow that passes is the coolant and lubricant that keep the contact from burning. Tightened to dryness, the packing does in an hour what wear does in years — and scores the shaft it rides on, so the cure manufactures the failure it feared.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)"
+   },
+   {
+    "stem": "A fog nozzle needs 100 psi. It is fed by 150 feet of 3-inch hose (C = 0.8) flowing 300 gpm on level ground, through a gated wye whose friction loss is figured at 10 psi. Using FL = C × Q² × L, the pump discharge pressure should be about:",
+    "choices": [
+     "121 psi",
+     "110 psi",
+     "111 psi",
+     "131 psi"
+    ],
+    "key": 0,
+    "rationale": "Build it in parts: the hose's friction loss is 0.8 × (3)² × 1.5 = 10.8, about 11 psi; the wye's figured loss is 10 psi; PDP = 100 + 11 + 10 ≈ 121 psi. The panel number counts everything between the pump and the nozzle — an appliance standing in the lay spends pressure exactly as hose does, and dropping the wye's term (111 psi) underfeeds the nozzle by its whole cost.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)"
+   },
+   {
+    "stem": "The first engine stops at the fire building, drops its crew and the end of a supply line, and drives on to the hydrant, laying the line as it goes; at the hydrant it connects and pumps into that line toward the fire. The lay just described is a:",
+    "choices": [
+     "Forward lay — the arrangement in which the apparatus stops at the hydrant, lays toward the fire, and finishes at the building",
+     "Reverse lay — the apparatus finishes at the water source and pumps the supply from there, putting a pump's work behind the hydrant's water and leaving the building's front to the crews and the aerial",
+     "Split lay — two engines laying toward each other and joining one supply line in the middle",
+     "Standpipe lay — the supply made through the building's own piping instead of hose"
+    ],
+    "key": 1,
+    "rationale": "Direction names the lay. Forward runs hydrant to fire, the engine ending at the building. Reverse runs fire to hydrant, the engine ending at the source and pumping into the line it laid — the arrangement that gives the incident a pumped supply at full pressure, bought at the price of the first engine leaving the building front to the companies behind it.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 9 (pump operations from pressurized sources)"
+   },
+   {
+    "stem": "Two lines work from the same pump at the same time: a master stream that needs high pressure and a handline that needs much less, each fed from its own discharge. The panel arrangement that serves both is:",
+    "choices": [
+     "Set the pump's pressure to the handline's need, and let the master stream make up its difference with its larger tip",
+     "Set the pump midway between the two needs, so each line accepts half the error",
+     "Shut the handline down until the master stream's work is done, since one pump cannot serve two pressures",
+     "Set the pump's pressure to the greater demand — the master stream's — and make the handline's lower need at its own discharge gate, throttled down, because a pump makes one pressure and each line's share of it is governed at its gate"
+    ],
+    "key": 3,
+    "rationale": "One pump makes one discharge pressure, and the panel number must satisfy the line that needs the most or that line fails. The lines that need less are not over-driven as a result: their discharge gates throttle their share down to their need, which is what the gates are for. Setting to the lesser need starves the greater line outright; splitting the difference starves both by half.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 11 (fireground pump operations)"
+   },
+   {
+    "stem": "A rural district's pond is fitted with a dry hydrant — an unpressurized pipe running from below the water's surface up to a hydrant-style head at the road. When the engine connects its hard suction hose to that head, the operation is:",
+    "choices": [
+     "A draft, like any other static source — the dry hydrant is access, not supply: nothing at the head pushes water toward the pump, so the pump must still prime and lift the pond's water through the pipe before any of it can flow",
+     "A pressurized-source hookup — the head is a hydrant, so water arrives under pressure as soon as the intake is opened",
+     "A relay — the pipe's length makes the pond a remote source whose water another pumper must work to the scene",
+     "A tender fill point only — the pipe exists to fill shuttling tenders, and a pump cannot take its supply from it directly"
+    ],
+    "key": 0,
+    "rationale": "The fitting wears a hydrant's shape and does none of a hydrant's work: behind the head stands a pipe in standing water, not a main under pressure. What the installation buys is reach — a drafting point that serves in every season and weather, from a bank the apparatus can actually use — and the pump's side of the bargain is unchanged: evacuate the air, and let the atmosphere lift the water.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 10 (pump operations from static sources)"
+   },
+   {
+    "stem": "Water systems are classed by where their pressure comes from, and one class stands on machinery alone. In a direct-pressure system:",
+    "choices": [
+     "Pressure is supplied both ways — by pumps and by gravity from elevated storage — so each source covers the other's weakness",
+     "Every pound of pressure the system has is made by its pumps, with no elevated storage standing above it — so the system's pressure exists only while pumps run, and a pump failure or a power failure is a pressure failure across the whole district at once",
+     "Every main is looped, so water can reach each hydrant from two directions at once",
+     "The fire department operates the system's pumps itself, which is what makes the pressure direct"
+    ],
+    "key": 1,
+    "rationale": "The classification is by source of pressure. A gravity system leans on elevated storage; a combination system keeps storage and pumps together; a direct-pressure system has pumps and nothing else — no tank of water standing in the air, holding pressure that no machinery has to make. What the pumps make is all there is, and when they stop, the pressure stops with them: the class's strength is its simplicity, and its exposure is the same fact.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 4 (principles of water)"
+   },
+   {
+    "stem": "While drafting, the discharge gauge reads 190 psi and the intake compound gauge shows 16 inches of mercury vacuum. Taking each inch of mercury as worth about a half psi, the net pump pressure is about:",
+    "choices": [
+     "190 psi",
+     "182 psi",
+     "198 psi",
+     "206 psi"
+    ],
+    "key": 2,
+    "rationale": "On draft, the pump's work spans the whole distance from the vacuum it pulled to the pressure it discharges: 16 inches of mercury ≈ 8 psi below atmospheric, so net pump pressure = 190 + 8 ≈ 198 psi. Reading the discharge gauge alone (190) ignores the lift work the pump is doing; subtracting the vacuum (182) treats it as if it were helping; counting a full psi per inch (206) overstates the conversion the stem gives.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)"
+   },
+   {
+    "stem": "A smooth-bore handline needs 75 psi at the nozzle. Its lay's friction loss is figured at 40 psi, and the nozzle is 30 feet above the pump. Using 0.434 psi per foot of elevation, the pump discharge pressure should be about:",
+    "choices": [
+     "128 psi",
+     "115 psi",
+     "102 psi",
+     "141 psi"
+    ],
+    "key": 0,
+    "rationale": "Build it in parts: elevation 30 × 0.434 ≈ 13 psi; PDP = 75 + 40 + 13 ≈ 128 psi. Dropping the elevation term gives 115; subtracting it — the downhill sign on an uphill lay — gives 102; doubling it gives 141.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)"
+   },
+   {
+    "stem": "The supply line is being connected directly to a hydrant outlet, and the incident will grow: a second line may have to come off the same hydrant, or the first line may have to come off it, while the hydrant itself stays open. The fitting that makes those changes possible is:",
+    "choices": [
+     "A gate valve fitted on the hydrant outlet before the line is connected — with the gate in place, lines can be connected, charged, shut down, and removed at the outlet under the operator's hand, without opening and closing the hydrant itself for every change",
+     "The pump's intake relief valve, which gates the hydrant's flow from the panel once the supply is connected",
+     "A gated wye placed in the supply line a hundred feet from the hydrant, which divides whatever the hydrant sends",
+     "Nothing — the hydrant's own stem is worked for every change, and lines are made and broken against the hydrant as it stands"
+    ],
+    "key": 0,
+    "rationale": "A hydrant worked by its stem is an all-or-nothing supply: every change at the outlet is a change to the hydrant itself, made against its full pressure. The gate valve moves the control point to the outlet's face — the hydrant is opened once and stays open, and each line on it is governed by its own gate, so the incident's supply can grow and shrink at the hydrant without the hydrant being shut and opened around it.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 9 (pump operations from pressurized sources)"
+   },
+   {
+    "stem": "Before the supply line is connected to a building's fire department connection, the operator gives the connection itself a few seconds of attention. That attention is spent:",
+    "choices": [
+     "Reading the pressure figure cast into the connection and setting the pump to that figure for the whole incident",
+     "Looking into the inlets — for debris, nests, a stuck or missing clapper, damaged threads or swivels — because everything found there after the line is charged is found too late: an inlet blocked or broken at the connection starves the system it was connected to feed",
+     "Charging a line to the connection first, so the arriving water flushes anything out of the inlets ahead of the supply",
+     "Removing both caps and leaving them off, so the second engine's connection is already made for it when it arrives"
+    ],
+    "key": 1,
+    "rationale": "The fire department connection is the building's front door for water, and it stands outdoors and unguarded between fires: caps walk away, debris and nests collect in the inlets, clappers stick, swivels seize. Every one of those is a thirty-second find before the line is connected and an incident-long failure after it is charged. The look costs almost nothing because it is early; the same discovery made under pressure costs the system its supply.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 11 (fireground pump operations — standpipe supply)"
+   },
+   {
+    "stem": "Lines are working, the supply is holding, and a crew asks the pump operator to come forward and help move a ladder. The operator's answer is governed by a standing rule about the panel:",
+    "choices": [
+     "The operator goes wherever the senior firefighter directs, since the panel watches itself once its pressures are set",
+     "The operator may go for as long as the supply is a hydrant's, because a pressurized source needs no watching once it is connected",
+     "The operator's post is the panel: while the pump is working, the operator stays where the gauges, the throttle, and every working line's pressure are under their hand — a panel left alone is an incident whose water no one is running, and the help the operator gives the incident is the water itself",
+     "The operator goes, after throttling the pump down to idle, which makes the panel safe to leave for a short task"
+    ],
+    "key": 2,
+    "rationale": "Nothing at a working pump holds still on its own: lines open and close, supplies sag, pressures wander, and every one of those events arrives first at the panel — where it is either managed in seconds or delivered to a crew at a nozzle. The operator stationed there is not absent from the firefight; the panel is the firefight's water supply being fought, continuously, by the one person positioned to fight it. A ladder can be moved by other hands; the water cannot.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 11 (fireground pump operations)"
+   },
+   {
+    "stem": "A foam line has been flowing for some minutes and the blanket is building well. One part of the operation can end it without any gauge at the panel announcing the change:",
+    "choices": [
+     "The nozzle's pattern — left in a wide fog pattern, the nozzle stops aerating the solution and the blanket fails from the nozzle end",
+     "The eductor's venturi, which cools as solution passes through it until the pickup freezes shut",
+     "The pump's intake pressure, which the concentrate draw pulls down until the line starves",
+     "The concentrate supply at the eductor — when the pail or tank feeding the pickup tube runs dry, the line goes on flowing water at full pressure while the foam stops being made, so the concentrate's level is watched and its replacement staged before it empties, not after the blanket thins"
+    ],
+    "key": 3,
+    "rationale": "An eductor proportions faithfully right up to the moment its pickup tube sucks air, and nothing at the panel changes when it does: same pressure, same flow, plain water where foam solution was. The failure announces itself only at the fire, as a blanket that stops building. The concentrate supply is therefore a tended part of the operation — a level watched like a gauge, and a fresh supply staged before the working one runs out, because a foam line's most dangerous state is flowing perfectly and making nothing.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 13 (foam systems)"
+   },
+   {
+    "stem": "The engine carries both concentrates, and the foam work changes over: the Class A fire is down, and now a flammable-liquid spill is to be blanketed with the Class B agent. Before the second operation proportions, the panel work that must happen is:",
+    "choices": [
+     "The proportioner's setting is matched to the concentrate now being drawn — each concentrate proportions at its own rate, and a setting left over from the other agent meters this one wrong from the first gallon, however healthy the equipment is",
+     "Nothing — the eductor senses which concentrate it is drawing and adjusts its own draw to suit",
+     "The eductor is exchanged for the second concentrate's dedicated eductor, since one eductor cannot serve two agents",
+     "The lines are flushed, and the flush alone resets the proportioning for the new agent"
+    ],
+    "key": 0,
+    "rationale": "The two concentrates are different agents proportioned at different rates — that is why they ride in separate tanks. The proportioner knows only its setting: change the agent without changing the setting and the system meters the new concentrate at the old one's rate, delivering a solution that is wrong in whichever direction the rates differ, from healthy equipment, with no fault anywhere to find. Matching the setting to the agent being drawn is the changeover's whole panel work, and it is done before the line charges, not discovered at the blanket.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 13 (foam systems)"
+   },
+   {
+    "stem": "Besides static, residual, and flow pressure, the water-supply vocabulary carries a fourth working term. Normal operating pressure is:",
+    "choices": [
+     "The pressure in the system at complete rest, with no water moving anywhere in it",
+     "The pressure remaining at a hydrant while a known flow is being discharged from another",
+     "The pressure at a discharge outlet while water is moving through it toward a fire stream",
+     "The pressure found in a water distribution system during a period of normal consumption demand — the system's everyday working pressure, when nothing unusual is being asked of it"
+    ],
+    "key": 3,
+    "rationale": "The pressure vocabulary has four working terms, and the bank had keyed three: static (do-012, the system at rest), residual (do-013, what remains while water is drawn), and flow pressure (do-060, pressure in motion at an outlet). The fourth names the system's ordinary day: the pressure it carries while a community's normal demand — homes, businesses, routine use — is being served, neither at rest nor under fire flow. Each distractor is a sibling term's own definition, offered in the wrong seat; the set now stands complete at four.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 4 (principles of water)"
+   },
+   {
+    "stem": "A single-stage centrifugal pump differs from the two-stage pumps elsewhere in this bank in that it:",
+    "choices": [
+     "Does all of its pumping with one impeller — there is no transfer valve and no series-or-parallel choice to make, because the pump's whole pressure-and-flow character comes from that single impeller",
+     "Uses its one impeller for volume work only, and cannot build pressure for attack lines",
+     "Stages its pressure through the one impeller twice, which is what the word 'stage' counts",
+     "Runs two impellers on a single shaft, the second held in reserve for high-pressure work"
+    ],
+    "key": 0,
+    "rationale": "The two-stage items (do-018's staging, do-080's ratings, do-146's transfer valve) all presuppose a contrast class that was never itself keyed: the pump with a single impeller. A single-stage pump makes its pressure and its volume with the same one impeller, on one curve — there is nothing to transfer, nothing to stage, and no second character to choose between. The distractors each break the definition a different way: by demoting the impeller to volume only, by counting passes instead of impellers, and by smuggling the second impeller back in as a spare.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)"
+   },
+   {
+    "stem": "Pumping from a hydrant, the discharge gauge reads 240 psi and the intake gauge reads 75 psi. The net pump pressure is:",
+    "choices": [
+     "315 psi",
+     "240 psi",
+     "165 psi",
+     "83 psi"
+    ],
+    "key": 2,
+    "rationale": "NPP = discharge − intake = 240 − 75 = 165 psi: the hydrant's 75 pounds arrive as a gift the pump did not make, and net pressure counts only the pump's own work. The 315 psi figure adds the gauges; the 240 psi figure reports the discharge gauge alone, crediting the pump with the system's contribution; the 83 psi figure halves the true difference. The hydrant form's occupied givens: 180 − 60 (do-029), 210 − 30 (do-109), and the Academy's 165 − 45; 240 − 75 is new, and 165 is a new key for the form.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Ch. 8 (fire pump characteristics)"
+   },
+   {
+    "stem": "Drafting from a portable tank, the discharge gauge reads 175 psi and the compound gauge shows 12 inches of vacuum. Taking an inch of vacuum as about half a psi of lift, the net pump pressure is:",
+    "choices": [
+     "175 psi",
+     "169 psi",
+     "187 psi",
+     "181 psi"
+    ],
+    "key": 3,
+    "rationale": "NPP = discharge + lift = 175 + (12 × 0.5) = 175 + 6 = 181 psi: from draft, the pump's own work includes raising the water to itself, so the lift adds where the hydrant's gift subtracted. The 175 psi figure ignores the vacuum side entirely; the 169 psi figure subtracts the lift, signing the term backwards; the 187 psi figure converts the inches one-for-one into psi (175 + 12). The draft form's occupied givens: 165 discharge with 10 inches (do-066) and 190 with 16 inches (do-170); 175 with 12 inches is new.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)"
+   },
+   {
+    "stem": "A fog nozzle rated at 100 psi is supplied through 250 feet of 2½-inch hose flowing 250 gpm (C = 2), with the nozzle 35 feet above the pump. Using 0.434 psi per foot of elevation, the pump discharge pressure required is approximately:",
+    "choices": [
+     "146 psi",
+     "131 psi",
+     "115 psi",
+     "161 psi"
+    ],
+    "key": 0,
+    "rationale": "PDP = nozzle pressure + friction loss + elevation = 100 + [2 × (250/100)² × (250/100)] + (35 × 0.434) = 100 + 31.25 + 15.19 = 146.4, about 146 psi. The 131 psi figure drops the elevation term (100 + 31); the 115 psi figure drops the friction loss (100 + 15); the 161 psi figure charges the elevation twice (100 + 31 + 30). The build's shape — a computed friction-loss term and a computed elevation term in one sum — stands in the family at do-133's givens (75 + 12 + 9); every term here is new.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)"
+   },
+   {
+    "stem": "A handline team works 55 feet above the pump. Using 0.434 psi per foot, the elevation pressure the pump must overcome to reach them is approximately:",
+    "choices": [
+     "55 psi",
+     "24 psi",
+     "12 psi",
+     "48 psi"
+    ],
+    "key": 1,
+    "rationale": "Elevation pressure = 55 × 0.434 = 23.87, about 24 psi — the column between the pump and the nozzle collects its toll whether or not any water is moving. The 55 psi figure reads the feet as pounds; the 12 psi figure works half the height; the 48 psi figure doubles the gradient (55 × 0.868 = 47.7). The family's occupied heights at the 0.434 gradient: 40 feet (do-021) and 65 feet (do-132); 55 feet is new, and 24 psi is a new key for the family.",
+    "citation": "NFPA 1010 (2024) Ch. 12 — Driver/Operator Pumper; IFSTA PADO Handbook 4th ed. Chs. 6–7 (hydraulic calculations)"
    }
   ],
-  "devOnly": false
+  "devOnly": false,
+  "topUp": {
+   "pool": 72,
+   "added": 72
+  }
  },
  {
   "id": "FF1-M4-L02",
@@ -3456,9 +9865,289 @@ export const PACK_LESSONS: PackLesson[] = [
     "key": 1,
     "rationale": "Opening the ceiling under protection confirms and reaches the seat safely.",
     "citation": "UNVERIFIED"
+   },
+   {
+    "stem": "Water hammer — the damaging pressure surge in a hose line or water system — is most often caused by:",
+    "choices": [
+     "Closing a nozzle or valve too quickly",
+     "Drafting from a static water source",
+     "Using a fog nozzle instead of a smooth-bore nozzle",
+     "Bursting a section of hose"
+    ],
+    "key": 0,
+    "rationale": "Moving water has momentum; slamming a nozzle or gate shut converts it into a shock wave that can burst hose, break fittings, and injure firefighters on the line. The prevention is procedural and is a Firefighter I skill point: open and close nozzles and valves slowly and deliberately.",
+    "citation": "NFPA 1010 §6.3.10 (fire streams — water hammer)"
+   },
+   {
+    "stem": "Compared with an adjustable fog nozzle, a smooth-bore nozzle generally provides:",
+    "choices": [
+     "Greater reach and penetration, with a solid stream that holds together over distance",
+     "Automatic pressure regulation",
+     "Higher flow at lower nozzle pressure in every case, whatever the tip size fitted to it",
+     "A wider heat shield for the crew"
+    ],
+    "key": 0,
+    "rationale": "A smooth-bore tip produces a single solid stream that stays coherent, reaches farther, and punches into a fire compartment better than a broken fog pattern — at the cost of the fog nozzle's protective wide pattern and versatility. Choosing between them is a fire-attack decision, not a habit.",
+    "citation": "NFPA 1010 §6.3.10 (nozzles and streams)"
+   },
+   {
+    "stem": "Residual pressure in a water system is best defined as:",
+    "choices": [
+     "The pressure lost to friction in the hose",
+     "The pressure remaining at a hydrant while water is flowing",
+     "The pressure in the main when no water is flowing",
+     "The intake pressure printed on the apparatus gauge at the factory"
+    ],
+    "key": 1,
+    "rationale": "Static pressure is the system at rest; residual is what remains while water moves — the number that tells the pump operator how much more the system can give. A big drop from static to residual warns that the supply is being stretched; watching residual is how an engine avoids cavitating its pump or collapsing a main.",
+    "citation": "NFPA 1010 §6.3 (water supply — pressure types)"
+   },
+   {
+    "stem": "A \"reverse lay\" describes hose deployment in which:",
+    "choices": [
+     "The apparatus drives from the fire scene toward the water source, laying hose as it goes, so a second engine or the same engine can connect at the hydrant",
+     "Hose is laid from the water source toward the fire, which is the lay every reverse lay copies when the second engine connects at the hydrant behind it on the street",
+     "Hose is loaded in reverse order on the apparatus",
+     "The attack line is extended backward from the standpipe"
+    ],
+    "key": 0,
+    "rationale": "A forward lay runs from the hydrant to the fire (the first engine drops its own supply line on the way in). A reverse lay runs fire-to-water: the apparatus proceeds to the scene, then lays back toward the source. The distinction matters because it decides which end gets the pumper and who makes the hydrant connection.",
+    "citation": "NFPA 1010 §6.3 (hose lays)"
+   },
+   {
+    "stem": "Before connecting hose to a hydrant, the firefighter should:",
+    "choices": [
+     "Remove all caps and drains simultaneously",
+     "Briefly flow water to flush out debris, after confirming the caps and steamer connection are sound",
+     "Connect first and flush through the hose bed",
+     "Open the hydrant fully and leave it open during hookup so the system stays charged for the engine coming"
+    ],
+    "key": 1,
+    "rationale": "Hydrants collect sediment and debris that will clog nozzles and damage pumps if sent down the line. A short flush before connecting clears the barrel — done carefully, with the hydrant opened slowly to avoid water hammer and with drainage and traffic in mind.",
+    "citation": "NFPA 1010 §6.3 (hydrant operations)"
+   },
+   {
+    "stem": "In freezing climates, the standard municipal hydrant is the dry-barrel type because:",
+    "choices": [
+     "It never requires maintenance",
+     "Its main valve sits below the frost line and the barrel drains when shut, so no water remains in the barrel to freeze",
+     "It can be operated without a hydrant wrench",
+     "It holds water at the top for faster first water when the hydrant is opened at a fire, which is why the type is standard in cold country"
+    ],
+    "key": 1,
+    "rationale": "A dry-barrel hydrant keeps the water below ground until opened; when shut, a drain lets the barrel empty. That is why a dry-barrel hydrant that is left partially open — or drains blocked — can freeze or undermine its own foundation, and why firefighters confirm full closure and drainage after use. (Wet-barrel hydrants, with water to the top, serve warm climates.)",
+    "citation": "NFPA 1010 §6.3 (hydrants)"
+   },
+   {
+    "stem": "A siamese appliance differs from a gated wye in that a siamese:",
+    "choices": [
+     "Divides one hose line into two smaller lines that can be worked separately by two crews at opposite ends of the building on fire that day",
+     "Always has individual shut-off valves on its outlets",
+     "Is used only on standpipe outlets",
+     "Combines two hose lines into one — the appliance used when two supply lines feed a single inlet, such as a fire department connection"
+    ],
+    "key": 3,
+    "rationale": "The two appliances point in opposite directions: a wye takes one line in and gives two valved lines out (feeding two handlines from one supply); a siamese takes two lines in and gives one out, gathering flow into an FDC or a large appliance. Mixing them up on the fireground reverses the water supply — the names are the exam's classic trap, and the direction of flow is the whole question.",
+    "citation": "NFPA 1010 §6.3 (hose appliances — siamese and wye)"
+   },
+   {
+    "stem": "A reducer is used on the fireground to:",
+    "choices": [
+     "Connect two male couplings end to end",
+     "Increase the hose size in the direction of flow, stepping a line up to a larger coupling at the end of the lay for the standpipe",
+     "Connect a larger hose line or outlet to a smaller one — reducing the coupling size in the direction of flow",
+     "Cap and seal a burst section of hose"
+    ],
+    "key": 2,
+    "rationale": "Adapters and reducers are the plumbing adapters of the fireground and are named by what they do to the connection: a reducer steps the connection down (for example, feeding a 1¾-inch line from a 2½-inch outlet), an increaser steps it up, and double-male/double-female adapters (A) simply join couplings of the same thread and opposite or wrong ends. Reaching for the right one is thread-and-direction thinking, not guesswork.",
+    "citation": "NFPA 1010 §6.3 (hose appliances — adapters and reducers)"
+   },
+   {
+    "stem": "The Higbee indicator (Higbee cut) found on hose couplings is:",
+    "choices": [
+     "A painted stripe that shows the coupling's pressure rating",
+     "A notch and flattened thread area that mark where the coupling's thread begins, so two couplings can be aligned thread-to-thread and connected quickly, even in gloves and darkness",
+     "A wear gauge that shows when the coupling must be retired",
+     "A manufacturer's date stamp required on attack hose only"
+    ],
+    "key": 1,
+    "rationale": "Connections are made by feel as often as by sight: the Higbee cut gives the thumb a landmark for the exact start of the thread on both couplings, so they meet square and spin together instead of cross-threading at the hydrant at 3 a.m. It says nothing about rating or condition (A, C) — it is an alignment tool built into the metal.",
+    "citation": "NFPA 1010 §6.3 (hose couplings — Higbee indicator)"
+   },
+   {
+    "stem": "Water applied to a hot compartment converts to steam and expands enormously — at about 212°F (100°C), one cubic foot of water produces on the order of:",
+    "choices": [
+     "1,700 cubic feet of steam — which is why a stream worked into a sealed, hot compartment can fill it with steam almost instantly",
+     "17 cubic feet of steam",
+     "Exactly 100 cubic feet of steam",
+     "Less steam than the water's original volume, because some of the water is absorbed by the fuel and the rest runs off onto the floor"
+    ],
+    "key": 0,
+    "rationale": "The expansion ratio is the physics behind the indirect attack keyed elsewhere in the bank: water flashing to steam multiplies its volume roughly seventeen-hundred-fold, displacing air and smothering the compartment — and the same physics explains steam burns and zero visibility when a stream is misapplied into a space crews occupy. The distractors are decimal-place errors (B, C) of the kind this number is famous for.",
+    "citation": "NFPA 1010 §6.3.10 (fire streams — steam conversion and expansion)"
+   },
+   {
+    "stem": "A fog nozzle adjusted to its narrowest pattern produces a \"straight stream,\" which differs from a smooth-bore \"solid stream\" in that the straight stream:",
+    "choices": [
+     "Is actually identical to a solid stream in every respect, including its reach, its penetration, and its behavior in the wind on the fireground and at the nozzle in use today",
+     "Flows more water than any smooth-bore tip",
+     "Is still a broken, hollow pattern of droplets — more compact than wide fog, but with less reach and penetration than a true solid stream from a smooth-bore tip",
+     "Can only be produced at pressures above 150 psi"
+    ],
+    "key": 2,
+    "rationale": "The names sound interchangeable and are not: a solid stream leaves a smooth-bore tip as one coherent column; a straight stream leaves a fog tip as a tight cone of droplets that begins breaking up immediately, trading reach and punch for the fog nozzle's versatility. Q45 keys the smooth-bore advantage; this item keys the terminology trap students fail on — calling the fog nozzle's narrow setting a \"solid stream\" on the exam.",
+    "citation": "NFPA 1010 §6.3.10 (nozzles and streams — stream types)"
+   },
+   {
+    "stem": "On a forward lay, the first engine drops its supply line at the hydrant and continues to the fire building, where it will pump the attack. The dropped line becomes a working supply only when:",
+    "choices": [
+     "A firefighter left at the hydrant — or a second engine arriving there — connects it to the hydrant and charges it on coordination with the engine at the fire end",
+     "The first engine backs down to the hydrant after positioning at the fire building and makes the connection with its own crew, then returns to the fire position to pump the attack",
+     "The line is charged from the fire end, the attack pump pushing water back down the lay until it reaches the hydrant",
+     "The hydrant firefighter connects it and charges it at once, on their own judgment, before the engine at the fire end is positioned or ready to receive water"
+    ],
+    "key": 0,
+    "rationale": "A forward lay runs hydrant-to-fire: the first engine drops its own supply line on the way in and seats at the fire end (ff1-068). The drop alone makes no supply — the hydrant end must be connected, and then charged, by someone stationed at that end: the firefighter left at the hydrant, or a second engine arriving there. The charge comes on coordination, when the pump at the fire end is ready to receive it. That is ff1-068's distinction performed rather than recited: the direction decides who makes the hydrant connection — and on a forward lay it is never the engine that drove away from the hydrant.",
+    "citation": "NFPA 1010 §6.3 (hose lays)"
+   },
+   {
+    "stem": "A “split lay” describes a supply evolution in which:",
+    "choices": [
+     "One engine's supply line is split at a gated wye at the fire building so it can feed two attack lines at once, each branch gated separately",
+     "Supply lines are laid from both ends of the problem — from the water side toward the fire and from the fire side back — and the two runs meet and join into one supply",
+     "The first engine drops its line at the hydrant and continues to the fire, leaving the hydrant end for a second engine to connect and pump when it arrives",
+     "Two engines each lay a complete, separate supply line from two different hydrants to the same fire building, each pumping its own lay independently"
+    ],
+    "key": 1,
+    "rationale": "The split lay is the lay family's two-direction member. Instead of one run laid in a single direction, lines are laid from both ends — one toward the fire from the source side, one back from the fire side — and the two meet and join into a single supply. It answers ground where neither a single forward run nor a single reverse run fits: the fire sitting between the approach and the water, or companies arriving from opposite ends of the problem. It is not the forward lay (one direction, hydrant to fire, ff1-068), not two independent lays (in a split lay the halves join into one supply), and not a wye dividing one line into attack branches.",
+    "citation": "NFPA 1010 §6.3 (hose lays)"
+   },
+   {
+    "stem": "Working fire in a single-story commercial building. The only hydrant on the block is past the building, beyond it on the same street — your approach reaches the fire before it reaches water. Your engine is fully crewed, and the second engine is responding to the scene, not to a hydrant. The lay that fits these conditions is:",
+    "choices": [
+     "A forward lay — drop the line at the hydrant on the way in and let it pay out behind the engine to the fire building",
+     "A split lay — work the supply from both ends at once so the two halves meet and join into one supply",
+     "A reverse lay — position at the fire building first, then lay from the scene toward the hydrant beyond it",
+     "No lay yet — work from tank water and let the second engine make the supply decision when it arrives"
+    ],
+    "key": 2,
+    "rationale": "Run the selection questions in order. (1) Hydrant position: beyond the fire building — the approach reaches the fire before the water, so no hydrant is passed on the way in. (2) The hydrant end: a reverse lay keeps the crew together at the scene and works the source when the lay reaches it, so nobody has to be left at a hydrant the engine never passed. (3) The second engine's posture: it is coming to the scene, not to a hydrant, so no engine is postured to connect or pump a lay at a hydrant end. (4) Length and cost: the lay is one block, and the pumper's seat and the residual reading (ff1-067) are worked from the scene end. The forward lay fails on question 1 — there is nothing to drop at on the way in. The split lay fails on questions 2 and 3 — no second end is being worked, so there are no two halves to join. Waiting fails the premise — the first-arriving engine owns the supply decision on its own arrival. The lay is the reverse lay ff1-068 defines: fire to water.",
+    "citation": "NFPA 1010 §6.3 (hose lays)"
+   },
+   {
+    "stem": "A hose stream is classified as a master stream when its flow exceeds:",
+    "choices": [
+     "500 gpm",
+     "150 gpm",
+     "250 gpm",
+     "350 gpm"
+    ],
+    "key": 3,
+    "rationale": "The 350-gallon line is where a stream stops being a handline problem: above it, nozzle reaction exceeds what firefighters can hold, and the stream belongs to a device — a monitor, a deck gun, an aerial — that holds it for them. The number is really a staffing fact wearing a flow figure: it marks the boundary between streams people carry and streams appliances deliver.",
+    "citation": "IFSTA, Essentials of Fire Fighting, 8th ed. (master streams); NFPA 1010 (2024)"
+   },
+   {
+    "stem": "The water knot is the required knot for one specific material task:",
+    "choices": [
+     "Joining two ropes of unequal diameter",
+     "Joining the ends of webbing to form a loop or sling — it is the standard knot for webbing, dressed flat and followed with the webbing's lay",
+     "Securing a hoist line to a pike pole",
+     "Tying a safety knot behind a figure eight"
+    ],
+    "key": 1,
+    "rationale": "Webbing is flat, slick, and unforgiving of rope knots: bends that hold in round rope can slip or capsize in tape. The water knot is built for the material — the overhand traced back through itself so the flat strands load evenly — and it is inspected by its lay, the webbing running untwisted through the knot. Choosing the knot by the material is the discipline this item keys.",
+    "citation": "IFSTA, Essentials of Fire Fighting, 8th ed. (water knot — webbing); NFPA 1010 (2024)"
+   },
+   {
+    "stem": "In a hose load, a Dutchman is:",
+    "choices": [
+     "A short fold made at a coupling so the coupling can change direction in the bed without twisting the hose — the fold absorbs the reversal",
+     "The last 50 feet of any load",
+     "A coupling adapter carried on the load's top",
+     "A defective fold that must be repacked"
+    ],
+    "key": 0,
+    "rationale": "Hose leaves the bed in the direction it was loaded, and a coupling that points the wrong way forces a twist into the line as it deploys. The Dutchman pre-pays the reversal at packing time: a short fold at the coupling lets it turn back on itself cleanly, so the deployed line runs straight. It is the load-builder thinking one move ahead on behalf of a crew that will pull the hose at speed, in the dark, once.",
+    "citation": "IFSTA, Essentials of Fire Fighting, 8th ed. (Dutchman fold); NFPA 1010 (2024)"
+   },
+   {
+    "stem": "A dry hydrant at a pond or cistern differs from the dry-barrel hydrant on a city main in that the dry hydrant is:",
+    "choices": [
+     "A barrel hydrant with its drain plugged",
+     "The same device with a different name",
+     "An unpressurized drafting installation — a pipe from a static water source fitted for a pumper to draft through; it supplies no pressure of its own",
+     "A hydrant kept empty for inspection only"
+    ],
+    "key": 2,
+    "rationale": "The shared word 'dry' hides opposite machines: the dry-barrel hydrant is a pressurized system's outlet that empties its own barrel against frost, while the dry hydrant is a straw in a pond — a fixed drafting pipe whose water arrives only when a pumper pulls it. Rural water supply is planned around the difference: one is distribution, the other is access, and a pre-plan that confuses them promises pressure that was never there.",
+    "citation": "IFSTA, Essentials of Fire Fighting, 8th ed. (dry hydrants); NFPA 1010 (2024)"
+   },
+   {
+    "stem": "A basement fire is too involved for crews to descend and attack directly. The device lowered through a hole cut in the floor above — or down the cellar opening — to knock the fire down first is the cellar nozzle (Bresnan distributor), which works by:",
+    "choices": [
+     "Rotating under water pressure and throwing its streams in a circular pattern over the space below — distributing water across the cellar from above, so the fire can be knocked down before, or instead of, committing a crew down the stairs",
+     "Punching through the floor on a hardened spike and discharging inside the joist void",
+     "Flowing a single straight stream that the crew sweeps back and forth across the basement from the stairwell door",
+     "Fogging the stairwell with a wide pattern to protect the descent while the attack crew goes down"
+    ],
+    "key": 0,
+    "rationale": "Some fires cannot be reached by a firefighter holding a nozzle, and the cellar is the standing example: the distributor goes where the crew cannot. Lowered through the opening and spun by its own discharge, it rains the room in a circle — no one's footing, visibility, or retreat is wagered on a stairwell into a fully involved basement. It is a knockdown tool, not an extinguishment guarantee: what it buys is a cellar a crew can then enter and finish.",
+    "citation": "IFSTA, Essentials of Fire Fighting, 8th ed. (special-purpose nozzles — cellar nozzle / Bresnan distributor); NFPA 1010 (2024) §6.3"
+   },
+   {
+    "stem": "Fire is travelling inside a wall void and an attic, but opening the wall up would feed it air and tear the room apart to reach it. The nozzle built for this problem is the piercing nozzle, because it:",
+    "choices": [
+     "Cuts the wall open with a hardened rotating head so a handline can follow it in",
+     "Is clamped flat over the wall and floods the void by forcing water through the gypsum's pores",
+     "Sprays a wide fog pattern across the ceiling to cool the attic from the room below",
+     "Is driven through the wall, floor, or roof covering on its hardened point and discharges its spray inside the concealed space — putting water on a hidden fire without first opening the space up"
+    ],
+    "key": 3,
+    "rationale": "Concealed-space fire presents a bad trade: leave it hidden and it travels; open the space and you ventilate the fire you were trying to reach. The piercing nozzle refuses the trade — a hardened applicator punched through the covering, spraying inside the void itself. Born on aircraft skins, where the same problem wears aluminum, it serves the same geometry in a wall: water delivered to the fire's actual address, with the covering — and its air seal — left almost intact.",
+    "citation": "IFSTA, Essentials of Fire Fighting, 8th ed. (special-purpose nozzles — piercing nozzle); NFPA 1010 (2024) §6.3"
+   },
+   {
+    "stem": "An automatic (constant-pressure) fog nozzle differs from a fixed-gallonage nozzle in what it does when the flow through it changes:",
+    "choices": [
+     "Nothing — both hold one set flow at one set pressure, and any change in supply shows up whole at the tip",
+     "Its internal mechanism adjusts the size of its opening as flow rises or falls, holding the nozzle pressure — and with it the stream's reach and quality — roughly constant across its flow range, instead of letting the stream go weak or over-pressured",
+     "It shuts itself down if the pressure falls, so a kinked line can never produce a weak stream",
+     "It raises the pump's discharge pressure automatically by signalling the pump panel"
+    ],
+    "key": 1,
+    "rationale": "A fixed nozzle is an honest hole: give it more flow and its pressure climbs; starve it and the stream dies. The automatic nozzle spends a spring-loaded baffle on forgiving that arithmetic — the orifice breathes with the flow, so the nozzle crew keeps a working stream across the nozzle's range and the pump operator's precision matters less. The forgiveness has edges: outside its rated flow range the automatic is just a hole again, which is why the operator still calculates and the nozzle merely absorbs the error.",
+    "citation": "IFSTA, Essentials of Fire Fighting, 8th ed. (automatic / constant-pressure nozzles); NFPA 1010 (2024) §6.3"
+   },
+   {
+    "stem": "During overhaul, a crew member pulls the booster line off its reel to wet down hot spots instead of stretching a second working line. Booster hose serves that role because it is:",
+    "choices": [
+     "Another name for large-diameter supply hose, used to move big water from hydrant to pumper",
+     "A 2½-inch woven-jacket attack line, preconnected for the first stretch at a working fire",
+     "A high-flow line that matches a 1¾-inch attack line's delivery once the reel is fully unwound",
+     "Small-diameter hose — ¾ to 1 inch — with a hard rubber cover, carried wound on a reel: quick to pull and quicker to rewind for small exterior fires, nuisance fires, and overhaul wet-down, but flowing only a few tens of gallons per minute, which is why it is never a substitute for an attack line at a working structural fire"
+    ],
+    "key": 3,
+    "rationale": "The booster is the rig's convenience line, and its limits are the lesson: the reel makes it the fastest water on the apparatus and the rubber jacket shrugs off the dragging that overhaul involves, but a line under an inch across cannot move attack flows no matter how hard the pump works — friction loss in small hose sees to that. Crews get in trouble when the quick line is still in their hands after the fire has outgrown it; the working lines exist for the working fire. The corpus keys the hose family's couplings, loads, lays, and test pressures, but no seat states what booster hose is.",
+    "citation": "IFSTA, Essentials of Fire Fighting, 8th ed. (fire hose — booster hose); NFPA 1010 (2024) §6.3"
+   },
+   {
+    "stem": "A firefighter is estimating what the engine's full 500-gallon tank does to the apparatus's weight. For fire protection purposes, the weight figure the service uses for fresh water is:",
+    "choices": [
+     "8.3 pounds per gallon — so the water alone adds roughly 4,150 pounds, before the tank, pump, and body are counted (a cubic foot holds 7.48 gallons and weighs 62.4 pounds)",
+     "7.48 pounds per gallon, so the water adds roughly 3,740 pounds",
+     "10 pounds per gallon, so the water adds roughly 5,000 pounds",
+     "62.4 pounds per gallon, so the water adds roughly 31,200 pounds"
+    ],
+    "key": 0,
+    "rationale": "The Essentials states the fire-service convention in one line: for fire protection purposes, ordinary fresh water is considered to weigh 62.4 pounds per cubic foot, or 8.3 pounds per gallon — and a cubic foot holds 7.48 gallons, which is where the three constants divide. The distractors are those same constants in each other's chairs: 7.48 is the gallons in a cubic foot, not a weight; 62.4 is the cubic foot's weight, not a gallon's; and 10 pounds is the imperial gallon's figure, not the US gallon's. The number is not trivia: 500 gallons is over two tons of water alone, which is why tank size is a chassis and braking decision as much as a fireground one. The D/O bank keys this same density's pressure face (0.434 psi per foot of head); no seat keys its weight face.",
+    "citation": "IFSTA, Essentials of Fire Fighting, 8th ed. (principles of water — 62.4 lb/ft³, 8.3 lb/gal); NFPA 1010 (2024) §6.3"
    }
   ],
-  "devOnly": false
+  "devOnly": false,
+  "topUp": {
+   "pool": 27,
+   "added": 23
+  }
  },
  {
   "id": "FF2-M1-L03",

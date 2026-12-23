@@ -63,6 +63,26 @@ for (const { pack, path } of SRC) {
   }
 }
 
+// POOL TOP-UP (Pack 4, Dec 22, 2026 — the seat's integration tranche 3,
+// under Eric's Completion Standard): 18 partial pack lessons topped
+// toward their mapped pools. The top-up appends pool items (Division's
+// Dec 18, 2026 mapping -> the canonical banks) that are not already
+// seated on the face, minus PLI-struck items, to the lesson's BANK only
+// — quiz and flashcards stay exactly the pack set of record. Named
+// exclusions (no top-up): CFI-M1-L01 (306 pool unnarrowed), FI2-M3-L01
+// (module pool, not a lesson pool), FF2-M1-L03 (pool-scope adjudication,
+// PLI 441st), FO1-M1-L01 + FO1-M1-L03 (pool provenance vs the FO1 bank
+// of record — the 70-item recovered set governs).
+const TOPUP = JSON.parse(readFileSync("/home/hatch/workspace/tmp-build/integration-pack-4/pack.json", "utf8"));
+for (const e of TOPUP.lessons) {
+  const l = lessons.find((x) => x.id === e.id);
+  if (!l) throw new Error(`top-up target not found in packs: ${e.id}`);
+  for (const q of e.topUpBankItems) {
+    l.bankItems.push({ stem: q.stem, choices: q.choices, key: q.key, rationale: q.rationale ?? "", citation: q.citation ?? "UNVERIFIED" });
+  }
+  l.topUp = { pool: e.poolTotal, added: e.topUpBankItems.length };
+}
+
 for (const id of Object.keys(RESEAT.lessons)) {
   if (HELD.has(id)) continue;
   if (!reseated.has(id)) throw new Error(`reseat target not found in packs: ${id}`);
@@ -92,6 +112,10 @@ const out = `/**
  * versions are quarantined out of this track; wired lessons
  * total 42.
  *
+ * POOL TOP-UP (Pack 4): 18 lessons carry topUp {pool, added} —
+ * their banks seat the full mapped pool (minus PLI strikes);
+ * the pack face names the top-up on those lessons.
+ *
  * STATE (carried whole from the packs): every lesson is DRAFT
  * UNVERIFIED — SME not passed, verified-complete 0/152, citations
  * UNVERIFIED unless named, scoredSimulationEligible: false.
@@ -120,6 +144,7 @@ export interface PackLesson {
   quizItems: PackPracticeItem[];
   bankItems: PackPracticeItem[];
   devOnly: boolean;
+  topUp?: { pool: number; added: number };
 }
 
 export const PACK_LESSONS: PackLesson[] = ${JSON.stringify(lessons, null, 1)};

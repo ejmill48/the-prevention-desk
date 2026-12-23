@@ -58,6 +58,14 @@ export default async function PackLessonPage({
         unverified · practice only (not scored).
       </p>
       <p>Basis: {lesson.basis}</p>
+      {lesson.topUp ? (
+        <p>
+          Pool top-up: this lesson&rsquo;s question bank seats the full mapped pool of{" "}
+          {lesson.topUp.pool} items ({lesson.topUp.added} added Dec 22, 2026 from the mapped
+          pools of record, PLI-struck items withheld) — the quiz and flashcards above are the
+          pack set of record; the bank additions are mapped-pool items, not separately graded.
+        </p>
+      ) : null}
 
       <h2>Objectives (draft)</h2>
       <ul>

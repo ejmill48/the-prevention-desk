@@ -93,12 +93,24 @@ async function loadJournal(): Promise<void> {
   return inflight;
 }
 
-function applyCreated(entry: MissJournalEntry) {
+export function applyCreated(entry: MissJournalEntry) {
   emit({ status: "ready", entries: [...store.entries, entry] });
 }
 
-function applyDeleted(id: string) {
+export function applyDeleted(id: string) {
   emit({ status: store.status, entries: store.entries.filter((e) => e.id !== id) });
+}
+
+/** Replace one entry in place (a retry append changed it) — the
+ *  journal face's acts answer through the same shared store, so
+ *  the review controls and the face never disagree. (Exported
+ *  with applyCreated/applyDeleted for the journal face,
+ *  Website Construction Increment 08.) */
+export function applyUpdated(entry: MissJournalEntry) {
+  emit({
+    status: store.status,
+    entries: store.entries.map((e) => (e.id === entry.id ? entry : e)),
+  });
 }
 
 /** The owner's journal, shared by every journal surface on the

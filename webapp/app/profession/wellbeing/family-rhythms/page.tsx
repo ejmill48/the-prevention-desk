@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import WellbeingTabs from "@/components/WellbeingTabs";
-import WellbeingDoorSync from "@/components/WellbeingDoorSync";
 
 /**
  * Family Rhythms — For Families companion (Stage 2 build, Oct 23,
@@ -39,7 +38,7 @@ export const metadata: Metadata = {
 };
 
 const FRAMING =
-  "This corner is support and resources, gathered for first responders and the people who love them. It isn’t therapy, diagnosis, or medical advice, and it doesn’t replace any of them. In crisis, call or text 988 (Suicide & Crisis Lifeline, US) — free, confidential, 24/7. You can also text HOME to 741741 (Crisis Text Line).";
+  "This corner is support and resources, gathered for first responders and the people who love them. It isn’t therapy, diagnosis, or medical advice, and it doesn’t replace any of them. If you are in crisis, call or text 988 (Suicide & Crisis Lifeline, US) or text HOME to 741741 (Crisis Text Line) — free, confidential, 24/7.";
 
 export default function FamilyRhythmsPage() {
   return (
@@ -53,7 +52,6 @@ export default function FamilyRhythmsPage() {
         </p>
       </nav>
       <WellbeingTabs />
-      <WellbeingDoorSync />
       <section>
         <h1 style={{ fontSize: "2.6rem", marginBottom: 10 }}>🗓️ Family Rhythms</h1>
         <p className="lede">
@@ -72,14 +70,8 @@ export default function FamilyRhythmsPage() {
       </section>
 
       <section style={{ paddingTop: 0 }}>
-        <details className="roomdoor wbdoor" name="wb-family-rhythms">
-          <summary>
-            <h2 style={{ margin: 0 }}>Navigating schedule changes</h2>
-            <span className="roomdoor-chevron" aria-hidden="true">
-              ↓
-            </span>
-          </summary>
-          <div className="roomdoor-body">
+        <article className="card">
+          <h2>Navigating schedule changes</h2>
           <p>
             Responder schedules don&apos;t just repeat — they change: shift
             bids, station transfers, promotion to a different rotation, overtime
@@ -101,19 +93,12 @@ export default function FamilyRhythmsPage() {
             family months of low-grade adjustment. The same news in the week it
             happens arrives as a crisis that didn&apos;t have to be one.
           </p>
-                  </div>
-        </details>
+        </article>
       </section>
 
       <section style={{ paddingTop: 0 }}>
-        <details className="roomdoor wbdoor" name="wb-family-rhythms">
-          <summary>
-            <h2 style={{ margin: 0 }}>Protecting sleep and routines — the household half</h2>
-            <span className="roomdoor-chevron" aria-hidden="true">
-              ↓
-            </span>
-          </summary>
-          <div className="roomdoor-body">
+        <article className="card">
+          <h2>Protecting sleep and routines — the household half</h2>
           <p>
             Day sleep is a household project, not an individual one. The
             blackout curtains are the easy part; the real system is agreement:
@@ -137,19 +122,12 @@ export default function FamilyRhythmsPage() {
             in this section covers the responder&apos;s half of that
             construction; it works because a household built it together.
           </p>
-                  </div>
-        </details>
+        </article>
       </section>
 
       <section style={{ paddingTop: 0 }}>
-        <details className="roomdoor wbdoor" name="wb-family-rhythms">
-          <summary>
-            <h2 style={{ margin: 0 }}>The seasons of the job</h2>
-            <span className="roomdoor-chevron" aria-hidden="true">
-              ↓
-            </span>
-          </summary>
-          <div className="roomdoor-body">
+        <article className="card">
+          <h2>The seasons of the job</h2>
           <p>
             A responder career has seasons a household can learn to read. The
             first year — the process, the academy, probation — is its own
@@ -169,19 +147,12 @@ export default function FamilyRhythmsPage() {
             to solve. They are a climate to dress for, and households that name
             the season they&apos;re in argue less about the weather.
           </p>
-                  </div>
-        </details>
+        </article>
       </section>
 
       <section style={{ paddingTop: 0 }}>
-        <details className="roomdoor wbdoor" name="wb-family-rhythms">
-          <summary>
-            <h2 style={{ margin: 0 }}>Family stress, handled plainly</h2>
-            <span className="roomdoor-chevron" aria-hidden="true">
-              ↓
-            </span>
-          </summary>
-          <div className="roomdoor-body">
+        <article className="card">
+          <h2>Family stress, handled plainly</h2>
           <p>
             Households under load — a hard season, a schedule upheaval, money
             tight around a process year — mostly need the same things the
@@ -197,19 +168,12 @@ export default function FamilyRhythmsPage() {
             — stand whole in{" "}
             <Link href="/profession/wellbeing/families">For Families</Link>.
           </p>
-                  </div>
-        </details>
+        </article>
       </section>
 
       <section style={{ paddingTop: 0 }}>
-        <details className="roomdoor wbdoor" name="wb-family-rhythms">
-          <summary>
-            <h2 style={{ margin: 0 }}>Finding professional family support</h2>
-            <span className="roomdoor-chevron" aria-hidden="true">
-              ↓
-            </span>
-          </summary>
-          <div className="roomdoor-body">
+        <article className="card">
+          <h2>Finding professional family support</h2>
           <p>
             When a family wants a professional of its own — a counselor for the
             household, support through a hard season — the routes are ordinary
@@ -231,8 +195,7 @@ export default function FamilyRhythmsPage() {
             carries the National Domestic Violence Hotline in full, where it
             belongs: 1-800-799-SAFE (7233), text START to 88788, thehotline.org.
           </p>
-                  </div>
-        </details>
+        </article>
       </section>
 
       <section style={{ paddingTop: 0 }}>
@@ -244,7 +207,7 @@ export default function FamilyRhythmsPage() {
         </p>
         <p>
           This corner is support and resources — not therapy, diagnosis, or medical
-          advice. In crisis, call or text <b>988</b> (Suicide &amp; Crisis Lifeline, US) — free, confidential, 24/7. You can also text <b>HOME to 741741</b> (Crisis Text Line).
+          advice. In crisis: call or text <b>988</b>, or text <b>HOME to 741741</b>.
         </p>
       </section>
     </>

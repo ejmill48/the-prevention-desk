@@ -1,0 +1,3572 @@
+{
+ "trackId": "ff1",
+ "label": "Firefighter I",
+ "standardsFamily": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024)",
+ "sequencePosition": 1,
+ "outsideRuledSequence": false,
+ "registry": "the-prevention-desk/shared-curriculum",
+ "registryVersion": "2026-12-19.3",
+ "source": "recovery-2026-12-19 (provisionally accepted production baseline, Dec 19 2026; pending Slappy2 verification; SME approval NOT GRANTED)",
+ "access": "DEV_ONLY_UNVERIFIED",
+ "totals": {
+  "checks": 10,
+  "flashcards": 65,
+  "questions": 70,
+  "scenarios": 17
+ },
+ "provenance": [
+  {
+   "recoveredPath": "recovered/ff1/original/flashcards_50.json",
+   "sha256": "7f3808307d49ea80f25c8540b7025c029c2f9813ee15b1e147e4f7449dbd039a",
+   "kind": "flashcards",
+   "namespace": "orig",
+   "itemsBound": 50
+  },
+  {
+   "recoveredPath": "recovered/ff1/original/interactive_checks.json",
+   "sha256": "0735ce5ab663208a17ee5d31b959c97b61322148030fc6f4c841a5e6d0073e5c",
+   "kind": "interactive_checks",
+   "namespace": "orig",
+   "itemsBound": 5
+  },
+  {
+   "recoveredPath": "recovered/ff1/original/quiz_bank_50.json",
+   "sha256": "1c2445588019b0c342f4c66d41c6dfa45270bde9d730dc6dc3164e34ba8ac890",
+   "kind": "quiz_bank",
+   "namespace": "orig",
+   "itemsBound": 50
+  },
+  {
+   "recoveredPath": "recovered/ff1/original/scenarios_10.json",
+   "sha256": "da90e90916c88c077550ae14fa5a755c62c865bffc47d21e1e979aaf0133d5dd",
+   "kind": "scenarios",
+   "namespace": "orig",
+   "itemsBound": 10
+  },
+  {
+   "recoveredPath": "recovered/ff1/session11-unified/03_ff1.json",
+   "sha256": "beaea9557cbe6cef9192744466bffd77fd5306463d479739765e9aae966da3f3",
+   "kind": "unified_track",
+   "namespace": "s11a",
+   "itemsBound": 44
+  },
+  {
+   "recoveredPath": "recovered/supplementary/ff1/realistic_tactical_scenarios_s1x.json",
+   "sha256": "dd6ecc5ddf43234958f5ba240e1785399515b4b545f200de6d6eac2b15c5060f",
+   "kind": "realistic_scenarios",
+   "namespace": "supp",
+   "itemsBound": 3
+  }
+ ],
+ "items": {
+  "questions": [
+   {
+    "registryId": "orig:FF1-Q01",
+    "sourceId": "FF1-Q01",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q01",
+     "question": "Which principle ensures every firefighter reports to exactly one direct supervisor on scene?",
+     "options": {
+      "A": "Unity of command",
+      "B": "Freelancing",
+      "C": "Dual authority",
+      "D": "Mutual aid"
+     },
+     "correct_answer": "A",
+     "rationale": "Unity of command eliminates conflicting orders on emergency scenes. (IFSTA 8th Ed. FF-I Ch. 1 (JPR: NFPA 1010, 2024 §6.1.1) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 1 (JPR: NFPA 1010, 2024 §6.1.1)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q02",
+    "sourceId": "FF1-Q02",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q02",
+     "question": "What is generally considered the optimal span of control for one supervisor in the fire service?",
+     "options": {
+      "A": "1 to 2 personnel",
+      "B": "5 personnel (range 3–7)",
+      "C": "12 to 15 personnel",
+      "D": "20 personnel"
+     },
+     "correct_answer": "B",
+     "rationale": "Keeping span of control between 3 and 7 subordinates (5 optimal) maintains safe supervision. (IFSTA 8th Ed. FF-I Ch. 1 (JPR: NFPA 1010, 2024 §6.1.1) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 1 (JPR: NFPA 1010, 2024 §6.1.1)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q03",
+    "sourceId": "FF1-Q03",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q03",
+     "question": "Which underlying standard provides the Firefighter I JPRs correlated to IFSTA Essentials 8th Edition?",
+     "options": {
+      "A": "NFPA 1010 (2024), Chapter 6",
+      "B": "NFPA 1010 (2024), Chapter 5",
+      "C": "NFPA 1010 (2024), Chapter 7",
+      "D": "ICC IFC Chapter 10"
+     },
+     "correct_answer": "A",
+     "rationale": "IFSTA Essentials 8th Ed. teaches Firefighter I to the underlying NFPA 1010 (2024) Chapter 6 JPRs. (IFSTA 8th Ed. FF-I Ch. 1 / App. A (JPR: NFPA 1010, 2024 Ch. 6) — PRIMARY-READ).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 1 / App. A (JPR: NFPA 1010, 2024 Ch. 6)",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q04",
+    "sourceId": "FF1-Q04",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q04",
+     "question": "Which wellness concern is highlighted for early recognition of signs, symptoms, and support policies?",
+     "options": {
+      "A": "Behavioral and emotional distress",
+      "B": "Routine minor blisters",
+      "C": "Color vision testing",
+      "D": "Apparatus pump cavitation"
+     },
+     "correct_answer": "A",
+     "rationale": "Recognizing behavioral and emotional distress and connecting firefighters with peer support/EAP saves lives. (IFSTA 8th Ed. FF-I Ch. 1 (JPR: NFPA 1010, 2024 A.6.1.1) — PRIMARY-READ).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 1 (JPR: NFPA 1010, 2024 A.6.1.1)",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q05",
+    "sourceId": "FF1-Q05",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q05",
+     "question": "When riding fire apparatus to an emergency scene, when may a firefighter unbuckle a seat belt?",
+     "options": {
+      "A": "To pull on turnout pants while turning a corner",
+      "B": "Never while the apparatus is in motion",
+      "C": "When approaching within two blocks",
+      "D": "Whenever the siren is off"
+     },
+     "correct_answer": "B",
+     "rationale": "Seat belts must remain fastened at all times while the vehicle is in motion. (IFSTA 8th Ed. FF-I Ch. 2 (JPR: NFPA 1010, 2024 §6.3.2) — PRIMARY-READ).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 2 (JPR: NFPA 1010, 2024 §6.3.2)",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q06",
+    "sourceId": "FF1-Q06",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q06",
+     "question": "How many points of contact should a firefighter maintain when mounting or dismounting an apparatus cab?",
+     "options": {
+      "A": "One",
+      "B": "Two",
+      "C": "Three",
+      "D": "None when holding tools"
+     },
+     "correct_answer": "C",
+     "rationale": "Three points of contact prevents slips, falls, and joint injuries. (IFSTA 8th Ed. FF-I Ch. 2 (JPR: NFPA 1010, 2024 §6.3.2) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 2 (JPR: NFPA 1010, 2024 §6.3.2)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q07",
+    "sourceId": "FF1-Q07",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q07",
+     "question": "What is the correct exterior orientation label for the rear side opposite the primary address side?",
+     "options": {
+      "A": "Side A",
+      "B": "Side B",
+      "C": "Side C",
+      "D": "Side D"
+     },
+     "correct_answer": "C",
+     "rationale": "Standard orientation labels Side A front, B left, C back, and D right clockwise. (IFSTA 8th Ed. FF-I Ch. 2 (JPR: NFPA 1010, 2024 §6.1.1) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 2 (JPR: NFPA 1010, 2024 §6.1.1)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q08",
+    "sourceId": "FF1-Q08",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q08",
+     "question": "Where should portable scene-lighting generators be positioned to prevent carbon monoxide hazard?",
+     "options": {
+      "A": "Inside the front foyer",
+      "B": "Downwind and away from building openings and rehab zones",
+      "C": "Next to the fresh-air intake vent",
+      "D": "Directly beneath the basement stairs"
+     },
+     "correct_answer": "B",
+     "rationale": "Positioning generators downwind prevents CO exhaust from contaminating occupied or rehab areas. (IFSTA 8th Ed. FF-I Ch. 2 (JPR: NFPA 1010, 2024 §6.3.17) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 2 (JPR: NFPA 1010, 2024 §6.3.17)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q09",
+    "sourceId": "FF1-Q09",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q09",
+     "question": "Under IFSTA 8th Ed. Ch. 3, communications training encompasses traditional radios plus what broader category?",
+     "options": {
+      "A": "Landline pay phones only",
+      "B": "Department communications equipment and technology",
+      "C": "Handwritten postal notices",
+      "D": "Siren pitch signals only"
+     },
+     "correct_answer": "B",
+     "rationale": "Modern firefighting relies on MDTs, accountability trackers, and alerting technology alongside radios. (IFSTA 8th Ed. FF-I Ch. 3 (JPR: NFPA 1010, 2024 §6.2.2) — PRIMARY-READ).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 3 (JPR: NFPA 1010, 2024 §6.2.2)",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q10",
+    "sourceId": "FF1-Q10",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q10",
+     "question": "When keying a portable radio to transmit, why should you pause briefly before speaking?",
+     "options": {
+      "A": "To drain residual battery",
+      "B": "So the repeater and receiver capture the opening syllable cleanly",
+      "C": "To test the PASS alarm",
+      "D": "To clear the antenna"
+     },
+     "correct_answer": "B",
+     "rationale": "A ~1-second pause avoids clipping the first syllable of urgent radio traffic. (IFSTA 8th Ed. FF-I Ch. 3 (JPR: NFPA 1010, 2024 §6.2.2) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 3 (JPR: NFPA 1010, 2024 §6.2.2)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q11",
+    "sourceId": "FF1-Q11",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q11",
+     "question": "Which radio priority class requires Command to clear the channel immediately for an urgent safety threat?",
+     "options": {
+      "A": "Routine traffic",
+      "B": "Administrative traffic",
+      "C": "Emergency traffic",
+      "D": "Weather advisory"
+     },
+     "correct_answer": "C",
+     "rationale": "Emergency traffic preempts routine traffic for collapse signs, flashover cues, or downed wires. (IFSTA 8th Ed. FF-I Ch. 3 (JPR: NFPA 1010, 2024 §6.2.2) — PRIMARY-READ).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 3 (JPR: NFPA 1010, 2024 §6.2.2)",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q12",
+    "sourceId": "FF1-Q12",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q12",
+     "question": "What does the 'L' stand for in the LUNAR Mayday reporting acronym?",
+     "options": {
+      "A": "Ladder length",
+      "B": "Location",
+      "C": "Lumen rating",
+      "D": "Load limit"
+     },
+     "correct_answer": "B",
+     "rationale": "LUNAR stands for Location, Unit, Name/Assignment, Air/Assistance, and Resources needed. (IFSTA 8th Ed. FF-I Ch. 3 (JPR: NFPA 1010, 2024 §6.2.3) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 3 (JPR: NFPA 1010, 2024 §6.2.3)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q13",
+    "sourceId": "FF1-Q13",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q13",
+     "question": "What should a trapped firefighter activate immediately alongside transmitting a Mayday radio call?",
+     "options": {
+      "A": "Flashlight strobe only",
+      "B": "Manual PASS device alarm",
+      "C": "Apparatus siren",
+      "D": "Station bell"
+     },
+     "correct_answer": "B",
+     "rationale": "The PASS alarm provides a loud acoustic beacon to guide RIT in zero visibility. (IFSTA 8th Ed. FF-I Ch. 3 (JPR: NFPA 1010, 2024 §6.2.3) — PRIMARY-READ).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 3 (JPR: NFPA 1010, 2024 §6.2.3)",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q14",
+    "sourceId": "FF1-Q14",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q14",
+     "question": "Which building construction type uses large-dimension solid wood members that char slowly before losing strength?",
+     "options": {
+      "A": "Type I (Fire-Resistive)",
+      "B": "Type II (Noncombustible)",
+      "C": "Type IV (Heavy Timber)",
+      "D": "Type V (Lightweight Frame)"
+     },
+     "correct_answer": "C",
+     "rationale": "Type IV heavy timber chars predictably and resists rapid collapse longer than lightweight trusses. (IFSTA 8th Ed. FF-I Ch. 4 (JPR: NFPA 1010, 2024 §6.3) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 4 (JPR: NFPA 1010, 2024 §6.3)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q15",
+    "sourceId": "FF1-Q15",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q15",
+     "question": "Why do unprotected steel members in Type II construction pose a sudden collapse risk during fires?",
+     "options": {
+      "A": "They absorb water",
+      "B": "Steel loses significant strength rapidly around 1,000°F–1,100°F",
+      "C": "They cannot conduct heat",
+      "D": "They char like heavy timber"
+     },
+     "correct_answer": "B",
+     "rationale": "Unprotected steel elongates and weakens rapidly under sustained high heat. (IFSTA 8th Ed. FF-I Ch. 4 (JPR: NFPA 1010, 2024 §6.3) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 4 (JPR: NFPA 1010, 2024 §6.3)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q16",
+    "sourceId": "FF1-Q16",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q16",
+     "question": "Why are lightweight engineered wood trusses in Type V structures hazardous during attic or basement fires?",
+     "options": {
+      "A": "They are fireproof",
+      "B": "Small mass and shallow gusset plates fail rapidly under direct fire impingement",
+      "C": "They are solid masonry",
+      "D": "They always vent upward safely"
+     },
+     "correct_answer": "B",
+     "rationale": "Direct flame contact quickly weakens gusset plates and thin web members. (IFSTA 8th Ed. FF-I Ch. 4 (JPR: NFPA 1010, 2024 §6.3) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 4 (JPR: NFPA 1010, 2024 §6.3)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q17",
+    "sourceId": "FF1-Q17",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q17",
+     "question": "Which four elements make up the fire tetrahedron?",
+     "options": {
+      "A": "Fuel, oxygen, heat, and uninhibited chemical chain reaction",
+      "B": "Wood, water, air, and smoke",
+      "C": "Heat, wind, fuel, and electricity",
+      "D": "Fuel, CO2, pressure, and flame"
+     },
+     "correct_answer": "A",
+     "rationale": "Removing any one of the four tetrahedron elements extinguishes sustained flaming combustion. (IFSTA 8th Ed. FF-I Ch. 5 (JPR: NFPA 1010, 2024 §6.3) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 5 (JPR: NFPA 1010, 2024 §6.3)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q18",
+    "sourceId": "FF1-Q18",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q18",
+     "question": "What term describes the boundary between outflowing hot gases and cooler inflowing air at a doorway?",
+     "options": {
+      "A": "Neutral plane",
+      "B": "Flash point",
+      "C": "Vapor density",
+      "D": "Water hammer"
+     },
+     "correct_answer": "A",
+     "rationale": "The neutral plane height indicates pressure balance and compartment fire severity. (IFSTA 8th Ed. FF-I Ch. 5 (JPR: NFPA 1010, 2024 §6.3) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 5 (JPR: NFPA 1010, 2024 §6.3)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q19",
+    "sourceId": "FF1-Q19",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q19",
+     "question": "What warning sign indicates imminent flashover inside a compartment?",
+     "options": {
+      "A": "Cool clear air at ceiling level",
+      "B": "Rollover flames in the upper smoke layer with rapidly banking dark smoke",
+      "C": "Steady blue pilot flame",
+      "D": "Dry frost on walls"
+     },
+     "correct_answer": "B",
+     "rationale": "Rollover, turbulent smoke, and intense banking heat signal flashover transition. (IFSTA 8th Ed. FF-I Ch. 5 (JPR: NFPA 1010, 2024 §6.3.10) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 5 (JPR: NFPA 1010, 2024 §6.3.10)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q20",
+    "sourceId": "FF1-Q20",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q20",
+     "question": "Which condition characterizes a ventilation-limited fire?",
+     "options": {
+      "A": "Unlimited outdoor oxygen",
+      "B": "Fire growth constrained by limited available oxygen inside a closed compartment",
+      "C": "Zero fuel load",
+      "D": "Water-flooded floor"
+     },
+     "correct_answer": "B",
+     "rationale": "Adding air before water in a ventilation-limited fire can trigger rapid flashover or backdraft. (IFSTA 8th Ed. FF-I Ch. 5 (JPR: NFPA 1010, 2024 §6.3.11) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 5 (JPR: NFPA 1010, 2024 §6.3.11)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q21",
+    "sourceId": "FF1-Q21",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q21",
+     "question": "Which layer of structural turnout gear prevents liquid water and hazardous chemicals from soaking the thermal liner?",
+     "options": {
+      "A": "Outer shell",
+      "B": "Moisture barrier",
+      "C": "Reflective trim",
+      "D": "Helmet suspension"
+     },
+     "correct_answer": "B",
+     "rationale": "The moisture barrier resists water, steam, and common liquid chemical penetration. (IFSTA 8th Ed. FF-I Ch. 6 (JPR: NFPA 1010, 2024 §6.1.2) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 6 (JPR: NFPA 1010, 2024 §6.1.2)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q22",
+    "sourceId": "FF1-Q22",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q22",
+     "question": "When should firefighters remove their SCBA facepiece during post-fire gross decontamination?",
+     "options": {
+      "A": "At the front door",
+      "B": "Inside the apparatus cab",
+      "C": "Only after initial wet-rinse contaminant reduction is finished in the decon zone",
+      "D": "Before leaving the fire room"
+     },
+     "correct_answer": "C",
+     "rationale": "Keeping SCBA air flowing shields the airway from disturbed toxic particulates. (IFSTA 8th Ed. FF-I Ch. 6 (JPR: NFPA 1010, 2024 §6.1.2) — PRIMARY-READ).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 6 (JPR: NFPA 1010, 2024 §6.1.2)",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q23",
+    "sourceId": "FF1-Q23",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q23",
+     "question": "What minimum SCBA cylinder pressure is commonly required before entering an IDLH atmosphere?",
+     "options": {
+      "A": "50% rated capacity",
+      "B": "75% rated capacity",
+      "C": "90% rated capacity (or AHJ SOP)",
+      "D": "25% rated capacity"
+     },
+     "correct_answer": "C",
+     "rationale": "Entering at ≥90% capacity preserves working and exit margins. (IFSTA 8th Ed. FF-I Ch. 6 (JPR: NFPA 1010, 2024 §6.3.1) — UNVERIFIED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 6 (JPR: NFPA 1010, 2024 §6.3.1)",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q24",
+    "sourceId": "FF1-Q24",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q24",
+     "question": "Which condition breaks the seal of a positive-pressure SCBA facepiece?",
+     "options": {
+      "A": "Wearing the hood over the straps",
+      "B": "Facial hair along the sealing surface",
+      "C": "Clean polycarbonate lens",
+      "D": "Tightening bottom straps first"
+     },
+     "correct_answer": "B",
+     "rationale": "Facial hair causes leakage paths that endanger the airway and drain air. (IFSTA 8th Ed. FF-I Ch. 6 (JPR: NFPA 1010, 2024 §6.3.1) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 6 (JPR: NFPA 1010, 2024 §6.3.1)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q25",
+    "sourceId": "FF1-Q25",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q25",
+     "question": "During team exit in zero visibility, what rule protects crew safety?",
+     "options": {
+      "A": "Split up to find exits faster",
+      "B": "Maintain team integrity, physical contact, and leave before exhausting air",
+      "C": "Remove facepieces to see better",
+      "D": "Silence PASS devices"
+     },
+     "correct_answer": "B",
+     "rationale": "Intact crews following a line or wall exit safely before running out of air. (IFSTA 8th Ed. FF-I Ch. 6 (JPR: NFPA 1010, 2024 §6.3.5) — PRIMARY-READ).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 6 (JPR: NFPA 1010, 2024 §6.3.5)",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q26",
+    "sourceId": "FF1-Q26",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q26",
+     "question": "Which portable extinguisher class is rated for commercial cooking oils and fats?",
+     "options": {
+      "A": "Class A",
+      "B": "Class B",
+      "C": "Class D",
+      "D": "Class K"
+     },
+     "correct_answer": "D",
+     "rationale": "Class K wet chemical extinguishers suppress hot cooking oils via saponification. (IFSTA 8th Ed. FF-I Ch. 7 (JPR: NFPA 1010, 2024 §6.3.16) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 7 (JPR: NFPA 1010, 2024 §6.3.16)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q27",
+    "sourceId": "FF1-Q27",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q27",
+     "question": "What does the 'P-A-S-S' acronym stand for when operating a portable fire extinguisher?",
+     "options": {
+      "A": "Pull, Aim, Squeeze, Sweep",
+      "B": "Push, Alert, Spray, Step back",
+      "C": "Point, Activate, Stand, Stop",
+      "D": "Prepare, Assess, Secure, Shut"
+     },
+     "correct_answer": "A",
+     "rationale": "Pull pin, Aim at base, Squeeze handle, Sweep side to side with an exit behind you. (IFSTA 8th Ed. FF-I Ch. 7 (JPR: NFPA 1010, 2024 §6.3.16) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 7 (JPR: NFPA 1010, 2024 §6.3.16)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q28",
+    "sourceId": "FF1-Q28",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q28",
+     "question": "Which extinguisher class covers energized electrical equipment?",
+     "options": {
+      "A": "Class A",
+      "B": "Class B",
+      "C": "Class C",
+      "D": "Class K"
+     },
+     "correct_answer": "C",
+     "rationale": "Class C fires require non-conductive extinguishing agents. (IFSTA 8th Ed. FF-I Ch. 7 (JPR: NFPA 1010, 2024 §6.3.16) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 7 (JPR: NFPA 1010, 2024 §6.3.16)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q29",
+    "sourceId": "FF1-Q29",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q29",
+     "question": "Which rope type is strictly reserved for non-life-safety tasks like hoisting tools?",
+     "options": {
+      "A": "Life safety rope",
+      "B": "Utility rope",
+      "C": "Kernmantle rescue rope",
+      "D": "Dynamic climbing rope"
+     },
+     "correct_answer": "B",
+     "rationale": "Utility rope prevents unlogged wear and shock loads on life safety ropes. (IFSTA 8th Ed. FF-I Ch. 8 (JPR: NFPA 1010, 2024 §6.3.20) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 8 (JPR: NFPA 1010, 2024 §6.3.20)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q30",
+    "sourceId": "FF1-Q30",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q30",
+     "question": "Which knot joins two ropes of unequal diameter reliably?",
+     "options": {
+      "A": "Becket bend (sheet bend)",
+      "B": "Clove hitch",
+      "C": "Overhand knot",
+      "D": "Square knot"
+     },
+     "correct_answer": "A",
+     "rationale": "A becket bend handles differing rope diameters securely. (IFSTA 8th Ed. FF-I Ch. 8 (JPR: NFPA 1010, 2024 §6.3.20) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 8 (JPR: NFPA 1010, 2024 §6.3.20)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q31",
+    "sourceId": "FF1-Q31",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q31",
+     "question": "Which knot paired with a half hitch is standard for hoisting elongated tools like axes or pike poles?",
+     "options": {
+      "A": "Water knot",
+      "B": "Clove hitch",
+      "C": "Butterfly loop",
+      "D": "Double fisherman's knot"
+     },
+     "correct_answer": "B",
+     "rationale": "A clove hitch plus half hitches keeps heavy tool loads oriented safely during hoisting. (IFSTA 8th Ed. FF-I Ch. 8 (JPR: NFPA 1010, 2024 §6.3.20) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 8 (JPR: NFPA 1010, 2024 §6.3.20)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q32",
+    "sourceId": "FF1-Q32",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q32",
+     "question": "What climbing angle provides optimal stability for a ground ladder (4:1 rule)?",
+     "options": {
+      "A": "45 degrees",
+      "B": "60 degrees",
+      "C": "75 degrees",
+      "D": "90 degrees"
+     },
+     "correct_answer": "C",
+     "rationale": "Base distance equal to one-quarter of working length yields ~75 degrees. (IFSTA 8th Ed. FF-I Ch. 9 (JPR: NFPA 1010, 2024 §6.3.6) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 9 (JPR: NFPA 1010, 2024 §6.3.6)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q33",
+    "sourceId": "FF1-Q33",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q33",
+     "question": "Where should a ground ladder tip sit for victim rescue from a window?",
+     "options": {
+      "A": "Even with or just below the windowsill",
+      "B": "10 feet above the sill",
+      "C": "3 feet below the floor below",
+      "D": "Covering the center of the glass"
+     },
+     "correct_answer": "A",
+     "rationale": "Placing the tip at or just below the sill supports easy victim egress onto the rungs. (IFSTA 8th Ed. FF-I Ch. 9 (JPR: NFPA 1010, 2024 §6.3.6) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 9 (JPR: NFPA 1010, 2024 §6.3.6)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q34",
+    "sourceId": "FF1-Q34",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q34",
+     "question": "What minimum clearance should metal ladders maintain from energized overhead power lines?",
+     "options": {
+      "A": "2 feet",
+      "B": "5 feet",
+      "C": "10 feet (more for higher voltages)",
+      "D": "1 foot"
+     },
+     "correct_answer": "C",
+     "rationale": "At least 10 feet clearance prevents electrocution hazards. (IFSTA 8th Ed. FF-I Ch. 9 (JPR: NFPA 1010, 2024 §6.3.6) — UNVERIFIED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 9 (JPR: NFPA 1010, 2024 §6.3.6)",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q35",
+    "sourceId": "FF1-Q35",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q35",
+     "question": "What is the first rule before applying striking or prying tools during forcible entry?",
+     "options": {
+      "A": "Break the nearest window",
+      "B": "Try before you pry",
+      "C": "Cut hinges immediately",
+      "D": "Force the roof hatch"
+     },
+     "correct_answer": "B",
+     "rationale": "Always verify whether the door is unlocked before causing damage or delay. (IFSTA 8th Ed. FF-I Ch. 10 (JPR: NFPA 1010, 2024 §6.3.4) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 10 (JPR: NFPA 1010, 2024 §6.3.4)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q36",
+    "sourceId": "FF1-Q36",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q36",
+     "question": "Which two tools are commonly paired together as 'the irons'?",
+     "options": {
+      "A": "Shovel and rake",
+      "B": "Flat-head axe and Halligan bar",
+      "C": "Pike pole and hose clamp",
+      "D": "Wrench and sledge only"
+     },
+     "correct_answer": "B",
+     "rationale": "Flat-head axe plus Halligan provides striking and versatile prying/forcing capability. (IFSTA 8th Ed. FF-I Ch. 10 (JPR: NFPA 1010, 2024 §6.3.4) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 10 (JPR: NFPA 1010, 2024 §6.3.4)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q37",
+    "sourceId": "FF1-Q37",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q37",
+     "question": "How should you test a closed interior door for heat before opening it during primary search?",
+     "options": {
+      "A": "Kick it open",
+      "B": "Touch the upper surface with the back of the hand or wrist",
+      "C": "Press your ear against the latch",
+      "D": "Spray water on the hinges"
+     },
+     "correct_answer": "B",
+     "rationale": "Back-of-hand contact avoids involuntary grasping if the surface is superheated. (IFSTA 8th Ed. FF-I Ch. 11 (JPR: NFPA 1010, 2024 §6.3.9) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 11 (JPR: NFPA 1010, 2024 §6.3.9)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q38",
+    "sourceId": "FF1-Q38",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q38",
+     "question": "Why is 'door control' emphasized throughout structural search and rescue?",
+     "options": {
+      "A": "Keeps neighbors away",
+      "B": "Limits oxygen intake into ventilation-limited fires and slows smoke spread",
+      "C": "Prevents hose drag",
+      "D": "Locks crews inside"
+     },
+     "correct_answer": "B",
+     "rationale": "Closing doors behind teams preserves tenability and slows fire growth. (IFSTA 8th Ed. FF-I Ch. 11 (JPR: NFPA 1010, 2024 §6.3.9) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 11 (JPR: NFPA 1010, 2024 §6.3.9)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q39",
+    "sourceId": "FF1-Q39",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q39",
+     "question": "What is the major hazard of uncoordinated horizontal ventilation before an attack line is charged?",
+     "options": {
+      "A": "Excessive water runoff",
+      "B": "Rapid oxygen introduction causing flashover or escalated fire growth",
+      "C": "Reduced hose pressure",
+      "D": "Rust on nozzle tips"
+     },
+     "correct_answer": "B",
+     "rationale": "Fresh oxygen fed to a ventilation-limited fire before water arrives drives rapid flashover. (IFSTA 8th Ed. FF-I Ch. 12 (JPR: NFPA 1010, 2024 §6.3.11) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 12 (JPR: NFPA 1010, 2024 §6.3.11)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q40",
+    "sourceId": "FF1-Q40",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q40",
+     "question": "During vertical ventilation, why do crews place two ladders on opposite sides of the roof when feasible?",
+     "options": {
+      "A": "Double equipment storage",
+      "B": "Secondary escape route if fire cuts off the primary ladder",
+      "C": "Support vent saw weight",
+      "D": "Shade the opening"
+     },
+     "correct_answer": "B",
+     "rationale": "Two ladders ensure redundant egress if roof conditions deteriorate rapidly. (IFSTA 8th Ed. FF-I Ch. 12 (JPR: NFPA 1010, 2024 §6.3.12) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 12 (JPR: NFPA 1010, 2024 §6.3.12)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q41",
+    "sourceId": "FF1-Q41",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q41",
+     "question": "What final step beneath a vertical ventilation roof cut opens the path for smoke and heat to exit?",
+     "options": {
+      "A": "Closing all windows",
+      "B": "Pulling the ceiling below the hole with a pike pole",
+      "C": "Shutting off the hydrant",
+      "D": "Draping salvage covers over the roof hole"
+     },
+     "correct_answer": "B",
+     "rationale": "Removing drywall/plaster beneath the cut lets buoyant gases vent upward. (IFSTA 8th Ed. FF-I Ch. 12 (JPR: NFPA 1010, 2024 §6.3.12) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 12 (JPR: NFPA 1010, 2024 §6.3.12)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q42",
+    "sourceId": "FF1-Q42",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q42",
+     "question": "In IFSTA 8th Edition, which chapter consolidates fire hose, hose operations, and hose streams?",
+     "options": {
+      "A": "Chapter 11",
+      "B": "Chapter 12",
+      "C": "Chapter 13",
+      "D": "Chapter 15"
+     },
+     "correct_answer": "C",
+     "rationale": "IFSTA 8th Edition merged hose, operations, and streams into FF-I Chapter 13. (IFSTA 8th Ed. FF-I Ch. 13 — PRIMARY-READ).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 13",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q43",
+    "sourceId": "FF1-Q43",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q43",
+     "question": "Why should a hydrant be opened completely and closed slowly?",
+     "options": {
+      "A": "To save nozzle pressure",
+      "B": "Opening fully seals drain valves; closing slowly prevents destructive water hammer",
+      "C": "To cool the bonnet",
+      "D": "To test the primer"
+     },
+     "correct_answer": "B",
+     "rationale": "Full opening avoids soil undermining; slow closing prevents pressure surges. (IFSTA 8th Ed. FF-I Ch. 13 (JPR: NFPA 1010, 2024 §6.3.15) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 13 (JPR: NFPA 1010, 2024 §6.3.15)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q44",
+    "sourceId": "FF1-Q44",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q44",
+     "question": "Which attack method directs a solid or straight stream directly onto the seat of the fire?",
+     "options": {
+      "A": "Indirect attack",
+      "B": "Direct attack",
+      "C": "Exposure cooling only",
+      "D": "Horizontal sweep"
+     },
+     "correct_answer": "B",
+     "rationale": "Direct attack cools burning fuel below ignition temperature directly. (IFSTA 8th Ed. FF-I Ch. 14 (JPR: NFPA 1010, 2024 §6.3.10) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 14 (JPR: NFPA 1010, 2024 §6.3.10)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q45",
+    "sourceId": "FF1-Q45",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q45",
+     "question": "When shutting off a natural gas meter valve, what rule applies after turning it one-quarter turn perpendicular to the pipe?",
+     "options": {
+      "A": "Relight pilots immediately",
+      "B": "Never turn gas service back on — only the utility provider restores service",
+      "C": "Open halfway to bleed lines",
+      "D": "Tap housing with a tool"
+     },
+     "correct_answer": "B",
+     "rationale": "Restoring gas prematurely risks leaks and explosions. (IFSTA 8th Ed. FF-I Ch. 14 (JPR: NFPA 1010, 2024 §6.3.18) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 14 (JPR: NFPA 1010, 2024 §6.3.18)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q46",
+    "sourceId": "FF1-Q46",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q46",
+     "question": "What does the 'LCES' safety acronym stand for in ground-cover fire operations?",
+     "options": {
+      "A": "Lookouts, Communications, Escape routes, Safety zones",
+      "B": "Ladders, Couplings, Engines, Streams",
+      "C": "Lighting, Containment, Entry, Salvage",
+      "D": "Load, Check, Extend, Secure"
+     },
+     "correct_answer": "A",
+     "rationale": "LCES provides foundational situational safety on wildland and ground-cover fires. (IFSTA 8th Ed. FF-I Ch. 14 (JPR: NFPA 1010, 2024 §6.3.19) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 14 (JPR: NFPA 1010, 2024 §6.3.19)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q47",
+    "sourceId": "FF1-Q47",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q47",
+     "question": "What must happen to a 4-gas air monitor outside the contaminated area before entering an incident zone?",
+     "options": {
+      "A": "Turn off all alarms",
+      "B": "Perform fresh-air zero / bump check per manufacturer and AHJ SOP",
+      "C": "Remove the O2 sensor",
+      "D": "Spray water into the intake"
+     },
+     "correct_answer": "B",
+     "rationale": "Verifying sensor response and fresh-air baseline ensures reliable hazard detection. (IFSTA 8th Ed. FF-I Ch. 14 (JPR: NFPA 1010, 2024 §6.3.21) — PRIMARY-READ).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 14 (JPR: NFPA 1010, 2024 §6.3.21)",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q48",
+    "sourceId": "FF1-Q48",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q48",
+     "question": "What dual duties must firefighters balance during overhaul under Chapter 15?",
+     "options": {
+      "A": "Wash apparatus and depart",
+      "B": "Extinguish hidden fires without compromising structure while preserving fire cause evidence",
+      "C": "Remove all load-bearing walls",
+      "D": "Discard electrical panels"
+     },
+     "correct_answer": "B",
+     "rationale": "Overhaul balances thorough extinguishment, structural safety, and evidence preservation. (IFSTA 8th Ed. FF-I Ch. 15 (JPR: NFPA 1010, 2024 §6.3.13) — PRIMARY-READ).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 15 (JPR: NFPA 1010, 2024 §6.3.13)",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q49",
+    "sourceId": "FF1-Q49",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q49",
+     "question": "Which action defines salvage operations in Chapter 15?",
+     "options": {
+      "A": "Demolishing undamaged walls",
+      "B": "Covering contents, building water chutes/catchalls, and reducing secondary damage",
+      "C": "Testing hydrants",
+      "D": "Primary search"
+     },
+     "correct_answer": "B",
+     "rationale": "Salvage conserves intact property from water, smoke, and debris. (IFSTA 8th Ed. FF-I Ch. 15 (JPR: NFPA 1010, 2024 §6.3.14) — PRIMARY-READ).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 15 (JPR: NFPA 1010, 2024 §6.3.14)",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-Q50",
+    "sourceId": "FF1-Q50",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF1-Q50",
+     "question": "During Chapter 16 basic first aid for life-threatening extremity bleeding, what should a first-on-scene firefighter document when applying a tourniquet?",
+     "options": {
+      "A": "Only the brand name",
+      "B": "The exact time the tourniquet was applied",
+      "C": "Patient's favorite hospital",
+      "D": "Apparatus pump pressure"
+     },
+     "correct_answer": "B",
+     "rationale": "Documenting tourniquet application time informs receiving medical personnel during definitive care. (IFSTA 8th Ed. FF-I Ch. 16 — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 16",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "s11a:ff1-q-001",
+    "sourceId": "ff1-q-001",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "item_id": "ff1-q-001",
+     "domain_id": "ff1-dom-01",
+     "objective_id": "ff1-obj-1.1",
+     "stem": "What is the primary purpose of the two-in/two-out rule during interior structural firefighting?",
+     "options": [
+      "Reduce water usage",
+      "Ensure a dedicated standby crew is equipped and ready outside the IDLH to rescue the interior team immediately if needed",
+      "Assign two drivers per engine",
+      "Double salvage speed"
+     ],
+     "correct_index": 1,
+     "rationale": "Two-in/two-out ensures immediate rescue capability outside an IDLH atmosphere before interior entry (except verified imminent life-rescue exceptions).",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff1-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff1-q-002",
+    "sourceId": "ff1-q-002",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "item_id": "ff1-q-002",
+     "domain_id": "ff1-dom-02",
+     "objective_id": "ff1-obj-2.2",
+     "stem": "Which warning sign strongly indicates impending flashover in a compartment?",
+     "options": [
+      "Cool white steam drifting lazily near the floor",
+      "Rollover flames across the ceiling, rapid heat buildup, and dense dark smoke pushing down toward the floor",
+      "Clear visibility across the room",
+      "Steady drop in ceiling temperature"
+     ],
+     "correct_index": 1,
+     "rationale": "Rollover, darkening/lowering neutral plane, and intense radiant heat buildup warn of impending flashover.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff1-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff1-q-003",
+    "sourceId": "ff1-q-003",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "item_id": "ff1-q-003",
+     "domain_id": "ff1-dom-03",
+     "objective_id": "ff1-obj-3.1",
+     "stem": "When positioning a ground ladder for roof access, how many rungs should extend above the roof edge?",
+     "options": [
+      "Flush with the gutter",
+      "1 rung",
+      "3 to 5 rungs",
+      "10 to 12 rungs"
+     ],
+     "correct_index": 2,
+     "rationale": "Extending 3 to 5 rungs above the roof edge provides a visible target and secure handhold when mounting or dismounting [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff1-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff1-q-004",
+    "sourceId": "ff1-q-004",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "item_id": "ff1-q-004",
+     "domain_id": "ff1-dom-04",
+     "objective_id": "ff1-obj-4.2",
+     "stem": "What is the first critical step after entering a bedroom window during Vent-Enter-Isolate-Search (VEIS)?",
+     "options": [
+      "Break all remaining windows",
+      "Locate and close the interior bedroom door to isolate the room from the main fire flow path",
+      "Call for overhaul tools",
+      "Remove SCBA regulator to hear better"
+     ],
+     "correct_index": 1,
+     "rationale": "Closing the interior door isolates the search space from heat, smoke, and active flow paths.",
+     "difficulty": 3,
+     "bloom_level": "apply",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff1-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff1-q-005",
+    "sourceId": "ff1-q-005",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "item_id": "ff1-q-005",
+     "domain_id": "ff1-dom-01",
+     "objective_id": "ff1-obj-1.1",
+     "stem": "Which radio report format provides essential life-saving information during a firefighter Mayday?",
+     "options": [
+      "Badge number and apparatus mileage",
+      "LUNAR or LIP (Location, Unit/Identity, Name, Assignment/Air supply, Resources needed)",
+      "Station address and shift roster",
+      "Hydrant flow calculation"
+     ],
+     "correct_index": 1,
+     "rationale": "Structured Mayday reports (such as LIP or LUNAR) give Incident Command and RIT immediate location, identity, and resource needs.",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff1-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff1-q-006",
+    "sourceId": "ff1-q-006",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "item_id": "ff1-q-006",
+     "domain_id": "ff1-dom-02",
+     "objective_id": "ff1-obj-2.2",
+     "stem": "Before advancing a charged 1-3/4 inch attack hoseline through Side A (Front), what must the nozzle firefighter do?",
+     "options": [
+      "Open the nozzle on wide fog inside the doorway immediately",
+      "Bleed trapped air from the line and verify flow pattern and pump pressure outside the structure",
+      "Disconnect the coupling to check gaskets",
+      "Leave the bail half-open while crawling"
+     ],
+     "correct_index": 1,
+     "rationale": "Bleeding air and confirming adequate flow/pressure before entry prevents steam/air gaps when confronting fire.",
+     "difficulty": 2,
+     "bloom_level": "apply",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff1-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff1-q-007",
+    "sourceId": "ff1-q-007",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "item_id": "ff1-q-007",
+     "domain_id": "ff1-dom-03",
+     "objective_id": "ff1-obj-3.1",
+     "stem": "Why should firefighters keep SCBA respiratory protection worn during overhaul until air monitoring clears the atmosphere?",
+     "options": [
+      "Overhaul releases invisible toxic gases such as carbon monoxide and hydrogen cyanide even after visible flames are out",
+      "Only to protect against falling plaster",
+      "To muffle radio noise",
+      "SCBA is optional once smoke clears"
+     ],
+     "correct_index": 0,
+     "rationale": "Smoldering overhaul atmospheres contain lethal concentrations of CO, HCN, and carcinogenic particulates.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff1-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff1-q-008",
+    "sourceId": "ff1-q-008",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "item_id": "ff1-q-008",
+     "domain_id": "ff1-dom-04",
+     "objective_id": "ff1-obj-4.2",
+     "stem": "Which type of building construction features lightweight engineered wood trusses prone to rapid, early collapse under fire exposure?",
+     "options": [
+      "Type I fire-resistive concrete",
+      "Type V wood-frame with gusset-plate roof/floor trusses",
+      "Heavy timber Type IV solid columns",
+      "Reinforced masonry vault"
+     ],
+     "correct_index": 1,
+     "rationale": "Lightweight wood trusses connected by metal gusset plates lose structural integrity rapidly when exposed to heat.",
+     "difficulty": 3,
+     "bloom_level": "understand",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff1-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff1-q-009",
+    "sourceId": "ff1-q-009",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "item_id": "ff1-q-009",
+     "domain_id": "ff1-dom-01",
+     "objective_id": "ff1-obj-1.1",
+     "stem": "When forcing an inward-swinging residential door with a Halligan and flat-head axe (irons), where is the Halligan fork or adze initially seated?",
+     "options": [
+      "Center of the door panel",
+      "At the jamb gap near the lock mechanism to gap and pry the latch past the strike plate",
+      "Along the top trim molding",
+      "Through the nearest window"
+     ],
+     "correct_index": 1,
+     "rationale": "Gapping the door jamb near the lock exposes the bolt and leverages the door away from the strike plate efficiently.",
+     "difficulty": 3,
+     "bloom_level": "apply",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff1-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff1-q-010",
+    "sourceId": "ff1-q-010",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "item_id": "ff1-q-010",
+     "domain_id": "ff1-dom-02",
+     "objective_id": "ff1-obj-2.2",
+     "stem": "Which fire stream pattern is generally avoided when applying water directly into a hot, unvented room with trapped occupants because it can disturb thermal layering and create steam burns?",
+     "options": [
+      "Controlled straight stream",
+      "Sustained wide fog pattern directed continuously into the upper thermal layer",
+      "Short bursts cooling overhead gases",
+      "Direct stream onto burning fuel"
+     ],
+     "correct_index": 1,
+     "rationale": "Excessive wide-fog agitation in an unvented room pulls hot ceiling gases down onto firefighters and victims and generates high steam volume.",
+     "difficulty": 3,
+     "bloom_level": "analyze",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff1-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff1-q-011",
+    "sourceId": "ff1-q-011",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "item_id": "ff1-q-011",
+     "domain_id": "ff1-dom-03",
+     "objective_id": "ff1-obj-3.1",
+     "stem": "What does the 'P' in the fire extinguisher acronym PASS represent?",
+     "options": [
+      "Press the gauge",
+      "Pull the pin",
+      "Position the ladder",
+      "Pump the handle"
+     ],
+     "correct_index": 1,
+     "rationale": "PASS stands for Pull the pin, Aim at the base, Squeeze the handle, and Sweep side to side.",
+     "difficulty": 1,
+     "bloom_level": "remember",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff1-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff1-q-012",
+    "sourceId": "ff1-q-012",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "item_id": "ff1-q-012",
+     "domain_id": "ff1-dom-04",
+     "objective_id": "ff1-obj-4.2",
+     "stem": "Which Class of fire involves energized electrical equipment?",
+     "options": [
+      "Class A",
+      "Class B",
+      "Class C",
+      "Class K"
+     ],
+     "correct_index": 2,
+     "rationale": "Class C fires involve energized electrical equipment; de-energizing converts the hazard to its underlying fuel class.",
+     "difficulty": 1,
+     "bloom_level": "remember",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff1-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff1-q-013",
+    "sourceId": "ff1-q-013",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "item_id": "ff1-q-013",
+     "domain_id": "ff1-dom-01",
+     "objective_id": "ff1-obj-1.1",
+     "stem": "What is the correct method for checking a closed interior door for heat before opening it during search or fire attack?",
+     "options": [
+      "Kick it open rapidly",
+      "Feel the door and hardware with the back of a gloved/unexposed hand area or thermal imager, staying low and controlling the door",
+      "Stand upright directly in front of the latch",
+      "Break the panel with an axe first"
+     ],
+     "correct_index": 1,
+     "rationale": "Checking for heat while staying low behind cover and maintaining door control prevents sudden flash or smoke push.",
+     "difficulty": 2,
+     "bloom_level": "apply",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff1-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff1-q-014",
+    "sourceId": "ff1-q-014",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "item_id": "ff1-q-014",
+     "domain_id": "ff1-dom-02",
+     "objective_id": "ff1-obj-2.2",
+     "stem": "What is the primary goal of salvage operations?",
+     "options": [
+      "Demolish damaged walls quickly",
+      "Protect unburned property and contents from water, smoke, and structural debris damage",
+      "Test hydrant static pressure",
+      "Conduct cause-and-origin legal prosecution"
+     ],
+     "correct_index": 1,
+     "rationale": "Salvage covers, water chutes, and catchalls limit secondary property loss during and after extinguishment.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff1-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff1-q-015",
+    "sourceId": "ff1-q-015",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "item_id": "ff1-q-015",
+     "domain_id": "ff1-dom-03",
+     "objective_id": "ff1-obj-3.1",
+     "stem": "Which coupling action prevents cross-threading when connecting fire hose couplings?",
+     "options": [
+      "Force clockwise with a spanner wrench immediately",
+      "Turn counterclockwise until the Higbee cut clicks into alignment, then turn clockwise",
+      "Tap the coupling with an axe",
+      "Apply motor oil to threads"
+     ],
+     "correct_index": 1,
+     "rationale": "Turning counterclockwise until threads align (Higbee cut click) prevents cross-threading.",
+     "difficulty": 2,
+     "bloom_level": "apply",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff1-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff1-q-016",
+    "sourceId": "ff1-q-016",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "item_id": "ff1-q-016",
+     "domain_id": "ff1-dom-04",
+     "objective_id": "ff1-obj-4.2",
+     "stem": "When lifting a heavy victim or tool, which body mechanics rule minimizes back injury?",
+     "options": [
+      "Bend at the waist with straight knees",
+      "Keep back straight, bend at the knees, hold load close to the body, and lift with the legs",
+      "Twist torso while lifting rapidly",
+      "Lift solo regardless of weight"
+     ],
+     "correct_index": 1,
+     "rationale": "Proper leg-driven lifting with a neutral spine and close load prevents lumbar strain.",
+     "difficulty": 1,
+     "bloom_level": "remember",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff1-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff1-q-017",
+    "sourceId": "ff1-q-017",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "item_id": "ff1-q-017",
+     "domain_id": "ff1-dom-01",
+     "objective_id": "ff1-obj-1.1",
+     "stem": "What is the purpose of a hose clamp during fireground operations?",
+     "options": [
+      "Increase nozzle pressure",
+      "Temporarily stop water flow in a charged hoseline to replace a burst section or add/change appliances without shutting down the hydrant or pump",
+      "Secure a ground ladder to a roof",
+      "Measure GPM flow"
+     ],
+     "correct_index": 1,
+     "rationale": "Hose clamps isolate flow temporarily for burst-line replacement or appliance changes; apply at least 20 feet behind the apparatus or 5 feet from couplings [UNVERIFIED].",
+     "difficulty": 3,
+     "bloom_level": "apply",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff1-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff1-q-018",
+    "sourceId": "ff1-q-018",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "item_id": "ff1-q-018",
+     "domain_id": "ff1-dom-02",
+     "objective_id": "ff1-obj-2.2",
+     "stem": "During an exterior transitional attack from Side A (Front) into a burning first-floor window, how should the stream be directed?",
+     "options": [
+      "Steeply upward off the ceiling with a straight/solid stream without obstructing the opening with fog",
+      "Wide fog filling the entire window opening continuously",
+      "Aimed downward into the basement",
+      "Swept horizontally outside the siding"
+     ],
+     "correct_index": 0,
+     "rationale": "A steep straight/solid stream directed off the ceiling cools interior gases and burning fuels without pushing air into the compartment.",
+     "difficulty": 3,
+     "bloom_level": "apply",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff1-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff1-q-019",
+    "sourceId": "ff1-q-019",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "item_id": "ff1-q-019",
+     "domain_id": "ff1-dom-03",
+     "objective_id": "ff1-obj-3.1",
+     "stem": "What is the primary hazard of synthetic smoke encountered in modern residential fires?",
+     "options": [
+      "Only eye irritation",
+      "High toxicity from hydrogen cyanide (HCN), carbon monoxide (CO), and carcinogenic particulates, plus dense flammable unburned fuel",
+      "Low heat output",
+      "Immediate dissipation without ventilation"
+     ],
+     "correct_index": 1,
+     "rationale": "Modern synthetic smoke is both acutely toxic (CO/HCN asphyxiants) and fuel-rich.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff1-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff1-q-020",
+    "sourceId": "ff1-q-020",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "item_id": "ff1-q-020",
+     "domain_id": "ff1-dom-04",
+     "objective_id": "ff1-obj-4.2",
+     "stem": "When performing a hydrant connection, why must the hydrant be flushed briefly before attaching supply hose?",
+     "options": [
+      "To cool the hose jacket",
+      "To clear rust, rocks, and debris that could clog pump impellers or nozzles",
+      "To measure water temperature",
+      "To drain the water main"
+     ],
+     "correct_index": 1,
+     "rationale": "Flushing removes sediment and debris before it enters the supply hose and apparatus pump.",
+     "difficulty": 2,
+     "bloom_level": "apply",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff1-cit-04",
+     "quarantined": false
+    }
+   }
+  ],
+  "checks": [
+   {
+    "registryId": "orig:FF1-K01",
+    "sourceId": "FF1-K01",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/interactive_checks.json",
+    "item": {
+     "id": "FF1-K01",
+     "title": "FF-I Check 1 — Gross Decontamination (IFSTA 8th Ed. Ch. 6 & Ch. 15)",
+     "question": "You just exited an interior residential fire with heavy soot coating your coat, helmet, and hood. What is the correct first step during field reduction of contaminants?",
+     "options": [
+      "A. Immediately remove your SCBA facepiece to breathe easier, then brush dry soot off",
+      "B. Remain on SCBA air while wet-rinsing and gently brushing contaminants away in the decon corridor",
+      "C. Toss contaminated turnout gear straight inside the apparatus cab for drying",
+      "D. Wait until the next shift inspection to address surface particulates"
+     ],
+     "correct_key": "B",
+     "rationale": "Remaining on SCBA air protects your airway while particulates are disturbed during wet rinsing and brushing (IFSTA 8th Ed. FF-I Ch. 6 & Ch. 15; underlying JPR: NFPA 1010, 2024 §6.1.2 — PRIMARY-READ).",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-K02",
+    "sourceId": "FF1-K02",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/interactive_checks.json",
+    "item": {
+     "id": "FF1-K02",
+     "title": "FF-I Check 2 — Mayday / LUNAR Priority (IFSTA 8th Ed. Ch. 3)",
+     "question": "While searching Division 2 on Side C in zero visibility, your partner falls through weakened floor decking into the floor below. What should you do immediately?",
+     "options": [
+      "A. Jump down into the hole immediately without notifying anyone",
+      "B. Silence both PASS devices and finish the room search before calling Command",
+      "C. Transmit an immediate Mayday with LUNAR details, keep your partner located by voice/light, and coordinate with Command/RIT",
+      "D. Exit the building silently to locate a longer ladder"
+     ],
+     "correct_key": "C",
+     "rationale": "Immediate Mayday declaration using LUNAR alerts Command and activates RIT while air margins remain (IFSTA 8th Ed. FF-I Ch. 3; underlying JPR: NFPA 1010, 2024 §6.2.3 — PRIMARY-READ).",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-K03",
+    "sourceId": "FF1-K03",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/interactive_checks.json",
+    "item": {
+     "id": "FF1-K03",
+     "title": "FF-I Check 3 — Ground Ladder Roof Placement (IFSTA 8th Ed. Ch. 9)",
+     "question": "You are raising a 24-foot extension ladder on Side B to provide roof access for vertical ventilation. How far should the ladder tip extend above the roofline?",
+     "options": [
+      "A. Flush with the gutter edge",
+      "B. 1 to 2 rungs below the roofline",
+      "C. 3 to 5 rungs above the roofline",
+      "D. 10 feet above the roofline"
+     ],
+     "correct_key": "C",
+     "rationale": "Extending 3 to 5 rungs above the roofline provides a secure handhold transitioning onto and off the roof (IFSTA 8th Ed. FF-I Ch. 9; underlying JPR: NFPA 1010, 2024 §6.3.6 — PACKAGE-ASSERTED).",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-K04",
+    "sourceId": "FF1-K04",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/interactive_checks.json",
+    "item": {
+     "id": "FF1-K04",
+     "title": "FF-I Check 4 — Coordinated Ventilation (IFSTA 8th Ed. Ch. 5 & Ch. 12)",
+     "question": "A single-story wood-frame home shows thick, dark, pulsing smoke from tight eaves on Side A. No attack line is charged yet. Should you break the front picture window immediately?",
+     "options": [
+      "A. Yes — immediate glass removal always lowers heat fastest",
+      "B. No — uncoordinated ventilation introduces fresh oxygen into a ventilation-limited fire and risks flashover or backdraft",
+      "C. Yes — open both Side A and Side C doors before pulling hose",
+      "D. No — leave the fire to self-extinguish indefinitely"
+     ],
+     "correct_key": "B",
+     "rationale": "Ventilation must be coordinated with water application; adding air before suppression accelerates rapid fire development (IFSTA 8th Ed. FF-I Ch. 5 & Ch. 12; underlying JPR: NFPA 1010, 2024 §6.3.11 — PACKAGE-ASSERTED).",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-K05",
+    "sourceId": "FF1-K05",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/interactive_checks.json",
+    "item": {
+     "id": "FF1-K05",
+     "title": "FF-I Check 5 — Air Monitoring Alarm Response (IFSTA 8th Ed. Ch. 14)",
+     "question": "During overhaul on Side D, your 4-gas air monitor sounds a high-level carbon monoxide alarm. What is the required Firefighter I action?",
+     "options": [
+      "A. Press silence and continue opening drywall without respiratory protection",
+      "B. Take the monitor outside, turn it off, and finish overhaul",
+      "C. Keep SCBA in place, exit the hazardous area, alert Command, and take action to mitigate the hazard",
+      "D. Assume the sensor is faulty because visible flames are gone"
+     ],
+     "correct_key": "C",
+     "rationale": "Air-monitoring alarms signal potentially lethal atmospheres; maintain SCBA, exit, and report to Command (IFSTA 8th Ed. FF-I Ch. 14; underlying JPR: NFPA 1010, 2024 §6.3.21 — PRIMARY-READ).",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "s11a:ff1-kc-01",
+    "sourceId": "ff1-kc-01",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "check_id": "ff1-kc-01",
+     "lesson_id": "ff1-les-01",
+     "domain_id": "ff1-dom-01",
+     "format": "single_select",
+     "prompt": "Under IFSTA Essentials 8th Edition air management principles, when should a crew begin exiting an IDLH environment?",
+     "options": [
+      "Only after the cylinder reaches 0 psi",
+      "Before the EOSTI low-air alarm activates, leaving reserve air for unexpected egress delays",
+      "Only when visibility hits zero",
+      "After completing overhaul"
+     ],
+     "correct_index": 1,
+     "rationale": "Proactive air management requires exiting prior to EOSTI activation so reserve air remains available for emergencies.",
+     "difficulty": 2,
+     "citation_id": "ff1-cit-01"
+    }
+   },
+   {
+    "registryId": "s11a:ff1-kc-02",
+    "sourceId": "ff1-kc-02",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "check_id": "ff1-kc-02",
+     "lesson_id": "ff1-les-01",
+     "domain_id": "ff1-dom-02",
+     "format": "applied_field",
+     "prompt": "What occurs when a firefighter vents a window on Side C (Back) of a ventilation-limited room fire before water is ready?",
+     "options": [
+      "The fire immediately goes out",
+      "Fresh oxygen enters and accelerates heat release along a newly created flow path",
+      "Smoke temperature drops permanently to ambient",
+      "Structural integrity increases"
+     ],
+     "correct_index": 1,
+     "rationale": "Uncoordinated ventilation feeds oxygen to a fuel-rich, ventilation-limited fire and can trigger rapid flashover.",
+     "difficulty": 3,
+     "citation_id": "ff1-cit-02"
+    }
+   },
+   {
+    "registryId": "s11a:ff1-kc-03",
+    "sourceId": "ff1-kc-03",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "check_id": "ff1-kc-03",
+     "lesson_id": "ff1-les-01",
+     "domain_id": "ff1-dom-03",
+     "format": "side_orientation",
+     "prompt": "Approaching a house facing North Street, you place a rescue ladder at the bedroom window on the left exterior wall. Which side is this?",
+     "options": [
+      "Side A (Front)",
+      "Side B (Left)",
+      "Side C (Back)",
+      "Side D (Right)"
+     ],
+     "correct_index": 1,
+     "rationale": "Side A is Front (address side), Side B is Left, Side C is Back, and Side D is Right.",
+     "difficulty": 1,
+     "citation_id": "ff1-cit-03"
+    }
+   },
+   {
+    "registryId": "s11a:ff1-kc-04",
+    "sourceId": "ff1-kc-04",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "check_id": "ff1-kc-04",
+     "lesson_id": "ff1-les-01",
+     "domain_id": "ff1-dom-04",
+     "format": "sequence_priority",
+     "prompt": "What is the standard target climbing angle for a positioned ground ladder?",
+     "options": [
+      "45 degrees",
+      "60 degrees",
+      "75 degrees",
+      "88 degrees"
+     ],
+     "correct_index": 2,
+     "rationale": "A 75-degree climbing angle provides optimal structural strength and climber stability, achieved with the butt roughly 1/4 of working length from the wall.",
+     "difficulty": 2,
+     "citation_id": "ff1-cit-04"
+    }
+   },
+   {
+    "registryId": "s11a:ff1-kc-05",
+    "sourceId": "ff1-kc-05",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "check_id": "ff1-kc-05",
+     "lesson_id": "ff1-les-01",
+     "domain_id": "ff1-dom-01",
+     "format": "boundary_check",
+     "prompt": "Which curriculum basis governs The Prevention Desk Firefighter I track?",
+     "options": [
+      "2021 ICC IFC primary basis",
+      "IFSTA Essentials of Fire Fighting, 8th Edition primary basis with NFPA 1010 (2024) underlying JPR only",
+      "NFPA 1030 Fire Inspector basis",
+      "NREMT medical blueprint"
+     ],
+     "correct_index": 1,
+     "rationale": "FF-I uses IFSTA Essentials 8th Edition as primary curriculum basis, referencing NFPA 1010 (2024) strictly for underlying JPR alignment.",
+     "difficulty": 2,
+     "citation_id": "ff1-cit-01"
+    }
+   }
+  ],
+  "flashcards": [
+   {
+    "registryId": "orig:FF1-FC01",
+    "sourceId": "FF1-FC01",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC01",
+     "front": "IFSTA 8th Ed. FF-I Ch. 1",
+     "back": "Introduction to the Fire Service and Firefighter Safety (underlying JPR: NFPA 1010 §6.1.1).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 1",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC02",
+    "sourceId": "FF1-FC02",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC02",
+     "front": "IFSTA 8th Ed. FF-I Ch. 2",
+     "back": "Operational Scene Safety and Management (seat belts, roadway, Side A–D, lighting).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 2",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC03",
+    "sourceId": "FF1-FC03",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC03",
+     "front": "IFSTA 8th Ed. FF-I Ch. 3",
+     "back": "Communications (radios, technology, Mayday/LUNAR; JPR: NFPA 1010 §§6.2.1–6.2.3).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 3",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC04",
+    "sourceId": "FF1-FC04",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC04",
+     "front": "IFSTA 8th Ed. FF-I Ch. 4",
+     "back": "Building Construction (Types I–V, trusses, collapse indicators).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 4",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC05",
+    "sourceId": "FF1-FC05",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC05",
+     "front": "IFSTA 8th Ed. FF-I Ch. 5",
+     "back": "Fire Dynamics (tetrahedron, heat transfer, flow paths, flashover).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 5",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC06",
+    "sourceId": "FF1-FC06",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC06",
+     "front": "IFSTA 8th Ed. FF-I Ch. 6",
+     "back": "Firefighter Personal Protective Equipment (turnout layers, SCBA, gross decon).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 6",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC07",
+    "sourceId": "FF1-FC07",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC07",
+     "front": "IFSTA 8th Ed. FF-I Ch. 7",
+     "back": "Portable Fire Extinguishers (Classes A–K, PASS).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 7",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC08",
+    "sourceId": "FF1-FC08",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC08",
+     "front": "IFSTA 8th Ed. FF-I Ch. 8",
+     "back": "Ropes and Knots (life safety vs. utility rope, hoisting knots).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 8",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC09",
+    "sourceId": "FF1-FC09",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC09",
+     "front": "IFSTA 8th Ed. FF-I Ch. 9",
+     "back": "Ground Ladders (4:1 rule, window/roof tips, 10 ft electrical clearance).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 9",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC10",
+    "sourceId": "FF1-FC10",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC10",
+     "front": "IFSTA 8th Ed. FF-I Ch. 10",
+     "back": "Forcible Entry (try before you pry, the irons, door control).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 10",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC11",
+    "sourceId": "FF1-FC11",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC11",
+     "front": "IFSTA 8th Ed. FF-I Ch. 11",
+     "back": "Structural Search and Rescue (2-FF teams, heat checks, primary/secondary).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 11",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC12",
+    "sourceId": "FF1-FC12",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC12",
+     "front": "IFSTA 8th Ed. FF-I Ch. 12",
+     "back": "Tactical Ventilation (coordinated horizontal and vertical ventilation).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 12",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC13",
+    "sourceId": "FF1-FC13",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC13",
+     "front": "IFSTA 8th Ed. FF-I Ch. 13",
+     "back": "Fire Hose, Hose Operations, and Hose Streams (consolidated in 8th Ed.).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 13",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC14",
+    "sourceId": "FF1-FC14",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC14",
+     "front": "IFSTA 8th Ed. FF-I Ch. 14",
+     "back": "Fire Suppression (attack methods, utilities, wildland LCES, air monitoring).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 14",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC15",
+    "sourceId": "FF1-FC15",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC15",
+     "front": "IFSTA 8th Ed. FF-I Ch. 15",
+     "back": "Overhaul, Property Conservation, and Scene Preservation (+ decon review).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 15",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC16",
+    "sourceId": "FF1-FC16",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC16",
+     "front": "IFSTA 8th Ed. FF-I Ch. 16",
+     "back": "First Aid Provider (standard precautions, CPR/AED, bleeding, shock, burns).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 16",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC17",
+    "sourceId": "FF1-FC17",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC17",
+     "front": "Unity of Command",
+     "back": "Every firefighter reports to one direct supervisor to prevent conflicting orders.",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 1",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC18",
+    "sourceId": "FF1-FC18",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC18",
+     "front": "Span of Control",
+     "back": "Number of subordinates one supervisor can manage effectively (3–7; 5 optimal).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 1",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC19",
+    "sourceId": "FF1-FC19",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC19",
+     "front": "Behavioral Health Support",
+     "back": "Recognize signs of emotional distress and connect crews to peer support / EAP.",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 1 (JPR: NFPA 1010 A.6.1.1)",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC20",
+    "sourceId": "FF1-FC20",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC20",
+     "front": "Side A / B / C / D Convention",
+     "back": "A = Front (address side), B = Left, C = Back (rear), D = Right (clockwise).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 2",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC21",
+    "sourceId": "FF1-FC21",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC21",
+     "front": "Three Points of Contact",
+     "back": "Maintain two hands/one foot or two feet/one hand when mounting/dismounting apparatus.",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 2",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC22",
+    "sourceId": "FF1-FC22",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC22",
+     "front": "LUNAR Mayday Acronym",
+     "back": "Location, Unit, Name/Assignment, Air & Assistance, Resources needed.",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 3",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC23",
+    "sourceId": "FF1-FC23",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC23",
+     "front": "PASS Manual Activation",
+     "back": "Trigger manual beacon on Mayday so RIT can locate you acoustically in zero visibility.",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 3 (JPR: NFPA 1010 §6.2.3)",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC24",
+    "sourceId": "FF1-FC24",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC24",
+     "front": "Evacuation Signal",
+     "back": "Standardized audible signal (typically 3 short air horn blasts repeated) + radio order.",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 3",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC25",
+    "sourceId": "FF1-FC25",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC25",
+     "front": "Type I Construction",
+     "back": "Fire-resistive (protected steel/concrete); holds heat and smoke heavily.",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 4",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC26",
+    "sourceId": "FF1-FC26",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC26",
+     "front": "Type II Construction",
+     "back": "Noncombustible (unprotected steel/concrete); weakens fast at ~1,000°F–1,100°F.",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 4",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC27",
+    "sourceId": "FF1-FC27",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC27",
+     "front": "Type III Construction",
+     "back": "Ordinary (masonry exterior walls, wood-frame interior); check concealed voids.",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 4",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC28",
+    "sourceId": "FF1-FC28",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC28",
+     "front": "Type IV Construction",
+     "back": "Heavy timber (large solid/laminated wood); chars slowly before losing section.",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 4",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC29",
+    "sourceId": "FF1-FC29",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC29",
+     "front": "Type V Construction",
+     "back": "Wood frame; beware rapid failure of lightweight engineered trusses.",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 4",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC30",
+    "sourceId": "FF1-FC30",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC30",
+     "front": "Fire Tetrahedron",
+     "back": "Fuel, oxygen, heat, and uninhibited chemical chain reaction.",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 5",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC31",
+    "sourceId": "FF1-FC31",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC31",
+     "front": "Neutral Plane",
+     "back": "Boundary separating outflowing hot smoke/gases from inflowing cooler air.",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 5",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC32",
+    "sourceId": "FF1-FC32",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC32",
+     "front": "Flow Path",
+     "back": "Volume between fresh-air inlet and exhaust outlet; avoid operating directly inside exhaust.",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 5",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC33",
+    "sourceId": "FF1-FC33",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC33",
+     "front": "Flashover Warning Signs",
+     "back": "Rollover flames in upper smoke layer, turbulent smoke, intense banking heat.",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 5",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC34",
+    "sourceId": "FF1-FC34",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC34",
+     "front": "Turnout Gear Layers",
+     "back": "Outer shell (flame/abrasion), moisture barrier (liquids/steam), thermal liner (insulation).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 6",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC35",
+    "sourceId": "FF1-FC35",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC35",
+     "front": "Gross Decon Sequence",
+     "back": "Stay on SCBA air, wet rinse & gentle brush, doff/bag gear, wipe skin, shower within 1 hr.",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 6 & Ch. 15",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC36",
+    "sourceId": "FF1-FC36",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC36",
+     "front": "SCBA Pre-Entry Minimum",
+     "back": "At least 90% of rated cylinder pressure (or stricter AHJ SOP).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 6",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC37",
+    "sourceId": "FF1-FC37",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC37",
+     "front": "Extinguisher Classes",
+     "back": "A: ordinary; B: liquids/gases; C: energized electrical; D: metals; K: cooking oils/fats.",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 7",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC38",
+    "sourceId": "FF1-FC38",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC38",
+     "front": "PASS Extinguisher Steps",
+     "back": "Pull pin, Aim at base, Squeeze handle, Sweep side to side.",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 7",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC39",
+    "sourceId": "FF1-FC39",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC39",
+     "front": "Life Safety vs. Utility Rope",
+     "back": "Life safety supports people only; utility rope hoists tools and stabilizes equipment.",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 8",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC40",
+    "sourceId": "FF1-FC40",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC40",
+     "front": "Becket Bend (Sheet Bend)",
+     "back": "Knot used to join two ropes of unequal diameter.",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 8",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC41",
+    "sourceId": "FF1-FC41",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC41",
+     "front": "Ladder Angle (4:1 Rule)",
+     "back": "Butt distance = 1/4 working length (~75-degree climbing angle).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 9",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC42",
+    "sourceId": "FF1-FC42",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC42",
+     "front": "Ladder Roof Extension",
+     "back": "Extend 3 to 5 rungs above roofline for safe transition handhold.",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 9",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC43",
+    "sourceId": "FF1-FC43",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC43",
+     "front": "Try Before You Pry",
+     "back": "Verify whether a door is locked before forcing hardware.",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 10",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC44",
+    "sourceId": "FF1-FC44",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC44",
+     "front": "The Irons",
+     "back": "Flat-head axe paired with a Halligan bar.",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 10",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC45",
+    "sourceId": "FF1-FC45",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC45",
+     "front": "Door Control",
+     "back": "Closing doors behind search/entry crews slows oxygen intake and smoke spread.",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 11",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC46",
+    "sourceId": "FF1-FC46",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC46",
+     "front": "Vertical Vent Steps",
+     "back": "Two ladders if feasible, sound roof, cut >= 4x4 ft upwind, pull ceiling below.",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 12",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC47",
+    "sourceId": "FF1-FC47",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC47",
+     "front": "Hydrant Operation",
+     "back": "Flush first, open fully (seals drain valve), close slowly (prevents water hammer).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 13",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC48",
+    "sourceId": "FF1-FC48",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC48",
+     "front": "Direct vs. Indirect Attack",
+     "back": "Direct cools fire seat; indirect uses steam in upper gas layer (never over unrescued victims).",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 14",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC49",
+    "sourceId": "FF1-FC49",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC49",
+     "front": "Air Monitoring",
+     "back": "Bump-check in fresh air; sample high/mid/low; retreat and report on high/low alarms.",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 14 (JPR: NFPA 1010 §6.3.21)",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-FC50",
+    "sourceId": "FF1-FC50",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/flashcards_50.json",
+    "item": {
+     "id": "FF1-FC50",
+     "front": "Tourniquet Time Rule",
+     "back": "Always document exact time a tourniquet was applied for receiving medical care.",
+     "citation": "IFSTA 8th Ed. FF-I Ch. 16",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "s11a:ff1-fc-001",
+    "sourceId": "ff1-fc-001",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "card_id": "ff1-fc-001",
+     "domain_id": "ff1-dom-01",
+     "front": "IFSTA Essentials 8th Air Management",
+     "back": "Monitor air continuously and exit IDLH BEFORE EOSTI activates so reserve air remains for egress emergencies.",
+     "field_cue": "Check gauge at entry, midpoint, and task change.",
+     "difficulty": 2,
+     "citation_id": "ff1-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:ff1-fc-002",
+    "sourceId": "ff1-fc-002",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "card_id": "ff1-fc-002",
+     "domain_id": "ff1-dom-02",
+     "front": "Ground Ladder Climbing Angle",
+     "back": "75 degrees — butt placed at approximately 1/4 of the working length from the structure.",
+     "field_cue": "Stand toes against butt, arms straight out touching rung.",
+     "difficulty": 2,
+     "citation_id": "ff1-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:ff1-fc-003",
+    "sourceId": "ff1-fc-003",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "card_id": "ff1-fc-003",
+     "domain_id": "ff1-dom-03",
+     "front": "Roof Ladder Extension",
+     "back": "Extend 3 to 5 rungs above the roof edge for visibility and safe mounting [UNVERIFIED].",
+     "field_cue": "Also check overhead power lines before raising.",
+     "difficulty": 2,
+     "citation_id": "ff1-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:ff1-fc-004",
+    "sourceId": "ff1-fc-004",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "card_id": "ff1-fc-004",
+     "domain_id": "ff1-dom-04",
+     "front": "Ventilation-Limited Fire",
+     "back": "Fire limited by available oxygen; opening a vent without suppression rapidly increases heat release.",
+     "field_cue": "Coordinate every vent cut with the attack crew.",
+     "difficulty": 3,
+     "citation_id": "ff1-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:ff1-fc-005",
+    "sourceId": "ff1-fc-005",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "card_id": "ff1-fc-005",
+     "domain_id": "ff1-dom-01",
+     "front": "Flow Path Control",
+     "back": "Door control restricts fresh intake air and keeps heat/smoke from sweeping over advancing crews.",
+     "field_cue": "Assign a firefighter to control the entry door.",
+     "difficulty": 3,
+     "citation_id": "ff1-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:ff1-fc-006",
+    "sourceId": "ff1-fc-006",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "card_id": "ff1-fc-006",
+     "domain_id": "ff1-dom-02",
+     "front": "VEIS Sequence",
+     "back": "Vent window -> Enter -> Isolate interior door -> Search room.",
+     "field_cue": "Isolating the door immediately protects the search area.",
+     "difficulty": 3,
+     "citation_id": "ff1-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:ff1-fc-007",
+    "sourceId": "ff1-fc-007",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "card_id": "ff1-fc-007",
+     "domain_id": "ff1-dom-03",
+     "front": "Transitional Attack Stream",
+     "back": "Steep straight/solid stream off the ceiling from exterior to rapidly cool interior gases without entraining air.",
+     "field_cue": "Follow quickly with interior push to finish seat of fire.",
+     "difficulty": 3,
+     "citation_id": "ff1-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:ff1-fc-008",
+    "sourceId": "ff1-fc-008",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "card_id": "ff1-fc-008",
+     "domain_id": "ff1-dom-04",
+     "front": "Gross Field Decon",
+     "back": "Brush and rinse soot off gear with soap/water on scene while still wearing SCBA.",
+     "field_cue": "Bag gear outside the cab to reduce carcinogen exposure.",
+     "difficulty": 2,
+     "citation_id": "ff1-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:ff1-fc-009",
+    "sourceId": "ff1-fc-009",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "card_id": "ff1-fc-009",
+     "domain_id": "ff1-dom-01",
+     "front": "Overhaul Respiratory Rule",
+     "back": "Maintain full SCBA until gas monitoring confirms safe CO and HCN levels.",
+     "field_cue": "Invisible gases persist after visible flame disappears.",
+     "difficulty": 2,
+     "citation_id": "ff1-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:ff1-fc-010",
+    "sourceId": "ff1-fc-010",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "card_id": "ff1-fc-010",
+     "domain_id": "ff1-dom-02",
+     "front": "Higbee Cut Alignment",
+     "back": "Turn hose coupling counterclockwise until threads click, then tighten clockwise.",
+     "field_cue": "Prevents cross-threading under dark/gloved conditions.",
+     "difficulty": 1,
+     "citation_id": "ff1-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   },
+   {
+    "registryId": "s11a:ff1-fc-011",
+    "sourceId": "ff1-fc-011",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "card_id": "ff1-fc-011",
+     "domain_id": "ff1-dom-03",
+     "front": "Fire Classes A–K",
+     "back": "A: ordinary combustibles; B: flammable liquids/gases; C: energized electrical; D: combustible metals; K: cooking oils/fats.",
+     "field_cue": "De-energizing Class C reverts it to A/B.",
+     "difficulty": 1,
+     "citation_id": "ff1-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   },
+   {
+    "registryId": "s11a:ff1-fc-012",
+    "sourceId": "ff1-fc-012",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "card_id": "ff1-fc-012",
+     "domain_id": "ff1-dom-04",
+     "front": "PASS Extinguisher Acronym",
+     "back": "Pull pin, Aim at base, Squeeze handle, Sweep side to side.",
+     "field_cue": "Always keep an exit at your back.",
+     "difficulty": 1,
+     "citation_id": "ff1-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   },
+   {
+    "registryId": "s11a:ff1-fc-013",
+    "sourceId": "ff1-fc-013",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "card_id": "ff1-fc-013",
+     "domain_id": "ff1-dom-01",
+     "front": "Flashover Indicators",
+     "back": "Rollover across ceiling, lowering dark smoke layer, intense radiant heat, rapid temperature spike.",
+     "field_cue": "Cool overhead gases immediately or retreat behind door.",
+     "difficulty": 3,
+     "citation_id": "ff1-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:ff1-fc-014",
+    "sourceId": "ff1-fc-014",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "card_id": "ff1-fc-014",
+     "domain_id": "ff1-dom-02",
+     "front": "Lightweight Wood Truss Hazard",
+     "back": "Thin gusset plates fail rapidly under fire load, causing sudden roof/floor collapse with little warning.",
+     "field_cue": "Sound floors and monitor burn time continuously.",
+     "difficulty": 3,
+     "citation_id": "ff1-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:ff1-fc-015",
+    "sourceId": "ff1-fc-015",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "card_id": "ff1-fc-015",
+     "domain_id": "ff1-dom-03",
+     "front": "Fireground Radio Side Orientation (A–D)",
+     "back": "Side A = Front, Side B = Left, Side C = Back, Side D = Right.",
+     "field_cue": "Standardizes radio location reports and Maydays.",
+     "difficulty": 1,
+     "citation_id": "ff1-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   }
+  ],
+  "scenarios": [
+   {
+    "registryId": "orig:FF1-SC01",
+    "sourceId": "FF1-SC01",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/scenarios_10.json",
+    "item": {
+     "id": "FF1-SC01",
+     "title": "FF-I Scenario 01 — Forcible Entry & Door Control (IFSTA 8th Ch. 10)",
+     "location": "Side A (Front)",
+     "situation": "Engine 1 arrives on Side A (Front) with heavy dark smoke pulsing from locked front doorway cracks and a charged attack line staged.",
+     "action": "Confirm door is locked ('try before you pry'), force inward with the irons, control door behind entry team, bleed nozzle, and report to Command.",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-SC02",
+    "sourceId": "FF1-SC02",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/scenarios_10.json",
+    "item": {
+     "id": "FF1-SC02",
+     "title": "FF-I Scenario 02 — Ground Ladder Rescue (IFSTA 8th Ch. 9)",
+     "location": "Side B (Left)",
+     "situation": "A conscious adult appears at a Division 2 bedroom window on Side B (Left). Overhead energized wires run 15 feet away.",
+     "action": "Verify >=10 ft electrical clearance, raise extension ladder at ~75 degrees (4:1 rule) with tip even with/just below windowsill, tie halyard, assist occupant down safely.",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-SC03",
+    "sourceId": "FF1-SC03",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/scenarios_10.json",
+    "item": {
+     "id": "FF1-SC03",
+     "title": "FF-I Scenario 03 — Primary Search (IFSTA 8th Ch. 11)",
+     "location": "Side C (Back)",
+     "situation": "Two-firefighter crew assigned primary search through Side C (Back) rear entry into zero-visibility first-floor apartment.",
+     "action": "Stay connected to line/rope/wall, close entry door behind crew, test interior doors with back of hand, sweep with tool reach, report 'All clear' only after full check.",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-SC04",
+    "sourceId": "FF1-SC04",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/scenarios_10.json",
+    "item": {
+     "id": "FF1-SC04",
+     "title": "FF-I Scenario 04 — Mayday in Zero Visibility (IFSTA 8th Ch. 3)",
+     "location": "Side C (Back), Div 2",
+     "situation": "Low-air alarm activates while backing out of Division 2 on Side C (Back) and ceiling debris blocks the hallway exit.",
+     "action": "Transmit immediate Mayday with LUNAR details, activate manual PASS alarm, stay low, regulate breathing, and locate nearby wall/window refuge.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-SC05",
+    "sourceId": "FF1-SC05",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/scenarios_10.json",
+    "item": {
+     "id": "FF1-SC05",
+     "title": "FF-I Scenario 05 — Coordinated Vertical Ventilation (IFSTA 8th Ch. 12)",
+     "location": "Side D (Right) Roofline",
+     "situation": "Interior knockdown is underway on a single-story flat commercial roof; Command orders vertical ventilation from Side D (Right).",
+     "action": "Place primary access ladder extending 3–5 rungs above roofline plus opposite-side escape ladder, sound roof ahead of each step, cut >=4x4 ft upwind, pull ceiling below.",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-SC06",
+    "sourceId": "FF1-SC06",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/scenarios_10.json",
+    "item": {
+     "id": "FF1-SC06",
+     "title": "FF-I Scenario 06 — Forward-Lay Hydrant Supply (IFSTA 8th Ch. 13)",
+     "location": "Side A (Front) Corner",
+     "situation": "Tasked with establishing water supply from Side A (Front) corner hydrant to Engine 1.",
+     "action": "Stay clear of active roadway, remove cap, flush briefly, attach gasketed supply line, open hydrant fully to seal drain valve, close slowly when ordered.",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-SC07",
+    "sourceId": "FF1-SC07",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/scenarios_10.json",
+    "item": {
+     "id": "FF1-SC07",
+     "title": "FF-I Scenario 07 — Incipient Grease Fire (IFSTA 8th Ch. 7)",
+     "location": "Side B (Left) Kitchen",
+     "situation": "Small incipient fire inside a commercial deep fryer near Side B (Left).",
+     "action": "Keep clear exit behind you, use Class K wet chemical extinguisher (never water) with PASS steps, shut fuel/power if safe, monitor for re-ignition.",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-SC08",
+    "sourceId": "FF1-SC08",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/scenarios_10.json",
+    "item": {
+     "id": "FF1-SC08",
+     "title": "FF-I Scenario 08 — Overhaul & Air Monitor Alarm (IFSTA 8th Ch. 14–15)",
+     "location": "Side D (Right) Garage",
+     "situation": "During overhaul on Side D (Right), 4-gas monitor alarms high CO and two unusual burn patterns appear near cardboard boxes.",
+     "action": "Keep SCBA on, avoid disturbing burn patterns to preserve evidence, exit garage with partner, alert Command of both CO alarm and suspicious patterns.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF1-SC09",
+    "sourceId": "FF1-SC09",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/scenarios_10.json",
+    "item": {
+     "id": "FF1-SC09",
+     "title": "FF-I Scenario 09 — Natural Gas & Electric Control (IFSTA 8th Ch. 14)",
+     "location": "Side B (Left) Meter Bank",
+     "situation": "Command orders utility shutoff at exterior Side B (Left) disconnect and gas meter after main fire control.",
+     "action": "Avoid standing water at main electrical disconnect; turn gas meter valve 1/4 turn perpendicular to pipe, tag shut, never turn gas back on.",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF1-SC10",
+    "sourceId": "FF1-SC10",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff1",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff1/original/scenarios_10.json",
+    "item": {
+     "id": "FF1-SC10",
+     "title": "FF-I Scenario 10 — Gross Decon & First Aid Handoff (IFSTA 8th Ch. 6, 15, 16)",
+     "location": "Side A (Front) Rehab / Decon",
+     "situation": "Crew exits smoky structure on Side A (Front) with heavy soot; a bystander presents minor forearm bleeding from broken glass.",
+     "action": "Crew stays on SCBA air for wet-rinse gross decon and bags gear; don clean gloves/standard precautions to control bleeding with direct pressure and dressing.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "s11a:ff1-sc-01",
+    "sourceId": "ff1-sc-01",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "scenario_id": "ff1-sc-01",
+     "domain_id": "ff1-dom-01",
+     "title": "Ventilation-Limited Ranch House Fire — Flow Path Trap",
+     "setting": "Single-story residential ranch, heavy dark pressurized smoke from eaves",
+     "side_layout": {
+      "side_a_front": "Front entry door closed, living room window pulsing dark smoke",
+      "side_b_left": "Bedroom windows closed",
+      "side_c_back": "Sliding glass patio door",
+      "side_d_right": "Attached garage"
+     },
+     "situation_brief": "Engine 1 is stretching a 1-3/4 inch attack line to Side A (Front) but has not yet charged the hose. A truck firefighter arrives at Side C (Back) ready to smash the sliding patio door.",
+     "decision_prompt": "What is the correct tactical coordination action under IFSTA Essentials 8th fire dynamics?",
+     "options": [
+      "Smash the Side C glass immediately to clear smoke",
+      "Hold Side C ventilation until Engine 1 has a charged line ready and Command coordinates ventilation with water application",
+      "Prop open Side A door before hose is charged",
+      "Vent Side D garage first without notifying Command"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Premature ventilation on Side C feeds oxygen to a ventilation-limited fire before suppression water is available.",
+     "debrief_rationale": "Ventilation must be tightly coordinated with fire attack so fresh oxygen does not drive rapid fire growth into uncharged crews.",
+     "difficulty": 3,
+     "citation_id": "ff1-cit-01"
+    }
+   },
+   {
+    "registryId": "s11a:ff1-sc-02",
+    "sourceId": "ff1-sc-02",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "scenario_id": "ff1-sc-02",
+     "domain_id": "ff1-dom-02",
+     "title": "Bedroom VEIS Rescue on Side B",
+     "setting": "Two-story wood-frame residence, heavy fire showing from Side A first-floor living room",
+     "side_layout": {
+      "side_a_front": "Heavy fire from first-floor living room window",
+      "side_b_left": "Second-floor bedroom window with reported child inside",
+      "side_c_back": "Kitchen window venting smoke",
+      "side_d_right": "Driveway exposure"
+     },
+     "situation_brief": "You raise a 24-foot extension ladder to the second-floor bedroom window on Side B (Left), sweep the sill, and enter under moderate heat and banking smoke.",
+     "decision_prompt": "What is your immediate priority after entering the bedroom window?",
+     "options": [
+      "Open the hallway door to look for the attack crew",
+      "Locate and close the interior bedroom door to isolate the room from the stairwell flow path, then search systematically",
+      "Wait at the window until the first-floor fire is out",
+      "Remove your helmet to fit under the bed"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "An open hallway door allows superheated gases from the Side A fire to rush directly toward the open Side B vent window.",
+     "debrief_rationale": "Isolation is the critical safety barrier in VEIS; closing the bedroom door stops the flow path while you complete the rescue search.",
+     "difficulty": 4,
+     "citation_id": "ff1-cit-02"
+    }
+   },
+   {
+    "registryId": "s11a:ff1-sc-03",
+    "sourceId": "ff1-sc-03",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "scenario_id": "ff1-sc-03",
+     "domain_id": "ff1-dom-03",
+     "title": "Low-Air Margin During Interior Primary Search",
+     "setting": "Zero-visibility basement search in a commercial strip unit",
+     "side_layout": {
+      "side_a_front": "Interior stairwell descending from front lobby",
+      "side_b_left": "Partitioned office rooms",
+      "side_c_back": "Blocked exterior bulkhead",
+      "side_d_right": "Mechanical corridor"
+     },
+     "situation_brief": "Working 80 feet down the Side B corridor in heavy smoke, your partner's HUD drops to half cylinder while your EOSTI has not yet sounded; the exit stair is back toward Side A.",
+     "decision_prompt": "Which air-management decision aligns with IFSTA Essentials 8th Edition?",
+     "options": [
+      "Continue searching until both EOSTI alarms sound",
+      "Monitor remaining air against exit distance, announce exit decision to Command, and withdraw together before reaching reserve air",
+      "Split up so the fuller firefighter keeps searching solo",
+      "Turn off the PASS device to save battery"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Waiting until EOSTI sounds deep inside a zero-visibility basement leaves insufficient margin for an entanglement or blocked turn.",
+     "debrief_rationale": "Crew integrity (never splitting) and proactive exit prior to EOSTI protect reserve air for unforeseen egress obstacles.",
+     "difficulty": 3,
+     "citation_id": "ff1-cit-03"
+    }
+   },
+   {
+    "registryId": "s11a:ff1-sc-04",
+    "sourceId": "ff1-sc-04",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff1/session11-unified/03_ff1.json",
+    "item": {
+     "scenario_id": "ff1-sc-04",
+     "domain_id": "ff1-dom-04",
+     "title": "Post-Suppression Overhaul and Carcinogen Control",
+     "setting": "Knockdown achieved on a residential kitchen/living room fire",
+     "side_layout": {
+      "side_a_front": "Front yard rehab and gross decon staging",
+      "side_b_left": "Exposed charred drywall wall",
+      "side_c_back": "Rear porch overhaul exit",
+      "side_d_right": "Intact bedroom wing"
+     },
+     "situation_brief": "Visible flames are out and smoke looks light. Several crew members prepare to remove SCBA facepieces to pull charred ceiling drywall on Side B and then board the engine cab in soot-covered gear.",
+     "decision_prompt": "What safety protocol must be enforced immediately?",
+     "options": [
+      "Allow facepieces off since flames are out",
+      "Keep SCBA on until gas monitoring clears CO/HCN, perform gross wet decon on Side A before doffing, and isolate contaminated PPE from apparatus cabs",
+      "Brush dry soot off inside the engine cab",
+      "Skip decon if turnout coats look dry"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Invisible CO/HCN during overhaul and off-gassing soot on PPE cause acute poisoning and long-term occupational cancer.",
+     "debrief_rationale": "IFSTA Essentials 8th mandates respiratory protection through monitored overhaul clearance and gross field decontamination prior to cab entry.",
+     "difficulty": 3,
+     "citation_id": "ff1-cit-04"
+    }
+   },
+   {
+    "registryId": "supp:FF1-SCEN-01",
+    "sourceId": "FF1-SCEN-01",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff1",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/ff1/realistic_tactical_scenarios_s1x.json",
+    "item": {
+     "scenario_id": "FF1-SCEN-01",
+     "title": "Two-Story Wood-Frame Kitchen Fire — Side A Entry & EOSTI Exit",
+     "module_refs": [
+      "ff1-M1",
+      "ff1-M2",
+      "ff1-M4"
+     ],
+     "side_layout": {
+      "A": "Front street porch & unlocked entry door",
+      "B": "Driveway wall with dark pulsing smoke at window 2B",
+      "C": "Fenced rear yard",
+      "D": "Narrow setback to exposure residence"
+     },
+     "critical_checkpoints": [
+      "Verify full SCBA seal, PASS arming, accountability tag, flaked/bled 1-3/4 in. line, and tight Side A door control before entry.",
+      "Recognize pulsing dark smoke at 2B as a ventilation-limited flow-path indicator—do NOT open Side A door wide before water is ready.",
+      "When partner's EOSTI activates on stairs, keep crew intact, notify Command, and exit together along the hoseline."
+     ],
+     "citations": [
+      {
+       "authority": "IFSTA",
+       "document": "Essentials of Fire Fighting",
+       "edition": "8th Ed.",
+       "section_ref": "Ch. 4, 5, 15, 16 [UNVERIFIED]",
+       "verification_status": "UNVERIFIED"
+      }
+     ]
+    }
+   },
+   {
+    "registryId": "supp:FF1-SCEN-02",
+    "sourceId": "FF1-SCEN-02",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff1",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/ff1/realistic_tactical_scenarios_s1x.json",
+    "item": {
+     "scenario_id": "FF1-SCEN-02",
+     "title": "Side C Second-Story Bedroom Ground Ladder Rescue & VEIS",
+     "module_refs": [
+      "ff1-M3"
+     ],
+     "side_layout": {
+      "A": "Front street with active attack line",
+      "B": "Utility meter wall",
+      "C": "Rear yard with trapped occupant at window 2C",
+      "D": "Garage wall"
+     },
+     "critical_checkpoints": [
+      "Scan overhead for power lines/eaves and check footing before raising a 24-ft extension ladder at ~75-degree angle.",
+      "Position ladder tip at or slightly below the Side C window sill for clean occupant transfer.",
+      "If entering for VEIS search, immediately close the interior bedroom door to isolate the room from hallway fire."
+     ],
+     "citations": [
+      {
+       "authority": "IFSTA",
+       "document": "Essentials of Fire Fighting",
+       "edition": "8th Ed.",
+       "section_ref": "Ch. 10, 12 [UNVERIFIED]",
+       "verification_status": "UNVERIFIED"
+      }
+     ]
+    }
+   },
+   {
+    "registryId": "supp:FF1-SCEN-03",
+    "sourceId": "FF1-SCEN-03",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff1",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/ff1/realistic_tactical_scenarios_s1x.json",
+    "item": {
+     "scenario_id": "FF1-SCEN-03",
+     "title": "Post-Knockdown Overhaul & Hidden Void Check",
+     "module_refs": [
+      "ff1-M4"
+     ],
+     "side_layout": {
+      "A": "Front living room",
+      "B": "Kitchen wall",
+      "C": "Rear utility porch",
+      "D": "Hallway bath"
+     },
+     "critical_checkpoints": [
+      "Maintain full SCBA respiratory protection during overhaul until multi-gas monitoring confirms safe CO/HCN/O2 levels.",
+      "Use TIC to detect hidden extension behind drywall and verify natural gas/electric shutoff.",
+      "Avoid disturbing unusual burn patterns near a suspect appliance and notify the company officer."
+     ],
+     "citations": [
+      {
+       "authority": "IFSTA",
+       "document": "Essentials of Fire Fighting",
+       "edition": "8th Ed.",
+       "section_ref": "Ch. 17 [UNVERIFIED]",
+       "verification_status": "UNVERIFIED"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

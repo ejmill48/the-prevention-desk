@@ -41,7 +41,10 @@ export default function WatchMeFirstPage() {
       <p className="lede" style={{ maxWidth: 680 }}>
         Every scenario family opens the same way: <b>watch an expert work it first, thinking out
         loud</b> — freezing at the decisions to ask what you would do next and what you are watching
-        for.
+        for. Once in each script the expert makes a recoverable error <b>and catches it, on the
+        face of the script</b>. Then the help fades, replay by replay, until the last run is the
+        family&apos;s own activity, unaided. Every script prints its source basis before the first
+        replay starts.
       </p>
       <Suspense fallback={<p className="lede">Hold on — checking your access…</p>}>
         <ReplayGate />

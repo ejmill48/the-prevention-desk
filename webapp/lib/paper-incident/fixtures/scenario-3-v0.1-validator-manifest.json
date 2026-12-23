@@ -1,8 +1,0 @@
-{
- "validatorVersion": "pi-validator-0.1 (2026-10-25)",
- "packageId": "pi-structure-003",
- "contentHash": "c58d8b40eb6b273616e89da9bc16ba04033048318cf2937b20d8bab1798065dd",
- "timestamp": "2026-11-05T00:33:37.145Z",
- "findings": [],
- "verdict": "CLEAN"
-}

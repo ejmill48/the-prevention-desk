@@ -4,7 +4,7 @@
  * to a browser that has not earned it (the getServerAccess seam). */
 
 export interface LabPart { id: string; name: string; x: number; y: number; /* nopin: a TEXT-DEFINED part (the ladder plate's fly stops, Nov 7, 2026) — taught from its text and tested in the name modes; never a tap target, because the plate draws nothing the pin could honestly point at. */ nopin?: boolean; seg: string; why: string; fn: string; apply?: { q: string; note: string } }
-export interface LabStep { id: string; name: string; why: string; art?: string }
+export interface LabStep { id: string; name: string; why: string }
 export interface LabCloser { q: string; o: string[]; a: number; n: string; app?: boolean; id?: string; domain?: string }
 export interface LabProvenance { authority: string; source: string; closers: string }
 export interface LabPack { id: string; kind: string; pathway: string; tier: string; title: string; pair: string; pairline: string; jobskillsline?: string; blurb: string; vb: string; art: string; segments: { id: string; name: string; box: string }[]; modes: string[]; domain: string; pass?: string; parts?: LabPart[]; steps?: LabStep[]; closer: LabCloser[]; provenance: LabProvenance }
@@ -632,9 +632,9 @@ export const LAB_MEMBER: LabSlice = {
    "title": "Anatomy Lab — The Heart: Name the Part",
    "pair": "SUBSTRATE",
    "pairline": "Builds the cardiovascular anatomy the EMT patient-assessment and CPR/AED work tests hands-on — names, jobs, and flow here; compressions, the AED, and patient care are proven on a manikin, with an evaluator.",
-   "blurb": "Fifteen parts, one loop: name the chambers, the four valves, and the great vessels — then trace which side carries oxygen-poor blood and which side carries it rich. The heart's left and right are shown in mirror, the way you face a patient.",
+   "blurb": "Fifteen parts, one loop: name the chambers, the four valves, and the great vessels — then trace which side carries oxygen-poor blood and which side carries it rich. Schematic teaching art, drawn for the Desk: the heart's left and right are shown in mirror, the way you face a patient.",
    "vb": "0 0 400 300",
-   "art": "<!-- PLATE OF RECORD: Anatomy Lab — The Heart: Name the Part, base (CD Tranche 2, Nov 14, 2026; QA G-1 cold read PASS, Nov 14, 2026). The flat schematic inset retires whole. Seated at /lab/scenes/heart-name-the-part.jpg (1920x1280 native), sha256 9db5031c…. The render seats byte-identical in its produced orientation — never flipped. The fifteen pins and the three segment boxes seat as ruled against the render (PLI rulings, Nov 14, 2026). --><image href=\"/lab/scenes/heart-name-the-part.jpg\" x=\"0\" y=\"0\" width=\"400\" height=\"300\" preserveAspectRatio=\"none\" />",
+   "art": "<path d=\"M200 58 V18\" stroke=\"#0D0E11\" stroke-width=\"10\"/><path d=\"M168 52 q-34 -26 -58 -6 q-14 12 -8 30\" fill=\"none\" stroke=\"#0D0E11\" stroke-width=\"9\"/><path d=\"M238 50 q26 -20 44 -8\" fill=\"none\" stroke=\"#2563EB\" stroke-width=\"8\"/><path d=\"M96 118 q-22 -4 -34 4 M96 140 q-22 2 -32 10\" stroke=\"#B3271E\" stroke-width=\"5\" fill=\"none\"/><path d=\"M200 52 C150 30 96 62 88 118 C80 172 118 224 158 256 L186 282 L214 256 C254 224 292 172 284 118 C276 62 250 30 200 52 Z\" fill=\"#F7E8E4\" stroke=\"#0D0E11\" stroke-width=\"3\"/><path d=\"M196 70 V250\" stroke=\"#5A6570\" stroke-width=\"4\"/><path d=\"M196 148 H282 M196 148 H92\" stroke=\"#5A6570\" stroke-width=\"2.5\"/><path d=\"M238 148 q10 12 0 24 M160 148 q-10 12 0 24\" stroke=\"#B3271E\" stroke-width=\"3\" fill=\"none\"/><path d=\"M214 282 V292\" stroke=\"#0D0E11\" stroke-width=\"7\"/>",
    "segments": [
     {
      "id": "vessels",
@@ -644,12 +644,12 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "right",
      "name": "Right side segment",
-     "box": "20 55 205 245"
+     "box": "175 55 205 240"
     },
     {
      "id": "left",
      "name": "Left side segment",
-     "box": "140 55 205 245"
+     "box": "55 55 205 240"
     }
    ],
    "modes": [
@@ -665,8 +665,8 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "svc",
      "name": "Superior vena cava",
-     "x": 148,
-     "y": 24,
+     "x": 205,
+     "y": 30,
      "seg": "vessels",
      "why": "The large vein entering the top of the right atrium.",
      "fn": "Returns oxygen-poor blood from the head, neck, arms, and upper chest to the right atrium.",
@@ -678,8 +678,8 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "ivc",
      "name": "Inferior vena cava",
-     "x": 132,
-     "y": 258,
+     "x": 214,
+     "y": 284,
      "seg": "vessels",
      "why": "The large vein entering the bottom of the right atrium.",
      "fn": "Returns oxygen-poor blood from the legs, abdomen, and lower body to the right atrium.",
@@ -691,8 +691,8 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "ra",
      "name": "Right atrium",
-     "x": 140,
-     "y": 141,
+     "x": 262,
+     "y": 112,
      "seg": "right",
      "why": "The heart's upper-right receiving chamber (on your left, facing the patient).",
      "fn": "Collects oxygen-poor blood from both venae cavae and passes it through the tricuspid valve into the right ventricle.",
@@ -704,8 +704,8 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "tricuspid",
      "name": "Tricuspid valve",
-     "x": 156,
-     "y": 192,
+     "x": 240,
+     "y": 158,
      "seg": "right",
      "why": "The three-cusp valve between the right atrium and the right ventricle.",
      "fn": "Opens to fill the right ventricle, then closes so ventricular contraction pushes blood toward the lungs — not back into the atrium.",
@@ -717,8 +717,8 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "rv",
      "name": "Right ventricle",
-     "x": 168,
-     "y": 216,
+     "x": 252,
+     "y": 208,
      "seg": "right",
      "why": "The heart's lower-right pumping chamber.",
      "fn": "Pumps oxygen-poor blood through the pulmonary valve into the pulmonary artery — the short trip to the lungs.",
@@ -730,8 +730,8 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "pulmvalve",
      "name": "Pulmonary valve",
-     "x": 210,
-     "y": 93,
+     "x": 232,
+     "y": 74,
      "seg": "right",
      "why": "The semilunar valve at the exit of the right ventricle.",
      "fn": "Opens as the right ventricle ejects into the pulmonary artery, then snaps shut so blood cannot fall back into the ventricle.",
@@ -743,8 +743,8 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "pulma",
      "name": "Pulmonary artery",
-     "x": 240,
-     "y": 87,
+     "x": 272,
+     "y": 44,
      "seg": "vessels",
      "why": "The great vessel leaving the right side of the heart for the lungs.",
      "fn": "The body's exception: an artery carrying oxygen-poor blood — arteries are named for carrying blood away from the heart, not for its oxygen content.",
@@ -756,8 +756,8 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "pulmveins",
      "name": "Pulmonary veins",
-     "x": 288,
-     "y": 126,
+     "x": 92,
+     "y": 128,
      "seg": "vessels",
      "why": "The veins returning blood from the lungs to the left atrium (four in the body; the pair is drawn here).",
      "fn": "Carry oxygen-rich blood — the mirror exception: veins named for carrying blood toward the heart, whatever its oxygen content.",
@@ -769,8 +769,8 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "la",
      "name": "Left atrium",
-     "x": 252,
-     "y": 135,
+     "x": 138,
+     "y": 112,
      "seg": "left",
      "why": "The heart's upper-left receiving chamber (on your right, facing the patient).",
      "fn": "Receives oxygen-rich blood from the pulmonary veins and passes it through the mitral valve into the left ventricle.",
@@ -782,8 +782,8 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "mitral",
      "name": "Mitral (bicuspid) valve",
-     "x": 244,
-     "y": 180,
+     "x": 164,
+     "y": 158,
      "seg": "left",
      "why": "The two-cusp valve between the left atrium and the left ventricle — the heart's only bicuspid valve.",
      "fn": "Opens to fill the left ventricle, then closes against the highest pressures in the heart so ejection goes out the aorta, not back into the atrium.",
@@ -795,8 +795,8 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "lv",
      "name": "Left ventricle",
-     "x": 248,
-     "y": 216,
+     "x": 142,
+     "y": 210,
      "seg": "left",
      "why": "The heart's lower-left pumping chamber — its thickest-walled chamber.",
      "fn": "Pumps oxygen-rich blood through the aortic valve into the aorta, at pressures that must reach every tissue in the body.",
@@ -821,8 +821,8 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "aorta",
      "name": "Aorta",
-     "x": 200,
-     "y": 36,
+     "x": 138,
+     "y": 40,
      "seg": "vessels",
      "why": "The body's largest artery, arching out of the top of the heart.",
      "fn": "Receives every drop the left ventricle ejects and branches it to the whole body — the systemic circuit's main trunk.",
@@ -847,8 +847,8 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "apex",
      "name": "Apex",
-     "x": 220,
-     "y": 297,
+     "x": 188,
+     "y": 278,
      "seg": "left",
      "why": "The heart's pointed lower tip, formed by the left ventricle.",
      "fn": "Points down and to the patient's left; it is where the heartbeat is felt strongest against the chest wall.",
@@ -1480,7 +1480,7 @@ export const LAB_MEMBER: LabSlice = {
      "y": 128
     }
    ],
-   "art": "<!-- PLATE OF RECORD: The Bottle — The Bedroom Search, scene (CD Tranche 2 re-make, Nov 14, 2026; QA G-1 cold read PASS, Nov 14, 2026). The flat floor-plan SVG retires as the face; the game's zones and legs stand as authored over the plate. Seated at /lab/scenes/bottle1-bedroom-search-route.jpg (1920x1280 native), plate of record v2 ROUTE — the hose line up the stairs and through the door into the bedroom; the v1 bedroom-only plate (sha256 154d77f2…) does not seat — sha256 94044de3…. --><image href=\"/lab/scenes/bottle1-bedroom-search-route.jpg\" x=\"0\" y=\"0\" width=\"400\" height=\"260\" preserveAspectRatio=\"none\" />",
+   "art": "<rect x=\"18\" y=\"18\" width=\"364\" height=\"224\" fill=\"none\" stroke=\"#0D0E11\" stroke-width=\"3\"/><path d=\"M18 178 H168 M168 178 V96 M168 96 H382 M242 96 V18 M282 96 V178 M282 178 H382\" stroke=\"#0D0E11\" stroke-width=\"2\" fill=\"none\"/><path d=\"M186 168 L224 108\" stroke=\"#5A6570\" stroke-width=\"3\"/><path d=\"M196 156 L214 128 M204 140 L222 112\" stroke=\"#5A6570\" stroke-width=\"2\"/>",
    "legs": [
     {
      "a": "door",
@@ -1975,25 +1975,25 @@ export const LAB_MEMBER: LabSlice = {
     {
      "id": "A",
      "name": "Side A — front",
-     "art": "<!-- PLATE OF RECORD: Size-Up Studio — Ranch, Kitchen Fire, Side A — front (CD re-make, Nov 14, 2026; QA G-1 cold read PASS, Nov 14, 2026). The flat SVG retires whole. Seated at /lab/scenes/sizeup1-kitchen-side-a.jpg (1920x1280 native), sha256 36ef5c097e5bda27b2b7ea3e0c9332a0bbfef9678b7dd2d9a718795dd0bcc0ae. --><image href=\"/lab/scenes/sizeup1-kitchen-side-a.jpg\" x=\"0\" y=\"0\" width=\"400\" height=\"300\" preserveAspectRatio=\"none\" />",
+     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#0D0E11\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#0D0E11\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><path d=\"M60 118 q30 -18 60 -4 q28 -16 55 -2 q30 -14 55 0 q26 -12 50 2 q24 -8 40 4\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"0.75\"/>",
      "obs": "Smoke pushing from the eaves across the front. Occupants reported out, on the lawn. Front door center, windows either side."
     },
     {
      "id": "B",
      "name": "Side B — right",
-     "art": "<!-- PLATE OF RECORD: Size-Up Studio — Ranch, Kitchen Fire, Side B — right (CD re-make, Nov 14, 2026; QA G-1 cold read PASS, Nov 14, 2026). The flat SVG retires whole. Seated at /lab/scenes/sizeup1-kitchen-side-b.jpg (1920x1280 native), plate of record v2 GATE OPEN re-frame (CD, Nov 14, 2026, curing QA's gate condition on this side), sha256 1decadf235688356a50b6a0ae4d23edff763082e2acfe121aeaf40f6551f389c. --><image href=\"/lab/scenes/sizeup1-kitchen-side-b.jpg\" x=\"0\" y=\"0\" width=\"400\" height=\"300\" preserveAspectRatio=\"none\" />",
+     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#0D0E11\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#0D0E11\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><path d=\"M292 150 q10 -22 26 -26 M306 152 q12 -18 26 -20\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0.8\"/>",
      "obs": "Smoke from the kitchen window on this side. A side gate stands open; a gas meter is mounted at the rear corner."
     },
     {
      "id": "C",
      "name": "Side C — rear",
-     "art": "<!-- PLATE OF RECORD: Size-Up Studio — Ranch, Kitchen Fire, Side C — rear (CD re-make, Nov 14, 2026; QA G-1 cold read PASS, Nov 14, 2026). The flat SVG retires whole. Seated at /lab/scenes/sizeup1-kitchen-side-c.jpg (1920x1280 native), sha256 051ceb10461bd8256463c2dc1a9035cc8ab0860bbc7c9b8028a8d6166b2ee2d7. --><image href=\"/lab/scenes/sizeup1-kitchen-side-c.jpg\" x=\"0\" y=\"0\" width=\"400\" height=\"300\" preserveAspectRatio=\"none\" />",
+     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#0D0E11\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#0D0E11\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><path d=\"M60 118 q30 -18 60 -4 q28 -16 55 -2 q30 -14 55 0 q26 -12 50 2 q24 -8 40 4\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"0.75\"/><rect x=\"150\" y=\"170\" width=\"100\" height=\"30\" fill=\"#DCE9F5\" stroke=\"#2563EB\" stroke-width=\"2\"/>",
      "obs": "Sliding door to a deck. Smoke at the eaves, heaviest over the kitchen end. No fire showing from the rear."
     },
     {
      "id": "D",
      "name": "Side D — left",
-     "art": "<!-- PLATE OF RECORD: Size-Up Studio — Ranch, Kitchen Fire, Side D — garage side (CD re-make, Nov 14, 2026; QA G-1 cold read PASS, Nov 14, 2026). The flat SVG retires whole. Seated at /lab/scenes/sizeup1-kitchen-side-d.jpg (1920x1280 native), sha256 2b62c6f79bd3d517f5fdf7c69b1049ecf8c38b64c7460e2426cd91b012964b0f. --><image href=\"/lab/scenes/sizeup1-kitchen-side-d.jpg\" x=\"0\" y=\"0\" width=\"400\" height=\"300\" preserveAspectRatio=\"none\" />",
+     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#0D0E11\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#0D0E11\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"40\" y=\"150\" width=\"46\" height=\"100\" fill=\"#E8E2D4\" stroke=\"#5A6570\" stroke-width=\"2\"/>",
      "obs": "Attached garage on this side, door closed, no smoke from the garage. The exposure that matters if the kitchen fire travels."
     }
    ],
@@ -2635,38 +2635,23 @@ export const LAB_PLUS: LabSlice = {
    "pair": "SUBSTRATE",
    "pairline": "Builds the knowledge the Firefighter I hose and nozzle skill sheets test hands-on — the evolutions themselves are proven at the station.",
    "blurb": "Couplings, gaskets, and the business end of the line. Small parts, big leaks when they're wrong.",
-   "vb": "0 0 1920 2212",
-   "art": "<!-- Plate of record: Label the Gear — Hose and Nozzles, REVISED PLATE v3 on v1 + appliances (CD), pin proof 4572268f — QA G-1 cold read PASS WHOLE 33/33 (Nov 11, 2026) + Eric's pass; seated Nov 11, 2026 · public/lab/scenes/gear-hose.png · sha256 2acdfacd -->\n<image href=\"/lab/scenes/gear-hose.png\" x=\"0\" y=\"0\" width=\"1920\" height=\"2212\" preserveAspectRatio=\"none\"/>",
+   "vb": "0 0 1400 1180",
+   "art": "<rect x=\"0\" y=\"0\" width=\"1400\" height=\"1180\" fill=\"#F7F4EE\"/>\n\n  \n  <rect x=\"330\" y=\"240\" width=\"520\" height=\"120\" fill=\"#D9C9A8\" stroke=\"#27282A\" stroke-width=\"3.5\"/>\n  <g stroke=\"#B49B82\" stroke-width=\"2.5\">\n    <path d=\"M360 240 l40 120 M430 240 l40 120 M500 240 l40 120 M570 240 l40 120 M640 240 l40 120 M710 240 l40 120 M780 240 l40 120\"/>\n    <path d=\"M360 360 l40 -120 M430 360 l40 -120 M500 360 l40 -120 M570 360 l40 -120 M640 360 l40 -120 M710 360 l40 -120 M780 360 l40 -120\"/>\n  </g>\n  <rect x=\"330\" y=\"240\" width=\"520\" height=\"120\" fill=\"none\" stroke=\"#27282A\" stroke-width=\"3.5\"/>\n  <rect x=\"252\" y=\"246\" width=\"78\" height=\"108\" fill=\"#B9C2CC\" stroke=\"#27282A\" stroke-width=\"3.5\"/>\n  <g fill=\"#8E9AA6\" stroke=\"#27282A\" stroke-width=\"3\">\n    <rect x=\"238\" y=\"236\" width=\"20\" height=\"26\" rx=\"6\"/>\n    <rect x=\"238\" y=\"338\" width=\"20\" height=\"26\" rx=\"6\"/>\n  </g>\n  <rect x=\"150\" y=\"256\" width=\"102\" height=\"88\" fill=\"#D9E0E7\" stroke=\"#27282A\" stroke-width=\"3.5\"/>\n  <g stroke=\"#27282A\" stroke-width=\"3\">\n    <line x1=\"168\" y1=\"256\" x2=\"158\" y2=\"344\"/>\n    <line x1=\"192\" y1=\"256\" x2=\"182\" y2=\"344\"/>\n    <line x1=\"216\" y1=\"256\" x2=\"206\" y2=\"344\"/>\n    <line x1=\"240\" y1=\"256\" x2=\"230\" y2=\"344\"/>\n  </g>\n  <polygon points=\"150,292 168,300 150,308\" fill=\"#B3271E\"/>\n  <rect x=\"850\" y=\"246\" width=\"34\" height=\"108\" fill=\"#B9C2CC\" stroke=\"#27282A\" stroke-width=\"3.5\"/>\n  <rect x=\"884\" y=\"232\" width=\"64\" height=\"136\" rx=\"10\" fill=\"#8E9AA6\" stroke=\"#27282A\" stroke-width=\"3.5\"/>\n  <g fill=\"#5B7186\" stroke=\"#27282A\" stroke-width=\"3\">\n    <rect x=\"876\" y=\"222\" width=\"22\" height=\"28\" rx=\"7\"/>\n    <rect x=\"876\" y=\"350\" width=\"22\" height=\"28\" rx=\"7\"/>\n    <rect x=\"928\" y=\"222\" width=\"22\" height=\"28\" rx=\"7\"/>\n    <rect x=\"928\" y=\"350\" width=\"22\" height=\"28\" rx=\"7\"/>\n  </g>\n  <line x1=\"884\" y1=\"270\" x2=\"948\" y2=\"270\" stroke=\"#27282A\" stroke-width=\"2.5\"/>\n  <line x1=\"884\" y1=\"330\" x2=\"948\" y2=\"330\" stroke=\"#27282A\" stroke-width=\"2.5\"/>\n  \n  <rect x=\"948\" y=\"240\" width=\"52\" height=\"120\" rx=\"8\" fill=\"#8E9AA6\" stroke=\"#27282A\" stroke-width=\"3.5\"/>\n  <path d=\"M1000 262 L1130 270 L1160 284 L1160 316 L1130 330 L1000 338 Z\" fill=\"#B3271E\" stroke=\"#27282A\" stroke-width=\"3.5\"/>\n  <path d=\"M1070 266 L1070 334\" stroke=\"#27282A\" stroke-width=\"3\"/>\n  <path d=\"M1020 262 Q1080 208 1146 262\" fill=\"none\" stroke=\"#27282A\" stroke-width=\"13\" stroke-linecap=\"round\"/>\n  <circle cx=\"1026\" cy=\"264\" r=\"10\" fill=\"#3A3F45\" stroke=\"#27282A\" stroke-width=\"3\"/>\n  <circle cx=\"1140\" cy=\"264\" r=\"10\" fill=\"#3A3F45\" stroke=\"#27282A\" stroke-width=\"3\"/>\n  <g fill=\"#5B7186\" stroke=\"#27282A\" stroke-width=\"2.5\">\n    <polygon points=\"1160,284 1178,278 1178,294\"/>\n    <polygon points=\"1160,296 1180,294 1178,308\"/>\n    <polygon points=\"1160,316 1178,306 1178,322\"/>\n  </g>\n  <rect x=\"1154\" y=\"282\" width=\"10\" height=\"36\" fill=\"#3A3F45\"/>\n  <rect x=\"130\" y=\"200\" width=\"840\" height=\"200\" fill=\"none\" stroke=\"#27282A\" stroke-width=\"3\" stroke-dasharray=\"12 10\" opacity=\"0.55\"/>\n  <path d=\"M990 400 Q900 480 700 540\" fill=\"none\" stroke=\"#27282A\" stroke-width=\"3\" opacity=\"0.55\"/>\n\n  \n  <g stroke=\"#27282A\" stroke-width=\"3.5\">\n    <path d=\"M180 950 L320 932 L320 988 L180 970 Z\" fill=\"#B9C2CC\"/>\n    <path d=\"M320 932 L410 944 L410 976 L320 988 Z\" fill=\"#D9E0E7\"/>\n    <rect x=\"136\" y=\"944\" width=\"44\" height=\"32\" fill=\"#8E9AA6\"/>\n  </g>\n  <path d=\"M510 926 a52 52 0 1 1 36 88 l-18 -22 a30 30 0 1 0 -30 -44 Z\" fill=\"#5B7186\" stroke=\"#27282A\" stroke-width=\"3.5\"/>\n  <polygon points=\"562,968 594,984 554,998\" fill=\"#5B7186\" stroke=\"#27282A\" stroke-width=\"3\"/>\n  <rect x=\"528\" y=\"998\" width=\"26\" height=\"88\" rx=\"10\" fill=\"#5B7186\" stroke=\"#27282A\" stroke-width=\"3.5\" transform=\"rotate(18 541 1042)\"/>\n\n  \n  <g>\n    <rect x=\"620\" y=\"560\" width=\"700\" height=\"470\" fill=\"#FBF9F4\" stroke=\"#27282A\" stroke-width=\"4\"/>\n    \n    <rect x=\"880\" y=\"640\" width=\"330\" height=\"52\" fill=\"#8E9AA6\" stroke=\"#27282A\" stroke-width=\"3.5\"/>\n    <rect x=\"880\" y=\"898\" width=\"330\" height=\"52\" fill=\"#8E9AA6\" stroke=\"#27282A\" stroke-width=\"3.5\"/>\n    <g stroke=\"#27282A\" stroke-width=\"2\">\n      <line x1=\"896\" y1=\"692\" x2=\"912\" y2=\"640\"/><line x1=\"936\" y1=\"692\" x2=\"952\" y2=\"640\"/>\n      <line x1=\"976\" y1=\"692\" x2=\"992\" y2=\"640\"/><line x1=\"1016\" y1=\"692\" x2=\"1032\" y2=\"640\"/>\n      <line x1=\"896\" y1=\"898\" x2=\"912\" y2=\"950\"/><line x1=\"936\" y1=\"898\" x2=\"952\" y2=\"950\"/>\n      <line x1=\"976\" y1=\"898\" x2=\"992\" y2=\"950\"/><line x1=\"1016\" y1=\"898\" x2=\"1032\" y2=\"950\"/>\n    </g>\n    \n    <g fill=\"#5B7186\" stroke=\"#27282A\" stroke-width=\"3\">\n      <rect x=\"934\" y=\"606\" width=\"34\" height=\"36\" rx=\"8\"/>\n      <rect x=\"1050\" y=\"606\" width=\"34\" height=\"36\" rx=\"8\"/>\n      <rect x=\"934\" y=\"948\" width=\"34\" height=\"36\" rx=\"8\"/>\n      <rect x=\"1050\" y=\"948\" width=\"34\" height=\"36\" rx=\"8\"/>\n    </g>\n    \n    <g stroke=\"#27282A\" stroke-width=\"3\">\n      <line x1=\"900\" y1=\"692\" x2=\"912\" y2=\"730\"/>\n      <line x1=\"940\" y1=\"692\" x2=\"952\" y2=\"730\"/>\n      <line x1=\"980\" y1=\"692\" x2=\"992\" y2=\"730\"/>\n      <line x1=\"900\" y1=\"898\" x2=\"912\" y2=\"860\"/>\n      <line x1=\"940\" y1=\"898\" x2=\"952\" y2=\"860\"/>\n      <line x1=\"980\" y1=\"898\" x2=\"992\" y2=\"860\"/>\n    </g>\n    \n    <rect x=\"1150\" y=\"692\" width=\"26\" height=\"206\" fill=\"#3A3F45\" stroke=\"#27282A\" stroke-width=\"3\"/>\n    <rect x=\"1176\" y=\"692\" width=\"34\" height=\"206\" fill=\"#8E9AA6\" stroke=\"#27282A\" stroke-width=\"3\"/>\n    \n    <rect x=\"660\" y=\"724\" width=\"90\" height=\"142\" fill=\"#B9C2CC\" stroke=\"#27282A\" stroke-width=\"3.5\"/>\n    <rect x=\"750\" y=\"716\" width=\"150\" height=\"158\" fill=\"#D9E0E7\" stroke=\"#27282A\" stroke-width=\"3.5\"/>\n    <g stroke=\"#27282A\" stroke-width=\"3.5\">\n      <line x1=\"776\" y1=\"716\" x2=\"764\" y2=\"874\"/>\n      <line x1=\"806\" y1=\"716\" x2=\"794\" y2=\"874\"/>\n      <line x1=\"836\" y1=\"716\" x2=\"824\" y2=\"874\"/>\n      <line x1=\"866\" y1=\"716\" x2=\"854\" y2=\"874\"/>\n    </g>\n    <polygon points=\"750,764 776,795 750,826\" fill=\"#B3271E\"/>\n    \n    <rect x=\"660\" y=\"762\" width=\"490\" height=\"66\" fill=\"#BCD6E8\" opacity=\"0.5\"/>\n  </g>",
    "segments": [
     {
-     "id": "field",
-     "name": "Hose & nozzles segment",
-     "box": "0 0 1920 1827"
+     "id": "couplings",
+     "name": "Couplings segment",
+     "box": "150 120 1100 930"
     },
     {
-     "id": "wye",
-     "name": "Gated wye segment",
-     "box": "14 1841 357 357"
+     "id": "line",
+     "name": "Hose body segment",
+     "box": "250 150 1000 300"
     },
     {
-     "id": "gate",
-     "name": "Hydrant gate segment",
-     "box": "385 1841 317 357"
-    },
-    {
-     "id": "manifold",
-     "name": "Manifold segment",
-     "box": "716 1841 447 357"
-    },
-    {
-     "id": "strainer",
-     "name": "Low-level strainer segment",
-     "box": "1177 1841 357 357"
-    },
-    {
-     "id": "wrench",
-     "name": "Hydrant wrench segment",
-     "box": "1548 1841 357 357"
+     "id": "nozzle",
+     "name": "Nozzle segment",
+     "box": "200 120 1150 980"
     }
    ],
    "modes": [
@@ -2679,37 +2664,11 @@ export const LAB_PLUS: LabSlice = {
    "domain": "Firefighter I — Hose & nozzles",
    "parts": [
     {
-     "id": "male",
-     "name": "Male Coupling",
-     "x": 824,
-     "y": 825,
-     "seg": "field",
-     "why": "The externally-threaded end of the coupling pair.",
-     "fn": "Threads into the female coupling; its exposed threads are why it's stored and handled with care.",
-     "apply": {
-      "q": "One coupling end in your hands has threads you can see and damage. Which is it?",
-      "note": "The male coupling — exposed threads. A dented thread can ruin the connection and the next one."
-     }
-    },
-    {
-     "id": "jacket",
-     "name": "Hose Jacket",
-     "x": 1108,
-     "y": 993,
-     "seg": "field",
-     "why": "The woven outer cover of the hose.",
-     "fn": "Takes the abrasion of streets, corners, and doorways so the inner liner doesn't have to.",
-     "apply": {
-      "q": "The line is charged and a section dragged over a curb is fraying. Which layer is sacrificing itself?",
-      "note": "The hose jacket — the woven armor. Fraying that reaches the liner takes the length out of service."
-     }
-    },
-    {
      "id": "female",
-     "name": "Female Coupling",
-     "x": 261,
-     "y": 197,
-     "seg": "field",
+     "name": "Female coupling (swivel)",
+     "x": 916,
+     "y": 300,
+     "seg": "couplings",
      "why": "The internally-threaded, free-spinning end of the coupling pair.",
      "fn": "The swivel lets you make a connection without twisting the hose; its threads take the male end.",
      "apply": {
@@ -2718,11 +2677,37 @@ export const LAB_PLUS: LabSlice = {
      }
     },
     {
+     "id": "gasket",
+     "name": "Coupling gasket",
+     "x": 1163,
+     "y": 795,
+     "seg": "couplings",
+     "why": "The rubber ring seated inside the female coupling.",
+     "fn": "Seals the connection under pressure; a missing or cracked gasket is a leak with a schedule.",
+     "apply": {
+      "q": "A made connection weeps steadily at the joint. Which small part do you check first?",
+      "note": "The coupling gasket — seated, intact, and not doubled up. It's the seal; everything else is metal."
+     }
+    },
+    {
+     "id": "male",
+     "name": "Male coupling",
+     "x": 290,
+     "y": 300,
+     "seg": "couplings",
+     "why": "The externally-threaded end of the coupling pair.",
+     "fn": "Threads into the female coupling; its exposed threads are why it's stored and handled with care.",
+     "apply": {
+      "q": "One coupling end in your hands has threads you can see and damage. Which is it?",
+      "note": "The male coupling — exposed threads. A dented thread can ruin the connection and the next one."
+     }
+    },
+    {
      "id": "lugs",
-     "name": "Rocker Lug",
-     "x": 157,
-     "y": 199,
-     "seg": "field",
+     "name": "Rocker lugs",
+     "x": 951,
+     "y": 624,
+     "seg": "couplings",
      "why": "The raised bumps around the coupling's outside.",
      "fn": "Give spanner wrenches (and gloved hands) something to grip when making or breaking a connection.",
      "apply": {
@@ -2732,10 +2717,10 @@ export const LAB_PLUS: LabSlice = {
     },
     {
      "id": "higbee",
-     "name": "Higbee Cut",
-     "x": 380,
-     "y": 500,
-     "seg": "field",
+     "name": "Higbee indicator",
+     "x": 763,
+     "y": 795,
+     "seg": "couplings",
      "why": "The notch cut into the coupling that marks where the thread starts.",
      "fn": "Line up two Higbee indicators and the threads start true instead of cross-threading — the fastest tell in hose work.",
      "apply": {
@@ -2744,11 +2729,24 @@ export const LAB_PLUS: LabSlice = {
      }
     },
     {
+     "id": "jacket",
+     "name": "Hose jacket",
+     "x": 589,
+     "y": 300,
+     "seg": "line",
+     "why": "The woven outer cover of the hose.",
+     "fn": "Takes the abrasion of streets, corners, and doorways so the inner liner doesn't have to.",
+     "apply": {
+      "q": "The line is charged and a section dragged over a curb is fraying. Which layer is sacrificing itself?",
+      "note": "The hose jacket — the woven armor. Fraying that reaches the liner takes the length out of service."
+     }
+    },
+    {
      "id": "nozzle",
-     "name": "Nozzle",
-     "x": 1565,
-     "y": 281,
-     "seg": "field",
+     "name": "Fog nozzle",
+     "x": 1079,
+     "y": 300,
+     "seg": "nozzle",
      "why": "The adjustable-pattern nozzle at the end of the attack line.",
      "fn": "Shapes the stream from straight to wide fog by rotating the barrel — pattern is protection as much as reach.",
      "apply": {
@@ -2758,23 +2756,23 @@ export const LAB_PLUS: LabSlice = {
     },
     {
      "id": "bale",
-     "name": "Bale (operating handle)",
-     "x": 1563,
-     "y": 489,
-     "seg": "field",
-     "why": "The nozzle's operating handle — the lever on top of the nozzle that opens and closes the waterway.",
+     "name": "Bale handle (shutoff)",
+     "x": 1084,
+     "y": 225,
+     "seg": "nozzle",
+     "why": "The lever on top of the nozzle that opens and closes the waterway.",
      "fn": "The nozzle firefighter's throttle — forward/back for water on and off; opened slowly to avoid water hammer.",
      "apply": {
       "q": "The line is charged and positioned. Which control actually starts the water?",
-      "note": "The bale — the nozzle's operating handle — eased open, never slammed, unless you enjoy water hammer."
+      "note": "The bale handle — eased open, never slammed, unless you enjoy water hammer."
      }
     },
     {
      "id": "teeth",
-     "name": "Fog Teeth",
-     "x": 1565,
-     "y": 119,
-     "seg": "field",
+     "name": "Fog teeth",
+     "x": 1169,
+     "y": 300,
+     "seg": "nozzle",
      "why": "The ring of teeth around the fog nozzle's tip.",
      "fn": "Break the stream into the droplets that make a fog pattern absorb heat and turn to steam.",
      "apply": {
@@ -2783,25 +2781,12 @@ export const LAB_PLUS: LabSlice = {
      }
     },
     {
-     "id": "gasket",
-     "name": "Gasket",
-     "x": 269,
-     "y": 119,
-     "seg": "field",
-     "why": "The rubber ring seated inside the female coupling.",
-     "fn": "Seals the connection under pressure; a missing or cracked gasket is a leak with a schedule.",
-     "apply": {
-      "q": "A made connection weeps steadily at the joint. Which small part do you check first?",
-      "note": "The coupling gasket — seated, intact, and not doubled up. It's the seal; everything else is metal."
-     }
-    },
-    {
      "id": "smoothbore",
-     "name": "Smooth Bore",
-     "x": 515,
-     "y": 1137,
-     "seg": "field",
-     "why": "The plain tapered tip that makes a solid stream.",
+     "name": "Smooth-bore tip",
+     "x": 274,
+     "y": 961,
+     "seg": "nozzle",
+     "why": "The plain tapered tip (shown below the fog nozzle) that makes a solid stream.",
      "fn": "Trades pattern for reach and penetration — the stream stays together all the way to the seat of the fire.",
      "apply": {
       "q": "Deep-seated fire, need reach and penetration over pattern. Which tip goes on?",
@@ -2809,211 +2794,17 @@ export const LAB_PLUS: LabSlice = {
      }
     },
     {
-     "id": "wye-inlet",
-     "name": "Inlet (gated wye)",
-     "x": 192,
-     "y": 2132,
-     "seg": "wye",
-     "why": "The single intake the supply line connects to.",
-     "fn": "Receives the water supply."
-    },
-    {
-     "id": "wye-outlet-l",
-     "name": "Outlet (gated wye, left branch)",
-     "x": 86,
-     "y": 1958,
-     "seg": "wye",
-     "why": "One of the two discharges the inlet's flow divides into.",
-     "fn": "Divide flow into separate lines."
-    },
-    {
-     "id": "wye-outlet-r",
-     "name": "Outlet (gated wye, right branch)",
-     "x": 300,
-     "y": 1958,
-     "seg": "wye",
-     "why": "One of the two discharges the inlet's flow divides into.",
-     "fn": "Divide flow into separate lines."
-    },
-    {
-     "id": "wye-gate-l",
-     "name": "Gate Control (gated wye, left)",
-     "x": 111,
-     "y": 2024,
-     "seg": "wye",
-     "why": "The control on each outlet that opens, closes, or throttles that outlet alone.",
-     "fn": "Control individual outlet flow."
-    },
-    {
-     "id": "wye-gate-r",
-     "name": "Gate Control (gated wye, right)",
-     "x": 273,
-     "y": 2024,
-     "seg": "wye",
-     "why": "The control on each outlet that opens, closes, or throttles that outlet alone.",
-     "fn": "Control individual outlet flow."
-    },
-    {
-     "id": "gate-handle",
-     "name": "Gate Handle",
-     "x": 538,
-     "y": 1913,
-     "seg": "gate",
-     "why": "The T-handle on the gate — the crossbar at the stem junction.",
-     "fn": "Turns the stem that opens and closes the gate."
-    },
-    {
-     "id": "gate-body",
-     "name": "Valve Body",
-     "x": 534,
-     "y": 2037,
-     "seg": "gate",
-     "why": "The red body of the gate valve.",
-     "fn": "Houses the gate and the waterway through the valve."
-    },
-    {
-     "id": "gate-outlet",
-     "name": "Male Outlet",
-     "x": 484,
-     "y": 2126,
-     "seg": "gate",
-     "why": "The bore rim of the black male outlet.",
-     "fn": "Connects hose sections or appliances."
-    },
-    {
-     "id": "gate-inlet",
-     "name": "Female Inlet",
-     "x": 603,
-     "y": 2110,
-     "seg": "gate",
-     "why": "The black swivel's face — the gate's inlet end.",
-     "fn": "Allows the coupling to rotate where designed."
-    },
-    {
-     "id": "manifold-inlet",
-     "name": "Storz Inlet",
-     "x": 826,
-     "y": 2090,
-     "seg": "manifold",
-     "why": "The manifold's single intake — the one way in.",
-     "fn": "Receives water."
-    },
-    {
-     "id": "manifold-outlet",
-     "name": "Outlet (manifold)",
-     "x": 1094,
-     "y": 2073,
-     "seg": "manifold",
-     "why": "The manifold's pinned discharge — its mate on the left stands flagged, unpinned, on the plate of record.",
-     "fn": "Distributes water."
-    },
-    {
-     "id": "manifold-gate-l",
-     "name": "Gate Control (manifold, left)",
-     "x": 806,
-     "y": 1880,
-     "seg": "manifold",
-     "why": "The ball-lever handle on the manifold.",
-     "fn": "Control individual outlet flow."
-    },
-    {
-     "id": "manifold-gate-r",
-     "name": "Gate Control (manifold, right)",
-     "x": 1110,
-     "y": 1927,
-     "seg": "manifold",
-     "why": "The ball-lever handle on the manifold.",
-     "fn": "Control individual outlet flow."
-    },
-    {
-     "id": "gauge-l",
-     "name": "Gauge (manifold, left)",
-     "x": 889,
-     "y": 1911,
-     "seg": "manifold",
-     "why": "The yellow dial face.",
-     "fn": "Reads the pressure at the manifold."
-    },
-    {
-     "id": "gauge-r",
-     "name": "Gauge (manifold, right)",
-     "x": 1041,
-     "y": 1971,
-     "seg": "manifold",
-     "why": "The yellow dial face.",
-     "fn": "Reads the pressure at the manifold."
-    },
-    {
-     "id": "strainer-inlet",
-     "name": "Storz Suction Inlet",
-     "x": 1500,
-     "y": 1975,
-     "seg": "strainer",
-     "why": "The black coupling's locking lug — the strainer's suction inlet.",
-     "fn": "Connects hose sections or appliances."
-    },
-    {
-     "id": "strainer-handle",
-     "name": "Carry Handle",
-     "x": 1373,
-     "y": 1916,
-     "seg": "strainer",
-     "why": "The top handle's bar.",
-     "fn": "The handle the strainer is carried by."
-    },
-    {
-     "id": "bleeder",
-     "name": "Bleeder Port",
-     "x": 1294,
-     "y": 1984,
-     "seg": "strainer",
-     "why": "The capped port on the strainer body.",
-     "fn": "Bleeds air from the strainer as it fills."
-    },
-    {
-     "id": "baseplate",
-     "name": "Base Plate",
-     "x": 1356,
-     "y": 2086,
-     "seg": "strainer",
-     "why": "The base's front rim.",
-     "fn": "The flat base the strainer sits on at the bottom of the source."
-    },
-    {
-     "id": "jaw",
-     "name": "Pentagon Jaw",
-     "x": 1615,
-     "y": 1947,
-     "seg": "wrench",
-     "why": "The socket's inner wall — the jaw that takes the hydrant's pentagon nut.",
-     "fn": "Fits and turns the hydrant's pentagon operating nut."
-    },
-    {
-     "id": "screw",
-     "name": "Adjustment Screw",
-     "x": 1632,
-     "y": 1966,
-     "seg": "wrench",
-     "why": "Its thread run inside the jaw.",
-     "fn": "Adjusts the jaw's grip on the nut."
-    },
-    {
-     "id": "shaft",
-     "name": "Shaft",
-     "x": 1763,
-     "y": 2051,
-     "seg": "wrench",
-     "why": "The handle shaft between jaw and grip.",
-     "fn": "Carries the turn from the grip to the jaw."
-    },
-    {
-     "id": "grip",
-     "name": "Grip",
-     "x": 1851,
-     "y": 2108,
-     "seg": "wrench",
-     "why": "The knurled grip at the handle's end.",
-     "fn": "The handhold — knurled so a gloved hand keeps its turn."
+     "id": "spanner",
+     "name": "Spanner wrench",
+     "x": 519,
+     "y": 975,
+     "seg": "couplings",
+     "why": "The flat wrench sized to the couplings (shown below its work).",
+     "fn": "Fits the rocker lugs to make and break connections hand-tight-plus — carried in a pocket or on the coupling.",
+     "apply": {
+      "q": "A connection is a quarter-turn past hand-tight and leaking under test. Which tool finishes it?",
+      "note": "The spanner wrench — made for the lugs, no pipe-wrench improvisation."
+     }
     }
    ],
    "closer": [
@@ -3880,7 +3671,7 @@ export const LAB_PLUS: LabSlice = {
    "pairline": "Structured practice for the WA SFMO Mobile Water Supply practical packet (form 3000-420-227), sheets 7–11 — the apparatus and dump-site equipment those sheets examine. Never an evaluation, sign-off, or readiness verdict.",
    "blurb": "The tender, the tank, and the transfer gear: the apparatus of the water shuttle, labeled part by part — because rural water is a relay race and every part is a handoff.",
    "vb": "0 0 1892 2840",
-   "art": "<!-- PLATE OF RECORD: Label the Gear — Mobile Water Supply, PLATE v5 CLEAN RECOMPOSITE (CD, Nov 14, 2026); sha256 7d099c05…. Seated on PIN MAP v5.1 (PLI, Nov 14, 2026), VERIFIED at QA's annotated check seat by seat — 8 of 8 land — after QA falsified seven of the v5 map's nine seats and PLI re-authored the map against the custody bytes. TWO FRAMES, ONE PLATE (1892x2840, stacked): Frame 1 DUMP — the dumping tender and the folding tank (Water Tank · Hose Bed · Dump Valve · Folding Tank) + Frame 2 DRAFT — the drafting assembly (Intake · Hard Sleeve · Jet Siphon · Strainer); eight pins grounded across the two frames per the v5.1 map. Vent + Baffles + Fill Connection stand FLAGGED in the data, unpinned: baffles are internal to the tank; the vent's locus is under the kneeling firefighter in Frame 1; Frame 2 shows no distinct fill connection apart from the sleeve's tank-entry coupling, and naming that coupling would pin the wrong part — so none of the three carries a plate seat. This v5 form SUPERSEDES the two-frame v4 (plate c9a835ed; PIN PROOF v4.1 d0986ed0) whole — v4 retires, watermark and chips together. The single-frame v3.2 (proof 12741dad; plate 964c6aa9) does not seat; the generated v1 (e1068f3d) and v2 tender cure (9cc7fab2, struck at Eric's sight Nov 9, 10:12 PST) never seated. --><image href=\"/lab/scenes/gear-mws.png\" x=\"0\" y=\"0\" width=\"1892\" height=\"2840\" preserveAspectRatio=\"none\" />",
+   "art": "<!-- PLATE OF RECORD: Label the Gear — Mobile Water Supply, PLATE v4 TWO FRAME (CD, Nov 9, 2026); sha256 c9a835ed…. PASSED AT ERIC'S SIGHT Nov 9, 2026 (seat charge 11:52 PST) with PIN PROOF v4.1 THREE SEATS (d0986ed0). TWO FRAMES, ONE PLATE (1892x2840, stacked): Frame 1 DUMP — Eric's tender-dump photograph (Water Tank · Hose Bed · Dump Valve · Folding Tank) + Frame 2 DRAFT — Eric's drafting photograph (Intake · Fill Connection · Jet Siphon · Hard Sleeve · Strainer); nine pins grounded across the two frames per the proof's printed grounding list (the v4.1 cure's three moved seats — hardsleeve, strainer, fillconn — seated at their cured fractions). Vent + Baffles stand FLAGGED in the data, unpinned: baffles are internal to the tank; the vent's locus is under the kneeling firefighter in Frame 1 — neither is visibly grounded, so neither carries a plate seat. This two-frame form SUPERSEDES the single-frame v3.2 (proof 12741dad; plate 964c6aa9) whole — v3.2 does not seat; the generated v1 (e1068f3d) and v2 tender cure (9cc7fab2, struck at Eric's sight Nov 9, 10:12 PST) never seated. --><image href=\"/lab/scenes/gear-mws.png\" x=\"0\" y=\"0\" width=\"1892\" height=\"2840\" preserveAspectRatio=\"none\" />",
    "segments": [
     {
      "id": "tender",
@@ -3915,8 +3706,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "folddtank",
      "name": "Portable folding tank",
-     "x": 899,
-     "y": 1093,
+     "x": 984,
+     "y": 1179,
      "seg": "tank",
      "why": "The collapsible open tank set at the dump site — the shuttle's reservoir at the fire.",
      "fn": "Decouples the fire's demand from the tenders' arrivals: the pumper drafts from the tank while tenders come and go.",
@@ -3928,8 +3719,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "dumpvalve",
      "name": "Dump valve",
-     "x": 464,
-     "y": 781,
+     "x": 710,
+     "y": 653,
      "seg": "tank",
      "why": "The large rear or side outlet that empties a tender's tank by gravity in about a minute.",
      "fn": "Speed is the shuttle's math: a fast dump keeps the tender rolling instead of parked and pumping.",
@@ -3941,8 +3732,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "hardsleeve",
      "name": "Hard suction sleeve",
-     "x": 681,
-     "y": 1931,
+     "x": 1336,
+     "y": 2405,
      "seg": "suction",
      "why": "The rigid hose that connects the drafting pumper to the folding tank or static source.",
      "fn": "Holds its shape against vacuum so the pump can lift water — soft hose would collapse flat under suction.",
@@ -3954,8 +3745,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "strainer",
      "name": "Low-level strainer",
-     "x": 1135,
-     "y": 2428,
+     "x": 728,
+     "y": 2556,
      "seg": "tank",
      "why": "The flat strainer that sits on the tank bottom and draws water nearly to the last inches.",
      "fn": "Lets the pumper use almost the whole tank instead of sucking air off the surface — and keeps debris out of the pump.",
@@ -3967,8 +3758,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "jetsiphon",
      "name": "Jet siphon",
-     "x": 1145,
-     "y": 2371,
+     "x": 1674,
+     "y": 1979,
      "seg": "suction",
      "why": "A venturi device that transfers water between folding tanks using a small pumped stream.",
      "fn": "Merges two tanks into one reservoir: water siphons from the far tank to the drafting tank without a second pump.",
@@ -3993,8 +3784,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "watertank",
      "name": "Onboard water tank",
-     "x": 359,
-     "y": 852,
+     "x": 672,
+     "y": 366,
      "seg": "tender",
      "why": "The tender's own tank — its whole payload, typically thousands of gallons.",
      "fn": "The unit the shuttle moves: every handoff in the operation exists to keep this volume cycling.",
@@ -4032,8 +3823,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "intake",
      "name": "Dump-site pumper intake",
-     "x": 265,
-     "y": 1846,
+     "x": 1485,
+     "y": 1820,
      "seg": "pumper",
      "why": "Where the hard sleeve lands on the pumper positioned at the dump site.",
      "fn": "The drafting connection: from this intake, tank water becomes attack water for the whole incident.",
@@ -4045,8 +3836,8 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "hosebed",
      "name": "Supply hose bed",
-     "x": 1514,
-     "y": 483,
+     "x": 1107,
+     "y": 270,
      "seg": "pumper",
      "why": "The pumper's carried supply hose — the shuttle's backup and the fill site's reach.",
      "fn": "Covers the gaps the shuttle can't: a lay to a hydrant, a fill-site connection, a burst length replaced.",
@@ -4146,50 +3937,42 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "spot",
      "name": "Spot the dump site",
-     "why": "Position the first-arriving apparatus and pick the tank location: level ground beside the fire, room for the pumper at the tank and tenders to pull through. Every later move inherits this geometry.",
-     "art": "/lab/scenes/shuttle-step-1-geometry.jpg"
+     "why": "Position the first-arriving apparatus and pick the tank location: level ground beside the fire, room for the pumper at the tank and tenders to pull through. Every later move inherits this geometry."
     },
     {
      "id": "settank",
      "name": "Set the portable folding tank",
-     "why": "The tank goes down where the pumper can draft from it and tenders can dump into it without backing marathons — placed once, correctly, because moving it full is not an option.",
-     "art": "/lab/scenes/shuttle-step-2-tank.jpg"
+     "why": "The tank goes down where the pumper can draft from it and tenders can dump into it without backing marathons — placed once, correctly, because moving it full is not an option."
     },
     {
      "id": "connect",
      "name": "Connect the hard sleeve & strainer",
-     "why": "Marry the pumper's intake to the tank with the hard suction sleeve and the low-level strainer seated on the tank floor — the drafting path must exist before any water arrives.",
-     "art": "/lab/scenes/shuttle-step-3-sleeve-strainer.jpg"
+     "why": "Marry the pumper's intake to the tank with the hard suction sleeve and the low-level strainer seated on the tank floor — the drafting path must exist before any water arrives."
     },
     {
      "id": "firstdump",
      "name": "First tender dumps its load",
-     "why": "The first tender empties through its dump valve into the tank. Only now does the dump-site pumper have a reservoir to draft from.",
-     "art": "/lab/scenes/shuttle-step-4-first-dump.jpg"
+     "why": "The first tender empties through its dump valve into the tank. Only now does the dump-site pumper have a reservoir to draft from."
     },
     {
      "id": "draft",
      "name": "Pumper drafts & attack flows",
-     "why": "The dump-site pumper primes, drafts from the tank, and supplies the attack — the fire starts receiving shuttle water, and the tank level becomes the incident's clock.",
-     "art": "/lab/scenes/shuttle-step-5-drafting.jpg"
+     "why": "The dump-site pumper primes, drafts from the tank, and supplies the attack — the fire starts receiving shuttle water, and the tank level becomes the incident's clock."
     },
     {
      "id": "fillsite",
      "name": "Establish the fill site",
-     "why": "At the hydrant or static source, the fill pumper (or hydrant crew) sets up fast-fill connections so tenders refill in minutes, not tens of minutes.",
-     "art": "/lab/scenes/shuttle-step-6-fill-site.jpg"
+     "why": "At the hydrant or static source, the fill pumper (or hydrant crew) sets up fast-fill connections so tenders refill in minutes, not tens of minutes."
     },
     {
      "id": "cycle",
      "name": "Tenders cycle in turn",
-     "why": "Empty tenders leave for the fill site as full ones arrive to dump — the rotation is choreographed so the tank never empties and never overflows idle tenders into a traffic jam.",
-     "art": "/lab/scenes/shuttle-step-7-rotation.jpg"
+     "why": "Empty tenders leave for the fill site as full ones arrive to dump — the rotation is choreographed so the tank never empties and never overflows idle tenders into a traffic jam."
     },
     {
      "id": "sustain",
      "name": "Sustain the loop & communicate",
-     "why": "Tank level, tender ETAs, and fill-site status flow on the radio; the shuttle officer adjusts the tender count to the fire's demand. The loop runs until the fire — not the water — says stop.",
-     "art": "/lab/scenes/shuttle-step-8-radio-loop.jpg"
+     "why": "Tank level, tender ETAs, and fill-site status flow on the radio; the shuttle officer adjusts the tender count to the fire's demand. The loop runs until the fire — not the water — says stop."
     }
    ],
    "closer": [
@@ -6415,7 +6198,7 @@ export const LAB_PLUS: LabSlice = {
      "y": 92
     }
    ],
-   "art": "<!-- PLATE OF RECORD: The Bottle — The Basement, scene (CD Tranche 2 re-make, Nov 14, 2026; QA G-1 cold read PASS, Nov 14, 2026). The flat floor-plan SVG retires as the face; the game's zones and legs stand as authored over the plate. Seated at /lab/scenes/bottle2-basement.jpg (1920x1280 native), sha256 7eb42fd5…. --><image href=\"/lab/scenes/bottle2-basement.jpg\" x=\"0\" y=\"0\" width=\"400\" height=\"260\" preserveAspectRatio=\"none\" />",
+   "art": "<rect x=\"18\" y=\"18\" width=\"364\" height=\"224\" fill=\"none\" stroke=\"#0D0E11\" stroke-width=\"3\"/><path d=\"M18 120 H168 M168 120 V178 M168 178 H382 M262 178 V120 M262 120 H382\" stroke=\"#0D0E11\" stroke-width=\"2\" fill=\"none\"/><path d=\"M104 52 L156 116\" stroke=\"#5A6570\" stroke-width=\"3\"/><path d=\"M116 66 L138 94 M126 80 L148 106\" stroke=\"#5A6570\" stroke-width=\"2\"/>",
    "legs": [
     {
      "a": "door",
@@ -6578,7 +6361,7 @@ export const LAB_PLUS: LabSlice = {
      "y": 62
     }
    ],
-   "art": "<!-- PLATE OF RECORD: The Bottle — The Far Bedroom, scene (CD Tranche 2 re-make, Nov 14, 2026; QA G-1 cold read PASS, Nov 14, 2026). The flat floor-plan SVG retires as the face; the game's zones and legs stand as authored over the plate. Seated at /lab/scenes/bottle3-far-bedroom.jpg (1920x1280 native), sha256 58e1fff6…. --><image href=\"/lab/scenes/bottle3-far-bedroom.jpg\" x=\"0\" y=\"0\" width=\"400\" height=\"260\" preserveAspectRatio=\"none\" />",
+   "art": "<rect x=\"18\" y=\"18\" width=\"364\" height=\"224\" fill=\"none\" stroke=\"#0D0E11\" stroke-width=\"3\"/><path d=\"M72 178 V78 M72 78 H168 M168 78 V178 M168 178 H382 M242 178 V96 M242 96 H382 M306 178 V242\" stroke=\"#0D0E11\" stroke-width=\"2\" fill=\"none\"/>",
    "legs": [
     {
      "a": "door",
@@ -7261,25 +7044,25 @@ export const LAB_PLUS: LabSlice = {
     {
      "id": "A",
      "name": "Side A — front",
-     "art": "<!-- PLATE OF RECORD: Size-Up Studio — Ranch, Garage Fire, Side A — front (CD re-make, Nov 14, 2026; QA G-1 cold read PASS, Nov 14, 2026). The flat SVG retires whole. Seated at /lab/scenes/sizeup2-garage-side-a.jpg (1920x1280 native), sha256 4e8aa4e01fc93a24c8a85e53e0e76ed8b6761cac30b725c64b308d065058366a. --><image href=\"/lab/scenes/sizeup2-garage-side-a.jpg\" x=\"0\" y=\"0\" width=\"400\" height=\"300\" preserveAspectRatio=\"none\" />",
+     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#0D0E11\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#0D0E11\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><path d=\"M286 196 q8 -18 4 -30 q12 10 12 22 q10 -12 6 -24 q14 16 8 32 q-14 8 -30 0 Z\" fill=\"#E39B2D\" stroke=\"#B3271E\" stroke-width=\"2\"/>",
      "obs": "Flames showing from the front window nearest the garage side. Driveway clear; one car in it, close to the garage door."
     },
     {
      "id": "B",
      "name": "Side B — right",
-     "art": "<!-- PLATE OF RECORD: Size-Up Studio — Ranch, Garage Fire, Side B — right (CD re-make, Nov 14, 2026; QA G-1 cold read PASS, Nov 14, 2026). The flat SVG retires whole. Seated at /lab/scenes/sizeup2-garage-side-b.jpg (1920x1280 native), sha256 2c7b5571ac40ddab8cd6e67cf8560e4e6479fd7f0f70608232de2381542ed1ec. --><image href=\"/lab/scenes/sizeup2-garage-side-b.jpg\" x=\"0\" y=\"0\" width=\"400\" height=\"300\" preserveAspectRatio=\"none\" />",
+     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#0D0E11\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#0D0E11\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><path d=\"M292 150 q10 -22 26 -26 M306 152 q12 -18 26 -20\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0.8\"/>",
      "obs": "Smoke from the eaves on the bedroom end. Windows closed; a child's bicycle under one window."
     },
     {
      "id": "C",
      "name": "Side C — rear",
-     "art": "<!-- PLATE OF RECORD: Size-Up Studio — Ranch, Garage Fire, Side C — rear (CD re-make, Nov 14, 2026; QA G-1 cold read PASS, Nov 14, 2026). The flat SVG retires whole. Seated at /lab/scenes/sizeup2-garage-side-c.jpg (1920x1280 native), sha256 2594180c9f08cbd5e390825558fb7e2f3bae0bb084950ac5d58ea2da34e29df2. --><image href=\"/lab/scenes/sizeup2-garage-side-c.jpg\" x=\"0\" y=\"0\" width=\"400\" height=\"300\" preserveAspectRatio=\"none\" />",
+     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#0D0E11\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#0D0E11\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><path d=\"M292 150 q10 -22 26 -26 M306 152 q12 -18 26 -20\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0.8\"/>",
      "obs": "Light smoke from a rear window. Rear door to the kitchen, closed."
     },
     {
      "id": "D",
      "name": "Side D — garage side",
-     "art": "<!-- PLATE OF RECORD: Size-Up Studio — Ranch, Garage Fire, Side D — garage side (CD re-make, Nov 14, 2026; QA G-1 cold read PASS, Nov 14, 2026). The flat SVG retires whole. Seated at /lab/scenes/sizeup2-garage-side-d.jpg (1920x1280 native), sha256 f58ca0b6df3514ddff9beb8fdba7cb0ff0137a90c52e03d58bc9e8511430dec0. --><image href=\"/lab/scenes/sizeup2-garage-side-d.jpg\" x=\"0\" y=\"0\" width=\"400\" height=\"300\" preserveAspectRatio=\"none\" />",
+     "art": "<rect x=\"30\" y=\"120\" width=\"340\" height=\"130\" fill=\"#E9E4D8\" stroke=\"#0D0E11\" stroke-width=\"3\"/><path d=\"M15 122 L200 55 L385 122 Z\" fill=\"#8C8574\" stroke=\"#0D0E11\" stroke-width=\"3\"/><rect x=\"180\" y=\"185\" width=\"40\" height=\"65\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"70\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><rect x=\"278\" y=\"160\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#0D0E11\" stroke-width=\"2\"/><path d=\"M60 118 q30 -18 60 -4 q28 -16 55 -2 q30 -14 55 0 q26 -12 50 2 q24 -8 40 4\" fill=\"none\" stroke=\"#5A6570\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"0.75\"/><path d=\"M52 170 h70 M52 196 h70 M52 222 h70\" stroke=\"#B3271E\" stroke-width=\"3\"/>",
      "obs": "Smoke pushing under and around the closed garage door; the door is discolored and hot to the back of the hand at the top. Solvent and fuel storage is the garage's ordinary cargo."
     }
    ],

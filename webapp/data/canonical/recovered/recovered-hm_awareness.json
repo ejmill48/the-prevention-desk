@@ -1,0 +1,3591 @@
+{
+ "trackId": "hm_awareness",
+ "label": "HazMat Awareness",
+ "standardsFamily": "NFPA 470 (2022) Awareness",
+ "sequencePosition": 3,
+ "outsideRuledSequence": false,
+ "registry": "the-prevention-desk/shared-curriculum",
+ "registryVersion": "2026-12-19.3",
+ "source": "recovery-2026-12-19 (provisionally accepted production baseline, Dec 19 2026; pending Slappy2 verification; SME approval NOT GRANTED)",
+ "access": "DEV_ONLY_UNVERIFIED",
+ "totals": {
+  "checks": 10,
+  "flashcards": 65,
+  "questions": 70,
+  "scenarios": 17
+ },
+ "provenance": [
+  {
+   "recoveredPath": "recovered/hm_awareness/original/flashcards_50.json",
+   "sha256": "66ce4c43b257ba1df7f4394d2d869c55cb62e5f178b0b543db18a10d86d331bf",
+   "kind": "flashcards",
+   "namespace": "orig",
+   "itemsBound": 50
+  },
+  {
+   "recoveredPath": "recovered/hm_awareness/original/interactive_checks.json",
+   "sha256": "94b48c3705635b98d1e497b41edf3bf37bb995f4fbe01663c988e18f494e2f38",
+   "kind": "interactive_checks",
+   "namespace": "orig",
+   "itemsBound": 5
+  },
+  {
+   "recoveredPath": "recovered/hm_awareness/original/quiz_bank_50.json",
+   "sha256": "81c8b8227b76208784686d6ad32d3335e7407c240399618b7a091d2e1c2ef0e1",
+   "kind": "quiz_bank",
+   "namespace": "orig",
+   "itemsBound": 50
+  },
+  {
+   "recoveredPath": "recovered/hm_awareness/original/scenarios_10.json",
+   "sha256": "454a8c6805b8a792a8814c6cc632a9ee2e2489c92dc8f9f685af2ba196ac300c",
+   "kind": "scenarios",
+   "namespace": "orig",
+   "itemsBound": 10
+  },
+  {
+   "recoveredPath": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+   "sha256": "6e5505cd967e98aebf91760db58b40675b47ed6d532468d37926176fca184445",
+   "kind": "unified_track",
+   "namespace": "s11a",
+   "itemsBound": 44
+  },
+  {
+   "recoveredPath": "recovered/supplementary/hm_awareness/realistic_tactical_scenarios_s1x.json",
+   "sha256": "c613f34045efa96c45547e3192ea2e410fc5cf3abc40418ce1fa62269cac5c44",
+   "kind": "realistic_scenarios",
+   "namespace": "supp",
+   "itemsBound": 3
+  }
+ ],
+ "items": {
+  "questions": [
+   {
+    "registryId": "orig:HMA-Q01",
+    "sourceId": "HMA-Q01",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q01",
+     "ifsta_chapter": "Ch. 1",
+     "citation": "NFPA 470 (2022) Ch. 5",
+     "question": "Which NFPA 470 (2022) chapter contains Hazardous Materials Awareness-level JPRs?",
+     "options": [
+      "Chapter 3",
+      "Chapter 5",
+      "Chapter 7",
+      "Chapter 11"
+     ],
+     "answer_index": 1,
+     "rationale": "Chapter 5 covers Awareness; Chapter 7 covers Operations Core; Chapter 11 covers Technician.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q02",
+    "sourceId": "HMA-Q02",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q02",
+     "ifsta_chapter": "Ch. 1",
+     "citation": "NFPA 470 (2022)",
+     "question": "Which three legacy standards were consolidated into NFPA 470 (2022)?",
+     "options": [
+      "NFPA 1001, 1002, 1021",
+      "NFPA 472, 473, and 1072",
+      "NFPA 1, 13, 25",
+      "NFPA 1031, 1033, 1035"
+     ],
+     "answer_index": 1,
+     "rationale": "NFPA 470 merged NFPA 472, 473, and 1072 into one responder hazmat/WMD standard.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q03",
+    "sourceId": "HMA-Q03",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q03",
+     "ifsta_chapter": "Ch. 1",
+     "citation": "IFSTA Ch. 1",
+     "question": "Which four core actions define the Awareness-level mission?",
+     "options": [
+      "Contain, Plug, Patch, Decon",
+      "Recognize, Identify, Notify, Protect",
+      "Enter, Sample, Neutralize, Release",
+      "Rescue, Ventilate, Overhaul, Salvage"
+     ],
+     "answer_index": 1,
+     "rationale": "Awareness personnel operate strictly at R-I-N-P from a safe perimeter.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q04",
+    "sourceId": "HMA-Q04",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q04",
+     "ifsta_chapter": "Ch. 1",
+     "citation": "IFSTA Ch. 1",
+     "question": "What is the FASTEST and most common route of systemic chemical exposure?",
+     "options": [
+      "Ingestion",
+      "Inhalation",
+      "Injection",
+      "Hair contact"
+     ],
+     "answer_index": 1,
+     "rationale": "Vapors, gases, mists, and dusts enter the bloodstream rapidly across the lung alveoli.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q05",
+    "sourceId": "HMA-Q05",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q05",
+     "ifsta_chapter": "Ch. 1",
+     "citation": "IFSTA Ch. 1",
+     "question": "In the TRACEM-P acronym, what does 'A' represent?",
+     "options": [
+      "Acid",
+      "Asphyxiation",
+      "Aerosol",
+      "Allergen"
+     ],
+     "answer_index": 1,
+     "rationale": "TRACEM-P = Thermal, Radiological, Asphyxiation, Chemical, Etiological, Mechanical, Psychological.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q06",
+    "sourceId": "HMA-Q06",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q06",
+     "ifsta_chapter": "Ch. 1",
+     "citation": "IFSTA Ch. 1",
+     "question": "Which gas is a classic chemical asphyxiant that prevents red blood cells from carrying oxygen?",
+     "options": [
+      "Nitrogen",
+      "Helium",
+      "Carbon monoxide",
+      "Water vapor"
+     ],
+     "answer_index": 2,
+     "rationale": "Carbon monoxide binds hemoglobin tightly, causing cellular hypoxia even with normal ambient oxygen.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q07",
+    "sourceId": "HMA-Q07",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q07",
+     "ifsta_chapter": "Ch. 1",
+     "citation": "IFSTA Ch. 1",
+     "question": "Which task is strictly OUTSIDE the Awareness-level scope of practice?",
+     "options": [
+      "Reading a placard through binoculars",
+      "Calling CHEMTREC",
+      "Shutting off a leaking pressurized chlorine cylinder valve",
+      "Denying entry to bystanders"
+     ],
+     "answer_index": 2,
+     "rationale": "Direct leak control/valve closure requires Operations/Technician training and chemical PPE.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q08",
+    "sourceId": "HMA-Q08",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q08",
+     "ifsta_chapter": "Ch. 1",
+     "citation": "IFSTA Ch. 1",
+     "question": "What approach positioning rule minimizes responder exposure on initial arrival?",
+     "options": [
+      "Downwind and downhill",
+      "Upwind, uphill, and upstream",
+      "Directly alongside Side B",
+      "Inside the vapor cloud edge"
+     ],
+     "answer_index": 1,
+     "rationale": "Heavier-than-air vapors and liquid spills flow downhill/downstream and drift downwind.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q09",
+    "sourceId": "HMA-Q09",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q09",
+     "ifsta_chapter": "Ch. 1",
+     "citation": "IFSTA Ch. 1",
+     "question": "Which term describes chemical entry directly through intact skin or eyes?",
+     "options": [
+      "Injection",
+      "Inhalation",
+      "Absorption",
+      "Ingestion"
+     ],
+     "answer_index": 2,
+     "rationale": "Absorption penetrates skin/mucous membranes directly without piercing trauma.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q10",
+    "sourceId": "HMA-Q10",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q10",
+     "ifsta_chapter": "Ch. 1",
+     "citation": "IFSTA Ch. 1",
+     "question": "Which WMD hazard category covers viruses, bacteria, and biological toxins?",
+     "options": [
+      "Radiological",
+      "Mechanical",
+      "Etiological / Biological",
+      "Thermal"
+     ],
+     "answer_index": 2,
+     "rationale": "Etiological hazards involve living pathogens and biological toxins.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q11",
+    "sourceId": "HMA-Q11",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q11",
+     "ifsta_chapter": "Ch. 2",
+     "citation": "IFSTA Ch. 2",
+     "question": "How many standard clues help responders recognize hazardous materials?",
+     "options": [
+      "Three",
+      "Five",
+      "Seven",
+      "Twelve"
+     ],
+     "answer_index": 2,
+     "rationale": "Occupancy/location, containers, placards/labels, markings/colors, written resources, monitoring cues, and senses.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q12",
+    "sourceId": "HMA-Q12",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q12",
+     "ifsta_chapter": "Ch. 2",
+     "citation": "IFSTA Ch. 2",
+     "question": "Which clue involves noting a facility is a municipal water-treatment plant or cold-storage warehouse?",
+     "options": [
+      "Monitoring devices",
+      "Occupancy and location",
+      "Placards",
+      "Senses"
+     ],
+     "answer_index": 1,
+     "rationale": "Specific occupancies predictably store bulk chlorine, anhydrous ammonia, fuels, or oxidizers.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q13",
+    "sourceId": "HMA-Q13",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q13",
+     "ifsta_chapter": "Ch. 2",
+     "citation": "IFSTA Ch. 2",
+     "question": "Why should responders NEVER intentionally sniff an unknown vapor cloud to identify it?",
+     "options": [
+      "Odors change color",
+      "Many toxic gases are odorless or rapidly cause olfactory fatigue/injury",
+      "Sniffing breaks federal law",
+      "It ruins binoculars"
+     ],
+     "answer_index": 1,
+     "rationale": "Hydrogen sulfide paralyzes smell rapidly; carbon monoxide is odorless.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q14",
+    "sourceId": "HMA-Q14",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q14",
+     "ifsta_chapter": "Ch. 2",
+     "citation": "IFSTA Ch. 2",
+     "question": "Which roadway cargo tank design typically carries flammable liquids like gasoline at low pressure?",
+     "options": [
+      "Tube trailer",
+      "Oval/elliptical MC-306 / DOT-406 tank",
+      "Insulated cryogenic tank",
+      "Dry-bulk hopper"
+     ],
+     "answer_index": 1,
+     "rationale": "Elliptical/oval shapes with rollover protection characterize low-pressure DOT-406 flammable liquid tankers.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q15",
+    "sourceId": "HMA-Q15",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q15",
+     "ifsta_chapter": "Ch. 2",
+     "citation": "IFSTA Ch. 2",
+     "question": "Which highway trailer consists of stacked horizontal steel cylinders carrying compressed gas?",
+     "options": [
+      "DOT-412 corrosive tank",
+      "Compressed gas tube trailer",
+      "Non-pressure box trailer",
+      "Vacuum tanker"
+     ],
+     "answer_index": 1,
+     "rationale": "Tube trailers bundle high-pressure seamless steel tubes manifolded together.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q16",
+    "sourceId": "HMA-Q16",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q16",
+     "ifsta_chapter": "Ch. 2",
+     "citation": "IFSTA Ch. 2",
+     "question": "Which DOT Hazard Class covers flammable and combustible liquids such as gasoline and ethanol?",
+     "options": [
+      "Class 1",
+      "Class 2",
+      "Class 3",
+      "Class 8"
+     ],
+     "answer_index": 2,
+     "rationale": "DOT Class 3 covers flammable and combustible liquids.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q17",
+    "sourceId": "HMA-Q17",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q17",
+     "ifsta_chapter": "Ch. 2",
+     "citation": "IFSTA Ch. 2",
+     "question": "Which DOT Hazard Class covers gases (flammable, non-flammable, and toxic)?",
+     "options": [
+      "Class 1",
+      "Class 2",
+      "Class 4",
+      "Class 5"
+     ],
+     "answer_index": 1,
+     "rationale": "DOT Class 2 includes Divisions 2.1 (flammable), 2.2 (non-flammable/non-toxic), and 2.3 (toxic).",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q18",
+    "sourceId": "HMA-Q18",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q18",
+     "ifsta_chapter": "Ch. 2",
+     "citation": "IFSTA Ch. 2",
+     "question": "Which DOT Hazard Class covers corrosives such as sulfuric acid and sodium hydroxide?",
+     "options": [
+      "Class 5",
+      "Class 6",
+      "Class 7",
+      "Class 8"
+     ],
+     "answer_index": 3,
+     "rationale": "Class 8 covers acidic and alkaline corrosive materials.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q19",
+    "sourceId": "HMA-Q19",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q19",
+     "ifsta_chapter": "Ch. 2",
+     "citation": "IFSTA Ch. 2",
+     "question": "Which DOT Hazard Class covers radioactive materials?",
+     "options": [
+      "Class 5",
+      "Class 6",
+      "Class 7",
+      "Class 9"
+     ],
+     "answer_index": 2,
+     "rationale": "Class 7 covers radioactive isotopes and shipments.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q20",
+    "sourceId": "HMA-Q20",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q20",
+     "ifsta_chapter": "Ch. 2",
+     "citation": "IFSTA Ch. 2",
+     "question": "Which DOT Division covers 'Dangerous When Wet' solids such as sodium and potassium?",
+     "options": [
+      "Division 2.2",
+      "Division 4.3",
+      "Division 6.1",
+      "Division 8.0"
+     ],
+     "answer_index": 1,
+     "rationale": "Division 4.3 materials react with water to emit flammable or toxic gases.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q21",
+    "sourceId": "HMA-Q21",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q21",
+     "ifsta_chapter": "Ch. 2",
+     "citation": "IFSTA Ch. 2",
+     "question": "Where is the four-digit shipping paper called a 'consist' or 'waybill' normally kept?",
+     "options": [
+      "Inside the rear boxcar",
+      "With the train crew in the locomotive cab",
+      "Taped to a crossing gate",
+      "Under the tracks"
+     ],
+     "answer_index": 1,
+     "rationale": "Rail shipping papers (consist/waybill) reside in the locomotive cab with the conductor/engineer.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q22",
+    "sourceId": "HMA-Q22",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q22",
+     "ifsta_chapter": "Ch. 2",
+     "citation": "IFSTA Ch. 2",
+     "question": "Where are highway shipping papers (bill of lading) normally located?",
+     "options": [
+      "In the driver's door pouch or within driver's reach in the cab",
+      "Inside the front bumper",
+      "Welded to the fuel tank",
+      "On the rear trailer axle"
+     ],
+     "answer_index": 0,
+     "rationale": "DOT rules require shipping papers within immediate reach of the driver while belted or in the door pocket.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q23",
+    "sourceId": "HMA-Q23",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q23",
+     "ifsta_chapter": "Ch. 2",
+     "citation": "IFSTA Ch. 2",
+     "question": "In the NFPA 704 hazard diamond, which color quadrant represents HEALTH hazard?",
+     "options": [
+      "Red (top)",
+      "Blue (left)",
+      "Yellow (right)",
+      "White (bottom)"
+     ],
+     "answer_index": 1,
+     "rationale": "Blue = Health; Red = Flammability; Yellow = Instability; White = Special hazards.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q24",
+    "sourceId": "HMA-Q24",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q24",
+     "ifsta_chapter": "Ch. 2",
+     "citation": "IFSTA Ch. 2",
+     "question": "In the NFPA 704 diamond, what numeric score indicates the MOST severe acute hazard?",
+     "options": [
+      "0",
+      "1",
+      "4",
+      "10"
+     ],
+     "answer_index": 2,
+     "rationale": "NFPA 704 uses a 0 (minimal) to 4 (severe) scale.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q25",
+    "sourceId": "HMA-Q25",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q25",
+     "ifsta_chapter": "Ch. 2",
+     "citation": "IFSTA Ch. 2",
+     "question": "What does 'OX' inside the white quadrant of an NFPA 704 diamond mean?",
+     "options": [
+      "Oxygen-free",
+      "Oxidizer",
+      "Oxidation harmless",
+      "Outdoor exit"
+     ],
+     "answer_index": 1,
+     "rationale": "OX identifies oxidizing materials that intensify combustion.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q26",
+    "sourceId": "HMA-Q26",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q26",
+     "ifsta_chapter": "Ch. 2",
+     "citation": "IFSTA Ch. 2",
+     "question": "Which marking system is intended ONLY for fixed facilities, not highway cargo transport?",
+     "options": [
+      "DOT placards",
+      "NFPA 704 hazard diamond",
+      "UN orange panels",
+      "Railcar reporting marks"
+     ],
+     "answer_index": 1,
+     "rationale": "NFPA 704 rates acute facility exposure hazards, not transport packaging.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q27",
+    "sourceId": "HMA-Q27",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q27",
+     "ifsta_chapter": "Ch. 2",
+     "citation": "IFSTA Ch. 2",
+     "question": "How many standardized sections make up a GHS-compliant Safety Data Sheet (SDS)?",
+     "options": [
+      "4",
+      "8",
+      "12",
+      "16"
+     ],
+     "answer_index": 3,
+     "rationale": "Every GHS/OSHA HazCom SDS follows a uniform 16-section format.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q28",
+    "sourceId": "HMA-Q28",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q28",
+     "ifsta_chapter": "Ch. 2",
+     "citation": "IFSTA Ch. 2",
+     "question": "Which SDS section lists immediate First-Aid Measures?",
+     "options": [
+      "Section 1",
+      "Section 4",
+      "Section 9",
+      "Section 16"
+     ],
+     "answer_index": 1,
+     "rationale": "Section 4 covers emergency first-aid instructions by route of exposure.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q29",
+    "sourceId": "HMA-Q29",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q29",
+     "ifsta_chapter": "Ch. 2",
+     "citation": "IFSTA Ch. 2",
+     "question": "Which SDS section lists Fire-Fighting Measures and suitable extinguishing media?",
+     "options": [
+      "Section 2",
+      "Section 5",
+      "Section 11",
+      "Section 14"
+     ],
+     "answer_index": 1,
+     "rationale": "Section 5 details suitable/unsuitable extinguishing media and special firefighter hazards.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q30",
+    "sourceId": "HMA-Q30",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q30",
+     "ifsta_chapter": "Ch. 2",
+     "citation": "IFSTA Ch. 2",
+     "question": "What passive sensory clue on a railcar shell indicates a possible liquefied gas boiling inside?",
+     "options": [
+      "Freshly painted logo",
+      "Heavy frost line along the lower shell or relief valve",
+      "Clean rubber tires",
+      "Dry gravel ballast"
+     ],
+     "answer_index": 1,
+     "rationale": "Frost marks rapid cooling from liquefied gas venting or boiling inside the container.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q31",
+    "sourceId": "HMA-Q31",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q31",
+     "ifsta_chapter": "Ch. 3",
+     "citation": "ERG 2024",
+     "question": "For what phase of a hazmat transportation incident is the ERG 2024 designed?",
+     "options": [
+      "Long-term EPA remediation",
+      "Initial 15–30 minute response phase",
+      "Annual OSHA audit",
+      "Building design review"
+     ],
+     "answer_index": 1,
+     "rationale": "ERG guides life-safety isolation decisions during the critical first 15–30 minutes.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q32",
+    "sourceId": "HMA-Q32",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q32",
+     "ifsta_chapter": "Ch. 3",
+     "citation": "ERG 2024",
+     "question": "Which ERG 2024 section indexes materials numerically by 4-digit UN/NA ID number?",
+     "options": [
+      "White",
+      "Yellow",
+      "Blue",
+      "Green"
+     ],
+     "answer_index": 1,
+     "rationale": "Yellow = ID number; Blue = alphabetical shipping name.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q33",
+    "sourceId": "HMA-Q33",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q33",
+     "ifsta_chapter": "Ch. 3",
+     "citation": "ERG 2024",
+     "question": "Which ERG 2024 section indexes materials alphabetically by Proper Shipping Name?",
+     "options": [
+      "Yellow",
+      "Blue",
+      "Orange",
+      "Green"
+     ],
+     "answer_index": 1,
+     "rationale": "Blue-bordered pages are sorted alphabetically by chemical/shipping name.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q34",
+    "sourceId": "HMA-Q34",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q34",
+     "ifsta_chapter": "Ch. 3",
+     "citation": "ERG 2024",
+     "question": "Which ERG 2024 section contains the actual numbered safety action guides (111–171+)?",
+     "options": [
+      "White",
+      "Yellow",
+      "Orange",
+      "Green"
+     ],
+     "answer_index": 2,
+     "rationale": "Orange pages list Potential Hazards, Public Safety, and Emergency Response guidance.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q35",
+    "sourceId": "HMA-Q35",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q35",
+     "ifsta_chapter": "Ch. 3",
+     "citation": "ERG 2024",
+     "question": "When an Orange Guide number is followed by the letter 'P' (e.g., 127P), what hazard is signaled?",
+     "options": [
+      "Poison",
+      "Polymerization hazard",
+      "Pressure vessel only",
+      "Pedestrian safe"
+     ],
+     "answer_index": 1,
+     "rationale": "P indicates a risk of violent polymerization if heated or contaminated.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q36",
+    "sourceId": "HMA-Q36",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q36",
+     "ifsta_chapter": "Ch. 3",
+     "citation": "ERG 2024",
+     "question": "What does a green highlight bar behind a material entry in the Yellow or Blue pages tell you?",
+     "options": [
+      "Material is environmentally harmless",
+      "Consult the Green-bordered pages for TIH Initial Isolation and PADs",
+      "Use water fog only",
+      "Safe to enter without PPE"
+     ],
+     "answer_index": 1,
+     "rationale": "Green highlights identify Toxic Inhalation Hazard (TIH) and similar materials listed in Table 1.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q37",
+    "sourceId": "HMA-Q37",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q37",
+     "ifsta_chapter": "Ch. 3",
+     "citation": "ERG 2024",
+     "question": "Why are nighttime Protective Action Distances LARGER than daytime distances in ERG Table 1?",
+     "options": [
+      "Less traffic at night",
+      "Thermal inversions keep vapor plumes near ground level with less vertical dispersion",
+      "Chemical boils faster in moonlight",
+      "Wind always blows east at night"
+     ],
+     "answer_index": 1,
+     "rationale": "Stable nighttime air layers trap dense toxic plumes close to people downwind.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q38",
+    "sourceId": "HMA-Q38",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q38",
+     "ifsta_chapter": "Ch. 3",
+     "citation": "ERG 2024",
+     "question": "In ERG 2024, where were Chemical Warfare Agents consolidated?",
+     "options": [
+      "Yellow pages",
+      "Blue pages",
+      "White section — Criminal or Terrorist Use of CBR Agents",
+      "Back cover barcode"
+     ],
+     "answer_index": 2,
+     "rationale": "ERG 2024 moved Chemical Warfare Agents into the White CBRN section organized by type and symptoms.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q39",
+    "sourceId": "HMA-Q39",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q39",
+     "ifsta_chapter": "Ch. 3",
+     "citation": "ERG 2024",
+     "question": "What is the 'Initial Isolation Distance' in Green Table 1?",
+     "options": [
+      "Downwind safe corridor only",
+      "Omnidirectional circle around the spill where unprotected people face immediate danger",
+      "Distance to nearest fire hydrant",
+      "Parking spot for media"
+     ],
+     "answer_index": 1,
+     "rationale": "Initial isolation extends in ALL directions around the point of release.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q40",
+    "sourceId": "HMA-Q40",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q40",
+     "ifsta_chapter": "Ch. 3",
+     "citation": "ERG 2024",
+     "question": "What shape does the downwind 'Protective Action Zone' form in the ERG?",
+     "options": [
+      "Perfect circle behind the release",
+      "Downwind square extending in the direction the wind blows",
+      "Straight vertical line",
+      "Upwind triangle"
+     ],
+     "answer_index": 1,
+     "rationale": "PADs define a downwind zone where people must evacuate or shelter in place.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q41",
+    "sourceId": "HMA-Q41",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q41",
+     "ifsta_chapter": "Ch. 3",
+     "citation": "ERG 2024",
+     "question": "Which ERG 2024 table covers dangerous-when-wet materials spilled into water emitting toxic gas?",
+     "options": [
+      "Table 1",
+      "Table 2",
+      "Table 3",
+      "Glossary"
+     ],
+     "answer_index": 1,
+     "rationale": "Table 2 identifies water-reactive materials generating large volumes of toxic gas on water contact.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q42",
+    "sourceId": "HMA-Q42",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q42",
+     "ifsta_chapter": "Ch. 3",
+     "citation": "ERG 2024",
+     "question": "Which ERG Guide number is used when cargo is completely unidentified or carries a DANGEROUS placard?",
+     "options": [
+      "Guide 111",
+      "Guide 120",
+      "Guide 135",
+      "Guide 158"
+     ],
+     "answer_index": 0,
+     "rationale": "Guide 111 provides conservative default guidance for mixed or unidentified loads.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q43",
+    "sourceId": "HMA-Q43",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q43",
+     "ifsta_chapter": "Ch. 3",
+     "citation": "ERG 2024",
+     "question": "In every Orange Guide under 'Potential Hazards', which hazard category is always listed FIRST?",
+     "options": [
+      "Least likely hazard",
+      "The highest/most dangerous hazard (Fire/Explosion OR Health)",
+      "Alphabetical order",
+      "Cost of cleanup"
+     ],
+     "answer_index": 1,
+     "rationale": "Orange Guides put the primary life-threatening hazard at the top for fast scanning.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q44",
+    "sourceId": "HMA-Q44",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q44",
+     "ifsta_chapter": "Ch. 3",
+     "citation": "IFSTA Ch. 3",
+     "question": "Which protective action keeps occupants indoors with closed windows/doors and HVAC shut off?",
+     "options": [
+      "Upwind evacuation",
+      "Shelter-in-place",
+      "Gross decontamination",
+      "Vapor suppression"
+     ],
+     "answer_index": 1,
+     "rationale": "Shelter-in-place protects people when moving through an overhead plume is riskier than sealing indoors.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q45",
+    "sourceId": "HMA-Q45",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q45",
+     "ifsta_chapter": "Ch. 3",
+     "citation": "IFSTA Ch. 3",
+     "question": "What does standard structural firefighting bunker gear provide against hazardous chemical vapors?",
+     "options": [
+      "Complete gas-tight protection",
+      "Limited protection — NOT adequate for vapor/liquid chemical entry",
+      "Same rating as Level A suit",
+      "Built-in chlorine filter"
+     ],
+     "answer_index": 1,
+     "rationale": "Structural gear is designed for heat/flame, not chemical permeation or vapor-tight protection.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q46",
+    "sourceId": "HMA-Q46",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q46",
+     "ifsta_chapter": "Ch. 3",
+     "citation": "IFSTA Ch. 3",
+     "question": "Which 24/7 emergency resource connects responders with shippers and chemical manufacturers?",
+     "options": [
+      "CHEMTREC (1-800-424-9300)",
+      "Local TV station",
+      "Weather Channel",
+      "DMV hotline"
+     ],
+     "answer_index": 0,
+     "rationale": "CHEMTREC provides rapid shipper/manufacturer technical contact during hazmat emergencies.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q47",
+    "sourceId": "HMA-Q47",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q47",
+     "ifsta_chapter": "Ch. 3",
+     "citation": "IFSTA Ch. 3",
+     "question": "Which federal center receives mandatory release notifications for qualifying oil/hazardous substance spills?",
+     "options": [
+      "National Response Center (NRC)",
+      "Federal Reserve",
+      "Postal Service",
+      "Census Bureau"
+     ],
+     "answer_index": 0,
+     "rationale": "The NRC (1-800-424-8802) is the federal reporting point for qualifying hazmat releases.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q48",
+    "sourceId": "HMA-Q48",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q48",
+     "ifsta_chapter": "Ch. 3",
+     "citation": "IFSTA Ch. 3",
+     "question": "On arrival at a Side A spill report, what wind fact is essential to relay to incoming units?",
+     "options": [
+      "Color of the sky",
+      "Wind direction and approximate speed for upwind staging",
+      "Barometer brand",
+      "Tire tread depth"
+     ],
+     "answer_index": 1,
+     "rationale": "Wind direction dictates upwind/uphill staging and downwind protective action zones.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q49",
+    "sourceId": "HMA-Q49",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q49",
+     "ifsta_chapter": "Ch. 3",
+     "citation": "IFSTA Ch. 3",
+     "question": "If two different placards on a trailer point to two different Orange Guides, which guide should you consult initially?",
+     "options": [
+      "Only the lower number",
+      "The most conservative / restrictive guide",
+      "Ignore both",
+      "Wait for tomorrow"
+     ],
+     "answer_index": 1,
+     "rationale": "Always apply the most conservative protective guidance until exact hazards are verified.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMA-Q50",
+    "sourceId": "HMA-Q50",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMA-Q50",
+     "ifsta_chapter": "Ch. 3",
+     "citation": "IFSTA Ch. 3",
+     "question": "Once an Awareness responder isolates, denies entry, identifies via ERG, and notifies dispatch, what is the proper next action?",
+     "options": [
+      "Enter the hot zone to plug the leak",
+      "Maintain perimeter control and transfer briefing to Operations/Technician leadership upon arrival",
+      "Leave immediately without briefing anyone",
+      "Wash the spill into the storm drain"
+     ],
+     "answer_index": 1,
+     "rationale": "Maintain perimeter safety and pass crisp observations to arriving Operations/Technician command.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-q-001",
+    "sourceId": "hazmat_awareness-q-001",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "item_id": "hazmat_awareness-q-001",
+     "domain_id": "hazmat_awareness-dom-01",
+     "objective_id": "hma-obj-1.1",
+     "stem": "What are the four core responsibilities of NFPA 470 Chapter 5 HazMat Awareness responders?",
+     "options": [
+      "Plug, patch, decon, and overhaul",
+      "Recognize/identify, protect self, isolate/deny entry, and initiate notification",
+      "Dike, dam, divert, and absorb",
+      "Sample, classify, neutralize, and transport"
+     ],
+     "correct_index": 1,
+     "rationale": "Awareness personnel recognize hazards, stay safe, isolate/deny entry, and notify trained responders.",
+     "difficulty": 1,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 470 (2022) Ch. 5 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hma-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-q-002",
+    "sourceId": "hazmat_awareness-q-002",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "item_id": "hazmat_awareness-q-002",
+     "domain_id": "hazmat_awareness-dom-02",
+     "objective_id": "hma-obj-2.2",
+     "stem": "Which DOT/UN Hazard Class covers Flammable Liquids?",
+     "options": [
+      "Class 1",
+      "Class 2",
+      "Class 3",
+      "Class 8"
+     ],
+     "correct_index": 2,
+     "rationale": "DOT Class 3 is Flammable and Combustible Liquids [UNVERIFIED].",
+     "difficulty": 1,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 470 (2022) Ch. 5 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hma-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-q-003",
+    "sourceId": "hazmat_awareness-q-003",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "item_id": "hazmat_awareness-q-003",
+     "domain_id": "hazmat_awareness-dom-03",
+     "objective_id": "hma-obj-3.1",
+     "stem": "Which DOT/UN Hazard Class covers Corrosives (acids and bases)?",
+     "options": [
+      "Class 4",
+      "Class 5",
+      "Class 6",
+      "Class 8"
+     ],
+     "correct_index": 3,
+     "rationale": "DOT Class 8 covers Corrosive Materials [UNVERIFIED].",
+     "difficulty": 1,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 470 (2022) Ch. 5 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hma-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-q-004",
+    "sourceId": "hazmat_awareness-q-004",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "item_id": "hazmat_awareness-q-004",
+     "domain_id": "hazmat_awareness-dom-04",
+     "objective_id": "hma-obj-4.2",
+     "stem": "What does a green-highlighted entry in the ERG 2024 Yellow or Blue pages signify?",
+     "options": [
+      "Environmentally harmless material",
+      "Toxic Inhalation Hazard (TIH) or water-reactive material requiring consultation of the Green-bordered Table 1/2 distances in addition to the Orange Guide",
+      "Flammable solid only",
+      "Safe to enter without PPE"
+     ],
+     "correct_index": 1,
+     "rationale": "Green highlighting directs responders to Table 1 (TIH) or Table 2 (water-reactive TIH) in the Green pages.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "NFPA 470 (2022) Ch. 5 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hma-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-q-005",
+    "sourceId": "hazmat_awareness-q-005",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "item_id": "hazmat_awareness-q-005",
+     "domain_id": "hazmat_awareness-dom-01",
+     "objective_id": "hma-obj-1.1",
+     "stem": "Why are ERG 2024 Protective Action Distances substantially larger at NIGHT than during the DAY?",
+     "options": [
+      "Trucks drive faster at night",
+      "Nighttime atmospheric conditions are calmer with less vertical wind mixing, allowing toxic plumes to travel farther without diluting",
+      "Visibility is lower for reading maps",
+      "Chemicals boil faster in the dark"
+     ],
+     "correct_index": 1,
+     "rationale": "Stable nighttime inversions inhibit vertical dispersion, keeping concentrated toxic clouds intact much farther downwind.",
+     "difficulty": 3,
+     "bloom_level": "understand",
+     "edition_pin": "NFPA 470 (2022) Ch. 5 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hma-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-q-006",
+    "sourceId": "hazmat_awareness-q-006",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "item_id": "hazmat_awareness-q-006",
+     "domain_id": "hazmat_awareness-dom-02",
+     "objective_id": "hma-obj-2.2",
+     "stem": "What does the letter 'P' next to an ERG Orange Guide number indicate?",
+     "options": [
+      "Poisonous by touch only",
+      "The material may undergo violent polymerization if heated or contaminated",
+      "Pressurized liquefied gas only",
+      "Safe to flush with water"
+     ],
+     "correct_index": 1,
+     "rationale": "The 'P' suffix warns of polymerization hazard (runaway exothermic reaction/rupture).",
+     "difficulty": 3,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 470 (2022) Ch. 5 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hma-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-q-007",
+    "sourceId": "hazmat_awareness-q-007",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "item_id": "hazmat_awareness-q-007",
+     "domain_id": "hazmat_awareness-dom-03",
+     "objective_id": "hma-obj-3.1",
+     "stem": "Which ERG 2024 Orange Guide is used as the default for an unidentified cargo or mixed load when no specific ID number or class placard is visible?",
+     "options": [
+      "Guide 111",
+      "Guide 128",
+      "Guide 154",
+      "Guide 171"
+     ],
+     "correct_index": 0,
+     "rationale": "Guide 111 (Mixed Load / Unidentified Cargo) provides conservative default isolation until the material is identified [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 470 (2022) Ch. 5 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hma-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-q-008",
+    "sourceId": "hazmat_awareness-q-008",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "item_id": "hazmat_awareness-q-008",
+     "domain_id": "hazmat_awareness-dom-04",
+     "objective_id": "hma-obj-4.2",
+     "stem": "On an NFPA 704 diamond, which color and position indicate Instability (Reactivity)?",
+     "options": [
+      "Blue (Left)",
+      "Red (Top)",
+      "Yellow (Right)",
+      "White (Bottom)"
+     ],
+     "correct_index": 2,
+     "rationale": "NFPA 704 layout: Blue=Left (Health), Red=Top (Flammability), Yellow=Right (Instability), White=Bottom (Special).",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 470 (2022) Ch. 5 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hma-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-q-009",
+    "sourceId": "hazmat_awareness-q-009",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "item_id": "hazmat_awareness-q-009",
+     "domain_id": "hazmat_awareness-dom-01",
+     "objective_id": "hma-obj-1.1",
+     "stem": "What does a 'W' with a horizontal line through it in the bottom White quadrant of an NFPA 704 diamond mean?",
+     "options": [
+      "Wind-sensitive",
+      "Unusual reactivity with water — avoid using water",
+      "Wear white coveralls",
+      "Weak oxidizer"
+     ],
+     "correct_index": 1,
+     "rationale": "The struck-through W warns that the substance reacts dangerously with water.",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 470 (2022) Ch. 5 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hma-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-q-010",
+    "sourceId": "hazmat_awareness-q-010",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "item_id": "hazmat_awareness-q-010",
+     "domain_id": "hazmat_awareness-dom-02",
+     "objective_id": "hma-obj-2.2",
+     "stem": "How does the Globally Harmonized System (GHS) numerical severity scale compare to NFPA 704?",
+     "options": [
+      "Both use 4 as most severe",
+      "GHS uses Category 1 as the MOST severe hazard, whereas NFPA 704 uses 4 as the MOST severe hazard",
+      "GHS uses letters only",
+      "They are identical scales"
+     ],
+     "correct_index": 1,
+     "rationale": "Confusing GHS (1 = worst) with NFPA 704 (4 = worst) is a classic exam and field pitfall.",
+     "difficulty": 3,
+     "bloom_level": "analyze",
+     "edition_pin": "NFPA 470 (2022) Ch. 5 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hma-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-q-011",
+    "sourceId": "hazmat_awareness-q-011",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "item_id": "hazmat_awareness-q-011",
+     "domain_id": "hazmat_awareness-dom-03",
+     "objective_id": "hma-obj-3.1",
+     "stem": "What is the name of the shipping papers carried aboard a freight train?",
+     "options": [
+      "Bill of Lading",
+      "Consist / Waybill",
+      "Dangerous Cargo Manifest",
+      "Air Bill"
+     ],
+     "correct_index": 1,
+     "rationale": "Rail shipments use a train Consist (car order) and Waybills carried by the conductor/engineer.",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 470 (2022) Ch. 5 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hma-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-q-012",
+    "sourceId": "hazmat_awareness-q-012",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "item_id": "hazmat_awareness-q-012",
+     "domain_id": "hazmat_awareness-dom-04",
+     "objective_id": "hma-obj-4.2",
+     "stem": "Which DOT/UN Hazard Class represents Oxidizers and Organic Peroxides?",
+     "options": [
+      "Class 2",
+      "Class 4",
+      "Class 5",
+      "Class 7"
+     ],
+     "correct_index": 2,
+     "rationale": "DOT Class 5 covers Oxidizers (5.1) and Organic Peroxides (5.2) [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 470 (2022) Ch. 5 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hma-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-q-013",
+    "sourceId": "hazmat_awareness-q-013",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "item_id": "hazmat_awareness-q-013",
+     "domain_id": "hazmat_awareness-dom-01",
+     "objective_id": "hma-obj-1.1",
+     "stem": "Which cargo tank silhouette has rounded hemispherical ends and heavy steel construction typical of high-pressure liquefied gases such as propane or anhydrous ammonia?",
+     "options": [
+      "MC-306 / DOT-406 oval aluminum gasoline tanker",
+      "MC-331 high-pressure rounded-end tank",
+      "Dry bulk pneumatic hopper trailer",
+      "Open flatbed"
+     ],
+     "correct_index": 1,
+     "rationale": "MC-331 tanks are rounded-end high-pressure vessels carrying LP-gas, ammonia, and other pressurized liquefied gases [UNVERIFIED].",
+     "difficulty": 3,
+     "bloom_level": "understand",
+     "edition_pin": "NFPA 470 (2022) Ch. 5 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hma-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-q-014",
+    "sourceId": "hazmat_awareness-q-014",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "item_id": "hazmat_awareness-q-014",
+     "domain_id": "hazmat_awareness-dom-02",
+     "objective_id": "hma-obj-2.2",
+     "stem": "Which cargo tank silhouette has an elliptical (oval) cross-section typical of low-pressure flammable liquid gasoline delivery?",
+     "options": [
+      "MC-306 / DOT-406",
+      "MC-331",
+      "MC-338 cryogenic tank",
+      "Tube trailer"
+     ],
+     "correct_index": 0,
+     "rationale": "MC-306 / DOT-406 non-pressure oval tanks carry gasoline, diesel, and other Class 3 liquids [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 470 (2022) Ch. 5 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hma-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-q-015",
+    "sourceId": "hazmat_awareness-q-015",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "item_id": "hazmat_awareness-q-015",
+     "domain_id": "hazmat_awareness-dom-03",
+     "objective_id": "hma-obj-3.1",
+     "stem": "What is the safe positioning rule for Awareness responders approaching a suspected hazmat release?",
+     "options": [
+      "Downwind and downhill to smell the product",
+      "Upwind, uphill, and upstream",
+      "Directly alongside the leaking tank to read tiny labels",
+      "Inside the nearest storm culvert"
+     ],
+     "correct_index": 1,
+     "rationale": "Upwind, uphill, and upstream minimizes vapor inhalation and liquid runoff exposure.",
+     "difficulty": 1,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 470 (2022) Ch. 5 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hma-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-q-016",
+    "sourceId": "hazmat_awareness-q-016",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "item_id": "hazmat_awareness-q-016",
+     "domain_id": "hazmat_awareness-dom-04",
+     "objective_id": "hma-obj-4.2",
+     "stem": "Which DOT Hazard Class covers Radioactive Materials?",
+     "options": [
+      "Class 5",
+      "Class 6",
+      "Class 7",
+      "Class 9"
+     ],
+     "correct_index": 2,
+     "rationale": "DOT Class 7 covers Radioactive Materials [UNVERIFIED].",
+     "difficulty": 1,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 470 (2022) Ch. 5 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hma-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-q-017",
+    "sourceId": "hazmat_awareness-q-017",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "item_id": "hazmat_awareness-q-017",
+     "domain_id": "hazmat_awareness-dom-01",
+     "objective_id": "hma-obj-1.1",
+     "stem": "What is the primary limitation of relying on human senses (odor, eye irritation) to detect a chemical release?",
+     "options": [
+      "Odors are always harmless",
+      "By the time you smell or feel irritation, you are already exposed—and many lethal gases (like CO) are odorless or cause olfactory fatigue (like H2S)",
+      "Senses work accurately at 2 miles",
+      "Binoculars detect odor"
+     ],
+     "correct_index": 1,
+     "rationale": "Never use senses intentionally for detection; exposure has already occurred when odor is noted.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "NFPA 470 (2022) Ch. 5 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hma-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-q-018",
+    "sourceId": "hazmat_awareness-q-018",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "item_id": "hazmat_awareness-q-018",
+     "domain_id": "hazmat_awareness-dom-02",
+     "objective_id": "hma-obj-2.2",
+     "stem": "What is the purpose of CHEMTREC (1-800-424-9300 in the US) listed in the ERG?",
+     "options": [
+      "Dispatching local fire engines",
+      "24/7 emergency technical information center connecting responders with chemical manufacturers, SDS data, and shipper specialists",
+      "Issuing building permits",
+      "Providing weather forecasts only"
+     ],
+     "correct_index": 1,
+     "rationale": "CHEMTREC provides round-the-clock shipper/technical specialist support during chemical emergencies.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "NFPA 470 (2022) Ch. 5 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hma-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-q-019",
+    "sourceId": "hazmat_awareness-q-019",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "item_id": "hazmat_awareness-q-019",
+     "domain_id": "hazmat_awareness-dom-03",
+     "objective_id": "hma-obj-3.1",
+     "stem": "In ERG 2024, how is the Initial Isolation Zone shaped compared to the Protective Action Zone?",
+     "options": [
+      "Initial Isolation is a full circle in all directions around the spill; Protective Action Zone is a square/plume area extending downwind",
+      "Both are narrow downwind lines only",
+      "Initial Isolation is downwind only",
+      "Protective Action Zone is upwind only"
+     ],
+     "correct_index": 0,
+     "rationale": "Initial isolation clears everyone in all directions within the radius; protective action extends downwind in the plume path.",
+     "difficulty": 3,
+     "bloom_level": "understand",
+     "edition_pin": "NFPA 470 (2022) Ch. 5 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hma-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-q-020",
+    "sourceId": "hazmat_awareness-q-020",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "item_id": "hazmat_awareness-q-020",
+     "domain_id": "hazmat_awareness-dom-04",
+     "objective_id": "hma-obj-4.2",
+     "stem": "A 4-digit placard reads '1075' on a red diamond. What step should the Awareness responder take first?",
+     "options": [
+      "Touch the tank to check temperature",
+      "Look up 1075 in the ERG 2024 Yellow pages (LP-Gas/Propane), turn to the referenced Orange Guide, isolate per guide, and notify dispatch",
+      "Spray the leak with a booster line",
+      "Ignore because red means Class 1"
+     ],
+     "correct_index": 1,
+     "rationale": "ID 1075 (Class 2.1 flammable gas, LP-Gas) is indexed in the Yellow pages, leading to its Orange Guide isolation instructions [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "apply",
+     "edition_pin": "NFPA 470 (2022) Ch. 5 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hma-cit-04",
+     "quarantined": false
+    }
+   }
+  ],
+  "checks": [
+   {
+    "registryId": "orig:HMA-CHK-01",
+    "sourceId": "HMA-CHK-01",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/interactive_checks.json",
+    "item": {
+     "id": "HMA-CHK-01",
+     "title": "Awareness Scope Boundary",
+     "citation": "NFPA 470 (2022) Ch. 5",
+     "prompt": "You spot a leaking 55-gallon acid drum on a loading dock on Side B. As an Awareness-level responder in station uniform, what is your authorized action?",
+     "options": [
+      "Roll the drum upright",
+      "Isolate, deny entry, stay upwind, identify safely via binoculars, and notify hazmat responders",
+      "Pour water on it immediately",
+      "Open the lid to check level"
+     ],
+     "correct_index": 1,
+     "feedback": "Awareness responders strictly execute R-I-N-P (Recognize, Identify, Notify, Protect) — never enter the hot zone or handle leaking containers."
+    }
+   },
+   {
+    "registryId": "orig:HMA-CHK-02",
+    "sourceId": "HMA-CHK-02",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/interactive_checks.json",
+    "item": {
+     "id": "HMA-CHK-02",
+     "title": "ERG 2024 Color Index Match",
+     "citation": "ERG 2024",
+     "prompt": "Through binoculars, you read '1017' on a white railcar placard on Side C. Which ERG 2024 section do you open first?",
+     "options": [
+      "Blue pages",
+      "Yellow pages",
+      "Orange pages",
+      "Back cover"
+     ],
+     "correct_index": 1,
+     "feedback": "Yellow-bordered pages index 4-digit UN/NA identification numbers."
+    }
+   },
+   {
+    "registryId": "orig:HMA-CHK-03",
+    "sourceId": "HMA-CHK-03",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/interactive_checks.json",
+    "item": {
+     "id": "HMA-CHK-03",
+     "title": "Unknown / Mixed Cargo Guide",
+     "citation": "ERG 2024 Guide 111",
+     "prompt": "A highway trailer displaying only a 'DANGEROUS' placard is smoking on Side D with no readable shipping papers. Which Orange Guide applies?",
+     "options": [
+      "Guide 111",
+      "Guide 128",
+      "Guide 154",
+      "Guide 163"
+     ],
+     "correct_index": 0,
+     "feedback": "Default to Guide 111 whenever a load is unidentified or displays a DANGEROUS mixed-load placard."
+    }
+   },
+   {
+    "registryId": "orig:HMA-CHK-04",
+    "sourceId": "HMA-CHK-04",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/interactive_checks.json",
+    "item": {
+     "id": "HMA-CHK-04",
+     "title": "NFPA 704 Special Hazard",
+     "citation": "NFPA 704; IFSTA Ch. 2",
+     "prompt": "The white bottom quadrant of an NFPA 704 diamond displays a capital 'W' with a horizontal line struck through it. What does it mean?",
+     "options": [
+      "Wash down thoroughly",
+      "Reacts violently with water — avoid water contact",
+      "Wind-sensitive gas",
+      "Water-soluble harmless liquid"
+     ],
+     "correct_index": 1,
+     "feedback": "The struck-through W warns responders that water contact can trigger violent reaction, fire, or toxic gas generation."
+    }
+   },
+   {
+    "registryId": "orig:HMA-CHK-05",
+    "sourceId": "HMA-CHK-05",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/interactive_checks.json",
+    "item": {
+     "id": "HMA-CHK-05",
+     "title": "Shelter-in-Place Action",
+     "citation": "IFSTA Ch. 3; ERG 2024",
+     "prompt": "A toxic chlorine plume is drifting rapidly across an elementary school 200 yards downwind. What single HVAC step is critical for shelter-in-place?",
+     "options": [
+      "Turn AC to max cool",
+      "Open top windows only",
+      "Close all doors/windows and shut OFF HVAC/ventilation systems",
+      "Run exhaust fans continuously"
+     ],
+     "correct_index": 2,
+     "feedback": "Shutting off HVAC prevents pulling outside contaminated vapors into the sealed interior space."
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-kc-01",
+    "sourceId": "hazmat_awareness-kc-01",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "check_id": "hazmat_awareness-kc-01",
+     "lesson_id": "hazmat_awareness-les-01",
+     "domain_id": "hazmat_awareness-dom-01",
+     "format": "single_select",
+     "prompt": "Which action is strictly OUTSIDE the scope of NFPA 470 Chapter 5 HazMat Awareness personnel?",
+     "options": [
+      "Identifying a 4-digit UN placard with binoculars",
+      "Isolating the perimeter and denying entry",
+      "Donning splash gear to build an earthen dike around a leaking acid drum",
+      "Calling dispatch and requesting a HazMat response team"
+     ],
+     "correct_index": 2,
+     "rationale": "Defensive confinement (diking) is an Operations-level function; Awareness personnel only recognize, isolate, deny entry, and notify.",
+     "difficulty": 2,
+     "citation_id": "hma-cit-01"
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-kc-02",
+    "sourceId": "hazmat_awareness-kc-02",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "check_id": "hazmat_awareness-kc-02",
+     "lesson_id": "hazmat_awareness-les-01",
+     "domain_id": "hazmat_awareness-dom-02",
+     "format": "applied_field",
+     "prompt": "In the ERG 2024, which border color indexes hazardous materials by their 4-digit UN/NA identification number?",
+     "options": [
+      "Blue pages",
+      "Yellow pages",
+      "Orange pages",
+      "Green pages"
+     ],
+     "correct_index": 1,
+     "rationale": "Yellow pages list materials numerically by 4-digit ID; Blue pages list alphabetically by name.",
+     "difficulty": 1,
+     "citation_id": "hma-cit-02"
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-kc-03",
+    "sourceId": "hazmat_awareness-kc-03",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "check_id": "hazmat_awareness-kc-03",
+     "lesson_id": "hazmat_awareness-les-01",
+     "domain_id": "hazmat_awareness-dom-03",
+     "format": "side_orientation",
+     "prompt": "Facing a chemical warehouse entrance on Side A (Front), wind is blowing from Side A toward Side C (Back). Where should Awareness responders stage?",
+     "options": [
+      "Downwind on Side C (Back)",
+      "Upwind on Side A (Front) at a safe isolation distance",
+      "Directly inside the Side B loading dock",
+      "In a low drainage ditch on Side D"
+     ],
+     "correct_index": 1,
+     "rationale": "Always stage upwind, uphill, and upstream—here upwind is Side A (Front), away from the plume blowing toward Side C.",
+     "difficulty": 2,
+     "citation_id": "hma-cit-03"
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-kc-04",
+    "sourceId": "hazmat_awareness-kc-04",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "check_id": "hazmat_awareness-kc-04",
+     "lesson_id": "hazmat_awareness-les-01",
+     "domain_id": "hazmat_awareness-dom-04",
+     "format": "sequence_priority",
+     "prompt": "On a fixed-facility NFPA 704 diamond, what does a '4' in the TOP RED quadrant indicate?",
+     "options": [
+      "No flammability hazard",
+      "Severe flammability hazard (flash point below 73°F / readily vaporizes and burns)",
+      "Water reactivity",
+      "Radioactive material"
+     ],
+     "correct_index": 1,
+     "rationale": "Top Red = Flammability; 4 represents the highest severity rating on the 0–4 NFPA 704 scale [UNVERIFIED].",
+     "difficulty": 2,
+     "citation_id": "hma-cit-04"
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-kc-05",
+    "sourceId": "hazmat_awareness-kc-05",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "check_id": "hazmat_awareness-kc-05",
+     "lesson_id": "hazmat_awareness-les-01",
+     "domain_id": "hazmat_awareness-dom-01",
+     "format": "boundary_check",
+     "prompt": "Where are highway hazardous materials shipping papers (Bill of Lading) required to be located?",
+     "options": [
+      "Locked inside the rear cargo trailer",
+      "In the cab within immediate reach of the belted driver or in the driver's door pouch",
+      "Taped to the rear bumper",
+      "Mailed to the destination only"
+     ],
+     "correct_index": 1,
+     "rationale": "Highway Bills of Lading are carried in the truck cab within driver reach or door pouch.",
+     "difficulty": 2,
+     "citation_id": "hma-cit-01"
+    }
+   }
+  ],
+  "flashcards": [
+   {
+    "registryId": "orig:HMA-FC01",
+    "sourceId": "HMA-FC01",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC01",
+     "ref": "NFPA 470 Ch. 5",
+     "front": "Awareness mission acronym (R-I-N-P)",
+     "back": "Recognize, Identify, Notify, Protect."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC02",
+    "sourceId": "HMA-FC02",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC02",
+     "ref": "NFPA 470",
+     "front": "Three legacy standards merged into NFPA 470 (2022)",
+     "back": "NFPA 472, NFPA 473, and NFPA 1072."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC03",
+    "sourceId": "HMA-FC03",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC03",
+     "ref": "NFPA 470 Ch. 5",
+     "front": "Awareness hot-zone entry rule",
+     "back": "NEVER enter the hot zone or plug leaks."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC04",
+    "sourceId": "HMA-FC04",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC04",
+     "ref": "IFSTA Ch. 1",
+     "front": "Initial approach positioning rule",
+     "back": "Upwind, uphill, and upstream."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC05",
+    "sourceId": "HMA-FC05",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC05",
+     "ref": "IFSTA Ch. 1",
+     "front": "Four routes of chemical exposure",
+     "back": "Inhalation, Absorption, Ingestion, Injection."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC06",
+    "sourceId": "HMA-FC06",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC06",
+     "ref": "IFSTA Ch. 1",
+     "front": "Fastest route of systemic exposure",
+     "back": "Inhalation."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC07",
+    "sourceId": "HMA-FC07",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC07",
+     "ref": "IFSTA Ch. 1",
+     "front": "TRACEM-P acronym",
+     "back": "Thermal, Radiological, Asphyxiation, Chemical, Etiological, Mechanical, Psychological."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC08",
+    "sourceId": "HMA-FC08",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC08",
+     "ref": "IFSTA Ch. 1",
+     "front": "Simple vs. chemical asphyxiant",
+     "back": "Simple displaces oxygen (e.g., nitrogen); chemical blocks oxygen use (e.g., CO, HCN)."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC09",
+    "sourceId": "HMA-FC09",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC09",
+     "ref": "IFSTA Ch. 1",
+     "front": "Side A–D convention",
+     "back": "Side A = Front, Side B = Left, Side C = Back, Side D = Right."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC10",
+    "sourceId": "HMA-FC10",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC10",
+     "ref": "IFSTA Ch. 2",
+     "front": "Seven Clues to HazMat Recognition",
+     "back": "Occupancy, Containers, Placards/Labels, Markings/Colors, Written Resources, Monitoring Cues, Senses."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC11",
+    "sourceId": "HMA-FC11",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC11",
+     "ref": "IFSTA Ch. 2",
+     "front": "Safety rule on using senses",
+     "back": "Passive observation ONLY — never sniff, taste, or touch."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC12",
+    "sourceId": "HMA-FC12",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC12",
+     "ref": "IFSTA Ch. 2",
+     "front": "DOT-406 / MC-306 cargo tank shape",
+     "back": "Oval/elliptical low-pressure flammable liquid tanker (e.g., gasoline)."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC13",
+    "sourceId": "HMA-FC13",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC13",
+     "ref": "IFSTA Ch. 2",
+     "front": "Compressed gas tube trailer appearance",
+     "back": "Stacked horizontal seamless steel cylinders."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC14",
+    "sourceId": "HMA-FC14",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC14",
+     "ref": "IFSTA Ch. 2",
+     "front": "DOT Class 1",
+     "back": "Explosives (Div. 1.1–1.6)."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC15",
+    "sourceId": "HMA-FC15",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC15",
+     "ref": "IFSTA Ch. 2",
+     "front": "DOT Class 2",
+     "back": "Gases (2.1 Flammable, 2.2 Non-flammable, 2.3 Toxic)."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC16",
+    "sourceId": "HMA-FC16",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC16",
+     "ref": "IFSTA Ch. 2",
+     "front": "DOT Class 3",
+     "back": "Flammable and combustible liquids."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC17",
+    "sourceId": "HMA-FC17",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC17",
+     "ref": "IFSTA Ch. 2",
+     "front": "DOT Class 4",
+     "back": "Flammable solids (4.1 Solid, 4.2 Spontaneously combustible, 4.3 Dangerous when wet)."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC18",
+    "sourceId": "HMA-FC18",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC18",
+     "ref": "IFSTA Ch. 2",
+     "front": "DOT Class 5",
+     "back": "Oxidizers (5.1) and Organic Peroxides (5.2)."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC19",
+    "sourceId": "HMA-FC19",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC19",
+     "ref": "IFSTA Ch. 2",
+     "front": "DOT Class 6",
+     "back": "Toxic/Poison (6.1) and Infectious Substances (6.2)."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC20",
+    "sourceId": "HMA-FC20",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC20",
+     "ref": "IFSTA Ch. 2",
+     "front": "DOT Class 7",
+     "back": "Radioactive materials."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC21",
+    "sourceId": "HMA-FC21",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC21",
+     "ref": "IFSTA Ch. 2",
+     "front": "DOT Class 8",
+     "back": "Corrosives (acids and bases)."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC22",
+    "sourceId": "HMA-FC22",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC22",
+     "ref": "IFSTA Ch. 2",
+     "front": "DOT Class 9",
+     "back": "Miscellaneous hazardous materials."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC23",
+    "sourceId": "HMA-FC23",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC23",
+     "ref": "IFSTA Ch. 2",
+     "front": "Where highway shipping papers live",
+     "back": "Driver's door pouch or cab within driver's reach (bill of lading)."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC24",
+    "sourceId": "HMA-FC24",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC24",
+     "ref": "IFSTA Ch. 2",
+     "front": "Where rail shipping papers live",
+     "back": "Locomotive cab with crew (consist/waybill)."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC25",
+    "sourceId": "HMA-FC25",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC25",
+     "ref": "IFSTA Ch. 2",
+     "front": "NFPA 704 Blue quadrant",
+     "back": "Health hazard (0 minimal to 4 deadly)."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC26",
+    "sourceId": "HMA-FC26",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC26",
+     "ref": "IFSTA Ch. 2",
+     "front": "NFPA 704 Red quadrant",
+     "back": "Flammability hazard (0–4)."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC27",
+    "sourceId": "HMA-FC27",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC27",
+     "ref": "IFSTA Ch. 2",
+     "front": "NFPA 704 Yellow quadrant",
+     "back": "Instability/reactivity hazard (0–4)."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC28",
+    "sourceId": "HMA-FC28",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC28",
+     "ref": "IFSTA Ch. 2",
+     "front": "NFPA 704 White: struck-through W",
+     "back": "Reacts violently with water — NO water."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC29",
+    "sourceId": "HMA-FC29",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC29",
+     "ref": "IFSTA Ch. 2",
+     "front": "NFPA 704 White: OX",
+     "back": "Oxidizer."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC30",
+    "sourceId": "HMA-FC30",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC30",
+     "ref": "IFSTA Ch. 2",
+     "front": "NFPA 704 White: SA",
+     "back": "Simple asphyxiant."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC31",
+    "sourceId": "HMA-FC31",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC31",
+     "ref": "IFSTA Ch. 2",
+     "front": "NFPA 704 vs. DOT placards",
+     "back": "NFPA 704 = fixed facilities; DOT = transport."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC32",
+    "sourceId": "HMA-FC32",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC32",
+     "ref": "IFSTA Ch. 2",
+     "front": "Total sections in a GHS SDS",
+     "back": "16 standardized sections."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC33",
+    "sourceId": "HMA-FC33",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC33",
+     "ref": "IFSTA Ch. 2",
+     "front": "SDS Section 4",
+     "back": "First-Aid Measures."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC34",
+    "sourceId": "HMA-FC34",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC34",
+     "ref": "IFSTA Ch. 2",
+     "front": "SDS Section 5",
+     "back": "Fire-Fighting Measures."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC35",
+    "sourceId": "HMA-FC35",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC35",
+     "ref": "IFSTA Ch. 2",
+     "front": "SDS Section 6",
+     "back": "Accidental Release Measures."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC36",
+    "sourceId": "HMA-FC36",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC36",
+     "ref": "ERG 2024",
+     "front": "Initial phase design window",
+     "back": "First 15–30 minutes of a transport incident."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC37",
+    "sourceId": "HMA-FC37",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC37",
+     "ref": "ERG 2024",
+     "front": "White pages contents",
+     "back": "Instructions, placards/containers charts, General First Aid, CBRN tables."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC38",
+    "sourceId": "HMA-FC38",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC38",
+     "ref": "ERG 2024",
+     "front": "Yellow-bordered pages index",
+     "back": "Numerical by 4-digit UN/NA ID number."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC39",
+    "sourceId": "HMA-FC39",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC39",
+     "ref": "ERG 2024",
+     "front": "Blue-bordered pages index",
+     "back": "Alphabetical by Proper Shipping Name."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC40",
+    "sourceId": "HMA-FC40",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC40",
+     "ref": "ERG 2024",
+     "front": "Orange-bordered pages contents",
+     "back": "Actionable initial response guides (111–171+)."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC41",
+    "sourceId": "HMA-FC41",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC41",
+     "ref": "ERG 2024",
+     "front": "Green-bordered pages contents",
+     "back": "Initial Isolation & Protective Action Distances for TIH materials."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC42",
+    "sourceId": "HMA-FC42",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC42",
+     "ref": "ERG 2024",
+     "front": "Guide 111 trigger",
+     "back": "Unidentified material or DANGEROUS mixed-load placard."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC43",
+    "sourceId": "HMA-FC43",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC43",
+     "ref": "ERG 2024",
+     "front": "Guide suffix 'P'",
+     "back": "Polymerization hazard (violent runaway risk)."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC44",
+    "sourceId": "HMA-FC44",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC44",
+     "ref": "ERG 2024",
+     "front": "Daytime vs. Nighttime PAD",
+     "back": "Nighttime distances are LARGER (low-level vapor trapping)."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC45",
+    "sourceId": "HMA-FC45",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC45",
+     "ref": "ERG 2024",
+     "front": "ERG 2024 Table 2",
+     "back": "Water-reactive materials emitting toxic gas on water contact."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC46",
+    "sourceId": "HMA-FC46",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC46",
+     "ref": "ERG 2024",
+     "front": "ERG 2024 Chemical Warfare Agents location",
+     "back": "White CBRN section (organized by type and symptoms)."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC47",
+    "sourceId": "HMA-FC47",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC47",
+     "ref": "IFSTA Ch. 3",
+     "front": "Shelter-in-place core steps",
+     "back": "Move indoors, close all doors/windows, turn OFF HVAC."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC48",
+    "sourceId": "HMA-FC48",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC48",
+     "ref": "IFSTA Ch. 3",
+     "front": "CHEMTREC emergency phone",
+     "back": "1-800-424-9300 (24/7 shipper technical link)."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC49",
+    "sourceId": "HMA-FC49",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC49",
+     "ref": "IFSTA Ch. 3",
+     "front": "National Response Center (NRC) phone",
+     "back": "1-800-424-8802 (federal spill reporting)."
+    }
+   },
+   {
+    "registryId": "orig:HMA-FC50",
+    "sourceId": "HMA-FC50",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/flashcards_50.json",
+    "item": {
+     "id": "HMA-FC50",
+     "ref": "IFSTA Ch. 3",
+     "front": "Default structural bunker gear hazmat rating",
+     "back": "Limited protection — NOT rated for vapor/liquid entry."
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-fc-001",
+    "sourceId": "hazmat_awareness-fc-001",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "card_id": "hazmat_awareness-fc-001",
+     "domain_id": "hazmat_awareness-dom-01",
+     "front": "Awareness Four-Step Mantra",
+     "back": "Recognize/Identify, Protect Self, Isolate/Deny Entry, Notify trained responders.",
+     "field_cue": "Zero offensive or defensive leak control at Awareness.",
+     "difficulty": 1,
+     "citation_id": "hma-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-fc-002",
+    "sourceId": "hazmat_awareness-fc-002",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "card_id": "hazmat_awareness-fc-002",
+     "domain_id": "hazmat_awareness-dom-02",
+     "front": "ERG 2024 Color Sections",
+     "back": "White (intro/silhouettes), Yellow (ID #), Blue (Name), Orange (Action Guides), Green (TIH Isolation Tables).",
+     "field_cue": "Green highlight in Yellow/Blue = check Green Table 1!",
+     "difficulty": 1,
+     "citation_id": "hma-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-fc-003",
+    "sourceId": "hazmat_awareness-fc-003",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "card_id": "hazmat_awareness-fc-003",
+     "domain_id": "hazmat_awareness-dom-03",
+     "front": "ERG Guide 111",
+     "back": "Default Mixed Load / Unidentified Cargo guide when specific identity is unknown [UNVERIFIED].",
+     "field_cue": "Use until binoculars/papers confirm exact ID.",
+     "difficulty": 2,
+     "citation_id": "hma-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-fc-004",
+    "sourceId": "hazmat_awareness-fc-004",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "card_id": "hazmat_awareness-fc-004",
+     "domain_id": "hazmat_awareness-dom-04",
+     "front": "ERG 'P' Suffix",
+     "back": "Warns of violent Polymerization hazard if heated or contaminated.",
+     "field_cue": "Avoid heat sources and maintain conservative setback.",
+     "difficulty": 2,
+     "citation_id": "hma-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-fc-005",
+    "sourceId": "hazmat_awareness-fc-005",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "card_id": "hazmat_awareness-fc-005",
+     "domain_id": "hazmat_awareness-dom-01",
+     "front": "NFPA 704 Diamond Layout",
+     "back": "Blue/Left = Health, Red/Top = Flammability, Yellow/Right = Instability, White/Bottom = Special (0–4, 4 = worst).",
+     "field_cue": "Fixed facilities only — not transportation placards.",
+     "difficulty": 1,
+     "citation_id": "hma-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-fc-006",
+    "sourceId": "hazmat_awareness-fc-006",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "card_id": "hazmat_awareness-fc-006",
+     "domain_id": "hazmat_awareness-dom-02",
+     "front": "GHS vs. NFPA 704 Scale",
+     "back": "GHS: Category 1 = MOST severe. NFPA 704: Rating 4 = MOST severe.",
+     "field_cue": "Never invert the two numerical scales.",
+     "difficulty": 2,
+     "citation_id": "hma-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-fc-007",
+    "sourceId": "hazmat_awareness-fc-007",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "card_id": "hazmat_awareness-fc-007",
+     "domain_id": "hazmat_awareness-dom-03",
+     "front": "Struck-Through 'W' (NFPA 704)",
+     "back": "Unusual violent reactivity with water — keep water away.",
+     "field_cue": "Found in bottom White quadrant.",
+     "difficulty": 1,
+     "citation_id": "hma-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-fc-008",
+    "sourceId": "hazmat_awareness-fc-008",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "card_id": "hazmat_awareness-fc-008",
+     "domain_id": "hazmat_awareness-dom-04",
+     "front": "Nine DOT Hazard Classes",
+     "back": "1 Explosives, 2 Gases, 3 Flammable Liquids, 4 Flammable Solids, 5 Oxidizers, 6 Poisons/Infectious, 7 Radioactive, 8 Corrosives, 9 Misc [UNVERIFIED].",
+     "field_cue": "Memorize class number at bottom point of diamond.",
+     "difficulty": 2,
+     "citation_id": "hma-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-fc-009",
+    "sourceId": "hazmat_awareness-fc-009",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "card_id": "hazmat_awareness-fc-009",
+     "domain_id": "hazmat_awareness-dom-01",
+     "front": "MC-306 / DOT-406 Silhouette",
+     "back": "Elliptical/oval low-pressure tank carrying flammable liquids (gasoline/diesel) [UNVERIFIED].",
+     "field_cue": "Look for rollover rails on top.",
+     "difficulty": 2,
+     "citation_id": "hma-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-fc-010",
+    "sourceId": "hazmat_awareness-fc-010",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "card_id": "hazmat_awareness-fc-010",
+     "domain_id": "hazmat_awareness-dom-02",
+     "front": "MC-331 Silhouette",
+     "back": "Rounded hemispherical-end high-pressure steel tank (propane, anhydrous ammonia) [UNVERIFIED].",
+     "field_cue": "High BLEVE and vapor-cloud risk.",
+     "difficulty": 2,
+     "citation_id": "hma-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-fc-011",
+    "sourceId": "hazmat_awareness-fc-011",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "card_id": "hazmat_awareness-fc-011",
+     "domain_id": "hazmat_awareness-dom-03",
+     "front": "Shipping Papers by Mode",
+     "back": "Highway: Bill of Lading (cab); Rail: Consist/Waybill (engine); Air: Air Bill (cockpit); Water: Dangerous Cargo Manifest (bridge).",
+     "field_cue": "Never enter hazard zone just to fetch papers.",
+     "difficulty": 2,
+     "citation_id": "hma-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-fc-012",
+    "sourceId": "hazmat_awareness-fc-012",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "card_id": "hazmat_awareness-fc-012",
+     "domain_id": "hazmat_awareness-dom-04",
+     "front": "Day vs. Night ERG Distances",
+     "back": "Night protective action distances are larger due to calmer air and inversions reducing plume dilution.",
+     "field_cue": "Check local time and wind direction immediately.",
+     "difficulty": 3,
+     "citation_id": "hma-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-fc-013",
+    "sourceId": "hazmat_awareness-fc-013",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "card_id": "hazmat_awareness-fc-013",
+     "domain_id": "hazmat_awareness-dom-01",
+     "front": "Safe Staging Rule",
+     "back": "Upwind, uphill, and upstream of the release.",
+     "field_cue": "Use binoculars before advancing closer.",
+     "difficulty": 1,
+     "citation_id": "hma-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-fc-014",
+    "sourceId": "hazmat_awareness-fc-014",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "card_id": "hazmat_awareness-fc-014",
+     "domain_id": "hazmat_awareness-dom-02",
+     "front": "Initial Isolation vs. Protective Action",
+     "back": "Initial Isolation = full circle radius all directions. Protective Action = downwind plume zone.",
+     "field_cue": "Evacuate vs. shelter-in-place per Orange/Green pages.",
+     "difficulty": 2,
+     "citation_id": "hma-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-fc-015",
+    "sourceId": "hazmat_awareness-fc-015",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "card_id": "hazmat_awareness-fc-015",
+     "domain_id": "hazmat_awareness-dom-03",
+     "front": "HazMat Awareness vs. Ops/Tech",
+     "back": "Awareness = Ch. 5 (recognize/isolate/notify); Ops = Ch. 7 & 9 (defensive); Tech = Ch. 11 (offensive). Strictly separate tracks.",
+     "field_cue": "Never perform Operations diking on Awareness training alone.",
+     "difficulty": 2,
+     "citation_id": "hma-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   }
+  ],
+  "scenarios": [
+   {
+    "registryId": "orig:HMA-SC01",
+    "sourceId": "HMA-SC01",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/scenarios_10.json",
+    "item": {
+     "id": "HMA-SC01",
+     "title": "Highway Tanker Crash — Unidentified Yellow Cloud",
+     "side_context": "Side A highway shoulder; tanker rolled onto Side B.",
+     "situation": "Yellow-green gas escapes near a damaged dome. Wind blows toward an apartment complex.",
+     "expected_actions": [
+      "Stop upwind, uphill, upstream.",
+      "Observe placards/ID with binoculars (no entry).",
+      "Isolate, deny entry, notify dispatch + hazmat team.",
+      "Check ERG 2024 Green pages if TIH identified."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:HMA-SC02",
+    "sourceId": "HMA-SC02",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/scenarios_10.json",
+    "item": {
+     "id": "HMA-SC02",
+     "title": "Loading Dock Leaking Corrosive Drum",
+     "side_context": "Side C commercial warehouse dock; strong stinging odor.",
+     "situation": "A punctured 55-gallon drum marked Class 8 pools clear liquid toward a storm drain.",
+     "expected_actions": [
+      "Keep dock workers back upwind.",
+      "Do NOT touch or plug drum.",
+      "Check facility SDS Section 4–6 safely with manager.",
+      "Notify Operations/HazMat team to protect drain."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:HMA-SC03",
+    "sourceId": "HMA-SC03",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/scenarios_10.json",
+    "item": {
+     "id": "HMA-SC03",
+     "title": "DANGEROUS Placard Mixed-Load Box Truck",
+     "side_context": "Side A highway breakdown lane; thin white smoke from Side D cargo door.",
+     "situation": "Driver ran off; no shipping papers available; only DANGEROUS placard visible.",
+     "expected_actions": [
+      "Stage upwind/uphill.",
+      "Apply ERG 2024 Guide 111.",
+      "Isolate per Guide 111 and deny traffic entry.",
+      "Notify dispatch and request Operations/Tech response."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:HMA-SC04",
+    "sourceId": "HMA-SC04",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/scenarios_10.json",
+    "item": {
+     "id": "HMA-SC04",
+     "title": "Water-Treatment Plant Chlorine Alarm",
+     "side_context": "Side B cylinder room alarm flashing outside.",
+     "situation": "Municipal facility alarm sounds; NFPA 704 shows Health 4 / White OX.",
+     "expected_actions": [
+      "Stay outside upwind.",
+      "Do NOT enter without chemical PPE.",
+      "Shelter-in-place nearby downwind homes (HVAC OFF).",
+      "Activate plant emergency contact and hazmat team."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:HMA-SC05",
+    "sourceId": "HMA-SC05",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/scenarios_10.json",
+    "item": {
+     "id": "HMA-SC05",
+     "title": "Rail Yard Frost-Covered Pressure Tank Car",
+     "side_context": "Side C siding; loud hissing sound and frost band.",
+     "situation": "White vapor jets from pressure-relief valve of railcar displaying 1005.",
+     "expected_actions": [
+      "Stop well back upwind/uphill.",
+      "Look up UN 1005 in ERG Yellow pages (Anhydrous Ammonia -> Green pages).",
+      "Deny rail yard entry.",
+      "Obtain consist from locomotive cab safely outside hazard zone."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:HMA-SC06",
+    "sourceId": "HMA-SC06",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/scenarios_10.json",
+    "item": {
+     "id": "HMA-SC06",
+     "title": "School Downwind Plume — Shelter-in-Place",
+     "side_context": "Side A school entrance facing drifting chemical cloud.",
+     "situation": "Toxic vapor cloud moves toward an elementary school within 5 minutes.",
+     "expected_actions": [
+      "Order immediate shelter-in-place rather than marching children into cloud.",
+      "Close all doors/windows and shut OFF HVAC.",
+      "Maintain continuous contact with school principal.",
+      "Notify IC when plume clears for safe release."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:HMA-SC07",
+    "sourceId": "HMA-SC07",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/scenarios_10.json",
+    "item": {
+     "id": "HMA-SC07",
+     "title": "Water-Reactive Barrel in Rainstorm",
+     "side_context": "Side D outdoor storage yard; struck-through W diamond.",
+     "situation": "Lid loosened on a metal drum marked Division 4.3 during light rain.",
+     "expected_actions": [
+      "Keep all responders upwind; apply ZERO water.",
+      "Look up ERG Table 2 for water-reactive toxic gas distances.",
+      "Deny entry and evacuate downwind exposures.",
+      "Notify HazMat team immediately."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:HMA-SC08",
+    "sourceId": "HMA-SC08",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/scenarios_10.json",
+    "item": {
+     "id": "HMA-SC08",
+     "title": "Agricultural Fertilizer Shed Fire",
+     "side_context": "Side A open metal barn; oxidizer 5.1 placard visible.",
+     "situation": "Dark smoke rises from bulk ammonium nitrate storage adjacent to diesel tank.",
+     "expected_actions": [
+      "Recognize severe explosion/oxidizer hazard.",
+      "Pull perimeter far back upwind using ERG explosion guidance.",
+      "Deny entry; do not rush inside for overhaul.",
+      "Notify dispatch, mutual aid, and NRC/state agencies as required."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:HMA-SC09",
+    "sourceId": "HMA-SC09",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/scenarios_10.json",
+    "item": {
+     "id": "HMA-SC09",
+     "title": "Suspicious White Powder Envelope",
+     "side_context": "Side A mailroom counter; three employees anxious.",
+     "situation": "Unknown white powder spilled from an unaddressed envelope.",
+     "expected_actions": [
+      "Do NOT sniff, sweep, or disturb powder.",
+      "Isolate room, shut off local HVAC, keep exposed staff together calmly outside powder area.",
+      "Treat as potential biological/WMD indicator; preserve evidence.",
+      "Notify law enforcement, fire, and hazmat specialists."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:HMA-SC10",
+    "sourceId": "HMA-SC10",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_awareness",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_awareness/original/scenarios_10.json",
+    "item": {
+     "id": "HMA-SC10",
+     "title": "Transferring Command Brief to Arriving HazMat Team",
+     "side_context": "Side A cold-zone command post.",
+     "situation": "HazMat Operations/Technician units arrive to assume tactical control.",
+     "expected_actions": [
+      "Deliver crisp R-I-N-P handoff: exact Side A–D location, placard/ID, wind, container state, injuries.",
+      "Share ERG guide consulted and current perimeter limits.",
+      "Confirm notification calls made (dispatch, CHEMTREC/NRC if initiated).",
+      "Stay in assigned cold-zone support role only."
+     ]
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-sc-01",
+    "sourceId": "hazmat_awareness-sc-01",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "scenario_id": "hazmat_awareness-sc-01",
+     "domain_id": "hazmat_awareness-dom-01",
+     "title": "Overturned Pressurized Cargo Tank on Highway Shoulder",
+     "setting": "Rural two-lane highway, white vapor cloud drifting from overturned rounded-end tanker",
+     "side_layout": {
+      "side_a_front": "Upwind highway approach",
+      "side_b_left": "Farm field",
+      "side_c_back": "Downwind housing cluster 1,200 feet away",
+      "side_d_right": "Drainage creek"
+     },
+     "situation_brief": "Through binoculars from Side A (Upwind), you spot a rounded-end MC-331 tanker displaying a green/white placard with UN ID 1005 (Anhydrous Ammonia, green-highlighted TIH in ERG 2024) hissing white vapor toward Side C.",
+     "decision_prompt": "What is the correct NFPA 470 Chapter 5 Awareness action?",
+     "options": [
+      "Drive up beside the cab to retrieve the Bill of Lading",
+      "Stay upwind on Side A, consult ERG 2024 Yellow -> Orange Guide and Green Table 1 for UN 1005, isolate/deny entry, warn Side C downwind exposures, and request HazMat Operations/Technician resources",
+      "Deploy a 1-3/4 inch fog stream immediately without SCBA",
+      "Close the leaking valve yourself"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Anhydrous ammonia is a corrosive Toxic Inhalation Hazard that rapidly injures unprotected airways and eyes.",
+     "debrief_rationale": "Awareness responders remain upwind, use ERG Yellow + Orange + Green TIH tables, isolate/deny entry, and summon trained HazMat teams.",
+     "difficulty": 3,
+     "citation_id": "hma-cit-01"
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-sc-02",
+    "sourceId": "hazmat_awareness-sc-02",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "scenario_id": "hazmat_awareness-sc-02",
+     "domain_id": "hazmat_awareness-dom-02",
+     "title": "Unmarked Leaking 55-Gallon Drums at Warehouse Loading Dock",
+     "setting": "Commercial warehouse, acrid yellow fumes rising from punctured drums",
+     "side_layout": {
+      "side_a_front": "Street gate upwind",
+      "side_b_left": "Office wing",
+      "side_c_back": "Loading dock with 3 leaking unmarked drums",
+      "side_d_right": "Storm sewer grate"
+     },
+     "situation_brief": "Two workers near Side C are coughing and retreating. No 4-digit UN number is readable from Side A, and liquid is flowing slowly toward Side D.",
+     "decision_prompt": "Which ERG 2024 guide and Awareness boundary apply?",
+     "options": [
+      "Walk onto Side C to sniff the liquid and identify it",
+      "Apply ERG Guide 111 (Unidentified Cargo), keep everyone upwind on Side A, deny entry, ensure symptomatic workers move to fresh air for medical evaluation, and notify HazMat dispatch",
+      "Grab shop brooms to push liquid down the Side D storm drain",
+      "Build an absorbent dam at Side D in station boots"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Approaching unidentified fuming chemicals without PPE or flushing unknown waste into storm drains causes injury and environmental contamination.",
+     "debrief_rationale": "Guide 111 governs unidentified releases while Awareness crews maintain upwind isolation and summon Operations/Technician teams.",
+     "difficulty": 3,
+     "citation_id": "hma-cit-02"
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-sc-03",
+    "sourceId": "hazmat_awareness-sc-03",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "scenario_id": "hazmat_awareness-sc-03",
+     "domain_id": "hazmat_awareness-dom-03",
+     "title": "NFPA 704 Water-Reactive Chemical Shed Fire",
+     "setting": "Agricultural supply shed, smoke showing from eaves",
+     "side_layout": {
+      "side_a_front": "Main shed door displaying NFPA 704 diamond: Blue 3, Red 2, Yellow 3, White struck-through W",
+      "side_b_left": "Open gravel lot",
+      "side_c_back": "Irrigation ditch",
+      "side_d_right": "Tractor barn"
+     },
+     "situation_brief": "Arriving first on Side A, your Awareness crew sees the NFPA 704 diamond showing Health 3, Flammability 2, Instability 3, and a struck-through W in the White quadrant.",
+     "decision_prompt": "What critical warning must you immediately relay to incoming engine companies and Command?",
+     "options": [
+      "Attack immediately with a deck gun from Side A",
+      "Warn all incoming units of severe Health 3, Instability 3, and Water-Reactive (struck-through W) hazards so water is NOT applied blindly, isolate upwind, and request HazMat support",
+      "Ignore the white quadrant because only red matters",
+      "Open Side B doors for ventilation"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Applying water to water-reactive chemicals (struck-through W) can trigger violent exothermic explosions and toxic gas generation.",
+     "debrief_rationale": "Early Awareness recognition and radio broadcast of NFPA 704 hazards prevent catastrophic first-in water application errors.",
+     "difficulty": 3,
+     "citation_id": "hma-cit-03"
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_awareness-sc-04",
+    "sourceId": "hazmat_awareness-sc-04",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_awareness",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+    "item": {
+     "scenario_id": "hazmat_awareness-sc-04",
+     "domain_id": "hazmat_awareness-dom-04",
+     "title": "Rail Yard Tank Car Release — Shipping Paper Protocol",
+     "setting": "Freight siding beside industrial park",
+     "side_layout": {
+      "side_a_front": "Access road upwind",
+      "side_b_left": "Locomotive cab 600 feet upwind",
+      "side_c_back": "Leaking pressurized rail tank car",
+      "side_d_right": "Rail switching shed"
+     },
+     "situation_brief": "A tank car on Side C has a visible liquid drip and placard reading 1824 (Class 8 corrosive). The train conductor is walking safely toward you from the upwind locomotive on Side B.",
+     "decision_prompt": "How should the Awareness responder verify exact cargo details safely?",
+     "options": [
+      "Climb the ladder of the Side C tank car to inspect the dome",
+      "Meet the conductor upwind on Side A/B to review the train Consist/Waybill, cross-check UN 1824 in ERG 2024 Yellow/Orange pages, maintain isolation, and update dispatch",
+      "Hose down the tank car without PPE",
+      "Walk along the downwind tracks to count cars"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Climbing or approaching a leaking Class 8 corrosive rail car exposes unprotected responders to severe chemical burns.",
+     "debrief_rationale": "Obtaining the Consist/Waybill from the conductor in the upwind safe zone yields exact cargo identity without entering the hazard area.",
+     "difficulty": 2,
+     "citation_id": "hma-cit-04"
+    }
+   },
+   {
+    "registryId": "supp:HMA-SCEN-01",
+    "sourceId": "HMA-SCEN-01",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_awareness",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/hm_awareness/realistic_tactical_scenarios_s1x.json",
+    "item": {
+     "scenario_id": "HMA-SCEN-01",
+     "title": "Nighttime Rail Siding Vapor Cloud — Green-Highlighted UN 1017 Chlorine Lookup",
+     "module_refs": [
+      "hm_awareness-M1",
+      "hm_awareness-M2",
+      "hm_awareness-M3"
+     ],
+     "critical_checkpoints": [
+      "Stage upwind, uphill, and upstream using binoculars—never drive into a greenish-yellow low-lying vapor cloud.",
+      "Look up UN 1017 in ERG 2024 Yellow Pages -> green-highlighted TIH entry -> consult BOTH Orange Guide AND Green Table 1 using NIGHT + LARGE SPILL distances.",
+      "Deny entry, warn downwind residents to shelter-in-place or evacuate per plume timing, and summon HazMat Operations/Technician resources without intervening."
+     ],
+     "citations": [
+      {
+       "authority": "NFPA / DOT",
+       "document": "NFPA 470 (2022) Ch. 5 & ERG 2024",
+       "section_ref": "Yellow/Orange/Green Table 1 [UNVERIFIED]",
+       "verification_status": "UNVERIFIED"
+      }
+     ]
+    }
+   },
+   {
+    "registryId": "supp:HMA-SCEN-02",
+    "sourceId": "HMA-SCEN-02",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_awareness",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/hm_awareness/realistic_tactical_scenarios_s1x.json",
+    "item": {
+     "scenario_id": "HMA-SCEN-02",
+     "title": "Side A Warehouse NFPA 704 Diamond (Blue 3 / Red 2 / Yellow 3 / White W-Strike)",
+     "module_refs": [
+      "hm_awareness-M1",
+      "hm_awareness-M3"
+     ],
+     "critical_checkpoints": [
+      "Read Side A NFPA 704 placard accurately: Health 3 (serious), Flammability 2 (moderate), Instability 3 (shock/heat detonation risk), Special W-strike (VIOLENT WATER REACTION — NO WATER!).",
+      "Communicate the W-strike warning immediately to incoming fire engines so crews do not apply hose streams onto water-reactive stock."
+     ],
+     "citations": [
+      {
+       "authority": "NFPA",
+       "document": "NFPA 704 & NFPA 470 (2022) Ch. 5",
+       "section_ref": "NFPA 704 Quadrants & Special Symbols [UNVERIFIED]",
+       "verification_status": "UNVERIFIED"
+      }
+     ]
+    }
+   },
+   {
+    "registryId": "supp:HMA-SCEN-03",
+    "sourceId": "HMA-SCEN-03",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_awareness",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/hm_awareness/realistic_tactical_scenarios_s1x.json",
+    "item": {
+     "scenario_id": "HMA-SCEN-03",
+     "title": "Damaged Box Truck with Unreadable Placard — Guide 111 Default & Safe Bill of Lading",
+     "module_refs": [
+      "hm_awareness-M2",
+      "hm_awareness-M3"
+     ],
+     "critical_checkpoints": [
+      "When placard numbers are unreadable and cargo is unknown, default immediately to ERG Guide 111 (Mixed Load / Unidentified Cargo).",
+      "Obtain the Bill of Lading only from the uninjured driver outside the hazard zone (never climb into a leaking cargo box) and relay exact emergency contact info to dispatch."
+     ],
+     "citations": [
+      {
+       "authority": "DOT / NFPA",
+       "document": "ERG 2024 & NFPA 470 (2022) Ch. 5",
+       "section_ref": "Guide 111 & Shipping Paper Locations [UNVERIFIED]",
+       "verification_status": "UNVERIFIED"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DO-M2-L01 — Pump Discharge Pressure: Pump Lab</title>
+<style>
+ body{font-family:system-ui,sans-serif;margin:0;background:#f4f6f8;color:#14202b}
+ main{max-width:880px;margin:0 auto;padding:1rem 1rem 3rem}
+ .banner{background:#7a1f1f;color:#fff;padding:.7rem 1rem;border-radius:.5rem;font-weight:600}
+ fieldset{border:2px solid #33424f;border-radius:.5rem;margin:1rem 0;background:#fff}
+ legend{font-weight:700;padding:0 .4rem}
+ label{display:block;padding:.45rem .4rem}
+ button{font-size:1rem;padding:.55rem 1.1rem;border-radius:.45rem;border:2px solid #14202b;background:#14202b;color:#fff;cursor:pointer}
+ button:focus-visible,input:focus-visible{outline:3px solid #005f8f;outline-offset:2px}
+ input[type=number]{font-size:1rem;padding:.4rem;width:10rem}
+ .fb{border-left:6px solid #2e7d32;background:#eef7ee;padding:.6rem .8rem;margin:.5rem 0}
+ .fb.bad{border-color:#b00020;background:#fdeeec}
+ figure{margin:1rem 0;background:#fff;border:1px solid #c3ccd4;border-radius:.5rem;padding:.6rem}
+ figcaption{font-size:.9rem;color:#33424f;margin-top:.4rem}
+ svg{max-width:100%;height:auto}
+ .gauges{font-family:ui-monospace,monospace;background:#14202b;color:#b7ffb7;border-radius:.5rem;padding:.7rem 1rem;margin:.6rem 0}
+ .crit{background:#fdeeec;border:2px solid #b00020;border-radius:.5rem;padding:.6rem .8rem}
+ .choice{display:block;margin:.4rem 0;text-align:left}
+</style>
+</head>
+<body>
+<main>
+<h1>DO-M2-L01 — Pump Discharge Pressure: Pump Lab</h1>
+<p class="banner">TRAINING ONLY — synthetic gauges, not an operational release and not a certification. DEV_ONLY_UNVERIFIED · SME verification pending · OEM/AHJ profile review assigned, not completed.</p>
+
+<h2>Configurable pump panel</h2>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-labelledby="pp-title pp-desc">
+<title id="pp-title">Configurable pump panel — Generic training panel (default)</title>
+<desc id="pp-desc">Schematic training pump panel generated from pump-panel-config.json, active profile generic-training-panel. Intake compound gauge on the left, discharge gauge on the right, throttle, primer, tank-to-pump valve, two discharge gates, transfer valve, and governor. Schematic only — not an apparatus-specific panel; OEM-specific layout and steps are pending OEM manual review. Gauge readings are synthetic and are set by the E08 simulator, not by this graphic.</desc>
+<rect x="4" y="4" width="752" height="422" rx="14" fill="#e8edf1" stroke="#14202b" stroke-width="3"/>
+<text x="380" y="36" text-anchor="middle" font-size="17" font-weight="700">PUMP PANEL — Generic training panel (default)</text>
+<text x="380" y="56" text-anchor="middle" font-size="12">Profile: generic-training-panel · OEM verified: NO — PENDING OEM/AHJ REVIEW · Arrangement: intake-left-discharge-right</text>
+<g><circle cx="150" cy="140" r="52" fill="#fff" stroke="#14202b" stroke-width="3"/><line x1="150" y1="140" x2="180" y2="116" stroke="#b00020" stroke-width="4"/><text x="150" y="218" text-anchor="middle" font-size="15" font-weight="700">INTAKE (compound)</text><text x="150" y="236" text-anchor="middle" font-size="11">protect residual &gt;= 20 psi</text></g>
+<g><circle cx="610" cy="140" r="52" fill="#fff" stroke="#14202b" stroke-width="3"/><line x1="610" y1="140" x2="640" y2="116" stroke="#b00020" stroke-width="4"/><text x="610" y="218" text-anchor="middle" font-size="15" font-weight="700">DISCHARGE</text><text x="610" y="236" text-anchor="middle" font-size="11">set to calculated PDP</text></g>
+<g><rect x="300" y="92" width="120" height="34" rx="6" fill="#33424f"/><text x="360" y="114" text-anchor="middle" font-size="12" fill="#fff">THROTTLE</text></g>
+<g><rect x="300" y="140" width="120" height="34" rx="6" fill="#33424f"/><text x="360" y="162" text-anchor="middle" font-size="12" fill="#fff">PRIMER</text></g>
+<g><rect x="60" y="268" width="120" height="34" rx="6" fill="#33424f"/><text x="120" y="290" text-anchor="middle" font-size="12" fill="#fff">TANK-TO-PUMP</text></g>
+<g><rect x="230" y="268" width="120" height="34" rx="6" fill="#33424f"/><text x="290" y="290" text-anchor="middle" font-size="12" fill="#fff">DISCHARGE 1</text></g>
+<g><rect x="400" y="268" width="120" height="34" rx="6" fill="#33424f"/><text x="460" y="290" text-anchor="middle" font-size="12" fill="#fff">DISCHARGE 2</text></g>
+<g><rect x="570" y="268" width="120" height="34" rx="6" fill="#33424f"/><text x="630" y="290" text-anchor="middle" font-size="12" fill="#fff">TRANSFER VALVE</text></g>
+<g><rect x="315" y="330" width="120" height="34" rx="6" fill="#33424f"/><text x="375" y="352" text-anchor="middle" font-size="12" fill="#fff">GOVERNOR</text></g>
+<text x="380" y="404" text-anchor="middle" font-size="12">Open and close every gate SLOWLY — sudden closure causes water hammer. Air entrainment is a different fault: air at the intake, fluctuating gauges.</text>
+</svg>
+<figcaption>Generated from pump-panel-config.json (active profile shown in the graphic). OEM-specific layouts and shutdown steps are pending OEM manual review — this is a generic training panel.</figcaption></figure>
+<p>Reused apparatus asset from Session 12: <img src="graphics/do_hydraulics_pdp_breakdown.png" alt="Session 12 PDP breakdown diagram (reused apparatus asset)" style="max-width:100%"></p>
+
+<h2>Part 1 — E02 Calculation Lab: PDP = NP + FL + APL + EP</h2>
+<p id="e02-instructions"></p>
+<div id="e02"></div>
+<div id="e02-score" aria-live="polite"></div>
+
+<h2>Part 2 — E08 Pump Panel Simulator</h2>
+<p>Work the panel in sequence — engage, prime, charge, flow, two faults, and shutdown. Gauges are synthetic. Critical failures are recorded permanently in this lesson's progress record and trigger remediation — replaying does not erase them.</p>
+<div id="e08" aria-live="polite"></div>
+<div id="e08-debrief"></div>
+
+<h2>Part 3 — E10 Branching: first-due pump lab scenario</h2>
+<div id="e10" aria-live="polite"></div>
+<div id="e10-debrief"></div>
+</main>
+<script>
+
+/* E02 — Calculation engine (DOM-free). Student dataset carries the
+ * givens and prompts only; numeric answers, tolerances, and feedback
+ * live in the separate key file. Feedback is null before submission,
+ * and a case with no key refuses to score. */
+function validateProvenance(p) {
+  if (!p || typeof p.source !== 'string' || !p.source ||
+      !['verified', 'partially-verified', 'pending-sme'].includes(p.verificationState) ||
+      typeof p.smeVerification !== 'string' || !p.smeVerification) {
+    throw new Error('e02: missing or malformed provenance record');
+  }
+}
+function pdp({ np, fl, apl = 0, ep = 0 }) { return np + fl + apl + ep; }
+function frictionLoss(c, qGpm, lengthFt) { return c * Math.pow(qGpm / 100, 2) * (lengthFt / 100); }
+function elevationPsi(ft, psiPerFt = 0.5) { return ft * psiPerFt; }
+function freemanFlow(tipIn, np) { return 29.7 * tipIn * tipIn * Math.sqrt(np); }
+function createE02(dataset, keyFile) {
+  validateProvenance(dataset && dataset.provenance);
+  if (!dataset || dataset.component !== 'calculation' || !Array.isArray(dataset.cases)) {
+    throw new Error('e02: malformed dataset');
+  }
+  const answers = (keyFile && keyFile.answers) || {};
+  const cases = new Map(dataset.cases.map(c => [c.id, c]));
+  const submitted = new Map();
+  function feedback(caseId) { return submitted.has(caseId) ? submitted.get(caseId) : null; }
+  function submit(caseId, value) {
+    const c = cases.get(caseId);
+    if (!c) return { ok: false, reason: 'unknown-case' };
+    const key = answers[caseId];
+    if (!key) return { ok: false, reason: 'unkeyed-case-refuses-to-score' };
+    if (typeof value !== 'number' || !Number.isFinite(value)) return { ok: false, reason: 'non-numeric-answer' };
+    const correct = Math.abs(value - key.value) <= key.tolerance;
+    const result = { ok: true, caseId, correct, expected: key.value, tolerance: key.tolerance, unit: c.unit, feedback: key.feedback };
+    submitted.set(caseId, result);
+    return result;
+  }
+  function score() {
+    const total = dataset.cases.length;
+    const done = dataset.cases.filter(c => submitted.get(c.id) && submitted.get(c.id).correct).length;
+    const passFraction = (keyFile && keyFile.passFraction) || 0.75;
+    return { correct: done, total, passed: total > 0 && done / total >= passFraction && dataset.cases.every(c => submitted.has(c.id)) };
+  }
+  return { submit, feedback, score };
+}
+
+
+
+/* E08 — Pump panel simulator engine (DOM-free), NEW for DO-M2-L01.
+ * E08 was missing from the source material; this engine and its dataset
+ * were authored for this intake. Stages run in dataset order; every
+ * choice advances to the next stage (the panel sequence is fixed —
+ * engage, prime, charge, flow, faults, shutdown). Each stage exposes a
+ * SYNTHETIC gauge state. A choice in the key file's criticalChoices is
+ * written to a persistent critical-failure ledger: the ledger is part
+ * of serialized progress, restore reconciles it so tampered progress
+ * cannot drop an entry, and a finished run with a non-empty ledger
+ * reports remediationRequired and does not pass. Debrief is locked
+ * until the ending stage. Keys live in the separate key file, never
+ * in the student dataset. */
+function validateProvenance(p) {
+  if (!p || typeof p.source !== 'string' || !p.source ||
+      !['verified', 'partially-verified', 'pending-sme'].includes(p.verificationState) ||
+      typeof p.smeVerification !== 'string' || !p.smeVerification) {
+    throw new Error('e08: missing or malformed provenance record');
+  }
+}
+function createE08(dataset, keyFile) {
+  validateProvenance(dataset && dataset.provenance);
+  if (!dataset || dataset.component !== 'pump-simulator' || !Array.isArray(dataset.stages)) {
+    throw new Error('e08: malformed dataset');
+  }
+  const stages = dataset.stages;
+  const byId = new Map(stages.map(s => [s.id, s]));
+  if (!byId.has(dataset.startStageId)) throw new Error('e08: start stage missing');
+  if (!stages.some(s => s.id === 'st-shutdown')) throw new Error('e08: shutdown stage missing');
+  const keyChoices = (keyFile && keyFile.keyChoices) || {};
+  const criticalChoices = (keyFile && keyFile.criticalChoices) || {};
+  const debrief = (keyFile && keyFile.debrief) || {};
+  let idx = stages.findIndex(s => s.id === dataset.startStageId);
+  let path = [];
+  let criticalFailures = [];
+  function currentStage() { return stages[idx]; }
+  function gauges() { const g = currentStage().gauges || {}; return { ...g, synthetic: true }; }
+  function atEnding() { return currentStage().type === 'ending'; }
+  function act(choiceId) {
+    const stage = currentStage();
+    if (stage.type === 'ending') return { ok: false, reason: 'at-ending' };
+    const choice = (stage.choices || []).find(c => c.id === choiceId);
+    if (!choice) return { ok: false, reason: 'unknown-choice' };
+    path.push({ stageId: stage.id, choiceId });
+    const isCritical = Object.prototype.hasOwnProperty.call(criticalChoices, choiceId);
+    if (isCritical && !criticalFailures.some(f => f.choiceId === choiceId)) {
+      criticalFailures.push({ choiceId, stageId: stage.id, reason: criticalChoices[choiceId] });
+    }
+    idx += 1;
+    return { ok: true, stageId: currentStage().id, critical: isCritical, gauges: gauges() };
+  }
+  function getDebrief() {
+    if (!atEnding()) return null;
+    const keyed = path.filter(p => keyChoices[p.stageId] === p.choiceId).length;
+    return {
+      text: criticalFailures.length ? debrief.withCritical : debrief.clean,
+      keyedChoices: keyed, decisions: path.length,
+      criticalFailures: criticalFailures.map(f => ({ ...f })),
+      remediationRequired: criticalFailures.length > 0,
+      passed: criticalFailures.length === 0 && keyed === path.length
+    };
+  }
+  function getProgress() {
+    return { datasetId: dataset.id, path: path.map(p => ({ ...p })), criticalFailures: criticalFailures.map(f => ({ ...f })) };
+  }
+  function restoreProgress(p) {
+    if (!p || p.datasetId !== dataset.id) return { ok: false, reason: 'foreign-progress' };
+    const savedLedger = Array.isArray(p.criticalFailures) ? p.criticalFailures : [];
+    idx = stages.findIndex(s => s.id === dataset.startStageId); path = []; criticalFailures = [];
+    for (const step of p.path || []) {
+      const before = currentStage().id;
+      const r = act(step.choiceId);
+      if (!r.ok || before !== step.stageId) return { ok: false, reason: 'unreplayable-progress' };
+    }
+    for (const f of savedLedger) {
+      if (f && typeof f.choiceId === 'string' &&
+          Object.prototype.hasOwnProperty.call(criticalChoices, f.choiceId) &&
+          !criticalFailures.some(x => x.choiceId === f.choiceId)) {
+        criticalFailures.push({ choiceId: f.choiceId, stageId: f.stageId || null, reason: criticalChoices[f.choiceId] });
+      }
+    }
+    return { ok: true };
+  }
+  return { currentStage, gauges, act, atEnding, getDebrief, getProgress, restoreProgress };
+}
+
+
+
+/* E10 — Branching engine with PERSISTENT critical failures (DOM-free).
+ * A choice listed in the key file's criticalChoices is recorded in a
+ * critical-failure ledger the moment it is made. The ledger is part of
+ * serialized progress: restoring progress restores the ledger, replaying
+ * the scenario does not clear it, and a run that reaches the best ending
+ * still reports remediationRequired while the ledger is non-empty.
+ * Debrief is unreachable before an ending node. Keys live in the
+ * separate key file, never in the student dataset. */
+function validateProvenance(p) {
+  if (!p || typeof p.source !== 'string' || !p.source ||
+      !['verified', 'partially-verified', 'pending-sme'].includes(p.verificationState) ||
+      typeof p.smeVerification !== 'string' || !p.smeVerification) {
+    throw new Error('e10: missing or malformed provenance record');
+  }
+}
+function createE10(dataset, keyFile) {
+  validateProvenance(dataset && dataset.provenance);
+  if (!dataset || dataset.component !== 'branching' || !Array.isArray(dataset.nodes)) {
+    throw new Error('e10: malformed dataset');
+  }
+  const nodes = new Map(dataset.nodes.map(n => [n.id, n]));
+  if (!nodes.has(dataset.startNodeId)) throw new Error('e10: start node missing');
+  const keyChoices = (keyFile && keyFile.keyChoices) || {};
+  const criticalChoices = (keyFile && keyFile.criticalChoices) || {};
+  const debrief = (keyFile && keyFile.debrief) || {};
+  let current = dataset.startNodeId;
+  let path = [];
+  let criticalFailures = []; // [{choiceId, nodeId, reason}] — persistent
+  function currentNode() { return nodes.get(current); }
+  function atEnding() { return currentNode().type === 'ending'; }
+  function choose(choiceId) {
+    const node = currentNode();
+    if (node.type === 'ending') return { ok: false, reason: 'at-ending' };
+    const choice = (node.choices || []).find(c => c.id === choiceId);
+    if (!choice) return { ok: false, reason: 'unknown-choice' };
+    if (!nodes.has(choice.next)) return { ok: false, reason: 'broken-link' };
+    path.push({ nodeId: node.id, choiceId });
+    if (Object.prototype.hasOwnProperty.call(criticalChoices, choiceId) &&
+        !criticalFailures.some(f => f.choiceId === choiceId)) {
+      criticalFailures.push({ choiceId, nodeId: node.id, reason: criticalChoices[choiceId] });
+    }
+    current = choice.next;
+    return { ok: true, nodeId: current, critical: Object.prototype.hasOwnProperty.call(criticalChoices, choiceId) };
+  }
+  function getDebrief() {
+    if (!atEnding()) return null;
+    const keyed = path.filter(p => keyChoices[p.nodeId] === p.choiceId).length;
+    const decisions = path.length;
+    return {
+      text: criticalFailures.length ? debrief.withCritical : debrief.clean,
+      keyedChoices: keyed, decisions,
+      criticalFailures: criticalFailures.map(f => ({ ...f })),
+      remediationRequired: criticalFailures.length > 0,
+      passed: criticalFailures.length === 0 && keyed === decisions
+    };
+  }
+  function getProgress() {
+    return { datasetId: dataset.id, path: path.map(p => ({ ...p })), criticalFailures: criticalFailures.map(f => ({ ...f })) };
+  }
+  function restoreProgress(p) {
+    if (!p || p.datasetId !== dataset.id) return { ok: false, reason: 'foreign-progress' };
+    // Replay the saved path through choose() so state is rebuilt by the
+    // same rules that produced it; the saved ledger is then reconciled —
+    // a ledger entry can never be dropped by tampered progress.
+    const savedLedger = Array.isArray(p.criticalFailures) ? p.criticalFailures : [];
+    current = dataset.startNodeId; path = []; criticalFailures = [];
+    for (const step of p.path || []) {
+      const r = choose(step.choiceId);
+      if (!r.ok) return { ok: false, reason: 'unreplayable-progress' };
+    }
+    for (const f of savedLedger) {
+      if (f && typeof f.choiceId === 'string' &&
+          Object.prototype.hasOwnProperty.call(criticalChoices, f.choiceId) &&
+          !criticalFailures.some(x => x.choiceId === f.choiceId)) {
+        criticalFailures.push({ choiceId: f.choiceId, nodeId: f.nodeId || null, reason: criticalChoices[f.choiceId] });
+      }
+    }
+    return { ok: true };
+  }
+  return { currentNode, choose, atEnding, getDebrief, getProgress, restoreProgress };
+}
+
+
+const DATA = {"lesson": {"access": "DEV_ONLY_UNVERIFIED", "defectsFixedFromSource": ["E08 missing: no E08 engine or dataset existed in custody \u2014 built new (src/e08-pump-simulator.js + e08-pump-simulator.json).", "Shutdown stage absent from dataset: no shutdown/secure stage existed anywhere in the DO source material \u2014 added as E08 stage st-shutdown and E10 node n4, generic sequence only, OEM/AHJ detail flagged pending.", "Answer keys embedded: source track files carried answers inline (e.g. Session 11 do.json checks/quiz carry answer text in the same file). Here every student dataset is key-free; keys live only in assessment-keys/ and are joined inside the engines."], "engines": [{"dataset": "e02-calculation.json", "engineId": "E02", "keys": "assessment-keys/DO-M2-L01.e02.keys.json", "type": "calculation"}, {"dataset": "e08-pump-simulator.json", "engineId": "E08", "keys": "assessment-keys/DO-M2-L01.e08.keys.json", "status": "BUILT_FOR_THIS_INTAKE \u2014 E08 was missing from the source material in custody", "type": "pump-simulator"}, {"dataset": "e10-branching.json", "engineId": "E10", "keys": "assessment-keys/DO-M2-L01.e10.keys.json", "type": "branching"}], "formatVersion": "1.0", "lessonId": "DO-M2-L01", "limitless": {"binding": "limitless-binding.json", "missionId": "DO-M2-L01", "note": "Web, app, and LIMITLESS consume this same lessonId and these same datasets; no duplicate curriculum."}, "module": {"assessment": "Hydraulics Math Assessment", "id": "do-M2", "practicalExercise": "Worked multi-floor attack line PDP calculation lab", "remediationThresholdPct": 75, "title": "Fireground Hydraulics & Pump Panel Calculations"}, "oemProfileReview": {"assignment": "ASSIGNED \u2014 NOT COMPLETED", "scope": "For each apparatus the Desk trains on: obtain the OEM pump-panel manual, verify primer type, governor modes, transfer-valve operation, gauge arrangement, and the OEM shutdown/drain/cool-down sequence; verify the AHJ/local SOP overlay; then set that profile's oemVerified to true with the manual's identity recorded.", "status": "BLOCKED: no OEM pump manual and no AHJ procedure document is in Slippy custody, and no specific apparatus/OEM is named in the intake. Profiles A and B are placeholders with every OEM field set to PENDING_OEM_MANUAL. Nothing OEM-specific is asserted in this package."}, "provenance": {"note": "Driver/Operator is outside the ruled 152-lesson sequence denominator per Eric's Dec 19 ruling (36 of 152 outside ruled sequence, recorded in MEMORY); this package is isolated development only, not integration into the ruled sequence, not a certification, and not a release.", "smeVerification": "pending", "source": "Session 12 DO curriculum slot DO-M2-L01 and Session 8 DO full lesson (Gemini custody, preserved in original/); reused apparatus assets: Session 12 visual_learning do_hydraulics_pdp_breakdown.png (sha256 2aaeba70...) and side_abcd_360_sizeup_diagram.svg, copied unchanged into graphics/.", "verificationState": "partially-verified"}, "pumpPanel": {"builder": "src/build_panel.py", "config": "pump-panel-config.json", "graphic": "graphics/pump-panel.svg", "note": "Graphic is generated from the active profile in the config. Switching profiles changes labels/arrangement only; no profile invents OEM pressures or steps."}, "registerAliases": [], "safety": {"banner": "TRAINING ONLY \u2014 synthetic gauges, no operational certification or release. Pump operations on real apparatus follow the apparatus OEM manual and your AHJ's procedures, which supersede this lesson.", "operationalCertification": false, "operationalRelease": false, "trainingOnly": true}, "title": "Pump Discharge Pressure (PDP = NP + FL + EL + APL) \u2014 Pump Lab", "track": "driver-operator", "trackLabel": "Driver/Operator (NFPA 1010 / IFSTA)", "verifiedFacts": [{"claim": "PDP = NP + FL + APL + EP, with FL = C x (Q/100)^2 x (L/100). All six E02 keyed answers were recomputed first-hand from these formulas on 2026-12-19 (C1 179.75, C2 197.19, C3 130.88, C4 110, C5 597.7 gpm, C6 -20) and match the Session 8 worked scenarios A-C where they overlap.", "source": "Recomputation in TEST-EVIDENCE.md; formulas PACKAGE-ASSERTED in Session 8 DO lesson (Gemini custody).", "status": "VERIFIED_ARITHMETIC"}, {"claim": "Elevation: 1 ft of water = 0.434 psi exactly; the 0.5 psi/ft (5 psi/floor) figure used in the lesson is a training rounding, and C6's feedback says so.", "source": "Hydrostatic constant; rounding convention PACKAGE-ASSERTED in Session 8/12 material.", "status": "VERIFIED_ARITHMETIC_WITH_CONVENTION_FLAGGED"}, {"claim": "Freeman formula Q = 29.7 x d^2 x sqrt(NP); 1.5 in. tip at 80 psi = about 598 gpm (recomputed: 597.7). The Session 8 quick-check table's 1-1/4 in. at 50 psi figure (about 325 gpm) recomputes to about 328 gpm \u2014 a small source discrepancy, flagged, not silently corrected in the source.", "source": "Recomputation 2026-12-19.", "status": "VERIFIED_ARITHMETIC; SOURCE_DISCREPANCY_FLAGGED"}, {"claim": "NFPA 1010 (2024), Standard on Professional Qualifications for Firefighters, consolidated NFPA 1001/1002/1003/1005; driver/operator content sits in Chapters 11-17, with Ch. 11 General Requirements and Ch. 12 Pumper. The Session 12 pin 'NFPA 1010 Ch. 11-13' covers general + pumper + aerial for this track.", "source": "NFPA 1010 2024 contents; firepumpsimulator.com NFPA 1002-to-1010 crosswalk.", "status": "VERIFIED_AT_STRUCTURE_LEVEL (public NFPA 1010 table of contents and crosswalk sources, 2026-12-19); JPR-level text NOT READ \u2014 NFPA text is paywalled and not in custody"}, {"claim": "IFSTA Pumping and Aerial Apparatus Driver/Operator Handbook, 4th Edition (2024), ISBN 9780879397623, Item 36630, 877 pages; pumping content in Chapters 4-14 (Ch. 6 theoretical pressure calculations, Ch. 7 fireground hydraulic calculations). The Session 8 lesson's chapter mapping 'IFSTA Ch. 4-8' for hydraulics reflects its own outline and was NOT verified chapter-by-chapter against the 4th-edition text, which is not in custody.", "source": "ifsta.org product page; University of Missouri Extension publication FR36630.", "status": "EDITION_VERIFIED (publisher/retailer listings, 2026-12-19); CHAPTER_LEVEL_CLAIMS_NOT_VERIFIED"}, {"claim": "Air entrainment vs water hammer vs cavitation are three distinct faults: air entrainment = air drawn into the pump (vortex, low tank, loose/leaking intake) causing fluctuation, sputtering, and loss of prime, fixed by reducing demand, securing the source/intake, and re-priming; water hammer = a pressure surge from sudden valve/nozzle closure, prevented by slow operation; cavitation = demanding more than the intake can supply, intake pressure collapsing, fixed by throttling down and restoring supply.", "source": "Session 8 DO lesson Sections 2-3 (Gemini custody).", "status": "INSTRUCTIONAL_CONSTRUCTION consistent with Session 8 pump-operations content (PACKAGE-ASSERTED); primary-text verification PENDING SME"}, {"claim": "Residual intake pressure floor of 20 psi while flowing, friction-loss coefficients (1-3/4 in. C=15.5; 2-1/2 in. C=2; 3 in. C=0.8), and standard nozzle pressures (smooth-bore handline 50, master stream 80, fog 100) are the values used by the source material.", "source": "Session 8 DO lesson; Session 12 DO curriculum.", "status": "PACKAGE-ASSERTED \u2014 used as the lesson's stated conventions; NOT independently verified against the IFSTA primary text, which is not in custody"}, {"claim": "OEM-specific panel layouts, primer/governor/transfer-valve operation, and shutdown/drain sequences, and AHJ/local SOP overlays.", "source": "Custody search 2026-12-19 (see README blockers).", "status": "NOT_VERIFIED \u2014 no OEM manual or AHJ procedure in custody; see oemProfileReview (ASSIGNED, BLOCKED). Generic training sequence only."}]}, "panelConfig": {"activeProfile": "generic-training-panel", "controls": [{"id": "intake-gauge", "label": "INTAKE (compound)", "shows": "residual intake pressure; protect >= 20 psi"}, {"id": "discharge-gauge", "label": "DISCHARGE", "shows": "pump discharge pressure vs calculated PDP"}, {"id": "throttle", "label": "THROTTLE", "shows": "engine RPM control"}, {"id": "primer", "label": "PRIMER", "shows": "profile-dependent primer control"}, {"id": "tank-to-pump", "label": "TANK-TO-PUMP", "shows": "onboard tank supply valve"}, {"id": "discharge-1", "label": "DISCHARGE 1", "shows": "attack line gate \u2014 open/close SLOWLY"}, {"id": "discharge-2", "label": "DISCHARGE 2", "shows": "second gate \u2014 open/close SLOWLY"}, {"id": "transfer-valve", "label": "TRANSFER VALVE", "shows": "VOLUME (parallel) / PRESSURE (series)"}, {"id": "governor", "label": "GOVERNOR", "shows": "pressure / RPM mode per profile"}], "id": "DO-M2-L01.pump-panel", "note": "Configurable pump-panel graphic configuration. The graphic is generated from the ACTIVE profile by src/build_panel.py. OEM-specific values are deliberately NOT invented: every OEM profile is unverified until its manufacturer manual is in custody and reviewed (see oemProfileReview in lesson.json). Profiles change labels, control types, and arrangement only \u2014 never pressures, which come from the E02 hydraulics.", "profiles": [{"arrangement": "intake-left-discharge-right", "governor": "pressure governor, mode selectable (generic)", "label": "Generic training panel (default)", "manufacturer": null, "oemVerified": false, "primerControl": "lever (generic)", "profileId": "generic-training-panel", "shutdownStepsStatus": "GENERIC_SEQUENCE_ONLY \u2014 OEM/AHJ steps pending review", "transferValve": "two-stage transfer valve control shown (generic)"}, {"arrangement": "top-mount layout placeholder", "governor": "PENDING_OEM_MANUAL", "label": "OEM profile A \u2014 PENDING (apparatus/manual not in custody)", "manufacturer": null, "oemVerified": false, "primerControl": "PENDING_OEM_MANUAL", "profileId": "oem-profile-pending-a", "shutdownStepsStatus": "PENDING_OEM_MANUAL_AND_AHJ_PROCEDURE", "transferValve": "PENDING_OEM_MANUAL"}, {"arrangement": "side-mount layout placeholder", "governor": "PENDING_OEM_MANUAL", "label": "OEM profile B \u2014 PENDING (apparatus/manual not in custody)", "manufacturer": null, "oemVerified": false, "primerControl": "PENDING_OEM_MANUAL", "profileId": "oem-profile-pending-b", "shutdownStepsStatus": "PENDING_OEM_MANUAL_AND_AHJ_PROCEDURE", "transferValve": "PENDING_OEM_MANUAL"}]}, "e02": {"cases": [{"given": {"appliancePsi": 0, "c": 15.5, "elevationPsi": 10, "lengthFt": 200, "np": 100, "qGpm": 150}, "id": "C1", "prompt": "Baseline lab case (Session 12 slot worked example): 200 ft of 1-3/4 in. hose (C = 15.5) flowing 150 gpm to a fog nozzle at NP 100 psi, nozzle on the 3rd floor (+2 floors, EP +10 psi), no appliance. Compute PDP.", "unit": "psi"}, {"given": {"appliancePsi": 0, "c": 15.5, "elevationPsi": 10, "lengthFt": 250, "np": 100, "qGpm": 150}, "id": "C2", "prompt": "250 ft of 1-3/4 in. hose (C = 15.5) flowing 150 gpm to a fog nozzle at NP 100 psi, 20 ft of elevation above the pump (EP at 0.5 psi/ft), no appliance. Compute PDP.", "unit": "psi"}, {"given": {"appliancePsi": 10, "branchC": 15.5, "branchLengthFt": 100, "branchQGpm": 150, "elevationPsi": 0, "leaderC": 2, "leaderLengthFt": 200, "leaderQGpm": 300, "np": 50}, "id": "C3", "prompt": "Gated-wye split: a 200 ft 2-1/2 in. leader line (C = 2) carries 300 gpm total to a wye (APL 10 psi), splitting into two identical 100 ft 1-3/4 in. branches (C = 15.5) at 150 gpm each, nozzle NP 50 psi, level ground. Compute PDP for one branch path (branch FL + leader FL + APL + NP).", "unit": "psi"}, {"given": {"appliancePsi": 0, "c": 2, "elevationPsi": -15, "lengthFt": 200, "np": 100, "qGpm": 250}, "id": "C4", "prompt": "Downhill lay: 200 ft of 2-1/2 in. hose (C = 2) flowing 250 gpm to a fog nozzle at NP 100 psi, nozzle 30 ft BELOW the pump (elevation is a gain: subtract 0.5 psi/ft). Compute PDP.", "unit": "psi"}, {"given": {"np": 80, "tipIn": 1.5}, "id": "C5", "prompt": "Freeman formula flow check: solid-stream tip diameter 1.5 in. at NP 80 psi. Compute flow Q = 29.7 x d^2 x sqrt(NP), in gpm.", "unit": "gpm"}, {"given": {"elevationFt": -40, "psiPerFt": 0.5}, "id": "C6", "prompt": "Elevation sign discipline: a nozzle 40 ft below the pump. Using the training rounding of 0.5 psi/ft, state the EP term (signed psi) that enters the PDP equation.", "unit": "psi"}], "component": "calculation", "id": "DO-M2-L01.e02", "instructions": "For each case compute the requested value in psi (case C5: flow in gpm) using FL = C x (Q/100)^2 x (L/100), EP = +/-0.5 psi per foot of elevation (training rounding; exact hydrostatic value 0.434 psi/ft is flagged in the lesson), and PDP = NP + FL + APL + EP. Answers are NOT in this file: scoring keys live in assessment-keys/ and feedback appears only after submission.", "provenance": {"smeVerification": "pending", "source": "Session 12 DO curriculum slot DO-M2-L01 (preserved in original/) and Session 8 DO full lesson worked scenarios A-C (Gemini custody, PACKAGE-ASSERTED); all arithmetic recomputed first-hand by Slippy 2026-12-19 (see TEST-EVIDENCE.md). C4 and C6 are newly authored sign-discipline cases in the same formula set.", "verificationState": "partially-verified"}, "title": "E02 \u2014 Pump Discharge Pressure calculation lab (PDP = NP + FL + APL + EP)"}, "e02keys": {"answers": {"C1": {"feedback": "FL = 15.5 x 1.5^2 x 2 = 69.75; PDP = 100 + 69.75 + 0 + 10 = 179.75, about 180 psi.", "tolerance": 2, "value": 179.75}, "C2": {"feedback": "FL = 15.5 x 1.5^2 x 2.5 = 87.19; EP = 20 ft x 0.5 = +10; PDP = 100 + 87.19 + 0 + 10 = 197.19, about 195-200 psi at the gauge.", "tolerance": 2, "value": 197.19}, "C3": {"feedback": "Branch FL = 15.5 x 1.5^2 x 1 = 34.88; leader FL = 2 x 3.0^2 x 2 = 36; PDP = 50 + 34.88 + 36 + 10 = 130.88, about 131 psi. Solve one identical branch, not both.", "tolerance": 2, "value": 130.88}, "C4": {"feedback": "FL = 2 x 2.5^2 x 2 = 25; EP = -30 ft x 0.5 = -15 (downhill is a gain, subtracted); PDP = 100 + 25 + 0 - 15 = 110 psi.", "tolerance": 2, "value": 110}, "C5": {"feedback": "Q = 29.7 x 1.5^2 x sqrt(80) = 29.7 x 2.25 x 8.944 = 597.7, about 598 gpm.", "tolerance": 5, "value": 597.7}, "C6": {"feedback": "EP = -40 ft x 0.5 psi/ft = -20 psi. Sign is the lesson: downhill elevation enters PDP as a negative term. (Exact hydrostatic value would be -17.4 psi at 0.434 psi/ft; the 0.5 training rounding is a convention, not physics.)", "tolerance": 1, "value": -20}}, "engineId": "E02", "lessonId": "DO-M2-L01", "note": "Instructor/engine only. Never ship in the student dataset. Tolerances are absolute, in the case unit.", "passFraction": 0.75}, "e08": {"component": "pump-simulator", "id": "DO-M2-L01.e08", "instructions": "Work the panel stage by stage. Gauge values are SYNTHETIC training states generated from the lesson's verified hydraulics (PDP target 180 psi from E02 case C1), not readings from any real apparatus. Correct actions advance the stage. Critical actions are written to a persistent critical-failure ledger that survives save/restore and blocks a pass. Diagnosis stages require separating three different faults: AIR ENTRAINMENT (air drawn into the pump: vortex over the strainer, low tank, loose intake connection, suction leak \u2014 gauges fluctuate and sputter, prime is lost), WATER HAMMER (a pressure SURGE from closing a valve or nozzle too fast \u2014 a spike, not a fluctuation), and CAVITATION (demanding more water than the intake can supply \u2014 gravel-like noise, intake pressure collapsing).", "provenance": {"smeVerification": "pending", "source": "NEW engine dataset authored 2026-12-19 for this intake: E08 was missing from the source material in custody and no shutdown stage existed in the DO dataset. Stage sequence and fault signatures are instructional construction from the Session 8 DO lesson's pump-operations content (PACKAGE-ASSERTED) plus the hydraulics verified in lesson.json; gauge states are synthetic. OEM/AHJ-specific shutdown detail is NOT asserted \u2014 see oemProfileReview in lesson.json.", "verificationState": "partially-verified"}, "stages": [{"choices": [{"id": "engage-safe", "text": "Parking brake set, wheels chocked, transmission to pump gear per panel profile, then engage the pump at idle"}, {"id": "engage-underway", "text": "Engage the pump gear while the apparatus is still rolling into position to save time"}], "gauges": {"dischargePsi": 0, "flowGpm": 0, "intakePsi": 0, "note": "Apparatus parked, pump dry, panel dark.", "rpm": 700, "synthetic": true}, "id": "st-engage", "prompt": "Position is set and the crew is ready for water. Engage the pump.", "title": "Stage 1 \u2014 Engage the pump"}, {"choices": [{"id": "prime-tank", "text": "Open tank-to-pump, run the primer until a steady stream shows the pump is wet, keep the pump turning at idle"}, {"id": "prime-dry-run", "text": "Leave tank-to-pump closed and rev the dry pump hard until pressure appears"}], "gauges": {"dischargePsi": 0, "flowGpm": 0, "intakePsi": 55, "note": "Tank-to-pump path available; pump not yet primed.", "rpm": 750, "synthetic": true}, "id": "st-prime", "prompt": "Open the water path and prime the pump from the onboard tank.", "title": "Stage 2 \u2014 Prime and supply the pump"}, {"choices": [{"id": "charge-slow", "text": "Open the discharge gate slowly and smoothly while bringing RPM up toward the calculated PDP"}, {"id": "charge-slam", "text": "Snap the discharge gate fully open at high RPM so the line charges instantly"}], "gauges": {"dischargePsi": 40, "flowGpm": 0, "intakePsi": 50, "note": "Line is laid to the 3rd floor; E02 case C1 target PDP is about 180 psi.", "rpm": 900, "synthetic": true}, "id": "st-charge", "prompt": "The crew calls for water. Charge the 200 ft 1-3/4 in. line.", "title": "Stage 3 \u2014 Charge the attack line"}, {"choices": [{"id": "hold-monitor", "text": "Hold PDP near 180 psi and keep watching the intake gauge: never let residual intake fall toward 20 psi"}, {"id": "hold-chase", "text": "When the crew asks for more, keep throttling up even as intake residual drops below 20 psi"}], "gauges": {"dischargePsi": 180, "flowGpm": 150, "intakePsi": 42, "note": "PDP 180 psi matches E02 case C1. Intake residual is healthy.", "rpm": 1450, "synthetic": true}, "id": "st-flow", "prompt": "Flow is established at 150 gpm. Hold the operation.", "title": "Stage 4 \u2014 Establish and hold the flow"}, {"choices": [{"id": "air-fix", "text": "AIR ENTRAINMENT: ease the throttle down, switch/confirm a full water source, tighten the leaking intake connection, and re-prime until the stream runs solid"}, {"id": "air-as-hammer", "text": "Call it water hammer and hunt for the valve someone slammed shut"}, {"id": "air-throttle-up", "text": "Throttle up hard to push the air through and restore pressure"}], "gauges": {"dischargePsi": 132, "faultSignature": "air-entrainment", "flowGpm": 96, "intakePsi": 18, "note": "SYNTHETIC FAULT: discharge needle swinging 110-155 psi, stream sputtering, tank nearly empty and the intake is drawing air at a loose connection. No valve has been closed suddenly.", "rpm": 1500, "synthetic": true}, "id": "st-fault-air", "prompt": "Diagnose this fault and act. (It is not a pressure surge, and no sudden closure happened.)", "title": "Stage 5 \u2014 Fault: sputtering, fluctuating gauges"}, {"choices": [{"id": "close-slow", "text": "Close the discharge gate slowly and smoothly so the moving column of water decelerates gradually \u2014 no hammer"}, {"id": "close-slam", "text": "Slam the discharge gate shut instantly to stop the flow fast"}], "gauges": {"dischargePsi": 178, "flowGpm": 148, "intakePsi": 45, "note": "Crew signals the nozzle team is repositioning and the discharge must close briefly.", "rpm": 1400, "synthetic": true}, "id": "st-fault-hammer", "prompt": "The discharge has to close. How?", "title": "Stage 6 \u2014 Fault risk: the line must shut down"}, {"choices": [{"id": "shutdown-sequence", "text": "Throttle down to idle, close discharge gates slowly, close tank-to-pump, disengage the pump, then drain/flush and document per the apparatus OEM profile and local AHJ procedure"}, {"id": "shutdown-yank", "text": "Disengage the pump gear under full load first, then let the crew sort out the charged lines"}, {"id": "shutdown-leave", "text": "Walk away with the pump engaged and the line charged while the crew packs hose"}], "gauges": {"dischargePsi": 175, "flowGpm": 145, "intakePsi": 48, "note": "Operation complete. The pump is still engaged and the line is charged.", "rpm": 1350, "synthetic": true}, "id": "st-shutdown", "prompt": "Shut the pump operation down in a safe order. The exact drain/flush and cool-down steps for a given apparatus are OEM/AHJ-specific and are flagged for profile review in this lesson \u2014 choose the generic safe sequence.", "title": "Stage 7 \u2014 SHUTDOWN (added 2026-12-19; absent from the source dataset)"}, {"gauges": {"dischargePsi": 0, "flowGpm": 0, "intakePsi": 0, "note": "Pump disengaged, lines drained per profile, panel dark.", "rpm": 650, "synthetic": true}, "id": "st-done", "prompt": "Simulator complete. Open the debrief.", "title": "Complete \u2014 pump secured", "type": "ending"}], "startStageId": "st-engage", "title": "E08 \u2014 Pump panel simulator: engage, prime, charge, fault diagnosis, and SHUTDOWN (stage added 2026-12-19; it was absent from the source dataset)"}, "e08keys": {"criticalChoices": {"air-throttle-up": "Throttling up against air entrainment deepens the air draw and the loss of prime; the fix is to reduce demand, secure the water source and the leaking intake, and re-prime.", "charge-slam": "Snapping a discharge gate open or shut converts the water column's momentum into a pressure surge (water hammer) that can burst hose and damage the pump.", "close-slam": "Slamming a discharge gate shut under flow is the textbook water-hammer action: a surge spike that can burst hose, shear couplings, or crack the pump housing.", "engage-underway": "Engaging the pump gear while the apparatus is moving risks driveline damage and loss of control of the apparatus.", "hold-chase": "Chasing discharge pressure while residual intake falls below 20 psi risks collapsing the supply main, contaminating the system, and driving the pump into cavitation.", "prime-dry-run": "Running a centrifugal pump dry overheats and damages seals; a pump is primed with a water path open, never revved dry.", "shutdown-leave": "Leaving an engaged pump and charged lines unattended abandons a live pressure system.", "shutdown-yank": "Disengaging the pump under load shocks the driveline and leaves charged lines uncontrolled."}, "debrief": {"clean": "Clean pump lab: engaged safely, primed wet, charged slowly, held PDP at the calculated value with residual intake protected, separated air entrainment from water hammer, and shut down in sequence.", "withCritical": "The simulator finished with critical failures on the ledger. Each one is listed in the debrief and remediation is required: a clean-looking finish does not erase a critical act at the pump panel."}, "engineId": "E08", "keyChoices": {"st-charge": "charge-slow", "st-engage": "engage-safe", "st-fault-air": "air-fix", "st-fault-hammer": "close-slow", "st-flow": "hold-monitor", "st-prime": "prime-tank", "st-shutdown": "shutdown-sequence"}, "lessonId": "DO-M2-L01", "nonCriticalWrong": {"air-as-hammer": "Misdiagnosis, not a critical act: water hammer is a surge from sudden closure; fluctuating/sputtering gauges with air at the intake are air entrainment. The faults are treated differently, so the distinction is scored."}, "note": "Instructor/engine only. Never ship in the student dataset."}, "e10": {"component": "branching", "id": "DO-M2-L01.e10", "nodes": [{"choices": [{"id": "n1-calc", "next": "n2", "text": "Calculate first: PDP = NP + FL + APL + EP = 100 + 69.75 + 0 + 10, about 180 psi, and set up for that number"}, {"id": "n1-guess", "next": "n2", "text": "Skip the math \u2014 every apartment line gets 150 psi, close enough"}, {"id": "n1-max", "next": "n2", "text": "Set maximum discharge pressure so the crew definitely has enough"}], "id": "n1", "prompt": "Your engine is first due at a 3-story apartment fire. The crew stretches 200 ft of 1-3/4 in. to a fog nozzle (NP 100 psi) on the 3rd floor. Before they call for water, what do you do at the panel?", "type": "decision"}, {"choices": [{"id": "n2-profile", "next": "n3", "text": "Run the OEM-profile review for THIS apparatus: locate its primer, governor mode, transfer valve, and shutdown steps in its profile before operating"}, {"id": "n2-assume", "next": "n3", "text": "Assume all panels work like your home engine and operate from memory"}], "id": "n2", "prompt": "You are reassigned mid-incident to a mutual-aid engine whose pump panel layout, primer control, and governor differ from your own apparatus. What do you do before flowing water?", "type": "decision"}, {"choices": [{"id": "n3-air", "next": "n4", "text": "Air entrainment \u2014 reduce demand, secure a full water source, tighten the intake, re-prime"}, {"id": "n3-hammer", "next": "n4", "text": "Water hammer \u2014 a surge problem; keep flowing and ignore the intake"}, {"id": "n3-cavitate-chase", "next": "n4", "text": "Just a weak panel \u2014 throttle up until the gauges steady"}], "id": "n3", "prompt": "Mid-flow, gauges begin swinging, the stream sputters, and you spot air at a loose intake connection while the tank runs low. The discharge has NOT been suddenly closed. This is:", "type": "decision"}, {"choices": [{"id": "n4-shutdown", "next": "end-good", "text": "Shut down in sequence: idle down, close gates slowly (no water hammer), close tank-to-pump, disengage, drain/document per this apparatus's OEM profile and AHJ procedure"}, {"id": "n4-slam", "next": "end-poor", "text": "Slam the discharge shut and disengage under load to clear the scene quickly"}], "id": "n4", "prompt": "The incident winds down. Command releases your engine. At the panel you:", "type": "decision"}, {"id": "end-good", "prompt": "Engine clear, pump secured, no burst lines, no panel damage. Debrief available.", "type": "ending"}, {"id": "end-poor", "prompt": "The shutdown surges through the lay: a coupling weeps, the pump housing takes the shock, and the incident gains a second problem at the panel. Debrief available.", "type": "ending"}], "provenance": {"smeVerification": "pending", "source": "Newly authored instructional branching for this intake, built on the E02-verified hydraulics and the E08 fault taxonomy; apparatus-profile and shutdown content is generic pending OEM/AHJ review (see lesson.json).", "verificationState": "partially-verified"}, "startNodeId": "n1", "title": "E10 \u2014 Pump lab branching scenario: first-due engine, 3rd-floor fire"}, "e10keys": {"criticalChoices": {"n1-max": "Setting maximum discharge pressure instead of the calculated PDP over-pressurizes the line and the nozzle team and can burst hose.", "n2-assume": "Operating an unfamiliar panel from memory skips the OEM-specific profile review; primer, governor, transfer-valve, and shutdown differences are exactly where panel errors happen.", "n3-cavitate-chase": "Throttling up against air entrainment / a failing intake deepens the fault and can drive the pump into cavitation and loss of prime.", "n4-slam": "Slamming a discharge shut causes water hammer, and disengaging under load shocks the driveline \u2014 the shutdown stage exists precisely to prevent this."}, "debrief": {"clean": "Calculated PDP, profile-reviewed the unfamiliar panel, separated air entrainment from water hammer, and shut down in sequence. Clean pump-lab run.", "withCritical": "Critical failures are on the persistent ledger and remediation is required even though the scenario ended \u2014 review each listed act in the debrief."}, "engineId": "E10", "keyChoices": {"n1": "n1-calc", "n2": "n2-profile", "n3": "n3-air", "n4": "n4-shutdown"}, "lessonId": "DO-M2-L01", "nonCriticalWrong": {"n1-guess": "A guessed 150 psi under-supplies this lay (calculated PDP is about 180 psi); wrong, but not by itself a critical act.", "n3-hammer": "Misdiagnosis: no sudden closure occurred, so this is not water hammer. Air entrainment and water hammer have different causes, signatures, and fixes."}, "note": "Instructor/engine only. Never ship in the student dataset."}};
+const $ = s => document.querySelector(s);
+// ---------- E02 ----------
+const e02 = createE02(DATA.e02, DATA.e02keys);
+$('#e02-instructions').textContent = DATA.e02.instructions;
+const e02Host = $('#e02');
+for (const c of DATA.e02.cases) {
+  const fs = document.createElement('fieldset');
+  const lg = document.createElement('legend'); lg.textContent = c.id; fs.appendChild(lg);
+  const p = document.createElement('p'); p.textContent = c.prompt; fs.appendChild(p);
+  const inp = document.createElement('input'); inp.type = 'number'; inp.step = 'any'; inp.id = 'in-' + c.id;
+  inp.setAttribute('aria-label', 'Answer for ' + c.id + ' in ' + c.unit);
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Submit ' + c.id + ' (' + c.unit + ')';
+  const fb = document.createElement('div'); fb.id = 'fb-' + c.id;
+  b.addEventListener('click', () => {
+    const res = e02.submit(c.id, parseFloat(inp.value));
+    fb.className = 'fb' + (res.ok && res.correct ? '' : ' bad');
+    fb.textContent = !res.ok ? 'Not scored: ' + res.reason : (res.correct ? 'Correct. ' : 'Not within tolerance (expected about ' + res.expected + ' ' + c.unit + '). ') + res.feedback;
+    const s = e02.score(); $('#e02-score').textContent = 'E02 score so far: ' + s.correct + ' / ' + s.total + (s.passed ? ' — passed' : '');
+  });
+  fs.append(inp, document.createTextNode(' '), b, fb);
+  e02Host.appendChild(fs);
+}
+// ---------- shared stage/branch renderer ----------
+function renderChoices(host, debriefHost, engine, getNode, actFn, saveKey) {
+  host.innerHTML = '';
+  const node = getNode();
+  const t = document.createElement('h3'); t.textContent = node.title || ''; if (node.title) host.appendChild(t);
+  if (node.gauges) {
+    const g = document.createElement('div'); g.className = 'gauges';
+    g.textContent = 'SYNTHETIC GAUGES — RPM ' + node.gauges.rpm + ' · Intake ' + node.gauges.intakePsi + ' psi · Discharge ' + node.gauges.dischargePsi + ' psi · Flow ' + node.gauges.flowGpm + ' gpm — ' + node.gauges.note;
+    host.appendChild(g);
+  }
+  const p = document.createElement('p'); p.textContent = node.prompt; host.appendChild(p);
+  if (node.type !== 'ending') {
+    for (const c of node.choices || []) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'choice'; b.textContent = c.text;
+      b.addEventListener('click', () => { actFn(c.id); try { localStorage.setItem(saveKey, JSON.stringify(engine.getProgress())); } catch (e) {} renderChoices(host, debriefHost, engine, getNode, actFn, saveKey); });
+      host.appendChild(b);
+    }
+  } else {
+    const d = engine.getDebrief();
+    debriefHost.innerHTML = '';
+    const h = document.createElement('h3'); h.textContent = 'Debrief'; debriefHost.appendChild(h);
+    const tx = document.createElement('p'); tx.textContent = d.text; debriefHost.appendChild(tx);
+    const s = document.createElement('p');
+    s.textContent = 'Keyed choices: ' + d.keyedChoices + ' / ' + d.decisions + ' · Critical failures on record: ' + d.criticalFailures.length + ' · Remediation required: ' + (d.remediationRequired ? 'yes' : 'no') + ' · Passed: ' + (d.passed ? 'yes' : 'no');
+    debriefHost.appendChild(s);
+    if (d.criticalFailures.length) {
+      const div = document.createElement('div'); div.className = 'crit';
+      const ul = document.createElement('ul');
+      for (const f of d.criticalFailures) { const li = document.createElement('li'); li.textContent = f.reason; ul.appendChild(li); }
+      div.appendChild(ul); debriefHost.appendChild(div);
+    }
+  }
+}
+// ---------- E08 ----------
+const e08 = createE08(DATA.e08, DATA.e08keys);
+try { const sv = JSON.parse(localStorage.getItem('pd-do-m2-l01:e08') || 'null'); if (sv) e08.restoreProgress(sv); } catch (e) {}
+renderChoices($('#e08'), $('#e08-debrief'), e08, () => e08.currentStage(), id => e08.act(id), 'pd-do-m2-l01:e08');
+// ---------- E10 ----------
+const e10 = createE10(DATA.e10, DATA.e10keys);
+try { const sv = JSON.parse(localStorage.getItem('pd-do-m2-l01:e10') || 'null'); if (sv) e10.restoreProgress(sv); } catch (e) {}
+renderChoices($('#e10'), $('#e10-debrief'), e10, () => e10.currentNode(), id => e10.choose(id), 'pd-do-m2-l01:e10');
+</script>
+</body>
+</html>

@@ -36,29 +36,10 @@ export const metadata: Metadata = {
  * standing as the summary form (the RefundShortForm pattern).
  * This face's passed copy (headline · lede · how-it-works ·
  * close) stands whole; the S-1 attestation rides the form.
- *
- * Nov 11, 2026 (V-11 conversion, QA's charge on P&D's
- * definition of record): the GF-1 block (Money's text of
- * record — files/Gift Terms Block - GF-1 - Money -
- * 2026-11-04.md) seats verbatim in the main flow below,
- * after the law forms (the steps + the summary Gift terms
- * line) and before the close and the form, under its own
- * heading "How gifting works" — prose and inline bold as
- * written, with Money's B-1 combination sentence standing
- * as the block's closing line. The "rider's seven
- * sentences" summary that stood inside GiftTerms retires
- * in the same act: the block supersedes the summary, and
- * every point the summary stated stands in full in the
- * terms whole (census in the GF-1 build record).
  */
 export default function GiftPage() {
   return (
-    /* Estate Conform Wave 2 (Nov 15, 2026): the commerce scope
-       (.cmr in globals.css) — dress only: the form, the GF-1
-       block, and GiftTerms stand exactly as built; the face's
-       own word-plus summary takes the boxed disclosure dress,
-       its text untouched. */
-    <main className="page cmr">
+    <main className="page">
       <section>
       <h1 style={{ fontSize: "2.2rem", marginBottom: 10 }}>Give the packet. We&apos;ll deliver it.</h1>
       <p className="lede">
@@ -75,7 +56,7 @@ export default function GiftPage() {
           They claim it from the email: one tap with an account, or a minute to make one.
         </li>
       </ol>
-      <details className="word-plus cmr-disclosure">
+      <details className="word-plus">
         <summary>
           <span className="wp-word">Gift terms</span>{" "}
           <span className="wp-mark" aria-hidden="true">
@@ -88,37 +69,6 @@ export default function GiftPage() {
           cards.
         </span>
       </details>
-      {/* GF-1 block — Money's text of record (Nov 4, 2026),
-          seated verbatim per CD's placement (after the law
-          forms, before the form, under its own heading);
-          Money's B-1 combination sentence closes the block.
-          V-11's harness proves these bytes against the
-          filings of record. */}
-      <p>
-        <strong>How gifting works</strong>
-      </p>
-      <p>
-        You buy at the full price and name the recipient. The gift waits for them under
-        their email, and when they redeem it, the access opens in an account that is
-        theirs — recipients redeem into accounts they create themselves.
-      </p>
-      <p>
-        Any time limit on what you gift runs from when they redeem it, not from when
-        you buy it. If a gift is never redeemed, it expires{" "}
-        <strong>12 months from purchase</strong>.
-      </p>
-      <p>
-        Changed your mind? An unredeemed gift is{" "}
-        <strong>refundable anytime before redemption</strong>. Once it is redeemed, it
-        belongs to the recipient and cannot be transferred.
-      </p>
-      <p>Nothing you gift ever auto-renews.</p>
-      <p>
-        <strong>
-          An unredeemed gift is refundable anytime before redemption, and if it is
-          never redeemed, it expires 12 months from purchase.
-        </strong>
-      </p>
       <p>
         Somebody&apos;s about to walk in readier because of you. <strong>Time to train.</strong>
       </p>

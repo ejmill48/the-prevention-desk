@@ -281,7 +281,7 @@ if (baseIdx >= 0 && process.argv[baseIdx + 1]) {
       if (r.status !== 200) statusBad.push(`${id}:${r.status}`);
       if (probe && body.includes(probe)) { leakCount++; defects.push(`served leak: /lab/${id} exposes "${probe}" signed-out`); }
       if (!body.includes("locknote") && !body.includes("🔒")) statusBad.push(`${id}:no-locknote`);
-    } catch { statusBad.push(`${id}:fetch-error`); }
+    } catch (e) { statusBad.push(`${id}:fetch-error`); }
   }
   check(`served: all ${probes.length} PLUS activity routes answer 200 with their lock state`, statusBad.length === 0, statusBad.slice(0, 6).join(", ") || "all locked");
   check("served: ZERO activity-data bytes leak into locked PLUS responses", leakCount === 0, leakCount ? `${leakCount} leaks` : "0 leaks");

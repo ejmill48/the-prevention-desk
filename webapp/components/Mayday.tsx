@@ -9,8 +9,6 @@
 import { useRef, useState } from "react";
 import type { LabMayday } from "@/lib/lab-data";
 import { scoreTransmission } from "@/lib/lab-core";
-import { MAYDAY_DOORS } from "@/lib/lab-door-dressing";
-import LabTileArt from "@/components/LabTileArt";
 
 const LS_Q = "pd_lab_queue_v1";
 function lsGet<T>(k: string, d: T): T { try { const v = localStorage.getItem(k); return v ? (JSON.parse(v) as T) : d; } catch { return d; } }
@@ -30,12 +28,6 @@ export default function Mayday({ scenario: sc }: { scenario: LabMayday }) {
     return o;
   });
   const b = sc.beats[beat];
-  /* FACE ART SEAT (THE LIST C-16, Nov 14, 2026): the scenario's
-   * passed tile — the same plate that dresses its door behind the
-   * MAYDAY family door (lib/lab-door-dressing) — heads this face
-   * as its scene image, in the tile system's standing 4:3 frame.
-   * Art only: no logic, text, or flow moves. */
-  const door = MAYDAY_DOORS.find((d) => d.id === sc.id);
   const res = phase === "readout" ? scoreTransmission(sc.fields, fieldAns) : null;
   /* beatRef / phaseRef / fieldAnsRef mirror their state slices
    * synchronously on every write (the Sync helpers are the ONLY
@@ -72,7 +64,6 @@ export default function Mayday({ scenario: sc }: { scenario: LabMayday }) {
   }
   return (
     <div>
-      {door && <LabTileArt tile={door.tile} />}
       <p className="labfeed" role="status" aria-live="polite">{feed}</p>
       {phase === "intro" && (
         <div className="labcard"><p>{sc.brief}</p>

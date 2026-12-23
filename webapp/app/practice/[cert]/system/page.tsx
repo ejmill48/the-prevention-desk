@@ -83,13 +83,13 @@ async function SystemGate({ params }: { params: Promise<{ cert: string }> }) {
         <p className="lede">
           {membershipFenced ? (
             <>
-              The full question bank with own-pace practice and per-domain scoring
+              The full question bank with timed practice and per-domain scoring
               lives here — and opens when the NFPA 1030 (2024) re-base lands. Until then, this
               bank stays closed.
             </>
           ) : (
             <>
-              The full question bank with own-pace practice and per-domain scoring
+              The full question bank with timed practice and per-domain scoring
               lives here — for Exam System owners and PLUS members.
             </>
           )}

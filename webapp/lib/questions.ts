@@ -20,9 +20,7 @@ import ibcFi1Data from "@/data/questions/ibc-fi1.json";
 import ibcFi2Data from "@/data/questions/ibc-fi2.json";
 import hazmatAwarenessData from "@/data/questions/hazmat-awareness.json";
 import hazmatOperationsData from "@/data/questions/hazmat-operations.json";
-import hazmatTechnicianData from "@/data/questions/hazmat-technician.json";
 import driverOperatorData from "@/data/questions/driver-operator.json";
-import fo1Data from "@/data/questions/fo1.json";
 
 const BANKS: Record<CertSlug, Question[]> = {
   fi1: fi1Data as unknown as Question[],
@@ -77,43 +75,26 @@ export function bankForYear(cert: CertSlug, year?: CodeYear): Question[] {
 }
 
 /**
- * THE FF-I HOLD (Oct 31, 2026) AND ITS READMISSION (Nov 11, 2026):
- * ff1-143 — the smoke-alarm item (coverage on every level and at
- * every sleeping area, tested monthly, whole-unit replacement at
- * the manufacturer's service life; keyed D) — was HELD OUT of the
- * live bank by Eric's ruling at the CEO seat (Oct 31, 2026,
- * 11:41 PDT, tap) until a book pinpoint existed for its citation
- * (NFPA 1010 §6.3). Like the HazMat holds below, it never loaded:
- * the ff1 bank as landed Oct 31, 2026 carried 149 items — the
- * live file carries 161 today (measured Nov 11, 2026, PLI-verified
- * at pin c16402ad) — and the item survives verbatim in the
- * superseded artifact (ff1-LANDED-WHYWEAK7-2026-10-31.json) and
- * in the hold record (files/ff1-143 - HELD BY ERIC - Hold
- * Record - 2026-10-31.md) — held, not deleted.
- *
- * THE READMISSION (Eric's ruling, Nov 11, 2026, through the seat:
- * "Serve the 15 whole — conform to my Oct 23 ruling"; ROUTE B,
- * seat-ruled 12:17 PST): the item readmits to the PACK'S SERVING
- * SOURCE ONLY — it stands in SAMPLE_PACK_SCOPED_ITEMS below,
- * where sampleFor consults it for the pinned pack's resolution,
- * and it does NOT enter this bank. The bank-hold scope beyond
- * the pack was not decided by the ruling and stays open: this
- * bank stands at 161 without the item, and questionById, the
- * exam draws, the tutor corpus, and the source-ID set resolve
- * exactly as they did while the hold stood. PLI verified the
- * content SOUND TO SERVE (Nov 11, 2026). Its citation seats in
- * the scoped record at PLI's verified pinpoint: PLI's read
- * REFUTED the §6.3 locus (Nov 11, 2026 — NFPA 1010 §6.3 is
- * Fireground Operations, and no Chapter 6 locus carries the
- * item's facts) and pinned the true source the same day
- * (NFPA 72 (2022) — placement §29.8.1.1, testing and
- * replacement in the §14.4.5 family), so the refuted pinpoint
- * never prints and the conform applies on this build; the
- * citation limb closes on PLI's verification of the landed
- * bytes. The QOTD pool's re-pin without the item
- * (609 → 608, see the QOTD block below) is untouched — the pool
- * is its own pinned set, and the pack's readmission does not
- * reach it.
+ * THE FF-I HOLD (Oct 31, 2026): ff1-143 — the smoke-alarm item
+ * (coverage on every level and at every sleeping area, tested
+ * monthly, whole-unit replacement at the manufacturer's service
+ * life; keyed D; citation NFPA 1010 §6.3) — is HELD OUT of the live
+ * bank by Eric's ruling at the CEO seat (Oct 31, 2026, 11:41 PDT,
+ * tap) until a book pinpoint exists. Like the HazMat holds below,
+ * it NEVER loads: the ff1 bank as landed Oct 31, 2026 carried
+ * 149 items — the live file carries 158 today (the landed 149
+ * plus the 9 Forcible Entry growth items, this hold still
+ * standing against the base 150) — and the item survives
+ * verbatim in the superseded artifact
+ * (ff1-LANDED-WHYWEAK7-2026-10-31.json) and in the hold record
+ * (files/ff1-143 - HELD BY ERIC - Hold Record - 2026-10-31.md) —
+ * held, not deleted. The hold lifts only on the pinpoint evidence,
+ * through the seat. Two pinned sets carry its absence by their own
+ * laws: the QOTD pool re-pinned without it (609 → 608, see the
+ * QOTD block below), and the FF-I sample pack's pinned ID list is
+ * NOT edited — sampleFor resolves the pack against this bank, so
+ * the pack serves 14 while the hold stands and restores to 15 by
+ * construction on readmission.
  */
 
 const TIMED_FI2: Question[] = fi2TimedData as unknown as Question[];
@@ -163,19 +144,14 @@ export function timedBankForYear(year?: CodeYear): Question[] {
 const HAZMAT_BANKS: Record<HazmatDesk, Question[]> = {
   "hazmat-awareness": hazmatAwarenessData as unknown as Question[],
   "hazmat-operations": hazmatOperationsData as unknown as Question[],
-  "hazmat-technician": hazmatTechnicianData as unknown as Question[],
 };
 
 export function isHazmatDesk(value: string): value is HazmatDesk {
-  return value === "hazmat-awareness" || value === "hazmat-operations" || value === "hazmat-technician";
+  return value === "hazmat-awareness" || value === "hazmat-operations";
 }
 
-/** The full loaded bank for a HazMat desk (Awareness 67 ·
- *  Operations 150 · Technician 52 — Awareness/Operations
- *  measured Nov 11, 2026, Technician Nov 12, 2026 — the Q-4
- *  note above carries the cleared sets as they stood at their
- *  load; the banks have grown since under their own governed
- *  seatings). Server use only. */
+/** The full loaded bank for a HazMat desk (Awareness 66 · Operations
+ *  50 — the cleared sets of record). Server use only. */
 export function hazmatBankFor(desk: HazmatDesk): Question[] {
   return HAZMAT_BANKS[desk];
 }
@@ -184,65 +160,6 @@ export function hazmatBankFor(desk: HazmatDesk): Question[] {
 export function hazmatDomainsFor(desk: HazmatDesk): string[] {
   return [...new Set(HAZMAT_BANKS[desk].map((q) => q.domain))];
 }
-
-/**
- * THE TECHNICIAN LOAD (Nov 11, 2026 — the completion build on the
- * Door Completeness Audit and the seat's ruling of the same day:
- * "BUILD THE COMPLETION — loader + route + face; the door serves
- * only when PLI verifies the stock and the held item resolves").
- *
- * The stock: the Tranche 1 bank (hazmat-technician.json · 40
- * items, haztech-001…040 · sha256 5b6e2894… · every item
- * eric-approved), BANKED Nov 10, 2026 from the Division's staged
- * tranche — PLI verified the tranche 40 of 40 at the Gate T-1
- * grain (G-28 filing, f41a9ff5…) and PLI's re-verification of
- * the banking landing released the A2-04 deck and A2-16 walk
- * seatings on it. But the bank stood with NO loader: HAZMAT_BANKS
- * carried no technician entry, HazmatDesk was typed without it,
- * and the file's only code references were comments — banked
- * parts with no door machinery (the audit's finding). This load
- * gives the bank the sibling loader shape above: the import,
- * the registry entry, the isHazmatDesk arm. Grading follows on
- * the same day-one shape (lib/grading.ts reads hazmatBankFor;
- * /api/grade reads isHazmatDesk) — no grading edit was needed
- * or made.
- *
- * haztech-050 stands HELD outside the bank — its key asserts
- * what its explanation refutes — and NEVER loads here: the bank
- * stands at 40 until that item resolves through the governed
- * path, and no draw, deck, or face in this build reaches it.
- *
- * The load is machinery, not an opening: the desk's door is
- * WITHHELD (lib/launch-state.ts — LAUNCH_WITHHELD_CERT_DESKS)
- * until PLI verifies the stock as served through this machinery
- * AND haztech-050 resolves; while withheld, the desk and
- * practice routes render their honest withheld faces and no
- * bank data crosses to any account class. The QOTD pool pin
- * does not move, no product or SKU exists for this desk, and
- * HazMat stays out of BANKS / CertSlug, exactly as its siblings
- * stand.
- *
- * THE COMPLETION EXECUTION (Nov 12, 2026 — both conditions
- * landed, the door serves): PLI's verification of the stock as
- * served discharged the first half Nov 11, 2026 (filing
- * 1eb55e32…). Eric's accuracy pass of the expansion stock
- * (Nov 12, 2026) discharged the second: the expansion —
- * haztech-041…052, staged in Tranches 2–5 — is BANKED in the
- * Tranche 1 banking form (custody order appended, content
- * byte-identical, reviewStatus conformed staged → eric-approved
- * on the twelve; the bank stands at 52, sha256 728c31e2…).
- * haztech-050 seats in its CURED form: option C re-authored as
- * the express denial its explanation always carried, key
- * unmoved at index 2 — the cure PLI verified whole-item
- * (Nov 9, 2026, on the cured Tranche 4 bytes 91744902…) and
- * Eric's disposition seated (his review pack's ruling row T-2;
- * PLI's closure filing of Nov 12, 2026 records "haztech-050
- * SEATS by his pass"). The withheld entry is deleted from
- * LAUNCH_WITHHELD_CERT_DESKS — the serve act, executed on both
- * halves standing. The same pass released the eleven Technician
- * Academy modules (T-1…T-6 · T-8…T-12, each PLI-sustained) to
- * seating; their seating build is its own act, not this note's.
- */
 
 /**
  * THE DRIVER/OPERATOR BANK (Wave 1 load, Nov 1, 2026 — Expansion
@@ -275,53 +192,8 @@ export function driverOperatorDomains(): string[] {
   return [...new Set(DRIVER_OPERATOR_BANK.map((q) => q.domain))];
 }
 
-/**
- * THE FIRE OFFICER I BANK (loader, Nov 11, 2026 — the seat's
- * ruling on the Door Completeness Audit: "WIRE IT"). The bank
- * stands built in the tree (data/questions/fo1.json — 165 items,
- * foi-mNN-NN ids, keyed to NFPA 1020 (2025) Ch. 9, the basis of
- * record; banked + conformed Nov 10, 2026 at pin 26cc3fb3) and
- * until this act had NO importer anywhere: the desk's face
- * honestly read "bank in build" while the bank stood built.
- * This load gives the bank its loader, in the HazMat banks' and
- * the Driver/Operator bank's shape.
- *
- * Scope of this act is the LOADER ONLY, on the same discipline
- * as those desks: FO-I is deliberately NOT in BANKS / CertSlug —
- * no pinned sample pack stands for this desk (sampleFor's packs
- * are ruled sets of record; none may be derived or invented),
- * no product or SKU exists, the QOTD pool pin does not move,
- * and the source-ID set (data/source-question-ids.json, 1,123
- * ids) does not gain the foi ids: QUESTION_BY_ID keeps
- * resolving exactly the set it resolved before this act. The
- * desk's face draws no practice today; when a served draw is
- * charged, its face and grader consume this accessor the way
- * the HazMat and D/O faces consume theirs.
- *
- * SERVING GATES: the bank loads so the machinery can hold it —
- * nothing serves from it. The desk opens on verification:
- * Eric's SME pass over the bank and PLI's verification are the
- * only missing acts, and this wiring is what makes them so.
- * Server use only, like bankFor: these records include
- * answerIndex — never serialize the bank to the client; use
- * toPublic().
- */
-const FO1_BANK: Question[] = fo1Data as unknown as Question[];
-
-/** The full loaded Fire Officer I bank (165 items, banked
- *  Nov 10, 2026). Server use only. */
-export function fo1Bank(): Question[] {
-  return FO1_BANK;
-}
-
-/** Domains present in the Fire Officer I bank, in bank order. */
-export function fo1Domains(): string[] {
-  return [...new Set(FO1_BANK.map((q) => q.domain))];
-}
-
-/** The full master bank for a cert (ff1 161, measured Nov 11, 2026 —
- *  ff1-143 stands out of this bank under Eric's Oct 31, 2026 hold,
- *  readmitted Nov 11, 2026 to the sample pack's scoped source only,
+/** The full master bank for a cert (ff1 158 — 149 base + 9 growth,
+ *  ff1-143 HELD OUT of the base 150 by Eric's ruling, Oct 31, 2026,
  *  see the hold note at BANKS · emt 150 · the rest 50 as of
  *  Oct 18, 2026). Server use: this includes
  *  answerIndex — never serialize a paid bank to the client; use toPublic(). */
@@ -428,10 +300,8 @@ function pickSpread<T>(items: T[], count: number, seed: number): T[] {
  * verbatim — the static cert pages' embedded sets and the app
  * artifact's DIAG packs are stem-for-stem identical to them. The
  * IDs below are those packs, in pack order, resolved against the
- * webapp banks (every pack item exists in its bank, with the one
- * ruled exception: ff1-143 resolves from the pack-scoped source,
- * SAMPLE_PACK_SCOPED_ITEMS — see the hold note at BANKS; three
- * stems differ only by markdown asterisks the banks don't carry).
+ * webapp banks (every pack item exists in its bank; three stems
+ * differ only by markdown asterisks the banks don't carry).
  *
  * This function previously DERIVED a 15 from the live bank
  * (proportional allocation + seeded spread + an EMT pediatric
@@ -460,15 +330,9 @@ export const SAMPLE_PACK_IDS: Readonly<Record<CertSlug, readonly string[]>> = {
  * from here, through sampleFor / sampleHoldNote, so a track's
  * disclosure prints exactly where its hold stands, nowhere else.
  *
- * THE SET STANDS EMPTY (Nov 11, 2026). Its history:
  * - ff1-143: Eric's FF-I hold of Oct 31, 2026 (the hold note at
- *   BANKS) — LIFTED by Eric's ruling of Nov 11, 2026 ("Serve the
- *   15 whole") and readmitted under Route B (seat-ruled
- *   12:17 PST) to the pack-scoped source below. The item never
- *   entered the bank and its bank scope stays open, so this
- *   set's clearance is the whole of the lift at the pack: the
- *   FF-I sample serves its 15 whole again, and sampleHoldNote
- *   retires by construction.
+ *   BANKS). The item also never loads into the bank; its
+ *   membership here records the one truth in the one place.
  * - ff2-031: NOT HELD. A hold stood briefly under SS-019
  *   (Nov 4, 2026) and was withdrawn whole the same day:
  *   QA's D-1 adjudication (`D-1 Adjudication - SS-019
@@ -477,56 +341,7 @@ export const SAMPLE_PACK_IDS: Readonly<Record<CertSlug, readonly string[]>> = {
  *   ff2-031 is clean; the seat lifted the hold on that
  *   adjudication. The FF-II sample serves its full 15.
  */
-export const SAMPLE_HOLD_IDS: ReadonlySet<string> = new Set([]);
-
-/**
- * THE PACK-SCOPED SOURCE (Route B, seat ruling Nov 11, 2026,
- * 12:17 PST): items a ruling readmits to a sample pack's SERVING
- * SOURCE without entering the bank. sampleFor consults this map
- * for the pinned pack's resolution only; nothing else reads it —
- * questionById, bankFor, the exam draws, the tutor corpus, and
- * the source-ID set all resolve against the banks exactly as
- * before, so a scoped item is invisible to every other consumer.
- *
- * - ff1-143 (Eric's ruling, Nov 11, 2026): the smoke-alarm item,
- *   verbatim from its preservation of record
- *   (ff1-LANDED-WHYWEAK7-2026-10-31.json, sha256 da600fc4…;
- *   identity-proven against the hold record §2, 11/11 fields) —
- *   ONE field conformed: the citation. PLI's pinpoint read
- *   REFUTED "NFPA 1010 §6.3" (NFPA 1010 (2024) §6.3 is
- *   Fireground Operations; no smoke-alarm locus stands in
- *   Chapter 6), and PLI's true-source read (Nov 11, 2026)
- *   pinned the item's three facts in NFPA 72 (2022) —
- *   placement §29.8.1.1 · monthly testing §14.4.5.2 ·
- *   replacement §§29.11.1.4(5)/14.4.5.6 — so the citation seats
- *   in PLI's specified pinpoint form: "NFPA 72 (2022)
- *   §29.8.1.1; §14.4.5". The citation limb closes on PLI's
- *   verification of these landed bytes.
- */
-export const SAMPLE_PACK_SCOPED_ITEMS: ReadonlyMap<string, Question> = new Map([
-  [
-    "ff1-143",
-    {
-      id: "ff1-143",
-      cert: "ff1",
-      domain: "Area 13 — Fire & Life-Safety Basics",
-      subsection: null,
-      stem: "For a home safety visit, the standard guidance on smoke alarm placement is alarms:",
-      options: [
-        "In the garage, where vehicles are stored",
-        "Only in the kitchen, where fires start",
-        "Only in hallways of homes built after 2000",
-        "On every level of the home, inside every bedroom, and outside each sleeping area — tested monthly and replaced per the manufacturer's date",
-      ],
-      answerIndex: 3,
-      explanation:
-        "Working smoke alarms are the single most effective life-safety device a prevention visit can leave behind: coverage on every level and at every sleeping area, monthly push-button tests, and whole-unit replacement at the manufacturer's service life (commonly 10 years). The kitchen-only and garage placements are the classic wrong answers — nuisance alarms get disabled, and garages are not where people sleep.",
-      citation: "NFPA 72 (2022) §29.8.1.1; §14.4.5",
-      flagged: false,
-      reviewStatus: "verified",
-    },
-  ],
-]);
+export const SAMPLE_HOLD_IDS: ReadonlySet<string> = new Set(["ff1-143"]);
 
 /**
  * The free 15-question sample for a cert: the pinned pack above, in
@@ -537,7 +352,7 @@ export function sampleFor(cert: CertSlug, count = 15): Question[] {
   const byId = new Map(BANKS[cert].map((q) => [q.id, q]));
   const pack = SAMPLE_PACK_IDS[cert]
     .filter((id) => !SAMPLE_HOLD_IDS.has(id))
-    .map((id) => byId.get(id) ?? SAMPLE_PACK_SCOPED_ITEMS.get(id))
+    .map((id) => byId.get(id))
     .filter((q): q is Question => q !== undefined);
   return pack.slice(0, count);
 }
@@ -655,66 +470,6 @@ export function c1PretestDraw(): Question[] {
     [items[i], items[j]] = [items[j], items[i]];
   }
   return items.slice(0, C1_PRETEST_COUNT);
-}
-
-/**
- * FI-I EGRESS CHECK POPULATION + DRAW (the "Measuring the
- * Means of Egress" lesson's check — Division's FI-I lesson
- * spec, Nov 14, 2026, §3: the check draws on the bank's egress
- * cluster and says so). The cluster is the fi1 bank's
- * means-of-egress population of the "General Provisions for
- * Fire Safety" domain, at the live bank pin: the "Means of
- * egress — recognition and maintenance" subsection's items
- * (fi1-020…029 · fi1-068…074) plus fi1-066 — the extinguisher
- * travel-distance item Division's census names in the cluster —
- * less fi1-028 (fire-drill frequency — a drills item seated in
- * the subsection, not an egress measure) and fi1-094
- * (emergency escape and rescue openings — a sleeping-room
- * openings item, not a means-of-egress measure). The set is
- * exactly the 17 items Division's spec counts, and every id
- * the spec names (fi1-021 · 022 · 023 · 024 · 027 · 029 · 066 ·
- * 069) stands in it. The draw is 10 of the 17, reproducible
- * from this sheet: the cluster in bank order, shuffled by
- * seededRandom under FI1_EGRESS_CHECK_SEED, first 10 taken —
- * the same 10 for every member until a deliberate re-draw
- * re-pins the seed here. Server use only, like bankFor: the
- * face serves toPublicSet(draw) and grading fences to the
- * cluster (lib/grading.ts gradeFi1EgressCheckAttempt).
- */
-export const FI1_EGRESS_CHECK_SEED = 20261114;
-export const FI1_EGRESS_CHECK_COUNT = 10;
-export const FI1_EGRESS_CLUSTER_IDS: ReadonlySet<string> = new Set([
-  "fi1-020",
-  "fi1-021",
-  "fi1-022",
-  "fi1-023",
-  "fi1-024",
-  "fi1-025",
-  "fi1-026",
-  "fi1-027",
-  "fi1-029",
-  "fi1-066",
-  "fi1-068",
-  "fi1-069",
-  "fi1-070",
-  "fi1-071",
-  "fi1-072",
-  "fi1-073",
-  "fi1-074",
-]);
-
-export function fi1EgressCluster(): Question[] {
-  return BANKS.fi1.filter((q) => FI1_EGRESS_CLUSTER_IDS.has(q.id));
-}
-
-export function fi1EgressDraw(): Question[] {
-  const random = seededRandom(FI1_EGRESS_CHECK_SEED);
-  const items = [...fi1EgressCluster()];
-  for (let i = items.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [items[i], items[j]] = [items[j], items[i]];
-  }
-  return items.slice(0, FI1_EGRESS_CHECK_COUNT);
 }
 
 const ALL_QUESTIONS: Question[] = [

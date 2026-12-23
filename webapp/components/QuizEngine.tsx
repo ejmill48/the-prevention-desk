@@ -58,7 +58,6 @@ import type { WhyEntry } from "@/lib/whyround-data";
 import { isIBCItem } from "@/lib/ibc";
 import RunAutopsy from "@/components/RunAutopsy";
 import ScoreInterpretation from "@/components/ScoreInterpretation";
-import { ReviewDoors, whyLineOf } from "@/components/ReviewCarousel";
 
 type Props =
   | {
@@ -1214,15 +1213,6 @@ export default function QuizEngine(props: Props) {
       ? Math.min(...result.domains.map((d) => d.correct / d.total))
       : 1;
     const lowDomains = result.domains.filter((d) => d.correct / d.total === minRate);
-    // Honest strongest (the F-GAME S2-1 weakest law, mirrored — QA's
-    // Job 1 adjudication, Nov 13, 2026): domains tied for the highest
-    // rate are named as a tie, never one name printed over a level
-    // field. strongestDomain (first maximum) stays as the single-name
-    // form for the untied case only.
-    const maxRate = result.domains.length
-      ? Math.max(...result.domains.map((d) => d.correct / d.total))
-      : 0;
-    const highDomains = result.domains.filter((d) => d.correct / d.total === maxRate);
     const perfectRun = minRate >= 1;
     const honestWeakest = perfectRun ? null : weakestDomain;
     // Sample verdicts — the static diagnostic's thresholds, as percentages
@@ -1373,20 +1363,12 @@ export default function QuizEngine(props: Props) {
                     (This replaces the designed closer's blurred middle; the
                     change is recorded in the Lane E2 record, not silent.) */}
                 <ReadoutBars domains={result.domains} />
-                {!perfectRun &&
-                  strongestDomain &&
-                  (highDomains.length > 1 ? (
-                    <p>
-                      Strongest domains, level:{" "}
-                      <b>{highDomains.map((d) => d.domain).join(" and ")}</b> —{" "}
-                      {Math.round(maxRate * 100)}% each in this sample.
-                    </p>
-                  ) : (
-                    <p>
-                      Strongest domain: <b>{strongestDomain.domain}</b> ({strongestDomain.correct}{" "}
-                      / {strongestDomain.total})
-                    </p>
-                  ))}
+                {strongestDomain && (
+                  <p>
+                    Strongest domain: <b>{strongestDomain.domain}</b> ({strongestDomain.correct} /{" "}
+                    {strongestDomain.total})
+                  </p>
+                )}
                 {perfectRun ? (
                   <p>No weak domain in this sample — every domain came back at 100%.</p>
                 ) : lowDomains.length > 1 ? (
@@ -1573,28 +1555,9 @@ export default function QuizEngine(props: Props) {
             included. One prompt, at the head of the review, on purpose (TASTE F-8).
           </p>
         )}
-        {/* THE RESULTS FORM (CD's Review Carousel addendum on
-            Eric's form ruling, Nov 12, 2026): the printed review
-            list is retired into the carousel species — behind the
-            Review heading's doors the misses page one per card
-            ("Review the misses") and the whole run pages the same
-            way ("The review — every answer, worked"). Each card
-            carries the stem, the answer marked against the right
-            one, one line of why (a faithful extraction of the
-            item's explanation), the shot line where carried, and
-            the row's standing apparatus (the delta chip, the
-            tutor walk-through, the flag, the miss-journal entry
-            on missed rows); the source check — the explanation
-            byte-whole + its citation + the citation links —
-            rides the card's own expander, never the card face.
-            The family's codebook note rides with the first linked
-            card's citation links (the standing noteLandings
-            wiring), now inside that card's expander. */}
-        <ReviewDoors
-          items={localReview}
-          isMissed={(r) => !r.correct}
-          renderCard={(r, i) => (
-            <div key={r.question.id} className={r.correct ? "rev right" : "rev wrong"}>
+        <ol className="review-list">
+          {localReview.map((r, i) => (
+            <li key={r.question.id} className={r.correct ? "rev right" : "rev wrong"}>
               <p className="rev-stem">
                 {i + 1}. {r.question.stem}
               </p>
@@ -1611,11 +1574,20 @@ export default function QuizEngine(props: Props) {
                       ? `✓ Correct — ${r.question.options[r.correctIndex]}`
                       : `✗ You picked ${r.chosen !== null ? r.question.options[r.chosen] : "(no answer)"} · Correct: ${r.question.options[r.correctIndex]}`}
               </p>
-              <p className="rev-why">{whyLineOf(r.explanation)}</p>
+              <p className="rev-why">{r.explanation}</p>
               {r.shot && (
                 <p>
                   You said: <b>{SHOT_LABELS[r.shot]}</b>.
                 </p>
+              )}
+              {r.citation && <p className="cite">Reference: {r.citation}</p>}
+              {props.grading === "server" && result.mode !== "sample" && (
+                <CitationLinks
+                  citation={r.citation}
+                  accentCert={cert}
+                  familyHasLinks={reviewLandings.section + reviewLandings.chapter > 0}
+                  noteLandings={localReview.find((x) => hasCodebookLinks(x.citation)) === r ? reviewLandings : null}
+                />
               )}
               <DeltaMarkChip questionId={r.question.id} />
               {!(result.mode === "sample" && !user) && (
@@ -1636,23 +1608,9 @@ export default function QuizEngine(props: Props) {
                   mode={mode}
                 />
               )}
-            </div>
-          )}
-          renderSource={(r) => (
-            <>
-              <p className="rev-why">{r.explanation}</p>
-              {r.citation && <p className="cite">Reference: {r.citation}</p>}
-              {props.grading === "server" && result.mode !== "sample" && (
-                <CitationLinks
-                  citation={r.citation}
-                  accentCert={cert}
-                  familyHasLinks={reviewLandings.section + reviewLandings.chapter > 0}
-                  noteLandings={localReview.find((x) => hasCodebookLinks(x.citation)) === r ? reviewLandings : null}
-                />
-              )}
-            </>
-          )}
-        />
+            </li>
+          ))}
+        </ol>
         {user && journalSessionId && (
           <MissJournalSessionBlock sessionId={journalSessionId} />
         )}
@@ -1665,29 +1623,20 @@ export default function QuizEngine(props: Props) {
               score above — this is bonus intel from the field test: you answered{" "}
               {result.pilot.correct} of {result.pilot.presented} correctly.
             </p>
-            <ReviewDoors
-              items={pilotLocal}
-              isMissed={({ review: r }) => !r.correct}
-              missTitle="Review the misses"
-              allTitle="The review — every field-test answer, worked"
-              renderCard={({ review: r, question: q }) => (
-                <div key={r.questionId} className={r.correct ? "rev right" : "rev wrong"}>
+            <ol className="review-list">
+              {pilotLocal.map(({ review: r, question: q }) => (
+                <li key={r.questionId} className={r.correct ? "rev right" : "rev wrong"}>
                   <p className="rev-stem">{q.stem}</p>
                   <p className="rev-answer">
                     {r.correct
                       ? `✓ Correct — ${q.options[r.correctIndex]}`
                       : `✗ You picked ${r.chosen !== null ? q.options[r.chosen] : "(no answer)"} · Correct: ${q.options[r.correctIndex]}`}
                   </p>
-                  <p className="rev-why">{whyLineOf(r.explanation)}</p>
-                </div>
-              )}
-              renderSource={({ review: r }) => (
-                <>
                   <p className="rev-why">{r.explanation}</p>
                   {r.citation && <p className="cite">Reference: {r.citation}</p>}
-                </>
-              )}
-            />
+                </li>
+              ))}
+            </ol>
           </>
         )}
         <button type="button" className="gbtn" onClick={() => window.location.reload()}>

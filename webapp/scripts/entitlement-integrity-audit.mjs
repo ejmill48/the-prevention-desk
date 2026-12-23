@@ -610,6 +610,7 @@ try {
   // =======================================================================
   await section("O. Static exposure census", async () => {
     const pub = fs.readdirSync(path.join(WEBAPP, "public"), { recursive: true }).map(String);
+    const bankFiles = pub.filter((f) => /questions|bank|\.enc\.json/i.test(f) && !f.includes("brand"));
     probe("webapp/public entries", pub.slice(0, 12).join(", "));
     check(!pub.some((f) => f.endsWith(".json") && f.includes("question")), "no bank JSON served statically from webapp/public");
   });

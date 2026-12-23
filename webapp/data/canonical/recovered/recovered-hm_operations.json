@@ -1,0 +1,3589 @@
+{
+ "trackId": "hm_operations",
+ "label": "HazMat Operations",
+ "standardsFamily": "NFPA 470 (2022) Operations",
+ "sequencePosition": 4,
+ "outsideRuledSequence": false,
+ "registry": "the-prevention-desk/shared-curriculum",
+ "registryVersion": "2026-12-19.3",
+ "source": "recovery-2026-12-19 (provisionally accepted production baseline, Dec 19 2026; pending Slappy2 verification; SME approval NOT GRANTED)",
+ "access": "DEV_ONLY_UNVERIFIED",
+ "totals": {
+  "checks": 10,
+  "flashcards": 65,
+  "questions": 70,
+  "scenarios": 17
+ },
+ "provenance": [
+  {
+   "recoveredPath": "recovered/hm_operations/original/flashcards_50.json",
+   "sha256": "75424f04556951722605c17ae5a603ce1f8c3a29bf000ce80ceb18002dbe0d66",
+   "kind": "flashcards",
+   "namespace": "orig",
+   "itemsBound": 50
+  },
+  {
+   "recoveredPath": "recovered/hm_operations/original/interactive_checks.json",
+   "sha256": "1a38fa1e05a1eb35e15091e19bde185f90d3aea86d735aa5493440482271259f",
+   "kind": "interactive_checks",
+   "namespace": "orig",
+   "itemsBound": 5
+  },
+  {
+   "recoveredPath": "recovered/hm_operations/original/quiz_bank_50.json",
+   "sha256": "654ca6faeb19f2128866b9a777bd5b4e949a0dae97592568847b81e8d7e3c135",
+   "kind": "quiz_bank",
+   "namespace": "orig",
+   "itemsBound": 50
+  },
+  {
+   "recoveredPath": "recovered/hm_operations/original/scenarios_10.json",
+   "sha256": "78929fcc49482c8887fe362525984e03eeb2430f6b93f2d6b0d737d64b1ffc45",
+   "kind": "scenarios",
+   "namespace": "orig",
+   "itemsBound": 10
+  },
+  {
+   "recoveredPath": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+   "sha256": "eeca269817fe33ad4f2afe8f5b6c36f4c27f7df3046024b7148b0b5e93c19ea2",
+   "kind": "unified_track",
+   "namespace": "s11a",
+   "itemsBound": 44
+  },
+  {
+   "recoveredPath": "recovered/supplementary/hm_operations/realistic_tactical_scenarios_s1x.json",
+   "sha256": "7a15ddd0a542c353a0b3845ca953896b70dd0f590f754d73672c25fba3d75668",
+   "kind": "realistic_scenarios",
+   "namespace": "supp",
+   "itemsBound": 3
+  }
+ ],
+ "items": {
+  "questions": [
+   {
+    "registryId": "orig:HMO-Q01",
+    "sourceId": "HMO-Q01",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q01",
+     "ifsta_chapter": "Ch. 4",
+     "citation": "IFSTA Ch. 4",
+     "question": "A gas with a vapor density of 2.5 (air = 1.0) will typically:",
+     "options": [
+      "Rise rapidly into the upper sky",
+      "Sink and collect in basements, trenches, and low areas",
+      "Dissolve harmlessly into concrete",
+      "Float on top of gasoline"
+     ],
+     "answer_index": 1,
+     "rationale": "Vapors denser than 1.0 sink and displace oxygen in low spaces.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q02",
+    "sourceId": "HMO-Q02",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q02",
+     "ifsta_chapter": "Ch. 4",
+     "citation": "IFSTA Ch. 4",
+     "question": "A liquid with a specific gravity of 0.78 (water = 1.0) will:",
+     "options": [
+      "Sink immediately beneath water",
+      "Float on top of water",
+      "Turn solid on contact with air",
+      "Neutralize sulfuric acid"
+     ],
+     "answer_index": 1,
+     "rationale": "Liquids lighter than water float and can spread fire across runoff.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q03",
+    "sourceId": "HMO-Q03",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q03",
+     "ifsta_chapter": "Ch. 4",
+     "citation": "IFSTA Ch. 4",
+     "question": "What does 'too lean to burn' mean relative to the flammable range?",
+     "options": [
+      "Above the UEL",
+      "Below the LEL",
+      "Exactly at pH 7",
+      "Boiling point reached"
+     ],
+     "answer_index": 1,
+     "rationale": "Below LEL, there is insufficient fuel vapor mixed with air to ignite.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q04",
+    "sourceId": "HMO-Q04",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q04",
+     "ifsta_chapter": "Ch. 4",
+     "citation": "IFSTA Ch. 4",
+     "question": "What pH range represents strong ACIDS?",
+     "options": [
+      "0–2",
+      "6–7",
+      "7 only",
+      "12–14"
+     ],
+     "answer_index": 0,
+     "rationale": "Acids fall below pH 7; strong acids typically measure 0–2.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q05",
+    "sourceId": "HMO-Q05",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q05",
+     "ifsta_chapter": "Ch. 4",
+     "citation": "IFSTA Ch. 4",
+     "question": "What pH range represents strong BASES (caustics/alkalis)?",
+     "options": [
+      "0–2",
+      "3–5",
+      "7 only",
+      "12–14"
+     ],
+     "answer_index": 3,
+     "rationale": "Bases/caustics measure above pH 7; strong bases measure 12–14.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q06",
+    "sourceId": "HMO-Q06",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q06",
+     "ifsta_chapter": "Ch. 4",
+     "citation": "IFSTA Ch. 4",
+     "question": "What is the exact sequence of the six-step GEBMO model?",
+     "options": [
+      "Leak, Stress, Fire, Harm, Decon, Report",
+      "Stress, Breach, Release, Dispersion, Exposure, Harm",
+      "Plan, Enter, Plug, Wash, Clear, Bill",
+      "Ignite, Burn, Cool, Ventilate, Leave, Audit"
+     ],
+     "answer_index": 1,
+     "rationale": "GEBMO maps Stress -> Breach -> Release -> Dispersion -> Exposure -> Harm.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q07",
+    "sourceId": "HMO-Q07",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q07",
+     "ifsta_chapter": "Ch. 5",
+     "citation": "IFSTA Ch. 5",
+     "question": "Which cargo tank features prominent external circumferential stiffening rings and carries strong corrosives?",
+     "options": [
+      "MC-306 / DOT-406",
+      "MC-312 / DOT-412",
+      "MC-331",
+      "MC-338"
+     ],
+     "answer_index": 1,
+     "rationale": "Small circular diameter with external stiffening rings characterizes corrosive DOT-412 tanks.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q08",
+    "sourceId": "HMO-Q08",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q08",
+     "ifsta_chapter": "Ch. 5",
+     "citation": "IFSTA Ch. 5",
+     "question": "Which highway cargo tank has heavy rounded steel heads and transports propane or anhydrous ammonia under high pressure?",
+     "options": [
+      "DOT-406",
+      "DOT-412",
+      "MC-331",
+      "Dry-bulk hopper"
+     ],
+     "answer_index": 2,
+     "rationale": "MC-331 high-pressure tanks carry liquefied compressed gases like LPG and ammonia.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q09",
+    "sourceId": "HMO-Q09",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q09",
+     "ifsta_chapter": "Ch. 5",
+     "citation": "IFSTA Ch. 5",
+     "question": "Which tank truck is heavily insulated like a thermos bottle and transports super-cold liquefied gases?",
+     "options": [
+      "DOT-406",
+      "MC-307",
+      "MC-331",
+      "MC-338"
+     ],
+     "answer_index": 3,
+     "rationale": "MC-338 cryogenic tankers carry refrigerated liquefied gases such as liquid nitrogen or oxygen.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q10",
+    "sourceId": "HMO-Q10",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q10",
+     "ifsta_chapter": "Ch. 5",
+     "citation": "IFSTA Ch. 5",
+     "question": "How are valves protected on a rail PRESSURE tank car compared to a non-pressure tank car?",
+     "options": [
+      "Exposed open bolts along side",
+      "Enclosed inside a heavy protective steel dome/housing on top",
+      "Under the wheel axle",
+      "Made of cardboard"
+     ],
+     "answer_index": 1,
+     "rationale": "Pressure railcars house valves and relief devices inside a thick protective dome.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q11",
+    "sourceId": "HMO-Q11",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q11",
+     "ifsta_chapter": "Ch. 6",
+     "citation": "IFSTA Ch. 6",
+     "question": "In the SLUDGEM nerve-agent toxidrome mnemonic, what does 'M' stand for?",
+     "options": [
+      "Migraine",
+      "Miosis (pinpoint pupils)",
+      "Muscle growth",
+      "Memory loss"
+     ],
+     "answer_index": 1,
+     "rationale": "SLUDGEM = Salivation, Lacrimation, Urination, Defecation, GI distress, Emesis, Miosis.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q12",
+    "sourceId": "HMO-Q12",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q12",
+     "ifsta_chapter": "Ch. 6",
+     "citation": "IFSTA Ch. 6",
+     "question": "Multiple patients collapsing simultaneously with matching unexplained symptoms indicates possible:",
+     "options": [
+      "Routine seasonal allergy",
+      "Chemical or WMD intentional release",
+      "Normal lunch rush",
+      "Broken streetlamp"
+     ],
+     "answer_index": 1,
+     "rationale": "Matching acute toxidromes without trauma point strongly toward chemical/WMD exposure.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q13",
+    "sourceId": "HMO-Q13",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q13",
+     "ifsta_chapter": "Ch. 7",
+     "citation": "NFPA 470 Ch. 7",
+     "question": "Which strategic mode represents the PRIMARY operational posture of HazMat Operations responders?",
+     "options": [
+      "Offensive hot-zone leak plugging",
+      "Defensive containment & protection without direct leak contact",
+      "No ICS command",
+      "Solo interior rescue"
+     ],
+     "answer_index": 1,
+     "rationale": "Operations works defensively around releases while Technicians handle offensive leak control.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q14",
+    "sourceId": "HMO-Q14",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q14",
+     "ifsta_chapter": "Ch. 7",
+     "citation": "IFSTA Ch. 7",
+     "question": "When is the 'Nonintervention' strategy the safest choice?",
+     "options": [
+      "Small clean water spill",
+      "Imminent BLEVE or mass explosion risk with zero way to protect exposures safely",
+      "Minor paint smudge",
+      "Dry pavement"
+     ],
+     "answer_index": 1,
+     "rationale": "Withdraw and protect life safely whenever risks far exceed achievable benefit.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q15",
+    "sourceId": "HMO-Q15",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q15",
+     "ifsta_chapter": "Ch. 8",
+     "citation": "IFSTA Ch. 8",
+     "question": "Which control zone houses the Incident Command Post, staging, and rehab?",
+     "options": [
+      "Hot Zone",
+      "Warm Zone",
+      "Cold Zone",
+      "Exclusion Zone"
+     ],
+     "answer_index": 2,
+     "rationale": "The Cold Zone stays upwind, uphill, and completely contamination-free.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q16",
+    "sourceId": "HMO-Q16",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q16",
+     "ifsta_chapter": "Ch. 8",
+     "citation": "IFSTA Ch. 8",
+     "question": "Which ICS position has immediate authority to halt unsafe Hot Zone entries?",
+     "options": [
+      "Public Information Officer",
+      "Safety Officer",
+      "Logistics Clerk",
+      "Scribe"
+     ],
+     "answer_index": 1,
+     "rationale": "The Safety Officer monitors hazards and can immediately suspend unsafe operations.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q17",
+    "sourceId": "HMO-Q17",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q17",
+     "ifsta_chapter": "Ch. 9",
+     "citation": "NFPA 470 §7.5",
+     "question": "What single step removes roughly 80%–90% of surface contamination during emergency decontamination?",
+     "options": [
+      "Brushing shoes only",
+      "Rapid removal of outer contaminated clothing",
+      "Applying hand lotion",
+      "Opening ambulance windows"
+     ],
+     "answer_index": 1,
+     "rationale": "Stripping outer clothing promptly slashes absorbed and transferred dose.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q18",
+    "sourceId": "HMO-Q18",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q18",
+     "ifsta_chapter": "Ch. 9",
+     "citation": "IFSTA Ch. 9",
+     "question": "What must you do FIRST before applying water during emergency decon of a dry, water-reactive powder?",
+     "options": [
+      "Flood with 500 gpm deck gun",
+      "Brush off dry loose material carefully first",
+      "Add dish soap immediately",
+      "Wrap tightly in plastic"
+     ],
+     "answer_index": 1,
+     "rationale": "Brushing off dry reactive material prevents violent exothermic reaction or corrosive splash.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q19",
+    "sourceId": "HMO-Q19",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q19",
+     "ifsta_chapter": "Ch. 10",
+     "citation": "NFPA 470 §9.2",
+     "question": "Which EPA PPE level provides a totally encapsulating, vapor-tight chemical suit with SCBA?",
+     "options": [
+      "Level D",
+      "Level C",
+      "Level B",
+      "Level A"
+     ],
+     "answer_index": 3,
+     "rationale": "Level A provides maximum vapor-tight respiratory and skin protection.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q20",
+    "sourceId": "HMO-Q20",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q20",
+     "ifsta_chapter": "Ch. 10",
+     "citation": "NFPA 470 §9.2",
+     "question": "Which EPA PPE level pairs liquid splash-protective clothing with SCBA (non-encapsulating)?",
+     "options": [
+      "Level D",
+      "Level C",
+      "Level B",
+      "Level A"
+     ],
+     "answer_index": 2,
+     "rationale": "Level B offers full respiratory protection (SCBA) with liquid splash skin protection.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q21",
+    "sourceId": "HMO-Q21",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q21",
+     "ifsta_chapter": "Ch. 10",
+     "citation": "NFPA 470 §9.2",
+     "question": "Which EPA PPE level uses an Air-Purifying Respirator (APR) instead of SCBA?",
+     "options": [
+      "Level A",
+      "Level B",
+      "Level C",
+      "Level D"
+     ],
+     "answer_index": 2,
+     "rationale": "Level C requires known chemicals within filter limits and >=19.5% oxygen.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q22",
+    "sourceId": "HMO-Q22",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q22",
+     "ifsta_chapter": "Ch. 10",
+     "citation": "IFSTA Ch. 10",
+     "question": "What term describes physical swelling, cracking, or dissolving of a chemical suit material?",
+     "options": [
+      "Permeation",
+      "Penetration",
+      "Degradation",
+      "Ventilation"
+     ],
+     "answer_index": 2,
+     "rationale": "Degradation degrades material integrity visibly or mechanically.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q23",
+    "sourceId": "HMO-Q23",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q23",
+     "ifsta_chapter": "Ch. 10",
+     "citation": "IFSTA Ch. 10",
+     "question": "What term describes bulk chemical flow through an unsealed zipper, seam, or tear?",
+     "options": [
+      "Permeation",
+      "Penetration",
+      "Degradation",
+      "Absorption"
+     ],
+     "answer_index": 1,
+     "rationale": "Penetration moves liquid/vapor through physical openings.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q24",
+    "sourceId": "HMO-Q24",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q24",
+     "ifsta_chapter": "Ch. 10",
+     "citation": "IFSTA Ch. 10",
+     "question": "How should contaminated disposable outer PPE suits be removed during doffing?",
+     "options": [
+      "Pulled off rapidly throwing outward",
+      "Carefully peeled inside-out to trap contaminants inside",
+      "Shared with next crew member",
+      "Stored in Command Post cab"
+     ],
+     "answer_index": 1,
+     "rationale": "Inside-out removal minimizes secondary transfer to inner clothing and skin.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q25",
+    "sourceId": "HMO-Q25",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q25",
+     "ifsta_chapter": "Ch. 10",
+     "citation": "IFSTA Ch. 10",
+     "question": "Why is pre-entry AND post-entry medical monitoring mandatory for chemical-suit crews?",
+     "options": [
+      "Check shoe size",
+      "Screen baseline vitals and catch heat stress, dehydration, or exposure early",
+      "Issue parking tickets",
+      "Record wind speed"
+     ],
+     "answer_index": 1,
+     "rationale": "Encapsulating/splash suits severely impair evaporative cooling and increase cardiac strain.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q26",
+    "sourceId": "HMO-Q26",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q26",
+     "ifsta_chapter": "Ch. 11",
+     "citation": "IFSTA Ch. 11",
+     "question": "Which decon type processes dozens or hundreds of exposed civilians using high-volume fog corridors?",
+     "options": [
+      "Technical decon",
+      "Mass decontamination",
+      "Lab wipe test",
+      "Dry sweep"
+     ],
+     "answer_index": 1,
+     "rationale": "Mass decon scales rapid gross rinsing for large civilian populations.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q27",
+    "sourceId": "HMO-Q27",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q27",
+     "ifsta_chapter": "Ch. 11",
+     "citation": "IFSTA Ch. 11",
+     "question": "Where should contaminated decon wash runoff ideally be directed during non-emergency operations?",
+     "options": [
+      "Open municipal storm sewer",
+      "Contained lined basin, salvage pool, or diked retention area",
+      "Dry grass lawn",
+      "Nearby creek"
+     ],
+     "answer_index": 1,
+     "rationale": "Preventing secondary environmental contamination protects waterways and drinking water.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q28",
+    "sourceId": "HMO-Q28",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q28",
+     "ifsta_chapter": "Ch. 12",
+     "citation": "IFSTA Ch. 12",
+     "question": "What is the normal ambient oxygen percentage displayed on a calibrated 4-gas monitor?",
+     "options": [
+      "12.5%",
+      "16.0%",
+      "20.9%",
+      "28.0%"
+     ],
+     "answer_index": 2,
+     "rationale": "Clean air contains ~20.9% oxygen; alarms sound below 19.5% or above 23.5%.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q29",
+    "sourceId": "HMO-Q29",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q29",
+     "ifsta_chapter": "Ch. 12",
+     "citation": "IFSTA Ch. 12",
+     "question": "At what percentage of the Lower Explosive Limit (LEL) do standard 4-gas monitors typically alarm?",
+     "options": [
+      "1% LEL",
+      "10% LEL",
+      "50% LEL",
+      "100% LEL"
+     ],
+     "answer_index": 1,
+     "rationale": "10% LEL provides a critical safety buffer well before reaching an ignitable mixture.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q30",
+    "sourceId": "HMO-Q30",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q30",
+     "ifsta_chapter": "Ch. 12",
+     "citation": "IFSTA Ch. 12",
+     "question": "Which fast, low-cost field tool checks whether an unknown liquid pool is acidic or caustic?",
+     "options": [
+      "Anemometer",
+      "pH paper / test strip",
+      "Thermometer",
+      "Barometer"
+     ],
+     "answer_index": 1,
+     "rationale": "pH paper identifies <7 (acid) vs. >7 (base) quickly when used safely by trained crews.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q31",
+    "sourceId": "HMO-Q31",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q31",
+     "ifsta_chapter": "Ch. 13",
+     "citation": "NFPA 470 §9.6",
+     "question": "Placing sandbags or booms around a spilled chemical pool to halt lateral spread is called:",
+     "options": [
+      "Dilution",
+      "Diking",
+      "Absorption",
+      "Overpacking"
+     ],
+     "answer_index": 1,
+     "rationale": "Diking encircles or borders liquid spills to keep them from expanding.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q32",
+    "sourceId": "HMO-Q32",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q32",
+     "ifsta_chapter": "Ch. 13",
+     "citation": "NFPA 470 §9.6",
+     "question": "Angling a barrier across a parking lot to steer runoff away from a storm drain toward a safe basin is called:",
+     "options": [
+      "Diversion",
+      "Vapor suppression",
+      "Neutralization",
+      "Degradation"
+     ],
+     "answer_index": 0,
+     "rationale": "Diversion redirects flow path toward a lower-risk collection point.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q33",
+    "sourceId": "HMO-Q33",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q33",
+     "ifsta_chapter": "Ch. 13",
+     "citation": "NFPA 470 §9.6",
+     "question": "Which dam design traps a HEAVY chemical sinking beneath water (specific gravity > 1.0)?",
+     "options": [
+      "Underflow dam",
+      "Overflow dam",
+      "Air curtain",
+      "Foam blanket"
+     ],
+     "answer_index": 1,
+     "rationale": "Overflow dams trap sinkers behind the wall while clean surface water spills over the top.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q34",
+    "sourceId": "HMO-Q34",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q34",
+     "ifsta_chapter": "Ch. 13",
+     "citation": "NFPA 470 §9.6",
+     "question": "Which defensive tactic blankets a volatile flammable liquid pool with foam to slow vapor release?",
+     "options": [
+      "Retention",
+      "Vapor suppression",
+      "Diversion",
+      "Absorption"
+     ],
+     "answer_index": 1,
+     "rationale": "Compatible foam blankets block oxygen and suppress flammable vapor generation.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q35",
+    "sourceId": "HMO-Q35",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q35",
+     "ifsta_chapter": "Ch. 13",
+     "citation": "NFPA 470 §9.6",
+     "question": "Which tactic uses wide-angle water fog streams from upwind to push/dilute toxic or flammable vapors away from exposures?",
+     "options": [
+      "Vapor dispersion",
+      "Diking",
+      "Damming",
+      "Overpacking"
+     ],
+     "answer_index": 0,
+     "rationale": "Vapor dispersion physically mixes and moves vapor clouds while managing runoff.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q36",
+    "sourceId": "HMO-Q36",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q36",
+     "ifsta_chapter": "Ch. 13",
+     "citation": "IFSTA Ch. 13",
+     "question": "Why must organic sawdust or peat moss NEVER be used to absorb strong oxidizers or nitric acid?",
+     "options": [
+      "Too expensive",
+      "It can ignite violently or explode upon contact",
+      "Colors change",
+      "Turns into ice"
+     ],
+     "answer_index": 1,
+     "rationale": "Oxidizers react vigorously with organic fuels such as sawdust or rags.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q37",
+    "sourceId": "HMO-Q37",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q37",
+     "ifsta_chapter": "Ch. 13",
+     "citation": "IFSTA Ch. 13",
+     "question": "What prerequisite applies before using water dilution on a chemical spill?",
+     "options": [
+      "Must be water-insoluble",
+      "Must be water-soluble AND runoff volume must be containable",
+      "Only for Class 4.3 solids",
+      "No PPE needed"
+     ],
+     "answer_index": 1,
+     "rationale": "Dilution greatly increases total liquid volume; never create uncontrolled contaminated runoff.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q38",
+    "sourceId": "HMO-Q38",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q38",
+     "ifsta_chapter": "Ch. 13",
+     "citation": "IFSTA Ch. 13",
+     "question": "When may an Operations responder activate a fuel-island remote emergency shutoff switch?",
+     "options": [
+      "Only inside active fire flames",
+      "When clearly marked, located safely outside the Hot Zone, and authorized by IC",
+      "Never under any circumstance",
+      "With bare wet hands during lightning"
+     ],
+     "answer_index": 1,
+     "rationale": "Remote E-stops stop bulk fuel flow safely without exposing personnel to leaks.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q39",
+    "sourceId": "HMO-Q39",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q39",
+     "ifsta_chapter": "Ch. 14",
+     "citation": "IFSTA Ch. 14",
+     "question": "Under standard EMS/HazMat risk-benefit rules, responders should:",
+     "options": [
+      "Risk everything for unrecoverable remains",
+      "Risk a lot to save a saveable life; risk nothing for clearly deceased victims",
+      "Enter alone with no backup",
+      "Skip decon to save time"
+     ],
+     "answer_index": 1,
+     "rationale": "Structured risk-benefit protects rescuers from futile fatal entries.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q40",
+    "sourceId": "HMO-Q40",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q40",
+     "ifsta_chapter": "Ch. 14",
+     "citation": "IFSTA Ch. 14",
+     "question": "What must be in place BEFORE a crew enters a Warm/Hot perimeter edge for victim rescue?",
+     "options": [
+      "Media cameras",
+      "Rapid backup team and emergency decon corridor ready",
+      "Cold lunch",
+      "Insurance adjuster"
+     ],
+     "answer_index": 1,
+     "rationale": "Never commit rescuers without immediate backup and decon capability.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q41",
+    "sourceId": "HMO-Q41",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q41",
+     "ifsta_chapter": "Ch. 15",
+     "citation": "IFSTA Ch. 15",
+     "question": "What documentation protects legal admissibility of suspected criminal/WMD hazmat samples?",
+     "options": [
+      "Casual verbal note",
+      "Continuous chain-of-custody log",
+      "Unsigned sticky note",
+      "Social media photo"
+     ],
+     "answer_index": 1,
+     "rationale": "Chain of custody records every person who handled, sealed, transferred, or stored evidence.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q42",
+    "sourceId": "HMO-Q42",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q42",
+     "ifsta_chapter": "Ch. 16",
+     "citation": "IFSTA Ch. 16",
+     "question": "What hazard makes flipping light switches inside a suspected illicit drug lab extremely dangerous?",
+     "options": [
+      "High electric bill",
+      "Sparking switches can ignite accumulated flammable solvent vapors",
+      "Turns off alarms",
+      "Hurts eyes"
+     ],
+     "answer_index": 1,
+     "rationale": "Confined explosive vapor clouds ignite easily from ordinary light-switch arcs.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q43",
+    "sourceId": "HMO-Q43",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q43",
+     "ifsta_chapter": "Ch. 16",
+     "citation": "IFSTA Ch. 16",
+     "question": "Which immediate action applies upon discovering booby-trapped jugs and chemical glassware in a garage?",
+     "options": [
+      "Start moving jugs outside",
+      "Withdraw immediately, isolate, and summon law enforcement & Technicians",
+      "Pour bleach over floor",
+      "Seal door with tape and leave"
+     ],
+     "answer_index": 1,
+     "rationale": "Preserving responder safety and criminal evidence requires immediate withdrawal and specialist handoff.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q44",
+    "sourceId": "HMO-Q44",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q44",
+     "ifsta_chapter": "Ch. 7",
+     "citation": "IFSTA Ch. 7",
+     "question": "Why do firefighters monitor wind shifts continuously during Operations-level incidents?",
+     "options": [
+      "For weather reports",
+      "A wind shift can instantly blow the Hot Zone directly onto the Cold Zone Command Post",
+      "Cools pumps",
+      "Dries helmets"
+     ],
+     "answer_index": 1,
+     "rationale": "Dynamic wind shifts mandate immediate repositioning of staging, decon, and Command.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q45",
+    "sourceId": "HMO-Q45",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q45",
+     "ifsta_chapter": "Ch. 7",
+     "citation": "IFSTA Ch. 7",
+     "question": "Which document guides specific incident objectives, PPE levels, and decon assignments per operational period?",
+     "options": [
+      "Grocery list",
+      "Incident Action Plan (IAP)",
+      "Building deed",
+      "Menu"
+     ],
+     "answer_index": 1,
+     "rationale": "The IAP aligns every branch and unit on unified goals and safety limits.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q46",
+    "sourceId": "HMO-Q46",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q46",
+     "ifsta_chapter": "Ch. 8",
+     "citation": "NFPA 470 Ch. 7",
+     "question": "Which NFPA 470 (2022) chapter covers Operations **Mission-Specific** competencies such as PPE (9.2) and Product Control (9.6)?",
+     "options": [
+      "Chapter 3",
+      "Chapter 5",
+      "Chapter 7",
+      "Chapter 9"
+     ],
+     "answer_index": 3,
+     "rationale": "Chapter 7 = Operations Core; Chapter 9 = Mission-Specific; Chapter 11 = Technician.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q47",
+    "sourceId": "HMO-Q47",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q47",
+     "ifsta_chapter": "Ch. 9",
+     "citation": "IFSTA Ch. 9",
+     "question": "Why must hospitals be notified BEFORE transporting a partially decontaminated chemical victim?",
+     "options": [
+      "To order pizza",
+      "So ED staff can prepare PPE and avoid shutting down the emergency department from secondary contamination",
+      "To bill earlier",
+      "To change bedsheets"
+     ],
+     "answer_index": 1,
+     "rationale": "Secondary contamination can incapacitate hospital staff and close emergency bays.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q48",
+    "sourceId": "HMO-Q48",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q48",
+     "ifsta_chapter": "Ch. 10",
+     "citation": "IFSTA Ch. 10",
+     "question": "Which glove strategy protects hands best during chemical-suit doffing?",
+     "options": [
+      "Bare hands",
+      "Double-gloving (inner nitrile/exam + outer chemical-resistant)",
+      "Cotton winter mittens",
+      "No gloves"
+     ],
+     "answer_index": 1,
+     "rationale": "Removing outer contaminated gloves leaves clean inner gloves protecting skin during final steps.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q49",
+    "sourceId": "HMO-Q49",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q49",
+     "ifsta_chapter": "Ch. 12",
+     "citation": "IFSTA Ch. 12",
+     "question": "Which toxic gas commonly found in sewers and decaying organic matter paralyzes the sense of smell quickly?",
+     "options": [
+      "Oxygen",
+      "Hydrogen sulfide (H₂S)",
+      "Nitrogen",
+      "Helium"
+     ],
+     "answer_index": 1,
+     "rationale": "H₂S deadens olfactory nerves rapidly — rely strictly on 4-gas meters, never noses.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMO-Q50",
+    "sourceId": "HMO-Q50",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMO-Q50",
+     "ifsta_chapter": "Ch. 13",
+     "citation": "IFSTA Ch. 13",
+     "question": "What is the key difference between Operations-level defensive product control and Technician-level offensive control?",
+     "options": [
+      "Color of truck",
+      "Operations acts around releases without touching leak points; Technicians enter to plug/patch/stop active leaks",
+      "Only shift length",
+      "No difference"
+     ],
+     "answer_index": 1,
+     "rationale": "Keeping A/O/T boundaries distinct prevents responders from exceeding PPE and training limits.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-q-001",
+    "sourceId": "hazmat_operations-q-001",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "item_id": "hazmat_operations-q-001",
+     "domain_id": "hazmat_operations-dom-01",
+     "objective_id": "hmo-obj-1.1",
+     "stem": "What do the five letters of the HazMat Operations problem-solving acronym APIET stand for?",
+     "options": [
+      "Assess, Protect, Isolate, Evacuate, Transport",
+      "Analyze, Plan, Implement, Evaluate, Terminate",
+      "Alert, Position, Intervene, Extinguish, Test",
+      "Approach, Patch, Contain, Enter, Track"
+     ],
+     "correct_index": 1,
+     "rationale": "APIET structures HazMat Operations: Analyze, Plan, Implement, Evaluate, Terminate.",
+     "difficulty": 1,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 470 (2022) Ch. 7 & 9 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hmo-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-q-002",
+    "sourceId": "hazmat_operations-q-002",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "item_id": "hazmat_operations-q-002",
+     "domain_id": "hazmat_operations-dom-02",
+     "objective_id": "hmo-obj-2.2",
+     "stem": "A leaked gas has a vapor density of 2.5 (air = 1.0). Where will this gas primarily accumulate?",
+     "options": [
+      "Rapidly high in the upper atmosphere",
+      "Low-lying areas, basements, trenches, and storm sewers",
+      "Uniformly at roof level",
+      "Only inside upwind staging"
+     ],
+     "correct_index": 1,
+     "rationale": "Vapors heavier than air (vapor density >1.0) sink and collect in low pockets, creating hidden asphyxiation or ignition traps.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "NFPA 470 (2022) Ch. 7 & 9 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hmo-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-q-003",
+    "sourceId": "hazmat_operations-q-003",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "item_id": "hazmat_operations-q-003",
+     "domain_id": "hazmat_operations-dom-03",
+     "objective_id": "hmo-obj-3.1",
+     "stem": "What distinguishes 'absorption' from 'adsorption' in defensive spill control?",
+     "options": [
+      "They are identical processes",
+      "Absorption draws liquid into a porous material like a sponge; adsorption binds liquid/vapor molecules onto the exterior surface of a solid (such as activated carbon)",
+      "Adsorption requires fire",
+      "Absorption only works on gases"
+     ],
+     "correct_index": 1,
+     "rationale": "Absorbents soak liquid inward; adsorbents adhere contaminant onto outer surfaces.",
+     "difficulty": 3,
+     "bloom_level": "understand",
+     "edition_pin": "NFPA 470 (2022) Ch. 7 & 9 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hmo-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-q-004",
+    "sourceId": "hazmat_operations-q-004",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "item_id": "hazmat_operations-q-004",
+     "domain_id": "hazmat_operations-dom-04",
+     "objective_id": "hmo-obj-4.2",
+     "stem": "Which defensive confinement technique redirects a flowing spill away from a sensitive waterway into a safe low holding basin?",
+     "options": [
+      "Plugging",
+      "Diversion",
+      "Overpacking",
+      "Neutralization"
+     ],
+     "correct_index": 1,
+     "rationale": "Diversion channels moving liquid away from drains/waterways toward a controlled collection area.",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 470 (2022) Ch. 7 & 9 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hmo-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-q-005",
+    "sourceId": "hazmat_operations-q-005",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "item_id": "hazmat_operations-q-005",
+     "domain_id": "hazmat_operations-dom-01",
+     "objective_id": "hmo-obj-1.1",
+     "stem": "When is shelter-in-place generally preferred over rapid evacuation for downwind residents?",
+     "options": [
+      "A slow-moving solid spill with 6 hours lead time",
+      "A fast-moving short-duration toxic gas plume that has already reached or will reach buildings before residents can safely evacuate, or for non-ambulatory care facilities",
+      "When the building itself is actively burning",
+      "When explosive gas has filled the home's basement"
+     ],
+     "correct_index": 1,
+     "rationale": "Shelter-in-place protects occupants indoors (closing windows, shutting HVAC) when moving outside would expose them directly to a passing plume; never shelter-in-place inside explosive or burning buildings.",
+     "difficulty": 3,
+     "bloom_level": "analyze",
+     "edition_pin": "NFPA 470 (2022) Ch. 7 & 9 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hmo-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-q-006",
+    "sourceId": "hazmat_operations-q-006",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "item_id": "hazmat_operations-q-006",
+     "domain_id": "hazmat_operations-dom-02",
+     "objective_id": "hmo-obj-2.2",
+     "stem": "What percentage of surface contamination is typically removed simply by stripping off a victim's outer clothing during mass decontamination?",
+     "options": [
+      "About 10 percent",
+      "About 25 percent",
+      "Approximately 75 to 90 percent [UNVERIFIED]",
+      "Zero percent"
+     ],
+     "correct_index": 2,
+     "rationale": "Removing outer clothing eliminates the majority of bulk surface contamination rapidly before wet decon [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 470 (2022) Ch. 7 & 9 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hmo-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-q-007",
+    "sourceId": "hazmat_operations-q-007",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "item_id": "hazmat_operations-q-007",
+     "domain_id": "hazmat_operations-dom-03",
+     "objective_id": "hmo-obj-3.1",
+     "stem": "What is the main operational difference between emergency decontamination and technical decontamination?",
+     "options": [
+      "Emergency decon uses soap and takes 45 minutes",
+      "Emergency decon provides immediate rapid gross water flushing without waiting for formal corridor/runoff containment to save life; technical decon is a structured multi-station Warm Zone process for responders",
+      "Technical decon is only for civilians",
+      "Emergency decon uses dry towels only"
+     ],
+     "correct_index": 1,
+     "rationale": "Emergency decon prioritizes immediate life-saving contaminant removal over runoff capture.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "NFPA 470 (2022) Ch. 7 & 9 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hmo-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-q-008",
+    "sourceId": "hazmat_operations-q-008",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "item_id": "hazmat_operations-q-008",
+     "domain_id": "hazmat_operations-dom-04",
+     "objective_id": "hmo-obj-4.2",
+     "stem": "Which PPE failure mode is evidenced by a chemical suit visibly blistering, stiffening, cracking, or dissolving upon contact?",
+     "options": [
+      "Permeation",
+      "Penetration",
+      "Degradation",
+      "Deflection"
+     ],
+     "correct_index": 2,
+     "rationale": "Degradation is the physical/chemical deterioration of the garment material itself.",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 470 (2022) Ch. 7 & 9 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hmo-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-q-009",
+    "sourceId": "hazmat_operations-q-009",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "item_id": "hazmat_operations-q-009",
+     "domain_id": "hazmat_operations-dom-01",
+     "objective_id": "hmo-obj-1.1",
+     "stem": "Why should high-pressure narrow water streams NEVER be used directly on victims during mass decontamination?",
+     "options": [
+      "They use too little water",
+      "High pressure can injure skin and force liquid chemicals into eyes, wounds, or deeper skin layers",
+      "They freeze immediately",
+      "High pressure prevents rinsing"
+     ],
+     "correct_index": 1,
+     "rationale": "Mass decon uses high-volume, low-pressure water fog/deluge to flush gently without driving contaminants into skin or causing injury.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "NFPA 470 (2022) Ch. 7 & 9 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hmo-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-q-010",
+    "sourceId": "hazmat_operations-q-010",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "item_id": "hazmat_operations-q-010",
+     "domain_id": "hazmat_operations-dom-02",
+     "objective_id": "hmo-obj-2.2",
+     "stem": "A chemical with specific gravity of 1.48 (insoluble in water) spills into a shallow drainage ditch. Which dam traps the sinking liquid while letting cleaner surface water pass over the top?",
+     "options": [
+      "Underflow dam",
+      "Overflow dam",
+      "Floating boom only",
+      "Wind curtain"
+     ],
+     "correct_index": 1,
+     "rationale": "An overflow dam retains heavier-than-water sinking liquids behind the barrier while letting cleaner top water spill over.",
+     "difficulty": 3,
+     "bloom_level": "apply",
+     "edition_pin": "NFPA 470 (2022) Ch. 7 & 9 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hmo-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-q-011",
+    "sourceId": "hazmat_operations-q-011",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "item_id": "hazmat_operations-q-011",
+     "domain_id": "hazmat_operations-dom-03",
+     "objective_id": "hmo-obj-3.1",
+     "stem": "Which NFPA 470 chapter covers Operations Mission-Specific competencies such as PPE, Product Control, and Technical/Mass Decontamination?",
+     "options": [
+      "Chapter 5",
+      "Chapter 7",
+      "Chapter 9",
+      "Chapter 11"
+     ],
+     "correct_index": 2,
+     "rationale": "NFPA 470 (2022) Chapter 7 is Operations Core; Chapter 9 is Operations Mission-Specific; Chapter 11 is Technician [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 470 (2022) Ch. 7 & 9 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hmo-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-q-012",
+    "sourceId": "hazmat_operations-q-012",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "item_id": "hazmat_operations-q-012",
+     "domain_id": "hazmat_operations-dom-04",
+     "objective_id": "hmo-obj-4.2",
+     "stem": "What does the 'vapor dispersion' defensive technique accomplish, and what caution applies?",
+     "options": [
+      "Destroys chemical toxicity permanently",
+      "Uses water fog streams to direct or dilute water-soluble/non-reactive vapors away from exposures—while avoiding reactive materials and containing contaminated runoff",
+      "Extinguishes solid metal fires",
+      "Seals punctured tanks"
+     ],
+     "correct_index": 1,
+     "rationale": "Vapor dispersion shifts/dilutes compatible vapor plumes using fog patterns, requiring careful runoff management and confirming the product is not water-reactive.",
+     "difficulty": 3,
+     "bloom_level": "apply",
+     "edition_pin": "NFPA 470 (2022) Ch. 7 & 9 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hmo-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-q-013",
+    "sourceId": "hazmat_operations-q-013",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "item_id": "hazmat_operations-q-013",
+     "domain_id": "hazmat_operations-dom-01",
+     "objective_id": "hmo-obj-1.1",
+     "stem": "What is the primary limitation of standard structural firefighter turnout gear during a corrosive liquid or toxic gas release?",
+     "options": [
+      "Too heavy to walk in",
+      "It is NOT liquid- or vapor-tight; chemical vapors and splashes penetrate interfaces and permeate breathable moisture barriers",
+      "It melts at 80°F",
+      "It blocks radio signals"
+     ],
+     "correct_index": 1,
+     "rationale": "Turnout gear is built for thermal firefighting, not chemical vapor/liquid encapsulation.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "NFPA 470 (2022) Ch. 7 & 9 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hmo-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-q-014",
+    "sourceId": "hazmat_operations-q-014",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "item_id": "hazmat_operations-q-014",
+     "domain_id": "hazmat_operations-dom-02",
+     "objective_id": "hmo-obj-2.2",
+     "stem": "During the 'Terminate' phase of APIET, which three elements are typically completed?",
+     "options": [
+      "Diking, damming, and diverting",
+      "Debriefing, post-incident critique, and formal after-action reporting/documentation",
+      "Hot Zone entry, sampling, and patching",
+      "Placard reading, evacuation, and triage"
+     ],
+     "correct_index": 1,
+     "rationale": "Termination closes the incident loop via operational debriefing, critique, exposure logging, and formal reporting.",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 470 (2022) Ch. 7 & 9 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hmo-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-q-015",
+    "sourceId": "hazmat_operations-q-015",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "item_id": "hazmat_operations-q-015",
+     "domain_id": "hazmat_operations-dom-03",
+     "objective_id": "hmo-obj-3.1",
+     "stem": "How should contaminated wash water from a technical decontamination corridor be managed when feasible?",
+     "options": [
+      "Flush rapidly into the nearest fish stream",
+      "Collect in portable decon pools/dikes for proper hazardous waste disposal by environmental contractors",
+      "Pump directly into the fire engine booster tank",
+      "Spray across the Cold Zone parking lot"
+     ],
+     "correct_index": 1,
+     "rationale": "Technical decon captures wash runoff in containment basins/pools to prevent secondary environmental spread.",
+     "difficulty": 2,
+     "bloom_level": "apply",
+     "edition_pin": "NFPA 470 (2022) Ch. 7 & 9 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hmo-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-q-016",
+    "sourceId": "hazmat_operations-q-016",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "item_id": "hazmat_operations-q-016",
+     "domain_id": "hazmat_operations-dom-04",
+     "objective_id": "hmo-obj-4.2",
+     "stem": "What does a 'remote shutoff valve' actuation at a fixed bulk-fuel loading rack represent?",
+     "options": [
+      "Illegal tampering",
+      "A mission-specific defensive/remote product-control measure operable from outside the hazard zone when trained and authorized",
+      "Offensive tank welding",
+      "Awareness-only observation"
+     ],
+     "correct_index": 1,
+     "rationale": "Operating a clearly marked remote emergency shutoff from a safe location outside the spill area is a recognized defensive/mission-specific action when trained.",
+     "difficulty": 3,
+     "bloom_level": "understand",
+     "edition_pin": "NFPA 470 (2022) Ch. 7 & 9 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hmo-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-q-017",
+    "sourceId": "hazmat_operations-q-017",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "item_id": "hazmat_operations-q-017",
+     "domain_id": "hazmat_operations-dom-01",
+     "objective_id": "hmo-obj-1.1",
+     "stem": "When evaluating a chemical's flash point versus its autoignition temperature, which definition is accurate?",
+     "options": [
+      "Flash point is the minimum temperature at which a liquid produces enough vapor to ignite momentarily from an external ignition source; autoignition temperature is where it ignites spontaneously without an external spark",
+      "Autoignition is always lower than flash point",
+      "Flash point applies only to solids",
+      "They are the same temperature"
+     ],
+     "correct_index": 0,
+     "rationale": "Flash point requires an external pilot/spark; autoignition occurs solely from heat.",
+     "difficulty": 3,
+     "bloom_level": "understand",
+     "edition_pin": "NFPA 470 (2022) Ch. 7 & 9 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hmo-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-q-018",
+    "sourceId": "hazmat_operations-q-018",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "item_id": "hazmat_operations-q-018",
+     "domain_id": "hazmat_operations-dom-02",
+     "objective_id": "hmo-obj-2.2",
+     "stem": "Which action best supports evidence preservation at a suspected intentional chemical release?",
+     "options": [
+      "Wash away all containers with a deck gun immediately",
+      "Minimize unnecessary disturbance of devices/containers, document positions with photos/notes, and coordinate with law enforcement while prioritizing life safety",
+      "Carry suspect vials in turnout pockets",
+      "Allow media into the Warm Zone"
+     ],
+     "correct_index": 1,
+     "rationale": "Life safety comes first, followed by protecting forensic evidence in place and documenting chain of custody.",
+     "difficulty": 2,
+     "bloom_level": "apply",
+     "edition_pin": "NFPA 470 (2022) Ch. 7 & 9 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hmo-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-q-019",
+    "sourceId": "hazmat_operations-q-019",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "item_id": "hazmat_operations-q-019",
+     "domain_id": "hazmat_operations-dom-03",
+     "objective_id": "hmo-obj-3.1",
+     "stem": "Why must responders establish a backup decon capability BEFORE Operations personnel enter a defensive product-control work area?",
+     "options": [
+      "Only to inspect hose couplings",
+      "So any responder who experiences unexpected splash, suit breach, or medical emergency can be decontaminated immediately without delay",
+      "Because NFPA requires 3 engines minimum",
+      "To cool the apparatus pump"
+     ],
+     "correct_index": 1,
+     "rationale": "Emergency/decon readiness must be in place prior to committing crews into contaminated or splash-risk zones.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "NFPA 470 (2022) Ch. 7 & 9 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hmo-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-q-020",
+    "sourceId": "hazmat_operations-q-020",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "item_id": "hazmat_operations-q-020",
+     "domain_id": "hazmat_operations-dom-04",
+     "objective_id": "hmo-obj-4.2",
+     "stem": "What does 'dilution' achieve on a water-soluble corrosive spill, and what is its major operational drawback?",
+     "options": [
+      "Solidifies the acid into dust",
+      "Reduces concentration by adding large volumes of water, but greatly increases total contaminated runoff volume that must be contained",
+      "Eliminates PPE requirements",
+      "Works best on water-reactive metals"
+     ],
+     "correct_index": 1,
+     "rationale": "Dilution lowers concentration for compatible water-soluble spills at the cost of creating massive contaminated liquid volume.",
+     "difficulty": 3,
+     "bloom_level": "analyze",
+     "edition_pin": "NFPA 470 (2022) Ch. 7 & 9 / IFSTA 6th Ed. / ERG 2024",
+     "citation_id": "hmo-cit-04",
+     "quarantined": false
+    }
+   }
+  ],
+  "checks": [
+   {
+    "registryId": "orig:HMO-CHK-01",
+    "sourceId": "HMO-CHK-01",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/interactive_checks.json",
+    "item": {
+     "id": "HMO-CHK-01",
+     "title": "Underflow vs. Overflow Dam",
+     "citation": "IFSTA Ch. 13; NFPA 470 §9.6",
+     "prompt": "Diesel fuel (specific gravity ~0.85) floats along a slow drainage creek heading toward a river. Which dam stops the floating fuel while letting clean water pass beneath?",
+     "options": [
+      "Overflow dam",
+      "Underflow dam",
+      "Sand mound with no pipe",
+      "High-pressure fire stream"
+     ],
+     "correct_index": 1,
+     "feedback": "Underflow dams trap lighter-than-water floaters on the surface while allowing clean underlying water to pass through an angled submerged pipe."
+    }
+   },
+   {
+    "registryId": "orig:HMO-CHK-02",
+    "sourceId": "HMO-CHK-02",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/interactive_checks.json",
+    "item": {
+     "id": "HMO-CHK-02",
+     "title": "Level C (APR) Limit",
+     "citation": "IFSTA Ch. 10; NFPA 470 §9.2",
+     "prompt": "A meter reads 18.2% oxygen inside a basement where an unknown solvent leaked. Can an Operations responder enter wearing Level C (APR)?",
+     "options": [
+      "Yes — double filter cartridge",
+      "No — strictly prohibited below 19.5% O₂ and for unknown chemicals",
+      "Yes — for 5 minutes max",
+      "Yes — with paper mask"
+     ],
+     "correct_index": 1,
+     "feedback": "APRs supply zero oxygen and require known contaminants within cartridge limits plus >=19.5% oxygen."
+    }
+   },
+   {
+    "registryId": "orig:HMO-CHK-03",
+    "sourceId": "HMO-CHK-03",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/interactive_checks.json",
+    "item": {
+     "id": "HMO-CHK-03",
+     "title": "Decon Zone Placement",
+     "citation": "IFSTA Ch. 8–9",
+     "prompt": "In which control zone is the formal decontamination corridor positioned?",
+     "options": [
+      "Hot Zone center",
+      "Warm Zone (Contamination Reduction Zone)",
+      "Cold Zone Command Post",
+      "Hospital lobby"
+     ],
+     "correct_index": 1,
+     "feedback": "Decon operates strictly inside the Warm Zone (CRZ) between Hot and Cold zones."
+    }
+   },
+   {
+    "registryId": "orig:HMO-CHK-04",
+    "sourceId": "HMO-CHK-04",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/interactive_checks.json",
+    "item": {
+     "id": "HMO-CHK-04",
+     "title": "Permeation vs. Penetration",
+     "citation": "IFSTA Ch. 10",
+     "prompt": "Chemical molecules diffuse directly through an intact, undamaged rubber glove without any tear or pinhole. What is this process called?",
+     "options": [
+      "Degradation",
+      "Penetration",
+      "Permeation",
+      "Dilution"
+     ],
+     "correct_index": 2,
+     "feedback": "Permeation is molecular passage through intact material; penetration passes through physical gaps/seams/tears."
+    }
+   },
+   {
+    "registryId": "orig:HMO-CHK-05",
+    "sourceId": "HMO-CHK-05",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/interactive_checks.json",
+    "item": {
+     "id": "HMO-CHK-05",
+     "title": "Illicit Lab First Action",
+     "citation": "IFSTA Ch. 16",
+     "prompt": "Opening a rented storage unit, you spot pressurized propane tanks wired beside flasks and unlabeled chemical jugs. What should you do FIRST?",
+     "options": [
+      "Flip the interior light switch on",
+      "Open every jug to smell contents",
+      "Back out immediately, isolate the area, and notify law enforcement & HazMat Technicians",
+      "Pour water across the floor"
+     ],
+     "correct_index": 2,
+     "feedback": "Illicit labs carry booby-trap, explosion, and toxic-gas risks. Withdraw immediately without disturbing switches or containers."
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-kc-01",
+    "sourceId": "hazmat_operations-kc-01",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "check_id": "hazmat_operations-kc-01",
+     "lesson_id": "hazmat_operations-les-01",
+     "domain_id": "hazmat_operations-dom-01",
+     "format": "single_select",
+     "prompt": "In which control zone is the decontamination corridor always established?",
+     "options": [
+      "Hot Zone (Exclusion Zone)",
+      "Warm Zone (Contamination Reduction Zone)",
+      "Cold Zone (Support Zone)",
+      "Directly downwind of the spill"
+     ],
+     "correct_index": 1,
+     "rationale": "The Warm Zone bridges the Hot and Cold Zones and houses the decon corridor to prevent carrying contaminants into the Cold Zone.",
+     "difficulty": 2,
+     "citation_id": "hmo-cit-01"
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-kc-02",
+    "sourceId": "hazmat_operations-kc-02",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "check_id": "hazmat_operations-kc-02",
+     "lesson_id": "hazmat_operations-les-01",
+     "domain_id": "hazmat_operations-dom-02",
+     "format": "applied_field",
+     "prompt": "A diesel fuel spill (specific gravity ~0.85, insoluble in water) enters a small creek. Which defensive dam traps the floating fuel while letting clean creek water pass underneath?",
+     "options": [
+      "Overflow dam",
+      "Underflow dam",
+      "Total concrete plug",
+      "Dry sand curtain"
+     ],
+     "correct_index": 1,
+     "rationale": "An underflow dam lets denser clean water pass underneath while trapping floating low-specific-gravity liquids on the surface.",
+     "difficulty": 3,
+     "citation_id": "hmo-cit-02"
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-kc-03",
+    "sourceId": "hazmat_operations-kc-03",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "check_id": "hazmat_operations-kc-03",
+     "lesson_id": "hazmat_operations-les-01",
+     "domain_id": "hazmat_operations-dom-03",
+     "format": "side_orientation",
+     "prompt": "Facing a burning chemical dock on Side A (Front) with wind blowing from Side B (Left) toward Side D (Right), where should the Warm Zone decon corridor and Cold Zone Command Post be placed?",
+     "options": [
+      "Downwind on Side D (Right)",
+      "Upwind on Side B (Left)",
+      "Inside the Side C rear yard",
+      "Directly in the Side D drainage swale"
+     ],
+     "correct_index": 1,
+     "rationale": "Always locate Warm Zone decon and Cold Zone Command upwind—here on Side B (Left).",
+     "difficulty": 2,
+     "citation_id": "hmo-cit-03"
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-kc-04",
+    "sourceId": "hazmat_operations-kc-04",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "check_id": "hazmat_operations-kc-04",
+     "lesson_id": "hazmat_operations-les-01",
+     "domain_id": "hazmat_operations-dom-04",
+     "format": "sequence_priority",
+     "prompt": "Which protective clothing failure mode occurs when chemical molecules pass through intact suit material with no visible rips or seam leaks?",
+     "options": [
+      "Penetration",
+      "Permeation",
+      "Abrasion",
+      "Thermal shrinkage"
+     ],
+     "correct_index": 1,
+     "rationale": "Permeation is molecular diffusion through intact fabric; penetration is bulk flow through seams/zippers/tears; degradation is physical material breakdown.",
+     "difficulty": 3,
+     "citation_id": "hmo-cit-04"
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-kc-05",
+    "sourceId": "hazmat_operations-kc-05",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "check_id": "hazmat_operations-kc-05",
+     "lesson_id": "hazmat_operations-les-01",
+     "domain_id": "hazmat_operations-dom-01",
+     "format": "boundary_check",
+     "prompt": "Which action crosses OUT of HazMat Operations (Ch. 7 & 9) into HazMat Technician (Ch. 11) offensive containment?",
+     "options": [
+      "Building an absorbent dike ahead of a storm drain",
+      "Applying a vapor-suppressing foam blanket from upwind",
+      "Entering the Hot Zone in Level A to drive wooden plugs into a punctured chlorine cylinder",
+      "Operating an emergency decon corridor"
+     ],
+     "correct_index": 2,
+     "rationale": "Plugging/patching a leaking vessel at the source is an offensive Technician task, strictly beyond Operations defensive confinement.",
+     "difficulty": 2,
+     "citation_id": "hmo-cit-01"
+    }
+   }
+  ],
+  "flashcards": [
+   {
+    "registryId": "orig:HMO-FC01",
+    "sourceId": "HMO-FC01",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC01",
+     "ref": "NFPA 470",
+     "front": "Operations Core chapter",
+     "back": "Chapter 7."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC02",
+    "sourceId": "HMO-FC02",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC02",
+     "ref": "NFPA 470",
+     "front": "Operations Mission-Specific chapter",
+     "back": "Chapter 9 (§9.2 PPE, §9.6 Product Control)."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC03",
+    "sourceId": "HMO-FC03",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC03",
+     "ref": "IFSTA Ch. 4",
+     "front": "Vapor density > 1.0 behavior",
+     "back": "Heavier than air — sinks into basements, trenches, low spots."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC04",
+    "sourceId": "HMO-FC04",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC04",
+     "ref": "IFSTA Ch. 4",
+     "front": "Vapor density < 1.0 behavior",
+     "back": "Lighter than air — rises and disperses unless trapped."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC05",
+    "sourceId": "HMO-FC05",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC05",
+     "ref": "IFSTA Ch. 4",
+     "front": "Specific gravity < 1.0",
+     "back": "Floats on water (e.g., gasoline, diesel)."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC06",
+    "sourceId": "HMO-FC06",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC06",
+     "ref": "IFSTA Ch. 4",
+     "front": "Specific gravity > 1.0",
+     "back": "Sinks beneath water (e.g., sulfuric acid)."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC07",
+    "sourceId": "HMO-FC07",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC07",
+     "ref": "IFSTA Ch. 4",
+     "front": "Below LEL vs. Above UEL",
+     "back": "Below LEL = too lean; Above UEL = too rich."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC08",
+    "sourceId": "HMO-FC08",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC08",
+     "ref": "IFSTA Ch. 4",
+     "front": "pH scale: Acids / Neutral / Bases",
+     "back": "Acids < 7 (strong 0–2); Neutral 7; Bases > 7 (strong 12–14)."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC09",
+    "sourceId": "HMO-FC09",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC09",
+     "ref": "IFSTA Ch. 4",
+     "front": "GEBMO six steps",
+     "back": "Stress, Breach, Release, Dispersion, Exposure, Harm."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC10",
+    "sourceId": "HMO-FC10",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC10",
+     "ref": "IFSTA Ch. 5",
+     "front": "MC-306 / DOT-406",
+     "back": "Oval low-pressure flammable liquid cargo tank."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC11",
+    "sourceId": "HMO-FC11",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC11",
+     "ref": "IFSTA Ch. 5",
+     "front": "MC-312 / DOT-412",
+     "back": "Small circular corrosive tank with external stiffening rings."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC12",
+    "sourceId": "HMO-FC12",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC12",
+     "ref": "IFSTA Ch. 5",
+     "front": "MC-331",
+     "back": "High-pressure rounded-head LPG/ammonia tank."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC13",
+    "sourceId": "HMO-FC13",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC13",
+     "ref": "IFSTA Ch. 5",
+     "front": "MC-338",
+     "back": "Heavily insulated cryogenic tanker."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC14",
+    "sourceId": "HMO-FC14",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC14",
+     "ref": "IFSTA Ch. 6",
+     "front": "SLUDGEM acronym",
+     "back": "Salivation, Lacrimation, Urination, Defecation, GI distress, Emesis, Miosis."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC15",
+    "sourceId": "HMO-FC15",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC15",
+     "ref": "IFSTA Ch. 7",
+     "front": "Three strategic response modes",
+     "back": "Nonintervention, Defensive (Operations), Offensive (Technician)."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC16",
+    "sourceId": "HMO-FC16",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC16",
+     "ref": "IFSTA Ch. 8",
+     "front": "Hot Zone (Exclusion Zone)",
+     "back": "Active hazard area requiring chemical PPE, SCBA, backup, decon."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC17",
+    "sourceId": "HMO-FC17",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC17",
+     "ref": "IFSTA Ch. 8",
+     "front": "Warm Zone (CRZ)",
+     "back": "Buffer zone containing the decontamination corridor."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC18",
+    "sourceId": "HMO-FC18",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC18",
+     "ref": "IFSTA Ch. 8",
+     "front": "Cold Zone (Support Zone)",
+     "back": "Clean upwind area for Command Post, staging, rehab."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC19",
+    "sourceId": "HMO-FC19",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC19",
+     "ref": "IFSTA Ch. 8",
+     "front": "Role with authority to stop unsafe entries",
+     "back": "Safety Officer."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC20",
+    "sourceId": "HMO-FC20",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC20",
+     "ref": "IFSTA Ch. 8",
+     "front": "IAP meaning",
+     "back": "Incident Action Plan."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC21",
+    "sourceId": "HMO-FC21",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC21",
+     "ref": "IFSTA Ch. 9",
+     "front": "Outer clothing removal decon benefit",
+     "back": "Removes ~80–90% of surface contamination immediately."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC22",
+    "sourceId": "HMO-FC22",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC22",
+     "ref": "IFSTA Ch. 9",
+     "front": "Emergency decon: water-reactive powder",
+     "back": "Brush off dry loose material FIRST before washing."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC23",
+    "sourceId": "HMO-FC23",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC23",
+     "ref": "IFSTA Ch. 10",
+     "front": "EPA Level A",
+     "back": "Totally encapsulating vapor-tight suit + SCBA."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC24",
+    "sourceId": "HMO-FC24",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC24",
+     "ref": "IFSTA Ch. 10",
+     "front": "EPA Level B",
+     "back": "Liquid splash-protective suit + SCBA (non-encapsulating)."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC25",
+    "sourceId": "HMO-FC25",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC25",
+     "ref": "IFSTA Ch. 10",
+     "front": "EPA Level C",
+     "back": "Splash suit + APR (ONLY if known chemical & O₂ >= 19.5%)."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC26",
+    "sourceId": "HMO-FC26",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC26",
+     "ref": "IFSTA Ch. 10",
+     "front": "EPA Level D",
+     "back": "Basic work uniform only — no chemical protection."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC27",
+    "sourceId": "HMO-FC27",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC27",
+     "ref": "IFSTA Ch. 10",
+     "front": "Degradation",
+     "back": "Physical breakdown (swelling/cracking/softening) of suit material."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC28",
+    "sourceId": "HMO-FC28",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC28",
+     "ref": "IFSTA Ch. 10",
+     "front": "Penetration",
+     "back": "Bulk chemical flow through seams, zippers, tears, pinholes."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC29",
+    "sourceId": "HMO-FC29",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC29",
+     "ref": "IFSTA Ch. 10",
+     "front": "Permeation",
+     "back": "Molecular diffusion directly through intact suit fabric."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC30",
+    "sourceId": "HMO-FC30",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC30",
+     "ref": "IFSTA Ch. 10",
+     "front": "Proper outer suit doffing direction",
+     "back": "Peel inside-out to trap contaminants inside."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC31",
+    "sourceId": "HMO-FC31",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC31",
+     "ref": "IFSTA Ch. 10",
+     "front": "Double-gloving purpose",
+     "back": "Clean inner gloves remain on skin when outer chemical gloves are removed."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC32",
+    "sourceId": "HMO-FC32",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC32",
+     "ref": "IFSTA Ch. 11",
+     "front": "Mass vs. Technical decon",
+     "back": "Mass = large civilian populations; Technical = formal multi-station entry-crew corridor."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC33",
+    "sourceId": "HMO-FC33",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC33",
+     "ref": "IFSTA Ch. 12",
+     "front": "Normal ambient oxygen level",
+     "back": "20.9% (alarms < 19.5% or > 23.5%)."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC34",
+    "sourceId": "HMO-FC34",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC34",
+     "ref": "IFSTA Ch. 12",
+     "front": "Standard 4-gas meter LEL alarm",
+     "back": "10% LEL."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC35",
+    "sourceId": "HMO-FC35",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC35",
+     "ref": "IFSTA Ch. 12",
+     "front": "Hydrogen sulfide (H₂S) sensory trap",
+     "back": "Paralyzes sense of smell rapidly — trust meters only."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC36",
+    "sourceId": "HMO-FC36",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC36",
+     "ref": "IFSTA Ch. 12",
+     "front": "Quick liquid acid/base field check",
+     "back": "pH paper / test strips."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC37",
+    "sourceId": "HMO-FC37",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC37",
+     "ref": "IFSTA Ch. 13",
+     "front": "Absorption / Adsorption",
+     "back": "Soaking up small liquid spills with compatible pads/booms/granules."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC38",
+    "sourceId": "HMO-FC38",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC38",
+     "ref": "IFSTA Ch. 13",
+     "front": "Diking",
+     "back": "Surrounding a spill with barriers to stop lateral spread."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC39",
+    "sourceId": "HMO-FC39",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC39",
+     "ref": "IFSTA Ch. 13",
+     "front": "Diversion",
+     "back": "Angling barriers to steer runoff away from drains toward collection."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC40",
+    "sourceId": "HMO-FC40",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC40",
+     "ref": "IFSTA Ch. 13",
+     "front": "Underflow dam",
+     "back": "Traps lighter-than-water FLOATERS (e.g., diesel/gas)."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC41",
+    "sourceId": "HMO-FC41",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC41",
+     "ref": "IFSTA Ch. 13",
+     "front": "Overflow dam",
+     "back": "Traps heavier-than-water SINKERS (specific gravity > 1.0)."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC42",
+    "sourceId": "HMO-FC42",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC42",
+     "ref": "IFSTA Ch. 13",
+     "front": "Retention",
+     "back": "Containing spill/runoff in lined sump, basin, or pool."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC43",
+    "sourceId": "HMO-FC43",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC43",
+     "ref": "IFSTA Ch. 13",
+     "front": "Dilution prerequisite",
+     "back": "Water-soluble chemical AND runoff volume must be containable."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC44",
+    "sourceId": "HMO-FC44",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC44",
+     "ref": "IFSTA Ch. 13",
+     "front": "Vapor dispersion",
+     "back": "Upwind wide-angle fog stream diluting/pushing vapors."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC45",
+    "sourceId": "HMO-FC45",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC45",
+     "ref": "IFSTA Ch. 13",
+     "front": "Vapor suppression",
+     "back": "Foam blanket applied gently to reduce volatile vapor release."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC46",
+    "sourceId": "HMO-FC46",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC46",
+     "ref": "IFSTA Ch. 13",
+     "front": "Oxidizer absorbent trap",
+     "back": "Never use organic sawdust/peat (violent ignition risk)."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC47",
+    "sourceId": "HMO-FC47",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC47",
+     "ref": "IFSTA Ch. 14",
+     "front": "HazMat rescue risk-benefit motto",
+     "back": "Risk a lot to save a saveable life; risk nothing for clearly deceased victims."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC48",
+    "sourceId": "HMO-FC48",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC48",
+     "ref": "IFSTA Ch. 15",
+     "front": "Evidence chain of custody",
+     "back": "Unbroken written log tracking who found, sealed, transferred, and stored items."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC49",
+    "sourceId": "HMO-FC49",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC49",
+     "ref": "IFSTA Ch. 16",
+     "front": "Illicit lab spark hazard",
+     "back": "NEVER flip light switches or disturb unknown containers."
+    }
+   },
+   {
+    "registryId": "orig:HMO-FC50",
+    "sourceId": "HMO-FC50",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/flashcards_50.json",
+    "item": {
+     "id": "HMO-FC50",
+     "ref": "Side A–D",
+     "front": "Orientation rule",
+     "back": "Side A = Front, Side B = Left, Side C = Back, Side D = Right."
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-fc-001",
+    "sourceId": "hazmat_operations-fc-001",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "card_id": "hazmat_operations-fc-001",
+     "domain_id": "hazmat_operations-dom-01",
+     "front": "APIET Model",
+     "back": "Analyze, Plan, Implement, Evaluate, Terminate.",
+     "field_cue": "Continuous feedback loop during HazMat Operations.",
+     "difficulty": 1,
+     "citation_id": "hmo-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-fc-002",
+    "sourceId": "hazmat_operations-fc-002",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "card_id": "hazmat_operations-fc-002",
+     "domain_id": "hazmat_operations-dom-02",
+     "front": "Three HazMat Control Zones",
+     "back": "Hot (Exclusion), Warm (Contamination Reduction / Decon), Cold (Support / Command).",
+     "field_cue": "Never stage Command or rehab downwind.",
+     "difficulty": 1,
+     "citation_id": "hmo-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-fc-003",
+    "sourceId": "hazmat_operations-fc-003",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "card_id": "hazmat_operations-fc-003",
+     "domain_id": "hazmat_operations-dom-03",
+     "front": "Confinement vs. Containment",
+     "back": "Confinement (Operations) = control product AFTER leaving container (dike/dam/divert). Containment (Technician) = stop release AT container (plug/patch).",
+     "field_cue": "Critical boundary between 07B and 07C.",
+     "difficulty": 2,
+     "citation_id": "hmo-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-fc-004",
+    "sourceId": "hazmat_operations-fc-004",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "card_id": "hazmat_operations-fc-004",
+     "domain_id": "hazmat_operations-dom-04",
+     "front": "Underflow vs. Overflow Dam",
+     "back": "Underflow traps floating liquids (SG <1); Overflow traps sinking liquids (SG >1).",
+     "field_cue": "Check specific gravity against water (1.0) first.",
+     "difficulty": 3,
+     "citation_id": "hmo-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-fc-005",
+    "sourceId": "hazmat_operations-fc-005",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "card_id": "hazmat_operations-fc-005",
+     "domain_id": "hazmat_operations-dom-01",
+     "front": "Vapor Density >1 vs. <1",
+     "back": ">1 sinks into basements/ditches/sewers; <1 rises and disperses upward.",
+     "field_cue": "Air = 1.0 reference.",
+     "difficulty": 2,
+     "citation_id": "hmo-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-fc-006",
+    "sourceId": "hazmat_operations-fc-006",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "card_id": "hazmat_operations-fc-006",
+     "domain_id": "hazmat_operations-dom-02",
+     "front": "Three PPE Failure Modes",
+     "back": "Permeation (molecular through intact suit), Penetration (bulk through seams/zippers/tears), Degradation (visible fabric damage).",
+     "field_cue": "Inspect seams and compatibility charts pre-entry.",
+     "difficulty": 3,
+     "citation_id": "hmo-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-fc-007",
+    "sourceId": "hazmat_operations-fc-007",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "card_id": "hazmat_operations-fc-007",
+     "domain_id": "hazmat_operations-dom-03",
+     "front": "Clothing Removal Benefit",
+     "back": "Stripping outer clothing removes ~75–90% of bulk surface contamination during mass decon [UNVERIFIED].",
+     "field_cue": "Do this before high-volume low-pressure flushing.",
+     "difficulty": 2,
+     "citation_id": "hmo-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-fc-008",
+    "sourceId": "hazmat_operations-fc-008",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "card_id": "hazmat_operations-fc-008",
+     "domain_id": "hazmat_operations-dom-04",
+     "front": "Emergency vs. Technical Decon",
+     "back": "Emergency = immediate life-saving rapid flush; Technical = multi-station Warm Zone wash/rinse with runoff capture.",
+     "field_cue": "Stage emergency decon before committing crews.",
+     "difficulty": 2,
+     "citation_id": "hmo-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-fc-009",
+    "sourceId": "hazmat_operations-fc-009",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "card_id": "hazmat_operations-fc-009",
+     "domain_id": "hazmat_operations-dom-01",
+     "front": "Shelter-in-Place Criteria",
+     "back": "Short-duration fast-moving toxic plume where moving outdoors increases exposure; shut doors/windows/HVAC.",
+     "field_cue": "Never shelter-in-place if building has fire or explosive gas.",
+     "difficulty": 3,
+     "citation_id": "hmo-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-fc-010",
+    "sourceId": "hazmat_operations-fc-010",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "card_id": "hazmat_operations-fc-010",
+     "domain_id": "hazmat_operations-dom-02",
+     "front": "Absorption vs. Adsorption",
+     "back": "Absorption = liquid drawn inside sponge-like material; Adsorption = contaminant clings to outer surface (e.g., charcoal).",
+     "field_cue": "Dispose of spent sorbents as hazardous waste.",
+     "difficulty": 2,
+     "citation_id": "hmo-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-fc-011",
+    "sourceId": "hazmat_operations-fc-011",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "card_id": "hazmat_operations-fc-011",
+     "domain_id": "hazmat_operations-dom-03",
+     "front": "Vapor Dispersion Caution",
+     "back": "Only use fog patterns on non-water-reactive compatible vapors and plan for contaminated runoff.",
+     "field_cue": "Never spray water on struck-through W chemicals.",
+     "difficulty": 3,
+     "citation_id": "hmo-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-fc-012",
+    "sourceId": "hazmat_operations-fc-012",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "card_id": "hazmat_operations-fc-012",
+     "domain_id": "hazmat_operations-dom-04",
+     "front": "Dilution Trade-Off",
+     "back": "Reduces concentration of water-soluble spills but dramatically increases contaminated runoff volume.",
+     "field_cue": "Ensure downstream drainage is blocked first.",
+     "difficulty": 3,
+     "citation_id": "hmo-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-fc-013",
+    "sourceId": "hazmat_operations-fc-013",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "card_id": "hazmat_operations-fc-013",
+     "domain_id": "hazmat_operations-dom-01",
+     "front": "Turnout Gear Limitation",
+     "back": "Provides thermal protection—NOT vapor-tight or chemical splash encapsulation.",
+     "field_cue": "Do not use structural gear in toxic/corrosive Hot Zones.",
+     "difficulty": 2,
+     "citation_id": "hmo-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-fc-014",
+    "sourceId": "hazmat_operations-fc-014",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "card_id": "hazmat_operations-fc-014",
+     "domain_id": "hazmat_operations-dom-02",
+     "front": "Flash Point vs. Autoignition",
+     "back": "Flash point = lowest temp producing ignitable vapor with external spark; Autoignition = ignites without external spark.",
+     "field_cue": "Lower flash point = higher ignition hazard.",
+     "difficulty": 2,
+     "citation_id": "hmo-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-fc-015",
+    "sourceId": "hazmat_operations-fc-015",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "card_id": "hazmat_operations-fc-015",
+     "domain_id": "hazmat_operations-dom-03",
+     "front": "NFPA 470 Chapters 7 & 9",
+     "back": "Chapter 7 = Operations Core; Chapter 9 = Operations Mission-Specific (PPE, Product Control, Decon, Evidence) [UNVERIFIED].",
+     "field_cue": "Strictly separate from Ch. 5 Awareness and Ch. 11 Tech.",
+     "difficulty": 2,
+     "citation_id": "hmo-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   }
+  ],
+  "scenarios": [
+   {
+    "registryId": "orig:HMO-SC01",
+    "sourceId": "HMO-SC01",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/scenarios_10.json",
+    "item": {
+     "id": "HMO-SC01",
+     "title": "Diesel Fuel Spill Heading to Creek",
+     "side_context": "Side D drainage ditch sloping away from overturned DOT-406.",
+     "situation": "150 gallons of diesel flow toward a storm culvert.",
+     "expected_actions": [
+      "Stage upwind/uphill; wear splash PPE/turnout as authorized.",
+      "Build underflow dam to trap floating diesel (SG < 1.0).",
+      "Place absorbent booms and divert away from culvert.",
+      "Log runoff retention for hazmat cleanup contractor."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:HMO-SC02",
+    "sourceId": "HMO-SC02",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/scenarios_10.json",
+    "item": {
+     "id": "HMO-SC02",
+     "title": "Responder Acute Acid Splash — Emergency Decon",
+     "side_context": "Side B Warm Zone edge.",
+     "situation": "A crew member's outer glove tears during drum inspection, splashing acid on forearm.",
+     "expected_actions": [
+      "Move upwind of Hot Zone exit immediately.",
+      "Perform rapid gross water rinse & strip contaminated outer PPE.",
+      "Monitor vitals, cover cleanly, notify receiving hospital early.",
+      "Complete exposure report & medical evaluation."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:HMO-SC03",
+    "sourceId": "HMO-SC03",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/scenarios_10.json",
+    "item": {
+     "id": "HMO-SC03",
+     "title": "MC-331 Propane Tank Thermal Impingement",
+     "side_context": "Side A fire impingement on rounded steel shell.",
+     "situation": "Relief valve roars loudly with rising pitch; fire warms upper vapor space.",
+     "expected_actions": [
+      "Recognize imminent BLEVE threat.",
+      "Shift immediately to nonintervention/defensive unmanned cooling if safe or full withdrawal.",
+      "Pull perimeter far back upwind.",
+      "Never position personnel in line with tank ends."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:HMO-SC04",
+    "sourceId": "HMO-SC04",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/scenarios_10.json",
+    "item": {
+     "id": "HMO-SC04",
+     "title": "Unknown Basement Vapor Cloud",
+     "side_context": "Side C basement stairs; heavy-than-air vapor pooling.",
+     "situation": "4-gas meter alarms 17.9% O₂ and 22% LEL at basement door.",
+     "expected_actions": [
+      "Prohibit Level C APR entry strictly.",
+      "Isolate ignition sources and evacuate building upwind.",
+      "Request Technician entry crew with SCBA/Level A or B.",
+      "Maintain backup team and decon corridor readiness."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:HMO-SC05",
+    "sourceId": "HMO-SC05",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/scenarios_10.json",
+    "item": {
+     "id": "HMO-SC05",
+     "title": "Heavy Sulfuric Acid Leak into Trench",
+     "side_context": "Side B industrial yard trench.",
+     "situation": "Corrosive DOT-412 leaks acid (SG ~1.84) into rain-filled trench.",
+     "expected_actions": [
+      "Predict acid sinks below water.",
+      "Use overflow dam to retain dense sinking liquid.",
+      "Avoid organic sawdust absorbents.",
+      "Coordinate Technician plugging/neutralization specialist."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:HMO-SC06",
+    "sourceId": "HMO-SC06",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/scenarios_10.json",
+    "item": {
+     "id": "HMO-SC06",
+     "title": "Subway Platform Mass-Exposure Event",
+     "side_context": "Side A exit stairs; 40 coughing victims.",
+     "situation": "Dozens exit with pinpoint pupils, tearing, and salivation (SLUDGEM).",
+     "expected_actions": [
+      "Suspect nerve-agent/WMD release; notify law enforcement & HazMat.",
+      "Stage upwind, establish Warm Zone mass decon fog corridor.",
+      "Direct gross rinse + outer clothing removal.",
+      "Pre-alert hospitals to prevent secondary ED contamination."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:HMO-SC07",
+    "sourceId": "HMO-SC07",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/scenarios_10.json",
+    "item": {
+     "id": "HMO-SC07",
+     "title": "Suspected Illicit Methamphetamine Lab",
+     "side_context": "Side C garage with foil, hoses, and unlabeled jugs.",
+     "situation": "Strong ammonia odor; door slightly ajar; lights off.",
+     "expected_actions": [
+      "Do NOT flip light switches or move glassware.",
+      "Back out immediately, isolate perimeter upwind.",
+      "Preserve scene for law enforcement.",
+      "Request HazMat Technicians for safe entry/monitoring."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:HMO-SC08",
+    "sourceId": "HMO-SC08",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/scenarios_10.json",
+    "item": {
+     "id": "HMO-SC08",
+     "title": "Gasoline Pool Vapor Suppression",
+     "side_context": "Side A loading rack spill, no fire yet.",
+     "situation": "Static wind spreads gasoline vapors near parking lot.",
+     "expected_actions": [
+      "Eliminate ignition sources and deny traffic entry.",
+      "Apply compatible foam blanket gently to suppress vapors.",
+      "Dike/contain runoff away from storm drains.",
+      "Monitor LEL downwind with 4-gas meters."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:HMO-SC09",
+    "sourceId": "HMO-SC09",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/scenarios_10.json",
+    "item": {
+     "id": "HMO-SC09",
+     "title": "Remote Emergency Fuel Shutoff",
+     "side_context": "Side A storefront pillar clearly marked E-STOP.",
+     "situation": "Broken dispenser hose gushes fuel onto apron outside safe perimeter.",
+     "expected_actions": [
+      "Verify E-stop sits safely in Cold/edge zone.",
+      "Activate remote E-stop to halt pump flow defensively.",
+      "Block downhill drain access with dikes/booms.",
+      "Do NOT enter active fuel pool to repair dispenser."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:HMO-SC10",
+    "sourceId": "HMO-SC10",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_operations",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_operations/original/scenarios_10.json",
+    "item": {
+     "id": "HMO-SC10",
+     "title": "Sudden Wind Shift During Warm Zone Decon",
+     "side_context": "Command Post initially upwind on Side A.",
+     "situation": "Flags reverse 180°, pushing vapor plume toward Warm/Cold zones.",
+     "expected_actions": [
+      "Sound immediate safety halt via Safety Officer.",
+      "Relocate Command Post, staging, and decon corridor upwind immediately.",
+      "Re-verify perimeter distances using ERG 2024.",
+      "Re-brief all ICS branches on new safe approach route."
+     ]
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-sc-01",
+    "sourceId": "hazmat_operations-sc-01",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "scenario_id": "hazmat_operations-sc-01",
+     "domain_id": "hazmat_operations-dom-01",
+     "title": "Diesel Saddle-Tank Rupture Heading Toward Storm Drain",
+     "setting": "Truck stop lot, 150-gallon diesel spill flowing down slight grade toward Side D storm drain",
+     "side_layout": {
+      "side_a_front": "Upwind fuel island approach",
+      "side_b_left": "Convenience store building",
+      "side_c_back": "Ruptured semi saddle tank",
+      "side_d_right": "Storm drain inlet leading to trout stream"
+     },
+     "situation_brief": "No fire is present. Diesel fuel (SG ~0.85, insoluble) is flowing 40 feet from Side C toward an unprotected Side D storm drain.",
+     "decision_prompt": "Which Operations-level defensive confinement tactic best protects the waterway?",
+     "options": [
+      "Drive wooden wedges into the diesel tank puncture without Technician training",
+      "Establish Warm Zone decon upwind on Side A, deploy absorbent booms and earthen/drain-cover diking ahead of the Side D storm drain to confine/divert runoff, and apply foam blanket if vapor risk escalates",
+      "Flush the diesel rapidly down the Side D drain with a booster line",
+      "Ignore because diesel has a higher flash point than gasoline"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Flushing petroleum into storm sewers contaminates waterways and creates underground vapor hazards.",
+     "debrief_rationale": "Diking/diverting ahead of the storm drain is classic NFPA 470 Ch. 9 defensive product control within Operations scope.",
+     "difficulty": 3,
+     "citation_id": "hmo-cit-01"
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-sc-02",
+    "sourceId": "hazmat_operations-sc-02",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "scenario_id": "hazmat_operations-sc-02",
+     "domain_id": "hazmat_operations-dom-02",
+     "title": "Mass Casualty Acid Mist Release at Industrial Plant",
+     "setting": "Outside chemical blending plant, 14 workers fleeing a ruptured hydrochloric acid transfer line",
+     "side_layout": {
+      "side_a_front": "Upwind plant driveway with hydrant",
+      "side_b_left": "Open concrete apron",
+      "side_c_back": "Ruptured acid manifold fuming visibly",
+      "side_d_right": "Downwind parking lot"
+     },
+     "situation_brief": "Fourteen workers run upwind toward Side A coughing with burning eyes and wet acid splashes on their shirts and forearms. Full technical decon trailers are 25 minutes away.",
+     "decision_prompt": "What immediate Operations decontamination action must the first engine company initiate?",
+     "options": [
+      "Load all 14 contaminated workers directly into waiting ambulances without washing",
+      "Establish immediate high-volume, low-pressure emergency/mass decontamination corridor upwind on Side A/B, direct ambulatory victims to remove outer clothing first, flush thoroughly with gentle fog, and triage post-decon",
+      "Use a high-pressure solid stream at 100 psi directly on faces",
+      "Wait 25 minutes for the Technician decon trailer"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Delaying gross acid removal causes deep chemical burns, and loading unwashed victims contaminates ambulances and hospital ERs.",
+     "debrief_rationale": "Immediate clothing removal plus high-volume, low-pressure water flushing halts ongoing chemical injury and prevents secondary contamination.",
+     "difficulty": 4,
+     "citation_id": "hmo-cit-02"
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-sc-03",
+    "sourceId": "hazmat_operations-sc-03",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "scenario_id": "hazmat_operations-sc-03",
+     "domain_id": "hazmat_operations-dom-03",
+     "title": "Passing Chlorine Vapor Cloud Near Nursing Home",
+     "setting": "Urban rail siding 600 feet upwind of a 90-bed skilled nursing facility",
+     "side_layout": {
+      "side_a_front": "Upwind rail siding access",
+      "side_b_left": "Industrial warehouse",
+      "side_c_back": "Nursing home directly downwind",
+      "side_d_right": "Four-lane arterial"
+     },
+     "situation_brief": "A small valve relief burp released a short-duration greenish-yellow chlorine cloud now drifting directly toward the Side C nursing home, expected to reach the facility in 3 minutes.",
+     "decision_prompt": "Which public protective action is safer for the non-ambulatory Side C nursing home residents?",
+     "options": [
+      "Attempt to wheel 90 non-ambulatory residents outside into the approaching cloud",
+      "Order immediate shelter-in-place inside the Side C facility: close all exterior doors/windows, shut down HVAC intake fans, move residents to interior upper-floor rooms (chlorine VD >1 sinks), and monitor",
+      "Open all nursing home windows to air out the building",
+      "Stage ambulances downwind on Side C without respiratory protection"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Moving non-ambulatory patients outdoors into an imminent dense chlorine cloud causes mass inhalation casualties.",
+     "debrief_rationale": "Shelter-in-place with HVAC shutoff and interior upper-level refuge protects vulnerable populations from short-duration heavy toxic plumes.",
+     "difficulty": 4,
+     "citation_id": "hmo-cit-03"
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_operations-sc-04",
+    "sourceId": "hazmat_operations-sc-04",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_operations",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+    "item": {
+     "scenario_id": "hazmat_operations-sc-04",
+     "domain_id": "hazmat_operations-dom-04",
+     "title": "Sinking Chlorinated Solvent in Drainage Canal",
+     "setting": "Industrial park concrete drainage ditch carrying slow-moving water",
+     "side_layout": {
+      "side_a_front": "Access gate upwind",
+      "side_b_left": "Spill origin dock",
+      "side_c_back": "Downstream drainage culvert",
+      "side_d_right": "Dry gravel berm"
+     },
+     "situation_brief": "SDS confirms the spilled solvent is insoluble in water with a specific gravity of 1.62. It has entered the shallow Side C drainage ditch and is pooling along the bottom.",
+     "decision_prompt": "Which defensive dam configuration prevents the sinking solvent from flowing downstream?",
+     "options": [
+      "Underflow dam with bottom drain pipe",
+      "Overflow dam blocking the lower water column so dense sinking product collects behind the dam while cleaner top water flows over",
+      "Floating absorbent boom alone across the surface",
+      "Aeration sprayer"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Floating booms or underflow dams let dense sinking solvents (SG >1) pass unimpeded underneath into downstream water.",
+     "debrief_rationale": "Specific gravity >1 requires an overflow dam to trap bottom-layer product while cleaner surface water overflows.",
+     "difficulty": 4,
+     "citation_id": "hmo-cit-04"
+    }
+   },
+   {
+    "registryId": "supp:HMO-SCEN-01",
+    "sourceId": "HMO-SCEN-01",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_operations",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/hm_operations/realistic_tactical_scenarios_s1x.json",
+    "item": {
+     "scenario_id": "HMO-SCEN-01",
+     "title": "Diesel Fuel Saddle-Tank Rupture Flowing Toward Side D Creek Culvert",
+     "module_refs": [
+      "hm_operations-M1",
+      "hm_operations-M2"
+     ],
+     "critical_checkpoints": [
+      "Establish upwind Cold/Warm/Hot zones and verify diesel specific gravity (<1.0 — floats on water).",
+      "Build a defensive earthen/absorbent dike around storm grates and construct an UNDERFLOW dam in the Side D ditch so clean water passes underneath while floating diesel stays trapped for vacuum recovery.",
+      "Stay within defensive Operations scope—do not crawl underneath a ruptured leaking tank to plug holes."
+     ],
+     "citations": [
+      {
+       "authority": "NFPA / IFSTA",
+       "document": "NFPA 470 (2022) Ch. 7 & 9 / IFSTA 6th Ed.",
+       "section_ref": "APIET & Defensive Confinement [UNVERIFIED]",
+       "verification_status": "UNVERIFIED"
+      }
+     ]
+    }
+   },
+   {
+    "registryId": "supp:HMO-SCEN-02",
+    "sourceId": "HMO-SCEN-02",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_operations",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/hm_operations/realistic_tactical_scenarios_s1x.json",
+    "item": {
+     "scenario_id": "HMO-SCEN-02",
+     "title": "Loading Dock Corrosive Splash — Emergency Gross Decon & Structural PPE Limits",
+     "module_refs": [
+      "hm_operations-M3"
+     ],
+     "critical_checkpoints": [
+      "Do not enter a corrosive vapor cloud relying on structural turnout gear (not vapor-tight).",
+      "Move splashed dockworker upwind, strip contaminated outer clothing immediately (removes ~75–90% contamination), and flush head-to-toe with high-volume, low-pressure water while routing runoff away from storm drains."
+     ],
+     "citations": [
+      {
+       "authority": "NFPA / IFSTA",
+       "document": "NFPA 470 (2022) Ch. 7 / IFSTA 6th Ed.",
+       "section_ref": "PPE Limits & Emergency Gross Decon [UNVERIFIED]",
+       "verification_status": "UNVERIFIED"
+      }
+     ]
+    }
+   },
+   {
+    "registryId": "supp:HMO-SCEN-03",
+    "sourceId": "HMO-SCEN-03",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_operations",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/hm_operations/realistic_tactical_scenarios_s1x.json",
+    "item": {
+     "scenario_id": "HMO-SCEN-03",
+     "title": "Oxidizer Spill Compatibility Trap & Remote Fuel Shutoff",
+     "module_refs": [
+      "hm_operations-M2",
+      "hm_operations-M4"
+     ],
+     "critical_checkpoints": [
+      "Reject sawdust/organic absorbent on spilled Class 5.1 oxidizer (spontaneous combustion risk)—verify material compatibility via ERG/SDS first.",
+      "Activate the clearly marked Side A outside remote emergency shutoff switch safely from outside the Hot Zone and brief arriving HazMat Technicians."
+     ],
+     "citations": [
+      {
+       "authority": "NFPA / DOT",
+       "document": "NFPA 470 (2022) Ch. 9 & ERG 2024",
+       "section_ref": "Compatibility & Remote Shutoffs [UNVERIFIED]",
+       "verification_status": "UNVERIFIED"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

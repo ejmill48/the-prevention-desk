@@ -211,7 +211,7 @@ export default function ProfilePage() {
     // branch resolves; the signed-out door below already names,
     // honestly, what a free account opens.
     return (
-      <div className="mbr">
+      <>
         <LoadingDoor
           title="👤 My Career"
           lede="Your record home at the Desk."
@@ -227,7 +227,7 @@ export default function ProfilePage() {
             </p>
             <p style={{ marginTop: 12 }}>
               🎓 Talk to Dispatch — the Desk&apos;s tutor — has one door everywhere at
-              the Desk: the Dispatch button at the bottom right.
+              the Desk: the Dispatch button at the bottom left.
             </p>
             <p style={{ marginTop: 18 }}>
               <Link className="btn" href="/signup">
@@ -254,7 +254,7 @@ export default function ProfilePage() {
             </p>
           </div>
         </section>
-      </div>
+      </>
     );
   }
 
@@ -268,7 +268,7 @@ export default function ProfilePage() {
   // surface for it.
   if (user && auth.accountKind === "suspended") {
     return (
-      <section className="mbr">
+      <section>
         <div className="form-card">
           <h1>👤 My Career</h1>
           <p className="lede" style={{ fontSize: "1.02rem" }}>
@@ -283,7 +283,7 @@ export default function ProfilePage() {
 
   if (!user) {
     return (
-      <section className="mbr">
+      <section>
         <div className="form-card">
           <h1>👤 My Career</h1>
           <p className="lede" style={{ fontSize: "1.02rem" }}>
@@ -293,7 +293,7 @@ export default function ProfilePage() {
           </p>
           <p style={{ marginTop: 12 }}>
             🎓 Talk to Dispatch — the Desk&apos;s tutor — has one door everywhere at
-            the Desk: the Dispatch button at the bottom right.
+            the Desk: the Dispatch button at the bottom left.
           </p>
           <p style={{ marginTop: 18 }}>
             <Link className="btn" href="/signup">
@@ -361,7 +361,7 @@ export default function ProfilePage() {
   }
 
   return (
-    <section className="mbr">
+    <section>
             {/* THE MEMBER-HOME RESTRUCTURE (Eric's order, Nov 8, 2026,
           16:40 PST; door map retention-passed by Main in PLI's
           place, same date): the Welcome Back row stands at the
@@ -461,7 +461,7 @@ export default function ProfilePage() {
       {/* Restructured Nov 8, 2026 (the member-home restructure):
           the Phase 3 composition above is history — its cards
           stand re-roomed behind this door set. */}
-      <section id="welcome-back" className="mbr-band" aria-label="Welcome Back — your doors">
+      <section id="welcome-back" aria-label="Welcome Back — your doors">
         <div className="cards" style={{ marginTop: 16 }}>
           <Link className="card linkcard" href="#my-study" style={{ display: "block" }}>
             <span className="status">Start here</span>
@@ -557,7 +557,7 @@ export default function ProfilePage() {
         </div>
       </section>
 
-<section id="my-study" className="mbr-band">
+<section id="my-study">
         <h2>📊 My Study</h2>
       <div className="cards" style={{ marginTop: 24 }}>
 <div className="card">
@@ -695,7 +695,7 @@ export default function ProfilePage() {
         <MissDeck />
       </section>
 
-            <section id="room-practice" className="mbr-band" aria-label="Practice and Play">
+            <section id="room-practice" aria-label="Practice and Play">
         <h2>🎮 Practice &amp; Play</h2>
         <div className="cards" style={{ marginTop: 24 }}>
 <Link className="card linkcard" href="/profile/practice" style={{ display: "block" }}>
@@ -777,7 +777,7 @@ export default function ProfilePage() {
         </div>
       </section>
 
-      <section id="room-progress" className="mbr-band" aria-label="My Progress">
+      <section id="room-progress" aria-label="My Progress">
         <h2>📈 My Progress</h2>
         <div className="cards" style={{ marginTop: 24 }}>
 <Link className="card linkcard" href="/profile/progress" style={{ display: "block" }}>
@@ -927,7 +927,7 @@ export default function ProfilePage() {
         </div>
       </section>
 
-      <section id="room-library" className="mbr-band" aria-label="My Library">
+      <section id="room-library" aria-label="My Library">
         <h2>📚 My Library</h2>
         <div className="cards" style={{ marginTop: 24 }}>
 <Link className="card linkcard" href="/profile/own-study" style={{ display: "block" }}>
@@ -1012,7 +1012,7 @@ export default function ProfilePage() {
           The faces themselves are untouched. */}
       </section>
 
-      <section id="room-career" className="mbr-band" aria-label="Career">
+      <section id="room-career" aria-label="Career">
         <h2>💼 Career</h2>
         <div className="cards" style={{ marginTop: 24 }}>
 <Link className="card linkcard" href="/profile/career-support" style={{ display: "block" }}>
@@ -1048,7 +1048,7 @@ export default function ProfilePage() {
         </p>
       </div>
 
-      <section id="professional-record" className="mbr-band">
+      <section id="professional-record">
         <h2>💼 Your professional record</h2>
         <ProfessionalRecord />
         <ResumeVault />
@@ -1060,7 +1060,7 @@ export default function ProfilePage() {
         <InterviewHistory />
       </section>
 
-      <section id="lifetime-arc" className="mbr-band">
+      <section id="lifetime-arc">
         <h2>🧭 The Lifetime Arc — your career, whole</h2>
         <p style={{ maxWidth: 680, color: "var(--slate)" }}>
           My Career is a lifetime surface, not a test-season one: five named
@@ -1092,7 +1092,7 @@ export default function ProfilePage() {
         </div>
       </section>
 
-      <section id="field-training" className="mbr-band">
+      <section id="field-training">
         <h2>🚒 Field Training — you passed. Now the street.</h2>
         <p style={{ maxWidth: 680, color: "var(--slate)" }}>
           Eleven paired topics that set the exam answer you already gave —
@@ -1118,7 +1118,7 @@ export default function ProfilePage() {
 
             </section>
 
-      <section id="room-record" className="mbr-band" aria-label="My Record and Dates">
+      <section id="room-record" aria-label="My Record and Dates">
         <h2>👤 My Record &amp; Dates</h2>
 {/* Junior Fire Academy parent consent (Stage 2, Oct 26, 2026):
           the account-surface door of design §3.2 step 7 — a signed-in

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "A",
+    "label": "West exit",
+    "x": 670.46,
+    "y": 249.88,
+    "observation": "The leaf and exit sign are visible. This view does not demonstrate whether the door operates or the exterior route stays clear."
+  },
+  {
+    "id": "B",
+    "label": "Service corridor",
+    "x": 774.72,
+    "y": 340.76,
+    "observation": "Three road cases occupy the marked route shown on the fictional approved plan. Record the location and obstruction; verify it is cleared before closing the finding."
+  },
+  {
+    "id": "C",
+    "label": "East exit",
+    "x": 1039.88,
+    "y": 373.64,
+    "observation": "The visible approach is clear. That is not evidence that the complete exit discharge is clear or that the door operates."
+  },
+  {
+    "id": "D",
+    "label": "Seating banks",
+    "x": 703.74,
+    "y": 505.12,
+    "observation": "The chair layout and aisles are visible, but the drawing has no reliable scale. Compare the actual setup to the approved plan and measure in the field."
+  }
+]

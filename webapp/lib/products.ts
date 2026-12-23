@@ -48,26 +48,6 @@ const systemPriceFor = (cert: CertSlug): number => SYSTEM_PRICE[cert] ?? 99;
  * the confer set the print and the stored `list` move together. */
 export const CFI_PAIR = { guide: 79, system: 119 } as const;
 
-/** THE CFPS PAIR OF RECORD (Pair 3 — ruled prices, Eric's
- * Catalog Roadmap act, Oct 16, 2026: the Certified Fire
- * Protection Specialist Study Guide at $79 and Exam System at
- * $119, standing beside the CFI pair at the same figures; the
- * pair seated in this catalog Nov 11, 2026 on P&D's build
- * paper + PLI's Verified Fact Annex of the same day). CFPS is
- * a DESK, not a CertSlug — the six-cert registry is bank-shaped
- * (pinned samples, desk roads, bank-keyed machinery) and CFPS
- * has no bank of record (lib/desk-facts.ts), so the pair seats
- * as desk-keyed rows below (CFPS_PRODUCTS) on the
- * Driver/Operator precedent (lib/types.ts: a desk joins no
- * CERT_ORDER), its prices taken from this one locus exactly as
- * the CFI pair's are. The Pricing Review prices the pair
- * explicitly OUTSIDE All-Access: the pass's packet snapshot is
- * pinned by slug (lib/library.ts ALL_ACCESS_PACKET_SLUGS) and
- * gains no CFPS slug from this seating, and NO CFPS bundle
- * price exists or is created here — a bundle price for the
- * pair is Eric's ruling, sought separately, never derived. */
-export const CFPS_PAIR = { guide: 79, system: 119 } as const;
-
 /**
  * THE CFI SALE FENCE — LIFTED AT THE FLIP (Nov 9, 2026). The fence
  * stood on Review 002 Decision 1 (Eric's tap, Oct 26, 2026): the
@@ -94,30 +74,6 @@ export const CFPS_PAIR = { guide: 79, system: 119 } as const;
 export function isCfiSaleFenced(product: Product): boolean {
   return false;
 }
-
-/**
- * B6 CONFORM (PLI Claims Annex grade, Nov 11, 2026): "Timed
- * practice at real exam pace" is strike-named at the FI-I · CFI ·
- * FF-I doors — their served system exams are own-pace on their
- * faces (no timer, no pass mark). Those three desks' System copy
- * (blurb + includes) states the product's actual form in the exam
- * faces' own words; FI-II's Timed Run honors the timed claim and
- * keeps it, and the ungraded desks (FF-II · EMT) keep the standing
- * line untouched. The timed claim may return to a struck door
- * when a timed product seats there.
- */
-// TIMING TRUTH CONFORM (Nov 11, 2026): QA's Completeness Census
-// graded the FF-II · EMT system steps untimed as shown; the switch
-// now covers them, so their generated System blurb + includes state
-// the own-pace form. FI-I · CFI · FF-I outputs are byte-unchanged
-// and FI-II keeps the timed claim — its Timed Run honors it.
-const OWN_PACE_CERTS: CertSlug[] = ["fi1", "cfi", "ff1", "ff2", "emt"];
-const paceModesPhrase = (cert: CertSlug): string =>
-  OWN_PACE_CERTS.includes(cert) ? "own-pace practice" : "timed modes";
-const paceIncludesLine = (cert: CertSlug): string =>
-  OWN_PACE_CERTS.includes(cert)
-    ? "Own-pace practice — work through at your own pace"
-    : "Timed practice at real exam pace";
 
 function certProducts(cert: CertSlug): Product[] {
   const info = CERTS[cert];
@@ -179,11 +135,11 @@ function certProducts(cert: CertSlug): Product[] {
             editionYear: 2024,
             price: systemPriceFor(cert),
             blurb:
-              `The complete practice engine for ${pShort}: the full question bank, ${paceModesPhrase(cert)}, and per-domain scoring that shows you exactly where you're weak.` +
+              `The complete practice engine for ${pShort}: the full question bank, timed modes, and per-domain scoring that shows you exactly where you're weak.` +
               editionNote2024,
             includes: [
               "Full bank with explanations + citations",
-              paceIncludesLine(cert),
+              "Timed practice at real exam pace",
               "Per-domain score breakdowns",
               "Tool Roll readiness verdict on every run — per-domain scores and your weakest domain, named",
               "Unlimited retakes — questions reshuffle every run",
@@ -249,14 +205,14 @@ function certProductsBase(cert: CertSlug): Product[] {
       ...(cert === "fi1" || cert === "fi2" ? { editionYear: 2021 as const } : {}),
       price: systemPriceFor(cert),
       blurb:
-        `The complete practice engine for ${pShort}: the full question bank, ${paceModesPhrase(cert)}, and per-domain scoring that shows you exactly where you're weak.` +
+        `The complete practice engine for ${pShort}: the full question bank, timed modes, and per-domain scoring that shows you exactly where you're weak.` +
         (cert === "emt"
           ? " The newer item types the real exam now uses — multi-select and ordering — are in the bank, graded all-or-nothing, the way the real exam grades them."
           : "") +
         editionNote,
       includes: [
         "Full bank with explanations + citations",
-        paceIncludesLine(cert),
+        "Timed practice at real exam pace",
         "Per-domain score breakdowns",
         "Tool Roll readiness verdict on every run — per-domain scores and your weakest domain, named",
         "Unlimited retakes — questions reshuffle every run",
@@ -481,87 +437,11 @@ const COMPANION_PRODUCTS: Product[] = [
   },
 ];
 
-/**
- * THE CFPS PAIR'S ROWS (Pair 3, seated Nov 11, 2026 — P&D's
- * build paper + PLI's Verified Fact Annex; the pair's prices
- * stand at CFPS_PAIR above, the exam facts at lib/certs.ts
- * CFPS_TRACK). Desk-keyed rows on the Driver/Operator
- * precedent: no cert, so no cert face, sample pack, or bank
- * machinery gains a CFPS limb from this seating; the pair
- * stands on the shelf beside the CFI pair via attachTo (the
- * Change 3 attachment renders on the CFI track section of the
- * store shelf only — cert pages keep productsForCert and do
- * not change). The includes lines describe the pair itself;
- * no bank count or sample claim stands on either row (CFPS
- * teaching stock is Training Library programme work on its
- * own sequence — no face here promises stock that does not
- * exist).
- *
- * THE OWNER ROW (the pair's owner path of record — Catalog
- * Roadmap, Eric, Oct 16, 2026; seat conform Nov 11, 2026):
- * FI-II guide owners take the CFPS Guide at $55 (−30%),
- * delivered by in-product code from the FI-II Guide once CFPS
- * ships, fenced by the ladder (lib/entitlements.ts
- * LADDER_RUNGS: cfps-guide-upgrade, prerequisite fi2-guide).
- * THE OWNER CLASS IS FI-II GUIDE OWNERS ONLY (F-13 correction,
- * Oct 17, 2026): an earlier wider wording also named a CFI-II
- * class — that program closed to new applicants June 30, 2026
- * and stands corrected out; no row, rung, or face in this
- * build names it, so no code is promised to a closed
- * program's owners.
- */
-const CFPS_PRODUCTS: Product[] = [
-  {
-    slug: "cfps-guide",
-    name: "NFPA Certified Fire Protection Specialist — Study Guide + Flashcards",
-    kind: "packet",
-    desk: "cfps",
-    attachTo: ["cfi"],
-    price: CFPS_PAIR.guide,
-    blurb:
-      "The full study guide for CFPS, organized by exam domain, with the flashcard deck for daily reps.",
-    includes: [
-      "Domain-by-domain study guide (in your library + in-app)",
-      "Flashcard deck for spaced reps",
-      "Keyed to the printed Fire Protection Handbook, 21st edition (2023) — the one reference the exam allows",
-    ],
-  },
-  {
-    slug: "cfps-system",
-    name: "NFPA Certified Fire Protection Specialist — Exam System",
-    kind: "packet",
-    desk: "cfps",
-    attachTo: ["cfi"],
-    price: CFPS_PAIR.system,
-    blurb:
-      "The complete practice engine for CFPS: practice questions with explanations, timed modes at the real exam's own shape, and per-domain scoring that shows you exactly where you're weak.",
-    includes: [
-      "Practice questions with explanations, keyed to the exam's eight blueprint areas",
-      "Timed practice at the real exam's shape — 100 questions, 3 hours, open book",
-      "Per-domain score breakdowns",
-      "Unlimited retakes — questions reshuffle every run",
-    ],
-  },
-  {
-    slug: "cfps-guide-upgrade",
-    name: "NFPA Certified Fire Protection Specialist — Study Guide (Inspector II Owner Price)",
-    kind: "packet",
-    desk: "cfps",
-    attachTo: ["cfi"],
-    price: 55,
-    list: CFPS_PAIR.guide,
-    blurb:
-      "Own the ICC Fire Inspector II Study Guide? Your Certified Fire Protection Specialist guide is $55 — the ladder rewards the climb, rung by rung.",
-    includes: ["The full Certified Fire Protection Specialist Study Guide + Flashcards", "Unlocks automatically on your account"],
-  },
-];
-
 export const PRODUCTS: Product[] = [
   ...CERT_LIST.flatMap(certProducts),
   ...GAUGE_TRACKS.flatMap(gaugeProducts),
   ...INTRO_LINE_TRACKS_OF_RECORD.flatMap(introLineProducts),
   ...COMPANION_PRODUCTS,
-  ...CFPS_PRODUCTS,
   {
     // RATIFIED (Eric, Oct 24, 2026): the $39 FI-1→FI-2 Guide owner
     // step-up stands in the ruled price table.
@@ -783,10 +663,10 @@ export const PRODUCTS: Product[] = [
     desk: "driver-operator",
     price: 99,
     blurb:
-      "The complete practice engine for Driver/Operator: the full question bank, own-pace practice, and per-domain scoring that shows you exactly where you're weak.",
+      "The complete practice engine for Driver/Operator: the full question bank, timed modes, and per-domain scoring that shows you exactly where you're weak.",
     includes: [
       "Full bank with explanations + citations",
-      "Own-pace practice — work through at your own pace",
+      "Timed practice at real exam pace",
       "Per-domain score breakdowns",
       "Unlimited retakes — questions reshuffle every run",
     ],

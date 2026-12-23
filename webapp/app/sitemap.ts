@@ -72,11 +72,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // · right-hospital · name-that-knot) are out of the sitemap while
     // they are out of the launch (LAUNCH_HIDDEN_LAB) — each returns
     // to this list with its accuracy pass.
-    // Game Deposits (Nov 11, 2026): out on the same rule — the
-    // placement index gated in the fold on the seat's SIDE A ruling
-    // (the internal registry; LAUNCH_HIDDEN_LAB), its route serving
-    // the withheld face meanwhile; it returns to this list the day
-    // the registry's gate lifts.
     // Placement Batch 1 (Oct 28, 2026): /lab/studio is out — the TO
     // Configurator re-homed to the Training Officer tab and the old
     // route answers 308; a sitemap lists canonical served faces, and
@@ -87,7 +82,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // hazmatRoutes below (ERG Chase presence face on the Awareness
     // desk's lab shelf). Both verified on disk + served in the
     // build rig, per this list's rule.
-    "/lab", "/lab/red-tag", "/lab/size-up", "/lab/kit-check", "/lab/crew-shift", "/lab/casebook", "/lab/word-games", "/lab/voice-drills",
+    "/lab", "/lab/game-deposits", "/lab/red-tag", "/lab/size-up", "/lab/kit-check", "/lab/crew-shift", "/lab/casebook", "/lab/word-games", "/lab/voice-drills",
     "/departments", "/watch-me-first", "/why-rounds", "/walk-the-path", "/cert/cfi/bridge", "/daily-board",
     // Sourced-facts surfaces (Runs #35 + #41, Oct 26, 2026): the
     // edition checker and the dumps-vs.-Desk comparison page — both

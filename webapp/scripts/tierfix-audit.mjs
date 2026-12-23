@@ -5,18 +5,11 @@
  * build_all.py output, recorded in the fix-loop addendum.)
  *
  * Phase 1 — UNIT: compiles lib/checkout.ts + lib/returnTo.ts standalone
- *   UNDER THE PROJECT'S OWN COMPILE SEMANTICS (tsconfig.json's strict +
- *   esModuleInterop + resolveJsonModule; only the emit shape — CommonJS
- *   into a temp dir — is the audit's). The flags are load-bearing: a
- *   bare non-strict compile loses the discriminated-union narrowing on
- *   validateGiftRecipient's result and dies TS2339 at checkout.ts's
- *   `valid.reason`, on bytes the project's own type check passes
- *   (Move 1 server-proof charge, Oct 28, 2026).
  *   and proves the buyAction decision matrix exhaustively:
  *     unconfigured            -> note    (signed in or out)
  *     configured + signed out -> account (NEVER a checkout URL)
  *     configured + signed in  -> checkout (email + user id + slug prefill;
- *                                retired PLUS10 opts ride NO code — Move 1)
+ *                                PLUS discount code rides when in scope)
  *     configured + unmapped   -> note
  *   plus safeNext/authHref: on-site paths pass, protocol-relative /
  *   absolute / backslash / empty are refused.
@@ -109,13 +102,6 @@ if (!PHASE3) {
         "--module", "commonjs",
         "--target", "es2022",
         "--skipLibCheck",
-        // The project's compile semantics (tsconfig.json) — the
-        // audit compiles the tree AS THE TREE IS CHECKED; without
-        // --strict the union narrowing at checkout.ts's gift path
-        // is lost and the compile dies on a phantom TS2339.
-        "--strict",
-        "--esModuleInterop",
-        "--resolveJsonModule",
       ],
       { stdio: "pipe" },
     );
@@ -151,17 +137,11 @@ if (!PHASE3) {
       live.kind === "checkout" ? live.url : "",
     );
     check(co.buyAction("byob-2", user).kind === "note", "configured + unmapped slug -> note (BYOB stays clean)");
-    // RETIRED (Pricing Simplification Move 1, Oct 28, 2026): PLUS10
-    // opts are gone from the checkout vocabulary — even with the
-    // legacy env var set and PLUS-shaped opts passed, NO discount
-    // code rides a URL (the retired code refuses by absence; the
-    // named refusal lives at the webhook/grant path).
     process.env.NEXT_PUBLIC_LEMONSQUEEZY_PLUS_DISCOUNT_CODE = "PLUS10";
-    const plus = co.buyAction("emt-guide", user, { plusDiscount: true, issuedCode: "PLUS10HIST0001" });
+    const plus = co.buyAction("emt-guide", user, { plusDiscount: true });
     check(
-      plus.kind === "checkout" && !plus.url.includes("discount_code"),
-      "retired PLUS opts ride NO discount code (Move 1)",
-      plus.kind === "checkout" ? plus.url : "",
+      plus.kind === "checkout" && plus.url.includes("checkout%5Bdiscount_code%5D=PLUS10"),
+      "PLUS discount code rides the URL when in scope",
     );
     const noPlus = co.buyAction("emt-guide", user, { plusDiscount: false });
     check(noPlus.kind === "checkout" && !noPlus.url.includes("discount_code"), "no discount code out of scope");
@@ -251,9 +231,6 @@ const CLEAN_ENV = {
   SUPABASE_SERVICE_ROLE_KEY: "",
   LEMONSQUEEZY_WEBHOOK_SECRET: "",
   GATE_ENABLED: "0",
-  // Phase 2's /api/dev/register call rides the dev-routes fence —
-  // ship the opener with the battery.
-  PD_DEV_ROUTES: "1",
   // L1-01 cure (Oct 19, 2026): the webhook grants SOLELY from the paid
   // variant id — this battery's deliveries carry the fi2-guide variant
   // (720059) as a real LS order would, with custom_data kept in agreement.

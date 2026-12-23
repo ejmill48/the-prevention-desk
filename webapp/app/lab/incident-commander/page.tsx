@@ -62,14 +62,34 @@ export default function IncidentCommanderPage() {
         <h1 style={{ fontSize: "2.2rem", margin: "8px 0 10px" }}>
           The Incident Commander Challenge
         </h1>
+        <p className="lede" style={{ maxWidth: 720 }}>
+          From Firefighter to Operational Leader. A single-story warehouse,
+          worked from dispatch to debrief: six stages — Dispatch · Size-up ·
+          Operations · Changing Conditions · Accountability · Exam — eleven
+          decisions and eleven scored items, and a rubric graded from your
+          own decision log.
+        </p>
         <p style={{ maxWidth: 720, color: "var(--slate)" }}>
-          <strong>Built and passed — opens when its serving release carries it.</strong>
+          The challenge is not the chair. The name names the system — the
+          whole apparatus of command that a working firefighter feeds,
+          serves, and depends on — and the module teaches the FF-II&apos;s
+          half of it: disciplined independence, reporting, escalation,
+          and accountability as one practiced discipline.
+        </p>
+        <p style={{ maxWidth: 720, color: "var(--slate)" }}>
+          <strong>Built — behind the Lab&apos;s accuracy gate.</strong> The
+          module is built whole and its checks have landed: the Desk&apos;s
+          verification sustained the authored module and its directed cure
+          closed the scored keys&apos; balance — A×1 · B×5 · C×3 · D×2, no
+          position empty. Its door opens when its serving release carries
+          it, because the Desk ships finished rooms, not placeholders.
+          Until then this face, not a play button, is its honest state.
         </p>
         <DoorRow
           label="From here"
           doors={[
             { href: "/lab", label: "Back to the Training Lab" },
-            { href: "/cert/ff2", label: "Firefighter II desk" },
+            { href: "/cert/ff2", label: "The Firefighter II desk" },
           ]}
         />
         <p style={{ marginTop: 20 }}>

@@ -39,20 +39,6 @@ const GUIDE_LINE =
   "Includes the domain-by-domain study guide, the flashcard deck for spaced reps, and a code-citation index for every topic.";
 const SYSTEM_LINE =
   "Includes the full question bank with explanations and citations, timed practice at real exam pace, per-domain score breakdowns, the Tool Roll readiness verdict on every run, and unlimited retakes with reshuffled questions.";
-// B6 CONFORM (PLI Claims Annex grade, Nov 11, 2026): the FI-I ·
-// CFI · FF-I system exams are own-pace on their faces, so their
-// lines state that form — a faithful compression of the catalog
-// includes as conformed in lib/products.ts. FI-II keeps the
-// timed line (its Timed Run honors it); FF-II · EMT keep the
-// standing line, ungraded.
-const SYSTEM_LINE_OWN_PACE =
-  "Includes the full question bank with explanations and citations, own-pace practice — work through at your own pace, per-domain score breakdowns, the Tool Roll readiness verdict on every run, and unlimited retakes with reshuffled questions.";
-// TIMING TRUTH CONFORM (Nov 11, 2026): QA's Completeness Census
-// graded the FF-II · EMT system steps untimed as shown; the switch
-// now covers them. The graded FI-I · CFI · FF-I lines above are
-// byte-unchanged, and FI-II keeps the timed line — its Timed Run
-// honors it.
-const OWN_PACE_CERTS: CertSlug[] = ["fi1", "cfi", "ff1", "ff2", "emt"];
 const UPGRADE_LINE =
   "Includes everything in the Exam System, unlocked automatically on your account.";
 const PLUS_LINE =
@@ -70,10 +56,7 @@ export const INCLUDES_LINE: Record<string, string> = {
   ...Object.fromEntries(
     CERTS.flatMap((cert) => [
       [`${cert}-guide`, GUIDE_LINE],
-      [
-        `${cert}-system`,
-        OWN_PACE_CERTS.includes(cert) ? SYSTEM_LINE_OWN_PACE : SYSTEM_LINE,
-      ],
+      [`${cert}-system`, SYSTEM_LINE],
       [`${cert}-system-upgrade`, UPGRADE_LINE],
     ]),
   ),

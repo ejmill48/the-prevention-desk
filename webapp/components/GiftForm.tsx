@@ -25,12 +25,10 @@ import { authHref } from "@/lib/returnTo";
  *    and the amount is told only at the hosted checkout step itself.
  *  - "note" — checkout unconfigured: the honest launch state, the
  *    same one every buy surface shows until the sitting.
- *  - "window" — before the ruled opening (Nov 12, 2026 — set at
- *    Nov 15 by the Nov 3 ruling, moved up on Eric's Nov 12 word):
- *    the buy action itself refuses (lib/checkout's GIFT_OPENING
- *    fence, QA's L2 pin, Nov 6, 2026); the form shows the opening
- *    date, and no surrounding posture can turn this button into a
- *    checkout.
+ *  - "window" — before the ruled opening (Nov 15, 2026): the buy
+ *    action itself refuses (lib/checkout's GIFT_OPENING fence, QA's
+ *    L2 pin, Nov 6, 2026); the form shows the opening date, and no
+ *    surrounding posture can turn this button into a checkout.
  * The purchaser's own library is never consulted here: owning a
  * product yourself doesn't change a gift of it, and a gift grants
  * the purchaser nothing.
@@ -235,9 +233,9 @@ export default function GiftForm() {
       )}
       {showNote && action.kind === "window" && (
         <span className="checkout-note" role="note">
-          Gifting opens November 12, 2026 — that date is built into the buy action itself,
+          Gifting opens November 15, 2026 — that date is built into the buy action itself,
           so this button can&apos;t complete a gift before then, whatever else opens.
-          Come back on the 12th and it will take you straight to checkout.
+          Come back on the 15th and it will take you straight to checkout.
         </span>
       )}
       <p className="checkout-note" role="note">

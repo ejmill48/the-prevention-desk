@@ -57,28 +57,8 @@ function loadTs(absPath, fakeRequire) {
 const data = loadTs(join(webapp, "lib/lab-data.ts"));
 const core = loadTs(join(webapp, "lib/lab-core.ts"), () => ({}));
 const b1 = loadTs(join(webapp, "lib/mayday-batch1.ts"), (id) => (id === "./lab-core" ? core : {}));
-const ticStaged = loadTs(join(webapp, "lib/tic-data-step6-staged.ts"), () => ({}));
-const ticData = loadTs(join(webapp, "lib/tic-data.ts"), (id) =>
-  id === "./tic-data-step6-staged" ? ticStaged : id === "./lab-data" ? data : {});
-const smokeStaged = loadTs(join(webapp, "lib/smoke-data-step5-staged.ts"), () => ({}));
-const smokeData = loadTs(join(webapp, "lib/smoke-data.ts"), (id) =>
-  id === "./smoke-data-step5-staged" ? smokeStaged : {});
-const doorData = loadTs(join(webapp, "lib/door-data.ts"), () => ({}));
-/* The lookup's module map, completed at the harness loader
- * repair (Nov 12, 2026): lib/lab-lookup.ts also imports the
- * interview/call/occupancy data and the door staged scenes —
- * unmapped, this audit died at load on the first of them
- * (INTERVIEW_SETS). Loader-only; no check changes. */
-const interviewData = loadTs(join(webapp, "lib/interview-data.ts"), () => ({}));
-const callData = loadTs(join(webapp, "lib/call-data.ts"), () => ({}));
-const occupancyData = loadTs(join(webapp, "lib/occupancy-data.ts"), () => ({}));
-const doorStaged = loadTs(join(webapp, "lib/door-data-staged.ts"), (id) =>
-  id === "./door-data" ? doorData : {});
 const lookup = loadTs(join(webapp, "lib/lab-lookup.ts"), (id) =>
-  id === "./lab-data" ? data : id === "./mayday-batch1" ? b1 : id === "./tic-data" ? ticData
-  : id === "./smoke-data" ? smokeData : id === "./door-data" ? doorData
-  : id === "./interview-data" ? interviewData : id === "./call-data" ? callData
-  : id === "./occupancy-data" ? occupancyData : id === "./door-data-staged" ? doorStaged : {});
+  id === "./lab-data" ? data : id === "./mayday-batch1" ? b1 : {});
 
 let pass = 0, fail = 0;
 const lines = [];
@@ -398,8 +378,7 @@ for (const sc of MAYDAY_BATCH1) {
 }
 check("proxy registry still refuses a bogus lab slug", (() => {
   const rv = loadTs(join(webapp, "lib/route-validity.ts"), (id) =>
-    id === "./certs" ? { CERT_ORDER: [] } : id === "./ibc" ? { IBC_SECTIONS: [] }
-    : id === "./fieldmode-registry" ? { FIELD_MODE_JURISDICTIONS: [] } : []);
+    id === "./certs" ? { CERT_ORDER: [] } : id === "./ibc" ? { IBC_SECTIONS: [] } : []);
   return rv.isInvalidDynamicSlug("/lab/mayday-s99") === true && rv.isInvalidDynamicSlug("/lab/mayday-s1") === false;
 })());
 /* Scenario-telemetry doors of record: the batch joins the maydays

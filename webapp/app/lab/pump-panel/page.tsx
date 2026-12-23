@@ -56,14 +56,31 @@ export default function PumpPanelPage() {
       <section>
         <p className="qotd-domain">Training Lab · Pump Panel, Worked</p>
         <h1 style={{ fontSize: "2.2rem", margin: "8px 0 10px" }}>Pump Panel, Worked</h1>
+        <p className="lede" style={{ maxWidth: 720 }}>
+          Twelve hydraulics problems, computed on the panel: friction loss,
+          nozzle flow, pump discharge pressure, and net pump pressure —
+          every key computed from the inputs printed with its problem,
+          every wrong value a slip with a name and a derivation.
+        </p>
         <p style={{ maxWidth: 720, color: "var(--slate)" }}>
-          <strong>Built and passed — opens when its serving release carries it.</strong>
+          The set stands on the Driver/Operator pathway&apos;s hydraulics —
+          the worked math of the pump craft, where a formula you have not
+          pushed numbers through deserts you at the panel.
+        </p>
+        <p style={{ maxWidth: 720, color: "var(--slate)" }}>
+          <strong>Built — behind the Lab&apos;s accuracy gate.</strong> The
+          set is built whole and its checks have landed: the Desk&apos;s
+          verification recomputed every key from its printed inputs and
+          traced every wrong value to the slip that produces it. Its door
+          opens when its serving release carries it, because the Desk
+          ships finished rooms, not placeholders. Until then this face,
+          not a play button, is its honest state.
         </p>
         <DoorRow
           label="From here"
           doors={[
             { href: "/lab", label: "Back to the Training Lab" },
-            { href: "/cert/driver-operator", label: "Driver/Operator desk" },
+            { href: "/cert/driver-operator", label: "The Driver/Operator desk" },
           ]}
         />
         <p style={{ marginTop: 20 }}>

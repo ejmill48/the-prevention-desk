@@ -691,7 +691,7 @@ export const VIOLATION_SCENES: ViolationScene[] = [
             requirement:
               "Smoke alarms are retired per the manufacturer's instructions — commonly ten years from manufacture — because sensing chambers degrade with age; an aged alarm can pass a button test, which checks the sounder and not the sensor, and still fail in a real fire.",
             correction:
-              "This finding is keyed at the grain the bank itself keys it: the serving bank's item carries the replacement rule at §907.10 with its edition language expressly left at family level, and the 2024 text settles the pinpoint at §907.10.1 — so this pool keys the FI-2021 form at the family grain the bank sustains and prints that grain in its register rather than claiming a pinpoint the held sources do not state for 2021. A RECORD finding: the condition is a date in a log, and the plate draws nothing of it.",
+              "This finding is keyed at the grain the bank itself keys it: the serving bank's item carries the replacement rule at §907.10 with its edition language expressly left at family level for the accuracy pass, and the 2024 text settles the pinpoint at §907.10.1 (the register's D-10) — so this pool keys the FI-2021 form at the family grain the bank sustains and prints that grain in its register rather than claiming a pinpoint the held sources do not state for 2021. A RECORD finding: the condition is a date in a log, and the plate draws nothing of it.",
             accept: ["907.10"],
             caveat: "Record finding — this condition was in the object's record, not on the plate; the debrief states it so no learner reads a record miss as a seeing failure.",
             source: "https://up.codes/viewer/2021_ifc/chapter-9",

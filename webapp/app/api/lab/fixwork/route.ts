@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { getServerAccess } from "@/lib/entitlements.server";
-import { LAUNCH_HIDDEN_LAB } from "@/lib/launch-state";
 import {
   buildChainPayload,
   evaluateGate,
@@ -36,28 +35,9 @@ import {
  * TEST-ONLY arithmetic chain (mechanics proof). Real chains are held
  * for Watch Me First's worked-correct scripts + Eric's accuracy pass —
  * see hidden_files/tranche-gold/Fix the Work - Content Hold - 2026-10-19.md.
- *
- * LAUNCH STATE (Nov 11, 2026 — GATE IN THE FOLD, seat ruling over the
- * Door Completeness Audit): while "fix-the-work" stands in
- * LAUNCH_HIDDEN_LAB (lib/launch-state.ts), this route refuses before
- * any access or gate work — the page's withheld face is the member
- * surface, and this refusal is its server twin. The synthetic pool
- * stays in tree behind the gate and does not serve: no chain byte,
- * no gate state, and no mastery key moves while listed, for any
- * account class. Deleting the launch-state entry restores this
- * route with the page.
  */
-function launchWithheld(): NextResponse | null {
-  if (!LAUNCH_HIDDEN_LAB.has("fix-the-work")) return null;
-  return NextResponse.json(
-    { error: "Fix the Work is not serving right now." },
-    { status: 403 },
-  );
-}
 
 export async function GET(request: Request) {
-  const withheld = launchWithheld();
-  if (withheld) return withheld;
   const access = await getServerAccess();
   if (!access.user) {
     return NextResponse.json({ error: "Sign in to open Fix the Work." }, { status: 401 });
@@ -84,8 +64,6 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const withheld = launchWithheld();
-  if (withheld) return withheld;
   const access = await getServerAccess();
   if (!access.user) {
     return NextResponse.json({ error: "Sign in to open Fix the Work." }, { status: 401 });

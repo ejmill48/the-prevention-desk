@@ -1,115 +1,92 @@
 import { NextResponse } from "next/server";
+import { getServerAccess } from "@/lib/entitlements.server";
 import {
   createMissJournalEntry,
-  loadOwnMissJournalEntries,
-  missJournalUser,
+  listMissJournalEntries,
 } from "@/lib/miss-journal.server";
 import {
   MISS_JOURNAL_CAP_LINE,
-  groupMissJournalSessions,
   parseMissJournalEntry,
 } from "@/lib/miss-journal";
 
 /**
- * /api/miss-journal — the miss journal's receiving end
- * (Hour 111, ruled whole Nov 3, 2026; the seam is
- * lib/miss-journal.server.ts, the vocabulary lib/miss-journal.ts).
+ * The member's private miss journal (Hour 111) — the collection
+ * route the journal's components read and file through.
  *
- *   GET  → the owner's journal: their entries (oldest first)
- *          and the sessions grouped from them. The owner is the
- *          SESSION's account — never a parameter. The pattern
- *          view is computed by the reader from these rows
- *          (lib/miss-journal.ts) and never stored or shipped as
- *          an aggregate.
- *   POST → create one entry in a practice session. The session
- *          cap (3 standing entries per session — a HARD RULE)
- *          refuses honestly: 409 with the standing count and the
- *          cap line; nothing is written on a refusal.
+ *   GET  → { entries } — the owner's own rows only, oldest first,
+ *          ownerId projected off by the seam. Signed-out: 401.
+ *          Backend unavailable (production before migration 0065
+ *          applies): 503 — the components' "journal isn't open
+ *          yet" state; an unavailable journal is never dressed as
+ *          an empty one.
+ *   POST { sessionId, cert, mode, itemRef, thought, causeId,
+ *          pairA?, pairB?, fix } → { entry }
+ *          401 signed-out · 400 unparsable filing (nothing
+ *          recorded) · 409 session cap reached (the cap line,
+ *          nothing recorded) · 503 unavailable.
  *
- * PRIVACY ABSOLUTE: every response carries the caller's own
- * rows only; there is no parameter, header, or body field that
- * can name another owner (the parser builds its record from an
- * allowlist — an owner id in the body is ignored by
- * construction).
+ * Identity comes ONLY from the server access seam; the create
+ * parser (lib/miss-journal.ts) builds the record from an
+ * allowlist with no owner field, so a body can never name another
+ * member. Journal content is never logged here or in the seam.
  *
- * FAILURE POSTURES (the estate's fail-safe idiom): auth-absent
- * → 401; malformed → 400; store unavailable (migration 0065
- * STAGED-NOT-APPLIED until the Launch Sitting) → 503, "nothing
- * was recorded" on creates and an honest unavailable on reads —
- * never an empty-journal impostor state, never a fake success.
+ * Website Construction Increment 08 (Dec 19, 2026): this route and
+ * its seam (lib/miss-journal.server.ts) are BUILT in this isolated
+ * tree — Increment 03's recorded mirror gap is closed for the dev
+ * posture (the JSON file store carries the journal's verbs,
+ * cap check included). The production half rides migration
+ * 0065's table, which is not in this tree: with Supabase
+ * configured, the seam fails soft to 503 until 0065 applies —
+ * the same posture the career seam takes until 0017 runs.
  */
-
-const MAX_BODY_CHARS = 8192;
-
 export async function GET() {
-  const user = await missJournalUser();
-  if (!user) {
+  const access = await getServerAccess();
+  if (!access.user) {
     return NextResponse.json(
       { error: "Sign in to open your miss journal." },
       { status: 401 },
     );
   }
-  const entries = await loadOwnMissJournalEntries(user.id);
-  if (entries === null) {
+  const read = await listMissJournalEntries(access.user);
+  if (!read.ok) {
     return NextResponse.json(
-      { error: "The journal store isn't available yet." },
+      { error: "The journal isn't open yet — nothing can be recorded." },
       { status: 503 },
     );
   }
-  return NextResponse.json(
-    { entries, sessions: groupMissJournalSessions(entries) },
-    { headers: { "Cache-Control": "no-store" } },
-  );
+  return NextResponse.json({ entries: read.entries });
 }
 
 export async function POST(request: Request) {
-  const user = await missJournalUser();
-  if (!user) {
+  const access = await getServerAccess();
+  if (!access.user) {
     return NextResponse.json(
-      { error: "Sign in to journal a miss — the journal lives in your account." },
+      { error: "Sign in to record a journal entry." },
       { status: 401 },
     );
   }
-  let raw: string;
-  try {
-    raw = await request.text();
-  } catch {
-    return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
-  }
-  if (raw.length > MAX_BODY_CHARS) {
-    return NextResponse.json({ error: "Entry too large." }, { status: 413 });
-  }
   let body: unknown;
   try {
-    body = JSON.parse(raw);
+    body = await request.json();
   } catch {
-    return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
+    return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
   }
   const parsed = parseMissJournalEntry(body);
   if (!parsed) {
     return NextResponse.json(
-      {
-        error:
-          "An entry needs the session, the item or topic, what you thought, one cause, and one thing you'll do differently — the pair cause needs its pair.",
-      },
+      { error: "That entry didn't parse — nothing was recorded." },
       { status: 400 },
     );
   }
-  const result = await createMissJournalEntry(user.id, parsed);
-  if (result.kind === "unavailable") {
+  const created = await createMissJournalEntry(access.user, parsed);
+  if (!created.ok) {
+    if (created.reason === "capped") {
+      return NextResponse.json({ error: MISS_JOURNAL_CAP_LINE }, { status: 409 });
+    }
     return NextResponse.json(
-      { error: "The journal isn't open yet, so this entry wasn't recorded." },
+      { error: "The journal isn't open yet — this entry wasn't recorded." },
       { status: 503 },
     );
   }
-  if (result.kind === "capped") {
-    return NextResponse.json(
-      { error: MISS_JOURNAL_CAP_LINE, standing: result.standing },
-      { status: 409 },
-    );
-  }
-  return NextResponse.json(
-    { ok: true, entry: result.entry },
-    { headers: { "Cache-Control": "no-store" } },
-  );
+  return NextResponse.json({ entry: created.entry });
 }

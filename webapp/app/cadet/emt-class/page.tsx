@@ -81,7 +81,7 @@ export default function CadetEmtClassPage() {
         <p>
           A failed NREMT attempt costs the $104 application fee again — the exam
           charges per attempt, so the season is worth preparing like it matters. The
-          EMT desk carries the full bank, the practice exams, and the weak-spot work
+          EMT desk carries the full bank, the timed practice, and the weak-spot work
           for exam season; this room is the door, the desk is the room behind it.
         </p>
         <p className="sample-cta" style={{ marginTop: 12 }}>
@@ -94,6 +94,11 @@ export default function CadetEmtClassPage() {
           <Link href="/cadet">← Back to Fire/EMS Cadets</Link>
         </p>
       </section>
+    <section>
+      <div className="card">
+        <p className="crisis-num" style={{ fontSize: "1.15rem" }}><b>988 Suicide &amp; Crisis Lifeline</b> — call or text <b><a href="tel:988">988</a></b>, or chat at 988lifeline.org. Free, confidential, 24/7.</p>
+      </div>
+    </section>
 
     </>
   );

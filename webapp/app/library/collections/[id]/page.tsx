@@ -31,7 +31,7 @@ export default function CollectionPage({
   params: Promise<{ id: string }>;
 }) {
   return (
-    <section className="mbr">
+    <section>
       <p className="eyebrow">
         <Link href="/library">My Library</Link> · Crew collection
       </p>

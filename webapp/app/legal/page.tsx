@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import DoorRow from "@/components/DoorRow";
-import LegalDoorSync from "@/components/LegalDoorSync";
-import { Suspense, type ReactNode } from "react";
+import { Suspense } from "react";
 import { connection } from "next/server";
 import { cookies } from "next/headers";
 import { GATE_COOKIE } from "@/lib/gate";
@@ -26,48 +25,10 @@ export const metadata: Metadata = {
  * migration build record: a fold into this home/legal family rather than
  * a new /about URL — the webapp home already carries the mission text
  * verbatim, and the home page's hero seam is held by the film lane.
- *
- * DOORS CONFORM (Nov 12, 2026 — Eric's sweep order; CD's pattern
- * instrument, Part I §3, THE DISCLOSURE STACK): the stacked
- * sections below are now a menu of instrument doors — one native
- * details per instrument in the roomdoor form (the Training
- * Division conform's species): the instrument's own h2 as the
- * headline, one gist line, the WHOLE text behind the door, the
- * doors grouped under one name so one opens at a time. STRUCTURE
- * ONLY: no word of any instrument's text is edited, condensed,
- * or summarized by this conform — every clause stands verbatim
- * behind its door, and the build record carries the clause
- * census (served text before == after). The DoorRow above stays
- * the menu; LegalDoorSync opens the door a fragment names.
  */
-function InstrumentDoor({
-  id,
-  headline,
-  gist,
-  children,
-}: {
-  id: string;
-  headline: string;
-  gist: string;
-  children: ReactNode;
-}) {
-  return (
-    <details id={id} className="roomdoor legaldoor" name="legal-instruments">
-      <summary>
-        <h2>{headline}</h2>
-        <p className="roomdoor-topics">{gist}</p>
-        <span className="roomdoor-chevron" aria-hidden="true">
-          ↓
-        </span>
-      </summary>
-      <div className="roomdoor-body">{children}</div>
-    </details>
-  );
-}
-
 function LegalPageFace() {
   return (
-    <div className="cnt">
+    <>
       <section>
         <h1 style={{ fontSize: "2.6rem", marginBottom: 10 }}>Privacy, Terms &amp; Refunds</h1>
         <p className="lede">
@@ -94,13 +55,8 @@ function LegalPageFace() {
           { href: "#edition-control", label: "Edition control" },
         ]}
       />
-      <LegalDoorSync />
-      <section style={{ paddingTop: 0 }} aria-label="The legal documents, whole">
-      <InstrumentDoor
-        id="about"
-        headline="About The Prevention Desk"
-        gist="What the Desk is, who built it, and the mission."
-      >
+      <section id="about" style={{ paddingTop: 0 }}>
+        <h2>About The Prevention Desk</h2>
         <p style={{ maxWidth: 680 }}>
           The Prevention Desk is exam prep from the prevention side of the fire service. It was
           built by a fire-service professional — an NFPA and ICC certified fire inspector and
@@ -132,13 +88,10 @@ function LegalPageFace() {
           the code — and looking out for each other is part of the
           job.
         </p>
-      </InstrumentDoor>
+      </section>
 
-      <InstrumentDoor
-        id="privacy"
-        headline="Privacy — the short version"
-        gist="What we collect, what we never do with it, and how to delete your account."
-      >
+      <section id="privacy" style={{ paddingTop: 0 }}>
+        <h2>Privacy — the short version</h2>
         <p>
           We collect your email address when you join the Desk List or buy a product, and we
           use it for exactly what the signup promised: study material, updates, and offers on
@@ -152,22 +105,10 @@ function LegalPageFace() {
           removes your account and your learning data. If you can&apos;t sign in, email
           HereToHelp@thepreventiondesk.com and we&apos;ll delete it for you.
         </p>
-      </InstrumentDoor>
+      </section>
 
-      <InstrumentDoor
-        id="terms"
-        headline="Terms of use"
-        gist="The agreement for everything you buy or use here — the license, and the founding prices."
-      >
-        {/* PADDLE OPTION A (Nov 11, 2026 — Eric's ruling via the
-            seat): the Terms name the proprietor — the document's
-            party line, seated once, here at the head of the terms.
-            No other section of this page moves with it. */}
-        <p>
-          The Prevention Desk is operated by <b>Eric James Miller</b>, sole proprietor.
-          These terms are the agreement between you and the Desk for everything you buy
-          or use here.
-        </p>
+      <section id="terms" style={{ paddingTop: 0 }}>
+        <h2>Terms of use</h2>
         <p>
           <b>Licensed to you alone.</b> Products are licensed for the buyer&apos;s own study
           use (crew packs: one seat per person, as labeled). Purchases are delivered to your
@@ -197,13 +138,10 @@ function LegalPageFace() {
           initial term and the first renewal; from the second renewal those seats move to
           the then-current list price, with notice before the renewal invoices.
         </p>
-      </InstrumentDoor>
+      </section>
 
-      <InstrumentDoor
-        id="refunds"
-        headline="Refunds"
-        gist="One case, one formula — a purchase never accessed — and the promises that stand outside it."
-      >
+      <section id="refunds" style={{ paddingTop: 0 }}>
+        <h2>Refunds</h2>
         <p>
           Refunds exist in one case: a purchase that was never accessed. If you bought a
           guide, exam system, or bundle and have not downloaded or accessed it, email us
@@ -281,13 +219,10 @@ function LegalPageFace() {
           Two exceptions always apply: if a file is broken or unusable, or you were charged
           twice by mistake, we will fix it or refund you in full regardless of access.
         </p>
-      </InstrumentDoor>
+      </section>
 
-      <InstrumentDoor
-        id="affiliation"
-        headline="Affiliation"
-        gist="Independent — not affiliated with, endorsed by, or sponsored by the ICC, NFPA, or NREMT."
-      >
+      <section id="affiliation" style={{ paddingTop: 0 }}>
+        <h2>Affiliation</h2>
         <p>
           The Prevention Desk is an independent study-material business. It is not
           affiliated with, endorsed by, or sponsored by the International Code Council
@@ -295,7 +230,7 @@ function LegalPageFace() {
           Emergency Medical Technicians (NREMT). Those names and their certification marks
           belong to their respective organizations. All practice questions here are original.
         </p>
-      </InstrumentDoor>
+      </section>
 
       {/* Correction & Challenge Policy — ADOPTED WHOLE (Eric, Nov 3, 2026,
           20:25 PST, options tap): the policy text in this section is the
@@ -311,11 +246,8 @@ function LegalPageFace() {
           supersedes this section's former short corrections paragraph
           (email-as-route); the section's door paragraphs below stand
           unchanged. */}
-      <InstrumentDoor
-        id="corrections"
-        headline="Correction & Challenge Policy"
-        gist="What counts as a content error, how to report one, and the public Corrections Register."
-      >
+      <section id="corrections" style={{ paddingTop: 0 }}>
+        <h2>Correction &amp; Challenge Policy</h2>
         <p>
           The Prevention Desk teaches to published standards and textbooks. If something we
           teach is wrong, we want to know — and we want the fix on the public record.
@@ -432,7 +364,7 @@ function LegalPageFace() {
             Corrections policy →
           </a>
         </p>
-      </InstrumentDoor>
+      </section>
 
       {/* Edition-Control & Update Policy — ADOPTED WHOLE (Eric, Nov 4,
           2026): the policy text in this section is the adopted text
@@ -450,11 +382,8 @@ function LegalPageFace() {
           adoption block and closing colophon do not print — only the
           policy body slots. No other section of this page moves
           with it. */}
-      <InstrumentDoor
-        id="edition-control"
-        headline="Edition-Control & Update Policy"
-        gist="Every product names the edition it teaches to — and what happens when that basis moves."
-      >
+      <section id="edition-control" style={{ paddingTop: 0 }}>
+        <h2>Edition-Control &amp; Update Policy</h2>
         <p>
           Fire service exams test to named editions of named standards. Training that does
           not say which edition it teaches to is training you cannot trust at the exam door.
@@ -515,9 +444,8 @@ function LegalPageFace() {
           under your own edition tab — each is labeled, the choice is yours, and the
           edition named on the product&apos;s face is the default.
         </p>
-      </InstrumentDoor>
       </section>
-    </div>
+    </>
   );
 }
 

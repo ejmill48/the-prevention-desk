@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import WellbeingTabs from "@/components/WellbeingTabs";
-import WellbeingDoorSync from "@/components/WellbeingDoorSync";
 import SupportPlanTool from "@/components/SupportPlanTool";
 
 /**
@@ -41,7 +40,7 @@ export const metadata: Metadata = {
 };
 
 const FRAMING =
-  "This corner is support and resources, gathered for first responders and the people who love them. It isn’t therapy, diagnosis, or medical advice, and it doesn’t replace any of them. In crisis, call or text 988 (Suicide & Crisis Lifeline, US) — free, confidential, 24/7. You can also text HOME to 741741 (Crisis Text Line).";
+  "This corner is support and resources, gathered for first responders and the people who love them. It isn’t therapy, diagnosis, or medical advice, and it doesn’t replace any of them. If you are in crisis, call or text 988 (Suicide & Crisis Lifeline, US) or text HOME to 741741 (Crisis Text Line) — free, confidential, 24/7.";
 
 export default function SupportPlanPage() {
   return (
@@ -54,7 +53,6 @@ export default function SupportPlanPage() {
         </p>
       </nav>
       <WellbeingTabs />
-      <WellbeingDoorSync />
       <section>
         <h1 style={{ fontSize: "2.6rem", marginBottom: 10 }}>🧰 Your Support Plan</h1>
         <p className="lede">
@@ -71,14 +69,8 @@ export default function SupportPlanPage() {
       </section>
 
       <section style={{ paddingTop: 0 }}>
-        <details className="roomdoor wbdoor" name="wb-support-plan" open>
-          <summary>
-            <h2 style={{ margin: 0 }}>The privacy fact, printed plainly</h2>
-            <span className="roomdoor-chevron" aria-hidden="true">
-              ↓
-            </span>
-          </summary>
-          <div className="roomdoor-body">
+        <article className="card">
+          <h2>The privacy fact, printed plainly</h2>
           <p>
             <b>Everything you type on this page stays on this device.</b> It is
             saved in this browser, on this machine, and nowhere else. It is not
@@ -95,8 +87,7 @@ export default function SupportPlanPage() {
             a shared or station computer, print it and clear it when you&apos;re
             done — the next person at that keyboard will find a blank worksheet.
           </p>
-                  </div>
-        </details>
+        </article>
       </section>
 
       <section style={{ paddingTop: 0 }}>
@@ -115,8 +106,7 @@ export default function SupportPlanPage() {
         </p>
         <p>
           This corner is support and resources — not therapy, diagnosis, or medical
-          advice. In crisis, call or text <b>988</b> (Suicide &amp; Crisis Lifeline, US) — free,
-          confidential, 24/7. You can also text <b>HOME to 741741</b> (Crisis Text Line).
+          advice. In crisis: call or text <b>988</b>, or text <b>HOME to 741741</b>.
         </p>
       </section>
     </>

@@ -68,6 +68,16 @@ import { isCornerPath } from "@/lib/corner";
  * second row. The Cadet tab's first position (E1, Oct 19,
  * 2026) is superseded in ORDER only; it stands second. */
 const TABS: { href: string; label: string; short?: string; app?: boolean }[] = [
+  /* Website Construction increment 01 (Dec 19, 2026): the canonical
+   * Academies index (the 152-slot curriculum, data-driven from the
+   * canonical navigation registry) joins the main nav row, first —
+   * it is the curriculum's front door. */
+  { href: "/academies", label: "Academies" },
+  /* Website Construction increment 03 (Dec 19, 2026): the Career
+   * Passport (the academies' lesson ledger) joins the row beside
+   * its parent door. The student dashboard already stands in this
+   * row as My Career (/profile). */
+  { href: "/academies/passport", label: "Passport", short: "Passport" },
   { href: "/lab", label: "Training Lab" },
   { href: "/cadet", label: "Fire/EMS Cadets", short: "Cadets" },
   { href: "/get-hired", label: "Get Hired" },

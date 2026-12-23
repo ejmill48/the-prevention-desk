@@ -1,13 +1,1 @@
-[
-  {
-    "relation": ["delegate_permission/common.handle_all_urls"],
-    "target": {
-      "namespace": "android_app",
-      "package_name": "com.thepreventiondesk.app",
-      "sha256_cert_fingerprints": [
-        "C0:82:60:5B:AD:3D:9A:1C:D7:B9:F6:69:9C:6F:23:B6:82:D8:2B:A1:9B:DA:91:2A:18:01:F3:F1:79:A4:3F:6B",
-        "F8:EA:50:F1:9E:7D:E8:A0:0E:FC:94:94:92:28:10:4C:E0:F3:1E:94:75:6B:15:79:95:A9:88:B0:46:97:E3:C9"
-      ]
-    }
-  }
-]
+[]

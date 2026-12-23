@@ -9,7 +9,7 @@ import {
   type MissJournalEntry,
 } from "./miss-journal";
 import { editionYearOfSlug } from "./editions";
-import { sanitizeBaselines, sanitizeExamEditions } from "./memberdata";
+import { sanitizeExamEditions } from "./memberdata";
 import {
   activeEntitlements,
   diagnosticSlugForEdition,
@@ -400,7 +400,6 @@ export class DevFileStore implements Store {
       interest,
       examDate: examDate || null,
       examEditions: sanitizeExamEditions(examEditions),
-      baselines: {},
       creationSignalAt: null,
       createdAt: now,
       updatedAt: now,
@@ -447,7 +446,6 @@ export class DevFileStore implements Store {
       interest: null,
       examDate: null,
       examEditions: {},
-      baselines: {},
       createdAt: now,
       updatedAt: now,
     };
@@ -464,7 +462,6 @@ export class DevFileStore implements Store {
           ...found,
           examDate: found.examDate ?? null,
           examEditions: sanitizeExamEditions(found.examEditions),
-          baselines: sanitizeBaselines(found.baselines),
         }
       : null;
   }
@@ -491,7 +488,6 @@ export class DevFileStore implements Store {
           ...found,
           examDate: found.examDate ?? null,
           examEditions: sanitizeExamEditions(found.examEditions),
-          baselines: sanitizeBaselines(found.baselines),
         }
       : null;
   }
@@ -522,7 +518,6 @@ export class DevFileStore implements Store {
       targetCerts?: CertSlug[];
       examDate?: string | null;
       examEditions?: Profile["examEditions"];
-      baselines?: Profile["baselines"];
       interest?: string | null;
       storyStarted?: string | null;
       storyNow?: string | null;
@@ -557,10 +552,6 @@ export class DevFileStore implements Store {
         patch.examEditions !== undefined
           ? sanitizeExamEditions(patch.examEditions)
           : sanitizeExamEditions(current.examEditions),
-      baselines:
-        patch.baselines !== undefined
-          ? sanitizeBaselines(patch.baselines)
-          : sanitizeBaselines(current.baselines),
       interest: patch.interest !== undefined ? patch.interest : current.interest,
       storyStarted: patch.storyStarted !== undefined ? patch.storyStarted : (current.storyStarted ?? null),
       storyNow: patch.storyNow !== undefined ? patch.storyNow : (current.storyNow ?? null),
@@ -2906,15 +2897,6 @@ export async function recordDiscountBindingHold(input: {
  */
 export async function recordReservation(input: {
   orderId: string;
-  /** The numeric LS order id (payload data.id), recorded in raw
-   *  as ls_order_id — a (D) claim key (keying conform, Nov 12,
-   *  2026). Null/absent omits the key. */
-  lsOrderId?: string | null;
-  /** The buyer-facing LS order number (attrs.order_number — the
-   *  № 5005412 form the receipt prints), recorded in raw as
-   *  order_number — the primary (D) claim key (keying conform,
-   *  Nov 12, 2026). Null/absent omits the key. */
-  orderNumber?: string | null;
   /** The reservation slug (reserve-<catalog slug>) — the
    *  deposit's own identity, from lib/reservations.ts. */
   reservationSlug: string;
@@ -2954,26 +2936,12 @@ export async function recordReservation(input: {
         reservation_slug: input.reservationSlug,
         deposit_cents: input.amountCents,
         full_price_cents: input.fullPriceCents,
-        // The buyer keys (keying conform): present only when the
-        // payload carried them — an absent key is never written.
-        ...(input.lsOrderId ? { ls_order_id: input.lsOrderId } : {}),
-        ...(input.orderNumber ? { order_number: input.orderNumber } : {}),
       },
     });
     if (error) console.error(`[webhook] reservation insert failed for ${input.orderId}: ${error.message}`);
     return;
   }
   const store = new DevFileStore();
-  // The dev face's reservation detail carries the same buyer keys
-  // the Supabase face carries in raw (keying conform) — present
-  // only when the payload carried them.
-  const reservationDetail = {
-    slug: input.reservationSlug,
-    depositCents: input.amountCents,
-    fullPriceCents: input.fullPriceCents,
-    ...(input.lsOrderId ? { lsOrderId: input.lsOrderId } : {}),
-    ...(input.orderNumber ? { orderNumber: input.orderNumber } : {}),
-  };
   await store.recordOrder({
     id: input.orderId,
     userId: input.buyerUserId,
@@ -2981,7 +2949,11 @@ export async function recordReservation(input: {
     productSlug: input.reservedProductSlug,
     amountCents: input.amountCents,
     status: RESERVATION_STATUS,
-    reservation: reservationDetail,
+    reservation: {
+      slug: input.reservationSlug,
+      depositCents: input.amountCents,
+      fullPriceCents: input.fullPriceCents,
+    },
     createdAt: new Date().toISOString(),
   });
 }
@@ -3001,283 +2973,6 @@ const RESERVATION_STATUSES: ReadonlySet<string> = new Set([
 export async function reservationStatusFor(orderId: string): Promise<string | null> {
   const status = await orderStatusFor(orderId);
   return status !== null && RESERVATION_STATUSES.has(status) ? status : null;
-}
-
-/**
- * (D) THE RESERVATION ORDER-ID CLAIM (seat ruling, Nov 12, 2026 —
- * design of record: files/Reservation Cure - BUILD RECORD (App) -
- * 2026-11-12.md §4.2–4.3, proof ruled as §4.3's (i)+(ii) together).
- *
- * Why this exists: reservation rows are deliberately OUTSIDE the
- * A3 claim-heal (the family sits outside HEALABLE_STATUSES, and
- * recordReservation writes no `unmatched` flag) so a deposit can
- * never launder into a grant — but the heal is EMAIL-keyed, so a
- * reservation whose checkout email was typed wrong (the exhibit:
- * order 10018662, `eejmill48@gmail.com`, matching no account) can
- * never reconcile by email. This claim is the order-ID-keyed
- * counterpart, and it is categorically narrower than the heal:
- * ATTACH-ONLY. It sets `user_id` on the reservation row and
- * grants, mints, and converts NOTHING — the spec §4 balance act
- * at gate-off is untouched, the row's status and amounts never
- * move, and `raw.user_email` stays exactly as typed at checkout
- * (it is the audit of what the buyer typed, typo and all).
- *
- * THE PROOF — the buyer's receipt triple (seat ruling): the LS
- * order id + the amount paid (exact cents) + the checkout email
- * AS TYPED. LS order ids are sequential, so the id alone proves
- * nothing; the amount and the as-typed email are both printed on
- * the buyer's own Lemon Squeezy receipt and held by nobody else
- * in combination. All three must match the row (id ·
- * amount_cents · raw.user_email — the email compared trimmed +
- * case-insensitively, the heal layer's comparison form; the
- * stored value was itself recorded trimmed + lowercased by
- * recordReservation). The claim attaches exactly when: the row
- * exists ∧ its status ∈ RESERVATION_STATUSES (the whole family —
- * a refunded or disputed deposit's row attaches too: the attach
- * confers nothing, and the reconciliation record should name
- * the account the deposit was the buyer's; conversion reads the
- * status, and a refunded row converts nothing) ∧ `user_id` is
- * null. Every other shape refuses with NO write: unknown id ·
- * non-reservation order · already attached · any proof element
- * wrong.
- *
- * THE KEYING CONFORM (seat ruling, Nov 12, 2026): the typed
- * identifier may be ANY of the three LS identifiers — the row id
- * (the identifier UUID) · raw.ls_order_id (the numeric API id) ·
- * raw.order_number (the buyer-facing № form). The receipt prints
- * the order number; the other two appear nowhere a buyer can see
- * them, so a claim keyed only on the row id could never be made
- * by a buyer holding only their receipt. Resolution prefers the
- * exact id, then ls_order_id, then order_number; a winning key
- * that matches MORE THAN ONE row is ambiguous and refuses
- * (proof-mismatch, logged). The rest of the proof — exact amount
- * + the as-typed checkout email — is unchanged and still required
- * in full, and the attach UPDATE keys on the RESOLVED row's id,
- * never the typed string.
- *
- * REFUSAL SEMANTICS: the result's reason is internal (server
- * logs name the failed element — the heal's ops posture); the
- * calling route collapses every refusal into ONE generic body,
- * so a claimer learns nothing about which element failed or
- * whether the order exists. Fail-closed throughout: a store
- * error refuses, never throws across the caller, never writes.
- */
-export type ClaimReservationResult =
-  | { claimed: true }
-  | {
-      claimed: false;
-      reason:
-        | "unknown-order"
-        | "not-reservation"
-        | "already-claimed"
-        | "proof-mismatch"
-        | "store-unavailable";
-    };
-
-export interface ReservationClaimProof {
-  /** Any one of the order's three LS identifiers, exactly as the
-   *  buyer holds it: the order number (the № form the receipt
-   *  prints) · the numeric LS order id · the identifier UUID. */
-  orderId: string;
-  /** The amount paid, in exact cents. */
-  amountCents: number;
-  /** The checkout email as the buyer typed it at checkout. */
-  checkoutEmail: string;
-}
-
-export async function claimReservationByOrderId(
-  user: { id: string; email: string },
-  proof: ReservationClaimProof,
-): Promise<ClaimReservationResult> {
-  const orderId = typeof proof.orderId === "string" ? proof.orderId.trim() : "";
-  const email =
-    typeof proof.checkoutEmail === "string" ? proof.checkoutEmail.trim().toLowerCase() : "";
-  if (
-    !orderId ||
-    !email ||
-    typeof proof.amountCents !== "number" ||
-    !Number.isInteger(proof.amountCents) ||
-    proof.amountCents <= 0
-  ) {
-    return { claimed: false, reason: "proof-mismatch" };
-  }
-  const normalized: ReservationClaimProof = { orderId, amountCents: proof.amountCents, checkoutEmail: email };
-  return supabaseConfigured()
-    ? claimReservationByOrderIdSupabase(user, normalized)
-    : claimReservationByOrderIdDev(user, normalized);
-}
-
-async function claimReservationByOrderIdSupabase(
-  user: { id: string },
-  proof: ReservationClaimProof,
-): Promise<ClaimReservationResult> {
-  if (!supabaseAdminConfigured()) {
-    console.error(
-      `[claim] reservation claim for order ${proof.orderId} could not run — service key unset`,
-    );
-    return { claimed: false, reason: "store-unavailable" };
-  }
-  const admin = supabaseAdmin();
-  // The keying conform's resolution: the typed string is tried
-  // against all three identifiers, in the ruled precedence —
-  // exact row id · raw.ls_order_id · raw.order_number. The first
-  // key that matches decides; a winning key matching more than
-  // one row is ambiguous and refuses (the keys are order-unique
-  // by construction, so multiplicity is a data defect, not a
-  // claim). Any store error refuses fail-closed.
-  type ClaimRow = {
-    id: string;
-    status?: unknown;
-    amount_cents?: unknown;
-    user_id?: unknown;
-    raw?: { user_email?: unknown } | null;
-  };
-  const cols = "id, status, amount_cents, user_id, raw";
-  const byId = await admin.from("orders").select(cols).eq("id", proof.orderId).limit(2);
-  if (byId.error) {
-    console.error(`[claim] reservation claim read failed for order ${proof.orderId}: ${byId.error.message}`);
-    return { claimed: false, reason: "store-unavailable" };
-  }
-  const byLsOrderId = await admin
-    .from("orders")
-    .select(cols)
-    .contains("raw", { ls_order_id: proof.orderId })
-    .limit(2);
-  if (byLsOrderId.error) {
-    console.error(`[claim] reservation claim read failed for order ${proof.orderId}: ${byLsOrderId.error.message}`);
-    return { claimed: false, reason: "store-unavailable" };
-  }
-  const byOrderNumber = await admin
-    .from("orders")
-    .select(cols)
-    .contains("raw", { order_number: proof.orderId })
-    .limit(2);
-  if (byOrderNumber.error) {
-    console.error(`[claim] reservation claim read failed for order ${proof.orderId}: ${byOrderNumber.error.message}`);
-    return { claimed: false, reason: "store-unavailable" };
-  }
-  const keyed: { key: string; rows: ClaimRow[] }[] = [
-    { key: "id", rows: (byId.data ?? []) as ClaimRow[] },
-    { key: "ls_order_id", rows: (byLsOrderId.data ?? []) as ClaimRow[] },
-    { key: "order_number", rows: (byOrderNumber.data ?? []) as ClaimRow[] },
-  ];
-  const winner = keyed.find((k) => k.rows.length > 0);
-  if (!winner) return { claimed: false, reason: "unknown-order" };
-  const winnerIds = [...new Set(winner.rows.map((r) => r.id))];
-  if (winnerIds.length > 1) {
-    console.log(
-      `[claim] reservation claim for order ${proof.orderId} refused — ambiguous ${winner.key} key matches ${winnerIds.length} rows`,
-    );
-    return { claimed: false, reason: "proof-mismatch" };
-  }
-  const row = winner.rows[0];
-  const shadowed = keyed
-    .filter((k) => k.key !== winner.key)
-    .flatMap((k) => k.rows)
-    .filter((r) => r.id !== row.id);
-  if (shadowed.length > 0) {
-    console.log(
-      `[claim] reservation claim for order ${proof.orderId} resolved by ${winner.key} to row ${row.id}; ` +
-        `${shadowed.length} lower-precedence match(es) shadowed`,
-    );
-  }
-  if (typeof row.status !== "string" || !RESERVATION_STATUSES.has(row.status)) {
-    console.log(`[claim] reservation claim for order ${proof.orderId} refused — not a reservation row`);
-    return { claimed: false, reason: "not-reservation" };
-  }
-  if (row.user_id !== null && row.user_id !== undefined) {
-    console.log(`[claim] reservation claim for order ${proof.orderId} refused — already attached`);
-    return { claimed: false, reason: "already-claimed" };
-  }
-  const storedEmail =
-    typeof row.raw?.user_email === "string" ? row.raw.user_email.trim().toLowerCase() : "";
-  if (row.amount_cents !== proof.amountCents || !storedEmail || storedEmail !== proof.checkoutEmail) {
-    console.log(`[claim] reservation claim for order ${proof.orderId} refused — proof mismatch`);
-    return { claimed: false, reason: "proof-mismatch" };
-  }
-  const now = new Date();
-  const claimedRaw = {
-    ...(row.raw ?? {}),
-    reservation_claimed_at: now.toISOString(),
-    claimed_via: "order-id-claim",
-  };
-  // The user_id-null predicate rides the UPDATE itself, so a
-  // concurrent claim that won the race makes this write land on
-  // zero rows instead of overwriting the winner's attach. The
-  // UPDATE keys on the RESOLVED row's id — the typed string may
-  // be any of the three identifiers, never the row key itself.
-  const upd = await admin
-    .from("orders")
-    .update({ user_id: user.id, raw: claimedRaw })
-    .eq("id", row.id)
-    .is("user_id", null)
-    .select("id");
-  if (upd.error) {
-    console.error(`[claim] reservation claim write failed for order ${proof.orderId}: ${upd.error.message}`);
-    return { claimed: false, reason: "store-unavailable" };
-  }
-  if (!upd.data || upd.data.length === 0) {
-    console.log(`[claim] reservation claim for order ${proof.orderId} refused — already attached`);
-    return { claimed: false, reason: "already-claimed" };
-  }
-  console.log(`[claim] reservation order ${proof.orderId} attached to account ${user.id} (order-id claim)`);
-  return { claimed: true };
-}
-
-async function claimReservationByOrderIdDev(
-  user: { id: string; email: string },
-  proof: ReservationClaimProof,
-): Promise<ClaimReservationResult> {
-  // The dev face of the heal's mirror rule (claimUnmatchedOrdersDev):
-  // the browser session id and the server store's mirror row are
-  // different ids for one person — the attach names the MIRROR, the
-  // account every server-side reader resolves. No mirror, no claim.
-  const store = new DevFileStore();
-  const srvUser = await store.findUserByEmail(user.email);
-  if (!srvUser) {
-    console.log(`[claim] reservation claim for order ${proof.orderId} refused — no dev mirror for the signed-in email`);
-    return { claimed: false, reason: "store-unavailable" };
-  }
-  const db = await load();
-  // The keying conform's resolution, dev face: the same
-  // precedence as the Supabase face (id · lsOrderId ·
-  // orderNumber) and the same ambiguity refusal. The dev
-  // reservation detail carries the buyer keys beside the slug,
-  // where the Supabase face carries them in raw.
-  const detailOf = (o: OrderRecord) =>
-    o.reservation as { lsOrderId?: unknown; orderNumber?: unknown } | null | undefined;
-  const keyed: { key: string; rows: OrderRecord[] }[] = [
-    { key: "id", rows: db.orders.filter((o) => o.id === proof.orderId) },
-    { key: "lsOrderId", rows: db.orders.filter((o) => detailOf(o)?.lsOrderId === proof.orderId) },
-    { key: "orderNumber", rows: db.orders.filter((o) => detailOf(o)?.orderNumber === proof.orderId) },
-  ];
-  const winner = keyed.find((k) => k.rows.length > 0);
-  if (!winner) return { claimed: false, reason: "unknown-order" };
-  if (new Set(winner.rows.map((o) => o.id)).size > 1) {
-    console.log(
-      `[claim] dev reservation claim for order ${proof.orderId} refused — ambiguous ${winner.key} key matches multiple rows`,
-    );
-    return { claimed: false, reason: "proof-mismatch" };
-  }
-  const order = winner.rows[0];
-  if (!RESERVATION_STATUSES.has(order.status)) {
-    console.log(`[claim] dev reservation claim for order ${proof.orderId} refused — not a reservation row`);
-    return { claimed: false, reason: "not-reservation" };
-  }
-  if (order.userId) {
-    console.log(`[claim] dev reservation claim for order ${proof.orderId} refused — already attached`);
-    return { claimed: false, reason: "already-claimed" };
-  }
-  const storedEmail = typeof order.userEmail === "string" ? order.userEmail.trim().toLowerCase() : "";
-  if (order.amountCents !== proof.amountCents || !storedEmail || storedEmail !== proof.checkoutEmail) {
-    console.log(`[claim] dev reservation claim for order ${proof.orderId} refused — proof mismatch`);
-    return { claimed: false, reason: "proof-mismatch" };
-  }
-  order.userId = srvUser.id;
-  order.reservationClaim = { claimedAt: new Date().toISOString(), via: "order-id-claim" };
-  await persist();
-  console.log(`[claim] dev reservation order ${proof.orderId} attached to account ${srvUser.id} (order-id claim)`);
-  return { claimed: true };
 }
 
 /**

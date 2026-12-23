@@ -1,0 +1,70 @@
+{
+ "package": "flow-interactive-dec19.zip",
+ "packageBytes": 76917261,
+ "packageSha256": "e918eb4cab8abd5b1cc6ef7b20a9d96107971cd2526eaab5a2e586a26377e4ed",
+ "scenes": [
+  {
+   "id": "assembly-video-01",
+   "sceneId": "VV-01",
+   "title": "Assembly / Banquet Hall",
+   "mediaFile": "assembly-video-01.mp4",
+   "mediaSha256": "9b962b9874155c4502be2351dcde66a3c00a872ebcad9de8604c5c33430f8adb",
+   "mediaBytes": 9978821,
+   "captionFile": "assembly-video-01.vtt",
+   "captionSha256": "02af84fc1ba2dae0069ce6634020f283957c2efa9c7543c7f9644b71a4bdebdf",
+   "sceneRecordFile": "assembly-video-01.json",
+   "sceneRecordSha256": "79acaa274aa47e931947e8dff7f1d7132fe8a6b6e3257daeffa972291b742429"
+  },
+  {
+   "id": "riser-room",
+   "sceneId": "VV-02",
+   "title": "Sprinkler Riser Room",
+   "mediaFile": "riser-room.mp4",
+   "mediaSha256": "137adccf48a62d7f5aad3f7046eb9add7b2597728e406a9924b5edf3f7450dd9",
+   "mediaBytes": 17287102,
+   "captionFile": "riser-room.vtt",
+   "captionSha256": "26e73cb00aee569c6e55a83883d3ba22e62fea191ec04a35b13725aef749b6e3",
+   "sceneRecordFile": "riser-room.json",
+   "sceneRecordSha256": "aa6175b724710e7ff0ea03766db20e54c1eef916c459cb91111f1a5e34af14e1"
+  },
+  {
+   "id": "kitchen-hood",
+   "sceneId": "VV-03",
+   "title": "Kitchen Hood / Suppression",
+   "mediaFile": "kitchen-hood.mp4",
+   "mediaSha256": "cc4ce70222788555c03f408b6c217e1835be888c05820cbb4efd1573f4080ae7",
+   "mediaBytes": 13289752,
+   "captionFile": "kitchen-hood.vtt",
+   "captionSha256": "236aba2b6e6dbe3de10df86d770cf4011ced98529e93a93bf6559347ed8974b8",
+   "sceneRecordFile": "kitchen-hood.json",
+   "sceneRecordSha256": "3922f117e6634c3c274493d957879d56dc2198493a1dbd3933306adf9489e2e8"
+  },
+  {
+   "id": "exterior-access",
+   "sceneId": "VV-07",
+   "title": "Exterior / Fire Lane / FDC",
+   "mediaFile": "exterior-access.mp4",
+   "mediaSha256": "b12021ae5450aa19747f9e1ab5fee8d4fd3cadfcd1e90a2bca2c5b2a6abb399b",
+   "mediaBytes": 37318647,
+   "captionFile": "exterior-access.vtt",
+   "captionSha256": "adc6fa9e0e860cb73437b80cbbe4d51cb1aafea7680d2abd9b99afa0822f66b2",
+   "sceneRecordFile": "exterior-access.json",
+   "sceneRecordSha256": "325fdda2c77ad22befd5db7cbed6a0373af42136c3aad21b6d0efc222649bd53"
+  }
+ ],
+ "record": "Flow media staged for the isolated development build \u2014 Website Construction Increment 10 (Dec 20, 2026).",
+ "source": "Samsonite's Flow interactive package (flow-interactive-dec19.zip), in Slippy custody Dec 19, 2026; files copied byte-exact from the verified custody extraction and re-verified against the package's own MANIFEST.sha256.json (61/61) and each scene record's media pin at staging.",
+ "packageDriveId": "1SOTmenowi1prQH_TbiSHuyQhKPh-a1Px",
+ "posture": "Development build only. CLOSURE_ACTIVE \u2014 nothing here is public or deployed. The scenes are rendered instructional scenes from the Flow package (ACTIVATE-CANDIDATE grade in the package's own records); SME review pending throughout; learnerActivation: false in the package's own scene records; nothing scored, nothing credential-bearing.",
+ "captionsStatus": "The package's VTT files are DESCRIPTIVE scene captions (camera/scene descriptions), not speech transcripts. The clips' audio content is UNVERIFIED (the package's own audio verification could not establish speech content; the Assembly clip's soundtrack was separately established by the owner's listening as non-speech). Captions are labeled accordingly wherever they are offered.",
+ "sceneBindingStatus": "Each scene record carries a lessonBindingProposal marked PROPOSAL in the package itself. No canonical lesson binding is made by this staging; the scenes stand as guided-practice media.",
+ "mediaLessScenes": [
+  "facp-room",
+  "stairwell-a",
+  "electrical-room",
+  "ppe-layout",
+  "apparatus-compartments",
+  "mechanical-storage-room"
+ ],
+ "mediaLessScenesNote": "The package carries scene records and captions for six further scenes whose media files are not in the package; they are not playable here and no media stands in for them."
+}

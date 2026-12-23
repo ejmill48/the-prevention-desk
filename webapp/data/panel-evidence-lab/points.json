@@ -1,0 +1,29 @@
+[
+  {
+    "id": "1",
+    "title": "Display text",
+    "x": 335,
+    "y": 214,
+    "w": 563,
+    "h": 80,
+    "note": "The upper line says SYS TROUBLE while the lower line includes SYSTEM NORMAL. Record both lines as shown. This simulated frame does not establish the panel's actual state."
+  },
+  {
+    "id": "2",
+    "title": "Indicator lights",
+    "x": 307,
+    "y": 365,
+    "w": 617,
+    "h": 87,
+    "note": "Some lights appear lit and an ALARM label is repeated. Do not identify an event from color alone. Ask for the timestamped event record and the installed panel information."
+  },
+  {
+    "id": "3",
+    "title": "Control labels",
+    "x": 266,
+    "y": 460,
+    "w": 674,
+    "h": 191,
+    "note": "Some labels and controls repeat or are unclear. This is not a manufacturer's panel diagram. Do not practice operating controls on the basis of this image."
+  }
+]

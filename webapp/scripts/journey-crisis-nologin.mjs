@@ -22,9 +22,8 @@
  *
  * Assertions encode the RULED crisis set:
  *   - W2 Help Now carries tel:911 (Eric's Oct 22 order) · tel:988 ·
- *     741741 (Crisis Text Line) · 838255 (Veterans) · (253) 243-3701
- *     (Responder Health, formerly Safe Call Now — conformed Nov 6, 2026
- *     to the landed cure) · 1-800-662-HELP (SAMHSA).
+ *     741741 (Crisis Text Line) · 838255 (Veterans) · (206) 459-3020
+ *     (Safe Call Now) · 1-800-662-HELP (SAMHSA).
  *   - W5 Families carries the DV Hotline (1-800-799-SAFE · 88788 ·
  *     thehotline.org); W4 Support Systems expressly does NOT (ruled
  *     W5 + gate only).
@@ -139,7 +138,7 @@ try {
     ["988 lifeline", "tel:988"],
     ["Crisis Text Line 741741", "741741"],
     ["Veterans 838255", "838255"],
-    ["Responder Health (253) 243-3701", "(253) 243-3701"],
+    ["Safe Call Now (206) 459-3020", "(206) 459-3020"],
     ["SAMHSA 1-800-662-HELP", "1-800-662-HELP"],
   ]) {
     check(w2.includes(needle), `#14 W2 Help Now carries the ruled crisis set: ${label}`);

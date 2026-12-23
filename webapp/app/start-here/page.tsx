@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function StartHerePage() {
   return (
-    <div className="cnt">
+    <>
       <nav aria-label="Breadcrumb">
         <p style={{ color: "var(--slate)", fontSize: ".9rem" }}>
           <Link href="/profession">The Profession</Link> ›{" "}
@@ -47,7 +47,7 @@ export default function StartHerePage() {
           the map: the first step, in order, with the honest limits of each.
         </p>
       </section>
-      <section className="cnt-band">
+      <section>
         <h2>The free pathways</h2>
         <div className="cards">
           <div className="card">
@@ -119,7 +119,7 @@ export default function StartHerePage() {
           </div>
         </div>
       </section>
-      <section id="ten-minutes" className="cnt-band">
+      <section id="ten-minutes">
         <h2>⏱ Ten minutes or less — a complete session</h2>
         {/* The set's ONE seat (audit-wave cure, finding #16 — CD
             draft §4): the four short sessions stood as a card set
@@ -158,7 +158,7 @@ export default function StartHerePage() {
           </article>
         </div>
       </section>
-      <section className="cnt-band">
+      <section>
         <h2>Going for the job itself?</h2>
         <div className="card">
           <span className="status">The career rooms</span>
@@ -173,7 +173,7 @@ export default function StartHerePage() {
           </p>
         </div>
       </section>
-      <section className="cnt-band">
+      <section>
         <h2>For families</h2>
         <div className="card" id="kids-corner">
           {/* LAUNCH STATE (Gate-Off Readiness Ledger, Oct 26, 2026;
@@ -200,7 +200,12 @@ export default function StartHerePage() {
           <Link href="/">Back to the Station →</Link>
         </p>
       </section>
+    <section>
+      <div className="card">
+        <p className="crisis-num" style={{ fontSize: "1.15rem" }}><b>988 Suicide &amp; Crisis Lifeline</b> — call or text <b><a href="tel:988">988</a></b>, or chat at 988lifeline.org. Free, confidential, 24/7.</p>
+      </div>
+    </section>
 
-    </div>
+    </>
   );
 }

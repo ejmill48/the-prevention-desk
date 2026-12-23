@@ -51,14 +51,34 @@ export default function TechnicianWalkPage() {
       <section>
         <p className="qotd-domain">Training Lab · The Technician Walk</p>
         <h1 style={{ fontSize: "2.2rem", margin: "8px 0 10px" }}>The Technician Walk</h1>
+        <p className="lede" style={{ maxWidth: 720 }}>
+          Chapter 11&apos;s traversal, walked gate by gate: the base the
+          chapter builds on, the analysis, the plan, the PPE, the
+          implementation, the control functions, the rescue and decon,
+          the evaluation, the termination — and the chapter whole. Name
+          each station from the chapter&apos;s own name bank, and learn
+          the job it does.
+        </p>
         <p style={{ maxWidth: 720, color: "var(--slate)" }}>
-          <strong>Built and passed — opens when its serving release carries it.</strong>
+          The walk stands on the HazMat Technician pathway&apos;s verified
+          Tranche 1 stock — every one of its forty items keys exactly one
+          gate, and its closer is five of those items verbatim.
+        </p>
+        <p style={{ maxWidth: 720, color: "var(--slate)" }}>
+          <strong>Built — behind the Lab&apos;s accuracy gate.</strong> The
+          walk is built whole and its checks have landed: the Desk&apos;s
+          verification sustained its coverage and its closers, its fences
+          hold — no figure printed anywhere in it, no technique gated —
+          and what the corpus does not hold stands named in its register,
+          not improvised. Its door opens when its serving release carries
+          it, because the Desk ships finished rooms, not placeholders.
+          Until then this face, not a play button, is its honest state.
         </p>
         <DoorRow
           label="From here"
           doors={[
             { href: "/lab", label: "Back to the Training Lab" },
-            { href: "/cert/hazmat-operations", label: "HazMat Operations desk" },
+            { href: "/cert/hazmat-operations", label: "The HazMat Operations desk" },
           ]}
         />
         <p style={{ marginTop: 20 }}>

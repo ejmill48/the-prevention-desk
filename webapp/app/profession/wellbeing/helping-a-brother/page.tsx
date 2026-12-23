@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import WellbeingTabs from "@/components/WellbeingTabs";
-import WellbeingDoorSync from "@/components/WellbeingDoorSync";
 
 /**
  * W7 — When a Brother or Sister Is Struggling (Stage 1 test build,
@@ -36,7 +35,7 @@ export const metadata: Metadata = {
 };
 
 const FRAMING =
-  "This corner is support and resources, gathered for first responders and the people who love them. It isn’t therapy, diagnosis, or medical advice, and it doesn’t replace any of them. In crisis, call or text 988 (Suicide & Crisis Lifeline, US) — free, confidential, 24/7. You can also text HOME to 741741 (Crisis Text Line).";
+  "This corner is support and resources, gathered for first responders and the people who love them. It isn’t therapy, diagnosis, or medical advice, and it doesn’t replace any of them. If you are in crisis, call or text 988 (Suicide & Crisis Lifeline, US) or text HOME to 741741 (Crisis Text Line) — free, confidential, 24/7.";
 
 export default function HelpingABrotherPage() {
   return (
@@ -49,7 +48,6 @@ export default function HelpingABrotherPage() {
         </p>
       </nav>
       <WellbeingTabs />
-      <WellbeingDoorSync />
       <section>
         <h1 style={{ fontSize: "2.6rem", marginBottom: 10 }}>
           🤝 When a Brother or Sister Is Struggling
@@ -66,14 +64,8 @@ export default function HelpingABrotherPage() {
       </section>
 
       <section style={{ paddingTop: 0 }}>
-        <details className="roomdoor wbdoor" name="wb-helping-a-brother">
-          <summary>
-            <h2 style={{ margin: 0 }}>Noticing</h2>
-            <span className="roomdoor-chevron" aria-hidden="true">
-              ↓
-            </span>
-          </summary>
-          <div className="roomdoor-body">
+        <article className="card">
+          <h2>Noticing</h2>
           <p>
             It usually isn&apos;t a dramatic moment. It&apos;s a change from that
             person&apos;s normal, seen from across the bay or across the kitchen table:
@@ -85,19 +77,12 @@ export default function HelpingABrotherPage() {
             describe is a change worth acting on. You do not need to be sure. Noticing
             plus uncertainty is exactly the state this page is written for.
           </p>
-                  </div>
-        </details>
+        </article>
       </section>
 
       <section style={{ paddingTop: 0 }}>
-        <details className="roomdoor wbdoor" name="wb-helping-a-brother">
-          <summary>
-            <h2 style={{ margin: 0 }}>Starting the conversation</h2>
-            <span className="roomdoor-chevron" aria-hidden="true">
-              ↓
-            </span>
-          </summary>
-          <div className="roomdoor-body">
+        <article className="card">
+          <h2>Starting the conversation</h2>
           <p>
             Private, unhurried, and soon — those three matter more than polish. The
             published guidance from AFSP&apos;s conversation resources comes down to:
@@ -123,19 +108,12 @@ export default function HelpingABrotherPage() {
             family&quot; — and don&apos;t build judgment into the question. Let them talk.
             Let silences be silences. You are opening a door, not winning an argument.
           </p>
-                  </div>
-        </details>
+        </article>
       </section>
 
       <section style={{ paddingTop: 0 }}>
-        <details className="roomdoor wbdoor" name="wb-helping-a-brother">
-          <summary>
-            <h2 style={{ margin: 0 }}>Asking the direct question</h2>
-            <span className="roomdoor-chevron" aria-hidden="true">
-              ↓
-            </span>
-          </summary>
-          <div className="roomdoor-body">
+        <article className="card">
+          <h2>Asking the direct question</h2>
           <p>
             If what you&apos;re hearing worries you — if suicide is anywhere in the
             picture — ask it directly and plainly: <b>&quot;Are you thinking about
@@ -154,8 +132,7 @@ export default function HelpingABrotherPage() {
             serious it is. Trained people are — and reaching them is a phone call, not
             a judgment call.
           </p>
-                  </div>
-        </details>
+        </article>
       </section>
 
       <section style={{ paddingTop: 0 }}>
@@ -171,7 +148,7 @@ export default function HelpingABrotherPage() {
             alone either.
           </p>
           <p className="crisis-num" style={{ fontSize: "1.15rem" }}>
-            In crisis, call or text <b><a href="tel:988">988</a></b> (Suicide &amp; Crisis Lifeline, US) — free, confidential, 24/7 ·{" "}
+            <b>988</b> — call or text <b><a href="tel:988">988</a></b> ·{" "}
             <b>Responder Health</b> — <b><a href="tel:+12532433701">(253) 243-3701</a></b>,
             staffed by first responders · the full set, full-size, is on{" "}
             <Link href="/profession/wellbeing/help-now">Help Now</Link>.
@@ -184,14 +161,8 @@ export default function HelpingABrotherPage() {
       </section>
 
       <section style={{ paddingTop: 0 }}>
-        <details className="roomdoor wbdoor" name="wb-helping-a-brother">
-          <summary>
-            <h2 style={{ margin: 0 }}>After</h2>
-            <span className="roomdoor-chevron" aria-hidden="true">
-              ↓
-            </span>
-          </summary>
-          <div className="roomdoor-body">
+        <article className="card">
+          <h2>After</h2>
           <p>
             Check back in — the next shift, the next week, after the appointment they
             mentioned. Follow-up is where most of the value is, because it proves the
@@ -215,14 +186,13 @@ export default function HelpingABrotherPage() {
             Prevention, conversation guidance (afsp.org) · IAFF peer-support
             materials (iaff.org/behavioral-health).
           </p>
-                  </div>
-        </details>
+        </article>
       </section>
 
       <section style={{ paddingTop: 0 }}>
         <p>
           This corner is support and resources — not therapy, diagnosis, or medical
-          advice. In crisis, call or text <b>988</b> (Suicide &amp; Crisis Lifeline, US) — free, confidential, 24/7. You can also text <b>HOME to 741741</b> (Crisis Text Line).
+          advice. In crisis: call or text <b>988</b>, or text <b>HOME to 741741</b>.
         </p>
       </section>
     </>

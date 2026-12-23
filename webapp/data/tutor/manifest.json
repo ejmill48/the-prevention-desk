@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-17T16:25:13.000Z",
+ "generatedAt": "2026-11-04T18:01:53.139Z",
  "chunks": 827,
  "questions": 754,
  "flaggedExcluded": 0,
@@ -33,5 +33,5 @@
  "glossaryTerms": 14,
  "docChunks": 59,
  "certChunks": "runtime-derived from lib/certs.ts in lib/tutor/grounding.ts (single source, drift-free)",
- "corpusHash": "8ffae73ec5da37af43ce43bbbd40141a48b87e7f3e15b729bb2f703ba9fcf248"
+ "corpusHash": "dfc3a159bc6838303fd78afddfd3b703b28e595608ded6e9ef1c6684f2a06186"
 }

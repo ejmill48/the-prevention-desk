@@ -125,13 +125,10 @@ export const RESERVATIONS: readonly ReservationLine[] = [
   // Build-Your-Own tiers RETIRED Oct 28, 2026 (Pricing Simplification
   // Move 3): no BYOB reservation lines — the product no longer exists
   // to reserve (the LS draft BYOB product is flagged, never published).
-  // PLUS terms — STOOD DOWN Nov 12, 2026 (seat ruling): PLUS sells
-  // direct now, and a $39 outright product carries no honest $19.50
-  // hold beside it. The lines live on as records in
-  // STOOD_DOWN_RESERVATIONS below — reservationBySlug still resolves
-  // them for the webhook arm — but they are not in this sellable
-  // table, so /checkout renders no PLUS row and no PLUS checkout
-  // URL can mint.
+  // PLUS terms — attach (spec §2).
+  line("plus-3mo", "Prevention Desk PLUS — 3 months", 3900, 1950),
+  line("plus-6mo", "Prevention Desk PLUS — 6 months", 6500, 3250),
+  line("plus-1yr", "Prevention Desk PLUS — 1 year", 9900, 4950),
   // Sprint cohort (spec §2).
   line("sprint", "Sprint Challenge — Quarterly Cohort Seat", 14900, 7450),
   // Crew Orders (spec §2).
@@ -143,38 +140,8 @@ export const RESERVATION_MAP: Record<string, ReservationLine> = Object.fromEntri
   RESERVATIONS.map((r) => [r.slug, r]),
 );
 
-/**
- * STOOD-DOWN RESERVATION LINES — PLUS terms (seat ruling, Nov 12,
- * 2026). PLUS sells direct now (the catalog's own LS variants, sold
- * from /pricing and the packet desks), so the PLUS reservation
- * lines stood down from RESERVATIONS above: /checkout renders no
- * PLUS row, and reservationCheckoutUrl — gated on RESERVATION_MAP —
- * mints no PLUS checkout URL. No deposits exist on these lines
- * (none was ever taken), so nothing strands.
- *
- * The records REMAIN here, facts unchanged, for one reason: the
- * webhook's reservation arm resolves a paid variant through
- * reservationBySlug (app/api/webhooks/lemonsqueezy, the deposit
- * line), and any deposit that ever keys on these variants — a
- * payment taken while the lines stood, a refund or dispute arriving
- * after the stand-down — must still resolve to its line here, with
- * its deposit amount of record, instead of failing as an unknown
- * reservation. Stood-down lines resolve; they do not sell.
- */
-export const STOOD_DOWN_RESERVATIONS: readonly ReservationLine[] = [
-  line("plus-3mo", "Prevention Desk PLUS — 3 months", 3900, 1950),
-  line("plus-6mo", "Prevention Desk PLUS — 6 months", 6500, 3250),
-  line("plus-1yr", "Prevention Desk PLUS — 1 year", 9900, 4950),
-];
-
-export const STOOD_DOWN_RESERVATION_MAP: Record<string, ReservationLine> =
-  Object.fromEntries(STOOD_DOWN_RESERVATIONS.map((r) => [r.slug, r]));
-
-/** Resolve a reservation line by its slug: the sellable table
- *  first, then the stood-down records (the webhook arm's deposit
- *  resolution depends on the fallback; see STOOD_DOWN_RESERVATIONS). */
 export function reservationBySlug(slug: string): ReservationLine | undefined {
-  return RESERVATION_MAP[slug] ?? STOOD_DOWN_RESERVATION_MAP[slug];
+  return RESERVATION_MAP[slug];
 }
 
 /* ---------------- env variant maps (F-W2 discipline) ---------------- */
@@ -329,16 +296,12 @@ export function reservationSlugForVariant(
  * prefill, no discount code: there is nothing to aim and nothing
  * to discount — the variant's price IS the deposit.
  *
- * Returns null when the line is unknown or stood down (the gate
- * is RESERVATION_MAP, the sellable table), the store slug is
- * unset, or the line's variant UUID is unmapped — the honest note
- * state, never a dead URL (Sweep #2 L5-01).
+ * Returns null when the line is unknown, the store slug is unset,
+ * or the line's variant UUID is unmapped — the honest note state,
+ * never a dead URL (Sweep #2 L5-01).
  */
 export function reservationCheckoutUrl(reservationSlug: string): string | null {
-  // The sellable map ONLY: a stood-down line (see
-  // STOOD_DOWN_RESERVATIONS) still resolves in reservationBySlug
-  // for the webhook arm, but it must never mint a checkout URL.
-  const found = RESERVATION_MAP[reservationSlug];
+  const found = reservationBySlug(reservationSlug);
   if (!found) return null;
   const storeSlug = lsStoreSlug();
   const variantUuid = reservationVariantUuidMap()[reservationSlug];

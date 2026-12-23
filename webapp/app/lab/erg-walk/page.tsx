@@ -56,14 +56,32 @@ export default function ErgWalkPage() {
       <section>
         <p className="qotd-domain">Training Lab · The ERG Walk, Performed</p>
         <h1 style={{ fontSize: "2.2rem", margin: "8px 0 10px" }}>The ERG Walk, Performed</h1>
+        <p className="lede" style={{ maxWidth: 720 }}>
+          A presented identification, walked in order: the indexes, the
+          guide, and the facts the guide directs to. The walk teaches the
+          route — distances are read at the scene, from this
+          incident&apos;s guide, never recalled.
+        </p>
         <p style={{ maxWidth: 720, color: "var(--slate)" }}>
-          <strong>Built and passed — opens when its serving release carries it.</strong>
+          The ERG Walk stands on the HazMat Operations pathway&apos;s work —
+          the lookup chain every Operations responder performs, drilled here
+          as a sequence.
+        </p>
+        <p style={{ maxWidth: 720, color: "var(--slate)" }}>
+          <strong>Built — behind the Lab&apos;s accuracy gate.</strong> The
+          walk is built whole and its check has landed: the Desk&apos;s
+          verification sustained it on its face — no distance printed
+          anywhere in it, its one performed guide number carried inside the
+          source item&apos;s own statement, its unspent items held
+          unspent. Its door opens when its serving release carries it,
+          because the Desk ships finished rooms, not placeholders. Until
+          then this face, not a play button, is its honest state.
         </p>
         <DoorRow
           label="From here"
           doors={[
             { href: "/lab", label: "Back to the Training Lab" },
-            { href: "/cert/hazmat-operations", label: "HazMat Operations desk" },
+            { href: "/cert/hazmat-operations", label: "The HazMat Operations desk" },
           ]}
         />
         <p style={{ marginTop: 20 }}>

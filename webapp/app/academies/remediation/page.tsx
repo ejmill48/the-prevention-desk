@@ -1,0 +1,86 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import RemediationPanel, {
+  type RemediationTrack,
+} from "@/components/RemediationPanel";
+import { TRACK_LABELS, practiceItemsFor, slotsByTrack } from "@/lib/canonical";
+import { MISS_CAUSES } from "@/lib/miss-journal";
+
+/* Website Construction Increment 10 (Dec 20, 2026): contextual
+ * remediation.
+ *
+ * The server side builds the catalog from the SAME academy practice
+ * sample the canonical lesson reader serves (practiceItemsFor's
+ * default sample, quarantine-filtered in lib/canonical.ts) plus each
+ * track's canonical lesson list. The client panel joins that catalog
+ * to this device's per-item practice details — records the reader
+ * writes at finalize time under the practice store's contracts —
+ * and shows each recorded miss with the item's own bound key,
+ * rationale and citation.
+ *
+ * Fences kept on the face: items bind at academy level (no
+ * per-lesson section mapping exists, so none is invented); no
+ * generated tutoring is added; the Miss Journal cause list is the
+ * ruled vocabulary and cause selection happens in the journal, not
+ * here; Talk to Dispatch is not invoked and stays DARK. */
+export const metadata: Metadata = {
+  title: "Review & Remediation — recorded misses, bound answers",
+  alternates: { canonical: "/academies/remediation" },
+  description:
+    "Contextual remediation from this device's recorded practice misses: each missed bound item with its own keyed answer, rationale and citation, and a link back to the lesson that recorded it. No invented tutoring.",
+};
+
+export default function RemediationPage() {
+  const groups = slotsByTrack();
+  const catalog: RemediationTrack[] = groups.map((group) => ({
+    trackId: group.trackId,
+    trackLabel: TRACK_LABELS[group.trackId] ?? group.label,
+    items: practiceItemsFor(group.trackId).map((item) => ({ ...item })),
+    lessons: group.slots.map((slot) => ({
+      lessonId: slot.lesson.lessonId,
+      title: slot.lesson.title,
+      moduleId: slot.lesson.moduleId,
+      state: slot.state,
+    })),
+  }));
+  const causes = MISS_CAUSES.map((cause) => ({ id: cause.id, label: cause.label }));
+
+  return (
+    <>
+      <nav aria-label="Breadcrumb">
+        <p style={{ color: "var(--slate)", fontSize: ".9rem" }}>
+          <Link href="/">The Prevention Desk</Link> ›{" "}
+          <Link href="/academies">Academies</Link> ›{" "}
+          <span aria-current="page">Review &amp; remediation</span>
+        </p>
+      </nav>
+      <section>
+        <p className="eyebrow">Review &amp; remediation</p>
+        <h1 style={{ fontSize: "2.2rem", marginBottom: 10 }}>
+          Review &amp; Remediation
+        </h1>
+        <p>
+          <span className="chip">Built from this device&apos;s recorded practice detail</span>{" "}
+          <span className="chip">Bound content only — no invented tutoring</span>{" "}
+          <span className="chip">Unscored · serverVerified: false</span>
+        </p>
+        <p className="lede">
+          When a finalized practice attempt records a missed item, the
+          item appears here with its own bound key, rationale and
+          citation, and a route back to the lesson that recorded it.
+          Nothing is generated for this surface: if a miss was not
+          recorded on this device, it is not shown.
+        </p>
+        <p style={{ color: "var(--slate)", fontSize: ".9rem" }}>
+          Related record surfaces: the{" "}
+          <Link href="/academies/passport">Career Passport</Link> (lesson
+          ledger), the <Link href="/profile/miss-journal">Miss Journal</Link>{" "}
+          (your own causes and fixes), and the{" "}
+          <Link href="/academies">Academies index</Link> (all 152 canonical
+          slots in their real state).
+        </p>
+      </section>
+      <RemediationPanel catalog={catalog} causes={causes} />
+    </>
+  );
+}

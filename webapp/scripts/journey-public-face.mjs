@@ -137,7 +137,7 @@ console.log("\n== Boot 2 — GATE OFF: homepage, navigation, mobile navigation =
     if (!h.up) throw new Error(`server never came up:\n${h.output().slice(-800)}`);
     const home = await get(h.base, "/");
     check(home.status === 200, "#1 homepage loads (200)", `status ${home.status}`);
-    check(!home.text.includes("Find it fast. Walk in ready."), "#1 front-door tagline retired (Eric, Nov 15, 2026 — serves nowhere)");
+    check(home.text.includes("Find it fast. Know why. Walk in ready."), "#1 front-door tagline serves");
     check(home.text.includes("Choose a credential to explore!"), "#1 credential tiles lead the homepage");
 
     const TABS = ["/cadet", "/get-hired", "/products", "/lab", "/qotd", "/profile"];

@@ -1,6 +1,5 @@
+import type { SessionUser } from "./types";
 import { supabaseConfigured } from "./auth.supabase";
-import { getServerAccess } from "./entitlements.server";
-import { newId } from "./store";
 import { supabaseAdmin, supabaseAdminConfigured } from "./supabase.server";
 import { DevFileStore } from "./store.server";
 import {
@@ -8,365 +7,335 @@ import {
   missCauseLabel,
   missJournalRetryDueAt,
   type MissJournalEntry,
-  type MissJournalRetryOutcome,
   type ParsedMissJournalEntry,
 } from "./miss-journal";
-import type { SessionUser } from "./types";
 
 /**
- * SERVER-ONLY — the miss journal's ONE seam (Hour 111, ruled
- * whole Nov 3, 2026; build spec: files/Miss Journal - Build Spec
- * (P2 GAP a) - 2026-11-03.md). Every journal read and write in
- * the estate passes through this module, and every function in
- * it resolves the session via getServerAccess() and derives the
- * owner from the SESSION's account id — an owner id is never
- * accepted from the client, a request body, or a query string.
- * Every read and write filters ownerId = the session account id;
- * there is no code path that reads another owner's rows,
- * including by entry id (a foreign id answers as not-found).
+ * SERVER-ONLY miss-journal seam (Hour 111) — the journal's ONLY
+ * read/write path, behind /api/miss-journal. The vocabulary, the
+ * parser, and the derivations live in lib/miss-journal.ts; this
+ * seam owns owner derivation, persistence, and the projections.
  *
- * PRIVACY ABSOLUTE (ruling 5) is structural here, not promised:
- *  - The only reader is the owner's own session. There is no
- *    public projection (no second audience exists to protect the
- *    data FROM — there is no second audience at all), no admin
- *    face, no triage, no support view, no owner-comp read.
- *  - No module in the tutor, corpus, cohort, analytics, or
- *    grading families imports this seam (the §3.4 fence: journal
- *    content never enters the tutor's corpus inputs, so the
- *    configFingerprint stays byte-identical with entries
- *    standing — QA proves it by grep + fingerprint).
- *  - The pattern view's counts are computed on read from the
- *    owner's own rows (lib/miss-journal.ts) and never stored,
- *    logged, or shipped.
+ * PRIVACY ABSOLUTE (ruling 5) is enforced here, mechanically:
+ *  - Every verb is keyed by the session user's id, derived by the
+ *    route from the access seam — a request body can never name
+ *    an owner (the parser in lib/miss-journal.ts builds its record
+ *    from an allowlist that has no owner field).
+ *  - The store's only read is one owner's rows (the dev store has
+ *    deliberately no all-owners list verb); the Supabase read is
+ *    filtered by owner_id the same way.
+ *  - ownerId is PROJECTED OFF every entry before it leaves this
+ *    seam: the field exists on the stored record so the seam can
+ *    filter by it, and it is never rendered, never returned.
+ *  - Nothing here logs entry text — failure logs carry the user
+ *    id and the error message only (the career seam's discipline).
+ *  - Journal content never enters the tutor corpus: no verb in
+ *    this seam writes anywhere but the journal's own store.
  *
- * Production: public.miss_journal_entries (migration 0065),
- * service role only (RLS enabled, no policies — the 0063
- * posture). Dev: the file store's missJournalEntries collection.
- *
- * THE APPLICATION OF 0065 IS OWED. The migration stands
- * STAGED-NOT-APPLIED (it applies at the Launch Sitting with the
- * staged set), so in a production-shaped environment the table
- * does not exist yet and every store call fails. THE FAIL-SAFE
- * POSTURE, by surface:
- *  - CREATES refuse honestly: the create answers 503 — "the
- *    journal isn't open yet; nothing was recorded." Never a
- *    fake success, never a silent drop.
- *  - READS report the store unavailable: the journal face
- *    renders its honest unavailable state rather than an
- *    empty-journal impostor (an empty journal and a missing
- *    store are different facts, and the face says which).
- *  - ACTS on an entry (retry · delete) answer 503 likewise.
- *
- * THE CAP, TWICE (§4 of the spec): this seam counts the owner's
- * standing entries for the session before inserting and refuses
- * at the cap with the standing count; migration 0065's BEFORE
- * INSERT trigger enforces the same count at the database (a
- * trigger refusal surfaces here as an insert error, re-counted
- * and answered as the same cap refusal); the dev store's insert
- * helper performs the count in-process. Deleting an entry frees
- * its slot — the cap counts standing entries.
- *
- * ACCOUNT DELETION PURGES the journal whole (both backends,
- * every row, no anonymized retention — lib/account.server.ts;
- * the report carries a count only).
+ * Backends, the house pattern (career.server.ts):
+ *  - Dev (Supabase not configured): the JSON file store
+ *    (lib/store.server.ts) — its insert performs the session-cap
+ *    count check in-process, the twin of migration 0065's BEFORE
+ *    INSERT trigger; a capped insert returns null and writes
+ *    nothing.
+ *  - Production: public.miss_journal_entries (migration 0065),
+ *    service role; rows keyed by owner_id text (the account
+ *    purge's attested surface). MIGRATION 0065 IS NOT IN THIS
+ *    TREE — until it applies, every production call fails soft:
+ *    reads and writes report UNAVAILABLE, so the routes answer
+ *    503 and the faces show their honest not-open state. Nothing
+ *    here throws into a route, and no failure is ever dressed as
+ *    an empty journal or a landed save.
  */
 
-const TABLE = "miss_journal_entries";
+export type MissJournalRead =
+  | { ok: true; entries: Array<Omit<MissJournalEntry, "ownerId">> }
+  | { ok: false };
 
-/* The session ---------------------------------------------------------------- */
+export type MissJournalCreate =
+  | { ok: true; entry: Omit<MissJournalEntry, "ownerId"> }
+  | { ok: false; reason: "capped" | "unavailable" };
 
-/** The journal's session gate: any signed-in member (the journal
- *  is open to every signed-in account, free included — P2's loop
- *  is the free loop too, and no ruling tiers this feature).
- *  Fails closed: any resolution error answers null. */
-export async function missJournalUser(): Promise<SessionUser | null> {
-  try {
-    const access = await getServerAccess();
-    return access.user ?? null;
-  } catch {
+export type MissJournalEntryAct =
+  | { ok: true; entry: Omit<MissJournalEntry, "ownerId"> }
+  | { ok: false; reason: "missing" | "unavailable" };
+
+export type MissJournalDelete =
+  | { ok: true; removed: boolean }
+  | { ok: false };
+
+function project(entry: MissJournalEntry): Omit<MissJournalEntry, "ownerId"> {
+  const { ownerId, ...rest } = entry;
+  void ownerId; // the field is the seam's filter key — projected off, never returned
+  return rest;
+}
+
+function noAdmin(what: string): void {
+  console.error(`[miss-journal] SUPABASE_SERVICE_ROLE_KEY unset — ${what} unavailable.`);
+}
+
+/* The row shape the seam reads back from migration 0065's table:
+ * the stored record's fields, snake_cased, with the two composite
+ * fields (item_ref, retry) as jsonb. A row that does not carry the
+ * full shape is not served — the seam drops it rather than dress a
+ * partial row as a journal entry. */
+function rowToEntry(row: Record<string, unknown>): MissJournalEntry | null {
+  const itemRef = row.item_ref as MissJournalEntry["itemRef"] | null;
+  const retry = row.retry as MissJournalEntry["retry"] | null;
+  if (
+    typeof row.id !== "string" ||
+    typeof row.owner_id !== "string" ||
+    typeof row.session_id !== "string" ||
+    typeof row.cert !== "string" ||
+    typeof row.mode !== "string" ||
+    typeof row.thought !== "string" ||
+    typeof row.cause_id !== "string" ||
+    typeof row.cause_label !== "string" ||
+    typeof row.fix !== "string" ||
+    typeof row.created_at !== "string" ||
+    !itemRef ||
+    typeof itemRef !== "object" ||
+    !retry ||
+    typeof retry !== "object" ||
+    typeof retry.dueAt !== "string" ||
+    !Array.isArray(retry.history)
+  ) {
     return null;
   }
-}
-
-/* Supabase row mapping --------------------------------------------------------- */
-
-interface EntryRow {
-  id: string;
-  owner_id: string;
-  session_id: string;
-  cert: string;
-  mode: string;
-  item_ref: MissJournalEntry["itemRef"];
-  thought: string;
-  cause_id: string;
-  cause_label: string;
-  pair_a: string | null;
-  pair_b: string | null;
-  fix: string;
-  retry_history: MissJournalRetryOutcome[] | null;
-  created_at: string;
-}
-
-/** The one normalization every read passes through: the retry
- *  due moment is DERIVED from createdAt + history by the
- *  vocabulary's single rule — never trusted from storage — so
- *  both backends read identically. */
-function normalizeEntry(e: MissJournalEntry): MissJournalEntry {
-  const history = Array.isArray(e.retry?.history) ? e.retry.history : [];
   return {
-    ...e,
-    retry: { history, dueAt: missJournalRetryDueAt(e.createdAt, history) },
+    id: row.id,
+    ownerId: row.owner_id,
+    sessionId: row.session_id,
+    cert: row.cert as MissJournalEntry["cert"],
+    mode: row.mode as MissJournalEntry["mode"],
+    itemRef,
+    thought: row.thought,
+    causeId: row.cause_id as MissJournalEntry["causeId"],
+    causeLabel: row.cause_label,
+    pairA: typeof row.pair_a === "string" ? row.pair_a : null,
+    pairB: typeof row.pair_b === "string" ? row.pair_b : null,
+    fix: row.fix,
+    createdAt: row.created_at,
+    retry,
   };
 }
 
-function rowToRecord(r: EntryRow): MissJournalEntry {
-  return normalizeEntry({
-    id: r.id,
-    ownerId: r.owner_id,
-    sessionId: r.session_id,
-    cert: r.cert as MissJournalEntry["cert"],
-    mode: r.mode as MissJournalEntry["mode"],
-    itemRef: r.item_ref,
-    thought: r.thought,
-    causeId: r.cause_id as MissJournalEntry["causeId"],
-    causeLabel: r.cause_label,
-    pairA: r.pair_a,
-    pairB: r.pair_b,
-    fix: r.fix,
-    createdAt: r.created_at,
-    retry: { history: r.retry_history ?? [], dueAt: r.created_at },
-  });
-}
+/* Reads ------------------------------------------------------------------ */
 
-/* Store verbs ------------------------------------------------------------------ */
-
-/** The owner's own entries, oldest first — or NULL when the
- *  production store is unavailable (0065 unapplied / admin
- *  unconfigured). The null is load-bearing: creates treat it as
- *  "refuse honestly," reads as "store unavailable," never as an
- *  empty journal. There is deliberately no all-owners read. */
-export async function loadOwnMissJournalEntries(
-  ownerId: string,
-): Promise<MissJournalEntry[] | null> {
+/** The owner's own entries, oldest first (the store's order).
+ *  { ok: false } is UNAVAILABLE — never an empty journal. */
+export async function listMissJournalEntries(user: SessionUser): Promise<MissJournalRead> {
   try {
     if (!supabaseConfigured()) {
-      const rows = await new DevFileStore().listMissJournalEntries(ownerId);
-      return rows.map(normalizeEntry);
+      const rows = await new DevFileStore().listMissJournalEntries(user.id);
+      return { ok: true, entries: rows.map(project) };
     }
     if (!supabaseAdminConfigured()) {
-      console.error("[miss-journal] SUPABASE_SERVICE_ROLE_KEY unset — journal store unavailable.");
-      return null;
+      noAdmin("journal read");
+      return { ok: false };
     }
     const { data, error } = await supabaseAdmin()
-      .from(TABLE)
+      .from("miss_journal_entries")
       .select("*")
-      .eq("owner_id", ownerId)
+      .eq("owner_id", user.id)
       .order("created_at", { ascending: true });
     if (error) {
-      console.error(`[miss-journal] entry read failed: ${error.message}`);
-      return null;
+      console.error(`[miss-journal] read failed for ${user.id}: ${error.message}`);
+      return { ok: false };
     }
-    return ((data ?? []) as EntryRow[]).map(rowToRecord);
+    const entries: MissJournalEntry[] = [];
+    for (const row of (data ?? []) as Array<Record<string, unknown>>) {
+      const entry = rowToEntry(row);
+      if (entry) entries.push(entry);
+    }
+    return { ok: true, entries: entries.map(project) };
   } catch (e) {
-    console.error(`[miss-journal] entry read failed: ${e instanceof Error ? e.message : String(e)}`);
-    return null;
+    console.error(
+      `[miss-journal] read failed for ${user.id}: ${e instanceof Error ? e.message : String(e)}`,
+    );
+    return { ok: false };
   }
 }
 
-function standingFor(
-  entries: MissJournalEntry[],
-  sessionId: string,
-): number {
-  return entries.filter((e) => e.sessionId === sessionId).length;
-}
+/* Create ----------------------------------------------------------------- */
 
-/* Create ----------------------------------------------------------------------- */
-
-export type CreateMissJournalResult =
-  | { kind: "created"; entry: MissJournalEntry }
-  | { kind: "capped"; standing: number }
-  | { kind: "unavailable" };
-
+/** File one entry for the owner. The session cap is a HARD RULE:
+ *  at the cap the answer is "capped" and NOTHING is written (the
+ *  dev store enforces it in its insert; the production path counts
+ *  first and 0065's trigger is the backstop of record). */
 export async function createMissJournalEntry(
-  ownerId: string,
+  user: SessionUser,
   parsed: ParsedMissJournalEntry,
-): Promise<CreateMissJournalResult> {
-  const existing = await loadOwnMissJournalEntries(ownerId);
-  if (existing === null) return { kind: "unavailable" };
-  const standing = standingFor(existing, parsed.sessionId);
-  if (standing >= MISS_JOURNAL_SESSION_CAP) return { kind: "capped", standing };
-
-  const base: Omit<MissJournalEntry, "id" | "createdAt"> = {
-    ownerId,
-    sessionId: parsed.sessionId,
-    cert: parsed.cert,
-    mode: parsed.mode,
-    itemRef: parsed.itemRef,
-    thought: parsed.thought,
-    causeId: parsed.causeId,
-    causeLabel: missCauseLabel(parsed.causeId),
-    pairA: parsed.pairA,
-    pairB: parsed.pairB,
-    fix: parsed.fix,
-    retry: { history: [], dueAt: new Date(Date.now()).toISOString() },
-  };
-
+): Promise<MissJournalCreate> {
+  const causeLabel = missCauseLabel(parsed.causeId);
   try {
     if (!supabaseConfigured()) {
-      const record = await new DevFileStore().insertMissJournalEntry(base);
-      if (record === null) {
-        // The dev helper's in-process cap check refused — the
-        // standing count is the honest refusal's payload.
-        const now = await loadOwnMissJournalEntries(ownerId);
-        return { kind: "capped", standing: now ? standingFor(now, parsed.sessionId) : standing };
-      }
-      return { kind: "created", entry: normalizeEntry(record) };
+      const record = await new DevFileStore().insertMissJournalEntry({
+        ownerId: user.id,
+        sessionId: parsed.sessionId,
+        cert: parsed.cert,
+        mode: parsed.mode,
+        itemRef: parsed.itemRef,
+        thought: parsed.thought,
+        causeId: parsed.causeId,
+        causeLabel,
+        pairA: parsed.pairA,
+        pairB: parsed.pairB,
+        fix: parsed.fix,
+        // The store stamps createdAt and derives dueAt from the
+        // (empty) history via missJournalRetryDueAt.
+        retry: { history: [], dueAt: "" },
+      });
+      if (!record) return { ok: false, reason: "capped" };
+      return { ok: true, entry: project(record) };
     }
-    if (!supabaseAdminConfigured()) return { kind: "unavailable" };
-    const { data, error } = await supabaseAdmin()
-      .from(TABLE)
+    if (!supabaseAdminConfigured()) {
+      noAdmin("journal create");
+      return { ok: false, reason: "unavailable" };
+    }
+    const admin = supabaseAdmin();
+    const standing = await admin
+      .from("miss_journal_entries")
+      .select("id", { count: "exact", head: true })
+      .eq("owner_id", user.id)
+      .eq("session_id", parsed.sessionId);
+    if (standing.error) {
+      console.error(`[miss-journal] cap count failed for ${user.id}: ${standing.error.message}`);
+      return { ok: false, reason: "unavailable" };
+    }
+    if ((standing.count ?? 0) >= MISS_JOURNAL_SESSION_CAP) {
+      return { ok: false, reason: "capped" };
+    }
+    const createdAt = new Date().toISOString();
+    const { data, error } = await admin
+      .from("miss_journal_entries")
       .insert({
-        id: newId("mjr"),
-        owner_id: base.ownerId,
-        session_id: base.sessionId,
-        cert: base.cert,
-        mode: base.mode,
-        item_ref: base.itemRef,
-        thought: base.thought,
-        cause_id: base.causeId,
-        cause_label: base.causeLabel,
-        pair_a: base.pairA,
-        pair_b: base.pairB,
-        fix: base.fix,
-        retry_history: [],
+        owner_id: user.id,
+        session_id: parsed.sessionId,
+        cert: parsed.cert,
+        mode: parsed.mode,
+        item_ref: parsed.itemRef,
+        thought: parsed.thought,
+        cause_id: parsed.causeId,
+        cause_label: causeLabel,
+        pair_a: parsed.pairA,
+        pair_b: parsed.pairB,
+        fix: parsed.fix,
+        created_at: createdAt,
+        retry: { history: [], dueAt: missJournalRetryDueAt(createdAt, []) },
       })
       .select("*")
       .single();
     if (error) {
-      // 0065's trigger refusing the insert (check_violation,
-      // 23514) is the cap speaking through the database — recount
-      // and answer the cap refusal; any other failure is the
-      // store's honest unavailability.
-      const now = await loadOwnMissJournalEntries(ownerId);
-      if (now !== null && standingFor(now, parsed.sessionId) >= MISS_JOURNAL_SESSION_CAP) {
-        return { kind: "capped", standing: standingFor(now, parsed.sessionId) };
-      }
-      console.error(`[miss-journal] entry insert failed: ${error.message}`);
-      return { kind: "unavailable" };
+      console.error(`[miss-journal] create failed for ${user.id}: ${error.message}`);
+      return { ok: false, reason: "unavailable" };
     }
-    return { kind: "created", entry: rowToRecord(data as EntryRow) };
+    const entry = rowToEntry(data as Record<string, unknown>);
+    if (!entry) return { ok: false, reason: "unavailable" };
+    return { ok: true, entry: project(entry) };
   } catch (e) {
-    console.error(`[miss-journal] entry insert failed: ${e instanceof Error ? e.message : String(e)}`);
-    return { kind: "unavailable" };
+    console.error(
+      `[miss-journal] create failed for ${user.id}: ${e instanceof Error ? e.message : String(e)}`,
+    );
+    return { ok: false, reason: "unavailable" };
   }
 }
 
-/* Entry acts --------------------------------------------------------------------- */
+/* Entry acts --------------------------------------------------------------- */
 
-export type EntryActResult = "ok" | "not-found" | "unavailable";
-
-/** Append one retry outcome to one of the owner's own entries.
- *  The outcome is the member's own mark (held / still shaky)
- *  after a self-check — it never writes an attempt, never
- *  touches a score, and never enters any corpus. */
-export async function appendMissJournalRetry(
-  ownerId: string,
-  entryId: string,
-  held: boolean,
-): Promise<{ result: EntryActResult; entry: MissJournalEntry | null }> {
-  const entries = await loadOwnMissJournalEntries(ownerId);
-  if (entries === null) return { result: "unavailable", entry: null };
-  const entry = entries.find((e) => e.id === entryId);
-  if (!entry) return { result: "not-found", entry: null };
-  const history: MissJournalRetryOutcome[] = [
-    ...entry.retry.history,
-    { at: new Date().toISOString(), held },
-  ];
-  const retry = {
-    history,
-    dueAt: missJournalRetryDueAt(entry.createdAt, history),
-  };
+/** Remove one of the owner's own entries. A foreign or unknown id
+ *  removes nothing ({ ok: true, removed: false }) — the route
+ *  answers 404; the seam never confirms another owner's row exists. */
+export async function deleteMissJournalEntry(
+  user: SessionUser,
+  id: string,
+): Promise<MissJournalDelete> {
   try {
     if (!supabaseConfigured()) {
-      const updated = await new DevFileStore().updateMissJournalEntry(entryId, { retry });
-      if (!updated) return { result: "not-found", entry: null };
-      return { result: "ok", entry: normalizeEntry(updated) };
+      const removed = await new DevFileStore().deleteMissJournalEntry(id, user.id);
+      return { ok: true, removed };
     }
-    if (!supabaseAdminConfigured()) return { result: "unavailable", entry: null };
+    if (!supabaseAdminConfigured()) {
+      noAdmin("journal delete");
+      return { ok: false };
+    }
     const { data, error } = await supabaseAdmin()
-      .from(TABLE)
-      .update({ retry_history: history })
-      .eq("id", entryId)
-      .eq("owner_id", ownerId)
+      .from("miss_journal_entries")
+      .delete()
+      .eq("id", id)
+      .eq("owner_id", user.id)
+      .select("id");
+    if (error) {
+      console.error(`[miss-journal] delete failed for ${user.id}: ${error.message}`);
+      return { ok: false };
+    }
+    return { ok: true, removed: (data ?? []).length > 0 };
+  } catch (e) {
+    console.error(
+      `[miss-journal] delete failed for ${user.id}: ${e instanceof Error ? e.message : String(e)}`,
+    );
+    return { ok: false };
+  }
+}
+
+/** Append the member's own retry outcome (held / still shaky) to
+ *  one of their entries and re-derive its due moment by the single
+ *  rule in lib/miss-journal.ts. Append-only: history is never
+ *  rewritten, only extended. */
+export async function appendMissJournalRetry(
+  user: SessionUser,
+  id: string,
+  held: boolean,
+): Promise<MissJournalEntryAct> {
+  try {
+    if (!supabaseConfigured()) {
+      const store = new DevFileStore();
+      const mine = await store.listMissJournalEntries(user.id);
+      const entry = mine.find((e) => e.id === id);
+      if (!entry) return { ok: false, reason: "missing" };
+      const history = [...entry.retry.history, { at: new Date().toISOString(), held }];
+      const updated = await store.updateMissJournalEntry(id, {
+        retry: { history, dueAt: missJournalRetryDueAt(entry.createdAt, history) },
+      });
+      if (!updated) return { ok: false, reason: "missing" };
+      return { ok: true, entry: project(updated) };
+    }
+    if (!supabaseAdminConfigured()) {
+      noAdmin("journal retry");
+      return { ok: false, reason: "unavailable" };
+    }
+    const admin = supabaseAdmin();
+    const { data: rows, error: readError } = await admin
+      .from("miss_journal_entries")
+      .select("*")
+      .eq("id", id)
+      .eq("owner_id", user.id);
+    if (readError) {
+      console.error(`[miss-journal] retry read failed for ${user.id}: ${readError.message}`);
+      return { ok: false, reason: "unavailable" };
+    }
+    const entry = rows && rows.length > 0 ? rowToEntry(rows[0] as Record<string, unknown>) : null;
+    if (!entry) return { ok: false, reason: "missing" };
+    const history = [...entry.retry.history, { at: new Date().toISOString(), held }];
+    const retry = { history, dueAt: missJournalRetryDueAt(entry.createdAt, history) };
+    const { data, error } = await admin
+      .from("miss_journal_entries")
+      .update({ retry })
+      .eq("id", id)
+      .eq("owner_id", user.id)
       .select("*")
       .single();
     if (error) {
-      console.error(`[miss-journal] retry append failed: ${error.message}`);
-      return { result: "unavailable", entry: null };
+      console.error(`[miss-journal] retry failed for ${user.id}: ${error.message}`);
+      return { ok: false, reason: "unavailable" };
     }
-    return { result: "ok", entry: rowToRecord(data as EntryRow) };
+    const updated = rowToEntry(data as Record<string, unknown>);
+    if (!updated) return { ok: false, reason: "unavailable" };
+    return { ok: true, entry: project(updated) };
   } catch (e) {
-    console.error(`[miss-journal] retry append failed: ${e instanceof Error ? e.message : String(e)}`);
-    return { result: "unavailable", entry: null };
-  }
-}
-
-/** Delete one of the owner's own entries. A foreign or unknown
- *  id answers not-found — existence is never leaked across
- *  owners. Deleting frees the entry's cap slot. */
-export async function deleteMissJournalEntry(
-  ownerId: string,
-  entryId: string,
-): Promise<EntryActResult> {
-  const entries = await loadOwnMissJournalEntries(ownerId);
-  if (entries === null) return "unavailable";
-  if (!entries.some((e) => e.id === entryId)) return "not-found";
-  try {
-    if (!supabaseConfigured()) {
-      return (await new DevFileStore().deleteMissJournalEntry(entryId, ownerId))
-        ? "ok"
-        : "not-found";
-    }
-    if (!supabaseAdminConfigured()) return "unavailable";
-    const { error } = await supabaseAdmin()
-      .from(TABLE)
-      .delete()
-      .eq("id", entryId)
-      .eq("owner_id", ownerId);
-    if (error) {
-      console.error(`[miss-journal] entry delete failed: ${error.message}`);
-      return "unavailable";
-    }
-    return "ok";
-  } catch (e) {
-    console.error(`[miss-journal] entry delete failed: ${e instanceof Error ? e.message : String(e)}`);
-    return "unavailable";
-  }
-}
-
-/** The member's delete-all: every entry they hold, erased at
- *  once, no retention copy. Returns the count erased, or null
- *  when the store is unavailable. */
-export async function deleteAllMissJournalEntries(
-  ownerId: string,
-): Promise<number | null> {
-  try {
-    if (!supabaseConfigured()) {
-      return await new DevFileStore().deleteAllMissJournalEntries(ownerId);
-    }
-    if (!supabaseAdminConfigured()) return null;
-    const { data, error } = await supabaseAdmin()
-      .from(TABLE)
-      .delete()
-      .eq("owner_id", ownerId)
-      .select("id");
-    if (error) {
-      console.error(`[miss-journal] delete-all failed: ${error.message}`);
-      return null;
-    }
-    return (data ?? []).length;
-  } catch (e) {
-    console.error(`[miss-journal] delete-all failed: ${e instanceof Error ? e.message : String(e)}`);
-    return null;
+    console.error(
+      `[miss-journal] retry failed for ${user.id}: ${e instanceof Error ? e.message : String(e)}`,
+    );
+    return { ok: false, reason: "unavailable" };
   }
 }

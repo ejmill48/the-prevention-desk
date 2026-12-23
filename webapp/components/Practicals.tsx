@@ -203,11 +203,8 @@ export default function Practicals({ cert }: { cert: CertSlug }) {
 
 /**
  * Next on Your Pathway — the rung after this desk, per Eric's mapping
- * (Oct 17, 2026). HazMat mentions name the HazMat Package where they
- * name the Desk's prep and carry the package caveat of record —
- * Technician joins the package when its packet seats — per PLI's
- * Claims Annex grade A4 (Nov 11, 2026); the struck "in build"
- * statement stands nowhere in this file's rendered copy.
+ * (Oct 17, 2026). HazMat mentions link to the in-development HazMat
+ * desks and say so where they name the Desk's prep.
  */
 export function PathwayNext({ cert }: { cert: CertSlug }) {
   return (
@@ -217,8 +214,8 @@ export function PathwayNext({ cert }: { cert: CertSlug }) {
         <p className="lede" style={{ maxWidth: 680 }}>
           Next rung: <Link href="/cert/ff2">Firefighter II</Link> — the step up to senior
           firefighter. The recruit stack around this desk also includes{" "}
-          <Link href="/cert/hazmat-awareness">HazMat Awareness</Link> (packets in the HazMat Package — Technician joins the package when its packet seats),{" "}
-          <Link href="/cert/hazmat-operations">HazMat Operations</Link> (packets in the HazMat Package — Technician joins the package when its packet seats),
+          <Link href="/cert/hazmat-awareness">HazMat Awareness</Link> (paid packets in build),{" "}
+          <Link href="/cert/hazmat-operations">HazMat Operations</Link> (paid packets in build),
           and <Link href="/cert/emt">NREMT EMT</Link> — the credentials academies and
           departments expect together. The next step has a price on it: the Firefighter II
           sample is free, its Study Guide is $59, its Exam System is $99 — start with
@@ -229,12 +226,12 @@ export function PathwayNext({ cert }: { cert: CertSlug }) {
         <p className="lede" style={{ maxWidth: 680 }}>
           Next rung on the operations ladder:{" "}
           <Link href="/cert/driver-operator">Driver/Operator</Link> — the NFPA 1010
-          apparatus credential (written bank banked at the Desk). With Firefighter II in hand,
+          apparatus credential (written bank in build at the Desk). With Firefighter II in hand,
           the inspector ladder also opens at{" "}
           <Link href="/cert/fi1">ICC Fire Inspector I</Link> — the prevention path. And if
           the stack isn&apos;t complete yet:{" "}
-          <Link href="/cert/hazmat-awareness">HazMat Awareness</Link> (packets in the HazMat Package — Technician joins the package when its packet seats),{" "}
-          <Link href="/cert/hazmat-operations">HazMat Operations</Link> (packets in the HazMat Package — Technician joins the package when its packet seats),
+          <Link href="/cert/hazmat-awareness">HazMat Awareness</Link> (paid packets in build),{" "}
+          <Link href="/cert/hazmat-operations">HazMat Operations</Link> (paid packets in build),
           and <Link href="/cert/emt">NREMT EMT</Link> fill it out. The FI-I sample is
           free and its Guide is $59 — start with one packet.
         </p>
@@ -244,8 +241,8 @@ export function PathwayNext({ cert }: { cert: CertSlug }) {
           Headed for prevention? The next rung is{" "}
           <Link href="/cert/fi1">ICC Fire Inspector I</Link>. On the firefighter path, the
           HazMat rungs come next: <Link href="/cert/hazmat-awareness">HazMat Awareness</Link>{" "}
-          (packets in the HazMat Package — Technician joins the package when its packet seats) and{" "}
-          <Link href="/cert/hazmat-operations">HazMat Operations</Link> (packets in the HazMat Package — Technician joins the package when its packet seats).
+          (paid packets in build) and{" "}
+          <Link href="/cert/hazmat-operations">HazMat Operations</Link> (paid packets in build).
           The FI-I sample is free; its Guide is $59.
         </p>
       )}

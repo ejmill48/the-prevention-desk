@@ -5,10 +5,8 @@ import { Suspense } from "react";
 import { getServerAccess } from "@/lib/entitlements.server";
 import { EntitlementsDegradedGate } from "@/components/EntitlementsDegradedNotice";
 import { publicScenario } from "@/lib/inspection";
-import { publicScene } from "@/lib/inspection-scenes";
-import { scenarioById, sceneById } from "@/lib/inspection.server";
+import { scenarioById } from "@/lib/inspection.server";
 import InspectionRunner from "@/components/InspectionRunner";
-import InspectionSceneRunner from "@/components/InspectionSceneRunner";
 import type { Metadata } from "next";
 
 /* Member/utility surface — noindex by class (SEO census, Oct 23, 2026). */
@@ -44,13 +42,7 @@ async function InspectionGate({ params }: { params: Promise<{ scenario: string }
   await connection();
   const { scenario: scenarioId } = await params;
   const scenario = scenarioById(scenarioId);
-  if (!scenario) {
-    /* Not a citation scenario — the scene reads (Kling inspection
-       seatings, Nov 13, 2026) resolve in their own registry. */
-    const scene = sceneById(scenarioId);
-    if (!scene) notFound();
-    return <SceneGate sceneId={scene.id} />;
-  }
+  if (!scenario) notFound();
   const access = await getServerAccess();
 
   if (!access.user) {
@@ -94,60 +86,4 @@ async function InspectionGate({ params }: { params: Promise<{ scenario: string }
   }
 
   return <InspectionRunner scenario={publicScenario(scenario)} />;
-}
-
-/**
- * The scene-read gate (Kling inspection seatings, Nov 13, 2026) —
- * the citation gate's discipline, verbatim: the tier is checked on
- * the server here and again at /api/inspection-grade. The page
- * hands the client the KEYLESS projection (publicScene) — the
- * scene document, and its key, never leave the server.
- */
-async function SceneGate({ sceneId }: { sceneId: string }) {
-  const scene = sceneById(sceneId);
-  if (!scene) notFound();
-  const access = await getServerAccess();
-
-  if (!access.user) {
-    return (
-      <>
-        <p className="qotd-domain">Walk the Inspection · {scene.title}</p>
-        <h1 style={{ fontSize: "2.2rem", margin: "8px 0 10px" }}>{scene.title}</h1>
-        <p className="lede">{scene.intro}</p>
-        <div className="locknote">
-          🔒 The scene reads ride the <strong>PLUS / packet-owner</strong> tier — checked on the
-          server. Membership is free; join or log in, and PLUS or an inspector packet opens the
-          room.{" "}
-          <Link className="btn" href="/signup">
-            Join free
-          </Link>{" "}
-          <Link className="btn alt" href="/login">
-            Log in
-          </Link>
-        </div>
-      </>
-    );
-  }
-
-  if (!access.canInspection(scene.accessTier)) {
-    return (
-      <>
-        <p className="qotd-domain">Walk the Inspection · {scene.title}</p>
-        <h1 style={{ fontSize: "2.2rem", margin: "8px 0 10px" }}>{scene.title}</h1>
-        <p className="lede">{scene.intro}</p>
-        <div className="locknote">
-          🔒 This scene is <strong>PLUS / packet-owner</strong> content, checked on the server.
-          Scenario 1 stays free to every member.{" "}
-          <Link className="btn" href="/products">
-            See PLUS + packets
-          </Link>{" "}
-          <Link className="btn alt" href="/inspection">
-            Back to the door
-          </Link>
-        </div>
-      </>
-    );
-  }
-
-  return <InspectionSceneRunner scene={publicScene(scene)} />;
 }

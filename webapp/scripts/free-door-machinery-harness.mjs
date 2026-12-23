@@ -143,9 +143,9 @@ check("B12 suppressed neighbour's run count appears nowhere as its runs value",
 // B5 — state ready when every domain publishes.
 const rowsAll = [
   ...rowsA10,
-  ...Array.from({ length: 10 }, () => run("b", 30, 5)),
-  ...Array.from({ length: 10 }, () => run("c", 30, 5)),
-  ...Array.from({ length: 10 }, () => run("d", 30, 5)),
+  ...Array.from({ length: 10 }, (_, i) => run("b", 30, 5)),
+  ...Array.from({ length: 10 }, (_, i) => run("c", 30, 5)),
+  ...Array.from({ length: 10 }, (_, i) => run("d", 30, 5)),
 ];
 const repAll = B.aggregateBenchmark(rowsAll, DOMAINS, domainOf);
 check("B13 all domains ≥ floor → state ready, none suppressed", repAll.state === "ready" && repAll.cells.every((c) => !c.suppressed));

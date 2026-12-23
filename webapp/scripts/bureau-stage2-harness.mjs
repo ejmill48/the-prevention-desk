@@ -195,6 +195,7 @@ check("v3 consent set excludes v2 members", B.v3ConsentedMemberIds([consentV3, {
 
 /* F — shape census */
 suite("F shape census");
+const banned = /sign|evaluat|verdict|credit|complian|assign(?!mentRef|ment completion)/i;
 check("section completion carries state only (no payload keys)",
   Object.keys(sc).every((k) => ["memberUserId", "planLabel", "sectionRef", "itemRef", "done"].includes(k)));
 check("assignment completion keys are assignment-scoped only",

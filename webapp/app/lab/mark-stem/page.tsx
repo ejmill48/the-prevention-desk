@@ -49,8 +49,23 @@ export default function MarkStemPage() {
       <section>
         <p className="qotd-domain">Training Lab · Mark the Stem</p>
         <h1 style={{ fontSize: "2.2rem", margin: "8px 0 10px" }}>✎️ Mark the Stem</h1>
+        <p className="lede" style={{ maxWidth: 720 }}>
+          Most missed questions are missed twice: once in the reading, once in the
+          knowledge — and ordinary practice never tells you which. Mark the Stem
+          separates them: the answers stay covered until you mark what in the
+          question decides it, then the autopsy tells you which miss it was.
+        </p>
         <p style={{ maxWidth: 720, color: "var(--slate)" }}>
-          <strong>Still completing — opens when its authored sets load.</strong>
+          Mark the Stem stands in the Lab room as the Desk&apos;s cross-track
+          reading lab — it belongs to no single pathway, so it sharpens every
+          one of them.
+        </p>
+        <p style={{ maxWidth: 720, color: "var(--slate)" }}>
+          <strong>Still completing — in accuracy review.</strong> The game is
+          built and its first sets are written; they sit with the Desk&apos;s
+          accuracy review, because the Desk prints nothing it hasn&apos;t
+          passed. This route opens as the playable game the day the pass
+          lands — until then this face, not a play button, is its honest state.
         </p>
         <DoorRow
           label="From here"

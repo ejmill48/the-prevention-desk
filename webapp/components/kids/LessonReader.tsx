@@ -11,7 +11,6 @@ import {
   LESSON5_BAND_A_PRECURSOR,
 } from "@/lib/kids-bands";
 import { useKidsBand } from "@/components/kids/useKidsBand";
-import KidsDoor from "@/components/kids/KidsDoor";
 
 /**
  * Lesson reader — Fire Safety Academy (prompt Phase 8; Tranche 3).
@@ -228,7 +227,8 @@ export default function LessonReader({ lesson }: { lesson: KidsLesson }) {
         </div>
       </div>
 
-      <KidsDoor className="kids-grownups" ariaLabel="For grown-ups: about this draft lesson" title="For grown-ups">
+      <section className="kids-grownups" aria-label="For grown-ups: about this draft lesson">
+        <h2>For grown-ups</h2>
         <p>
           <b>Objectives:</b> {lesson.objectives}
         </p>
@@ -241,7 +241,7 @@ export default function LessonReader({ lesson }: { lesson: KidsLesson }) {
           is claimed. Marking a lesson finished stores only the lesson&apos;s
           name in this browser, on this device.
         </p>
-      </KidsDoor>
+      </section>
     </div>
   );
 }

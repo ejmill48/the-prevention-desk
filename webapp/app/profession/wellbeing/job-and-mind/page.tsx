@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import WellbeingTabs from "@/components/WellbeingTabs";
-import WellbeingDoorSync from "@/components/WellbeingDoorSync";
 
 /**
  * W3 — The Job and Your Mind (Stage 1 test build, D-5, Oct 22, 2026).
@@ -36,7 +35,7 @@ export const metadata: Metadata = {
 };
 
 const FRAMING =
-  "This corner is support and resources, gathered for first responders and the people who love them. It isn’t therapy, diagnosis, or medical advice, and it doesn’t replace any of them. In crisis, call or text 988 (Suicide & Crisis Lifeline, US) — free, confidential, 24/7. You can also text HOME to 741741 (Crisis Text Line).";
+  "This corner is support and resources, gathered for first responders and the people who love them. It isn’t therapy, diagnosis, or medical advice, and it doesn’t replace any of them. If you are in crisis, call or text 988 (Suicide & Crisis Lifeline, US) or text HOME to 741741 (Crisis Text Line) — free, confidential, 24/7.";
 
 export default function JobAndMindPage() {
   return (
@@ -49,7 +48,6 @@ export default function JobAndMindPage() {
         </p>
       </nav>
       <WellbeingTabs />
-      <WellbeingDoorSync />
       <section>
         <h1 style={{ fontSize: "2.6rem", marginBottom: 10 }}>🧠 The Job and Your Mind</h1>
         <p className="lede">
@@ -64,15 +62,9 @@ export default function JobAndMindPage() {
         </p>
       </section>
 
-      <section style={{ paddingTop: 0 }}>
-        <details id="cumulative" className="roomdoor wbdoor" name="wb-job-and-mind">
-          <summary>
-            <h2 style={{ margin: 0 }}>It&apos;s the pile, not just the call</h2>
-            <span className="roomdoor-chevron" aria-hidden="true">
-              ↓
-            </span>
-          </summary>
-          <div className="roomdoor-body">
+      <section style={{ paddingTop: 0 }} id="cumulative">
+        <article className="card">
+          <h2>It&apos;s the pile, not just the call</h2>
           <p>
             When people picture the hard part of this job, they picture a single terrible
             call. Those exist. But the fire service&apos;s own organizations describe the
@@ -93,19 +85,12 @@ export default function JobAndMindPage() {
             repeated and cumulative, and the response the field has built for it is
             systems, not willpower.
           </p>
-          </div>
-        </details>
+        </article>
       </section>
 
-      <section style={{ paddingTop: 0 }}>
-        <details id="sleep" className="roomdoor wbdoor" name="wb-job-and-mind">
-          <summary>
-            <h2 style={{ margin: 0 }}>Sleep and shift work</h2>
-            <span className="roomdoor-chevron" aria-hidden="true">
-              ↓
-            </span>
-          </summary>
-          <div className="roomdoor-body">
+      <section style={{ paddingTop: 0 }} id="sleep">
+        <article className="card">
+          <h2>Sleep and shift work</h2>
           <p>
             Many departments work 24-hour shifts, with overtime and callbacks on top; EMS
             and dispatch schedules carry their own versions of the same problem. However
@@ -127,19 +112,12 @@ export default function JobAndMindPage() {
             for the doors on the Support Systems page and, where you choose, a medical
             professional of your own.
           </p>
-          </div>
-        </details>
+        </article>
       </section>
 
-      <section style={{ paddingTop: 0 }}>
-        <details id="noticing" className="roomdoor wbdoor" name="wb-job-and-mind">
-          <summary>
-            <h2 style={{ margin: 0 }}>The changes people notice</h2>
-            <span className="roomdoor-chevron" aria-hidden="true">
-              ↓
-            </span>
-          </summary>
-          <div className="roomdoor-body">
+      <section style={{ paddingTop: 0 }} id="noticing">
+        <article className="card">
+          <h2>The changes people notice</h2>
           <p>
             Long before anyone uses a clinical word, people notice changes — in
             themselves, and in each other. In yourself, the ones responders describe are
@@ -162,19 +140,12 @@ export default function JobAndMindPage() {
             </Link>{" "}
             when the change you notice is in someone else.
           </p>
-          </div>
-        </details>
+        </article>
       </section>
 
-      <section style={{ paddingTop: 0 }}>
-        <details id="underuse" className="roomdoor wbdoor" name="wb-job-and-mind">
-          <summary>
-            <h2 style={{ margin: 0 }}>Why responders underuse the support that exists</h2>
-            <span className="roomdoor-chevron" aria-hidden="true">
-              ↓
-            </span>
-          </summary>
-          <div className="roomdoor-body">
+      <section style={{ paddingTop: 0 }} id="underuse">
+        <article className="card">
+          <h2>Why responders underuse the support that exists</h2>
           <p>
             The systems exist, and the people they were built for are famously slow to
             use them. The reasons are documented in the fire service&apos;s own
@@ -199,19 +170,12 @@ export default function JobAndMindPage() {
             help is the documented pattern. It is not a requirement of the profession,
             and nobody&apos;s standard you have to meet.
           </p>
-          </div>
-        </details>
+        </article>
       </section>
 
-      <section style={{ paddingTop: 0 }}>
-        <details id="bridge" className="roomdoor wbdoor" name="wb-job-and-mind">
-          <summary>
-            <h2 style={{ margin: 0 }}>Where noticing leads</h2>
-            <span className="roomdoor-chevron" aria-hidden="true">
-              ↓
-            </span>
-          </summary>
-          <div className="roomdoor-body">
+      <section style={{ paddingTop: 0 }} id="bridge">
+        <article className="card">
+          <h2>Where noticing leads</h2>
           <p>
             The route through this section is short on purpose. Noticing — this page —
             leads to the systems:{" "}
@@ -233,14 +197,13 @@ export default function JobAndMindPage() {
             NVFC Share the Load materials (nvfc.org/help). Each claim on this page is
             stated at the level those organizations publish for members.
           </p>
-          </div>
-        </details>
+        </article>
       </section>
 
       <section style={{ paddingTop: 0 }}>
         <p>
           This corner is support and resources — not therapy, diagnosis, or medical
-          advice. In crisis, call or text <b>988</b> (Suicide &amp; Crisis Lifeline, US) — free, confidential, 24/7. You can also text <b>HOME to 741741</b> (Crisis Text Line).
+          advice. In crisis: call or text <b>988</b>, or text <b>HOME to 741741</b>.
         </p>
       </section>
     </>

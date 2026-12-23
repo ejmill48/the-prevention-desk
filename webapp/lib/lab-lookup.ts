@@ -23,30 +23,8 @@ import { SMOKE_SETS, type SmokeSet } from "./smoke-data";
 import { INTERVIEW_SETS, type InterviewSet } from "./interview-data";
 import { CALL_SETS, type CallSet } from "./call-data";
 import { OCCUPANCY_SETS, type OccupancySet } from "./occupancy-data";
-import { DOOR_SET, DOOR_SETS, type DoorSet } from "./door-data";
-import { DOOR_STAGED_SCENES } from "./door-data-staged";
+import { DOOR_SETS, type DoorSet } from "./door-data";
 import type { ServerAccess } from "./entitlements.server";
-
-/* ── READ THE DOOR — THE LOAD (Nov 12, 2026) ─────────────────────
- * Eric's accuracy pass cleared the authored plate set as staged
- * (passed whole, no scene struck — the 31 starter questions, the
- * Plate 1 key read (Q7) included), and DOOR_SET.scenes now points
- * at the staged file's exports: the load is an import, so the
- * passed bytes never move and never drift. The pointing is
- * assembled HERE, in the serving assembler, for one mechanical
- * reason: the staged scenes key their tool sets from
- * lib/door-data.ts's DOOR_TOOL_SETS at their own module init, so
- * lib/door-data.ts cannot import the staged file without a
- * module cycle that would evaluate the staged scenes before the
- * tool sets exist. This module imports both, in this order —
- * door-data completes, the staged file completes against it, and
- * the assignment below runs before any read — so every serving
- * consumer reads the one assembled DOOR_SET. (The TIC load could
- * point inside lib/tic-data.ts itself: its staged file imports
- * types only.) The set's gate record flipped to passed in
- * lib/door-data.ts with this act, and the route's launch-state
- * entry was deleted in the same act. */
-DOOR_SET.scenes = DOOR_STAGED_SCENES;
 
 export type LabActivity =
   | { kind: "pack"; tier: string; pathway: string; data: LabPack }
@@ -132,10 +110,9 @@ export const LAB_CARDS: LabCard[] = [
    * lib/door-data.ts, PLUS tier + ff1 pathway — labAllowed resolves
    * ff1 PLUS/packet-owner access under the standing tier law, and
    * the module's standalone owners through the door arm below. Its
-   * authored plate set passed the accuracy pass (Nov 12, 2026, the
-   * shared (a)+(c) packet) and stands loaded — see the load note
-   * at this file's head; the card exists from build start
-   * (Presence Law) and the face states its state honestly. */
+   * authored scenes stay empty behind the accuracy gate (the shared
+   * (a)+(c) packet pass); the card exists from build start
+   * (Presence Law) and the face states the gate honestly. */
   ...DOOR_SETS.map((s) => ({ id: s.id, kind: "door", tier: s.tier, pathway: s.pathway, title: s.title, blurb: s.brief, pairline: s.pairline })),
   /* Reading Smoke (the `smoke` kind, blueprint ASSEMBLY 2026-10-31
    * §3/§7 — ruled whole by Eric Oct 31, 2026) rides beside the slices

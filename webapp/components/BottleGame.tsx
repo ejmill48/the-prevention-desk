@@ -213,7 +213,7 @@ export default function BottleGame({ bottle: b }: { bottle: LabBottle }) {
 
       <div className="labstage labbottle" style={{ aspectRatio: "400 / 260" }}>
         <div className="labinner">
-          <svg viewBox="0 0 400 260" role="img" aria-label={b.title + " scene"}
+          <svg viewBox="0 0 400 260" role="img" aria-label={b.title + " floor plan"}
             dangerouslySetInnerHTML={{ __html: b.art }} />
           {b.zones.map((z) => (
             <span key={z.id} className="bzone" style={{ left: `${(z.x / 400) * 100}%`, top: `${(z.y / 260) * 100}%` }}>

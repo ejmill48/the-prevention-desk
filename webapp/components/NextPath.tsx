@@ -28,8 +28,8 @@ const BODIES: Record<CertSlug, ReactNode> = {
     <p>
       Firefighter II completes the firefighter ladder&apos;s written rungs — and the operations
       ladder climbs one more: <Link href="/cert/driver-operator">Driver/Operator</Link>, the
-      NFPA 1010 apparatus credential (its written bank is banked at the Desk — its
-      page carries the products section and the Desk List join). The recruit stack around it:{" "}
+      NFPA 1010 apparatus credential (its written bank is in build at the Desk — its
+      page carries the build order and the Desk List join). The recruit stack around it:{" "}
       <Link href="/cert/hazmat-awareness">HazMat Awareness</Link> and{" "}
       <Link href="/cert/hazmat-operations">HazMat Operations</Link> (desks open — paid
       packets in build) and <Link href="/cert/emt">NREMT EMT</Link>. Prevention-bound
@@ -92,7 +92,7 @@ const HEADINGS: Record<CertSlug, string> = {
 
 export default function NextPath({ slug }: { slug: CertSlug }) {
   return (
-    <section id="next" style={{ paddingTop: 0 }}>
+    <section style={{ paddingTop: 0 }}>
       <h2>{HEADINGS[slug]}</h2>
       <div className="card">{BODIES[slug]}</div>
     </section>

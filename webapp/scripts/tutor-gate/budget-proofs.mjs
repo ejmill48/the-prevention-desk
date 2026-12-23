@@ -34,6 +34,8 @@ function check(name, cond, detail = "") {
 }
 
 const EVAL_OWNER = "eval-tutor-gate-owner";
+const EVAL_PARTIAL = "eval-tutor-gate-partial";
+const EVAL_FREE = "eval-tutor-gate-free";
 const NOW = new Date("2026-10-15T12:00:00.000Z"); // fixed PT-month anchor
 
 function baseEnv(devdbDir) {

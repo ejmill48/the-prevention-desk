@@ -85,8 +85,8 @@ export default function ReadTheImager({ set }: { set: TicSet }) {
           </p>
           <p className="labnote">
             Staged behind the pass, at the Teaching-Point Bank&apos;s counts: READ IT 18 scenes ·
-            PICK YOUR MODE 6 paired scenes · THE SWEEP 4 rooms; until they load, the fixtures
-            below are what you play.
+            PICK YOUR MODE 6 paired scenes · THE SWEEP 4 rooms — none of them renders before the
+            pass, and any scene struck at the pass is removed, not edited around.
           </p>
           <p className="labnote">{CAUTION}</p>
         </div>
@@ -95,8 +95,11 @@ export default function ReadTheImager({ set }: { set: TicSet }) {
           completing state flips only on QA's seven-limb verification. */}
       {set.gate.state === "passed" && (
         <div className="labcard tic-gate">
-          <h3 style={{ marginTop: 0 }}>The scenes are loaded</h3>
-          <p>{set.gate.note}</p>
+          <h3 style={{ marginTop: 0 }}>The scenes are loaded — the activity is still completing</h3>
+          <p>
+            <strong>Still completing.</strong> {set.gate.note}
+          </p>
+          <p className="labnote">{CAUTION}</p>
         </div>
       )}
       <p className="labnote">

@@ -14,41 +14,21 @@
  *    fire behavior) · emt → the USFA box-ambulance supplies capture.
  *    Served as mechanical derivatives under /brand/track-bands/
  *    (masters of record stay CD-side in files/brand/merch/).
- *    CERT-FACE CONFORM (CD's ONE DOOR ruling + survivor schedule,
- *    Nov 14, 2026): fi1 → the riser inspection scene (the
- *    derivative of record, /brand/riser-inspection-head.jpg,
- *    seated on the inspector line's chooser Nov 13, 2026) · fi2 →
- *    the inspection-room scene (/lab/scenes/inspection-room.jpg,
- *    estate custody) · driver-operator → the gen-12 pump-panel
- *    plate · hazmat-operations → the gen-12 thermal plate (the
- *    two gen-12 plates are those desks' worlds, ruled their one
- *    hero; their masters of record are the gen-12 PNGs, CD-side).
- *    The four seats' track-band derivatives are mechanical exports
- *    of those masters, generated at this placement. Object
- *    positions on the four conformed seats are the build's
- *    mechanical defaults, named in the conform's build record for
- *    CD's served read; the inspector-at-work photograph (photo
- *    package G-1) supersedes the riser scene on fi1 when it lands.
  *  - ART OF RECORD (contain-fit, shown whole, never cropped — the
  *    square covers/emblems sit on the band's ink ground, anchored
- *    right, title on the ground at lower-left): cfi → the CFI cover
- *    (its own cert's cover of record) · hazmat-awareness → its
- *    adopted emblem cover (art-led is the HazMat track's standing
- *    state, not a placeholder). Driver/Operator + HazMat
- *    Operations left this class at the Nov 14, 2026 cert-face
- *    conform: their gen-12 plates carry their bands as
- *    photographic plates (above), and their covers' homes are the
- *    header mark + the product face.
+ *    right, title on the ground at lower-left): fi1 · fi2 · cfi →
+ *    the CFI cover (the pack assigns it to all three inspector
+ *    credentials; census gap #2's inspector-at-work photograph
+ *    seats into this same frame as a photo plate when it lands —
+ *    no re-layout) · hazmat-awareness / hazmat-operations → their
+ *    adopted emblem covers (art-led is the HazMat track's standing
+ *    state, not a placeholder) · driver-operator → its adopted
+ *    emblem cover (the pack assigns D/O no capture; art-led by the
+ *    same standing form).
  *  - NO PLATE (fire-officer-1): the pack assigns FO-I nothing and
- *    no art of record exists for the desk. FI-I + FI-II stood here
- *    briefly under the CFI-COVER STRIKE (seat ruling, Nov 14,
- *    2026 — the pack's Oct 30 assignment of the CFI cover to all
- *    three inspector desks struck for fi1/fi2, the wrong cert's
- *    cover serving as those desks' band nowhere, dashboards and
- *    practice set lists alike); the cert-face conform of the same
- *    day seated their ruled scenes (above), so the plateless state
- *    survives only as this branch's honest form for a desk with
- *    no plate of record. Never a substituted image.
+ *    no art of record exists for the desk — the band renders its
+ *    frame and title over the ground with the Presence-Law honest
+ *    state printed on it. Never a substituted image.
  *
  * SET-LIST VARIANT (Picture Plan Item 5, Oct 31, 2026; the pack's
  * §5): the same band at the head of each track's practice set
@@ -82,16 +62,16 @@ const BANDS: Record<string, BandPlate> = {
     alt: "Two EMTs checking supplies in a box ambulance — the EMT track at work",
   },
   fi1: {
-    kind: "photo",
-    base: "riser-inspection-head",
-    pos: "50% 35%",
-    alt: "An inspector in navy station wear reading the lower of two gauges on a red sprinkler riser in a concrete mechanical room, a clipboard in his other hand",
+    kind: "art",
+    png: "/brand/cfi-cover.png",
+    webpBase: "/brand/cfi-cover",
+    alt: "The CFI cover — NFPA Certified Fire Inspector, The Prevention Desk",
   },
   fi2: {
-    kind: "photo",
-    base: "inspection-room",
-    pos: "50% 35%",
-    alt: "A back-of-house storage room as found: a wedged fire door in the foreground, a green exit door, loaded shelving, an electrical panel, and a heater among cartons.",
+    kind: "art",
+    png: "/brand/cfi-cover.png",
+    webpBase: "/brand/cfi-cover",
+    alt: "The CFI cover — NFPA Certified Fire Inspector, The Prevention Desk",
   },
   cfi: {
     kind: "art",
@@ -106,16 +86,16 @@ const BANDS: Record<string, BandPlate> = {
     alt: "HazMat Awareness emblem — The Prevention Desk",
   },
   "hazmat-operations": {
-    kind: "photo",
-    base: "g12-06-thermal",
-    pos: "50% 50%",
-    alt: "A thermal imaging view: a doorway blooming white and amber with heat, and a firefighter in turnout gear and SCBA kneeling at the threshold, seen from behind.",
+    kind: "art",
+    png: "/brand/hazmat-operations-cover.png",
+    webpBase: "/brand/hazmat-operations-cover",
+    alt: "HazMat Operations emblem — The Prevention Desk",
   },
   "driver-operator": {
-    kind: "photo",
-    base: "g12-01-pump-panel",
-    pos: "50% 50%",
-    alt: "Close-up of a fire engine pump panel: three round pressure gauges with chrome bezels and cream faces, brass valve bodies, and a deep-red valve wheel, wet with droplets in warm work light.",
+    kind: "art",
+    png: "/brand/driver-operator-cover.png",
+    webpBase: "/brand/driver-operator-cover",
+    alt: "Driver/Operator emblem — The Prevention Desk",
   },
 };
 

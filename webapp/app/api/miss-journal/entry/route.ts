@@ -1,109 +1,101 @@
 import { NextResponse } from "next/server";
+import { getServerAccess } from "@/lib/entitlements.server";
 import {
   appendMissJournalRetry,
-  deleteAllMissJournalEntries,
   deleteMissJournalEntry,
-  missJournalUser,
 } from "@/lib/miss-journal.server";
 
 /**
- * POST /api/miss-journal/entry — acts on the owner's own journal
- * entries (Hour 111). One route, act-named, the estate's API
- * idiom:
+ * The miss journal's per-entry acts (Hour 111) — one route, an
+ * explicit act vocabulary, the owner's own rows only:
  *
- *   { id, act: "retry", held: boolean } → append the member's
- *     own retry outcome (held / still shaky) after a self-check.
- *     The retry writes no attempt, touches no score, and enters
- *     no corpus — it is recorded on the entry itself, only.
- *   { id, act: "delete" } → delete that entry (frees its cap
- *     slot — the cap counts standing entries).
- *   { act: "delete-all" } → erase the member's whole journal at
- *     once (the journal face's member act, behind its strong-
- *     confirmation form; no id — the act names the whole book).
+ *   POST { id, act: "delete" }        → { ok: true }
+ *     The member removes one of their entries; deleting frees its
+ *     session-cap slot (the cap counts standing entries). A
+ *     foreign or unknown id removes nothing: 404, and the answer
+ *     never confirms another owner's row exists.
+ *   POST { id, act: "retry", held }   → { entry }
+ *     The member's own mark after a self-check: held (got it) or
+ *     still shaky. Append-only — the seam extends the entry's
+ *     retry history and re-derives its due moment by the single
+ *     rule in lib/miss-journal.ts; history is never rewritten.
  *
- * The owner is the SESSION's account. A foreign or unknown id
- * answers 404 — existence is never leaked across owners. The
- * store-unavailable posture is the family's 503: nothing
- * pretends an act landed that the store didn't confirm.
+ *   401 signed-out · 400 unknown act / malformed body ·
+ *   404 no such entry of the caller's · 503 backend unavailable.
+ *
+ * Website Construction Increment 08 (Dec 19, 2026): built with the
+ * collection route and the seam — see app/api/miss-journal/route.ts
+ * for the posture (dev store live in this tree; production rides
+ * migration 0065, failing soft to 503 until it applies).
  */
-
-const MAX_BODY_CHARS = 4096;
-
 export async function POST(request: Request) {
-  const user = await missJournalUser();
-  if (!user) {
+  const access = await getServerAccess();
+  if (!access.user) {
     return NextResponse.json(
-      { error: "Sign in to work in your miss journal." },
+      { error: "Sign in to change your miss journal." },
       { status: 401 },
     );
   }
-  let raw: string;
-  try {
-    raw = await request.text();
-  } catch {
-    return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
-  }
-  if (raw.length > MAX_BODY_CHARS) {
-    return NextResponse.json({ error: "Request too large." }, { status: 413 });
-  }
   let body: unknown;
   try {
-    body = JSON.parse(raw);
+    body = await request.json();
   } catch {
-    return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
+    return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
   }
-  const b = (body ?? {}) as { id?: unknown; act?: unknown; held?: unknown };
-  const act = typeof b.act === "string" ? b.act : "";
-
-  if (act === "delete-all") {
-    const erased = await deleteAllMissJournalEntries(user.id);
-    if (erased === null) {
-      return NextResponse.json(
-        { error: "The journal store isn't available yet — nothing was erased." },
-        { status: 503 },
-      );
-    }
-    return NextResponse.json({ ok: true, erased });
-  }
-
+  const b =
+    typeof body === "object" && body !== null
+      ? (body as Record<string, unknown>)
+      : {};
   const id = typeof b.id === "string" ? b.id : "";
-  if (!id) {
-    return NextResponse.json({ error: "An entry id is required." }, { status: 400 });
+  if (id === "") {
+    return NextResponse.json(
+      { error: "That act named no entry — nothing changed." },
+      { status: 400 },
+    );
   }
 
-  if (act === "retry") {
-    if (typeof b.held !== "boolean") {
+  if (b.act === "delete") {
+    const result = await deleteMissJournalEntry(access.user, id);
+    if (!result.ok) {
       return NextResponse.json(
-        { error: "A retry outcome is required: held, or still shaky." },
-        { status: 400 },
-      );
-    }
-    const { result, entry } = await appendMissJournalRetry(user.id, id, b.held);
-    if (result === "unavailable") {
-      return NextResponse.json(
-        { error: "The journal store isn't available yet — the retry wasn't recorded." },
+        { error: "The journal isn't open yet — nothing changed." },
         { status: 503 },
       );
     }
-    if (result === "not-found") {
-      return NextResponse.json({ error: "That entry isn't in your journal." }, { status: 404 });
-    }
-    return NextResponse.json({ ok: true, entry });
-  }
-
-  if (act === "delete") {
-    const result = await deleteMissJournalEntry(user.id, id);
-    if (result === "unavailable") {
+    if (!result.removed) {
       return NextResponse.json(
-        { error: "The journal store isn't available yet — nothing was deleted." },
-        { status: 503 },
+        { error: "No such entry in your journal." },
+        { status: 404 },
       );
-    }
-    if (result === "not-found") {
-      return NextResponse.json({ error: "That entry isn't in your journal." }, { status: 404 });
     }
     return NextResponse.json({ ok: true });
   }
 
-  return NextResponse.json({ error: "Unknown act." }, { status: 400 });
+  if (b.act === "retry") {
+    if (typeof b.held !== "boolean") {
+      return NextResponse.json(
+        { error: "A retry mark is held or still shaky — nothing was recorded." },
+        { status: 400 },
+      );
+    }
+    const result = await appendMissJournalRetry(access.user, id, b.held);
+    if (!result.ok) {
+      if (result.reason === "missing") {
+        return NextResponse.json(
+          { error: "No such entry in your journal." },
+          { status: 404 },
+        );
+      }
+      return NextResponse.json(
+        { error: "The journal isn't open yet — nothing was recorded." },
+        { status: 503 },
+      );
+    }
+    return NextResponse.json({ entry: result.entry });
+  }
+
+  return NextResponse.json(
+    { error: "Unknown journal act — nothing changed." },
+    { status: 400 },
+  );
 }

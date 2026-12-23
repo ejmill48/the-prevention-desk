@@ -1,162 +1,104 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { connection } from "next/server";
-import { Suspense } from "react";
-import MissJournalFace, {
-  type MissJournalRetryItemView,
-} from "@/components/MissJournalFace";
-import { CERTS } from "@/lib/certs";
 import {
+  MISS_CAUSES,
   MISS_JOURNAL_PRIVACY_PROMISE,
+  MISS_JOURNAL_SESSION_CAP,
   MISS_JOURNAL_WARNING_SHORT,
-  missJournalRetryState,
-  type MissJournalEntry,
 } from "@/lib/miss-journal";
-import {
-  loadOwnMissJournalEntries,
-  missJournalUser,
-} from "@/lib/miss-journal.server";
-import { questionById } from "@/lib/questions";
-import type { Question } from "@/lib/types";
+import MissJournalFace from "@/components/MissJournalFace";
 
+/* The Miss Journal face — /profile/miss-journal (Hour 111, ruled
+ * whole) — the door the site map names, linked from the review
+ * screens (MissJournalControl, AssessmentInterview, TheCall).
+ *
+ * Website Construction Increment 03 (Dec 19, 2026) built this
+ * route as the journal's ruled shape over an honest empty state,
+ * because the journal's storage seam (lib/miss-journal.server.ts)
+ * and its API routes were absent from this isolated tree — a
+ * recorded mirror gap.
+ *
+ * Website Construction Increment 08 (Dec 19, 2026): the seam and
+ * the routes are BUILT in this tree. The face below
+ * (components/MissJournalFace.tsx) reads and writes the member's
+ * own journal through GET/POST /api/miss-journal — owner derived
+ * from the session by the seam, ownerId never projected, the
+ * session cap enforced at the store, retry marks append-only.
+ * Posture in this build: no Supabase is configured, so the seam
+ * runs on the tree's dev file store (the posture /profile itself
+ * runs on here); the production half rides migration 0065's
+ * table, which is not in this tree, and fails soft to the
+ * journal's not-open state until it applies. Signed-out visits
+ * see the face's honest not-read state — never another member's
+ * entries, never invented ones. The printable session card
+ * stands at /profile/miss-journal/card. */
 export const metadata: Metadata = {
-  title: "Mistake-to-Mastery — The Prevention Desk",
-  robots: { index: false, follow: false },
+  title: "Miss Journal — My Career",
+  alternates: { canonical: "/profile/miss-journal" },
+  description:
+    "Your private miss journal: what you thought, where it went sideways, one fix — with a retry two days later and a weekly pattern view. Never reported, never aggregated, never visible to anyone else.",
 };
 
-/**
- * THE MISS JOURNAL FACE — /profile/miss-journal (Hour 111, ruled
- * whole Nov 3, 2026; a My Career sub-face under /profile, linked
- * from /profile's My Study section — no Lockdown change: it is a
- * profile sub-face, not a new door).
- *
- * PRIVACY ABSOLUTE is this face's whole shape: the page resolves
- * the session and loads ONLY the session owner's entries through
- * the one seam (lib/miss-journal.server.ts); there is no
- * parameter that can name another owner, no other audience, and
- * nothing rendered here is reported or aggregated anywhere. The
- * real-exam-content warning stands at the head of the face,
- * always (the practice-only fence's standing half).
- *
- * Item labels and retry re-presentations are derived HERE, on
- * the server, from the bank (questionById) — an entry stores a
- * question id, never a stem; the label is the item's cert +
- * domain, and the retry view (stem + options, the key revealed
- * only after the member commits, inside the island) is built
- * only for entries actually due.
- *
- * While migration 0065 is STAGED-NOT-APPLIED the production
- * store is unavailable and the face renders its honest
- * unavailable state — never an empty-journal impostor.
- */
 export default function MissJournalPage() {
-  // Sync shell (the estate's runtime-data page shape): every
-  // data access happens inside the Suspense child.
-  return (
-    <div className="mbr">
-      <Suspense
-        fallback={
-          <section>
-            <p>Opening your journal…</p>
-          </section>
-        }
-      >
-        <JournalGate />
-      </Suspense>
-    </div>
-  );
-}
-
-/** The keyed answer's text for the retry reveal — single, multi,
- *  and order items each read their own key shape. */
-function keyedAnswerText(q: Question): string {
-  if (q.type === "multi" && q.answerIndices) {
-    return q.answerIndices.map((i) => q.options[i] ?? "").join(" · ");
-  }
-  if (q.type === "order" && q.correctOrder) {
-    return q.correctOrder.map((i) => q.options[i] ?? "").join(" → ");
-  }
-  return q.options[q.answerIndex] ?? "";
-}
-
-function itemLabel(q: Question): string {
-  return `${CERTS[q.cert].short} · ${q.domain}${q.subsection ? ` — ${q.subsection}` : ""}`;
-}
-
-async function JournalGate() {
-  /* Request-time render: the seam reads the session cookie, and
-     the journal is live state — never a snapshot. */
-  await connection();
-  const user = await missJournalUser();
-  if (!user) {
-    return (
-      <section>
-        <div className="form-card">
-          <h1>📓 Mistake-to-Mastery</h1>
-          <p className="lede" style={{ fontSize: "1.02rem" }}>
-            Your miss journal lives in your private account. Log in to open it.
-          </p>
-          <p style={{ marginTop: 18 }}>
-            <Link className="btn" href="/login">
-              Log in
-            </Link>
-          </p>
-        </div>
-      </section>
-    );
-  }
-
-  const entries = await loadOwnMissJournalEntries(user.id);
-  if (entries === null) {
-    return (
-      <>
-        <section>
-          <p className="qotd-domain">My Career · Study</p>
-          <h1 style={{ fontSize: "2.2rem", margin: "8px 0 10px" }}>📓 Mistake-to-Mastery</h1>
-          <p className="lede" style={{ maxWidth: 680 }}>
-            The journal isn&rsquo;t open yet — its store is staged with the launch set, so
-            nothing can be read or recorded until it lands. Your practice sets are
-            unaffected; entries open with the journal.
-          </p>
-        </section>
-      </>
-    );
-  }
-
-  const itemLabels: Record<string, string> = {};
-  const retryItems: Record<string, MissJournalRetryItemView> = {};
-  for (const e of entries as MissJournalEntry[]) {
-    if (e.itemRef.kind !== "question") continue;
-    const q = questionById(e.itemRef.questionId);
-    if (!q) continue;
-    itemLabels[e.itemRef.questionId] = itemLabel(q);
-    if (missJournalRetryState(e) === "due") {
-      retryItems[e.itemRef.questionId] = {
-        label: itemLabel(q),
-        stem: q.stem,
-        options: q.options,
-        correctText: keyedAnswerText(q),
-      };
-    }
-  }
-
   return (
     <>
+      <nav aria-label="Breadcrumb">
+        <p style={{ color: "var(--slate)", fontSize: ".9rem" }}>
+          <Link href="/">The Prevention Desk</Link> ›{" "}
+          <Link href="/profile">My Career</Link> ›{" "}
+          <span aria-current="page">Miss Journal</span>
+        </p>
+      </nav>
       <section>
-        <p className="qotd-domain">My Career · Study</p>
-        <h1 style={{ fontSize: "2.2rem", margin: "8px 0 10px" }}>📓 Mistake-to-Mastery</h1>
-        <p className="lede" style={{ maxWidth: 680 }}>
-          What you missed, what you thought, where it went sideways — and one thing
-          you&rsquo;ll do differently.
+        <p className="eyebrow">My Career · Mistake-to-Mastery</p>
+        <h1 style={{ fontSize: "2.2rem", marginBottom: 10 }}>Miss Journal</h1>
+        <p className="lede">{MISS_JOURNAL_WARNING_SHORT}</p>
+        <p>{MISS_JOURNAL_PRIVACY_PROMISE}</p>
+        <p>
+          <span className="chip">Private — owner&apos;s session only</span>{" "}
+          <span className="chip">Never reported · never aggregated</span>{" "}
+          <span className="chip">Practice only</span>
         </p>
-        <p role="note" style={{ marginTop: 12, maxWidth: 680 }}>
-          {MISS_JOURNAL_WARNING_SHORT} {MISS_JOURNAL_PRIVACY_PROMISE}
-        </p>
-        <p className="no-print" style={{ marginTop: 12 }}>
-          <Link href="/profile/miss-journal/card">Print blank journal cards →</Link>
+        <p>
+          After a practice set, you may write at most{" "}
+          {MISS_JOURNAL_SESSION_CAP} short entries per session in your own
+          words — what you thought, where it went sideways, one thing
+          you&apos;ll do differently. Each entry names its cause from the
+          ruled list below and references a missed item by its question id
+          only — the question itself is never copied in. Two days later the
+          entry comes back as a retry; across the week, your entries form a
+          pattern view that is yours alone. The printable session card
+          stands at{" "}
+          <Link href="/profile/miss-journal/card">the card page</Link>. The
+          attempts these entries follow up on are recorded in the{" "}
+          <Link href="/academies/passport">Career Passport</Link>.
         </p>
       </section>
-      <MissJournalFace entries={entries} itemLabels={itemLabels} retryItems={retryItems} />
+
+      <MissJournalFace />
+
+      <section aria-label="The cause list">
+        <h2>The cause list — pick the one that fits</h2>
+        <div className="cards">
+          {MISS_CAUSES.map((c) => (
+            <article className="card" key={c.id}>
+              <span className="status">{c.id}</span>
+              <h3>{c.label}</h3>
+              {"pair" in c && c.pair ? (
+                <p>
+                  The mixed-up-pair cause: the entry also names the pair —
+                  the two things that traded places.
+                </p>
+              ) : null}
+            </article>
+          ))}
+        </div>
+        <p style={{ color: "var(--slate)", fontSize: ".9rem" }}>
+          The retry gap is 48 hours: an entry becomes due two days after
+          it is written, and a still-shaky retry re-dues two days after
+          that. The pattern view rolls over the last 7 days.
+        </p>
+      </section>
     </>
   );
 }

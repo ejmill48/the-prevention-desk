@@ -19,43 +19,6 @@
  * failed report never becomes a new reportable error.
  */
 
-import * as Sentry from "@sentry/nextjs";
-
-/**
- * Sentry — client initialization (Sentry wiring build, Nov 11, 2026;
- * seat charge, F4 limb). Project "webapp" in the Sentry org "The
- * Prevention Desk" (slug the-prevention-desk). The DSN is the
- * project's PUBLIC client key — Sentry's own pattern embeds it in
- * shipped code; it is not an auth credential.
- *
- * Sentry is an ADDITIONAL sink beside the estate capture below,
- * which is unchanged and keeps reporting to /api/client-errors
- * exactly as before. Errors only: no Session Replay, no profiling,
- * no tunnel route. Privacy posture matches the server configs:
- * SDK v11's `dataCollection` successor to sendDefaultPii:false —
- * no user info, cookies, headers, bodies, query params, or
- * stack-frame locals leave the browser for Sentry.
- */
-Sentry.init({
-  dsn: "https://498191eb97f955f6a5c94c0bda8a0621@o4512416013549568.ingest.us.sentry.io/4512416071024640",
-
-  tracesSampleRate: 0.1,
-
-  dataCollection: {
-    userInfo: false,
-    cookies: false,
-    httpHeaders: false,
-    httpBodies: [],
-    urlQueryParams: false,
-    genAI: { inputs: false, outputs: false },
-    stackFrameVariables: false,
-  },
-});
-
-// App Router navigation hook (Next 16 instrumentation-client
-// convention): lets Sentry's tracing name client-side navigations.
-export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;
-
 const ENDPOINT = "/api/client-errors";
 const DEDUPE_WINDOW_MS = 5000;
 const MAX_REPORTS_PER_LOAD = 20;

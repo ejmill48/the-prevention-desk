@@ -6,14 +6,12 @@ import ProfileDoorLink from "@/components/ProfileDoorLink";
 import PracticalsCta from "@/components/PracticalsCta";
 import { HazmatMappingNote } from "@/components/HazmatMappingNote";
 import TrackCoin from "@/components/TrackCoin";
-import StepFaces from "@/components/StepFaces";
 import CertCover, { coverFor } from "@/components/CertCover";
 import TrackBand from "@/components/TrackBand";
 import DoorRow from "@/components/DoorRow";
 import PreTestSpot from "@/components/PreTestSpot";
 import PathwayDevice from "@/components/PathwayDevice";
 import { hazmatBankFor } from "@/lib/questions";
-import { packageHref, packagesForDesk } from "@/lib/training-packages";
 
 /**
  * HazMat Awareness desk (Eric's ruling, Oct 17, 2026).
@@ -64,13 +62,7 @@ export const metadata: Metadata = {
 
 export default function HazmatAwarenessPage() {
   return (
-    /* Estate Conform Wave 1 · Face 2 (Nov 15, 2026): the standalone
-       dashboard in the homepage language — the .crt scope in
-       globals.css carries the Station Palette tokens for this face
-       (bands · disclosure doors · cross-door strips), per CD's
-       Estate Conform spec. Dress only: content, doors, figures
-       and hrefs stand exactly as built. */
-    <div className="crt">
+    <>
       <div className="hero">
         <PathwayDevice pathway="hazmat" edge="hazaw" />
         <p className="qotd-domain" style={{ color: "#ffd9a0" }}>
@@ -101,7 +93,7 @@ export default function HazmatAwarenessPage() {
           { href: "#next", label: "Next on your pathway" },
         ]}
       />
-      <section id="exam" className="crt-band" style={{ paddingTop: 26 }}>
+      <section id="exam" style={{ paddingTop: 26 }}>
         <h2>The Exam</h2>
         <h3 style={{ fontSize: "1.3rem", margin: "22px 0 4px" }}>The facts</h3>
         <div className="strip" aria-label="Desk facts">
@@ -138,7 +130,7 @@ export default function HazmatAwarenessPage() {
           entry, and notify the right responders. Awareness is defensive by design: no
           plugging, no patching, no going in after the product.
         </p>
-        <details className="word-plus crt-disclosure">
+        <details className="word-plus">
           <summary style={{ fontSize: "1.3rem", fontWeight: 800, lineHeight: 1.15 }}>
             <h3 className="wp-word" style={{ display: "inline", margin: 0, fontSize: "inherit", fontWeight: "inherit" }}>What the Awareness bank covers</h3>{" "}
             <span className="wp-mark" aria-hidden="true">+</span>
@@ -181,7 +173,7 @@ export default function HazmatAwarenessPage() {
                   </p>
         </details>
       </section>
-        <details className="word-plus crt-disclosure">
+        <details className="word-plus">
           <summary style={{ fontSize: "1.3rem", fontWeight: 800, lineHeight: 1.15 }}>
             <h3 className="wp-word" style={{ display: "inline", margin: 0, fontSize: "inherit", fontWeight: "inherit" }}>Who needs it</h3>{" "}
             <span className="wp-mark" aria-hidden="true">+</span>
@@ -194,7 +186,7 @@ export default function HazmatAwarenessPage() {
           NFPA 470 §5.2 are an eligibility input for NFPA CFRI.
         </p>
         </details>
-        <details className="word-plus crt-disclosure">
+        <details className="word-plus">
           <summary style={{ fontSize: "1.3rem", fontWeight: 800, lineHeight: 1.15 }}>
             <h3 className="wp-word" style={{ display: "inline", margin: 0, fontSize: "inherit", fontWeight: "inherit" }}>How certification actually happens</h3>{" "}
             <span className="wp-mark" aria-hidden="true">+</span>
@@ -210,11 +202,8 @@ export default function HazmatAwarenessPage() {
         </details>
         <HazmatMappingNote />
       </section>
-      <section id="learn" className="crt-band" style={{ paddingTop: 26 }}>
+      <section id="learn" style={{ paddingTop: 26 }}>
         <h2>Learn</h2>
-      {/* The Step Faces menu (Doors, Not Scrolls — limb 2, Nov 12,
-          2026): see app/cert/[slug]/page.tsx for the seating note. */}
-        <StepFaces track="hazmat-awareness" />
         <h3 style={{ fontSize: "1.3rem", margin: "22px 0 4px" }}>Start here</h3>
 {/* Step 0 door (Intro 9, Nov 5, 2026): the AWR-160 bridge
           seats as Step 0 on its path face (Source-Pin Pack —
@@ -253,47 +242,8 @@ export default function HazmatAwarenessPage() {
           </p>
         </article>
       </section>
-{/* Training Library package door (Package Machinery — Form 1
-          build, Nov 11, 2026): the desk's packages seat at the
-          Learn step as their conversions land, read from the
-          package registry (lib/training-packages.ts) — the door
-          exists because a package is seated, and its counts are
-          the package's own, read from its data, never
-          hardcoded. Package 1 is the first seat estate-wide. */}
-      {packagesForDesk("hazmat-awareness").map((pkg) => (
-        <section key={pkg.id} id={`package-${pkg.number}`} style={{ paddingTop: 0 }}>
-          <h3 style={{ fontSize: "1.3rem", margin: "22px 0 4px" }}>
-            <span aria-hidden="true">📚</span> Step {pkg.number} — the Training Library package
-          </h3>
-          <p className="lede" style={{ maxWidth: 680 }}>
-            The Desk&apos;s own teaching for the Awareness job, in the Training
-            Library&apos;s nine-part lesson form — overview, keyed vocabulary,
-            flashcards, practice, the draw accounting, a job scenario, instructor
-            feedback, the common mistakes, and the source verification, worked in
-            the package&apos;s own order.
-          </p>
-          <article className="card acc-hazaw" style={{ marginTop: 16 }}>
-            <h3>
-              Package {pkg.number} — {pkg.title}
-            </h3>
-            <p>
-              Nine parts: the overview · {pkg.parts.vocabulary.length} keyed
-              vocabulary entries · {pkg.parts.flashcards.length} flashcards ·{" "}
-              {pkg.parts.questions.length} practice questions, graded on the
-              server · the draw accounting · the scenario, “
-              {pkg.parts.scenario.title}” · the instructor&apos;s points · the
-              mistake families · the source verification. Free to members.
-            </p>
-            <p>
-              <Link className="btn" href={packageHref(pkg)}>
-                Open Package {pkg.number} →
-              </Link>
-            </p>
-          </article>
-        </section>
-      ))}
       </section>
-      <section id="practice-zone" className="crt-band" style={{ paddingTop: 26 }}>
+      <section id="practice-zone" style={{ paddingTop: 26 }}>
         <h2>Practice</h2>
 <section id="practicals" style={{ paddingTop: 0 }}>
         <h3 style={{ fontSize: "1.3rem", margin: "22px 0 4px" }}>
@@ -357,20 +307,10 @@ export default function HazmatAwarenessPage() {
           a pre-test behind each certification door, alongside the
           material taught — placement only, still completing; the
           shared component carries the one form. It sits directly
-          after this desk's bank section (#practice). Pre-Test Step
-          build (Nov 11, 2026): the seat now passes the desk's
-          track, and the spot renders the working step
-          (lib/pretest.ts); the result doors to this desk's
-          practice run. */}
-      <PreTestSpot
-        certShort="HazMat Awareness"
-        tight
-        track="hazmat-awareness"
-        nextHref="/cert/hazmat-awareness/practice"
-        nextLabel="Start a practice run"
-      />
+          after this desk's bank section (#practice). */}
+      <PreTestSpot certShort="HazMat Awareness" tight />
       <section id="lab" style={{ paddingTop: 0 }}>
-        <details className="word-plus crt-disclosure">
+        <details className="word-plus">
           <summary style={{ fontSize: "1.3rem", fontWeight: 800, lineHeight: 1.15 }}>
             <h3 className="wp-word" style={{ display: "inline", margin: 0, fontSize: "inherit", fontWeight: "inherit" }}>🧪 Training Lab — hands-on practice</h3>{" "}
             <span className="wp-mark" aria-hidden="true">+</span>
@@ -433,21 +373,25 @@ export default function HazmatAwarenessPage() {
         </div>
       </section>
       </section>
-      <section id="help" className="crt-band" style={{ paddingTop: 26 }}>
+      <section id="help" style={{ paddingTop: 26 }}>
         <h2>Help</h2>
       {/* Edition-checker door (Run #35, Oct 26, 2026): the checker's
           NAMED HOME is every cert desk — this standalone desk carries
           the same line as the [slug] desks, beneath its DoorRow. */}
-      <Link className="crt-strip" href="/edition-checker">
-        📅 Is this edition current? Check the edition your exam keys to →
-      </Link>
+      <p style={{ margin: "2px 0 0" }}>
+        <Link className="doorlink" href="/edition-checker">
+          📅 Is this edition current? Check the edition your exam keys to →
+        </Link>
+      </p>
       {/* Code Watch door (QA-06, Oct 26, 2026): the Watch's NAMED
           HOME rides the checker door's line on every cert desk —
           this standalone desk carries the same line as the [slug]
           desks, beneath its checker door. */}
-      <Link className="crt-strip" href="/code-watch">
-        📰 The Code Watch — exam and code changes, dated as they land →
-      </Link>
+      <p style={{ margin: "2px 0 0" }}>
+        <Link className="doorlink" href="/code-watch">
+          📰 The Code Watch — exam and code changes, dated as they land →
+        </Link>
+      </p>
       {/* Desk Conform — statics limb (FF-I build sheet, Nov 9,
           2026): Today at the Desk closes Help, as on the [slug]
           desks — the live highlight stands open, last in the
@@ -461,7 +405,7 @@ export default function HazmatAwarenessPage() {
         </Suspense>
       </section>
       </section>
-<section id="next" className="crt-band" style={{ paddingTop: 0 }}>
+<section id="next" style={{ paddingTop: 0 }}>
         <h2>Next on your pathway</h2>
         <p className="lede" style={{ maxWidth: 680 }}>
           Awareness is the first HazMat rung. Next:{" "}
@@ -472,6 +416,6 @@ export default function HazmatAwarenessPage() {
           are open today — the Firefighter I desk is the place to start.
         </p>
       </section>
-    </div>
+    </>
   );
 }

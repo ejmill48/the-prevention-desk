@@ -113,7 +113,7 @@ export default async function TodaysBriefingHub() {
         </p>
         <p>
           This corner is support and resources — not therapy, diagnosis, or medical
-          advice. In crisis, call or text <b>988</b> (Suicide &amp; Crisis Lifeline, US) — free, confidential, 24/7. You can also text <b>HOME to 741741</b> (Crisis Text Line).
+          advice. In crisis: call or text <b>988</b>, or text <b>HOME to 741741</b>.
         </p>
       </section>
     </>

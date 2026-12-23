@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import WellbeingTabs from "@/components/WellbeingTabs";
-import WellbeingDoorSync from "@/components/WellbeingDoorSync";
 
 /**
  * Leadership & Crew Wellness (Stage 2 build, Oct 23, 2026 — the
@@ -41,7 +40,7 @@ export const metadata: Metadata = {
 };
 
 const FRAMING =
-  "This corner is support and resources, gathered for first responders and the people who love them. It isn’t therapy, diagnosis, or medical advice, and it doesn’t replace any of them. In crisis, call or text 988 (Suicide & Crisis Lifeline, US) — free, confidential, 24/7. You can also text HOME to 741741 (Crisis Text Line).";
+  "This corner is support and resources, gathered for first responders and the people who love them. It isn’t therapy, diagnosis, or medical advice, and it doesn’t replace any of them. If you are in crisis, call or text 988 (Suicide & Crisis Lifeline, US) or text HOME to 741741 (Crisis Text Line) — free, confidential, 24/7.";
 
 export default function LeadershipPage() {
   return (
@@ -54,7 +53,6 @@ export default function LeadershipPage() {
         </p>
       </nav>
       <WellbeingTabs />
-      <WellbeingDoorSync />
       <section>
         <h1 style={{ fontSize: "2.6rem", marginBottom: 10 }}>🎖️ Leadership &amp; Crew Wellness</h1>
         <p className="lede">
@@ -75,14 +73,8 @@ export default function LeadershipPage() {
       </section>
 
       <section style={{ paddingTop: 0 }}>
-        <details className="roomdoor wbdoor" name="wb-leadership">
-          <summary>
-            <h2 style={{ margin: 0 }}>Building a peer support program</h2>
-            <span className="roomdoor-chevron" aria-hidden="true">
-              ↓
-            </span>
-          </summary>
-          <div className="roomdoor-body">
+        <article className="card">
+          <h2>Building a peer support program</h2>
           <p>
             Peer support is the load-bearing system in most departments, and the
             published models — the IAFF&apos;s peer support program materials
@@ -112,19 +104,12 @@ export default function LeadershipPage() {
             <Link href="/profession/wellbeing/support-systems">Support Systems</Link>{" "}
             carries the member-facing map of the same programs.
           </p>
-                  </div>
-        </details>
+        </article>
       </section>
 
       <section style={{ paddingTop: 0 }}>
-        <details className="roomdoor wbdoor" name="wb-leadership">
-          <summary>
-            <h2 style={{ margin: 0 }}>After a hard incident: the organizational moves</h2>
-            <span className="roomdoor-chevron" aria-hidden="true">
-              ↓
-            </span>
-          </summary>
-          <div className="roomdoor-body">
+        <article className="card">
+          <h2>After a hard incident: the organizational moves</h2>
           <p>
             A leader&apos;s part after a bad call is logistics and permission,
             and it starts fast. The organizational moves, as CISM programs
@@ -149,19 +134,12 @@ export default function LeadershipPage() {
             Sources: ICISF (International Critical Incident Stress Foundation),
             for CISM structure · IAFF behavioral health program pages.
           </p>
-                  </div>
-        </details>
+        </article>
       </section>
 
       <section style={{ paddingTop: 0 }}>
-        <details className="roomdoor wbdoor" name="wb-leadership">
-          <summary>
-            <h2 style={{ margin: 0 }}>Reducing the weight the organization itself adds</h2>
-            <span className="roomdoor-chevron" aria-hidden="true">
-              ↓
-            </span>
-          </summary>
-          <div className="roomdoor-body">
+        <article className="card">
+          <h2>Reducing the weight the organization itself adds</h2>
           <p>
             Some of what a crew carries is the job. Some of it is the
             organization&apos;s own friction, and that part is a leadership
@@ -175,19 +153,12 @@ export default function LeadershipPage() {
             with the household in view, and departments describe its effect in
             plain terms: predictable beats generous, every time.
           </p>
-                  </div>
-        </details>
+        </article>
       </section>
 
       <section style={{ paddingTop: 0 }}>
-        <details className="roomdoor wbdoor" name="wb-leadership">
-          <summary>
-            <h2 style={{ margin: 0 }}>Saying it out loud: the roll-call briefing</h2>
-            <span className="roomdoor-chevron" aria-hidden="true">
-              ↓
-            </span>
-          </summary>
-          <div className="roomdoor-body">
+        <article className="card">
+          <h2>Saying it out loud: the roll-call briefing</h2>
           <p>
             Stigma, in practice, is mostly silence — the doors exist and nobody
             with rank ever mentions them. The counterweight is small and
@@ -212,19 +183,12 @@ export default function LeadershipPage() {
             was written for exactly that moment, and it does not change because
             the person hearing it has bars on their collar.
           </p>
-                  </div>
-        </details>
+        </article>
       </section>
 
       <section style={{ paddingTop: 0 }}>
-        <details className="roomdoor wbdoor" name="wb-leadership">
-          <summary>
-            <h2 style={{ margin: 0 }}>Confidentiality boundaries for leaders</h2>
-            <span className="roomdoor-chevron" aria-hidden="true">
-              ↓
-            </span>
-          </summary>
-          <div className="roomdoor-body">
+        <article className="card">
+          <h2>Confidentiality boundaries for leaders</h2>
           <p>
             Three boundaries, stated the way the programs state them. First:
             what a member tells a peer supporter, an EAP, or a chaplain is
@@ -249,19 +213,12 @@ export default function LeadershipPage() {
             publish, and where the two differ, your policy is the operative
             document.
           </p>
-                  </div>
-        </details>
+        </article>
       </section>
 
       <section style={{ paddingTop: 0 }}>
-        <details className="roomdoor wbdoor" name="wb-leadership">
-          <summary>
-            <h2 style={{ margin: 0 }}>What a wellness policy covers</h2>
-            <span className="roomdoor-chevron" aria-hidden="true">
-              ↓
-            </span>
-          </summary>
-          <div className="roomdoor-body">
+        <article className="card">
+          <h2>What a wellness policy covers</h2>
           <p>
             When departments write this down — and writing it down is most of
             the value — the policies cover the same ground: the peer support
@@ -276,8 +233,7 @@ export default function LeadershipPage() {
             program launch — because it is still there, in writing, on the bad
             week three years from now.
           </p>
-                  </div>
-        </details>
+        </article>
       </section>
 
       <section style={{ paddingTop: 0 }}>
@@ -293,7 +249,7 @@ export default function LeadershipPage() {
         </p>
         <p>
           This corner is support and resources — not therapy, diagnosis, or medical
-          advice. In crisis, call or text <b>988</b> (Suicide &amp; Crisis Lifeline, US) — free, confidential, 24/7. You can also text <b>HOME to 741741</b> (Crisis Text Line).
+          advice. In crisis: call or text <b>988</b>, or text <b>HOME to 741741</b>.
         </p>
       </section>
     </>

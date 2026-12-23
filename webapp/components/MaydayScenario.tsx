@@ -20,8 +20,6 @@ import {
   type Act1State, type ChainPick, type ChainState, type MaydayScenarioB1,
 } from "@/lib/mayday-batch1";
 import { useScenarioTelemetry } from "@/components/ScenarioTelemetry";
-import { MAYDAY_DOORS } from "@/lib/lab-door-dressing";
-import LabTileArt from "@/components/LabTileArt";
 
 const LS_Q = "pd_lab_queue_v1", LS_R = "pd_lab_rec_v1", LS_RUN = "pd_lab_run_v1";
 function lsGet<T>(k: string, d: T): T { try { const v = localStorage.getItem(k); return v ? (JSON.parse(v) as T) : d; } catch { return d; } }
@@ -73,12 +71,6 @@ export default function MaydayScenario({ scenario: sc }: { scenario: MaydayScena
   }
 
   const beat = sc.beats[act1.beat];
-  /* FACE ART SEAT (THE LIST C-16, Nov 14, 2026): the scenario's
-   * passed tile — the same plate that dresses its door behind the
-   * MAYDAY family door (lib/lab-door-dressing) — heads this face
-   * as its scene image, in the tile system's standing 4:3 frame.
-   * Art only: no logic, text, or flow moves. */
-  const door = MAYDAY_DOORS.find((d) => d.id === sc.id);
   const node = sc.chain[chain.node];
   const outcome = phase === "readout" || phase === "act3" || phase === "summary"
     ? evaluateRun(sc, { act1, format, answers, chain }) : null;
@@ -144,7 +136,6 @@ export default function MaydayScenario({ scenario: sc }: { scenario: MaydayScena
 
   return (
     <div>
-      {door && <LabTileArt tile={door.tile} />}
       <p className="labfeed" role="status" aria-live="polite">{feed}</p>
 
       {phase === "intro" && (

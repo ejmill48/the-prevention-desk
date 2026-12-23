@@ -48,8 +48,25 @@ export default function ClearPathPage() {
       <section>
         <p className="qotd-domain">Training Lab · Fire Inspector</p>
         <h1 style={{ fontSize: "2.2rem", margin: "8px 0 10px" }}>🧭 Clear Path</h1>
+        <p className="lede" style={{ maxWidth: 720 }}>
+          Build the floor plan yourself on a snap grid; a deterministic
+          rule-checker grades your layout against the stem-given egress limits
+          and prints the code section beside every verdict. Every valid
+          layout passes.
+        </p>
         <p style={{ maxWidth: 720, color: "var(--slate)" }}>
-          <strong>Still completing — opens when its authored shells load.</strong>
+          Clear Path stands on the Fire Inspector pathway&apos;s work — egress,
+          measured off your own board: travel distances off your tile paths,
+          dead ends measured, any room routed through a hazard room called
+          out with its citation.
+        </p>
+        <p style={{ maxWidth: 720, color: "var(--slate)" }}>
+          <strong>Still completing — in accuracy review.</strong> The game is
+          built and its shells are drafted; every shell sits with the
+          Desk&apos;s accuracy review, because the Desk prints nothing it
+          hasn&apos;t passed. This route opens as the playable game the day
+          the pass lands — until then this face, not a play button, is its
+          honest state.
         </p>
         <DoorRow
           label="From here"

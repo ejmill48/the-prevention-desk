@@ -33,7 +33,7 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <section className="mbr">
+    <section>
       <form className="form-card" onSubmit={onSubmit}>
         <h1>Reset your password</h1>
         <p className="lede" style={{ fontSize: "1rem" }}>

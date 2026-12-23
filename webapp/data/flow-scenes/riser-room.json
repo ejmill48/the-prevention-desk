@@ -1,0 +1,112 @@
+{
+ "id": "VV-02",
+ "manifestId": "riser-room",
+ "title": "Sprinkler Riser Room",
+ "grade": "ACTIVATE-CANDIDATE",
+ "status": "playable-isolated-dev",
+ "learnerActivation": false,
+ "credentialAwarded": false,
+ "smeReview": "pending",
+ "lessonBindingProposal": "FI-SPRINKLER-RISER-01 (PROPOSAL)",
+ "sceneOrientation": "Interior; entry door Side A, risers on Side B wall, storage boxes Side D corner",
+ "durationSec": 15.019,
+ "resolution": "1920x1080",
+ "media": {
+  "src": "media/riser-room.mp4",
+  "bytes": 17287102,
+  "sha256": "137adccf48a62d7f5aad3f7046eb9add7b2597728e406a9924b5edf3f7450dd9",
+  "custodyFile": "video-riser-room-137adccf.mp4"
+ },
+ "mediaPointer": {
+  "custodyFile": "video-riser-room-137adccf.mp4",
+  "bytes": 17287102,
+  "sha256": "137adccf48a62d7f5aad3f7046eb9add7b2597728e406a9924b5edf3f7450dd9"
+ },
+ "captions": "captions/riser-room.vtt",
+ "findings": [
+  {
+   "id": "riser-room-f1",
+   "tSec": 1,
+   "windowSec": [
+    0,
+    5
+   ],
+   "description": "Door sign legible: RISER ROOM - FIRE SPRINKLER CONTROL",
+   "hotspot": {
+    "x": 280,
+    "y": 180,
+    "estimated": true,
+    "label": "estimated"
+   },
+   "prompt": "What do you observe here?",
+   "choices": [
+    "Door sign legible: RISER ROOM - FIRE SPRINKLER CONTROL",
+    "Nothing notable in this area",
+    "Equipment is fully compliant as shown"
+   ],
+   "correctIndex": 0,
+   "feedbackCorrect": "Correct observation for this rendered scene. SME review pending \u2014 not technical evidence.",
+   "feedbackIncorrect": "Not what this frame shows. Re-watch the segment and compare."
+  },
+  {
+   "id": "riser-room-f2",
+   "tSec": 5,
+   "windowSec": [
+    3,
+    9
+   ],
+   "description": "Twin red risers, three pressure gauges, control valves with red tags",
+   "hotspot": {
+    "x": 760,
+    "y": 420,
+    "estimated": true,
+    "label": "estimated"
+   },
+   "prompt": "What do you observe here?",
+   "choices": [
+    "Twin red risers, three pressure gauges, control valves with red tags",
+    "Nothing notable in this area",
+    "Equipment is fully compliant as shown"
+   ],
+   "correctIndex": 0,
+   "feedbackCorrect": "Correct observation for this rendered scene. SME review pending \u2014 not technical evidence.",
+   "feedbackIncorrect": "Not what this frame shows. Re-watch the segment and compare."
+  },
+  {
+   "id": "riser-room-f3",
+   "tSec": 14,
+   "windowSec": [
+    12,
+    18
+   ],
+   "description": "Cardboard boxes labeled HOTEL BANQUET/EVENT SUPPLIES - DECORATIONS stored in riser room",
+   "hotspot": {
+    "x": 620,
+    "y": 700,
+    "estimated": true,
+    "label": "estimated"
+   },
+   "prompt": "What do you observe here?",
+   "choices": [
+    "Cardboard boxes labeled HOTEL BANQUET/EVENT SUPPLIES - DECORATIONS stored in riser room",
+    "Nothing notable in this area",
+    "Equipment is fully compliant as shown"
+   ],
+   "correctIndex": 0,
+   "feedbackCorrect": "Correct observation for this rendered scene. SME review pending \u2014 not technical evidence.",
+   "feedbackIncorrect": "Not what this frame shows. Re-watch the segment and compare."
+  }
+ ],
+ "accuracyFlags": [
+  "Inspection tag close-up t=10s reads 'PAASSED' (garbled double-A); small tag text illegible \u2014 do not use tag close-up as evidence"
+ ],
+ "sourcePrompt": {
+  "status": "RECONSTRUCTED \u2014 original Flow prompt NOT held",
+  "text": "RECONSTRUCTED (not original): Photorealistic first-person walkthrough, sprinkler riser room, interior; entry door side a, risers on side b wall, storage boxes side d corner; consistent equipment, no readable invented brand text, 15s, 24fps."
+ },
+ "evidenceNote": "AI-generated imagery; frame findings are rendered-scene observations, NOT verified technical evidence. Instructional approval requires SME review.",
+ "gate": {
+  "minContinuouslyPlayedFraction": 0.8,
+  "seekCounts": false
+ }
+}

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import WellbeingTabs from "@/components/WellbeingTabs";
-import WellbeingDoorSync from "@/components/WellbeingDoorSync";
 
 export const metadata: Metadata = {
   title: "Resource Directory \u2014 First Responder Mental Health",
@@ -45,21 +44,12 @@ export default function ResourcesPage() {
         <Link href="/profession/wellbeing">Mental Health Debriefing</Link> \u203a <span aria-current="page">Resource Directory</span></p>
       </nav>
       <WellbeingTabs />
-      <WellbeingDoorSync />
       <section>
         <h1 style={{ fontSize: "2.6rem", marginBottom: 10 }}>📚 Resource Directory</h1>
         <p className="lede">
           Every entry below was verified against the organization\u2019s own page. Listing is
           information, not endorsement; the Desk has no affiliation with these organizations
           unless stated \u2014 and none is stated.
-        </p>
-        {/* The face's standing crisis line (Eric's 988 rule, Nov 5,
-            2026; Division's placement spec, Nov 13, 2026, §4): the
-            filed form, verbatim, at the head of the directory — the
-            entries below describe their resources in their own
-            words and stand whole as panel content. */}
-        <p className="crisis-num" style={{ fontSize: "1.15rem" }}>
-          In crisis, call or text <a href="tel:988"><b>988</b></a> (Suicide &amp; Crisis Lifeline, US) — free, confidential, 24/7.
         </p>
       </section>
       <section style={{ paddingTop: 0 }}>
@@ -83,14 +73,7 @@ export default function ResourcesPage() {
         </div>
       </section>
       <section style={{ paddingTop: 0 }}>
-        <details className="roomdoor wbdoor" name="wb-resources">
-          <summary>
-            <h2 style={{ margin: 0 }}>Built for first responders</h2>
-            <span className="roomdoor-chevron" aria-hidden="true">
-              ↓
-            </span>
-          </summary>
-          <div className="roomdoor-body">
+        <h2>Built for first responders</h2>
         <div className="cards">
           <Entry name="Firefighter Behavioral Health Alliance (FBHA)" what="National suicide reporting and behavioral-health workshops and resources for the fire service." who="Firefighters, EMS providers, and their families.">
             <b>(847) 209-8208</b> \u00B7 <a href="https://www.ffbha.org">ffbha.org</a>
@@ -129,15 +112,13 @@ export default function ResourcesPage() {
             <b>(301) 447-1365</b> \u00B7 <a href="https://www.firehero.org">firehero.org</a>
           </Entry>
         </div>
-          </div>
-        </details>
         <p>
           Something here out of date, or a resource that belongs on this shelf? Tell us through{" "}
           <a href="mailto:HereToHelp@thepreventiondesk.com">HereToHelp@thepreventiondesk.com</a>{" "}
           \u2014 the directory is re-verified on a regular cadence, and corrections go to the
           front of the line.
         </p>
-        <p dangerouslySetInnerHTML={{ __html: "This corner is support and resources — not therapy, diagnosis, or medical advice. In crisis, call or text <b>988</b> (Suicide &amp; Crisis Lifeline, US) — free, confidential, 24/7. You can also text <b>HOME to 741741</b> (Crisis Text Line)." }} />
+        <p dangerouslySetInnerHTML={{ __html: "This corner is support and resources — not therapy, diagnosis, or medical advice. In crisis: call or text <b>988</b>, or text <b>HOME to 741741</b>." }} />
       </section>
     </>
   );

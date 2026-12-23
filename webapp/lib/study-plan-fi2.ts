@@ -27,20 +27,6 @@
  * face. The append form is Fork 3's: no standing task's key or
  * text changes, so pd_plan_fi2 progress survives untouched.
  *
- * F2 PATHWAYS RIDER CURE (Nov 11, 2026): w6t3 named the
- * "Member Sprint on the Timed Test page" — the Desk-app
- * demo's timed-test surface, not a member working surface
- * in this estate, and no 25-question timed instrument
- * stands in the runner (the Timed Run is 50 questions; its
- * taste is 10). The task now reads as the self-timed sprint
- * it always was in substance: 25 questions from the
- * member's own practice runs in 30 minutes — the sprint's
- * own clock, from its demo facts — target unchanged, in
- * the estate's self-timed idiom (the FI-I plan's Week 6
- * rep; the CFI-I plan's Week 11 rep). The task's key does
- * not change, so pd_plan_fi2 progress survives untouched,
- * on the file's standing append discipline.
- *
  * BASIS OF THE WEEK TITLES' DOMAIN FIGURES (named Nov 9, 2026, Gap
  * Hunt residue B-3; conformed to PLI's three precisions Nov 10,
  * 2026): the percentages in the Week 4–6 titles are the weights
@@ -204,7 +190,7 @@ export const STUDY_PLAN_FI2_WEEKS: PlanWeek[] = [
       { k: "w6t0", parts: [T("Read Chapter 13 — Authority, permits, and the inspection process")] },
       { k: "w6t1", parts: [T("Read Chapter 14 — Enforcement: violations, appeals, stop work, unsafe conditions")] },
       { k: "w6t2", parts: [T("Full tab-and-highlight pass: your book should now open where you think")] },
-      { k: "w6t3", parts: [T("Self-timed sprint — 25 questions from your practice runs in 30 minutes, no pausing — target 20 of 25 or better")] },
+      { k: "w6t3", parts: [T("Take the Member Sprint on the Timed Test page — target 20 of 25 or better")] },
       {
         k: "w6t4",
         parts: [

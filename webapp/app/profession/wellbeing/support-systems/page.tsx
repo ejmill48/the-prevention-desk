@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import WellbeingTabs from "@/components/WellbeingTabs";
-import WellbeingDoorSync from "@/components/WellbeingDoorSync";
 import {
   W4_BLOCKS,
   W4_CRISIS_SHORT_LINE,
@@ -77,7 +76,6 @@ export default function SupportSystemsPage() {
         </p>
       </nav>
       <WellbeingTabs />
-      <WellbeingDoorSync />
       <section>
         <h1 style={{ fontSize: "2.6rem", marginBottom: 10 }}>
           🧭 Support Systems: Peer Support, CISM, EAP, Chaplains
@@ -90,14 +88,8 @@ export default function SupportSystemsPage() {
 
       {W4_BLOCKS.map((block) => (
         <section key={block.id} style={{ paddingTop: 0 }}>
-          <details className="roomdoor wbdoor" name="wb-support-systems">
-            <summary>
-              <h2 style={{ margin: 0 }}>{block.heading}</h2>
-              <span className="roomdoor-chevron" aria-hidden="true">
-                ↓
-              </span>
-            </summary>
-            <div className="roomdoor-body">
+          <article className="card">
+            <h2>{block.heading}</h2>
             {block.id === "how-to-ask" ? (
               <>
                 <p>{HOW_TO_ASK_INTRO}</p>
@@ -119,8 +111,7 @@ export default function SupportSystemsPage() {
             ) : null}
             {block.confidentialityNote ? <p>{renderNote(block.confidentialityNote)}</p> : null}
             <p style={{ color: "var(--slate)", fontSize: ".9rem" }}>{BLOCK_SOURCES[block.id]}</p>
-            </div>
-          </details>
+          </article>
         </section>
       ))}
 

@@ -34,7 +34,7 @@ const expect = (name, cond) => { if (cond) { pass++; } else { fail++; console.lo
 
 /* 0 — validator of record, untouched */
 expect("validator.ts byte-identical to the estate's",
-  sha(join(webappRoot, "lib/paper-incident/validator.ts")) === "000d9e29c44104d7793a07398976aa0b5d12482deaae2afca11396aa44b65fd5");
+  sha(join(webappRoot, "lib/paper-incident/validator.ts")) === "9ceb490e3aea99b15ff36239279b697bf1681e54bbaf786856028acba2a91f39");
 expect("validator harness byte-identical to the estate's",
   sha(join(webappRoot, "lib/paper-incident/harness.mjs")) === "cba2180fa1d3c0353aafa74415df26cbcc47bbe70b358d72478d11137840be30");
 

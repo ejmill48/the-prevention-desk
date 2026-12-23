@@ -1,0 +1,136 @@
+{
+ "id": "VV-07",
+ "manifestId": "exterior-access",
+ "title": "Exterior / Fire Lane / FDC",
+ "grade": "ACTIVATE-CANDIDATE",
+ "status": "playable-isolated-dev",
+ "learnerActivation": false,
+ "credentialAwarded": false,
+ "smeReview": "pending",
+ "lessonBindingProposal": "FI-FIRE-LANE-FDC-01 (PROPOSAL)",
+ "sceneOrientation": "Exterior Side A frontage; fire lane along Side A, FDC on Side A wall near entry",
+ "durationSec": 15.019,
+ "resolution": "1920x1080",
+ "media": {
+  "src": "media/exterior-access.mp4",
+  "bytes": 37318647,
+  "sha256": "b12021ae5450aa19747f9e1ab5fee8d4fd3cadfcd1e90a2bca2c5b2a6abb399b",
+  "custodyFile": "video-exterior-firelane-b12021ae.mp4"
+ },
+ "mediaPointer": {
+  "custodyFile": "video-exterior-firelane-b12021ae.mp4",
+  "bytes": 37318647,
+  "sha256": "b12021ae5450aa19747f9e1ab5fee8d4fd3cadfcd1e90a2bca2c5b2a6abb399b"
+ },
+ "captions": "captions/exterior-access.vtt",
+ "findings": [
+  {
+   "id": "exterior-access-f1",
+   "tSec": 5,
+   "windowSec": [
+    3,
+    9
+   ],
+   "description": "White van parked in red-curbed fire lane; FIRE LANE NO PARKING curb text legible",
+   "hotspot": {
+    "x": 800,
+    "y": 480,
+    "estimated": true,
+    "label": "estimated"
+   },
+   "prompt": "What do you observe here?",
+   "choices": [
+    "White van parked in red-curbed fire lane; FIRE LANE NO PARKING curb text legible",
+    "Nothing notable in this area",
+    "Equipment is fully compliant as shown"
+   ],
+   "correctIndex": 0,
+   "feedbackCorrect": "Correct observation for this rendered scene. SME review pending \u2014 not technical evidence.",
+   "feedbackIncorrect": "Not what this frame shows. Re-watch the segment and compare."
+  },
+  {
+   "id": "exterior-access-f2",
+   "tSec": 5,
+   "windowSec": [
+    3,
+    9
+   ],
+   "description": "Yellow hydrant in landscaped island beside lane",
+   "hotspot": {
+    "x": 690,
+    "y": 430,
+    "estimated": true,
+    "label": "estimated"
+   },
+   "prompt": "What do you observe here?",
+   "choices": [
+    "Yellow hydrant in landscaped island beside lane",
+    "Nothing notable in this area",
+    "Equipment is fully compliant as shown"
+   ],
+   "correctIndex": 0,
+   "feedbackCorrect": "Correct observation for this rendered scene. SME review pending \u2014 not technical evidence.",
+   "feedbackIncorrect": "Not what this frame shows. Re-watch the segment and compare."
+  },
+  {
+   "id": "exterior-access-f3",
+   "tSec": 10,
+   "windowSec": [
+    8,
+    14
+   ],
+   "description": "Wall FDC: one inlet capped, one inlet open with cap missing; Knox-type box beside",
+   "hotspot": {
+    "x": 420,
+    "y": 620,
+    "estimated": true,
+    "label": "estimated"
+   },
+   "prompt": "What do you observe here?",
+   "choices": [
+    "Wall FDC: one inlet capped, one inlet open with cap missing; Knox-type box beside",
+    "Nothing notable in this area",
+    "Equipment is fully compliant as shown"
+   ],
+   "correctIndex": 0,
+   "feedbackCorrect": "Correct observation for this rendered scene. SME review pending \u2014 not technical evidence.",
+   "feedbackIncorrect": "Not what this frame shows. Re-watch the segment and compare."
+  },
+  {
+   "id": "exterior-access-f4",
+   "tSec": 14,
+   "windowSec": [
+    12,
+    18
+   ],
+   "description": "Address numerals 1245 partially obscured by foliage",
+   "hotspot": {
+    "x": 620,
+    "y": 320,
+    "estimated": true,
+    "label": "estimated"
+   },
+   "prompt": "What do you observe here?",
+   "choices": [
+    "Address numerals 1245 partially obscured by foliage",
+    "Nothing notable in this area",
+    "Equipment is fully compliant as shown"
+   ],
+   "correctIndex": 0,
+   "feedbackCorrect": "Correct observation for this rendered scene. SME review pending \u2014 not technical evidence.",
+   "feedbackIncorrect": "Not what this frame shows. Re-watch the segment and compare."
+  }
+ ],
+ "accuracyFlags": [
+  "Hotel signage top-left t=1s garbled; hydrant is landscaped, not clearly obstructed in sampled frames"
+ ],
+ "sourcePrompt": {
+  "status": "RECONSTRUCTED \u2014 original Flow prompt NOT held",
+  "text": "RECONSTRUCTED (not original): Photorealistic first-person walkthrough, exterior / fire lane / fdc, exterior side a frontage; fire lane along side a, fdc on side a wall near entry; consistent equipment, no readable invented brand text, 15s, 24fps."
+ },
+ "evidenceNote": "AI-generated imagery; frame findings are rendered-scene observations, NOT verified technical evidence. Instructional approval requires SME review.",
+ "gate": {
+  "minContinuouslyPlayedFraction": 0.8,
+  "seekCounts": false
+ }
+}

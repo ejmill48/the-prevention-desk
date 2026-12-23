@@ -37,10 +37,7 @@ import type { LabCard } from "@/lib/lab-lookup";
  *    created for GEN2-7 exists anywhere in the estate (census of
  *    files/brand + webapp/public, by name and by record reference,
  *    in the build record). The tile renders its 4:3 frame and
- *    ground with the family name. (The "Tile art — still
- *    completing" note that once printed under the name struck
- *    Nov 12, 2026 under CD's ruling 4 — status is a chip, never
- *    a sentence.)
+ *    ground with the Presence-Law honest state printed on it.
  *    Never a substituted image: the FF-II Command Board emblem
  *    and the Firefighter interior capture were both considered
  *    and refused — each names a different door.
@@ -48,11 +45,7 @@ import type { LabCard } from "@/lib/lab-lookup";
 type PhotoTile = { kind: "photo"; dir: string; base: string; pos: string; alt: string };
 type MarkTile = { kind: "mark"; png: string; webpBase: string; alt: string };
 type NoneTile = { kind: "none"; label: string };
-/** A seated plate under /lab/scenes/ (the face cure's scenario
- *  tiles, Nov 14, 2026): one file, cover-fit in the tile frame —
- *  the same seat form the plates themselves serve in the faces. */
-type SceneTile = { kind: "scene"; file: string; pos: string; alt: string };
-type Tile = PhotoTile | MarkTile | NoneTile | SceneTile;
+type Tile = PhotoTile | MarkTile | NoneTile;
 
 const TILES: Record<string, Tile> = {
   "command-sizeup": { kind: "none", label: "Command & Size-Up" },
@@ -75,56 +68,6 @@ const TILES: Record<string, Tile> = {
     png: "/brand/master-emblem.png",
     webpBase: "/brand/master-emblem",
     alt: "The Prevention Desk master emblem — the Lab room set",
-  },
-  /* The face cure's scenario tiles (CD package + Addenda 1/2,
-   * Nov 14, 2026): one tile per scenario door behind the two
-   * studio family doors (lib/lab-door-dressing.ts carries the
-   * doors + hooks). MAYDAY plates seat byte-identical from CD's
-   * custody — S1 at its v2 BEACON LIFT plate, S4 at its v2
-   * BEAT 1 plate; the v1s do not seat. The Size-Up tiles are
-   * cuts from the scenarios' own seated Side A plates (the
-   * hub-card cure of record), never the QA-failed pre-set cards. */
-  "mayday-ranch": {
-    kind: "scene",
-    file: "mayday-s0-lost-in-the-ranch-tile.jpg",
-    pos: "50% 50%",
-    alt: "The nozzleman on the line as the smoke banks down and the far end blooms — Lost in the Ranch",
-  },
-  "mayday-low-air": {
-    kind: "scene",
-    file: "mayday-s1-low-air-tile.jpg",
-    pos: "50% 50%",
-    alt: "A pair moving for the stairs, the low-air beacon glowing red on the near pack — Low Air, Mid-Task",
-  },
-  "mayday-lost-orientation": {
-    kind: "scene",
-    file: "mayday-s2-lost-orientation-tile.jpg",
-    pos: "50% 50%",
-    alt: "The rope and the wall hand in zero visibility — Lost Orientation",
-  },
-  "mayday-entanglement": {
-    kind: "scene",
-    file: "mayday-s3-entanglement-tile.jpg",
-    pos: "50% 50%",
-    alt: "A wire curtain down in a basement utility room — Entanglement",
-  },
-  "mayday-conditions": {
-    kind: "scene",
-    file: "mayday-s4-conditions-deteriorate-tile.jpg",
-    pos: "50% 50%",
-    alt: "The imager's screen readable low and washed flat above, a gloved hand down on the floor — Conditions Deteriorate",
-  },
-  "sizeup-kitchen": {
-    kind: "scene",
-    file: "sizeup1-kitchen-tile-cut.jpg",
-    pos: "50% 50%",
-    alt: "The ranch from the front, smoke at the eaves over the kitchen end — cut from the Kitchen Side A plate",
-  },
-  "sizeup-garage": {
-    kind: "scene",
-    file: "sizeup2-garage-tile-cut.jpg",
-    pos: "50% 50%",
-    alt: "The ranch from the front, flames at the front window by the garage — cut from the Garage Side A plate",
   },
 };
 
@@ -174,19 +117,6 @@ export default function LabTileArt({
     );
   }
 
-  if (t.kind === "scene") {
-    return (
-      <div className={`${cls} lt-photo`}>
-        <img
-          src={`/lab/scenes/${t.file}`}
-          alt={t.alt}
-          style={{ objectPosition: t.pos }}
-          loading="lazy"
-        />
-      </div>
-    );
-  }
-
   if (t.kind === "mark") {
     return (
       <div className={`${cls} lt-mark`}>
@@ -205,10 +135,7 @@ export default function LabTileArt({
   return (
     <div className={`${cls} lt-none`}>
       <p className="lt-family">{t.label}</p>
-      {/* HUB CONFORM (CD ruling 4, Nov 12, 2026): "Status is a chip,
-          never a sentence" — the "Tile art — still completing" note
-          strikes from the tile. The no-art tile renders its frame
-          and the family name only. */}
+      <p className="lt-note">Tile art — still completing</p>
     </div>
   );
 }

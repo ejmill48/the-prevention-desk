@@ -267,7 +267,7 @@ export default function SupportPlanTool() {
       <article className="card" style={{ marginTop: 16 }}>
         <h2>If it gets bad</h2>
         <p className="crisis-num" style={{ fontSize: "1.1rem" }}>
-          In crisis, call or text <b>988</b> (Suicide &amp; Crisis Lifeline, US) — free,
+          <b>988 Suicide &amp; Crisis Lifeline</b> — call or text <b>988</b>, free,
           confidential, 24/7. <b>Crisis Text Line</b> — text <b>HOME to 741741</b>.{" "}
           <b>Responder Health</b> — <b>(253) 243-3701</b>, staffed by first responders.
           In immediate danger, call <b>911</b>.

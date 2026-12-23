@@ -31,7 +31,7 @@
  * content, no promises.
  */
 
-export const SITE_MAP_VERSION = "2026-11-04.1";
+export const SITE_MAP_VERSION = "2026-12-19.5";
 
 export type SiteSurface = "web" | "app" | "site";
 
@@ -46,6 +46,16 @@ export interface SiteMapEntry {
   blurb: string;
   /** Extra match terms: the words members actually use for this door. */
   keywords: string;
+  /** MIRROR GAP (isolated-build annotation, Increment 03, Dec 19,
+   *  2026): set ONLY in this isolated website-construction copy when
+   *  the entry names the canonical path correctly but the canonical
+   *  page tree is absent from the mirror, so the path cannot resolve
+   *  here. The reason rides the entry so the staleness is explicit
+   *  in the data, never silent. The entry is NOT repointed at an old
+   *  tree: the old trees permanent-redirect to these canonicals, so
+   *  a repoint would serve a 308 into a 404. When the canonical tree
+   *  crosses, the annotation comes off in the same change. */
+  mirrorGap?: string;
 }
 
 export const SITE_MAP: SiteMapEntry[] = [
@@ -74,7 +84,7 @@ export const SITE_MAP: SiteMapEntry[] = [
     path: "/profile",
     surface: "web",
     blurb:
-      "Talk to Dispatch opens from the round Dispatch button at the bottom right of every study page — tap it and the tutor's chat box opens over the page you're on; every member door to the tutor (on the cert desks, after a run, in the Miss Deck) opens the same box in place. There is no tutor page to navigate to — the box is the door. Site help (where things live) is open to every signed-in member; study help is a member feature for packet owners and PLUS.",
+      "Talk to Dispatch opens from the round Dispatch button at the bottom left of every study page — tap it and the tutor's chat box opens over the page you're on; every member door to the tutor (on the cert desks, after a run, in the Miss Deck) opens the same box in place. There is no tutor page to navigate to — the box is the door. Site help (where things live) is open to every signed-in member; study help is a member feature for packet owners and PLUS.",
     keywords: "tutor dispatch ask the desk ai help chat where is the tutor find the tutor dispatch button chat box",
   },
   {
@@ -204,6 +214,8 @@ export const SITE_MAP: SiteMapEntry[] = [
     blurb:
       "Field Mode is the Desk's second product, aimed at the working inspector: the Readiness Check's navigation engine pointed at the job — which book, which layer, which number, how fast — organised as model code plus a jurisdiction's own amendment overlay. It is its own section of the Training Division tab: the section opens on the tab's officer or add-on path, or to an existing Field Mode holder whose issued grant carries into the section — and the overlays themselves open only to enrolled Field Mode seats. Field Mode never carries code text: every stop links out to the publisher's and the state's own readers.",
     keywords: "field mode on the job lookup trainer ahj overlay jurisdiction amendments which book field reference training officer",
+    mirrorGap:
+      "Mirror gap: the canonical /bureau/training-officer/field-mode tree is absent from this isolated copy; the old /field-mode tree stands but permanent-redirects to this canonical. Closes when the canonical tree crosses — the entry already names the canonical path.",
   },
   {
     id: "field-mode-state",
@@ -213,6 +225,8 @@ export const SITE_MAP: SiteMapEntry[] = [
     blurb:
       "A state's Field Mode overlay lives at /bureau/training-officer/field-mode/<state>, inside Field Mode's section of the Training Division tab: Washington's overlay is the built one, at /bureau/training-officer/field-mode/wa, and Ohio, Georgia, and Minnesota are registered — their pages say plainly what their builds still take, with nothing borrowed from Washington's. A state that is not registered has no page at all. An overlay opens only to enrolled Field Mode seats.",
     keywords: "field mode state overlay washington wa ohio georgia minnesota my state jurisdiction page",
+    mirrorGap:
+      "Mirror gap: the canonical /bureau/training-officer/field-mode/<state> tree is absent from this isolated copy; the old /field-mode tree stands but permanent-redirects to this canonical. Closes when the canonical tree crosses.",
   },
   {
     id: "nims-training",
@@ -222,6 +236,8 @@ export const SITE_MAP: SiteMapEntry[] = [
     blurb:
       "NIMS Training at /bureau/training-officer/nims-training — the Training Division tab's door for the four FEMA Independent Study courses of the NIMS frame: IS-100, IS-200, IS-700, and IS-800. The courses are FEMA's, presented at their source: each links out to FEMA's own course page at training.fema.gov and is taken through FEMA (EMI Independent Study), and FEMA examines it and issues its certificate — the Desk does not offer, issue, or grant any of them, and no Desk ICS certification prep stands behind this door or anywhere in the estate. The door opens on the Training Division tab's own access law.",
     keywords: "nims training ics is-100 is-200 is-700 is-800 fema independent study emi incident command system certificates",
+    mirrorGap:
+      "Mirror gap: the route is named by the estate's own record and linked from served pages, but no page tree for it exists in this isolated copy. Closes when the canonical tree crosses.",
   },
   {
     id: "second-attempt",
@@ -231,6 +247,8 @@ export const SITE_MAP: SiteMapEntry[] = [
     blurb:
       "Second Attempt is the road back for a candidate who didn't pass: bring the score report your regulator gave you, and the Desk reads it back as distance and diagnosis, builds a dated plan to your retake, and points your drills at where the marks went. One page per desk stands at /second-attempt/<cert> — what that exam's report actually says and its verified retake facts stand open there; entering your result happens in your own account, and the Retake Reset is the same road with the Desk working it beside you.",
     keywords: "second attempt failed didn't pass did not pass retake road back score report retest try again",
+    mirrorGap:
+      "Mirror gap: the route is named by the estate's own record and linked from served pages, but no page tree for it exists in this isolated copy. Closes when the canonical tree crosses.",
   },
 
   // ---------- Practice ----------
@@ -316,6 +334,69 @@ export const SITE_MAP: SiteMapEntry[] = [
     keywords: "daily board game play",
   },
   {
+    id: "academies",
+    name: "Academies — canonical curriculum index",
+    path: "/academies",
+    surface: "web",
+    blurb:
+      "The Academies index: all 152 canonical curriculum lessons across the Desk's academies, each shown in its real state — a bound body that launches, a ruled fail-closed, or not integrated yet. Guided practice (the Cedar Hall concept study) also doors from this hub.",
+    keywords: "academies curriculum index lessons canonical 152 academy structure",
+  },
+  {
+    id: "academies-lesson",
+    name: "Academies — a canonical lesson's own page",
+    path: "/academies/<lessonId>",
+    surface: "web",
+    blurb:
+      "A canonical lesson's own page at /academies/<lessonId>, reached from the Academies index. A lesson whose body is bound launches it in the lesson reader with its academy's bound practice items; a lesson with no body bound states that plainly instead of opening.",
+    keywords: "lesson page open a lesson lesson reader canonical lesson door",
+  },
+  {
+    id: "academies-cedar-hall",
+    name: "Cedar Hall — guided practice",
+    path: "/academies/guided-practice/cedar-hall",
+    surface: "web",
+    blurb:
+      "Cedar Hall: an assembly-occupancy guided-practice concept study (Frame 08 candidate), reached from the Academies index. Its deltas against the canonical Frame 08 are recorded on its face; it is not the Frame 08 plate.",
+    keywords: "cedar hall guided practice frame 08 assembly occupancy hotspots",
+  },
+  {
+    id: "academies-passport",
+    name: "Career Passport — the lesson ledger",
+    path: "/academies/passport",
+    surface: "web",
+    blurb:
+      "The Career Passport at /academies/passport: all 152 canonical lessons keyed by lessonId with the register's own per-lesson fields, plus your practice record on this device. Practice state only — not server-verified, and no credential is awarded there.",
+    keywords: "career passport passport progress ledger my progress lesson record xp practice record",
+  },
+  {
+    id: "academies-panel-evidence-lab",
+    name: "Panel Evidence Lab — guided practice",
+    path: "/academies/guided-practice/panel-evidence-lab",
+    surface: "web",
+    blurb:
+      "The Panel Evidence Lab guided practice at /academies/guided-practice/panel-evidence-lab, reached from the Academies index: reading what a fire alarm panel frame does and does not establish, from the Frame 10 asset. Guided and unscored; its candidate lesson destination and open binding are recorded on its face.",
+    keywords: "panel evidence lab frame 10 fire alarm panel guided practice evidence reading facp",
+  },
+  {
+    id: "academies-assembly-observation",
+    name: "Assembly Observation Checkpoints — guided practice",
+    path: "/academies/guided-practice/assembly-observation",
+    surface: "web",
+    blurb:
+      "The Assembly Observation Checkpoints guided practice at /academies/guided-practice/assembly-observation, reached from the Academies index: the Batch 10 cue/caption/evidence rubric — three observation checkpoints with their amber overlays, what each frame does not establish, and the required on-site follow-up. Guided and unscored. There is no player and no media on the page; the Assembly media reference is an unresolved placeholder, stated on its face, and its caption file is a draft scaffold, not a transcript.",
+    keywords: "assembly observation checkpoints rubric cue caption evidence overlay guided practice extinguisher cord exit doors",
+  },
+  {
+    id: "academies-engines",
+    name: "Session 20 Engines — interactive practice",
+    path: "/academies/engines",
+    surface: "web",
+    blurb:
+      "The Session 20 engines at /academies/engines: the shared interactive engine runtime and its three fire-prevention academy practice pages, served from the Session 20 package. Practice only — its answer keys stand pending SME approval.",
+    keywords: "session 20 engines interactive practice engine runtime calculation sequencing branching",
+  },
+  {
     id: "lab",
     name: "Training Lab",
     path: "/lab",
@@ -379,6 +460,15 @@ export const SITE_MAP: SiteMapEntry[] = [
     keywords: "photo id deck placard identification hazmat erg guide race container markings photo",
   },
   {
+    id: "inspection",
+    name: "Walk the Inspection — Inspection Simulator",
+    path: "/inspection",
+    surface: "web",
+    blurb:
+      "Walk the Inspection is the Inspection Simulator door: walk a building the way an inspector walks it, find what you would write up, cite it correctly, and leave the compliant items alone — restraint is scored too, and the report grades on the spot. Scenario 1 is free to members; each scenario opens on its own page at /inspection/<scenario>.",
+    keywords: "walk the inspection inspection simulator scenario write up findings restraint inspection practice",
+  },
+  {
     id: "flashcards",
     name: "Flashcards",
     path: "/flashcards",
@@ -388,6 +478,15 @@ export const SITE_MAP: SiteMapEntry[] = [
     keywords: "flashcards decks cards flip study cards where are flashcards",
   },
   {
+    id: "subject-flashcards",
+    name: "Subject-deck flashcards — a desk's subject decks",
+    path: "/practice/<cert>/subjects/<subject>/flashcards",
+    surface: "web",
+    blurb:
+      "A desk's subject-deck flashcards live at /practice/<desk>/subjects/<subject>/flashcards — bank-seeded review decks by subject area, reached from the desk's study plan and practice doors. They are Exam System content: the desk's own gate decides who opens them.",
+    keywords: "subject deck flashcards subject flashcards administration deck review cards by subject",
+  },
+  {
     id: "app-games",
     name: "Games in the Desk app",
     path: "/app/demo.html",
@@ -395,6 +494,8 @@ export const SITE_MAP: SiteMapEntry[] = [
     blurb:
       "The Desk app carries the game set — Lookup Racer and the retention games live on its demo page.",
     keywords: "games lookup racer where are the games play",
+    mirrorGap:
+      "Mirror gap: the Desk-app door ships as a file in the baked public/app tree, which is absent from this isolated copy. Closes when the baked app tree crosses.",
   },
   {
     id: "calculators",
@@ -468,6 +569,8 @@ export const SITE_MAP: SiteMapEntry[] = [
     blurb:
       "Report a Content Error at /corrections/report — the corrections family's public intake. The form requires the pinpoint: the specific item and the source the reporter believes contradicts it, one of six error categories, and an email for the outcome. A report opens a check against the named source, never a change; every decided report publishes in the Corrections Register at /corrections, and the reporter receives one short close-the-loop note. Members get the same intake in-product as the flag on a post-set review screen — never inside a timed set.",
     keywords: "report a content error wrong question flag a question corrections intake pinpoint source contradicts",
+    mirrorGap:
+      "Mirror gap: the route is named by the estate's own record and linked from served pages, but no page tree for it exists in this isolated copy. Closes when the canonical tree crosses.",
   },
   {
     id: "desk-check",
@@ -569,6 +672,8 @@ export const SITE_MAP: SiteMapEntry[] = [
     blurb:
       "The Hiring Road walks the hiring process stage by stage — written testing, physical, oral board, background, conditional offer, and the long middle each have their own door off it. The stage rooms: /profile/success/hiring-road/application, /profile/success/hiring-road/written-testing, /profile/success/hiring-road/physical, /profile/success/hiring-road/background-investigation, /profile/success/hiring-road/oral-board, /profile/success/hiring-road/conditional-offer, and /profile/success/hiring-road/long-middle.",
     keywords: "hiring road stages process application road oral board background",
+    mirrorGap:
+      "Mirror gap: the canonical /profile/success/** tree is absent from this isolated copy; the old /profession/success/** tree stands but permanent-redirects to this canonical. Closes when the canonical tree crosses.",
   },
   {
     id: "resume-builder",
@@ -614,6 +719,8 @@ export const SITE_MAP: SiteMapEntry[] = [
     blurb:
       "Oral-board interview practice — the prompt set and rubric — lives on the Interviews page under Profession → Success.",
     keywords: "interview oral board practice prompts",
+    mirrorGap:
+      "Mirror gap: the canonical /profile/success/** tree is absent from this isolated copy; the old /profession/success/** tree stands but permanent-redirects to this canonical. Closes when the canonical tree crosses.",
   },
   {
     id: "cadet",
@@ -643,6 +750,8 @@ export const SITE_MAP: SiteMapEntry[] = [
     blurb:
       "The Digital Store is the Desk's shop for digital products, behind the Products page's Digital Products door: twelve doors — FF1, FF2, EMT, HazMat Awareness, OPS, Technician, Fire Inspector 1, Fire Inspector 2, CFI, All Access, Bundles, Department. Each door opens its group page at /store/<group>, where that group's products stand laid out with their purchase doors; a group with nothing sold yet keeps its door with its honest state printed on it. Prices stand on Pricing and on each desk's face, not here.",
     keywords: "digital store store shop buy digital products groups storefront shelf doors",
+    mirrorGap:
+      "Mirror gap: the route is named by the estate's own record and linked from served pages, but no page tree for it exists in this isolated copy. Closes when the canonical tree crosses.",
   },
   {
     id: "station-store",
@@ -652,6 +761,8 @@ export const SITE_MAP: SiteMapEntry[] = [
     blurb:
       "The Station Store is the Desk's merchandise store, behind the Products page's Merchandise door: shirts, hoodies, and gear carry the Desk's designs here, and a raised MEMBERSHIP tab (Join The Team) doors into the membership area at /membership. The digital products live in the other store — the Digital Store at /store.",
     keywords: "station store merchandise merch shirts hoodies gear apparel clothing shop buy designs",
+    mirrorGap:
+      "Mirror gap: the route is named by the estate's own record and linked from served pages, but no page tree for it exists in this isolated copy. Closes when the canonical tree crosses.",
   },
   {
     id: "gift",
@@ -688,6 +799,8 @@ export const SITE_MAP: SiteMapEntry[] = [
     blurb:
       "Test Your Knowledge is the Desk's free-tools face, behind the front page's Test Your Knowledge door: the Edition Checker stands here as a tool card (its own page is /edition-checker), and the pre-test stands below it in its still-completing state — a short check for each certification that will show your strengths and your weak sections before you study. A pre-test spot also stands behind each certification door, alongside that desk's material.",
     keywords: "test your knowledge tools free tools pre-test pretest edition checker where do i stand check my knowledge",
+    mirrorGap:
+      "Mirror gap: the route is named by the estate's own record and linked from served pages, but no page tree for it exists in this isolated copy. Closes when the canonical tree crosses.",
   },
   {
     id: "exam-room-kits",
@@ -715,6 +828,8 @@ export const SITE_MAP: SiteMapEntry[] = [
     blurb:
       "Prevention & Community Education at /fire-education — the Desk's public education door. Behind it: Kids Corner at /kids-corner (its one home), the Fire Prevention Week documents and the Educator Toolkit at /kids-corner/educators, the print-and-go hand-outs in the Parent & Teacher Library at /kids-corner/library, and the door's own Educational Articles and Tips & Tricks shelves. Free, nothing collected.",
     keywords: "prevention community education fire education kids corner fire prevention week handouts hand-outs articles tips families classroom public education",
+    mirrorGap:
+      "Mirror gap: the route is named by the estate's own record and linked from served pages, but no page tree for it exists in this isolated copy. Closes when the canonical tree crosses.",
   },
   {
     id: "kids-corner",
@@ -724,6 +839,8 @@ export const SITE_MAP: SiteMapEntry[] = [
     blurb:
       "Kids Corner's one home is behind the Prevention & Community Education door at /fire-education; the Corner itself stands at /kids-corner — an honestly-labeled room for the youngest visitors. Its doors: the lessons at /kids-corner/lessons and the stories at /kids-corner/stories; five games — Drive the Fire Truck at /kids-corner/games/drive-the-fire-truck, the Escape Plan Challenge at /kids-corner/games/escape-plan-challenge, Firefighter Gear Match at /kids-corner/games/firefighter-gear-match, Junior Fire Inspector at /kids-corner/games/junior-fire-inspector, and Spot the Fire Hazard at /kids-corner/games/spot-the-fire-hazard; coloring at /kids-corner/coloring; the kids' library at /kids-corner/library, with its bingo at /kids-corner/library/bingo, home-safety checklist at /kids-corner/library/home-safety-checklist, meeting-place worksheet at /kids-corner/library/meeting-place-worksheet, vocabulary at /kids-corner/library/vocabulary, and word search at /kids-corner/library/word-search; Meet the Crew at /kids-corner/meet-the-crew; the station tour at /kids-corner/station-tour; the home escape plan at /kids-corner/escape-plan; the passport at /kids-corner/passport; the certificate at /kids-corner/certificate; and the educators' corner at /kids-corner/educators, with its tour activity sheet at /kids-corner/educators/tour-activity-sheet.",
     keywords: "kids corner children family",
+    mirrorGap:
+      "Mirror gap: the canonical /kids-corner tree is absent from this isolated copy; the old /start-here/kids-corner tree stands but permanent-redirects to this canonical (verified in this build: 308 -> 404). Closes when the canonical tree crosses.",
   },
   {
     id: "junior-fire-academy",
@@ -753,6 +870,15 @@ export const SITE_MAP: SiteMapEntry[] = [
     keywords: "departments crews seats team bureau class",
   },
   {
+    id: "managing-officer",
+    name: "Managing Officer Pathway — NFA readiness",
+    path: "/bureau/training-officer/managing-officer",
+    surface: "web",
+    blurb:
+      "The Managing Officer Pathway stands on the Officer Development shelf of the Training Division tab at /bureau/training-officer/managing-officer: the Desk's readiness surface for the National Fire Academy's Managing Officer Program — the application gate, the prerequisite five tracked at their NFA Online and FEMA EMI homes, the package checklist, and the readiness map. The Desk teaches readiness; it does not apply for anyone. It opens on the tab's own access law.",
+    keywords: "managing officer pathway nfa national fire academy officer development readiness application gate prerequisite",
+  },
+  {
     id: "seat-assignment",
     name: "Seat assignment",
     path: "/seat-assignment",
@@ -777,6 +903,56 @@ export const SITE_MAP: SiteMapEntry[] = [
     blurb: "The one-pager a candidate can hand an employer, on its own page.",
     keywords: "one pager employer handout",
   },
+];
+
+/** MIRROR-GAP UNMAPPED ROUTES (isolated-build register, Increment
+ *  03, Dec 19, 2026): routes the derivation check counts as
+ *  unmapped problems that are NOT site-map entries and must not
+ *  become entries in this isolated copy — each with its reason, so
+ *  the residual census is explicit in the data:
+ *
+ *  - The old trees /start-here/kids-corner/** (22 routes) and
+ *    /profession/success/** (7 routes): the pages stand at pre-move
+ *    locations and permanent-redirect to the absent canonical trees
+ *    (/kids-corner, /profile/success/**). Listing them would point
+ *    site-help at redirecting paths that end in 404 here. They map
+ *    themselves when the canonical trees cross; the forward entries
+ *    (kids-corner, hiring-road, interviews) already name the
+ *    canonicals and carry mirrorGap annotations.
+ *  - The launch-hidden Lab routes /lab/erg-walk,
+ *    /lab/incident-commander, /lab/pump-panel, /lab/rookie-hose,
+ *    /lab/rookie-scba, /lab/technician-walk (6 routes): held in
+ *    LAUNCH_HIDDEN_LAB (lib/launch-state.ts) awaiting the review
+ *    chain's unhide act; not map-listed while hidden. Listing waits
+ *    on the unhide, in the same change, per the map's own rule.
+ *
+ *  RE-AUDIT (Increment 08, Dec 19, 2026): every residual above was
+ *  re-audited against the current build and STANDS, on evidence
+ *  re-verified this increment — this tree's own next.config.ts
+ *  carries the permanent (308) redirects /start-here/kids-corner
+ *  (+ :path*) → /kids-corner and /profession/success (+ :path*)
+ *  → /profile/success, and neither canonical tree stands in the
+ *  mirror, so those 29 routes serve a redirect into a 404 here,
+ *  not a surface site-help may name; the six Lab ids stand in
+ *  LAUNCH_HIDDEN_LAB as written. The 13 forward entries carrying
+ *  mirrorGap annotations likewise still name canonicals absent
+ *  from the mirror (the derivation check re-run this increment
+ *  fails the same 48: 13 forward + 35 unmapped). One route the
+ *  map already accounted for became real this increment:
+ *  /profile/miss-journal/card — named literally in the
+ *  miss-journal entry's blurb throughout (R4) — was BUILT
+ *  (Increment 08), so the blurb's claim is now true of this tree;
+ *  no entry change was needed and none was made.
+ */
+export const MIRROR_GAP_UNMAPPED: readonly string[] = [
+  "/start-here/kids-corner/** (22 routes) — old tree redirects to the absent /kids-corner canonical",
+  "/profession/success/** (7 routes) — old tree redirects to the absent /profile/success/** canonical",
+  "/lab/erg-walk — launch-hidden (LAUNCH_HIDDEN_LAB), awaiting the review chain's unhide",
+  "/lab/incident-commander — launch-hidden (LAUNCH_HIDDEN_LAB), awaiting the review chain's unhide",
+  "/lab/pump-panel — launch-hidden (LAUNCH_HIDDEN_LAB), awaiting the review chain's unhide",
+  "/lab/rookie-hose — launch-hidden (LAUNCH_HIDDEN_LAB), awaiting the review chain's unhide",
+  "/lab/rookie-scba — launch-hidden (LAUNCH_HIDDEN_LAB), awaiting the review chain's unhide",
+  "/lab/technician-walk — launch-hidden (LAUNCH_HIDDEN_LAB), awaiting the review chain's unhide",
 ];
 
 /** The map as retrieval candidates (CorpusChunk-shaped, but NEVER mixed

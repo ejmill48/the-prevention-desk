@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NFPA Certified Fire Inspector Academy (14 Lessons) — Session 20</title>
+  <style>
+:root { --bg:#070b14; --card:#0f172a; --card2:#162036; --bdr:#26334d; --txt:#e2e8f0; --mut:#94a3b8; --acc:#f59e0b; --ok:#10b981; --bad:#ef4444; }
+* { box-sizing: border-box; }
+body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--txt); padding:20px; line-height:1.45; }
+.wrap { max-width:1120px; margin:0 auto; }
+.banner { background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.45); border-radius:12px; padding:12px 16px; color:#fde68a; font-size:0.86rem; margin-bottom:14px; }
+.hud { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; background:var(--card); border:1px solid var(--bdr); border-radius:12px; padding:12px 16px; margin-bottom:16px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(340px, 1fr)); gap:14px; }
+.card { background:var(--card); border:1px solid var(--bdr); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:10px; }
+.card.solved { border-color:rgba(16,185,129,0.6); }
+.meta { font-size:0.72rem; color:var(--mut); text-transform:uppercase; letter-spacing:0.05em; display:flex; justify-content:space-between; gap:8px; }
+.pill { padding:2px 7px; border-radius:999px; background:var(--card2); border:1px solid var(--bdr); color:#fcd34d; font-weight:700; }
+.btn { background:var(--acc); color:#070b14; border:none; border-radius:8px; padding:8px 12px; font-weight:700; cursor:pointer; font-size:0.84rem; }
+.btn-ghost { background:var(--card2); color:var(--txt); border:1px solid var(--bdr); border-radius:8px; padding:6px 10px; cursor:pointer; font-size:0.82rem; }
+.btn-ghost:hover { border-color:var(--acc); }
+input[type=number], input[type=text], select, textarea { width:100%; background:var(--bg); color:var(--txt); border:1px solid var(--bdr); border-radius:8px; padding:7px 9px; font-family:inherit; font-size:0.86rem; }
+label { display:block; font-size:0.78rem; color:var(--mut); margin-bottom:3px; font-weight:600; }
+.seq-item { display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--card2); border:1px solid var(--bdr); border-radius:8px; padding:7px 9px; margin-bottom:6px; font-size:0.84rem; }
+.chk-row { display:flex; align-items:flex-start; gap:8px; background:var(--card2); border:1px solid var(--bdr); border-radius:8px; padding:7px 9px; margin-bottom:5px; font-size:0.84rem; }
+.fb { font-size:0.83rem; padding:8px 10px; border-radius:8px; margin-top:4px; }
+.fb.ok { background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.4); color:#a7f3d0; }
+.fb.bad { background:rgba(239,68,68,0.15); border:1px solid rgba(239,68,68,0.4); color:#fecaca; }
+@media (max-width:640px) { body { padding:12px; } .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>NFPA Certified Fire Inspector Academy (14 Lessons)</h1>
+    <p style="color:#94a3b8;margin-top:0;">Independent NFPA 1030 (2024) Ch. 7 Pathway</p>
+    <div class="banner"><strong>NFPA Pathway (Independent of ICC)</strong> • Practice Mode (<code>PRACTICE_KEY_PENDING_SME_APPROVAL</code>) • Duplicate XP blocked • First-attempt accuracy tracked separately from remediation.</div>
+    <div class="hud">
+      <div id="hud-stats" style="font-weight:700;color:#fcd34d;">Completed: 0/14</div>
+      <button id="btn-reset" class="btn" type="button">Reset Practice State</button>
+    </div>
+    <div class="grid" id="academy-grid"></div>
+  </div>
+  <script>
+/* Shared Functional Interactive Engine Runtime (Session 20)
+ * Distinct DOM widgets, scoring contracts, first-attempt tracking, duplicate-XP guard.
+ */
+(function (global) {
+  function initAcademy(storageKey, exercises, svgMap) {
+    let state = loadState();
+    function loadState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(storageKey) || "{}");
+        return {
+          firstAttempt: raw.firstAttempt || {},
+          completed: raw.completed || {},
+          attempts: raw.attempts || {},
+          xp: Number(raw.xp || 0),
+        };
+      } catch {
+        return { firstAttempt: {}, completed: {}, attempts: {}, xp: 0 };
+      }
+    }
+    function save() { localStorage.setItem(storageKey, JSON.stringify(state)); updateHud(); }
+    function recordAttempt(ex, isCorrect, fbEl, customMsg) {
+      const id = ex.lesson_code;
+      state.attempts[id] = (state.attempts[id] || 0) + 1;
+      if (!(id in state.firstAttempt)) state.firstAttempt[id] = isCorrect;
+      let msg = customMsg || "";
+      if (isCorrect) {
+        if (!state.completed[id]) {
+          state.completed[id] = true;
+          state.xp += ex.xp;
+          msg = (msg || "Passed.") + ` (+${ex.xp} XP awarded once)`;
+        } else {
+          msg = (msg || "Passed.") + " (Already completed — 0 duplicate XP)";
+        }
+        fbEl.className = "fb ok";
+      } else {
+        msg = (msg || "Not yet.") + " Remediation: " + ex.remediation;
+        fbEl.className = "fb bad";
+      }
+      fbEl.textContent = msg;
+      save();
+      return isCorrect;
+    }
+    function updateHud() {
+      const total = exercises.length;
+      const done = Object.keys(state.completed).length;
+      const firstOk = Object.values(state.firstAttempt).filter(Boolean).length;
+      const hud = document.getElementById("hud-stats");
+      if (hud) hud.textContent = `Completed: ${done}/${total} • First-Attempt Pass: ${firstOk}/${total} • Practice XP: ${state.xp}`;
+    }
+
+    function renderAll() {
+      const grid = document.getElementById("academy-grid");
+      if (!grid) return;
+      grid.innerHTML = "";
+      exercises.forEach(ex => {
+        const card = document.createElement("article");
+        card.className = "card" + (state.completed[ex.lesson_code] ? " solved" : "");
+        card.dataset.lesson = ex.lesson_code;
+        card.dataset.engine = ex.engine;
+        card.innerHTML = `<div class="meta"><span>${ex.lesson_code} • ${ex.difficulty}</span><span class="pill">${ex.engine.replace(/_/g," ")}</span></div>
+          <h2 style="font-size:1rem;margin:0;">${ex.title}</h2>
+          <p style="font-size:0.86rem;margin:0;color:#cbd5e1;">${ex.prompt}</p>
+          <div class="widget"></div>
+          <div class="fb-slot" aria-live="polite"></div>`;
+        const w = card.querySelector(".widget");
+        const fb = card.querySelector(".fb-slot");
+        const onDone = (ok, msg) => {
+          const r = recordAttempt(ex, ok, fb, msg);
+          if (r) card.classList.add("solved");
+        };
+        buildEngineWidget(ex, w, onDone, svgMap);
+        grid.appendChild(card);
+      });
+      updateHud();
+    }
+
+    function buildEngineWidget(ex, w, onDone, svgs) {
+      const p = ex.payload;
+      if (ex.engine === "calculation" || ex.engine === "measurement") {
+        w.innerHTML = `<label for="in-${ex.lesson_code}">${p.input_label || "Enter calculated value"} (${p.unit})</label>
+          <input id="in-${ex.lesson_code}" type="number" step="any" placeholder="Numeric value" />
+          ${p.formula_hint ? `<div style="font-size:0.76rem;color:#94a3b8;margin:4px 0;">Formula: ${p.formula_hint}</div>` : ""}
+          <button class="btn" type="button">Check Calculation</button>`;
+        w.querySelector("button").addEventListener("click", () => {
+          const val = parseFloat(w.querySelector("input").value);
+          if (isNaN(val)) return onDone(false, "Enter a valid number.");
+          const ok = Math.abs(val - p.expected) <= (p.tolerance || 0.5);
+          onDone(ok, ok ? `Verified: ${val} ${p.unit} (target ${p.expected} ${p.unit}).` : `Got ${val} ${p.unit}; expected ${p.expected} ± ${p.tolerance || 0.5} ${p.unit}.`);
+        });
+      } else if (ex.engine === "sequencing") {
+        let order = [...p.initial_order];
+        const draw = () => {
+          w.innerHTML = "";
+          order.forEach((step, idx) => {
+            const row = document.createElement("div");
+            row.className = "seq-item";
+            row.innerHTML = `<span>${idx + 1}. ${step}</span><span style="display:flex;gap:4px;"><button class="btn-ghost" data-dir="-1" type="button" aria-label="Move up">↑</button><button class="btn-ghost" data-dir="1" type="button" aria-label="Move down">↓</button></span>`;
+            row.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+              const ni = idx + parseInt(b.dataset.dir, 10);
+              if (ni >= 0 && ni < order.length) {
+                [order[idx], order[ni]] = [order[ni], order[idx]];
+                draw();
+              }
+            }));
+            w.appendChild(row);
+          });
+          const sub = document.createElement("button");
+          sub.className = "btn"; sub.type = "button"; sub.textContent = "Verify Sequence";
+          sub.addEventListener("click", () => {
+            const ok = order.every((s, i) => s === p.correct_order[i]);
+            onDone(ok, ok ? "Exact procedural sequence verified." : "Sequence out of order.");
+          });
+          w.appendChild(sub);
+        };
+        draw();
+      } else if (ex.engine === "document_review") {
+        w.innerHTML = p.records.map((rec, i) => `<label class="chk-row"><input type="checkbox" data-i="${i}" style="width:auto;" /><span>${rec}</span></label>`).join("") +
+          `<button class="btn" type="button" style="margin-top:6px;">Submit Audit Findings</button>`;
+        w.querySelector("button").addEventListener("click", () => {
+          const picked = Array.from(w.querySelectorAll("input:checked")).map(x => parseInt(x.dataset.i, 10)).sort((a,b)=>a-b);
+          const want = [...p.deficient_indices].sort((a,b)=>a-b);
+          const ok = picked.length === want.length && picked.every((v, i) => v === want[i]);
+          onDone(ok, ok ? "All record deficiencies correctly flagged." : `Flagged ${picked.length} item(s); expected exact ${want.length} deficient record(s).`);
+        });
+      } else if (ex.engine === "code_navigation") {
+        w.innerHTML = `<label>Code Family</label><select class="cn-fam">${p.families.map(f=>`<option value="${f}">${f}</option>`).join("")}</select>
+          <label style="margin-top:6px;">Edition / Section Reference</label><select class="cn-sec">${p.sections.map(s=>`<option value="${s}">${s}</option>`).join("")}</select>
+          <button class="btn" type="button" style="margin-top:8px;">Verify Code Citation</button>`;
+        w.querySelector("button").addEventListener("click", () => {
+          const fam = w.querySelector(".cn-fam").value;
+          const sec = w.querySelector(".cn-sec").value;
+          const ok = fam === p.correct_family && sec === p.correct_section;
+          onDone(ok, ok ? `Verified citation: ${fam} — ${sec}.` : "Incorrect family or section reference.");
+        });
+      } else if (ex.engine === "report_preparation" || ex.engine === "multi_stage_capstone") {
+        w.innerHTML = `<label>Location (Side A–D)</label><select class="rp-side"><option>Side A</option><option>Side B</option><option>Side C</option><option>Side D</option></select>
+          <label style="margin-top:6px;">Objective Finding &amp; Citation</label><textarea class="rp-txt" rows="2" placeholder="State observable facts, code authority, and corrective deadline..."></textarea>
+          <button class="btn" type="button" style="margin-top:8px;">Validate Report Draft</button>`;
+        w.querySelector("button").addEventListener("click", () => {
+          const side = w.querySelector(".rp-side").value;
+          const txt = w.querySelector(".rp-txt").value.trim().toLowerCase();
+          const hasSide = side === p.required_side;
+          const hasTerms = p.required_keywords.every(k => txt.includes(k.toLowerCase()));
+          const ok = hasSide && hasTerms && txt.length >= 20;
+          onDone(ok, ok ? `Report draft validated for ${side}.` : `Include ${p.required_side} and factual terms: ${p.required_keywords.join(", ")}.`);
+        });
+      } else if (ex.engine === "interactive_diagram" || ex.engine === "equipment_recognition") {
+        const svgHtml = svgs[p.svg_file] || "";
+        w.innerHTML = `<div style="border:1px solid #26334d;border-radius:8px;overflow:hidden;margin-bottom:8px;">${svgHtml}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">${p.hotspots.map((h, i)=>`<button class="btn-ghost hs-btn" data-i="${i}" type="button">${h}</button>`).join("")}</div>`;
+        w.querySelectorAll(".hs-btn").forEach(b => b.addEventListener("click", () => {
+          const ok = parseInt(b.dataset.i, 10) === p.correct_index;
+          onDone(ok, ok ? `Identified target region: ${p.hotspots[p.correct_index]}.` : "Incorrect diagram region.");
+        }));
+      } else if (ex.engine === "branching") {
+        let stage = 0;
+        const drawBranch = () => {
+          const step = p.stages[stage];
+          w.innerHTML = `<div style="font-size:0.84rem;margin-bottom:6px;"><strong>Step ${stage + 1}/${p.stages.length}:</strong> ${step.prompt}</div>` +
+            step.choices.map((c, i) => `<button class="btn-ghost br-btn" data-i="${i}" type="button" style="display:block;width:100%;text-align:left;margin-bottom:5px;">${c.label}</button>`).join("");
+          w.querySelectorAll(".br-btn").forEach(b => b.addEventListener("click", () => {
+            const c = step.choices[parseInt(b.dataset.i, 10)];
+            if (!c.ok) return onDone(false, c.consequence);
+            if (stage + 1 < p.stages.length) {
+              stage += 1;
+              drawBranch();
+            } else {
+              onDone(true, c.consequence);
+            }
+          }));
+        };
+        drawBranch();
+      }
+    }
+
+    document.getElementById("btn-reset")?.addEventListener("click", () => {
+      localStorage.removeItem(storageKey);
+      state = { firstAttempt: {}, completed: {}, attempts: {}, xp: 0 };
+      renderAll();
+    });
+    renderAll();
+  }
+  global.TPD_ENGINES = { initAcademy };
+})(window);
+</script>
+  <script>window.TPD_ENGINES.initAcademy("tpd_s20_cfi_v1", [{"lesson_code": "CFI-M1-L01", "module_id": "cfi-M1", "title": "NFPA 1030 (2024) Ch. 7 Competency Framework", "engine": "code_navigation", "difficulty": "beginner", "pathway": "NFPA", "xp": 50, "prompt": "Select the independent NFPA certification standard for Fire Inspector.", "remediation": "Never substitute ICC exam objectives.", "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL", "payload": {"families": ["ICC/IBC", "NFPA 1030 (2024)"], "sections": ["Ch. 7 (Fire Inspector)", "IFC Ch. 1"], "correct_family": "NFPA 1030 (2024)", "correct_section": "Ch. 7 (Fire Inspector)"}}, {"lesson_code": "CFI-M1-L02", "module_id": "cfi-M1", "title": "NFPA 1 Enforcement, Consent & Administrative Warrants", "engine": "branching", "difficulty": "intermediate", "pathway": "NFPA", "xp": 60, "prompt": "Determine proper enforcement posture under NFPA 1 when routine entry is denied.", "remediation": "Seek consent or lawful warrant.", "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL", "payload": {"stages": [{"prompt": "Entry denied with no emergency. Action?", "choices": [{"label": "Force entry unilaterally", "ok": false, "consequence": "Improper enforcement."}, {"label": "Document denial and obtain administrative warrant", "ok": true, "consequence": "Lawful NFPA 1 path."}]}]}}, {"lesson_code": "CFI-M1-L03", "module_id": "cfi-M1", "title": "Strict Separation: NFPA Codes vs. ICC Model Codes", "engine": "code_navigation", "difficulty": "beginner", "pathway": "NFPA", "xp": 50, "prompt": "Choose the correct pairing when preparing for the NFPA Certified Fire Inspector exam.", "remediation": "NFPA pathway stays exclusively in NFPA codes.", "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL", "payload": {"families": ["NFPA Certification Pathway", "ICC Certification Pathway"], "sections": ["NFPA 1 / 13 / 25 / 72 / 101", "IBC / IFC"], "correct_family": "NFPA Certification Pathway", "correct_section": "NFPA 1 / 13 / 25 / 72 / 101"}}, {"lesson_code": "CFI-M2-L01", "module_id": "cfi-M2", "title": "Navigating Paired New & Existing NFPA 101 Chapters", "engine": "document_review", "difficulty": "intermediate", "pathway": "NFPA", "xp": 55, "prompt": "Flag ALL mismatched NFPA 101 chapter selections.", "remediation": "Even chapters govern New; odd chapters govern Existing.", "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL", "payload": {"records": ["New Assembly: NFPA 101 Ch. 12", "Existing Assembly mislabeled as Ch. 12", "Existing Business: NFPA 101 Ch. 39"], "deficient_indices": [1]}}, {"lesson_code": "CFI-M2-L02", "module_id": "cfi-M2", "title": "Means of Egress Capacity, Travel Distance & Vertical Openings", "engine": "calculation", "difficulty": "intermediate", "pathway": "NFPA", "xp": 60, "prompt": "Calculate overall diagonal of an 80 ft \u00d7 60 ft room for NFPA 101 remoteness check.", "remediation": "\u221a(80\u00b2 + 60\u00b2) = 100 ft.", "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL", "payload": {"input_label": "Overall Diagonal", "unit": "ft", "expected": 100, "tolerance": 0, "formula_hint": "sqrt(80^2 + 60^2)"}}, {"lesson_code": "CFI-M2-L03", "module_id": "cfi-M2", "title": "Interior Finish, Compartmentation & NFPA 80 Fire Door Assemblies", "engine": "interactive_diagram", "difficulty": "intermediate", "pathway": "NFPA", "xp": 55, "prompt": "Select the horizontal exit/separation zone shown on the floor plan.", "remediation": "Divides main hall and rear storage.", "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL", "payload": {"svg_file": "egress_diagonal_separation.svg", "hotspots": ["Roof Drain", "Exit 1 (Side A/B)", "Unrated Curtain"], "correct_index": 1}}, {"lesson_code": "CFI-M2-L04", "module_id": "cfi-M2", "title": "Health Care, Assembly & Educational Special Occupancy Features", "engine": "sequencing", "difficulty": "intermediate", "pathway": "NFPA", "xp": 55, "prompt": "Order the NFPA 101 defend-in-place smoke compartment check sequence.", "remediation": "Verify barrier integrity -> door closing -> alarm/corridor.", "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL", "payload": {"initial_order": ["Verify smoke-detector & corridor status", "Verify smoke-barrier continuity", "Confirm self-closing door latching"], "correct_order": ["Verify smoke-barrier continuity", "Confirm self-closing door latching", "Verify smoke-detector & corridor status"]}}, {"lesson_code": "CFI-M3-L01", "module_id": "cfi-M3", "title": "NFPA 13 Installation Basics & NFPA 25 Owner ITM Duties", "engine": "equipment_recognition", "difficulty": "beginner", "pathway": "NFPA", "xp": 50, "prompt": "Select the component inspected during NFPA 25 valve-supervision checks.", "remediation": "Red OS&Y control valve.", "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL", "payload": {"svg_file": "sprinkler_riser_assembly.svg", "hotspots": ["Office Printer", "Main Drain Pipe", "OS&Y Control Valve"], "correct_index": 2}}, {"lesson_code": "CFI-M3-L02", "module_id": "cfi-M3", "title": "NFPA 25 Quarterly, Annual & 5-Year Internal Inspections", "engine": "document_review", "difficulty": "intermediate", "pathway": "NFPA", "xp": 60, "prompt": "Flag ALL overdue NFPA 25 ITM records (current date: Dec 2026).", "remediation": "5-year internal cannot lapse past 2026.", "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL", "payload": {"records": ["Annual main-drain completed Mar 2026", "5-year internal pipe inspection last completed Jan 2019", "Quarterly gauge check completed Oct 2026"], "deficient_indices": [1]}}, {"lesson_code": "CFI-M3-L03", "module_id": "cfi-M3", "title": "NFPA 72 Fire Alarm Testing, Troubles & Impairment Tagging", "engine": "equipment_recognition", "difficulty": "intermediate", "pathway": "NFPA", "xp": 60, "prompt": "Identify the initiating-device loop on the FACP schematic.", "remediation": "SLC initiating circuit.", "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL", "payload": {"svg_file": "fire_alarm_facp_diagram.svg", "hotspots": ["Exit Lamp", "SLC Initiating", "Water Meter"], "correct_index": 1}}, {"lesson_code": "CFI-M3-L04", "module_id": "cfi-M3", "title": "Fire Pump & Standpipe NFPA 25 Record Audits", "engine": "calculation", "difficulty": "advanced", "pathway": "NFPA", "xp": 70, "prompt": "A fire pump rated at 1,000 GPM must be tested up to 150% rated capacity. Enter target peak flow (GPM).", "remediation": "1,000 \u00d7 1.50.", "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL", "payload": {"input_label": "150% Test Flow", "unit": "GPM", "expected": 1500, "tolerance": 0, "formula_hint": "1000 \u00d7 1.5"}}, {"lesson_code": "CFI-M4-L01", "module_id": "cfi-M4", "title": "NFPA 30 Flammable Liquids & Compressed Gases", "engine": "equipment_recognition", "difficulty": "intermediate", "pathway": "NFPA", "xp": 55, "prompt": "Select the containment/separation divider protecting incompatible materials.", "remediation": "Dashed vertical divider.", "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL", "payload": {"svg_file": "hazmat_control_area_layout.svg", "hotspots": ["Incompatible Separation", "Exterior Awning", "Office Desk"], "correct_index": 0}}, {"lesson_code": "CFI-M4-L02", "module_id": "cfi-M4", "title": "NFPA 51B Hot Work Permits & NFPA 96 Cooking Operations", "engine": "equipment_recognition", "difficulty": "intermediate", "pathway": "NFPA", "xp": 55, "prompt": "Select the manual pull station in the NFPA 96 hood schematic.", "remediation": "Red PULL box on right.", "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL", "payload": {"svg_file": "kitchen_suppression_hood.svg", "hotspots": ["Grease Baffles", "Floor Tile", "PULL"], "correct_index": 2}}, {"lesson_code": "CFI-M4-L03", "module_id": "cfi-M4", "title": "Multi-System Existing Occupancy CFI Capstone", "engine": "multi_stage_capstone", "difficulty": "advanced", "pathway": "NFPA", "xp": 100, "prompt": "Submit a factual CFI capstone audit note referencing NFPA 25/72/101 on Side D.", "remediation": "Select Side D and include NFPA, impairment, tag.", "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL", "payload": {"required_side": "Side D", "required_keywords": ["NFPA", "impairment", "tag"]}}], {"commercial_floorplan_sides.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 320\" role=\"img\" aria-label=\"Commercial Floor Plan with Side A to Side D\">\n  <rect width=\"640\" height=\"320\" fill=\"#0b1220\"/>\n  <rect x=\"70\" y=\"45\" width=\"500\" height=\"225\" rx=\"6\" fill=\"#162036\" stroke=\"#94a3b8\" stroke-width=\"3\"/>\n  <line x1=\"250\" y1=\"45\" x2=\"250\" y2=\"270\" stroke=\"#64748b\" stroke-width=\"2\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"430\" y1=\"45\" x2=\"430\" y2=\"270\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"28\" fill=\"#fcd34d\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui\">SIDE A \u2014 FRONT (Public Way / Main Exit)</text>\n  <text x=\"320\" y=\"298\" fill=\"#94a3b8\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui\">SIDE C \u2014 BACK (Service Alley / FDC)</text>\n  <text x=\"28\" y=\"158\" fill=\"#94a3b8\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" transform=\"rotate(-90 28 158)\" font-family=\"system-ui\">SIDE B \u2014 LEFT</text>\n  <text x=\"610\" y=\"158\" fill=\"#94a3b8\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" transform=\"rotate(90 610 158)\" font-family=\"system-ui\">SIDE D \u2014 RIGHT</text>\n  <rect x=\"85\" y=\"65\" width=\"150\" height=\"90\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"1.5\"/>\n  <text x=\"160\" y=\"114\" fill=\"#bae6fd\" font-size=\"12\" text-anchor=\"middle\" font-family=\"system-ui\">Riser / Mech</text>\n  <rect x=\"265\" y=\"65\" width=\"150\" height=\"185\" fill=\"#1e293b\" stroke=\"#10b981\" stroke-width=\"1.5\"/>\n  <text x=\"340\" y=\"158\" fill=\"#a7f3d0\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui\">Assembly Main Hall</text>\n  <rect x=\"445\" y=\"65\" width=\"110\" height=\"185\" fill=\"#1e293b\" stroke=\"#f59e0b\" stroke-width=\"1.5\"/>\n  <text x=\"500\" y=\"158\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\" font-family=\"system-ui\">Storage / Rear</text>\n</svg>", "egress_diagonal_separation.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 300\" role=\"img\" aria-label=\"Exit Diagonal Separation Diagram\">\n  <rect width=\"640\" height=\"300\" fill=\"#0b1220\"/>\n  <rect x=\"80\" y=\"45\" width=\"480\" height=\"200\" fill=\"#162036\" stroke=\"#cbd5e1\" stroke-width=\"3\"/>\n  <line x1=\"80\" y1=\"45\" x2=\"560\" y2=\"245\" stroke=\"#f59e0b\" stroke-width=\"2.5\" stroke-dasharray=\"8,5\"/>\n  <circle cx=\"80\" cy=\"45\" r=\"7\" fill=\"#10b981\"/><circle cx=\"560\" cy=\"245\" r=\"7\" fill=\"#10b981\"/>\n  <text x=\"320\" y=\"28\" fill=\"#fde68a\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui\">Overall Diagonal = \u221a(Length\u00b2 + Width\u00b2)</text>\n  <text x=\"320\" y=\"138\" fill=\"#fcd34d\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui\">Non-Sprinklered: \u2265 1/2 D  |  Sprinklered: \u2265 1/3 D</text>\n  <text x=\"118\" y=\"39\" fill=\"#6ee7b7\" font-size=\"11\" font-weight=\"700\" font-family=\"system-ui\">EXIT 1 (Side A/B)</text>\n  <text x=\"455\" y=\"266\" fill=\"#6ee7b7\" font-size=\"11\" font-weight=\"700\" font-family=\"system-ui\">EXIT 2 (Side C/D)</text>\n</svg>", "sprinkler_riser_assembly.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 320\" role=\"img\" aria-label=\"Sprinkler Riser Schematic\">\n  <rect width=\"560\" height=\"320\" fill=\"#0b1220\"/>\n  <rect x=\"240\" y=\"35\" width=\"32\" height=\"240\" fill=\"#334155\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n  <rect x=\"195\" y=\"190\" width=\"122\" height=\"28\" rx=\"4\" fill=\"#ef4444\"/><text x=\"256\" y=\"209\" fill=\"#fff\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui\">OS&amp;Y Control Valve</text>\n  <line x1=\"272\" y1=\"120\" x2=\"365\" y2=\"120\" stroke=\"#38bdf8\" stroke-width=\"10\"/>\n  <circle cx=\"365\" cy=\"120\" r=\"18\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"3\"/><text x=\"365\" y=\"124\" fill=\"#bae6fd\" font-size=\"10\" text-anchor=\"middle\" font-family=\"system-ui\">PSI</text>\n  <line x1=\"240\" y1=\"245\" x2=\"125\" y2=\"245\" stroke=\"#f59e0b\" stroke-width=\"12\"/>\n  <text x=\"125\" y=\"274\" fill=\"#fde68a\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui\">2-in. Main Drain</text>\n  <text x=\"256\" y=\"24\" fill=\"#e2e8f0\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui\">Wet-Pipe Sprinkler Riser (System Feed)</text>\n  <text x=\"415\" y=\"209\" fill=\"#94a3b8\" font-size=\"11\" font-family=\"system-ui\">Verify OPEN + Supervised</text>\n</svg>", "fire_alarm_facp_diagram.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 580 280\" role=\"img\" aria-label=\"Fire Alarm Control Panel Circuit Diagram\">\n  <rect width=\"580\" height=\"280\" fill=\"#0b1220\"/>\n  <rect x=\"210\" y=\"75\" width=\"160\" height=\"130\" rx=\"8\" fill=\"#1e293b\" stroke=\"#f59e0b\" stroke-width=\"3\"/>\n  <text x=\"290\" y=\"120\" fill=\"#fcd34d\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui\">FACP</text>\n  <text x=\"290\" y=\"142\" fill=\"#6ee7b7\" font-size=\"11\" text-anchor=\"middle\" font-family=\"system-ui\">NORMAL: GREEN</text>\n  <text x=\"290\" y=\"162\" fill=\"#94a3b8\" font-size=\"10\" text-anchor=\"middle\" font-family=\"system-ui\">Check Trouble / Supv</text>\n  <line x1=\"80\" y1=\"115\" x2=\"210\" y2=\"115\" stroke=\"#38bdf8\" stroke-width=\"3\"/>\n  <rect x=\"25\" y=\"95\" width=\"90\" height=\"40\" rx=\"5\" fill=\"#0f172a\" stroke=\"#38bdf8\"/><text x=\"70\" y=\"119\" fill=\"#bae6fd\" font-size=\"10\" text-anchor=\"middle\" font-family=\"system-ui\">SLC Initiating</text>\n  <line x1=\"370\" y1=\"115\" x2=\"495\" y2=\"115\" stroke=\"#ef4444\" stroke-width=\"3\"/>\n  <rect x=\"460\" y=\"95\" width=\"95\" height=\"40\" rx=\"5\" fill=\"#0f172a\" stroke=\"#ef4444\"/><text x=\"507\" y=\"119\" fill=\"#fecaca\" font-size=\"10\" text-anchor=\"middle\" font-family=\"system-ui\">NAC Horn/Strobe</text>\n  <line x1=\"290\" y1=\"205\" x2=\"290\" y2=\"245\" stroke=\"#a78bfa\" stroke-width=\"3\"/>\n  <text x=\"290\" y=\"264\" fill=\"#ddd6fe\" font-size=\"11\" text-anchor=\"middle\" font-family=\"system-ui\">Monitoring / Secondary Power</text>\n</svg>", "kitchen_suppression_hood.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 580 280\" role=\"img\" aria-label=\"Commercial Kitchen Hood Suppression Schematic\">\n  <rect width=\"580\" height=\"280\" fill=\"#0b1220\"/>\n  <polygon points=\"90,85 490,85 450,145 130,145\" fill=\"#334155\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n  <text x=\"290\" y=\"120\" fill=\"#e2e8f0\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui\">Type I Exhaust Hood &amp; Grease Baffles</text>\n  <line x1=\"190\" y1=\"145\" x2=\"190\" y2=\"180\" stroke=\"#38bdf8\" stroke-width=\"4\"/><circle cx=\"190\" cy=\"184\" r=\"5\" fill=\"#38bdf8\"/>\n  <line x1=\"290\" y1=\"145\" x2=\"290\" y2=\"180\" stroke=\"#38bdf8\" stroke-width=\"4\"/><circle cx=\"290\" cy=\"184\" r=\"5\" fill=\"#38bdf8\"/>\n  <line x1=\"390\" y1=\"145\" x2=\"390\" y2=\"180\" stroke=\"#38bdf8\" stroke-width=\"4\"/><circle cx=\"390\" cy=\"184\" r=\"5\" fill=\"#38bdf8\"/>\n  <rect x=\"495\" y=\"150\" width=\"60\" height=\"45\" rx=\"6\" fill=\"#ef4444\"/><text x=\"525\" y=\"177\" fill=\"#fff\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui\">PULL</text>\n  <rect x=\"130\" y=\"210\" width=\"320\" height=\"42\" rx=\"6\" fill=\"#1e293b\" stroke=\"#f59e0b\"/>\n  <text x=\"290\" y=\"236\" fill=\"#fde68a\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui\">Automatic Fuel / Power Shutoff Interlock</text>\n</svg>", "hazmat_control_area_layout.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 280\" role=\"img\" aria-label=\"HazMat Control Area Layout\">\n  <rect width=\"600\" height=\"280\" fill=\"#0b1220\"/>\n  <rect x=\"40\" y=\"40\" width=\"520\" height=\"200\" rx=\"8\" fill=\"#162036\" stroke=\"#f59e0b\" stroke-width=\"2.5\"/>\n  <rect x=\"70\" y=\"75\" width=\"180\" height=\"125\" rx=\"6\" fill=\"#1e293b\" stroke=\"#ef4444\" stroke-width=\"2\"/>\n  <text x=\"160\" y=\"130\" fill=\"#fecaca\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui\">Flammable Liquids</text>\n  <text x=\"160\" y=\"150\" fill=\"#94a3b8\" font-size=\"10\" text-anchor=\"middle\" font-family=\"system-ui\">Listed Cabinet + Containment</text>\n  <line x1=\"300\" y1=\"65\" x2=\"300\" y2=\"215\" stroke=\"#cbd5e1\" stroke-width=\"3\" stroke-dasharray=\"6,4\"/>\n  <text x=\"300\" y=\"232\" fill=\"#fcd34d\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui\">Incompatible Separation</text>\n  <rect x=\"350\" y=\"75\" width=\"180\" height=\"125\" rx=\"6\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n  <text x=\"440\" y=\"130\" fill=\"#bae6fd\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui\">Oxidizers / Corrosives</text>\n  <text x=\"440\" y=\"150\" fill=\"#94a3b8\" font-size=\"10\" text-anchor=\"middle\" font-family=\"system-ui\">Secondary Containment + Vent</text>\n</svg>"});</script>
+</body>
+</html>

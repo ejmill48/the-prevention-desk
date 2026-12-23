@@ -27,7 +27,7 @@ export default function SkillSheetCard({ sheet }: { sheet: SkillSheet }) {
     <article className="card" style={{ marginTop: 16 }}>
       {draft && (
         <p className="badge" style={{ display: "block", marginBottom: 10 }}>
-          Still completing — not published yet. Awaiting the Desk&apos;s accuracy pass.
+          DRAFT — not published. Awaiting the Desk accuracy pass for batch {sheet.batch}.
         </p>
       )}
       <span className="badge">{sheet.jprRef}</span>

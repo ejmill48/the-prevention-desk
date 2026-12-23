@@ -1,285 +1,284 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { connection } from "next/server";
+import type { CSSProperties, ReactNode } from "react";
 import { Suspense } from "react";
-import PrintButton from "@/components/PrintButton";
-import { CERTS } from "@/lib/certs";
+import { connection } from "next/server";
+import Link from "next/link";
+import { getServerAccess } from "@/lib/entitlements.server";
+import { listMissJournalEntries } from "@/lib/miss-journal.server";
 import {
   MISS_CAUSES,
+  MISS_JOURNAL_PRIVACY_PROMISE,
+  MISS_JOURNAL_WARNING_SHORT,
   groupMissJournalSessions,
   missJournalDateLabel,
+  missJournalRetryState,
   type MissJournalEntry,
-  type MissJournalSession,
 } from "@/lib/miss-journal";
-import {
-  loadOwnMissJournalEntries,
-  missJournalUser,
-} from "@/lib/miss-journal.server";
-import { questionById } from "@/lib/questions";
-import type { GradeMode } from "@/lib/types";
 
+/* THE MISS JOURNAL'S PRINTABLE SESSION CARD (Hour 111) —
+ * /profile/miss-journal/card, the door the site map names
+ * ("Its printable session card (and blank cards) stand at
+ * /profile/miss-journal/card").
+ *
+ * The card is the journal's first shape: five fields — what I
+ * missed · what I thought · where it went sideways (one cause
+ * from the ruled list) · the mixed-up pair · one thing I'll do
+ * differently — on paper, in the member's own words. This page
+ * renders that shape two ways, both from the ruled constants in
+ * lib/miss-journal.ts:
+ *
+ *  - THE SESSION CARD: the member's most recent session, read
+ *    server-side through the journal seam (lib/miss-journal
+ *    .server.ts) from the member's OWN session — owner-scoped by
+ *    construction, ownerId never projected. Signed-out, or a
+ *    journal with nothing in it, or a backend that reports
+ *    unavailable: NO card is rendered from anyone's entries —
+ *    the page says which of those it is, plainly.
+ *  - BLANK CARDS: the same five fields empty, with the cause
+ *    list as a check-off column in its ruled (picker/print)
+ *    order — the paper tool a member prints before a practice
+ *    set. Blank cards carry no one's data and always stand.
+ *
+ * PRIVACY ABSOLUTE rides this page like every journal surface:
+ * the only reader is the owner's own session; nothing here is
+ * reported, aggregated, or shown to anyone else, and journal
+ * content never enters the tutor corpus.
+ *
+ * Website Construction Increment 08 (Dec 19, 2026): this route is
+ * BUILT in this isolated tree (Increment 03 recorded it as the
+ * card route still owed; the site map's miss-journal blurb has
+ * named this path throughout). Data posture, stated on the face:
+ * the seam in this tree runs on the dev file store (no Supabase
+ * configured); the production table (migration 0065) is not in
+ * this tree and its branch fails soft — the card then shows the
+ * unavailable state below, never a fabricated card. */
 export const metadata: Metadata = {
-  title: "Mistake-to-Mastery Card — The Prevention Desk",
-  robots: { index: false, follow: false },
+  title: "Miss Journal — Session Card",
+  alternates: { canonical: "/profile/miss-journal/card" },
+  description:
+    "The printable miss-journal session card: your most recent session's entries in the five-field card shape, plus blank cards for paper. Yours alone — never reported, never aggregated.",
 };
 
-/**
- * THE PRINTABLE MISS JOURNAL CARD — /profile/miss-journal/card
- * (Hour 111; the journal's Shape 1, the paper twin of the
- * in-product journal). One card = one practice session: the
- * session's date + cert header, up to three entries × the five
- * labeled fields, and the retry instruction as the footer.
- *
- *   ?session=<id> → that session's card, filled from the owner's
- *     own entries. A foreign or unknown id answers the same
- *     not-in-your-journal state as a missing one — existence is
- *     never leaked across owners (the seam loads only the
- *     owner's rows; the lookup happens inside them).
- *   no parameter → three BLANK cards: ruled writing areas under
- *     the same five labels, with the ruled cause list as a
- *     check-off column — the paper journal for members who work
- *     on paper first.
- *
- * Print runs through the estate's print idiom (PrintButton;
- * globals.css already keeps .btn / .no-print off the sheet).
- * The same privacy wall as the face: session-gated, owner-only.
- */
-
-const MODE_LABEL: Record<GradeMode, string> = {
-  sample: "Sample set",
-  system: "Exam System",
-  sim: "Timed Run",
-  simtaste: "Timed Run — taste",
-  cite: "Code-Lookup Timed Run",
-  inspection: "Walk the Inspection",
+const FIELD_LINE: CSSProperties = {
+  borderBottom: "1px solid var(--slate)",
+  minHeight: "1.7em",
+  marginTop: 4,
 };
 
-const RETRY_FOOTER =
-  "Bring this card back in two days: cover the answers, work each miss from memory, then check yourself and mark it in your journal — held, or still shaky.";
-
-export default function MissJournalCardPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ session?: string }>;
-}) {
+function EntryCard({ entry }: { entry: MissJournalEntry }) {
+  const state = missJournalRetryState(entry);
   return (
-    <div className="mbr">
-      <Suspense
-        fallback={
-          <section>
-            <p>Preparing the card…</p>
-          </section>
-        }
-      >
-        <CardGate searchParams={searchParams} />
-      </Suspense>
-    </div>
+    <article className="card" style={{ marginBottom: 18 }}>
+      <span className="status">
+        Written {missJournalDateLabel(entry.createdAt)} ·{" "}
+        {state === "held"
+          ? "Retry held — out of rotation"
+          : state === "due"
+            ? "Retry due now"
+            : `Retry due ${missJournalDateLabel(entry.retry.dueAt)}`}
+      </span>
+      <p style={{ marginTop: 10 }}>
+        <strong>What I missed</strong>
+        <br />
+        {entry.itemRef.kind === "question"
+          ? `Question ${entry.itemRef.questionId} (id only — the question is never copied in)`
+          : entry.itemRef.text}
+      </p>
+      <p>
+        <strong>What I thought</strong>
+        <br />
+        {entry.thought}
+      </p>
+      <p>
+        <strong>Where it went sideways</strong>
+        <br />
+        {entry.causeLabel}
+        {entry.pairA !== null && entry.pairB !== null
+          ? ` — the pair: ${entry.pairA} ↔ ${entry.pairB}`
+          : ""}
+      </p>
+      <p>
+        <strong>One thing I&rsquo;ll do differently</strong>
+        <br />
+        {entry.fix}
+      </p>
+    </article>
   );
 }
 
-async function CardGate({
-  searchParams,
-}: {
-  searchParams: Promise<{ session?: string }>;
-}) {
-  await connection();
-  const user = await missJournalUser();
-  if (!user) {
-    return (
-      <section>
-        <div className="form-card">
-          <h1>📓 Mistake-to-Mastery Card</h1>
-          <p className="lede" style={{ fontSize: "1.02rem" }}>
-            The journal card lives in your private account. Log in to print it.
-          </p>
-          <p style={{ marginTop: 18 }}>
-            <Link className="btn" href="/login">
-              Log in
-            </Link>
-          </p>
-        </div>
-      </section>
-    );
-  }
-
-  const { session: sessionId } = await searchParams;
-
-  if (!sessionId) {
-    return (
-      <>
-        <section>
-          <p className="no-print" style={{ marginBottom: 12 }}>
-            <Link href="/profile/miss-journal">← Back to Mistake-to-Mastery</Link>
-          </p>
-          <h1 style={{ fontSize: "2rem", margin: "8px 0 10px" }}>📓 Mistake-to-Mastery — blank cards</h1>
-          <p className="no-print" style={{ maxWidth: 680 }}>
-            Three blank session cards. Fill one in by hand right after a practice set —
-            three misses to a session, no more — then key it into your journal when
-            you&rsquo;re back at a screen.
-          </p>
-          <p className="no-print" style={{ marginTop: 12 }}>
-            <PrintButton />
-          </p>
-        </section>
-        {[0, 1, 2].map((i) => (
-          <BlankCard key={i} />
+function BlankCard({ n }: { n: number }) {
+  return (
+    <article className="card" style={{ marginBottom: 18 }}>
+      <span className="status">Blank card {n} — print and write by hand</span>
+      <p style={{ marginTop: 10 }}>
+        <strong>Session / date:</strong>
+        <span style={{ ...FIELD_LINE, display: "block" }} />
+      </p>
+      <p>
+        <strong>What I missed</strong> (a topic in a few words, or a
+        question&rsquo;s id — never the question itself)
+        <span style={{ ...FIELD_LINE, display: "block" }} />
+      </p>
+      <p>
+        <strong>What I thought</strong>
+        <span style={{ ...FIELD_LINE, display: "block" }} />
+        <span style={{ ...FIELD_LINE, display: "block" }} />
+      </p>
+      <p>
+        <strong>Where it went sideways</strong> — check one:
+      </p>
+      <ul style={{ listStyle: "none", paddingLeft: 0 }}>
+        {MISS_CAUSES.map((c) => (
+          <li key={c.id} style={{ marginTop: 4 }}>
+            ☐ {c.label}
+            {"pair" in c && c.pair
+              ? " — the pair: ______ ↔ ______"
+              : ""}
+          </li>
         ))}
-      </>
+      </ul>
+      <p>
+        <strong>One thing I&rsquo;ll do differently</strong>
+        <span style={{ ...FIELD_LINE, display: "block" }} />
+        <span style={{ ...FIELD_LINE, display: "block" }} />
+      </p>
+      <p style={{ color: "var(--slate)", fontSize: ".9rem" }}>
+        Retry it in two days: the gap is the point.
+      </p>
+    </article>
+  );
+}
+
+/* The session card reads the caller's own session (runtime data),
+ * so it renders in its own async section behind Suspense — the
+ * tree's pattern for per-request sections (app/corrections
+ * page.tsx): the static shell (head, blank cards) prerenders; this
+ * section answers per request. */
+async function SessionCardSection() {
+  await connection();
+  const access = await getServerAccess();
+
+  let sessionCard: ReactNode;
+  if (!access.user) {
+    sessionCard = (
+      <article className="card">
+        <span className="status">Signed out</span>
+        <h3>No session card stands here</h3>
+        <p>
+          The session card is drawn from your own journal, and a signed-out
+          visit has no journal to draw from. Sign in and your most recent
+          session&rsquo;s card stands here. The blank cards below stand
+          either way.
+        </p>
+      </article>
     );
+  } else {
+    const read = await listMissJournalEntries(access.user);
+    if (!read.ok) {
+      sessionCard = (
+        <article className="card">
+          <span className="status">Not open yet</span>
+          <h3>The journal isn&rsquo;t open yet</h3>
+          <p>
+            The journal&rsquo;s storage isn&rsquo;t standing in this build,
+            so no session card can be drawn — and none is invented in its
+            place. The blank cards below stand either way.
+          </p>
+        </article>
+      );
+    } else {
+      /* The seam projects ownerId off its reads; the rows it
+       * returns are the caller's own by construction, so the
+       * grouping helper (which takes the stored shape) is fed the
+       * caller's id back — no other owner's row can be in the set. */
+      const userId = access.user.id;
+      const mine: MissJournalEntry[] = read.entries.map((e) => ({
+        ...e,
+        ownerId: userId,
+      }));
+      const latest = groupMissJournalSessions(mine)[0];
+      sessionCard = latest ? (
+        <>
+          <p>
+            <span className="chip">
+              Session of {missJournalDateLabel(latest.startedAt)}
+            </span>{" "}
+            <span className="chip">
+              {latest.cert} · {latest.mode}
+            </span>{" "}
+            <span className="chip">
+              {latest.standing} of 3 entries
+            </span>
+          </p>
+          {latest.entries.map((e) => (
+            <EntryCard key={e.id} entry={e} />
+          ))}
+        </>
+      ) : (
+        <article className="card">
+          <span className="status">Empty — no entries stand here</span>
+          <h3>No session card yet</h3>
+          <p>
+            Your journal holds no entries, so there is no session to draw a
+            card from. Entries filed from a practice review screen stand
+            here as this card from that moment on. The blank cards below
+            stand either way.
+          </p>
+        </article>
+      );
+    }
   }
 
-  const entries = await loadOwnMissJournalEntries(user.id);
-  if (entries === null) {
-    return (
-      <section>
-        <h1 style={{ fontSize: "2rem", margin: "8px 0 10px" }}>📓 Mistake-to-Mastery Card</h1>
-        <p className="lede" style={{ maxWidth: 680 }}>
-          The journal isn&rsquo;t open yet — its store is staged with the launch set, so
-          the card can&rsquo;t be filled until it lands.
-        </p>
-      </section>
-    );
-  }
-  const session = groupMissJournalSessions(entries).find((s) => s.sessionId === sessionId);
-  if (!session) {
-    return (
-      <section>
-        <h1 style={{ fontSize: "2rem", margin: "8px 0 10px" }}>📓 Mistake-to-Mastery Card</h1>
-        <p className="lede" style={{ maxWidth: 680 }}>
-          That session isn&rsquo;t in your journal.
-        </p>
-        <p className="no-print" style={{ marginTop: 12 }}>
-          <Link href="/profile/miss-journal">← Back to Mistake-to-Mastery</Link>
-        </p>
-      </section>
-    );
-  }
+  return <>{sessionCard}</>;
+}
 
+export default function MissJournalCardPage() {
   return (
     <>
-      <section>
-        <p className="no-print" style={{ marginBottom: 12 }}>
-          <Link href="/profile/miss-journal">← Back to Mistake-to-Mastery</Link>
+      <nav aria-label="Breadcrumb">
+        <p style={{ color: "var(--slate)", fontSize: ".9rem" }}>
+          <Link href="/">The Prevention Desk</Link> ›{" "}
+          <Link href="/profile">My Career</Link> ›{" "}
+          <Link href="/profile/miss-journal">Miss Journal</Link> ›{" "}
+          <span aria-current="page">Session Card</span>
         </p>
-        <p className="no-print" style={{ marginTop: 4 }}>
-          <PrintButton />
+      </nav>
+      <section>
+        <p className="eyebrow">My Career · Mistake-to-Mastery</p>
+        <h1 style={{ fontSize: "2.2rem", marginBottom: 10 }}>Session Card</h1>
+        <p className="lede">{MISS_JOURNAL_WARNING_SHORT}</p>
+        <p>{MISS_JOURNAL_PRIVACY_PROMISE}</p>
+        <p>
+          <span className="chip">Private — owner&rsquo;s session only</span>{" "}
+          <span className="chip">Printable</span>{" "}
+          <span className="chip">Practice only</span>
+        </p>
+        <p style={{ color: "var(--slate)", fontSize: ".9rem" }}>
+          Print this page for paper cards: your session card first, then
+          blanks. In this development build the card reads through the
+          journal&rsquo;s dev-store seam when you are signed in; no entries
+          are invented for any state of the journal.
         </p>
       </section>
-      <FilledCard session={session} />
+
+      <section aria-label="Your session card">
+        <h2>Your session card</h2>
+        <Suspense
+          fallback={
+            <article className="card">
+              <p role="status">Drawing your session card…</p>
+            </article>
+          }
+        >
+          <SessionCardSection />
+        </Suspense>
+      </section>
+
+      <section aria-label="Blank cards">
+        <h2>Blank cards</h2>
+        <BlankCard n={1} />
+        <BlankCard n={2} />
+      </section>
     </>
-  );
-}
-
-/* The cards -------------------------------------------------------------------- */
-
-function CardShell({
-  header,
-  children,
-}: {
-  header: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="card" style={{ marginTop: 18, breakInside: "avoid" }}>
-      <span className="status">📓 Mistake-to-Mastery — {header}</span>
-      {children}
-      <p className="cite" style={{ marginTop: 14, borderTop: "1px solid var(--line, #ddd)", paddingTop: 8 }}>
-        {RETRY_FOOTER}
-      </p>
-    </div>
-  );
-}
-
-function RuledArea({ label }: { label: string }) {
-  return (
-    <div style={{ marginTop: 10 }}>
-      <p className="cite">{label}</p>
-      <div
-        aria-hidden="true"
-        style={{
-          border: "1px solid var(--line, #bbb)",
-          borderRadius: 4,
-          minHeight: 44,
-          marginTop: 4,
-        }}
-      />
-    </div>
-  );
-}
-
-function BlankCard() {
-  return (
-    <CardShell header="practice session card">
-      <p style={{ marginTop: 8 }} className="cite">
-        Date: ____________ · Track: ____________ · Set: ____________
-      </p>
-      {[1, 2, 3].map((n) => (
-        <div key={n} style={{ marginTop: 14 }}>
-          <p>
-            <b>Miss {n}</b>
-          </p>
-          <RuledArea label="What I missed" />
-          <RuledArea label="What I thought" />
-          <div style={{ marginTop: 10 }}>
-            <p className="cite">Where it went sideways — check one</p>
-            <ul style={{ listStyle: "none", marginLeft: 4, marginTop: 4 }}>
-              {MISS_CAUSES.map((c) => (
-                <li key={c.id}>☐ {c.label}</li>
-              ))}
-            </ul>
-          </div>
-          <RuledArea label="The two things I mixed up (pair misses only)" />
-          <RuledArea label="One thing I'll do differently" />
-        </div>
-      ))}
-    </CardShell>
-  );
-}
-
-function FilledCard({ session }: { session: MissJournalSession }) {
-  return (
-    <CardShell
-      header={`${missJournalDateLabel(session.startedAt)} — ${CERTS[session.cert].short} · ${MODE_LABEL[session.mode]}`}
-    >
-      {session.entries.map((e, i) => (
-        <FilledEntry key={e.id} entry={e} n={i + 1} />
-      ))}
-    </CardShell>
-  );
-}
-
-function FilledEntry({ entry, n }: { entry: MissJournalEntry; n: number }) {
-  const missed =
-    entry.itemRef.kind === "topic"
-      ? entry.itemRef.text
-      : (() => {
-          const q = questionById(entry.itemRef.kind === "question" ? entry.itemRef.questionId : "");
-          return q
-            ? `${CERTS[q.cert].short} · ${q.domain}${q.subsection ? ` — ${q.subsection}` : ""}`
-            : "A question from this set";
-        })();
-  return (
-    <div style={{ marginTop: 14 }}>
-      <p>
-        <b>Miss {n}</b>
-      </p>
-      <p style={{ marginTop: 6 }}>
-        <span className="cite">What I missed:</span> {missed}
-      </p>
-      <p style={{ marginTop: 4 }}>
-        <span className="cite">What I thought:</span> {entry.thought}
-      </p>
-      <p style={{ marginTop: 4 }}>
-        <span className="cite">Where it went sideways:</span> ☑ <b>{entry.causeLabel}</b>
-      </p>
-      {entry.pairA !== null && entry.pairB !== null && (
-        <p style={{ marginTop: 4 }}>
-          <span className="cite">The two things I mixed up:</span> {entry.pairA} ↔ {entry.pairB}
-        </p>
-      )}
-      <p style={{ marginTop: 4 }}>
-        <span className="cite">One thing I&rsquo;ll do differently:</span> {entry.fix}
-      </p>
-    </div>
   );
 }

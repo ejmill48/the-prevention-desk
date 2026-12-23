@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import RefundShortForm from "@/components/RefundShortForm";
 
 export const metadata: Metadata = {
   title: "Help & Contact — The Prevention Desk",
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
  */
 export default function HelpPage() {
   return (
-    <div className="cnt">
+    <>
       <section>
         <p className="eyebrow">Help</p>
         <h1 style={{ fontSize: "2.4rem", marginBottom: 10 }}>Help &amp; Contact</h1>
@@ -111,9 +112,10 @@ export default function HelpPage() {
               Everything you buy lands in <Link href="/library">your library</Link> the
               moment checkout completes — nothing is emailed as a file.
             </p>
+            <RefundShortForm />
             <p style={{ marginTop: 8 }}>
               The EMT Voucher Bundle carries one carve-out, printed on{" "}
-              <Link href="/legal#refunds">the Legal page</Link> and at its checkout. Refund requests
+              <Link href="/legal">the Legal page</Link> and at its checkout. Refund requests
               go to the email at the top of this page.
             </p>
             <p style={{ marginTop: 8 }}>
@@ -140,7 +142,7 @@ export default function HelpPage() {
           <p>
             If what you&apos;re carrying is heavier than a password — the Briefing holds
             first-responder mental-health resources, gathered for the person, not the
-            purchase.
+            purchase. In crisis, call or text <b>988</b> first, always.
           </p>
           <p style={{ marginTop: 8 }}>
             <Link href="/profession/wellbeing">Mental Health Debriefing →</Link> ·{" "}
@@ -148,6 +150,6 @@ export default function HelpPage() {
           </p>
         </div>
       </section>
-    </div>
+    </>
   );
 }

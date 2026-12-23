@@ -4,13 +4,13 @@ import Link from "next/link";
 import QotdSection, { QotdFallback } from "@/components/QotdSection";
 import ProfileDoorLink from "@/components/ProfileDoorLink";
 import { HazmatMappingNote } from "@/components/HazmatMappingNote";
-import StepFaces from "@/components/StepFaces";
+import TrackCoin from "@/components/TrackCoin";
+import CertCover, { coverFor } from "@/components/CertCover";
 import TrackBand from "@/components/TrackBand";
-import CertHeadMark from "@/components/CertHeadMark";
 import DoorRow from "@/components/DoorRow";
 import PreTestSpot from "@/components/PreTestSpot";
+import { ScenicBand } from "@/components/ScenicBand";
 import PathwayDevice from "@/components/PathwayDevice";
-import HazopsSubjectDecks from "@/components/HazopsSubjectDecks";
 import { hazmatBankFor } from "@/lib/questions";
 
 /**
@@ -41,17 +41,6 @@ import { hazmatBankFor } from "@/lib/questions";
  * button + panel). Products stands absent by this desk's own
  * posture (no products exist for it; the Oct 17, 2026
  * ruling). Everything else stood as built; nothing removed.
- *
- * F-1 CONSUMPTION (seat ruling under the delegation, Nov 11,
- * 2026): the A2-02 HazMat Operations subject decks
- * (lib/a2-02-hazops-decks — seven decks, 50 verbatim bank seeds)
- * are consumed on THIS face, beside the practice draw, as the
- * track's drill-by-subject surface (components/HazopsSubjectDecks,
- * #subject-decks in the Practice zone). Access takes the practice
- * draw's shape on this same face: member-free content, checked on
- * the server — a signed-out response carries the deck names and
- * counts and zero card data. QA's Step 12 Finding F-1 closes on
- * QA's served read of the seating.
  */
 export const metadata: Metadata = {
   title: "HazMat Operations — The Prevention Desk",
@@ -73,40 +62,24 @@ export const metadata: Metadata = {
 
 export default function HazmatOperationsPage() {
   return (
-    /* Estate Conform Wave 1 · Face 2 (Nov 15, 2026): the standalone
-       dashboard in the homepage language — the .crt scope in
-       globals.css carries the Station Palette tokens for this face
-       (bands · disclosure doors · cross-door strips), per CD's
-       Estate Conform spec. Dress only: content, doors, figures
-       and hrefs stand exactly as built. */
-    <div className="crt">
+    <>
       <div className="hero">
         <PathwayDevice pathway="hazmat" edge="hazop" />
         <p className="qotd-domain" style={{ color: "#ffd9a0" }}>
           NFPA 470 · Certification dashboard
         </p>
-        {/* Picture Plan Item 2 (Oct 30, 2026): the desk's header band (CD Treatment Supply Pack #1 §2).
-            CERT-FACE CONFORM (CD's ONE DOOR ruling + survivor schedule, Nov 14, 2026): the band
-            now carries the desk's one hero — the gen-12 thermal plate — and the emblem seats
-            small and unframed inside the band beside the name (CertHeadMark, its
-            interior-header home). */}
+        {/* Picture Plan Item 2 (Oct 30, 2026): the desk's header band (CD Treatment Supply Pack #1 §2) — HazMat's art of record carries it. */}
         <TrackBand desk="hazmat-operations">
-          <div className="tb-headrow">
-            <CertHeadMark slug="hazmat-operations" />
-            <h1>HazMat Operations</h1>
-          </div>
+          <h1>HazMat Operations</h1>
         </TrackBand>
         <p className="lede">
           The next HazMat rung after Awareness: the level that responds to releases and
           works to control them defensively — and the mission-specific, hands-on work built
           on top of that core.
         </p>
-        {/* CERT-FACE CONFORM (Nov 14, 2026): the framed emblem slot
-            that stood here is RETIRED — the HazMat Operations
-            emblem's homes are the header mark in the band above
-            and the product face at full ceremonial size. (The
-            slot's prior S-4 note predated the emblem's adoption
-            and is discharged.) */}
+        {/* S-4 (Family Law 5): no adopted emblem cover exists for this
+            desk, so the fire coin holds its display slot in the hero. */}
+        {coverFor("hazmat-operations") ? <CertCover slug="hazmat-operations" /> : <TrackCoin slug="hazmat-operations" />}
       </div>
 
       
@@ -115,12 +88,13 @@ export default function HazmatOperationsPage() {
       
 
       
-      {/* CERT-FACE CONFORM (Nov 14, 2026): the GEN-12 scenic band
-          that stood here (the thermal view, placement of record
-          Oct 25, 2026) is retired as a stacked element — the plate
-          itself survives as the desk's one hero, seated in the
-          header band above (TrackBand). Its alt + caption of
-          record ride the band entry and the conform's record. */}
+      {/* GEN-12 scenic band (placement of record, Oct 25, 2026): the
+          thermal view — reconnaissance reads heat before eyes can. */}
+      <ScenicBand
+        plate="g12-06-thermal"
+        alt="A thermal imaging view: a doorway blooming white and amber with heat, and a firefighter in turnout gear and SCBA kneeling at the threshold, seen from behind."
+        caption="Through the camera: heat reads before eyes can. Thermal imaging is part of the HazMat size-up."
+      />
       {/* DoorRow (Organization Pass, Oct 21, 2026): the desk door-index
           strip (Oct 19 P2 pattern) for the standalone desks. */}
       <DoorRow
@@ -133,7 +107,7 @@ export default function HazmatOperationsPage() {
           { href: "#next", label: "Next on your pathway" },
         ]}
       />
-      <section id="exam" className="crt-band" style={{ paddingTop: 26 }}>
+      <section id="exam" style={{ paddingTop: 26 }}>
         <h2>The Exam</h2>
         <h3 style={{ fontSize: "1.3rem", margin: "22px 0 4px" }}>The facts</h3>
         <div className="strip" aria-label="Desk facts">
@@ -173,7 +147,7 @@ export default function HazmatOperationsPage() {
           sit the mission-specific competencies: hands-on assignments a responder is trained
           and assigned to carry out.
         </p>
-        <details className="word-plus crt-disclosure">
+        <details className="word-plus">
           <summary style={{ fontSize: "1.3rem", fontWeight: 800, lineHeight: 1.15 }}>
             <h3 className="wp-word" style={{ display: "inline", margin: 0, fontSize: "inherit", fontWeight: "inherit" }}>What the Operations bank covers</h3>{" "}
             <span className="wp-mark" aria-hidden="true">+</span>
@@ -226,7 +200,7 @@ export default function HazmatOperationsPage() {
                   </div>
         </details>
       </section>
-        <details className="word-plus crt-disclosure">
+        <details className="word-plus">
           <summary style={{ fontSize: "1.3rem", fontWeight: 800, lineHeight: 1.15 }}>
             <h3 className="wp-word" style={{ display: "inline", margin: 0, fontSize: "inherit", fontWeight: "inherit" }}>Who needs it</h3>{" "}
             <span className="wp-mark" aria-hidden="true">+</span>
@@ -238,7 +212,7 @@ export default function HazmatOperationsPage() {
           actually work a HazMat scene rather than hold its perimeter.
         </p>
         </details>
-        <details className="word-plus crt-disclosure">
+        <details className="word-plus">
           <summary style={{ fontSize: "1.3rem", fontWeight: 800, lineHeight: 1.15 }}>
             <h3 className="wp-word" style={{ display: "inline", margin: 0, fontSize: "inherit", fontWeight: "inherit" }}>How certification actually happens</h3>{" "}
             <span className="wp-mark" aria-hidden="true">+</span>
@@ -254,11 +228,8 @@ export default function HazmatOperationsPage() {
         </details>
         <HazmatMappingNote />
       </section>
-      <section id="learn" className="crt-band" style={{ paddingTop: 26 }}>
+      <section id="learn" style={{ paddingTop: 26 }}>
         <h2>Learn</h2>
-      {/* The Step Faces menu (Doors, Not Scrolls — limb 2, Nov 12,
-          2026): see app/cert/[slug]/page.tsx for the seating note. */}
-        <StepFaces track="hazmat-operations" />
         <h3 style={{ fontSize: "1.3rem", margin: "22px 0 4px" }}>The pathway</h3>
       <section style={{ paddingTop: 0 }}>
         <div className="card" style={{ marginTop: 16 }}>
@@ -270,7 +241,7 @@ export default function HazmatOperationsPage() {
         </div>
       </section>
       </section>
-      <section id="practice-zone" className="crt-band" style={{ paddingTop: 26 }}>
+      <section id="practice-zone" style={{ paddingTop: 26 }}>
         <h2>Practice</h2>
 <section id="practicals" style={{ paddingTop: 0 }}>
         <h3 style={{ fontSize: "1.3rem", margin: "22px 0 4px" }}>
@@ -306,40 +277,14 @@ export default function HazmatOperationsPage() {
           — free with a Desk account.
         </p>
       </section>
-      {/* F-1 consumption (seat ruling under the delegation, Nov 11,
-          2026): the A2-02 subject decks seat beside the practice
-          draw as the track's drill-by-subject surface. The gate
-          runs on the server inside Suspense, on the practice
-          face's own pattern — the rest of this dashboard stays
-          static, and a signed-out response carries names + counts
-          and zero card data. */}
-      <section id="subject-decks" style={{ paddingTop: 0 }}>
-        <Suspense
-          fallback={
-            <p className="lede">Hold on — checking your access; the decks open next.</p>
-          }
-        >
-          <HazopsSubjectDecks />
-        </Suspense>
-      </section>
       {/* Pre-test spot (Eric's direction, Nov 2, 2026, 07:41 PST):
           a pre-test behind each certification door, alongside the
           material taught — placement only, still completing; the
           shared component carries the one form. It sits directly
-          after this desk's bank section (#practice). Pre-Test Step
-          build (Nov 11, 2026): the seat now passes the desk's
-          track, and the spot renders the working step
-          (lib/pretest.ts); the result doors to this desk's
-          practice run. */}
-      <PreTestSpot
-        certShort="HazMat Operations"
-        tight
-        track="hazmat-operations"
-        nextHref="/cert/hazmat-operations/practice"
-        nextLabel="Start a practice run"
-      />
+          after this desk's bank section (#practice). */}
+      <PreTestSpot certShort="HazMat Operations" tight />
       <section id="lab" style={{ paddingTop: 0 }}>
-        <details className="word-plus crt-disclosure">
+        <details className="word-plus">
           <summary style={{ fontSize: "1.3rem", fontWeight: 800, lineHeight: 1.15 }}>
             <h3 className="wp-word" style={{ display: "inline", margin: 0, fontSize: "inherit", fontWeight: "inherit" }}>🧪 Training Lab — hands-on practice</h3>{" "}
             <span className="wp-mark" aria-hidden="true">+</span>
@@ -400,21 +345,25 @@ export default function HazmatOperationsPage() {
         </div>
       </section>
       </section>
-      <section id="help" className="crt-band" style={{ paddingTop: 26 }}>
+      <section id="help" style={{ paddingTop: 26 }}>
         <h2>Help</h2>
       {/* Edition-checker door (Run #35, Oct 26, 2026): the checker's
           NAMED HOME is every cert desk — this standalone desk carries
           the same line as the [slug] desks, beneath its DoorRow. */}
-      <Link className="crt-strip" href="/edition-checker">
-        📅 Is this edition current? Check the edition your exam keys to →
-      </Link>
+      <p style={{ margin: "2px 0 0" }}>
+        <Link className="doorlink" href="/edition-checker">
+          📅 Is this edition current? Check the edition your exam keys to →
+        </Link>
+      </p>
       {/* Code Watch door (QA-06, Oct 26, 2026): the Watch's NAMED
           HOME rides the checker door's line on every cert desk —
           this standalone desk carries the same line as the [slug]
           desks, beneath its checker door. */}
-      <Link className="crt-strip" href="/code-watch">
-        📰 The Code Watch — exam and code changes, dated as they land →
-      </Link>
+      <p style={{ margin: "2px 0 0" }}>
+        <Link className="doorlink" href="/code-watch">
+          📰 The Code Watch — exam and code changes, dated as they land →
+        </Link>
+      </p>
       {/* Desk Conform — statics limb (FF-I build sheet, Nov 9,
           2026): Today at the Desk closes Help, as on the [slug]
           desks — the live highlight stands open, last in the
@@ -428,7 +377,7 @@ export default function HazmatOperationsPage() {
         </Suspense>
       </section>
       </section>
-<section id="next" className="crt-band" style={{ paddingTop: 0 }}>
+<section id="next" style={{ paddingTop: 0 }}>
         <h2>Next on your pathway</h2>
         <p className="lede" style={{ maxWidth: 680 }}>
           Operations builds on HazMat Awareness, and HazMat Technician follows it — the ladder
@@ -440,6 +389,6 @@ export default function HazmatOperationsPage() {
           are open today — Firefighter I and Firefighter II are the places to start.
         </p>
       </section>
-    </div>
+    </>
   );
 }

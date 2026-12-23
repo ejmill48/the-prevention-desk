@@ -13,15 +13,6 @@
  * were not held in Slippy's lane (the draft file is not in the repo);
  * QA/PLI verifies the served terms against the execution draft at
  * V-10(b).
- *
- * Nov 11, 2026 (V-11): the "rider's seven sentences" summary
- * section that closed this whole is retired. The GF-1 block
- * now stands verbatim on the face (app/gift/page.tsx), and
- * every point the summary stated stands in full in the
- * sections above — expiry · delivery · kept · giftable set ·
- * price · the five open lines · the post-expiry boundary
- * (census in the GF-1 build record). A summary of what the
- * face now prints in full is duplicate information.
  */
 export default function GiftTerms() {
   return (
@@ -103,6 +94,32 @@ export default function GiftTerms() {
         The gift stands. Closing an account does not close a gift (the code still redeems; the
         12-month expiry runs from purchase).
       </p>
+      <h3>The rider&apos;s seven sentences</h3>
+      <ol>
+        <li>Expiry — a gift that hasn&apos;t been redeemed expires 12 months after you buy it.</li>
+        <li>Delivery — the Desk emails the recipient.</li>
+        <li>
+          Kept — kept is zero only before redemption; at redemption the purchaser&apos;s right
+          ends, kept is the product, and the recipient stands under the ordinary 7-day
+          never-accessed window running from redemption.
+        </li>
+        <li>Giftable set — packets and bundles only.</li>
+        <li>
+          Price — the gift is the product&apos;s ruled price, shown at checkout, never
+          discounted.
+        </li>
+        <li>
+          The five open lines&apos; ruled sentences — the founding line, purchaser-facing only;
+          “accessed” means the first item attempted; the refund mechanism, no timeline
+          promised, revocation by the purchaser and by Eric as part of a refund or a voiding;
+          the attestation, a short attestation checkbox at purchase; the account-closure
+          disposition, the gift stands.
+        </li>
+        <li>
+          The post-expiry boundary — the no-tail rule: when a gift expires, the purchase
+          closes, and there is no refund after expiry.
+        </li>
+      </ol>
     </details>
   );
 }

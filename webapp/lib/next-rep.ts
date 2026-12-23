@@ -180,7 +180,7 @@ export const RAIL_PATTERNS: RailPattern[] = [
     template: "You own the CFI Guide. Since you bought it, Administration has run strong while field-inspection questions sit at {pct}% across your runs. The System upgrade is {price}, one-time, at the owner price, and trains the field side against the NFPA blueprint. The Guide remains yours regardless — and your field-inspection MissDeck cards from those runs are free on your rail." },
   // §2.4 CFPS
   { id: "NR-CFPS-01", variant: "BASE", targetSku: "cfps-system", metrics: ["domain_pct"], gated: false, minInstances: 2,
-    template: "Your {window} put {domain} at {pct}%, your widest gap to the NFPA blueprint. The CFPS System trains it across the exam's eight blueprint areas ({contents}), every answer cited. {price}, one-time. Free path: your MissDeck has the cards from those misses, due now." },
+    template: "Your {window} put {domain} at {pct}%, your widest gap to the NFPA blueprint. The CFPS System trains it with the full bank ({contents}), every answer cited. {price}, one-time. Free path: your MissDeck has the cards from those misses, due now." },
   { id: "NR-CFPS-02", variant: "LADDER", targetSku: "cfps-system", ladderBaseSku: "cfps-guide", metrics: ["domain_pct"], gated: false, minInstances: 1,
     template: "You own the CFPS Guide. Your runs since: the management domains run strong, {domain} at {pct}% — the gap has moved to the technical domains. The System upgrade is {price}, one-time, at the owner price. Nothing is bundled or auto-added. Or stay with the Guide — the {domain} cards from those runs are in your MissDeck, free." },
   // §2.5 EMT

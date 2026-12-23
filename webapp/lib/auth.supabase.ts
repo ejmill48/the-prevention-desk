@@ -1,6 +1,6 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { CertSlug, Entitlement, ExamEditions, Profile, SessionUser } from "./types";
-import { sanitizeBaselines, sanitizeExamEditions } from "./memberdata";
+import { sanitizeExamEditions } from "./memberdata";
 import { SB_TOKEN_COOKIE } from "./cookies";
 
 /**
@@ -70,9 +70,6 @@ interface ProfileRow {
   /** Migration 0011. Optional in the type because a pre-0011 database
    *  answers select * without the column — reads must not break. */
   exam_editions?: unknown;
-  /** Migration 0074. Optional in the type because a pre-0074 database
-   *  answers select * without the column — reads must not break. */
-  baselines?: unknown;
   created_at: string;
   updated_at: string;
 }
@@ -96,7 +93,6 @@ function toProfile(row: ProfileRow): Profile {
     targetCerts: (row.target_certs ?? []) as CertSlug[],
     examDate: row.exam_date ?? null,
     examEditions: sanitizeExamEditions(row.exam_editions),
-    baselines: sanitizeBaselines(row.baselines),
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };

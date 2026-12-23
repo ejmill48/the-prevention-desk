@@ -152,7 +152,7 @@ export default async function WorkedSamplePage(props: PageProps<"/practice/[cert
           That is the whole sample — every question on the face, and every answer,
           explanation, and citation opens the moment you answer its question. Nothing
           here sits behind an account or a paywall. The
-          full bank for {info.name} (full practice exams at your own pace,
+          full bank for {info.name} (timed modes,
           per-domain scoring) is the Exam System on{" "}
           <Link className="doorlink" href={`/cert/${cert}`}>
             the {pShort} desk →

@@ -39,7 +39,7 @@ export default function LibraryPage() {
   }
   const items = buildLibraryCatalog(domainsByCert);
   return (
-    <section className="mbr">
+    <section>
       <p className="eyebrow">Account library</p>
       <h1 style={{ fontSize: "2.4rem", marginBottom: 10 }}>📚 My Library</h1>
       <p className="lede" style={{ marginBottom: 22 }}>
@@ -66,7 +66,7 @@ export default function LibraryPage() {
           My Library lives inside My Career and the Get Hired run is
           a flagship, so the door rides high on this page in the
           family's own card style — not buried at the foot. */}
-      <section id="get-hired" className="mbr-band" style={{ marginTop: 34 }}>
+      <section id="get-hired" style={{ marginTop: 34 }}>
         <h2 style={{ fontSize: "1.7rem", marginBottom: 10 }}>🚪 Get Hired — the Hiring Run</h2>
         <div className="card">
           <p style={{ margin: 0 }}>
@@ -86,7 +86,7 @@ export default function LibraryPage() {
       </section>
       <Suspense
         fallback={
-          <section id="collections" className="mbr-band" style={{ marginTop: 34 }}>
+          <section id="collections" style={{ marginTop: 34 }}>
             <h2 style={{ fontSize: "1.7rem", marginBottom: 10 }}>🤝 Crew Collections</h2>
             <LoadingShape shape="cards" note="Hold on — checking your crew…" />
           </section>
@@ -96,7 +96,7 @@ export default function LibraryPage() {
       </Suspense>
       <Suspense
         fallback={
-          <section id="glossary" className="mbr-band" style={{ marginTop: 34 }}>
+          <section id="glossary" style={{ marginTop: 34 }}>
             <h2 style={{ fontSize: "1.7rem", marginBottom: 10 }}>📖 The Desk Glossary</h2>
             <LoadingShape shape="cards" note="Hold on — checking your access…" />
           </section>
@@ -107,7 +107,7 @@ export default function LibraryPage() {
       {/* Site-Tree Migration (Oct 21, 2026): the Big Numbers Posters
           folded from the baked site tree into this Library family at
           /library/posters — the door rides the family's own page. */}
-      <section id="posters" className="mbr-band" style={{ marginTop: 34 }}>
+      <section id="posters" style={{ marginTop: 34 }}>
         <h2 style={{ fontSize: "1.7rem", marginBottom: 10 }}>🖨️ Big Numbers Posters</h2>
         <div className="card">
           <p style={{ margin: 0 }}>
@@ -138,7 +138,7 @@ async function CollectionsGate() {
 
   if (!access.user) {
     return (
-      <section id="collections" className="mbr-band" style={{ marginTop: 34 }}>
+      <section id="collections" style={{ marginTop: 34 }}>
         <h2 style={{ fontSize: "1.7rem", marginBottom: 10 }}>🤝 Crew Collections</h2>
         <div className="locknote">
           🔒 Members only — crew collections are shared inside one Crew, with the crew alone.
@@ -153,7 +153,7 @@ async function CollectionsGate() {
   }
 
   return (
-    <section id="collections" className="mbr-band" style={{ marginTop: 34 }}>
+    <section id="collections" style={{ marginTop: 34 }}>
       <h2 style={{ fontSize: "1.7rem", marginBottom: 10 }}>🤝 Crew Collections</h2>
       <p className="lede" style={{ marginBottom: 18 }}>
         What your crew is studying together — saved pointers and your crewmates&apos; notes. A
@@ -179,7 +179,7 @@ async function GlossaryGate() {
 
   if (!access.user) {
     return (
-      <section id="glossary" className="mbr-band" style={{ marginTop: 34 }}>
+      <section id="glossary" style={{ marginTop: 34 }}>
         <h2 style={{ fontSize: "1.7rem", marginBottom: 10 }}>📖 The Desk Glossary</h2>
         <div className="locknote">
           🔒 Members only — the glossary is part of the free member library. Become a member
@@ -198,7 +198,7 @@ async function GlossaryGate() {
   }
 
   return (
-    <section id="glossary" className="mbr-band" style={{ marginTop: 34 }}>
+    <section id="glossary" style={{ marginTop: 34 }}>
       <h2 style={{ fontSize: "1.7rem", marginBottom: 10 }}>📖 The Desk Glossary</h2>
       <p className="lede" style={{ marginBottom: 18 }}>
         The code words, in plain language — the same glossary as the member shelf on the

@@ -291,8 +291,7 @@ const drive = readFileSync(join(ROOT, "components/kids/DriveTruckGame.tsx"), "ut
 check(/KIDS_KEYS\.driveTruck/.test(drive), "drive game: completion note missing");
 const inspector = readFileSync(join(ROOT, "components/kids/JuniorInspectorGame.tsx"), "utf8");
 check(/KIDS_KEYS\.juniorInspector/.test(inspector), "inspector game: completion note missing");
-check(/JUNIOR_INSPECTOR_ROOMS/.test(inspector), "inspector game: must work its own inspection rooms from lib/kids (NF-5 cure)");
-check(!/SPOT_HAZARD_ROOMS/.test(inspector), "inspector game: must not import Spot's rooms (NF-5 — the shared rooms were the defect)");
+check(/SPOT_HAZARD_ROOMS/.test(inspector), "inspector game: must reuse the single hazard canon from lib/kids");
 check(/kids-gear-match-v1/.test(gearCode), "Gear Match: the Passport completion note is missing");
 
 /* New Tranche 3 routes exist on disk. */

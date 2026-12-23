@@ -235,40 +235,6 @@ export default function HamburgerMenu() {
               Mental Health Debriefing
             </Link>
           </div>
-          {/* Policies — PADDLE OPTION A (Nov 11, 2026; Eric's
-              ruling via the seat: fix the site fully, then
-              resubmit): the three policy doors, each named by its
-              own policy, at their verification URLs of record
-              (/terms · /privacy · /refund — the Oct 28 fence: the
-              URLs do not move or rename). Seated here, in the
-              menu's grouped idiom, the policies stand reachable
-              from the main navigation on every face, desktop and
-              phone alike; the doors land (by the standing 308s in
-              next.config.ts) on their sections of the consolidated
-              /legal page, whose content stays whole. The footer
-              policy row carries the same three doors in its own
-              register — one door, one destination, two registers. */}
-          <p className="cert-menu-label" style={{ marginTop: 16 }}>
-            Policies
-          </p>
-          <div className="cert-menu-group" role="group" aria-label="Policies">
-            <Link
-              className="cert-menu-item"
-              href="/terms"
-              aria-current={isCurrent(pathname, "/terms") ? "page" : undefined}
-              onClick={close}
-            >
-              Terms
-            </Link>
-            <Link
-              className="cert-menu-item"
-              href="/privacy"
-              aria-current={isCurrent(pathname, "/privacy") ? "page" : undefined}
-              onClick={close}
-            >
-              Privacy
-            </Link>
-          </div>
         </nav>
       ) : null}
     </div>

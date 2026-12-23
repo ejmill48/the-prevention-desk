@@ -6,33 +6,26 @@
  * webapp, the baked app, and the canonical generator
  * (tmp-build/qotd_pool.py over the sample-pack masters) must serve the
  * same question on the same UTC day. The webapp pool is PINNED —
- * data/qotd-pool.json is the generator's 480-item canonical pool as an
+ * data/qotd-pool.json is the generator's canonical pool as an
  * ordered list of question ids, and lib/questions.ts resolves picks
  * from it. Deriving the pool from the live banks broke the invariant
  * silently when bank growth landed (derived N reached 618 vs the
  * canonical 480); this check is the mechanism that keeps the pin true:
  *
  *   - exactly 608 ids, unique: the canonical cert-block order for the
- *     master 480 (ff1 149 · emt 130 · ff2 50 · fi1 50 · fi2 50 · cfi 50),
+ *     master (ff1 149 · emt 130 · ff2 50 · fi1 50 · fi2 50 · cfi 50 —
+ *     ff1-143 held out of the base 150 by Eric's Oct 31, 2026 hold, the
+ *     pool re-pinned 609 → 608 without it; see lib/questions.ts),
  *     then the Fork 1 appendix (Oct 25, 2026 — GROW, no master slots
  *     taken): fi1-ibc 44 + fi2-ibc 85, each in bank order;
  *   - every id resolves in the bank JSONs, is unflagged, and is a
  *     single-answer item (the generator's single-only rule);
  *   - anchors: day 20742 (EPOCH) → ff1-001; day 20748 → fi2-ibc-012 —
  *     the canonical generator's own picks for those days under N = 608
- *     (day 20748 picked fi2-ibc-011 under the N = 609 pin, and ff1-055
+ *     (day 20748 picked fi2-ibc-011 under the N = 609 pin and ff1-055
  *     under the N = 480 pin);
  *   - STEP 89 is coprime with 608 and the draw cycles all 608 ids
  *     before repeating.
- *
- * The N = 608 pin is the FF1-143 HOLD re-pin (Oct 31, 2026): ff1-143
- * is HELD OUT of the live bank by Eric's ruling at the CEO seat
- * (11:41 PDT) until a book pinpoint exists, so the pool — an ordered
- * resolution over the live banks — re-pins without it (609 → 608,
- * order otherwise preserved). The item is not deleted: it survives
- * verbatim in the superseded ff1 landed artifact and in the hold
- * record (files/ff1-143 - HELD BY ERIC - Hold Record - 2026-10-31.md).
- * On its readmission the pool re-pins back through the same form.
  *
  * If the masters or banks change deliberately, re-pin (re-run the
  * generator, re-map stems to ids, replace the file) and update the

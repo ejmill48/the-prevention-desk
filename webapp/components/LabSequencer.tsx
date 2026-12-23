@@ -175,18 +175,7 @@ export default function LabSequencer({ pack }: { pack: LabPack }) {
         <div>
           <ol className="labsteps">
             {steps.map((s) => (
-              <li key={s.id}>
-                {/* Step plates (CD Tranche 2, Nov 14, 2026): a pack whose
-                    steps carry art seats each step's plate in the Learn
-                    list — the sequence taught as a picture sequence, in
-                    authored order. Drill/Timed never render them: naming
-                    the next step is the drill, and a plate would answer it. */}
-                {s.art && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img className="labstepplate" src={s.art} alt={pack.title + " — " + s.name} loading="lazy" />
-                )}
-                <b>{s.name}</b> — {s.why}
-              </li>
+              <li key={s.id}><b>{s.name}</b> — {s.why}</li>
             ))}
           </ol>
           <p><button type="button" className="gbtn" onClick={startCloser}>Skip to the 5-question closer</button></p>

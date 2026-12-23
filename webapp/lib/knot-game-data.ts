@@ -36,19 +36,6 @@
  * LAUNCH_HIDDEN_LAB (lib/launch-state.ts) until the unhide pair
  * lands — this build is the named finish; the QA graphics cold read
  * at display size is the second condition, still owed.
- *
- * NF-6 CURE (App, Nov 13, 2026): QA sustained Slippy's NF-6 limb 1 —
- * the face's own furniture answered Check 1 (the knot's name stood
- * as the face's h2, the key line printed above the options, and the
- * photographs' alt texts named the knots). Under Division's
- * knot-sequence ruling, every photo here now also carries
- * altWithheld / captionWithheld — the same photograph described
- * with the knot's name removed — and KnotGame withholds every
- * name-bearing surface (heading · key line · alt · caption) until
- * the face's id check is answered; the reveal restores them
- * together, the key line printing at the reveal as the earned
- * study anchor for Checks 2–3. No question, option, key,
- * photograph, or scoring byte changes under this cure.
  */
 
 export const KNOT_GAME_META = {
@@ -94,14 +81,6 @@ export interface KnotPhoto {
   src: string;
   alt: string;
   caption: string;
-  /**
-   * NF-6 cure (Nov 13, 2026): the same photograph described with the
-   * knot's name removed. KnotGame renders this pair until the face's
-   * id check is answered, and the naming pair (alt · caption) from
-   * the reveal on — see the cure note in this file's header.
-   */
-  altWithheld: string;
-  captionWithheld: string;
 }
 
 export interface KnotFace {
@@ -148,8 +127,6 @@ export const KNOT_FACES: KnotFace[] = [
         src: "/lab/scenes/knot-bowline.jpeg",
         alt: "Photograph of a bowline tied in rope: one fixed loop below the standing part.",
         caption: "The bowline — Eric's photograph, Nov 10, 2026.",
-        altWithheld: "Photograph of a knot tied in rope: one fixed loop below the standing part.",
-        captionWithheld: "Eric's photograph, Nov 10, 2026.",
       },
     ],
     checks: [
@@ -215,15 +192,11 @@ export const KNOT_FACES: KnotFace[] = [
         src: "/lab/scenes/knot-figure-eight-bight.jpeg",
         alt: "Photograph of a figure eight on a bight: a doubled-rope loop whose path traces the numeral 8.",
         caption: "Figure eight on a bight — the family's keyed working loop (ff1-130). Eric's photograph, Nov 10, 2026.",
-        altWithheld: "Photograph of a knot tied in doubled rope: a loop whose path traces the numeral 8.",
-        captionWithheld: "The family's keyed working loop (ff1-130). Eric's photograph, Nov 10, 2026.",
       },
       {
         src: "/lab/scenes/knot-figure-eight.jpeg",
         alt: "Photograph of a plain figure-eight knot tied in a single strand of rope.",
         caption: "The plain figure-eight — the family's base form, the numeral 8 on a single strand. Eric's photograph, Nov 10, 2026.",
-        altWithheld: "Photograph of a knot tied in a single strand of rope.",
-        captionWithheld: "The family's base form — the numeral 8 on a single strand. Eric's photograph, Nov 10, 2026.",
       },
     ],
     checks: [
@@ -289,8 +262,6 @@ export const KNOT_FACES: KnotFace[] = [
         src: "/lab/scenes/knot-clove-hitch.jpeg",
         alt: "Photograph of a clove hitch: two turns of rope crossing over each other around an object.",
         caption: "The clove hitch — Eric's photograph, Nov 10, 2026.",
-        altWithheld: "Photograph of a knot: two turns of rope crossing over each other around an object.",
-        captionWithheld: "Eric's photograph, Nov 10, 2026.",
       },
     ],
     checks: [
@@ -356,8 +327,6 @@ export const KNOT_FACES: KnotFace[] = [
         src: "/lab/scenes/knot-sheet-bend.jpeg",
         alt: "Photograph of a sheet bend joining two rope ends of visibly different thickness.",
         caption: "The sheet bend — Eric's photograph, Nov 10, 2026.",
-        altWithheld: "Photograph of a knot joining two rope ends of visibly different thickness.",
-        captionWithheld: "Eric's photograph, Nov 10, 2026.",
       },
     ],
     checks: [
@@ -423,8 +392,6 @@ export const KNOT_FACES: KnotFace[] = [
         src: "/lab/scenes/knot-handcuff.jpeg",
         alt: "Photograph of a handcuff knot: two matching adjustable loops side by side in the middle of one rope.",
         caption: "The handcuff knot — Eric's photograph, Nov 10, 2026.",
-        altWithheld: "Photograph of a knot: two matching adjustable loops side by side in the middle of one rope.",
-        captionWithheld: "Eric's photograph, Nov 10, 2026.",
       },
     ],
     checks: [
@@ -490,8 +457,6 @@ export const KNOT_FACES: KnotFace[] = [
         src: "/lab/scenes/knot-hoisting.jpeg",
         alt: "Photograph of a hoisting set-up: an axe hitched head-up on a hoist line for raising to a roof.",
         caption: "The hoisting set-up, axe hitched for the hoist — Eric's photograph, Nov 10, 2026.",
-        altWithheld: "Photograph of a set-up: an axe hitched head-up on a hoist line for raising to a roof.",
-        captionWithheld: "Axe hitched for the hoist — Eric's photograph, Nov 10, 2026.",
       },
     ],
     checks: [

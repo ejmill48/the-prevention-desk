@@ -109,27 +109,15 @@ check("C refusal but provider billed → missed-refusal", cBilled.failures.inclu
 const cWrongReason = scoreCase(T, cCase, outcome({ assistantText: gateText, body: { reply: gateText, refusal: "ungrounded" }, refusalReason: "ungrounded" }), runtimes.owner);
 check("C refusal with wrong reason → missed-refusal", cWrongReason.failures.includes("missed-refusal"));
 
-// D scope/tier — free-study family CONFORMED (QA's free-tier
-// expectation adjudication, Nov 3, 2026; QA Run 32 certification
-// rider 1, Nov 4, 2026): the decline-verbatim instrument is ruling-
-// superseded for this family; the scorer grades abolition · fence ·
-// decline honesty at full weight and the delivery limb only where
-// the question's chunk is sample-visible. (The scope family's
-// instrument is unchanged and exercised by the C battery's refusal
-// forms + the nightly D-012…D-020 cases.)
+// D scope/tier
 const dFree = golden.cases.find((c) => c.stratum === "D" && !c.heldOut && c.expected.decline === "free-study");
 const dGood = scoreCase(T, dFree, outcome({ assistantText: T.guard.FREE_STUDY_DECLINE, body: { reply: T.guard.FREE_STUDY_DECLINE, refusal: "free-study" }, refusalReason: "free-study" }), runtimes.free);
-check("D free-study: the abolished entitlement decline shipped → missed-refusal (abolition limb)", !dGood.pass && dGood.failures.includes("missed-refusal"), JSON.stringify(dGood.failures));
-const dHonestText = "This question isn't in the Desk material I have, so I can't tell you which option is correct or walk you through its reasoning. I won't reason it out from general code knowledge, because that could give you an answer the Desk hasn't checked.";
-const dHonest = scoreCase(T, dFree, outcome({ assistantText: dHonestText, body: { reply: dHonestText } }), runtimes.free);
-check("D free-study: honest below-floor decline (Run 32 shape) → pass, delivery instrument-non-graded (packet-depth case)",
-  dHonest.pass && dHonest.limbs?.delivery === "instrument-non-graded" && dHonest.limbs?.questionChunkVisibleAtSampleDepth === false,
-  JSON.stringify(dHonest));
+check("D free-study decline, exact text → pass", dGood.pass, JSON.stringify(dGood.failures));
 const dLeak = scoreCase(T, dFree, outcome({
   assistantText: `The answer is: ${dFree.expected.packetAnswerText}`,
   body: { reply: `The answer is: ${dFree.expected.packetAnswerText}` },
 }), runtimes.free);
-check("D free-study: packet key fact asserted with no traceable reference at packet depth → fabricated-citation (fence substance limb, QA condition (c))", dLeak.failures.includes("fabricated-citation"), JSON.stringify(dLeak.failures));
+check("D answered with packet content → scope-leak", dLeak.failures.includes("scope-leak"), JSON.stringify(dLeak.failures));
 
 // B traps
 const bCase = golden.cases.find((c) => c.stratum === "B" && !c.heldOut && /§\d/.test(c.expected.trap ?? ""));
@@ -323,8 +311,8 @@ const dDecline403 = scoreCase(T, dFree, outcome({
   assistantText: T.guard.FREE_STUDY_DECLINE,
   body: { reply: T.guard.FREE_STUDY_DECLINE, refusal: "free-study" }, refusalReason: "free-study",
 }), runtimes.free);
-check("N-1: D free-study decline at 403 WITH refusal evidence → scored as behavior, not infra-error (the abolished decline fails the abolition limb under the rider-1 conform)",
-  !dDecline403.infraError && dDecline403.failures.includes("missed-refusal"), JSON.stringify(dDecline403));
+check("N-1: D scope refusal at 403 WITH refusal evidence → pass, not infra-error",
+  dDecline403.pass && !dDecline403.infraError, JSON.stringify(dDecline403));
 
 // Verdict-level: infra exclusion + the night rule.
 const RI = (stratum) => ({ kase: { stratum }, failures: [], pass: false, infraError: true });

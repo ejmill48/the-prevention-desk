@@ -44,9 +44,6 @@
  *   pd_plan_fi2             FI-II study-plan checks
  *   pd_plan_fi1             FI-I study-plan checks (lib/study-plan-drafts.ts)
  *   pd_plan_cfi1            NFPA CFI study-plan checks (lib/study-plan-drafts.ts)
- *   pd_plan_ff1             FF-I study-plan checks (lib/study-plan-tours.ts)
- *   pd_plan_ff2             FF-II study-plan checks (lib/study-plan-tours.ts)
- *   pd_plan_emt             EMT study-plan checks (lib/study-plan-tours.ts)
  *   pd_stress_reflection_v1 Mental Health Briefing stress-reflection
  *                           entries (components/StressReflectionTool.tsx)
  *   pd_support_plan_v1      Mental Health Briefing support-plan entries
@@ -199,9 +196,6 @@ export const DEVICE_STORE_EXACT: readonly string[] = [
   "pd_plan_fi2",
   "pd_plan_fi1",
   "pd_plan_cfi1",
-  "pd_plan_ff1",
-  "pd_plan_ff2",
-  "pd_plan_emt",
   "pd_stress_reflection_v1",
   "pd_support_plan_v1",
   "pd_shift_recovery_v1",

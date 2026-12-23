@@ -26,17 +26,6 @@ import type { CertSlug } from "./types";
  * 158 LIVE, and wherever the count prints in full the
  * composition statement rides with it.
  *
- * COUNT SUPERSEDED (Nov 15, 2026, QA Run 556 adjudication,
- * counted first-hand from the live bank file by QA and
- * re-counted by App): the bank now stands at **161 LIVE —
- * 152 base + 9 growth**: the base cohort is ff1-001…150
- * banked with ff1-143 still held out (149) PLUS the three
- * FIXED-15 route-B additions ff1-292 · ff1-293 · ff1-294
- * (152); the growth cohort is unchanged at 9. Bank file
- * sha256 e1b1b3ae…. Both printings below (the composition
- * line and the bank line) carry 161 in this composition;
- * the sheet-of-record conform is the Division's to file.
- *
  * NO ESTATE TOTAL PRINTS: the sheet carries none (the Coverage
  * Map's 746 BANKED spans a wider corpus — a different
  * referent), and a face needing a figure the sheet does not
@@ -90,7 +79,7 @@ const BANK_LINE_BY_CERT: Record<CertSlug, string> = {
   fi1: "139 questions across the four blueprint areas (18 · 71 · 35 · 15)",
   fi2: "56 questions — and the timed practice bank holds 102 more, counted as its own bank",
   cfi: "50 questions",
-  ff1: "161 questions live — 152 base + 9 growth",
+  ff1: "158 questions live — 149 base + 9 growth",
   ff2: "99 questions",
   emt: "150 questions",
 };
@@ -109,7 +98,7 @@ const BANK_SHORT_BY_CERT: Record<CertSlug, string> = {
   fi1: "139 questions in the bank",
   fi2: "56 questions in the bank, and 102 in the timed practice bank",
   cfi: "50 questions in the bank",
-  ff1: "161 questions live in the bank",
+  ff1: "158 questions live in the bank",
   ff2: "99 questions in the bank",
   emt: "150 questions in the bank",
 };

@@ -18,11 +18,7 @@ export const metadata: Metadata = {
  */
 export default async function ConfirmEmailPage() {
   await connection();
-  return (
-    <div className="mbr">
-      <ConfirmLanding />
-    </div>
-  );
+  return <ConfirmLanding />;
 }
 
 // Cache Components: this route renders fully at request time

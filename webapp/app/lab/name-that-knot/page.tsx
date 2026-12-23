@@ -50,8 +50,24 @@ export default function NameThatKnotPage() {
       <section>
         <p className="qotd-domain">Training Lab · Name That Knot</p>
         <h1 style={{ fontSize: "2.2rem", margin: "8px 0 10px" }}>🪢 Name That Knot</h1>
+        <p className="lede" style={{ maxWidth: 720 }}>
+          Ropes and knots are the Firefighter I skill nobody drills on a
+          screen — until now: name the knot from its photograph, say what
+          it earns its place doing, tell it apart from its look-alike,
+          then put the bowline together in order.
+        </p>
         <p style={{ maxWidth: 720, color: "var(--slate)" }}>
-          <strong>Still completing — opens when its photographs pass their final check.</strong>
+          Name That Knot stands on the Firefighter I pathway&apos;s work — a
+          rig skill, drilled here.
+        </p>
+        <p style={{ maxWidth: 720, color: "var(--slate)" }}>
+          <strong>Built — in its final verification.</strong> The game is
+          built whole: its keys, steps and use-lines passed the Desk&apos;s
+          accuracy review, and its faces carry Eric&apos;s own rope
+          photographs, shot for this game. One independent read remains —
+          the graphics pass at display size — and this route opens as the
+          playable game the day it lands. Until then this face, not a play
+          button, is its honest state.
         </p>
         <DoorRow
           label="From here"

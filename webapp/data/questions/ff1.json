@@ -606,7 +606,7 @@
    "Wood stud walls identical to a Type V house frame"
   ],
   "answerIndex": 2,
-  "explanation": "Heavy timber trades many small members for a few massive ones: big wood chars at a slow, predictable rate and keeps working while it chars, which is why legacy mill buildings earn respect rather than the automatic suspicion lightweight trusses deserve (ff1-029). It is not a house frame scaled up (D) — the member sizes, connections, and fire behavior are a different system entirely.",
+  "explanation": "Heavy timber trades many small members for a few massive ones: big wood chars at a slow, predictable rate and keeps working while it chars, which is why legacy mill buildings earn respect rather than the automatic suspicion lightweight trusses deserve (Q21). It is not a house frame scaled up (D) — the member sizes, connections, and fire behavior are a different system entirely.",
   "citation": "NFPA 1010 §6.3 (building construction types — Type IV)",
   "flagged": false,
   "reviewStatus": "verified"
@@ -624,7 +624,7 @@
    "Are found only in Type I buildings"
   ],
   "answerIndex": 0,
-  "explanation": "Ordinary construction hides a second, invisible building inside the visible one: fire that enters a joist channel or cockloft travels horizontally and vertically behind intact-looking walls and ceilings and breaks out rooms away. That is why overhaul in Type III buildings opens ceilings and checks voids with a thermal imager as a matter of course, not thoroughness theater. ff1-030 keys the Type III definition; this item keys its characteristic spread hazard — a different fact, exercised on every main-street fire.",
+  "explanation": "Ordinary construction hides a second, invisible building inside the visible one: fire that enters a joist channel or cockloft travels horizontally and vertically behind intact-looking walls and ceilings and breaks out rooms away. That is why overhaul in Type III buildings opens ceilings and checks voids with a thermal imager as a matter of course, not thoroughness theater. Q22 keys the Type III definition; this item keys its characteristic spread hazard — a different fact, exercised on every main-street fire.",
   "citation": "NFPA 1010 §6.3 (building construction — concealed spaces and fire spread)",
   "flagged": false,
   "reviewStatus": "verified"
@@ -660,7 +660,7 @@
    "Fire cannot reach them because they are above the ceiling"
   ],
   "answerIndex": 1,
-  "explanation": "An I-joist gets its strength from a web that is only a fraction as thick as a solid joist: expose that thin web to a basement fire and the floor's working section is consumed in minutes, sometimes with the floor above still showing normal conditions. The bank's truss item (ff1-029) keys roof assemblies; this item keys the floor counterpart — the pair of lightweight systems a firefighter actually stands and works on.",
+  "explanation": "An I-joist gets its strength from a web that is only a fraction as thick as a solid joist: expose that thin web to a basement fire and the floor's working section is consumed in minutes, sometimes with the floor above still showing normal conditions. The bank's truss item (Q21) keys roof assemblies; this item keys the floor counterpart — the pair of lightweight systems a firefighter actually stands and works on.",
   "citation": "NFPA 1010 §6.3 (structural systems and hazards — engineered floor systems)",
   "flagged": false,
   "reviewStatus": "verified"
@@ -2334,7 +2334,7 @@
    "A decorative finish for a rope's end"
   ],
   "answerIndex": 0,
-  "explanation": "The figure-eight family is the fire service's loop vocabulary: follow-through for tying around an object, on a bight for a ready-made loop — doubled rope, visible dressing, and a knot inspectors can verify at a glance. It never cinches down like a noose (C), and joining dissimilar ropes belongs to the sheet bend (B's job, keyed at ff1-131).",
+  "explanation": "The figure-eight family is the fire service's loop vocabulary: follow-through for tying around an object, on a bight for a ready-made loop — doubled rope, visible dressing, and a knot inspectors can verify at a glance. It never cinches down like a noose (C), and joining dissimilar ropes belongs to the sheet bend (B's job, keyed at F2W-42).",
   "citation": "NFPA 1010 §6.3 (knots — figure eight family)",
   "flagged": false,
   "reviewStatus": "verified"
@@ -2352,7 +2352,7 @@
    "Join two ropes together — including ropes of different diameters — when a longer working length is needed"
   ],
   "answerIndex": 3,
-  "explanation": "Joining is the sheet bend's one trade: it grips even across a size mismatch that defeats a square knot, which also makes it the knot reached for when a hoisting line or a tag line must be extended mid-evolution. ff1-130's rationale names it as the joining family in passing; this item keys it directly, because \"which knot joins two ropes\" is among the most reliably tested knot facts at this level.",
+  "explanation": "Joining is the sheet bend's one trade: it grips even across a size mismatch that defeats a square knot, which also makes it the knot reached for when a hoisting line or a tag line must be extended mid-evolution. Q88's rationale names it as the joining family in passing; this item keys it directly, because \"which knot joins two ropes\" is among the most reliably tested knot facts at this level.",
   "citation": "NFPA 1010 §6.3 (knots — sheet bend)",
   "flagged": false,
   "reviewStatus": "verified"
@@ -2407,7 +2407,7 @@
   ],
   "answerIndex": 0,
   "explanation": "Awareness is the first rung of the hazmat ladder (NFPA 1010 references the awareness competencies of NFPA 470): recognize, protect, call for help, and secure the area — from uphill, upwind, and at ERG distances. Plugging leaks is technician work; the awareness firefighter who attempts it becomes the second victim.",
-  "citation": "NFPA 470 awareness-level competencies",
+  "citation": "NFPA 1010 §6.3 (hazmat awareness interface); NFPA 470 awareness-level competencies",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -2425,7 +2425,7 @@
   ],
   "answerIndex": 2,
   "explanation": "The ERG is a first-30-minutes tool: yellow pages by UN number, blue by name, orange guides give the hazards and actions, and the green pages give evacuation distances for the most dangerous entries. It tells first-arriving crews where to stand and who to keep out — not how to fix the release.",
-  "citation": "NFPA 470 awareness-level competencies (reference resources — ERG)",
+  "citation": "NFPA 1010 §6.3 (hazmat reference resources — ERG)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -2443,7 +2443,7 @@
   ],
   "answerIndex": 1,
   "explanation": "Placards are a distance-recognition system: color and symbol give the hazard class (red flammable, for example), and the UN number in the center keys to the ERG and shipping papers. Reading one up close defeats its purpose — the information is designed to be gathered before anyone is inside the hazard area.",
-  "citation": "NFPA 470 awareness-level competencies (placards and labels)",
+  "citation": "NFPA 1010 §6.3 (placards and labels)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -2461,7 +2461,7 @@
   ],
   "answerIndex": 2,
   "explanation": "The 704 diamond is a fixed-facility warning read in seconds: three numbered quadrants rank how badly the material hurts people, burns, and reacts — 4 is the worst in each — and the white quadrant carries symbols (such as W̶ for water-reactive) instead of a number. An awareness-level responder reads it from the fence line and lets it shape isolation distances and the call for the hazmat team; it never authorizes entry.",
-  "citation": "NFPA 470 awareness-level competencies (NFPA 704 marking system)",
+  "citation": "NFPA 1010 §6.3 (hazmat awareness interface — NFPA 704 marking system)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -2479,7 +2479,7 @@
   ],
   "answerIndex": 0,
   "explanation": "Zones turn a hazmat scene into geography everyone can obey: hot (contaminated, suited entry only), warm (the decon corridor — C's description), and cold (clean; command, staging, and the public — D's command post lives there). The awareness firefighter's whole playbook — recognize, isolate, notify — happens in the cold zone, and the hot zone boundary is the line that keeps a recognition-level call from becoming a rescue.",
-  "citation": "NFPA 470 awareness-level competencies (control zones)",
+  "citation": "NFPA 1010 §6.3 (hazmat awareness interface — control zones); NFPA 470 awareness-level competencies",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -2515,7 +2515,7 @@
   ],
   "answerIndex": 2,
   "explanation": "The ERG is a routing system: identify the material (yellow by number, blue by name), take its orange guide for hazards and actions — and when the entry is highlighted, the green table governs the geography, because inhalation hazards punish the wrong first distance more than any other first-arrival error. Q91 keys the ERG's overall job; this item keys the one section an awareness responder must not skip.",
-  "citation": "NFPA 470 awareness-level competencies (reference resources — ERG Table 1)",
+  "citation": "NFPA 1010 §6.3 (hazmat reference resources — ERG Table 1); NFPA 470 awareness-level competencies",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -2533,7 +2533,7 @@
   ],
   "answerIndex": 1,
   "explanation": "Zones are a one-way hygiene system: hot (contamination), warm (decon — nothing crosses without it), cold (command, staging, support — C's activities live there). Q94 keys the hot zone; this item keys the corridor between the zones, because a decon line placed or run casually quietly relocates the hot zone into the middle of the support area.",
-  "citation": "NFPA 470 awareness-level competencies (control zones)",
+  "citation": "NFPA 1010 §6.3 (hazmat awareness interface — control zones); NFPA 470 awareness-level competencies",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -2551,7 +2551,7 @@
   ],
   "answerIndex": 3,
   "explanation": "The two markings carry the same hazard-class language at different scales of shipment: the drum gets a label a handler reads up close; the truck gets a placard (Q92) sized to be read from across the road — which is the distance the awareness responder is required to keep. Knowing which scale of marking to expect on which container tells the responder where the information will be before anyone approaches.",
-  "citation": "NFPA 470 awareness-level competencies (labels and placards)",
+  "citation": "NFPA 1010 §6.3 (hazmat awareness interface — labels and placards)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -2587,7 +2587,7 @@
   ],
   "answerIndex": 3,
   "explanation": "CO is the silent partner of every fuel-burning appliance: no color, no odor (the rotten-egg smell in C is the odorant added to natural gas, a different hazard), and symptoms — headache, dizziness, nausea — that families mistake for the flu until the pattern (everyone sick at home, better at work or school) gives it away. Detectors outside bedrooms and on each level, and treating the alarm as a get-out signal rather than a nuisance, are the visit's whole message.",
-  "citation": "Essentials 8e, Book 2 Ch. 7 (fire and life safety education — carbon monoxide); NFPA 72 (2022) (household carbon monoxide alarms)",
+  "citation": "NFPA 1010 §6.3 (fire and life safety education basics — carbon monoxide)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -2605,7 +2605,7 @@
   ],
   "answerIndex": 2,
   "explanation": "A closed door is a fire barrier a child can operate: it starves the fire of the room's air and blocks the smoke and heat hunting at ceiling level, buying the minutes that alarms and ladders need. It pairs with — never replaces (D) — working smoke alarms, and it costs the prevention visit nothing to teach. The escape concern (B) inverts the evidence: the closed door is what keeps the escape window or the rescue ladder reachable.",
-  "citation": "Essentials 8e, Book 2 Ch. 7 (fire and life safety education — closed-door safety)",
+  "citation": "NFPA 1010 §6.3 (fire and life safety education basics — closed-door safety)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -2623,7 +2623,7 @@
   ],
   "answerIndex": 3,
   "explanation": "P.A.S.S. is the mechanics — agent on the base of the fuel, not the flame tops (A, B) — but the judgment around it is the real lesson: extinguisher fires are trash-can fires, fought with a way out behind you and help already called. A fire that has spread beyond its starting object, or a room filling with smoke, is a close-the-door-and-leave fire. Note for the sharp-eyed: this P.A.S.S. (extinguisher technique) is a different item entirely from the PASS device on a firefighter's SCBA.",
-  "citation": "Essentials 8e, Book 2 Ch. 7 (fire and life safety education — portable extinguisher use)",
+  "citation": "NFPA 1010 §6.3 (fire and life safety education basics — portable extinguisher use)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -2641,7 +2641,7 @@
   ],
   "answerIndex": 0,
   "explanation": "Escape plans fail on the details nobody rehearsed: the second exit nobody tried to open, the child who doesn't know where to go, the family regrouping in three places while firefighters search for people already out. Two ways out, one meeting place, practiced — the plan that survives is the one legs have already walked, which is why children are drilled participants, not excluded from it (D).",
-  "citation": "Essentials 8e, Book 2 Ch. 7 (fire and life safety education — home escape planning/EDITH)",
+  "citation": "NFPA 1010 §6.3 (fire and life safety education basics — home escape planning/EDITH)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -2659,7 +2659,7 @@
   ],
   "answerIndex": 1,
   "explanation": "Clothing fire is the one household emergency where the victim's instinct — run, wave arms, stay upright — is the injury multiplier: flames climb toward the face and airway, and motion fans them. The drill replaces instinct with a floor-level smother that any child can do, and pairs with cooling and covering the burn afterward. The stove fire (C) belongs to the lid-and-extinguisher lesson, not the body drill.",
-  "citation": "Essentials 8e, Book 2 Ch. 7 (fire and life safety education — clothing fires)",
+  "citation": "NFPA 1010 §6.3 (fire and life safety education basics — clothing fires)",
   "flagged": false,
   "reviewStatus": "verified"
  },
@@ -2677,7 +2677,7 @@
   ],
   "answerIndex": 3,
   "explanation": "Every element works a known failure: belongings-gathering (A) spends the survivable minutes; open windows (B) feed and spread the fire the occupants are fleeing; hiding (C) is the child's instinct the alarm lesson exists to override — the bank's Q69 keys that behavior from the searcher's side. \"Stay out\" is absolute because re-entry — for pets, phones, papers — is a recurring line in fatal-fire reports, and it is said to the family in exactly that plain language.",
-  "citation": "Essentials 8e, Book 2 Ch. 7 (fire and life safety education — alarm response); NFPA 72 (2022) (household smoke alarms)",
+  "citation": "NFPA 1010 §6.3 (fire and life safety education basics — alarm response)",
   "flagged": false,
   "reviewStatus": "verified"
  },

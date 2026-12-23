@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { usePathname } from "next/navigation";
 import FooterJoinLink from "@/components/FooterJoinLink";
+import RefundShortForm from "@/components/RefundShortForm";
 import SocialFollow from "@/components/SocialFollow";
 import { isCornerPath } from "@/lib/corner";
 
@@ -77,7 +78,7 @@ function FooterCommerce() {
           <span className="cb-tab" aria-hidden="true">HazMat</span>{" "}
           <Link href="/cert/hazmat-awareness">HazMat Awareness</Link>{" "}
           <Link href="/cert/hazmat-operations">HazMat Operations</Link>{" "}
-          <Link href="/cert/hazmat-technician">HazMat Technician</Link>
+          <span>HazMat Technician</span>
         </span>
         <FooterJoinLink />
       </div>
@@ -86,6 +87,7 @@ function FooterCommerce() {
         from live exams, and no result is guaranteed. Exam names and marks belong to ICC,
         NFPA, and NREMT.
       </p>
+      <RefundShortForm className="fine" />
       {/* THE POLICY ROW - ONE HOME FOR THE POLICY DOORS (Eric's
           placement direction, Nov 7, 2026, 11:44 PST: "Put the
           policies at the bottom above the social media"; CD's
@@ -113,24 +115,7 @@ function FooterCommerce() {
           splits, and the longest door (207px) fits the
           narrowest phone content width whole.
           The row stands inside the commerce block, so the
-          Corner stand-down governs it as it governs the rest.
-          PADDLE OPTION A (Nov 11, 2026 — Eric's ruling via the
-          seat: fix the site fully, then resubmit): the row's
-          third door, the standing combined "Privacy, Terms &
-          Refunds" door to /legal, SPLITS into the three policies
-          named one by one — Terms · Privacy · Refunds — each at
-          its verification URL of record (/terms · /privacy ·
-          /refund; the Oct 28 fence: the URLs do not move), so
-          each policy stands clearly accessible by its own name.
-          The doors land (by the standing 308s) on their sections
-          of the same consolidated /legal page; no legal content
-          moves, and the row's other two doors (/legal#about ·
-          /legal#corrections) stand unchanged. The hamburger
-          menu's Policies group carries the same three doors in
-          the header register — one door, one destination, two
-          registers. Each new door rides its own inline-block
-          nowrap unit like the rest, so the wrap discipline (no
-          door splits) is unchanged. */}
+          Corner stand-down governs it as it governs the rest. */}
       <p className="fine" style={{ textAlign: "center" }}>
         <span style={{ display: "inline-block", whiteSpace: "nowrap" }}>
           <Link href="/legal#about">About The Prevention Desk</Link>{" · "}
@@ -139,10 +124,7 @@ function FooterCommerce() {
           <Link href="/legal#corrections">Correction &amp; Challenge Policy</Link>{" · "}
         </span>
         <span style={{ display: "inline-block", whiteSpace: "nowrap" }}>
-          <Link href="/terms">Terms</Link>{" · "}
-        </span>
-        <span style={{ display: "inline-block", whiteSpace: "nowrap" }}>
-          <Link href="/privacy">Privacy</Link>
+          <Link href="/legal">Privacy, Terms &amp; Refunds</Link>
         </span>
       </p>
       {/* THE SOCIAL ROW — FOOTER, MAIN PAGE ONLY (the settlement:

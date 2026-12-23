@@ -1,0 +1,2762 @@
+{
+ "registry": "the-prevention-desk/shared-curriculum",
+ "version": "2026-12-19.4",
+ "accessPolicy": "All entries DEV_ONLY_UNVERIFIED — not publicly accessible, no production deploy.",
+ "academies": [
+  {
+   "trackId": "ff1",
+   "label": "Firefighter I",
+   "family": "cert",
+   "lessonFlow": [
+    "Overview",
+    "Pre-test",
+    "Vocabulary study",
+    "Training video / PowerPoint",
+    "Open-book quiz",
+    "Interactive game",
+    "Topic deep-dive video / presentation",
+    "Flashcards",
+    "Timed exam"
+   ],
+   "access": "DEV_ONLY_UNVERIFIED"
+  },
+  {
+   "trackId": "emt",
+   "label": "NREMT EMT",
+   "family": "cert",
+   "lessonFlow": [
+    "Overview",
+    "Pre-test",
+    "Vocabulary study",
+    "Training video / PowerPoint",
+    "Open-book quiz",
+    "Interactive game",
+    "Topic deep-dive video / presentation",
+    "Flashcards",
+    "Timed exam"
+   ],
+   "access": "DEV_ONLY_UNVERIFIED"
+  },
+  {
+   "trackId": "ff2",
+   "label": "Firefighter II",
+   "family": "cert",
+   "lessonFlow": [
+    "Overview",
+    "Pre-test",
+    "Vocabulary study",
+    "Training video / PowerPoint",
+    "Open-book quiz",
+    "Interactive game",
+    "Topic deep-dive video / presentation",
+    "Flashcards",
+    "Timed exam"
+   ],
+   "access": "DEV_ONLY_UNVERIFIED"
+  },
+  {
+   "trackId": "fi1",
+   "label": "ICC Fire Inspector I",
+   "family": "cert",
+   "lessonFlow": [
+    "Overview",
+    "Pre-test",
+    "Vocabulary study",
+    "Training video / PowerPoint",
+    "Open-book quiz",
+    "Interactive game",
+    "Topic deep-dive video / presentation",
+    "Flashcards",
+    "Timed exam"
+   ],
+   "access": "DEV_ONLY_UNVERIFIED"
+  },
+  {
+   "trackId": "fi2",
+   "label": "ICC Fire Inspector II",
+   "family": "cert",
+   "lessonFlow": [
+    "Overview",
+    "Pre-test",
+    "Vocabulary study",
+    "Training video / PowerPoint",
+    "Open-book quiz",
+    "Interactive game",
+    "Topic deep-dive video / presentation",
+    "Flashcards",
+    "Timed exam"
+   ],
+   "access": "DEV_ONLY_UNVERIFIED"
+  },
+  {
+   "trackId": "cfi",
+   "label": "NFPA Certified Fire Inspector",
+   "family": "cert",
+   "lessonFlow": [
+    "Overview",
+    "Pre-test",
+    "Vocabulary study",
+    "Training video / PowerPoint",
+    "Open-book quiz",
+    "Interactive game",
+    "Topic deep-dive video / presentation",
+    "Flashcards",
+    "Timed exam"
+   ],
+   "access": "DEV_ONLY_UNVERIFIED"
+  }
+ ],
+ "trainingLibrary": [
+  "hose-coupling-assembly",
+  "gated-wye-assembly",
+  "siamese-assembly",
+  "reducer-assembly",
+  "adapter-assembly",
+  "manifold-assembly",
+  "scba-identification",
+  "ground-ladder-labeling"
+ ],
+ "lessons": [
+  {
+   "lessonId": "means-of-egress-fi1-pilot",
+   "title": "Means of Egress — Fire Inspector I Pilot",
+   "trackId": "fi1",
+   "engine": "moeg-lesson-engine",
+   "items": [
+    "K01",
+    "K02",
+    "K03",
+    "K04",
+    "K05"
+   ],
+   "verification": "K02 verified; K01/K03/K04/K05 placeholder pending SME verification",
+   "access": "DEV_ONLY_UNVERIFIED"
+  },
+  {
+   "lessonId": "egress-branching-video01",
+   "title": "Assembly Occupancy Walkthrough — Branching Scenario (from Flow Video 01)",
+   "trackId": "fi1",
+   "engine": "branching-scenario",
+   "verification": "pending",
+   "access": "DEV_ONLY_UNVERIFIED"
+  },
+  {
+   "lessonId": "egress-equipment-recognition-fi1",
+   "title": "Egress Elements — Recognition (Fire Inspector I)",
+   "trackId": "fi1",
+   "engine": "equipment-recognition",
+   "verification": "pending",
+   "access": "DEV_ONLY_UNVERIFIED"
+  },
+  {
+   "lessonId": "egress-sequencing-fi1",
+   "title": "Egress Order — Sequencing (Fire Inspector I)",
+   "trackId": "fi1",
+   "engine": "sequencing",
+   "verification": "pending",
+   "access": "DEV_ONLY_UNVERIFIED"
+  },
+  {
+   "lessonId": "video01-assembly-inspection",
+   "title": "Video 01 — Assembly Occupancy Inspection (Visual Inspection)",
+   "trackId": "fi1",
+   "engine": "visual-inspection",
+   "verification": "pending",
+   "access": "DEV_ONLY_UNVERIFIED"
+  },
+  {
+   "lessonId": "ff1-sample-pack",
+   "title": "Firefighter I — Offline Sample Drill Pack",
+   "trackId": "ff1",
+   "engine": "native-quiz",
+   "items": [
+    "ff1-002",
+    "ff1-015",
+    "ff1-020",
+    "ff1-028",
+    "ff1-039",
+    "ff1-053",
+    "ff1-065",
+    "ff1-072",
+    "ff1-080",
+    "ff1-092",
+    "ff1-104",
+    "ff1-116",
+    "ff1-126",
+    "ff1-134"
+   ],
+   "verification": "sample pack of record (ff1-143 held out per owner ruling)",
+   "access": "DEV_ONLY_UNVERIFIED"
+  },
+  {
+   "lessonId": "DO-M2-L01",
+   "trackId": "do",
+   "title": "Fireground Hydraulics & Pump Panel Calculations",
+   "source": "integration-2026-12-19/lessons/DO-M2-L01",
+   "engines": [
+    "E02-calculation",
+    "E08-pump-simulator",
+    "E10-branching"
+   ],
+   "tests": "29/29 (package, Dec 19)",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "sequence": "OUTSIDE ruled sequence — development track",
+   "comprehensiveReading": {
+    "component": "Session 28 comprehensive lesson — Pump Operations, Friction Loss & Safe Transitions",
+    "path": "lessons/DO-M2-L01/comprehensive/DO-M2-L01_Pump_Operations_Comprehensive.md",
+    "sha256": "5753ed5571d8f31a07e01c982b3974ca7160614cea2f11cc335b7a948b7f1146",
+    "crosswalkVerdict": "EXACT",
+    "access": "DEV_ONLY_UNVERIFIED",
+    "note": "Comprehensive reading component of this same lesson (bound increment 4); the hand-built E02/E08/E10 package is unchanged."
+   }
+  },
+  {
+   "lessonId": "HMA-M2-L02",
+   "trackId": "hm_awareness",
+   "title": "Green-Highlighted TIH Materials & ERG Table 1 — Reference Lookup and Awareness-Level Protective Actions",
+   "source": "integration-2026-12-19/lessons/HMA-M2-L02",
+   "engines": [
+    "E04-reference-lookup",
+    "E10-branching"
+   ],
+   "tests": "18/18 (package, Dec 19)",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "sequence": "Ruled sequence #3a academy (HazMat Awareness)"
+  },
+  {
+   "lessonId": "fi2-complex-egress",
+   "trackId": "fi2",
+   "title": "FI-II Complex Egress (second-track proof lesson, items F01-F03)",
+   "source": "means-of-egress-fi1-pilot/second-track-proof/lessons/fi2-complex-egress.lesson.json",
+   "engines": [
+    "MoEG lesson engine"
+   ],
+   "tests": "18/18 on the unmodified engine (Dec 19)",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "sequence": "Ruled sequence #6 academy (Fire Inspector II)"
+  },
+  {
+   "lessonId": "FF1-M1-L04",
+   "trackId": "ff1",
+   "title": "SCBA Components, Air Management & EOSTI Exit Protocol",
+   "source": "integration-2026-12-19/lessons/FF1-M1-L04",
+   "engines": [
+    "comprehensive-reading"
+   ],
+   "tests": "none — reading component; registry integrity-checked (increment 4)",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "sequence": "Ruled sequence #1 academy (Firefighter I)"
+  },
+  {
+   "lessonId": "FF1-M2-L01",
+   "trackId": "ff1",
+   "title": "Combustion Chemistry, Heat Transfer & Fire Development Stages",
+   "source": "integration-2026-12-19/lessons/FF1-M2-L01",
+   "engines": [
+    "comprehensive-reading"
+   ],
+   "tests": "none — reading component; registry integrity-checked (increment 4)",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "sequence": "Ruled sequence #1 academy (Firefighter I)"
+  }
+ ],
+ "limitless": {
+  "project": "LIMITLESS",
+  "walkStage": "Walk-2 (varied form)",
+  "careerLattice": [
+   "FF-I",
+   "FF-II",
+   "FI-I",
+   "FI-II",
+   "NFPA-CFI",
+   "EMT",
+   "HAZMAT-A",
+   "HAZMAT-O",
+   "HAZMAT-T",
+   "DO",
+   "FO-I"
+  ],
+  "missionsPerTrack": 3,
+  "access": "DEV_ONLY_UNVERIFIED"
+ },
+ "careerProgress": {
+  "source": "shared registry lessonIds; progress keyed by lessonId in both web and native builds",
+  "access": "DEV_ONLY_UNVERIFIED"
+ },
+ "increment2": {
+  "date": "2026-12-19",
+  "note": "Increment 2 (Ceo-chat order): DO-M2-L01, HMA-M2-L02 and the FI-II second-track proof lesson wired into the shared registry. Isolated local build only; no deploy, no spending.",
+  "added": [
+   "DO-M2-L01",
+   "HMA-M2-L02",
+   "fi2-complex-egress"
+  ]
+ },
+ "recoveredContent": {
+  "source": {
+   "package": "/home/hatch/workspace/recovery-2026-12-19",
+   "manifest": "/home/hatch/workspace/recovery-2026-12-19/MANIFEST.json",
+   "manifestSha256": "b3af70c2c6c643b97a1fd3cf7c9560dc9dcdf0918edb182f1094126880450cdd",
+   "integrationMap": "/home/hatch/workspace/recovery-2026-12-19/INTEGRATION-READY.md",
+   "status": "Recovered items provisionally accepted by Eric (Dec 19, 2026) as the evidence-based production baseline, pending Slappy2 independent verification. SME approval NOT GRANTED. Lesson integration remains 0/152 — recovered ITEMS are bound here, not the Gemini 152 lessons."
+  },
+  "idScheme": "registryId = <namespace>:<sourceId>; namespace orig = Sessions 01-10 originals, s11a = Session 11A unified set (a distinct authoring pass, not a version of orig), supp = later-session supplementary sets. sourceId is the source file's own id field, verbatim.",
+  "bindingPolicy": "Registry entries REFERENCE recovered files by absolute path + sha256 (no content duplicated in the registry). Bound item data lives in web/data/recovered-<trackId>.json and native/mobile/data/recovered-<trackId>.json (identical files; the same registry drives web, native, and LIMITLESS/Gaming consumers — entries are product-neutral). Banks attach at academy level; no per-lesson split is fabricated.",
+  "access": "DEV_ONLY_UNVERIFIED",
+  "academies": [
+   {
+    "trackId": "ff1",
+    "label": "Firefighter I",
+    "standardsFamily": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024)",
+    "sequencePosition": 1,
+    "outsideRuledSequence": false,
+    "access": "DEV_ONLY_UNVERIFIED",
+    "boundTotals": {
+     "checks": 10,
+     "flashcards": 65,
+     "questions": 70,
+     "scenarios": 17
+    },
+    "s11aScaffold": {
+     "domains": [
+      "ff1-dom-01",
+      "ff1-dom-02",
+      "ff1-dom-03",
+      "ff1-dom-04"
+     ],
+     "lessons": [
+      "ff1-les-01"
+     ],
+     "note": "S11A domains/objectives/lesson scaffolding referenced for structure; NOT integrated lessons (lesson integration remains 0/152)."
+    },
+    "files": [
+     {
+      "kind": "captions",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/ff1/original/captions_retimed.vtt",
+      "sha256": "9ebd21f44ca78dbf28c8cc70fff67020d7fcf84efb7354a2134ed8a77b1e4e51",
+      "bytes": 2308,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "flashcards",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/ff1/original/flashcards_50.json",
+      "sha256": "7f3808307d49ea80f25c8540b7025c029c2f9813ee15b1e147e4f7449dbd039a",
+      "bytes": 12275,
+      "itemCounts": {
+       "flashcards": 50
+      },
+      "identifierScheme": "item 'id' field, e.g. FF1-FC01 … FF1-FC50 (50 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-ff1.json",
+       "native/mobile/data/recovered-ff1.json"
+      ]
+     },
+     {
+      "kind": "interactive_checks",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/ff1/original/interactive_checks.json",
+      "sha256": "0735ce5ab663208a17ee5d31b959c97b61322148030fc6f4c841a5e6d0073e5c",
+      "bytes": 4643,
+      "itemCounts": {
+       "questions": 5
+      },
+      "identifierScheme": "item 'id' field, e.g. FF1-K01 … FF1-K05 (5 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-ff1.json",
+       "native/mobile/data/recovered-ff1.json"
+      ]
+     },
+     {
+      "kind": "lesson",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/ff1/original/lesson_ff1_ifsta8.md",
+      "sha256": "d87a05e10edacc880fb0b8573f6b5042b6cc06ef17933f205bd009483e3a57a4",
+      "bytes": 22878,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "narration_script",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/ff1/original/narration_script.md",
+      "sha256": "e8e2357b385e5a000a971d2b868324152eb21dc5a3ec2d8fe452fbec3d99478c",
+      "bytes": 2423,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "quiz_bank",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/ff1/original/quiz_bank_50.json",
+      "sha256": "1c2445588019b0c342f4c66d41c6dfa45270bde9d730dc6dc3164e34ba8ac890",
+      "bytes": 32629,
+      "itemCounts": {
+       "questions": 50
+      },
+      "identifierScheme": "item 'id' field, e.g. FF1-Q01 … FF1-Q50 (50 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-ff1.json",
+       "native/mobile/data/recovered-ff1.json"
+      ]
+     },
+     {
+      "kind": "scenarios",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/ff1/original/scenarios_10.json",
+      "sha256": "da90e90916c88c077550ae14fa5a755c62c865bffc47d21e1e979aaf0133d5dd",
+      "bytes": 5020,
+      "itemCounts": {
+       "scenarios": 10
+      },
+      "identifierScheme": "item 'id' field, e.g. FF1-SC01 … FF1-SC10 (10 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-ff1.json",
+       "native/mobile/data/recovered-ff1.json"
+      ]
+     },
+     {
+      "kind": "media_scripts",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/ff1/original/video_audio_infographic_scripts.md",
+      "sha256": "78dd89c07a6c791f7cc177e8acbbec3239f12c558eb3bab99a8738710d60eca4",
+      "bytes": 1568,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "captions",
+      "namespace": "superseded",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/_superseded/ff1-legacy-pre-ifsta8/captions_retimed.vtt",
+      "sha256": "4c5d907c496393b221a59a664f525ac5d2c54c3047a4b84d5f4b7c0250c96b5d",
+      "bytes": 2005,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "SUPERSEDED pre-IFSTA-8 FF1 variant — preserved for audit lineage, NOT the source of record"
+     },
+     {
+      "kind": "flashcards",
+      "namespace": "superseded",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/_superseded/ff1-legacy-pre-ifsta8/flashcards_50.json",
+      "sha256": "5af1b941360525efb071ba45f36c54ca5c562dc85e720f67c34f6893b3904faa",
+      "bytes": 13030,
+      "itemCounts": {
+       "flashcards": 50
+      },
+      "identifierScheme": "item 'id' field, e.g. FF1-FC01 … FF1-FC50 (50 ids)",
+      "note": "SUPERSEDED pre-IFSTA-8 FF1 variant — preserved for audit lineage, NOT the source of record"
+     },
+     {
+      "kind": "interactive_checks",
+      "namespace": "superseded",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/_superseded/ff1-legacy-pre-ifsta8/interactive_checks.json",
+      "sha256": "343ff83c82a5c65f8adffbe1df4a17b3630036cb77d61af1299ecc4bff8f8300",
+      "bytes": 4480,
+      "itemCounts": {
+       "questions": 5
+      },
+      "identifierScheme": "item 'id' field, e.g. FF1-K01 … FF1-K05 (5 ids)",
+      "note": "SUPERSEDED pre-IFSTA-8 FF1 variant — preserved for audit lineage, NOT the source of record"
+     },
+     {
+      "kind": "lesson",
+      "namespace": "superseded",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/_superseded/ff1-legacy-pre-ifsta8/lesson_ff1_nfpa1010.md",
+      "sha256": "0fc06b6cb8d6a82c2f522bdf3dd52c8c6709b24c05a22cb92d2426d86d9458d3",
+      "bytes": 31266,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "SUPERSEDED pre-IFSTA-8 FF1 variant — preserved for audit lineage, NOT the source of record"
+     },
+     {
+      "kind": "narration_script",
+      "namespace": "superseded",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/_superseded/ff1-legacy-pre-ifsta8/narration_script.md",
+      "sha256": "f93b1d79ad9fdcbb714877b37d7dbe6908514eca30f7edec9b6babd322bed8ad",
+      "bytes": 2105,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "SUPERSEDED pre-IFSTA-8 FF1 variant — preserved for audit lineage, NOT the source of record"
+     },
+     {
+      "kind": "quiz_bank",
+      "namespace": "superseded",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/_superseded/ff1-legacy-pre-ifsta8/quiz_bank_50.json",
+      "sha256": "bde0990b894a7153cccf8bdbc8d59604720c991a4b0993d9415efbe9c5ed0822",
+      "bytes": 31563,
+      "itemCounts": {
+       "questions": 50
+      },
+      "identifierScheme": "item 'id' field, e.g. FF1-Q01 … FF1-Q50 (50 ids)",
+      "note": "SUPERSEDED pre-IFSTA-8 FF1 variant — preserved for audit lineage, NOT the source of record"
+     },
+     {
+      "kind": "scenarios",
+      "namespace": "superseded",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/_superseded/ff1-legacy-pre-ifsta8/scenarios_10.json",
+      "sha256": "ff5f2dccb2244a9dc04a0db934d510a30523840229e5ec1970cc53b93db5edf7",
+      "bytes": 6046,
+      "itemCounts": {
+       "scenarios": 10
+      },
+      "identifierScheme": "item 'id' field, e.g. FF1-SC01 … FF1-SC10 (10 ids)",
+      "note": "SUPERSEDED pre-IFSTA-8 FF1 variant — preserved for audit lineage, NOT the source of record"
+     },
+     {
+      "kind": "media_scripts",
+      "namespace": "superseded",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/_superseded/ff1-legacy-pre-ifsta8/video_audio_infographic_scripts.md",
+      "sha256": "57d30a333aa6ff0e28a98f45468f23098c0885f931e3fef732c5e087c7a23de1",
+      "bytes": 2139,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "SUPERSEDED pre-IFSTA-8 FF1 variant — preserved for audit lineage, NOT the source of record"
+     },
+     {
+      "kind": "unified_track",
+      "namespace": "s11a",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/ff1/session11-unified/03_ff1.json",
+      "sha256": "beaea9557cbe6cef9192744466bffd77fd5306463d479739765e9aae966da3f3",
+      "bytes": 48732,
+      "itemCounts": {
+       "questions": 25,
+       "flashcards": 15,
+       "scenarios": 4
+      },
+      "identifierScheme": "item 'id' field, e.g. ff1-kc-01 … ff1-sc-04 (44 ids)",
+      "note": "Session 11A unified-schema track (distinct authoring pass from Sessions 01-10 originals; own test report claims global uniqueness within this set)",
+      "boundAs": [
+       "web/data/recovered-ff1.json",
+       "native/mobile/data/recovered-ff1.json"
+      ]
+     },
+     {
+      "kind": "realistic_scenarios",
+      "namespace": "supp",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/supplementary/ff1/realistic_tactical_scenarios_s1x.json",
+      "sha256": "dd6ecc5ddf43234958f5ba240e1785399515b4b545f200de6d6eac2b15c5060f",
+      "bytes": 3627,
+      "itemCounts": {
+       "scenarios": 3
+      },
+      "identifierScheme": "item 'id' field, e.g. FF1-SCEN-01 … FF1-SCEN-03 (3 ids)",
+      "note": "Later-session realistic scenario set (Sessions 14-16), distinct from Sessions 01-10 scenarios",
+      "boundAs": [
+       "web/data/recovered-ff1.json",
+       "native/mobile/data/recovered-ff1.json"
+      ]
+     }
+    ]
+   },
+   {
+    "trackId": "emt",
+    "label": "NREMT EMT (EMT-Basic only)",
+    "standardsFamily": "NREMT / national EMT-Basic scope",
+    "sequencePosition": 2,
+    "outsideRuledSequence": false,
+    "access": "DEV_ONLY_UNVERIFIED",
+    "boundTotals": {
+     "checks": 10,
+     "flashcards": 65,
+     "questions": 70,
+     "scenarios": 17
+    },
+    "s11aScaffold": {
+     "domains": [
+      "emt-dom-01",
+      "emt-dom-02",
+      "emt-dom-03",
+      "emt-dom-04",
+      "emt-dom-05"
+     ],
+     "lessons": [
+      "emt-les-01"
+     ],
+     "note": "S11A domains/objectives/lesson scaffolding referenced for structure; NOT integrated lessons (lesson integration remains 0/152)."
+    },
+    "files": [
+     {
+      "kind": "captions",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/emt/original/captions_retimed.vtt",
+      "sha256": "f30a5af46aaec5e8a374a61a2508f45f6badf6a99546f57fdfabed4119ae195a",
+      "bytes": 2928,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "flashcards",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/emt/original/flashcards_50.json",
+      "sha256": "be0b5c6205bb240902a66100f5c82d972de5795bfaf2ed402b5a3302297d22c0",
+      "bytes": 7883,
+      "itemCounts": {
+       "flashcards": 50
+      },
+      "identifierScheme": "item 'id' field, e.g. EMT-FC01 … EMT-FC50 (50 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-emt.json",
+       "native/mobile/data/recovered-emt.json"
+      ]
+     },
+     {
+      "kind": "interactive_checks",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/emt/original/interactive_checks.json",
+      "sha256": "d20f4c88bd5a67594bc71606bf6f96368ee86ee7443f28929fd4e28f45224ac5",
+      "bytes": 4234,
+      "itemCounts": {
+       "questions": 5
+      },
+      "identifierScheme": "item 'id' field, e.g. EMT-CHK-01 … EMT-CHK-05 (5 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-emt.json",
+       "native/mobile/data/recovered-emt.json"
+      ]
+     },
+     {
+      "kind": "lesson",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/emt/original/lesson_emt.md",
+      "sha256": "fdfe978e07c5e64a5eb8025883451b6abbaa4918ed8b764ddecf5759a1b6ba94",
+      "bytes": 24155,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "narration_script",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/emt/original/narration_script.md",
+      "sha256": "ff160af84edecf22392940fa9e64e319d38c9f8bee9984af3c8f2bc7a8daff4a",
+      "bytes": 5805,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "quiz_bank",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/emt/original/quiz_bank_50.json",
+      "sha256": "f966607efef4c73e947f12b498282453b0c9d4c39a53a160ac10624232527716",
+      "bytes": 28819,
+      "itemCounts": {
+       "questions": 50
+      },
+      "identifierScheme": "item 'id' field, e.g. EMT-Q01 … EMT-Q50 (50 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-emt.json",
+       "native/mobile/data/recovered-emt.json"
+      ]
+     },
+     {
+      "kind": "scenarios",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/emt/original/scenarios_10.json",
+      "sha256": "77b1ece82caaa9f0cee73e767a787e2bfcd8c8507f42ab90665a05e2e138860b",
+      "bytes": 8256,
+      "itemCounts": {
+       "scenarios": 10
+      },
+      "identifierScheme": "item 'id' field, e.g. EMT-SC01 … EMT-SC10 (10 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-emt.json",
+       "native/mobile/data/recovered-emt.json"
+      ]
+     },
+     {
+      "kind": "media_scripts",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/emt/original/video_audio_infographic_scripts.md",
+      "sha256": "4f1d6fd93952b73c4eaea0911a7fa821a1d9e6fe0a3bcf5a3c33c660ba8c5345",
+      "bytes": 1433,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "unified_track",
+      "namespace": "s11a",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/emt/session11-unified/06_emt.json",
+      "sha256": "3dabf0fbe394afb333a57c563e39eda41e95e90a03dba44feea61b20b42dee80",
+      "bytes": 48569,
+      "itemCounts": {
+       "questions": 25,
+       "flashcards": 15,
+       "scenarios": 4
+      },
+      "identifierScheme": "item 'id' field, e.g. emt-kc-01 … emt-sc-04 (44 ids)",
+      "note": "Session 11A unified-schema track (distinct authoring pass from Sessions 01-10 originals; own test report claims global uniqueness within this set)",
+      "boundAs": [
+       "web/data/recovered-emt.json",
+       "native/mobile/data/recovered-emt.json"
+      ]
+     },
+     {
+      "kind": "realistic_scenarios",
+      "namespace": "supp",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/supplementary/emt/realistic_clinical_scenarios_s1x.json",
+      "sha256": "badd49cd852916d5a897fb5df1961aca39581496c368dd9ffc59412cb7891e6b",
+      "bytes": 3436,
+      "itemCounts": {
+       "scenarios": 3
+      },
+      "identifierScheme": "item 'id' field, e.g. EMT-SCEN-01 … EMT-SCEN-03 (3 ids)",
+      "note": "Later-session realistic scenario set (Sessions 14-16), distinct from Sessions 01-10 scenarios",
+      "boundAs": [
+       "web/data/recovered-emt.json",
+       "native/mobile/data/recovered-emt.json"
+      ]
+     }
+    ]
+   },
+   {
+    "trackId": "hm_awareness",
+    "label": "HazMat Awareness",
+    "standardsFamily": "NFPA 470 (2022) Awareness",
+    "sequencePosition": 3,
+    "outsideRuledSequence": false,
+    "access": "DEV_ONLY_UNVERIFIED",
+    "boundTotals": {
+     "checks": 10,
+     "flashcards": 65,
+     "questions": 70,
+     "scenarios": 17
+    },
+    "s11aScaffold": {
+     "domains": [
+      "hazmat_awareness-dom-01",
+      "hazmat_awareness-dom-02",
+      "hazmat_awareness-dom-03",
+      "hazmat_awareness-dom-04"
+     ],
+     "lessons": [
+      "hazmat_awareness-les-01"
+     ],
+     "note": "S11A domains/objectives/lesson scaffolding referenced for structure; NOT integrated lessons (lesson integration remains 0/152)."
+    },
+    "files": [
+     {
+      "kind": "captions",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/hm_awareness/original/captions_retimed.vtt",
+      "sha256": "2a062cc0db6a278cc68f1e04547b3fbe386046885266b5da11847847a20dc9cf",
+      "bytes": 1637,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "flashcards",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/hm_awareness/original/flashcards_50.json",
+      "sha256": "66ce4c43b257ba1df7f4394d2d869c55cb62e5f178b0b543db18a10d86d331bf",
+      "bytes": 7898,
+      "itemCounts": {
+       "flashcards": 50
+      },
+      "identifierScheme": "item 'id' field, e.g. HMA-FC01 … HMA-FC50 (50 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-hm_awareness.json",
+       "native/mobile/data/recovered-hm_awareness.json"
+      ]
+     },
+     {
+      "kind": "interactive_checks",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/hm_awareness/original/interactive_checks.json",
+      "sha256": "94b48c3705635b98d1e497b41edf3bf37bb995f4fbe01663c988e18f494e2f38",
+      "bytes": 2880,
+      "itemCounts": {
+       "questions": 5
+      },
+      "identifierScheme": "item 'id' field, e.g. HMA-CHK-01 … HMA-CHK-05 (5 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-hm_awareness.json",
+       "native/mobile/data/recovered-hm_awareness.json"
+      ]
+     },
+     {
+      "kind": "lesson",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/hm_awareness/original/lesson_hm_awareness.md",
+      "sha256": "23a82fb06124735031e039e75d268d2740ac554c7a2ad9b28d10c4ee8f85f536",
+      "bytes": 23041,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "narration_script",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/hm_awareness/original/narration_script.md",
+      "sha256": "2d3b7c5d985403b6014e273ff0e2641b22fa31bd2c9396d21f27313bad48336a",
+      "bytes": 3356,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "quiz_bank",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/hm_awareness/original/quiz_bank_50.json",
+      "sha256": "81c8b8227b76208784686d6ad32d3335e7407c240399618b7a091d2e1c2ef0e1",
+      "bytes": 24648,
+      "itemCounts": {
+       "questions": 50
+      },
+      "identifierScheme": "item 'id' field, e.g. HMA-Q01 … HMA-Q50 (50 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-hm_awareness.json",
+       "native/mobile/data/recovered-hm_awareness.json"
+      ]
+     },
+     {
+      "kind": "scenarios",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/hm_awareness/original/scenarios_10.json",
+      "sha256": "454a8c6805b8a792a8814c6cc632a9ee2e2489c92dc8f9f685af2ba196ac300c",
+      "bytes": 5191,
+      "itemCounts": {
+       "scenarios": 10
+      },
+      "identifierScheme": "item 'id' field, e.g. HMA-SC01 … HMA-SC10 (10 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-hm_awareness.json",
+       "native/mobile/data/recovered-hm_awareness.json"
+      ]
+     },
+     {
+      "kind": "media_scripts",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/hm_awareness/original/video_audio_infographic_scripts.md",
+      "sha256": "f193db5c850552875a90fee1b47a78ee973f52fe3b325ddabf6a4dd4ca0171bf",
+      "bytes": 546,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "unified_track",
+      "namespace": "s11a",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+      "sha256": "6e5505cd967e98aebf91760db58b40675b47ed6d532468d37926176fca184445",
+      "bytes": 48649,
+      "itemCounts": {
+       "questions": 25,
+       "flashcards": 15,
+       "scenarios": 4
+      },
+      "identifierScheme": "item 'id' field, e.g. hazmat_awareness-kc-01 … hazmat_awareness-sc-04 (44 ids)",
+      "note": "Session 11A unified-schema track (distinct authoring pass from Sessions 01-10 originals; own test report claims global uniqueness within this set)",
+      "boundAs": [
+       "web/data/recovered-hm_awareness.json",
+       "native/mobile/data/recovered-hm_awareness.json"
+      ]
+     },
+     {
+      "kind": "realistic_scenarios",
+      "namespace": "supp",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/supplementary/hm_awareness/realistic_tactical_scenarios_s1x.json",
+      "sha256": "c613f34045efa96c45547e3192ea2e410fc5cf3abc40418ce1fa62269cac5c44",
+      "bytes": 3203,
+      "itemCounts": {
+       "scenarios": 3
+      },
+      "identifierScheme": "item 'id' field, e.g. HMA-SCEN-01 … HMA-SCEN-03 (3 ids)",
+      "note": "Later-session realistic scenario set (Sessions 14-16), distinct from Sessions 01-10 scenarios",
+      "boundAs": [
+       "web/data/recovered-hm_awareness.json",
+       "native/mobile/data/recovered-hm_awareness.json"
+      ]
+     }
+    ]
+   },
+   {
+    "trackId": "hm_operations",
+    "label": "HazMat Operations",
+    "standardsFamily": "NFPA 470 (2022) Operations",
+    "sequencePosition": 4,
+    "outsideRuledSequence": false,
+    "access": "DEV_ONLY_UNVERIFIED",
+    "boundTotals": {
+     "checks": 10,
+     "flashcards": 65,
+     "questions": 70,
+     "scenarios": 17
+    },
+    "s11aScaffold": {
+     "domains": [
+      "hazmat_operations-dom-01",
+      "hazmat_operations-dom-02",
+      "hazmat_operations-dom-03",
+      "hazmat_operations-dom-04"
+     ],
+     "lessons": [
+      "hazmat_operations-les-01"
+     ],
+     "note": "S11A domains/objectives/lesson scaffolding referenced for structure; NOT integrated lessons (lesson integration remains 0/152)."
+    },
+    "files": [
+     {
+      "kind": "captions",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/hm_operations/original/captions_retimed.vtt",
+      "sha256": "30e6a1771234ce1b537313c23dca875d5f44a22f7a1cc2c6498518f400d2f76a",
+      "bytes": 1411,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "flashcards",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/hm_operations/original/flashcards_50.json",
+      "sha256": "75424f04556951722605c17ae5a603ce1f8c3a29bf000ce80ceb18002dbe0d66",
+      "bytes": 8142,
+      "itemCounts": {
+       "flashcards": 50
+      },
+      "identifierScheme": "item 'id' field, e.g. HMO-FC01 … HMO-FC50 (50 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-hm_operations.json",
+       "native/mobile/data/recovered-hm_operations.json"
+      ]
+     },
+     {
+      "kind": "interactive_checks",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/hm_operations/original/interactive_checks.json",
+      "sha256": "1a38fa1e05a1eb35e15091e19bde185f90d3aea86d735aa5493440482271259f",
+      "bytes": 2919,
+      "itemCounts": {
+       "questions": 5
+      },
+      "identifierScheme": "item 'id' field, e.g. HMO-CHK-01 … HMO-CHK-05 (5 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-hm_operations.json",
+       "native/mobile/data/recovered-hm_operations.json"
+      ]
+     },
+     {
+      "kind": "lesson",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/hm_operations/original/lesson_hm_operations.md",
+      "sha256": "f65d74a6deccc044617e8f422f3256233c28046078b105f820a63fa25e9890f6",
+      "bytes": 22875,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "narration_script",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/hm_operations/original/narration_script.md",
+      "sha256": "2456c2c125b37dc239f45724baf8469678d7a4b7110814efc17ea07ae3e698bb",
+      "bytes": 2967,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "quiz_bank",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/hm_operations/original/quiz_bank_50.json",
+      "sha256": "654ca6faeb19f2128866b9a777bd5b4e949a0dae97592568847b81e8d7e3c135",
+      "bytes": 25242,
+      "itemCounts": {
+       "questions": 50
+      },
+      "identifierScheme": "item 'id' field, e.g. HMO-Q01 … HMO-Q50 (50 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-hm_operations.json",
+       "native/mobile/data/recovered-hm_operations.json"
+      ]
+     },
+     {
+      "kind": "scenarios",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/hm_operations/original/scenarios_10.json",
+      "sha256": "78929fcc49482c8887fe362525984e03eeb2430f6b93f2d6b0d737d64b1ffc45",
+      "bytes": 5056,
+      "itemCounts": {
+       "scenarios": 10
+      },
+      "identifierScheme": "item 'id' field, e.g. HMO-SC01 … HMO-SC10 (10 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-hm_operations.json",
+       "native/mobile/data/recovered-hm_operations.json"
+      ]
+     },
+     {
+      "kind": "media_scripts",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/hm_operations/original/video_audio_infographic_scripts.md",
+      "sha256": "5224f166cb832c19cc2376e7988891a5842afa4eef0ce7fd437c7603f81c8c32",
+      "bytes": 569,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "unified_track",
+      "namespace": "s11a",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+      "sha256": "eeca269817fe33ad4f2afe8f5b6c36f4c27f7df3046024b7148b0b5e93c19ea2",
+      "bytes": 51792,
+      "itemCounts": {
+       "questions": 25,
+       "flashcards": 15,
+       "scenarios": 4
+      },
+      "identifierScheme": "item 'id' field, e.g. hazmat_operations-kc-01 … hazmat_operations-sc-04 (44 ids)",
+      "note": "Session 11A unified-schema track (distinct authoring pass from Sessions 01-10 originals; own test report claims global uniqueness within this set)",
+      "boundAs": [
+       "web/data/recovered-hm_operations.json",
+       "native/mobile/data/recovered-hm_operations.json"
+      ]
+     },
+     {
+      "kind": "realistic_scenarios",
+      "namespace": "supp",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/supplementary/hm_operations/realistic_tactical_scenarios_s1x.json",
+      "sha256": "7a15ddd0a542c353a0b3845ca953896b70dd0f590f754d73672c25fba3d75668",
+      "bytes": 3080,
+      "itemCounts": {
+       "scenarios": 3
+      },
+      "identifierScheme": "item 'id' field, e.g. HMO-SCEN-01 … HMO-SCEN-03 (3 ids)",
+      "note": "Later-session realistic scenario set (Sessions 14-16), distinct from Sessions 01-10 scenarios",
+      "boundAs": [
+       "web/data/recovered-hm_operations.json",
+       "native/mobile/data/recovered-hm_operations.json"
+      ]
+     }
+    ]
+   },
+   {
+    "trackId": "ff2",
+    "label": "Firefighter II",
+    "standardsFamily": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024)",
+    "sequencePosition": 5,
+    "outsideRuledSequence": false,
+    "access": "DEV_ONLY_UNVERIFIED",
+    "boundTotals": {
+     "checks": 10,
+     "flashcards": 65,
+     "questions": 70,
+     "scenarios": 17
+    },
+    "s11aScaffold": {
+     "domains": [
+      "ff2-dom-01",
+      "ff2-dom-02",
+      "ff2-dom-03",
+      "ff2-dom-04"
+     ],
+     "lessons": [
+      "ff2-les-01"
+     ],
+     "note": "S11A domains/objectives/lesson scaffolding referenced for structure; NOT integrated lessons (lesson integration remains 0/152)."
+    },
+    "files": [
+     {
+      "kind": "captions",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/ff2/original/captions_retimed.vtt",
+      "sha256": "bdf89df57868aa078070168fcfce7c3ca3129e86000ad0b792863bd21356e6fc",
+      "bytes": 2012,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "flashcards",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/ff2/original/flashcards_50.json",
+      "sha256": "d8627722cad2dbe87132e584dc7c361de3dc84f4ccb11f72bb3b3d01dddcd779",
+      "bytes": 12584,
+      "itemCounts": {
+       "flashcards": 50
+      },
+      "identifierScheme": "item 'id' field, e.g. FF2-FC01 … FF2-FC50 (50 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-ff2.json",
+       "native/mobile/data/recovered-ff2.json"
+      ]
+     },
+     {
+      "kind": "interactive_checks",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/ff2/original/interactive_checks.json",
+      "sha256": "db43ea485f4952744f31151b9f646c4ca09d6682c077bac974e71a5cc92e9f7a",
+      "bytes": 4550,
+      "itemCounts": {
+       "questions": 5
+      },
+      "identifierScheme": "item 'id' field, e.g. FF2-K01 … FF2-K05 (5 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-ff2.json",
+       "native/mobile/data/recovered-ff2.json"
+      ]
+     },
+     {
+      "kind": "lesson",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/ff2/original/lesson_ff2_ifsta8.md",
+      "sha256": "c21862a1f5fe3e5a05163aa556a68487a1588ec6733fdb62625221dd8839502b",
+      "bytes": 24732,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "narration_script",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/ff2/original/narration_script.md",
+      "sha256": "4330537f67a7106d44088106c212acde9ec4db3d20d0016d04790ad801cad5b2",
+      "bytes": 2121,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "quiz_bank",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/ff2/original/quiz_bank_50.json",
+      "sha256": "4743d99318205c4af48d7f367238cbac58b613ec1059bfeeaed1bdd1a99578ad",
+      "bytes": 31851,
+      "itemCounts": {
+       "questions": 50
+      },
+      "identifierScheme": "item 'id' field, e.g. FF2-Q01 … FF2-Q50 (50 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-ff2.json",
+       "native/mobile/data/recovered-ff2.json"
+      ]
+     },
+     {
+      "kind": "scenarios",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/ff2/original/scenarios_10.json",
+      "sha256": "158125304bbadda926790d18f5661b5d5852ced5707509b9f8962e3883241a73",
+      "bytes": 5291,
+      "itemCounts": {
+       "scenarios": 10
+      },
+      "identifierScheme": "item 'id' field, e.g. FF2-SC01 … FF2-SC10 (10 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-ff2.json",
+       "native/mobile/data/recovered-ff2.json"
+      ]
+     },
+     {
+      "kind": "media_scripts",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/ff2/original/video_audio_infographic_scripts.md",
+      "sha256": "168b4d514ad3ba73e2d3eba0648a66446fc3604ef17356713d8c37584208f818",
+      "bytes": 1494,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "unified_track",
+      "namespace": "s11a",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/ff2/session11-unified/04_ff2.json",
+      "sha256": "c5fe2666dcac2152f751320396819ae696637c25024ed4f6f64b18ae35e7c928",
+      "bytes": 49979,
+      "itemCounts": {
+       "questions": 25,
+       "flashcards": 15,
+       "scenarios": 4
+      },
+      "identifierScheme": "item 'id' field, e.g. ff2-kc-01 … ff2-sc-04 (44 ids)",
+      "note": "Session 11A unified-schema track (distinct authoring pass from Sessions 01-10 originals; own test report claims global uniqueness within this set)",
+      "boundAs": [
+       "web/data/recovered-ff2.json",
+       "native/mobile/data/recovered-ff2.json"
+      ]
+     },
+     {
+      "kind": "realistic_scenarios",
+      "namespace": "supp",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/supplementary/ff2/realistic_tactical_scenarios_s1x.json",
+      "sha256": "e6880b2a51cf7689c5c8c95c82cceca39370d5a6f145a7bd25c346fd4e5fe34d",
+      "bytes": 3635,
+      "itemCounts": {
+       "scenarios": 3
+      },
+      "identifierScheme": "item 'id' field, e.g. FF2-SCEN-01 … FF2-SCEN-03 (3 ids)",
+      "note": "Later-session realistic scenario set (Sessions 14-16), distinct from Sessions 01-10 scenarios",
+      "boundAs": [
+       "web/data/recovered-ff2.json",
+       "native/mobile/data/recovered-ff2.json"
+      ]
+     }
+    ]
+   },
+   {
+    "trackId": "fi1",
+    "label": "ICC Fire Inspector I",
+    "standardsFamily": "ICC 2021 IFC/IBC",
+    "sequencePosition": 6,
+    "outsideRuledSequence": false,
+    "access": "DEV_ONLY_UNVERIFIED",
+    "boundTotals": {
+     "checks": 10,
+     "exercises": 8,
+     "flashcards": 65,
+     "questions": 72,
+     "scenarios": 14
+    },
+    "s11aScaffold": {
+     "domains": [
+      "fi1-dom-01",
+      "fi1-dom-02",
+      "fi1-dom-03",
+      "fi1-dom-04"
+     ],
+     "lessons": [
+      "fi1-les-01"
+     ],
+     "note": "S11A domains/objectives/lesson scaffolding referenced for structure; NOT integrated lessons (lesson integration remains 0/152)."
+    },
+    "files": [
+     {
+      "kind": "captions",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/fi1/original/captions_retimed.vtt",
+      "sha256": "111201c0e8fde58245713d8b7daac61c4cc901c0222759d159fb08120fd18f7d",
+      "bytes": 5168,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "flashcards",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/fi1/original/flashcards_50.json",
+      "sha256": "07788774fc1e99602191709ebaae537aec7a489faeccb600a902e01947ad235c",
+      "bytes": 24942,
+      "itemCounts": {
+       "flashcards": 50
+      },
+      "identifierScheme": "item 'id' field, e.g. FI1-EG-FC01 … FI1-EG-FC50 (50 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-fi1.json",
+       "native/mobile/data/recovered-fi1.json"
+      ]
+     },
+     {
+      "kind": "interactive_checks",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/fi1/original/interactive_checks.json",
+      "sha256": "36eb4559e6d1c7c8ed6b293639886cbc318d3030e03ea32cb28202749f11f3e9",
+      "bytes": 4575,
+      "itemCounts": {
+       "questions": 5
+      },
+      "identifierScheme": "item 'id' field, e.g. K01 … K05 (5 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-fi1.json",
+       "native/mobile/data/recovered-fi1.json"
+      ]
+     },
+     {
+      "kind": "lesson",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/fi1/original/lesson_fi1_means_of_egress.md",
+      "sha256": "9a69f4228c0be978cd3ccd82ad2012c204c6b70b2a195c52f346dc222cbeb8ef",
+      "bytes": 25099,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "narration_script",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/fi1/original/narration_script.md",
+      "sha256": "b8d83177b5f54cbeb2512f34377ab4b14a89bf7c6e2bd7a1a7301be66aa750b1",
+      "bytes": 5315,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "quiz_bank",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/fi1/original/quiz_bank_50.json",
+      "sha256": "60a56687dc4774f82d9199c832410b85202dd6404150880b436ad6eeb8971a93",
+      "bytes": 33906,
+      "itemCounts": {
+       "questions": 50
+      },
+      "identifierScheme": "item 'id' field, e.g. FI1-EG-Q01 … FI1-EG-Q50 (50 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-fi1.json",
+       "native/mobile/data/recovered-fi1.json"
+      ]
+     },
+     {
+      "kind": "scenarios",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/fi1/original/scenarios_10.json",
+      "sha256": "24569aafad8cd017013d5b94c3f9aa4d0b0f50525d7f9a59090416a84f9bacf6",
+      "bytes": 5532,
+      "itemCounts": {
+       "scenarios": 10
+      },
+      "identifierScheme": "item 'id' field, e.g. SC-01 … SC-10 (10 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-fi1.json",
+       "native/mobile/data/recovered-fi1.json"
+      ]
+     },
+     {
+      "kind": "media_scripts",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/fi1/original/video_audio_infographic_scripts.md",
+      "sha256": "29f4eae7db48363a2cee5cbcf96434c14fd9d51802c1c7f1ade6ec6b948eee1a",
+      "bytes": 2741,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "unified_track",
+      "namespace": "s11a",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/fi1/session11-unified/01_fi1.json",
+      "sha256": "40ae5f67320a05b748e85768724e7f2d79670f53c98ce8ccbf0ffe8cc6aa8126",
+      "bytes": 48665,
+      "itemCounts": {
+       "questions": 25,
+       "flashcards": 15,
+       "scenarios": 4
+      },
+      "identifierScheme": "item 'id' field, e.g. fi1-kc-01 … fi1-sc-04 (44 ids)",
+      "note": "Session 11A unified-schema track (distinct authoring pass from Sessions 01-10 originals; own test report claims global uniqueness within this set)",
+      "boundAs": [
+       "web/data/recovered-fi1.json",
+       "native/mobile/data/recovered-fi1.json"
+      ]
+     },
+     {
+      "kind": "video_knowledge_checks",
+      "namespace": "supp",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/supplementary/fi1/vid_fi1_01_egress_clearances_checks.json",
+      "sha256": "66883d069aedef62dbce823af85d78e39d646026192cca95ec4cf14a15f251b9",
+      "bytes": 1117,
+      "itemCounts": {
+       "questions": 2
+      },
+      "identifierScheme": "item 'id' field, e.g. V13-FI1-A … V13-FI1-B (2 ids)",
+      "note": "Later-session video knowledge checks (Sessions 12-13); citations inside carry UNVERIFIED labels",
+      "boundAs": [
+       "web/data/recovered-fi1.json",
+       "native/mobile/data/recovered-fi1.json"
+      ]
+     },
+     {
+      "kind": "code_navigation_exercises",
+      "namespace": "supp",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/supplementary/fi1/code_navigation_exercises_s13.json",
+      "sha256": "06cb9835b8772b70082fcb8d2e85c5e8adeeb9d74167d26ce0e4751580eee4a1",
+      "bytes": 3235,
+      "itemCounts": {
+       "exercises": 8
+      },
+      "identifierScheme": "item 'id' field, e.g. FI1-NAV-01 / CFI-NAV-01 pattern (8 ids per file; source field 'exercise_count': 8)",
+      "note": "Session 13 code-navigation exercises (exercise prompts; not keyed exam items)",
+      "boundAs": [
+       "web/data/recovered-fi1.json",
+       "native/mobile/data/recovered-fi1.json"
+      ]
+     }
+    ]
+   },
+   {
+    "trackId": "fi2",
+    "label": "ICC Fire Inspector II",
+    "standardsFamily": "ICC 2021 IFC/IBC",
+    "sequencePosition": 7,
+    "outsideRuledSequence": false,
+    "access": "DEV_ONLY_UNVERIFIED",
+    "boundTotals": {
+     "checks": 10,
+     "exercises": 18,
+     "flashcards": 65,
+     "questions": 76,
+     "scenarios": 14
+    },
+    "s11aScaffold": {
+     "domains": [
+      "fi2-dom-01",
+      "fi2-dom-02",
+      "fi2-dom-03",
+      "fi2-dom-04"
+     ],
+     "lessons": [
+      "fi2-les-01"
+     ],
+     "note": "S11A domains/objectives/lesson scaffolding referenced for structure; NOT integrated lessons (lesson integration remains 0/152)."
+    },
+    "files": [
+     {
+      "kind": "captions",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/fi2/original/captions_retimed.vtt",
+      "sha256": "290f807ed91ef8f038f827f92fec8cf420d823a08a7032ace0dfd61f87b6fd1d",
+      "bytes": 1574,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "flashcards",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/fi2/original/flashcards_50.json",
+      "sha256": "b96be519b9a8b8df0aaaa962ce6ffcb44d8c24397491b4bc97719599e256d089",
+      "bytes": 19662,
+      "itemCounts": {
+       "flashcards": 50
+      },
+      "identifierScheme": "item 'id' field, e.g. FI2-FC01 … FI2-FC50 (50 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-fi2.json",
+       "native/mobile/data/recovered-fi2.json"
+      ]
+     },
+     {
+      "kind": "interactive_checks",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/fi2/original/interactive_checks.json",
+      "sha256": "6f571ba22ca81e8cd91a50301da62be546d71912363c160056d0ffa3455bf842",
+      "bytes": 2534,
+      "itemCounts": {
+       "questions": 5
+      },
+      "identifierScheme": "item 'id' field, e.g. FI2-K01 … FI2-K05 (5 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-fi2.json",
+       "native/mobile/data/recovered-fi2.json"
+      ]
+     },
+     {
+      "kind": "lesson",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/fi2/original/lesson_fi2_systems_hazmat.md",
+      "sha256": "f319e954521d543fbcfca8b5d9213ee7fd65d369ffe2a96c8b31a91a2ff8f4f5",
+      "bytes": 22302,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "narration_script",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/fi2/original/narration_script.md",
+      "sha256": "af9cc072e13f019664bc20927377df3e9b5fc562daf25b9ddab83353c2e41226",
+      "bytes": 1646,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "quiz_bank",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/fi2/original/quiz_bank_50.json",
+      "sha256": "ed15c13701239a61ae943a64501093e2167619bdbff2b8ad0ea59831fdeda321",
+      "bytes": 28912,
+      "itemCounts": {
+       "questions": 50
+      },
+      "identifierScheme": "item 'id' field, e.g. FI2-Q01 … FI2-Q50 (50 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-fi2.json",
+       "native/mobile/data/recovered-fi2.json"
+      ]
+     },
+     {
+      "kind": "scenarios",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/fi2/original/scenarios_10.json",
+      "sha256": "70777ce442415289aaf2f695a1b5e4786ac58eff267b309abd636705c042b06f",
+      "bytes": 4758,
+      "itemCounts": {
+       "scenarios": 10
+      },
+      "identifierScheme": "item 'id' field, e.g. FI2-SC01 … FI2-SC10 (10 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-fi2.json",
+       "native/mobile/data/recovered-fi2.json"
+      ]
+     },
+     {
+      "kind": "media_scripts",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/fi2/original/video_audio_infographic_scripts.md",
+      "sha256": "bde15c92443d895425c761b861b232c355c24e6bd489a8a167df7f407001061f",
+      "bytes": 486,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "unified_track",
+      "namespace": "s11a",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/fi2/session11-unified/02_fi2.json",
+      "sha256": "e552b96cce099f1d00b74f127cf7e692198f5b691ac52add5777946040456bf3",
+      "bytes": 50075,
+      "itemCounts": {
+       "questions": 25,
+       "flashcards": 15,
+       "scenarios": 4
+      },
+      "identifierScheme": "item 'id' field, e.g. fi2-kc-01 … fi2-sc-04 (44 ids)",
+      "note": "Session 11A unified-schema track (distinct authoring pass from Sessions 01-10 originals; own test report claims global uniqueness within this set)",
+      "boundAs": [
+       "web/data/recovered-fi2.json",
+       "native/mobile/data/recovered-fi2.json"
+      ]
+     },
+     {
+      "kind": "video_knowledge_checks",
+      "namespace": "supp",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/supplementary/fi2/vid_fi2_01_egress_separation_checks.json",
+      "sha256": "1ba6146d8414618055c2c83c1fffe46b4e20f5909050798c13f44402c943f862",
+      "bytes": 1295,
+      "itemCounts": {
+       "questions": 2
+      },
+      "identifierScheme": "item 'id' field, e.g. VCHK-01A … VCHK-01B (2 ids)",
+      "note": "Later-session video knowledge checks (Sessions 12-13); citations inside carry UNVERIFIED labels",
+      "boundAs": [
+       "web/data/recovered-fi2.json",
+       "native/mobile/data/recovered-fi2.json"
+      ]
+     },
+     {
+      "kind": "video_knowledge_checks",
+      "namespace": "supp",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/supplementary/fi2/vid_fi2_02_fire_barriers_mixed_occ_checks.json",
+      "sha256": "2a64c2a9538617ed4c2975ee7f1d3eb19bc79db57480199d4aaf92549cdd83ad",
+      "bytes": 803,
+      "itemCounts": {
+       "questions": 1
+      },
+      "identifierScheme": "item 'id' field, e.g. VCHK-02A … VCHK-02A (1 ids)",
+      "note": "Later-session video knowledge checks (Sessions 12-13); citations inside carry UNVERIFIED labels",
+      "boundAs": [
+       "web/data/recovered-fi2.json",
+       "native/mobile/data/recovered-fi2.json"
+      ]
+     },
+     {
+      "kind": "video_knowledge_checks",
+      "namespace": "supp",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/supplementary/fi2/vid_fi2_03_control_areas_acceptance_checks.json",
+      "sha256": "472323798c41e29cd038fd6399b62064d746bf55bcf9a7e4dc9cb3494b857798",
+      "bytes": 899,
+      "itemCounts": {
+       "questions": 1
+      },
+      "identifierScheme": "item 'id' field, e.g. VCHK-03A … VCHK-03A (1 ids)",
+      "note": "Later-session video knowledge checks (Sessions 12-13); citations inside carry UNVERIFIED labels",
+      "boundAs": [
+       "web/data/recovered-fi2.json",
+       "native/mobile/data/recovered-fi2.json"
+      ]
+     },
+     {
+      "kind": "video_knowledge_checks",
+      "namespace": "supp",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/supplementary/fi2/vid_fi2_m2_barrier_continuity_checks.json",
+      "sha256": "b92cb075b75c873230ef13ede7a5b9188c91917a40504539db79c9e7e488f07d",
+      "bytes": 802,
+      "itemCounts": {
+       "questions": 1
+      },
+      "identifierScheme": "item 'id' field, e.g. V13-FI2M2-A … V13-FI2M2-A (1 ids)",
+      "note": "Later-session video knowledge checks (Sessions 12-13); citations inside carry UNVERIFIED labels",
+      "boundAs": [
+       "web/data/recovered-fi2.json",
+       "native/mobile/data/recovered-fi2.json"
+      ]
+     },
+     {
+      "kind": "video_knowledge_checks",
+      "namespace": "supp",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/supplementary/fi2/vid_fi2_m4_acceptance_witnessing_checks.json",
+      "sha256": "9e49f71448456c8bb3841e58e389c4fb68867d07a07af30314dc7eb49985107e",
+      "bytes": 876,
+      "itemCounts": {
+       "questions": 1
+      },
+      "identifierScheme": "item 'id' field, e.g. V13-FI2M4-A … V13-FI2M4-A (1 ids)",
+      "note": "Later-session video knowledge checks (Sessions 12-13); citations inside carry UNVERIFIED labels",
+      "boundAs": [
+       "web/data/recovered-fi2.json",
+       "native/mobile/data/recovered-fi2.json"
+      ]
+     },
+     {
+      "kind": "simulator_exercises",
+      "namespace": "supp",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/supplementary/fi2/fi2_18_exercises_manifest_s19.json",
+      "sha256": "33d86ad2135a087f1d216b5ddca85661fb5acfa9707ff88d2d4f82d330f30f65",
+      "bytes": 12376,
+      "itemCounts": {
+       "questions": 18
+      },
+      "identifierScheme": null,
+      "note": "Session 19 FI-II 18-simulator exercise set; keys marked PRACTICE_KEY_PENDING_SME_APPROVAL in source",
+      "boundAs": [
+       "web/data/recovered-fi2.json",
+       "native/mobile/data/recovered-fi2.json"
+      ]
+     }
+    ]
+   },
+   {
+    "trackId": "cfi",
+    "label": "NFPA Certified Fire Inspector",
+    "standardsFamily": "NFPA 1030 (2024) / NFPA 1 / NFPA 101",
+    "sequencePosition": 8,
+    "outsideRuledSequence": false,
+    "access": "DEV_ONLY_UNVERIFIED",
+    "boundTotals": {
+     "checks": 10,
+     "exercises": 8,
+     "flashcards": 65,
+     "questions": 72,
+     "scenarios": 14
+    },
+    "s11aScaffold": {
+     "domains": [
+      "cfi-dom-01",
+      "cfi-dom-02",
+      "cfi-dom-03",
+      "cfi-dom-04"
+     ],
+     "lessons": [
+      "cfi-les-01"
+     ],
+     "note": "S11A domains/objectives/lesson scaffolding referenced for structure; NOT integrated lessons (lesson integration remains 0/152)."
+    },
+    "files": [
+     {
+      "kind": "captions",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/cfi/original/captions_retimed.vtt",
+      "sha256": "46aa4bbf526e3a32b83fbe36bcf1f7c9ba5a3a775f45c8d99737bc06fd8d00df",
+      "bytes": 3355,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "flashcards",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/cfi/original/flashcards_50.json",
+      "sha256": "50f681bba259753a41d9839757dd24d0ebaba051a59d4ac8a652bea5594034b9",
+      "bytes": 10005,
+      "itemCounts": {
+       "flashcards": 50
+      },
+      "identifierScheme": "item 'id' field, e.g. CFI-FC01 … CFI-FC50 (50 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-cfi.json",
+       "native/mobile/data/recovered-cfi.json"
+      ]
+     },
+     {
+      "kind": "interactive_checks",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/cfi/original/interactive_checks.json",
+      "sha256": "a562a84667bfc519d5828bbd87d5c337b971615077e8d2916b59a05be7c76b66",
+      "bytes": 3845,
+      "itemCounts": {
+       "questions": 5
+      },
+      "identifierScheme": "item 'id' field, e.g. CFI-CHK-01 … CFI-CHK-05 (5 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-cfi.json",
+       "native/mobile/data/recovered-cfi.json"
+      ]
+     },
+     {
+      "kind": "lesson",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/cfi/original/lesson_cfi.md",
+      "sha256": "8a7abe1ed8747cb6463322bbfceb2a12e21f9508a78ecd36fedb1cdb8d3438ca",
+      "bytes": 31598,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "narration_script",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/cfi/original/narration_script.md",
+      "sha256": "db7c39a694ecf959e8fc158f66e08dc7e1b73ad87b4a7e66363e21f00f6dbcea",
+      "bytes": 6595,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "quiz_bank",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/cfi/original/quiz_bank_50.json",
+      "sha256": "2b7cd1e8d16c36b259defd1d416517daa0c52569d0babdd79606d1aef63dd250",
+      "bytes": 29210,
+      "itemCounts": {
+       "questions": 50
+      },
+      "identifierScheme": "item 'id' field, e.g. CFI-Q01 … CFI-Q50 (50 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-cfi.json",
+       "native/mobile/data/recovered-cfi.json"
+      ]
+     },
+     {
+      "kind": "scenarios",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/cfi/original/scenarios_10.json",
+      "sha256": "9604f1068058d00f7528158513a0f08afa5589732e88cee73b15e4e0a9667a4e",
+      "bytes": 9832,
+      "itemCounts": {
+       "scenarios": 10
+      },
+      "identifierScheme": "item 'id' field, e.g. CFI-SC01 … CFI-SC10 (10 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-cfi.json",
+       "native/mobile/data/recovered-cfi.json"
+      ]
+     },
+     {
+      "kind": "media_scripts",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/cfi/original/video_audio_infographic_scripts.md",
+      "sha256": "dc76cd27234981c9e3d89b65bdcf1e57f7f203f9e8825121685deb3a0533d643",
+      "bytes": 2234,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "unified_track",
+      "namespace": "s11a",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/cfi/session11-unified/05_cfi.json",
+      "sha256": "1d9877af5a88bdedaf7e08c7741bc96e298dc669d833ae4723c560f025b286f8",
+      "bytes": 48685,
+      "itemCounts": {
+       "questions": 25,
+       "flashcards": 15,
+       "scenarios": 4
+      },
+      "identifierScheme": "item 'id' field, e.g. cfi-kc-01 … cfi-sc-04 (44 ids)",
+      "note": "Session 11A unified-schema track (distinct authoring pass from Sessions 01-10 originals; own test report claims global uniqueness within this set)",
+      "boundAs": [
+       "web/data/recovered-cfi.json",
+       "native/mobile/data/recovered-cfi.json"
+      ]
+     },
+     {
+      "kind": "video_knowledge_checks",
+      "namespace": "supp",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/supplementary/cfi/vid_cfi_01_nfpa101_itm_audit_checks.json",
+      "sha256": "068d82303170b3909d3593ef2d6f445047d138e851501b9c05bc94b566727a78",
+      "bytes": 1166,
+      "itemCounts": {
+       "questions": 2
+      },
+      "identifierScheme": "item 'id' field, e.g. V13-CFI-A … V13-CFI-B (2 ids)",
+      "note": "Later-session video knowledge checks (Sessions 12-13); citations inside carry UNVERIFIED labels",
+      "boundAs": [
+       "web/data/recovered-cfi.json",
+       "native/mobile/data/recovered-cfi.json"
+      ]
+     },
+     {
+      "kind": "code_navigation_exercises",
+      "namespace": "supp",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/supplementary/cfi/code_navigation_exercises_s13.json",
+      "sha256": "b1925d2b8b23e07f50e005373f7f119421b30771cf91225582f96e5839c73c89",
+      "bytes": 3175,
+      "itemCounts": {
+       "exercises": 8
+      },
+      "identifierScheme": "item 'id' field, e.g. FI1-NAV-01 / CFI-NAV-01 pattern (8 ids per file; source field 'exercise_count': 8)",
+      "note": "Session 13 code-navigation exercises (exercise prompts; not keyed exam items)",
+      "boundAs": [
+       "web/data/recovered-cfi.json",
+       "native/mobile/data/recovered-cfi.json"
+      ]
+     }
+    ]
+   },
+   {
+    "trackId": "do",
+    "label": "Driver/Operator",
+    "standardsFamily": "IFSTA Pumping & Aerial Apparatus D/O Handbook 4th Ed. / NFPA 1010",
+    "sequencePosition": null,
+    "outsideRuledSequence": true,
+    "access": "DEV_ONLY_UNVERIFIED",
+    "boundTotals": {
+     "checks": 10,
+     "flashcards": 65,
+     "questions": 70,
+     "scenarios": 17
+    },
+    "s11aScaffold": {
+     "domains": [
+      "driver_operator-dom-01",
+      "driver_operator-dom-02",
+      "driver_operator-dom-03",
+      "driver_operator-dom-04"
+     ],
+     "lessons": [
+      "driver_operator-les-01"
+     ],
+     "note": "S11A domains/objectives/lesson scaffolding referenced for structure; NOT integrated lessons (lesson integration remains 0/152)."
+    },
+    "files": [
+     {
+      "kind": "captions",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/do/original/captions_retimed.vtt",
+      "sha256": "a7abd0ca5a948701f8d17c248a46e57d2597cea0714dcc447693b4d16923c5bc",
+      "bytes": 1382,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "flashcards",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/do/original/flashcards_50.json",
+      "sha256": "5bc803eb49ebab184411156c754a232c346a7634aaaf187072bf079372a75556",
+      "bytes": 7110,
+      "itemCounts": {
+       "flashcards": 50
+      },
+      "identifierScheme": "item 'id' field, e.g. DO-FC01 … DO-FC50 (50 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-do.json",
+       "native/mobile/data/recovered-do.json"
+      ]
+     },
+     {
+      "kind": "interactive_checks",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/do/original/interactive_checks.json",
+      "sha256": "409e7f189898440a1421b4b0a7e9b7ab5f0d4fa25bcd7df4855354271a887ec9",
+      "bytes": 2699,
+      "itemCounts": {
+       "questions": 5
+      },
+      "identifierScheme": "item 'id' field, e.g. DO-CHK-01 … DO-CHK-05 (5 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-do.json",
+       "native/mobile/data/recovered-do.json"
+      ]
+     },
+     {
+      "kind": "lesson",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/do/original/lesson_do.md",
+      "sha256": "4d65767d73adf24cb4ec881dea3dcbea6e0e7052317c96c9a1226cdb205def6d",
+      "bytes": 23952,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "narration_script",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/do/original/narration_script.md",
+      "sha256": "f8e4d4df46b3578c562c81dc0fade8b9617e3a15b8fbc7d1636df3b70933d588",
+      "bytes": 3009,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "quiz_bank",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/do/original/quiz_bank_50.json",
+      "sha256": "4d72f6fbdddcc78fdf8d38fc9ae0a5f79425ee9dc355b02fe62e69faec5eebda",
+      "bytes": 23004,
+      "itemCounts": {
+       "questions": 50
+      },
+      "identifierScheme": "item 'id' field, e.g. DO-Q01 … DO-Q50 (50 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-do.json",
+       "native/mobile/data/recovered-do.json"
+      ]
+     },
+     {
+      "kind": "scenarios",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/do/original/scenarios_10.json",
+      "sha256": "31de7cbca7ca53027d84e9a4fdeb2b8bc30531b7d0e12403a0f111c9eb990bf7",
+      "bytes": 4985,
+      "itemCounts": {
+       "scenarios": 10
+      },
+      "identifierScheme": "item 'id' field, e.g. DO-SC01 … DO-SC10 (10 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-do.json",
+       "native/mobile/data/recovered-do.json"
+      ]
+     },
+     {
+      "kind": "media_scripts",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/do/original/video_audio_infographic_scripts.md",
+      "sha256": "a50531b4640d3ef7893ac304fb3995f8b55216054aa098aaef0816d3bf98fc85",
+      "bytes": 568,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "unified_track",
+      "namespace": "s11a",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/do/session11-unified/08_driver_operator.json",
+      "sha256": "250dfe77c8aedf824d46838d2c658dc85fb674643905695c6f4d32e22873a67b",
+      "bytes": 51085,
+      "itemCounts": {
+       "questions": 25,
+       "flashcards": 15,
+       "scenarios": 4
+      },
+      "identifierScheme": "item 'id' field, e.g. driver_operator-kc-01 … driver_operator-sc-04 (44 ids)",
+      "note": "Session 11A unified-schema track (distinct authoring pass from Sessions 01-10 originals; own test report claims global uniqueness within this set)",
+      "boundAs": [
+       "web/data/recovered-do.json",
+       "native/mobile/data/recovered-do.json"
+      ]
+     },
+     {
+      "kind": "realistic_scenarios",
+      "namespace": "supp",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/supplementary/do/realistic_tactical_scenarios_s1x.json",
+      "sha256": "7ba8813f61e7008e73c439608d0f9e73214fe33e7c8556188ad3415237b7920a",
+      "bytes": 2946,
+      "itemCounts": {
+       "scenarios": 3
+      },
+      "identifierScheme": "item 'id' field, e.g. DO-SCEN-01 … DO-SCEN-03 (3 ids)",
+      "note": "Later-session realistic scenario set (Sessions 14-16), distinct from Sessions 01-10 scenarios",
+      "boundAs": [
+       "web/data/recovered-do.json",
+       "native/mobile/data/recovered-do.json"
+      ]
+     }
+    ]
+   },
+   {
+    "trackId": "fo1",
+    "label": "Fire Officer I",
+    "standardsFamily": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 (2025) Ch. 9",
+    "sequencePosition": null,
+    "outsideRuledSequence": true,
+    "access": "DEV_ONLY_UNVERIFIED",
+    "boundTotals": {
+     "checks": 10,
+     "flashcards": 65,
+     "questions": 70,
+     "scenarios": 17
+    },
+    "s11aScaffold": {
+     "domains": [
+      "fire_officer_1-dom-01",
+      "fire_officer_1-dom-02",
+      "fire_officer_1-dom-03",
+      "fire_officer_1-dom-04"
+     ],
+     "lessons": [
+      "fire_officer_1-les-01"
+     ],
+     "note": "S11A domains/objectives/lesson scaffolding referenced for structure; NOT integrated lessons (lesson integration remains 0/152)."
+    },
+    "files": [
+     {
+      "kind": "captions",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/fo1/original/captions_retimed.vtt",
+      "sha256": "8b04f968829014b86ae851496e66c840174ff6069c2c8b8828c4c65cc84dc0fb",
+      "bytes": 1218,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "flashcards",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/fo1/original/flashcards_50.json",
+      "sha256": "a694d7aa1be21d3732ae73a0a0a2f8aa554ddb4690c2c97799b2ce5a0a2bfae0",
+      "bytes": 11166,
+      "itemCounts": {
+       "flashcards": 50
+      },
+      "identifierScheme": "item 'id' field, e.g. FO1-FC-01 … FO1-FC-50 (50 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-fo1.json",
+       "native/mobile/data/recovered-fo1.json"
+      ]
+     },
+     {
+      "kind": "interactive_checks",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/fo1/original/interactive_checks.json",
+      "sha256": "f48195a76ba3ab798d8ab9a4bfe9c349d0e0b934ff04199725d92ded65dc12e2",
+      "bytes": 2866,
+      "itemCounts": {
+       "questions": 5
+      },
+      "identifierScheme": "item 'id' field, e.g. FO1-CHK-01 … FO1-CHK-05 (5 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-fo1.json",
+       "native/mobile/data/recovered-fo1.json"
+      ]
+     },
+     {
+      "kind": "lesson",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/fo1/original/lesson_fo1.md",
+      "sha256": "ba49b8a183ae41070bfd5a9d6f2264ab3f7b41a51125538999e0279a4952b3ed",
+      "bytes": 28571,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "narration_script",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/fo1/original/narration_script.md",
+      "sha256": "e980942da80517655bd664b346d98894a253b15f80167eec7c93ef4c2108f21e",
+      "bytes": 2922,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "quiz_bank",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/fo1/original/quiz_bank_50.json",
+      "sha256": "c17158ba7b7fa50d565ff0d90fd1a6783c8e450bb9f971b9195d72d50d48070b",
+      "bytes": 27352,
+      "itemCounts": {
+       "questions": 50
+      },
+      "identifierScheme": "item 'id' field, e.g. FO1-Q-01 … FO1-Q-50 (50 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-fo1.json",
+       "native/mobile/data/recovered-fo1.json"
+      ]
+     },
+     {
+      "kind": "scenarios",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/fo1/original/scenarios_10.json",
+      "sha256": "44aef861525bed0c619b40f53da67f423630683de6189434af8e65f49ae3b7ee",
+      "bytes": 4048,
+      "itemCounts": {
+       "scenarios": 10
+      },
+      "identifierScheme": "item 'id' field, e.g. FO1-SC-01 … FO1-SC-10 (10 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-fo1.json",
+       "native/mobile/data/recovered-fo1.json"
+      ]
+     },
+     {
+      "kind": "media_scripts",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/fo1/original/video_audio_infographic_scripts.md",
+      "sha256": "299f92def2f7448ccda6cb3f478b17ada4c274b008a8634206ae817277755a75",
+      "bytes": 747,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "unified_track",
+      "namespace": "s11a",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/fo1/session11-unified/09_fire_officer_1.json",
+      "sha256": "26d8bf2d2ddb3708ca9ddfe367a0fc18f08df82bee24e3826a534bf7f7f26aa4",
+      "bytes": 53080,
+      "itemCounts": {
+       "questions": 25,
+       "flashcards": 15,
+       "scenarios": 4
+      },
+      "identifierScheme": "item 'id' field, e.g. fire_officer_1-kc-01 … fire_officer_1-sc-04 (44 ids)",
+      "note": "Session 11A unified-schema track (distinct authoring pass from Sessions 01-10 originals; own test report claims global uniqueness within this set)",
+      "boundAs": [
+       "web/data/recovered-fo1.json",
+       "native/mobile/data/recovered-fo1.json"
+      ]
+     },
+     {
+      "kind": "realistic_scenarios",
+      "namespace": "supp",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/supplementary/fo1/realistic_tactical_scenarios_s1x.json",
+      "sha256": "9f0a6bf25f94165fd6ad140720e416c05c90913a3c2543b4d3d3351bac81a833",
+      "bytes": 3764,
+      "itemCounts": {
+       "scenarios": 3
+      },
+      "identifierScheme": "item 'id' field, e.g. FO1-SCEN-01 … FO1-SCEN-03 (3 ids)",
+      "note": "Later-session realistic scenario set (Sessions 14-16), distinct from Sessions 01-10 scenarios",
+      "boundAs": [
+       "web/data/recovered-fo1.json",
+       "native/mobile/data/recovered-fo1.json"
+      ]
+     }
+    ]
+   },
+   {
+    "trackId": "hm_technician",
+    "label": "HazMat Technician",
+    "standardsFamily": "NFPA 470 (2022) Technician",
+    "sequencePosition": null,
+    "outsideRuledSequence": true,
+    "access": "DEV_ONLY_UNVERIFIED",
+    "boundTotals": {
+     "checks": 10,
+     "flashcards": 65,
+     "questions": 70,
+     "scenarios": 17
+    },
+    "s11aScaffold": {
+     "domains": [
+      "hazmat_technician-dom-01",
+      "hazmat_technician-dom-02",
+      "hazmat_technician-dom-03",
+      "hazmat_technician-dom-04"
+     ],
+     "lessons": [
+      "hazmat_technician-les-01"
+     ],
+     "note": "S11A domains/objectives/lesson scaffolding referenced for structure; NOT integrated lessons (lesson integration remains 0/152)."
+    },
+    "files": [
+     {
+      "kind": "captions",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/hm_technician/original/captions_retimed.vtt",
+      "sha256": "02e2400e1b9c33d04c7bac24f69b22d649d085b1ce38a5b1d4e3226134583583",
+      "bytes": 1525,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "flashcards",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/hm_technician/original/flashcards_50.json",
+      "sha256": "c917f968a596cdac29e708805c141e87a0790a7a4b96b552c684ae1ea8fb77e9",
+      "bytes": 7630,
+      "itemCounts": {
+       "flashcards": 50
+      },
+      "identifierScheme": "item 'id' field, e.g. HMT-FC01 … HMT-FC50 (50 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-hm_technician.json",
+       "native/mobile/data/recovered-hm_technician.json"
+      ]
+     },
+     {
+      "kind": "interactive_checks",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/hm_technician/original/interactive_checks.json",
+      "sha256": "fdf3200337e728a884bf4a9d7fcb22cfae84b91b62fa7679e7477e734fdacf84",
+      "bytes": 2636,
+      "itemCounts": {
+       "questions": 5
+      },
+      "identifierScheme": "item 'id' field, e.g. HMT-CHK-01 … HMT-CHK-05 (5 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-hm_technician.json",
+       "native/mobile/data/recovered-hm_technician.json"
+      ]
+     },
+     {
+      "kind": "lesson",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/hm_technician/original/lesson_hm_technician.md",
+      "sha256": "92c049cb59bc9115c594b53e1c01c746c12270b6922fcd24ab7f5486fcfe4957",
+      "bytes": 23065,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "narration_script",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/hm_technician/original/narration_script.md",
+      "sha256": "2f17edd1feea23038b43ec66c0e74c09382ed444c710c0a624505ef12f7c22f7",
+      "bytes": 2819,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "quiz_bank",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/hm_technician/original/quiz_bank_50.json",
+      "sha256": "1b4025c5090c434f7e0bb2cbdffb39fadb3611f43bcf096ad421cfc292304172",
+      "bytes": 24337,
+      "itemCounts": {
+       "questions": 50
+      },
+      "identifierScheme": "item 'id' field, e.g. HMT-Q01 … HMT-Q50 (50 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-hm_technician.json",
+       "native/mobile/data/recovered-hm_technician.json"
+      ]
+     },
+     {
+      "kind": "scenarios",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/hm_technician/original/scenarios_10.json",
+      "sha256": "fea66db0e1e63ebba29d13c3e7832f5fe35c6cbc94554aa6ab85a5dde99f2076",
+      "bytes": 5615,
+      "itemCounts": {
+       "scenarios": 10
+      },
+      "identifierScheme": "item 'id' field, e.g. HMT-SC01 … HMT-SC10 (10 ids)",
+      "note": "Sessions 01-10 original package (ACTIVE version of record)",
+      "boundAs": [
+       "web/data/recovered-hm_technician.json",
+       "native/mobile/data/recovered-hm_technician.json"
+      ]
+     },
+     {
+      "kind": "media_scripts",
+      "namespace": "orig",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/hm_technician/original/video_audio_infographic_scripts.md",
+      "sha256": "550b2d84231f18b48cde6a54da63d72e89c51d81f577978ceb2ff639d2236107",
+      "bytes": 538,
+      "itemCounts": {},
+      "identifierScheme": null,
+      "note": "Sessions 01-10 original package (ACTIVE version of record)"
+     },
+     {
+      "kind": "unified_track",
+      "namespace": "s11a",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+      "sha256": "4eb1e99679d18f8ec3466904e89d7ff79aa65003d6b8feb6ab2d0bac76956717",
+      "bytes": 51143,
+      "itemCounts": {
+       "questions": 25,
+       "flashcards": 15,
+       "scenarios": 4
+      },
+      "identifierScheme": "item 'id' field, e.g. hazmat_technician-kc-01 … hazmat_technician-sc-04 (44 ids)",
+      "note": "Session 11A unified-schema track (distinct authoring pass from Sessions 01-10 originals; own test report claims global uniqueness within this set)",
+      "boundAs": [
+       "web/data/recovered-hm_technician.json",
+       "native/mobile/data/recovered-hm_technician.json"
+      ]
+     },
+     {
+      "kind": "realistic_scenarios",
+      "namespace": "supp",
+      "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/supplementary/hm_technician/realistic_tactical_scenarios_s1x.json",
+      "sha256": "e41fe04bd8d3e67174bc61793b062ddc95dd1e6893fff5c5658f91e4e7c02edf",
+      "bytes": 3331,
+      "itemCounts": {
+       "scenarios": 3
+      },
+      "identifierScheme": "item 'id' field, e.g. HMT-SCEN-01 … HMT-SCEN-03 (3 ids)",
+      "note": "Later-session realistic scenario set (Sessions 14-16), distinct from Sessions 01-10 scenarios",
+      "boundAs": [
+       "web/data/recovered-hm_technician.json",
+       "native/mobile/data/recovered-hm_technician.json"
+      ]
+     }
+    ]
+   }
+  ],
+  "excludedFromBinding": [
+   {
+    "academy": "ff1",
+    "kind": "captions",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/_superseded/ff1-legacy-pre-ifsta8/captions_retimed.vtt",
+    "sha256": "4c5d907c496393b221a59a664f525ac5d2c54c3047a4b84d5f4b7c0250c96b5d",
+    "reason": "SUPERSEDED pre-IFSTA-8 FF-I variant — preserved in the recovery package for audit lineage; NOT bound (the IFSTA8 rekey set is the FF-I source of record). Its IDs collide with the active set by design of the source packages."
+   },
+   {
+    "academy": "ff1",
+    "kind": "flashcards",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/_superseded/ff1-legacy-pre-ifsta8/flashcards_50.json",
+    "sha256": "5af1b941360525efb071ba45f36c54ca5c562dc85e720f67c34f6893b3904faa",
+    "reason": "SUPERSEDED pre-IFSTA-8 FF-I variant — preserved in the recovery package for audit lineage; NOT bound (the IFSTA8 rekey set is the FF-I source of record). Its IDs collide with the active set by design of the source packages."
+   },
+   {
+    "academy": "ff1",
+    "kind": "interactive_checks",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/_superseded/ff1-legacy-pre-ifsta8/interactive_checks.json",
+    "sha256": "343ff83c82a5c65f8adffbe1df4a17b3630036cb77d61af1299ecc4bff8f8300",
+    "reason": "SUPERSEDED pre-IFSTA-8 FF-I variant — preserved in the recovery package for audit lineage; NOT bound (the IFSTA8 rekey set is the FF-I source of record). Its IDs collide with the active set by design of the source packages."
+   },
+   {
+    "academy": "ff1",
+    "kind": "lesson",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/_superseded/ff1-legacy-pre-ifsta8/lesson_ff1_nfpa1010.md",
+    "sha256": "0fc06b6cb8d6a82c2f522bdf3dd52c8c6709b24c05a22cb92d2426d86d9458d3",
+    "reason": "SUPERSEDED pre-IFSTA-8 FF-I variant — preserved in the recovery package for audit lineage; NOT bound (the IFSTA8 rekey set is the FF-I source of record). Its IDs collide with the active set by design of the source packages."
+   },
+   {
+    "academy": "ff1",
+    "kind": "narration_script",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/_superseded/ff1-legacy-pre-ifsta8/narration_script.md",
+    "sha256": "f93b1d79ad9fdcbb714877b37d7dbe6908514eca30f7edec9b6babd322bed8ad",
+    "reason": "SUPERSEDED pre-IFSTA-8 FF-I variant — preserved in the recovery package for audit lineage; NOT bound (the IFSTA8 rekey set is the FF-I source of record). Its IDs collide with the active set by design of the source packages."
+   },
+   {
+    "academy": "ff1",
+    "kind": "quiz_bank",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/_superseded/ff1-legacy-pre-ifsta8/quiz_bank_50.json",
+    "sha256": "bde0990b894a7153cccf8bdbc8d59604720c991a4b0993d9415efbe9c5ed0822",
+    "reason": "SUPERSEDED pre-IFSTA-8 FF-I variant — preserved in the recovery package for audit lineage; NOT bound (the IFSTA8 rekey set is the FF-I source of record). Its IDs collide with the active set by design of the source packages."
+   },
+   {
+    "academy": "ff1",
+    "kind": "scenarios",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/_superseded/ff1-legacy-pre-ifsta8/scenarios_10.json",
+    "sha256": "ff5f2dccb2244a9dc04a0db934d510a30523840229e5ec1970cc53b93db5edf7",
+    "reason": "SUPERSEDED pre-IFSTA-8 FF-I variant — preserved in the recovery package for audit lineage; NOT bound (the IFSTA8 rekey set is the FF-I source of record). Its IDs collide with the active set by design of the source packages."
+   },
+   {
+    "academy": "ff1",
+    "kind": "media_scripts",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/_superseded/ff1-legacy-pre-ifsta8/video_audio_infographic_scripts.md",
+    "sha256": "57d30a333aa6ff0e28a98f45468f23098c0885f931e3fef732c5e087c7a23de1",
+    "reason": "SUPERSEDED pre-IFSTA-8 FF-I variant — preserved in the recovery package for audit lineage; NOT bound (the IFSTA8 rekey set is the FF-I source of record). Its IDs collide with the active set by design of the source packages."
+   }
+  ],
+  "programAssets": [
+   {
+    "kind": "platform_catalog",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/_program/platform_catalog_11_tracks.json",
+    "sha256": "abf9380c6bb3aa0a4773bb2b76dcca8ca3d480bcc053e24b1b480ef48e37cae5",
+    "bytes": 7419,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session12/curriculum_readiness_heatmap.png",
+    "sha256": "59b9bdcff8079a679a5a845d9800dc07a5e1165c0ab88677928e8de38b44122c",
+    "bytes": 98132,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session12/do_hydraulics_pdp_breakdown.png",
+    "sha256": "2aaeba7048bccb8673550a46ebc79277dee8e7fe623f85a2429ab8cf0dfcc82f",
+    "bytes": 73793,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session12/fi2_egress_diagonal_chart.png",
+    "sha256": "1d42147d123c3ec6bad01e22c34fdd250a67b2d7995541c29994a4b6029e580e",
+    "bytes": 115893,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session12/fi2_maq_control_area_threshold_chart.png",
+    "sha256": "bcb151c2355c2250a2ee724aa7ed9061182723c8925930756bf1b615aa660746",
+    "bytes": 71140,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session12/fi2_banquet_hall_egress_layout.svg",
+    "sha256": "074ee4bc0779659439dd4ab33a01f5098d1c9cf8063b66f80e47f3338965c437",
+    "bytes": 6136,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session12/fi2_control_area_maq_floorplan.svg",
+    "sha256": "ede32c240d42cc1a0f232430fef89f3bc4d9e7fcc3a408d57253f3f59fba3969",
+    "bytes": 5677,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session12/fire_door_assembly_inspection.svg",
+    "sha256": "7d3336c011499c94c2793cf2d26140b9d63a876f1d5d64863d18199b3ac0455b",
+    "bytes": 5001,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session12/hazmat_control_zones_upwind.svg",
+    "sha256": "03d5620b815f98a73fedb5d3d71b5e48d65b0a4386f48ae403cbfe5c5ed0b7db",
+    "bytes": 5432,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session12/side_abcd_360_sizeup_diagram.svg",
+    "sha256": "111e36d97975b2e2ca77b4535ca8a6e949947aab1a90cf7d2707f25a02e21550",
+    "bytes": 2625,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session12/sprinkler_riser_equipment_diagram.svg",
+    "sha256": "b8f3d1aeed1d06465526c8f05a1e39b36b807eff484532f1cf3e06d61aa60f37",
+    "bytes": 6628,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session13/cfi_nfpa101_new_vs_existing_matrix.png",
+    "sha256": "7d5fa9a7eea4a167e76098dfe901d0e4f2b9e0849769d8aa6d535e2034cd0d2a",
+    "bytes": 157656,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session13/cfi_nfpa25_nfpa72_itm_timeline.png",
+    "sha256": "61b4895cfa6c81627e59c11fa590a192cb3193e2b6971f64a184cffaf5dd2b30",
+    "bytes": 151114,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session13/fi1_egress_chain_and_clearance.png",
+    "sha256": "31229280c1c4b1ea5f99e9e524fa332d9c25a9c1477e552108f4f9ae5545020a",
+    "bytes": 201635,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session13/fi1_extinguisher_mounting_and_travel.png",
+    "sha256": "2cb68972284f7a28bf3f80ce60f6827ba012d632f766948c8285e1f0e9933179",
+    "bytes": 132997,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session13/fi2_egress_diagonal_chart.png",
+    "sha256": "1d42147d123c3ec6bad01e22c34fdd250a67b2d7995541c29994a4b6029e580e",
+    "bytes": 115893,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session13/fi2_m2_fire_barrier_penetration_section.png",
+    "sha256": "cb8151a129c9c11a05639260e47b82ec1d44504d21719db57793ba7c3816e494",
+    "bytes": 118625,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session13/fi2_m4_acceptance_test_workflow.png",
+    "sha256": "aff9bf918119d97569f60738b98c5d79acd8068a17df3c735e2d09afd17b830d",
+    "bytes": 209019,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session13/fi2_maq_control_area_threshold_chart.png",
+    "sha256": "bcb151c2355c2250a2ee724aa7ed9061182723c8925930756bf1b615aa660746",
+    "bytes": 71140,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session14/ff1_flow_path_and_door_control.png",
+    "sha256": "5de3f2661ec59f41536749033bea20db7e87a6131af425435cad2b7ae23624ee",
+    "bytes": 162961,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session14/ff1_ground_ladder_75deg_and_veis.png",
+    "sha256": "29b148b968bd609fe16928bb64416d56991f724d5322e94db505c156e794e6a9",
+    "bytes": 164767,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session14/ff2_class_b_foam_and_lpg_tactics.png",
+    "sha256": "f3acced12c7bf98ebd502e5fe345c5fdf3a46fb533099e4dace3c9a14910ee31",
+    "bytes": 194865,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session14/ff2_vehicle_stabilization_peel_peek.png",
+    "sha256": "521c7c8a32494d191a90f5e050c86b190679c08c0f69f1a6acc4c98924627959",
+    "bytes": 168045,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session14/fo1_360_walkout_basement_ics_span.png",
+    "sha256": "335574152b7e837e104eefdbbf66f97fee1e55a4d3b90a603514b9abd30bc6bc",
+    "bytes": 175299,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session14/fo1_4step_training_and_progressive_discipline.png",
+    "sha256": "ff4736818b685c8f039d74b6558375ca9e49a17e14f889baec2e7d8a45444141",
+    "bytes": 199710,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session15/cfi_topoff_special_occ_and_nfpa25_pumps.png",
+    "sha256": "39ee12173427c2f99d2a5d477dd282dce230f6309e800ced2f47898829880f1b",
+    "bytes": 239913,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session15/do_aerial_spotting_vaults_powerlines.png",
+    "sha256": "20904f4721ded58e984f4b688ed418864a166e15497c1ba2720476d368cacc3e",
+    "bytes": 206502,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session15/do_pdp_hydraulics_and_friction_curves.png",
+    "sha256": "eeaa273c7d0738d869520236ebf3bed6927b00938b063f13d3d5b15f68ba8884",
+    "bytes": 190354,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session15/do_tank_to_hydrant_and_cavitation.png",
+    "sha256": "eb34eeddd3b815784da172b22321529b2edfd4effad2c30f81075d23f1856ebe",
+    "bytes": 256334,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session15/emt_airway_oxygen_and_med_gates.png",
+    "sha256": "0e60ff2f93f6054977f72b37fa75bb7e2fed0e3f9c030fdaf1ec864b9a415712",
+    "bytes": 287457,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session15/emt_cpr_pediatric_and_start_triage.png",
+    "sha256": "c665b91f09551e8cb365b499619372cec0766e526bdb3ab93a6d2186a10c3288",
+    "bytes": 258232,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session15/emt_xabcde_and_shock_progression.png",
+    "sha256": "dc402205f8f2868c7382c2872fb2d91409a915be74b79ac7a9c66da601c15db8",
+    "bytes": 275606,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session15/icc_fi1_fi2_topoff_control_areas_access.png",
+    "sha256": "98a690fa5de68752cc0d85d673c7cc02dcc0066aafc2d2965bc82d748c17336d",
+    "bytes": 263628,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session16/hm_awareness_erg2024_lookup_and_isolation.png",
+    "sha256": "8522d7af4c96a3951e953ce0e7ad69cc22ffbb38185580cefd1179e5b826d7e0",
+    "bytes": 233058,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session16/hm_awareness_nfpa704_dot_classes.png",
+    "sha256": "9b0b88467d7e254e764c23c5b5da2f825bbf28d3ccdf390c084a261f51aff8c5",
+    "bytes": 235954,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session16/hm_operations_apiet_control_zones.png",
+    "sha256": "5fe932743569edd5792f4fa48a487a76dbb003d8241e69ec9786e2e4e0f7d219",
+    "bytes": 215822,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session16/hm_operations_confinement_and_gross_decon.png",
+    "sha256": "eda8ec54cb0788f7b62cae6aa1251bc386ba2b64c2ab96a7489161ae3ff19e2d",
+    "bytes": 259952,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session16/hm_technician_epa_ppe_chlorine_kits_bonding.png",
+    "sha256": "8123a98d221d28bdc55be073ed70e381dc17debb54998e1e05ef0c37024560e2",
+    "bytes": 259909,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session16/hm_technician_meter_o2_lel_and_sampling.png",
+    "sha256": "8d0993e6d1815a9a4ccd0199831dc86242c4f9d9fd17748b930331d94fab308e",
+    "bytes": 265436,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session17/cfi_nfpa1030_nfpa1_and_egress_capacity.png",
+    "sha256": "9c0830689b9a9dce3ef49c22e7b100300704ab0bb8fb77aba0be37e3f8cdf80f",
+    "bytes": 220658,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session17/cfi_nfpa30_51b_96_and_existing_capstone.png",
+    "sha256": "59fab8c3c97ed156f33f790dad0fffd9235deb1944cde2c22f00fb8fd6403e73",
+    "bytes": 246259,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session17/emt_fi2_interaction_reference_board.png",
+    "sha256": "2eefbd8c700cb7d941a06515bd419590766bddd4177d02ce8155903019eb938e",
+    "bytes": 251922,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session17/ff1_forcible_entry_water_supply_salvage.png",
+    "sha256": "26da597eb335060c8fc704d748b21974d04b430cfcb961b13db7a355816b6844",
+    "bytes": 245113,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session17/ff1_org_comms_and_building_construction.png",
+    "sha256": "41d901d41769ebdda01850ad3a1b114def7d4812252833e84c1095ff377685be",
+    "bytes": 266851,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session17/ff2_ics_can_multi_company_and_ric.png",
+    "sha256": "cb645c232043d7732efe19bc78c19d0a85cf8d84e5007c8ea419bc8f6688d839",
+    "bytes": 272434,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session17/ff2_tech_rescue_and_preincident_planning.png",
+    "sha256": "217a2588efefc69457fabf33b3392d217a42666d35762473534df04d42ae8c02",
+    "bytes": 258055,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session17/fi1_admin_scope_right_of_entry_notices.png",
+    "sha256": "2962ff7dc0481692b8ab3c1c14fe4324c5184817bacbbffb10b9e9cb7bf97662",
+    "bytes": 239718,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session17/fi1_occupancy_groups_and_abatement_capstone.png",
+    "sha256": "6eabb2cc554b2052e018f423aba2106bb7af8c5aa87f80a5f3bb68194c775adc",
+    "bytes": 213963,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   },
+   {
+    "kind": "graphic",
+    "recoveredPath": "/home/hatch/workspace/recovery-2026-12-19/recovered/media/session17/fo1_budget_crr_and_oral_board_capstone.png",
+    "sha256": "c5522ad46c837a23437d4bc028937b1bfa2abb186864aeb39025756960ee0a6c",
+    "bytes": 225078,
+    "binding": "referenced-only (media/catalog assets are not item data; no binary copied into either data layer)"
+   }
+  ]
+ },
+ "increment3": {
+  "date": "2026-12-19",
+  "note": "Increment 3 (Eric directive, Dec 19 2026): recovered-content binding. Registry extended from v2026-12-19.2 with the recovery-2026-12-19 package (907 unique questions reconciled by the recovery; see BINDING-REPORT.md). All 11 academies bound in ruled-sequence order; do/fo1/hm_technician flagged outsideRuledSequence. Isolated local build only; no deploy, no merge, no push, no spending.",
+  "priorVersions": "v2026-12-19.1 preserved at increment-3/prior-versions/shared-curriculum-v2026-12-19.1.json; v2026-12-19.2 remains at increment-2/curriculum-v2026-12-19.2.json."
+ },
+ "increment4": {
+  "date": "2026-12-19",
+  "note": "Increment 4 (Eric Factory Execution Order, Dec 19 2026): the three verified-exact Session 28 comprehensive lessons wired as lesson experiences — DO-M2-L01 comprehensive reading bound into the existing hand-built DO package (no duplicate lesson); FF1-M1-L04 and FF1-M2-L01 added as comprehensive-reading lesson packages. EXCLUDED: S28 EMT-M2-L01 airway lesson (Eric ruled 15:55 PST Dec 19: S27 SAMPLE owns EMT-M2-L01; airway uncoded pending recode) and the combined FI1/FI2 comprehensive lesson (no code; one-to-many over >=14 S27 codes). All DEV_ONLY_UNVERIFIED, SME NOT REVIEWED. Isolated local build only; no deploy, no merge, no push, no spending.",
+  "added": [
+   "lessons/DO-M2-L01/comprehensive/ (reading component)",
+   "lessons/FF1-M1-L04/",
+   "lessons/FF1-M2-L01/"
+  ],
+  "source": {
+   "package": "TPD_Session28_7Academies_DeepContent_And_IntegrationContract_20261219.zip",
+   "packageSha256": "34c8e61b9c12a9918723817ffc46e383e259942029a3ed226556d840ea0c0c0e",
+   "crosswalk": "CROSSWALK-S27-S28-EXCEPTIONS.md sha256 665c6715ae597cb2c11ce049261668f2149d5e4b00d1a2fd87ab56d95736cd70 — verdicts EXACT for DO-M2-L01, FF1-M1-L04, FF1-M2-L01"
+  },
+  "priorVersions": "v2026-12-19.3 preserved at increment-4/prior-versions/shared-curriculum-v2026-12-19.3.json (sha256 36ea070a…); v.2 in increment-2/; v.1 in increment-3/prior-versions/."
+ }
+}

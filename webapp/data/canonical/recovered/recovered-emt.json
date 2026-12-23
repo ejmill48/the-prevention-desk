@@ -1,0 +1,3636 @@
+{
+ "trackId": "emt",
+ "label": "NREMT EMT (EMT-Basic only)",
+ "standardsFamily": "NREMT / national EMT-Basic scope",
+ "sequencePosition": 2,
+ "outsideRuledSequence": false,
+ "registry": "the-prevention-desk/shared-curriculum",
+ "registryVersion": "2026-12-19.3",
+ "source": "recovery-2026-12-19 (provisionally accepted production baseline, Dec 19 2026; pending Slappy2 verification; SME approval NOT GRANTED)",
+ "access": "DEV_ONLY_UNVERIFIED",
+ "totals": {
+  "checks": 10,
+  "flashcards": 65,
+  "questions": 70,
+  "scenarios": 17
+ },
+ "provenance": [
+  {
+   "recoveredPath": "recovered/emt/original/flashcards_50.json",
+   "sha256": "be0b5c6205bb240902a66100f5c82d972de5795bfaf2ed402b5a3302297d22c0",
+   "kind": "flashcards",
+   "namespace": "orig",
+   "itemsBound": 50
+  },
+  {
+   "recoveredPath": "recovered/emt/original/interactive_checks.json",
+   "sha256": "d20f4c88bd5a67594bc71606bf6f96368ee86ee7443f28929fd4e28f45224ac5",
+   "kind": "interactive_checks",
+   "namespace": "orig",
+   "itemsBound": 5
+  },
+  {
+   "recoveredPath": "recovered/emt/original/quiz_bank_50.json",
+   "sha256": "f966607efef4c73e947f12b498282453b0c9d4c39a53a160ac10624232527716",
+   "kind": "quiz_bank",
+   "namespace": "orig",
+   "itemsBound": 50
+  },
+  {
+   "recoveredPath": "recovered/emt/original/scenarios_10.json",
+   "sha256": "77b1ece82caaa9f0cee73e767a787e2bfcd8c8507f42ab90665a05e2e138860b",
+   "kind": "scenarios",
+   "namespace": "orig",
+   "itemsBound": 10
+  },
+  {
+   "recoveredPath": "recovered/emt/session11-unified/06_emt.json",
+   "sha256": "3dabf0fbe394afb333a57c563e39eda41e95e90a03dba44feea61b20b42dee80",
+   "kind": "unified_track",
+   "namespace": "s11a",
+   "itemsBound": 44
+  },
+  {
+   "recoveredPath": "recovered/supplementary/emt/realistic_clinical_scenarios_s1x.json",
+   "sha256": "badd49cd852916d5a897fb5df1961aca39581496c368dd9ffc59412cb7891e6b",
+   "kind": "realistic_scenarios",
+   "namespace": "supp",
+   "itemsBound": 3
+  }
+ ],
+ "items": {
+  "questions": [
+   {
+    "registryId": "orig:EMT-Q01",
+    "sourceId": "EMT-Q01",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q01",
+     "domain": "Scene Size-Up & Safety",
+     "citation": "NREMT 2025 Domain 1",
+     "question": "What percentage of the April 2025 NREMT EMT examination is weighted to Scene Size-Up and Safety?",
+     "options": [
+      "5%–9%",
+      "10%–14%",
+      "15%–19%",
+      "39%–43%"
+     ],
+     "answer_index": 2,
+     "rationale": "The April 2025 NREMT EMT test plan allocates 15%–19% of scored items to Scene Size-Up and Safety.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q02",
+    "sourceId": "EMT-Q02",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q02",
+     "domain": "Scene Size-Up & Safety",
+     "citation": "NREMT 2025 Domain 1",
+     "question": "Where should you position your ambulance relative to a suspected leaking chemical tank on a highway?",
+     "options": [
+      "Downwind and downhill",
+      "Directly beside the leak on Side D",
+      "Upwind, uphill, and upstream at a safe distance",
+      "Under the nearest overpass"
+     ],
+     "answer_index": 2,
+     "rationale": "Staging upwind, uphill, and upstream minimizes vapor/runoff exposure while awaiting hazmat specialists.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q03",
+    "sourceId": "EMT-Q03",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q03",
+     "domain": "Scene Size-Up & Safety",
+     "citation": "NREMT 2025 Domain 1",
+     "question": "On a violent assault dispatch where police have not yet arrived, what is the correct EMT action?",
+     "options": [
+      "Enter quickly with the jump bag to show good intent",
+      "Stage out of sight at a safe distance until law enforcement declares the scene secure",
+      "Approach only from Side C",
+      "Honk the horn to scatter the crowd"
+     ],
+     "answer_index": 1,
+     "rationale": "Responder safety comes first; never enter an unsecure violent scene before law enforcement confirms it is safe.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q04",
+    "sourceId": "EMT-Q04",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q04",
+     "domain": "Scene Size-Up & Safety",
+     "citation": "NREMT 2025 Domain 1",
+     "question": "During an MCI triage sweep, a patient can walk unassisted to the staging zone with a minor forearm laceration. Which triage tag applies?",
+     "options": [
+      "Red (Immediate)",
+      "Yellow (Delayed)",
+      "Green (Minor)",
+      "Black (Expectant)"
+     ],
+     "answer_index": 2,
+     "rationale": "Ambulatory patients capable of following directions and walking away from the hazard are tagged Green (Minor).",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q05",
+    "sourceId": "EMT-Q05",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q05",
+     "domain": "Scene Size-Up & Safety",
+     "citation": "NREMT 2025 Domain 1",
+     "question": "In START triage, an adult patient is NOT breathing initially. You open the airway with a head-tilt/chin-lift, and the patient begins gasping at 24/min. Which tag applies?",
+     "options": [
+      "Black",
+      "Green",
+      "Yellow",
+      "Red (Immediate)"
+     ],
+     "answer_index": 3,
+     "rationale": "Any patient who resumes breathing only after a simple airway-opening maneuver is tagged Red (Immediate).",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q06",
+    "sourceId": "EMT-Q06",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q06",
+     "domain": "Scene Size-Up & Safety",
+     "citation": "NREMT 2025 Domain 1",
+     "question": "Which PPE upgrade is most appropriate when treating an actively coughing patient with suspected tuberculosis?",
+     "options": [
+      "Gloves only",
+      "Fit-tested N95 respirator (plus eye protection as indicated)",
+      "High-visibility vest only",
+      "Extrication helmet"
+     ],
+     "answer_index": 1,
+     "rationale": "Airborne respiratory pathogens require a fit-tested N95 respirator rather than a standard surgical mask or gloves alone.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q07",
+    "sourceId": "EMT-Q07",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q07",
+     "domain": "Scene Size-Up & Safety",
+     "citation": "NREMT 2025 Domain 1",
+     "question": "Why should responders scan Sides B, C, and D around a vehicle crash even when one driver waves for help on Side A?",
+     "options": [
+      "To check paint colors for the police report",
+      "To locate hidden, ejected, or unrestrained passengers including infants",
+      "To disconnect the fuel tank immediately",
+      "To measure lane width"
+     ],
+     "answer_index": 1,
+     "rationale": "Tunnel vision misses critically injured ejected occupants or silent children behind debris or brush.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q08",
+    "sourceId": "EMT-Q08",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q08",
+     "domain": "Scene Size-Up & Safety",
+     "citation": "NREMT 2025 Domain 1",
+     "question": "Which fall height generally represents a significant adult Mechanism of Injury (MOI)?",
+     "options": [
+      "3 feet",
+      "6 feet",
+      "Greater than 20 feet (or >3× patient height)",
+      "Standing height onto carpet"
+     ],
+     "answer_index": 2,
+     "rationale": "High-energy falls exceeding 20 feet in adults (or >3× height) carry elevated risk of occult internal/spinal trauma.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q09",
+    "sourceId": "EMT-Q09",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q09",
+     "domain": "Scene Size-Up & Safety",
+     "citation": "NREMT 2025 Domain 1",
+     "question": "When should you request additional EMS/fire resources on a complex multi-patient call?",
+     "options": [
+      "Only after completing all secondary assessments",
+      "Immediately during scene size-up as soon as need is recognized",
+      "After arriving at the hospital",
+      "Only if the patient asks"
+     ],
+     "answer_index": 1,
+     "rationale": "Early resource requests prevent deadly delays in extrication, triage, and transport capacity.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q10",
+    "sourceId": "EMT-Q10",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q10",
+     "domain": "Primary Assessment",
+     "citation": "NREMT 2025 Domain 2",
+     "question": "Which domain carries the largest share (39%–43%) of the April 2025 NREMT EMT examination?",
+     "options": [
+      "Scene Size-Up and Safety",
+      "Primary Assessment",
+      "Secondary Assessment",
+      "Operations"
+     ],
+     "answer_index": 1,
+     "rationale": "Primary Assessment alone accounts for 39%–43% of the 2025 NREMT EMT cognitive exam.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q11",
+    "sourceId": "EMT-Q11",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q11",
+     "domain": "Primary Assessment",
+     "citation": "NREMT 2025 Domain 2",
+     "question": "Which three sides make up the Pediatric Assessment Triangle (PAT)?",
+     "options": [
+      "Airway, Blood Pressure, Temperature",
+      "Appearance, Work of Breathing, Circulation to the Skin",
+      "Pulse, Pupils, Pain Score",
+      "Alertness, Allergies, Age"
+     ],
+     "answer_index": 1,
+     "rationale": "PAT lets EMTs rapidly form a 'sick vs. not sick' impression in children from across the room before touching them.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q12",
+    "sourceId": "EMT-Q12",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q12",
+     "domain": "Primary Assessment",
+     "citation": "NREMT 2025 Domain 2",
+     "question": "What does the letter 'P' stand for in the AVPU mental status scale?",
+     "options": [
+      "Pulse",
+      "Pupils",
+      "Responds to Painful stimuli",
+      "Perfusion"
+     ],
+     "answer_index": 2,
+     "rationale": "AVPU evaluates responsiveness: Alert, Verbal, Painful, and Unresponsive.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q13",
+    "sourceId": "EMT-Q13",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q13",
+     "domain": "Primary Assessment",
+     "citation": "NREMT 2025 Domain 2",
+     "question": "Which airway-opening maneuver is indicated for an unresponsive patient with suspected cervical spine trauma?",
+     "options": [
+      "Head-tilt/chin-lift",
+      "Jaw-thrust maneuver",
+      "Hyperextension of the neck",
+      "Finger sweep"
+     ],
+     "answer_index": 1,
+     "rationale": "The jaw-thrust displaces the mandible anteriorly to lift the tongue without flexing or extending the cervical spine.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q14",
+    "sourceId": "EMT-Q14",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q14",
+     "domain": "Primary Assessment",
+     "citation": "NREMT 2025 Domain 2",
+     "question": "An adult patient's airway emits loud gurgling sounds after vomiting. What is the maximum continuous suctioning time allowed?",
+     "options": [
+      "5 seconds",
+      "10 seconds",
+      "15 seconds",
+      "30 seconds"
+     ],
+     "answer_index": 2,
+     "rationale": "Limit suctioning to 15 seconds in adults, 10 seconds in children, and 5 seconds in infants to prevent severe hypoxia.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q15",
+    "sourceId": "EMT-Q15",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q15",
+     "domain": "Primary Assessment",
+     "citation": "NREMT 2025 Domain 2",
+     "question": "Which abnormal upper-airway sound strongly suggests fluid, blood, or vomit pooled in the airway?",
+     "options": [
+      "Wheezing",
+      "Crackles (rales)",
+      "Gurgling",
+      "Clear breath sounds"
+     ],
+     "answer_index": 2,
+     "rationale": "Gurgling signals liquid obstruction requiring immediate suctioning before positive-pressure ventilation.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q16",
+    "sourceId": "EMT-Q16",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q16",
+     "domain": "Primary Assessment",
+     "citation": "NREMT 2025 Domain 2",
+     "question": "What is the normal resting respiratory rate range for a healthy adult?",
+     "options": [
+      "6–10 breaths/min",
+      "12–20 breaths/min",
+      "24–36 breaths/min",
+      "40–60 breaths/min"
+     ],
+     "answer_index": 1,
+     "rationale": "Normal adult resting respirations fall within 12–20 breaths/min with regular depth and unlabored effort.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q17",
+    "sourceId": "EMT-Q17",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q17",
+     "domain": "Primary Assessment",
+     "citation": "NREMT 2025 Domain 2",
+     "question": "Which pulse site should you check first on an unresponsive 6-month-old infant?",
+     "options": [
+      "Radial",
+      "Carotid",
+      "Brachial",
+      "Dorsalis pedis"
+     ],
+     "answer_index": 2,
+     "rationale": "The brachial pulse on the inner upper arm is easiest and most reliable to palpate in infants under 1 year old.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q18",
+    "sourceId": "EMT-Q18",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q18",
+     "domain": "Primary Assessment",
+     "citation": "NREMT 2025 Domain 2",
+     "question": "An adult with a weak, rapid radial pulse and pale, cool, diaphoretic skin is most likely exhibiting:",
+     "options": [
+      "Normal relaxation",
+      "Poor perfusion / shock",
+      "Hyperthermia",
+      "Chronic hypertension"
+     ],
+     "answer_index": 1,
+     "rationale": "Compensatory catecholamine release causes vasoconstriction (pale/cool) and sweating (diaphoretic) with rapid, weak pulses.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q19",
+    "sourceId": "EMT-Q19",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q19",
+     "domain": "Primary Assessment",
+     "citation": "NREMT 2025 Domain 2",
+     "question": "An unresponsive adult shows occasional slow gasping breaths (agonal respirations) and no definite pulse after 8 seconds. What is your next step?",
+     "options": [
+      "Place on a nasal cannula and observe",
+      "Check blood glucose first",
+      "Begin immediate high-quality CPR and apply the AED",
+      "Insert an NPA and wait 2 minutes"
+     ],
+     "answer_index": 2,
+     "rationale": "Agonal gasps are NOT normal breathing. Begin CPR immediately and apply the AED as soon as available.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q20",
+    "sourceId": "EMT-Q20",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q20",
+     "domain": "Primary Assessment",
+     "citation": "NREMT 2025 Domain 2",
+     "question": "What is the recommended adult chest compression rate during CPR?",
+     "options": [
+      "60–80/min",
+      "80–90/min",
+      "100–120/min",
+      "140–160/min"
+     ],
+     "answer_index": 2,
+     "rationale": "High-quality adult CPR targets 100–120 compressions/min, 2–2.4 in. depth, full recoil, and minimal interruptions.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q21",
+    "sourceId": "EMT-Q21",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q21",
+     "domain": "Primary Assessment",
+     "citation": "NREMT 2025 Domain 2",
+     "question": "Which finding is MOST important to establish immediately during a suspected stroke assessment?",
+     "options": [
+      "Favorite food",
+      "Exact Last Known Well (LKW) time",
+      "Shoe size",
+      "Insurance policy number"
+     ],
+     "answer_index": 1,
+     "rationale": "LKW time determines eligibility for time-critical stroke center therapies (thrombolysis or thrombectomy).",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q22",
+    "sourceId": "EMT-Q22",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q22",
+     "domain": "Primary Assessment",
+     "citation": "NREMT 2025 Domain 2",
+     "question": "Which metabolic emergency closely mimics a stroke and must be ruled out early with a glucometer?",
+     "options": [
+      "Hyperkalemia",
+      "Hypoglycemia",
+      "Mild dehydration",
+      "Heat cramps"
+     ],
+     "answer_index": 1,
+     "rationale": "Severe low blood glucose produces sudden altered mental status or focal neurologic deficits mimicking stroke.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q23",
+    "sourceId": "EMT-Q23",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q23",
+     "domain": "Primary Assessment",
+     "citation": "NREMT 2025 Domain 2",
+     "question": "Which classic combination defines anaphylaxis requiring urgent epinephrine consideration?",
+     "options": [
+      "Isolated sneezing with itchy eyes only",
+      "Two or more body systems affected (e.g., hives + wheezing/swelling) or hypotension after allergen exposure",
+      "Gradual ankle swelling over 3 weeks",
+      "Single blister on a finger"
+     ],
+     "answer_index": 1,
+     "rationale": "Anaphylaxis involves rapid systemic airway/breathing/circulation compromise across multiple body systems.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q24",
+    "sourceId": "EMT-Q24",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q24",
+     "domain": "Primary Assessment",
+     "citation": "NREMT 2025 Domain 2",
+     "question": "Which SpO₂ range is a standard initial target for most acutely ill non-COPD patients?",
+     "options": [
+      "75%–80%",
+      "82%–86%",
+      "94%–99%",
+      "100% only at 15 L/min for everyone"
+     ],
+     "answer_index": 2,
+     "rationale": "Titrate supplemental oxygen to achieve SpO₂ 94%–99% (avoiding unnecessary hyperoxia) unless specific protocols dictate higher flow.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q25",
+    "sourceId": "EMT-Q25",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q25",
+     "domain": "Primary Assessment",
+     "citation": "NREMT 2025 Domain 2",
+     "question": "In trauma primary assessment (X-ABCDE), what does the leading 'X' prioritize?",
+     "options": [
+      "X-ray imaging",
+      "Exsanguinating external hemorrhage control",
+      "Extra blankets",
+      "Exit survey"
+     ],
+     "answer_index": 1,
+     "rationale": "Severe arterial bleeding can be fatal within minutes and must be stopped immediately alongside or before airway steps.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q26",
+    "sourceId": "EMT-Q26",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q26",
+     "domain": "Primary Assessment",
+     "citation": "NREMT 2025 Domain 2",
+     "question": "A patient presents with sudden tearing chest pain radiating straight to the upper back between the shoulder blades and unequal radial pulses. Which life threat should you suspect?",
+     "options": [
+      "Simple indigestion",
+      "Aortic dissection",
+      "Asthma attack",
+      "Ankle sprain"
+     ],
+     "answer_index": 1,
+     "rationale": "Tearing back pain with pulse/BP deficits across arms is a classic red flag for acute aortic dissection requiring rapid transport.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q27",
+    "sourceId": "EMT-Q27",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q27",
+     "domain": "Secondary Assessment",
+     "citation": "NREMT 2025 Domain 3",
+     "question": "What does the 'P' in OPQRST stand for?",
+     "options": [
+      "Pulse",
+      "Provocation / Palliation",
+      "Position",
+      "Past history"
+     ],
+     "answer_index": 1,
+     "rationale": "OPQRST evaluates symptom Onset, Provocation/Palliation, Quality, Region/Radiation, Severity, and Time.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q28",
+    "sourceId": "EMT-Q28",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q28",
+     "domain": "Secondary Assessment",
+     "citation": "NREMT 2025 Domain 3",
+     "question": "In SAMPLE history taking, why is 'L' (Last oral intake) clinically important?",
+     "options": [
+      "Determines shoe comfort",
+      "Helps hospitals assess aspiration risk if emergency surgery/intubation is needed",
+      "Establishes legal residency",
+      "Replaces blood pressure measurement"
+     ],
+     "answer_index": 1,
+     "rationale": "Recent food or liquid consumption informs airway/anesthesia aspiration risk and possible diabetic or toxicologic causes.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q29",
+    "sourceId": "EMT-Q29",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q29",
+     "domain": "Secondary Assessment",
+     "citation": "NREMT 2025 Domain 3",
+     "question": "What does DCAP-BTLS stand for during a trauma physical exam?",
+     "options": [
+      "Drug, Dose, Route, Time",
+      "Deformities, Contusions, Abrasions, Punctures, Burns, Tenderness, Lacerations, Swelling",
+      "Diabetes, Cardiac, Asthma, Pregnancy",
+      "Dispatch, Command, Arrival, Plan"
+     ],
+     "answer_index": 1,
+     "rationale": "DCAP-BTLS standardizes systematic injury detection during rapid head-to-toe trauma exams.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q30",
+    "sourceId": "EMT-Q30",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q30",
+     "domain": "Secondary Assessment",
+     "citation": "NREMT 2025 Domain 3",
+     "question": "How frequently should you reassess an UNSTABLE patient during transport?",
+     "options": [
+      "Every 5 minutes",
+      "Every 15 minutes",
+      "Every 30 minutes",
+      "Only upon hospital arrival"
+     ],
+     "answer_index": 0,
+     "rationale": "Unstable patients require reassessment every 5 minutes; stable patients every 15 minutes.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q31",
+    "sourceId": "EMT-Q31",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q31",
+     "domain": "Secondary Assessment",
+     "citation": "NREMT 2025 Domain 3",
+     "question": "A patient's blood pressure drops from 122/78 to 94/62 while heart rate rises from 84 to 118 over 10 minutes. What does this trend indicate?",
+     "options": [
+      "Improving relaxation",
+      "Deteriorating perfusion / decompensating shock",
+      "Equipment automatically calibrated",
+      "Stable baseline"
+     ],
+     "answer_index": 1,
+     "rationale": "Falling blood pressure paired with rising tachycardia demonstrates worsening hemodynamic instability.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q32",
+    "sourceId": "EMT-Q32",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q32",
+     "domain": "Patient Treatment & Transport",
+     "citation": "NREMT 2025 Domain 4",
+     "question": "How do you properly measure an oropharyngeal airway (OPA) before insertion?",
+     "options": [
+      "Tip of nose to chin",
+      "Corner of mouth to earlobe (or angle of jaw)",
+      "Bridge of nose to collarbone",
+      "Width of two fingers"
+     ],
+     "answer_index": 1,
+     "rationale": "Proper sizing ensures the OPA holds the tongue forward without obstructing the larynx or triggering trauma.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q33",
+    "sourceId": "EMT-Q33",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q33",
+     "domain": "Patient Treatment & Transport",
+     "citation": "NREMT 2025 Domain 4",
+     "question": "When is an OPA strictly contraindicated?",
+     "options": [
+      "Unresponsive adult without gag reflex",
+      "Patient with an intact gag reflex",
+      "Apneic patient receiving BVM ventilation",
+      "Cardiac arrest"
+     ],
+     "answer_index": 1,
+     "rationale": "Inserting an OPA in a patient with a gag reflex induces vomiting and aspiration risk; choose an NPA instead.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q34",
+    "sourceId": "EMT-Q34",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q34",
+     "domain": "Patient Treatment & Transport",
+     "citation": "NREMT 2025 Domain 4",
+     "question": "What is the standard flow rate range for a nasal cannula?",
+     "options": [
+      "1–6 L/min",
+      "6–10 L/min",
+      "10–15 L/min",
+      "20–25 L/min"
+     ],
+     "answer_index": 0,
+     "rationale": "Nasal cannulas deliver low-to-moderate oxygen (~24%–44%) safely at 1–6 L/min.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q35",
+    "sourceId": "EMT-Q35",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q35",
+     "domain": "Patient Treatment & Transport",
+     "citation": "NREMT 2025 Domain 4",
+     "question": "At what rate should you deliver rescue breaths via BVM to an unresponsive ADULT who has a strong pulse?",
+     "options": [
+      "1 breath every 2–3 seconds (20–30/min)",
+      "1 breath every 6 seconds (10/min)",
+      "1 breath every 15 seconds (4/min)",
+      "Continuous squeezing without pause"
+     ],
+     "answer_index": 1,
+     "rationale": "Adult rescue ventilation with a pulse is 1 breath every 6 seconds (10/min) watching only for gentle chest rise.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q36",
+    "sourceId": "EMT-Q36",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q36",
+     "domain": "Patient Treatment & Transport",
+     "citation": "NREMT 2025 Domain 4",
+     "question": "What is the correct management of an eviscerated abdominal wound with protruding bowel?",
+     "options": [
+      "Gently push organs back into the abdomen",
+      "Apply a moist sterile dressing over the exposed organs without pushing them back",
+      "Pack tightly with dry gauze",
+      "Pour ice water directly inside"
+     ],
+     "answer_index": 1,
+     "rationale": "Cover eviscerated organs loosely with moist sterile dressings and expedite transport; never force organs back inside.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q37",
+    "sourceId": "EMT-Q37",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q37",
+     "domain": "Patient Treatment & Transport",
+     "citation": "NREMT 2025 Domain 4",
+     "question": "Before AND after applying a splint to a fractured forearm, what must you always assess and document?",
+     "options": [
+      "Blood glucose",
+      "Distal CMS (Circulation, Motor, Sensory)",
+      "Pupil reactivity",
+      "Last oral intake"
+     ],
+     "answer_index": 1,
+     "rationale": "Checking distal pulse, motor movement, and sensation verifies the splint did not compromise blood flow or nerves.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q38",
+    "sourceId": "EMT-Q38",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q38",
+     "domain": "Patient Treatment & Transport",
+     "citation": "NREMT 2025 Domain 4",
+     "question": "What is the typical EMT-administered dose of chewable aspirin for suspected cardiac chest pain?",
+     "options": [
+      "25 mg",
+      "81 mg max only",
+      "162–324 mg PO chewed",
+      "1,000 mg swallowed whole"
+     ],
+     "answer_index": 2,
+     "rationale": "Four 81 mg chewable tablets (324 mg, or 162–324 mg per protocol) chewed speeds antiplatelet absorption.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q39",
+    "sourceId": "EMT-Q39",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q39",
+     "domain": "Patient Treatment & Transport",
+     "citation": "NREMT 2025 Domain 4",
+     "question": "Which condition is a mandatory safety check BEFORE assisting a patient with oral glucose?",
+     "options": [
+      "Blood pressure > 180",
+      "Patient must be conscious with an intact gag reflex and able to swallow safely",
+      "Recent aspirin use",
+      "Absence of hives"
+     ],
+     "answer_index": 1,
+     "rationale": "Oral glucose poses an aspiration hazard in unconscious or severely obtunded patients who cannot protect their airway.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q40",
+    "sourceId": "EMT-Q40",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q40",
+     "domain": "Patient Treatment & Transport",
+     "citation": "NREMT 2025 Domain 4",
+     "question": "Into which anatomical site is an epinephrine auto-injector properly administered for anaphylaxis?",
+     "options": [
+      "Deltoid shoulder muscle",
+      "Gluteal buttock fat",
+      "Anterolateral thigh (vastus lateralis)",
+      "Forearm vein"
+     ],
+     "answer_index": 2,
+     "rationale": "Intramuscular delivery into the anterolateral thigh provides rapid, reliable systemic absorption.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q41",
+    "sourceId": "EMT-Q41",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q41",
+     "domain": "Patient Treatment & Transport",
+     "citation": "NREMT 2025 Domain 4",
+     "question": "On a suspected opioid overdose with shallow slow breathing, what intervention takes FIRST priority?",
+     "options": [
+      "Delay breathing support to find exact pill bottle",
+      "Immediate airway opening and BVM ventilation with supplemental oxygen",
+      "Give oral glucose",
+      "Apply a tourniquet"
+     ],
+     "answer_index": 1,
+     "rationale": "Restore oxygenation and ventilation first with BVM; administer naloxone per protocol to restore respiratory drive.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q42",
+    "sourceId": "EMT-Q42",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q42",
+     "domain": "Patient Treatment & Transport",
+     "citation": "NREMT 2025 Domain 4",
+     "question": "Which position reduces supine hypotensive syndrome in a third-trimester pregnant trauma patient?",
+     "options": [
+      "Flat supine with feet elevated",
+      "Left lateral recumbent (or slight left tilt)",
+      "Prone face-down",
+      "Standing upright"
+     ],
+     "answer_index": 1,
+     "rationale": "Tilting the uterus off the inferior vena cava to the left restores venous return to the mother's heart and placenta.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q43",
+    "sourceId": "EMT-Q43",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q43",
+     "domain": "Patient Treatment & Transport",
+     "citation": "NREMT 2025 Domain 4",
+     "question": "During normal childbirth in the field, what must you NEVER do during placental delivery?",
+     "options": [
+      "Warm and dry the newborn",
+      "Pull firmly on the umbilical cord to speed delivery of the placenta",
+      "Note exact time of birth",
+      "Encourage gentle maternal pushing"
+     ],
+     "answer_index": 1,
+     "rationale": "Pulling on the umbilical cord risks tearing vessels or causing catastrophic uterine inversion and hemorrhage.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q44",
+    "sourceId": "EMT-Q44",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q44",
+     "domain": "Patient Treatment & Transport",
+     "citation": "NREMT 2025 Domain 4",
+     "question": "Why do elderly patients on anticoagulant ('blood thinner') medications require heightened suspicion after even minor ground-level falls?",
+     "options": [
+      "They heal fractures twice as fast",
+      "Minor head impacts can trigger delayed, life-threatening intracranial bleeding",
+      "Their blood pressure never changes",
+      "Pulse oximetry always reads 100%"
+     ],
+     "answer_index": 1,
+     "rationale": "Anticoagulants significantly raise risk for occult subdural/intracranial hemorrhage even with subtle initial symptoms.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q45",
+    "sourceId": "EMT-Q45",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q45",
+     "domain": "Operations",
+     "citation": "NREMT 2025 Domain 5",
+     "question": "At what pressure threshold should portable D or E oxygen cylinders typically be taken out of service and refilled/swapped?",
+     "options": [
+      "50 psi",
+      "500 psi",
+      "1,500 psi",
+      "2,000 psi"
+     ],
+     "answer_index": 1,
+     "rationale": "Operational policy replaces portable cylinders before reaching 500 psi so unexpected shortages never occur mid-transport.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q46",
+    "sourceId": "EMT-Q46",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q46",
+     "domain": "Operations",
+     "citation": "NREMT 2025 Domain 5",
+     "question": "Which legal principle allows EMTs to treat an unresponsive adult found collapsed on a sidewalk without a signed form?",
+     "options": [
+      "Expressed consent",
+      "Implied consent",
+      "Refusal against medical advice",
+      "Abandonment"
+     ],
+     "answer_index": 1,
+     "rationale": "Implied consent assumes a reasonable person would want urgent life-saving care if unable to communicate.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q47",
+    "sourceId": "EMT-Q47",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q47",
+     "domain": "Operations",
+     "citation": "NREMT 2025 Domain 5",
+     "question": "Which element is ESSENTIAL before honoring a competent adult's AMA refusal of care?",
+     "options": [
+      "Threatening police arrest",
+      "Confirming decision-making capacity, explaining risks including death, documenting verbatim statements, and obtaining signature",
+      "Leaving without taking vital signs",
+      "Asking bystanders to sign instead"
+     ],
+     "answer_index": 1,
+     "rationale": "Robust AMA documentation protects patient autonomy and reduces medical-legal liability.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q48",
+    "sourceId": "EMT-Q48",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q48",
+     "domain": "Operations",
+     "citation": "NREMT 2025 Domain 5",
+     "question": "How should an error written on a paper Patient Care Report (PCR) be corrected?",
+     "options": [
+      "Black out completely with marker",
+      "Apply white-out correction tape",
+      "Draw one single horizontal line through the error, write the correction, initial, and date",
+      "Tear up the page and throw it away"
+     ],
+     "answer_index": 2,
+     "rationale": "A single-line strikethrough preserves transparent legal integrity without creating suspicion of falsification.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q49",
+    "sourceId": "EMT-Q49",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q49",
+     "domain": "Operations",
+     "citation": "NREMT 2025 Domain 5",
+     "question": "Which entry is an example of a clinically useful 'pertinent negative' inside a PCR?",
+     "options": [
+      "'Patient looked grumpy'",
+      "'Denies chest pain, dyspnea, syncope, or radiating arm pain'",
+      "'Probably faking'",
+      "'Arrived fast'"
+     ],
+     "answer_index": 1,
+     "rationale": "Pertinent negatives objectively confirm key red-flag symptoms were asked about and denied.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:EMT-Q50",
+    "sourceId": "EMT-Q50",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/quiz_bank_50.json",
+    "item": {
+     "id": "EMT-Q50",
+     "domain": "Operations",
+     "citation": "NREMT 2025 Domain 5",
+     "question": "Which federal privacy law governs strict protection of patient Protected Health Information (PHI)?",
+     "options": [
+      "OSHA",
+      "HIPAA",
+      "NFPA 101",
+      "DOT"
+     ],
+     "answer_index": 1,
+     "rationale": "HIPAA protects patient confidentiality, restricting sharing of PHI strictly to authorized treatment, payment, or operations needs.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "s11a:emt-q-001",
+    "sourceId": "emt-q-001",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "item_id": "emt-q-001",
+     "domain_id": "emt-dom-01",
+     "objective_id": "emt-obj-1.1",
+     "stem": "What is the correct rescue breathing rate using a BVM for an apneic adult patient who has a palpable carotid pulse?",
+     "options": [
+      "1 breath every 2–3 seconds (20–30/min)",
+      "1 breath every 5–6 seconds (10–12/min)",
+      "1 breath every 10–12 seconds (5–6/min)",
+      "30 breaths per minute"
+     ],
+     "correct_index": 1,
+     "rationale": "Adult rescue ventilation rate is 1 breath every 5–6 seconds (10–12 breaths/min) with visible chest rise [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "NREMT 2025 EMT Blueprint",
+     "citation_id": "emt-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:emt-q-002",
+    "sourceId": "emt-q-002",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "item_id": "emt-q-002",
+     "domain_id": "emt-dom-02",
+     "objective_id": "emt-obj-2.2",
+     "stem": "When is an oropharyngeal airway (OPA) strictly contraindicated?",
+     "options": [
+      "Unresponsive patient with no gag reflex",
+      "Patient with an intact gag reflex or conscious state",
+      "Apneic cardiac arrest patient",
+      "Unresponsive patient receiving BVM ventilation"
+     ],
+     "correct_index": 1,
+     "rationale": "Inserting an OPA in a patient with a gag reflex induces vomiting and aspiration; use an NPA instead if no basilar skull fracture is suspected.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "NREMT 2025 EMT Blueprint",
+     "citation_id": "emt-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:emt-q-003",
+    "sourceId": "emt-q-003",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "item_id": "emt-q-003",
+     "domain_id": "emt-dom-03",
+     "objective_id": "emt-obj-3.1",
+     "stem": "Which manual airway maneuver should an EMT use for an unresponsive patient with suspected cervical spine trauma?",
+     "options": [
+      "Head-tilt, chin-lift",
+      "Jaw-thrust maneuver without extending the neck",
+      "Hyperextension over a pillow",
+      "Cricoid pressure alone"
+     ],
+     "correct_index": 1,
+     "rationale": "The jaw-thrust opens the airway while maintaining neutral inline cervical spine stabilization.",
+     "difficulty": 2,
+     "bloom_level": "apply",
+     "edition_pin": "NREMT 2025 EMT Blueprint",
+     "citation_id": "emt-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:emt-q-004",
+    "sourceId": "emt-q-004",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "item_id": "emt-q-004",
+     "domain_id": "emt-dom-04",
+     "objective_id": "emt-obj-4.2",
+     "stem": "What is the maximum suctioning duration for an adult patient per attempt to prevent severe hypoxia?",
+     "options": [
+      "3 seconds",
+      "15 seconds",
+      "45 seconds",
+      "60 seconds"
+     ],
+     "correct_index": 1,
+     "rationale": "Limit adult suctioning to 15 seconds (10 seconds child, 5 seconds infant), suctioning only while withdrawing the catheter [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "NREMT 2025 EMT Blueprint",
+     "citation_id": "emt-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:emt-q-005",
+    "sourceId": "emt-q-005",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "item_id": "emt-q-005",
+     "domain_id": "emt-dom-05",
+     "objective_id": "emt-obj-5.1",
+     "stem": "Which assessment finding differentiates anaphylaxis from a mild localized allergic rash?",
+     "options": [
+      "Single hive on one forearm with normal vitals",
+      "Multi-system involvement such as urticaria paired with wheezing/stridor or hypotension/shock",
+      "Mild sneezing without respiratory distress",
+      "Itchy ankle after mosquito bite"
+     ],
+     "correct_index": 1,
+     "rationale": "Anaphylaxis involves acute airway/breathing compromise or circulatory shock (hypotension), warranting immediate IM epinephrine.",
+     "difficulty": 3,
+     "bloom_level": "analyze",
+     "edition_pin": "NREMT 2025 EMT Blueprint",
+     "citation_id": "emt-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:emt-q-006",
+    "sourceId": "emt-q-006",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "item_id": "emt-q-006",
+     "domain_id": "emt-dom-01",
+     "objective_id": "emt-obj-1.2",
+     "stem": "Where is an adult epinephrine auto-injector administered?",
+     "options": [
+      "Deltoid muscle",
+      "Anterolateral aspect of the mid-thigh (intramuscular)",
+      "Subcutaneous abdomen",
+      "Forearm vein"
+     ],
+     "correct_index": 1,
+     "rationale": "Epinephrine auto-injectors are delivered IM into the anterolateral mid-thigh for rapid absorption.",
+     "difficulty": 1,
+     "bloom_level": "remember",
+     "edition_pin": "NREMT 2025 EMT Blueprint",
+     "citation_id": "emt-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:emt-q-007",
+    "sourceId": "emt-q-007",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "item_id": "emt-q-007",
+     "domain_id": "emt-dom-02",
+     "objective_id": "emt-obj-2.1",
+     "stem": "Which patient presentation strongly suggests tension pneumothorax following chest trauma?",
+     "options": [
+      "Equal bilateral breath sounds and normal BP",
+      "Progressive respiratory distress, absent unilateral breath sounds, hypotension/shock, and possible JVD",
+      "Slow bounding pulse with warm dry skin",
+      "Mild cough with clear bilateral lungs"
+     ],
+     "correct_index": 1,
+     "rationale": "Air trapped under pressure in the pleural space collapses the lung and kinks great vessels, causing obstructive shock.",
+     "difficulty": 3,
+     "bloom_level": "analyze",
+     "edition_pin": "NREMT 2025 EMT Blueprint",
+     "citation_id": "emt-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:emt-q-008",
+    "sourceId": "emt-q-008",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "item_id": "emt-q-008",
+     "domain_id": "emt-dom-03",
+     "objective_id": "emt-obj-3.2",
+     "stem": "How frequently should vital signs and primary status be reassessed during transport of an UNSTABLE patient?",
+     "options": [
+      "Every 5 minutes",
+      "Every 15 minutes",
+      "Every 30 minutes",
+      "Only upon hospital arrival"
+     ],
+     "correct_index": 0,
+     "rationale": "Unstable patients require reassessment at least every 5 minutes; stable patients every 15 minutes [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "NREMT 2025 EMT Blueprint",
+     "citation_id": "emt-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:emt-q-009",
+    "sourceId": "emt-q-009",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "item_id": "emt-q-009",
+     "domain_id": "emt-dom-04",
+     "objective_id": "emt-obj-4.1",
+     "stem": "In START adult mass-casualty triage, a walking wounded patient who moves to the designated collection area is tagged which color?",
+     "options": [
+      "Red (Immediate)",
+      "Yellow (Delayed)",
+      "Green (Minor)",
+      "Black (Expectant)"
+     ],
+     "correct_index": 2,
+     "rationale": "Ambulatory patients are initially triaged Green (Minor) under START.",
+     "difficulty": 1,
+     "bloom_level": "remember",
+     "edition_pin": "NREMT 2025 EMT Blueprint",
+     "citation_id": "emt-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:emt-q-010",
+    "sourceId": "emt-q-010",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "item_id": "emt-q-010",
+     "domain_id": "emt-dom-05",
+     "objective_id": "emt-obj-5.2",
+     "stem": "In START triage, a non-ambulatory patient with respiratory rate of 36/min is tagged which color?",
+     "options": [
+      "Green",
+      "Yellow",
+      "Red (Immediate)",
+      "Black"
+     ],
+     "correct_index": 2,
+     "rationale": "Under START (RPM: 30-2-Can Do), respirations >30/min immediately classify the patient as Red (Immediate) [UNVERIFIED].",
+     "difficulty": 3,
+     "bloom_level": "apply",
+     "edition_pin": "NREMT 2025 EMT Blueprint",
+     "citation_id": "emt-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:emt-q-011",
+    "sourceId": "emt-q-011",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "item_id": "emt-q-011",
+     "domain_id": "emt-dom-01",
+     "objective_id": "emt-obj-1.1",
+     "stem": "Which sign is part of the Cincinnati Prehospital Stroke Scale (CPSS)?",
+     "options": [
+      "Pupil size in bright light",
+      "Facial droop, arm drift, and abnormal speech",
+      "Capillary refill time",
+      "Abdominal tenderness"
+     ],
+     "correct_index": 1,
+     "rationale": "Any one abnormal finding among facial droop, arm drift, or slurred/inappropriate speech strongly indicates possible stroke; note Last Known Well time.",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "NREMT 2025 EMT Blueprint",
+     "citation_id": "emt-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:emt-q-012",
+    "sourceId": "emt-q-012",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "item_id": "emt-q-012",
+     "domain_id": "emt-dom-02",
+     "objective_id": "emt-obj-2.2",
+     "stem": "Why is Last Known Well (LKW) time critical in suspected acute stroke patients?",
+     "options": [
+      "Billing documentation only",
+      "Determines hospital eligibility for time-sensitive thrombolytic or thrombectomy interventions",
+      "Decides ambulance siren use",
+      "Determines oxygen flow rate"
+     ],
+     "correct_index": 1,
+     "rationale": "Accurate LKW timing guides definitive stroke center interventions.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "NREMT 2025 EMT Blueprint",
+     "citation_id": "emt-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:emt-q-013",
+    "sourceId": "emt-q-013",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "item_id": "emt-q-013",
+     "domain_id": "emt-dom-03",
+     "objective_id": "emt-obj-3.1",
+     "stem": "A 62-year-old complains of crushing substernal chest pain radiating to the left jaw, diaphoresis, and nausea. Which EMT medication is indicated if no allergy or active GI bleeding exists?",
+     "options": [
+      "Oral glucose",
+      "Chewable aspirin (162–324 mg per protocol)",
+      "Intranasal naloxone",
+      "Albuterol inhaler"
+     ],
+     "correct_index": 1,
+     "rationale": "Aspirin inhibits platelet aggregation in suspected acute coronary syndrome (ACS) [UNVERIFIED protocol dose].",
+     "difficulty": 2,
+     "bloom_level": "apply",
+     "edition_pin": "NREMT 2025 EMT Blueprint",
+     "citation_id": "emt-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:emt-q-014",
+    "sourceId": "emt-q-014",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "item_id": "emt-q-014",
+     "domain_id": "emt-dom-04",
+     "objective_id": "emt-obj-4.2",
+     "stem": "Before assisting a patient with their prescribed nitroglycerin tablet, what blood pressure and medication history checks are mandatory?",
+     "options": [
+      "Confirm systolic BP meets protocol minimum (typically ≥100 mmHg) and verify NO recent phosphodiesterase-5 inhibitor (ED medication) use",
+      "Only ask if they ate breakfast",
+      "Confirm heart rate is under 40",
+      "Give three tablets simultaneously"
+     ],
+     "correct_index": 0,
+     "rationale": "Nitroglycerin causes vasodilation; low BP or recent ED medications can precipitate fatal hypotension [UNVERIFIED].",
+     "difficulty": 3,
+     "bloom_level": "apply",
+     "edition_pin": "NREMT 2025 EMT Blueprint",
+     "citation_id": "emt-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:emt-q-015",
+    "sourceId": "emt-q-015",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "item_id": "emt-q-015",
+     "domain_id": "emt-dom-05",
+     "objective_id": "emt-obj-5.1",
+     "stem": "What is the correct depth and rate for adult high-quality CPR chest compressions per AHA/NREMT standards?",
+     "options": [
+      "1 inch deep at 60/min",
+      "At least 2 inches (5 cm) deep (not >2.4 in) at 100–120 compressions/min with full chest recoil",
+      "3.5 inches deep at 150/min",
+      "1.5 inches deep at 80/min"
+     ],
+     "correct_index": 1,
+     "rationale": "High-quality adult CPR requires 100–120/min, depth at least 2 inches, full recoil, and minimal interruptions [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "NREMT 2025 EMT Blueprint",
+     "citation_id": "emt-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:emt-q-016",
+    "sourceId": "emt-q-016",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "item_id": "emt-q-016",
+     "domain_id": "emt-dom-01",
+     "objective_id": "emt-obj-1.2",
+     "stem": "An AED advises 'Shock Advised.' What must the EMT verify immediately before pressing the shock button?",
+     "options": [
+      "Feel for a carotid pulse during shock",
+      "Ensure all rescuers and oxygen flow are visually and verbally clear of the patient",
+      "Remove the defibrillation pads",
+      "Turn off the AED"
+     ],
+     "correct_index": 1,
+     "rationale": "Clearing all contact prevents rescuer electrocution and oxygen-enriched arcing.",
+     "difficulty": 1,
+     "bloom_level": "apply",
+     "edition_pin": "NREMT 2025 EMT Blueprint",
+     "citation_id": "emt-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:emt-q-017",
+    "sourceId": "emt-q-017",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "item_id": "emt-q-017",
+     "domain_id": "emt-dom-02",
+     "objective_id": "emt-obj-2.1",
+     "stem": "Which skin signs characterize early compensated hypovolemic shock?",
+     "options": [
+      "Warm, dry, flushed skin",
+      "Pale, cool, clammy (diaphoretic) skin with tachycardia and delayed capillary refill",
+      "Hot, red skin with bradycardia",
+      "Normal warm pink extremities"
+     ],
+     "correct_index": 1,
+     "rationale": "Sympathetic vasoconstriction shunts blood to core organs, producing pale, cool, clammy skin and elevated heart rate before blood pressure drops.",
+     "difficulty": 3,
+     "bloom_level": "understand",
+     "edition_pin": "NREMT 2025 EMT Blueprint",
+     "citation_id": "emt-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:emt-q-018",
+    "sourceId": "emt-q-018",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "item_id": "emt-q-018",
+     "domain_id": "emt-dom-03",
+     "objective_id": "emt-obj-3.2",
+     "stem": "When is a pregnant patient in her third trimester positioned tilted onto her LEFT lateral side (or with manual uterine displacement to the left)?",
+     "options": [
+      "To improve digestion",
+      "To relieve supine hypotensive syndrome caused by the gravid uterus compressing the inferior vena cava",
+      "To slow labor contractions",
+      "Only during minor cuts"
+     ],
+     "correct_index": 1,
+     "rationale": "Left lateral tilt relieves IVC compression and restores venous return to the maternal heart.",
+     "difficulty": 3,
+     "bloom_level": "understand",
+     "edition_pin": "NREMT 2025 EMT Blueprint",
+     "citation_id": "emt-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:emt-q-019",
+    "sourceId": "emt-q-019",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "item_id": "emt-q-019",
+     "domain_id": "emt-dom-04",
+     "objective_id": "emt-obj-4.1",
+     "stem": "A conscious, alert adult with normal vitals refuses ambulance transport after a minor fender-bender. What must the EMT ensure for a valid refusal?",
+     "options": [
+      "Force the patient onto the stretcher",
+      "Confirm decision-making capacity (alert/oriented, no impairment), clearly explain potential risks including death, encourage seeking care, and obtain a witnessed refusal signature/documentation",
+      "Leave immediately without writing a chart",
+      "Tell the patient they are definitely completely fine"
+     ],
+     "correct_index": 1,
+     "rationale": "Legally defensible refusals require verified capacity, informed risk disclosure, and thorough documentation.",
+     "difficulty": 3,
+     "bloom_level": "apply",
+     "edition_pin": "NREMT 2025 EMT Blueprint",
+     "citation_id": "emt-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:emt-q-020",
+    "sourceId": "emt-q-020",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "item_id": "emt-q-020",
+     "domain_id": "emt-dom-05",
+     "objective_id": "emt-obj-5.2",
+     "stem": "Which finding in a febrile 2-year-old with stridor, drooling, and tripod positioning requires calm handling without inspecting the throat with a tongue depressor?",
+     "options": [
+      "Common cold",
+      "Suspected epiglottitis",
+      "Mild ear infection",
+      "Simple ankle sprain"
+     ],
+     "correct_index": 1,
+     "rationale": "Agitating or instrumenting the airway in suspected epiglottitis can trigger sudden complete laryngospasm and airway obstruction.",
+     "difficulty": 4,
+     "bloom_level": "analyze",
+     "edition_pin": "NREMT 2025 EMT Blueprint",
+     "citation_id": "emt-cit-04",
+     "quarantined": false
+    }
+   }
+  ],
+  "checks": [
+   {
+    "registryId": "orig:EMT-CHK-01",
+    "sourceId": "EMT-CHK-01",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/interactive_checks.json",
+    "item": {
+     "id": "EMT-CHK-01",
+     "title": "Scene Safety Priority Gate",
+     "domain": "Scene Size-Up and Safety",
+     "citation": "NREMT 2025 Domain 1; EMS Ed. Standards (2021)",
+     "prompt": "You arrive on Side A of a two-car collision. A power line is arcing across the hood of Car 1 while the driver waves weakly from inside. What is your immediate first action?",
+     "options": [
+      "Sprint to the passenger Side D door wearing leather gloves",
+      "Pull the ambulance closer to illuminate the car",
+      "Maintain a safe perimeter, keep bystanders back, and request the electric utility and fire department",
+      "Throw a dry cotton blanket over the power line"
+     ],
+     "correct_index": 2,
+     "feedback": "Never enter an energized scene. Maintain a safe perimeter (at least one span between utility poles), prevent bystanders from approaching, and wait for the utility company to confirm de-energization."
+    }
+   },
+   {
+    "registryId": "orig:EMT-CHK-02",
+    "sourceId": "EMT-CHK-02",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/interactive_checks.json",
+    "item": {
+     "id": "EMT-CHK-02",
+     "title": "Pediatric Shock Recognition",
+     "domain": "Primary Assessment",
+     "citation": "NREMT 2025 Domain 2; EMS Ed. Standards (2021)",
+     "prompt": "A 4-year-old with vomiting has rapid heart rate (150 bpm), mottled cool extremities, capillary refill of 4 seconds, and blood pressure of 88/58 mmHg. How should you interpret these findings?",
+     "options": [
+      "Normal reassuring child vitals — observe on scene",
+      "Compensated shock — treat perfusion aggressively and initiate rapid transport before sudden decompensation",
+      "Isolated anxiety from seeing the ambulance",
+      "Late irreversible cardiac arrest"
+     ],
+     "correct_index": 1,
+     "feedback": "Children compensate tightly with tachycardia and vasoconstriction to hold blood pressure near normal. Hypotension is a late, ominous sign — do not wait for BP to drop before initiating urgent care."
+    }
+   },
+   {
+    "registryId": "orig:EMT-CHK-03",
+    "sourceId": "EMT-CHK-03",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/interactive_checks.json",
+    "item": {
+     "id": "EMT-CHK-03",
+     "title": "Tourniquet Application Rule",
+     "domain": "Patient Treatment and Transport",
+     "citation": "NREMT 2025 Domain 4; EMS Ed. Standards (2021)",
+     "prompt": "Bright red blood spurts from a deep laceration midway down the right forearm. Direct pressure fails to control bleeding. Where and how do you apply a commercial tourniquet?",
+     "options": [
+      "Directly over the elbow joint",
+      "2–3 inches proximal to the wound, tightened until bleeding stops and distal pulse disappears, time logged",
+      "Distal to the wound near the wrist",
+      "Tightened for 5 minutes, then loosened every 10 minutes"
+     ],
+     "correct_index": 1,
+     "feedback": "Place tourniquets 2–3 inches proximal to the wound (never over a joint), tighten until bleeding stops, record exact time, leave visible, and never loosen in the field."
+    }
+   },
+   {
+    "registryId": "orig:EMT-CHK-04",
+    "sourceId": "EMT-CHK-04",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/interactive_checks.json",
+    "item": {
+     "id": "EMT-CHK-04",
+     "title": "Nitroglycerin Contraindication Check",
+     "domain": "Patient Treatment and Transport",
+     "citation": "NREMT 2025 Domain 4; National EMS Scope of Practice",
+     "prompt": "A 62-year-old man has crushing chest pain, BP 88/56 mmHg, HR 114, and took sildenafil 6 hours ago. Should you assist with his prescribed nitroglycerin?",
+     "options": [
+      "Yes — give two sprays immediately",
+      "Yes — chest pain overrides blood pressure",
+      "No — hold nitroglycerin due to BOTH hypotension (SBP < 100) and recent PDE-5 inhibitor use",
+      "Yes — give it with oral glucose"
+     ],
+     "correct_index": 2,
+     "feedback": "Both hypotension (SBP < 100 mmHg) and recent PDE-5 inhibitor use (sildenafil within 24 hr) are strict contraindications because nitroglycerin causes dangerous vasodilation and cardiovascular collapse."
+    }
+   },
+   {
+    "registryId": "orig:EMT-CHK-05",
+    "sourceId": "EMT-CHK-05",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/interactive_checks.json",
+    "item": {
+     "id": "EMT-CHK-05",
+     "title": "Oxygen Cylinder Runtime Calculation",
+     "domain": "Operations",
+     "citation": "NREMT 2025 Domain 5; EMS Ed. Standards (2021)",
+     "prompt": "A portable D-cylinder (constant 0.16) reads 1,200 psi and flows 10 L/min to a nonrebreather mask. Leaving a 200 psi safe residual, how many minutes of usable oxygen remain?",
+     "options": [
+      "8 minutes",
+      "16 minutes",
+      "24 minutes",
+      "32 minutes"
+     ],
+     "correct_index": 1,
+     "feedback": "Formula: (PSI − 200) × constant ÷ flow = (1,200 − 200) × 0.16 ÷ 10 = 160 ÷ 10 = 16 minutes."
+    }
+   },
+   {
+    "registryId": "s11a:emt-kc-01",
+    "sourceId": "emt-kc-01",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "check_id": "emt-kc-01",
+     "lesson_id": "emt-les-01",
+     "domain_id": "emt-dom-01",
+     "format": "single_select",
+     "prompt": "In an adult trauma patient with massive arterial bleeding from an amputated forearm, what is your FIRST patient-care intervention once scene safety and BSI are assured?",
+     "options": [
+      "Obtain a full SAMPLE history",
+      "Apply a commercial tourniquet proximal to the wound to stop exsanguination",
+      "Apply a nasal cannula at 2 L/min",
+      "Splint the opposite ankle"
+     ],
+     "correct_index": 1,
+     "rationale": "XABC prioritizes immediate control of life-threatening external hemorrhage before airway or secondary assessment.",
+     "difficulty": 2,
+     "citation_id": "emt-cit-01"
+    }
+   },
+   {
+    "registryId": "s11a:emt-kc-02",
+    "sourceId": "emt-kc-02",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "check_id": "emt-kc-02",
+     "lesson_id": "emt-les-01",
+     "domain_id": "emt-dom-02",
+     "format": "applied_field",
+     "prompt": "What is the correct oxygen flow rate setting for a non-rebreather mask with reservoir bag?",
+     "options": [
+      "1 to 4 L/min",
+      "4 to 6 L/min",
+      "10 to 15 L/min (pre-filling reservoir bag)",
+      "25 to 30 L/min"
+     ],
+     "correct_index": 2,
+     "rationale": "Non-rebreather masks require 10–15 L/min to keep the reservoir bag inflated and prevent CO2 rebreathing [UNVERIFIED].",
+     "difficulty": 2,
+     "citation_id": "emt-cit-02"
+    }
+   },
+   {
+    "registryId": "s11a:emt-kc-03",
+    "sourceId": "emt-kc-03",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "check_id": "emt-kc-03",
+     "lesson_id": "emt-les-01",
+     "domain_id": "emt-dom-03",
+     "format": "side_orientation",
+     "prompt": "At a two-story apartment emergency, your patient is found on the rear exterior porch. Which standard incident orientation designates that location?",
+     "options": [
+      "Side A (Front)",
+      "Side B (Left)",
+      "Side C (Back)",
+      "Side D (Right)"
+     ],
+     "correct_index": 2,
+     "rationale": "Side A = Front, Side B = Left, Side C = Back, Side D = Right.",
+     "difficulty": 1,
+     "citation_id": "emt-cit-03"
+    }
+   },
+   {
+    "registryId": "s11a:emt-kc-04",
+    "sourceId": "emt-kc-04",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "check_id": "emt-kc-04",
+     "lesson_id": "emt-les-01",
+     "domain_id": "emt-dom-04",
+     "format": "sequence_priority",
+     "prompt": "An unresponsive 28-year-old has pinpoint pupils, cyanosis, and 4 shallow breaths per minute. What is the immediate priority?",
+     "options": [
+      "Administer oral glucose",
+      "Open the airway and begin assisted BVM ventilations with high-flow oxygen while preparing intranasal naloxone per protocol",
+      "Place on a nasal cannula at 2 L/min",
+      "Obtain blood pressure first and wait"
+     ],
+     "correct_index": 1,
+     "rationale": "Respiratory arrest/hypoventilation kills first; immediate airway and BVM ventilation take precedence alongside naloxone reversal.",
+     "difficulty": 3,
+     "citation_id": "emt-cit-04"
+    }
+   },
+   {
+    "registryId": "s11a:emt-kc-05",
+    "sourceId": "emt-kc-05",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "check_id": "emt-kc-05",
+     "lesson_id": "emt-les-01",
+     "domain_id": "emt-dom-05",
+     "format": "boundary_check",
+     "prompt": "Which patient is eligible to receive oral glucose from an EMT?",
+     "options": [
+      "Unresponsive diabetic with blood glucose 32 mg/dL",
+      "Awake, alert diabetic with blood glucose 48 mg/dL who can swallow and protect their own airway",
+      "Patient actively seizing",
+      "Patient with suspected stroke and slurred speech unable to swallow"
+     ],
+     "correct_index": 1,
+     "rationale": "Oral glucose requires an intact gag reflex and ability to swallow safely to prevent aspiration.",
+     "difficulty": 2,
+     "citation_id": "emt-cit-01"
+    }
+   }
+  ],
+  "flashcards": [
+   {
+    "registryId": "orig:EMT-FC01",
+    "sourceId": "EMT-FC01",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC01",
+     "ref": "NREMT 2025",
+     "front": "Scene Size-Up & Safety exam weight",
+     "back": "15%–19%"
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC02",
+    "sourceId": "EMT-FC02",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC02",
+     "ref": "NREMT 2025",
+     "front": "Primary Assessment exam weight",
+     "back": "39%–43% (largest domain)"
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC03",
+    "sourceId": "EMT-FC03",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC03",
+     "ref": "NREMT 2025",
+     "front": "Secondary Assessment exam weight",
+     "back": "5%–9%"
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC04",
+    "sourceId": "EMT-FC04",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC04",
+     "ref": "NREMT 2025",
+     "front": "Patient Treatment & Transport exam weight",
+     "back": "20%–24%"
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC05",
+    "sourceId": "EMT-FC05",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC05",
+     "ref": "NREMT 2025",
+     "front": "Operations exam weight",
+     "back": "10%–14%"
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC06",
+    "sourceId": "EMT-FC06",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC06",
+     "ref": "NREMT 2025",
+     "front": "How pediatrics is tested on the EMT exam",
+     "back": "Integrated across all five domains (not a separate block)."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC07",
+    "sourceId": "EMT-FC07",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC07",
+     "ref": "Domain 1",
+     "front": "HazMat ambulance staging rule",
+     "back": "Upwind, uphill, and upstream at a safe distance."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC08",
+    "sourceId": "EMT-FC08",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC08",
+     "ref": "Domain 1",
+     "front": "Four START triage color tags",
+     "back": "Green (minor), Yellow (delayed), Red (immediate), Black (expectant/deceased)."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC09",
+    "sourceId": "EMT-FC09",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC09",
+     "ref": "Domain 1",
+     "front": "Significant adult fall height MOI",
+     "back": ">20 feet (or >3× patient height)."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC10",
+    "sourceId": "EMT-FC10",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC10",
+     "ref": "Domain 1",
+     "front": "Side A–D orientation",
+     "back": "Side A = Front, Side B = Left, Side C = Back, Side D = Right."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC11",
+    "sourceId": "EMT-FC11",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC11",
+     "ref": "Domain 2",
+     "front": "Pediatric Assessment Triangle (PAT) sides",
+     "back": "Appearance, Work of Breathing, Circulation to the Skin."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC12",
+    "sourceId": "EMT-FC12",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC12",
+     "ref": "Domain 2",
+     "front": "AVPU acronym",
+     "back": "Alert, Verbal, Painful, Unresponsive."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC13",
+    "sourceId": "EMT-FC13",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC13",
+     "ref": "Domain 2",
+     "front": "X-ABCDE leading 'X'",
+     "back": "Control exsanguinating external hemorrhage immediately."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC14",
+    "sourceId": "EMT-FC14",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC14",
+     "ref": "Domain 2",
+     "front": "Trauma airway maneuver",
+     "back": "Jaw-thrust (avoids cervical spine movement)."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC15",
+    "sourceId": "EMT-FC15",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC15",
+     "ref": "Domain 2",
+     "front": "Medical airway maneuver",
+     "back": "Head-tilt / chin-lift."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC16",
+    "sourceId": "EMT-FC16",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC16",
+     "ref": "Domain 2",
+     "front": "Adult max suctioning time",
+     "back": "15 seconds."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC17",
+    "sourceId": "EMT-FC17",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC17",
+     "ref": "Domain 2",
+     "front": "Child max suctioning time",
+     "back": "10 seconds."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC18",
+    "sourceId": "EMT-FC18",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC18",
+     "ref": "Domain 2",
+     "front": "Infant max suctioning time",
+     "back": "5 seconds."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC19",
+    "sourceId": "EMT-FC19",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC19",
+     "ref": "Domain 2",
+     "front": "Airway sound: Snoring",
+     "back": "Tongue blocking posterior pharynx."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC20",
+    "sourceId": "EMT-FC20",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC20",
+     "ref": "Domain 2",
+     "front": "Airway sound: Gurgling",
+     "back": "Liquid/blood/vomit in airway — suction immediately."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC21",
+    "sourceId": "EMT-FC21",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC21",
+     "ref": "Domain 2",
+     "front": "Airway sound: Stridor",
+     "back": "Upper-airway narrowing or swelling."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC22",
+    "sourceId": "EMT-FC22",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC22",
+     "ref": "Domain 2",
+     "front": "Normal adult resting respiratory rate",
+     "back": "12–20 breaths/min."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC23",
+    "sourceId": "EMT-FC23",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC23",
+     "ref": "Domain 2",
+     "front": "Normal adult resting pulse rate",
+     "back": "60–100 beats/min."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC24",
+    "sourceId": "EMT-FC24",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC24",
+     "ref": "Domain 2",
+     "front": "First pulse check site: unresponsive infant (<1 yr)",
+     "back": "Brachial pulse."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC25",
+    "sourceId": "EMT-FC25",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC25",
+     "ref": "Domain 2",
+     "front": "Adult CPR rate and depth",
+     "back": "100–120 compressions/min; 2–2.4 in. depth; full recoil."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC26",
+    "sourceId": "EMT-FC26",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC26",
+     "ref": "Domain 2",
+     "front": "Agonal gasps meaning",
+     "back": "NOT normal breathing — treat as cardiac arrest."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC27",
+    "sourceId": "EMT-FC27",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC27",
+     "ref": "Domain 2",
+     "front": "Critical time metric for suspected stroke",
+     "back": "Exact Last Known Well (LKW) time."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC28",
+    "sourceId": "EMT-FC28",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC28",
+     "ref": "Domain 2",
+     "front": "Typical acute SpO₂ target (non-COPD)",
+     "back": "94%–99%."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC29",
+    "sourceId": "EMT-FC29",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC29",
+     "ref": "Domain 2",
+     "front": "Pediatric shock warning rule",
+     "back": "Children compensate early; hypotension is a late, ominous sign."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC30",
+    "sourceId": "EMT-FC30",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC30",
+     "ref": "Domain 3",
+     "front": "OPQRST acronym",
+     "back": "Onset, Provocation/Palliation, Quality, Region/Radiation, Severity, Time."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC31",
+    "sourceId": "EMT-FC31",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC31",
+     "ref": "Domain 3",
+     "front": "SAMPLE acronym",
+     "back": "Signs/Symptoms, Allergies, Medications, Past history, Last oral intake, Events."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC32",
+    "sourceId": "EMT-FC32",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC32",
+     "ref": "Domain 3",
+     "front": "DCAP-BTLS acronym",
+     "back": "Deformities, Contusions, Abrasions, Punctures, Burns, Tenderness, Lacerations, Swelling."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC33",
+    "sourceId": "EMT-FC33",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC33",
+     "ref": "Domain 3",
+     "front": "Reassessment interval: UNSTABLE patient",
+     "back": "Every 5 minutes."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC34",
+    "sourceId": "EMT-FC34",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC34",
+     "ref": "Domain 3",
+     "front": "Reassessment interval: STABLE patient",
+     "back": "Every 15 minutes."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC35",
+    "sourceId": "EMT-FC35",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC35",
+     "ref": "Domain 4",
+     "front": "OPA sizing and key rule",
+     "back": "Corner of mouth to earlobe; ONLY for unresponsive patients without a gag reflex."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC36",
+    "sourceId": "EMT-FC36",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC36",
+     "ref": "Domain 4",
+     "front": "NPA sizing",
+     "back": "Tip of nose to earlobe (lubricated, bevel toward septum)."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC37",
+    "sourceId": "EMT-FC37",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC37",
+     "ref": "Domain 4",
+     "front": "Nasal cannula flow rate",
+     "back": "1–6 L/min (~24%–44% O₂)."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC38",
+    "sourceId": "EMT-FC38",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC38",
+     "ref": "Domain 4",
+     "front": "Nonrebreather mask flow rate",
+     "back": "10–15 L/min (pre-inflate reservoir bag)."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC39",
+    "sourceId": "EMT-FC39",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC39",
+     "ref": "Domain 4",
+     "front": "Adult rescue ventilation rate (with pulse)",
+     "back": "1 breath every 6 seconds (10/min)."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC40",
+    "sourceId": "EMT-FC40",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC40",
+     "ref": "Domain 4",
+     "front": "Pediatric rescue ventilation rate (with pulse)",
+     "back": "1 breath every 2–3 seconds (20–30/min)."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC41",
+    "sourceId": "EMT-FC41",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC41",
+     "ref": "Domain 4",
+     "front": "Tourniquet placement rule",
+     "back": "2–3 in. proximal to wound, never over joint, record time, never loosen."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC42",
+    "sourceId": "EMT-FC42",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC42",
+     "ref": "Domain 4",
+     "front": "Evisceration dressing",
+     "back": "Moist sterile dressing — never push organs back inside."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC43",
+    "sourceId": "EMT-FC43",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC43",
+     "ref": "Domain 4",
+     "front": "Aspirin dose (cardiac chest pain)",
+     "back": "162–324 mg PO chewed."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC44",
+    "sourceId": "EMT-FC44",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC44",
+     "ref": "Domain 4",
+     "front": "Nitroglycerin contraindications",
+     "back": "SBP < 100 mmHg or recent PDE-5 inhibitor use (24–48 hr)."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC45",
+    "sourceId": "EMT-FC45",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC45",
+     "ref": "Domain 4",
+     "front": "Oral glucose requirement",
+     "back": "Conscious with intact gag reflex able to swallow safely."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC46",
+    "sourceId": "EMT-FC46",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC46",
+     "ref": "Domain 4",
+     "front": "Epinephrine auto-injector site",
+     "back": "Anterolateral thigh (0.3 mg adult / 0.15 mg pediatric IM)."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC47",
+    "sourceId": "EMT-FC47",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC47",
+     "ref": "Domain 4",
+     "front": "Pregnancy supine hypotensive prevention",
+     "back": "Left lateral recumbent position."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC48",
+    "sourceId": "EMT-FC48",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC48",
+     "ref": "Domain 5",
+     "front": "Oxygen tank runtime formula & constants",
+     "back": "(PSI − 200) × constant ÷ L/min; D = 0.16, E = 0.28, M = 1.56."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC49",
+    "sourceId": "EMT-FC49",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC49",
+     "ref": "Domain 5",
+     "front": "Implied consent definition",
+     "back": "Unresponsive/incapacitated patient treated under reasonable-person emergency standard."
+    }
+   },
+   {
+    "registryId": "orig:EMT-FC50",
+    "sourceId": "EMT-FC50",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/flashcards_50.json",
+    "item": {
+     "id": "EMT-FC50",
+     "ref": "Domain 5",
+     "front": "Single-line paper PCR correction rule",
+     "back": "Draw one horizontal line, write correction, initial, and date — never erase or obliterate."
+    }
+   },
+   {
+    "registryId": "s11a:emt-fc-001",
+    "sourceId": "emt-fc-001",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "card_id": "emt-fc-001",
+     "domain_id": "emt-dom-01",
+     "front": "NREMT 2025 5 Domains",
+     "back": "1) Scene Size-Up/Safety, 2) Primary Assessment (~41%), 3) Secondary Assessment, 4) Patient Treatment/Transport, 5) Operations [UNVERIFIED].",
+     "field_cue": "Primary Assessment carries the largest exam weight.",
+     "difficulty": 2,
+     "citation_id": "emt-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:emt-fc-002",
+    "sourceId": "emt-fc-002",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "card_id": "emt-fc-002",
+     "domain_id": "emt-dom-02",
+     "front": "Nasal Cannula vs. NRB Flow",
+     "back": "Nasal cannula: 1–6 L/min; Non-rebreather mask: 10–15 L/min (inflate reservoir first) [UNVERIFIED].",
+     "field_cue": "Never run an NRB below 10 L/min.",
+     "difficulty": 1,
+     "citation_id": "emt-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   },
+   {
+    "registryId": "s11a:emt-fc-003",
+    "sourceId": "emt-fc-003",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "card_id": "emt-fc-003",
+     "domain_id": "emt-dom-03",
+     "front": "Adult BVM Rescue Rate",
+     "back": "1 breath every 5–6 seconds (10–12 breaths/min), just enough for visible chest rise [UNVERIFIED].",
+     "field_cue": "Pediatric rescue rate: 1 breath every 2–3 seconds (20–30/min).",
+     "difficulty": 2,
+     "citation_id": "emt-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:emt-fc-004",
+    "sourceId": "emt-fc-004",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "card_id": "emt-fc-004",
+     "domain_id": "emt-dom-04",
+     "front": "OPA vs. NPA Contraindications",
+     "back": "OPA: contraindicated with intact gag reflex. NPA: caution/avoid with suspected basilar skull fracture/severe facial trauma.",
+     "field_cue": "Measure OPA mouth-to-earlobe; NPA nostril-to-earlobe.",
+     "difficulty": 2,
+     "citation_id": "emt-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:emt-fc-005",
+    "sourceId": "emt-fc-005",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "card_id": "emt-fc-005",
+     "domain_id": "emt-dom-05",
+     "front": "Suction Time Limits",
+     "back": "Adult ≤15 sec, Child ≤10 sec, Infant ≤5 sec [UNVERIFIED].",
+     "field_cue": "Suction ONLY while withdrawing catheter.",
+     "difficulty": 2,
+     "citation_id": "emt-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:emt-fc-006",
+    "sourceId": "emt-fc-006",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "card_id": "emt-fc-006",
+     "domain_id": "emt-dom-01",
+     "front": "START Triage Thresholds",
+     "back": "RPM: Respirations >30 = Red; Perfusion cap refill >2s or no radial pulse = Red; Mental status can't follow commands = Red [UNVERIFIED].",
+     "field_cue": "30-2-Can Do.",
+     "difficulty": 3,
+     "citation_id": "emt-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:emt-fc-007",
+    "sourceId": "emt-fc-007",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "card_id": "emt-fc-007",
+     "domain_id": "emt-dom-02",
+     "front": "Epinephrine Auto-Injector",
+     "back": "Indicated for anaphylaxis; inject IM into anterolateral mid-thigh.",
+     "field_cue": "Check for multi-system airway or shock signs.",
+     "difficulty": 2,
+     "citation_id": "emt-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:emt-fc-008",
+    "sourceId": "emt-fc-008",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "card_id": "emt-fc-008",
+     "domain_id": "emt-dom-03",
+     "front": "Nitroglycerin Safety Checks",
+     "back": "Verify prescribed to patient, systolic BP meets protocol minimum, and NO recent ED/PDE-5 drug use [UNVERIFIED].",
+     "field_cue": "Reassess BP after every dose.",
+     "difficulty": 3,
+     "citation_id": "emt-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:emt-fc-009",
+    "sourceId": "emt-fc-009",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "card_id": "emt-fc-009",
+     "domain_id": "emt-dom-04",
+     "front": "Oral Glucose Criteria",
+     "back": "Known/confirmed hypoglycemia + patient is awake, alert, and able to swallow/protect airway.",
+     "field_cue": "Never place in an unresponsive mouth.",
+     "difficulty": 2,
+     "citation_id": "emt-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:emt-fc-010",
+    "sourceId": "emt-fc-010",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "card_id": "emt-fc-010",
+     "domain_id": "emt-dom-05",
+     "front": "Supine Hypotensive Syndrome",
+     "back": "Third-trimester uterus compresses inferior vena cava when supine; treat with left lateral tilt or left uterine displacement.",
+     "field_cue": "Always check position in late pregnancy.",
+     "difficulty": 2,
+     "citation_id": "emt-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:emt-fc-011",
+    "sourceId": "emt-fc-011",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "card_id": "emt-fc-011",
+     "domain_id": "emt-dom-01",
+     "front": "Tension Pneumothorax Triad",
+     "back": "Progressive dyspnea, absent unilateral breath sounds, and hypotension/obstructive shock (plus late JVD).",
+     "field_cue": "Burp vented chest seal if applied to open chest wound.",
+     "difficulty": 3,
+     "citation_id": "emt-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:emt-fc-012",
+    "sourceId": "emt-fc-012",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "card_id": "emt-fc-012",
+     "domain_id": "emt-dom-02",
+     "front": "Cincinnati Stroke Scale",
+     "back": "Facial droop, arm drift, abnormal speech — plus document exact Last Known Well time.",
+     "field_cue": "Also check blood glucose to rule out stroke mimic.",
+     "difficulty": 2,
+     "citation_id": "emt-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:emt-fc-013",
+    "sourceId": "emt-fc-013",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "card_id": "emt-fc-013",
+     "domain_id": "emt-dom-03",
+     "front": "Reassessment Intervals",
+     "back": "Unstable patient: every 5 minutes. Stable patient: every 15 minutes [UNVERIFIED].",
+     "field_cue": "Repeat primary survey, vitals, and intervention checks.",
+     "difficulty": 1,
+     "citation_id": "emt-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   },
+   {
+    "registryId": "s11a:emt-fc-014",
+    "sourceId": "emt-fc-014",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "card_id": "emt-fc-014",
+     "domain_id": "emt-dom-04",
+     "front": "Compensated vs. Decompensated Shock",
+     "back": "Compensated: normal BP with tachycardia and cool/pale/clammy skin. Decompensated: falling systolic BP.",
+     "field_cue": "Never wait for hypotension to treat shock.",
+     "difficulty": 3,
+     "citation_id": "emt-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:emt-fc-015",
+    "sourceId": "emt-fc-015",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "card_id": "emt-fc-015",
+     "domain_id": "emt-dom-05",
+     "front": "Valid Patient Refusal",
+     "back": "Verify capacity (A&O, unimpaired), disclose specific risks of refusing care, offer return/alternate care, document thoroughly.",
+     "field_cue": "Never diagnose 'nothing is wrong.'",
+     "difficulty": 2,
+     "citation_id": "emt-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   }
+  ],
+  "scenarios": [
+   {
+    "registryId": "orig:EMT-SC01",
+    "sourceId": "EMT-SC01",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/scenarios_10.json",
+    "item": {
+     "id": "EMT-SC01",
+     "title": "Two-Vehicle Intersection Crash with Hidden Infant",
+     "domains": [
+      "Scene Size-Up & Safety",
+      "Primary Assessment"
+     ],
+     "side_context": "Side A front bumper damage on Sedan; Side C bushes conceal an ejected child safety seat.",
+     "situation": "You respond to a high-speed T-bone crash. The responsive driver on Side A yells she is fine, while a bystander points vaguely toward Side C.",
+     "expected_actions": [
+      "Don high-visibility vest/gloves; verify roadway hazard control and no leaking fuel or downed wires.",
+      "Scan Sides A through D immediately — locate the second patient on Side C and request a second unit early.",
+      "Apply PAT to the infant on Side C and run X-ABCDE primary assessments on both patients.",
+      "Initiate rapid transport based on high-energy MOI and pediatric findings."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:EMT-SC02",
+    "sourceId": "EMT-SC02",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/scenarios_10.json",
+    "item": {
+     "id": "EMT-SC02",
+     "title": "Unresponsive Adult — Opioid Overdose vs. Cardiac Arrest",
+     "domains": [
+      "Primary Assessment",
+      "Patient Treatment & Transport"
+     ],
+     "side_context": "Side A apartment bedroom; drug paraphernalia visible on nightstand.",
+     "situation": "A 29-year-old man is unresponsive with slow snoring respirations at 4/min, cyanotic lips, and a palpable weak carotid pulse at 52 bpm.",
+     "expected_actions": [
+      "Check scene safety (sharps hazard) and don gloves.",
+      "Open airway (head-tilt/chin-lift), size and insert OPA if no gag reflex, and ventilate immediately via BVM at 1 breath every 6 seconds with O₂.",
+      "Administer naloxone (IN/IM) per protocol after establishing oxygenation/ventilation.",
+      "Reassess every 5 minutes and watch for sudden agitation or vomiting upon awakening."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:EMT-SC03",
+    "sourceId": "EMT-SC03",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/scenarios_10.json",
+    "item": {
+     "id": "EMT-SC03",
+     "title": "Severe Extremity Hemorrhage at Construction Site",
+     "domains": [
+      "Primary Assessment",
+      "Patient Treatment & Transport"
+     ],
+     "side_context": "Side B open scaffold work zone; active circular saw shut off.",
+     "situation": "A worker suffered a deep thigh laceration pulsing bright red blood through soaked rags. He is pale, anxious, and diaphoretic.",
+     "expected_actions": [
+      "Verify saw is de-energized and overhead hazards cleared.",
+      "Apply direct pressure immediately, escalating directly to a tourniquet 2–3 inches proximal to the wound on the thigh.",
+      "Tighten until bleeding ceases completely, record exact application time visibly on forehead/tape, never loosen.",
+      "Keep warm, place supine, administer O₂ per SpO₂, and initiate rapid trauma center transport."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:EMT-SC04",
+    "sourceId": "EMT-SC04",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/scenarios_10.json",
+    "item": {
+     "id": "EMT-SC04",
+     "title": "Anaphylaxis Following Restaurant Meal",
+     "domains": [
+      "Primary Assessment",
+      "Patient Treatment & Transport"
+     ],
+     "side_context": "Side A crowded dining room; patient seated upright clutching throat.",
+     "situation": "A 19-year-old develops widespread hives, swollen lips, audible wheezing, and dizziness 10 minutes after eating peanuts. BP is 86/52 mmHg.",
+     "expected_actions": [
+      "Recognize multi-system anaphylaxis with shock.",
+      "Administer epinephrine auto-injector (0.3 mg IM) into the anterolateral thigh per protocol.",
+      "Provide high-flow O₂ via NRB (10–15 L/min) or BVM if breathing becomes inadequate.",
+      "Initiate rapid transport, prepare to reassess every 5 minutes, and request ALS intercept if available."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:EMT-SC05",
+    "sourceId": "EMT-SC05",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/scenarios_10.json",
+    "item": {
+     "id": "EMT-SC05",
+     "title": "Suspected Acute Stroke with Exact LKW",
+     "domains": [
+      "Primary Assessment",
+      "Secondary Assessment"
+     ],
+     "side_context": "Side A living room; spouse states symptoms started 25 minutes ago while eating.",
+     "situation": "A 68-year-old woman shows right-sided facial droop, right arm drift, and slurred speech.",
+     "expected_actions": [
+      "Establish and document exact Last Known Well (LKW) time (25 minutes prior).",
+      "Check blood glucose immediately to rule out hypoglycemia mimic.",
+      "Maintain airway, protect paralyzed extremity, and confirm oxygen saturation target (94%–99%).",
+      "Rapid transport with pre-notification to a stroke-capable receiving center."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:EMT-SC06",
+    "sourceId": "EMT-SC06",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/scenarios_10.json",
+    "item": {
+     "id": "EMT-SC06",
+     "title": "Chest Pain Patient with Contraindicated Nitroglycerin",
+     "domains": [
+      "Secondary Assessment",
+      "Patient Treatment & Transport"
+     ],
+     "side_context": "Side A porch chair; patient clutching center of chest.",
+     "situation": "A 64-year-old man complains of 8/10 crushing chest pain radiating to his jaw. BP 94/60 mmHg, HR 108, SpO₂ 95%, no bleeding history, took sildenafil 8 hours ago.",
+     "expected_actions": [
+      "Complete OPQRST and SAMPLE history; keep patient calm and seated comfortably.",
+      "Administer 162–324 mg chewable aspirin PO after ruling out allergy/bleeding.",
+      "HOLD nitroglycerin strictly due to BOTH SBP < 100 mmHg and recent PDE-5 inhibitor use.",
+      "Monitor vitals every 5 minutes and transport rapidly to a cardiac-capable center."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:EMT-SC07",
+    "sourceId": "EMT-SC07",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/scenarios_10.json",
+    "item": {
+     "id": "EMT-SC07",
+     "title": "Imminent Field Childbirth",
+     "domains": [
+      "Patient Treatment & Transport"
+     ],
+     "side_context": "Side A bedroom; mother lying supine complaining of strong urge to push.",
+     "situation": "A 30-year-old G3P2 has contractions every 90 seconds with visible crowning at the vaginal opening.",
+     "expected_actions": [
+      "Prepare clean delivery kit on scene — do NOT attempt rapid move during crowning.",
+      "Support the infant's head gently without pulling; check for nuchal cord.",
+      "Dry, warm, stimulate newborn immediately; suction mouth then nose only if obstructed.",
+      "Record exact birth time, clamp cord after pulsation slows, never pull on placenta, keep mother warm."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:EMT-SC08",
+    "sourceId": "EMT-SC08",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/scenarios_10.json",
+    "item": {
+     "id": "EMT-SC08",
+     "title": "Pediatric Compensated Shock from Dehydration",
+     "domains": [
+      "Primary Assessment",
+      "Secondary Assessment"
+     ],
+     "side_context": "Side A daycare classroom; toddler lying lethargic on mat.",
+     "situation": "A 3-year-old has had severe diarrhea for 2 days. Appearance is sluggish, skin mottled, HR 156, RR 34, cap refill 4 sec, BP 84/54 mmHg.",
+     "expected_actions": [
+      "Apply PAT: abnormal Appearance and Circulation to Skin indicate high acuity.",
+      "Recognize compensated shock despite near-normal BP.",
+      "Keep child warm, support airway/breathing, provide O₂ as indicated.",
+      "Initiate rapid transport to a pediatric-capable hospital and reassess every 5 minutes."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:EMT-SC09",
+    "sourceId": "EMT-SC09",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/scenarios_10.json",
+    "item": {
+     "id": "EMT-SC09",
+     "title": "Warehouse Multi-Patient Carbon Monoxide Exposure",
+     "domains": [
+      "Scene Size-Up & Safety",
+      "Operations"
+     ],
+     "side_context": "Side D loading bay closed; four workers report headache and nausea near propane forklift.",
+     "situation": "Four warehouse staff feel dizzy inside a poorly ventilated bay. Your CO detector alarms at entry.",
+     "expected_actions": [
+      "Exit immediately, stage upwind, and do NOT enter without proper respiratory protection/ventilation.",
+      "Request fire department hazmat/ventilation and additional transport units.",
+      "Triage all four workers outside in fresh air (Green/Yellow/Red based on mental status/breathing).",
+      "Provide high-flow O₂ via NRB to symptomatic patients and document exact exposure details."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:EMT-SC10",
+    "sourceId": "EMT-SC10",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "emt",
+    "namespace": "orig",
+    "sourceFile": "recovered/emt/original/scenarios_10.json",
+    "item": {
+     "id": "EMT-SC10",
+     "title": "Competent Adult AMA Refusal After Minor Fall",
+     "domains": [
+      "Operations"
+     ],
+     "side_context": "Side A driveway; alert homeowner seated upright on porch steps.",
+     "situation": "A 45-year-old alert, oriented man slipped on wet leaves, skinned his knee, denies head strike or anticoagulants, has normal vitals, and refuses transport.",
+     "expected_actions": [
+      "Verify decision-making capacity (A&Ox4, sober, no head trauma, understands consequences).",
+      "Explain specific risks of refusal clearly — including delayed symptoms or worsening injury.",
+      "Offer alternatives (follow-up with primary physician, call 911 immediately if symptoms change).",
+      "Document vitals, pertinent negatives, verbatim refusal quote, and obtain signed AMA + witness."
+     ]
+    }
+   },
+   {
+    "registryId": "s11a:emt-sc-01",
+    "sourceId": "emt-sc-01",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "scenario_id": "emt-sc-01",
+     "domain_id": "emt-dom-01",
+     "title": "Severe Arterial Extremity Bleeding in Workshop",
+     "setting": "Woodworking shop, 44-year-old worker struck thigh with circular saw",
+     "side_layout": {
+      "side_a_front": "Shop main entrance",
+      "side_b_left": "Saw table with pooled bright-red blood",
+      "side_c_back": "Rear lumber bay",
+      "side_d_right": "First-aid wall cabinet"
+     },
+     "situation_brief": "Scene is safe (saw unplugged). On Side B, the patient is pale, anxious, and spurting bright-red blood from a deep right thigh laceration; direct pressure with a shop rag is soaked through.",
+     "decision_prompt": "What is the immediate XABC treatment sequence?",
+     "options": [
+      "Remove the rag slowly and check blood pressure first",
+      "Apply a commercial tourniquet 2–3 inches proximal to the wound (avoiding joint), tighten until bleeding stops, record time, administer high-flow oxygen, keep warm, and initiate rapid transport",
+      "Apply a cold pack and elevate the leg only",
+      "Wait 15 minutes to see if clotting starts"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Uncontrolled femoral arterial hemorrhage causes fatal exsanguination within minutes.",
+     "debrief_rationale": "Direct tourniquet application halts life-threatening extremity hemorrhage immediately, followed by shock management and rapid trauma transport.",
+     "difficulty": 3,
+     "citation_id": "emt-cit-01"
+    }
+   },
+   {
+    "registryId": "s11a:emt-sc-02",
+    "sourceId": "emt-sc-02",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "scenario_id": "emt-sc-02",
+     "domain_id": "emt-dom-02",
+     "title": "Anaphylaxis at Community Picnic",
+     "setting": "Outdoor park pavilion, 19-year-old stung by yellow jacket 8 minutes ago",
+     "side_layout": {
+      "side_a_front": "Park driveway access for ambulance",
+      "side_b_left": "Picnic tables",
+      "side_c_back": "Restroom block",
+      "side_d_right": "Playfield"
+     },
+     "situation_brief": "The patient has widespread hives, swollen lips, audible inspiratory stridor, SpO2 88%, HR 132, and BP 82/50. They carry an unexpired prescribed epinephrine auto-injector.",
+     "decision_prompt": "What is the highest-priority EMT intervention?",
+     "options": [
+      "Have the patient walk to the Side A ambulance slowly",
+      "Administer IM epinephrine into the anterolateral thigh immediately per protocol, apply high-flow oxygen via NRB, position supine/comfort for airway, and transport emergently",
+      "Give oral antihistamine tablets only",
+      "Place on a 2 L/min nasal cannula and observe for 20 minutes"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Inspiratory stridor plus hypotension indicates rapidly progressing anaphylactic airway closure and distributive shock.",
+     "debrief_rationale": "Immediate IM epinephrine reverses bronchoconstriction, laryngeal edema, and vasodilation; never delay for oral medications.",
+     "difficulty": 3,
+     "citation_id": "emt-cit-02"
+    }
+   },
+   {
+    "registryId": "s11a:emt-sc-03",
+    "sourceId": "emt-sc-03",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "scenario_id": "emt-sc-03",
+     "domain_id": "emt-dom-03",
+     "title": "Sucking Chest Wound Developing Tension Signs",
+     "setting": "Alleyway behind commercial building (Side C), 31-year-old with single stab wound to right anterior chest",
+     "side_layout": {
+      "side_a_front": "Street staging area cleared by law enforcement",
+      "side_b_left": "Brick wall",
+      "side_c_back": "Alley patient location",
+      "side_d_right": "Loading ramp"
+     },
+     "situation_brief": "Law enforcement declares the scene secure. You place a vented chest seal over the bubbling right chest wound. Five minutes later during rapid loading, the patient becomes severely dyspneic, SpO2 drops to 82%, and right breath sounds disappear.",
+     "decision_prompt": "What immediate EMT reassessment action should you perform?",
+     "options": [
+      "Tape down all four edges more tightly",
+      "Temporarily lift/burp the edge of the occlusive chest seal to release trapped air, reassess breathing/SpO2, support ventilation as needed, and expedite transport",
+      "Remove the dressing permanently and pack the chest cavity with gauze",
+      "Administer nitroglycerin"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "A clotted or blocked seal can convert an open pneumothorax into a lethal tension pneumothorax.",
+     "debrief_rationale": "Burping the occlusive dressing allows trapped pleural pressure to vent while expediting trauma center transport.",
+     "difficulty": 4,
+     "citation_id": "emt-cit-03"
+    }
+   },
+   {
+    "registryId": "s11a:emt-sc-04",
+    "sourceId": "emt-sc-04",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "emt",
+    "namespace": "s11a",
+    "sourceFile": "recovered/emt/session11-unified/06_emt.json",
+    "item": {
+     "scenario_id": "emt-sc-04",
+     "domain_id": "emt-dom-04",
+     "title": "Acute Stroke Mimic Check in Diaphoretic Elderly Patient",
+     "setting": "Single-family residence living room (Side A)",
+     "side_layout": {
+      "side_a_front": "Front porch entry",
+      "side_b_left": "Living room couch",
+      "side_c_back": "Kitchen table with insulin vials",
+      "side_d_right": "Hallway bedroom"
+     },
+     "situation_brief": "A 71-year-old displays slurred speech, confusion, right-sided weakness, and profuse sweating. Family spotted insulin syringes on Side C. Patient is awake enough to follow simple commands and swallow safely.",
+     "decision_prompt": "What diagnostic check must occur BEFORE assuming pure ischemic stroke?",
+     "options": [
+      "Skip glucose check and transport silently",
+      "Obtain a capillary blood glucose measurement immediately to rule out severe hypoglycemia as a reversible stroke mimic",
+      "Administer aspirin immediately",
+      "Place patient flat on the floor without assessment"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Severe hypoglycemia closely mimics acute stroke and causes rapid permanent brain injury if unrecognized.",
+     "debrief_rationale": "Checking blood glucose is mandatory on all altered mental status and focal neurological deficit calls.",
+     "difficulty": 3,
+     "citation_id": "emt-cit-04"
+    }
+   },
+   {
+    "registryId": "supp:EMT-SCEN-01",
+    "sourceId": "EMT-SCEN-01",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "emt",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/emt/realistic_clinical_scenarios_s1x.json",
+    "item": {
+     "scenario_id": "EMT-SCEN-01",
+     "title": "Industrial Saw Limb Avulsion — XABCDE Tourniquet & Compensated Shock",
+     "module_refs": [
+      "emt-M1",
+      "emt-M2",
+      "emt-M4"
+     ],
+     "critical_checkpoints": [
+      "Apply Standard Precautions and verify saw power is locked out before patient contact.",
+      "Prioritize X (Exsanguinating Hemorrhage): apply commercial tourniquet proximal to arterial leg bleed until bleeding stops and record exact time.",
+      "Recognize tachycardia (124 bpm), cool/pale/clammy skin, and normal BP (114/76) as COMPENSATED shock — initiate high-flow O2 if hypoxic, preserve body heat, and execute Load-and-Go transport with 5-minute vital reassessment."
+     ],
+     "citations": [
+      {
+       "authority": "NREMT",
+       "document": "NREMT 2025 5-Domain Blueprint",
+       "section_ref": "Primary/Secondary Assessment & Trauma [UNVERIFIED]",
+       "verification_status": "UNVERIFIED"
+      }
+     ]
+    }
+   },
+   {
+    "registryId": "supp:EMT-SCEN-02",
+    "sourceId": "EMT-SCEN-02",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "emt",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/emt/realistic_clinical_scenarios_s1x.json",
+    "item": {
+     "scenario_id": "EMT-SCEN-02",
+     "title": "Restaurant Peanut Anaphylaxis vs. Chest Pain Nitroglycerin Check",
+     "module_refs": [
+      "emt-M2",
+      "emt-M3"
+     ],
+     "critical_checkpoints": [
+      "Patient A (Anaphylaxis): Systemic hives, stridor, wheezing, BP 84/52 -> administer EMT-scope Epinephrine Auto-Injector IM lateral mid-thigh immediately, high-flow O2, rapid transport.",
+      "Patient B (Chest Pain): Substernal crushing pressure, BP 92/60 and took sildenafil 6 hours ago -> withhold Nitroglycerin (hypotension + PDE-5 contraindication!), administer Aspirin 324 mg chewed per protocol if no contraindications."
+     ],
+     "citations": [
+      {
+       "authority": "NREMT",
+       "document": "NREMT 2025 5-Domain Blueprint",
+       "section_ref": "Medical/Cardiology/Pharmacology EMT-Basic Scope [UNVERIFIED]",
+       "verification_status": "UNVERIFIED"
+      }
+     ]
+    }
+   },
+   {
+    "registryId": "supp:EMT-SCEN-03",
+    "sourceId": "EMT-SCEN-03",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "emt",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/emt/realistic_clinical_scenarios_s1x.json",
+    "item": {
+     "scenario_id": "EMT-SCEN-03",
+     "title": "Multi-Vehicle Highway Collision — Jaw-Thrust, START Triage & Vented Chest Seal",
+     "module_refs": [
+      "emt-M1",
+      "emt-M3",
+      "emt-M4"
+     ],
+     "critical_checkpoints": [
+      "Use Jaw-Thrust with neutral cervical stabilization (not head-tilt/chin-lift) on unresponsive trauma patient; suction gurgling blood before BVM ventilation.",
+      "Seal open sucking chest wound immediately with a vented occlusive dressing and monitor for tension pneumothorax.",
+      "Apply START triage accurately: walking patients = Green; RR >30 or radial pulse absent / altered mentation = Red (Immediate)."
+     ],
+     "citations": [
+      {
+       "authority": "NREMT",
+       "document": "NREMT 2025 5-Domain Blueprint",
+       "section_ref": "Airway, Trauma & EMS Operations [UNVERIFIED]",
+       "verification_status": "UNVERIFIED"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

@@ -73,7 +73,7 @@ export const LESSONS_META = {
   ageGroup: "Ages 4–8, with a grown-up nearby (the Lesson 5 speaking script is for ages 6+)",
   version: "1.0 (Oct 26, 2026)",
   reviewStatus:
-    "Narration scripts passed Eric's line-by-line accuracy review. No audio produced — lessons are read along on screen, or aloud by your device's voice.",
+    "Narration scripts passed Eric's line-by-line accuracy review (Gate Block G, ruled complete Oct 24, 2026). No audio produced — lessons are read along on screen, or aloud by your device's voice.",
 };
 
 const V = "1.0 (Oct 26, 2026)";

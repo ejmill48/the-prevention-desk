@@ -52,6 +52,7 @@ function parseCss(text) {
     }
   }
   // rule pass: walk blocks, tracking @media context one level
+  let i = 0; const n = noComments.length;
   function readBlock(s, media) {
     let j = 0;
     while (j < s.length) {

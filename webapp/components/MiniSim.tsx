@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 import type { GradeResult, PublicQuestion } from "@/lib/types";
-import { ReviewDoors, whyLineOf } from "@/components/ReviewCarousel";
 
 /**
  * The Timed Run taste (TASTE F-1 / SALES-01): 10 of the Sim's 50 FI-II
@@ -14,15 +13,6 @@ import { ReviewDoors, whyLineOf } from "@/components/ReviewCarousel";
  * record — the full Sim's resume/deadline machinery stays PLUS-only.
  * Answers are single-pick (the taste subset's items are single-answer;
  * the server grader enforces each item's own type regardless).
- *
- * THE RESULTS FORM (CD's Review Carousel addendum, Nov 12, 2026):
- * the result face is the summary head (the Tool Roll read + the
- * domain bars) + the review in the carousel species — the misses
- * paged one per card behind their door, the whole run paged the
- * same way behind its own door; each card carries one line of
- * why (a faithful extraction of the item's explanation) and the
- * source check — the full explanation byte-whole + its citation
- * — rides the card's own expander, never the card face.
  */
 export default function MiniSim({ questions }: { questions: PublicQuestion[] }) {
   const [started, setStarted] = useState(false);
@@ -119,14 +109,12 @@ export default function MiniSim({ questions }: { questions: PublicQuestion[] }) 
           </p>
         </div>
         <h4 className="review-h">Review</h4>
-        <ReviewDoors
-          items={result.review}
-          isMissed={(r) => !r.correct}
-          renderCard={(r, i) => {
+        <ol className="review-list">
+          {result.review.map((r, i) => {
             const q = byId.get(r.questionId);
             if (!q) return null;
             return (
-              <div key={r.questionId} className={r.correct ? "rev right" : "rev wrong"}>
+              <li key={r.questionId} className={r.correct ? "rev right" : "rev wrong"}>
                 <p className="rev-stem">
                   {i + 1}. {q.stem}
                 </p>
@@ -135,17 +123,12 @@ export default function MiniSim({ questions }: { questions: PublicQuestion[] }) 
                     ? `✓ Correct — ${q.options[r.correctIndex]}`
                     : `✗ You picked ${r.chosen !== null && r.chosen !== undefined ? q.options[r.chosen] : "(no answer)"} · Correct: ${q.options[r.correctIndex]}`}
                 </p>
-                <p className="rev-why">{whyLineOf(r.explanation)}</p>
-              </div>
+                <p className="rev-why">{r.explanation}</p>
+                {r.citation && <p className="cite">Reference: {r.citation}</p>}
+              </li>
             );
-          }}
-          renderSource={(r) => (
-            <>
-              <p className="rev-why">{r.explanation}</p>
-              {r.citation && <p className="cite">Reference: {r.citation}</p>}
-            </>
-          )}
-        />
+          })}
+        </ol>
       </div>
     );
   }

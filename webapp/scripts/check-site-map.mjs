@@ -202,7 +202,6 @@ const EXCLUDED_EXACT = new Map([
   ["/account-deleted", "E-FLOW post-deletion landing"],
   ["/auth/confirm", "E-FLOW email-link confirmation landing"],
   ["/reset-password", "E-FLOW email-link reset landing (flow door listed: forgot-password)"],
-  ["/teen-manage", "E-FLOW email-token manage landing — teen accounts; the link is the credential, no parent account (account opens at /signup; the notice emails carry the door)"],
 ]);
 
 // R3b enumeration — the Hiring Road's stage rooms (slugs of record:
@@ -274,6 +273,7 @@ const unitSet = new Set(units);
 const disposition = new Map(); // unit -> "RULE detail" | "EXCLUDED class" | null
 function cover(unit) {
   if (disposition.has(unit)) return disposition.get(unit);
+  let result = null;
   const finish = (v) => {
     disposition.set(unit, v);
     return v;

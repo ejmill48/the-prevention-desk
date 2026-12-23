@@ -19,7 +19,7 @@ import {
  *       holder does NOT open it: that role's read in this tab is
  *       the instructor activation list in Records (Charter §2.1),
  *       and Field Mode is a content section outside it;
- *   (2) the individual Training Division membership (toa.membership
+ *   (2) the individual PLUS / Membership carry (toa.membership,
  *       — the priced SKU wired by the Commerce Wiring Batch, Oct 28,
  *       2026, successor to the retired PLUS add-on seam); or
  *   (3) the Q-A2 carry (toa.fieldModeCarry — an ACTIVE entitlement
@@ -62,7 +62,7 @@ export function FieldModeSectionClosed({ load }: { load: FieldModeSectionLoad })
     return (
       <div className="locknote">
         🔒 Field Mode lives in the Training Division tab — it is a granted section, and
-        it reads an officer grant, your Training Division membership, or a carried Field Mode grant
+        it reads an officer grant, a PLUS / Membership carry, or a carried Field Mode grant
         under your account, not just your account.{" "}
         <Link className="btn" href="/login">
           Log in
@@ -86,9 +86,9 @@ export function FieldModeSectionClosed({ load }: { load: FieldModeSectionLoad })
       reaches it on their officer grant — granted by the Desk when a department&apos;s
       seats are provisioned, and department access opens when the department release
       test reads complete — an individual firefighter reaches the tab through the{" "}
-      <strong>Training Division membership</strong>, the individual path, standing in
-      build: the membership contains PLUS itself, and it is not yet open (there is
-      nothing to buy yet, and PLUS alone does not include it) — and an existing Field
+      <strong>PLUS or the Membership</strong>, the individual path: a PLUS term or
+      the Membership carries the tab on its own dates, and their prices stand on the
+      pricing page — and an existing Field
       Mode holder reaches this section on an <strong>active issued Field Mode
       grant</strong>, carried into the section under the seat&apos;s ruling.
       {instructorOnly ? (
@@ -118,7 +118,7 @@ export function FieldModeAccessLine({ load }: { load: FieldModeSectionLoad }) {
     );
   }
   if (load.toa.membership) {
-    holding.push("the Training Division membership — the individual path into this tab");
+    holding.push("PLUS / Membership carry — the individual path into this tab");
   }
   if (load.toa.fieldModeCarry) {
     holding.push(

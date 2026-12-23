@@ -38,7 +38,7 @@ export const metadata: Metadata = {
  *     TIC-monitoring reference, below).
  * (b) ENTITLEMENT PATH: this face rides the tab's own access law
  *     (trainingOfficerAccess — a department officer grant OR the
- *     Training Division membership), exactly as the department
+ *     individual PLUS / Membership carry), exactly as the department
  *     section's other faces do. No new entitlement is minted, no
  *     new predicate is written, and nothing is priced or sold
  *     here (the packet proposes no price and no SKU; pricing is
@@ -160,7 +160,7 @@ async function EssGate() {
         <Breadcrumb />
         <div className="locknote">
           🔒 Training Division is a granted surface — it reads a department officer grant or
-          your Training Division membership, not just your account.
+          a PLUS / Membership carry, not just your account.
           <br />
           <Link className="btn" href="/login" style={{ marginTop: 12 }}>
             Log in
@@ -178,10 +178,10 @@ async function EssGate() {
           <strong>ESS Batteries — Department Table Training</strong> — the facilitated
           department tabletop on battery incidents, homed in Training Division&apos;s
           department section. It opens the way the tab opens: on a department&apos;s
-          officer grant, or on the individual Training Division membership. Neither stands
+          officer grant, or on an individual PLUS / Membership carry. Neither stands
           for your account today, so this face does not open here. Department access itself
           stands under its readiness hold — departments are not sold until the readiness
-          release test completes on evidence — and the membership is not yet open. The
+          release test completes on evidence. The
           training is still completing — its authored content is in authoring behind
           Eric&apos;s accuracy pass.
           <br />
@@ -288,7 +288,7 @@ function EssFace({ membershipOnly }: { membershipOnly: boolean }) {
         </p>
         <p style={{ maxWidth: 680, color: "var(--slate)" }} data-testid="to-ess-access-line">
           {membershipOnly
-            ? "You read this face on your Training Division membership — the individual path into this tab. The training's home is the department section; a department runs it on its training officer's grant, below."
+            ? "You read this face on your individual carry — PLUS or the Membership, the individual path into this tab. The training's home is the department section; a department runs it on its training officer's grant, below."
             : "You read this face on your department's officer grant."}{" "}
           Department access stands under its <strong>readiness hold</strong>: departments
           are not sold until the readiness release test completes on evidence, and this

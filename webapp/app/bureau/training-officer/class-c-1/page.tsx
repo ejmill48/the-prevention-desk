@@ -7,7 +7,7 @@ import ClassC1Pretest from "@/components/ClassC1Pretest";
 import { C1FormativeQuiz, C1Games, C1Vocabulary } from "@/components/ClassC1Flow";
 import { c1PretestDraw, c1PretestPopulation, toPublicSet } from "@/lib/questions";
 import { getServerAccess } from "@/lib/entitlements.server";
-import { hasTrainingDivisionMembership } from "@/lib/entitlements";
+import { hasBureauClassCarry } from "@/lib/entitlements";
 import { EntitlementsDegradedNotice } from "@/components/EntitlementsDegradedNotice";
 import { C1_CLASS, C1_DECK, C1_LESSONS } from "@/lib/class-c1";
 
@@ -63,7 +63,7 @@ import { C1_CLASS, C1_DECK, C1_LESSONS } from "@/lib/class-c1";
  * class's own gating, applied on the C-1 pattern so every
  * class face stands the same): the deck serves only to a
  * member entitled to the class — the Training Division
- * membership carries the classes (hasTrainingDivisionMembership,
+ * PLUS terms and the Membership carry the classes (hasBureauClassCarry,
  * lib/entitlements.ts; the membership contains PLUS). The
  * intro-family signed-in posture does NOT govern class
  * faces. Three renders, deck data crossing in none but the
@@ -126,7 +126,7 @@ async function ClassC1Face() {
     );
   }
 
-  if (!hasTrainingDivisionMembership(access.entitlements)) {
+  if (!hasBureauClassCarry(access.entitlements)) {
     return (
       <div>
         <EntitlementsDegradedNotice access={access} />
@@ -134,12 +134,12 @@ async function ClassC1Face() {
         <h1>Class C-1 — {C1_CLASS.title}</h1>
         <div className="locknote">
           🔒 This class is Training Division content, checked on the server. The
-          Training Division membership carries the classes — this one included —
-          and contains PLUS. Members with the membership open the class whole:
+          PLUS terms and the Membership carry the classes — this one included.
+          Holders open the class whole:
           the frame, the eight lessons, and the deck on the face.
           <br />
-          <Link className="btn" href="/store/all-access#training-division">
-            See the Training Division membership
+          <Link className="btn" href="/pricing">
+            See PLUS and Membership
           </Link>
         </div>
       </div>
@@ -170,8 +170,8 @@ async function ClassC1Face() {
         </p>
         <p style={{ marginBottom: 0 }}>
           This class rides the{" "}
-          <Link href="/pricing">Training Division membership</Link> — the
-          membership is the door; its price stands on Pricing.
+          <Link href="/pricing">PLUS and the Membership</Link> — they are
+          the door; their prices stand on Pricing.
         </p>
       </section>
 
@@ -311,7 +311,7 @@ async function ClassC1Face() {
         <C1Games />
         <p>
           The full game stock rides the{" "}
-          <Link href="/pricing">Training Division membership</Link> — named
+          <Link href="/pricing">PLUS and the Membership</Link> — named
           here, priced on Pricing.
         </p>
       </section>

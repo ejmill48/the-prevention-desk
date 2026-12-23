@@ -230,13 +230,6 @@ export function labelFor(p: Product): string {
       // iterates kind "retake-reset" — U10 Rescue Door, Oct 27, 2026);
       // the case exists so the kind union stays exhaustive.
       return "Rescue engagement";
-    case "td_membership":
-      // Unreachable on the store surfaces by construction (no shelf
-      // iterates kind "td_membership" — the membership's storefront
-      // placement is a launch-sitting act, Commerce Wiring Batch,
-      // Oct 28, 2026); the case exists so the kind union stays
-      // exhaustive.
-      return "Training Division membership — annual term";
     case "gauge":
       // The Gauge (adopted Oct 29, 2026): the door renders on its
       // track's group page as a door card (figure-free, per C-1);

@@ -851,13 +851,14 @@ export function emptySnapshot(): BureauSnapshot {
 export function rowCoversMode(slug: string, mode: GradeMode, cert: CertSlug): boolean {
   if (mode === "sample" || mode === "simtaste") return false;
   // PLUS-carrying rows, by the predicate's one composition
-  // (isPlusCarryingSlug): a PLUS term — and the Training Division
-  // membership, which CONTAINS PLUS (charter A-13). The membership
-  // row tags exactly as a PLUS row tags on the seat's settlement
-  // (Nov 1, 2026); this mirror carried no TD arm before it.
+  // (isPlusCarryingSlug): a PLUS term, or the Membership (kind
+  // "membership"). This mirror matches the predicate exactly —
+  // the books conform (Dec 22, 2026) cleared the td_membership
+  // kind from the predicate, and Eric's re-gate the same day
+  // retired its arm here as well.
   const plusCarrying =
     productBySlug(slug)?.kind === "plus_term" ||
-    productBySlug(slug)?.kind === "td_membership";
+    productBySlug(slug)?.kind === "membership";
   if (mode === "sim" || mode === "cite") {
     return slug === "all-access" || plusCarrying;
   }

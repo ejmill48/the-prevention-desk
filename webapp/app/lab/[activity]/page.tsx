@@ -173,7 +173,7 @@ async function LabGate({ params }: { params: Promise<{ activity: string }> }) {
                    module, yours outright. No figure prints on this
                    training face; the module's one price stands on
                    Pricing, where the product itself is the offer. */
-                "This trainer opens four ways: with PLUS, with the Firefighter I Exam System, inside the Training Division membership — which includes it — or as the standalone Reading Smoke module, yours outright."
+                "This trainer opens four ways: with PLUS, with the Firefighter I Exam System, inside the Membership — which includes it — or as the standalone Reading Smoke module, yours outright."
               : found.kind === "door"
                 ? /* The Read the Door commercial posture (Eric's
                      ruling, Oct 31, 2026, 18:07 PDT): the trainer
@@ -184,7 +184,7 @@ async function LabGate({ params }: { params: Promise<{ activity: string }> }) {
                      training face; the module's one price stands
                      on Pricing, where the product itself is the
                      offer. */
-                  "This trainer opens four ways: with PLUS, with the Firefighter I Exam System, inside the Training Division membership — which includes it — or as the standalone Read the Door module, yours outright. The price buys the read and the call, never the hands: it does not teach hands-on skill, and it never certifies the skill."
+                  "This trainer opens four ways: with PLUS, with the Firefighter I Exam System, inside the Membership — which includes it — or as the standalone Read the Door module, yours outright. The price buys the read and the call, never the hands: it does not teach hands-on skill, and it never certifies the skill."
                 : "This is PLUS content — the full Lab library rides with PLUS and with the packets for this pathway, at no extra charge to owners."}{" "}
           The check happens on the server; the activity itself never loads for a locked account.
           <br />

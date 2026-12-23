@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { getServerAccess } from "@/lib/entitlements.server";
-import { hasTrainingDivisionMembership } from "@/lib/entitlements";
+import { hasBureauClassCarry } from "@/lib/entitlements";
 import { EntitlementsDegradedNotice } from "@/components/EntitlementsDegradedNotice";
 import {
   C10_CLASS,
@@ -65,7 +65,7 @@ import {
  * ENTITLEMENT-HARD GATING (the C-1 pattern, so every
  * class face stands the same): the Training Division
  * membership carries the classes
- * (hasTrainingDivisionMembership, lib/entitlements.ts;
+ * (hasBureauClassCarry, lib/entitlements.ts;
  * the membership contains PLUS). Three renders, the
  * ladder keys crossing in none but the entitled one:
  * signed out, the sign-in card; signed in without the
@@ -128,7 +128,7 @@ async function ClassC10Face() {
     );
   }
 
-  if (!hasTrainingDivisionMembership(access.entitlements)) {
+  if (!hasBureauClassCarry(access.entitlements)) {
     return (
       <div>
         <EntitlementsDegradedNotice access={access} />
@@ -136,13 +136,13 @@ async function ClassC10Face() {
         <h1>Class C-10 — {C10_CLASS.title}</h1>
         <div className="locknote">
           🔒 This class is Training Division content, checked on the server. The
-          Training Division membership carries the classes — this one included —
-          and contains PLUS. Members with the membership open the class whole:
+          PLUS terms and the Membership carry the classes — this one included.
+          Holders open the class whole:
           the frame, the seven lessons, and their catalogue keys onto the three
           inspector ladders.
           <br />
-          <Link className="btn" href="/store/all-access#training-division">
-            See the Training Division membership
+          <Link className="btn" href="/pricing">
+            See PLUS and Membership
           </Link>
         </div>
       </div>
@@ -170,8 +170,8 @@ async function ClassC10Face() {
         </p>
         <p style={{ marginBottom: 0 }}>
           This class rides the{" "}
-          <Link href="/pricing">Training Division membership</Link> — the
-          membership is the door; its price stands on Pricing.
+          <Link href="/pricing">PLUS and the Membership</Link> — they are
+          the door; their prices stand on Pricing.
         </p>
       </section>
 

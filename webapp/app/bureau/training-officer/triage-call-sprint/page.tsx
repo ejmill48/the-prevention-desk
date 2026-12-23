@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import TriageCallSprint from "@/components/TriageCallSprint";
 import { getServerAccess } from "@/lib/entitlements.server";
-import { hasTrainingDivisionMembership } from "@/lib/entitlements";
+import { hasBureauClassCarry } from "@/lib/entitlements";
 import { EntitlementsDegradedNotice } from "@/components/EntitlementsDegradedNotice";
 import { SPRINT_SET } from "@/lib/sprint-data";
 
@@ -29,9 +29,9 @@ import { SPRINT_SET } from "@/lib/sprint-data";
  *
  * ENTITLEMENT-HARD GATING (the class-face conform, Nov 6,
  * 2026, applied from birth): the Sprint serves only to a
- * member entitled to the classes — the Training Division
- * membership (hasTrainingDivisionMembership; the membership
- * contains PLUS; PLUS alone does not satisfy it). Three
+ * member entitled to the classes — PLUS terms and the
+ * Membership (hasBureauClassCarry; either carry satisfies it).
+ * Three
  * renders, street data crossing in none but the entitled one:
  * signed out, the sign-in card; signed in without the
  * membership, the membership locknote; signed in and
@@ -80,7 +80,7 @@ async function SprintFace() {
     );
   }
 
-  if (!hasTrainingDivisionMembership(access.entitlements)) {
+  if (!hasBureauClassCarry(access.entitlements)) {
     return (
       <div>
         <EntitlementsDegradedNotice access={access} />
@@ -88,12 +88,12 @@ async function SprintFace() {
         <h1>{SPRINT_SET.title}</h1>
         <div className="locknote">
           🔒 This form is Training Division content, checked on the server. The
-          Training Division membership carries the classes — C-9 included — and
-          contains PLUS. Members with the membership open the Sprint whole: the six
+          PLUS terms and the Membership carry the classes — C-9 included.
+          Holders open the Sprint whole: the six
           streets, their clocks, and the structural debrief on each face.
           <br />
-          <Link className="btn" href="/store/all-access#training-division">
-            See the Training Division membership
+          <Link className="btn" href="/pricing">
+            See PLUS and Membership
           </Link>
         </div>
       </div>

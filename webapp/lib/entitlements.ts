@@ -26,9 +26,9 @@ export function ownsProduct(list: Entitlement[], slug: string, now: Date = new D
  *  slugs whose ACTIVE entitlement row carries PLUS access for its
  *  term. The PLUS terms themselves (kind "plus_term") — and, since
  *  the seat's ruling (Money's Terms Posture, adopted Oct 28, 2026),
- *  the Training Division membership: the membership CONTAINS PLUS
- *  itself (charter A-13), so a membership row carries PLUS for the
- *  membership's own term. The composition lives HERE, in the
+ *  the Membership (kind "membership", the fold, Nov 27, 2026):
+ *  the Membership CARRIES PLUS itself, so a Membership row carries
+ *  PLUS for its own term. The composition lives HERE, in the
  *  entitlement layer, as one named read — every PLUS gate (isPlus,
  *  the grant paths' term handling) consults this predicate, so the
  *  composition can never drift between readers. A holder WITH a
@@ -36,8 +36,8 @@ export function ownsProduct(list: Entitlement[], slug: string, now: Date = new D
  *  row is its own row with its own startsAt/expiresAt; nothing here
  *  merges, extends, or converts either row, and when one term
  *  lapses the other still carries PLUS on its own dates. PLUS alone
- *  never implies the membership (hasTrainingDivisionMembership
- *  below reads the membership slug only). */
+ *  never implies the Membership, and the Membership never implies a
+ *  PLUS term — each row carries on its own dates. */
 export function isPlusCarryingSlug(slug: string): boolean {
   const p = productBySlug(slug);
   if (!p) return false;
@@ -58,7 +58,7 @@ export function isPlusCarryingSlug(slug: string): boolean {
 }
 
 /** PLUS member: an unexpired PLUS-carrying term entitlement (a PLUS
- *  term, or a Training Division membership — which contains PLUS). */
+ *  term, or the Membership — the fold's PLUS-carrying kind). */
 export function isPlus(list: Entitlement[], now: Date = new Date()): boolean {
   return list.some((e) => {
     if (!isActive(e, now)) return false;
@@ -524,43 +524,26 @@ export function hasFieldModeSectionCarry(
   return canFieldMode(list, now);
 }
 
-/** The Training Division tab's individual path (seat ruling, Oct 28,
- *  2026; the membership construct ruled the same day): alongside the
- *  department officer-grant chain, the TRAINING DIVISION membership
- *  opens the tab to certified and working firefighters individually
- *  — the tab is the practice home, and the membership is how a
- *  firefighter without a department grant reaches it. The membership
- *  is a separate SKU containing PLUS itself (Money's Terms Posture
- *  of record): it supersedes the PLUS add-on concept this seam was
- *  first reserved under, and it is not stacked on a PLUS term.
- *  PLUS alone does NOT imply it (the membership is its own grant),
- *  and it never implies the department surfaces: Plan & Run and
- *  Records read the officer grant, not this predicate.
+/** The Bureau training-officer surface's individual carry (ERIC'S
+ *  RE-GATE, Dec 22, 2026): the classes and the training-officer
+ *  tab's individual path are carried by PLUS and the Membership —
+ *  exactly this layer's PLUS-carrying composition (isPlus: a PLUS
+ *  term, or the fold's Membership). This named read is the Bureau
+ *  gate's one form, so its readers cannot drift. The department
+ *  surfaces still read the officer grants, never this predicate.
  *
- *  DISPOSITION — EXECUTED (Commerce Wiring Batch, Oct 28, 2026, the
- *  disposition the Rename Batch reserved to this slice): the legacy
- *  seam is RETIRED and the SKU stands in its place. The legacy slug
- *  "training-officer-addon" named a superseded construct twice over
- *  (the retired tab name + the superseded add-on concept), the
- *  estate census for this batch found NO row in any store, no
- *  harness, no SQL, and no seed binding it — the seam was
- *  unexercisable by construction (no grant, comp, admin, or
- *  checkout path ever wrote it) — so retirement re-keys nothing:
- *  the membership registers under its own ruled slug,
- *  "training-division-membership", as a priced catalog product
- *  (kind "td_membership", $199, 365-day term — lib/products.ts),
- *  and grants flow through the normal paths. Field Mode's carry
- *  reads are untouched: the carry predicates (canFieldMode /
- *  hasFieldModeSectionCarry above) never read this seam — the
- *  legacy slug was cited in their NEIGHBORHOOD only as the tab's
- *  membership class name — and their behavior is byte-unchanged. */
-export const TRAINING_DIVISION_MEMBERSHIP_SLUG = "training-division-membership";
-
-export function hasTrainingDivisionMembership(
+ *  RETIRED by the same ruling: hasTrainingDivisionMembership and
+ *  TRAINING_DIVISION_MEMBERSHIP_SLUG. The $199 Training Division
+ *  membership SKU was cleared from the catalog in the books
+ *  conform (Dec 22, 2026); no row of it can be created or held,
+ *  and Eric re-gated everything it gated onto PLUS/Membership.
+ *  The retired predicate is not kept as a named signature — the
+ *  gate it named no longer exists. */
+export function hasBureauClassCarry(
   list: Entitlement[],
   now: Date = new Date(),
 ): boolean {
-  return list.some((e) => e.productSlug === TRAINING_DIVISION_MEMBERSHIP_SLUG && isActive(e, now));
+  return isPlus(list, now);
 }
 
 /** The grandfather's DIRECT Firefighter I system rows — the Q-1

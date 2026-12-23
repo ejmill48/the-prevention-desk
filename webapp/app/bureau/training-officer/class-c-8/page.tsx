@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import ClassDeck from "@/components/ClassDeck";
 import { getServerAccess } from "@/lib/entitlements.server";
-import { hasTrainingDivisionMembership } from "@/lib/entitlements";
+import { hasBureauClassCarry } from "@/lib/entitlements";
 import { EntitlementsDegradedNotice } from "@/components/EntitlementsDegradedNotice";
 import { C8_CLASS, C8_DECK, C8_LESSONS } from "@/lib/class-c8";
 
@@ -47,7 +47,7 @@ import { C8_CLASS, C8_DECK, C8_LESSONS } from "@/lib/class-c8";
  * class's own gating, applied on the C-1 pattern so every
  * class face stands the same): the deck serves only to a
  * member entitled to the class — the Training Division
- * membership carries the classes (hasTrainingDivisionMembership,
+ * PLUS terms and the Membership carry the classes (hasBureauClassCarry,
  * lib/entitlements.ts; the membership contains PLUS). The
  * intro-family signed-in posture does NOT govern class
  * faces. Three renders, deck data crossing in none but the
@@ -113,7 +113,7 @@ async function ClassC8Face() {
     );
   }
 
-  if (!hasTrainingDivisionMembership(access.entitlements)) {
+  if (!hasBureauClassCarry(access.entitlements)) {
     return (
       <div>
         <EntitlementsDegradedNotice access={access} />
@@ -121,12 +121,12 @@ async function ClassC8Face() {
         <h1>Class C-8 — {C8_CLASS.title}</h1>
         <div className="locknote">
           🔒 This class is Training Division content, checked on the server. The
-          Training Division membership carries the classes — this one included —
-          and contains PLUS. Members with the membership open the class whole:
+          PLUS terms and the Membership carry the classes — this one included.
+          Holders open the class whole:
           the frame, the eight lessons, and the deck on the face.
           <br />
-          <Link className="btn" href="/store/all-access#training-division">
-            See the Training Division membership
+          <Link className="btn" href="/pricing">
+            See PLUS and Membership
           </Link>
         </div>
       </div>

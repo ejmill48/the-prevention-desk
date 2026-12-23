@@ -29,8 +29,6 @@ export function whoLineFor(p: Product): string | null {
       return "For candidates studying across desks — one pass, every track.";
     case "crew":
       return "For departments and crews training together — one seat per person.";
-    case "td_membership":
-      return "For departments and their training officers.";
     case "bureau":
       return "For a department buying seats for its own people.";
     default:

@@ -178,17 +178,6 @@ export function studyLinksFor(slug: string): { href: string; label: string }[] {
       // Smoke precedent.
       return [{ href: "/lab/read-the-door", label: "Open the Read the Door trainer →" }];
     default:
-      if (p?.kind === "td_membership") {
-        // The membership's own door (Commerce Wiring Batch, Oct 28,
-        // 2026): the membership lives in the Training Division tab —
-        // its library links open the tab and the PLUS faces it
-        // contains, never a product shelf.
-        return [
-          { href: "/bureau/training-officer", label: "Open the Training Division →" },
-          { href: "/practice/fi2/sim", label: "Open the Timed Run →" },
-          { href: "/qotd/archive", label: "Open the QOTD archive →" },
-        ];
-      }
       if (p?.kind === "plus_term") {
         return [
           { href: "/practice/fi2/sim", label: "Open the Timed Run →" },
@@ -206,7 +195,6 @@ const KIND_TYPE: Record<string, LibraryItemType> = {
   crew: "Crew pack",
   sprint: "Cohort",
   tool: "Tool",
-  td_membership: "Membership",
   gauge: "Diagnostic",
   module: "Training module",
 };

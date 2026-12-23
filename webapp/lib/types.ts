@@ -260,7 +260,7 @@ export interface GrantRecord {
   slugsAlreadyActive: string[];
 }
 
-export type ProductKind = "packet" | "bundle" | "plus_term" | "crew" | "sprint" | "tool" | "diagnostic" | "field-mode" | "retake-reset" | "td_membership" | "gauge" | "module" | "intro-line" | "companion" | "bureau" | "drawn-run" | "membership" | "study-plan" | "certified-plan" | "plan-upgrade";
+export type ProductKind = "packet" | "bundle" | "plus_term" | "crew" | "sprint" | "tool" | "diagnostic" | "field-mode" | "retake-reset" | "gauge" | "module" | "intro-line" | "companion" | "bureau" | "drawn-run" | "membership" | "study-plan" | "certified-plan" | "plan-upgrade";
 
 export interface Product {
   slug: string;

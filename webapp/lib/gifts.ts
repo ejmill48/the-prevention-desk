@@ -172,8 +172,7 @@ export function giftClaimWindowExpired(
  * exclusion): PLUS terms (kind "plus_term") · the Sprint
  * ("sprint") · the Background Packet Builder ("tool") · Crew
  * ("crew" — department seat products; a crew purchase creates a
- * department roster, not one person's access) · the Training
- * Division membership ("td_membership") · the study modules
+ * department roster, not one person's access) · the study modules
  * ("module") · standalone gauges ("gauge") · the Diagnostic
  * ("diagnostic" — enrols only through the pilot path) · Field Mode
  * ("field-mode" — enrols only through issued grants) · the Retake

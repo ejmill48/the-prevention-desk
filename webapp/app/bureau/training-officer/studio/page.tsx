@@ -37,7 +37,7 @@ export const metadata: Metadata = {
  *      holder does NOT open it: that role's read in this tab is the
  *      activation list (Charter §2.1), and the Configurator sits
  *      outside it, exactly as the tab face's scoped rendering holds.
- *  (2) the individual Training Division membership (toa.membership
+ *  (2) the individual PLUS / Membership carry (toa.membership —
  *      — the priced SKU wired by the Commerce Wiring Batch, Oct 28,
  *      2026, successor to the retired PLUS add-on seam).
  *  (3) the grandfather carry (toa.studioGrandfather —
@@ -81,7 +81,7 @@ async function StudioGate() {
     return (
       <div className="locknote">
         🔒 The TO Configurator lives in the Training Division tab — it is a granted
-        surface, and it reads an officer grant, the Training Division membership, or
+        surface, and it reads an officer grant, a PLUS / Membership carry, or
         carried Configurator access under your account, not just your account. Assigned
         scenario links from a training officer open in full on the website and in
         the app, no account needed to run them (A-5c).{" "}
@@ -107,9 +107,9 @@ async function StudioGate() {
         their officer grant — granted by the Desk when a department&apos;s seats are
         provisioned, and department access opens when the department release test
         reads complete — an individual firefighter reaches it through the{" "}
-        <strong>Training Division membership</strong>, the individual path, standing in
-        build: the membership contains PLUS itself, and it is not yet open (there is
-        nothing to buy yet, and PLUS alone does not include it) — and access from
+        <strong>PLUS or the Membership</strong>, the individual path: a PLUS term or
+        the Membership carries the tab on its own dates, and their prices stand on the
+        pricing page — and access from
         the Configurator&apos;s Lab home <strong>carries for its holders</strong>: an
         active PLUS term or a Firefighter I packet&apos;s Exam System opened it there,
         and that access is grandfathered here. The Size-Up scenarios themselves still
@@ -136,7 +136,7 @@ async function StudioGate() {
         .join(" · ")})`,
     );
   }
-  if (toa.membership) holding.push("the Training Division membership — the individual path into this tab");
+  if (toa.membership) holding.push("PLUS / Membership carry — the individual path into this tab");
   if (toa.studioGrandfather) {
     holding.push(
       "access carried from the Configurator's Lab home — your PLUS term or Firefighter packet opened it there, and that access is grandfathered here",

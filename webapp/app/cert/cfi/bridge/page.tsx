@@ -83,7 +83,7 @@ export default function CfiBridgePage() {
         <p>
           The re-base this page used to count down to has landed: the CFI pair — Study Guide
           + Flashcards and the Exam System — sells on the CFI desk, and the pair is inside
-          All-Access and the Training Division membership like every other track. Pipeline
+          All-Access, PLUS, and the Membership like every other track. Pipeline
           candidates finishing CFI-I keep their finish-line facts on the card below.
         </p>
         <p style={{ marginTop: 12 }}>

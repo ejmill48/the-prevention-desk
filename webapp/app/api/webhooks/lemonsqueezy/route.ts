@@ -1226,8 +1226,8 @@ export async function POST(request: Request) {
 
   // Subscriptions carry their own expiry (renews_at / ends_at); packet orders
   // are permanent. PLUS-carrying terms bought as one-time orders use the
-  // catalog term (plus_term, and the Training Division membership — which
-  // contains PLUS — since the Commerce Wiring Batch, Oct 28, 2026).
+  // catalog term (plus_term, and the Membership, kind "membership",
+  // since the fold, Nov 27, 2026).
   let termDays: number | null = isPlusCarryingSlug(product.slug) ? (product.termDays ?? null) : null;
   if (event === "subscription_created" && (attrs.ends_at || attrs.renews_at)) {
     const end = new Date(attrs.ends_at ?? attrs.renews_at!).getTime();

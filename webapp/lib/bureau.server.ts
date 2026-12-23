@@ -63,7 +63,7 @@ import { createHash, randomBytes } from "node:crypto";
 import {
   hasFieldModeSectionCarry,
   hasStudioConfiguratorGrandfather,
-  hasTrainingDivisionMembership,
+  hasBureauClassCarry,
 } from "./entitlements";
 import { listEntitlementsAdmin, type EntitlementRead } from "./supabase.server";
 import type { Entitlement } from "./types";
@@ -2643,15 +2643,17 @@ export interface TrainingOfficerAccess {
   /** The user's active officer grants, expiry-checked through
    *  activeOfficerGrant — the department path into the tab. */
   grants: TrainingOfficerGrantEntry[];
-  /** The individual path: the Training Division membership (seat
-   *  ruling, Oct 28, 2026) — the construct that superseded the PLUS
-   *  add-on this seam was first cut for. A separate priced SKU
-   *  ($199/yr, containing PLUS itself) since the Commerce Wiring
-   *  Batch (Oct 28, 2026): this reads the caller's active membership
-   *  entitlement row (lib/entitlements.ts
-   *  hasTrainingDivisionMembership). PLUS alone never sets it, and
-   *  it never implies the department surfaces — Plan & Run and
-   *  Records read the officer grants, not this field. */
+  /** The individual path: PLUS / Membership carry (ERIC'S
+   *  RE-GATE, Dec 22, 2026) — an active PLUS term or the fold's
+   *  Membership opens the tab individually, read through
+   *  lib/entitlements.ts hasBureauClassCarry. (Before the re-gate
+   *  this read the retired $199 Training Division membership SKU
+   *  and PLUS alone never set it; the SKU is cleared from the
+   *  catalog and the gate now reads the PLUS-carrying
+   *  composition.) It never implies the department surfaces —
+   *  Plan & Run and Records read the officer grants, not this
+   *  field. The field keeps its name: its consumers read it as
+   *  "the individual path stands". */
   membership: boolean;
   /** The Size-Up Studio TO Configurator's grandfather carry
    *  (Placement Batch 1, Oct 28, 2026 — seat ruling Q-A1): true when
@@ -2698,7 +2700,7 @@ export async function trainingOfficerAccess(
   grants.sort((a, b) => a.orgName.localeCompare(b.orgName));
   return {
     grants,
-    membership: hasTrainingDivisionMembership(entitlements),
+    membership: hasBureauClassCarry(entitlements),
     studioGrandfather: hasStudioConfiguratorGrandfather(entitlements),
     fieldModeCarry: hasFieldModeSectionCarry(entitlements),
   };

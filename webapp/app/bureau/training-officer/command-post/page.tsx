@@ -61,7 +61,7 @@ async function CommandPostGate() {
     return (
       <div className="locknote">
         🔒 Command Post is a Training Division surface — it reads a department
-        officer grant or your Training Division membership, not just your
+        officer grant or a PLUS / Membership carry, not just your
         account.
         <br />
         <Link className="btn" href="/login" style={{ marginTop: 12 }}>

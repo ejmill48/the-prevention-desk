@@ -50,10 +50,10 @@ export const metadata: Metadata = {
  *
  * ACCESS (Charter §2 as amended): a department officer grant
  * (trainingOfficerAccess — activeOfficerGrant over a fresh snapshot)
- * OR the individual Training Division membership
- * (hasTrainingDivisionMembership — the priced SKU wired by the
- * Commerce Wiring Batch, Oct 28, 2026, successor to the retired
- * PLUS add-on seam). Department access-release
+ * OR the individual PLUS / Membership carry
+ * (hasBureauClassCarry — ERIC'S RE-GATE, Dec 22, 2026: the gate
+ * that read the retired $199 Training Division membership SKU
+ * now reads the PLUS-carrying composition). Department access-release
  * stays under the READINESS HOLD exactly as the sibling Bureau faces
  * carry it: this surface is machinery under the hold — it renders
  * for granted officers of record; nothing here sells.
@@ -284,7 +284,7 @@ async function TrainingOfficerGate({
     return (
       <div className="locknote">
         🔒 Training Division is a granted surface — it reads a department officer grant or
-        your Training Division membership, not just your account.
+        a PLUS / Membership carry, not just your account.
         <br />
         <Link className="btn" href="/login" style={{ marginTop: 12 }}>
           Log in
@@ -303,10 +303,10 @@ async function TrainingOfficerGate({
         officer, chief, or instructor reaches it on their officer grant — granted by the
         Desk when a department&apos;s seats are provisioned, and department access opens
         when the department release test reads complete — and an individual firefighter
-        reaches it through the <strong>Training Division membership</strong>, the
-        individual path, standing in build: the membership contains PLUS itself, and it
-        is not yet open — there is nothing to buy yet, and PLUS alone does not include
-        it. The tab is in build behind the gate; what is named here is its true state.
+        reaches it through <strong>PLUS or the Membership</strong>, the
+        individual path: a PLUS term or the Membership carries this tab on its own
+        dates, and their prices stand on the pricing page. The tab is in build behind
+        the gate; what is named here is its true state.
         <br />
         <Link href="/departments" style={{ display: "inline-block", marginTop: 12 }}>
           For Departments & Training Officers →
@@ -469,7 +469,7 @@ function TabFace({
     <div style={{ display: "grid", gap: 30 }}>
       <p style={{ margin: 0 }} data-testid="to-access-line">
         {membershipOnly ? (
-          <>You hold the Training Division membership — the individual path into this tab.</>
+          <>You hold the individual carry — PLUS or the Membership, the individual path into this tab.</>
         ) : (
           <>
             Your officer access:{" "}
@@ -1519,25 +1519,22 @@ function DepartmentSeatsSection({
           </p>
         </article>
         <article className="card" data-testid="to-commerce-membership" style={{ maxWidth: 680 }}>
-          <h3 style={{ marginTop: 0 }}>The Training Division Membership</h3>
+          <h3 style={{ marginTop: 0 }}>The Individual Path — PLUS &amp; the Membership</h3>
           <p>
-            Wired, not yet open: the individual path into this tab is the Training
-            Division membership — it contains PLUS itself, and a member&apos;s
-            discount stands on department seat purchases. Its price and terms
-            stand on the pricing page, the membership&apos;s one purchase slot —
-            this face prints no figure for it. Its machinery stands wired in
-            build — the catalog entry, the entitlement composition, and the
-            checkout composition all stand — and the membership opens at launch:
-            nothing is purchasable from this face today, and PLUS alone does not
-            include this tab.
+            The individual path into this tab is a PLUS term or the Membership —
+            both carry the classes and this tab&apos;s faces on their own dates
+            (Eric&apos;s re-gate, Dec 22, 2026; the retired $199 Training Division
+            membership SKU no longer stands). Their prices and terms stand on the
+            pricing page — this face prints no figure for them. Department seats
+            stand on their own grants, above.
           </p>
           <p>
             <Link className="btn alt" href="/pricing">
-              The Training Division membership on the pricing page →
+              PLUS and the Membership on the pricing page →
             </Link>
           </p>
           <p style={{ marginBottom: 0 }} data-testid="to-commerce-membership-addons">
-            <strong>Separate add-ons, not included in this membership:</strong> the
+            <strong>Separate add-ons, not included in PLUS or the Membership:</strong> the
             Officer Development Depth Packs — the <strong>Radio Depth Pack</strong>,
             the <strong>Command Depth Pack</strong>, and the{" "}
             <strong>Leadership Depth Pack</strong>. Each pack is a separate add-on

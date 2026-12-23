@@ -6,7 +6,7 @@ import { packageById } from "@/lib/training-packages";
 import { academyBankPin, moduleById, modulesForAcademy } from "@/lib/academies";
 import { academyModuleState } from "@/lib/academy-types";
 import { listAcademyProgress, recordAcademyCompletion } from "@/lib/academy-progress.server";
-import { hasTrainingDivisionMembership } from "@/lib/entitlements";
+import { hasBureauClassCarry } from "@/lib/entitlements";
 import { isHazmatDesk } from "@/lib/questions";
 import { entitlementsDegradedResponse, getServerAccess } from "@/lib/entitlements.server";
 import { recordAttempt } from "@/lib/attempts.server";
@@ -47,7 +47,7 @@ import type { AnswerInput, GradeResult } from "@/lib/types";
  *               answers: [{ questionId, chosen }] }
  * The class face is Training Division content, so the branch's
  * access rule is the face's own: signed-out → 401, signed in
- * without the Training Division membership → 403. Grading
+ * without PLUS / Membership carry → 403. Grading
  * fences to the submitted draw inside the C-1 population
  * (lib/grading.ts gradeClassC1PretestAttempt).
  * FI-I egress check mode (the "Measuring the Means of Egress"
@@ -236,9 +236,9 @@ export async function POST(request: Request) {
     }
     const degraded = entitlementsDegradedResponse(access);
     if (degraded) return degraded;
-    if (!hasTrainingDivisionMembership(access.entitlements)) {
+    if (!hasBureauClassCarry(access.entitlements)) {
       return NextResponse.json(
-        { error: "Class C-1 is Training Division content — the membership carries the classes." },
+        { error: "Class C-1 is Training Division content — PLUS and the Membership carry the classes." },
         { status: 403 },
       );
     }

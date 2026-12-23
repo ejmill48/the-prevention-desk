@@ -328,8 +328,6 @@ function doesNotBuyLineFor(p: Product): string | null {
     return "Does not buy the Guide or the System — this is the track's teaching line only; its fee credits toward them in full.";
   if (p.kind === "plus_term")
     return "Does not buy any packet outright — PLUS is access for the term, and when the term ends, the access ends.";
-  if (p.kind === "td_membership")
-    return "Does not buy any exam packet — packets live on the ladder, not inside this membership.";
   if (p.kind === "crew")
     return "Does not buy a seat for anyone off the roster — one named person per seat, assigned by you.";
   if (p.kind === "module")

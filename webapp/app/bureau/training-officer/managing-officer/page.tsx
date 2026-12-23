@@ -49,7 +49,7 @@ export const metadata: Metadata = {
  *
  * ACCESS: this tab's own law, exactly as the tab face reads it —
  * the full face (an officer grant with a content role, or the
- * Training Division membership) opens the door; the instructor's
+ * PLUS / Membership carry) opens the door; the instructor's
  * scoped face excludes the content lines wholesale, this door
  * with them; everyone else signed in meets the named state, and
  * signed-out visitors meet the lock note. No new gating.
@@ -80,7 +80,7 @@ async function ManagingOfficerGate() {
     return (
       <div className="locknote">
         🔒 The Managing Officer Pathway is a Training Division surface — it reads a department
-        officer grant or your Training Division membership, not just your account.
+        officer grant or a PLUS / Membership carry, not just your account.
         <br />
         <Link className="btn" href="/login" style={{ marginTop: 12 }}>
           Log in
@@ -110,7 +110,7 @@ async function ManagingOfficerGate() {
         for the National Fire Academy&apos;s Managing Officer Program, standing on the
         Officer Development shelf of the Training Division tab. It opens on the tab&apos;s
         law, and neither path stands for your account today: a department officer grant
-        with a content role, or the individual Training Division membership.{" "}
+        with a content role, or an individual PLUS / Membership carry.{" "}
         <Link href="/bureau/training-officer">See the tab in its named state →</Link>
       </div>
     );

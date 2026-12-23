@@ -29,7 +29,7 @@ export const metadata: Metadata = {
  *
  * ACCESS: this tab's own law, exactly as the tab face reads it —
  * the full face (an officer grant with a content role, or the
- * Training Division membership) opens the set; the instructor's
+ * PLUS / Membership carry) opens the set; the instructor's
  * scoped face excludes the content lines wholesale, this set with
  * them; everyone else signed in meets the named state, and
  * signed-out visitors meet the lock note. No new gating.
@@ -60,7 +60,7 @@ async function MaydayReceivedGate() {
     return (
       <div className="locknote">
         🔒 The Mayday Received Set is a Training Division surface — it reads a department
-        officer grant or your Training Division membership, not just your account.
+        officer grant or a PLUS / Membership carry, not just your account.
         <br />
         <Link className="btn" href="/login" style={{ marginTop: 12 }}>
           Log in
@@ -89,8 +89,8 @@ async function MaydayReceivedGate() {
         <strong>The Mayday Received Set</strong> — the officer&apos;s side of the MAYDAY,
         standing on the Radio Communications shelf of Officer Development in the Training
         Division tab. It opens on the tab&apos;s law, and neither path stands for your
-        account today: a department officer grant with a content role, or the individual
-        Training Division membership.{" "}
+        account today: a department officer grant with a content role, or an individual
+        PLUS / Membership carry.{" "}
         <Link href="/bureau/training-officer">See the tab in its named state →</Link>
       </div>
     );

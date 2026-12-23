@@ -7,6 +7,7 @@ import { FI2_M4_LESSONS } from "@/lib/journey-fi2-m4-data";
 import { FF1_M1_LESSONS } from "@/lib/journey-ff1-m1-data";
 import { FF1_M2_LESSONS } from "@/lib/journey-ff1-m2-data";
 import { FF1_M3_LESSONS } from "@/lib/journey-ff1-m3-data";
+import { FF1_M4_LESSONS } from "@/lib/journey-ff1-m4-data";
 
 export const metadata: Metadata = {
   title: "Journeys — The Prevention Desk",
@@ -63,6 +64,12 @@ const MODULES = [
     name: "Firefighter I — Module 3",
     topic: "Ground Ladders, Search/Rescue, Ventilation & Water Supply",
     lessons: FF1_M3_LESSONS,
+  },
+  {
+    href: "/journey/ff1-m4",
+    name: "Firefighter I — Module 4",
+    topic: "Fire Streams, Attack Lines, Salvage, Overhaul & Capstone",
+    lessons: FF1_M4_LESSONS,
   },
 ];
 

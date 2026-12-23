@@ -1132,6 +1132,10 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
                   <Link href="/journey/ff1-m3">Module 3 — Ground Ladders, Search/Rescue, Ventilation &amp; Water Supply</Link>
                   {" "}· objectives SME-passed · lessons NOT VERIFIED
                 </li>
+                <li>
+                  <Link href="/journey/ff1-m4">Module 4 — Fire Streams, Attack Lines, Salvage, Overhaul &amp; Capstone</Link>
+                  {" "}· objectives SME-passed · lessons NOT VERIFIED
+                </li>
               </ul>
             </nav>
           )}

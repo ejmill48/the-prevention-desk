@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FI2_M2_LESSONS } from "@/lib/journey-fi2-m2-data";
+import Markdown from "@/components/Markdown";
 
 export const metadata: Metadata = {
   title: "Fire Inspector II — Module 2 Journey — The Prevention Desk",
@@ -41,7 +42,7 @@ export default function JourneyFi2M1Page() {
                 <li key={o.slice(0, 24)}>{o}</li>
               ))}
             </ul>
-            <article style={{ whiteSpace: "pre-wrap" }}>{lesson.body}</article>
+            <Markdown text={lesson.body} />
             <p>
               Practice: {lesson.practiceItemCount} linked core items ·{" "}
               <Link href="/practice">Open the practice reader</Link>

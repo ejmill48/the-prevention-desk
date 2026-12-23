@@ -169,7 +169,7 @@ export default function Home() {
           and its credit retire whole. */}
       <section className="hp-hero" aria-label="The Prevention Desk">
         <p className="hp-credential">IFSTA · NFPA · ICC · NREMT · FEMA · DOT</p>
-        <h1 className="hp-headline">Dont Just Know the Answer. Know Why.</h1>
+        <h1 className="hp-headline">Don't Just Know the Answer. Know Why.</h1>
         <p className="hp-studyline">
           Study for the certifications the fire service runs on — built from the book,
           taught until it makes sense.

@@ -1089,6 +1089,33 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
               Timed Run — 50 Questions at Exam 67 Pace (PLUS) →
             </Link>
           )}
+          {/* R3-3R cure (Dec 22, 2026): /cert/fi2 carried no door to
+              the FI-II module journeys — the four journeys were
+              orphans from this desk. State lines match the journey
+              faces of record. */}
+          {slug === "fi2" && (
+            <nav aria-label="Fire Inspector II module journeys">
+              <h3>Module journeys — the lessons themselves</h3>
+              <ul>
+                <li>
+                  <Link href="/journey/fi2-m1">Module 1 — Complex Means of Egress &amp; Occupant Load Engineering</Link>
+                  {" "}· lessons VERIFIED-COMPLETE
+                </li>
+                <li>
+                  <Link href="/journey/fi2-m2">Module 2 — Mixed Occupancies, Construction Types &amp; Fire Barrier Continuity</Link>
+                  {" "}· lessons VERIFIED-COMPLETE
+                </li>
+                <li>
+                  <Link href="/journey/fi2-m3">Module 3 — Hazardous Materials Control Areas &amp; MAQs</Link>
+                  {" "}· lessons VERIFIED-COMPLETE
+                </li>
+                <li>
+                  <Link href="/journey/fi2-m4">Module 4 — Fire Protection System Acceptance &amp; Witnessing</Link>
+                  {" "}· objectives SME-passed · lessons NOT VERIFIED
+                </li>
+              </ul>
+            </nav>
+          )}
           {/* Training Placement Pass cure (Oct 28, 2026; Master Notes
               Register row 22): Walk the Inspection — the Inspection
               Simulator — had NO inbound door anywhere in the webapp

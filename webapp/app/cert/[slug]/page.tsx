@@ -1116,6 +1116,18 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
               </ul>
             </nav>
           )}
+          {slug === "fi1" && (
+            <nav aria-label="Fire Inspector I module journeys">
+              <h3>Module journeys — the lessons themselves</h3>
+              <ul>
+                <li>
+                  <Link href="/journey/fi1-m2">Module 2 — Means of Egress Field Inspection</Link>
+                  {" "}· objectives SME-passed · lessons NOT VERIFIED
+                </li>
+              </ul>
+              <p>Module 1 follows when its objectives draft is graded — its bodies stand ready in custody.</p>
+            </nav>
+          )}
           {slug === "ff1" && (
             <nav aria-label="Firefighter I module journeys">
               <h3>Module journeys — the lessons themselves</h3>

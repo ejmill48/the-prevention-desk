@@ -25,6 +25,7 @@ export type Ff2M3Lesson = {
   quizItems: { stem: string; choices: string[]; key: number; rationale: string; citation?: string; bankId?: string; servesObjective?: string }[];
   flashcards: { front: string; back: string; bankId?: string; servesObjective?: string }[];
   bankItems: { stem: string; choices: string[]; key: number; rationale: string; citation?: string; bankId?: string; servesObjective?: string }[];
+  poolPractice: { stem: string; choices: string[]; key: number; rationale: string; citation?: string; bankId?: string; servesObjective?: string }[];
   seatNote: string;
 };
 
@@ -32,8 +33,8 @@ export const FF2_M3_LESSONS: Ff2M3Lesson[] = [
   {
     "id": "FF2-M3-L01",
     "title": "Class B Foam Selection & Proportioning",
-    "body": "# Firefighter II Academy — Module 3: Flammable Liquids, Class B Foam & Utility Control (Lessons FF2-M3-L01 to L03)\n\n**Instructional Basis:** IFSTA *Essentials of Fire Fighting*, 8th Edition; **NFPA 1010 (2024)** underlying JPR mapping only.\n\n---\n\n## Lesson 3.1 (FF2-M3-L01): Class B Foam Concentrates, Proportioning & Nozzle Selection\nClass B foam extinguishes flammable liquid fires by **separating** fuel from oxygen, **cooling** fuel surfaces, and **suppressing** vapor release (`IFSTA 8th Ed. Ch. 19 [UNVERIFIED]`):\n- **Hydrocarbon Fuels** (gasoline, diesel, kerosene — nonpolar): extinguished with standard Class B foam (verify synthetic fluorine-free SFFF / department-approved concentrate).\n- **Polar Solvents** (ethanol, methanol, acetone — water-miscible): dissolve ordinary foam blankets and require **Alcohol-Resistant (AR)** Class B concentrates.\n- **Proportioning:** Match eductor flow rate, nozzle GPM, and concentrate percentage (commonly 1%–3% hydrocarbons; 3%–6% polar solvents `[UNVERIFIED]`), keeping hose lay length and elevation within eductor limits to avoid losing venturi suction.\n\n## Chapter 4 — Foam Fire Fighting, Liquid Fires, and Gas Fires\n**Objectives:** Classify Class A and Class B foams; explain foam proportioning, expansion, and application techniques; suppress flammable/combustible liquid fires and control pressurized gas leaks safely.\n\n### 4.1 Foam Fundamentals (Class A vs. Class B)\nFoam suppresses fire by **separating** fuel from oxygen, **cooling** burning surfaces, **smothering** vapors, and **penetrating** ordinary combustibles (Class A):\n- **Class A Foam:** Formulated for ordinary combustibles (wood, wildland, structural overhaul); lowers water surface tension so droplets soak deep into fuel.\n- **Class B Foam:** Formulated for flammable and combustible **liquids**. Match **hydrocarbons** (gasoline, diesel, jet fuel) with standard film-forming foams (note: verify transition to **fluorine-free foam / F3** per AHJ environmental policy; `UNVERIFIED`). Match **polar solvents** (alcohols, ketones, ethanol blends) with **alcohol-resistant (AR)** foams so the fuel does not dissolve the foam blanket.\n\n### 4.2 Proportioning & Application Methods\nCommon proportioning devices include **in-line foam eductors** (matching nozzle flow rate exactly to eductor rating), **balanced-pressure systems**, and **Compressed Air Foam Systems (CAFS)**. Apply Class B foam gently without plunging directly into fuel pools:\n- **Roll-on method:** Direct foam onto the ground ahead of a pool fire so it flows gently across the liquid surface.\n- **Bank-down method:** Direct foam off a vertical wall, tank shell, or bulkhead behind the fire so it slides calmly down onto the fuel.\n- **Rain-down method:** Arc foam high above an open tank or diked area so droplets fall softly across the surface without agitating burning liquid.\n\n### 4.3 Liquid & Pressurized Gas Fires\n- **Never extinguish a leaking pressurized gas fire** (propane, natural gas) **unless** you can immediately shut off the fuel flow valve—extinguishing flame while gas continues escaping creates an explosive vapor cloud! Cool exposed tanks heavily with unmanned water streams/monitors from uphill/upwind positions to prevent a **BLEVE (Boiling Liquid Expanding Vapor Explosion)**, and withdraw immediately if tank pressure-relief valves roar with rising pitch or tank metal discolors.\n- Protect exposures on Sides B, C, and D early when fighting bulk flammable-liquid fires.\n\n### 8.4 Foam Proportioning Checks & Spill Containment (FF-II Chapter 4)\nBefore applying Class B foam on a hydrocarbon or polar solvent incident, confirm four alignment checks: (1) **concentrate type** matches fuel class (standard vs. alcohol-resistant; confirm fluorine-free foam SOP where adopted); (2) **proportioning rate** matches concentrate label (commonly 1%, 3%, or 6% per manufacturer specification; `UNVERIFIED` pending product label); (3) **nozzle GPM rating** matches eductor GPM rating with proper inlet pressure and minimal friction loss beyond the eductor; and (4) **continuous water and concentrate supply** can sustain both knockdown and re-application if the blanket breaks down. On sloped terrain, construct **dikes or dams** downhill using absorbent pads, soil, or approved containment materials while keeping runoff away from storm drains and waterways.",
-    "practiceItemCount": 13,
+    "body": "# Firefighter II Academy — Module 3: Flammable Liquids, Class B Foam & Utility Control (Lessons FF2-M3-L01 to L03)\n\n**Instructional Basis:** IFSTA *Essentials of Fire Fighting*, 8th Edition; **NFPA 1010 (2024)** underlying JPR mapping only.\n\n---\n\n## Lesson 3.1 (FF2-M3-L01): Class B Foam Concentrates, Proportioning & Nozzle Selection\nClass B foam extinguishes flammable liquid fires by **separating** fuel from oxygen, **cooling** fuel surfaces, and **suppressing** vapor release (`IFSTA 8th Ed. Ch. 19 [UNVERIFIED]`):\n- **Hydrocarbon Fuels** (gasoline, diesel, kerosene — nonpolar): extinguished with standard Class B foam (verify synthetic fluorine-free SFFF / department-approved concentrate).\n- **Polar Solvents** (ethanol, methanol, acetone — water-miscible): dissolve ordinary foam blankets and require **Alcohol-Resistant (AR)** Class B concentrates.\n- **Proportioning:** Match eductor flow rate, nozzle GPM, and concentrate percentage (commonly 1%–3% hydrocarbons; 3%–6% polar solvents `[UNVERIFIED]`), keeping hose lay length and elevation within eductor limits to avoid losing venturi suction.\n\n## Chapter 4 — Foam Fire Fighting, Liquid Fires, and Gas Fires\n**Objectives:** Classify Class A and Class B foams; explain foam proportioning, expansion, and application techniques; suppress flammable/combustible liquid fires and control pressurized gas leaks safely.\n\n### 4.1 Foam Fundamentals (Class A vs. Class B)\nFoam suppresses fire by **separating** fuel from oxygen, **cooling** burning surfaces, **smothering** vapors, and **penetrating** ordinary combustibles (Class A):\n- **Class A Foam:** Formulated for ordinary combustibles (wood, wildland, structural overhaul); lowers water surface tension so droplets soak deep into fuel.\n- **Class B Foam:** Formulated for flammable and combustible **liquids**. Match **hydrocarbons** (gasoline, diesel, jet fuel) with standard film-forming foams (note: verify transition to **fluorine-free foam / F3** per AHJ environmental policy; `UNVERIFIED`). Match **polar solvents** (alcohols, ketones, ethanol blends) with **alcohol-resistant (AR)** foams so the fuel does not dissolve the foam blanket.\n\n### 4.2 Proportioning & Application Methods\nCommon proportioning devices include **in-line foam eductors** (matching nozzle flow rate exactly to eductor rating), **balanced-pressure systems**, and **Compressed Air Foam Systems (CAFS)**. Apply Class B foam gently without plunging directly into fuel pools:\n- **Roll-on method:** Direct foam onto the ground ahead of a pool fire so it flows gently across the liquid surface.\n- **Bank-down method:** Direct foam off a vertical wall, tank shell, or bulkhead behind the fire so it slides calmly down onto the fuel.\n- **Rain-down method:** Arc foam high above an open tank or diked area so droplets fall softly across the surface without agitating burning liquid.\n\n### 4.3 Liquid & Pressurized Gas Fires\n- **Never extinguish a leaking pressurized gas fire** (propane, natural gas) **unless** you can immediately shut off the fuel flow valve—extinguishing flame while gas continues escaping creates an explosive vapor cloud! Cool exposed tanks heavily with unmanned water streams/monitors from uphill/upwind positions to prevent a **BLEVE (Boiling Liquid Expanding Vapor Explosion)**, and withdraw immediately if tank pressure-relief valves roar with rising pitch or tank metal discolors.\n- Protect exposures on Sides B, C, and D early when fighting bulk flammable-liquid fires.\n\n### 8.4 Foam Proportioning Checks & Spill Containment (FF-II Chapter 4)\nBefore applying Class B foam on a hydrocarbon or polar solvent incident, confirm four alignment checks: (1) **concentrate type** matches fuel class (standard vs. alcohol-resistant; confirm fluorine-free foam SOP where adopted); (2) **proportioning rate** matches concentrate label (commonly 1%, 3%, or 6% per manufacturer specification; `UNVERIFIED` pending product label); (3) **nozzle GPM rating** matches eductor GPM rating with proper inlet pressure and minimal friction loss beyond the eductor; and (4) **continuous water and concentrate supply** can sustain both knockdown and re-application if the blanket breaks down. On sloped terrain, construct **dikes or dams** downhill using absorbent pads, soil, or approved containment materials while keeping runoff away from storm drains and waterways.\n\n## Scenario Exercises — Recovered Pool\n\n*Seated from the recovered journey-ff2-m3-data.ts pool of record (recovered-ff2.json, 132,814 B, SHA-256 da26ec09…) under Eric's Dec 22, 2026 pool-seating ruling — academy-level binding, carried as the pool carries them.*\n\n### Scenario 1 — FF-II Scenario 01 — Initial Command & Transfer (IFSTA 8th FF-II Ch. 1)\n\n**Location:** Side A (Front)\n\n**Situation:** First-due acting officer arrives on Side A (Front) with fire showing from Division 2 window. Battalion Chief arrives 6 minutes later.\n\n**Action:** Establish named command on arrival ('Maple Street Command'), declare offensive mode, assign divisions, verify PAR, then give structured transfer briefing and announce transfer via radio.\n\n*Evidence label: PRIMARY-READ · Pool item FF2-SC01*\n\n### Scenario 2 — FF-II Scenario 02 — Structural Collapse Zone (IFSTA 8th FF-II Ch. 2)\n\n**Location:** Side B (Left) Wall\n\n**Situation:** A 30-foot unreinforced masonry wall on Side B (Left) begins bowing outward with cracking mortar during a defensive commercial fire.\n\n**Action:** Call emergency traffic immediately, establish >=45 ft collapse zone (1.5× wall height), pull crews/apparatus back, and keep perimeter secured.\n\n*Evidence label: UNVERIFIED · Pool item FF2-SC02*",
+    "practiceItemCount": 21,
     "objectivesState": "SME-passed (Eric, Dec 22, 2026) — objectives only; lesson NOT VERIFIED",
     "objectives": [
       "**Classify** the fuel before selecting concentrate: match hydrocarbon fuels (gasoline, diesel, kerosene — nonpolar) to standard Class B foam, and polar solvents (ethanol, methanol, acetone — water-miscible) to alcohol-resistant (AR) Class B concentrate, because polar solvents dissolve an ordinary foam blanket.",
@@ -197,13 +198,127 @@ export const FF2_M3_LESSONS: Ff2M3Lesson[] = [
         "servesObjective": "BODY-ONLY"
       }
     ],
-    "seatNote": "Graded assessment set seated as amended (PLI 461st): 13 items (quiz 3 · flashcards 4 · bank 6) — ff2-111 and ff2-115 STRUCK as rotation-authored duplicates of the verified ff2-014/ff2-015, which ride. Coverage: OBJ-1 ×1 · OBJ-2 ×2 · OBJ-3 ×5 · OBJ-4 ×1 · body-only ×6. Carried discrepancies: the register names Session 11 stub ff2-L03 as this lesson’s partial baseline, but that stub’s body is Overhaul & Evidence Preservation (M4 grain) — the stub actually carrying this module’s foam rule is ff2-L02; the attribution is PLI/Secretary’s to settle. Chapter seat carried: S14 cites Essentials Ch. 19 [UNVERIFIED]; the PLI map seat and the Session 04 guide seat the module at FF-II Ch. 4. Lessons not yet SME-verified."
+    "seatNote": "Graded assessment set seated as amended (PLI 461st): 13 items (quiz 3 · flashcards 4 · bank 6) — ff2-111 and ff2-115 STRUCK as rotation-authored duplicates of the verified ff2-014/ff2-015, which ride. Coverage: OBJ-1 ×1 · OBJ-2 ×2 · OBJ-3 ×5 · OBJ-4 ×1 · body-only ×6. Carried discrepancies: the register names Session 11 stub ff2-L03 as this lesson’s partial baseline, but that stub’s body is Overhaul & Evidence Preservation (M4 grain) — the stub actually carrying this module’s foam rule is ff2-L02; the attribution is PLI/Secretary’s to settle. Chapter seat carried: S14 cites Essentials Ch. 19 [UNVERIFIED]; the PLI map seat and the Session 04 guide seat the module at FF-II Ch. 4. Lessons not yet SME-verified. Recovered-pool seating (Dec 22, 2026, Eric's ruling, form A): the pool of record's canonical practice sample (8 items) rides as the Practice — Recovered Pool group and its first two scenarios close the body — academy-level binding; per-lesson narrowing is PLI's reconcile. The pool's flashcards and checks do not seat under this form.",
+    "poolPractice": [
+      {
+        "stem": "Which IFSTA Essentials 8th Edition chapter contains NIMS-ICS 200 incident command information?",
+        "choices": [
+          "FF-II Chapter 1 — Incident Scene Operations",
+          "FF-II Chapter 5",
+          "FF-II Chapter 7",
+          "FF-I Chapter 1"
+        ],
+        "key": 0,
+        "rationale": "IFSTA 8th Ed. places NIMS-ICS 200 material directly in FF-II Chapter 1. (IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.1.2) — PRIMARY-READ).",
+        "citation": "IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.1.2)",
+        "bankId": "FF2-Q01",
+        "servesObjective": "Recovered pool sample — academy-level binding (pool of record)"
+      },
+      {
+        "stem": "Which underlying standard contains the Firefighter II JPRs correlated to IFSTA 8th Edition?",
+        "choices": [
+          "NFPA 1010 (2024), Chapter 7",
+          "NFPA 1010 (2024), Chapter 6",
+          "NFPA 1010 (2024), Chapter 5",
+          "ICC IBC Chapter 9"
+        ],
+        "key": 0,
+        "rationale": "Firefighter II JPRs moved from NFPA 1001 Ch. 5 to NFPA 1010 (2024) Ch. 7. (IFSTA 8th Ed. FF-II / App. A (JPR: NFPA 1010, 2024 Ch. 7) — PRIMARY-READ).",
+        "citation": "IFSTA 8th Ed. FF-II / App. A (JPR: NFPA 1010, 2024 Ch. 7)",
+        "bankId": "FF2-Q02",
+        "servesObjective": "Recovered pool sample — academy-level binding (pool of record)"
+      },
+      {
+        "stem": "What new standalone JPR was added to Firefighter II in NFPA 1010 (2024)?",
+        "choices": [
+          "7.3.3 — Thermal Imaging",
+          "6.1.1 — Uniform Inspection",
+          "4.2.2 — Telephone Calls",
+          "8.1.1 — Arson Warrants"
+        ],
+        "key": 0,
+        "rationale": "Thermal Imaging (JPR 7.3.3) was added at the Firefighter II level in 2024. (IFSTA 8th Ed. FF-II Ch. 2 (JPR: NFPA 1010, 2024 §7.3.3) — PRIMARY-READ).",
+        "citation": "IFSTA 8th Ed. FF-II Ch. 2 (JPR: NFPA 1010, 2024 §7.3.3)",
+        "bankId": "FF2-Q03",
+        "servesObjective": "Recovered pool sample — academy-level binding (pool of record)"
+      },
+      {
+        "stem": "When naming incident command on arrival, which identifier is clearest on the radio?",
+        "choices": [
+          "A geographic/location name (e.g., 'Oak Street Command')",
+          "Your personal badge number",
+          "The color of the sky",
+          "Your apparatus mileage"
+        ],
+        "key": 0,
+        "rationale": "Geographic command names stay constant even after command transfers. (IFSTA 8th Ed. FF-II Ch. 1 — PACKAGE-ASSERTED).",
+        "citation": "IFSTA 8th Ed. FF-II Ch. 1",
+        "bankId": "FF2-Q04",
+        "servesObjective": "Recovered pool sample — academy-level binding (pool of record)"
+      },
+      {
+        "stem": "Which incident mode emphasizes exterior master streams and exposure protection due to extreme collapse risk?",
+        "choices": [
+          "Offensive mode",
+          "Defensive mode",
+          "Investigative mode",
+          "Standby mode"
+        ],
+        "key": 1,
+        "rationale": "Defensive operations prioritize responder safety when interior rescue/attack is untenable. (IFSTA 8th Ed. FF-II Ch. 1 — PACKAGE-ASSERTED).",
+        "citation": "IFSTA 8th Ed. FF-II Ch. 1",
+        "bankId": "FF2-Q05",
+        "servesObjective": "Recovered pool sample — academy-level binding (pool of record)"
+      },
+      {
+        "stem": "What essential element belongs in every transfer-of-command briefing?",
+        "choices": [
+          "Casual speculation on blame",
+          "Status, unit locations, hazards, water supply, and PAR accountability",
+          "Personal lunch orders",
+          "Future vacation dates"
+        ],
+        "key": 1,
+        "rationale": "Structured briefings keep command seamless and accountability intact. (IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.1.2) — PRIMARY-READ).",
+        "citation": "IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.1.2)",
+        "bankId": "FF2-Q06",
+        "servesObjective": "Recovered pool sample — academy-level binding (pool of record)"
+      },
+      {
+        "stem": "What tone and content belong in a written incident report?",
+        "choices": [
+          "Observed facts, times, conditions, and actions taken",
+          "Emotional opinions about occupants",
+          "Guesses about insurance coverage",
+          "Unverified rumors"
+        ],
+        "key": 0,
+        "rationale": "Incident reports are legal public records and must remain factual and objective. (IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.2.1) — PACKAGE-ASSERTED).",
+        "citation": "IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.2.1)",
+        "bankId": "FF2-Q07",
+        "servesObjective": "Recovered pool sample — academy-level binding (pool of record)"
+      },
+      {
+        "stem": "When coordinating an interior attack, what must be confirmed before committing interior teams to IDLH?",
+        "choices": [
+          "Freshly waxed apparatus",
+          "Continuous water supply and two-in/two-out RIT readiness",
+          "Painted hose couplings",
+          "Unlocked office cabinets"
+        ],
+        "key": 1,
+        "rationale": "Water supply and rapid rescue support safeguard interior attack teams. (IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.2.2) — PACKAGE-ASSERTED).",
+        "citation": "IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.2.2)",
+        "bankId": "FF2-Q08",
+        "servesObjective": "Recovered pool sample — academy-level binding (pool of record)"
+      }
+    ]
   },
   {
     "id": "FF2-M3-L02",
     "title": "Roll-On, Bank-Down & Rain-Down Techniques",
-    "body": "## Lesson 3.2 (FF2-M3-L02): Roll-On, Bank-Down & Rain-Down Foam Blanketing Tactics\nNever plunge a straight stream directly into a burning pool of liquid fuel—plunging drives foam underwater, breaks the vapor-sealing blanket, and spreads burning liquid! Use one of three gentle techniques:\n1. **Roll-On:** Direct foam stream onto the ground just in front of the spill so foam rolls gently across the fuel surface.\n2. **Bank-Down:** Deflect the stream off an adjacent vertical surface (tank wall, curb, building wall) so foam slides smoothly onto the pool.\n3. **Rain-Down:** Loft the stream high into the air above the spill so foam falls gently downward like rain onto the fuel surface.\n\n## Chapter 4 — Foam Fire Fighting, Liquid Fires, and Gas Fires\n**Objectives:** Classify Class A and Class B foams; explain foam proportioning, expansion, and application techniques; suppress flammable/combustible liquid fires and control pressurized gas leaks safely.\n\n### 4.1 Foam Fundamentals (Class A vs. Class B)\nFoam suppresses fire by **separating** fuel from oxygen, **cooling** burning surfaces, **smothering** vapors, and **penetrating** ordinary combustibles (Class A):\n- **Class A Foam:** Formulated for ordinary combustibles (wood, wildland, structural overhaul); lowers water surface tension so droplets soak deep into fuel.\n- **Class B Foam:** Formulated for flammable and combustible **liquids**. Match **hydrocarbons** (gasoline, diesel, jet fuel) with standard film-forming foams (note: verify transition to **fluorine-free foam / F3** per AHJ environmental policy; `UNVERIFIED`). Match **polar solvents** (alcohols, ketones, ethanol blends) with **alcohol-resistant (AR)** foams so the fuel does not dissolve the foam blanket.\n\n### 4.2 Proportioning & Application Methods\nCommon proportioning devices include **in-line foam eductors** (matching nozzle flow rate exactly to eductor rating), **balanced-pressure systems**, and **Compressed Air Foam Systems (CAFS)**. Apply Class B foam gently without plunging directly into fuel pools:\n- **Roll-on method:** Direct foam onto the ground ahead of a pool fire so it flows gently across the liquid surface.\n- **Bank-down method:** Direct foam off a vertical wall, tank shell, or bulkhead behind the fire so it slides calmly down onto the fuel.\n- **Rain-down method:** Arc foam high above an open tank or diked area so droplets fall softly across the surface without agitating burning liquid.\n\n### 4.3 Liquid & Pressurized Gas Fires\n- **Never extinguish a leaking pressurized gas fire** (propane, natural gas) **unless** you can immediately shut off the fuel flow valve—extinguishing flame while gas continues escaping creates an explosive vapor cloud! Cool exposed tanks heavily with unmanned water streams/monitors from uphill/upwind positions to prevent a **BLEVE (Boiling Liquid Expanding Vapor Explosion)**, and withdraw immediately if tank pressure-relief valves roar with rising pitch or tank metal discolors.\n- Protect exposures on Sides B, C, and D early when fighting bulk flammable-liquid fires.",
-    "practiceItemCount": 3,
+    "body": "## Lesson 3.2 (FF2-M3-L02): Roll-On, Bank-Down & Rain-Down Foam Blanketing Tactics\nNever plunge a straight stream directly into a burning pool of liquid fuel—plunging drives foam underwater, breaks the vapor-sealing blanket, and spreads burning liquid! Use one of three gentle techniques:\n1. **Roll-On:** Direct foam stream onto the ground just in front of the spill so foam rolls gently across the fuel surface.\n2. **Bank-Down:** Deflect the stream off an adjacent vertical surface (tank wall, curb, building wall) so foam slides smoothly onto the pool.\n3. **Rain-Down:** Loft the stream high into the air above the spill so foam falls gently downward like rain onto the fuel surface.\n\n## Chapter 4 — Foam Fire Fighting, Liquid Fires, and Gas Fires\n**Objectives:** Classify Class A and Class B foams; explain foam proportioning, expansion, and application techniques; suppress flammable/combustible liquid fires and control pressurized gas leaks safely.\n\n### 4.1 Foam Fundamentals (Class A vs. Class B)\nFoam suppresses fire by **separating** fuel from oxygen, **cooling** burning surfaces, **smothering** vapors, and **penetrating** ordinary combustibles (Class A):\n- **Class A Foam:** Formulated for ordinary combustibles (wood, wildland, structural overhaul); lowers water surface tension so droplets soak deep into fuel.\n- **Class B Foam:** Formulated for flammable and combustible **liquids**. Match **hydrocarbons** (gasoline, diesel, jet fuel) with standard film-forming foams (note: verify transition to **fluorine-free foam / F3** per AHJ environmental policy; `UNVERIFIED`). Match **polar solvents** (alcohols, ketones, ethanol blends) with **alcohol-resistant (AR)** foams so the fuel does not dissolve the foam blanket.\n\n### 4.2 Proportioning & Application Methods\nCommon proportioning devices include **in-line foam eductors** (matching nozzle flow rate exactly to eductor rating), **balanced-pressure systems**, and **Compressed Air Foam Systems (CAFS)**. Apply Class B foam gently without plunging directly into fuel pools:\n- **Roll-on method:** Direct foam onto the ground ahead of a pool fire so it flows gently across the liquid surface.\n- **Bank-down method:** Direct foam off a vertical wall, tank shell, or bulkhead behind the fire so it slides calmly down onto the fuel.\n- **Rain-down method:** Arc foam high above an open tank or diked area so droplets fall softly across the surface without agitating burning liquid.\n\n### 4.3 Liquid & Pressurized Gas Fires\n- **Never extinguish a leaking pressurized gas fire** (propane, natural gas) **unless** you can immediately shut off the fuel flow valve—extinguishing flame while gas continues escaping creates an explosive vapor cloud! Cool exposed tanks heavily with unmanned water streams/monitors from uphill/upwind positions to prevent a **BLEVE (Boiling Liquid Expanding Vapor Explosion)**, and withdraw immediately if tank pressure-relief valves roar with rising pitch or tank metal discolors.\n- Protect exposures on Sides B, C, and D early when fighting bulk flammable-liquid fires.\n\n## Scenario Exercises — Recovered Pool\n\n*Seated from the recovered journey-ff2-m3-data.ts pool of record (recovered-ff2.json, 132,814 B, SHA-256 da26ec09…) under Eric's Dec 22, 2026 pool-seating ruling — academy-level binding, carried as the pool carries them.*\n\n### Scenario 1 — FF-II Scenario 01 — Initial Command & Transfer (IFSTA 8th FF-II Ch. 1)\n\n**Location:** Side A (Front)\n\n**Situation:** First-due acting officer arrives on Side A (Front) with fire showing from Division 2 window. Battalion Chief arrives 6 minutes later.\n\n**Action:** Establish named command on arrival ('Maple Street Command'), declare offensive mode, assign divisions, verify PAR, then give structured transfer briefing and announce transfer via radio.\n\n*Evidence label: PRIMARY-READ · Pool item FF2-SC01*\n\n### Scenario 2 — FF-II Scenario 02 — Structural Collapse Zone (IFSTA 8th FF-II Ch. 2)\n\n**Location:** Side B (Left) Wall\n\n**Situation:** A 30-foot unreinforced masonry wall on Side B (Left) begins bowing outward with cracking mortar during a defensive commercial fire.\n\n**Action:** Call emergency traffic immediately, establish >=45 ft collapse zone (1.5× wall height), pull crews/apparatus back, and keep perimeter secured.\n\n*Evidence label: UNVERIFIED · Pool item FF2-SC02*",
+    "practiceItemCount": 11,
     "objectivesState": "SME-passed (Eric, Dec 22, 2026) — objectives only; lesson NOT VERIFIED",
     "objectives": [
       "**Refuse** the plunge: never drive a straight stream directly into a burning pool of liquid fuel — plunging drives foam under the fuel, breaks the vapor-sealing blanket, and spreads burning liquid.",
@@ -257,13 +372,127 @@ export const FF2_M3_LESSONS: Ff2M3Lesson[] = [
     ],
     "flashcards": [],
     "bankItems": [],
-    "seatNote": "Graded assessment set seated (PLI 461st): 3 items (quiz 3) — the THIN mapped pool cut whole. OBJ-3 ×0 and OBJ-4 ×0 are the lesson's real gaps, named; nothing was borrowed across lessons to fill. The pool is THIN: 3 core items, carried as THIN (Batch 21); enlarging it is PLI adjudication, not done here. Lessons not yet SME-verified."
+    "seatNote": "Graded assessment set seated (PLI 461st): 3 items (quiz 3) — the THIN mapped pool cut whole. OBJ-3 ×0 and OBJ-4 ×0 are the lesson's real gaps, named; nothing was borrowed across lessons to fill. The pool is THIN: 3 core items, carried as THIN (Batch 21); enlarging it is PLI adjudication, not done here. Lessons not yet SME-verified. Recovered-pool seating (Dec 22, 2026, Eric's ruling, form A): the pool of record's canonical practice sample (8 items) rides as the Practice — Recovered Pool group and its first two scenarios close the body — academy-level binding; per-lesson narrowing is PLI's reconcile. The pool's flashcards and checks do not seat under this form.",
+    "poolPractice": [
+      {
+        "stem": "Which IFSTA Essentials 8th Edition chapter contains NIMS-ICS 200 incident command information?",
+        "choices": [
+          "FF-II Chapter 1 — Incident Scene Operations",
+          "FF-II Chapter 5",
+          "FF-II Chapter 7",
+          "FF-I Chapter 1"
+        ],
+        "key": 0,
+        "rationale": "IFSTA 8th Ed. places NIMS-ICS 200 material directly in FF-II Chapter 1. (IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.1.2) — PRIMARY-READ).",
+        "citation": "IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.1.2)",
+        "bankId": "FF2-Q01",
+        "servesObjective": "Recovered pool sample — academy-level binding (pool of record)"
+      },
+      {
+        "stem": "Which underlying standard contains the Firefighter II JPRs correlated to IFSTA 8th Edition?",
+        "choices": [
+          "NFPA 1010 (2024), Chapter 7",
+          "NFPA 1010 (2024), Chapter 6",
+          "NFPA 1010 (2024), Chapter 5",
+          "ICC IBC Chapter 9"
+        ],
+        "key": 0,
+        "rationale": "Firefighter II JPRs moved from NFPA 1001 Ch. 5 to NFPA 1010 (2024) Ch. 7. (IFSTA 8th Ed. FF-II / App. A (JPR: NFPA 1010, 2024 Ch. 7) — PRIMARY-READ).",
+        "citation": "IFSTA 8th Ed. FF-II / App. A (JPR: NFPA 1010, 2024 Ch. 7)",
+        "bankId": "FF2-Q02",
+        "servesObjective": "Recovered pool sample — academy-level binding (pool of record)"
+      },
+      {
+        "stem": "What new standalone JPR was added to Firefighter II in NFPA 1010 (2024)?",
+        "choices": [
+          "7.3.3 — Thermal Imaging",
+          "6.1.1 — Uniform Inspection",
+          "4.2.2 — Telephone Calls",
+          "8.1.1 — Arson Warrants"
+        ],
+        "key": 0,
+        "rationale": "Thermal Imaging (JPR 7.3.3) was added at the Firefighter II level in 2024. (IFSTA 8th Ed. FF-II Ch. 2 (JPR: NFPA 1010, 2024 §7.3.3) — PRIMARY-READ).",
+        "citation": "IFSTA 8th Ed. FF-II Ch. 2 (JPR: NFPA 1010, 2024 §7.3.3)",
+        "bankId": "FF2-Q03",
+        "servesObjective": "Recovered pool sample — academy-level binding (pool of record)"
+      },
+      {
+        "stem": "When naming incident command on arrival, which identifier is clearest on the radio?",
+        "choices": [
+          "A geographic/location name (e.g., 'Oak Street Command')",
+          "Your personal badge number",
+          "The color of the sky",
+          "Your apparatus mileage"
+        ],
+        "key": 0,
+        "rationale": "Geographic command names stay constant even after command transfers. (IFSTA 8th Ed. FF-II Ch. 1 — PACKAGE-ASSERTED).",
+        "citation": "IFSTA 8th Ed. FF-II Ch. 1",
+        "bankId": "FF2-Q04",
+        "servesObjective": "Recovered pool sample — academy-level binding (pool of record)"
+      },
+      {
+        "stem": "Which incident mode emphasizes exterior master streams and exposure protection due to extreme collapse risk?",
+        "choices": [
+          "Offensive mode",
+          "Defensive mode",
+          "Investigative mode",
+          "Standby mode"
+        ],
+        "key": 1,
+        "rationale": "Defensive operations prioritize responder safety when interior rescue/attack is untenable. (IFSTA 8th Ed. FF-II Ch. 1 — PACKAGE-ASSERTED).",
+        "citation": "IFSTA 8th Ed. FF-II Ch. 1",
+        "bankId": "FF2-Q05",
+        "servesObjective": "Recovered pool sample — academy-level binding (pool of record)"
+      },
+      {
+        "stem": "What essential element belongs in every transfer-of-command briefing?",
+        "choices": [
+          "Casual speculation on blame",
+          "Status, unit locations, hazards, water supply, and PAR accountability",
+          "Personal lunch orders",
+          "Future vacation dates"
+        ],
+        "key": 1,
+        "rationale": "Structured briefings keep command seamless and accountability intact. (IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.1.2) — PRIMARY-READ).",
+        "citation": "IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.1.2)",
+        "bankId": "FF2-Q06",
+        "servesObjective": "Recovered pool sample — academy-level binding (pool of record)"
+      },
+      {
+        "stem": "What tone and content belong in a written incident report?",
+        "choices": [
+          "Observed facts, times, conditions, and actions taken",
+          "Emotional opinions about occupants",
+          "Guesses about insurance coverage",
+          "Unverified rumors"
+        ],
+        "key": 0,
+        "rationale": "Incident reports are legal public records and must remain factual and objective. (IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.2.1) — PACKAGE-ASSERTED).",
+        "citation": "IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.2.1)",
+        "bankId": "FF2-Q07",
+        "servesObjective": "Recovered pool sample — academy-level binding (pool of record)"
+      },
+      {
+        "stem": "When coordinating an interior attack, what must be confirmed before committing interior teams to IDLH?",
+        "choices": [
+          "Freshly waxed apparatus",
+          "Continuous water supply and two-in/two-out RIT readiness",
+          "Painted hose couplings",
+          "Unlocked office cabinets"
+        ],
+        "key": 1,
+        "rationale": "Water supply and rapid rescue support safeguard interior attack teams. (IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.2.2) — PACKAGE-ASSERTED).",
+        "citation": "IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.2.2)",
+        "bankId": "FF2-Q08",
+        "servesObjective": "Recovered pool sample — academy-level binding (pool of record)"
+      }
+    ]
   },
   {
     "id": "FF2-M3-L03",
     "title": "Pressurized Gas & Electrical Hazard Control",
-    "body": "## Lesson 3.3 (FF2-M3-L03): Pressurized Flammable Gas Fires & Energized Electrical Control\n- **Pressurized Gas Cylinder / Propane Tank Fires:** **DO NOT extinguish the flame** unless you can immediately shut off the leaking gas valve—extinguishing an active gas leak without stopping fuel flow creates an invisible explosive vapor cloud! Cool the tank shell (especially the upper vapor space) with heavy water streams from a safe upwind/end-protected angle to prevent a **BLEVE** (Boiling Liquid Expanding Vapor Explosion) while advancing two coordinated hoselines to close the valve.\n- **Energized Electrical Hazards:** Establish wide perimeter isolation around downed power lines (treat every wire as energized), use Class C / non-conductive tactics, and wait for utility confirmation before contacting energized vaults or transformers.\n\n## Chapter 4 — Foam Fire Fighting, Liquid Fires, and Gas Fires\n**Objectives:** Classify Class A and Class B foams; explain foam proportioning, expansion, and application techniques; suppress flammable/combustible liquid fires and control pressurized gas leaks safely.\n\n### 4.1 Foam Fundamentals (Class A vs. Class B)\nFoam suppresses fire by **separating** fuel from oxygen, **cooling** burning surfaces, **smothering** vapors, and **penetrating** ordinary combustibles (Class A):\n- **Class A Foam:** Formulated for ordinary combustibles (wood, wildland, structural overhaul); lowers water surface tension so droplets soak deep into fuel.\n- **Class B Foam:** Formulated for flammable and combustible **liquids**. Match **hydrocarbons** (gasoline, diesel, jet fuel) with standard film-forming foams (note: verify transition to **fluorine-free foam / F3** per AHJ environmental policy; `UNVERIFIED`). Match **polar solvents** (alcohols, ketones, ethanol blends) with **alcohol-resistant (AR)** foams so the fuel does not dissolve the foam blanket.\n\n### 4.2 Proportioning & Application Methods\nCommon proportioning devices include **in-line foam eductors** (matching nozzle flow rate exactly to eductor rating), **balanced-pressure systems**, and **Compressed Air Foam Systems (CAFS)**. Apply Class B foam gently without plunging directly into fuel pools:\n- **Roll-on method:** Direct foam onto the ground ahead of a pool fire so it flows gently across the liquid surface.\n- **Bank-down method:** Direct foam off a vertical wall, tank shell, or bulkhead behind the fire so it slides calmly down onto the fuel.\n- **Rain-down method:** Arc foam high above an open tank or diked area so droplets fall softly across the surface without agitating burning liquid.\n\n### 4.3 Liquid & Pressurized Gas Fires\n- **Never extinguish a leaking pressurized gas fire** (propane, natural gas) **unless** you can immediately shut off the fuel flow valve—extinguishing flame while gas continues escaping creates an explosive vapor cloud! Cool exposed tanks heavily with unmanned water streams/monitors from uphill/upwind positions to prevent a **BLEVE (Boiling Liquid Expanding Vapor Explosion)**, and withdraw immediately if tank pressure-relief valves roar with rising pitch or tank metal discolors.\n- Protect exposures on Sides B, C, and D early when fighting bulk flammable-liquid fires.",
-    "practiceItemCount": 15,
+    "body": "## Lesson 3.3 (FF2-M3-L03): Pressurized Flammable Gas Fires & Energized Electrical Control\n- **Pressurized Gas Cylinder / Propane Tank Fires:** **DO NOT extinguish the flame** unless you can immediately shut off the leaking gas valve—extinguishing an active gas leak without stopping fuel flow creates an invisible explosive vapor cloud! Cool the tank shell (especially the upper vapor space) with heavy water streams from a safe upwind/end-protected angle to prevent a **BLEVE** (Boiling Liquid Expanding Vapor Explosion) while advancing two coordinated hoselines to close the valve.\n- **Energized Electrical Hazards:** Establish wide perimeter isolation around downed power lines (treat every wire as energized), use Class C / non-conductive tactics, and wait for utility confirmation before contacting energized vaults or transformers.\n\n## Chapter 4 — Foam Fire Fighting, Liquid Fires, and Gas Fires\n**Objectives:** Classify Class A and Class B foams; explain foam proportioning, expansion, and application techniques; suppress flammable/combustible liquid fires and control pressurized gas leaks safely.\n\n### 4.1 Foam Fundamentals (Class A vs. Class B)\nFoam suppresses fire by **separating** fuel from oxygen, **cooling** burning surfaces, **smothering** vapors, and **penetrating** ordinary combustibles (Class A):\n- **Class A Foam:** Formulated for ordinary combustibles (wood, wildland, structural overhaul); lowers water surface tension so droplets soak deep into fuel.\n- **Class B Foam:** Formulated for flammable and combustible **liquids**. Match **hydrocarbons** (gasoline, diesel, jet fuel) with standard film-forming foams (note: verify transition to **fluorine-free foam / F3** per AHJ environmental policy; `UNVERIFIED`). Match **polar solvents** (alcohols, ketones, ethanol blends) with **alcohol-resistant (AR)** foams so the fuel does not dissolve the foam blanket.\n\n### 4.2 Proportioning & Application Methods\nCommon proportioning devices include **in-line foam eductors** (matching nozzle flow rate exactly to eductor rating), **balanced-pressure systems**, and **Compressed Air Foam Systems (CAFS)**. Apply Class B foam gently without plunging directly into fuel pools:\n- **Roll-on method:** Direct foam onto the ground ahead of a pool fire so it flows gently across the liquid surface.\n- **Bank-down method:** Direct foam off a vertical wall, tank shell, or bulkhead behind the fire so it slides calmly down onto the fuel.\n- **Rain-down method:** Arc foam high above an open tank or diked area so droplets fall softly across the surface without agitating burning liquid.\n\n### 4.3 Liquid & Pressurized Gas Fires\n- **Never extinguish a leaking pressurized gas fire** (propane, natural gas) **unless** you can immediately shut off the fuel flow valve—extinguishing flame while gas continues escaping creates an explosive vapor cloud! Cool exposed tanks heavily with unmanned water streams/monitors from uphill/upwind positions to prevent a **BLEVE (Boiling Liquid Expanding Vapor Explosion)**, and withdraw immediately if tank pressure-relief valves roar with rising pitch or tank metal discolors.\n- Protect exposures on Sides B, C, and D early when fighting bulk flammable-liquid fires.\n\n## Scenario Exercises — Recovered Pool\n\n*Seated from the recovered journey-ff2-m3-data.ts pool of record (recovered-ff2.json, 132,814 B, SHA-256 da26ec09…) under Eric's Dec 22, 2026 pool-seating ruling — academy-level binding, carried as the pool carries them.*\n\n### Scenario 1 — FF-II Scenario 01 — Initial Command & Transfer (IFSTA 8th FF-II Ch. 1)\n\n**Location:** Side A (Front)\n\n**Situation:** First-due acting officer arrives on Side A (Front) with fire showing from Division 2 window. Battalion Chief arrives 6 minutes later.\n\n**Action:** Establish named command on arrival ('Maple Street Command'), declare offensive mode, assign divisions, verify PAR, then give structured transfer briefing and announce transfer via radio.\n\n*Evidence label: PRIMARY-READ · Pool item FF2-SC01*\n\n### Scenario 2 — FF-II Scenario 02 — Structural Collapse Zone (IFSTA 8th FF-II Ch. 2)\n\n**Location:** Side B (Left) Wall\n\n**Situation:** A 30-foot unreinforced masonry wall on Side B (Left) begins bowing outward with cracking mortar during a defensive commercial fire.\n\n**Action:** Call emergency traffic immediately, establish >=45 ft collapse zone (1.5× wall height), pull crews/apparatus back, and keep perimeter secured.\n\n*Evidence label: UNVERIFIED · Pool item FF2-SC02*",
+    "practiceItemCount": 23,
     "objectivesState": "SME-passed (Eric, Dec 22, 2026) — objectives only; lesson NOT VERIFIED",
     "objectives": [
       "**Refuse** to extinguish a pressurized-gas flame unless the leaking valve can be shut off immediately — extinguishing the flame while gas keeps flowing builds an invisible explosive vapor cloud.",
@@ -439,6 +668,120 @@ export const FF2_M3_LESSONS: Ff2M3Lesson[] = [
         "servesObjective": "BODY-ONLY"
       }
     ],
-    "seatNote": "Graded assessment set seated (PLI 461st): 15 items (quiz 3 · flashcards 6 · bank 6), 12 of them labeled body-only context. OBJ-4 (electrical) stands at ×0 across the whole pool — the lesson's depth gap, named, not papered over. Bank defect flagged: ff2-106's option A pairs 100°F with (0°C), internally inconsistent (100°F ≈ 37.8°C); the item rides verbatim — bank text is never corrected inside a seat; the cure runs at the bank's next touch. GAP NAMED: the register title’s “Electrical Hazard Control” reaches, in both bodies, only perimeter isolation, non-conductive tactics, and utility confirmation — no body teaches hands-on control beyond that boundary (no lockout/tagout, no vault entry, no approach-distance table); the deeper content stands PENDING body text. Lessons not yet SME-verified."
+    "seatNote": "Graded assessment set seated (PLI 461st): 15 items (quiz 3 · flashcards 6 · bank 6), 12 of them labeled body-only context. OBJ-4 (electrical) stands at ×0 across the whole pool — the lesson's depth gap, named, not papered over. Bank defect flagged: ff2-106's option A pairs 100°F with (0°C), internally inconsistent (100°F ≈ 37.8°C); the item rides verbatim — bank text is never corrected inside a seat; the cure runs at the bank's next touch. GAP NAMED: the register title’s “Electrical Hazard Control” reaches, in both bodies, only perimeter isolation, non-conductive tactics, and utility confirmation — no body teaches hands-on control beyond that boundary (no lockout/tagout, no vault entry, no approach-distance table); the deeper content stands PENDING body text. Lessons not yet SME-verified. Recovered-pool seating (Dec 22, 2026, Eric's ruling, form A): the pool of record's canonical practice sample (8 items) rides as the Practice — Recovered Pool group and its first two scenarios close the body — academy-level binding; per-lesson narrowing is PLI's reconcile. The pool's flashcards and checks do not seat under this form.",
+    "poolPractice": [
+      {
+        "stem": "Which IFSTA Essentials 8th Edition chapter contains NIMS-ICS 200 incident command information?",
+        "choices": [
+          "FF-II Chapter 1 — Incident Scene Operations",
+          "FF-II Chapter 5",
+          "FF-II Chapter 7",
+          "FF-I Chapter 1"
+        ],
+        "key": 0,
+        "rationale": "IFSTA 8th Ed. places NIMS-ICS 200 material directly in FF-II Chapter 1. (IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.1.2) — PRIMARY-READ).",
+        "citation": "IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.1.2)",
+        "bankId": "FF2-Q01",
+        "servesObjective": "Recovered pool sample — academy-level binding (pool of record)"
+      },
+      {
+        "stem": "Which underlying standard contains the Firefighter II JPRs correlated to IFSTA 8th Edition?",
+        "choices": [
+          "NFPA 1010 (2024), Chapter 7",
+          "NFPA 1010 (2024), Chapter 6",
+          "NFPA 1010 (2024), Chapter 5",
+          "ICC IBC Chapter 9"
+        ],
+        "key": 0,
+        "rationale": "Firefighter II JPRs moved from NFPA 1001 Ch. 5 to NFPA 1010 (2024) Ch. 7. (IFSTA 8th Ed. FF-II / App. A (JPR: NFPA 1010, 2024 Ch. 7) — PRIMARY-READ).",
+        "citation": "IFSTA 8th Ed. FF-II / App. A (JPR: NFPA 1010, 2024 Ch. 7)",
+        "bankId": "FF2-Q02",
+        "servesObjective": "Recovered pool sample — academy-level binding (pool of record)"
+      },
+      {
+        "stem": "What new standalone JPR was added to Firefighter II in NFPA 1010 (2024)?",
+        "choices": [
+          "7.3.3 — Thermal Imaging",
+          "6.1.1 — Uniform Inspection",
+          "4.2.2 — Telephone Calls",
+          "8.1.1 — Arson Warrants"
+        ],
+        "key": 0,
+        "rationale": "Thermal Imaging (JPR 7.3.3) was added at the Firefighter II level in 2024. (IFSTA 8th Ed. FF-II Ch. 2 (JPR: NFPA 1010, 2024 §7.3.3) — PRIMARY-READ).",
+        "citation": "IFSTA 8th Ed. FF-II Ch. 2 (JPR: NFPA 1010, 2024 §7.3.3)",
+        "bankId": "FF2-Q03",
+        "servesObjective": "Recovered pool sample — academy-level binding (pool of record)"
+      },
+      {
+        "stem": "When naming incident command on arrival, which identifier is clearest on the radio?",
+        "choices": [
+          "A geographic/location name (e.g., 'Oak Street Command')",
+          "Your personal badge number",
+          "The color of the sky",
+          "Your apparatus mileage"
+        ],
+        "key": 0,
+        "rationale": "Geographic command names stay constant even after command transfers. (IFSTA 8th Ed. FF-II Ch. 1 — PACKAGE-ASSERTED).",
+        "citation": "IFSTA 8th Ed. FF-II Ch. 1",
+        "bankId": "FF2-Q04",
+        "servesObjective": "Recovered pool sample — academy-level binding (pool of record)"
+      },
+      {
+        "stem": "Which incident mode emphasizes exterior master streams and exposure protection due to extreme collapse risk?",
+        "choices": [
+          "Offensive mode",
+          "Defensive mode",
+          "Investigative mode",
+          "Standby mode"
+        ],
+        "key": 1,
+        "rationale": "Defensive operations prioritize responder safety when interior rescue/attack is untenable. (IFSTA 8th Ed. FF-II Ch. 1 — PACKAGE-ASSERTED).",
+        "citation": "IFSTA 8th Ed. FF-II Ch. 1",
+        "bankId": "FF2-Q05",
+        "servesObjective": "Recovered pool sample — academy-level binding (pool of record)"
+      },
+      {
+        "stem": "What essential element belongs in every transfer-of-command briefing?",
+        "choices": [
+          "Casual speculation on blame",
+          "Status, unit locations, hazards, water supply, and PAR accountability",
+          "Personal lunch orders",
+          "Future vacation dates"
+        ],
+        "key": 1,
+        "rationale": "Structured briefings keep command seamless and accountability intact. (IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.1.2) — PRIMARY-READ).",
+        "citation": "IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.1.2)",
+        "bankId": "FF2-Q06",
+        "servesObjective": "Recovered pool sample — academy-level binding (pool of record)"
+      },
+      {
+        "stem": "What tone and content belong in a written incident report?",
+        "choices": [
+          "Observed facts, times, conditions, and actions taken",
+          "Emotional opinions about occupants",
+          "Guesses about insurance coverage",
+          "Unverified rumors"
+        ],
+        "key": 0,
+        "rationale": "Incident reports are legal public records and must remain factual and objective. (IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.2.1) — PACKAGE-ASSERTED).",
+        "citation": "IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.2.1)",
+        "bankId": "FF2-Q07",
+        "servesObjective": "Recovered pool sample — academy-level binding (pool of record)"
+      },
+      {
+        "stem": "When coordinating an interior attack, what must be confirmed before committing interior teams to IDLH?",
+        "choices": [
+          "Freshly waxed apparatus",
+          "Continuous water supply and two-in/two-out RIT readiness",
+          "Painted hose couplings",
+          "Unlocked office cabinets"
+        ],
+        "key": 1,
+        "rationale": "Water supply and rapid rescue support safeguard interior attack teams. (IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.2.2) — PACKAGE-ASSERTED).",
+        "citation": "IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.2.2)",
+        "bankId": "FF2-Q08",
+        "servesObjective": "Recovered pool sample — academy-level binding (pool of record)"
+      }
+    ]
   }
 ];

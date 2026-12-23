@@ -60,7 +60,7 @@ export default function JourneyFi2M4Page() {
             )}
             <section>
               <h3>Practice (draft — not scored)</h3>
-              {lesson.quizItems.length + lesson.bankItems.length > 0 ? (
+              {lesson.quizItems.length + lesson.bankItems.length + (lesson.poolPractice?.length ?? 0) > 0 ? (
                 <>
                   {lesson.quizItems.length > 0 && (
                     <>
@@ -72,6 +72,12 @@ export default function JourneyFi2M4Page() {
                     <>
                       <h4>Question Bank ({lesson.bankItems.length})</h4>
                       <PackPractice items={lesson.bankItems} />
+                    </>
+                  )}
+                  {lesson.poolPractice && lesson.poolPractice.length > 0 && (
+                    <>
+                      <h4>Practice — Recovered Pool ({lesson.poolPractice.length})</h4>
+                      <PackPractice items={lesson.poolPractice} />
                     </>
                   )}
                 </>

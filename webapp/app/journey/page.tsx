@@ -14,6 +14,7 @@ import { FF2_M3_LESSONS } from "@/lib/journey-ff2-m3-data";
 import { FF2_M4_LESSONS } from "@/lib/journey-ff2-m4-data";
 import { FI1_M2_LESSONS } from "@/lib/journey-fi1-m2-data";
 import { FI1_M1_LESSONS } from "@/lib/journey-fi1-m1-data";
+import { FI1_M3_LESSONS } from "@/lib/journey-fi1-m3-data";
 
 export const metadata: Metadata = {
   title: "Journeys — The Prevention Desk",
@@ -112,6 +113,12 @@ const MODULES = [
     name: "Fire Inspector I — Module 2",
     topic: "Means of Egress Field Inspection",
     lessons: FI1_M2_LESSONS,
+  },
+  {
+    href: "/journey/fi1-m3",
+    name: "Fire Inspector I — Module 3",
+    topic: "Occupancy Classification, Extinguishers & Sprinkler Field Checks",
+    lessons: FI1_M3_LESSONS,
   },
 ];
 

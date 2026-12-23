@@ -59,7 +59,20 @@ export default function JourneyFi2M1Page() {
             <section>
               <h3>Practice (draft — not scored)</h3>
               {lesson.quizItems.length + lesson.bankItems.length > 0 ? (
-                <PackPractice items={[...lesson.quizItems, ...lesson.bankItems]} />
+                <>
+                  {lesson.quizItems.length > 0 && (
+                    <>
+                      <h4>Quiz ({lesson.quizItems.length})</h4>
+                      <PackPractice items={lesson.quizItems} />
+                    </>
+                  )}
+                  {lesson.bankItems.length > 0 && (
+                    <>
+                      <h4>Question Bank ({lesson.bankItems.length})</h4>
+                      <PackPractice items={lesson.bankItems} />
+                    </>
+                  )}
+                </>
               ) : (
                 <p>No practice items are seated for this lesson yet.</p>
               )}

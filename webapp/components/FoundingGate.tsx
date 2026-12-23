@@ -30,7 +30,12 @@ export function FoundingGate({
   open: ReactNode;
   closed: ReactNode;
 }) {
-  const [isOpen, setIsOpen] = useState(true);
+  // Default CLOSED (Dec 22, 2026 cure): the gate used to paint
+  // the OPEN form on first render and flip closed in the effect,
+  // so any pre-hydration capture showed "join now" against a
+  // closed window. First paint now tells the closed story; the
+  // effect opens the gate only inside the window itself.
+  const [isOpen, setIsOpen] = useState(false);
   useEffect(() => {
     setIsOpen(foundingWindowOpen(new Date()));
   }, []);

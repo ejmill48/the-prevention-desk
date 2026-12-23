@@ -10,27 +10,54 @@ import type { ReactNode } from "react";
  * Renders React elements only — no raw HTML injection.
  */
 
+/**
+ * Presentation translation for the small LaTeX subset the lesson
+ * bodies actually use (Dec 22, 2026 cure — FI2-M1 L03 printed raw
+ * "$90.0 \div 2 =$" on the face). Identical content, readable
+ * glyphs: \div → ÷, \ge → ≥, \le → ≤, \times → ×, \frac{a}{b} →
+ * a/b, \sqrt{x} → √(x), and the $ math delimiters come off.
+ * Applied to plain-text segments only — never inside code spans.
+ */
+function mathText(text: string): string {
+  return text
+    .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, "$1/$2")
+    .replace(/\\sqrt\{([^{}]+)\}/g, "√($1)")
+    .replace(/\\div/g, "÷")
+    .replace(/\\ge/g, "≥")
+    .replace(/\\le/g, "≤")
+    .replace(/\\times/g, "×")
+    .replace(/\$/g, "");
+}
+
 function inline(text: string, keyPrefix: string): ReactNode[] {
   const out: ReactNode[] = [];
-  // Tokenize on code spans first, then bold, then italic.
-  const parts = text.split(/(`[^`]+`)/g);
-  parts.forEach((part, pi) => {
-    if (part.startsWith("`") && part.endsWith("`") && part.length > 1) {
-      out.push(<code key={`${keyPrefix}-c${pi}`}>{part.slice(1, -1)}</code>);
+  // Bold first, across the whole string: a bold span may itself
+  // contain `code` spans (the FI2-M3 "Approved Increases" lead-in),
+  // which code-first tokenizing used to shatter, leaving raw **
+  // on the face. The bold's inner text recurses through inline().
+  const boldSplit = text.split(/(\*\*[^*]+\*\*)/g);
+  boldSplit.forEach((seg, si) => {
+    if (seg.startsWith("**") && seg.endsWith("**") && seg.length > 4) {
+      out.push(
+        <strong key={`${keyPrefix}-B${si}`}>
+          {inline(seg.slice(2, -2), `${keyPrefix}-B${si}`)}
+        </strong>,
+      );
       return;
     }
-    const boldParts = part.split(/(\*\*[^*]+\*\*)/g);
-    boldParts.forEach((bp, bi) => {
-      if (bp.startsWith("**") && bp.endsWith("**")) {
-        out.push(<strong key={`${keyPrefix}-b${pi}-${bi}`}>{bp.slice(2, -2)}</strong>);
+    // Tokenize the non-bold segment on code spans, then italic.
+    const parts = seg.split(/(`[^`]+`)/g);
+    parts.forEach((part, pi) => {
+      if (part.startsWith("`") && part.endsWith("`") && part.length > 1) {
+        out.push(<code key={`${keyPrefix}-c${si}-${pi}`}>{part.slice(1, -1)}</code>);
         return;
       }
-      const itParts = bp.split(/(\*[^*]+\*)/g);
+      const itParts = mathText(part).split(/(\*[^*]+\*)/g);
       itParts.forEach((ip, ii) => {
         if (ip.startsWith("*") && ip.endsWith("*") && ip.length > 1) {
-          out.push(<em key={`${keyPrefix}-i${pi}-${bi}-${ii}`}>{ip.slice(1, -1)}</em>);
+          out.push(<em key={`${keyPrefix}-i${si}-${pi}-${ii}`}>{ip.slice(1, -1)}</em>);
         } else if (ip) {
-          out.push(<span key={`${keyPrefix}-t${pi}-${bi}-${ii}`}>{ip}</span>);
+          out.push(<span key={`${keyPrefix}-t${si}-${pi}-${ii}`}>{ip}</span>);
         }
       });
     });
@@ -68,7 +95,7 @@ export default function Markdown({ text }: { text: string }) {
           i++;
         }
       }
-      const inner = buf.join(" ").replace(/\$\$/g, "").trim();
+      const inner = mathText(buf.join(" ").replace(/\$\$/g, "").trim());
       blocks.push(
         <p key={nextKey()} style={{ textAlign: "center", fontFamily: "serif" }}>
           {inner}

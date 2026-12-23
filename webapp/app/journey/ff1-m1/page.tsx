@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FF1_M1_LESSONS } from "@/lib/journey-ff1-m1-data";
 import Markdown from "@/components/Markdown";
+import PackPractice from "@/components/PackPractice";
 
 export const metadata: Metadata = {
   title: "Firefighter I — Module 1 Journey — The Prevention Desk",
@@ -16,8 +17,10 @@ export const metadata: Metadata = {
  * (Session 14 Module 1 + Session 03 IFSTA 8th-edition guide
  * extracts), seated verbatim. Objectives: Division draft, PLI
  * review PASS, Eric SME pass Dec 22, 2026 — OBJECTIVES only;
- * lessons NOT VERIFIED. No graded assessment set exists for
- * FF1-M1 yet, so practice stands at 0 — stated, not padded.
+ * lessons NOT VERIFIED. Assessment sets seated as graded
+ * (PLI 424th, Dec 22, 2026): L01 12/15 · L02 11/15 (ff1-299
+ * STRUCK at grade — untaught donning numeral) · L03 14/15;
+ * shortfalls sustained as pool-size, never backfilled.
  * Register note: the source module text numbers five lessons
  * (S14 §§1.1–1.5, and its internal headers number PPE as L03
  * and SCBA as L04); this journey seats the Division slice's
@@ -50,11 +53,40 @@ export default function JourneyFf1M1Page() {
               ))}
             </ul>
             <Markdown text={lesson.body} />
-            <p>
-              Practice: {lesson.practiceItemCount} linked core items ·{" "}
-              <Link href="/practice">Open the practice reader</Link>
-            </p>
-            <p>Progress: not started — completion records after the SME pass opens scoring.</p>
+            {lesson.flashcards.length > 0 && (
+              <section>
+                <h3>Flashcards</h3>
+                {lesson.flashcards.map((f) => (
+                  <details key={f.front}>
+                    <summary>{f.front}</summary>
+                    <p>{f.back}</p>
+                  </details>
+                ))}
+              </section>
+            )}
+            <section>
+              <h3>Practice (draft — not scored)</h3>
+              {lesson.quizItems.length + lesson.bankItems.length > 0 ? (
+                <>
+                  {lesson.quizItems.length > 0 && (
+                    <>
+                      <h4>Quiz ({lesson.quizItems.length})</h4>
+                      <PackPractice items={lesson.quizItems} />
+                    </>
+                  )}
+                  {lesson.bankItems.length > 0 && (
+                    <>
+                      <h4>Question Bank ({lesson.bankItems.length})</h4>
+                      <PackPractice items={lesson.bankItems} />
+                    </>
+                  )}
+                </>
+              ) : (
+                <p>No practice items are seated for this lesson yet.</p>
+              )}
+            </section>
+            <p>{lesson.seatNote}</p>
+            <p>Progress: not started — practice only; no score is recorded.</p>
           </li>
         ))}
       </ol>

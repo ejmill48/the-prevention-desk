@@ -1155,6 +1155,10 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
                   <Link href="/journey/ff2-m3">Module 3 — Flammable Liquids, Class B Foam &amp; Utility Emergencies</Link>
                   {" "}· objectives SME-passed · lessons NOT VERIFIED
                 </li>
+                <li>
+                  <Link href="/journey/ff2-m4">Module 4 — Origin/Cause Preservation, Hose Testing &amp; Capstone</Link>
+                  {" "}· objectives SME-passed · lessons NOT VERIFIED
+                </li>
               </ul>
             </nav>
           )}

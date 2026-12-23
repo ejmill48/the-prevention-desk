@@ -47,9 +47,26 @@ const SECTIONS: { kind: SectionKind; heading: string; note?: string; door: strin
   // terms stand to their own dates; the pass-or-extend clause
   // that printed under the PLUS terms CARRIES into Membership
   // and prints under the Membership door below.
+  // RESTORED (Eric's ruling, Dec 22, 2026): PLUS stands on this
+  // shelf again as its own section at its founding deposits
+  // ($19.50 / $32.50 / $49.50) — see the PLUS section below. The
+  // $199 Training Division Membership model and its "not sold on
+  // its own" line are OUT in the same ruling.
   { kind: "membership", heading: "Membership", door: "The whole Desk for a year — one payment, no auto-renewal.", note: "One payment of $159.99 for a 12-month term — no auto-renewal. When the year ends, the membership's doors close; what you bought is yours, and your record and banked passports stay." },
   { kind: "study-plan", heading: "Study plans", door: "One cert's study layer — one payment, no term.", note: "One payment per cert — the plan is yours, with no term. Start half, go full: a Study plan upgrades to its Certified plan for +$45 on the cert's own desk." },
   { kind: "certified-plan", heading: "Certified plans", door: "The Study plan plus the exam layer — one payment, no term.", note: "One payment per cert — the plan is yours, with no term. $59.99 + $45 = $104.99: stepping up from Study costs the same in all as buying Certified first." },
+  // PLUS restored (Eric's ruling, Dec 22, 2026 — conform /pricing
+  // to the Dec 12 book): the tiers stand on their own at the ruled
+  // founding deposits, half the founding term prices. The cards
+  // print the deposit as the price, named as a deposit (the price
+  // render below carries the deposit form for this kind), with
+  // the founding-prices line binding like every printed price.
+  {
+    kind: "plus_term",
+    heading: "PLUS",
+    door: "The paid practice layer — one payment per term, never a renewal.",
+    note: "PLUS stands at its founding deposits — half the founding term price, paid today: $19.50 on the $39 3-month term · $32.50 on the $65 6-month term · $49.50 on the $99 1-year term. The balance is due at launch; until launch, the deposit comes back in full on request, and a deposit grants no access until the balance is paid.",
+  },
   // The packages (Eric's bundle-first structure ruling, seat,
   // Nov 9, 2026, 17:22 PST; build order 17:24 PST): the shelf
   // leads with its packages — one door per track family, one
@@ -76,23 +93,7 @@ const SECTIONS: { kind: SectionKind; heading: string; note?: string; door: strin
     kind: "intro-line",
     heading: "The intro line",
     door: "The Learn step, one line per track: every intro class on the track for one $29 fee.",
-    note: "The Learn step, one line per track: every intro class on the track for one $29 fee — free inside the Training Division membership and for All-Access holders, and the fee credits in full toward the same track's Study Guide or Exam System.",
-  },
-  // B-4 conform (Oct 29, 2026): the Training Division membership
-  // restates here — C-1 Form A makes this page the ONE full
-  // restatement, and a ruled public offer ($199/yr) absent here
-  // was a completeness gap in the one place completeness is the
-  // law (Lane 3's B-4 bucket; Money's recommendation). The price
-  // and the composition lift from the catalog of record; the note
-  // is the catalog blurb's own payment sentence. It seats beside
-  // PLUS, the term it contains. Added under C-1 with Money's
-  // recommendation cited; it reverts in one hunk if the seat
-  // holds otherwise.
-  {
-    kind: "td_membership",
-    heading: "Training Division Membership",
-    door: "One payment of $199 for a full year — no auto-renewal.",
-    note: "One payment of $199 for a full year — no auto-renewal.",
+    note: "The Learn step, one line per track: every intro class on the track for one $29 fee — free for All-Access holders, and the fee credits in full toward the same track's Study Guide or Exam System.",
   },
   { kind: "crew", heading: "Crew packs", door: "Exam System seats for your crew — one named person per seat, assigned by you." },
   { kind: "sprint", heading: "Sprint Challenge", door: "Quarterly cohort seats — waitlist.", note: "Quarterly cohort seats — waitlist." },
@@ -287,7 +288,7 @@ function compositionLineFor(p: Product): string | null {
 function doesNotBuyLineFor(p: Product): string | null {
   const s = p.slug;
   if (s === "ff1-package" || s === "emt-package")
-    return "Does not buy PLUS or the Training Division membership — this package is the track's Study Guide and Exam System, and the Gauge, owned outright.";
+    return "Does not buy PLUS — this package is the track's Study Guide and Exam System, and the Gauge, owned outright.";
   if (s === "hazmat-package")
     // Eric's HazMat rulings (Dec 12 + Dec 13, 2026), conformed in
     // Composition F: the door's fine line carries the in-build
@@ -300,7 +301,7 @@ function doesNotBuyLineFor(p: Product): string | null {
   if (s === "career-track" || s === "career-track-2024")
     return "Does not buy the Firefighter, EMT, or CFI tracks' Guides or Systems — this box is the two inspector desks.";
   if (s === "all-access")
-    return "Does not buy the training modules (Reading Smoke · Read the Door), department seats, or the Training Division membership.";
+    return "Does not buy the training modules (Reading Smoke · Read the Door) or department seats.";
   if (s === "fi2-exam-room-kit" || s === "ff1-exam-room-kit")
     return "Does not buy All-Access or any other desk — one desk deep.";
   if (s === "emt-voucher-bundle")
@@ -672,7 +673,9 @@ function PricingPageFace() {
                   .map((d) => PRODUCTS.find((p) => p.slug === d.slug)?.price)
                   .filter((n): n is number => typeof n === "number"),
               ]
-            : items.map((p) => p.price);
+            : kind === "plus_term"
+              ? items.map((p) => p.price / 2)
+              : items.map((p) => p.price);
         const chip =
           kind === "addon"
             ? "2 desks"
@@ -680,7 +683,9 @@ function PricingPageFace() {
               ? (() => {
                   const lo = Math.min(...doorPrices);
                   const hi = Math.max(...doorPrices);
-                  return lo === hi ? `$${lo}` : `$${lo}–$${hi}`;
+                  const fmt = (n: number) =>
+                    kind === "plus_term" ? `$${n.toFixed(2)}` : `$${n}`;
+                  return lo === hi ? fmt(lo) : `${fmt(lo)}–${fmt(hi)}`;
                 })()
               : null;
         return (
@@ -784,6 +789,20 @@ function PricingPageFace() {
                       {p.kind === "intro-line" ? "line" : "packet"} opens at the
                       NFPA 1030 (2024) re-base flip.
                     </span>
+                  ) : p.kind === "plus_term" ? (
+                    /* PLUS founding deposits (Eric's ruling, Dec 22,
+                       2026): the card prints the deposit — half the
+                       founding term price — named as a deposit, on
+                       the page's own deposit terms. */
+                    <>
+                      <div className="price">{`$${(p.price / 2).toFixed(2)}`}</div>
+                      <p className="fine">
+                        Founding deposit — half the {`$${p.price}`} founding price. The
+                        balance is due at launch; until launch, the deposit comes back
+                        in full on request, and a deposit grants no access until the
+                        balance is paid.
+                      </p>
+                    </>
                   ) : (
                     <div className="price">{`$${p.price}`}</div>
                   )}
@@ -953,40 +972,6 @@ function PricingPageFace() {
                 (the code env was never configured in production), so
                 the line promised what checkout cannot apply. See
                 lib/td-member-seat. */}
-            {kind === "td_membership" && (
-              /* B-4 conform (Oct 29, 2026): the boundary honesty, in
-                 the forms the estate already prints it — the hub's
-                 boundary line verbatim, the readiness hold as the
-                 Training Division face states it (department offers
-                 stand under the hold; nothing here is offered to
-                 departments today), and the full terms homed on the
-                 membership's own face. The member seat line does not
-                 repeat here: Move 7 prints it once on this page,
-                 under the Crew packs cards below. Pathway
-                 Simplification (Nov 4, 2026 — PLI's conform): the
-                 Professional Door's contents line prints whole only
-                 with its absence line attached — one sentence, both
-                 halves, wherever the membership restates; it stands
-                 as the block's first paragraph. */
-              <>
-                <p className="fine" style={{ marginTop: 10 }}>
-                  Training Division — the professional membership: PLUS, the
-                  training modules, and department seats. It contains no exam
-                  packets; packets live on the ladder.
-                </p>
-                <p className="fine" style={{ marginTop: 10 }}>
-                  PLUS is not sold on its own. It comes with Training Division
-                  membership — that is the only way in.
-                </p>
-                <p className="fine" style={{ marginTop: 10 }}>
-                  Departments: Training Division membership runs through Training
-                  Division. Department purchasing stands open on the Departments
-                  face — crew packs and the Bureau Plan sell there today; the
-                  membership&apos;s full terms stand on its own face, under
-                  Training Division.
-                </p>
-              </>
-            )}
             {kind === "membership" && (
               <>
                 {/* U9 V5 pass-or-extend (PASSED AS DRAFTED Oct 26, 2026;

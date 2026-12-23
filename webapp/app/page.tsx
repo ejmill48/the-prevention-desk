@@ -523,8 +523,8 @@ export default function Home() {
           <Link href="/pricing">See pricing ›</Link>
         </p>
         <p className="hp-founding">
-          Founding prices — for the founders who join now and grow with us. When
-          prices step up, founders keep theirs.
+          Founding prices closed December 12, 2026 — the founders who joined keep
+          theirs when prices step up.
         </p>
       </section>
 

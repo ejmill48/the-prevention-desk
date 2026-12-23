@@ -8,6 +8,7 @@ import { FF1_M1_LESSONS } from "@/lib/journey-ff1-m1-data";
 import { FF1_M2_LESSONS } from "@/lib/journey-ff1-m2-data";
 import { FF1_M3_LESSONS } from "@/lib/journey-ff1-m3-data";
 import { FF1_M4_LESSONS } from "@/lib/journey-ff1-m4-data";
+import { FF2_M1_LESSONS } from "@/lib/journey-ff2-m1-data";
 
 export const metadata: Metadata = {
   title: "Journeys — The Prevention Desk",
@@ -70,6 +71,12 @@ const MODULES = [
     name: "Firefighter I — Module 4",
     topic: "Fire Streams, Attack Lines, Salvage, Overhaul & Capstone",
     lessons: FF1_M4_LESSONS,
+  },
+  {
+    href: "/journey/ff2-m1",
+    name: "Firefighter II — Module 1",
+    topic: "Incident Command Support & Coordinated Interior Attack",
+    lessons: FF2_M1_LESSONS,
   },
 ];
 

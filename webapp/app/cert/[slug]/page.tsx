@@ -1139,6 +1139,17 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
               </ul>
             </nav>
           )}
+          {slug === "ff2" && (
+            <nav aria-label="Firefighter II module journeys">
+              <h3>Module journeys — the lessons themselves</h3>
+              <ul>
+                <li>
+                  <Link href="/journey/ff2-m1">Module 1 — Incident Command Support &amp; Coordinated Interior Attack</Link>
+                  {" "}· objectives SME-passed · lessons NOT VERIFIED
+                </li>
+              </ul>
+            </nav>
+          )}
           {/* Training Placement Pass cure (Oct 28, 2026; Master Notes
               Register row 22): Walk the Inspection — the Inspection
               Simulator — had NO inbound door anywhere in the webapp

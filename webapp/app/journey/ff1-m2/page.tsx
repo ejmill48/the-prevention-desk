@@ -17,12 +17,12 @@ export const metadata: Metadata = {
  * + Session 03 IFSTA 8th-edition guide extracts), seated
  * verbatim. Objectives: Division draft, PLI review PASS, Eric
  * SME pass Dec 22, 2026 — OBJECTIVES only; lessons NOT
- * VERIFIED. No graded assessment set exists for FF1-M2 yet, so
- * practice stands at 0 — stated, not padded. The side lettering
- * is Eric's house rule, carried as location vocabulary only,
- * never as an Essentials clause. Named gaps stand on the data's
- * face (no collapse-withdrawal threshold in the bodies; L03's
- * source assessment pool is zero).
+ * VERIFIED. Assessment sets seated as graded (PLI 427th,
+ * Dec 22, 2026): L01 5/15 · L02 12/15 · L03 0/15 (ZERO pool
+ * adjudicated at grade; nothing seats for L03 until the
+ * Session 11 orientation recovery census lands). The side
+ * lettering is Eric's house rule, carried as location
+ * vocabulary only, never as an Essentials clause.
  */
 export default function JourneyFf1M2Page() {
   return (

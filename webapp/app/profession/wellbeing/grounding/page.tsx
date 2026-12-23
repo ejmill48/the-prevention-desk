@@ -28,7 +28,7 @@ const FRAMING =
 
 export default function GroundingPage() {
   return (
-    <main className="wrap">
+    <div className="wrap">
       <nav aria-label="Breadcrumb" style={{ marginBottom: 10 }}>
         <p style={{ color: "var(--slate)", fontSize: ".9rem", margin: 0 }}>
           <Link href="/profession">The Profession</Link> ›{" "}
@@ -130,6 +130,6 @@ export default function GroundingPage() {
           24/7. You can also text <b>HOME to 741741</b> (Crisis Text Line).
         </p>
       </section>
-    </main>
+    </div>
   );
 }

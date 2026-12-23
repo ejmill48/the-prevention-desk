@@ -24,7 +24,7 @@ export default function PackJourneyIndexPage() {
   const visible = PACK_LESSONS.filter((l) => !l.devOnly);
   const academies = [...new Set(visible.map((l) => l.academy))];
   return (
-    <main>
+    <div>
       <nav aria-label="Breadcrumb">
         <Link href="/journey/fi2-m1">Journeys</Link> {" / Pack lessons (draft)"}
       </nav>
@@ -54,6 +54,6 @@ export default function PackJourneyIndexPage() {
           </ul>
         </section>
       ))}
-    </main>
+    </div>
   );
 }

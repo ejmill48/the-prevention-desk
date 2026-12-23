@@ -25,7 +25,7 @@ export const metadata: Metadata = {
  */
 export default function JourneyFf2M1Page() {
   return (
-    <main>
+    <div>
       <nav aria-label="Breadcrumb">
         <Link href="/academies">Academies</Link> {" / "}
         <Link href="/journey/ff2-m1">Firefighter II</Link> {" / Module 1"}
@@ -86,6 +86,6 @@ export default function JourneyFf2M1Page() {
           </li>
         ))}
       </ol>
-    </main>
+    </div>
   );
 }

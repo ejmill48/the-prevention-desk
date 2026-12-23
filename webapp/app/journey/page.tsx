@@ -117,7 +117,7 @@ const MODULES = [
 
 export default function JourneyIndexPage() {
   return (
-    <main>
+    <div>
       <h1>Journeys</h1>
       <p>
         Guided lesson journeys, module by module. Each face prints its own verification state —
@@ -145,6 +145,6 @@ export default function JourneyIndexPage() {
           </p>
         </li>
       </ol>
-    </main>
+    </div>
   );
 }

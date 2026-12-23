@@ -20,7 +20,7 @@ export const metadata: Metadata = {
  */
 export default function GaugeIndexPage() {
   return (
-    <main>
+    <div>
       <h1>The Gauge</h1>
       <p>
         Fifty timed questions drawn from the track&apos;s live bank, an
@@ -42,6 +42,6 @@ export default function GaugeIndexPage() {
           );
         })}
       </ol>
-    </main>
+    </div>
   );
 }

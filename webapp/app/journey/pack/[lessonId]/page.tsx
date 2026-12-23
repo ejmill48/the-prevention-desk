@@ -40,7 +40,7 @@ export default async function PackLessonPage({
   const lesson = packLessonBySlug(lessonId);
   if (!lesson || lesson.devOnly) notFound();
   return (
-    <main>
+    <div>
       <nav aria-label="Breadcrumb">
         <Link href="/journey/pack">Pack lessons (draft)</Link> {" / "}
         {lesson.academy} {" / "}
@@ -146,6 +146,6 @@ export default async function PackLessonPage({
       <p>
         Progress: not started — draft lessons record no progress and no score.
       </p>
-    </main>
+    </div>
   );
 }

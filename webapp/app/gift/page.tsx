@@ -58,7 +58,7 @@ export default function GiftPage() {
        block, and GiftTerms stand exactly as built; the face's
        own word-plus summary takes the boxed disclosure dress,
        its text untouched. */
-    <main className="page cmr">
+    <div className="page cmr">
       <section>
       <h1 style={{ fontSize: "2.2rem", marginBottom: 10 }}>Give the packet. We&apos;ll deliver it.</h1>
       <p className="lede">
@@ -132,6 +132,6 @@ export default function GiftPage() {
       </p>
       <GiftTerms />
     </section>
-    </main>
+    </div>
   );
 }

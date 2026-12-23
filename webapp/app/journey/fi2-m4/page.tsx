@@ -27,7 +27,7 @@ export const metadata: Metadata = {
  */
 export default function JourneyFi2M4Page() {
   return (
-    <main>
+    <div>
       <nav aria-label="Breadcrumb">
         <Link href="/academies">Academies</Link> {" / "}
         <Link href="/journey/fi2-m4">Fire Inspector II</Link> {" / Module 4"}
@@ -111,6 +111,6 @@ export default function JourneyFi2M4Page() {
         <PackPractice items={FI2_M4_CAPSTONE} />
         <p>Progress: not started — practice only; no score is recorded.</p>
       </section>
-    </main>
+    </div>
   );
 }

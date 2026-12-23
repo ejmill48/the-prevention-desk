@@ -16,7 +16,7 @@ export const metadata: Metadata = {
  */
 export default function PracticeIndexPage() {
   return (
-    <main>
+    <div>
       <h1>Practice</h1>
       <p>Pick a certification to open its practice reader.</p>
       <ol>
@@ -28,6 +28,6 @@ export default function PracticeIndexPage() {
           </li>
         ))}
       </ol>
-    </main>
+    </div>
   );
 }

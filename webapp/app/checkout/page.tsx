@@ -58,7 +58,7 @@ export default function CheckoutPage() {
        (.cmr in globals.css) carries the Station Palette for this
        face — dress only: the reservation rows, their figures,
        and every door stand exactly as built. */
-    <main className="page cmr">
+    <div className="page cmr">
       <section>
         <h1 style={{ fontSize: "2.2rem", marginBottom: 10 }}>Checkout</h1>
         <p className="lede">
@@ -131,6 +131,6 @@ export default function CheckoutPage() {
           the <Link href="/claim">claim door</Link> and we&apos;ll walk you in.
         </p>
       </section>
-    </main>
+    </div>
   );
 }

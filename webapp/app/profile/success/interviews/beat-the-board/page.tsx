@@ -85,7 +85,7 @@ async function BoardGate() {
 
 export default function BeatTheBoardPage() {
   return (
-    <main className="wrap lab">
+    <div className="wrap lab">
       <p className="crumbs">
         <Link href="/">Home</Link> / <Link href="/profile/success">Set Yourself Up for Success</Link> /{" "}
         <Link href="/profile/success/interviews">Interviews</Link> / Beat the Board
@@ -121,6 +121,6 @@ export default function BeatTheBoardPage() {
           { href: "/profile/success", label: "Set Yourself Up for Success" },
         ]}
       />
-    </main>
+    </div>
   );
 }

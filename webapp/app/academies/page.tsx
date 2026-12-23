@@ -24,7 +24,7 @@ export default function AcademiesIndexPage() {
     byTrack.set(s.track, list);
   }
   return (
-    <main>
+    <div>
       <h1>Academies</h1>
       <p>
         The lesson register: {slots.length} lesson slots across {byTrack.size} tracks. A lesson
@@ -48,6 +48,6 @@ export default function AcademiesIndexPage() {
           </ol>
         </section>
       ))}
-    </main>
+    </div>
   );
 }

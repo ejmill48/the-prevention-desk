@@ -48,7 +48,7 @@ export default function ClaimPage() {
     /* Estate Conform Wave 2 (Nov 15, 2026): the commerce scope
        (.cmr in globals.css) — dress only: the claim mechanism,
        the form, and every door stand exactly as built. */
-    <main className="page cmr">
+    <div className="page cmr">
       <section>
         <h1 style={{ fontSize: "2.2rem", marginBottom: 10 }}>Claim your gift</h1>
         <p className="lede">
@@ -85,7 +85,7 @@ export default function ClaimPage() {
       <Suspense fallback={null}>
         <ReservationClaimSection />
       </Suspense>
-    </main>
+    </div>
   );
 }
 

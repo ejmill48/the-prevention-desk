@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 export default function FireRescuePage() {
   if (LAUNCH_HIDDEN_FR.has("fire-rescue")) {
     return (
-      <main>
+      <div>
         <p className="qotd-domain">The Lab · Fire &amp; Rescue</p>
         <h1>Fire &amp; Rescue</h1>
         <p>
@@ -42,14 +42,14 @@ export default function FireRescuePage() {
         <p>
           <Link className="btn alt" href="/lab">Back to the Lab</Link>
         </p>
-      </main>
+      </div>
     );
   }
   return (
-    <main>
+    <div>
       <p className="qotd-domain">The Lab · Fire &amp; Rescue</p>
       <h1>Fire &amp; Rescue</h1>
       <FrHub />
-    </main>
+    </div>
   );
 }

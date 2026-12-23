@@ -85,7 +85,7 @@ export default async function AcademyLessonPage({
   const sample = practiceSample(items);
   const deck = flashcardsFor(items);
   return (
-    <main style={{ maxWidth: 760, margin: "0 auto", padding: 24 }}>
+    <div style={{ maxWidth: 760, margin: "0 auto", padding: 24 }}>
       <p style={{ fontSize: 13, opacity: 0.75 }}>
         {slot.track} · Canonical registry: re-baselined Dec 21–22, 2026 ·
         lessons not yet SME-verified (0/152).
@@ -97,6 +97,6 @@ export default async function AcademyLessonPage({
         deck={deck}
         practiceHeld={held}
       />
-    </main>
+    </div>
   );
 }

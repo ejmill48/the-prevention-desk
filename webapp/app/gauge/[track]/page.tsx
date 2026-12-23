@@ -67,7 +67,7 @@ export default async function GaugePage({
   const short = info.productShort ?? info.short;
 
   return (
-    <main className="wrap narrow">
+    <div className="wrap narrow">
       <p className="eyebrow">
         <Link href={`/cert/${cert}`}>← The {short} desk</Link>
       </p>
@@ -92,7 +92,7 @@ export default async function GaugePage({
           plans built from it. Choose the one that matches what you need.
         </p>
       )}
-    </main>
+    </div>
   );
 }
 

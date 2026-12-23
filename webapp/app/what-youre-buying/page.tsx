@@ -85,7 +85,7 @@ export default function WhatYoureBuyingPage() {
   const planCerts: CertSlug[] = ["fi1", "fi2", "ff1", "ff2", "emt", "cfi"];
 
   return (
-    <main className="wrap narrow hyb">
+    <div className="wrap narrow hyb">
       <p className="eyebrow">THE PREVENTION DESK — THE BUYER PATH</p>
       <h1 style={{ margin: "6px 0 8px" }}>What you&apos;re buying</h1>
       <p style={{ maxWidth: 680 }}>
@@ -321,6 +321,6 @@ export default function WhatYoureBuyingPage() {
         What you already own stands. When a shelf item retires, its owners keep it —
         retirement closes a buy door, never a library.
       </p>
-    </main>
+    </div>
   );
 }

@@ -75,7 +75,7 @@ async function LabGate() {
 
 export default function CodeChasePage() {
   return (
-    <main className="wrap lab">
+    <div className="wrap lab">
       <p className="crumbs">
         <Link href="/">Home</Link> / <Link href="/lab">Training Lab</Link> / Code Chase
       </p>
@@ -109,6 +109,6 @@ export default function CodeChasePage() {
           { href: "/lab/game-deposits", label: "Game deposits" },
         ]}
       />
-    </main>
+    </div>
   );
 }

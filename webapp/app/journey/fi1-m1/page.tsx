@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FI1_M1_LESSONS } from "@/lib/journey-fi1-m1-data";
-import { PACK_LESSONS } from "@/lib/pack-lessons-data";
 import Markdown from "@/components/Markdown";
 import PackPractice from "@/components/PackPractice";
 
@@ -24,9 +23,6 @@ export const metadata: Metadata = {
  * draft pool under PLI's adjudication.
  */
 export default function JourneyFi1M1Page() {
-  const packSlugs = new Set(
-    PACK_LESSONS.filter((l) => !l.devOnly).map((l) => l.slug),
-  );
   return (
     <div>
       <nav aria-label="Breadcrumb">
@@ -45,13 +41,6 @@ export default function JourneyFi1M1Page() {
             <h2>
               {lesson.id} — {lesson.title}
             </h2>
-            {packSlugs.has(lesson.id.toLowerCase()) && (
-              <p>
-                <Link href={`/journey/pack/${lesson.id.toLowerCase()}`}>
-                  Open the {lesson.id} lesson face →
-                </Link>
-              </p>
-            )}
             <h3>Objectives (SME-passed)</h3>
             <ul>
               {lesson.objectives.map((o) => (

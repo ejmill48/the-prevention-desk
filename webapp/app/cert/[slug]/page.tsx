@@ -1124,6 +1124,10 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
                   <Link href="/journey/ff1-m1">Module 1 — Safety, Communications, PPE &amp; SCBA</Link>
                   {" "}· objectives SME-passed · lessons NOT VERIFIED
                 </li>
+                <li>
+                  <Link href="/journey/ff1-m2">Module 2 — Fire Dynamics, Building Construction, Size-Up &amp; Forcible Entry</Link>
+                  {" "}· objectives SME-passed · lessons NOT VERIFIED
+                </li>
               </ul>
             </nav>
           )}

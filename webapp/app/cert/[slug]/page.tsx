@@ -1121,11 +1121,14 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
               <h3>Module journeys — the lessons themselves</h3>
               <ul>
                 <li>
+                  <Link href="/journey/fi1-m1">Module 1 — Code Administration, Legal Authority & Defensible Reports</Link>
+                  {" "}· objectives SME-passed · lessons NOT VERIFIED
+                </li>
+                <li>
                   <Link href="/journey/fi1-m2">Module 2 — Means of Egress Field Inspection</Link>
                   {" "}· objectives SME-passed · lessons NOT VERIFIED
                 </li>
               </ul>
-              <p>Module 1 follows when its objectives draft is graded — its bodies stand ready in custody.</p>
             </nav>
           )}
           {slug === "ff1" && (

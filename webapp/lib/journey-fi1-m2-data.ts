@@ -11,10 +11,9 @@
  * carries THREE lessons; the Session 15 package’s L04 (Corridor
  * Obstructions, Key-Deadbolt Exceptions & Assembly Doors) is NOT
  * delivered as a register lesson — PLI adjudicated the FI-I L04s
- * held unseated draft pool, no renumbering. FI1-M1 stands
- * unbuilt: Division has authored no seated-objectives draft for
- * it (objectives POINTER-ONLY/MISSING in their slice) — M1
- * builds when that draft lands and PLI passes it.
+ * held unseated draft pool, no renumbering. FI1-M1 built
+ * Dec 23, 2026 on its own Division draft (PLI 463rd PASS, Eric
+ * SME pass Dec 23, 2026).
  */
 export type Fi1M2Lesson = {
   id: string;

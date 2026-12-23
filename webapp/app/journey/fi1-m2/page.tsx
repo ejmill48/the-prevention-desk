@@ -18,9 +18,9 @@ export const metadata: Metadata = {
  * draft, PLI review PASS, Eric SME pass Dec 22, 2026 —
  * OBJECTIVES only; lessons NOT VERIFIED. No graded assessment
  * set exists for FI1-M2 yet, so practice stands at 0 — stated,
- * not padded. FI1-M1 stands unbuilt (no objectives draft
- * exists for it — named in the data file); the FI-I L04s are
- * held unseated draft pool under PLI's adjudication.
+ * not padded. FI1-M1 built Dec 23, 2026 on its own draft
+ * (PLI 463rd PASS, Eric SME pass); the FI-I L04s are held
+ * unseated draft pool under PLI's adjudication.
  */
 export default function JourneyFi1M2Page() {
   return (

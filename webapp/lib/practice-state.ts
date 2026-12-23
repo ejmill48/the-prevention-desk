@@ -64,6 +64,7 @@ type RawRecord = Record<string, unknown>;
 interface RawEnvelope {
   envelope: RawRecord;
   records: RawRecord[];
+  practiceDetails: RawRecord[];
   storedLegacy: LegacyBalance | null;
 }
 
@@ -86,7 +87,7 @@ function readRawEnvelope(): RawEnvelope {
     if(value!==undefined && (!Number.isSafeInteger(value)||value<0))throw Error("Invalid balance. Original kept.");
   }
   if (envelope.legacy != null && typeof envelope.legacy?.value!=="number")throw Error("Invalid legacy balance.");
-  return {envelope,records:envelope.events??[],storedLegacy:envelope.legacy??null};
+  return {envelope,records:envelope.events??[],practiceDetails:Array.isArray(envelope.practiceDetails)?envelope.practiceDetails:[],storedLegacy:envelope.legacy??null};
 }
 /** The legacy scalar, if present and a finite positive number. */
 function readLegacyScalar(): number | null {
@@ -400,3 +401,139 @@ export async function saveFeedback(scenarioId:string,attemptId:string):Promise<b
   try { return navigator.locks?await navigator.locks.request(PRACTICE_STATE_KEY,write):write(); }
   catch {return false;}
 }
+
+/**
+ * Increment 10 — per-item practice detail for contextual remediation.
+ *
+ * A detail record is separate from the finalized credit event: it
+ * records which bound practice items were answered and whether each
+ * answer matched the bound key, so the remediation surface can point
+ * back to the item's own bound rationale/citation and lesson. It
+ * carries no score, grants no credit, and never upgrades the
+ * practice event's serverVerified / credentialAward posture.
+ * Details are idempotent by attemptId — a retry after a failed save
+ * or a remount cannot create a second detail for the same attempt.
+ */
+export interface PracticeDetailItem {
+  registryId: string;
+  correct: boolean;
+}
+
+export interface PracticeDetail {
+  attemptId: string;
+  lessonId: string;
+  trackId: string;
+  at: string;
+  items: PracticeDetailItem[];
+  contentVersion?: string;
+  serverVerified: false;
+  credentialAward: false;
+}
+
+export interface PracticeDetailResult {
+  saved: boolean;
+  saveError: string | null;
+}
+
+function normalizePracticeDetails(records: RawRecord[]): PracticeDetail[] {
+  const details: PracticeDetail[] = [];
+  for (const r of records) {
+    if (
+      typeof r.attemptId !== "string" || r.attemptId.length === 0 ||
+      typeof r.lessonId !== "string" || r.lessonId.length === 0 ||
+      typeof r.trackId !== "string" || r.trackId.length === 0 ||
+      !Array.isArray(r.items)
+    ) continue;
+    const items = r.items.flatMap((raw) => {
+      if (!raw || typeof raw !== "object") return [];
+      const item = raw as RawRecord;
+      return typeof item.registryId === "string" && item.registryId.length > 0 && typeof item.correct === "boolean"
+        ? [{ registryId: item.registryId, correct: item.correct }]
+        : [];
+    });
+    details.push({
+      attemptId: r.attemptId,
+      lessonId: r.lessonId,
+      trackId: r.trackId,
+      at: typeof r.at === "string" ? r.at : "",
+      items,
+      ...(typeof r.contentVersion === "string" ? { contentVersion: r.contentVersion } : {}),
+      serverVerified: false,
+      credentialAward: false,
+    });
+  }
+  return details;
+}
+
+export function loadPracticeDetails(): PracticeDetail[] {
+  try {
+    const { practiceDetails } = readRawEnvelope();
+    return normalizePracticeDetails(practiceDetails);
+  } catch {
+    return [];
+  }
+}
+
+export function recordPracticeDetail(detail: {
+  attemptId: string;
+  lessonId: string;
+  trackId: string;
+  items: PracticeDetailItem[];
+  contentVersion?: string;
+}): PracticeDetailResult {
+  try {
+    const canonicalTrack = registryJson.lessons.find((l) => l.lessonId === detail.lessonId)?.trackId;
+    if (canonicalTrack === undefined || canonicalTrack !== detail.trackId) {
+      return {
+        saved: false,
+        saveError:
+          canonicalTrack === undefined
+            ? `Unknown lesson identity '${detail.lessonId}' — the practice detail was not recorded.`
+            : `Track '${detail.trackId}' does not match lesson ${detail.lessonId}'s canonical track '${canonicalTrack}' — the practice detail was not recorded.`,
+      };
+    }
+    if (!detail.attemptId) {
+      return { saved: false, saveError: "The practice detail has no attempt identity — it was not recorded." };
+    }
+    const { envelope, records, practiceDetails } = readRawEnvelope();
+    const existing = normalizePracticeDetails(practiceDetails);
+    if (existing.some((d) => d.attemptId === detail.attemptId && d.lessonId === detail.lessonId)) {
+      return { saved: true, saveError: null };
+    }
+    const seen = new Set<string>();
+    const items = detail.items.filter((item) => {
+      if (!item.registryId || typeof item.correct !== "boolean" || seen.has(item.registryId)) return false;
+      seen.add(item.registryId);
+      return true;
+    });
+    const record: PracticeDetail = {
+      attemptId: detail.attemptId,
+      lessonId: detail.lessonId,
+      trackId: detail.trackId,
+      at: new Date().toISOString(),
+      items,
+      ...(detail.contentVersion ? { contentVersion: detail.contentVersion } : {}),
+      serverVerified: false,
+      credentialAward: false,
+    };
+    const next: RawRecord = {
+      ...envelope,
+      events: records,
+      practiceDetails: [...practiceDetails, record as unknown as RawRecord],
+    };
+    if (!persistEnvelope(next)) {
+      return {
+        saved: false,
+        saveError:
+          "This device's storage refused the practice-detail write (unavailable or full). The remediation detail was not recorded.",
+      };
+    }
+    return { saved: true, saveError: null };
+  } catch (err) {
+    return {
+      saved: false,
+      saveError: `The practice detail could not be saved on this device (${err instanceof Error ? err.message : "unknown error"}).`,
+    };
+  }
+}
+

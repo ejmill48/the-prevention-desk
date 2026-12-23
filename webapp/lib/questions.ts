@@ -22,7 +22,7 @@ import hazmatAwarenessData from "@/data/questions/hazmat-awareness.json";
 import hazmatOperationsData from "@/data/questions/hazmat-operations.json";
 import hazmatTechnicianData from "@/data/questions/hazmat-technician.json";
 import driverOperatorData from "@/data/questions/driver-operator.json";
-import fo1Data from "@/data/questions/fo1.json";
+import fo1CanonicalData from "@/data/canonical/banks/fo1.json";
 
 const BANKS: Record<CertSlug, Question[]> = {
   fi1: fi1Data as unknown as Question[],
@@ -276,47 +276,77 @@ export function driverOperatorDomains(): string[] {
 }
 
 /**
- * THE FIRE OFFICER I BANK (loader, Nov 11, 2026 — the seat's
- * ruling on the Door Completeness Audit: "WIRE IT"). The bank
- * stands built in the tree (data/questions/fo1.json — 165 items,
- * foi-mNN-NN ids, keyed to NFPA 1020 (2025) Ch. 9, the basis of
- * record; banked + conformed Nov 10, 2026 at pin 26cc3fb3) and
- * until this act had NO importer anywhere: the desk's face
- * honestly read "bank in build" while the bank stood built.
- * This load gives the bank its loader, in the HazMat banks' and
- * the Driver/Operator bank's shape.
+ * THE FIRE OFFICER I BANK (loader). History: this loader was
+ * first wired Nov 11, 2026 behind the 165-item file then
+ * standing in the tree (data/questions/fo1.json, foi-mNN-NN
+ * ids, pin 26cc3fb3…). That wiring is SUPERSEDED:
  *
- * Scope of this act is the LOADER ONLY, on the same discipline
- * as those desks: FO-I is deliberately NOT in BANKS / CertSlug —
- * no pinned sample pack stands for this desk (sampleFor's packs
- * are ruled sets of record; none may be derived or invented),
- * no product or SKU exists, the QOTD pool pin does not move,
- * and the source-ID set (data/source-question-ids.json, 1,123
- * ids) does not gain the foi ids: QUESTION_BY_ID keeps
- * resolving exactly the set it resolved before this act. The
- * desk's face draws no practice today; when a served draw is
- * charged, its face and grader consume this accessor the way
- * the HazMat and D/O faces consume theirs.
+ * Eric's ruling Dec 22, 2026, 19:34 PST made the 70-item
+ * recovered set the FO1 bank of record (recovered-fo1.json,
+ * pin 10ee00b5…; seated at data/canonical/banks/fo1.json,
+ * FO1-Q-01… ids). The 165-item file is candidate material —
+ * zero stem overlap with the governing set — held ONLY as an
+ * expansion candidate for PLI's item-level reconcile; no item
+ * integrates without Eric's pass. Samsonite's residual read
+ * (Dec 23, 2026) found this loader still pointing at the
+ * candidate; the seat charged the repoint the same day.
  *
- * SERVING GATES: the bank loads so the machinery can hold it —
- * nothing serves from it. The desk opens on verification:
- * Eric's SME pass over the bank and PLI's verification are the
- * only missing acts, and this wiring is what makes them so.
+ * THE FENCE (Dec 23, 2026): the candidate file — both its
+ * copies, data/questions/fo1.json and
+ * data/questions/fo1-candidate-165.json — is imported by NO
+ * route, page, or script in this tree. It remains on disk
+ * solely for PLI's reconcile. This loader reads the canonical
+ * bank only, so no serving path can draw a candidate item.
+ *
+ * The governing 70 carries NO domain structure of record
+ * (50 items undifferentiated; 20 under Session-11 provenance
+ * codes, not item domains). Items therefore load with the
+ * unassigned-domain marker below, fo1Domains() reports none,
+ * and the FO1 pretest stays WITHHELD (lib/pretest.ts) until
+ * PLI's reconcile assigns domains — assigning them here would
+ * fabricate the structure the withholding protects.
+ *
  * Server use only, like bankFor: these records include
  * answerIndex — never serialize the bank to the client; use
  * toPublic().
  */
-const FO1_BANK: Question[] = fo1Data as unknown as Question[];
+const FO1_DOMAIN_UNASSIGNED = "fo1-domain-unassigned";
 
-/** The full loaded Fire Officer I bank (165 items, banked
- *  Nov 10, 2026). Server use only. */
+type Fo1CanonicalItem = {
+  id: string;
+  stem: string;
+  options: string[];
+  answerIndex: number;
+  explanation: string;
+  citation?: string | null;
+};
+
+const FO1_BANK: Question[] = (
+  fo1CanonicalData as unknown as Fo1CanonicalItem[]
+).map((item) => ({
+  id: item.id,
+  cert: "fo1" as unknown as Question["cert"],
+  domain: FO1_DOMAIN_UNASSIGNED,
+  subsection: null,
+  stem: item.stem,
+  options: item.options,
+  answerIndex: item.answerIndex,
+  explanation: item.explanation,
+  citation: item.citation ?? null,
+})) as unknown as Question[];
+
+/** The full loaded Fire Officer I bank — the governing 70-item
+ *  recovered set (Eric's ruling, Dec 22, 2026). Server use only. */
 export function fo1Bank(): Question[] {
   return FO1_BANK;
 }
 
-/** Domains present in the Fire Officer I bank, in bank order. */
+/** Domains present in the Fire Officer I bank: NONE of record.
+ *  The governing set carries no domain structure; PLI's
+ *  item-level reconcile owns assignment. Returns empty until
+ *  then — never a derived or invented domain list. */
 export function fo1Domains(): string[] {
-  return [...new Set(FO1_BANK.map((q) => q.domain))];
+  return [];
 }
 
 /** The full master bank for a cert (ff1 161, measured Nov 11, 2026 —

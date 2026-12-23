@@ -267,12 +267,19 @@ function boundVersion(lessonId:string):string {
   if(!version || !/^[a-f0-9]{64}$/i.test(version))throw Error("Missing canonical version");
   return version;
 }
-export function finalizePracticeAttempt(lessonId: string, trackId: string, attemptId?:string): FinalizeResult {
+export interface FinalizeOptions {
+  attemptId?: string;
+  contentVersion?: string;
+}
+export function finalizePracticeAttempt(lessonId: string, trackId: string, attempt?:string|FinalizeOptions): FinalizeResult {
   try {
+    let attemptId = typeof attempt === "string" ? attempt : attempt?.attemptId;
+    const suppliedContentVersion = typeof attempt === "object" ? attempt.contentVersion : undefined;
     const { envelope, records, storedLegacy } = readRawEnvelope();
     const legacy = balance(envelope,records,storedLegacy);
     if(!lessonId||!trackId||!availableLesson(lessonId,trackId))throw Error("Missing identity");
     const contentVersion=boundVersion(lessonId);
+    if(suppliedContentVersion!==undefined && suppliedContentVersion!==contentVersion)throw Error("Content version conflict");
     if(attemptId===undefined)attemptId=globalThis.crypto.randomUUID();
     if(!attemptId.trim())throw Error("Missing attempt");
     if(attemptId){

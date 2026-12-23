@@ -1,0 +1,53 @@
+name: percy-visual
+
+# Percy visual checks for the webapp (setup-and-use utilization, Dec 23, 2026).
+# Builds the branch, serves it locally on the runner, and snapshots four
+# representative faces at phone + desktop widths into the Percy project
+# "the-prevention-desk". PERCY_TOKEN is a repo Actions secret (value in no
+# record). Fires on changes to this wiring and on manual dispatch.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [isolated/inc12-rebuild-2026-12-21]
+    paths:
+      - ".github/workflows/percy.yml"
+      - "webapp/percy-snapshots.yml"
+
+jobs:
+  percy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: webapp
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+      NEXT_PUBLIC_LS_STORE_ID: ${{ vars.NEXT_PUBLIC_LS_STORE_ID }}
+      NEXT_PUBLIC_LS_STORE_SLUG: ${{ vars.NEXT_PUBLIC_LS_STORE_SLUG }}
+      NEXT_PUBLIC_GOATCOUNTER_CODE: ${{ vars.NEXT_PUBLIC_GOATCOUNTER_CODE }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: webapp/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - name: Serve the built app
+        env:
+          GATE_ENABLED: "0"
+          PD_DEV_ROUTES: "1"
+        run: |
+          nohup npx next start -p 3123 > /tmp/percy-server.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -s -o /dev/null http://localhost:3123/; then echo "server up"; break; fi
+            sleep 2
+          done
+          curl -s -o /dev/null -w "home HTTP %{http_code}\n" http://localhost:3123/
+      - name: Percy snapshots
+        env:
+          PERCY_TOKEN: ${{ secrets.PERCY_TOKEN }}
+        run: npx -y @percy/cli@latest snapshot percy-snapshots.yml

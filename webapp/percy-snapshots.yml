@@ -1,0 +1,14 @@
+version: 2
+snapshots:
+  - url: http://localhost:3123/
+    name: Home
+    widths: [375, 1280]
+  - url: http://localhost:3123/pricing
+    name: Pricing
+    widths: [375, 1280]
+  - url: http://localhost:3123/journey
+    name: Journey index
+    widths: [375, 1280]
+  - url: http://localhost:3123/cert/fire-inspector-2
+    name: FI-II cert page
+    widths: [375, 1280]

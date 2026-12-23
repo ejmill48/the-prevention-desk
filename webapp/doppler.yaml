@@ -1,0 +1,3 @@
+setup:
+  project: prevention-desk-webapp
+  config: dev

@@ -58,6 +58,17 @@ import { PRETEST_COUNT } from "./pretest-core";
  *    reads served and its seat passes the track — the
  *    activation §7 of this build's record named, executed on
  *    its own act (FO-I Activation build, Nov 12, 2026).
+ *    WITHHELD AGAIN Dec 22, 2026 (Eric's FO1 bank ruling,
+ *    19:34 PST): the bank of record is the 70-item recovered
+ *    set; the 165-item file this draw served is candidate
+ *    material, preserved whole at data/questions/
+ *    fo1-candidate-165.json, and candidate material does not
+ *    serve. The governing 70 carries no domain structure of
+ *    record (50 items undifferentiated; 20 under Session-11
+ *    domain codes), so this domain-stratified draw cannot
+ *    draw it faithfully — the row reads served:false and the
+ *    spot keeps its withheld form until PLI's item-level
+ *    reconcile gives the governing set a domain structure.
  * CFPS has no row: no CFPS bank exists, so there is no track
  * to key and no door state to serve (the pair may not sell
  * until stock exists — NR-CFPS-01). Out of scope, named.
@@ -78,7 +89,7 @@ export const PRETEST_TRACKS: Readonly<Record<PretestTrack, PretestTrackRow>> = {
   "hazmat-awareness": { served: true },
   "hazmat-operations": { served: true },
   "driver-operator": { served: true },
-  fo1: { served: true },
+  fo1: { served: false },
   "hazmat-technician": { served: false },
 };
 

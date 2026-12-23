@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FF1_M3_LESSONS } from "@/lib/journey-ff1-m3-data";
 import Markdown from "@/components/Markdown";
+import PackPractice from "@/components/PackPractice";
 
 export const metadata: Metadata = {
   title: "Firefighter I — Module 3 Journey — The Prevention Desk",
@@ -12,16 +13,16 @@ export const metadata: Metadata = {
 
 /**
  * FF-I Module 3 journey (standing build order, Dec 22, 2026).
- * Bodies: Division journey slice of record (Session 14
- * extracts + Session 03 IFSTA 8th-edition guide extracts),
- * seated verbatim. Objectives: Division draft, PLI review
- * PASS, Eric SME pass Dec 22, 2026 — OBJECTIVES only; lessons
- * NOT VERIFIED. No graded assessment set exists for FF1-M3
- * yet, so practice stands at 0 — stated, not padded. Named
- * gaps stand on the data's face (advancement technique,
- * ladder carries/raises, and victim-removal carries are
- * titled in the sources but not taught procedurally in them;
- * L01's source pool is thin at 2/222).
+ * Bodies: Division journey slice of record (Session 14 Module 3
+ * + Session 03 IFSTA 8th-edition guide extracts), seated
+ * verbatim. Objectives: Division draft, PLI review PASS, Eric
+ * SME pass Dec 22, 2026 — OBJECTIVES only; lessons NOT
+ * VERIFIED. Assessment sets seated as graded (PLI 430th,
+ * Dec 22, 2026): L01 0/15 (TOTAL coverage gap — the frame
+ * stands empty by ruling) · L02 13/15 (ff1-060 STRUCK as the
+ * duplicate; ff1-319 rides) · L03 11/15 (ff1-095 STRUCK —
+ * untaught procedure). Chapter seats of record (PLI): Attack
+ * lines Ch. 13 + 14 · Ladders Ch. 9 · Search Ch. 11.
  */
 export default function JourneyFf1M3Page() {
   return (
@@ -49,11 +50,40 @@ export default function JourneyFf1M3Page() {
               ))}
             </ul>
             <Markdown text={lesson.body} />
-            <p>
-              Practice: {lesson.practiceItemCount} linked core items ·{" "}
-              <Link href="/practice">Open the practice reader</Link>
-            </p>
-            <p>Progress: not started — completion records after the SME pass opens scoring.</p>
+            {lesson.flashcards.length > 0 && (
+              <section>
+                <h3>Flashcards</h3>
+                {lesson.flashcards.map((f) => (
+                  <details key={f.front}>
+                    <summary>{f.front}</summary>
+                    <p>{f.back}</p>
+                  </details>
+                ))}
+              </section>
+            )}
+            <section>
+              <h3>Practice (draft — not scored)</h3>
+              {lesson.quizItems.length + lesson.bankItems.length > 0 ? (
+                <>
+                  {lesson.quizItems.length > 0 && (
+                    <>
+                      <h4>Quiz ({lesson.quizItems.length})</h4>
+                      <PackPractice items={lesson.quizItems} />
+                    </>
+                  )}
+                  {lesson.bankItems.length > 0 && (
+                    <>
+                      <h4>Question Bank ({lesson.bankItems.length})</h4>
+                      <PackPractice items={lesson.bankItems} />
+                    </>
+                  )}
+                </>
+              ) : (
+                <p>No practice items are seated for this lesson yet.</p>
+              )}
+            </section>
+            <p>{lesson.seatNote}</p>
+            <p>Progress: not started — practice only; no score is recorded.</p>
           </li>
         ))}
       </ol>

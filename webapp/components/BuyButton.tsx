@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/lib/auth";
-import { buyAction, checkoutConfigProblem, tdMemberDiscountCode } from "@/lib/checkout";
+import { buyAction, checkoutConfigProblem } from "@/lib/checkout";
 import { addressLineFor, includesLineFor, RENT_LINE } from "@/lib/includes-lines";
 import { READINESS_LIMITS_LINE } from "@/lib/readiness-limits";
-import { hasTrainingDivisionMembership, priceFor, tdSeatPriceFor } from "@/lib/entitlements";
+import { priceFor } from "@/lib/entitlements";
 import { purchaseGate } from "@/lib/library";
 import { pdEvent } from "@/lib/analytics";
 import { isCfiSaleFenced, money, productBySlug } from "@/lib/products";
@@ -176,24 +176,12 @@ export default function BuyButton({
   const statesReadiness =
     (product.kind === "packet" && product.slug.endsWith("-system")) ||
     product.kind === "plus_term";
-  // TD member seat price (Commerce Wiring Batch, Oct 28, 2026): the
-  // same L1-05 discipline for department seat (crew) products — the
-  // 15% member price displays ONLY when the signed-in buyer actively
-  // holds the Training Division membership AND the member code is
-  // configured to ride the checkout URL; otherwise shelf displays
-  // and shelf charges. The TD code takes checkout's single discount
-  // slot; no other code exists to stack with it.
-  const tdCode = tdMemberDiscountCode();
-  const tdMemberPrice =
-    product.kind === "crew" && hasTrainingDivisionMembership(entitlements)
-      ? tdSeatPriceFor(product, entitlements)
-      : null;
-  const tdApplied = tdMemberPrice !== null && tdCode !== null;
-  const displayPrice = tdApplied && tdMemberPrice !== null ? tdMemberPrice : price;
-  const action = buyAction(product.slug, user, {
-    tdDiscount: tdApplied,
-    tdCode,
-  });
+  // BOOKS CONFORM (Eric's ruling, Dec 22, 2026): the TD member
+  // seat price is retired with the membership record — every
+  // buyer sees and pays the shelf price; no discount code rides
+  // a checkout URL.
+  const displayPrice = price;
+  const action = buyAction(product.slug, user);
   // F-W2 (Oct 22, 2026): a PRESENT-but-malformed checkout env must not
   // masquerade as the deliberate unconfigured launch state. When the
   // action is "note" AND checkoutConfigProblem() reports a problem, the
@@ -285,15 +273,6 @@ export default function BuyButton({
         <span className="checkout-note" role="note">
           {READINESS_LIMITS_LINE}
         </span>
-      )}
-      {tdApplied && (
-        // Pricing Simplification Move 7 (Oct 28, 2026): this label
-        // carried the face's second TD-discount statement ("— 15% off
-        // department seats") beside the crew faces' one verbatim
-        // line (lib/td-member-seat). Conformed to the provenance
-        // label alone — it names whose price the figure is; the
-        // rate's one statement on the face is the ruled line.
-        <span className="plusprice">Your Training Division member price</span>
       )}
       {showNote && action.kind === "note" && configProblem && (
         <span className="checkout-alert" role="alert" data-checkout-config="misconfigured">

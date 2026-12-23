@@ -49,7 +49,12 @@ export function isPlusCarryingSlug(slug: string): boolean {
   // it reads a PLUS term holder. PLUS terms themselves stand
   // for their holders until their terms lapse; the fold
   // retires the SKUs, never the rows.
-  return p.kind === "plus_term" || p.kind === "td_membership" || p.kind === "membership";
+  // BOOKS CONFORM (Eric's ruling, Dec 22, 2026): the Training
+  // Division Membership record is cleared from the catalog and
+  // this layer — the td_membership kind no longer carries PLUS
+  // here. PLUS terms and the fold's Membership (kind
+  // "membership") carry exactly as before.
+  return p.kind === "plus_term" || p.kind === "membership";
 }
 
 /** PLUS member: an unexpired PLUS-carrying term entitlement (a PLUS
@@ -890,10 +895,11 @@ export function planGrantExpansion(productSlug: string): string[] | null {
  *  the practice layer; it confers no packet price (the PLUS member
  *  packet price retired Oct 28, 2026 — Pricing Simplification
  *  Move 1). The signature keeps the entitlement list so callers
- *  written against the member-price era compile unchanged; the
- *  Training Division member seat price (tdSeatPriceFor below) is
- *  the estate's sole member price and composes beside this, never
- *  through it. */
+ *  written against the member-price era compile unchanged. (The
+ *  Training Division member seat price that once composed beside
+ *  this retired with the membership record — Books Conform,
+ *  Dec 22, 2026; its arithmetic survives only as the retired
+ *  signature the grant fence and the webhook refuse by name.) */
 export function priceFor(
   product: { price: number },
   _list: Entitlement[],
@@ -992,13 +998,13 @@ export function retiredPlus10Fence(
  * discount is held, not granted.
  * D-7 gate credits count the DISCOUNTED paid figure, which is
  * exactly what the order records — no separate accounting exists.
- * The determination here is pure and shared: the checkout
- * composition (lib/checkout.ts), the buy button's displayed price,
- * and the grant fence all read these functions, so display,
- * charge, and grant can never disagree. The Bureau invoice path
- * composes department orders from the same catalog prices at
- * import; when an invoice is composed for a member-of-record
- * officer account it reads tdSeatPriceFor identically.
+ * The determination here is pure and shared: display, charge,
+ * and grant read the same functions, so they can never disagree.
+ * (The TD member seat price this block once determined retired
+ * with the membership record — Books Conform, Dec 22, 2026;
+ * TD_MEMBER_SEAT_DISCOUNT_RATE and tdMemberSeatPriceCents below
+ * survive only as the retired signature's arithmetic, which the
+ * grant fence and the LS webhook refuse by name.)
  */
 export const TD_MEMBER_SEAT_DISCOUNT_RATE = 0.15;
 
@@ -1008,23 +1014,6 @@ export const TD_MEMBER_SEAT_DISCOUNT_RATE = 0.15;
 export function tdMemberSeatPriceCents(product: { price: number; kind: ProductKind }): number | undefined {
   if (product.kind !== "crew") return undefined;
   return Math.round(product.price * 100 * (1 - TD_MEMBER_SEAT_DISCOUNT_RATE));
-}
-
-/** The price the purchasing account pays for a product, in whole
- *  dollars where the price is whole: the TD member seat price when
- *  the buyer actively holds the membership and the product is a
- *  department seat product; otherwise the shelf price
- *  (priceFor — every account pays shelf on everything else). */
-export function tdSeatPriceFor(
-  product: { price: number; kind: ProductKind },
-  list: Entitlement[],
-  now: Date = new Date(),
-): number {
-  if (product.kind === "crew" && hasTrainingDivisionMembership(list, now)) {
-    const cents = tdMemberSeatPriceCents(product);
-    if (cents !== undefined) return cents / 100;
-  }
-  return priceFor(product, list, now);
 }
 
 export type TdSeatDiscountFence =
@@ -1056,11 +1045,13 @@ export function tdSeatDiscountFence(
   if (!product || product.kind !== "crew") return { ok: true };
   if (amountCents === null || amountCents === undefined) return { ok: true };
   if (amountCents === Math.round(product.price * 100)) return { ok: true };
-  const memberCents = tdMemberSeatPriceCents(product);
-  if (memberCents !== undefined && amountCents === memberCents) {
-    return hasTrainingDivisionMembership(entitlements, now)
-      ? { ok: true }
-      : { ok: false, reason: "not_td_member" };
-  }
+  // BOOKS CONFORM (Eric's ruling, Dec 22, 2026): the TD member
+  // seat price is RETIRED with the membership record — an amount
+  // at the old member price (tdMemberSeatPriceCents, kept as the
+  // retired signature's arithmetic) is unrecognized now and
+  // held, exactly as any other non-shelf amount. No account can
+  // hold the cleared membership, so no grant path is lost.
+  void entitlements;
+  void now;
   return { ok: false, reason: "unrecognized_amount" };
 }

@@ -83,7 +83,9 @@ export const INTRO_LINE_TRACKS: readonly CertSlug[] = [
  *  are deliberately absent (Item 5 — not inside PLUS): conference
  *  by PLUS would have to be written here to exist, and it is not. */
 export function introLineConferredBySlug(slug: string): boolean {
-  return slug === "all-access" || slug === "training-division-membership";
+  // BOOKS CONFORM (Dec 22, 2026): the Training Division
+  // membership's conference is cleared with its record.
+  return slug === "all-access";
 }
 
 /**

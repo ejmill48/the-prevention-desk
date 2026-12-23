@@ -967,18 +967,12 @@ export async function POST(request: Request) {
     // exception does not open: held_gift_price, recorded, granted
     // nothing, reconciled by a human.
     const expectedCents = [product.price].map((p) => Math.round(p * 100));
-    // TD member seat price (Commerce Wiring Batch, Oct 28, 2026): a
-    // crew variant carries a third legitimate charge — the Training
-    // Division member price (15% under shelf). This check admits the
-    // arithmetic only; membership itself is proven in the grant path
-    // (tdSeatDiscountFence, lib/store.server.ts), where a member
-    // price paid without an active membership is held
-    // (held_td_seat_discount), never granted. Gifts never see it:
-    // crew products are not giftable (lib/gifts.ts).
-    if (!giftRecipient) {
-      const tdCents = tdMemberSeatPriceCents(product);
-      if (tdCents !== undefined && !expectedCents.includes(tdCents)) expectedCents.push(tdCents);
-    }
+    // BOOKS CONFORM (Eric's ruling, Dec 22, 2026): the TD member
+    // seat price is RETIRED with the membership record — it is no
+    // longer a legitimate charge. A total at the retired member
+    // price refuses BY NAME below (reason "td_seat_retired"),
+    // beside the PLUS10 pattern; the arithmetic helper
+    // (tdMemberSeatPriceCents) survives only as that signature.
     if (!expectedCents.includes(attrs.total)) {
       if (giftRecipient) return holdGift(GIFT_PRICE_HELD_STATUS, "gift_price");
       // RETIRED PLUS10 (Move 1, Oct 28, 2026): the retired code's
@@ -986,6 +980,25 @@ export async function POST(request: Request) {
       // PLUS10 checkout, or a stale LS-side discount. Same hold
       // convention as the mismatch (no grant, no grant-store row,
       // durably rowed in webhook_events), a distinct reason.
+      // RETIRED TD SEAT PRICE (Books Conform, Dec 22, 2026): a
+      // total at the cleared membership's 15%-off seat price
+      // refuses by name — a stale checkout or a leaked code —
+      // never granted, held for reconciliation like PLUS10's.
+      const tdRetiredCents = tdMemberSeatPriceCents(product);
+      if (tdRetiredCents !== undefined && attrs.total === tdRetiredCents) {
+        console.log(
+          `[webhook] ${event} held — paid amount ${attrs.total} is the RETIRED Training Division member seat price of ` +
+            `${productSlug} (membership record cleared Dec 22, 2026; order ${orderId}); nothing granted`,
+        );
+        await recordWebhookEvent({
+          eventId,
+          eventType: event,
+          orderRef,
+          outcome: "held",
+          reason: "td_seat_retired",
+        });
+        return NextResponse.json({ received: true, granted: false, reason: "td_seat_retired" });
+      }
       const retiredTotal = retiredPlus10TotalCents(productSlug);
       if (retiredTotal !== undefined && attrs.total === retiredTotal) {
         console.log(

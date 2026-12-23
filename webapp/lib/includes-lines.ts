@@ -113,17 +113,17 @@ export const INCLUDES_LINE: Record<string, string> = {
   // price, and the completion figures compute in lib/intro-line
   // from the catalog, never as literals here.
   "intro-line-ff1":
-    "Includes every intro class on the Firefighter I track as one teaching line — free inside All-Access and the Training Division membership, and bought outside them its fee credits in full toward the same track's Guide or System.",
+    "Includes every intro class on the Firefighter I track as one teaching line — free inside All-Access, and bought outside it its fee credits in full toward the same track's Guide or System.",
   "intro-line-ff2":
-    "Includes every intro class on the Firefighter II track as one teaching line — free inside All-Access and the Training Division membership, and bought outside them its fee credits in full toward the same track's Guide or System.",
+    "Includes every intro class on the Firefighter II track as one teaching line — free inside All-Access, and bought outside it its fee credits in full toward the same track's Guide or System.",
   "intro-line-fi1":
-    "Includes every intro class on the Fire Inspector I track as one teaching line — free inside All-Access and the Training Division membership, and bought outside them its fee credits in full toward the same track's Guide or System.",
+    "Includes every intro class on the Fire Inspector I track as one teaching line — free inside All-Access, and bought outside it its fee credits in full toward the same track's Guide or System.",
   "intro-line-fi2":
-    "Includes every intro class on the Fire Inspector II track as one teaching line — free inside All-Access and the Training Division membership, and bought outside them its fee credits in full toward the same track's Guide or System.",
+    "Includes every intro class on the Fire Inspector II track as one teaching line — free inside All-Access, and bought outside it its fee credits in full toward the same track's Guide or System.",
   "intro-line-emt":
-    "Includes every intro class on the NREMT EMT track as one teaching line — free inside All-Access and the Training Division membership, and bought outside them its fee credits in full toward the same track's Guide or System.",
+    "Includes every intro class on the NREMT EMT track as one teaching line — free inside All-Access, and bought outside it its fee credits in full toward the same track's Guide or System.",
   "intro-line-cfi":
-    "Includes every intro class on the NFPA CFI track as one teaching line — free inside All-Access and the Training Division membership, and bought outside them its fee credits in full toward the same track's Guide or System.",
+    "Includes every intro class on the NFPA CFI track as one teaching line — free inside All-Access, and bought outside it its fee credits in full toward the same track's Guide or System.",
   "fi2-exam-room-kit":
     "Includes the Fire Inspector II Study Guide + Flashcards and Exam System, the exact-edition materials list, a Tab & Find plan for the books, a scheduling walkthrough, and an exam-day checklist.",
   "ff1-exam-room-kit":
@@ -149,17 +149,6 @@ export const INCLUDES_LINE: Record<string, string> = {
   "plus-3mo": PLUS_LINE,
   "plus-6mo": PLUS_LINE,
   "plus-1yr": PLUS_LINE,
-  // B-4 conform (Oct 29, 2026): a faithful compression of the
-  // membership's catalog includes of record (lib/products.ts) —
-  // PLUS itself for the term, and the practice home's seven rooms.
-  // The catalog's 15% seat term does not ride this line: on
-  // /pricing the 15% prints once, in TD_MEMBER_SEAT_LINE's ruled
-  // verbatim form, under the Crew packs cards (Move 7) — never in
-  // a second, paraphrased print. The founding-rate renewal rides
-  // the page's First-Due Pricing block, which binds every public
-  // price on the page.
-  "training-division-membership":
-    "Includes PLUS itself for the whole membership term and the Training Division practice home — Find Training, Table Talk, Crew Training, Officer Development, Field Mode, Plan & Run, and Records.",
   "crew-5":
     "Includes 5 Exam System seats (any titles), with team-run seat assignment from your roster — one named person per seat.",
   "crew-10":
@@ -188,7 +177,7 @@ export const INCLUDES_LINE: Record<string, string> = {
   // nothing. The words are /store/ff1's own ("open free to
   // Firefighter I Exam System owners").
   "reading-smoke":
-    "Includes the full Reading Smoke trainer — generated buildings, the four reads, the structured size-up, and the coverage readout — yours outright, included in the Training Division membership, and open free to Firefighter I Exam System owners.",
+    "Includes the full Reading Smoke trainer — generated buildings, the four reads, the structured size-up, and the coverage readout — yours outright, and open free to Firefighter I Exam System owners.",
   // Read the Door (ruled Oct 31, 2026 — the training-module
   // family's second member): a faithful compression of the
   // module's catalog includes of record (lib/products.ts) — the
@@ -196,7 +185,7 @@ export const INCLUDES_LINE: Record<string, string> = {
   // inclusion, and the priced-in fence: the read and the call,
   // never the hands, never a certification.
   "read-the-door":
-    "Includes the full Read the Door trainer — door assessment and tactical decision-making, the read and the call, never the hands and never a certification — yours outright, included in the Training Division membership, and open free to Firefighter I Exam System owners.",
+    "Includes the full Read the Door trainer — door assessment and tactical decision-making, the read and the call, never the hands and never a certification — yours outright, and open free to Firefighter I Exam System owners.",
   // Move 5 (Oct 28, 2026): a faithful compression of the Reset's
   // catalog includes of record (lib/products.ts) — the readout, the
   // diagnosis, the plan, the drills.
@@ -264,7 +253,7 @@ export const ADDRESS_LINE: Record<string, string> = {
         // CFI packet SKUs only), inside the Training Division
         // membership (Item 5), and NOT in PLUS (Item 5's other
         // half, stated on the face).
-        [`intro-line-${cert}`, `Step 2 of 4 on the ${name} ladder — the Learn step's teaching line · free inside All-Access · inside the Training Division membership · not in PLUS`],
+        [`intro-line-${cert}`, `Step 2 of 4 on the ${name} ladder — the Learn step's teaching line · free inside All-Access · not in PLUS`],
       ];
     }),
   ),
@@ -302,21 +291,19 @@ export const ADDRESS_LINE: Record<string, string> = {
     "The EMT Guide and System — Steps 2 and 3 on the NREMT EMT ladder, and inside All-Access — with the bundle's extras · not in Training Division",
   "gethired-run-pack": "A career tool · not a packet · not on the ladder",
   "plus-3mo":
-    "The rent form of Step 3 on every ladder · contained in the Training Division membership · not a packet, and not in All-Access",
+    "The rent form of Step 3 on every ladder · not a packet, and not in All-Access",
   "plus-6mo":
-    "The rent form of Step 3 on every ladder · contained in the Training Division membership · not a packet, and not in All-Access",
+    "The rent form of Step 3 on every ladder · not a packet, and not in All-Access",
   "plus-1yr":
-    "The rent form of Step 3 on every ladder · contained in the Training Division membership · not a packet, and not in All-Access",
-  "training-division-membership":
-    "The Professional Door — a separate shelf from the ladder · contains no exam packets; packets live on the ladder · the Exam Systems' rent form contained in it — term access, ending with the term",
+    "The rent form of Step 3 on every ladder · not a packet, and not in All-Access",
   "crew-5": "Department seats — behind the Professional Door · not on the ladder",
   "crew-10": "Department seats — behind the Professional Door · not on the ladder",
   sprint: "A cohort seat beside the ladder · not a packet · not in All-Access",
   "background-packet-builder": "A career tool · not a packet · not on the ladder",
   "reading-smoke":
-    "A training module — beside the ladder, and inside the Training Division membership · not a packet · not in All-Access",
+    "A training module — beside the ladder · not a packet · not in All-Access",
   "read-the-door":
-    "A training module — beside the ladder, and inside the Training Division membership · not a packet · not in All-Access",
+    "A training module — beside the ladder · not a packet · not in All-Access",
   "retake-reset": "An owner service on the ladder's packets · not a packet · not in All-Access",
 };
 
@@ -336,4 +323,4 @@ export function addressLineFor(slug: string): string | undefined {
  * CFI — and the exception came out of the line (conform Nov 23, 2026).
  */
 export const RENT_LINE =
-  "Own this System outright — or rent the Exam Systems through Training Division membership, which includes PLUS, for its term. When the term ends, the access ends.";
+  "Own this System outright — or rent the Exam Systems through PLUS, for its term. When the term ends, the access ends.";

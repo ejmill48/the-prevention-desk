@@ -175,25 +175,6 @@ export function isCheckoutConfigured(): boolean {
   return Boolean(lsStoreId()) && Object.keys(variantMap()).length > 0;
 }
 
-/** The LS discount code carrying the Training Division member seat
- *  price — 15% off department seat (crew) purchases for accounts
- *  holding an active membership (Commerce Wiring Batch, Oct 28,
- *  2026; the determination law is lib/entitlements.ts
- *  tdSeatDiscountFence / tdSeatPriceFor). The TD member price is proven at GRANT time
- *  against the buyer's own membership row, so a single configured
- *  code is safe to ride the URL — a non-member who somehow paid the
- *  member price is held at grant (held_td_seat_discount), never
- *  granted. The code itself is created in the LS dashboard as a
- *  launch-sitting act; until it is configured this returns null and
- *  the buy surface falls back to the shelf display (L1-05). */
-export function tdMemberDiscountCode(): string | null {
-  return (
-    process.env.NEXT_PUBLIC_LEMONSQUEEZY_TD_MEMBER_CODE ||
-    process.env.LEMONSQUEEZY_TD_MEMBER_CODE ||
-    null
-  );
-}
-
 /** Build the hosted checkout URL for a product, prefilled with the buyer's
  *  email and carrying the product slug + user id as custom data so the
  *  webhook can grant the right entitlement to the right account.
@@ -203,24 +184,15 @@ export function tdMemberDiscountCode(): string | null {
  *  with the picker; no checkout URL can carry a bundle pick. The
  *  webhook's pick-validation machinery in lib/byob.ts stands as
  *  record, inert.)
- *  opts.tdDiscount / opts.tdCode: the Training Division member seat
- *  price (Commerce Wiring Batch, Oct 28, 2026) — the buyer actively
- *  holds the membership and the item is a department seat (crew)
- *  product, so the configured TD member code (tdMemberDiscountCode)
- *  rides as checkout[discount_code] and LS charges the member price
- *  the surface displayed. The TD code is the ONLY code that can ride
- *  a checkout URL (the PLUS member packet price and its code retired
- *  Oct 28, 2026 — Pricing Simplification Move 1): LS carries ONE
- *  discount_code slot and this composition fills it or leaves it
- *  empty. The grant fence (tdSeatDiscountFence) is the backstop:
- *  a seat paid at any price but shelf or the member price is held. */
+ *  (The Training Division member seat price and its checkout code
+ *  retired with the membership record — Books Conform, Eric's
+ *  ruling, Dec 22, 2026: no discount code rides a checkout URL;
+ *  a seat paid at any price but shelf is held at grant by
+ *  tdSeatDiscountFence's retired form.) */
 export function checkoutUrl(
   productSlug: string,
   user: SessionUser | null,
-  opts?: {
-    tdDiscount?: boolean;
-    tdCode?: string | null;
-  },
+  opts?: Record<string, never>,
 ): string | null {
   if (!isCheckoutConfigured()) return null;
   // CFI SALE FENCE — LIFTED AT THE FLIP (Nov 9, 2026). While the
@@ -282,11 +254,6 @@ export function checkoutUrl(
   if (user?.email) url.searchParams.set("checkout[email]", user.email);
   url.searchParams.set("checkout[custom][product_slug]", productSlug);
   if (user?.id) url.searchParams.set("checkout[custom][user_id]", user.id);
-  if (opts?.tdDiscount && opts.tdCode) {
-    // TD member seat price: the member code takes the single
-    // discount_code slot (see the opts note above — never stacked).
-    url.searchParams.set("checkout[discount_code]", opts.tdCode);
-  }
   return url.toString();
 }
 
@@ -312,10 +279,6 @@ export type BuyAction =
 export function buyAction(
   productSlug: string,
   user: SessionUser | null,
-  opts?: {
-    tdDiscount?: boolean;
-    tdCode?: string | null;
-  },
 ): BuyAction {
   // THE PURCHASE SEAM (Stripe test mode; Eric's charge,
   // Nov 6, 2026): when the public seam flag is set, the buy
@@ -332,7 +295,7 @@ export function buyAction(
       url: `/api/checkout/stripe?slug=${encodeURIComponent(productSlug)}`,
     };
   }
-  const url = checkoutUrl(productSlug, user, opts);
+  const url = checkoutUrl(productSlug, user);
   if (!url) return { kind: "note" };
   if (!user) return { kind: "account" };
   return { kind: "checkout", url };

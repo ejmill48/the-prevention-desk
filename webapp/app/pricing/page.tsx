@@ -970,8 +970,9 @@ function PricingPageFace() {
                 (seat charge, Nov 26, 2026): the 15% line came off
                 every face — no TD discount code exists on the rail
                 (the code env was never configured in production), so
-                the line promised what checkout cannot apply. See
-                lib/td-member-seat. */}
+                the line promised what checkout cannot apply. The
+                membership record itself was cleared from the books
+                Dec 22, 2026 (Books Conform). */}
             {kind === "membership" && (
               <>
                 {/* U9 V5 pass-or-extend (PASSED AS DRAFTED Oct 26, 2026;

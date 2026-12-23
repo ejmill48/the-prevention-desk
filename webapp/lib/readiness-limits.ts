@@ -6,8 +6,8 @@
  * per-domain scores + the weakest domain named), this line prints
  * adjacent to the verdict's first mention on that face — never a
  * footer. One source, so every face prints it verbatim (the
- * estate's one-line-constant pattern: lib/sprint-seat,
- * lib/td-member-seat). Placement census of record:
+ * estate's one-line-constant pattern: lib/sprint-seat).
+ * Placement census of record:
  * files/SS-012 Placement Census (QA) - 2026-11-04.md — /pricing ·
  * the checkout restatement (components/BuyButton) · the cert
  * faces · the homepage's Timed Runs block · /membership.

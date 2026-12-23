@@ -322,33 +322,12 @@ const COVERS: Record<string, string[]> = {
     "intro-line-cfi",
   ],
   // The Training Division membership includes the two priced training
-  // modules (Reading Smoke + Read the Door commercial postures, ruled
-  // Oct 31, 2026: each is "included in the Training Division
-  // membership" on its own catalog face). Without this entry a TD
-  // member's library card read "Not yet yours" on both modules while
-  // the Lab door (labAllowed, via the membership's PLUS containment)
-  // opened them — the display claimed less than the seam honors
-  // (Stage 2 granted-session finding, Nov 1, 2026).
-  // The intro line stands inside the membership on the same
-  // precedent (Pathway Simplification Item 5, Nov 4, 2026): the
-  // membership contains the line as it contains PLUS, so a TD
-  // member's library reads every track's line as theirs via the
-  // membership — PLUS itself confers NOTHING here (Item 5's other
-  // half): no plus_term COVERS entry names an intro slug, by
-  // construction. The CFI track's line stood held out of this list
-  // pre-flip on the same stroke as the pass's list above (the row
-  // fenced with its track's packets); it joined at the flip
-  // (Nov 9, 2026).
-  "training-division-membership": [
-    "reading-smoke",
-    "read-the-door",
-    "intro-line-ff1",
-    "intro-line-ff2",
-    "intro-line-fi1",
-    "intro-line-fi2",
-    "intro-line-emt",
-    "intro-line-cfi",
-  ],
+  // BOOKS CONFORM (Dec 22, 2026): the Training Division
+  // membership's COVERS entry (the two modules + the six intro
+  // lines) is cleared with the membership record — the entry's
+  // history stands in git. No holder exists or can be created;
+  // the modules and intro lines cover through All-Access and
+  // their own grants exactly as before.
   // crew-5 / crew-10 deliberately ABSENT (Discount & Group-Seat
   // Integrity Audit, Oct 20, 2026): a crew pack is not coverage of the
   // systems for the BUYER's account — it is seats for OTHER named

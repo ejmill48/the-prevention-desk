@@ -431,11 +431,11 @@ function introLineProducts(cert: CertSlug): Product[] {
       price: 29,
       blurb:
         `The Learn step for ${pShort}: the track's intro classes as one teaching line — the material that teaches the ground the track's Exam System then tests. ` +
-        `Free inside All-Access and inside the Training Division membership; bought on its own, its fee credits in full toward this track's Study Guide or Exam System.`,
+        `Free inside All-Access; bought on its own, its fee credits in full toward this track's Study Guide or Exam System.`,
       includes: [
         "Every intro class on this track, as one line — one fee for the whole line, never per class",
         "The Learn step of the ladder: the teaching material for the ground this track's Exam System tests",
-        "Free inside All-Access and inside the Training Division membership — no separate charge there",
+        "Free inside All-Access — no separate charge there",
         "Bought outside them, the fee credits in full toward this track's Study Guide or Exam System",
       ],
     },
@@ -1372,43 +1372,6 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    // Training Division Membership (Commerce Wiring Batch, Oct 28,
-    // 2026 — Money's Terms Posture adopted whole by the seat's tap,
-    // charter A-13/A-14/A-17/A-18): a SEPARATE priced SKU at $199 for
-    // one annual term (one payment, no auto-renew) that CONTAINS PLUS
-    // itself — the contains-PLUS composition is expressed in the
-    // entitlement layer (lib/entitlements.ts isPlusCarryingSlug), not
-    // in this copy alone. It is its own kind ("td_membership", a
-    // term-family kind beside plus_term) and its own slug
-    // ("training-division-membership"); the legacy reserved seam slug
-    // "training-officer-addon" is RETIRED by this batch (see the
-    // disposition block in lib/entitlements.ts). The membership
-    // supersedes the PLUS add-on concept: a holder with a personal
-    // PLUS term runs two independent terms, and PLUS alone never
-    // includes the membership. The member seat discount (15% on
-    // department seat purchases) is computed price-side in
-    // lib/entitlements.ts (tdSeatPriceFor), never as a catalog
-    // member-price field. The products-table kind CHECK widening
-    // for "td_membership" is migration 0055, APPLIED (live read-back,
-    // Nov 1, 2026: the check's 9-value set ends 'td_membership' and
-    // this row stands live in the products table). The membership's
-    // presentation of record is /pricing under the ruled hold
-    // posture, its price published by Eric's ruling; the figure-free
-    // door to it from the digital store's landing (/store, Nov 2,
-    // 2026) is wayfinding, not storefront placement (seat reading,
-    // Nov 2, 2026).
-    slug: "training-division-membership",
-    name: "Training Division Membership",
-    kind: "td_membership",
-    price: 199,
-    termDays: 365,
-    blurb: "The Training Division, for one officer's own account — the department training officer's practice home, with PLUS itself inside it. One payment of $199 for a full year — no auto-renewal. It contains no exam packets; packets live on the ladder — and the Exam Systems' rent form rides inside it, as term access for the membership's term.",
-    includes: [
-      "PLUS itself, for the whole membership term — the PLUS games and the timed runs",
-      "The Training Division practice home — Find Training, Table Talk, Crew Training, Officer Development, Field Mode, Plan & Run, and Records",
-    ],
-  },
-  {
     // READING SMOKE — the first priced TRAINING MODULE (Eric's
     // ruling, Oct 31, 2026, 16:06 PDT, adopting Money's priced
     // recommendation whole — files/Pricing Check - Reading Smoke
@@ -1448,7 +1411,7 @@ export const PRODUCTS: Product[] = [
       "The full Reading Smoke trainer — generated buildings across the archetypes, the four reads, the structured size-up, and the coverage readout",
       "Fixture checks today; authored scenario batches join the trainer as each passes the founder's accuracy pass",
       "Yours outright — one payment, no term, no auto-renewal",
-      "Also included in the Training Division membership, and open to PLUS members and Firefighter I Exam System owners at no extra charge",
+      "Open to PLUS members and Firefighter I Exam System owners at no extra charge",
     ],
   },
   {
@@ -1492,7 +1455,7 @@ export const PRODUCTS: Product[] = [
       "Fixture doors today; the authored door set joins through its standing loading act",
       "Door assessment and tactical decision-making only — this training does not teach hands-on forcible-entry skill and does not certify it",
       "Yours outright — one payment, no term, no auto-renewal",
-      "Also included in the Training Division membership, and open to PLUS members and Firefighter I Exam System owners at no extra charge",
+      "Open to PLUS members and Firefighter I Exam System owners at no extra charge",
     ],
   },
   {

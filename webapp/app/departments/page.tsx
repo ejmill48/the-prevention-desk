@@ -29,7 +29,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ScenicBand } from "@/components/ScenicBand";
-import { TD_MEMBER_SEAT_LINE } from "@/lib/td-member-seat";
 
 export const metadata: Metadata = {
   title: "For Departments & Training Officers",
@@ -203,15 +202,9 @@ your next hires.
             </p>
           </div>
         </div>
-        {/* Pricing Simplification Move 7 (Oct 28, 2026): the TD 15%
-            prints one line on the crew/bureau faces — the verbatim
-            ruled sentence (lib/td-member-seat), once on this face,
-            under the per-seat pricing where seat purchases print.
-            A membership fact only: no claim on this page changes
-            (the C8 fence stands untouched). */}
-        <p style={{ maxWidth: 680, marginTop: 14 }}>
-          {TD_MEMBER_SEAT_LINE}
-        </p>
+        {/* BOOKS CONFORM (Dec 22, 2026): the TD member seat line
+            is retired with the membership record — no member seat
+            price exists to print. */}
         {/* Pathway Simplification (Nov 4, 2026 — PLI's conform): the
             Professional Door's contents line, whole with its absence
             line attached, on the door's own face — the department
@@ -219,7 +212,7 @@ your next hires.
             ladder. No figure rides this line; the membership's one
             price restates on /pricing. */}
         <p style={{ maxWidth: 680, marginTop: 14 }}>
-          Training Division — the professional membership: PLUS, the training
+          Departments on the Desk: PLUS, the training
           modules, and department seats. It contains no exam packets; packets
           live on the ladder.
         </p>

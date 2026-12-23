@@ -2,23 +2,26 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FI2_M4_LESSONS } from "@/lib/journey-fi2-m4-data";
 import Markdown from "@/components/Markdown";
+import PackPractice from "@/components/PackPractice";
 
 export const metadata: Metadata = {
   title: "Fire Inspector II — Module 4 Journey — The Prevention Desk",
   alternates: { canonical: "/journey/fi2-m4" },
   description:
-    "The FI-II Module 4 student journey: fire protection acceptance testing and witnessing — lessons, linked practice items, and progress state.",
+    "The FI-II Module 4 student journey: fire protection systems acceptance witnessing and enforcement — lessons, objectives, and progress state.",
 };
 
 /**
- * First end-to-end journey slice (Product Construction Directive, Dec 21, 2026).
- * Bodies: Division Increment 3 custody, Batch 2 pins 4/4 MATCH.
- * Labels carried whole: objectives are POINTER-ONLY (no seated text yet);
- * SME state HELD — L01/L02 sustained clauses on file, L03 PENDING.
- * Practice draws exclude the ruled-out pairs; scoring stays practice-only
- * (scoredSimulationEligible: false).
+ * FI-II Module 4 journey — promoted to lesson grain Dec 22, 2026.
+ * Bodies + practice: the Gemini FI2-M4 package of record, PLI
+ * primary audit PASS (449th), L02 from the PLI 410th cure file
+ * (8/8). Objectives: Division draft, PLI PASS, Eric SME pass
+ * Dec 21, 2026 — OBJECTIVES only; lessons NOT VERIFIED (Eric's
+ * lesson-grain SME is the remaining verified-complete gate).
+ * L01 practice stands empty and L03 thin, as the package carries
+ * them — stated on the face, not padded.
  */
-export default function JourneyFi2M1Page() {
+export default function JourneyFi2M4Page() {
   return (
     <main>
       <nav aria-label="Breadcrumb">
@@ -26,9 +29,10 @@ export default function JourneyFi2M1Page() {
         <Link href="/journey/fi2-m4">Fire Inspector II</Link> {" / Module 4"}
       </nav>
       <h1>Fire Inspector II — Module 4</h1>
-      <p>Fire Protection System Acceptance &amp; Witnessing (2021 IFC / IBC).</p>
+      <p>Incident Command Support &amp; Coordinated Interior Attack (IFSTA Essentials of Fire Fighting, 8th edition).</p>
       <p>
-        Journey state: <strong>objectives SME-passed</strong> (Eric, Dec 21, 2026) · <strong>lessons NOT VERIFIED</strong> — lesson-grain gates remain open.
+        Journey state: <strong>objectives SME-passed</strong> (Eric, Dec 22, 2026) ·{" "}
+        <strong>lessons NOT VERIFIED</strong> — lesson-grain gates remain open.
       </p>
       <ol>
         {FI2_M4_LESSONS.map((lesson) => (
@@ -43,11 +47,40 @@ export default function JourneyFi2M1Page() {
               ))}
             </ul>
             <Markdown text={lesson.body} />
-            <p>
-              Practice: {lesson.practiceItemCount} linked core items ·{" "}
-              <Link href="/practice">Open the practice reader</Link>
-            </p>
-            <p>Progress: not started — completion records after the SME pass opens scoring.</p>
+            {lesson.flashcards.length > 0 && (
+              <section>
+                <h3>Flashcards</h3>
+                {lesson.flashcards.map((f) => (
+                  <details key={f.front}>
+                    <summary>{f.front}</summary>
+                    <p>{f.back}</p>
+                  </details>
+                ))}
+              </section>
+            )}
+            <section>
+              <h3>Practice (draft — not scored)</h3>
+              {lesson.quizItems.length + lesson.bankItems.length > 0 ? (
+                <>
+                  {lesson.quizItems.length > 0 && (
+                    <>
+                      <h4>Quiz ({lesson.quizItems.length})</h4>
+                      <PackPractice items={lesson.quizItems} />
+                    </>
+                  )}
+                  {lesson.bankItems.length > 0 && (
+                    <>
+                      <h4>Question Bank ({lesson.bankItems.length})</h4>
+                      <PackPractice items={lesson.bankItems} />
+                    </>
+                  )}
+                </>
+              ) : (
+                <p>No practice items are seated for this lesson yet.</p>
+              )}
+            </section>
+            <p>{lesson.seatNote}</p>
+            <p>Progress: not started — practice only; no score is recorded.</p>
           </li>
         ))}
       </ol>

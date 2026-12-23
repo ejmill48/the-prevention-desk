@@ -27,7 +27,7 @@ export default function JourneyFi2M1Page() {
       <h1>Fire Inspector II — Module 2</h1>
       <p>Mixed Occupancies, Construction Types &amp; Fire Barrier Continuity (2021 IFC / IBC).</p>
       <p>
-        Journey state: <strong>objectives SME-passed</strong> (Eric, Dec 21, 2026) · <strong>lessons NOT VERIFIED</strong> — lesson-grain gates remain open.
+        Journey state: <strong>objectives SME-passed</strong> (Eric, Dec 21, 2026) · <strong>lessons VERIFIED-COMPLETE</strong> (PLI lesson-grain audit PASS, 392nd + Eric lesson-grain SME pass, Dec 22, 2026) — verified-complete now stands at 6 of 152 lessons estate-wide.
       </p>
       <ol>
         {FI2_M2_LESSONS.map((lesson) => (

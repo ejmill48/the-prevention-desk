@@ -27,7 +27,7 @@ export default function JourneyFi2M1Page() {
       <h1>Fire Inspector II — Module 3</h1>
       <p>Hazardous Materials Control Areas &amp; MAQs (2021 IFC Ch. 50 / IBC).</p>
       <p>
-        Journey state: <strong>objectives SME-passed</strong> (Eric, Dec 21, 2026) · <strong>lessons NOT VERIFIED</strong> — lesson-grain gates remain open.
+        Journey state: <strong>objectives SME-passed</strong> (Eric, Dec 21, 2026) · <strong>lessons VERIFIED-COMPLETE</strong> (PLI cure re-grade PASS, 402nd + Eric lesson-grain SME pass, Dec 22, 2026) — verified-complete now stands at 9 of 152 lessons estate-wide.
       </p>
       <ol>
         {FI2_M3_LESSONS.map((lesson) => (

@@ -6775,3 +6775,30 @@ section.mbr h1, section.mbr h2, section.mbr h3, section.mbr h4 { color: var(--mb
 .cnt [style*="--surface"] p { color: var(--body); }
 .cnt [style*="--surface"] a:not([class]) { color: var(--linklt); }
 .cnt [style*="--surface"] [style*="--body"] { color: var(--body) !important; }
+
+/* ---------- journey board (Dec 23, 2026 redesign) ---------- */
+.jboard-academy { margin-top: 34px; }
+.jboard-academy > h2 { display: flex; align-items: center; gap: 10px; }
+.jboard-academy > h2 .jmono { flex: 0 0 auto; }
+.jmono {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 52px; height: 40px; padding: 0 10px;
+  border-radius: 8px; color: #fff; font-weight: 800; letter-spacing: 0.5px;
+  font-size: 0.95rem;
+}
+.jcard-top { display: flex; gap: 14px; align-items: flex-start; }
+.jcard-top h3 { margin: 0 0 4px; }
+.jbar {
+  height: 8px; border-radius: 99px; background: var(--line);
+  overflow: hidden; margin-top: 14px;
+}
+.jbar-fill { height: 100%; border-radius: 99px; }
+.jbar-label { font-size: 0.85rem; color: var(--slate); margin-top: 6px; }
+.jchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.jchip {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.6px;
+  text-transform: uppercase; border: 1px solid var(--line);
+  border-radius: 99px; padding: 3px 9px; color: var(--slate);
+  background: #fff;
+}
+.jchip.verified { border-color: #2e7d32; color: #2e7d32; }

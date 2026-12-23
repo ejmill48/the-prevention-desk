@@ -30,7 +30,7 @@ export default function JourneyFi1M1Page() {
         <Link href="/journey/fi1-m1">Fire Inspector I</Link> {" / Module 1"}
       </nav>
       <h1>Fire Inspector I — Module 1</h1>
-      <p>Code Administration, Legal Authority &amp; Defensible Reports — the 2021 IFC/IBC inspector foundation (IFSTA Essentials of Fire Fighting, 8th edition).</p>
+      <p>Code Administration, Legal Authority &amp; Defensible Reports (2021 IFC/IBC).</p>
       <p>
         Journey state: <strong>objectives SME-passed</strong> (Eric, Dec 23, 2026) ·{" "}
         <strong>lessons NOT VERIFIED</strong> — lesson-grain gates remain open.

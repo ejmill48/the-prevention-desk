@@ -35,7 +35,9 @@ async function expectAxeClean(page: Page) {
 test("journey index -> FI2-M4 module -> answer feedback", async ({ page }) => {
   await page.goto("/journey");
   await expect(page.getByRole("heading", { name: /journeys/i }).first()).toBeVisible();
-  await page.goto("/journey/fi2-m4");
+  // Enter through the index link itself — the click-through is part of the flow.
+  await page.getByRole("link", { name: "Fire Inspector II — Module 4" }).click();
+  await expect(page).toHaveURL(/\/journey\/fi2-m4$/);
   const buttons = page.locator("button[aria-pressed]");
   await expect(buttons.first()).toBeVisible();
   expect(await buttons.count()).toBeGreaterThan(50);

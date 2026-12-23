@@ -7,8 +7,8 @@
     "build": "node assemble.mjs && next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test scripts/canonical-guard.test.mjs scripts/store-holds.test.mjs",
-    "test:coverage": "mkdir -p coverage && node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info scripts/canonical-guard.test.mjs scripts/store-holds.test.mjs",
+    "test": "node --test scripts/canonical-guard.test.mjs scripts/store-holds.test.mjs scripts/order-records.test.mjs",
+    "test:coverage": "mkdir -p coverage && node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info scripts/canonical-guard.test.mjs scripts/store-holds.test.mjs scripts/order-records.test.mjs",
     "test:e2e": "playwright test"
   },
   "dependencies": {

@@ -69,6 +69,13 @@ import { PRETEST_COUNT } from "./pretest-core";
  *    draw it faithfully — the row reads served:false and the
  *    spot keeps its withheld form until PLI's item-level
  *    reconcile gives the governing set a domain structure.
+ *    UNBLOCKED Dec 23, 2026 (PLI 487th): the reconcile
+ *    landed — 50/50 items assigned (dom-01 27 · dom-02 12 ·
+ *    dom-03 7 · dom-04 4; grains OBJ-EXACT 23 · LESSON 20 ·
+ *    FRAME 5 · NEAREST 2), seated at data/canonical/banks/
+ *    fo1-domain-assignment.json; the bank's own 20 tagged
+ *    items complete the 70. The row reads served:true and
+ *    the draw runs domain-stratified over the governing set.
  * CFPS has no row: no CFPS bank exists, so there is no track
  * to key and no door state to serve (the pair may not sell
  * until stock exists — NR-CFPS-01). Out of scope, named.
@@ -89,7 +96,7 @@ export const PRETEST_TRACKS: Readonly<Record<PretestTrack, PretestTrackRow>> = {
   "hazmat-awareness": { served: true },
   "hazmat-operations": { served: true },
   "driver-operator": { served: true },
-  fo1: { served: false },
+  fo1: { served: true },
   "hazmat-technician": { served: false },
 };
 

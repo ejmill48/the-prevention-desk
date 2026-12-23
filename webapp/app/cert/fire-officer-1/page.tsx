@@ -91,17 +91,17 @@ export const metadata: Metadata = {
   alternates: { canonical: "/cert/fire-officer-1" },
   openGraph: {
     title: "Fire Officer I — The Prevention Desk",
-    description: "Fire Officer I — the company-officer credential on the NFPA 1020 lineage: what it is, who tests for it, and how certification actually happens. The desk is open — its spot on the Firefighter tab stands after Firefighter II; its question bank is banked and passed; its pre-test is still completing and is not yet served.",
+    description: "Fire Officer I — the company-officer credential on the NFPA 1020 lineage: what it is, who tests for it, and how certification actually happens. The desk is open — its spot on the Firefighter tab stands after Firefighter II; its question bank is banked and passed; its pre-test is live, drawn from the bank of record.",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Fire Officer I — The Prevention Desk" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Fire Officer I — The Prevention Desk",
-    description: "Fire Officer I — the company-officer credential on the NFPA 1020 lineage: what it is, who tests for it, and how certification actually happens. The desk is open — its spot on the Firefighter tab stands after Firefighter II; its question bank is banked and passed; its pre-test is still completing and is not yet served.",
+    description: "Fire Officer I — the company-officer credential on the NFPA 1020 lineage: what it is, who tests for it, and how certification actually happens. The desk is open — its spot on the Firefighter tab stands after Firefighter II; its question bank is banked and passed; its pre-test is live, drawn from the bank of record.",
     images: ["/og-image.png"],
   },
   description:
-    "Fire Officer I — the company-officer credential on the NFPA 1020 lineage: what it is, who tests for it, and how certification actually happens. The desk is open — its spot on the Firefighter tab stands after Firefighter II; its question bank is banked and passed; its pre-test is still completing and is not yet served.",
+    "Fire Officer I — the company-officer credential on the NFPA 1020 lineage: what it is, who tests for it, and how certification actually happens. The desk is open — its spot on the Firefighter tab stands after Firefighter II; its question bank is banked and passed; its pre-test is live, drawn from the bank of record.",
 };
 
 export default function FireOfficer1Page() {
@@ -127,7 +127,7 @@ export default function FireOfficer1Page() {
           running the first five minutes, and carrying the company&apos;s training,
           safety, and paperwork. This desk stands after Firefighter II on the
           firefighter ladder; its question bank is banked, and the
-          accuracy pass has landed — its pre-test is still completing and is not yet served.
+          accuracy pass has landed — its pre-test is live, drawn from the bank of record.
         </p>
         {/* S-4 (Family Law 5): no adopted emblem cover exists yet
             for this desk, so the fire coin holds its track mark in
@@ -179,7 +179,7 @@ export default function FireOfficer1Page() {
         <span>Standard lineage: NFPA 1021 → NFPA 1020 (2025)</span>
         <span>Prerequisite: Firefighter II, typically</span>
         <span>Certification runs through your state / AHJ process</span>
-        <span>Desk state: open — bank banked and passed; pre-test still completing</span>
+        <span>Desk state: open — bank banked and passed; pre-test live</span>
       </div>
         <div className="cards" style={{ marginTop: 20 }}>
           <article className="card acc-fo1">
@@ -414,7 +414,7 @@ export default function FireOfficer1Page() {
           </Link>{" "}
           in Training Division — the Ride-Up track and the officer shelves are
           the bridge this desk&apos;s candidates are already walking. This desk now
-          stands open beside them: its pre-test is still completing, and the
+          stands open beside them: its pre-test is live, and the
           ladder&apos;s live rungs stand open with it.
         </p>
       </section>

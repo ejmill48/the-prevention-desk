@@ -23,6 +23,7 @@ import hazmatOperationsData from "@/data/questions/hazmat-operations.json";
 import hazmatTechnicianData from "@/data/questions/hazmat-technician.json";
 import driverOperatorData from "@/data/questions/driver-operator.json";
 import fo1CanonicalData from "@/data/canonical/banks/fo1.json";
+import fo1DomainAssignment from "@/data/canonical/banks/fo1-domain-assignment.json";
 
 const BANKS: Record<CertSlug, Question[]> = {
   fi1: fi1Data as unknown as Question[],
@@ -298,13 +299,17 @@ export function driverOperatorDomains(): string[] {
  * solely for PLI's reconcile. This loader reads the canonical
  * bank only, so no serving path can draw a candidate item.
  *
- * The governing 70 carries NO domain structure of record
- * (50 items undifferentiated; 20 under Session-11 provenance
- * codes, not item domains). Items therefore load with the
- * unassigned-domain marker below, fo1Domains() reports none,
- * and the FO1 pretest stays WITHHELD (lib/pretest.ts) until
- * PLI's reconcile assigns domains — assigning them here would
- * fabricate the structure the withholding protects.
+ * The governing 70's domain structure landed Dec 23, 2026
+ * (PLI 487th): 20 items carry their domain in the bank itself
+ * (Session-11 domain codes, five per domain); the other 50
+ * ride PLI's item-level assignment, seated beside the bank at
+ * data/canonical/banks/fo1-domain-assignment.json (SHA-256
+ * aafb1229…). Distribution is the bank's real one — dom-01
+ * 27 · dom-02 12 · dom-03 7 · dom-04 4 — with PLI's grains on
+ * the record (OBJ-EXACT 23 · LESSON 20 · FRAME 5 · NEAREST 2).
+ * With the structure of record in place, fo1Domains() reports
+ * the four domains and the FO1 pretest serves
+ * (lib/pretest.ts).
  *
  * Server use only, like bankFor: these records include
  * answerIndex — never serialize the bank to the client; use
@@ -319,14 +324,25 @@ type Fo1CanonicalItem = {
   answerIndex: number;
   explanation: string;
   citation?: string | null;
+  domain?: string | null;
+  domain_id?: string | null;
 };
+
+const FO1_DOMAIN_ASSIGNMENT = fo1DomainAssignment as unknown as Record<
+  string,
+  { domain_id: string; lesson: string; grain: string }
+>;
 
 const FO1_BANK: Question[] = (
   fo1CanonicalData as unknown as Fo1CanonicalItem[]
 ).map((item) => ({
   id: item.id,
   cert: "fo1" as unknown as Question["cert"],
-  domain: FO1_DOMAIN_UNASSIGNED,
+  domain:
+    item.domain ??
+    item.domain_id ??
+    FO1_DOMAIN_ASSIGNMENT[item.id]?.domain_id ??
+    FO1_DOMAIN_UNASSIGNED,
   subsection: null,
   stem: item.stem,
   options: item.options,
@@ -341,12 +357,11 @@ export function fo1Bank(): Question[] {
   return FO1_BANK;
 }
 
-/** Domains present in the Fire Officer I bank: NONE of record.
- *  The governing set carries no domain structure; PLI's
- *  item-level reconcile owns assignment. Returns empty until
- *  then — never a derived or invented domain list. */
+/** Domains present in the Fire Officer I bank, of record
+ *  since PLI's 487th assignment (Dec 23, 2026): the four
+ *  fire_officer_1 domains the loaded bank actually spans. */
 export function fo1Domains(): string[] {
-  return [];
+  return [...new Set(FO1_BANK.map((q) => q.domain))].sort();
 }
 
 /** The full master bank for a cert (ff1 161, measured Nov 11, 2026 —

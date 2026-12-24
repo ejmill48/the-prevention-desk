@@ -70,24 +70,28 @@ export async function POST() {
     return NextResponse.json(SIGN_IN_FIRST, { status: 401, headers: NO_STORE });
   }
 
-  // QA-pass fence (Eric's ruling, Dec 23, 2026): on PREVIEW
+  // QA-pass fence (Eric's ruling, Dec 23, 2026; identity pin per
+  // Samsonite's independent verification, Dec 23, 2026): on PREVIEW
   // deployments only, a request that arrived through the Vercel
   // Protection Bypass (the header is present — Vercel validates
   // the value at the edge; an invalid value never reaches this
-  // route) may exchange ONLY for a QA account (the Testmail
-  // namespace). The bypass exists so Antigravity's vc8 checks can
-  // walk the confirmed QA account past the deployment-protection
-  // wall; it is not a general preview sign-in door. Cookie
-  // sessions never carry the header and are untouched, and on
-  // production deployments (VERCEL_ENV=production) the fence
-  // never arms. The refusal is the generic 401 — leak-free, the
-  // same answer an unauthenticated request gets.
+  // route) may exchange ONLY for the one approved QA identity,
+  // pinned by exact address — a domain match is not enough, any
+  // other confirmed account on the QA mail domain is refused.
+  // The bypass exists so Antigravity's vc8 checks can walk the
+  // confirmed QA account past the deployment-protection wall; it
+  // is not a general preview sign-in door. Cookie sessions never
+  // carry the header and are untouched, and on production
+  // deployments (VERCEL_ENV=production) the fence never arms.
+  // The refusal is the generic 401 — leak-free, the same answer
+  // an unauthenticated request gets.
+  const QA_PASS_IDENTITY = "lt1c4.qa-vc8@inbox.testmail.app";
   const arrivedViaBypass = (await headers()).get("x-vercel-protection-bypass");
   if (
     process.env.VERCEL_ENV === "preview" &&
     arrivedViaBypass &&
     access.transport !== "cookie" &&
-    !/@inbox\.testmail\.app$/i.test(user.email)
+    user.email.toLowerCase() !== QA_PASS_IDENTITY
   ) {
     return NextResponse.json(SIGN_IN_FIRST, { status: 401, headers: NO_STORE });
   }

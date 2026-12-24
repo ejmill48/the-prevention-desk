@@ -1,9 +1,13 @@
 /**
  * Web LINKs — the native parity tranche (W4, adopted Nov 9, 2026).
  *
- * Each LINK is a door that opens its web counterpart in the system
- * browser. The app never re-implements web content: pricing, gift,
- * store, membership and career-support faces all live on the web.
+ * Each LINK names a web face. Under the Mirror ruling (Dec 9,
+ * 2026) the doors open those faces INSIDE the app on the live Desk
+ * (openDeskDoor / openStationStoreDoor below, Route W); the raw
+ * openWebLink browser hand-off remains for the faces that stay
+ * browser-side by design. The app never re-implements web content:
+ * pricing, gift, store, membership and career-support faces all
+ * live on the web — the app now opens them there without leaving.
  *
  * Tranche 2 (Nov 9) adds the membership + owner-ladder doors. The
  * founding-reservations LINK is registered, unsurfaced, pointing at the
@@ -23,6 +27,7 @@
  */
 
 import * as Linking from "expo-linking";
+import { router } from "expo-router";
 import { API_BASE_URL } from "./config";
 
 export const WEB_LINKS = {
@@ -50,7 +55,7 @@ export const WEB_LINKS = {
   founding: `${API_BASE_URL}/`,
 } as const;
 
-/** Open a Desk web face. Returns false when the system could not open it. */
+/** Open a Desk web face in the system browser. Returns false when the system could not open it. */
 export async function openWebLink(url: string): Promise<boolean> {
   try {
     await Linking.openURL(url);
@@ -58,4 +63,26 @@ export async function openWebLink(url: string): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+/**
+ * The in-app doors (App Mirror, Route W — door wiring, Dec 11,
+ * 2026). A Desk face opens INSIDE the app through the Desk door
+ * (app/desk.tsx) on the member's own web session — the mirror
+ * ruling's form. The paths are the WEB_LINKS faces' own paths.
+ * Purchase completion stays a browser hand-off by design (Route
+ * L): the Desk surface itself hands any off-origin checkout host
+ * out to the system browser, so a door never traps a payment
+ * inside the app.
+ */
+export function openDeskDoor(path: string, title: string): void {
+  router.navigate({ pathname: "/desk", params: { path, title } });
+}
+
+/** The Station Store door: the storefront embeds in-app (§3.2); its checkout stays Shopify's. */
+export function openStationStoreDoor(): void {
+  router.navigate({
+    pathname: "/desk",
+    params: { url: WEB_LINKS.stationStore, title: "Station Store" },
+  });
 }

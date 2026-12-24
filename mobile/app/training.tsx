@@ -118,7 +118,7 @@ export default function TrainingScreen() {
         Read {read.size} of {items.length}. When you&apos;ve read the pack, take it closed-book:
         the sample quiz grades on the Desk&apos;s server and the run lands on your record.
       </Muted>
-      <PrimaryButton label="Take the sample quiz" onPress={() => router.push("/simulations")} />
+      <PrimaryButton label="Take the sample quiz" onPress={() => router.navigate("/simulations")} />
       <Pressable onPress={() => go(0)}>
         <Text style={styles.link}>Back to question 1</Text>
       </Pressable>
@@ -129,8 +129,8 @@ export default function TrainingScreen() {
           Station Mode is the crew-room display — shared content only, no sign-in, nothing
           saved. Voice drills are practice only, never graded.
         </Body>
-        <GhostButton label="Open Station Mode" onPress={() => router.push("/station")} />
-        <GhostButton label="Voice drills (practice only)" onPress={() => router.push("/voice")} />
+        <GhostButton label="Open Station Mode" onPress={() => router.navigate("/station")} />
+        <GhostButton label="Voice drills (practice only)" onPress={() => router.navigate("/voice")} />
       </Card>
     </Screen>
   );

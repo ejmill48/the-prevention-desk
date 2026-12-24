@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { useRouter } from "expo-router";
+import { useIsFocused, useRouter } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
 import { fetchQotdToday, type QotdToday } from "../lib/api";
 import { lessonItems } from "../lib/quiz";
@@ -35,6 +35,7 @@ const IDLE_MS = 5 * 60 * 1000;
 
 export default function StationScreen() {
   const router = useRouter();
+  const isFocused = useIsFocused();
   const [qotd, setQotd] = useState<QotdToday | null>(null);
   const [qotdError, setQotdError] = useState<string | null>(null);
   const [revealed, setRevealed] = useState(false);
@@ -42,6 +43,7 @@ export default function StationScreen() {
   const drills = useMemo(() => lessonItems(), []);
 
   useEffect(() => {
+    if (!isFocused) return;
     let live = true;
     fetchQotdToday()
       .then((q) => {
@@ -53,25 +55,45 @@ export default function StationScreen() {
     return () => {
       live = false;
     };
-  }, []);
+  }, [isFocused]);
+
+  // BLUR-CLEAR (seat ruling, Dec 22, 2026): the tab shell keeps this
+  // screen mounted across tab switches, so leaving must clear the
+  // posture explicitly — the documented contract ("leaving the mode
+  // unmounts it, which IS the clear") is enforced here, not assumed
+  // from unmount. On blur: every piece of posture state resets and,
+  // with the timers gated on isFocused below, no timer keeps running
+  // while the mode is hidden. unmountOnBlur on the route registration
+  // is belt-and-braces for shells that honor it.
+  useEffect(() => {
+    if (!isFocused) {
+      setRevealed(false);
+      setDrillIndex(0);
+      setQotd(null);
+      setQotdError(null);
+    }
+  }, [isFocused]);
 
   // Auto-advance the drill card; resets on every manual advance (the
   // drillIndex dependency), so interaction restarts the cycle.
+  // Focus-gated: never runs while the mode is hidden.
   useEffect(() => {
+    if (!isFocused) return;
     const t = setTimeout(() => {
       setDrillIndex((i) => (i + 1) % drills.length);
     }, AUTO_ADVANCE_MS);
     return () => clearTimeout(t);
-  }, [drillIndex, drills.length]);
+  }, [isFocused, drillIndex, drills.length]);
 
   // Idle timeout; resets on any interaction tracked here (advance or
-  // reveal), then returns to Home — the posture clears by unmount.
+  // reveal), then returns to Home. Focus-gated like the auto-advance.
   useEffect(() => {
+    if (!isFocused) return;
     const t = setTimeout(() => {
-      router.replace("/");
+      router.navigate("/");
     }, IDLE_MS);
     return () => clearTimeout(t);
-  }, [drillIndex, revealed, router]);
+  }, [isFocused, drillIndex, revealed, router]);
 
   const drill = drills[drillIndex];
 
@@ -80,7 +102,7 @@ export default function StationScreen() {
   }
 
   function exit() {
-    router.replace("/");
+    router.navigate("/");
   }
 
   return (

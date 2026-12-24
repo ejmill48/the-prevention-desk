@@ -8,7 +8,8 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "package": "com.thepreventiondesk.app",
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "versionCode": 8
     },
     "icon": "./assets/icon.png",
     "ios": {
@@ -34,7 +35,7 @@
     "scheme": "thepreventiondesk",
     "slug": "the-prevention-desk",
     "userInterfaceStyle": "light",
-    "version": "1.0.0",
+    "version": "1.0.2",
     "web": {
       "favicon": "./assets/favicon.png",
       "shortName": "T PREVENTION D"
@@ -42,7 +43,9 @@
     "extra": {
       "eas": {
         "projectId": "7ede7f3b-7d7b-4dea-8d41-d73b9075a5f2"
-      }
+      },
+      "supabaseUrl": "https://pxxcdevkijadvrewuqur.supabase.co",
+      "supabaseAnonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB4eGNkZXZraWphZHZyZXd1cXVyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyOTA4NTYsImV4cCI6MjEwNzg2Njg1Nn0.fcaZH2dnJYVRmn92mNON5qa1wTwncUNtM6iH9wd6njc"
     },
     "owner": "the-prevention-desk",
     "splash": {

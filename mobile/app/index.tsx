@@ -86,7 +86,7 @@ export default function HomeScreen() {
           The crew-room display — shared content only, no sign-in, nothing saved, nothing
           recorded. Open it on a station-house screen.
         </Body>
-        <PrimaryButton label="Open Station Mode" onPress={() => router.push("/station")} />
+        <PrimaryButton label="Open Station Mode" onPress={() => router.navigate("/station")} />
       </Card>
 
       {journey.status === "booting" && (
@@ -158,7 +158,7 @@ export default function HomeScreen() {
               ? `Diagnostic: ${spine.diagnostic.sessions.length} session${spine.diagnostic.sessions.length === 1 ? "" : "s"} on file`
               : "Diagnostic: not enrolled"}
           </Muted>
-          <PrimaryButton label="Open Training" onPress={() => router.push("/training")} />
+          <PrimaryButton label="Open Training" onPress={() => router.navigate("/training")} />
         </Card>
       )}
 
@@ -175,7 +175,7 @@ export default function HomeScreen() {
               No misses on that run. Take a fresh sample run in Training.
             </Body>
           )}
-          <PrimaryButton label="Start in Training" onPress={() => router.push("/training")} />
+          <PrimaryButton label="Start in Training" onPress={() => router.navigate("/training")} />
         </Card>
       )}
     </Screen>

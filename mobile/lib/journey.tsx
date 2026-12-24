@@ -45,7 +45,7 @@ import React, {
   type ReactNode,
 } from "react";
 import { API_BASE_URL } from "./config";
-import { signInToDesk } from "./signin";
+import { signInToDesk, signUpToDesk } from "./signin";
 import {
   ApiError,
   deleteAccount as apiDeleteAccount,
@@ -98,6 +98,7 @@ interface JourneyValue {
    *  say what happened once. */
   notice: string | null;
   signIn(email: string, pass: string): Promise<{ error?: string }>;
+  signUp(email: string, pass: string): Promise<{ error?: string; confirmSent?: boolean }>;
   signOut(): Promise<void>;
   refreshSpine(): Promise<void>;
   deleteAccount(confirmEmail: string): Promise<{ error?: string }>;
@@ -207,6 +208,33 @@ export function JourneyProvider({ children }: { children: ReactNode }) {
     [loadSpine],
   );
 
+  const signUp = useCallback(
+    async (email: string, pass: string): Promise<{ error?: string; confirmSent?: boolean }> => {
+      setStatus("signing-in");
+      setServerError(null);
+      setNotice(null);
+      const res = await signUpToDesk(email, pass);
+      if (!res.ok) {
+        setStatus(res.unreachable ? "offline" : "signed-out");
+        return { error: res.error };
+      }
+      if (res.confirmSent) {
+        // The account exists; production confirms by email before
+        // the first sign-in. Back to the signed-out face, carrying
+        // the fact so the form can say what happens next.
+        setStatus("signed-out");
+        return { confirmSent: true };
+      }
+      await loadSpine();
+      if (statusRef.current === "signed-in") return {};
+      if (statusRef.current === "server-error") {
+        return { error: "Account creation did not complete — the Desk answered with an error." };
+      }
+      return { error: "Account creation did not complete." };
+    },
+    [loadSpine],
+  );
+
   const signOut = useCallback(async (): Promise<void> => {
     await signOutMobileSession(API_BASE_URL);
     setSpine(null);
@@ -253,12 +281,13 @@ export function JourneyProvider({ children }: { children: ReactNode }) {
       serverError,
       notice,
       signIn,
+      signUp,
       signOut,
       refreshSpine,
       deleteAccount,
       clearNotice: () => setNotice(null),
     }),
-    [status, spine, serverError, notice, signIn, signOut, refreshSpine, deleteAccount],
+    [status, spine, serverError, notice, signIn, signUp, signOut, refreshSpine, deleteAccount],
   );
 
   return <JourneyContext.Provider value={value}>{children}</JourneyContext.Provider>;

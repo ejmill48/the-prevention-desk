@@ -2,7 +2,7 @@ import React from "react";
 import { useJourney } from "../lib/journey";
 import SignInForm from "../components/SignInForm";
 import { Body, Card, Eyebrow, GhostButton, Muted, Screen, Title } from "../components/ui";
-import { openWebLink, WEB_LINKS } from "../lib/weblinks";
+import { openDeskDoor } from "../lib/weblinks";
 
 /**
  * Career — the member's professional record, read from the same
@@ -67,10 +67,10 @@ export default function CareerScreen() {
           opens them: build your resume on the published rubric, turn it in, and ask for a
           review; run a full practice application and get it judged and corrected.
         </Body>
-        <Muted>The guidance pages are public. The hub itself lives on the website.</Muted>
+        <Muted>The guidance pages are public. The hub opens here in the app, on the live Desk.</Muted>
         <GhostButton
           label="Career support"
-          onPress={() => void openWebLink(WEB_LINKS.careerSupport)}
+          onPress={() => openDeskDoor("/profile", "Career support")}
         />
       </Card>
 

@@ -13,7 +13,7 @@
       },
       "distribution": "internal",
       "env": {
-        "EXPO_PUBLIC_PD_API_BASE_URL": "https://thepreventiondesk.com",
+        "EXPO_PUBLIC_PD_API_BASE_URL": "https://dev.thepreventiondesk.com",
         "EXPO_PUBLIC_SUPABASE_URL": "https://pxxcdevkijadvrewuqur.supabase.co",
         "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_bYa5l7AsNvKiYvCUr46jKA_p-IFd9ax"
       }
@@ -31,7 +31,7 @@
     }
   },
   "cli": {
-    "appVersionSource": "remote",
+    "appVersionSource": "local",
     "version": ">= 16.0.0"
   },
   "submit": {

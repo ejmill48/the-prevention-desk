@@ -1,36 +1,26 @@
 import React from "react";
-import { openWebLink, WEB_LINKS } from "../lib/weblinks";
-import { Body, Card, Eyebrow, GhostButton, Muted, Screen, Title } from "../components/ui";
+import DeskWebView from "../components/DeskWebView";
 
 /**
- * Founding reservations — the native LINK opens the HOMEPAGE, the gate
- * face carrying the founding shelf (seat's naming, Nov 9, 2026, Gmail
- * 1a1c2920872996a6). There is no standalone founding route in the web
- * estate, and /pricing carries no reservations machinery.
+ * Founding reservations — the mirrored founding surface (App
+ * Mirror, Route W, Dec 11, 2026; this screen replaces the Release 6
+ * build's unsurfaced text, which misstated the facts — it named a
+ * November 18, 2026 close and parked rails; the founding window of
+ * record closes Dec 12, 2026, and the reservations machinery serves
+ * on the site).
  *
- * Registered but NOT surfaced — the same disposition as /claim: this
- * route is registered in the shell (href: null), and no tab or door on
- * any tab points here. It surfaces only when the reservations machinery
- * itself opens, a separate act under the selling posture and the printed
- * Nov 18 close. Do not build a reservations flow.
+ * There is no standalone founding route in the web estate: the
+ * founding shelf lives on the homepage gate face (seat's naming,
+ * Nov 9, 2026). Under the mirror ruling the screen carries that
+ * face itself, inside the app, on the member's own session —
+ * DeskWebView at the homepage — instead of describing it.
+ *
+ * Registered but NOT surfaced — the same disposition as before:
+ * this route is registered in the shell (href: null), and no tab
+ * or door points here. It surfaces only when the reservations
+ * machinery itself opens, a separate act under the selling
+ * posture. Do not build a reservations flow.
  */
 export default function FoundingScreen() {
-  return (
-    <Screen>
-      <Title>Founding reservations</Title>
-      <Card>
-        <Eyebrow>On the website</Eyebrow>
-        <Body>
-          Founding reservations live as a shelf on the homepage gate face — half-down
-          deposits beside the founding prices. Reservations close November 18, 2026.
-          The rails behind it are parked — no deposit can be taken.
-        </Body>
-        <GhostButton
-          label="Open the founding shelf"
-          onPress={() => void openWebLink(WEB_LINKS.founding)}
-        />
-        <Muted>The founding shelf opens on the website.</Muted>
-      </Card>
-    </Screen>
-  );
+  return <DeskWebView path="/" title="Founding reservations" />;
 }

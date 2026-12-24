@@ -35,6 +35,10 @@ export type SignInResult =
   | { ok: true; via: "supabase" | "dev" }
   | { ok: false; error: string; unreachable?: boolean };
 
+export type SignUpResult =
+  | { ok: true; via: "supabase" | "dev"; confirmSent?: boolean }
+  | { ok: false; error: string; unreachable?: boolean };
+
 /** base64url of a UTF-8 JSON string — the dev session cookie's
  *  wire shape, built without a Buffer dependency. */
 function base64UrlEncodeJson(value: unknown): string {
@@ -108,6 +112,111 @@ export async function signInToDesk(email: string, pass: string): Promise<SignInR
       // 200). That is not offline: the form stays, with the
       // server's text, so the member can correct and retry.
       return { ok: false, error: e.serverText ?? "Sign-in failed — try again." };
+    }
+    return {
+      ok: false,
+      error: "The Desk is unreachable — check the connection and try again.",
+      unreachable: true,
+    };
+  }
+}
+
+/**
+ * Create an account (the gate build, Dec 6, 2026 — Eric's ruling:
+ * first open lands on sign-in / create-account; no content before
+ * login). Supabase backend: GoTrue sign-up. Production requires
+ * email confirmation, so the ordinary outcome is confirmSent —
+ * the account exists, a confirmation email is on its way, and
+ * sign-in works once the member confirms. If the project ever
+ * returns a session at sign-up (confirmations off), the session
+ * is exchanged exactly as at sign-in and the member is in. The
+ * dev seam mirrors the account the same way its sign-in does.
+ * Error semantics match signInToDesk's: a server-answered error
+ * carries the server's text and no unreachable flag.
+ */
+export async function signUpToDesk(email: string, pass: string): Promise<SignUpResult> {
+  try {
+    if (supabaseConfigured()) {
+      const res = await fetch(`${SUPABASE_URL}/auth/v1/signup`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: SUPABASE_ANON_KEY as string,
+        },
+        body: JSON.stringify({ email, password: pass }),
+      });
+      const body = (await res.json().catch(() => null)) as {
+        access_token?: unknown;
+        user?: { id?: unknown } | null;
+        id?: unknown;
+        error_description?: unknown;
+        msg?: unknown;
+        message?: unknown;
+      } | null;
+      if (!res.ok) {
+        const msg =
+          typeof body?.error_description === "string"
+            ? body.error_description
+            : typeof body?.msg === "string"
+              ? body.msg
+              : typeof body?.message === "string"
+                ? body.message
+                : "Account creation failed — try again.";
+        return { ok: false, error: msg };
+      }
+      if (typeof body?.access_token === "string") {
+        await exchangeSupabaseSession(API_BASE_URL, body.access_token);
+        return { ok: true, via: "supabase", confirmSent: false };
+      }
+      if (body?.user && typeof body.user.id === "string") {
+        // No session: production confirms by email first. (GoTrue
+        // returns this same shape when the address is already
+        // registered; the form's copy covers both — confirm, or
+        // sign in if the account already exists.)
+        return { ok: true, via: "supabase", confirmSent: true };
+      }
+      if (typeof body?.id === "string") {
+        // GoTrue v2 also answers a confirmation-pending sign-up
+        // with the FLAT user shape ({id, email, ...} at the top
+        // level, no nested user, no session). The account exists
+        // server-side — the same confirmSent outcome, never the
+        // generic failure (the vc8 Part 2 false-negative,
+        // Dec 23, 2026: "Account creation failed" displayed while
+        // the account was created and awaiting confirmation).
+        return { ok: true, via: "supabase", confirmSent: true };
+      }
+      return { ok: false, error: "Account creation failed — try again." };
+    }
+
+    // The dev seam: the mirror IS the account on a dev build.
+    const reg = await fetch(`${API_BASE_URL}/api/dev/register`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
+    const regBody = (await reg.json().catch(() => null)) as {
+      ok?: unknown;
+      userId?: unknown;
+    } | null;
+    if (!reg.ok || regBody?.ok !== true || typeof regBody.userId !== "string") {
+      return { ok: false, error: "The dev sign-in seam refused the account mirror." };
+    }
+    const sessionCookie = base64UrlEncodeJson({ id: regBody.userId, email });
+    const minted = await fetch(`${API_BASE_URL}/api/mobile/session`, {
+      method: "POST",
+      headers: { Cookie: `pd_session=${sessionCookie}` },
+    });
+    const mintedBody = (await minted.json().catch(() => null)) as {
+      token?: unknown;
+    } | null;
+    if (!minted.ok || typeof mintedBody?.token !== "string") {
+      return { ok: false, error: "Sign in first." };
+    }
+    await saveMobileToken(mintedBody.token);
+    return { ok: true, via: "dev" };
+  } catch (e) {
+    if (e instanceof ServerAnsweredError) {
+      return { ok: false, error: e.serverText ?? "Account creation failed — try again." };
     }
     return {
       ok: false,

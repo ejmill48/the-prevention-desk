@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from "react";
-import { useRouter } from "expo-router";
+import React, { useEffect, useMemo, useState } from "react";
+import { useIsFocused, useRouter } from "expo-router";
 import { lessonItems } from "../lib/quiz";
 import { Body, Card, Eyebrow, GhostButton, Muted, PrimaryButton, Screen, Title } from "../components/ui";
 
@@ -24,10 +24,23 @@ import { Body, Card, Eyebrow, GhostButton, Muted, PrimaryButton, Screen, Title }
  */
 export default function VoiceDrillsScreen() {
   const router = useRouter();
+  const isFocused = useIsFocused();
   const items = useMemo(() => lessonItems(), []);
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const item = items[index];
+
+  // BLUR-CLEAR (seat ruling, Dec 22, 2026): the tab shell keeps this
+  // screen mounted across tab switches — without this, a revealed
+  // keyed answer would sit waiting, a drill session left hanging.
+  // On blur the drill resets to the first prompt, unrevealed.
+  // unmountOnBlur on the route registration is belt-and-braces.
+  useEffect(() => {
+    if (!isFocused) {
+      setIndex(0);
+      setRevealed(false);
+    }
+  }, [isFocused]);
 
   function go(next: number) {
     const clamped = Math.max(0, Math.min(items.length - 1, next));
@@ -72,7 +85,7 @@ export default function VoiceDrillsScreen() {
         onPress={() => go(index + 1)}
         disabled={index === items.length - 1}
       />
-      <PrimaryButton label="Back to Training" onPress={() => router.push("/training")} />
+      <PrimaryButton label="Back to Training" onPress={() => router.navigate("/training")} />
     </Screen>
   );
 }

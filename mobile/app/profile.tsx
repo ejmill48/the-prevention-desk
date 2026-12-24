@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { StyleSheet, Text, TextInput, View } from "react-native";
 import { useJourney } from "../lib/journey";
 import SignInForm from "../components/SignInForm";
-import { openWebLink, WEB_LINKS } from "../lib/weblinks";
+import { openDeskDoor, openStationStoreDoor } from "../lib/weblinks";
 import { Body, Card, Eyebrow, GhostButton, Muted, PrimaryButton, Screen, Title, palette } from "../components/ui";
 
 /**
@@ -80,41 +80,37 @@ export default function ProfileScreen() {
       )}
 
       <Card>
-        <Eyebrow>On the website</Eyebrow>
+        <Eyebrow>The live Desk</Eyebrow>
         <Body>
-          Buying, pricing, gifting, and the Station Store live on the website — the app opens
-          them there instead of rebuilding them here.
+          Buying, pricing, gifting, and the Station Store open here in the app, on the live
+          Desk — the same pages the website serves, on your own session.
         </Body>
-        <GhostButton label="Gift a packet" onPress={() => void openWebLink(WEB_LINKS.gift)} />
-        <GhostButton label="Pricing" onPress={() => void openWebLink(WEB_LINKS.pricing)} />
-        <GhostButton label="Buy" onPress={() => void openWebLink(WEB_LINKS.buy)} />
-        <GhostButton
-          label="Station Store"
-          onPress={() => void openWebLink(WEB_LINKS.stationStore)}
-        />
+        <GhostButton label="Gift a packet" onPress={() => openDeskDoor("/gift", "Gift a packet")} />
+        <GhostButton label="Pricing" onPress={() => openDeskDoor("/pricing", "Pricing")} />
+        <GhostButton label="Buy" onPress={() => openDeskDoor("/buy", "Buy")} />
+        <GhostButton label="Station Store" onPress={() => openStationStoreDoor()} />
       </Card>
 
       <Card>
         <Eyebrow>Membership &amp; upgrades</Eyebrow>
         <Body>
-          Your membership and the owner ladder live on the website — the app opens them
-          there instead of rebuilding them here.
+          Your membership and the owner ladder open here in the app, on the live Desk.
         </Body>
         <GhostButton
           label="Manage membership"
-          onPress={() => void openWebLink(WEB_LINKS.membership)}
+          onPress={() => openDeskDoor("/profile", "Manage membership")}
         />
         <GhostButton
           label="Guide owner upgrade"
-          onPress={() => void openWebLink(WEB_LINKS.guideUpgrade)}
+          onPress={() => openDeskDoor("/cert/ff1", "Guide owner upgrade")}
         />
         <GhostButton
           label="Gauge owner completion"
-          onPress={() => void openWebLink(WEB_LINKS.gaugeUpgrade)}
+          onPress={() => openDeskDoor("/cert/ff1", "Gauge owner completion")}
         />
         <GhostButton
           label="Inspector II guide upgrade"
-          onPress={() => void openWebLink(WEB_LINKS.fi2GuideUpgrade)}
+          onPress={() => openDeskDoor("/cert/fi2", "Inspector II guide upgrade")}
         />
       </Card>
 

@@ -1,5 +1,5 @@
 import React from "react";
-import { openWebLink, WEB_LINKS } from "../lib/weblinks";
+import { openDeskDoor } from "../lib/weblinks";
 import { Body, Card, Eyebrow, GhostButton, Muted, Screen, Title } from "../components/ui";
 
 /**
@@ -21,8 +21,8 @@ export default function ClaimScreen() {
           A gift is claimed with the email it was sent to — the claim door walks the recipient
           in.
         </Body>
-        <GhostButton label="Open the claim door" onPress={() => void openWebLink(WEB_LINKS.claim)} />
-        <Muted>The claim door opens on the website.</Muted>
+        <GhostButton label="Open the claim door" onPress={() => openDeskDoor("/claim", "Claim a gift")} />
+        <Muted>The claim door opens here in the app, on the live Desk.</Muted>
       </Card>
     </Screen>
   );

@@ -17,9 +17,9 @@ export const metadata: Metadata = {
  * (Session 13 academy Module 1 sections), seated verbatim.
  * Objectives: Division authored from the bodies (the census found
  * none in original material), PLI review PASS (463rd), Eric SME
- * pass Dec 23, 2026 — OBJECTIVES only; lessons NOT VERIFIED. No
- * graded assessment set exists for FI1-M1 yet, so practice stands
- * at 0 — stated, not padded. The FI-I L04s are held unseated
+ * pass Dec 23, 2026 — OBJECTIVES only; lessons NOT VERIFIED.
+ * Practice seated as graded (PLI 475th) at 9/2/2 of 15 — shortfall
+ * stated, not padded; draft, not scored. The FI-I L04s are held unseated
  * draft pool under PLI's adjudication.
  */
 export default function JourneyFi1M1Page() {

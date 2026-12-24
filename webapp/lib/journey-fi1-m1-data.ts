@@ -8,8 +8,9 @@
  * a domain objective, not re-pointed here · L02's body governs its
  * title · no pinpoint prints until PLI's primary-text audit);
  * Eric SME pass Dec 23, 2026 — objectives only; lessons NOT
- * VERIFIED. No graded assessment sets have been cut for this module
- * yet; practice arrays stand empty with the state named per lesson.
+ * VERIFIED. Assessment sets seated as graded (PLI 475th):
+ * L01 9/15, L02 2/15 THIN, L03 2/15 THIN — PASS WITH SHORTFALL,
+ * state named per lesson seatNote; lessons NOT VERIFIED.
  * FI1-M1-L04 (Session 15 top-off) is not delivered — the register
  * carries three lessons; the 3-or-4 question stands with
  * PLI/Secretary.

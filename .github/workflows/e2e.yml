@@ -13,6 +13,7 @@ on:
       - "webapp/app/**"
       - "webapp/components/**"
       - "webapp/lib/**"
+      - "webapp/data/**"
       - "webapp/e2e/**"
       - "webapp/playwright.config.ts"
       - ".github/workflows/e2e.yml"

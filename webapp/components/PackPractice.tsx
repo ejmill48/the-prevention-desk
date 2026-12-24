@@ -18,6 +18,21 @@ export default function PackPractice({ items }: { items: PackPracticeItem[] }) {
         const answered = choice !== undefined;
         return (
           <li key={i}>
+            {item.fenced && (
+              <p
+                style={{
+                  display: "inline-block",
+                  border: "1px solid currentColor",
+                  borderRadius: 4,
+                  padding: "2px 8px",
+                  fontWeight: 700,
+                  letterSpacing: "0.04em",
+                }}
+              >
+                FENCED — body-only context item: shown labeled, outside the
+                quiz count, not scored
+              </p>
+            )}
             <p>
               <strong>{item.stem}</strong>
             </p>

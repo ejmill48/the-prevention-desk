@@ -11,6 +11,12 @@
  * VERIFIED. Assessment sets seated as graded (PLI 475th):
  * L01 9/15, L02 2/15 THIN, L03 2/15 THIN — PASS WITH SHORTFALL,
  * state named per lesson seatNote; lessons NOT VERIFIED.
+ * Seat rulings Dec 23, 2026 (App cure, same day): fi1-056 is
+ * FENCE-VISIBLE — it carries fenced: true, renders a FENCED label,
+ * and sits outside every quiz count (L02 practiceItemCount counts
+ * ordinary items only: 1); an invisible fence does not survive.
+ * L03's title conforms to the REGISTER: "Reports" (PLI 506th) —
+ * the body is unchanged.
  * FI1-M1-L04 (Session 15 top-off) is not delivered — the register
  * carries three lessons; the 3-or-4 question stands with
  * PLI/Secretary.
@@ -22,7 +28,7 @@ export type Fi1M1Lesson = {
   practiceItemCount: number;
   objectivesState: string;
   objectives: string[];
-  quizItems: { stem: string; choices: string[]; key: number; rationale: string; citation?: string; bankId?: string; servesObjective?: string }[];
+  quizItems: { stem: string; choices: string[]; key: number; rationale: string; citation?: string; bankId?: string; servesObjective?: string; fenced?: boolean }[];
   flashcards: { front: string; back: string; bankId?: string; servesObjective?: string }[];
   bankItems: { stem: string; choices: string[]; key: number; rationale: string; citation?: string; bankId?: string; servesObjective?: string }[];
   seatNote: string;
@@ -130,7 +136,7 @@ export const FI1_M1_LESSONS: Fi1M1Lesson[] = [
     "id": "FI1-M1-L02",
     "title": "Right of Entry, Permits & Legal Notice Basics",
     "body": "## 1.2 Right of Entry, Operational Permits & Imminent Hazards\n- **Consent Entry:** Most routine inspections proceed with owner or occupant consent during reasonable business hours (`2021 IFC Sec. 104.3 [UNVERIFIED]`). Present official credentials clearly at Side A (front entrance) and explain the scope of the walkthrough.\n- **Refusal of Entry:** If an occupant refuses entry during a routine non-emergency inspection, **do not force entry**. Leave calmly, record the date, time, witness names, and exact statement, and escalate through your Fire Marshal / municipal attorney for an administrative inspection warrant.\n- **Operational Permits:** Verify current operational permits for regulated activities such as compressed gases, high-piled combustible storage, hot work, tents/canopies, or places of assembly (`2021 IFC Sec. 105.5 [UNVERIFIED]`).\n- **Imminent Life-Safety Hazards:** Locked or blocked exits, active unauthorized hot work near flammables, or an impaired sprinkler system without fire watch require immediate abatement before leaving the site (`2021 IFC Sec. 111 / 112 [UNVERIFIED]`).\n\n",
-    "practiceItemCount": 2,
+    "practiceItemCount": 1,
     "objectivesState": "SME-passed (Eric, Dec 23, 2026) — objectives only; lesson NOT VERIFIED",
     "objectives": [
       "**Conduct** a routine inspection entry on owner/occupant consent during reasonable business hours: present official credentials clearly at Side A (front entrance) and explain the scope of the walkthrough before entering.",
@@ -165,6 +171,7 @@ export const FI1_M1_LESSONS: Fi1M1Lesson[] = [
         "rationale": "Due process lives in the notice: what provision, what fix, how long, and how to appeal. A notice missing the citation or the correction cannot be complied with intelligently or defended in a hearing — the two things a notice exists to do.",
         "citation": "2021 IFC §112.3 (notice of violation)",
         "bankId": "fi1-056",
+        "fenced": true,
         "servesObjective": "BODY-ONLY"
       }
     ],
@@ -174,7 +181,7 @@ export const FI1_M1_LESSONS: Fi1M1Lesson[] = [
   },
   {
     "id": "FI1-M1-L03",
-    "title": "Writing Objective, Fact-Based Inspection Reports",
+    "title": "Reports",
     "body": "## 1.3 Writing Legally Defensible Inspection Notices\nEvery line item on an FI-I correction notice must answer five concrete questions so any owner, contractor, or hearing officer can verify compliance:\n1. **Exact Location:** Room name and standardized orientation (Side A front, Side B left, Side C back, Side D right).\n2. **Observed Factual Condition:** Objective physical measurements and counts—never speculation (\"Three wooden pallets stacked 4 ft high directly outside Side C rear exit door,\" not \"sloppy housekeeping\").\n3. **Adopted Code Citation:** Exact 2021 IFC chapter/section (`[UNVERIFIED — verify local edition]`).\n4. **Required Corrective Action:** Concrete performance outcome (\"Remove all exterior obstructions immediately and maintain clear continuous exit discharge to the public way\").\n5. **Abatement Timeline & Re-Inspection Date:** Immediate for imminent life safety; defined calendar date (e.g., 14 or 30 days) for routine maintenance items.\n",
     "practiceItemCount": 2,
     "objectivesState": "SME-passed (Eric, Dec 23, 2026) — objectives only; lesson NOT VERIFIED",

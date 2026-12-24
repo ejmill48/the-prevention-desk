@@ -65,7 +65,14 @@ export default function JourneyFi1M1Page() {
                 <>
                   {lesson.quizItems.length > 0 && (
                     <>
-                      <h4>Quiz ({lesson.quizItems.length})</h4>
+                      <h4>Quiz ({lesson.quizItems.filter((q) => !q.fenced).length})</h4>
+                      {lesson.quizItems.some((q) => q.fenced) && (
+                        <p>
+                          {lesson.quizItems.filter((q) => q.fenced).length}{" "}
+                          fenced item(s) ride below, labeled FENCED — outside
+                          the quiz count, not scored.
+                        </p>
+                      )}
                       <PackPractice items={lesson.quizItems} />
                     </>
                   )}

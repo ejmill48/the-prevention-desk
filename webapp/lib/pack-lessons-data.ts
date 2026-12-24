@@ -37,6 +37,7 @@ export interface PackPracticeItem {
   key: number;
   rationale: string;
   citation?: string;
+  fenced?: boolean;
 }
 
 export interface PackLesson {

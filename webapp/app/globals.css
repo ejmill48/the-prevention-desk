@@ -6780,6 +6780,10 @@ section.mbr h1, section.mbr h2, section.mbr h3, section.mbr h4 { color: var(--mb
 .jboard-academy { margin-top: 34px; }
 .jboard-academy > h2 { display: flex; align-items: center; gap: 10px; }
 .jboard-academy > h2 .jmono { flex: 0 0 auto; }
+/* Light track accents (FF-I amber, FI-I orange) fail 4.5:1 with white
+   text (axe color-contrast, Dec 23, 2026: 2.33 and 3.68) — dark ink
+   rides those two tiles; the deep red and slate tracks keep white. */
+.jmono.t-ff1, .jmono.t-fi1 { color: #241a02; }
 .jmono {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 52px; height: 40px; padding: 0 10px;
@@ -6798,7 +6802,7 @@ section.mbr h1, section.mbr h2, section.mbr h3, section.mbr h4 { color: var(--mb
 .jchip {
   font-size: 0.72rem; font-weight: 700; letter-spacing: 0.6px;
   text-transform: uppercase; border: 1px solid var(--line);
-  border-radius: 99px; padding: 3px 9px; color: var(--slate);
+  border-radius: 99px; padding: 3px 9px; color: #525b68;
   background: #fff;
 }
 .jchip.verified { border-color: #2e7d32; color: #2e7d32; }

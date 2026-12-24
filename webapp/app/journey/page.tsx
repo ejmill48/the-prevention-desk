@@ -157,7 +157,7 @@ export default function JourneyIndexPage() {
       {academies.map((a) => (
         <section key={a.mark} className="jboard-academy">
           <h2>
-            <span className="jmono" style={{ background: a.accent }}>{a.mark}</span>
+            <span className={`jmono t-${a.modules[0].track}`} style={{ background: a.accent }}>{a.mark}</span>
             {a.name}
           </h2>
           <div className="cards">
@@ -168,7 +168,7 @@ export default function JourneyIndexPage() {
               return (
                 <Link key={m.href} href={m.href} className="card" style={{ borderTopColor: m.accent }}>
                   <div className="jcard-top">
-                    <span className="jmono" style={{ background: m.accent }}>{m.mark}</span>
+                    <span className={`jmono t-${m.track}`} style={{ background: m.accent }}>{m.mark}</span>
                     <div>
                       <h3>{m.name}</h3>
                       <p>{m.topic}</p>

@@ -96,16 +96,23 @@ function TabShell() {
           unsurfaced until the seat rules the public paths. Founding
           reservations is the homepage LINK, registered and unsurfaced
           until the reservations machinery itself opens (seat's naming,
-          Nov 9). href: null keeps the tab bar at exactly five tabs.
-          (Push 1, Nov 1.) */}
-      <Tabs.Screen name="station" options={{ href: null, title: 'Station Mode', unmountOnBlur: true }} />
-      <Tabs.Screen name="voice" options={{ href: null, title: 'Voice drills', unmountOnBlur: true }} />
-      <Tabs.Screen name="claim" options={{ href: null, title: 'Claim' }} />
-      <Tabs.Screen name="founding" options={{ href: null, title: 'Founding reservations' }} />
+          Nov 9). (Push 1, Nov 1.)
+          HIDDEN-ROUTE FORM (ported Dec 23, 2026 from the kb-dev fix of
+          record): Expo Router 58 maps `href: null` to `hidden: true`,
+          which redirects navigation back to `/` — the root cause of
+          R2X-B2 and of vc9 Checks 1 + 4 (the Station Mode door and the
+          station deep link both landed on Home). `tabBarButton:
+          () => null` + `tabBarItemStyle: { display: 'none' }` keeps
+          the bottom tab bar at exactly five tabs while keeping every
+          door navigable. */}
+      <Tabs.Screen name="station" options={{ title: 'Station Mode', tabBarButton: () => null, tabBarItemStyle: { display: 'none' } }} />
+      <Tabs.Screen name="voice" options={{ title: 'Voice drills', tabBarButton: () => null, tabBarItemStyle: { display: 'none' } }} />
+      <Tabs.Screen name="claim" options={{ title: 'Claim', tabBarButton: () => null, tabBarItemStyle: { display: 'none' } }} />
+      <Tabs.Screen name="founding" options={{ title: 'Founding reservations', tabBarButton: () => null, tabBarItemStyle: { display: 'none' } }} />
       {/* The Desk (App Mirror, Route W, Dec 11, 2026): the mirrored
           web surface's door — registered, no tab; native doors route
           here with the site path they mirror. */}
-      <Tabs.Screen name="desk" options={{ href: null, title: 'The Desk' }} />
+      <Tabs.Screen name="desk" options={{ title: 'The Desk', tabBarButton: () => null, tabBarItemStyle: { display: 'none' } }} />
     </Tabs>
   );
 }

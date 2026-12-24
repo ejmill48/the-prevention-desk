@@ -1,7 +1,7 @@
 import React from "react";
 import { useJourney } from "../lib/journey";
 import SignInForm from "../components/SignInForm";
-import { Body, Card, Eyebrow, GhostButton, Muted, Screen, Title } from "../components/ui";
+import { Body, Card, Eyebrow, GhostButton, Muted, Screen } from "../components/ui";
 import { openDeskDoor } from "../lib/weblinks";
 
 /**
@@ -21,8 +21,6 @@ export default function CareerScreen() {
 
   return (
     <Screen>
-      <Title>Career</Title>
-
       {journey.status === "booting" && (
         <Card>
           <Muted>Checking your account…</Muted>

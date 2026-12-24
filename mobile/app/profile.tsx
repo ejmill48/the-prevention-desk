@@ -3,7 +3,7 @@ import { StyleSheet, Text, TextInput, View } from "react-native";
 import { useJourney } from "../lib/journey";
 import SignInForm from "../components/SignInForm";
 import { openDeskDoor, openStationStoreDoor } from "../lib/weblinks";
-import { Body, Card, Eyebrow, GhostButton, Muted, PrimaryButton, Screen, Title, palette } from "../components/ui";
+import { Body, Card, Eyebrow, GhostButton, Muted, PrimaryButton, Screen, palette } from "../components/ui";
 
 /**
  * Profile — the account face of the journey: identity and tier
@@ -30,8 +30,6 @@ export default function ProfileScreen() {
 
   return (
     <Screen>
-      <Title>Profile</Title>
-
       {journey.notice && (
         <Card>
           <Body>{journey.notice}</Body>

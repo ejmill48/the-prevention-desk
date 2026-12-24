@@ -58,7 +58,7 @@ export const FI1_M1_LESSONS: Fi1M1Lesson[] = [
         ],
         "key": 1,
         "rationale": "Model codes are proposals, not law. A code — and any standard it references — becomes enforceable only when the jurisdiction adopts it, usually with local amendments. Inspectors enforce the adopted edition, not the newest one on the publisher's shelf.",
-        "citation": "IFSTA, Fire Inspection and Code Enforcement, 9th ed. (code adoption); 2021 IFC §101.2",
+        "citation": "IFSTA, Fire Inspection and Code Enforcement, 9th ed. (code adoption); 2021 IFC §101.2 [UNVERIFIED]",
         "bankId": "fi1-005",
         "servesObjective": "OBJ-1"
       },
@@ -72,7 +72,7 @@ export const FI1_M1_LESSONS: Fi1M1Lesson[] = [
         ],
         "key": 1,
         "rationale": "This is the fire code's defining difference from the building code. The building code mainly governs construction; the fire code governs conditions — it applies to existing occupancies, requires fire protection systems to be maintained, and is used to correct hazards that endanger occupants today, in buildings of any age.",
-        "citation": "2021 IFC §102.1",
+        "citation": "2021 IFC §102.1 [UNVERIFIED]",
         "bankId": "fi1-009",
         "servesObjective": "OBJ-3"
       },
@@ -86,7 +86,7 @@ export const FI1_M1_LESSONS: Fi1M1Lesson[] = [
         ],
         "key": 3,
         "rationale": "The code has an equivalency door, but it opens at the fire code official's desk, on documented evidence — not at a walkthrough, and not on a sales warranty. The field inspector's job is to document the proposal and route it, which is neither a pocket approval nor a blanket refusal.",
-        "citation": "2021 IFC §104.11 (alternative materials, design and methods of construction and equipment)",
+        "citation": "2021 IFC §104.11 (alternative materials, design and methods of construction and equipment) [UNVERIFIED]",
         "bankId": "fi1-057",
         "servesObjective": "BODY-ONLY"
       }
@@ -130,7 +130,7 @@ export const FI1_M1_LESSONS: Fi1M1Lesson[] = [
       }
     ],
     "bankItems": [],
-    "seatNote": "Assessment set seated as graded (PLI 475th): 9 items (quiz 3 · flashcards 6) — PASS WITH SHORTFALL at 9 of the 15-item target; the cut is the narrowing's IN 9 only (partition IN 9 · CONDITIONAL 1 · OUT 40), and CONDITIONAL fi1-006 is correctly not drawn — it rides PLI's well-queue item read. OBJ-2 and OBJ-4 stand as taught-but-untested gaps: no IN item tests them and none was forced. Objectives: Division seated-objectives draft authored from the Session 13 body (the recovery census found NO objectives for this lesson in any original material — authored, not recovered), PLI review PASS (463rd) with its rulings carried, Eric SME pass Dec 23, 2026 — objectives only; lesson NOT VERIFIED. Practice: no graded assessment set has been cut for this module yet — practice stands empty, stated, not padded. The mapping pools stand as recorded (see lesson note); no item seats until PLI cuts a graded set. Every code pinpoint in the body carries the source's own [UNVERIFIED] label, held for PLI's primary-text audit. Carried named: the register's only pointer for this lesson is Session 11 fi1-L01's egress objective_ref — a domain-grain egress objective that teaches nothing in this administrative-scope body; PLI ruled (463rd) it is NOT re-pointed into this module and stays a domain objective with the egress lessons. This lesson's pool is BROAD-flagged (50 core mapped, Batch 5); alignment of any item to these objectives is PLI's adjudication, not claimed here."
+    "seatNote": "Assessment set seated as graded (PLI 475th): 9 items (quiz 3 · flashcards 6) — PASS WITH SHORTFALL at 9 of the 15-item target; the cut is the narrowing's IN 9 only (partition IN 9 · CONDITIONAL 1 · OUT 40), and CONDITIONAL fi1-006 is correctly not drawn — it rides PLI's well-queue item read. OBJ-2 and OBJ-4 stand as taught-but-untested gaps: no IN item tests them and none was forced. Objectives: Division seated-objectives draft authored from the Session 13 body (the recovery census found NO objectives for this lesson in any original material — authored, not recovered), PLI review PASS (463rd) with its rulings carried, Eric SME pass Dec 23, 2026 — objectives only; lesson NOT VERIFIED. Practice on this face is the graded set named above; the mapping pools stand as recorded (see lesson note), and no item beyond the seated set seats until PLI cuts a further graded set. Every code pinpoint in the body carries the source's own [UNVERIFIED] label, held for PLI's primary-text audit. Carried named: the register's only pointer for this lesson is Session 11 fi1-L01's egress objective_ref — a domain-grain egress objective that teaches nothing in this administrative-scope body; PLI ruled (463rd) it is NOT re-pointed into this module and stays a domain objective with the egress lessons. This lesson's pool is BROAD-flagged (50 core mapped, Batch 5); alignment of any item to these objectives is PLI's adjudication, not claimed here."
   },
   {
     "id": "FI1-M1-L02",
@@ -155,7 +155,7 @@ export const FI1_M1_LESSONS: Fi1M1Lesson[] = [
         ],
         "key": 2,
         "rationale": "The right of entry is real but bounded: inspectors enter at reasonable times with consent, and where consent is refused the remedy is the legal process the code and courts provide — not force, threats, or trickery, each of which poisons the enforcement case that follows.",
-        "citation": "2021 IFC §104.3 (right of entry)",
+        "citation": "2021 IFC §104.3 (right of entry) [UNVERIFIED]",
         "bankId": "fi1-055",
         "servesObjective": "OBJ-2"
       },
@@ -169,7 +169,7 @@ export const FI1_M1_LESSONS: Fi1M1Lesson[] = [
         ],
         "key": 0,
         "rationale": "Due process lives in the notice: what provision, what fix, how long, and how to appeal. A notice missing the citation or the correction cannot be complied with intelligently or defended in a hearing — the two things a notice exists to do.",
-        "citation": "2021 IFC §112.3 (notice of violation)",
+        "citation": "2021 IFC §112.3 (notice of violation) [UNVERIFIED]",
         "bankId": "fi1-056",
         "fenced": true,
         "servesObjective": "BODY-ONLY"
@@ -177,7 +177,7 @@ export const FI1_M1_LESSONS: Fi1M1Lesson[] = [
     ],
     "flashcards": [],
     "bankItems": [],
-    "seatNote": "Assessment set seated as graded (PLI 475th): 2 items (quiz 2) — PASS WITH SHORTFALL at 2 of the 15-item target; the THIN pool of 2 cut whole. fi1-056 rides BODY-ONLY: it tests the notice limb this lesson's body does not teach — context, not coverage, per the 463rd body-governs ruling. Objectives: Division seated-objectives draft authored from the Session 13 body (the recovery census found NO objectives for this lesson in any original material — authored, not recovered), PLI review PASS (463rd) with its rulings carried, Eric SME pass Dec 23, 2026 — objectives only; lesson NOT VERIFIED. Practice: no graded assessment set has been cut for this module yet — practice stands empty, stated, not padded. The mapping pools stand as recorded (see lesson note); no item seats until PLI cuts a graded set. Every code pinpoint in the body carries the source's own [UNVERIFIED] label, held for PLI's primary-text audit. Carried named: this lesson's title carries a \"Legal Notice Basics\" limb its body does not teach — notice-writing lives in §1.3 (L03); PLI ruled (463rd) the body governs the title, no objective authors for the untaught limb, and the title conform is the register's act (Secretary's lane). This lesson's pool is THIN (2 core mapped)."
+    "seatNote": "Assessment set seated as graded (PLI 475th): 2 items seated (quiz 1 ordinary + 1 fenced) — PASS WITH SHORTFALL at 2 of the 15-item target; the THIN pool of 2 cut whole. fi1-056 rides BODY-ONLY and FENCED (seat ruling, Dec 23, 2026): it renders a visible FENCED label on this face and sits outside the quiz count: it tests the notice limb this lesson's body does not teach — context, not coverage, per the 463rd body-governs ruling. Objectives: Division seated-objectives draft authored from the Session 13 body (the recovery census found NO objectives for this lesson in any original material — authored, not recovered), PLI review PASS (463rd) with its rulings carried, Eric SME pass Dec 23, 2026 — objectives only; lesson NOT VERIFIED. Practice on this face is the graded set named above; the mapping pools stand as recorded (see lesson note), and no item beyond the seated set seats until PLI cuts a further graded set. Every code pinpoint in the body carries the source's own [UNVERIFIED] label, held for PLI's primary-text audit. Carried named: this lesson's title carries a \"Legal Notice Basics\" limb its body does not teach — notice-writing lives in §1.3 (L03); PLI ruled (463rd) the body governs the title, no objective authors for the untaught limb, and the title conform is the register's act (Secretary's lane). This lesson's pool is THIN (2 core mapped)."
   },
   {
     "id": "FI1-M1-L03",
@@ -202,7 +202,7 @@ export const FI1_M1_LESSONS: Fi1M1Lesson[] = [
         ],
         "key": 0,
         "rationale": "Inspections are categorized by what triggers them: scheduled cycles (annual/routine), construction, a change of occupancy, a permit, an owner's request — or a complaint. A citizen report of a hazard generates a complaint inspection, and life-safety complaints like blocked exits get priority response.",
-        "citation": "IFSTA, Fire Inspection and Code Enforcement, 9th ed. (categories of inspections)",
+        "citation": "IFSTA, Fire Inspection and Code Enforcement, 9th ed. (categories of inspections) [UNVERIFIED]",
         "bankId": "fi1-003",
         "servesObjective": "BODY-ONLY"
       },
@@ -216,13 +216,13 @@ export const FI1_M1_LESSONS: Fi1M1Lesson[] = [
         ],
         "key": 3,
         "rationale": "The report is the record the whole enforcement process stands on. Every deficiency needs its code reference and required correction, tied to a specific property, occupant, date, and inspector — including deficiencies the owner disputes. Opinions and agreed-to-only lists have no place in it.",
-        "citation": "IFSTA, Fire Inspection and Code Enforcement, 9th ed. (inspection reports and documentation)",
+        "citation": "IFSTA, Fire Inspection and Code Enforcement, 9th ed. (inspection reports and documentation) [UNVERIFIED]",
         "bankId": "fi1-004",
         "servesObjective": "OBJ-1"
       }
     ],
     "flashcards": [],
     "bankItems": [],
-    "seatNote": "Assessment set seated as graded (PLI 475th): 2 items (quiz 2) — PASS WITH SHORTFALL at 2 of the 15-item target; the THIN pool of 2 cut whole. Objectives: Division seated-objectives draft authored from the Session 13 body (the recovery census found NO objectives for this lesson in any original material — authored, not recovered), PLI review PASS (463rd) with its rulings carried, Eric SME pass Dec 23, 2026 — objectives only; lesson NOT VERIFIED. Practice: no graded assessment set has been cut for this module yet — practice stands empty, stated, not padded. The mapping pools stand as recorded (see lesson note); no item seats until PLI cuts a graded set. Every code pinpoint in the body carries the source's own [UNVERIFIED] label, held for PLI's primary-text audit. Carried named: FI1-M1-L04 (Recordkeeping, Appeals & Ethics — Session 15 top-off section) is NOT delivered as a register lesson: the register carries three lessons for this module and the 3-or-4 question stands open with PLI/Secretary; nothing renumbers here. This lesson's pool is THIN (2 core mapped)."
+    "seatNote": "Assessment set seated as graded (PLI 475th): 2 items (quiz 2) — PASS WITH SHORTFALL at 2 of the 15-item target; the THIN pool of 2 cut whole. Objectives: Division seated-objectives draft authored from the Session 13 body (the recovery census found NO objectives for this lesson in any original material — authored, not recovered), PLI review PASS (463rd) with its rulings carried, Eric SME pass Dec 23, 2026 — objectives only; lesson NOT VERIFIED. Practice on this face is the graded set named above; the mapping pools stand as recorded (see lesson note), and no item beyond the seated set seats until PLI cuts a further graded set. Every code pinpoint in the body carries the source's own [UNVERIFIED] label, held for PLI's primary-text audit. Carried named: FI1-M1-L04 (Recordkeeping, Appeals & Ethics — Session 15 top-off section) is NOT delivered as a register lesson: the register carries three lessons for this module and the 3-or-4 question stands open with PLI/Secretary; nothing renumbers here. This lesson's pool is THIN (2 core mapped)."
   }
 ];

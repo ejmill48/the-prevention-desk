@@ -1,4 +1,5 @@
 import * as SecureStore from 'expo-secure-store';
+import { deskApiHeaders } from './config';
 
 /**
  * The mobile session contract (Mobile Bearer-Token Session Bridge,
@@ -98,7 +99,7 @@ export async function exchangeSupabaseSession(
 ): Promise<MobileSessionInfo> {
   const res = await fetch(`${baseUrl}/api/mobile/session`, {
     method: 'POST',
-    headers: { Authorization: `Bearer ${supabaseAccessToken}` },
+    headers: { Authorization: `Bearer ${supabaseAccessToken}`, ...deskApiHeaders() },
   });
   if (!res.ok) {
     const body = (await res.json().catch(() => null)) as { error?: unknown } | null;
@@ -126,7 +127,7 @@ export async function signOutMobileSession(baseUrl: string): Promise<void> {
     if (token) {
       await fetch(`${baseUrl}/api/mobile/session`, {
         method: 'DELETE',
-        headers: { Authorization: `Bearer ${token}` },
+        headers: { Authorization: `Bearer ${token}`, ...deskApiHeaders() },
       });
     }
   } catch {

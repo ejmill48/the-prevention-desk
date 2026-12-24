@@ -35,6 +35,29 @@ export const SUPABASE_ANON_KEY: string | null = pick(
   extra.supabaseAnonKey,
 );
 
+/**
+ * QA pass (Eric's ruling, Dec 23, 2026): the Vercel Protection
+ * Bypass for Automation value, carried ONLY by QA/preview builds.
+ * Preview deployments sit behind Vercel Authentication, which
+ * answers the app's API calls with its sign-in wall (302) before
+ * any app code runs; presenting this header is what lets a QA
+ * build's calls reach the Desk API on the dev line. The value is
+ * supplied by Eric into the build environment (EAS preview env) —
+ * it never lives in this repo or in app.json. Absent (every
+ * production build): null, and no header is ever sent.
+ */
+export const VERCEL_PROTECTION_BYPASS: string | null = pick(
+  process.env.EXPO_PUBLIC_VERCEL_PROTECTION_BYPASS,
+  extra.vercelProtectionBypass,
+);
+
+/** Headers every Desk-API call carries (the QA pass, when armed). */
+export function deskApiHeaders(): Record<string, string> {
+  return VERCEL_PROTECTION_BYPASS
+    ? { "x-vercel-protection-bypass": VERCEL_PROTECTION_BYPASS }
+    : {};
+}
+
 /** The production sign-in backend when true; the dev seam when not. */
 export function supabaseConfigured(): boolean {
   return Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);

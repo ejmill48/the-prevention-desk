@@ -21,7 +21,7 @@
  *     as the server stated it).
  */
 
-import { API_BASE_URL } from "./config";
+import { API_BASE_URL, deskApiHeaders } from "./config";
 import { mobileAuthHeaders, readMobileToken } from "./mobile-session";
 
 export type ApiErrorKind = "session-expired" | "offline" | "server";
@@ -47,7 +47,7 @@ interface CallOptions {
 }
 
 async function call<T>(path: string, options: CallOptions = {}): Promise<T> {
-  const headers: Record<string, string> = {};
+  const headers: Record<string, string> = { ...deskApiHeaders() };
   if (options.body !== undefined) headers["Content-Type"] = "application/json";
   if (options.auth !== false) {
     Object.assign(headers, await mobileAuthHeaders());

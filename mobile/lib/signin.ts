@@ -24,7 +24,7 @@
  * its error instead of rendering the offline card.
  */
 
-import { API_BASE_URL, SUPABASE_ANON_KEY, SUPABASE_URL, supabaseConfigured } from "./config";
+import { API_BASE_URL, SUPABASE_ANON_KEY, SUPABASE_URL, deskApiHeaders, supabaseConfigured } from "./config";
 import {
   ServerAnsweredError,
   exchangeSupabaseSession,
@@ -95,7 +95,7 @@ export async function signInToDesk(email: string, pass: string): Promise<SignInR
     const sessionCookie = base64UrlEncodeJson({ id: regBody.userId, email });
     const minted = await fetch(`${API_BASE_URL}/api/mobile/session`, {
       method: "POST",
-      headers: { Cookie: `pd_session=${sessionCookie}` },
+      headers: { Cookie: `pd_session=${sessionCookie}`, ...deskApiHeaders() },
     });
     const mintedBody = (await minted.json().catch(() => null)) as {
       token?: unknown;
@@ -204,7 +204,7 @@ export async function signUpToDesk(email: string, pass: string): Promise<SignUpR
     const sessionCookie = base64UrlEncodeJson({ id: regBody.userId, email });
     const minted = await fetch(`${API_BASE_URL}/api/mobile/session`, {
       method: "POST",
-      headers: { Cookie: `pd_session=${sessionCookie}` },
+      headers: { Cookie: `pd_session=${sessionCookie}`, ...deskApiHeaders() },
     });
     const mintedBody = (await minted.json().catch(() => null)) as {
       token?: unknown;

@@ -20,7 +20,7 @@
  * only until the app itself uses it.
  */
 
-import { API_BASE_URL } from "./config";
+import { API_BASE_URL, deskApiHeaders } from "./config";
 import { mobileAuthHeaders } from "./mobile-session";
 
 export class WebHandoffError extends Error {
@@ -38,7 +38,7 @@ export class WebHandoffError extends Error {
  *  error itself on a network failure. The code is returned to the
  *  caller only — never stored, never logged. */
 export async function mintWebHandoffCode(): Promise<string> {
-  const headers = await mobileAuthHeaders();
+  const headers = { ...(await mobileAuthHeaders()), ...deskApiHeaders() };
   const res = await fetch(`${API_BASE_URL}/api/mobile/web-handoff`, {
     method: "POST",
     headers,

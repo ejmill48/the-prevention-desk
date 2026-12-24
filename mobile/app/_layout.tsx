@@ -15,7 +15,7 @@ import { JourneyProvider } from '../lib/journey';
 export default function RootLayout() {
   return (
     <JourneyProvider>
-      <StatusBar style="auto" />
+      <StatusBar style="dark" />
       <Tabs screenOptions={{ headerShown: true }}>
         <Tabs.Screen
           name="index"

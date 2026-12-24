@@ -36,6 +36,7 @@ export default function SignInForm() {
         <Text style={styles.label}>Email</Text>
         <TextInput
           style={styles.input}
+          accessibilityLabel="Email"
           value={email}
           onChangeText={setEmail}
           autoCapitalize="none"
@@ -50,6 +51,7 @@ export default function SignInForm() {
           <Text style={styles.label}>Password</Text>
           <TextInput
             style={styles.input}
+            accessibilityLabel="Password"
             value={password}
             onChangeText={setPassword}
             secureTextEntry
@@ -81,6 +83,7 @@ const styles = StyleSheet.create({
     borderColor: palette.line,
     borderWidth: 1,
     borderRadius: 8,
+    minHeight: 48,
     paddingHorizontal: 10,
     paddingVertical: 9,
     fontSize: 15,

@@ -70,6 +70,28 @@ export async function POST() {
     return NextResponse.json(SIGN_IN_FIRST, { status: 401, headers: NO_STORE });
   }
 
+  // QA-pass fence (Eric's ruling, Dec 23, 2026): on PREVIEW
+  // deployments only, a request that arrived through the Vercel
+  // Protection Bypass (the header is present — Vercel validates
+  // the value at the edge; an invalid value never reaches this
+  // route) may exchange ONLY for a QA account (the Testmail
+  // namespace). The bypass exists so Antigravity's vc8 checks can
+  // walk the confirmed QA account past the deployment-protection
+  // wall; it is not a general preview sign-in door. Cookie
+  // sessions never carry the header and are untouched, and on
+  // production deployments (VERCEL_ENV=production) the fence
+  // never arms. The refusal is the generic 401 — leak-free, the
+  // same answer an unauthenticated request gets.
+  const arrivedViaBypass = (await headers()).get("x-vercel-protection-bypass");
+  if (
+    process.env.VERCEL_ENV === "preview" &&
+    arrivedViaBypass &&
+    access.transport !== "cookie" &&
+    !/@inbox\.testmail\.app$/i.test(user.email)
+  ) {
+    return NextResponse.json(SIGN_IN_FIRST, { status: 401, headers: NO_STORE });
+  }
+
   try {
     const minted = await mintMobileToken(user);
     return NextResponse.json(

@@ -22,5 +22,10 @@ export default function Page(props: PageProps<"/profile/get-hired/[runId]">) {
 }
 async function Inner({ params }: { params: Promise<{ runId: string }> }) {
   const { runId } = await params;
-  return <RunRoomClient runId={runId} />;
+  // Hop-3 preservation cure (Dec 26, 2026): the keyed remount forces a
+  // full client-state reset whenever the run changes — the next-loop
+  // hop reuses this route with a new runId, and without the key the
+  // previous run's component state (answers, loaded flag) survives
+  // into the new run's room.
+  return <RunRoomClient key={runId} runId={runId} />;
 }

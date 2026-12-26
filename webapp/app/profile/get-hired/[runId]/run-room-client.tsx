@@ -59,6 +59,31 @@ export default function RunRoomClient({ runId }: { runId: string }) {
   const [resumeText, setResumeText] = useState("");
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const loadedRef = useRef(false);
+  const loadedRunIdRef = useRef<string | null>(null);
+
+  // Hop-3 preservation cure (Dec 26, 2026): a runId change resets ALL
+  // run-scoped state before the new run loads. Without this, the
+  // next-loop hop (same route, new runId, client-side navigation)
+  // kept the previous run's answers on screen and the autosave PATCH
+  // wrote them onto the NEW run's record. The reset runs during
+  // render (React's adjust-state-on-prop-change pattern) so no frame
+  // ever paints the old run's answers under the new run's posting,
+  // and the autosave effect below stays inert until the new run's own
+  // envelope has loaded (loadedRef is false again).
+  const [prevRunId, setPrevRunId] = useState(runId);
+  if (runId !== prevRunId) {
+    setPrevRunId(runId);
+    setData(null);
+    setAnswers(EMPTY_PRACTICE);
+    setProvisional(null);
+    setProof(null);
+    setResumeText("");
+    setMsg(null);
+    setBusy(false);
+    loadedRef.current = false;
+    loadedRunIdRef.current = null;
+    if (saveTimer.current) { clearTimeout(saveTimer.current); saveTimer.current = null; }
+  }
 
   const load = useCallback(async () => {
     try {
@@ -66,8 +91,9 @@ export default function RunRoomClient({ runId }: { runId: string }) {
       if (!res.ok) { setMsg({ ok: false, text: "This run isn't in your record." }); return; }
       const d = (await res.json()) as RunData;
       setData(d);
-      if (!loadedRef.current) {
+      if (!loadedRef.current || loadedRunIdRef.current !== runId) {
         loadedRef.current = true;
+        loadedRunIdRef.current = runId;
         if (d.envelope.practice) setAnswers(d.envelope.practice);
         else setAnswers((prev) => ({ ...prev, signedDate: new Date().toISOString().slice(0, 10) }));
       }
@@ -80,7 +106,7 @@ export default function RunRoomClient({ runId }: { runId: string }) {
 
   // Autosave — debounced, only while the application is open.
   useEffect(() => {
-    if (!loadedRef.current || !inApplication) return;
+    if (!loadedRef.current || loadedRunIdRef.current !== runId || !inApplication) return;
     if (saveTimer.current) clearTimeout(saveTimer.current);
     saveTimer.current = setTimeout(() => {
       void fetch(`/api/gethired/run/${runId}`, {

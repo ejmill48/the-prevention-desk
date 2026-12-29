@@ -221,38 +221,47 @@ export default function BackgroundPacketPage() {
     );
   }
 
-  if (owned === null && loadError) {
-    // CX3b B1: load-failed face — grants nothing, denies nothing,
-    // shows no packet content and no buy ask; retry recovers.
-    return (
-      <section>
-        <div className="form-card">
-          <h1>🗂️ Background Packet Builder</h1>
-          <p role="alert" className="lede" style={{ fontSize: "1.02rem" }}>
-            We couldn&apos;t check your packet access just now — a connection or server
-            hiccup. That says nothing about whether the Builder is yours: nothing is
-            granted and nothing is denied by a failed check.
-          </p>
-          <p style={{ marginTop: 18 }}>
-            <button type="button" className="btn" onClick={() => { setLoadError(false); setLoadRound((r) => r + 1); }}>
-              Try checking again
-            </button>
-          </p>
-        </div>
-      </section>
-    );
-  }
-
   if (owned === null) {
-    // O1-20, second state: same holding skeleton while the member's
+    // CX3b B1 + the CX Alert / Live-Region Family Standard: ONE face
+    // for the whole resolving state, so the alert region mounts
+    // EMPTY beside the holding skeleton and stays mounted —
+    // a failed check fills the same region in place. The alert never
+    // mounts already populated, and there is never a duplicate.
+    // Load-failed face: grants nothing, denies nothing, shows no
+    // packet content and no buy ask; retry recovers. Loading face:
+    // O1-20, second state — same holding skeleton while the member's
     // packet access resolves.
     return (
-      <LoadingDoor
-        title="🗂️ Background Packet Builder"
-        lede="Your real personal-history packet, organized section by section — the spine of the whole stage: disclosure beats discovery."
-        note="Loading your packet…"
-        shape="sections"
-      />
+      <>
+        <p
+          role="alert"
+          className="lede"
+          style={loadError ? { fontSize: "1.02rem" } : { margin: 0 }}
+        >
+          {loadError
+            ? "We couldn't check your packet access just now — a connection or server hiccup. That says nothing about whether the Builder is yours: nothing is granted and nothing is denied by a failed check."
+            : ""}
+        </p>
+        {loadError ? (
+          <section>
+            <div className="form-card">
+              <h1>🗂️ Background Packet Builder</h1>
+              <p style={{ marginTop: 18 }}>
+                <button type="button" className="btn" onClick={() => { setLoadError(false); setLoadRound((r) => r + 1); }}>
+                  Try checking again
+                </button>
+              </p>
+            </div>
+          </section>
+        ) : (
+          <LoadingDoor
+            title="🗂️ Background Packet Builder"
+            lede="Your real personal-history packet, organized section by section — the spine of the whole stage: disclosure beats discovery."
+            note="Loading your packet…"
+            shape="sections"
+          />
+        )}
+      </>
     );
   }
 

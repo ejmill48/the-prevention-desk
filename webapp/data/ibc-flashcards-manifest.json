@@ -1,0 +1,18 @@
+{
+ "module": "IBC Module flashcards (2021 IBC in FI-I / FI-II)",
+ "generatedBy": "webapp/scripts/build-ibc-flashcards-data.mjs",
+ "rule": "Decks derive verbatim from the generated module pools (data/questions/ibc-fi{1,2}.json), whose sha256s must match data/questions/ibc-module-manifest.json. Card = stem / correct option / explanation / citation, pool order preserved.",
+ "tracks": {
+  "fi1": {
+   "source": "data/questions/ibc-fi1.json",
+   "sourceSha256": "fef340f7bcc83e9c1d3038b414caa83d1ebf1edb585c5ff4485e847646904a3f",
+   "cards": 44
+  },
+  "fi2": {
+   "source": "data/questions/ibc-fi2.json",
+   "sourceSha256": "525a98924571d28327464dc60c2484588904874f20c0f04072c78bb0fb5c4721",
+   "cards": 85
+  }
+ },
+ "outputSha256": "869acbd50030c8badfb7b4e9d481c614423fa4c3db71e5e3121dbc55c6c96403"
+}

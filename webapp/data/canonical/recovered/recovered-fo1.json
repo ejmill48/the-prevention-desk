@@ -1,0 +1,3509 @@
+{
+ "trackId": "fo1",
+ "label": "Fire Officer I",
+ "standardsFamily": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 (2025) Ch. 9",
+ "sequencePosition": null,
+ "outsideRuledSequence": true,
+ "registry": "the-prevention-desk/shared-curriculum",
+ "registryVersion": "2026-12-19.3",
+ "source": "recovery-2026-12-19 (provisionally accepted production baseline, Dec 19 2026; pending Slappy2 verification; SME approval NOT GRANTED)",
+ "access": "DEV_ONLY_UNVERIFIED",
+ "totals": {
+  "checks": 10,
+  "flashcards": 65,
+  "questions": 70,
+  "scenarios": 17
+ },
+ "provenance": [
+  {
+   "recoveredPath": "recovered/fo1/original/flashcards_50.json",
+   "sha256": "a694d7aa1be21d3732ae73a0a0a2f8aa554ddb4690c2c97799b2ce5a0a2bfae0",
+   "kind": "flashcards",
+   "namespace": "orig",
+   "itemsBound": 50
+  },
+  {
+   "recoveredPath": "recovered/fo1/original/interactive_checks.json",
+   "sha256": "f48195a76ba3ab798d8ab9a4bfe9c349d0e0b934ff04199725d92ded65dc12e2",
+   "kind": "interactive_checks",
+   "namespace": "orig",
+   "itemsBound": 5
+  },
+  {
+   "recoveredPath": "recovered/fo1/original/quiz_bank_50.json",
+   "sha256": "c17158ba7b7fa50d565ff0d90fd1a6783c8e450bb9f971b9195d72d50d48070b",
+   "kind": "quiz_bank",
+   "namespace": "orig",
+   "itemsBound": 50
+  },
+  {
+   "recoveredPath": "recovered/fo1/original/scenarios_10.json",
+   "sha256": "44aef861525bed0c619b40f53da67f423630683de6189434af8e65f49ae3b7ee",
+   "kind": "scenarios",
+   "namespace": "orig",
+   "itemsBound": 10
+  },
+  {
+   "recoveredPath": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+   "sha256": "26d8bf2d2ddb3708ca9ddfe367a0fc18f08df82bee24e3826a534bf7f7f26aa4",
+   "kind": "unified_track",
+   "namespace": "s11a",
+   "itemsBound": 44
+  },
+  {
+   "recoveredPath": "recovered/supplementary/fo1/realistic_tactical_scenarios_s1x.json",
+   "sha256": "9f0a6bf25f94165fd6ad140720e416c05c90913a3c2543b4d3d3351bac81a833",
+   "kind": "realistic_scenarios",
+   "namespace": "supp",
+   "itemsBound": 3
+  }
+ ],
+ "items": {
+  "questions": [
+   {
+    "registryId": "orig:FO1-Q-01",
+    "sourceId": "FO1-Q-01",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-01",
+     "stem": "Which NFPA standard Edition consolidated Fire Officer (1021) and Instructor (1041) qualifications alongside EMS Officer roles?",
+     "options": [
+      "NFPA 1020 (2025)",
+      "NFPA 1002 (2017)",
+      "NFPA 1971 (2018)",
+      "NFPA 1582 (2022)"
+     ],
+     "answer_index": 0,
+     "answer_text": "NFPA 1020 (2025)",
+     "rationale": "NFPA 1020 (2025) consolidates Instructor, Fire Officer (Ch. 9–12), and EMS Officer JPRs.",
+     "citation": "NFPA 1020 (2025) Overview [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-02",
+    "sourceId": "FO1-Q-02",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-02",
+     "stem": "Which IFSTA edition is the primary curriculum text aligned to NFPA 1020 (2025) Chapters 9 and 10?",
+     "options": [
+      "Company Officer, 7th Edition (2025)",
+      "Company Officer, 4th Edition",
+      "Essentials, 6th Edition",
+      "Pumping Apparatus, 3rd Edition"
+     ],
+     "answer_index": 0,
+     "answer_text": "Company Officer, 7th Edition (2025)",
+     "rationale": "IFSTA Fire and Emergency Services Company Officer, 7th Edition (2025, Item #36973) maps directly to NFPA 1020 Ch. 9–10.",
+     "citation": "IFSTA 7th Ed. Preface [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-03",
+    "sourceId": "FO1-Q-03",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-03",
+     "stem": "Under NFPA 1020 (2025) §9.2, Fire Officer I is classified as which level of supervision?",
+     "options": [
+      "Supervisory (first-line)",
+      "Managing",
+      "Administrative",
+      "Executive"
+     ],
+     "answer_index": 0,
+     "answer_text": "Supervisory (first-line)",
+     "rationale": "FO-I is supervisory, FO-II is managing, FO-III is administrative, and FO-IV is executive.",
+     "citation": "NFPA 1020 §9.2 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-04",
+    "sourceId": "FO1-Q-04",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-04",
+     "stem": "Which firefighter qualification serves as the stated operational prerequisite inside NFPA 1020 (2025) §9.2?",
+     "options": [
+      "Firefighter II per NFPA 1010",
+      "Fire Chief III",
+      "Arson Investigator IV",
+      "Marine Firefighter I"
+     ],
+     "answer_index": 0,
+     "answer_text": "Firefighter II per NFPA 1010",
+     "rationale": "NFPA 1020 §9.2 builds directly on Firefighter II skills under NFPA 1010.",
+     "citation": "NFPA 1020 §9.2 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-05",
+    "sourceId": "FO1-Q-05",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-05",
+     "stem": "What is the optimal span of control during dynamic emergency incidents?",
+     "options": [
+      "5 subordinates (range 3–7)",
+      "12–15 subordinates",
+      "1 subordinate only",
+      "20 subordinates"
+     ],
+     "answer_index": 0,
+     "answer_text": "5 subordinates (range 3–7)",
+     "rationale": "Span of control is 3 to 7, with 5 considered optimal for safe supervision.",
+     "citation": "IFSTA 7th Ed. Ch. 2 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-06",
+    "sourceId": "FO1-Q-06",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-06",
+     "stem": "Which principle guarantees that every firefighter reports to exactly one supervisor during an operational period?",
+     "options": [
+      "Unity of command",
+      "Division of labor",
+      "Scalar delegation",
+      "Staff authority"
+     ],
+     "answer_index": 0,
+     "answer_text": "Unity of command",
+     "rationale": "Unity of command eliminates conflicting orders and freelancing.",
+     "citation": "IFSTA 7th Ed. Ch. 2 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-07",
+    "sourceId": "FO1-Q-07",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-07",
+     "stem": "Breaking a large fireground mission into distinct attack, ventilation, and search assignments illustrates which concept?",
+     "options": [
+      "Division of labor",
+      "Halo effect",
+      "Chain bypass",
+      "Laissez-faire"
+     ],
+     "answer_index": 0,
+     "answer_text": "Division of labor",
+     "rationale": "Division of labor divides complex work into clear, non-overlapping crew assignments.",
+     "citation": "IFSTA 7th Ed. Ch. 2 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-08",
+    "sourceId": "FO1-Q-08",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-08",
+     "stem": "Which personnel category delivers direct suppression, rescue, and emergency medical response?",
+     "options": [
+      "Line personnel",
+      "Staff personnel",
+      "Advisory consultants",
+      "External auditors"
+     ],
+     "answer_index": 0,
+     "answer_text": "Line personnel",
+     "rationale": "Line personnel perform frontline emergency service delivery; staff support them.",
+     "citation": "IFSTA 7th Ed. Ch. 2 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-09",
+    "sourceId": "FO1-Q-09",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-09",
+     "stem": "Bypassing the chain of command downward or upward without safety/policy justification typically causes what outcome?",
+     "options": [
+      "Eroded trust and conflicting directives",
+      "Improved morale",
+      "Faster PAR checks",
+      "Lower cancer exposure"
+     ],
+     "answer_index": 0,
+     "answer_text": "Eroded trust and conflicting directives",
+     "rationale": "Skipping layers undermines supervisors and creates confusion.",
+     "citation": "IFSTA 7th Ed. Ch. 2 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-10",
+    "sourceId": "FO1-Q-10",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-10",
+     "stem": "What distinguishes referent authority from formal position authority?",
+     "options": [
+      "Respect earned through integrity and conduct",
+      "Written rank insignia alone",
+      "Pay grade differential",
+      "Years near retirement"
+     ],
+     "answer_index": 0,
+     "answer_text": "Respect earned through integrity and conduct",
+     "rationale": "Referent authority comes from character, fairness, and modeled competence.",
+     "citation": "IFSTA 7th Ed. Ch. 1 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-11",
+    "sourceId": "FO1-Q-11",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-11",
+     "stem": "Which leadership mode relies on directive orders during imminent collapse or Mayday situations?",
+     "options": [
+      "Commanding (autocratic)",
+      "Democratic",
+      "Laissez-faire",
+      "Accommodating"
+     ],
+     "answer_index": 0,
+     "answer_text": "Commanding (autocratic)",
+     "rationale": "Commanding is vital in acute, high-risk emergencies where hesitation costs lives.",
+     "citation": "IFSTA 7th Ed. Ch. 3 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-12",
+    "sourceId": "FO1-Q-12",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-12",
+     "stem": "When is democratic leadership most effective in the firehouse?",
+     "options": [
+      "When time permits crew input on station projects or training plans",
+      "During immediate structural evacuation",
+      "Inside a Mayday response",
+      "When overriding legal safety mandates"
+     ],
+     "answer_index": 0,
+     "answer_text": "When time permits crew input on station projects or training plans",
+     "rationale": "Participative input boosts buy-in during nonemergency planning.",
+     "citation": "IFSTA 7th Ed. Ch. 3 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-13",
+    "sourceId": "FO1-Q-13",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-13",
+     "stem": "Why is laissez-faire delegation inappropriate for probationary firefighters performing high-risk tasks?",
+     "options": [
+      "They lack verified competence and need close supervision",
+      "It violates Side A–D labels",
+      "It eliminates radio channels",
+      "It increases hose friction loss"
+     ],
+     "answer_index": 0,
+     "answer_text": "They lack verified competence and need close supervision",
+     "rationale": "Delegating without verified skill readiness creates unacceptable risk.",
+     "citation": "IFSTA 7th Ed. Ch. 3 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-14",
+    "sourceId": "FO1-Q-14",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-14",
+     "stem": "Which conflict resolution mode seeks a mutually acceptable solution addressing core interests of both parties?",
+     "options": [
+      "Collaborating",
+      "Avoiding",
+      "Forcing",
+      "Ignoring"
+     ],
+     "answer_index": 0,
+     "answer_text": "Collaborating",
+     "rationale": "Collaborating resolves underlying interests durably.",
+     "citation": "IFSTA 7th Ed. Ch. 3 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-15",
+    "sourceId": "FO1-Q-15",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-15",
+     "stem": "Where should a company officer deliver corrective coaching for a minor non-safety error?",
+     "options": [
+      "Privately, focusing on observable behavior",
+      "Publicly at morning line-up",
+      "Over the tactical radio",
+      "Via anonymous station note"
+     ],
+     "answer_index": 0,
+     "answer_text": "Privately, focusing on observable behavior",
+     "rationale": "Correct privately and praise publicly to preserve dignity and learning.",
+     "citation": "IFSTA 7th Ed. Ch. 3 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-16",
+    "sourceId": "FO1-Q-16",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-16",
+     "stem": "What is the primary purpose of progressive discipline in the fire service?",
+     "options": [
+      "Correct behavior and maintain operational readiness",
+      "Inflict personal embarrassment",
+      "Eliminate training budgets",
+      "Replace SOPs"
+     ],
+     "answer_index": 0,
+     "answer_text": "Correct behavior and maintain operational readiness",
+     "rationale": "Discipline aims to restore safe, consistent performance.",
+     "citation": "IFSTA 7th Ed. Ch. 4 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-17",
+    "sourceId": "FO1-Q-17",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-17",
+     "stem": "Which step normally precedes a written reprimand in standard progressive discipline for minor infractions?",
+     "options": [
+      "Coaching / oral reprimand",
+      "Immediate termination",
+      "Demotion to probationary status",
+      "Public posting"
+     ],
+     "answer_index": 0,
+     "answer_text": "Coaching / oral reprimand",
+     "rationale": "Progressive discipline escalates proportionally from coaching to oral then written reprimand.",
+     "citation": "IFSTA 7th Ed. Ch. 4 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-18",
+    "sourceId": "FO1-Q-18",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-18",
+     "stem": "Which severe offense typically justifies bypassing lower progressive discipline steps?",
+     "options": [
+      "Violence or on-duty impairment",
+      "Missing one dish towel",
+      "Arriving two minutes early",
+      "Asking a policy question"
+     ],
+     "answer_index": 0,
+     "answer_text": "Violence or on-duty impairment",
+     "rationale": "Gross misconduct or immediate safety threats bypass incremental steps per policy.",
+     "citation": "IFSTA 7th Ed. Ch. 4 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-19",
+    "sourceId": "FO1-Q-19",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-19",
+     "stem": "How should an officer document a disciplinary meeting?",
+     "options": [
+      "Objective facts: what, when, where, who, policy cited",
+      "Personal insults and emotional labels",
+      "Speculation on childhood motives",
+      "No written date"
+     ],
+     "answer_index": 0,
+     "answer_text": "Objective facts: what, when, where, who, policy cited",
+     "rationale": "Neutral, verifiable facts protect both employee rights and organizational integrity.",
+     "citation": "IFSTA 7th Ed. Ch. 4 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-20",
+    "sourceId": "FO1-Q-20",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-20",
+     "stem": "Before issuing discipline, which baseline verification protects fairness?",
+     "options": [
+      "Rule was communicated, consistently enforced, and achievable",
+      "Officer felt frustrated",
+      "Crew voted informally",
+      "Media requested a quote"
+     ],
+     "answer_index": 0,
+     "answer_text": "Rule was communicated, consistently enforced, and achievable",
+     "rationale": "Fair discipline requires clear notice, consistency, and adequate training/resources.",
+     "citation": "IFSTA 7th Ed. Ch. 4 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-21",
+    "sourceId": "FO1-Q-21",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-21",
+     "stem": "Which rater error occurs when recent events overshadow the entire annual evaluation period?",
+     "options": [
+      "Recency error",
+      "Halo effect",
+      "Horns effect",
+      "Severity bias"
+     ],
+     "answer_index": 0,
+     "answer_text": "Recency error",
+     "rationale": "Recency error ignores earlier months of performance.",
+     "citation": "IFSTA 7th Ed. Ch. 4 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-22",
+    "sourceId": "FO1-Q-22",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-22",
+     "stem": "Rating every member 'satisfactory' to avoid hard conversations exemplifies which evaluation error?",
+     "options": [
+      "Central tendency",
+      "Halo effect",
+      "Recency error",
+      "Strictness error"
+     ],
+     "answer_index": 0,
+     "answer_text": "Central tendency",
+     "rationale": "Central tendency clusters scores in the middle regardless of actual performance.",
+     "citation": "IFSTA 7th Ed. Ch. 4 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-23",
+    "sourceId": "FO1-Q-23",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-23",
+     "stem": "Which evaluation error drags down all ratings because of one early negative impression?",
+     "options": [
+      "Horns effect",
+      "Halo effect",
+      "Leniency bias",
+      "Contrast error"
+     ],
+     "answer_index": 0,
+     "answer_text": "Horns effect",
+     "rationale": "Horns effect lets a single flaw overshadow genuine strengths.",
+     "citation": "IFSTA 7th Ed. Ch. 4 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-24",
+    "sourceId": "FO1-Q-24",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-24",
+     "stem": "What best prevents surprises during an annual performance appraisal?",
+     "options": [
+      "Ongoing brief observation notes and timely feedback all year",
+      "Waiting until day 364 to give feedback",
+      "Skipping the meeting",
+      "Copying last year's form"
+     ],
+     "answer_index": 0,
+     "answer_text": "Ongoing brief observation notes and timely feedback all year",
+     "rationale": "Continuous coaching keeps evaluations honest and constructive.",
+     "citation": "IFSTA 7th Ed. Ch. 4 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-25",
+    "sourceId": "FO1-Q-25",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-25",
+     "stem": "How should a Fire Officer I handle a credible workplace harassment complaint?",
+     "options": [
+      "Document factually and escalate promptly per policy/HR",
+      "Tell the member to ignore it",
+      "Post details in the dayroom",
+      "Investigate secretly for six months"
+     ],
+     "answer_index": 0,
+     "answer_text": "Document factually and escalate promptly per policy/HR",
+     "rationale": "Prompt, impartial escalation protects personnel and complies with law/policy.",
+     "citation": "IFSTA 7th Ed. Ch. 4 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-26",
+    "sourceId": "FO1-Q-26",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-26",
+     "stem": "What makes radio communication reliable during chaotic fireground operations?",
+     "options": [
+      "Plain English, brevity, structured Side A–D location, and read-back confirmation",
+      "Long conversational storytelling",
+      "Unidentified shouting",
+      "Abbreviated insider slang"
+     ],
+     "answer_index": 0,
+     "answer_text": "Plain English, brevity, structured Side A–D location, and read-back confirmation",
+     "rationale": "Concise plain-text transmissions reduce miscommunication and save lives.",
+     "citation": "IFSTA 7th Ed. Ch. 5 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-27",
+    "sourceId": "FO1-Q-27",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-27",
+     "stem": "Which mindset should guide every written Fire Officer I incident report and email?",
+     "options": [
+      "Assume it is a public legal record read years later",
+      "Write casually with jokes",
+      "Guess fire cause immediately",
+      "Record only rumor"
+     ],
+     "answer_index": 0,
+     "answer_text": "Assume it is a public legal record read years later",
+     "rationale": "Objective factual writing withstands legal scrutiny and open-records review.",
+     "citation": "IFSTA 7th Ed. Ch. 5 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-28",
+    "sourceId": "FO1-Q-28",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-28",
+     "stem": "Which statement is properly objective for an official incident report?",
+     "options": [
+      "Engine 2 observed dark smoke from second-floor Side B windows",
+      "The tenant obviously caused a sloppy fire",
+      "Someone probably left a cheap lamp on",
+      "Neighbors seemed suspicious and guilty"
+     ],
+     "answer_index": 0,
+     "answer_text": "Engine 2 observed dark smoke from second-floor Side B windows",
+     "rationale": "Report observable sensory facts, never speculation.",
+     "citation": "IFSTA 7th Ed. Ch. 5 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-29",
+    "sourceId": "FO1-Q-29",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-29",
+     "stem": "How do SOPs differ from SOGs?",
+     "options": [
+      "SOPs mandate strict steps; SOGs allow informed flexibility",
+      "SOGs are illegal",
+      "SOPs never change",
+      "SOGs apply only to civilians"
+     ],
+     "answer_index": 0,
+     "answer_text": "SOPs mandate strict steps; SOGs allow informed flexibility",
+     "rationale": "Standard Operating Procedures are mandatory rules; Guidelines allow situational judgment.",
+     "citation": "IFSTA 7th Ed. Ch. 6 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-30",
+    "sourceId": "FO1-Q-30",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-30",
+     "stem": "What justifies a station-level budget request most convincingly?",
+     "options": [
+      "Objective need, cost, expected lifespan, and safety/service impact",
+      "Personal preference alone",
+      "Demanding immediate cash",
+      "Hiding prior failures"
+     ],
+     "answer_index": 0,
+     "answer_text": "Objective need, cost, expected lifespan, and safety/service impact",
+     "rationale": "Evidence-based justifications align with municipal fiscal oversight.",
+     "citation": "IFSTA 7th Ed. Ch. 6 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-31",
+    "sourceId": "FO1-Q-31",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-31",
+     "stem": "According to standard risk management rules, when will firefighters risk their lives a lot in a calculated manner?",
+     "options": [
+      "To save savable lives",
+      "To save fully destroyed debris",
+      "For routine property photographs",
+      "For nonemergency errands"
+     ],
+     "answer_index": 0,
+     "answer_text": "To save savable lives",
+     "rationale": "High calculated risk is strictly reserved for savable human lives.",
+     "citation": "IFSTA 7th Ed. Ch. 7 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-32",
+    "sourceId": "FO1-Q-32",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-32",
+     "stem": "When must SCBA remain worn during structure fire operations?",
+     "options": [
+      "Throughout active interior work and overhaul until air monitoring clears hazards",
+      "Only when flames are orange",
+      "Optional during overhaul",
+      "Never outdoors in smoke"
+     ],
+     "answer_index": 0,
+     "answer_text": "Throughout active interior work and overhaul until air monitoring clears hazards",
+     "rationale": "Overhaul releases toxic carcinogens and CO/HCN requiring respiratory protection.",
+     "citation": "IFSTA 7th Ed. Ch. 7 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-33",
+    "sourceId": "FO1-Q-33",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-33",
+     "stem": "Why is gross field decontamination performed before crews re-enter the apparatus cab?",
+     "options": [
+      "To prevent transferring soot and carcinogens into clean living spaces",
+      "To shine paintwork",
+      "To soak radio batteries",
+      "To add weight to the truck"
+     ],
+     "answer_index": 0,
+     "answer_text": "To prevent transferring soot and carcinogens into clean living spaces",
+     "rationale": "Clean-cab discipline dramatically reduces chronic firefighter cancer exposure.",
+     "citation": "IFSTA 7th Ed. Ch. 7 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-34",
+    "sourceId": "FO1-Q-34",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-34",
+     "stem": "What does NFPA 1020 (2025) Annex A.9.2 explicitly emphasize for Fire Officer I?",
+     "options": [
+      "Physical fitness, mental health, and emotional resilience",
+      "Eliminating rehab",
+      "Mandatory solo interior entry",
+      "Ignoring sleep debt"
+     ],
+     "answer_index": 0,
+     "answer_text": "Physical fitness, mental health, and emotional resilience",
+     "rationale": "Annex A.9.2 highlights responder behavioral health and resilience.",
+     "citation": "NFPA 1020 Annex A.9.2 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-35",
+    "sourceId": "FO1-Q-35",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-35",
+     "stem": "What is the first operational step on a highway incident to reduce struck-by fatalities?",
+     "options": [
+      "Safe apparatus blocking, high-visibility vests, and controlled lighting",
+      "Standing in open traffic lanes",
+      "Removing reflective gear",
+      "Turning off all warning awareness"
+     ],
+     "answer_index": 0,
+     "answer_text": "Safe apparatus blocking, high-visibility vests, and controlled lighting",
+     "rationale": "Defensive blocking and visibility sharply reduce roadway deaths.",
+     "citation": "IFSTA 7th Ed. Ch. 7 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-36",
+    "sourceId": "FO1-Q-36",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-36",
+     "stem": "Which action best supports a firefighter showing irritability and withdrawal after a traumatic call?",
+     "options": [
+      "Private empathetic check-in and early referral to peer support or EAP",
+      "Public teasing at dinner",
+      "Ignoring the behavior",
+      "Immediate punitive suspension"
+     ],
+     "answer_index": 0,
+     "answer_text": "Private empathetic check-in and early referral to peer support or EAP",
+     "rationale": "Early supportive intervention prevents escalation and stigma.",
+     "citation": "IFSTA 7th Ed. Ch. 7 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-37",
+    "sourceId": "FO1-Q-37",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-37",
+     "stem": "What is the primary goal of a post-near-miss safety investigation?",
+     "options": [
+      "Identify systemic causes and fix hazards",
+      "Find one person to blame",
+      "Delete logs quietly",
+      "Hide defective equipment"
+     ],
+     "answer_index": 0,
+     "answer_text": "Identify systemic causes and fix hazards",
+     "rationale": "Focusing on systems prevents repeat injuries across the whole agency.",
+     "citation": "IFSTA 7th Ed. Ch. 7 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-38",
+    "sourceId": "FO1-Q-38",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-38",
+     "stem": "What are the four steps of the classic company-level instructional method?",
+     "options": [
+      "Preparation, Presentation, Application, Evaluation",
+      "Lecture, Exam, Ignore, Repeat",
+      "Demo, Walk away, Guess, File",
+      "Read, Sign, Sleep, Clear"
+     ],
+     "answer_index": 0,
+     "answer_text": "Preparation, Presentation, Application, Evaluation",
+     "rationale": "The four-step method ensures structured, safe skill acquisition.",
+     "citation": "IFSTA 7th Ed. Ch. 8 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-39",
+    "sourceId": "FO1-Q-39",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-39",
+     "stem": "Why must company-level training hours be documented accurately?",
+     "options": [
+      "Auditing, certification verification, and defensible readiness records",
+      "Unnecessary paperwork",
+      "Replacing live drills",
+      "Hiding attendance"
+     ],
+     "answer_index": 0,
+     "answer_text": "Auditing, certification verification, and defensible readiness records",
+     "rationale": "Accurate logs demonstrate compliance and ISO/training credibility.",
+     "citation": "IFSTA 7th Ed. Ch. 8 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-40",
+    "sourceId": "FO1-Q-40",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-40",
+     "stem": "What happens immediately after an intense live or hands-on company drill?",
+     "options": [
+      "Brief structured debrief covering safety wins and improvements",
+      "Disband without speaking",
+      "Skip equipment inspection",
+      "Ignore near-misses"
+     ],
+     "answer_index": 0,
+     "answer_text": "Brief structured debrief covering safety wins and improvements",
+     "rationale": "Immediate debriefs reinforce learning while memories stay fresh.",
+     "citation": "IFSTA 7th Ed. Ch. 8 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-41",
+    "sourceId": "FO1-Q-41",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-41",
+     "stem": "Which scope boundary applies to Fire Officer I during commercial building visits?",
+     "options": [
+      "Conduct company inspections; refer complex engineered issues to Fire Inspectors",
+      "Approve structural blueprints unilaterally",
+      "Issue municipal building permits",
+      "Waive fire alarm codes permanently"
+     ],
+     "answer_index": 0,
+     "answer_text": "Conduct company inspections; refer complex engineered issues to Fire Inspectors",
+     "rationale": "Stay strictly within FO-I scope and escalate technical defects.",
+     "citation": "IFSTA 7th Ed. Ch. 10 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-42",
+    "sourceId": "FO1-Q-42",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-42",
+     "stem": "Which detail is essential on a preincident plan for firefighter safety?",
+     "options": [
+      "Construction type, Side A–D orientation, utility shutoffs, and truss hazards",
+      "Owner's favorite sports team",
+      "Employee grocery habits",
+      "Unrelated street gossip"
+     ],
+     "answer_index": 0,
+     "answer_text": "Construction type, Side A–D orientation, utility shutoffs, and truss hazards",
+     "rationale": "Actionable structural, hazard, and utility data speed safe response.",
+     "citation": "IFSTA 7th Ed. Ch. 10 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-43",
+    "sourceId": "FO1-Q-43",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-43",
+     "stem": "Which framework defines the Five Es of Community Risk Reduction?",
+     "options": [
+      "Education, Engineering, Enforcement, Economic incentives, Emergency response",
+      "Equipment, Exhaust, Elevators, Emails, Engines",
+      "Evacuation, Entry, Egress, Electricity, Excuses",
+      "Ethics, Ego, Efficiency, Errors, Extras"
+     ],
+     "answer_index": 0,
+     "answer_text": "Education, Engineering, Enforcement, Economic incentives, Emergency response",
+     "rationale": "The Five Es integrate proactive prevention with emergency response.",
+     "citation": "IFSTA 7th Ed. Ch. 10 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-44",
+    "sourceId": "FO1-Q-44",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-44",
+     "stem": "Using Side A–D convention, which side corresponds to the rear opposite the street/address front?",
+     "options": [
+      "Side C",
+      "Side A",
+      "Side B",
+      "Side D"
+     ],
+     "answer_index": 0,
+     "answer_text": "Side C",
+     "rationale": "Side A = Front, B = Left, C = Back, D = Right.",
+     "citation": "Standing Program Rule [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-45",
+    "sourceId": "FO1-Q-45",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-45",
+     "stem": "When does emergency incident size-up begin?",
+     "options": [
+      "At dispatch (time, weather, occupancy, reported life hazard)",
+      "After overhaul ends",
+      "Only after the chief arrives",
+      "Next morning at shift change"
+     ],
+     "answer_index": 0,
+     "answer_text": "At dispatch (time, weather, occupancy, reported life hazard)",
+     "rationale": "Early size-up uses dispatch cues before wheels even stop.",
+     "citation": "IFSTA 7th Ed. Ch. 11 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-46",
+    "sourceId": "FO1-Q-46",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-46",
+     "stem": "Why is a safe 360-degree walk-around vital on initial arrival?",
+     "options": [
+      "Exposes rear conditions, basements, grade changes, and hidden life hazards",
+      "Delays command permanently",
+      "Replaces SCBA",
+      "Eliminates water supply needs"
+     ],
+     "answer_index": 0,
+     "answer_text": "Exposes rear conditions, basements, grade changes, and hidden life hazards",
+     "rationale": "Side C views frequently reveal hazards invisible from Side A.",
+     "citation": "IFSTA 7th Ed. Ch. 11 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-47",
+    "sourceId": "FO1-Q-47",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-47",
+     "stem": "According to UL FSRI fire dynamics, why should crews control doors behind them?",
+     "options": [
+      "Limits fresh oxygen feeding the flow path and protects uninvolved rooms",
+      "Improves interior echo",
+      "Reduces hose length",
+      "Increases flashover speed"
+     ],
+     "answer_index": 0,
+     "answer_text": "Limits fresh oxygen feeding the flow path and protects uninvolved rooms",
+     "rationale": "Door control interrupts oxygen-driven fire growth.",
+     "citation": "IFSTA 7th Ed. Ch. 9 & 11 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-48",
+    "sourceId": "FO1-Q-48",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-48",
+     "stem": "How does early water application (including transitional exterior cooling) aid interior survival?",
+     "options": [
+      "Cools superheated gases and resets flashover timelines",
+      "Makes smoke more toxic",
+      "Eliminates PPE requirements",
+      "Replaces ventilation planning entirely"
+     ],
+     "answer_index": 0,
+     "answer_text": "Cools superheated gases and resets flashover timelines",
+     "rationale": "Cooling from a safe position lowers thermal insult rapidly.",
+     "citation": "IFSTA 7th Ed. Ch. 11 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-49",
+    "sourceId": "FO1-Q-49",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-49",
+     "stem": "What must be established before initiating routine interior IDLH entry when no imminent verified rescue exists?",
+     "options": [
+      "Two-In / Two-Out accountability (initial RIT/RIC)",
+      "Solo silent entry",
+      "Unstaffed pump",
+      "Closed command post"
+     ],
+     "answer_index": 0,
+     "answer_text": "Two-In / Two-Out accountability (initial RIT/RIC)",
+     "rationale": "Two-In / Two-Out protects trapped interior firefighters.",
+     "citation": "IFSTA 7th Ed. Ch. 11 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-Q-50",
+    "sourceId": "FO1-Q-50",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FO1-Q-50",
+     "stem": "Which action completes a safe transfer of Incident Command to a higher-ranking officer?",
+     "options": [
+      "Concise briefing plus radio confirmation of command assumption",
+      "Leaving scene immediately without speaking",
+      "Turning off portable radios",
+      "Handing over keys silently"
+     ],
+     "answer_index": 0,
+     "answer_text": "Concise briefing plus radio confirmation of command assumption",
+     "rationale": "Clear briefing and radio acknowledgment prevent command gaps.",
+     "citation": "IFSTA 7th Ed. Ch. 11 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-q-001",
+    "sourceId": "fire_officer_1-q-001",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "item_id": "fire_officer_1-q-001",
+     "domain_id": "fire_officer_1-dom-01",
+     "objective_id": "fo1-obj-1.1",
+     "stem": "Which leadership style is MOST appropriate during an immediately life-threatening fireground emergency requiring instant compliance?",
+     "options": [
+      "Laissez-faire",
+      "Autocratic (directive)",
+      "Committee consensus vote",
+      "Passive delegation"
+     ],
+     "correct_index": 1,
+     "rationale": "Autocratic leadership provides clear, rapid, unambiguous orders during acute life-safety emergencies, whereas democratic/participative styles work best in non-emergency planning.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 Ch. 9",
+     "citation_id": "fo1-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-q-002",
+    "sourceId": "fire_officer_1-q-002",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "item_id": "fire_officer_1-q-002",
+     "domain_id": "fire_officer_1-dom-02",
+     "objective_id": "fo1-obj-2.2",
+     "stem": "What are the four sequential steps of the standard fire-service company-level instructional method?",
+     "options": [
+      "Plan, Lecture, Test, Grade",
+      "Preparation, Presentation, Application, Evaluation",
+      "Brief, Drill, Rest, Debrief",
+      "Read, Watch, Repeat, Sign"
+     ],
+     "correct_index": 1,
+     "rationale": "The four-step method is Preparation, Presentation, Application, and Evaluation.",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 Ch. 9",
+     "citation_id": "fo1-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-q-003",
+    "sourceId": "fire_officer_1-q-003",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "item_id": "fire_officer_1-q-003",
+     "domain_id": "fire_officer_1-dom-03",
+     "objective_id": "fo1-obj-3.1",
+     "stem": "Which principle ensures that a firefighter receives tactical orders from only one officer at a time, eliminating contradictory directives?",
+     "options": [
+      "Division of labor",
+      "Unity of command",
+      "Discipline",
+      "Chain of custody"
+     ],
+     "correct_index": 1,
+     "rationale": "Unity of command assigns every responder exactly one direct supervisor.",
+     "difficulty": 1,
+     "bloom_level": "remember",
+     "edition_pin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 Ch. 9",
+     "citation_id": "fo1-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-q-004",
+    "sourceId": "fire_officer_1-q-004",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "item_id": "fire_officer_1-q-004",
+     "domain_id": "fire_officer_1-dom-04",
+     "objective_id": "fo1-obj-4.2",
+     "stem": "When a firefighter approaches a Fire Officer I reporting serious workplace harassment by another crew member, what is the officer's mandatory obligation?",
+     "options": [
+      "Tell the firefighter to toughen up and handle it privately",
+      "Take the complaint seriously immediately, stop any ongoing misconduct, document objectively, maintain confidentiality to the extent permitted, and escalate immediately per agency HR/EEO policy",
+      "Wait 30 days to see if it stops",
+      "Discuss the complaint casually at the kitchen table"
+     ],
+     "correct_index": 1,
+     "rationale": "Company officers have an immediate legal and ethical duty to act on and report harassment allegations without retaliation.",
+     "difficulty": 3,
+     "bloom_level": "apply",
+     "edition_pin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 Ch. 9",
+     "citation_id": "fo1-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-q-005",
+    "sourceId": "fire_officer_1-q-005",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "item_id": "fire_officer_1-q-005",
+     "domain_id": "fire_officer_1-dom-01",
+     "objective_id": "fo1-obj-1.1",
+     "stem": "What does the fireground tactical priority acronym RECEO-VS stand for?",
+     "options": [
+      "Rescue, Exposures, Confinement, Extinguishment, Overhaul — Ventilation & Salvage",
+      "Response, Entry, Command, Egress, Operations — Vehicles & Supply",
+      "Recon, Evacuate, Cool, Enter, Order — Verify & Stage",
+      "Risk, Evaluate, Control, Exit, Organize — Vent & Support"
+     ],
+     "correct_index": 0,
+     "rationale": "RECEO-VS structures tactical priorities (Rescue, Exposures, Confinement, Extinguishment, Overhaul, with Ventilation and Salvage performed continuously as needed).",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 Ch. 9",
+     "citation_id": "fo1-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-q-006",
+    "sourceId": "fire_officer_1-q-006",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "item_id": "fire_officer_1-q-006",
+     "domain_id": "fire_officer_1-dom-02",
+     "objective_id": "fo1-obj-2.2",
+     "stem": "Which three Command modes are available to the first-arriving company officer on an emergency scene?",
+     "options": [
+      "Alpha, Bravo, Charlie",
+      "Nothing Showing (Investigative), Fast Attack (brief mobile tactical leadership), and Command (stationary exterior formal command)",
+      "Defensive, Offensive, Neutral",
+      "Local, State, Federal"
+     ],
+     "correct_index": 1,
+     "rationale": "First-arriving officers choose Investigative, Fast Attack (briefly when immediate action stabilizes life safety), or formal stationary Command (for complex/escalating incidents).",
+     "difficulty": 3,
+     "bloom_level": "understand",
+     "edition_pin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 Ch. 9",
+     "citation_id": "fo1-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-q-007",
+    "sourceId": "fire_officer_1-q-007",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "item_id": "fire_officer_1-q-007",
+     "domain_id": "fire_officer_1-dom-03",
+     "objective_id": "fo1-obj-3.1",
+     "stem": "What is the difference between a Policy and a Standard Operating Procedure (SOP)?",
+     "options": [
+      "Policies are optional suggestions",
+      "A Policy is a broad guide to organizational decision-making/intent; an SOP provides specific step-by-step operational instructions for carrying out tasks",
+      "SOPs only apply to chiefs",
+      "They are legally forbidden to coexist"
+     ],
+     "correct_index": 1,
+     "rationale": "Policies establish organizational intent/principles; SOPs/SOGs define operational execution steps.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 Ch. 9",
+     "citation_id": "fo1-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-q-008",
+    "sourceId": "fire_officer_1-q-008",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "item_id": "fire_officer_1-q-008",
+     "domain_id": "fire_officer_1-dom-04",
+     "objective_id": "fo1-obj-4.2",
+     "stem": "Which budget category covers recurring annual costs such as firefighter salaries, fuel, station utilities, and consumable medical supplies?",
+     "options": [
+      "Capital budget",
+      "Operating budget",
+      "Bond referendum reserve",
+      "Grant escrow"
+     ],
+     "correct_index": 1,
+     "rationale": "Operating budgets fund recurring day-to-day personnel, supplies, and maintenance expenses; capital budgets fund major long-term assets like fire apparatus or stations.",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 Ch. 9",
+     "citation_id": "fo1-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-q-009",
+    "sourceId": "fire_officer_1-q-009",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "item_id": "fire_officer_1-q-009",
+     "domain_id": "fire_officer_1-dom-01",
+     "objective_id": "fo1-obj-1.1",
+     "stem": "What is the primary goal of a company officer's investigation of a station injury or fireground near-miss?",
+     "options": [
+      "Find someone to punish rapidly",
+      "Identify underlying systemic root causes (training, equipment, procedure, human factors) to prevent recurrence",
+      "Hide the event from senior leadership",
+      "Blame the newest probationer"
+     ],
+     "correct_index": 1,
+     "rationale": "Root-cause safety investigations target systemic hazard prevention rather than punitive blame.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 Ch. 9",
+     "citation_id": "fo1-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-q-010",
+    "sourceId": "fire_officer_1-q-010",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "item_id": "fire_officer_1-q-010",
+     "domain_id": "fire_officer_1-dom-02",
+     "objective_id": "fo1-obj-2.2",
+     "stem": "Which behavioral health indicator in a crew member after a traumatic pediatric call warrants proactive, supportive officer intervention?",
+     "options": [
+      "Normal fatigue the same evening",
+      "Persistent withdrawal, irritability, sleep disruption, substance misuse, or sudden performance decline over subsequent shifts",
+      "Requesting a routine equipment check",
+      "Taking scheduled vacation"
+     ],
+     "correct_index": 1,
+     "rationale": "Recognizing early behavioral-health stress reactions and connecting members to confidential peer support or EAP saves careers and lives.",
+     "difficulty": 3,
+     "bloom_level": "apply",
+     "edition_pin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 Ch. 9",
+     "citation_id": "fo1-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-q-011",
+    "sourceId": "fire_officer_1-q-011",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "item_id": "fire_officer_1-q-011",
+     "domain_id": "fire_officer_1-dom-03",
+     "objective_id": "fo1-obj-3.1",
+     "stem": "In NIMS-ICS, which geographical term designates a specific area of responsibility such as 'Floor 2' or 'Side C'?",
+     "options": [
+      "Group",
+      "Division",
+      "Branch",
+      "Strike Team"
+     ],
+     "correct_index": 1,
+     "rationale": "Divisions divide an incident geographically (e.g., Division 2, Division C); Groups divide functionally (e.g., Search Group, Ventilation Group).",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 Ch. 9",
+     "citation_id": "fo1-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-q-012",
+    "sourceId": "fire_officer_1-q-012",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "item_id": "fire_officer_1-q-012",
+     "domain_id": "fire_officer_1-dom-04",
+     "objective_id": "fo1-obj-4.2",
+     "stem": "In NIMS-ICS, which term designates a functional assignment such as 'Ventilation' or 'Water Supply' working across geographic areas?",
+     "options": [
+      "Division",
+      "Group",
+      "Staging",
+      "Sector"
+     ],
+     "correct_index": 1,
+     "rationale": "Groups perform specific functional assignments regardless of geographic boundaries.",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 Ch. 9",
+     "citation_id": "fo1-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-q-013",
+    "sourceId": "fire_officer_1-q-013",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "item_id": "fire_officer_1-q-013",
+     "domain_id": "fire_officer_1-dom-01",
+     "objective_id": "fo1-obj-1.1",
+     "stem": "Which benchmark requires an immediate Personnel Accountability Report (PAR) on the fireground?",
+     "options": [
+      "Every 2 minutes during routine salvage",
+      "Upon any sudden hazardous event, Mayday, strategy change (offensive to defensive), evacuation order, or major elapsed-time benchmark",
+      "Only after returning to the firehouse",
+      "Never on residential fires"
+     ],
+     "correct_index": 1,
+     "rationale": "PARs verify crew safety at critical operational transitions and emergencies.",
+     "difficulty": 2,
+     "bloom_level": "apply",
+     "edition_pin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 Ch. 9",
+     "citation_id": "fo1-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-q-014",
+    "sourceId": "fire_officer_1-q-014",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "item_id": "fire_officer_1-q-014",
+     "domain_id": "fire_officer_1-dom-02",
+     "objective_id": "fo1-obj-2.2",
+     "stem": "What is the purpose of an 'Incident Action Plan' (IAP) at a company-level emergency?",
+     "options": [
+      "A 40-page printed manual required on every rubbish fire",
+      "A clear mental or written plan defining strategic goals, tactical objectives, crew assignments, safety measures, and communication channels for the operational period",
+      "A list of apparatus serial numbers",
+      "A post-fire press release"
+     ],
+     "correct_index": 1,
+     "rationale": "On initial single-alarm incidents, the IAP is concise and often tracked on a tactical command worksheet/whiteboard.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 Ch. 9",
+     "citation_id": "fo1-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-q-015",
+    "sourceId": "fire_officer_1-q-015",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "item_id": "fire_officer_1-q-015",
+     "domain_id": "fire_officer_1-dom-03",
+     "objective_id": "fo1-obj-3.1",
+     "stem": "How should a Fire Officer I handle a citizen complaint alleging a firefighter was rude during a medical call?",
+     "options": [
+      "Hang up or tell the citizen firefighters are too busy",
+      "Listen calmly, gather objective facts (date, time, address, nature of concern), thank the citizen for reporting, avoid making promises outside authority, and route/document per agency policy",
+      "Reveal another patient's medical details to justify the crew",
+      "Promise to fire the crew member immediately"
+     ],
+     "correct_index": 1,
+     "rationale": "Professional complaint resolution builds public trust while respecting due process and privacy laws.",
+     "difficulty": 2,
+     "bloom_level": "apply",
+     "edition_pin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 Ch. 9",
+     "citation_id": "fo1-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-q-016",
+    "sourceId": "fire_officer_1-q-016",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "item_id": "fire_officer_1-q-016",
+     "domain_id": "fire_officer_1-dom-04",
+     "objective_id": "fo1-obj-4.2",
+     "stem": "What is the Fire Officer I's role regarding initial fire origin and cause determination on a structure fire?",
+     "options": [
+      "Conduct full criminal forensic interrogation alone",
+      "Make initial observations of arrival conditions/entry status, protect the suspected area of origin from unnecessary disturbance, preserve evidence, and request a qualified fire investigator when suspicious, fatal, or high-loss indicators exist",
+      "Clear all debris immediately before photos are taken",
+      "Issue arson warrants personally"
+     ],
+     "correct_index": 1,
+     "rationale": "Company officers secure scenes, note initial observations, and summon certified fire investigators whenever criteria are met.",
+     "difficulty": 3,
+     "bloom_level": "understand",
+     "edition_pin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 Ch. 9",
+     "citation_id": "fo1-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-q-017",
+    "sourceId": "fire_officer_1-q-017",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "item_id": "fire_officer_1-q-017",
+     "domain_id": "fire_officer_1-dom-01",
+     "objective_id": "fo1-obj-1.1",
+     "stem": "Why does delegation strengthen a fire company when applied properly?",
+     "options": [
+      "It lets the officer escape all accountability",
+      "It develops subordinate skills and frees the officer to maintain strategic oversight—while the officer retains ultimate accountability for the outcome",
+      "It eliminates the need for SOPs",
+      "It removes span-of-control limits"
+     ],
+     "correct_index": 1,
+     "rationale": "Officers delegate tasks and authority to build crew capability, but final accountability always remains with the officer.",
+     "difficulty": 3,
+     "bloom_level": "understand",
+     "edition_pin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 Ch. 9",
+     "citation_id": "fo1-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-q-018",
+    "sourceId": "fire_officer_1-q-018",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "item_id": "fire_officer_1-q-018",
+     "domain_id": "fire_officer_1-dom-02",
+     "objective_id": "fo1-obj-2.2",
+     "stem": "During a working structure fire, an interior crew transmits 'Mayday, Mayday, Mayday!' What is the Incident Commander's immediate radio priority?",
+     "options": [
+      "Tell the crew to switch channels later",
+      "Clear the radio channel immediately ('Emergency Traffic — all units hold traffic'), acknowledge the Mayday, obtain LIP/LUNAR details, deploy the Rapid Intervention Team (RIT), and move non-Mayday firefighting traffic to an alternate tactical channel as needed",
+      "Order everyone to abandon all hoselines immediately",
+      "Ask the crew to wait until the PAR finishes"
+     ],
+     "correct_index": 1,
+     "rationale": "Immediate radio clearance, structured Mayday info capture, RIT deployment, and maintaining fire control protect the downed firefighter.",
+     "difficulty": 4,
+     "bloom_level": "apply",
+     "edition_pin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 Ch. 9",
+     "citation_id": "fo1-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-q-019",
+    "sourceId": "fire_officer_1-q-019",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "item_id": "fire_officer_1-q-019",
+     "domain_id": "fire_officer_1-dom-03",
+     "objective_id": "fo1-obj-3.1",
+     "stem": "Which NFPA standard consolidated legacy NFPA 1021 Fire Officer professional qualifications into Chapter 9 (Fire Officer I)?",
+     "options": [
+      "NFPA 1010",
+      "NFPA 1020 (2025)",
+      "NFPA 1030",
+      "NFPA 470"
+     ],
+     "correct_index": 1,
+     "rationale": "NFPA 1020 (2025) consolidated Instructor, Fire Officer, and EMS Officer JPRs, placing Fire Officer I in Chapter 9 [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 Ch. 9",
+     "citation_id": "fo1-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-q-020",
+    "sourceId": "fire_officer_1-q-020",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "item_id": "fire_officer_1-q-020",
+     "domain_id": "fire_officer_1-dom-04",
+     "objective_id": "fo1-obj-4.2",
+     "stem": "What is the purpose of conducting company-level pre-incident planning surveys of target hazards in the first-due district?",
+     "options": [
+      "Issue surprise criminal fines",
+      "Familiarize crews ahead of time with construction hazards, truss roofs, FDC/hydrant locations, occupancy risks, and egress layouts before an emergency occurs",
+      "Sell fire extinguishers to business owners",
+      "Replace formal Fire Inspector code enforcement"
+     ],
+     "correct_index": 1,
+     "rationale": "Pre-incident plans build life-saving operational familiarity without substituting for formal fire prevention code inspections.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 Ch. 9",
+     "citation_id": "fo1-cit-04",
+     "quarantined": false
+    }
+   }
+  ],
+  "checks": [
+   {
+    "registryId": "orig:FO1-CHK-01",
+    "sourceId": "FO1-CHK-01",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/interactive_checks.json",
+    "item": {
+     "id": "FO1-CHK-01",
+     "type": "multi_select",
+     "prompt": "Which organizational principles directly prevent conflicting tactical orders and supervisor overload on the fireground?",
+     "options": [
+      "Unity of command",
+      "Span of control (3–7)",
+      "Freelancing",
+      "Ignoring radio read-backs"
+     ],
+     "correct": [
+      "Unity of command",
+      "Span of control (3–7)"
+     ],
+     "rationale": "Unity of command ensures each member reports to one supervisor, and span of control keeps subordinate counts manageable (IFSTA 7th; NFPA 1020 Ch. 9)."
+    }
+   },
+   {
+    "registryId": "orig:FO1-CHK-02",
+    "sourceId": "FO1-CHK-02",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/interactive_checks.json",
+    "item": {
+     "id": "FO1-CHK-02",
+     "type": "single_select",
+     "prompt": "A crew is operating near a sagging lightweight truss roof when collapse indicators appear. Which leadership style is immediately required?",
+     "options": [
+      "Autocratic (commanding)",
+      "Democratic",
+      "Laissez-faire",
+      "Avoiding"
+     ],
+     "correct": "Autocratic (commanding)",
+     "rationale": "Acute life-safety hazards require immediate directive commanding authority for rapid evacuation."
+    }
+   },
+   {
+    "registryId": "orig:FO1-CHK-03",
+    "sourceId": "FO1-CHK-03",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/interactive_checks.json",
+    "item": {
+     "id": "FO1-CHK-03",
+     "type": "single_select",
+     "prompt": "Which evaluation error occurs when a supervisor lets one outstanding incident inflate every unrelated rating category?",
+     "options": [
+      "Halo effect",
+      "Horns effect",
+      "Recency error",
+      "Central tendency"
+     ],
+     "correct": "Halo effect",
+     "rationale": "Halo effect over-weights one strong positive trait across unrelated criteria."
+    }
+   },
+   {
+    "registryId": "orig:FO1-CHK-04",
+    "sourceId": "FO1-CHK-04",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/interactive_checks.json",
+    "item": {
+     "id": "FO1-CHK-04",
+     "type": "single_select",
+     "prompt": "What is the correct action when a Fire Officer I discovers a complex engineered sprinkler-system defect outside company-level inspection scope?",
+     "options": [
+      "Document objectively and refer to certified Fire Inspector / Fire Marshal",
+      "Approve the building verbally",
+      "Redesign the system on site",
+      "Ignore until next year"
+     ],
+     "correct": "Document objectively and refer to certified Fire Inspector / Fire Marshal",
+     "rationale": "Company officers operate within assigned scope and escalate complex technical issues to qualified prevention authorities."
+    }
+   },
+   {
+    "registryId": "orig:FO1-CHK-05",
+    "sourceId": "FO1-CHK-05",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/interactive_checks.json",
+    "item": {
+     "id": "FO1-CHK-05",
+     "type": "single_select",
+     "prompt": "Which element is essential during a face-to-face command transfer briefing to an arriving chief officer?",
+     "options": [
+      "Current conditions, unit assignments by Side A–D, hazards, water supply, and radio confirmation",
+      "Crew seniority list only",
+      "Station grocery budget",
+      "Unverified rumors from bystanders"
+     ],
+     "correct": "Current conditions, unit assignments by Side A–D, hazards, water supply, and radio confirmation",
+     "rationale": "Complete, structured briefings preserve continuity of command, accountability, and firefighter safety."
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-kc-01",
+    "sourceId": "fire_officer_1-kc-01",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "check_id": "fire_officer_1-kc-01",
+     "lesson_id": "fire_officer_1-les-01",
+     "domain_id": "fire_officer_1-dom-01",
+     "format": "single_select",
+     "prompt": "What is the optimal NIMS-ICS span of control for a company officer or Incident Commander?",
+     "options": [
+      "1 to 2 personnel",
+      "3 to 7 personnel, with 5 optimal",
+      "10 to 15 personnel",
+      "Unlimited with radio channels"
+     ],
+     "correct_index": 1,
+     "rationale": "Effective span of control ranges from 3 to 7 subordinates, with 5 considered optimal.",
+     "difficulty": 1,
+     "citation_id": "fo1-cit-01"
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-kc-02",
+    "sourceId": "fire_officer_1-kc-02",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "check_id": "fire_officer_1-kc-02",
+     "lesson_id": "fire_officer_1-les-01",
+     "domain_id": "fire_officer_1-dom-02",
+     "format": "applied_field",
+     "prompt": "A firefighter repeatedly arrives 10 minutes late for shift check-in despite an informal reminder last week. What is the appropriate next Fire Officer I supervisory step?",
+     "options": [
+      "Mock the firefighter in front of the shift",
+      "Hold a private corrective counseling session documenting expectations, policy basis, and follow-up timeline per progressive discipline",
+      "Ignore the behavior to keep station harmony",
+      "Suspend the firefighter for 30 days without agency HR authority"
+     ],
+     "correct_index": 1,
+     "rationale": "Progressive discipline addresses misconduct privately, objectively, and proportionately within Fire Officer I authority.",
+     "difficulty": 2,
+     "citation_id": "fo1-cit-02"
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-kc-03",
+    "sourceId": "fire_officer_1-kc-03",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "check_id": "fire_officer_1-kc-03",
+     "lesson_id": "fire_officer_1-les-01",
+     "domain_id": "fire_officer_1-dom-03",
+     "format": "side_orientation",
+     "prompt": "Approaching a two-story home facing Side A (Front) showing light smoke from the front attic, your 360-degree size-up discovers a walk-out basement fully involved in flame at the rear. Which side did you discover the basement fire on?",
+     "options": [
+      "Side A (Front)",
+      "Side B (Left)",
+      "Side C (Back)",
+      "Side D (Right)"
+     ],
+     "correct_index": 2,
+     "rationale": "A full 360 size-up checks Side C (Back), frequently revealing walk-out basements invisible from Side A.",
+     "difficulty": 1,
+     "citation_id": "fo1-cit-03"
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-kc-04",
+    "sourceId": "fire_officer_1-kc-04",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "check_id": "fire_officer_1-kc-04",
+     "lesson_id": "fire_officer_1-les-01",
+     "domain_id": "fire_officer_1-dom-04",
+     "format": "sequence_priority",
+     "prompt": "Under the fire-service Risk Management Profile, what is the correct strategic decision for a fully collapsed, vacant derelict barn with no exposures and confirmed zero occupants?",
+     "options": [
+      "Commit an interior attack crew aggressively",
+      "Do NOT risk firefighter lives at all—operate defensively from safe exterior positions protecting any exposures",
+      "Send two firefighters inside to search without a hoseline",
+      "Vent the collapsing roof vertically"
+     ],
+     "correct_index": 1,
+     "rationale": "We will not risk our lives at all for lives or property already lost.",
+     "difficulty": 2,
+     "citation_id": "fo1-cit-04"
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-kc-05",
+    "sourceId": "fire_officer_1-kc-05",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "check_id": "fire_officer_1-kc-05",
+     "lesson_id": "fire_officer_1-les-01",
+     "domain_id": "fire_officer_1-dom-01",
+     "format": "boundary_check",
+     "prompt": "During an offensive-to-defensive transition on a commercial fire, what MUST be confirmed before opening high-volume exterior master streams into the building?",
+     "options": [
+      "That media are filming",
+      "Evacuation tones sounded and 100% Personnel Accountability Report (PAR) verified confirming all interior crews are safely out",
+      "That overhaul tools are staged",
+      "Only that the roof looks soft"
+     ],
+     "correct_index": 1,
+     "rationale": "Flowing heavy exterior streams while interior crews are still exiting risks steam scalds, collapse push, and fatal entrapment.",
+     "difficulty": 3,
+     "citation_id": "fo1-cit-01"
+    }
+   }
+  ],
+  "flashcards": [
+   {
+    "registryId": "orig:FO1-FC-01",
+    "sourceId": "FO1-FC-01",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-01",
+     "front": "NFPA 1020 (2025)",
+     "back": "Consolidated standard covering Instructor (1041), Fire Officer (1021, Ch. 9–12), and EMS Officer JPRs.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-02",
+    "sourceId": "FO1-FC-02",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-02",
+     "front": "IFSTA Company Officer 7th Ed.",
+     "back": "Primary 2025 FO-I/II textbook (Item #36973, ISBN 9780879397760, 566 pp., 39 Skill Sheets).",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-03",
+    "sourceId": "FO1-FC-03",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-03",
+     "front": "FO-I Supervision Level",
+     "back": "Supervisory (first-line company officer), distinct from FO-II managing and FO-III administrative.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-04",
+    "sourceId": "FO1-FC-04",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-04",
+     "front": "NFPA 1020 §9.2 Prerequisite",
+     "back": "Requires Firefighter II qualifications per NFPA 1010 (plus Instructor I per local adoption).",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-05",
+    "sourceId": "FO1-FC-05",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-05",
+     "front": "Chain of Command",
+     "back": "Formal vertical pathway of authority and communication from chief executive to firefighter.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-06",
+    "sourceId": "FO1-FC-06",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-06",
+     "front": "Unity of Command",
+     "back": "Each responder reports to exactly one supervisor during an operational period.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-07",
+    "sourceId": "FO1-FC-07",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-07",
+     "front": "Span of Control",
+     "back": "Manageable ratio of 3–7 subordinates per supervisor (5 optimal during emergencies).",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-08",
+    "sourceId": "FO1-FC-08",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-08",
+     "front": "Division of Labor",
+     "back": "Splitting large goals into clear, non-overlapping crew assignments.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-09",
+    "sourceId": "FO1-FC-09",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-09",
+     "front": "Line Personnel",
+     "back": "Personnel delivering direct emergency response (suppression, rescue, EMS).",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-10",
+    "sourceId": "FO1-FC-10",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-10",
+     "front": "Staff Personnel",
+     "back": "Support roles providing training, logistics, prevention, and administration.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-11",
+    "sourceId": "FO1-FC-11",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-11",
+     "front": "Position Authority",
+     "back": "Formal power granted by rank, statute, and department policy.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-12",
+    "sourceId": "FO1-FC-12",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-12",
+     "front": "Expert Authority",
+     "back": "Influence earned through verified tactical competence and knowledge.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-13",
+    "sourceId": "FO1-FC-13",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-13",
+     "front": "Referent Authority",
+     "back": "Trust earned through integrity, fairness, and respected personal conduct.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-14",
+    "sourceId": "FO1-FC-14",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-14",
+     "front": "Commanding Mode",
+     "back": "Directive authority for acute danger, collapse warnings, or Mayday evacuations.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-15",
+    "sourceId": "FO1-FC-15",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-15",
+     "front": "Leading Mode",
+     "back": "Influence that builds commitment, trust, curiosity, and readiness daily.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-16",
+    "sourceId": "FO1-FC-16",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-16",
+     "front": "Autocratic Style",
+     "back": "Fast, directive decision-making essential in life-safety emergencies.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-17",
+    "sourceId": "FO1-FC-17",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-17",
+     "front": "Democratic Style",
+     "back": "Participative style inviting crew input when time allows.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-18",
+    "sourceId": "FO1-FC-18",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-18",
+     "front": "Laissez-Faire Style",
+     "back": "Delegation reserved strictly for competent, trusted personnel in low-risk tasks.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-19",
+    "sourceId": "FO1-FC-19",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-19",
+     "front": "Six-Step Decision Model",
+     "back": "Identify problem, gather facts, generate options, weigh impact, execute, evaluate.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-20",
+    "sourceId": "FO1-FC-20",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-20",
+     "front": "Private Correction Rule",
+     "back": "Correct observable behavior privately; recognize earned success publicly.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-21",
+    "sourceId": "FO1-FC-21",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-21",
+     "front": "Collaborating Conflict Mode",
+     "back": "Addresses underlying interests of both parties for durable solutions.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-22",
+    "sourceId": "FO1-FC-22",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-22",
+     "front": "Forcing Conflict Mode",
+     "back": "Non-negotiable enforcement reserved for safety mandates and legal policy.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-23",
+    "sourceId": "FO1-FC-23",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-23",
+     "front": "Progressive Discipline Goal",
+     "back": "Correct behavior and preserve readiness—not punish emotionally.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-24",
+    "sourceId": "FO1-FC-24",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-24",
+     "front": "Oral Reprimand",
+     "back": "Formal verbal warning noting date, rule cited, expectation, and follow-up.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-25",
+    "sourceId": "FO1-FC-25",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-25",
+     "front": "Written Reprimand",
+     "back": "Formal personnel-file record detailing incident, policy, remediation, and next step.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-26",
+    "sourceId": "FO1-FC-26",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-26",
+     "front": "Discipline Documentation Formula",
+     "back": "Objective record: what, when, where, who, and policy cited.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-27",
+    "sourceId": "FO1-FC-27",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-27",
+     "front": "Halo Effect",
+     "back": "One strong positive trait inflating unrelated evaluation categories.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-28",
+    "sourceId": "FO1-FC-28",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-28",
+     "front": "Horns Effect",
+     "back": "One negative flaw dragging down all unrelated rating categories.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-29",
+    "sourceId": "FO1-FC-29",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-29",
+     "front": "Recency Error",
+     "back": "Recent weeks overshadowing the full annual evaluation period.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-30",
+    "sourceId": "FO1-FC-30",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-30",
+     "front": "Central Tendency",
+     "back": "Clustering all ratings near average to avoid hard conversations.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-31",
+    "sourceId": "FO1-FC-31",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-31",
+     "front": "No-Surprise Appraisal",
+     "back": "Ongoing coaching and observation notes prevent unexpected annual scores.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-32",
+    "sourceId": "FO1-FC-32",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-32",
+     "front": "Order-Model Read-Back",
+     "back": "Receiver repeats critical radio instructions to verify exact understanding.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-33",
+    "sourceId": "FO1-FC-33",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-33",
+     "front": "Public Record Test",
+     "back": "Write every report and email assuming legal discovery or public review.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-34",
+    "sourceId": "FO1-FC-34",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-34",
+     "front": "SOP vs. SOG",
+     "back": "SOP = mandatory step-by-step rule; SOG = flexible framework allowing judgment.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-35",
+    "sourceId": "FO1-FC-35",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-35",
+     "front": "Budget Justification",
+     "back": "Objective operational need, cost, service life, and safety impact.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-36",
+    "sourceId": "FO1-FC-36",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-36",
+     "front": "Risk Management Rule 1",
+     "back": "Risk lives a lot (calculated) strictly to save savable lives.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-37",
+    "sourceId": "FO1-FC-37",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-37",
+     "front": "Risk Management Rule 2",
+     "back": "Risk lives a little (calculated) to save savable property.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-38",
+    "sourceId": "FO1-FC-38",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-38",
+     "front": "Risk Management Rule 3",
+     "back": "Risk no lives for lives or property already lost.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-39",
+    "sourceId": "FO1-FC-39",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-39",
+     "front": "Clean-Cab Discipline",
+     "back": "Keep soot and contaminated PPE out of crew cabs and living quarters.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-40",
+    "sourceId": "FO1-FC-40",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-40",
+     "front": "Gross Field Decon",
+     "back": "Rinse and brush turnout gear immediately on scene before transport.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-41",
+    "sourceId": "FO1-FC-41",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-41",
+     "front": "Overhaul SCBA Rule",
+     "back": "Maintain respiratory protection until monitoring confirms zero toxic gases.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-42",
+    "sourceId": "FO1-FC-42",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-42",
+     "front": "NFPA 1020 Annex A.9.2",
+     "back": "Explicit focus on physical fitness, mental health, and emotional resilience.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-43",
+    "sourceId": "FO1-FC-43",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-43",
+     "front": "Roadway Blocking",
+     "back": "Defensive apparatus positioning, high-vis vests, and glare control.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-44",
+    "sourceId": "FO1-FC-44",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-44",
+     "front": "Systemic Safety Review",
+     "back": "Focus near-miss reviews on system fixes rather than blaming individuals.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-45",
+    "sourceId": "FO1-FC-45",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-45",
+     "front": "Four-Step Training Method",
+     "back": "Preparation, Presentation, Application, Evaluation.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-46",
+    "sourceId": "FO1-FC-46",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-46",
+     "front": "Company Inspection Scope",
+     "back": "Routine hazards only; escalate complex technical defects to certified Fire Inspectors.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-47",
+    "sourceId": "FO1-FC-47",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-47",
+     "front": "CRR Five Es",
+     "back": "Education, Engineering, Enforcement, Economic incentives, Emergency response.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-48",
+    "sourceId": "FO1-FC-48",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-48",
+     "front": "Side A–D Convention",
+     "back": "Side A = Front/Address, Side B = Left, Side C = Back, Side D = Right.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-49",
+    "sourceId": "FO1-FC-49",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-49",
+     "front": "Flow Path & Door Control",
+     "back": "Control openings to starve fire of oxygen and protect uninvolved rooms.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-FC-50",
+    "sourceId": "FO1-FC-50",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/flashcards_50.json",
+    "item": {
+     "id": "FO1-FC-50",
+     "front": "Command Transfer Briefing",
+     "back": "Situation, Side A–D assignments, hazards, water supply, and radio confirmation.",
+     "citation": "IFSTA 7th Ed. / NFPA 1020 (2025) [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-fc-001",
+    "sourceId": "fire_officer_1-fc-001",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "card_id": "fire_officer_1-fc-001",
+     "domain_id": "fire_officer_1-dom-01",
+     "front": "Optimal Span of Control",
+     "back": "3 to 7 subordinates, with 5 optimal under NIMS-ICS.",
+     "field_cue": "Delegate to Divisions/Groups before span breaks.",
+     "difficulty": 1,
+     "citation_id": "fo1-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-fc-002",
+    "sourceId": "fire_officer_1-fc-002",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "card_id": "fire_officer_1-fc-002",
+     "domain_id": "fire_officer_1-dom-02",
+     "front": "Unity of Command",
+     "back": "Every responder reports to exactly ONE direct supervisor.",
+     "field_cue": "Eliminates conflicting orders on the fireground.",
+     "difficulty": 1,
+     "citation_id": "fo1-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-fc-003",
+    "sourceId": "fire_officer_1-fc-003",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "card_id": "fire_officer_1-fc-003",
+     "domain_id": "fire_officer_1-dom-03",
+     "front": "Risk Management Profile",
+     "back": "Risk a lot -> savable lives; Risk a little -> savable property; Risk nothing -> lives/property already lost.",
+     "field_cue": "Re-evaluate continuously as burn time progresses.",
+     "difficulty": 2,
+     "citation_id": "fo1-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-fc-004",
+    "sourceId": "fire_officer_1-fc-004",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "card_id": "fire_officer_1-fc-004",
+     "domain_id": "fire_officer_1-dom-04",
+     "front": "RECEO-VS Priorities",
+     "back": "Rescue, Exposures, Confinement, Extinguishment, Overhaul + Ventilation & Salvage.",
+     "field_cue": "Life safety always leads incident priorities.",
+     "difficulty": 1,
+     "citation_id": "fo1-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-fc-005",
+    "sourceId": "fire_officer_1-fc-005",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "card_id": "fire_officer_1-fc-005",
+     "domain_id": "fire_officer_1-dom-01",
+     "front": "Division vs. Group (NIMS-ICS)",
+     "back": "Division = Geographic (Division 2, Division C); Group = Functional (Search Group, Vent Group).",
+     "field_cue": "Easy memory cue: G = Group = Goal/Function.",
+     "difficulty": 2,
+     "citation_id": "fo1-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-fc-006",
+    "sourceId": "fire_officer_1-fc-006",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "card_id": "fire_officer_1-fc-006",
+     "domain_id": "fire_officer_1-dom-02",
+     "front": "Four-Step Training Method",
+     "back": "Preparation, Presentation, Application, Evaluation.",
+     "field_cue": "Confirm hands-on proficiency in Evaluation.",
+     "difficulty": 2,
+     "citation_id": "fo1-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-fc-007",
+    "sourceId": "fire_officer_1-fc-007",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "card_id": "fire_officer_1-fc-007",
+     "domain_id": "fire_officer_1-dom-03",
+     "front": "Progressive Discipline Stages",
+     "back": "Preventive coaching -> Corrective counseling/written warning -> Formal punitive action (per policy).",
+     "field_cue": "Always conduct corrective counseling in private.",
+     "difficulty": 2,
+     "citation_id": "fo1-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-fc-008",
+    "sourceId": "fire_officer_1-fc-008",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "card_id": "fire_officer_1-fc-008",
+     "domain_id": "fire_officer_1-dom-04",
+     "front": "Policy vs. SOP",
+     "back": "Policy = broad organizational guide/intent; SOP = specific step-by-step operational directions.",
+     "field_cue": "Company officers enforce both consistently.",
+     "difficulty": 1,
+     "citation_id": "fo1-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-fc-009",
+    "sourceId": "fire_officer_1-fc-009",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "card_id": "fire_officer_1-fc-009",
+     "domain_id": "fire_officer_1-dom-01",
+     "front": "Operating vs. Capital Budget",
+     "back": "Operating = recurring salaries/fuel/supplies; Capital = major long-term assets (apparatus/stations).",
+     "field_cue": "Justify requests with objective safety/service data.",
+     "difficulty": 2,
+     "citation_id": "fo1-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-fc-010",
+    "sourceId": "fire_officer_1-fc-010",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "card_id": "fire_officer_1-fc-010",
+     "domain_id": "fire_officer_1-dom-02",
+     "front": "Three Initial Command Modes",
+     "back": "Investigative (Nothing Showing), Fast Attack (brief mobile), Command (stationary formal exterior).",
+     "field_cue": "Upgrade to formal Command early on working fires.",
+     "difficulty": 2,
+     "citation_id": "fo1-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-fc-011",
+    "sourceId": "fire_officer_1-fc-011",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "card_id": "fire_officer_1-fc-011",
+     "domain_id": "fire_officer_1-dom-03",
+     "front": "Mandatory PAR Triggers",
+     "back": "Mayday, strategy shift (offensive->defensive), evacuation tone, sudden collapse/flashover, elapsed time mark.",
+     "field_cue": "Hold exterior master streams until 100% PAR clears.",
+     "difficulty": 2,
+     "citation_id": "fo1-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-fc-012",
+    "sourceId": "fire_officer_1-fc-012",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "card_id": "fire_officer_1-fc-012",
+     "domain_id": "fire_officer_1-dom-04",
+     "front": "Mayday IC Priority",
+     "back": "Clear radio (Emergency Traffic), acknowledge, get LIP/LUNAR, deploy RIT, maintain fire suppression/support.",
+     "field_cue": "Do NOT abandon fire control that keeps the crew alive.",
+     "difficulty": 3,
+     "citation_id": "fo1-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-fc-013",
+    "sourceId": "fire_officer_1-fc-013",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "card_id": "fire_officer_1-fc-013",
+     "domain_id": "fire_officer_1-dom-01",
+     "front": "Delegation Accountability Rule",
+     "back": "You can delegate tasks and authority, but NEVER ultimate accountability.",
+     "field_cue": "Follow up to verify task completion.",
+     "difficulty": 2,
+     "citation_id": "fo1-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-fc-014",
+    "sourceId": "fire_officer_1-fc-014",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "card_id": "fire_officer_1-fc-014",
+     "domain_id": "fire_officer_1-dom-02",
+     "front": "360-Degree Size-Up Rule",
+     "back": "Walk Side A -> B -> C -> D whenever feasible to catch walk-out basements, rear fire, and exposures.",
+     "field_cue": "Report '360 complete' or 'unable to complete' on radio.",
+     "difficulty": 2,
+     "citation_id": "fo1-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-fc-015",
+    "sourceId": "fire_officer_1-fc-015",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "card_id": "fire_officer_1-fc-015",
+     "domain_id": "fire_officer_1-dom-03",
+     "front": "FO-I Standards Basis",
+     "back": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 (2025) Ch. 9 (consolidating legacy NFPA 1021) [UNVERIFIED].",
+     "field_cue": "Strictly distinct from ICC Inspector tracks.",
+     "difficulty": 1,
+     "citation_id": "fo1-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   }
+  ],
+  "scenarios": [
+   {
+    "registryId": "orig:FO1-SC-01",
+    "sourceId": "FO1-SC-01",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/scenarios_10.json",
+    "item": {
+     "id": "FO1-SC-01",
+     "title": "Dual-Order Conflict on Side C",
+     "situation": "Two companies simultaneously try to force entry on Side A and Side C without coordinated radio approval.",
+     "expected_action": "Reinforce unity of command, halt unauthorized Side C entry, maintain door control, and assign single flow-path lead.",
+     "standard_ref": "IFSTA 7th Ch. 2 & 11 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-SC-02",
+    "sourceId": "FO1-SC-02",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/scenarios_10.json",
+    "item": {
+     "id": "FO1-SC-02",
+     "title": "Lightweight Truss Sagging Indicator",
+     "situation": "During offensive attack inside a strip mall, ceiling drywall opens and wood-truss chords show audible creaking and sag.",
+     "expected_action": "Switch immediately to commanding mode, sound evacuation tones, pull all interior crews to Side A/D safe zone, transition to defensive.",
+     "standard_ref": "IFSTA 7th Ch. 3 & 11 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-SC-03",
+    "sourceId": "FO1-SC-03",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/scenarios_10.json",
+    "item": {
+     "id": "FO1-SC-03",
+     "title": "Overhaul SCBA Removal",
+     "situation": "Probationary firefighter removes facepiece during smoky overhaul because visible flames are extinguished.",
+     "expected_action": "Stop work immediately, restore SCBA, verify CO/HCN monitor readings, coach privately post-scene on cancer risk.",
+     "standard_ref": "IFSTA 7th Ch. 7 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-SC-04",
+    "sourceId": "FO1-SC-04",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/scenarios_10.json",
+    "item": {
+     "id": "FO1-SC-04",
+     "title": "Station Conflict Over Chore Rotation",
+     "situation": "Senior and junior firefighters exchange sharp words in the kitchen over missed apparatus-bay cleaning duties.",
+     "expected_action": "De-escalate calmly, meet privately with each member, anchor expectations to published SOP, document agreed reset.",
+     "standard_ref": "IFSTA 7th Ch. 3 & 4 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-SC-05",
+    "sourceId": "FO1-SC-05",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/scenarios_10.json",
+    "item": {
+     "id": "FO1-SC-05",
+     "title": "Complex Sprinkler Defect Discovery",
+     "situation": "During a preincident visit, an officer spots capped sprinkler heads and altered alarm wiring above storage racks.",
+     "expected_action": "Stop outside FO-I scope, document objective photos/notes, and escalate immediately to Fire Marshal / certified Fire Inspector.",
+     "standard_ref": "IFSTA 7th Ch. 10 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-SC-06",
+    "sourceId": "FO1-SC-06",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/scenarios_10.json",
+    "item": {
+     "id": "FO1-SC-06",
+     "title": "Highway Nighttime Blocking",
+     "situation": "Engine responds to a multi-vehicle collision on a dark two-lane arterial with poor visibility.",
+     "expected_action": "Position apparatus at protective blocking angle, mandate high-vis vests, dim forward blinding lights, assign spotter.",
+     "standard_ref": "IFSTA 7th Ch. 7 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-SC-07",
+    "sourceId": "FO1-SC-07",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/scenarios_10.json",
+    "item": {
+     "id": "FO1-SC-07",
+     "title": "Post-Call Emotional Withdrawal",
+     "situation": "After a pediatric fatal incident, an experienced firefighter becomes uncharacteristically irritable and skips shift meals.",
+     "expected_action": "Conduct private empathetic check-in without stigma and connect member early with peer support or EAP resources.",
+     "standard_ref": "NFPA 1020 Annex A.9.2 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-SC-08",
+    "sourceId": "FO1-SC-08",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/scenarios_10.json",
+    "item": {
+     "id": "FO1-SC-08",
+     "title": "First-Arriving Command Transfer",
+     "situation": "Battalion Chief arrives 8 minutes into a two-story residential fire on Side A.",
+     "expected_action": "Deliver concise face-to-face briefing: conditions, Side A–D assignments, hazards, water supply, and radio confirmation.",
+     "standard_ref": "IFSTA 7th Ch. 11 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-SC-09",
+    "sourceId": "FO1-SC-09",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/scenarios_10.json",
+    "item": {
+     "id": "FO1-SC-09",
+     "title": "Annual Evaluation Dispute",
+     "situation": "A firefighter disputes a low teamwork score citing no prior coaching all year.",
+     "expected_action": "Acknowledge missing mid-year feedback transparently, verify objective observation logs, establish written 90-day coaching plan.",
+     "standard_ref": "IFSTA 7th Ch. 4 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "orig:FO1-SC-10",
+    "sourceId": "FO1-SC-10",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fo1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fo1/original/scenarios_10.json",
+    "item": {
+     "id": "FO1-SC-10",
+     "title": "Origin Evidence Preservation",
+     "situation": "During interior overhaul, crew notices two separate disconnected burn patterns near locked storage on Side B.",
+     "expected_action": "Halt destructive overhaul immediately, secure Side B zone, document factual observations, request Fire Investigation.",
+     "standard_ref": "IFSTA 7th Ch. 11 [PRIMARY-READ]"
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-sc-01",
+    "sourceId": "fire_officer_1-sc-01",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "scenario_id": "fire_officer_1-sc-01",
+     "domain_id": "fire_officer_1-dom-01",
+     "title": "Walk-Out Basement Discovery During 360 Size-Up",
+     "setting": "Two-story wood-frame residence on sloped lot, Engine 2 first on scene",
+     "side_layout": {
+      "side_a_front": "Light gray smoke pushing from first-floor front door; appears 2 stories",
+      "side_b_left": "Narrow sloped side yard",
+      "side_c_back": "Walk-out basement level fully involved in heavy fire venting beneath first-floor wood deck",
+      "side_d_right": "Exposed neighbor's garage 12 feet away"
+     },
+     "situation_brief": "From Side A (Front), the fire appears minor on Floor 1. Completing your 360-degree walk-around to Side C (Back), you discover a fully involved walk-out basement burning beneath the floor joists right under where Engine 2's crew is about to enter on Side A.",
+     "decision_prompt": "What immediate Command adjustment must Fire Officer I broadcast?",
+     "options": [
+      "Let the Side A crew crawl across the weakened first floor without mention",
+      "Halt interior Floor 1 entry immediately via radio, announce the Side C walk-out basement fire condition, direct initial suppression/transitional cooling from Side C into the basement seat of fire, and check Side D exposure",
+      "Skip reporting Side C because it looks like a small porch fire",
+      "Assign the driver to enter solo through Side B"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Advancing crews over an unrecognized basement fire on lightweight floor joists is a leading cause of firefighter floor-collapse fatalities.",
+     "debrief_rationale": "Completing the 360 size-up uncovered the true basement fire location, preventing floor-collapse entrapment and redirecting water straight to the seat of the fire.",
+     "difficulty": 4,
+     "citation_id": "fo1-cit-01"
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-sc-02",
+    "sourceId": "fire_officer_1-sc-02",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "scenario_id": "fire_officer_1-sc-02",
+     "domain_id": "fire_officer_1-dom-02",
+     "title": "Offensive-to-Defensive Transition on Bowstring-Truss Commercial Fire",
+     "setting": "Vacant single-story brick auto showroom with bowstring wood-truss roof, 18 minutes into attack",
+     "side_layout": {
+      "side_a_front": "Large glass showroom facade, Command Post across street",
+      "side_b_left": "Interior attack crew advancing 1-3/4 in line",
+      "side_c_back": "Heavy fire breaking through rear roof ridge",
+      "side_d_right": "Parapet wall cracking visibly"
+     },
+     "situation_brief": "Fire breaks through the bowstring-truss roof on Side C, and Safety reports cracking on the Side D brick parapet wall. Two interior crews are still inside near Side B. An exterior tower ladder is ready to flow 1,000 GPM.",
+     "decision_prompt": "Execute the proper Fire Officer I Command sequence.",
+     "options": [
+      "Open the 1,000 GPM tower stream immediately to help the interior crews",
+      "Declare Emergency Traffic transitioning to Defensive Strategy, sound evacuation tones, withdraw all interior crews outside the collapse zone, obtain 100% verified PAR, and ONLY THEN open exterior master streams",
+      "Wait 10 more minutes to see if the parapet stabilizes",
+      "Send a third crew inside to check the roof truss"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Bowstring trusses and cracked masonry parapets fail abruptly without warning; flowing exterior master streams onto exiting crews can be fatal.",
+     "debrief_rationale": "Risk management (zero savable life inside vacant building), disciplined withdrawal, and 100% PAR verification before exterior master-stream flow save lives.",
+     "difficulty": 5,
+     "citation_id": "fo1-cit-02"
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-sc-03",
+    "sourceId": "fire_officer_1-sc-03",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "scenario_id": "fire_officer_1-sc-03",
+     "domain_id": "fire_officer_1-dom-03",
+     "title": "Station Harassment Report During Shift Morning",
+     "setting": "Fire Station 4 dayroom and company officer office",
+     "side_layout": {
+      "side_a_front": "Apparatus bay apron",
+      "side_b_left": "Officer quarters / private office",
+      "side_c_back": "Training classroom",
+      "side_d_right": "Kitchen and dayroom"
+     },
+     "situation_brief": "A probationary firefighter steps into your private office on Side B and reports repeated derogatory remarks and hostile hazing by a senior firefighter in the Side D dayroom.",
+     "decision_prompt": "What is the Fire Officer I's legally and ethically required response?",
+     "options": [
+      "Tell the probationer that station hazing is normal tradition",
+      "Listen respectfully in private, assure protection from retaliation, document objective facts (who, what, when, witnesses), immediately stop ongoing hostile conduct, and notify Battalion Chief/HR per department anti-harassment policy",
+      "Hold a group vote in the Side D dayroom to decide who is right",
+      "Transfer the complainant out of the station as punishment"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Ignoring or retaliating against a harassment report destroys unit cohesion, endangers psychological safety, and creates severe agency legal liability.",
+     "debrief_rationale": "Fire Officer I must act immediately, document factually, prevent retaliation, and escalate strictly through HR/chain-of-command channels.",
+     "difficulty": 3,
+     "citation_id": "fo1-cit-03"
+    }
+   },
+   {
+    "registryId": "s11a:fire_officer_1-sc-04",
+    "sourceId": "fire_officer_1-sc-04",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fo1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+    "item": {
+     "scenario_id": "fire_officer_1-sc-04",
+     "domain_id": "fire_officer_1-dom-04",
+     "title": "Citizen Complaint Over Forced Entry & Salvage",
+     "setting": "Fire Station 4 front lobby (Side A) two hours after an apartment stove fire",
+     "side_layout": {
+      "side_a_front": "Public lobby entry",
+      "side_b_left": "Officer desk",
+      "side_c_back": "Apparatus bay",
+      "side_d_right": "Supply closet"
+     },
+     "situation_brief": "An angry tenant from the apartment below last night's fire enters the Side A lobby shouting that firefighters ruined her sofa with water and demanding cash reimbursement right now.",
+     "decision_prompt": "How should the Fire Officer I handle the interaction?",
+     "options": [
+      "Argue back that fire crews have no responsibility for water damage",
+      "Invite the resident calmly into a quiet area, listen actively without interrupting, express sincere empathy for the property loss, explain the agency's formal risk-management/claims procedure clearly, document the interaction, and notify the Battalion Chief",
+      "Hand her petty cash from the station coffee fund",
+      "Close the door and tell her to call city hall"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Defensive arguments escalate conflict and damage community trust in the fire service.",
+     "debrief_rationale": "Empathetic active listening, accurate factual documentation, and transparent referral to official claims procedures exemplify Fire Officer I public relations.",
+     "difficulty": 3,
+     "citation_id": "fo1-cit-04"
+    }
+   },
+   {
+    "registryId": "supp:FO1-SCEN-01",
+    "sourceId": "FO1-SCEN-01",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fo1",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fo1/realistic_tactical_scenarios_s1x.json",
+    "item": {
+     "scenario_id": "FO1-SCEN-01",
+     "title": "Split-Level Residence Fire — 360 Walk-Out Basement Discovery & Command Transfer",
+     "module_refs": [
+      "fo1-M2"
+     ],
+     "side_layout": {
+      "A": "Street-level front door with light eaves smoke",
+      "B": "Attached garage sloping downhill",
+      "C": "Walk-out basement venting heavy pressurized fire under Side A floor",
+      "D": "Neighboring wood fence"
+     },
+     "critical_checkpoints": [
+      "Deliver structured Side A initial radio report and complete 360-degree walkaround before committing interior attack onto Side A floor.",
+      "Broadcast Side C walk-out basement fire immediately, warn of floor-collapse risk, and redirect attack onto basement fire.",
+      "Delegate divisions/groups or transfer Command cleanly to arriving Battalion Chief before span of control exceeds 5–7."
+     ],
+     "citations": [
+      {
+       "authority": "IFSTA",
+       "document": "Fire and Emergency Services Company Officer",
+       "edition": "7th Ed. (2025)",
+       "section_ref": "Ch. 11, 12 [UNVERIFIED]",
+       "verification_status": "UNVERIFIED"
+      }
+     ]
+    }
+   },
+   {
+    "registryId": "supp:FO1-SCEN-02",
+    "sourceId": "FO1-SCEN-02",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fo1",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fo1/realistic_tactical_scenarios_s1x.json",
+    "item": {
+     "scenario_id": "FO1-SCEN-02",
+     "title": "Apparatus Bay Public Argument & Repeat Tardiness Coaching",
+     "module_refs": [
+      "fo1-M1"
+     ],
+     "side_layout": {
+      "A": "Public-facing bay apron",
+      "B": "Dayroom",
+      "C": "Officer's private office",
+      "D": "Training classroom"
+     },
+     "critical_checkpoints": [
+      "Halt the public apparatus-bay argument immediately and move both members into private office (Side C) away from citizens.",
+      "Address repeat tardiness privately via progressive discipline coaching and factual, policy-aligned documentation.",
+      "Re-establish fair written shift chore expectations and verify follow-through."
+     ],
+     "citations": [
+      {
+       "authority": "IFSTA",
+       "document": "Fire and Emergency Services Company Officer",
+       "edition": "7th Ed. (2025)",
+       "section_ref": "Ch. 4, 5 [UNVERIFIED]",
+       "verification_status": "UNVERIFIED"
+      }
+     ]
+    }
+   },
+   {
+    "registryId": "supp:FO1-SCEN-03",
+    "sourceId": "FO1-SCEN-03",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fo1",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fo1/realistic_tactical_scenarios_s1x.json",
+    "item": {
+     "scenario_id": "FO1-SCEN-03",
+     "title": "Company Drill Night & Non-Punitive Post-Incident Analysis",
+     "module_refs": [
+      "fo1-M3",
+      "fo1-M4"
+     ],
+     "side_layout": {
+      "A": "Training pad",
+      "B": "Apparatus bay",
+      "C": "Classroom",
+      "D": "Equipment storage"
+     },
+     "critical_checkpoints": [
+      "Execute the 4-step training method (Preparation, Presentation, Application, Evaluation) and close immutable attendance/completion records.",
+      "Facilitate a non-punitive Post-Incident Analysis focused on systems and safety rather than personal blame.",
+      "Submit an evidence-backed operating budget justification for worn thermal imaging batteries rather than making unauthorized purchases."
+     ],
+     "citations": [
+      {
+       "authority": "IFSTA",
+       "document": "Fire and Emergency Services Company Officer",
+       "edition": "7th Ed. (2025)",
+       "section_ref": "Ch. 7, 8, 13 [UNVERIFIED]",
+       "verification_status": "UNVERIFIED"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

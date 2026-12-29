@@ -1,0 +1,119 @@
+server 200
+PASS [desktop-1280] J1 hub→index→academy :: home hub 200 + H1 — HTTP 200
+PASS [desktop-1280] J1 hub→index→academy :: academy index reached, 152 lessons, academy sections — url=http://127.0.0.1:3132/academies navLinkVisible=true
+PASS [desktop-1280] J1 hub→index→academy :: no horizontal overflow on index — {"sw":1280,"cw":1280}
+PASS [desktop-1280] J1 hub→index→academy :: academy page /cert/ff1 H1 + Practice + sample door — HTTP 200
+PASS [desktop-1280] J2 lesson face :: lesson FF1-M1-L01 via index link, objectives section present — http://127.0.0.1:3132/academies/FF1-M1-L01
+PASS [desktop-1280] J2 lesson face :: holds labels visible (DEV_ONLY_UNVERIFIED, SME pending) — ne Accountability Body bound — launches DEV_ONLY_UNVERIFIED SME: PENDING SME — NOT GRANTED Not finalized on this device yetBody bound by the website lane (suppl
+PASS [desktop-1280] J2 lesson face :: no horizontal overflow on lesson — {"sw":1280,"cw":1280}
+PASS [desktop-1280] J3 practice draw :: bound practice items seated — 8 items
+PASS [desktop-1280] J3 practice draw :: counts-only summary, no score/percentage — Practice session summary 2 of 8 items answered on this face: 1 matched the bound key, 1 missed, 6 not yet answered (unanswered items are neither correct nor mis
+PASS [desktop-1280] J3 practice draw :: a miss was recorded with registry id (for J7) — orig:FF1-Q02
+PASS [desktop-1280] J3 practice draw :: finalize records attempt + detail 
+PASS [desktop-1280] J3 practice draw :: sample face: hold disclosure (14 served of 15 pack) 
+PASS [desktop-1280] J3 practice draw :: sample answer registers (1 of 14) with feedback — Question map — 1 of 14 answered 
+PASS [desktop-1280] J4 flashcards :: deck seated with counts status — 0 known · 0 still learning · 65 unmarked, of 65 cards
+PASS [desktop-1280] J4 flashcards :: flip shows Back (Show front offered) 
+PASS [desktop-1280] J4 flashcards :: mark known increments known count — 1 known · 0 still learning · 64 unmarked, of 65 cards
+PASS [desktop-1280] J4 flashcards :: mark still-learning increments count — 1 known · 1 still learning · 63 unmarked, of 65 cards
+PASS [desktop-1280] J4 flashcards :: /flashcards signed-out: honest member gate, no deck data — HTTP 200
+PASS [desktop-1280] J5 search :: query returns labeled results — resultLinks=22 harge Pressure (PDP = NP + FL + APP + ELEV). Apply standard friction-loss coefficients (FL = C × (Q/100)^2 × (L/100)). Adjust elevation loss/gain
+PASS [desktop-1280] J5 search :: no horizontal overflow on search — {"sw":1280,"cw":1280}
+PASS [desktop-1280] J6 passport :: passport ledger: 152 lessons, academy progress, holds — HTTP 200
+PASS [desktop-1280] J6 passport :: no horizontal overflow on passport — {"sw":1280,"cw":1280}
+PASS [desktop-1280] J7 remediation loop :: miss journal face loads, honest empty state signed-out — HTTP 200
+PASS [desktop-1280] J7 remediation loop :: remediation lists recorded miss from finalized attempt — orig:FF1-Q02
+PASS [desktop-1280] J7 remediation loop :: focused draw seats, journaled item first, 5 items — Focused practice draw — Firefighter I 80 bound items in this academy's remediation set 5 items in this draw DEV_ONLY_UNVERIFIED · SME 0/152 · scoredSimulationEl
+PASS [desktop-1280] J7 remediation loop :: draw answer → counts-only summary, no score/% — 1 of 5 draw items answered: 0 matched the bound key, 1 missed, 4 not yet answered (unanswered items are neither correct nor missed).
+PASS [desktop-1280] J7 remediation loop :: unknown focus id → honest not-in-catalog face 
+PASS [desktop-1280] J8 objectives :: coverage view: 43+1 stated of 152, academy split — HTTP 200
+PASS [desktop-1280] J8 objectives :: no horizontal overflow on objectives — {"sw":1280,"cw":1280}
+PASS [phone-390] J1 hub→index→academy :: home hub 200 + H1 — HTTP 200
+PASS [phone-390] J1 hub→index→academy :: academy index reached, 152 lessons, academy sections — url=http://127.0.0.1:3132/academies navLinkVisible=true
+PASS [phone-390] J1 hub→index→academy :: no horizontal overflow on index — {"sw":390,"cw":390}
+PASS [phone-390] J1 hub→index→academy :: academy page /cert/ff1 H1 + Practice + sample door — HTTP 200
+PASS [phone-390] J2 lesson face :: lesson FF1-M1-L01 via index link, objectives section present — http://127.0.0.1:3132/academies/FF1-M1-L01
+PASS [phone-390] J2 lesson face :: holds labels visible (DEV_ONLY_UNVERIFIED, SME pending) — ne Accountability Body bound — launches DEV_ONLY_UNVERIFIED SME: PENDING SME — NOT GRANTED Not finalized on this device yetBody bound by the website lane (suppl
+PASS [phone-390] J2 lesson face :: no horizontal overflow on lesson — {"sw":390,"cw":390}
+PASS [phone-390] J3 practice draw :: bound practice items seated — 8 items
+PASS [phone-390] J3 practice draw :: counts-only summary, no score/percentage — Practice session summary 2 of 8 items answered on this face: 1 matched the bound key, 1 missed, 6 not yet answered (unanswered items are neither correct nor mis
+PASS [phone-390] J3 practice draw :: a miss was recorded with registry id (for J7) — orig:FF1-Q02
+PASS [phone-390] J3 practice draw :: finalize records attempt + detail 
+PASS [phone-390] J3 practice draw :: sample face: hold disclosure (14 served of 15 pack) 
+PASS [phone-390] J3 practice draw :: sample answer registers (1 of 14) with feedback — Question map — 1 of 14 answered 
+PASS [phone-390] J4 flashcards :: deck seated with counts status — 0 known · 0 still learning · 65 unmarked, of 65 cards
+PASS [phone-390] J4 flashcards :: flip shows Back (Show front offered) 
+PASS [phone-390] J4 flashcards :: mark known increments known count — 1 known · 0 still learning · 64 unmarked, of 65 cards
+PASS [phone-390] J4 flashcards :: mark still-learning increments count — 1 known · 1 still learning · 63 unmarked, of 65 cards
+PASS [phone-390] J4 flashcards :: /flashcards signed-out: honest member gate, no deck data — HTTP 200
+PASS [phone-390] J5 search :: query returns labeled results — resultLinks=22 harge Pressure (PDP = NP + FL + APP + ELEV). Apply standard friction-loss coefficients (FL = C × (Q/100)^2 × (L/100)). Adjust elevation loss/gain
+PASS [phone-390] J5 search :: no horizontal overflow on search — {"sw":390,"cw":390}
+PASS [phone-390] J6 passport :: passport ledger: 152 lessons, academy progress, holds — HTTP 200
+PASS [phone-390] J6 passport :: no horizontal overflow on passport — {"sw":390,"cw":390}
+PASS [phone-390] J7 remediation loop :: miss journal face loads, honest empty state signed-out — HTTP 200
+PASS [phone-390] J7 remediation loop :: remediation lists recorded miss from finalized attempt — orig:FF1-Q02
+PASS [phone-390] J7 remediation loop :: focused draw seats, journaled item first, 5 items — Focused practice draw — Firefighter I 80 bound items in this academy's remediation set 5 items in this draw DEV_ONLY_UNVERIFIED · SME 0/152 · scoredSimulationEl
+PASS [phone-390] J7 remediation loop :: draw answer → counts-only summary, no score/% — 1 of 5 draw items answered: 0 matched the bound key, 1 missed, 4 not yet answered (unanswered items are neither correct nor missed).
+PASS [phone-390] J7 remediation loop :: unknown focus id → honest not-in-catalog face 
+PASS [phone-390] J8 objectives :: coverage view: 43+1 stated of 152, academy split — HTTP 200
+PASS [phone-390] J8 objectives :: no horizontal overflow on objectives — {"sw":390,"cw":390}
+
+TOTAL 58/58 pass, 0 fail
+DESKTOP console: {
+ "consoleErrs": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Refused to execute script from 'http://127.0.0.1:3132/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+  "Refused to execute script from 'http://127.0.0.1:3132/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+ ],
+ "badResponses": [
+  "404 /brand/header-badge-dark-96.png",
+  "404 /brand/hero-e1.webp",
+  "404 /brand/every-click/card-community-1024.webp",
+  "404 /brand/every-click/card-departments-480.webp",
+  "404 /brand/every-click/card-firefighter-480.webp",
+  "404 /brand/every-click/card-ems-480.webp",
+  "404 /brand/cfi-cover-480.webp",
+  "404 /brand/every-click/card-hub-480.webp",
+  "404 /brand/every-click/card-career-480.webp",
+  "404 /_vercel/insights/script.js",
+  "404 /_vercel/speed-insights/script.js",
+  "404 /store?_rsc=5CB68i4pnAekjehf",
+  "404 /profile/success?_rsc=5CB68i4pnAekjehf",
+  "404 /fire-education?_rsc=5CB68i4pnAekjehf",
+  "404 /brand/track-bands/ff-interior-1600.webp",
+  "404 /brand/ff1-curb-1024.webp",
+  "404 /brand/gen12/g12-03-pass-device-1600.webp",
+  "404 /store/department?_rsc=XW5ZYeOCQnDEGujq",
+  "404 /about?_rsc=XW5ZYeOCQnDEGujq",
+  "404 /fire-education?_rsc=XW5ZYeOCQnDEGujq",
+  "401 /api/miss-journal"
+ ]
+}
+PHONE console: {
+ "consoleErrs": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Refused to execute script from 'http://127.0.0.1:3132/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+  "Refused to execute script from 'http://127.0.0.1:3132/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+ ],
+ "badResponses": [
+  "404 /brand/header-badge-dark-96.png",
+  "404 /brand/hero-e1.webp",
+  "404 /brand/every-click/card-community-480.webp",
+  "404 /brand/every-click/card-firefighter-480.webp",
+  "404 /brand/every-click/card-ems-480.webp",
+  "404 /brand/every-click/card-career-480.webp",
+  "404 /brand/cfi-cover-480.webp",
+  "404 /brand/every-click/card-hub-480.webp",
+  "404 /_vercel/insights/script.js",
+  "404 /_vercel/speed-insights/script.js",
+  "404 /store?_rsc=5CB68i4pnAekjehf",
+  "404 /profile/success?_rsc=5CB68i4pnAekjehf",
+  "404 /fire-education?_rsc=5CB68i4pnAekjehf",
+  "404 /brand/track-bands/ff-interior-640.webp",
+  "404 /brand/ff1-curb-480.webp",
+  "404 /brand/gen12/g12-03-pass-device-640.webp",
+  "401 /api/miss-journal"
+ ]
+}

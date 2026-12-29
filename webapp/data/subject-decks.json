@@ -1,0 +1,108 @@
+{
+ "fi2-administration": {
+  "name": "FI-II Administration",
+  "color": "#B3271E",
+  "cards": [
+   {
+    "d": "FI-II Administration",
+    "q": "The owner of a commercial occupancy refuses to allow the fire code official to enter and inspect the premises. The official's proper course of action is to:",
+    "a": "Seek recourse through the legal remedies available, such as obtaining an inspection warrant",
+    "w": "Inspectors have a right of entry to inspect at reasonable times, but a refusal is not overcome by force \u2014 the code directs the official to the remedies provided by law, which in practice means an administrative inspection warrant. Documenting the refusal is part of the file.",
+    "c": "2021 IFC \u00a7104.3",
+    "sourceItem": "fi2-041",
+    "subject": "Codes, standards, and legal foundations",
+    "reviewStatus": "verified"
+   },
+   {
+    "d": "FI-II Administration",
+    "q": "Where construction work is subject to inspection by the fire code official, the work must not proceed beyond the point indicated in each successive inspection without:",
+    "a": "First obtaining the approval of the fire code official",
+    "w": "Approval gates the work: each successive inspection point must be approved before the work it covers is concealed or the project moves past it. Approvals also do not authorize violating the code \u2014 an inspector's sign-off on a violation does not make it legal.",
+    "c": "2021 IFC \u00a7108.2.2",
+    "sourceItem": "fi2-042",
+    "subject": "The inspector's role, preparation, and conduct",
+    "reviewStatus": "verified"
+   },
+   {
+    "d": "FI-II Administration",
+    "q": "Under Chapter 1 of the fire code, the fire code official is authorized to:",
+    "a": "Investigate the cause, origin, and circumstances of fires, explosions, and other hazardous conditions",
+    "w": "Cause-and-origin investigation authority sits with the fire code official in the administrative chapter \u2014 it is an investigative and documentation function. Prosecution belongs to law enforcement and prosecutors; building permits belong to the building official.",
+    "c": "2021 IFC \u00a7104.11",
+    "sourceItem": "fi2-043",
+    "subject": "Codes, standards, and legal foundations",
+    "reviewStatus": "verified"
+   },
+   {
+    "d": "FI-II Administration",
+    "q": "A written notice of violation issued to a responsible person must allow ______ for the person to comply before further enforcement action.",
+    "a": "A reasonable period of time",
+    "w": "The code requires the notice to allow a reasonable period for voluntary compliance; what is reasonable scales with the hazard (an imminent life-safety hazard justifies a much shorter fuse than a paperwork deficiency). It is unlawful to continue a violation beyond the period set in the notice.",
+    "c": "2021 IFC \u00a7112.3",
+    "sourceItem": "fi2-044",
+    "subject": "Codes, standards, and legal foundations",
+    "reviewStatus": "verified"
+   },
+   {
+    "d": "FI-II Administration",
+    "q": "A person who wishes to appeal a decision, notice, or order of the fire code official must file the application for appeal within ______ after the notice or order was served.",
+    "a": "20 days",
+    "w": "Twenty days is the filing window in the model code's board of appeals section \u2014 and a missed deadline is fatal to the appeal regardless of its merits, which is why inspectors document the service date so carefully.",
+    "c": "2021 IFC \u00a7111; App. A \u00a7A101.2",
+    "sourceItem": "fi2-045",
+    "subject": "Codes, standards, and legal foundations",
+    "reviewStatus": "verified"
+   },
+   {
+    "d": "FI-II Administration",
+    "q": "The board of appeals is authorized to hear and decide appeals and to grant modifications in appropriate cases, but the board does NOT have authority to:",
+    "a": "Waive the requirements of the fire code",
+    "w": "The limits-of-authority rule is a boundary candidates must know cold: the board can interpret and, within limits, modify application \u2014 it cannot waive the code. An inspector whose notice is \"waived\" by a board should be looking at whether the action was actually a lawful modification.",
+    "c": "2021 IFC \u00a7111.2",
+    "sourceItem": "fi2-046",
+    "subject": "Codes, standards, and legal foundations",
+    "reviewStatus": "verified"
+   },
+   {
+    "d": "FI-II Administration",
+    "q": "Where work is being performed contrary to the fire code or in a dangerous or unsafe manner, the fire code official may issue a stop work order. The order must be:",
+    "a": "In writing, and served on the person performing the work or the person in charge of the work",
+    "w": "A stop work order has to survive an argument. In writing, it fixes exactly which work stops and the code basis for stopping it \u2014 no 'he said' about scope \u2014 and served on the person doing or directing the work, it makes the order enforceable and starts that person's appeal rights running. A verbal order to whoever happens to be standing there evaporates the moment it's disputed. Work covered by the order stays stopped until the fire code official authorizes it to resume.",
+    "c": "2021 IFC \u00a7113.2",
+    "sourceItem": "fi2-047",
+    "subject": "Codes, standards, and legal foundations",
+    "reviewStatus": "verified"
+   },
+   {
+    "d": "FI-II Administration",
+    "q": "An inspector finds a structure in an unsafe condition that presents an imminent danger to occupants. Under the unsafe-buildings provisions, the fire code official may require:",
+    "a": "The occupants to vacate the structure, with the structure placarded against occupancy until the danger is corrected",
+    "w": "Imminent danger is the condition that justifies the strongest administrative tool short of demolition: ordering the structure vacated and placarded. Using it requires the condition to be genuinely dangerous \u2014 and the documentation to prove it.",
+    "c": "2021 IFC \u00a7114.2",
+    "sourceItem": "fi2-048",
+    "subject": "Codes, standards, and legal foundations",
+    "reviewStatus": "verified"
+   },
+   {
+    "d": "FI-II Administration",
+    "q": "A fire alarm contractor wants permission to install and modify a fire alarm system, while a warehouse operator wants permission to conduct hot work operations. The alarm installation requires a ______ permit, and the hot work requires an ______ permit.",
+    "a": "Construction / operational",
+    "w": "The permit system has two families: construction permits authorize installing or modifying systems and equipment (alarms, sprinklers, special suppression), while operational permits authorize conducting an operation or maintaining a condition the code regulates (hot work, hazardous materials storage, tents, places of assembly).",
+    "c": "2021 IFC \u00a7105.5\u2013\u00a7105.6",
+    "sourceItem": "fi2-049",
+    "subject": "Codes, standards, and legal foundations",
+    "reviewStatus": "verified"
+   },
+   {
+    "d": "FI-II Administration",
+    "q": "A citizen complains that exit doors at a restaurant are chained shut during business hours. Following sound inspection procedure, the inspector verifies the complaint in person and confirms the violation. The correct enforcement step is to:",
+    "a": "Issue a written notice identifying the deficiency, the code basis, the correction required, and a compliance date, and then schedule a reinspection",
+    "w": "Complaint handling runs on the same documentation discipline as a routine inspection: verify the condition yourself, put the deficiency and its code basis in writing, set a compliance date proportionate to the hazard (a chained exit is an imminent life-safety item, not a 30-day courtesy item), and reinspect. The written record is what survives an appeal.",
+    "c": "IFSTA, Fire Inspection and Code Enforcement, 9th ed. (inspection procedures and documentation)",
+    "sourceItem": "fi2-050",
+    "subject": "The inspector's role, preparation, and conduct",
+    "reviewStatus": "verified"
+   }
+  ]
+ }
+}

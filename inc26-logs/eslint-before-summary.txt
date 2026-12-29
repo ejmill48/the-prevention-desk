@@ -1,0 +1,206 @@
+app/api/bureau/admin/route.ts:86 sev1 @typescript-eslint/no-unused-vars :: '_ok' is assigned a value but never used.
+app/cadet/page.tsx:51 sev1 directive :: Unused eslint-disable directive (no problems were reported from '@next/next/no-img-element').
+app/cert/[slug]/page.tsx:15 sev1 @typescript-eslint/no-unused-vars :: 'ProfileDoorLink' is defined but never used.
+app/cert/[slug]/page.tsx:730 sev2 react/no-unescaped-entities :: `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`.
+app/cert/[slug]/page.tsx:795 sev2 react/no-unescaped-entities :: `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`.
+app/cert/[slug]/page.tsx:796 sev2 react/no-unescaped-entities :: `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`.
+app/cert/driver-operator/page.tsx:3 sev1 @typescript-eslint/no-unused-vars :: 'ProfileDoorLink' is defined but never used.
+app/cert/hazmat-awareness/page.tsx:5 sev1 @typescript-eslint/no-unused-vars :: 'ProfileDoorLink' is defined but never used.
+app/cert/hazmat-operations/page.tsx:5 sev1 @typescript-eslint/no-unused-vars :: 'ProfileDoorLink' is defined but never used.
+app/get-hired/page.tsx:101 sev1 directive :: Unused eslint-disable directive (no problems were reported from '@next/next/no-img-element').
+app/global-error.tsx:101 sev2 @next/next/no-html-link-for-pages :: Do not use an `<a>` element to navigate to `/`. Use `<Link />` from `next/link` instead. See: https://nextjs.o
+app/page.tsx:394 sev1 @next/next/no-img-element :: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or
+app/page.tsx:425 sev1 @next/next/no-img-element :: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or
+app/page.tsx:461 sev1 @next/next/no-img-element :: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or
+app/page.tsx:503 sev1 @next/next/no-img-element :: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or
+app/page.tsx:546 sev1 @next/next/no-img-element :: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or
+app/page.tsx:576 sev1 @next/next/no-img-element :: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or
+app/page.tsx:606 sev1 @next/next/no-img-element :: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or
+app/profile/get-hired/[runId]/run-room-client.tsx:77 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+app/profile/get-hired/[runId]/run-room-client.tsx:159 sev1 @next/next/no-location-assign-relative-destination :: Do not use `window.location.href` to navigate to internal Next.js pages. Use `redirect()` in the render phase,
+app/profile/get-hired/[runId]/run-room-client.tsx:171 sev1 @next/next/no-location-assign-relative-destination :: Do not use `window.location.href` to navigate to internal Next.js pages. Use `redirect()` in the render phase,
+app/profile/get-hired/page.tsx:50 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+app/profile/get-hired/page.tsx:78 sev1 @next/next/no-location-assign-relative-destination :: Do not use `window.location.href` to navigate to internal Next.js pages. Use `redirect()` in the render phase,
+app/profile/inbox/page.tsx:45 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+app/profile/page.tsx:19 sev1 @typescript-eslint/no-unused-vars :: 'ProfilePhoto' is defined but never used.
+app/profile/page.tsx:326 sev1 @typescript-eslint/no-unused-vars :: 'label' is assigned a value but never used.
+app/profile/page.tsx:336 sev1 @typescript-eslint/no-unused-vars :: 'plusEnt' is assigned a value but never used.
+app/profile/page.tsx:337 sev1 @typescript-eslint/no-unused-vars :: 'initials' is assigned a value but never used.
+app/start-here/kids-corner/page.tsx:127 sev1 jsx-a11y/role-supports-aria-props :: The attribute aria-disabled is not supported by the role article. This role is implicit on the element article
+components/AccuracyProof.tsx:110 sev2 react/no-unescaped-entities :: `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`.
+components/AccuracyProof.tsx:111 sev2 react/no-unescaped-entities :: `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`.
+components/CertCover.tsx:149 sev1 directive :: Unused eslint-disable directive (no problems were reported from '@next/next/no-img-element').
+components/CompPersonas.tsx:61 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/DiagnosticRunner.tsx:257 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/ExamScoreLines.tsx:33 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/FieldModeDrills.tsx:59 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/FieldModeDrills.tsx:68 sev2 react-hooks/purity :: Error: Cannot call impure function during render
+
+`performance.now` is an impure function. Calling an impure f
+components/FlashcardsPlayer.tsx:197 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/FlashcardsPlayer.tsx:503 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/GuidedBreathingTool.tsx:68 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/GuidedBreathingTool.tsx:101 sev2 react-hooks/purity :: Error: Cannot call impure function during render
+
+`Date.now` is an impure function. Calling an impure function
+components/GuidedBreathingTool.tsx:128 sev1 directive :: Unused eslint-disable directive (no problems were reported from 'react-hooks/exhaustive-deps').
+components/GuidedBreathingTool.tsx:137 sev2 react-hooks/purity :: Error: Cannot call impure function during render
+
+`Date.now` is an impure function. Calling an impure function
+components/GuidedBreathingTool.tsx:159 sev2 react-hooks/purity :: Error: Cannot call impure function during render
+
+`Date.now` is an impure function. Calling an impure function
+components/GuidedBreathingTool.tsx:164 sev2 react-hooks/refs :: Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should 
+components/GuidedBreathingTool.tsx:165 sev2 react-hooks/refs :: Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should 
+components/GuidedBreathingTool.tsx:244 sev2 react-hooks/refs :: Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should 
+components/GuidedBreathingTool.tsx:247 sev2 react-hooks/refs :: Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should 
+components/GuidedBreathingTool.tsx:250 sev2 react-hooks/refs :: Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should 
+components/GuidedBreathingTool.tsx:250 sev2 react-hooks/refs :: Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should 
+components/GuidedBreathingTool.tsx:268 sev2 react-hooks/refs :: Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should 
+components/IbcQuiz.tsx:112 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/InterviewHistory.tsx:42 sev1 directive :: Unused eslint-disable directive (no problems were reported from 'jsx-a11y/media-has-caption').
+components/InterviewHistory.tsx:272 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/LabRookieRuns.tsx:114 sev2 react-hooks/purity :: Error: Cannot call impure function during render
+
+`Date.now` is an impure function. Calling an impure function
+components/LabRookieRuns.tsx:146 sev2 react-hooks/purity :: Error: Cannot call impure function during render
+
+`Date.now` is an impure function. Calling an impure function
+components/MaydayScenario.tsx:53 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/OralBoardRecorder.tsx:481 sev1 directive :: Unused eslint-disable directive (no problems were reported from 'jsx-a11y/media-has-caption').
+components/PhotoIdDeck.tsx:89 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/PhotoIdDeck.tsx:158 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/PhotoIdDeck.tsx:197 sev1 react-hooks/exhaustive-deps :: React Hook useEffect has missing dependencies: 'cardIdx', 'finishRound', and 'round.cards.length'. Either incl
+components/ProfilePhoto.tsx:66 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/QuizEngine.tsx:568 sev1 react-hooks/exhaustive-deps :: React Hook useCallback has a missing dependency: 'exam'. Either include it or remove the dependency array.
+components/QuizEngine.tsx:578 sev1 react-hooks/exhaustive-deps :: React Hook useCallback has a missing dependency: 'exam'. Either include it or remove the dependency array.
+components/QuizEngine.tsx:633 sev1 react-hooks/exhaustive-deps :: React Hook useEffect has a missing dependency: 'exam'. Either include it or remove the dependency array.
+components/QuizEngine.tsx:1438 sev2 react-hooks/refs :: Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should 
+components/ReadTheDoor.tsx:127 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/ResumeVault.tsx:55 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/ReviewerSection.tsx:87 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/ShiftRecoveryTool.tsx:118 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/SignInFilmPopup.tsx:200 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/SleepRoutineTool.tsx:93 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/SprintWaitlistForm.tsx:27 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/StressReflectionTool.tsx:105 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/StudyPlanChecklist.tsx:60 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/SupportPlanTool.tsx:153 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/TabMapCapture.tsx:28 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/TgFixWork.tsx:81 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/kids-consent/ConsentFlow.tsx:120 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/kids-consent/ConsentFlow.tsx:250 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/kids/CompletionCertificate.tsx:25 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/kids/EscapePlanBuilder.tsx:106 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/kids/EscapePlanGame.tsx:244 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/kids/LessonReader.tsx:60 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/kids/OnlineColoring.tsx:136 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/kids/PassportBook.tsx:104 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/kids/SpotHazardGame.tsx:66 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+components/kids/StationTour.tsx:257 sev2 react-hooks/set-state-in-effect :: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to 
+lib/entitlements.ts:221 sev1 @typescript-eslint/no-unused-vars :: 'cert' is defined but never used.
+lib/member-files.server.ts:267 sev1 @typescript-eslint/no-unused-vars :: '_owner' is assigned a value but never used.
+lib/member-files.server.ts:267 sev1 @typescript-eslint/no-unused-vars :: '_path' is assigned a value but never used.
+lib/member-files.server.ts:328 sev1 @typescript-eslint/no-unused-vars :: '_owner' is assigned a value but never used.
+lib/member-files.server.ts:328 sev1 @typescript-eslint/no-unused-vars :: '_path' is assigned a value but never used.
+lib/products.ts:74 sev1 @typescript-eslint/no-unused-vars :: 'product' is defined but never used.
+lib/products.ts:88 sev1 @typescript-eslint/no-unused-vars :: 'editionNote' is assigned a value but never used.
+lib/recordings.server.ts:255 sev1 @typescript-eslint/no-unused-vars :: '_owner' is assigned a value but never used.
+lib/recordings.server.ts:255 sev1 @typescript-eslint/no-unused-vars :: '_path' is assigned a value but never used.
+lib/store.server.ts:700 sev1 @typescript-eslint/no-unused-vars :: '_owner' is defined but never used.
+lib/store.server.ts:726 sev1 @typescript-eslint/no-unused-vars :: '_owner' is assigned a value but never used.
+lib/store.server.ts:747 sev1 @typescript-eslint/no-unused-vars :: '_owner' is assigned a value but never used.
+lib/store.server.ts:776 sev1 @typescript-eslint/no-unused-vars :: '_owner' is assigned a value but never used.
+lib/store.server.ts:776 sev1 @typescript-eslint/no-unused-vars :: '_path' is assigned a value but never used.

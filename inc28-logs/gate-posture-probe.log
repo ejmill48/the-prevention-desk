@@ -1,0 +1,21 @@
+== Boot A — GATE_ENABLED=1, GATE_PASSWORD set ==
+  ✓ no-cookie /academies → 401 (got 401)
+  ✓ gate face carries no lesson content (no bound-lesson titles)
+  ✓ gate face carries no fenced item content
+  ✓ no-cookie lesson page → 401 (got 401)
+  ✓ wrong password mints no pd_gate cookie
+  ✓ correct password mints the pd_gate cookie
+  ✓ with cookie, lesson page passes the edge (got 200)
+  ✓ inside the edge, the Delivery Guard still blocks learner delivery (CLOSURE_ACTIVE) — content layer independent of the switch
+  ✓ exempt QOTD API answers (200) with no fenced content
+  ✓ /api/dev/* stays fenced behind its own switch even with a gate cookie (got 404)
+== Boot B — GATE_ENABLED unset, GATE_PASSWORD unset (defaults) ==
+  ✓ server booted
+  ✓ default posture: /academies → 401 (gate defaults ENABLED; got 401)
+  ✓ with GATE_PASSWORD unset, /api/gate can mint no cookie (fail closed)
+== Boot C — GATE_ENABLED=0 (development posture) ==
+  ✓ gate off: /academies serves (200)
+  ✓ /api/dev/* still 404 without PD_DEV_ROUTES — the dev fence does not ride the gate switch (got 404)
+  ✓ gate off: the quarantined lesson still serves its fence, never the fenced items
+
+== Gate posture probe: ALL POSTURES AS SPECIFIED ==

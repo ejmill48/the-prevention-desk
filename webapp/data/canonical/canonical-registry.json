@@ -1,0 +1,1620 @@
+{
+ "registry": "TPD canonical lesson registry — correction candidate",
+ "version": "correction-2026-12-19.4",
+ "versionNote": "v4 — EMT-M2-L01 SAMPLE body DELIVERED and hash-bound (production act under Eric's Factory Execution Order and his 2026-12-19 corrective order: 'Until the correct SAMPLE & OPQRST body is recovered and hash-bound, fail closed as missing-body'). Base: candidate v3 (correction-2026-12-19.3; canonical-nav-correction-candidate-v3-2026-12-19.zip, 67,314 B, sha256 c3ab3887c2110a09350658650921345f7566b12234a2ee3b85f8c0a000d3db3b), preserved unmodified; all v3 state carried unchanged (Airway UNCODED and bound to no code, Slappy2 XP/attempt policy, 152 slots, FI composite exception, legacy pilot held separate). Body: member lessons/EMT-M2-L01_SAMPLE_OPQRST_Standalone_Comprehensive.md of Gemini Batch 10 package TPD_Batch10_Curriculum_AssemblyCueRubric_And_EMT_M2_L01_20261219.zip (11,834 B, sha256 5faae86cb482e61103d04becdb0a44f6af98b569aebbb9269272c9a60af50c72); member 6,957 B, sha256 e0f03087c3dc73a66b3834e3b416aaaa96c8a1592026f87849dd1651dc6a6ea0, copied byte-exact to bodies/EMT-M2-L01__EMT-M2-L01_SAMPLE_OPQRST_Standalone_Comprehensive.md and matching the package's internal MANIFEST.sha256 (verified 6/6). PROVENANCE — recorded exactly, never upgraded: the body's own lineage note states it was EXPANDED by the production lane from the in-custody Session 15 module_02_secondary_assessment_vitals_shock.md §2.1 seed (508 B / 51 words, section sha256 7076c654ee584d4d1e9dd7ad88e2da4ba608e823f9af1e18a38ecadbba402123). It is NOT the recovered original standalone body; recovery of the original remains OPEN as a provenance note (SAMPLE-BODY-RECOVERY-REQUEST.md still stands for the original). Body labels carried unchanged: DEV_ONLY_UNVERIFIED; Instructional Approval PENDING SME — NOT GRANTED; Scored Use NOT AUTHORIZED. Binding is not SME approval and not scored eligibility. State change: EMT-M2-L01 bodyStatus MISSING_BODY → BOUND; the MISSING_BODY exception is CLOSED BY DELIVERY and retained in exceptions[] as a closed record with the delivery cited (history not deleted). NOT ADOPTED: the delivered body's separation note repeats the Session 28A claim mapping the Airway material to EMT-M1-L04 / EMT-M3-L01 / EMT-M3-L02 — that mapping remains PROPOSED/UNRULED, is not adopted in v4, and the Airway lesson remains UNCODED. See BINDING-REPORT-V4.md.",
+ "baseline": {
+  "s27IndexSource": "TPD_Session27_Simulators_And_152ExpandedIndex_20261219.zip",
+  "s27ZipSha256": "817599c8556502b9bc141b40c743a6ee6350220b1460c2443b175ba1b57f3830",
+  "priorSharedRegistrySha256": "36ea070a0969a81b413f877719e26d8d661875d29307001acdd360442baea5cf"
+ },
+ "smeVerifiedCount": 0,
+ "lessonCount": 152,
+ "lessons": [
+  {
+   "lessonId": "EMT-M1-L01",
+   "title": "EMS Systems, Workforce Safety & Standard Precautions",
+   "trackId": "emt",
+   "moduleId": "emt-M1",
+   "authorityPin": "NREMT 2025 5-Domain Blueprint / 2021 Ed. Standards / 2019 Scope Model (2021 FICEMS) — EMT-Basic ONLY",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "EMT-M1-L02",
+   "title": "Scene Size-Up, MOI/NOI & Resource Requests",
+   "trackId": "emt",
+   "moduleId": "emt-M1",
+   "authorityPin": "NREMT 2025 5-Domain Blueprint / 2021 Ed. Standards / 2019 Scope Model (2021 FICEMS) — EMT-Basic ONLY",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "EMT-M1-L03",
+   "title": "Primary Assessment & Exsanguinating Hemorrhage (XABCDE)",
+   "trackId": "emt",
+   "moduleId": "emt-M1",
+   "authorityPin": "NREMT 2025 5-Domain Blueprint / 2021 Ed. Standards / 2019 Scope Model (2021 FICEMS) — EMT-Basic ONLY",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "EMT-M1-L04",
+   "title": "Manual Airway Maneuvers & Cervical Stabilization",
+   "trackId": "emt",
+   "moduleId": "emt-M1",
+   "authorityPin": "NREMT 2025 5-Domain Blueprint / 2021 Ed. Standards / 2019 Scope Model (2021 FICEMS) — EMT-Basic ONLY",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "EMT-M1-L05",
+   "title": "Breathing, Circulation, Disability & Rapid Transport Triggers",
+   "trackId": "emt",
+   "moduleId": "emt-M1",
+   "authorityPin": "NREMT 2025 5-Domain Blueprint / 2021 Ed. Standards / 2019 Scope Model (2021 FICEMS) — EMT-Basic ONLY",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "EMT-M2-L01",
+   "title": "SAMPLE & OPQRST Structured Patient History",
+   "trackId": "emt",
+   "moduleId": "emt-M2",
+   "authorityPin": "NREMT 2025 5-Domain Blueprint / 2021 Ed. Standards / 2019 Scope Model (2021 FICEMS) — EMT-Basic ONLY",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED",
+   "bodyStatus": "BOUND — SAMPLE & OPQRST body delivered (Gemini Batch 10) and hash-bound 2026-12-19 (sha256 e0f03087c3dc73a66b3834e3b416aaaa96c8a1592026f87849dd1651dc6a6ea0); DEV_ONLY_UNVERIFIED; SME NOT GRANTED; scored NOT AUTHORIZED; provenance: production-lane expansion from the S15 module_02 §2.1 seed — recovery of the original standalone body still open"
+  },
+  {
+   "lessonId": "EMT-M2-L02",
+   "title": "Baseline & Trending Vital Signs (Adult)",
+   "trackId": "emt",
+   "moduleId": "emt-M2",
+   "authorityPin": "NREMT 2025 5-Domain Blueprint / 2021 Ed. Standards / 2019 Scope Model (2021 FICEMS) — EMT-Basic ONLY",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "EMT-M2-L03",
+   "title": "Age-Specific Pediatric & Geriatric Vital Norms",
+   "trackId": "emt",
+   "moduleId": "emt-M2",
+   "authorityPin": "NREMT 2025 5-Domain Blueprint / 2021 Ed. Standards / 2019 Scope Model (2021 FICEMS) — EMT-Basic ONLY",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "EMT-M2-L04",
+   "title": "Perfusion & Compensated vs. Decompensated Shock",
+   "trackId": "emt",
+   "moduleId": "emt-M2",
+   "authorityPin": "NREMT 2025 5-Domain Blueprint / 2021 Ed. Standards / 2019 Scope Model (2021 FICEMS) — EMT-Basic ONLY",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "EMT-M2-L05",
+   "title": "Focused Trauma vs. Medical Physical Examinations",
+   "trackId": "emt",
+   "moduleId": "emt-M2",
+   "authorityPin": "NREMT 2025 5-Domain Blueprint / 2021 Ed. Standards / 2019 Scope Model (2021 FICEMS) — EMT-Basic ONLY",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "EMT-M3-L01",
+   "title": "OPA/NPA Adjuncts, Suctioning & BVM Ventilation",
+   "trackId": "emt",
+   "moduleId": "emt-M3",
+   "authorityPin": "NREMT 2025 5-Domain Blueprint / 2021 Ed. Standards / 2019 Scope Model (2021 FICEMS) — EMT-Basic ONLY",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "EMT-M3-L02",
+   "title": "Oxygen Delivery Devices & Pulse Oximetry",
+   "trackId": "emt",
+   "moduleId": "emt-M3",
+   "authorityPin": "NREMT 2025 5-Domain Blueprint / 2021 Ed. Standards / 2019 Scope Model (2021 FICEMS) — EMT-Basic ONLY",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "EMT-M3-L03",
+   "title": "Respiratory, Cardiac & Anaphylaxis EMT-Scope Care",
+   "trackId": "emt",
+   "moduleId": "emt-M3",
+   "authorityPin": "NREMT 2025 5-Domain Blueprint / 2021 Ed. Standards / 2019 Scope Model (2021 FICEMS) — EMT-Basic ONLY",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "EMT-M3-L04",
+   "title": "Neurologic, Diabetic, Behavioral & Toxicological Emergencies",
+   "trackId": "emt",
+   "moduleId": "emt-M3",
+   "authorityPin": "NREMT 2025 5-Domain Blueprint / 2021 Ed. Standards / 2019 Scope Model (2021 FICEMS) — EMT-Basic ONLY",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "EMT-M3-L05",
+   "title": "Soft-Tissue, Musculoskeletal, Head & Chest Trauma",
+   "trackId": "emt",
+   "moduleId": "emt-M3",
+   "authorityPin": "NREMT 2025 5-Domain Blueprint / 2021 Ed. Standards / 2019 Scope Model (2021 FICEMS) — EMT-Basic ONLY",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "EMT-M4-L01",
+   "title": "Obstetrics, Neonatal & Pediatric Emergencies",
+   "trackId": "emt",
+   "moduleId": "emt-M4",
+   "authorityPin": "NREMT 2025 5-Domain Blueprint / 2021 Ed. Standards / 2019 Scope Model (2021 FICEMS) — EMT-Basic ONLY",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "EMT-M4-L02",
+   "title": "High-Performance CPR & Rapid AED Defibrillation",
+   "trackId": "emt",
+   "moduleId": "emt-M4",
+   "authorityPin": "NREMT 2025 5-Domain Blueprint / 2021 Ed. Standards / 2019 Scope Model (2021 FICEMS) — EMT-Basic ONLY",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "EMT-M4-L03",
+   "title": "Bleeding Control, Splinting & Spinal Motion Restriction",
+   "trackId": "emt",
+   "moduleId": "emt-M4",
+   "authorityPin": "NREMT 2025 5-Domain Blueprint / 2021 Ed. Standards / 2019 Scope Model (2021 FICEMS) — EMT-Basic ONLY",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "EMT-M4-L04",
+   "title": "Transport Decisions, Radio Handoffs & Documentation",
+   "trackId": "emt",
+   "moduleId": "emt-M4",
+   "authorityPin": "NREMT 2025 5-Domain Blueprint / 2021 Ed. Standards / 2019 Scope Model (2021 FICEMS) — EMT-Basic ONLY",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "EMT-M4-L05",
+   "title": "Ambulance Safety, MCI Triage & EMT Capstone",
+   "trackId": "emt",
+   "moduleId": "emt-M4",
+   "authorityPin": "NREMT 2025 5-Domain Blueprint / 2021 Ed. Standards / 2019 Scope Model (2021 FICEMS) — EMT-Basic ONLY",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI2-M1-L01",
+   "title": "Net vs. Gross Floor Area & Multi-Space Load Totals",
+   "trackId": "fi2",
+   "moduleId": "fi2-M1",
+   "authorityPin": "ICC Exam 67 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI2-M1-L02",
+   "title": "Required Exit Count & Diagonal Separation (1/2 vs. 1/3 Rule)",
+   "trackId": "fi2",
+   "moduleId": "fi2-M1",
+   "authorityPin": "ICC Exam 67 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI2-M1-L03",
+   "title": "Egress Capacity Width, Common Path & Dead-End Audits",
+   "trackId": "fi2",
+   "moduleId": "fi2-M1",
+   "authorityPin": "ICC Exam 67 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI2-M1-L04",
+   "title": "Stairway Enclosures, Exit Passageways & Horizontal Exits",
+   "trackId": "fi2",
+   "moduleId": "fi2-M1",
+   "authorityPin": "ICC Exam 67 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI2-M1-L05",
+   "title": "Assembly Seating, Aisles & Exterior Discharge Capacity",
+   "trackId": "fi2",
+   "moduleId": "fi2-M1",
+   "authorityPin": "ICC Exam 67 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI2-M2-L01",
+   "title": "Separated vs. Non-Separated Mixed Occupancy Rules",
+   "trackId": "fi2",
+   "moduleId": "fi2-M2",
+   "authorityPin": "ICC Exam 67 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI2-M2-L02",
+   "title": "Fire Barriers, Fire Partitions, Smoke Barriers & Opening Protectives",
+   "trackId": "fi2",
+   "moduleId": "fi2-M2",
+   "authorityPin": "ICC Exam 67 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI2-M2-L03",
+   "title": "Through-Penetration Firestopping & Construction Types I–V",
+   "trackId": "fi2",
+   "moduleId": "fi2-M2",
+   "authorityPin": "ICC Exam 67 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI2-M2-L04",
+   "title": "Atriums, Shafts & Fire/Smoke Damper Field Audits",
+   "trackId": "fi2",
+   "moduleId": "fi2-M2",
+   "authorityPin": "ICC Exam 67 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI2-M3-L01",
+   "title": "2021 IFC Ch. 50 Hazard Classes & MAQ Tables",
+   "trackId": "fi2",
+   "moduleId": "fi2-M3",
+   "authorityPin": "ICC Exam 67 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI2-M3-L02",
+   "title": "Control Area Aggregation, Cabinet/Sprinkler Modifiers & Group H Triggers",
+   "trackId": "fi2",
+   "moduleId": "fi2-M3",
+   "authorityPin": "ICC Exam 67 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI2-M3-L03",
+   "title": "Secondary Containment, Ventilation & Incompatible Separation",
+   "trackId": "fi2",
+   "moduleId": "fi2-M3",
+   "authorityPin": "ICC Exam 67 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI2-M3-L04",
+   "title": "Multi-Story Control Area Reductions & Flammable Finishing",
+   "trackId": "fi2",
+   "moduleId": "fi2-M3",
+   "authorityPin": "ICC Exam 67 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI2-M3-L05",
+   "title": "Compressed Gases, Cryogenics & Industrial Storage Audits",
+   "trackId": "fi2",
+   "moduleId": "fi2-M3",
+   "authorityPin": "ICC Exam 67 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI2-M4-L01",
+   "title": "Witnessing Sprinkler Hydrostatic, Main-Drain & Waterflow Tests",
+   "trackId": "fi2",
+   "moduleId": "fi2-M4",
+   "authorityPin": "ICC Exam 67 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI2-M4-L02",
+   "title": "Fire Alarm NAC/SLC/Supervisory & Kitchen Hood Interlock Acceptance",
+   "trackId": "fi2",
+   "moduleId": "fi2-M4",
+   "authorityPin": "ICC Exam 67 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI2-M4-L03",
+   "title": "Standpipes, Fire Pumps & Smoke Control Acceptance Witnessing",
+   "trackId": "fi2",
+   "moduleId": "fi2-M4",
+   "authorityPin": "ICC Exam 67 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI2-M4-L04",
+   "title": "Code Modifications, Appeals & FI-II Full Capstone",
+   "trackId": "fi2",
+   "moduleId": "fi2-M4",
+   "authorityPin": "ICC Exam 67 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF1-M1-L01",
+   "title": "Fire Service Organization, Wellness & Scene Accountability",
+   "trackId": "ff1",
+   "moduleId": "ff1-M1",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF1-M1-L02",
+   "title": "Fireground Communications & Radio Discipline",
+   "trackId": "ff1",
+   "moduleId": "ff1-M1",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF1-M1-L03",
+   "title": "Structural PPE Inspection, Donning & Thermal Limits",
+   "trackId": "ff1",
+   "moduleId": "ff1-M1",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF1-M1-L04",
+   "title": "SCBA Components, Air Management & EOSTI Exit Protocol",
+   "trackId": "ff1",
+   "moduleId": "ff1-M1",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF1-M1-L05",
+   "title": "SCBA Emergency Procedures & Firefighter Survival Basics",
+   "trackId": "ff1",
+   "moduleId": "ff1-M1",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF1-M2-L01",
+   "title": "Combustion Chemistry, Heat Transfer & Fire Development Stages",
+   "trackId": "ff1",
+   "moduleId": "ff1-M2",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF1-M2-L02",
+   "title": "Ventilation-Limited Fires, Flow Paths & Door Control",
+   "trackId": "ff1",
+   "moduleId": "ff1-M2",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF1-M2-L03",
+   "title": "Building Construction Types I–V & Collapse Indicators",
+   "trackId": "ff1",
+   "moduleId": "ff1-M2",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF1-M2-L04",
+   "title": "Standardized Side A/B/C/D Orientation & 360 Support",
+   "trackId": "ff1",
+   "moduleId": "ff1-M2",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF1-M2-L05",
+   "title": "Forcible Entry Tools, Locks & Through-the-Lock Discipline",
+   "trackId": "ff1",
+   "moduleId": "ff1-M2",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF1-M3-L01",
+   "title": "Ground Ladder Selection, Carries, 75-Degree Angle & Rescue Placement",
+   "trackId": "ff1",
+   "moduleId": "ff1-M3",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF1-M3-L02",
+   "title": "Oriented Primary Search, VEIS & Victim Removal Carries",
+   "trackId": "ff1",
+   "moduleId": "ff1-M3",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF1-M3-L03",
+   "title": "Tactical Horizontal & Vertical Ventilation Coordination",
+   "trackId": "ff1",
+   "moduleId": "ff1-M3",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF1-M3-L04",
+   "title": "Water Supply, Hydrants, Static Sources & Hose Coupling",
+   "trackId": "ff1",
+   "moduleId": "ff1-M3",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF1-M4-L01",
+   "title": "Attack Line Selection, Flaking, Advancement & Nozzle Reaction",
+   "trackId": "ff1",
+   "moduleId": "ff1-M4",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF1-M4-L02",
+   "title": "Direct, Indirect & Combination Interior Fire Attack",
+   "trackId": "ff1",
+   "moduleId": "ff1-M4",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF1-M4-L03",
+   "title": "Salvage Operations, Water Chutes & Property Conservation",
+   "trackId": "ff1",
+   "moduleId": "ff1-M4",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF1-M4-L04",
+   "title": "Overhaul Air Monitoring, Utility Control & FF-I Capstone",
+   "trackId": "ff1",
+   "moduleId": "ff1-M4",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI1-M1-L01",
+   "title": "2021 IFC Administrative Scope & Adopted Local Amendments",
+   "trackId": "fi1",
+   "moduleId": "fi1-M1",
+   "authorityPin": "ICC Exam 66 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI1-M1-L02",
+   "title": "Right of Entry, Operational Permits & Imminent Hazards",
+   "trackId": "fi1",
+   "moduleId": "fi1-M1",
+   "authorityPin": "ICC Exam 66 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI1-M1-L03",
+   "title": "Writing Objective, Fact-Based Inspection Notices",
+   "trackId": "fi1",
+   "moduleId": "fi1-M1",
+   "authorityPin": "ICC Exam 66 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI1-M1-L04",
+   "title": "Inspection Recordkeeping, Appeals & Ethics",
+   "trackId": "fi1",
+   "moduleId": "fi1-M1",
+   "authorityPin": "ICC Exam 66 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI1-M2-L01",
+   "title": "Exit Access, Exit & Exit Discharge Continuity",
+   "trackId": "fi1",
+   "moduleId": "fi1-M2",
+   "authorityPin": "ICC Exam 66 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI1-M2-L02",
+   "title": "Single-Motion Egress Door Hardware & Panic Hardware",
+   "trackId": "fi1",
+   "moduleId": "fi1-M2",
+   "authorityPin": "ICC Exam 66 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI1-M2-L03",
+   "title": "Exit Signage, Illumination & Exterior Clearance",
+   "trackId": "fi1",
+   "moduleId": "fi1-M2",
+   "authorityPin": "ICC Exam 66 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI1-M2-L04",
+   "title": "Corridor Obstructions, Key-Deadbolt Exceptions & Assembly Doors",
+   "trackId": "fi1",
+   "moduleId": "fi1-M2",
+   "authorityPin": "ICC Exam 66 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI1-M3-L01",
+   "title": "IBC/IFC Occupancy Group Recognition (A, B, E, M, S)",
+   "trackId": "fi1",
+   "moduleId": "fi1-M3",
+   "authorityPin": "ICC Exam 66 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI1-M3-L02",
+   "title": "Portable Extinguisher Selection, Mounting & Tag Audits",
+   "trackId": "fi1",
+   "moduleId": "fi1-M3",
+   "authorityPin": "ICC Exam 66 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI1-M3-L03",
+   "title": "Sprinkler Deflector Clearance & Riser Room Access",
+   "trackId": "fi1",
+   "moduleId": "fi1-M3",
+   "authorityPin": "ICC Exam 66 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI1-M3-L04",
+   "title": "Commercial Kitchen Hood & Fire Alarm Basic Field Checks",
+   "trackId": "fi1",
+   "moduleId": "fi1-M3",
+   "authorityPin": "ICC Exam 66 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI1-M4-L01",
+   "title": "Electrical Panel Clearances, Extension Cords & RPTs",
+   "trackId": "fi1",
+   "moduleId": "fi1-M4",
+   "authorityPin": "ICC Exam 66 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI1-M4-L02",
+   "title": "Combustible Storage, Mechanical Rooms & Dumpster Setbacks",
+   "trackId": "fi1",
+   "moduleId": "fi1-M4",
+   "authorityPin": "ICC Exam 66 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI1-M4-L03",
+   "title": "Fire Lanes, Hydrants, FDCs & Street Addressing",
+   "trackId": "fi1",
+   "moduleId": "fi1-M4",
+   "authorityPin": "ICC Exam 66 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FI1-M4-L04",
+   "title": "Follow-Up Re-Inspection, Abatement & FI-I Capstone",
+   "trackId": "fi1",
+   "moduleId": "fi1-M4",
+   "authorityPin": "ICC Exam 66 — 2021 IFC / 2021 IBC (STRICTLY SEPARATE FROM NFPA)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF2-M1-L01",
+   "title": "ICS Company Support, CAN Reports & Transfer of Command",
+   "trackId": "ff2",
+   "moduleId": "ff2-M1",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF2-M1-L02",
+   "title": "Coordinating Multi-Company Interior Attack & Tactical Ventilation",
+   "trackId": "ff2",
+   "moduleId": "ff2-M1",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF2-M1-L03",
+   "title": "Rapid Intervention Crew Readiness & Mayday Support",
+   "trackId": "ff2",
+   "moduleId": "ff2-M1",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF2-M2-L01",
+   "title": "Traffic Blocking, Scene Stabilization & Cribbing Systems",
+   "trackId": "ff2",
+   "moduleId": "ff2-M2",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF2-M2-L02",
+   "title": "SRS Peel-and-Peek, Hybrid/EV High-Voltage & Alternative Fuels",
+   "trackId": "ff2",
+   "moduleId": "ff2-M2",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF2-M2-L03",
+   "title": "Hydraulic Rescue Tool Sequencing & Patient Packaging",
+   "trackId": "ff2",
+   "moduleId": "ff2-M2",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF2-M2-L04",
+   "title": "Technical Rescue Support (Rope, Confined Space, Trench Awareness)",
+   "trackId": "ff2",
+   "moduleId": "ff2-M2",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF2-M3-L01",
+   "title": "Class B Foam Concentrates, Proportioning & Nozzle Selection",
+   "trackId": "ff2",
+   "moduleId": "ff2-M3",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF2-M3-L02",
+   "title": "Roll-On, Bank-Down & Rain-Down Foam Blanketing Tactics",
+   "trackId": "ff2",
+   "moduleId": "ff2-M3",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF2-M3-L03",
+   "title": "Pressurized Flammable Gas Fires & Energized Electrical Control",
+   "trackId": "ff2",
+   "moduleId": "ff2-M3",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF2-M4-L01",
+   "title": "Fire Cause Indicators, Area of Origin & Evidence Chain of Custody",
+   "trackId": "ff2",
+   "moduleId": "ff2-M4",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF2-M4-L02",
+   "title": "Annual Fire Hose, Coupling & Appliance Service Testing",
+   "trackId": "ff2",
+   "moduleId": "ff2-M4",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF2-M4-L03",
+   "title": "Pre-Incident Planning, Private Fire Protection & Fire Safety Education",
+   "trackId": "ff2",
+   "moduleId": "ff2-M4",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FF2-M4-L04",
+   "title": "Multi-Company FF-II Tactical Capstone",
+   "trackId": "ff2",
+   "moduleId": "ff2-M4",
+   "authorityPin": "IFSTA Essentials of Fire Fighting 8th Ed. (2024) [NFPA 1010 (2024) internal cross-check]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "CFI-M1-L01",
+   "title": "NFPA 1030 (2024) Ch. 7 Competency Framework",
+   "trackId": "cfi",
+   "moduleId": "cfi-M1",
+   "authorityPin": "NFPA 1030 (2024) Ch. 7 / NFPA 1, 13, 25, 72, 101 (STRICTLY SEPARATE FROM ICC)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "CFI-M1-L02",
+   "title": "NFPA 1 Enforcement, Consent & Administrative Warrants",
+   "trackId": "cfi",
+   "moduleId": "cfi-M1",
+   "authorityPin": "NFPA 1030 (2024) Ch. 7 / NFPA 1, 13, 25, 72, 101 (STRICTLY SEPARATE FROM ICC)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "CFI-M1-L03",
+   "title": "Strict Separation: NFPA Codes vs. ICC Model Codes",
+   "trackId": "cfi",
+   "moduleId": "cfi-M1",
+   "authorityPin": "NFPA 1030 (2024) Ch. 7 / NFPA 1, 13, 25, 72, 101 (STRICTLY SEPARATE FROM ICC)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "CFI-M2-L01",
+   "title": "Navigating Paired New & Existing NFPA 101 Chapters",
+   "trackId": "cfi",
+   "moduleId": "cfi-M2",
+   "authorityPin": "NFPA 1030 (2024) Ch. 7 / NFPA 1, 13, 25, 72, 101 (STRICTLY SEPARATE FROM ICC)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "CFI-M2-L02",
+   "title": "Means of Egress Capacity, Travel Distance & Vertical Openings",
+   "trackId": "cfi",
+   "moduleId": "cfi-M2",
+   "authorityPin": "NFPA 1030 (2024) Ch. 7 / NFPA 1, 13, 25, 72, 101 (STRICTLY SEPARATE FROM ICC)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "CFI-M2-L03",
+   "title": "Interior Finish, Compartmentation & NFPA 80 Fire Door Assemblies",
+   "trackId": "cfi",
+   "moduleId": "cfi-M2",
+   "authorityPin": "NFPA 1030 (2024) Ch. 7 / NFPA 1, 13, 25, 72, 101 (STRICTLY SEPARATE FROM ICC)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "CFI-M2-L04",
+   "title": "Health Care, Assembly & Educational Special Occupancy Features",
+   "trackId": "cfi",
+   "moduleId": "cfi-M2",
+   "authorityPin": "NFPA 1030 (2024) Ch. 7 / NFPA 1, 13, 25, 72, 101 (STRICTLY SEPARATE FROM ICC)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "CFI-M3-L01",
+   "title": "NFPA 13 Installation Basics & NFPA 25 Owner ITM Duties",
+   "trackId": "cfi",
+   "moduleId": "cfi-M3",
+   "authorityPin": "NFPA 1030 (2024) Ch. 7 / NFPA 1, 13, 25, 72, 101 (STRICTLY SEPARATE FROM ICC)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "CFI-M3-L02",
+   "title": "NFPA 25 Quarterly, Annual & 5-Year Internal Inspections",
+   "trackId": "cfi",
+   "moduleId": "cfi-M3",
+   "authorityPin": "NFPA 1030 (2024) Ch. 7 / NFPA 1, 13, 25, 72, 101 (STRICTLY SEPARATE FROM ICC)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "CFI-M3-L03",
+   "title": "NFPA 72 Fire Alarm Testing, Troubles & Impairment Tagging",
+   "trackId": "cfi",
+   "moduleId": "cfi-M3",
+   "authorityPin": "NFPA 1030 (2024) Ch. 7 / NFPA 1, 13, 25, 72, 101 (STRICTLY SEPARATE FROM ICC)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "CFI-M3-L04",
+   "title": "Fire Pump & Standpipe NFPA 25 Record Audits",
+   "trackId": "cfi",
+   "moduleId": "cfi-M3",
+   "authorityPin": "NFPA 1030 (2024) Ch. 7 / NFPA 1, 13, 25, 72, 101 (STRICTLY SEPARATE FROM ICC)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "CFI-M4-L01",
+   "title": "NFPA 30 Flammable Liquids & Compressed Gases",
+   "trackId": "cfi",
+   "moduleId": "cfi-M4",
+   "authorityPin": "NFPA 1030 (2024) Ch. 7 / NFPA 1, 13, 25, 72, 101 (STRICTLY SEPARATE FROM ICC)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "CFI-M4-L02",
+   "title": "NFPA 51B Hot Work Permits & NFPA 96 Cooking Operations",
+   "trackId": "cfi",
+   "moduleId": "cfi-M4",
+   "authorityPin": "NFPA 1030 (2024) Ch. 7 / NFPA 1, 13, 25, 72, 101 (STRICTLY SEPARATE FROM ICC)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "CFI-M4-L03",
+   "title": "Multi-System Existing Occupancy CFI Capstone",
+   "trackId": "cfi",
+   "moduleId": "cfi-M4",
+   "authorityPin": "NFPA 1030 (2024) Ch. 7 / NFPA 1, 13, 25, 72, 101 (STRICTLY SEPARATE FROM ICC)",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "HM_TECHNICIAN-M1-L01",
+   "title": "Vapor Density, Specific Gravity, Flash Point & LEL/UEL",
+   "trackId": "hm_technician",
+   "moduleId": "hm_technician-M1",
+   "authorityPin": "NFPA 470 (2022) Ch. 11 / IFSTA HazMat Tech 3rd Ed. (2023) [DEV ONLY / NOT SETTLED]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "HM_TECHNICIAN-M1-L02",
+   "title": "Multi-Gas Meter Physics (O2 Dependency on Catalytic LEL)",
+   "trackId": "hm_technician",
+   "moduleId": "hm_technician-M1",
+   "authorityPin": "NFPA 470 (2022) Ch. 11 / IFSTA HazMat Tech 3rd Ed. (2023) [DEV ONLY / NOT SETTLED]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "HM_TECHNICIAN-M1-L03",
+   "title": "PIDs, pH Paper, Colorimetric Tubes & Stratified Sampling",
+   "trackId": "hm_technician",
+   "moduleId": "hm_technician-M1",
+   "authorityPin": "NFPA 470 (2022) Ch. 11 / IFSTA HazMat Tech 3rd Ed. (2023) [DEV ONLY / NOT SETTLED]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "HM_TECHNICIAN-M2-L01",
+   "title": "Level A Totally Encapsulating vs. Level B Splash Selection",
+   "trackId": "hm_technician",
+   "moduleId": "hm_technician-M2",
+   "authorityPin": "NFPA 470 (2022) Ch. 11 / IFSTA HazMat Tech 3rd Ed. (2023) [DEV ONLY / NOT SETTLED]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "HM_TECHNICIAN-M2-L02",
+   "title": "Permeation/Degradation Charts & Suit Pressure Testing",
+   "trackId": "hm_technician",
+   "moduleId": "hm_technician-M2",
+   "authorityPin": "NFPA 470 (2022) Ch. 11 / IFSTA HazMat Tech 3rd Ed. (2023) [DEV ONLY / NOT SETTLED]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "HM_TECHNICIAN-M2-L03",
+   "title": "Pre/Post-Entry Medical Monitoring & Technical Decon Lines",
+   "trackId": "hm_technician",
+   "moduleId": "hm_technician-M2",
+   "authorityPin": "NFPA 470 (2022) Ch. 11 / IFSTA HazMat Tech 3rd Ed. (2023) [DEV ONLY / NOT SETTLED]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "HM_TECHNICIAN-M3-L01",
+   "title": "MC-306/DOT-406, MC-307, MC-331 & Railcar Anatomy",
+   "trackId": "hm_technician",
+   "moduleId": "hm_technician-M3",
+   "authorityPin": "NFPA 470 (2022) Ch. 11 / IFSTA HazMat Tech 3rd Ed. (2023) [DEV ONLY / NOT SETTLED]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "HM_TECHNICIAN-M3-L02",
+   "title": "Chlorine Institute Kits A, B & C Deployment",
+   "trackId": "hm_technician",
+   "moduleId": "hm_technician-M3",
+   "authorityPin": "NFPA 470 (2022) Ch. 11 / IFSTA HazMat Tech 3rd Ed. (2023) [DEV ONLY / NOT SETTLED]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "HM_TECHNICIAN-M3-L03",
+   "title": "Flammable Transfer Grounding & Bonding Physics",
+   "trackId": "hm_technician",
+   "moduleId": "hm_technician-M3",
+   "authorityPin": "NFPA 470 (2022) Ch. 11 / IFSTA HazMat Tech 3rd Ed. (2023) [DEV ONLY / NOT SETTLED]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "HM_TECHNICIAN-M4-L01",
+   "title": "Hot Zone Withdrawal, Technical Decon & Rehab",
+   "trackId": "hm_technician",
+   "moduleId": "hm_technician-M4",
+   "authorityPin": "NFPA 470 (2022) Ch. 11 / IFSTA HazMat Tech 3rd Ed. (2023) [DEV ONLY / NOT SETTLED]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "HM_TECHNICIAN-M4-L02",
+   "title": "Incident Debriefing, Exposure Logs & Waste Transfer",
+   "trackId": "hm_technician",
+   "moduleId": "hm_technician-M4",
+   "authorityPin": "NFPA 470 (2022) Ch. 11 / IFSTA HazMat Tech 3rd Ed. (2023) [DEV ONLY / NOT SETTLED]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "HM_TECHNICIAN-M4-L03",
+   "title": "HazMat Technician Full Offensive Capstone",
+   "trackId": "hm_technician",
+   "moduleId": "hm_technician-M4",
+   "authorityPin": "NFPA 470 (2022) Ch. 11 / IFSTA HazMat Tech 3rd Ed. (2023) [DEV ONLY / NOT SETTLED]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "DO-M1-L01",
+   "title": "Daily Preventive Maintenance & Air-Brake Pop-Out Tests",
+   "trackId": "do",
+   "moduleId": "do-M1",
+   "authorityPin": "IFSTA Pumping & Aerial Apparatus Driver/Operator 4th Ed. (2024, 21 ch.) [DEV ONLY / LAUNCH HOLD]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "DO-M1-L02",
+   "title": "Intersection Clearing, Weight Transfer & Backing Spotters",
+   "trackId": "do",
+   "moduleId": "do-M1",
+   "authorityPin": "IFSTA Pumping & Aerial Apparatus Driver/Operator 4th Ed. (2024, 21 ch.) [DEV ONLY / LAUNCH HOLD]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "DO-M1-L03",
+   "title": "Fireground Spotting & 1.5x Collapse Zone Discipline",
+   "trackId": "do",
+   "moduleId": "do-M1",
+   "authorityPin": "IFSTA Pumping & Aerial Apparatus Driver/Operator 4th Ed. (2024, 21 ch.) [DEV ONLY / LAUNCH HOLD]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "DO-M2-L01",
+   "title": "Pump Discharge Pressure (PDP = NP + FL + EL + APL)",
+   "trackId": "do",
+   "moduleId": "do-M2",
+   "authorityPin": "IFSTA Pumping & Aerial Apparatus Driver/Operator 4th Ed. (2024, 21 ch.) [DEV ONLY / LAUNCH HOLD]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "DO-M2-L02",
+   "title": "Friction Loss Coefficients, Appliances & Elevation (+/- 0.5 psi/ft)",
+   "trackId": "do",
+   "moduleId": "do-M2",
+   "authorityPin": "IFSTA Pumping & Aerial Apparatus Driver/Operator 4th Ed. (2024, 21 ch.) [DEV ONLY / LAUNCH HOLD]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "DO-M2-L03",
+   "title": "Two-Stage Transfer Valve (Parallel Volume vs. Series Pressure)",
+   "trackId": "do",
+   "moduleId": "do-M2",
+   "authorityPin": "IFSTA Pumping & Aerial Apparatus Driver/Operator 4th Ed. (2024, 21 ch.) [DEV ONLY / LAUNCH HOLD]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "DO-M3-L01",
+   "title": "Tank-to-Hydrant Smooth Transition Without Water Hammer",
+   "trackId": "do",
+   "moduleId": "do-M3",
+   "authorityPin": "IFSTA Pumping & Aerial Apparatus Driver/Operator 4th Ed. (2024, 21 ch.) [DEV ONLY / LAUNCH HOLD]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "DO-M3-L02",
+   "title": "Residual Intake Pressure Monitoring & Cavitation Recovery",
+   "trackId": "do",
+   "moduleId": "do-M3",
+   "authorityPin": "IFSTA Pumping & Aerial Apparatus Driver/Operator 4th Ed. (2024, 21 ch.) [DEV ONLY / LAUNCH HOLD]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "DO-M3-L03",
+   "title": "Static Drafting, Priming & Relay Pumping Coordination",
+   "trackId": "do",
+   "moduleId": "do-M3",
+   "authorityPin": "IFSTA Pumping & Aerial Apparatus Driver/Operator 4th Ed. (2024, 21 ch.) [DEV ONLY / LAUNCH HOLD]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "DO-M4-L01",
+   "title": "Firm Bearing, Outrigger Pads & Avoiding Subsurface Vaults",
+   "trackId": "do",
+   "moduleId": "do-M4",
+   "authorityPin": "IFSTA Pumping & Aerial Apparatus Driver/Operator 4th Ed. (2024, 21 ch.) [DEV ONLY / LAUNCH HOLD]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "DO-M4-L02",
+   "title": "Overhead Power-Line Standoff (10 ft+ Minimum) & Scrub Area",
+   "trackId": "do",
+   "moduleId": "do-M4",
+   "authorityPin": "IFSTA Pumping & Aerial Apparatus Driver/Operator 4th Ed. (2024, 21 ch.) [DEV ONLY / LAUNCH HOLD]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "DO-M4-L03",
+   "title": "Elevated Master Stream Limits & D/O Capstone",
+   "trackId": "do",
+   "moduleId": "do-M4",
+   "authorityPin": "IFSTA Pumping & Aerial Apparatus Driver/Operator 4th Ed. (2024, 21 ch.) [DEV ONLY / LAUNCH HOLD]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FO1-M1-L01",
+   "title": "Supervising Former Peers & Ethical Role Modeling",
+   "trackId": "fo1",
+   "moduleId": "fo1-M1",
+   "authorityPin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 (2025) Ch. 9 [DEV ONLY / LAUNCH HOLD]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FO1-M1-L02",
+   "title": "Unity of Command, Span of Control (3–7) & Delegation",
+   "trackId": "fo1",
+   "moduleId": "fo1-M1",
+   "authorityPin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 (2025) Ch. 9 [DEV ONLY / LAUNCH HOLD]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FO1-M1-L03",
+   "title": "Progressive Discipline, Private Coaching & Objective Records",
+   "trackId": "fo1",
+   "moduleId": "fo1-M1",
+   "authorityPin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 (2025) Ch. 9 [DEV ONLY / LAUNCH HOLD]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FO1-M2-L01",
+   "title": "Structured Initial Radio Size-Up (Side A/B/C/D)",
+   "trackId": "fo1",
+   "moduleId": "fo1-M2",
+   "authorityPin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 (2025) Ch. 9 [DEV ONLY / LAUNCH HOLD]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FO1-M2-L02",
+   "title": "360-Degree Walkaround & Walk-Out Basement Detection",
+   "trackId": "fo1",
+   "moduleId": "fo1-M2",
+   "authorityPin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 (2025) Ch. 9 [DEV ONLY / LAUNCH HOLD]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FO1-M2-L03",
+   "title": "Risk Management Tenets & Transfer of Command",
+   "trackId": "fo1",
+   "moduleId": "fo1-M2",
+   "authorityPin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 (2025) Ch. 9 [DEV ONLY / LAUNCH HOLD]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FO1-M3-L01",
+   "title": "Four-Step Instructional Method (Prep/Present/Apply/Eval)",
+   "trackId": "fo1",
+   "moduleId": "fo1-M3",
+   "authorityPin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 (2025) Ch. 9 [DEV ONLY / LAUNCH HOLD]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FO1-M3-L02",
+   "title": "Bureau Drill Capture & Immutable Training Documentation",
+   "trackId": "fo1",
+   "moduleId": "fo1-M3",
+   "authorityPin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 (2025) Ch. 9 [DEV ONLY / LAUNCH HOLD]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FO1-M3-L03",
+   "title": "Non-Punitive Post-Incident Analysis (PIA) & Safety Reviews",
+   "trackId": "fo1",
+   "moduleId": "fo1-M3",
+   "authorityPin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 (2025) Ch. 9 [DEV ONLY / LAUNCH HOLD]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FO1-M4-L01",
+   "title": "Company-Level Equipment Requests & Documentation",
+   "trackId": "fo1",
+   "moduleId": "fo1-M4",
+   "authorityPin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 (2025) Ch. 9 [DEV ONLY / LAUNCH HOLD]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FO1-M4-L02",
+   "title": "Community Risk Reduction & Pre-Incident Inspections",
+   "trackId": "fo1",
+   "moduleId": "fo1-M4",
+   "authorityPin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 (2025) Ch. 9 [DEV ONLY / LAUNCH HOLD]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "FO1-M4-L03",
+   "title": "Fire Officer I Oral-Board & Tactical Capstone",
+   "trackId": "fo1",
+   "moduleId": "fo1-M4",
+   "authorityPin": "IFSTA Company Officer 7th Ed. (2025) / NFPA 1020 (2025) Ch. 9 [DEV ONLY / LAUNCH HOLD]",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "HM_OPERATIONS-M1-L01",
+   "title": "Analyze-Plan-Implement-Evaluate-Terminate (APIET)",
+   "trackId": "hm_operations",
+   "moduleId": "hm_operations-M1",
+   "authorityPin": "NFPA 470 (2022) Ch. 7 & 9 / IFSTA HMFR 6th Ed. (2022) / DOT ERG 2024",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "HM_OPERATIONS-M1-L02",
+   "title": "Hot, Warm & Cold Zone Geometry & Wind Monitoring",
+   "trackId": "hm_operations",
+   "moduleId": "hm_operations-M1",
+   "authorityPin": "NFPA 470 (2022) Ch. 7 & 9 / IFSTA HMFR 6th Ed. (2022) / DOT ERG 2024",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "HM_OPERATIONS-M1-L03",
+   "title": "Defensive Operations Scope vs. Offensive Tech Boundary",
+   "trackId": "hm_operations",
+   "moduleId": "hm_operations-M1",
+   "authorityPin": "NFPA 470 (2022) Ch. 7 & 9 / IFSTA HMFR 6th Ed. (2022) / DOT ERG 2024",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "HM_OPERATIONS-M2-L01",
+   "title": "Diking, Damming, Diverting & Retention",
+   "trackId": "hm_operations",
+   "moduleId": "hm_operations-M2",
+   "authorityPin": "NFPA 470 (2022) Ch. 7 & 9 / IFSTA HMFR 6th Ed. (2022) / DOT ERG 2024",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "HM_OPERATIONS-M2-L02",
+   "title": "Absorption, Vapor Dispersion & Remote Shutoffs",
+   "trackId": "hm_operations",
+   "moduleId": "hm_operations-M2",
+   "authorityPin": "NFPA 470 (2022) Ch. 7 & 9 / IFSTA HMFR 6th Ed. (2022) / DOT ERG 2024",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "HM_OPERATIONS-M2-L03",
+   "title": "Material Compatibility & Waterway Protection",
+   "trackId": "hm_operations",
+   "moduleId": "hm_operations-M2",
+   "authorityPin": "NFPA 470 (2022) Ch. 7 & 9 / IFSTA HMFR 6th Ed. (2022) / DOT ERG 2024",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "HM_OPERATIONS-M3-L01",
+   "title": "Why Structural Turnout Gear Fails Chemical Vapors",
+   "trackId": "hm_operations",
+   "moduleId": "hm_operations-M3",
+   "authorityPin": "NFPA 470 (2022) Ch. 7 & 9 / IFSTA HMFR 6th Ed. (2022) / DOT ERG 2024",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "HM_OPERATIONS-M3-L02",
+   "title": "Emergency Gross Decon & Clothing Removal Priority",
+   "trackId": "hm_operations",
+   "moduleId": "hm_operations-M3",
+   "authorityPin": "NFPA 470 (2022) Ch. 7 & 9 / IFSTA HMFR 6th Ed. (2022) / DOT ERG 2024",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "HM_OPERATIONS-M4-L01",
+   "title": "Water-Reactive Screening, Evidence & Tech Coordination",
+   "trackId": "hm_operations",
+   "moduleId": "hm_operations-M4",
+   "authorityPin": "NFPA 470 (2022) Ch. 7 & 9 / IFSTA HMFR 6th Ed. (2022) / DOT ERG 2024",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "HM_OPERATIONS-M4-L02",
+   "title": "HazMat Operations Defensive Capstone",
+   "trackId": "hm_operations",
+   "moduleId": "hm_operations-M4",
+   "authorityPin": "NFPA 470 (2022) Ch. 7 & 9 / IFSTA HMFR 6th Ed. (2022) / DOT ERG 2024",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "HM_AWARENESS-M1-L01",
+   "title": "Six Recognition Clues, DOT Classes 1–9 & Placards",
+   "trackId": "hm_awareness",
+   "moduleId": "hm_awareness-M1",
+   "authorityPin": "NFPA 470 (2022) Ch. 5 / IFSTA HMFR 6th Ed. (2022) / DOT ERG 2024",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "HM_AWARENESS-M1-L02",
+   "title": "NFPA 704 Diamond & GHS Signal Markings",
+   "trackId": "hm_awareness",
+   "moduleId": "hm_awareness-M1",
+   "authorityPin": "NFPA 470 (2022) Ch. 5 / IFSTA HMFR 6th Ed. (2022) / DOT ERG 2024",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "HM_AWARENESS-M2-L01",
+   "title": "4-Digit UN/NA (Yellow), Name (Blue) & Orange Guides / Guide 111",
+   "trackId": "hm_awareness",
+   "moduleId": "hm_awareness-M2",
+   "authorityPin": "NFPA 470 (2022) Ch. 5 / IFSTA HMFR 6th Ed. (2022) / DOT ERG 2024",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "HM_AWARENESS-M2-L02",
+   "title": "Green-Highlighted TIH Materials & Table 1 Distances",
+   "trackId": "hm_awareness",
+   "moduleId": "hm_awareness-M2",
+   "authorityPin": "NFPA 470 (2022) Ch. 5 / IFSTA HMFR 6th Ed. (2022) / DOT ERG 2024",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "HM_AWARENESS-M3-L01",
+   "title": "Upwind/Uphill/Upstream Staging, Isolation & Non-Intervention",
+   "trackId": "hm_awareness",
+   "moduleId": "hm_awareness-M3",
+   "authorityPin": "NFPA 470 (2022) Ch. 5 / IFSTA HMFR 6th Ed. (2022) / DOT ERG 2024",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  },
+  {
+   "lessonId": "HM_AWARENESS-M3-L02",
+   "title": "Shipping Papers, Dispatch Notification & Awareness Capstone",
+   "trackId": "hm_awareness",
+   "moduleId": "hm_awareness-M3",
+   "authorityPin": "NFPA 470 (2022) Ch. 5 / IFSTA HMFR 6th Ed. (2022) / DOT ERG 2024",
+   "smeStatus": "PENDING SME — NOT GRANTED",
+   "access": "DEV_ONLY_UNVERIFIED",
+   "integrationStatus": "NOT INTEGRATED"
+  }
+ ],
+ "bodies": {
+  "HM_AWARENESS-M2-L02": {
+   "bodyFile": "bodies/HM_AWARENESS-M2-L02__player.html",
+   "sha256": "61c50be5caad8e042a2c5589b8d7658e4c7d7b84ddaf437130a9880a5763dc35",
+   "kind": "player",
+   "note": "Source-backed alias: package registry-entry.json declares registerAliases [HM_AWARENESS-M2-L02]; original file HM_AWARENESS-M2-L02.session22.json; title matches S27 canonical title."
+  },
+  "DO-M2-L01": {
+   "bodyFile": "bodies/DO-M2-L01__player.html",
+   "sha256": "9ca9e5a099d838de057ba60bf2e223ebfa758355b07eb5303a2043753d3aecff",
+   "kind": "player",
+   "note": "Code AND title match S27 canonical (Pump Discharge Pressure (PDP = NP + FL + EL + APL)). Development track: outside the ruled launch sequence; counted in the S27 152 index, flagged dev-track."
+  },
+  "FF1-M2-L01": {
+   "bodyFile": "bodies/FF1-M2-L01__FF1-M2-L01_Fire_Dynamics_Comprehensive.md",
+   "sha256": "9c3c9ac77e6120c7e7a578d8d01d6bac033106eb88f8d601b032b66943bb3597",
+   "kind": "lesson-md",
+   "note": "S28 comprehensive lesson; code+topic EXACT per crosswalk."
+  },
+  "FF1-M1-L04": {
+   "bodyFile": "bodies/FF1-M1-L04__FF1-M1-L04_SCBA_AirManagement_Comprehensive.md",
+   "sha256": "cd347c480580e96f4d6ce688b0de4d6ac7c6ac5c93bdf0ca159bd505a876e27d",
+   "kind": "lesson-md",
+   "note": "S28 comprehensive lesson; code+topic EXACT per crosswalk."
+  },
+  "EMT-M2-L01": {
+   "bodyFile": "bodies/EMT-M2-L01__EMT-M2-L01_SAMPLE_OPQRST_Standalone_Comprehensive.md",
+   "sha256": "e0f03087c3dc73a66b3834e3b416aaaa96c8a1592026f87849dd1651dc6a6ea0",
+   "kind": "lesson-md",
+   "note": "Delivered in Gemini Batch 10 package TPD_Batch10_Curriculum_AssemblyCueRubric_And_EMT_M2_L01_20261219.zip (11,834 B, sha256 5faae86cb482e61103d04becdb0a44f6af98b569aebbb9269272c9a60af50c72), member lessons/EMT-M2-L01_SAMPLE_OPQRST_Standalone_Comprehensive.md; byte-exact copy; member hash matches the package's internal MANIFEST.sha256. PROVENANCE (exact): production-lane EXPANSION from the Session 15 module_02 §2.1 seed (508 B / 51 words, section sha256 7076c654ee584d4d1e9dd7ad88e2da4ba608e823f9af1e18a38ecadbba402123), per the body's own lineage note — NOT the recovered original standalone body; original recovery remains open. Labels on the body: DEV_ONLY_UNVERIFIED; SME NOT GRANTED; scored NOT AUTHORIZED. The body's separation note repeats the UNRULED S28A Airway mapping claim (EMT-M1-L04/M3-L01/M3-L02) — not adopted; Airway remains UNCODED."
+  }
+ },
+ "uncodedBodies": [
+  {
+   "title": "EMT-Basic Airway Assessment, Adjuncts & Oxygenation (Session 28 comprehensive lesson)",
+   "bodyFile": "bodies/UNCODED__Airway_Comprehensive.md",
+   "sha256": "9e4babf7bb7199152d1f43e35ce7cbe1b4055ef1d1d045562a995f6d0fa61007",
+   "kind": "lesson-md",
+   "status": "UNCODED — pending source-backed recoding",
+   "boundToLessonId": null,
+   "note": "Removed from under EMT-M2-L01 by owner ruling 2026-12-19 (Muse Mail 1444098708797113). Preserved byte-identical to the v1 package member (v1 filename bodies/EMT-M2-L01__EMT-M2-L01_Airway_Comprehensive.md). Bound to no code; not launchable; counts toward nothing."
+  }
+ ],
+ "exceptions": [
+  {
+   "lessonId": "EMT-M2-L01",
+   "type": "MISSING_BODY",
+   "fenced": false,
+   "state": "CLOSED_BY_DELIVERY",
+   "detail": "CONFLICT CLOSED by owner ruling 2026-12-19 15:55 PST (Muse Mail 1444098708797113; reaffirmed 16:51 PST): S27 SAMPLE & OPQRST Structured Patient History owns EMT-M2-L01. The original SAMPLE body was searched across Slippy custody on 2026-12-19 (Gemini session packages S11-S28, recovery tree, Session 11 custody, integration tree, S27 index and simulators) and NOT FOUND; no body is bound, so launch fails closed with NO_BODY_IN_CUSTODY. No substitute content is bound. Recovery requested from Samsonite — see SAMPLE-BODY-RECOVERY-REQUEST.md. CLOSED BY DELIVERY 2026-12-19: a SAMPLE & OPQRST body was delivered in the Gemini Batch 10 package (TPD_Batch10_Curriculum_AssemblyCueRubric_And_EMT_M2_L01_20261219.zip, sha256 5faae86cb482e61103d04becdb0a44f6af98b569aebbb9269272c9a60af50c72) and hash-bound under EMT-M2-L01 in registry correction-2026-12-19.4 (body sha256 e0f03087c3dc73a66b3834e3b416aaaa96c8a1592026f87849dd1651dc6a6ea0). The delivered body is a production-lane expansion from the Session 15 module_02 §2.1 seed, NOT the recovered original; the search for the original recorded above remains open as a provenance matter (SAMPLE-BODY-RECOVERY-REQUEST.md still stands for the original). This exception is retained as a CLOSED record; it no longer fences or fails the slot.",
+   "closedOn": "2026-12-19",
+   "closedByDelivery": {
+    "package": "TPD_Batch10_Curriculum_AssemblyCueRubric_And_EMT_M2_L01_20261219.zip",
+    "packageSha256": "5faae86cb482e61103d04becdb0a44f6af98b569aebbb9269272c9a60af50c72",
+    "member": "lessons/EMT-M2-L01_SAMPLE_OPQRST_Standalone_Comprehensive.md",
+    "bodySha256": "e0f03087c3dc73a66b3834e3b416aaaa96c8a1592026f87849dd1651dc6a6ea0",
+    "boundInRegistryVersion": "correction-2026-12-19.4"
+   }
+  },
+  {
+   "id": "FI1_FI2_Fire_Inspection_Comprehensive",
+   "type": "NO_CODE_COMPOSITE",
+   "fenced": true,
+   "detail": "S28 composite spanning ~14 S27 codes across FI-I/FI-II. Reference only; not a lesson slot; cannot be launched or counted."
+  }
+ ],
+ "legacyPilotsHeldSeparate": [
+  {
+   "lessonKey": "means-of-egress-fi1-pilot",
+   "countsToward152": false,
+   "detail": "No S27 canonical ID exists. Held as legacy pilot in the lane build; contributes nothing to the 152."
+  }
+ ],
+ "aliases": [
+  {
+   "alias": "HMA-M2-L02",
+   "canonical": "HM_AWARENESS-M2-L02",
+   "backing": "Package registry-entry.json registerAliases + original filename + S27 title match."
+  }
+ ],
+ "careerPassportBoundary": {
+  "key": "tpd_practice_state_v1",
+  "serverVerified": false,
+  "credentialAward": false
+ }
+}

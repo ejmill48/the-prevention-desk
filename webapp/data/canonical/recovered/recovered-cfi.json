@@ -1,0 +1,3778 @@
+{
+ "trackId": "cfi",
+ "label": "NFPA Certified Fire Inspector",
+ "standardsFamily": "NFPA 1030 (2024) / NFPA 1 / NFPA 101",
+ "sequencePosition": 8,
+ "outsideRuledSequence": false,
+ "registry": "the-prevention-desk/shared-curriculum",
+ "registryVersion": "2026-12-19.3",
+ "source": "recovery-2026-12-19 (provisionally accepted production baseline, Dec 19 2026; pending Slappy2 verification; SME approval NOT GRANTED)",
+ "access": "DEV_ONLY_UNVERIFIED",
+ "totals": {
+  "checks": 10,
+  "exercises": 8,
+  "flashcards": 65,
+  "questions": 72,
+  "scenarios": 14
+ },
+ "provenance": [
+  {
+   "recoveredPath": "recovered/cfi/original/flashcards_50.json",
+   "sha256": "50f681bba259753a41d9839757dd24d0ebaba051a59d4ac8a652bea5594034b9",
+   "kind": "flashcards",
+   "namespace": "orig",
+   "itemsBound": 50
+  },
+  {
+   "recoveredPath": "recovered/cfi/original/interactive_checks.json",
+   "sha256": "a562a84667bfc519d5828bbd87d5c337b971615077e8d2916b59a05be7c76b66",
+   "kind": "interactive_checks",
+   "namespace": "orig",
+   "itemsBound": 5
+  },
+  {
+   "recoveredPath": "recovered/cfi/original/quiz_bank_50.json",
+   "sha256": "2b7cd1e8d16c36b259defd1d416517daa0c52569d0babdd79606d1aef63dd250",
+   "kind": "quiz_bank",
+   "namespace": "orig",
+   "itemsBound": 50
+  },
+  {
+   "recoveredPath": "recovered/cfi/original/scenarios_10.json",
+   "sha256": "9604f1068058d00f7528158513a0f08afa5589732e88cee73b15e4e0a9667a4e",
+   "kind": "scenarios",
+   "namespace": "orig",
+   "itemsBound": 10
+  },
+  {
+   "recoveredPath": "recovered/cfi/session11-unified/05_cfi.json",
+   "sha256": "1d9877af5a88bdedaf7e08c7741bc96e298dc669d833ae4723c560f025b286f8",
+   "kind": "unified_track",
+   "namespace": "s11a",
+   "itemsBound": 44
+  },
+  {
+   "recoveredPath": "recovered/supplementary/cfi/vid_cfi_01_nfpa101_itm_audit_checks.json",
+   "sha256": "068d82303170b3909d3593ef2d6f445047d138e851501b9c05bc94b566727a78",
+   "kind": "video_knowledge_checks",
+   "namespace": "supp",
+   "itemsBound": 2
+  },
+  {
+   "recoveredPath": "recovered/supplementary/cfi/code_navigation_exercises_s13.json",
+   "sha256": "b1925d2b8b23e07f50e005373f7f119421b30771cf91225582f96e5839c73c89",
+   "kind": "code_navigation_exercises",
+   "namespace": "supp",
+   "itemsBound": 8
+  }
+ ],
+ "items": {
+  "questions": [
+   {
+    "registryId": "orig:CFI-Q01",
+    "sourceId": "CFI-Q01",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q01",
+     "ifsta_chapter": "Ch. 1",
+     "citation": "NFPA 1030 (2024) Ch. 7; IFSTA Ch. 1",
+     "question": "What gives a model fire code such as NFPA 1 enforceable legal status inside a municipality?",
+     "options": [
+      "Publication by NFPA",
+      "Formal adoption through enabling legislation by the AHJ",
+      "Signature by the local fire chief alone",
+      "Inclusion in an insurance bulletin"
+     ],
+     "answer_index": 1,
+     "rationale": "Model codes carry no force of law until formally adopted by the Authority Having Jurisdiction through statute, ordinance, or resolution.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q02",
+    "sourceId": "CFI-Q02",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q02",
+     "ifsta_chapter": "Ch. 1",
+     "citation": "NFPA 1030 (2024) Ch. 7",
+     "question": "Which 2024 standard consolidated legacy fire inspector certification levels into a single Fire Inspector chapter?",
+     "options": [
+      "NFPA 1010",
+      "NFPA 1030 Chapter 7",
+      "NFPA 1021",
+      "NFPA 1041"
+     ],
+     "answer_index": 1,
+     "rationale": "NFPA 1030 (2024) consolidated legacy fire prevention professional qualification standards, placing the single-level Fire Inspector JPRs in Chapter 7.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q03",
+    "sourceId": "CFI-Q03",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q03",
+     "ifsta_chapter": "Ch. 1",
+     "citation": "IFSTA Ch. 1",
+     "question": "Which type of warrant is obtained when an owner refuses consent for a routine, non-emergency fire inspection?",
+     "options": [
+      "Arrest warrant",
+      "Bench warrant",
+      "Administrative inspection warrant",
+      "Civil subpoena"
+     ],
+     "answer_index": 2,
+     "rationale": "Administrative inspection warrants authorize routine regulatory inspections based on reasonable legislative or administrative standards when consent is refused.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q04",
+    "sourceId": "CFI-Q04",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q04",
+     "ifsta_chapter": "Ch. 1",
+     "citation": "IFSTA Ch. 1",
+     "question": "When an occupant grants voluntary consent for an inspection and later withdraws it mid-walkthrough, what must the inspector do?",
+     "options": [
+      "Continue inspecting the remaining rooms",
+      "Finish photographing the current room before exiting",
+      "Stop the inspection, exit peacefully, and seek an administrative warrant if needed",
+      "Issue a criminal citation on the spot"
+     ],
+     "answer_index": 2,
+     "rationale": "Consent may be revoked at any time; continuing without legal authority violates constitutional protections and jeopardizes admissibility of evidence.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q05",
+    "sourceId": "CFI-Q05",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q05",
+     "ifsta_chapter": "Ch. 1",
+     "citation": "IFSTA Ch. 1",
+     "question": "Which element is essential for constitutional due process inside a Notice of Violation?",
+     "options": [
+      "Recommending a specific private contractor",
+      "Citing the exact adopted code section, factual condition, abatement deadline, and appeal rights",
+      "Posting the violation on social media",
+      "Verbal notice only with no written record"
+     ],
+     "answer_index": 1,
+     "rationale": "Due process requires clear written notice of the exact violation, adopted code citation, reasonable compliance timeframe, and formal appeal procedure.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q06",
+    "sourceId": "CFI-Q06",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q06",
+     "ifsta_chapter": "Ch. 1",
+     "citation": "IFSTA Ch. 1",
+     "question": "Which action creates an ethical conflict of interest for a fire inspector?",
+     "options": [
+      "Providing a list of three or more licensed vendors when asked",
+      "Recommending one specific relative's sprinkler contractor",
+      "Explaining code requirements objectively to the owner",
+      "Referring complex legal questions to the AHJ attorney"
+     ],
+     "answer_index": 1,
+     "rationale": "Steering property owners toward a single favored or personally connected contractor undermines impartiality and legal defensibility.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q07",
+    "sourceId": "CFI-Q07",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q07",
+     "ifsta_chapter": "Ch. 2",
+     "citation": "IFSTA Ch. 2",
+     "question": "Which four elements compose the fire tetrahedron?",
+     "options": [
+      "Fuel, water, oxygen, heat",
+      "Fuel, oxygen, heat, and an uninhibited chemical chain reaction",
+      "Smoke, flame, fuel, and conduction",
+      "Radiation, convection, conduction, and fuel"
+     ],
+     "answer_index": 1,
+     "rationale": "Combustion requires fuel, an oxidizing agent (oxygen), heat, and an uninhibited chemical chain reaction.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q08",
+    "sourceId": "CFI-Q08",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q08",
+     "ifsta_chapter": "Ch. 2",
+     "citation": "IFSTA Ch. 2",
+     "question": "What heat-transfer mechanism carries superheated gases upward through unenclosed stairwells and shafts?",
+     "options": [
+      "Conduction",
+      "Radiation",
+      "Convection",
+      "Sublimation"
+     ],
+     "answer_index": 2,
+     "rationale": "Convection moves heat through fluids and gases; buoyant hot smoke and gases rise vertically through shafts and open stairwells.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q09",
+    "sourceId": "CFI-Q09",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q09",
+     "ifsta_chapter": "Ch. 3",
+     "citation": "IFSTA Ch. 3",
+     "question": "Which construction type uses noncombustible exterior walls and large-dimension solid or laminated wood interior framing?",
+     "options": [
+      "Type II",
+      "Type III",
+      "Type IV (Heavy Timber)",
+      "Type V"
+     ],
+     "answer_index": 2,
+     "rationale": "Type IV Heavy Timber resists burn-through better than lightweight framing due to large solid or laminated wood cross-sectional dimensions.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q10",
+    "sourceId": "CFI-Q10",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q10",
+     "ifsta_chapter": "Ch. 3",
+     "citation": "IFSTA Ch. 3",
+     "question": "What is the primary collapse hazard of Type II (unprotected noncombustible) construction under sustained fire exposure?",
+     "options": [
+      "Swelling brick walls",
+      "Steel structural members softening and losing load-bearing strength",
+      "Delamination of plaster ceilings",
+      "Spontaneous combustion of concrete"
+     ],
+     "answer_index": 1,
+     "rationale": "Unprotected steel loses significant strength quickly when heated, leading to rapid structural sag and collapse.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q11",
+    "sourceId": "CFI-Q11",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q11",
+     "ifsta_chapter": "Ch. 3",
+     "citation": "IFSTA Ch. 3",
+     "question": "What feature inside Type III (ordinary) buildings most frequently permits unseen fire travel?",
+     "options": [
+      "Concrete floor slabs",
+      "Concealed void spaces between joists and behind walls",
+      "Heavy steel beams",
+      "Automatic fire doors"
+     ],
+     "answer_index": 1,
+     "rationale": "Concealed combustible spaces allow fire to travel horizontally and vertically out of sight unless proper fireblocking and draftstopping are intact.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q12",
+    "sourceId": "CFI-Q12",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q12",
+     "ifsta_chapter": "Ch. 4",
+     "citation": "IFSTA Ch. 4",
+     "question": "Why is a wooden door wedge beneath a stairwell fire door a serious violation?",
+     "options": [
+      "It violates ADA carpet slope rules",
+      "It prevents self-closing and positive latching, defeating compartmentation",
+      "It scratches the floor tile",
+      "It blocks natural daylight"
+     ],
+     "answer_index": 1,
+     "rationale": "Fire doors must self-close and latch positively to block smoke and flame from entering protected exit stairwells.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q13",
+    "sourceId": "CFI-Q13",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q13",
+     "ifsta_chapter": "Ch. 4",
+     "citation": "IFSTA Ch. 4",
+     "question": "What minimum unobstructed working clearance is typically required directly in front of standard electrical panels?",
+     "options": [
+      "18 inches",
+      "24 inches",
+      "36 inches",
+      "60 inches"
+     ],
+     "answer_index": 2,
+     "rationale": "Electrical rooms require 36 inches of clear working space in front of panels so personnel can access breakers safely and prevent radiant ignition.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q14",
+    "sourceId": "CFI-Q14",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q14",
+     "ifsta_chapter": "Ch. 4",
+     "citation": "NFPA 1 (2024); IFSTA Ch. 4",
+     "question": "How often must commercial cooking Type I hood automatic fire-extinguishing systems be serviced by qualified personnel?",
+     "options": [
+      "Monthly",
+      "Every 6 months",
+      "Every 2 years",
+      "Only after a fire"
+     ],
+     "answer_index": 1,
+     "rationale": "Commercial kitchen hood fire-extinguishing systems require semiannual (every 6 months) inspection and servicing by qualified technicians.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q15",
+    "sourceId": "CFI-Q15",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q15",
+     "ifsta_chapter": "Ch. 5",
+     "citation": "NFPA 101 (2024)",
+     "question": "An assembly occupancy under NFPA 101 typically applies to gatherings of how many or more persons?",
+     "options": [
+      "15",
+      "25",
+      "50",
+      "100"
+     ],
+     "answer_index": 2,
+     "rationale": "Under NFPA 101, assembly occupancies generally serve 50 or more persons for deliberation, worship, entertainment, dining, or similar uses.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q16",
+    "sourceId": "CFI-Q16",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q16",
+     "ifsta_chapter": "Ch. 5",
+     "citation": "NFPA 101 (2024)",
+     "question": "What is the key characteristic distinguishing a Health Care occupancy from a Business occupancy?",
+     "options": [
+      "Number of parking spaces",
+      "Occupants are largely incapable of self-preservation due to physical or medical condition",
+      "Presence of a coffee shop",
+      "Building height exceeding two stories"
+     ],
+     "answer_index": 1,
+     "rationale": "Health Care occupancies house patients incapable of self-preservation, driving defend-in-place compartmentation and stricter fire-protection rules.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q17",
+    "sourceId": "CFI-Q17",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q17",
+     "ifsta_chapter": "Ch. 5",
+     "citation": "NFPA 101 (2024)",
+     "question": "A 1,500 sq ft gross business office floor uses an occupant load factor of 150 sq ft per person. What is the calculated occupant load?",
+     "options": [
+      "10 persons",
+      "15 persons",
+      "25 persons",
+      "100 persons"
+     ],
+     "answer_index": 0,
+     "rationale": "Dividing 1,500 sq ft by 150 sq ft/person yields an occupant load of 10 persons.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q18",
+    "sourceId": "CFI-Q18",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q18",
+     "ifsta_chapter": "Ch. 6",
+     "citation": "NFPA 101 (2024) Ch. 7",
+     "question": "Which three sequential components make up a complete means of egress?",
+     "options": [
+      "Hallway, lobby, parking lot",
+      "Exit access, exit, and exit discharge",
+      "Stairway, elevator, sidewalk",
+      "Corridor, fire escape, alley"
+     ],
+     "answer_index": 1,
+     "rationale": "NFPA 101 defines means of egress as exit access, exit, and exit discharge leading continuously to a public way.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q19",
+    "sourceId": "CFI-Q19",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q19",
+     "ifsta_chapter": "Ch. 6",
+     "citation": "NFPA 101 (2024) Ch. 7",
+     "question": "For a building WITHOUT an automatic sprinkler system, two required exits must be separated by at least what fraction of the maximum diagonal?",
+     "options": [
+      "One-quarter (1/4)",
+      "One-third (1/3)",
+      "One-half (1/2)",
+      "Two-thirds (2/3)"
+     ],
+     "answer_index": 2,
+     "rationale": "Nonsprinklered buildings require 1/2 diagonal separation between required exits; sprinklered buildings allow 1/3 diagonal.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q20",
+    "sourceId": "CFI-Q20",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q20",
+     "ifsta_chapter": "Ch. 6",
+     "citation": "NFPA 101 (2024) Ch. 7",
+     "question": "What minimum duration must emergency egress lighting remain illuminated upon loss of normal power?",
+     "options": [
+      "30 minutes",
+      "60 minutes",
+      "90 minutes",
+      "120 minutes"
+     ],
+     "answer_index": 2,
+     "rationale": "NFPA 101 requires emergency lighting systems to operate automatically for a minimum of 90 minutes.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q21",
+    "sourceId": "CFI-Q21",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q21",
+     "ifsta_chapter": "Ch. 6",
+     "citation": "NFPA 101 (2024) Ch. 7",
+     "question": "Panic hardware or fire exit hardware is generally required on egress doors in Assembly, Educational, and Day-Care occupancies at what occupant load threshold?",
+     "options": [
+      "50 or more",
+      "75 or more",
+      "100 or more",
+      "300 or more"
+     ],
+     "answer_index": 2,
+     "rationale": "NFPA 101 generally requires listed panic or fire exit hardware when Assembly, Educational, or Day-Care occupant loads reach 100 or more.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q22",
+    "sourceId": "CFI-Q22",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q22",
+     "ifsta_chapter": "Ch. 6",
+     "citation": "NFPA 101 (2024) Ch. 7",
+     "question": "How should an inspector measure travel distance to an exit?",
+     "options": [
+      "Straight line through interior walls",
+      "Along the actual natural path of travel around fixed obstructions",
+      "Along the exterior building perimeter",
+      "From the roof hatch downward"
+     ],
+     "answer_index": 1,
+     "rationale": "Travel distance is always measured along the actual unobstructed walking path an occupant takes around walls and fixed furniture.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q23",
+    "sourceId": "CFI-Q23",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q23",
+     "ifsta_chapter": "Ch. 7",
+     "citation": "NFPA 1 (2024) Ch. 18",
+     "question": "What is the typical minimum unobstructed width of a fire apparatus access road?",
+     "options": [
+      "14 feet",
+      "16 feet",
+      "20 feet",
+      "30 feet"
+     ],
+     "answer_index": 2,
+     "rationale": "NFPA 1 Chapter 18 specifies a minimum 20-foot unobstructed width for standard fire apparatus access roads.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q24",
+    "sourceId": "CFI-Q24",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q24",
+     "ifsta_chapter": "Ch. 7",
+     "citation": "NFPA 1 (2024) Ch. 18",
+     "question": "What minimum vertical clearance is required along a fire apparatus access road?",
+     "options": [
+      "11 feet 0 inches",
+      "12 feet 6 inches",
+      "13 feet 6 inches",
+      "16 feet 0 inches"
+     ],
+     "answer_index": 2,
+     "rationale": "Tree limbs, canopies, and overhead lines must maintain at least 13 feet 6 inches of vertical clearance for fire apparatus.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q25",
+    "sourceId": "CFI-Q25",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q25",
+     "ifsta_chapter": "Ch. 7",
+     "citation": "NFPA 1 (2024) Ch. 18",
+     "question": "Dead-end fire apparatus access roads exceeding what length require an approved turnaround?",
+     "options": [
+      "75 feet",
+      "100 feet",
+      "150 feet",
+      "300 feet"
+     ],
+     "answer_index": 2,
+     "rationale": "Approved turnarounds (cul-de-sac, hammerhead, or equivalent) are required when dead-end access roads exceed 150 feet.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q26",
+    "sourceId": "CFI-Q26",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q26",
+     "ifsta_chapter": "Ch. 7",
+     "citation": "NFPA 1 (2024); IFSTA Ch. 7",
+     "question": "What minimum clear radial space should be maintained around a fire hydrant?",
+     "options": [
+      "12 inches",
+      "24 inches",
+      "36 inches",
+      "60 inches"
+     ],
+     "answer_index": 2,
+     "rationale": "A 36-inch clear circumference keeps weeds, bollards, fences, and snow from interfering with hydrant wrench and hose operations.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q27",
+    "sourceId": "CFI-Q27",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q27",
+     "ifsta_chapter": "Ch. 10",
+     "citation": "IFSTA Ch. 10",
+     "question": "In a water supply fire-flow test, what does 'static pressure' measure?",
+     "options": [
+      "Pressure remaining while a hydrant flows",
+      "Velocity pressure read with a pitot gauge",
+      "Normal system pressure with no water flowing",
+      "Pump discharge pressure at 250 gpm"
+     ],
+     "answer_index": 2,
+     "rationale": "Static pressure is the baseline pressure recorded inside the distribution system when no outlets are flowing.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q28",
+    "sourceId": "CFI-Q28",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q28",
+     "ifsta_chapter": "Ch. 10",
+     "citation": "IFSTA Ch. 10",
+     "question": "Which normal position should Post Indicator Valves (PIVs) and OS&Y control valves be kept in?",
+     "options": [
+      "Half-open to prevent water hammer",
+      "Locked or electronically supervised in the OPEN position",
+      "Closed during business hours",
+      "Unsecured so anyone can shut them"
+     ],
+     "answer_index": 1,
+     "rationale": "Water supply control valves must stay locked or supervised open so suppression systems have immediate water when fire strikes.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q29",
+    "sourceId": "CFI-Q29",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q29",
+     "ifsta_chapter": "Ch. 8",
+     "citation": "IFSTA Ch. 8",
+     "question": "How must oily or solvent-soaked shop rags be stored to prevent spontaneous ignition?",
+     "options": [
+      "In an open cardboard box",
+      "Hung over electrical conduit",
+      "Inside a listed, self-closing metal waste container",
+      "In a plastic trash bag beside the water heater"
+     ],
+     "answer_index": 2,
+     "rationale": "Listed self-closing metal containers restrict oxygen and contain heat if exothermic oxidation occurs.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q30",
+    "sourceId": "CFI-Q30",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q30",
+     "ifsta_chapter": "Ch. 8",
+     "citation": "NFPA 1 (2024); IFSTA Ch. 8",
+     "question": "What clearance or protection is standard around hot-work operations such as welding and cutting?",
+     "options": [
+      "5 feet with no fire watch",
+      "35-foot radial clearance or noncombustible shielding plus fire watch",
+      "10 feet inside a wooden room",
+      "No special clearance if outdoors"
+     ],
+     "answer_index": 1,
+     "rationale": "Hot-work permits enforce 35-foot clearance of combustibles (or proper shielding) and continuous fire watch during and after work.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q31",
+    "sourceId": "CFI-Q31",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q31",
+     "ifsta_chapter": "Ch. 9",
+     "citation": "IFSTA Ch. 9",
+     "question": "What flash-point boundary separates flammable liquids from combustible liquids?",
+     "options": [
+      "60°F (15.6°C)",
+      "100°F (37.8°C)",
+      "140°F (60°C)",
+      "212°F (100°C)"
+     ],
+     "answer_index": 1,
+     "rationale": "Flammable liquids have flash points below 100°F; combustible liquids have flash points at or above 100°F.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q32",
+    "sourceId": "CFI-Q32",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q32",
+     "ifsta_chapter": "Ch. 9",
+     "citation": "NFPA 1 (2024); IFSTA Ch. 9",
+     "question": "What is the minimum separation between stored oxygen cylinders and fuel-gas cylinders without a barrier?",
+     "options": [
+      "5 feet",
+      "10 feet",
+      "20 feet",
+      "50 feet"
+     ],
+     "answer_index": 2,
+     "rationale": "Oxidizers and fuel gases require 20 feet horizontal separation or a 5-foot-high noncombustible barrier rated for at least 1/2 hour.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q33",
+    "sourceId": "CFI-Q33",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q33",
+     "ifsta_chapter": "Ch. 9",
+     "citation": "IFSTA Ch. 9",
+     "question": "How must upright compressed gas cylinders be protected when stored and not in use?",
+     "options": [
+      "Chained or strapped upright with protective valve caps installed",
+      "Stacked horizontally on wooden shelves",
+      "Left free-standing near exit doors",
+      "Tied to overhead sprinkler piping"
+     ],
+     "answer_index": 0,
+     "rationale": "Securing cylinders upright prevents tipping; intact valve caps protect against shearing off the valve under high pressure.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q34",
+    "sourceId": "CFI-Q34",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q34",
+     "ifsta_chapter": "Ch. 9",
+     "citation": "IFSTA Ch. 9",
+     "question": "Which term defines the upper limit of hazardous materials permitted inside a single building control area without triggering high-hazard occupancy upgrades?",
+     "options": [
+      "Lower Explosive Limit (LEL)",
+      "Maximum Allowable Quantity (MAQ)",
+      "Threshold Limit Value (TLV)",
+      "Immediately Dangerous to Life or Health (IDLH)"
+     ],
+     "answer_index": 1,
+     "rationale": "MAQ sets the maximum quantity of each hazardous material class allowed per control area before stricter protection/occupancy rules apply.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q35",
+    "sourceId": "CFI-Q35",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q35",
+     "ifsta_chapter": "Ch. 11",
+     "citation": "NFPA 13 (2022) & NFPA 25 (2023)",
+     "question": "Which NFPA standard governs the ongoing inspection, testing, and maintenance (ITM) of water-based fire protection systems?",
+     "options": [
+      "NFPA 13",
+      "NFPA 14",
+      "NFPA 25",
+      "NFPA 72"
+     ],
+     "answer_index": 2,
+     "rationale": "NFPA 25 governs ITM of existing water-based systems; NFPA 13 governs installation criteria.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q36",
+    "sourceId": "CFI-Q36",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q36",
+     "ifsta_chapter": "Ch. 11",
+     "citation": "IFSTA Ch. 11; NFPA 13",
+     "question": "Which automatic sprinkler system type keeps piping continuously filled with water under pressure for heated spaces?",
+     "options": [
+      "Dry-pipe",
+      "Wet-pipe",
+      "Preaction",
+      "Deluge"
+     ],
+     "answer_index": 1,
+     "rationale": "Wet-pipe systems are simplest and fastest to discharge water, suitable where ambient temperatures remain at or above 40°F.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q37",
+    "sourceId": "CFI-Q37",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q37",
+     "ifsta_chapter": "Ch. 11",
+     "citation": "IFSTA Ch. 11; NFPA 13",
+     "question": "Which sprinkler system type uses open sprinklers and discharges water simultaneously across the entire zone upon detection?",
+     "options": [
+      "Wet-pipe",
+      "Dry-pipe",
+      "Single-interlock preaction",
+      "Deluge"
+     ],
+     "answer_index": 3,
+     "rationale": "Deluge systems fit high-hazard rapid-spread environments such as aircraft hangars and chemical processing zones.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q38",
+    "sourceId": "CFI-Q38",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q38",
+     "ifsta_chapter": "Ch. 11",
+     "citation": "NFPA 13 (2022); NFPA 25 (2023)",
+     "question": "What minimum vertical clearance must remain between standard spray sprinkler deflectors and the top of combustible storage?",
+     "options": [
+      "6 inches",
+      "12 inches",
+      "18 inches",
+      "36 inches"
+     ],
+     "answer_index": 2,
+     "rationale": "Maintaining at least 18 inches of vertical clearance prevents boxes from blocking the sprinkler's umbrella spray distribution pattern.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q39",
+    "sourceId": "CFI-Q39",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q39",
+     "ifsta_chapter": "Ch. 11",
+     "citation": "NFPA 25 (2023)",
+     "question": "How many spare sprinkler heads must be stocked in the spare-head cabinet for a system with 220 total sprinklers?",
+     "options": [
+      "3",
+      "6",
+      "12",
+      "24"
+     ],
+     "answer_index": 1,
+     "rationale": "Systems with 300 or fewer sprinklers require at least 6 spare heads plus the appropriate sprinkler wrench.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q40",
+    "sourceId": "CFI-Q40",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q40",
+     "ifsta_chapter": "Ch. 11",
+     "citation": "IFSTA Ch. 11; NFPA 14",
+     "question": "Which standpipe class provides 2.5-inch hose connections intended exclusively for trained fire department personnel?",
+     "options": [
+      "Class I",
+      "Class II",
+      "Class III",
+      "Class IV"
+     ],
+     "answer_index": 0,
+     "rationale": "Class I provides 2.5-inch outlets for firefighters; Class II provides 1.5-inch hose stations for occupants; Class III provides both.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q41",
+    "sourceId": "CFI-Q41",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q41",
+     "ifsta_chapter": "Ch. 12",
+     "citation": "IFSTA Ch. 12",
+     "question": "Which portable fire extinguisher class is specifically designed for commercial kitchen cooking oils and fats?",
+     "options": [
+      "Class A",
+      "Class B",
+      "Class D",
+      "Class K"
+     ],
+     "answer_index": 3,
+     "rationale": "Class K wet-chemical extinguishers saponify burning cooking oils and fats to cool and smother grease fires safely.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q42",
+    "sourceId": "CFI-Q42",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q42",
+     "ifsta_chapter": "Ch. 12",
+     "citation": "IFSTA Ch. 12",
+     "question": "How frequently must portable fire extinguishers receive documented visual inspections in typical commercial occupancies?",
+     "options": [
+      "Daily",
+      "Weekly",
+      "Monthly",
+      "Every 5 years"
+     ],
+     "answer_index": 2,
+     "rationale": "Portable extinguishers receive monthly visual inspections (location, access, pressure gauge, pin/seal) plus annual certified maintenance.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q43",
+    "sourceId": "CFI-Q43",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q43",
+     "ifsta_chapter": "Ch. 13",
+     "citation": "NFPA 72 (2022)",
+     "question": "What does a TROUBLE signal on a Fire Alarm Control Unit indicate?",
+     "options": [
+      "Active smoke detection in a corridor",
+      "Closed supervised sprinkler valve",
+      "An equipment, circuit, power, battery, or communication fault",
+      "Normal standby operation"
+     ],
+     "answer_index": 2,
+     "rationale": "Trouble signals indicate faults impairing system reliability (open circuit, dead battery, ground fault), whereas supervisory signals reflect off-normal monitored conditions.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q44",
+    "sourceId": "CFI-Q44",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q44",
+     "ifsta_chapter": "Ch. 13",
+     "citation": "NFPA 72 (2022)",
+     "question": "What minimum secondary (backup) power capacity is standard for a commercial fire alarm system without emergency voice evacuation?",
+     "options": [
+      "4 hours standby + 5 minutes alarm",
+      "12 hours standby + 15 minutes alarm",
+      "24 hours standby + 5 minutes alarm",
+      "48 hours standby + 30 minutes alarm"
+     ],
+     "answer_index": 2,
+     "rationale": "NFPA 72 specifies 24 hours of standby power followed by 5 minutes of alarm operation (15 minutes for emergency voice/alarm communications systems).",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q45",
+    "sourceId": "CFI-Q45",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q45",
+     "ifsta_chapter": "Ch. 13",
+     "citation": "NFPA 72 (2022); IFSTA Ch. 13",
+     "question": "Within what height range above the finished floor should manual fire alarm pull stations typically be mounted?",
+     "options": [
+      "24–30 inches",
+      "36–40 inches",
+      "42–48 inches",
+      "54–60 inches"
+     ],
+     "answer_index": 2,
+     "rationale": "Manual pull stations are mounted 42–48 inches above the finished floor near exits for accessible reach.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q46",
+    "sourceId": "CFI-Q46",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q46",
+     "ifsta_chapter": "Ch. 14",
+     "citation": "IFSTA Ch. 14",
+     "question": "Which document summary on construction drawings shows construction type, occupancy group, occupant load, and sprinklered status?",
+     "options": [
+      "Door hardware invoice",
+      "Life safety code summary sheet",
+      "Landscaping irrigation schedule",
+      "Roof truss shipping label"
+     ],
+     "answer_index": 1,
+     "rationale": "The code/life safety summary gives inspectors rapid baseline parameters before walking the site.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q47",
+    "sourceId": "CFI-Q47",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q47",
+     "ifsta_chapter": "Ch. 15",
+     "citation": "IFSTA Ch. 15",
+     "question": "Which citizen complaint should receive immediate same-day dispatch priority?",
+     "options": [
+      "Faded parking stripe on Side D",
+      "Locked or chained exit doors in a crowded assembly hall",
+      "Slightly tilted exterior address plaque",
+      "Dust on a spare-head cabinet"
+     ],
+     "answer_index": 1,
+     "rationale": "Imminent life-safety hazards such as locked assembly exits demand immediate intervention over minor administrative items.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q48",
+    "sourceId": "CFI-Q48",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q48",
+     "ifsta_chapter": "Ch. 16",
+     "citation": "IFSTA Ch. 16",
+     "question": "What is the recommended exterior-to-interior sequence during a systematic building inspection?",
+     "options": [
+      "Randomly check rooms that look busy",
+      "Conduct an exterior 360° walk (Sides A–D) first, then systematically inspect interior areas",
+      "Inspect the basement only",
+      "Start at the closing conference"
+     ],
+     "answer_index": 1,
+     "rationale": "An exterior 360° walk catches access, hydrant, FDC, exposure, and exit-discharge issues before entering the structure.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q49",
+    "sourceId": "CFI-Q49",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q49",
+     "ifsta_chapter": "Ch. 16",
+     "citation": "IFSTA Ch. 16",
+     "question": "What should an inspector do if an owner calmly declines to sign acknowledgment on a Notice of Violation during the closing conference?",
+     "options": [
+      "Cancel the violation",
+      "Refuse to leave the building",
+      "Note 'Declined to sign' with date/time on the report, leave a copy, and proceed with documented service",
+      "Double the fine immediately"
+     ],
+     "answer_index": 2,
+     "rationale": "A signature acknowledges receipt, not agreement; noting refusal calmly and keeping service proof preserves due process.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:CFI-Q50",
+    "sourceId": "CFI-Q50",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/quiz_bank_50.json",
+    "item": {
+     "id": "CFI-Q50",
+     "ifsta_chapter": "Ch. 16",
+     "citation": "IFSTA Ch. 16",
+     "question": "What defines the final step of the five-phase field inspection procedure?",
+     "options": [
+      "Opening conference",
+      "Pre-inspection file review",
+      "Written NOV issuance and follow-up re-inspection until verified abatement",
+      "Casual verbal reminder"
+     ],
+     "answer_index": 2,
+     "rationale": "An inspection loop closes only when follow-up re-inspection verifies that every cited deficiency has been abated.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "s11a:cfi-q-001",
+    "sourceId": "cfi-q-001",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "item_id": "cfi-q-001",
+     "domain_id": "cfi-dom-01",
+     "objective_id": "cfi-obj-1.1",
+     "stem": "Which NFPA standard consolidated legacy NFPA 1031 Fire Inspector professional qualifications into Chapter 7?",
+     "options": [
+      "NFPA 1010",
+      "NFPA 1020",
+      "NFPA 1030 (2024)",
+      "NFPA 1041"
+     ],
+     "correct_index": 2,
+     "rationale": "NFPA 1030 (2024) consolidated fire prevention professional qualifications, placing Fire Inspector JPRs in Chapter 7 [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 1030 (2024) / IFSTA 9th Ed. (2023)",
+     "citation_id": "cfi-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:cfi-q-002",
+    "sourceId": "cfi-q-002",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "item_id": "cfi-q-002",
+     "domain_id": "cfi-dom-02",
+     "objective_id": "cfi-obj-2.2",
+     "stem": "How does NFPA 101 treat existing buildings differently from newly constructed buildings?",
+     "options": [
+      "Existing buildings are completely exempt from life safety rules",
+      "NFPA 101 provides dedicated Existing occupancy chapters with tailored thresholds distinct from New occupancy chapters",
+      "Existing buildings must be demolished within 10 years",
+      "New and existing buildings always share identical chapter numbers"
+     ],
+     "correct_index": 1,
+     "rationale": "NFPA 101 pairs each occupancy into separate New (even chapters) and Existing (odd chapters) rulesets [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "NFPA 1030 (2024) / IFSTA 9th Ed. (2023)",
+     "citation_id": "cfi-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:cfi-q-003",
+    "sourceId": "cfi-q-003",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "item_id": "cfi-q-003",
+     "domain_id": "cfi-dom-03",
+     "objective_id": "cfi-obj-3.1",
+     "stem": "Which NFPA standard governs installation and maintenance of portable fire extinguishers?",
+     "options": [
+      "NFPA 10",
+      "NFPA 14",
+      "NFPA 20",
+      "NFPA 30"
+     ],
+     "correct_index": 0,
+     "rationale": "NFPA 10 is the Standard for Portable Fire Extinguishers [UNVERIFIED].",
+     "difficulty": 1,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 1030 (2024) / IFSTA 9th Ed. (2023)",
+     "citation_id": "cfi-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:cfi-q-004",
+    "sourceId": "cfi-q-004",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "item_id": "cfi-q-004",
+     "domain_id": "cfi-dom-04",
+     "objective_id": "cfi-obj-4.2",
+     "stem": "Under NFPA 10, how often must portable fire extinguishers receive a quick visual inspection (accessibility, pressure gauge, intact seal)?",
+     "options": [
+      "Daily",
+      "Monthly (approximately 30-day intervals)",
+      "Every 6 months",
+      "Every 5 years"
+     ],
+     "correct_index": 1,
+     "rationale": "NFPA 10 specifies monthly visual quick-checks and annual professional maintenance [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 1030 (2024) / IFSTA 9th Ed. (2023)",
+     "citation_id": "cfi-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:cfi-q-005",
+    "sourceId": "cfi-q-005",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "item_id": "cfi-q-005",
+     "domain_id": "cfi-dom-01",
+     "objective_id": "cfi-obj-1.1",
+     "stem": "Which NFPA standard covers the installation of fire alarm and signaling systems as well as their ITM requirements?",
+     "options": [
+      "NFPA 25",
+      "NFPA 70",
+      "NFPA 72",
+      "NFPA 80"
+     ],
+     "correct_index": 2,
+     "rationale": "NFPA 72 is the National Fire Alarm and Signaling Code [UNVERIFIED].",
+     "difficulty": 1,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 1030 (2024) / IFSTA 9th Ed. (2023)",
+     "citation_id": "cfi-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:cfi-q-006",
+    "sourceId": "cfi-q-006",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "item_id": "cfi-q-006",
+     "domain_id": "cfi-dom-02",
+     "objective_id": "cfi-obj-2.2",
+     "stem": "Under NFPA 25, what is the standard interval for an internal piping obstruction assessment of a wet-pipe sprinkler system?",
+     "options": [
+      "Annually",
+      "Every 3 years",
+      "Every 5 years",
+      "Every 15 years"
+     ],
+     "correct_index": 2,
+     "rationale": "NFPA 25 requires an internal piping condition/obstruction assessment every 5 years [UNVERIFIED].",
+     "difficulty": 3,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 1030 (2024) / IFSTA 9th Ed. (2023)",
+     "citation_id": "cfi-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:cfi-q-007",
+    "sourceId": "cfi-q-007",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "item_id": "cfi-q-007",
+     "domain_id": "cfi-dom-03",
+     "objective_id": "cfi-obj-3.1",
+     "stem": "Which NFPA standard governs the inspection, testing, and maintenance of fire doors and other opening protectives?",
+     "options": [
+      "NFPA 13",
+      "NFPA 80",
+      "NFPA 96",
+      "NFPA 220"
+     ],
+     "correct_index": 1,
+     "rationale": "NFPA 80 governs fire doors and other opening protectives, including annual inspection and drop-testing requirements [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 1030 (2024) / IFSTA 9th Ed. (2023)",
+     "citation_id": "cfi-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:cfi-q-008",
+    "sourceId": "cfi-q-008",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "item_id": "cfi-q-008",
+     "domain_id": "cfi-dom-04",
+     "objective_id": "cfi-obj-4.2",
+     "stem": "A restaurant hood exhaust system and grease ducts are inspected under which NFPA standard?",
+     "options": [
+      "NFPA 30",
+      "NFPA 58",
+      "NFPA 96",
+      "NFPA 110"
+     ],
+     "correct_index": 2,
+     "rationale": "NFPA 96 covers Ventilation Control and Fire Protection of Commercial Cooking Operations [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 1030 (2024) / IFSTA 9th Ed. (2023)",
+     "citation_id": "cfi-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:cfi-q-009",
+    "sourceId": "cfi-q-009",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "item_id": "cfi-q-009",
+     "domain_id": "cfi-dom-01",
+     "objective_id": "cfi-obj-1.1",
+     "stem": "Under NFPA 30, how is a flammable liquid distinguished from a combustible liquid using flash point?",
+     "options": [
+      "Flammable liquids have a closed-cup flash point below 100°F (37.8°C); combustible liquids have a flash point at or above 100°F [UNVERIFIED]",
+      "Combustible liquids ignite below 0°F",
+      "Flammable liquids never produce vapor",
+      "Flash point is irrelevant to NFPA 30"
+     ],
+     "correct_index": 0,
+     "rationale": "NFPA 30 classifies Class I flammable liquids as flash point <100°F and Class II/III combustible liquids as ≥100°F [UNVERIFIED].",
+     "difficulty": 3,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 1030 (2024) / IFSTA 9th Ed. (2023)",
+     "citation_id": "cfi-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:cfi-q-010",
+    "sourceId": "cfi-q-010",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "item_id": "cfi-q-010",
+     "domain_id": "cfi-dom-02",
+     "objective_id": "cfi-obj-2.2",
+     "stem": "What is the role of the Authority Having Jurisdiction (AHJ) in NFPA codes?",
+     "options": [
+      "Only selling fire equipment",
+      "The organization, office, or individual responsible for enforcing requirements of a code or standard, or approving equipment, materials, installations, or procedures",
+      "Writing private insurance policies",
+      "Operating commercial trucking fleets"
+     ],
+     "correct_index": 1,
+     "rationale": "NFPA defines the AHJ as the official enforcing and approving entity for adopted standards.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "NFPA 1030 (2024) / IFSTA 9th Ed. (2023)",
+     "citation_id": "cfi-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:cfi-q-011",
+    "sourceId": "cfi-q-011",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "item_id": "cfi-q-011",
+     "domain_id": "cfi-dom-03",
+     "objective_id": "cfi-obj-3.1",
+     "stem": "When inspecting a mercantile space under NFPA 101, what does 'common path of travel' measure?",
+     "options": [
+      "Total distance from the roof to the street",
+      "The portion of exit access that occupants must traverse before two separate and distinct paths of travel to two exits become available",
+      "Distance between two fire hydrants",
+      "Width of the main lobby doorway"
+     ],
+     "correct_index": 1,
+     "rationale": "Common path of travel limits how far occupants must move in a single direction before reaching a point of choice between two exits.",
+     "difficulty": 3,
+     "bloom_level": "understand",
+     "edition_pin": "NFPA 1030 (2024) / IFSTA 9th Ed. (2023)",
+     "citation_id": "cfi-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:cfi-q-012",
+    "sourceId": "cfi-q-012",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "item_id": "cfi-q-012",
+     "domain_id": "cfi-dom-04",
+     "objective_id": "cfi-obj-4.2",
+     "stem": "Which NFPA standard governs stationary fire pumps installed for private fire protection?",
+     "options": [
+      "NFPA 14",
+      "NFPA 20",
+      "NFPA 24",
+      "NFPA 75"
+     ],
+     "correct_index": 1,
+     "rationale": "NFPA 20 is the Standard for the Installation of Stationary Pumps for Fire Protection [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 1030 (2024) / IFSTA 9th Ed. (2023)",
+     "citation_id": "cfi-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:cfi-q-013",
+    "sourceId": "cfi-q-013",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "item_id": "cfi-q-013",
+     "domain_id": "cfi-dom-01",
+     "objective_id": "cfi-obj-1.1",
+     "stem": "During a commercial kitchen inspection under NFPA 96, what must happen automatically to cooking fuel/electrical power when the wet-chemical hood suppression system activates?",
+     "options": [
+      "Nothing changes",
+      "All sources of fuel and electric power producing heat to equipment under the hood must automatically shut off",
+      "The exhaust fan must always shut down in every installation",
+      "Sprinklers turn off"
+     ],
+     "correct_index": 1,
+     "rationale": "Automatic fuel/power shutoff prevents re-ignition of hot cooking oils after agent discharge [UNVERIFIED].",
+     "difficulty": 3,
+     "bloom_level": "apply",
+     "edition_pin": "NFPA 1030 (2024) / IFSTA 9th Ed. (2023)",
+     "citation_id": "cfi-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:cfi-q-014",
+    "sourceId": "cfi-q-014",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "item_id": "cfi-q-014",
+     "domain_id": "cfi-dom-02",
+     "objective_id": "cfi-obj-2.2",
+     "stem": "In NFPA 220, Type IV construction corresponds to which structural type?",
+     "options": [
+      "Protected noncombustible steel",
+      "Heavy Timber (mass timber with minimum large wood dimensions and no concealed spaces)",
+      "Light wood-frame stick construction",
+      "Unprotected sheet metal"
+     ],
+     "correct_index": 1,
+     "rationale": "Type IV in NFPA 220 represents Heavy Timber construction [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 1030 (2024) / IFSTA 9th Ed. (2023)",
+     "citation_id": "cfi-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:cfi-q-015",
+    "sourceId": "cfi-q-015",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "item_id": "cfi-q-015",
+     "domain_id": "cfi-dom-03",
+     "objective_id": "cfi-obj-3.1",
+     "stem": "Which inspection practice protects an inspector from liability when witnessing an acceptance test of a new sprinkler system?",
+     "options": [
+      "Turn the contractor's main valves personally to speed up the test",
+      "Direct the qualified contractor/owner representative to operate valves and test drains while the inspector observes, verifies gauges, and logs results",
+      "Sign the certificate without attending the flow test",
+      "Disable the fire alarm monitoring permanently"
+     ],
+     "correct_index": 1,
+     "rationale": "Inspectors witness and verify tests rather than operating private valves/equipment, avoiding unintended system damage liability.",
+     "difficulty": 3,
+     "bloom_level": "apply",
+     "edition_pin": "NFPA 1030 (2024) / IFSTA 9th Ed. (2023)",
+     "citation_id": "cfi-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:cfi-q-016",
+    "sourceId": "cfi-q-016",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "item_id": "cfi-q-016",
+     "domain_id": "cfi-dom-04",
+     "objective_id": "cfi-obj-4.2",
+     "stem": "What is the minimum post-work fire watch duration typically mandated by NFPA 51B after hot work concludes (subject to hazard extension)?",
+     "options": [
+      "5 minutes",
+      "15 minutes",
+      "60 minutes (1 hour) [UNVERIFIED]",
+      "24 hours"
+     ],
+     "correct_index": 2,
+     "rationale": "NFPA 51B (recent editions) increased standard post-hot-work fire watch to at least 1 hour (60 minutes) [UNVERIFIED — verify exact adopted edition].",
+     "difficulty": 3,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 1030 (2024) / IFSTA 9th Ed. (2023)",
+     "citation_id": "cfi-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:cfi-q-017",
+    "sourceId": "cfi-q-017",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "item_id": "cfi-q-017",
+     "domain_id": "cfi-dom-01",
+     "objective_id": "cfi-obj-1.1",
+     "stem": "Which NFPA standard governs Liquefied Petroleum Gas (LP-Gas) storage and handling?",
+     "options": [
+      "NFPA 30",
+      "NFPA 54",
+      "NFPA 58",
+      "NFPA 70"
+     ],
+     "correct_index": 2,
+     "rationale": "NFPA 58 is the Liquefied Petroleum Gas Code (distinct from NFPA 54 National Fuel Gas Code) [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 1030 (2024) / IFSTA 9th Ed. (2023)",
+     "citation_id": "cfi-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:cfi-q-018",
+    "sourceId": "cfi-q-018",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "item_id": "cfi-q-018",
+     "domain_id": "cfi-dom-02",
+     "objective_id": "cfi-obj-2.2",
+     "stem": "Why does NFPA 72 require distinguishing between an Alarm signal, a Supervisory signal, and a Trouble signal on a fire alarm control unit?",
+     "options": [
+      "They are all identical alerts",
+      "Alarm indicates fire/life-safety emergency; Supervisory indicates an off-normal protection system state (e.g., closed sprinkler valve); Trouble indicates a wiring/power fault impairing reliability",
+      "Trouble signals summon full structure-fire response automatically",
+      "Supervisory signals mean battery fully charged"
+     ],
+     "correct_index": 1,
+     "rationale": "Distinct signal classes ensure appropriate dispatch, owner maintenance, and impairment response.",
+     "difficulty": 3,
+     "bloom_level": "understand",
+     "edition_pin": "NFPA 1030 (2024) / IFSTA 9th Ed. (2023)",
+     "citation_id": "cfi-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:cfi-q-019",
+    "sourceId": "cfi-q-019",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "item_id": "cfi-q-019",
+     "domain_id": "cfi-dom-03",
+     "objective_id": "cfi-obj-3.1",
+     "stem": "What is an operational permit in fire prevention administration?",
+     "options": [
+      "Permanent land deed",
+      "Written authorization allowing a regulated hazardous process, storage, or temporary event to operate under specified fire-safety conditions for a set period",
+      "Contractor business license only",
+      "Oral permission from a firefighter"
+     ],
+     "correct_index": 1,
+     "rationale": "Operational permits regulate ongoing hazardous processes (e.g., hot work, hazmat storage, assembly tents) with defined renewal and inspection conditions.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "NFPA 1030 (2024) / IFSTA 9th Ed. (2023)",
+     "citation_id": "cfi-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:cfi-q-020",
+    "sourceId": "cfi-q-020",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "item_id": "cfi-q-020",
+     "domain_id": "cfi-dom-04",
+     "objective_id": "cfi-obj-4.2",
+     "stem": "During an NFPA 80 annual fire door inspection, which defect causes an immediate failure?",
+     "options": [
+      "Clean intact UL label",
+      "Missing/damaged self-closer, excessive undercut clearance, field-drilled holes, or auxiliary surface bolts interfering with positive latching",
+      "Painted hinges that still swing freely without impairing operation",
+      "Properly functioning panic hardware"
+     ],
+     "correct_index": 1,
+     "rationale": "Fire doors fail NFPA 80 inspection if self-closing, positive latching, label integrity, or perimeter clearance tolerances are compromised [UNVERIFIED].",
+     "difficulty": 3,
+     "bloom_level": "apply",
+     "edition_pin": "NFPA 1030 (2024) / IFSTA 9th Ed. (2023)",
+     "citation_id": "cfi-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "supp:V13-CFI-A",
+    "sourceId": "V13-CFI-A",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/cfi/vid_cfi_01_nfpa101_itm_audit_checks.json",
+    "item": {
+     "id": "V13-CFI-A",
+     "prompt": "Under NFPA 25, who holds primary legal responsibility for water-based fire protection ITM?",
+     "choices": {
+      "A": "The municipal fire inspector",
+      "B": "The property owner or designated representative",
+      "C": "The local water utility",
+      "D": "The tenant's insurer"
+     },
+     "correct_key": "B",
+     "rationale": "NFPA 25 Chapter 4 assigns system inspection, testing, and maintenance responsibility to the property owner [UNVERIFIED]."
+    }
+   },
+   {
+    "registryId": "supp:V13-CFI-B",
+    "sourceId": "V13-CFI-B",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "cfi",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/cfi/vid_cfi_01_nfpa101_itm_audit_checks.json",
+    "item": {
+     "id": "V13-CFI-B",
+     "prompt": "Which NFPA 101 chapter governs a 20-year-old existing office building?",
+     "choices": {
+      "A": "Chapter 38 (New Business)",
+      "B": "Chapter 39 (Existing Business)",
+      "C": "2021 IBC Group B",
+      "D": "Chapter 12 (New Assembly)"
+     },
+     "correct_key": "B",
+     "rationale": "Existing Business occupancies are governed by NFPA 101 Chapter 39 [UNVERIFIED], kept strictly separate from ICC Group B."
+    }
+   }
+  ],
+  "checks": [
+   {
+    "registryId": "orig:CFI-CHK-01",
+    "sourceId": "CFI-CHK-01",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/interactive_checks.json",
+    "item": {
+     "id": "CFI-CHK-01",
+     "title": "Right-of-Entry Decision Gate",
+     "ifsta_chapter": "Ch. 1",
+     "nfpa_citation": "NFPA 1030 (2024) Ch. 7; IFSTA 9th Ed. Ch. 1",
+     "prompt": "During a routine annual inspection of a retail store with no visible emergency, the store manager refuses entry and demands you leave. Select the legally sound next step.",
+     "options": [
+      "Threaten immediate arrest and walk past the counter",
+      "Exit peacefully, document the refusal, and request an administrative inspection warrant through legal counsel",
+      "Wait until the manager takes a break and enter through the Side C delivery door",
+      "Shut off the main electrical disconnect from the exterior Side B wall"
+     ],
+     "correct_index": 1,
+     "feedback": "Without consent or an imminent hazard/exigent circumstance, an inspector must leave peacefully and pursue an administrative inspection warrant through the AHJ's legal counsel."
+    }
+   },
+   {
+    "registryId": "orig:CFI-CHK-02",
+    "sourceId": "CFI-CHK-02",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/interactive_checks.json",
+    "item": {
+     "id": "CFI-CHK-02",
+     "title": "Exit Remoteness Rule",
+     "ifsta_chapter": "Ch. 6",
+     "nfpa_citation": "NFPA 101 (2024) Ch. 7",
+     "prompt": "A rectangular building protected throughout by an approved, supervised automatic sprinkler system has a maximum overall diagonal of 180 feet. What is the minimum straight-line separation required between its two required exits?",
+     "options": [
+      "45 feet",
+      "60 feet",
+      "90 feet",
+      "120 feet"
+     ],
+     "correct_index": 1,
+     "feedback": "Under NFPA 101, sprinklered buildings use the 1/3 diagonal rule: 180 ft ÷ 3 = 60 ft minimum separation (nonsprinklered would require 1/2 diagonal = 90 ft)."
+    }
+   },
+   {
+    "registryId": "orig:CFI-CHK-03",
+    "sourceId": "CFI-CHK-03",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/interactive_checks.json",
+    "item": {
+     "id": "CFI-CHK-03",
+     "title": "Installation vs. ITM Standard Match",
+     "ifsta_chapter": "Ch. 11",
+     "nfpa_citation": "NFPA 13 (2022) & NFPA 25 (2023)",
+     "prompt": "You observe a missing 5-year internal pipe obstruction inspection record for a 15-year-old wet-pipe sprinkler system. Which standard governs this deficiency?",
+     "options": [
+      "NFPA 13 (2022)",
+      "NFPA 25 (2023)",
+      "NFPA 72 (2022)",
+      "NFPA 101 (2024)"
+     ],
+     "correct_index": 1,
+     "feedback": "NFPA 25 governs ongoing inspection, testing, and maintenance (ITM), including 5-year internal pipe inspections. NFPA 13 governs new installation design criteria."
+    }
+   },
+   {
+    "registryId": "orig:CFI-CHK-04",
+    "sourceId": "CFI-CHK-04",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/interactive_checks.json",
+    "item": {
+     "id": "CFI-CHK-04",
+     "title": "Oxidizer and Fuel-Gas Separation",
+     "ifsta_chapter": "Ch. 9",
+     "nfpa_citation": "NFPA 1 (2024); IFSTA 9th Ed. Ch. 9",
+     "prompt": "Inside a maintenance shop, spare oxygen cylinders sit directly beside spare acetylene cylinders. Which condition brings storage into compliance?",
+     "options": [
+      "Painting both cylinders the same color",
+      "Placing a cardboard divider between them",
+      "Separating them by at least 20 ft OR by a 5-ft high noncombustible barrier with a 1/2-hour fire-resistance rating",
+      "Laying the cylinders flat on wooden pallets"
+     ],
+     "correct_index": 2,
+     "feedback": "Oxidizers and fuel gases must be separated by at least 20 ft horizontally or by a noncombustible barrier at least 5 ft high with at least a 1/2-hour fire-resistance rating."
+    }
+   },
+   {
+    "registryId": "orig:CFI-CHK-05",
+    "sourceId": "CFI-CHK-05",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/interactive_checks.json",
+    "item": {
+     "id": "CFI-CHK-05",
+     "title": "FACU Supervisory vs. Trouble Signal",
+     "ifsta_chapter": "Ch. 13",
+     "nfpa_citation": "NFPA 72 (2022); IFSTA 9th Ed. Ch. 13",
+     "prompt": "The Fire Alarm Control Unit displays an amber indicator stating 'RISER TAMPER — OS&Y VALVE CLOSED.' How is this signal classified?",
+     "options": [
+      "Alarm signal",
+      "Trouble signal",
+      "Supervisory signal",
+      "Pre-discharge warning"
+     ],
+     "correct_index": 2,
+     "feedback": "A closed supervised sprinkler control valve is an off-normal condition monitored by the alarm system and generates a supervisory signal — not a trouble (equipment fault) or fire alarm signal."
+    }
+   },
+   {
+    "registryId": "s11a:cfi-kc-01",
+    "sourceId": "cfi-kc-01",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "check_id": "cfi-kc-01",
+     "lesson_id": "cfi-les-01",
+     "domain_id": "cfi-dom-01",
+     "format": "single_select",
+     "prompt": "What do the three digits in NFPA 220 Type I (332) construction represent in order?",
+     "options": [
+      "Roof, corridor, stair",
+      "Exterior bearing walls, structural frame/columns, and floor construction hourly ratings",
+      "Basement, first floor, attic",
+      "Sprinkler pressure, flow, duration"
+     ],
+     "correct_index": 1,
+     "rationale": "NFPA 220's three-digit notation specifies fire-resistance ratings in hours for exterior bearing walls, structural frame/columns, and floor assemblies [UNVERIFIED].",
+     "difficulty": 3,
+     "citation_id": "cfi-cit-01"
+    }
+   },
+   {
+    "registryId": "s11a:cfi-kc-02",
+    "sourceId": "cfi-kc-02",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "check_id": "cfi-kc-02",
+     "lesson_id": "cfi-les-01",
+     "domain_id": "cfi-dom-02",
+     "format": "applied_field",
+     "prompt": "Which NFPA standard specifically governs Inspection, Testing, and Maintenance (ITM) of water-based fire protection systems?",
+     "options": [
+      "NFPA 13",
+      "NFPA 25",
+      "NFPA 72",
+      "NFPA 51B"
+     ],
+     "correct_index": 1,
+     "rationale": "NFPA 13 covers sprinkler installation, whereas NFPA 25 governs ongoing inspection, testing, and maintenance [UNVERIFIED].",
+     "difficulty": 2,
+     "citation_id": "cfi-cit-02"
+    }
+   },
+   {
+    "registryId": "s11a:cfi-kc-03",
+    "sourceId": "cfi-kc-03",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "check_id": "cfi-kc-03",
+     "lesson_id": "cfi-les-01",
+     "domain_id": "cfi-dom-03",
+     "format": "side_orientation",
+     "prompt": "During a scheduled routine inspection, the warehouse manager on Side A (Front) refuses entry without a warrant. There is no active fire emergency. What must the CFI do?",
+     "options": [
+      "Force the Side C rear door open immediately",
+      "Leave peacefully, document the refusal, and request an administrative inspection warrant through the jurisdiction's legal authority",
+      "Issue an arrest citation on the spot",
+      "Enter through an unlocked Side B loading bay"
+     ],
+     "correct_index": 1,
+     "rationale": "Non-emergency inspections require consent or an administrative warrant to protect constitutional rights and admissibility of enforcement evidence.",
+     "difficulty": 3,
+     "citation_id": "cfi-cit-03"
+    }
+   },
+   {
+    "registryId": "s11a:cfi-kc-04",
+    "sourceId": "cfi-kc-04",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "check_id": "cfi-kc-04",
+     "lesson_id": "cfi-les-01",
+     "domain_id": "cfi-dom-04",
+     "format": "sequence_priority",
+     "prompt": "Under NFPA 51B, what is the standard minimum clear radius around a hot work operation where movable combustibles must be relocated (the 35-foot rule)?",
+     "options": [
+      "10 feet",
+      "20 feet",
+      "35 feet",
+      "100 feet"
+     ],
+     "correct_index": 2,
+     "rationale": "NFPA 51B requires clearing or shielding combustibles within a 35-foot radius of hot work operations [UNVERIFIED].",
+     "difficulty": 2,
+     "citation_id": "cfi-cit-04"
+    }
+   },
+   {
+    "registryId": "s11a:cfi-kc-05",
+    "sourceId": "cfi-kc-05",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "check_id": "cfi-kc-05",
+     "lesson_id": "cfi-les-01",
+     "domain_id": "cfi-dom-01",
+     "format": "boundary_check",
+     "prompt": "Which statement correctly describes the relationship between NFPA CFI and ICC FI-I/FI-II?",
+     "options": [
+      "They are interchangeable designations under one code publisher",
+      "NFPA CFI aligns to NFPA 1030/NFPA 1/NFPA 101 standards and must remain strictly separate from ICC IFC/IBC codes",
+      "NFPA 1030 is an ICC appendix",
+      "NFPA 101 replaces NFPA 72"
+     ],
+     "correct_index": 1,
+     "rationale": "NFPA and ICC are distinct standards bodies; CFI exam prep stays strictly anchored to NFPA standards and IFSTA 9th Ed.",
+     "difficulty": 2,
+     "citation_id": "cfi-cit-01"
+    }
+   }
+  ],
+  "flashcards": [
+   {
+    "registryId": "orig:CFI-FC01",
+    "sourceId": "CFI-FC01",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC01",
+     "ref": "IFSTA 9th Ed. Ch. 1",
+     "front": "Primary source of enforceable fire inspection authority",
+     "back": "Enabling legislation adopting model codes by the Authority Having Jurisdiction (AHJ)."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC02",
+    "sourceId": "CFI-FC02",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC02",
+     "ref": "NFPA 1030 (2024)",
+     "front": "Chapter containing single-level Fire Inspector JPRs",
+     "back": "Chapter 7 (consolidating legacy NFPA 1031 levels)."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC03",
+    "sourceId": "CFI-FC03",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC03",
+     "ref": "IFSTA Ch. 1",
+     "front": "Three lawful pathways for inspection entry",
+     "back": "1) Consent, 2) Imminent hazard/exigent circumstances, 3) Administrative inspection warrant."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC04",
+    "sourceId": "CFI-FC04",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC04",
+     "ref": "IFSTA Ch. 1",
+     "front": "Administrative vs. criminal search warrant",
+     "back": "Administrative uses reasonable regulatory standards for routine checks; criminal requires probable cause of a crime."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC05",
+    "sourceId": "CFI-FC05",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC05",
+     "ref": "IFSTA Ch. 1",
+     "front": "Four elements of due process in an NOV",
+     "back": "Exact adopted code citation, factual description, reasonable abatement date, and appeal rights."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC06",
+    "sourceId": "CFI-FC06",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC06",
+     "ref": "IFSTA Ch. 1",
+     "front": "Best practice when testifying in court",
+     "back": "Use contemporaneous notes/photos, cite adopted edition only, answer only what is asked, stay neutral."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC07",
+    "sourceId": "CFI-FC07",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC07",
+     "ref": "IFSTA Ch. 2",
+     "front": "Fire tetrahedron elements",
+     "back": "Fuel, oxygen (oxidizing agent), heat, and uninhibited chemical chain reaction."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC08",
+    "sourceId": "CFI-FC08",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC08",
+     "ref": "IFSTA Ch. 2",
+     "front": "Conduction vs. convection vs. radiation",
+     "back": "Conduction = solid contact; convection = fluid/gas movement; radiation = electromagnetic energy across space."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC09",
+    "sourceId": "CFI-FC09",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC09",
+     "ref": "IFSTA Ch. 2",
+     "front": "Flashover",
+     "back": "Rapid transition when all exposed combustible surfaces in a compartment ignite nearly simultaneously."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC10",
+    "sourceId": "CFI-FC10",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC10",
+     "ref": "IFSTA Ch. 3",
+     "front": "Type I construction",
+     "back": "Fire-resistive; noncombustible members with highest fire-resistance ratings (concrete/protected steel)."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC11",
+    "sourceId": "CFI-FC11",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC11",
+     "ref": "IFSTA Ch. 3",
+     "front": "Type II construction",
+     "back": "Noncombustible with low/no fire-resistance rating; unprotected steel risks rapid heat collapse."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC12",
+    "sourceId": "CFI-FC12",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC12",
+     "ref": "IFSTA Ch. 3",
+     "front": "Type III construction",
+     "back": "Ordinary; masonry/noncombustible exterior walls with combustible wood interior framing & void spaces."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC13",
+    "sourceId": "CFI-FC13",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC13",
+     "ref": "IFSTA Ch. 3",
+     "front": "Type IV construction",
+     "back": "Heavy timber; noncombustible exterior walls with large solid or laminated wood structural elements."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC14",
+    "sourceId": "CFI-FC14",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC14",
+     "ref": "IFSTA Ch. 3",
+     "front": "Type V construction",
+     "back": "Wood-frame; combustible exterior and interior members relying heavily on intact gypsum and sprinklers."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC15",
+    "sourceId": "CFI-FC15",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC15",
+     "ref": "IFSTA Ch. 4",
+     "front": "Purpose of a through-penetration firestop system",
+     "back": "Restore the fire-resistance rating where pipes, conduits, or ducts penetrate rated walls/floors."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC16",
+    "sourceId": "CFI-FC16",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC16",
+     "ref": "IFSTA Ch. 4",
+     "front": "Three required functions of a fire door assembly",
+     "back": "Self-close or auto-close, latch positively, and remain unobstructed (zero wedges) with intact label."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC17",
+    "sourceId": "CFI-FC17",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC17",
+     "ref": "IFSTA Ch. 4",
+     "front": "Typical clear working space in front of electrical panels",
+     "back": "36 inches unobstructed depth."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC18",
+    "sourceId": "CFI-FC18",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC18",
+     "ref": "IFSTA Ch. 4",
+     "front": "Type I kitchen hood suppression service interval",
+     "back": "Every 6 months (semiannually) by qualified technicians."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC19",
+    "sourceId": "CFI-FC19",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC19",
+     "ref": "IFSTA Ch. 5",
+     "front": "NFPA 101 Assembly occupancy threshold",
+     "back": "50 or more persons for deliberation, worship, entertainment, dining, or similar uses."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC20",
+    "sourceId": "CFI-FC20",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC20",
+     "ref": "IFSTA Ch. 5",
+     "front": "Health Care occupancy defining trait",
+     "back": "Occupants are largely incapable of self-preservation due to medical/physical limitations."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC21",
+    "sourceId": "CFI-FC21",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC21",
+     "ref": "IFSTA Ch. 5",
+     "front": "Mixed vs. separated occupancy",
+     "back": "Mixed applies the most restrictive requirements throughout; separated uses fire-rated barriers between uses."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC22",
+    "sourceId": "CFI-FC22",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC22",
+     "ref": "IFSTA Ch. 5",
+     "front": "Gross vs. net floor area",
+     "back": "Gross includes walls/corridors/restrooms; net measures usable floor area only."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC23",
+    "sourceId": "CFI-FC23",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC23",
+     "ref": "IFSTA Ch. 6",
+     "front": "Three components of means of egress",
+     "back": "Exit access, exit, and exit discharge leading continuously to a public way."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC24",
+    "sourceId": "CFI-FC24",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC24",
+     "ref": "IFSTA Ch. 6",
+     "front": "Exit remoteness rule (nonsprinklered)",
+     "back": "Minimum 1/2 of the maximum overall diagonal distance."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC25",
+    "sourceId": "CFI-FC25",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC25",
+     "ref": "IFSTA Ch. 6",
+     "front": "Exit remoteness rule (sprinklered throughout)",
+     "back": "Minimum 1/3 of the maximum overall diagonal distance."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC26",
+    "sourceId": "CFI-FC26",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC26",
+     "ref": "IFSTA Ch. 6",
+     "front": "Minimum emergency egress lighting duration",
+     "back": "90 minutes upon loss of normal power (NFPA 101)."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC27",
+    "sourceId": "CFI-FC27",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC27",
+     "ref": "IFSTA Ch. 6",
+     "front": "Panic hardware occupant load threshold",
+     "back": "100 or more in Assembly, Educational, and Day-Care occupancies (NFPA 101)."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC28",
+    "sourceId": "CFI-FC28",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC28",
+     "ref": "IFSTA Ch. 6",
+     "front": "Proper way to measure travel distance",
+     "back": "Along the actual natural walking path around fixed obstructions."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC29",
+    "sourceId": "CFI-FC29",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC29",
+     "ref": "IFSTA Ch. 7",
+     "front": "Minimum fire apparatus access road width",
+     "back": "20 feet unobstructed (NFPA 1 Ch. 18)."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC30",
+    "sourceId": "CFI-FC30",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC30",
+     "ref": "IFSTA Ch. 7",
+     "front": "Minimum vertical clearance for fire lanes",
+     "back": "13 feet 6 inches (NFPA 1 Ch. 18)."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC31",
+    "sourceId": "CFI-FC31",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC31",
+     "ref": "IFSTA Ch. 7",
+     "front": "Dead-end access road turnaround threshold",
+     "back": "Required when dead-end exceeds 150 feet (NFPA 1 Ch. 18)."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC32",
+    "sourceId": "CFI-FC32",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC32",
+     "ref": "IFSTA Ch. 7",
+     "front": "Clear circumference around fire hydrants and FDCs",
+     "back": "36 inches clear space."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC33",
+    "sourceId": "CFI-FC33",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC33",
+     "ref": "IFSTA Ch. 7",
+     "front": "Side A–D convention",
+     "back": "Side A = Front/Address, Side B = Left, Side C = Back, Side D = Right."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC34",
+    "sourceId": "CFI-FC34",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC34",
+     "ref": "IFSTA Ch. 10",
+     "front": "Static vs. residual vs. pitot pressure",
+     "back": "Static = no flow; residual = remaining while flowing; pitot = velocity pressure at nozzle."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC35",
+    "sourceId": "CFI-FC35",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC35",
+     "ref": "IFSTA Ch. 10",
+     "front": "Required position of PIV and OS&Y valves",
+     "back": "Locked or electronically supervised in the OPEN position."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC36",
+    "sourceId": "CFI-FC36",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC36",
+     "ref": "IFSTA Ch. 8",
+     "front": "Proper disposal of oily/solvent rags",
+     "back": "Listed, self-closing metal waste container."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC37",
+    "sourceId": "CFI-FC37",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC37",
+     "ref": "IFSTA Ch. 8",
+     "front": "Hot-work radial clearance standard",
+     "back": "35 feet clear of combustibles (or shielded) plus continuous fire watch."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC38",
+    "sourceId": "CFI-FC38",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC38",
+     "ref": "IFSTA Ch. 9",
+     "front": "Flammable vs. combustible liquid flash point",
+     "back": "Flammable < 100°F (37.8°C); Combustible >= 100°F."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC39",
+    "sourceId": "CFI-FC39",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC39",
+     "ref": "IFSTA Ch. 9",
+     "front": "Oxidizer and fuel-gas cylinder separation",
+     "back": "20 ft horizontal OR 5-ft high noncombustible barrier with 1/2-hr rating."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC40",
+    "sourceId": "CFI-FC40",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC40",
+     "ref": "IFSTA Ch. 9",
+     "front": "MAQ meaning",
+     "back": "Maximum Allowable Quantity per control area."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC41",
+    "sourceId": "CFI-FC41",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC41",
+     "ref": "IFSTA Ch. 11",
+     "front": "NFPA 13 vs. NFPA 25",
+     "back": "NFPA 13 (2022) = installation; NFPA 25 (2023) = inspection, testing, and maintenance (ITM)."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC42",
+    "sourceId": "CFI-FC42",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC42",
+     "ref": "IFSTA Ch. 11",
+     "front": "Minimum storage clearance below standard spray sprinklers",
+     "back": "18 inches vertical clearance."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC43",
+    "sourceId": "CFI-FC43",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC43",
+     "ref": "IFSTA Ch. 11",
+     "front": "Spare sprinkler head counts (≤300 / 301–1,000 / >1,000)",
+     "back": "6 / 12 / 24 spare heads plus proper wrench."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC44",
+    "sourceId": "CFI-FC44",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC44",
+     "ref": "IFSTA Ch. 11",
+     "front": "Class I vs. II vs. III standpipes",
+     "back": "I = 2.5-in. firefighter; II = 1.5-in. occupant; III = both."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC45",
+    "sourceId": "CFI-FC45",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC45",
+     "ref": "IFSTA Ch. 12",
+     "front": "Five portable extinguisher fire classes",
+     "back": "A (ordinary), B (flammable liquids/gases), C (electrical), D (metals), K (cooking oils/fats)."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC46",
+    "sourceId": "CFI-FC46",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC46",
+     "ref": "IFSTA Ch. 12",
+     "front": "Portable extinguisher visual vs. maintenance intervals",
+     "back": "Monthly visual check; annual certified maintenance."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC47",
+    "sourceId": "CFI-FC47",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC47",
+     "ref": "IFSTA Ch. 13",
+     "front": "Supervisory vs. trouble signal (NFPA 72)",
+     "back": "Supervisory = off-normal monitored condition (closed valve); Trouble = fault (wiring/battery/ground)."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC48",
+    "sourceId": "CFI-FC48",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC48",
+     "ref": "IFSTA Ch. 13",
+     "front": "NFPA 72 secondary backup power baseline",
+     "back": "24 hours standby + 5 minutes alarm (15 minutes for EVACS)."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC49",
+    "sourceId": "CFI-FC49",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC49",
+     "ref": "IFSTA Ch. 13",
+     "front": "Manual fire alarm pull station mounting height",
+     "back": "42–48 inches above finished floor near exits."
+    }
+   },
+   {
+    "registryId": "orig:CFI-FC50",
+    "sourceId": "CFI-FC50",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/flashcards_50.json",
+    "item": {
+     "id": "CFI-FC50",
+     "ref": "IFSTA Ch. 16",
+     "front": "Five phases of a field inspection",
+     "back": "1) Prepare, 2) Enter & Opening Conference, 3) Systematic Walkthrough, 4) Closing Conference & NOV, 5) Follow-up/Abatement."
+    }
+   },
+   {
+    "registryId": "s11a:cfi-fc-001",
+    "sourceId": "cfi-fc-001",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "card_id": "cfi-fc-001",
+     "domain_id": "cfi-dom-01",
+     "front": "NFPA 1030 (2024) Ch. 7",
+     "back": "Consolidates Fire Inspector I and II JPRs (formerly standalone NFPA 1031) [UNVERIFIED].",
+     "field_cue": "Check Chapter 7 for inspector competency alignment.",
+     "difficulty": 2,
+     "citation_id": "cfi-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:cfi-fc-002",
+    "sourceId": "cfi-fc-002",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "card_id": "cfi-fc-002",
+     "domain_id": "cfi-dom-02",
+     "front": "NFPA 1 vs. NFPA 101",
+     "back": "NFPA 1 = Fire Code (general fire prevention/hazards); NFPA 101 = Life Safety Code (egress/occupancies).",
+     "field_cue": "Both are NFPA — strictly separate from ICC IFC/IBC.",
+     "difficulty": 1,
+     "citation_id": "cfi-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   },
+   {
+    "registryId": "s11a:cfi-fc-003",
+    "sourceId": "cfi-fc-003",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "card_id": "cfi-fc-003",
+     "domain_id": "cfi-dom-03",
+     "front": "NFPA 220 Three Digits",
+     "back": "(1) Exterior bearing walls, (2) Structural frame/columns, (3) Floor construction hourly fire-resistance ratings [UNVERIFIED].",
+     "field_cue": "Example: Type I (442) = 4hr, 4hr, 2hr.",
+     "difficulty": 3,
+     "citation_id": "cfi-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:cfi-fc-004",
+    "sourceId": "cfi-fc-004",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "card_id": "cfi-fc-004",
+     "domain_id": "cfi-dom-04",
+     "front": "NFPA 13 vs. NFPA 25",
+     "back": "NFPA 13 = Sprinkler Installation; NFPA 25 = Water-Based Fire Protection ITM [UNVERIFIED].",
+     "field_cue": "Install = 13; Maintain/Test = 25.",
+     "difficulty": 1,
+     "citation_id": "cfi-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   },
+   {
+    "registryId": "s11a:cfi-fc-005",
+    "sourceId": "cfi-fc-005",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "card_id": "cfi-fc-005",
+     "domain_id": "cfi-dom-01",
+     "front": "NFPA 72 Signal Classes",
+     "back": "Alarm (fire event), Supervisory (off-normal valve/pump), Trouble (circuit/power fault).",
+     "field_cue": "Never ignore a persistent Trouble or Supervisory LED.",
+     "difficulty": 2,
+     "citation_id": "cfi-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:cfi-fc-006",
+    "sourceId": "cfi-fc-006",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "card_id": "cfi-fc-006",
+     "domain_id": "cfi-dom-02",
+     "front": "NFPA 10 Extinguisher Schedule",
+     "back": "Monthly visual check, annual professional maintenance, 6-yr internal (stored-pressure dry chem), 12-yr hydrostatic [UNVERIFIED].",
+     "field_cue": "Check pull-pin seal, hose, gauge, and collar ring.",
+     "difficulty": 3,
+     "citation_id": "cfi-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:cfi-fc-007",
+    "sourceId": "cfi-fc-007",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "card_id": "cfi-fc-007",
+     "domain_id": "cfi-dom-03",
+     "front": "NFPA 80 Fire Door Inspection",
+     "back": "Annual check of labels, clearances, self-closing, positive latching, and absence of unapproved holes/wedges [UNVERIFIED].",
+     "field_cue": "Wedges fail immediately.",
+     "difficulty": 2,
+     "citation_id": "cfi-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:cfi-fc-008",
+    "sourceId": "cfi-fc-008",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "card_id": "cfi-fc-008",
+     "domain_id": "cfi-dom-04",
+     "front": "NFPA 96 Hood Suppression Rule",
+     "back": "Activation must automatically shut off cooking fuel and heat-producing electrical power beneath the hood [UNVERIFIED].",
+     "field_cue": "Verify K-class extinguisher within 30 ft travel.",
+     "difficulty": 2,
+     "citation_id": "cfi-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:cfi-fc-009",
+    "sourceId": "cfi-fc-009",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "card_id": "cfi-fc-009",
+     "domain_id": "cfi-dom-01",
+     "front": "NFPA 51B Hot Work Controls",
+     "back": "Written permit, 35-foot combustible clearance/shielding, dedicated fire watch during and post-work [UNVERIFIED].",
+     "field_cue": "Verify floor gaps/ducts are shielded from sparks.",
+     "difficulty": 3,
+     "citation_id": "cfi-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:cfi-fc-010",
+    "sourceId": "cfi-fc-010",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "card_id": "cfi-fc-010",
+     "domain_id": "cfi-dom-02",
+     "front": "NFPA 30 Flash Point Split",
+     "back": "Flammable liquid <100°F closed-cup flash point; Combustible liquid ≥100°F [UNVERIFIED].",
+     "field_cue": "Verify bonding/grounding during Class I dispensing.",
+     "difficulty": 3,
+     "citation_id": "cfi-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:cfi-fc-011",
+    "sourceId": "cfi-fc-011",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "card_id": "cfi-fc-011",
+     "domain_id": "cfi-dom-03",
+     "front": "NFPA 58 vs. NFPA 54",
+     "back": "NFPA 58 = LP-Gas (propane) storage/handling; NFPA 54 = National Fuel Gas Code (piping/appliances) [UNVERIFIED].",
+     "field_cue": "Check propane cage setbacks from exits and ignition.",
+     "difficulty": 2,
+     "citation_id": "cfi-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:cfi-fc-012",
+    "sourceId": "cfi-fc-012",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "card_id": "cfi-fc-012",
+     "domain_id": "cfi-dom-04",
+     "front": "Administrative Inspection Warrant",
+     "back": "Required for non-emergency code inspection when voluntary owner/occupant consent is denied.",
+     "field_cue": "Never force entry on routine inspections.",
+     "difficulty": 2,
+     "citation_id": "cfi-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:cfi-fc-013",
+    "sourceId": "cfi-fc-013",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "card_id": "cfi-fc-013",
+     "domain_id": "cfi-dom-01",
+     "front": "Common Path of Travel",
+     "back": "Distance occupant must travel along one path before reaching a choice of two separate exits.",
+     "field_cue": "Measure carefully in dead-end corridors and suites.",
+     "difficulty": 3,
+     "citation_id": "cfi-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:cfi-fc-014",
+    "sourceId": "cfi-fc-014",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "card_id": "cfi-fc-014",
+     "domain_id": "cfi-dom-02",
+     "front": "Witnessing Acceptance Tests",
+     "back": "Contractor operates valves and drains; inspector witnesses readings and signs verification only after passing.",
+     "field_cue": "Avoid operating private valves directly.",
+     "difficulty": 2,
+     "citation_id": "cfi-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:cfi-fc-015",
+    "sourceId": "cfi-fc-015",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "card_id": "cfi-fc-015",
+     "domain_id": "cfi-dom-03",
+     "front": "NFPA 25 5-Year Check",
+     "back": "Internal piping obstruction/condition investigation and check-valve internal inspection every 5 years [UNVERIFIED].",
+     "field_cue": "Confirm contractor report is retained on premises.",
+     "difficulty": 3,
+     "citation_id": "cfi-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   }
+  ],
+  "scenarios": [
+   {
+    "registryId": "orig:CFI-SC01",
+    "sourceId": "CFI-SC01",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/scenarios_10.json",
+    "item": {
+     "id": "CFI-SC01",
+     "title": "Blocked Assembly Exit During Live Event",
+     "ifsta_chapters": [
+      "Ch. 1",
+      "Ch. 6"
+     ],
+     "citations": [
+      "NFPA 101 (2024) Ch. 7",
+      "NFPA 1 (2024)"
+     ],
+     "side_context": "Side A main entrance open and crowded (~240 guests); Side C rear exit double-doors chained with a padlock.",
+     "situation": "You arrive at a banquet hall hosting an evening reception. Through the Side C window you see stacked folding chairs and a heavy padlock on the panic hardware.",
+     "expected_actions": [
+      "Recognize an imminent life-safety hazard permitting immediate corrective intervention.",
+      "Direct management on Side A immediately to unlock and clear the Side C exit before occupancy continues.",
+      "Document occupant count, lock photo, exact time, and code citation (NFPA 101 Ch. 7).",
+      "Issue a written violation notice documenting immediate abatement and schedule unannounced follow-up."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:CFI-SC02",
+    "sourceId": "CFI-SC02",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/scenarios_10.json",
+    "item": {
+     "id": "CFI-SC02",
+     "title": "Refusal of Consent During Routine Retail Inspection",
+     "ifsta_chapters": [
+      "Ch. 1",
+      "Ch. 16"
+     ],
+     "citations": [
+      "NFPA 1030 (2024) Ch. 7",
+      "IFSTA 9th Ed. Ch. 1"
+     ],
+     "side_context": "Side A public lobby; no visible smoke, alarms, or imminent hazard.",
+     "situation": "During a scheduled annual inspection, the retail tenant states corporate policy prohibits inspectors inside the stockroom on Side C without a warrant.",
+     "expected_actions": [
+      "Do not force entry or threaten arrest.",
+      "Thank the manager calmly, exit peacefully, and log name, title, date, time, and exact statement.",
+      "Notify supervisor and AHJ legal counsel to petition for an administrative inspection warrant.",
+      "Return only with voluntary consent or a signed administrative warrant."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:CFI-SC03",
+    "sourceId": "CFI-SC03",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/scenarios_10.json",
+    "item": {
+     "id": "CFI-SC03",
+     "title": "High-Piled Warehouse Storage & Riser Obstruction",
+     "ifsta_chapters": [
+      "Ch. 8",
+      "Ch. 11"
+     ],
+     "citations": [
+      "NFPA 13 (2022)",
+      "NFPA 25 (2023)"
+     ],
+     "side_context": "Side B interior wall houses main wet-pipe riser; Side D pallet racks extend nearly to the steel bar joists.",
+     "situation": "Shrink-wrapped cardboard pallets sit 6 inches below standard spray sprinkler deflectors on Side D, and pallets completely block access to the main riser on Side B.",
+     "expected_actions": [
+      "Cite storage clearance deficiency (minimum 18 inches required below standard spray deflectors).",
+      "Cite obstructed access to sprinkler control valve/riser on Side B.",
+      "Distinguish NFPA 25 ITM/housekeeping inspection findings from original NFPA 13 design criteria.",
+      "Verify current annual ITM tag and spare-head cabinet stock (count and wrench)."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:CFI-SC04",
+    "sourceId": "CFI-SC04",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/scenarios_10.json",
+    "item": {
+     "id": "CFI-SC04",
+     "title": "Commercial Kitchen Hood & Gas Cylinders",
+     "ifsta_chapters": [
+      "Ch. 4",
+      "Ch. 9",
+      "Ch. 12"
+     ],
+     "citations": [
+      "NFPA 1 (2024)",
+      "IFSTA 9th Ed. Ch. 4 & 12"
+     ],
+     "side_context": "Side C alley stores grease dumpsters beside unsecured propane tanks; interior kitchen wall has Type I hood.",
+     "situation": "The Type I hood suppression tag expired 10 months ago, grease drips from missing baffle filters, and two spare LP-gas cylinders sit next to the Side C exit door.",
+     "expected_actions": [
+      "Cite overdue 6-month Type I hood extinguishing-system maintenance and missing grease filters.",
+      "Verify Class K portable extinguisher presence, mounting, green gauge, and current annual tag.",
+      "Cite improper exterior LP-gas cylinder storage blocking/exposing the Side C exit discharge.",
+      "Set a short abatement window proportional to fire load and verify via re-inspection."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:CFI-SC05",
+    "sourceId": "CFI-SC05",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/scenarios_10.json",
+    "item": {
+     "id": "CFI-SC05",
+     "title": "Fire Alarm Control Unit Displaying Dual Signals",
+     "ifsta_chapters": [
+      "Ch. 11",
+      "Ch. 13"
+     ],
+     "citations": [
+      "NFPA 72 (2022)",
+      "NFPA 25 (2023)"
+     ],
+     "side_context": "Side A vestibule houses annunciator; Side B mechanical room holds FACU and riser.",
+     "situation": "The FACU shows both a yellow 'SUPERVISORY — PIV CLOSED' signal and a yellow 'TROUBLE — BATTERY LOW' indicator with no audible fire alarm.",
+     "expected_actions": [
+      "Identify PIV closure as a critical supervisory signal indicating water supply isolation to the building.",
+      "Trace the Side B/exterior PIV immediately, verify whether authorized impairment exists, and initiate fire watch if impaired.",
+      "Document the battery trouble signal under NFPA 72 secondary power requirements (24 hr standby + 5 min alarm).",
+      "Require qualified alarm technician repair, retest, and supervising-station confirmation."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:CFI-SC06",
+    "sourceId": "CFI-SC06",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/scenarios_10.json",
+    "item": {
+     "id": "CFI-SC06",
+     "title": "Fire Lane Obstruction & Missing FDC Caps",
+     "ifsta_chapters": [
+      "Ch. 7",
+      "Ch. 10"
+     ],
+     "citations": [
+      "NFPA 1 (2024) Ch. 18",
+      "NFPA 25 (2023)"
+     ],
+     "side_context": "Side A frontage clear; Side B fire lane narrowed to 13 feet by delivery trailers; Side D FDC missing both caps and filled with leaves.",
+     "situation": "A shopping center's rear fire lane is chronically blocked by parked trucks, and tree limbs hang down to 11 feet on the Side C turnaround.",
+     "expected_actions": [
+      "Measure and photograph Side B width (13 ft vs. 20 ft required) and Side C vertical clearance (11 ft vs. 13 ft 6 in. required).",
+      "Document debris inside the Side D FDC and verify intact swivels, gaskets, and legible signage.",
+      "Issue NOV requiring immediate lane clearing, canopy trimming, and licensed flushing/obstruction check + replacement FDC caps.",
+      "Coordinate Side A–D update to the department pre-incident plan."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:CFI-SC07",
+    "sourceId": "CFI-SC07",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/scenarios_10.json",
+    "item": {
+     "id": "CFI-SC07",
+     "title": "Maintenance Shop — Oily Rags, Oxygen & Acetylene",
+     "ifsta_chapters": [
+      "Ch. 8",
+      "Ch. 9"
+     ],
+     "citations": [
+      "NFPA 1 (2024)",
+      "IFSTA 9th Ed. Ch. 8 & 9"
+     ],
+     "side_context": "Side D service bay with open weld table; Side C wall holds spare cylinder rack.",
+     "situation": "Oxygen and acetylene cylinders are strapped together in the same Side C rack, solvent-soaked rags overflow an open plastic bin, and welding sparks land beside stacked cardboard.",
+     "expected_actions": [
+      "Cite oxidizer/fuel-gas separation violation (require 20 ft or 5-ft high, 1/2-hr noncombustible barrier).",
+      "Require oily rags to move immediately into a listed, self-closing metal waste container.",
+      "Enforce hot-work permit protocols: 35-ft radial clearance/shielding and dedicated fire watch.",
+      "Confirm flammable liquid cabinet listing and grounding/bonding practices."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:CFI-SC08",
+    "sourceId": "CFI-SC08",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/scenarios_10.json",
+    "item": {
+     "id": "CFI-SC08",
+     "title": "Type III Mixed-Use Renovation — Firestop & Stair Doors",
+     "ifsta_chapters": [
+      "Ch. 3",
+      "Ch. 4",
+      "Ch. 6"
+     ],
+     "citations": [
+      "NFPA 101 (2024)",
+      "IFSTA 9th Ed. Ch. 3 & 4"
+     ],
+     "side_context": "Side A ground-floor cafe; floors 2–3 apartments accessed by Side B interior stairwell.",
+     "situation": "New cable bundles punch through an unsealed 2-hour floor slab between the cafe and apartments, and the second-floor stairwell fire door is propped open with a brick.",
+     "expected_actions": [
+      "Remove the brick immediately from the stairwell fire door and confirm positive self-closing latch operation.",
+      "Document the unsealed floor penetrations defeating Type III vertical compartmentation.",
+      "Verify whether mixed or separated occupancy compliance governs the building.",
+      "Require listed through-penetration firestop installation matching the slab's rated assembly."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:CFI-SC09",
+    "sourceId": "CFI-SC09",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/scenarios_10.json",
+    "item": {
+     "id": "CFI-SC09",
+     "title": "Pre-Inspection Plan Check & Witnessed Acceptance Test",
+     "ifsta_chapters": [
+      "Ch. 11",
+      "Ch. 14",
+      "Ch. 15"
+     ],
+     "citations": [
+      "NFPA 13 (2022)",
+      "NFPA 72 (2022)"
+     ],
+     "side_context": "New single-story business occupancy; Side A main entrance, Side D exterior riser pad.",
+     "situation": "Prior to issuing final occupancy sign-off, you compare the approved life safety summary sheet against field conditions and witness the sprinkler hydrostatic test.",
+     "expected_actions": [
+      "Confirm field construction type, occupancy group, exit locations, and extinguisher spacing match approved drawings.",
+      "Verify hydrostatic test pressure and duration meet NFPA 13 criteria with zero visible leaks.",
+      "Verify FACU waterflow alarm reaches the supervising station within required time parameters.",
+      "Archive signed acceptance certificates and test sheets in the permanent AHJ records system."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:CFI-SC10",
+    "sourceId": "CFI-SC10",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "cfi",
+    "namespace": "orig",
+    "sourceFile": "recovered/cfi/original/scenarios_10.json",
+    "item": {
+     "id": "CFI-SC10",
+     "title": "Administrative Hearing & Progressive Enforcement",
+     "ifsta_chapters": [
+      "Ch. 1",
+      "Ch. 16"
+     ],
+     "citations": [
+      "NFPA 1030 (2024) Ch. 7",
+      "IFSTA 9th Ed. Ch. 1 & 16"
+     ],
+     "side_context": "Multi-tenant office building; recurring Side B electrical-room storage and expired NFPA 25 annual tag.",
+     "situation": "After two written Notices of Violation and two follow-up re-inspections spanning 60 days, the owner contests the citations before an administrative hearing officer.",
+     "expected_actions": [
+      "Assemble complete packet: original inspection notes, timestamped photos, adopted code edition/sections, NOVs, and re-inspection log.",
+      "Verify every cited section matches the edition formally adopted by the AHJ on the inspection date.",
+      "Testify neutrally, concisely, and strictly from documented observations without speculation.",
+      "Accept the hearing officer's ruling and execute follow-up verification upon final abatement order."
+     ]
+    }
+   },
+   {
+    "registryId": "s11a:cfi-sc-01",
+    "sourceId": "cfi-sc-01",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "scenario_id": "cfi-sc-01",
+     "domain_id": "cfi-dom-01",
+     "title": "Unpermitted Hot Work Above Combustible Storage",
+     "setting": "Manufacturing plant maintenance bay during shift change",
+     "side_layout": {
+      "side_a_front": "Main plant office",
+      "side_b_left": "Welding contractor cutting steel mezzanine beams",
+      "side_c_back": "Cardboard packaging pallets stacked 12 feet away",
+      "side_d_right": "Flammable paint cabinet"
+     },
+     "situation_brief": "Contractors on Side B are torch-cutting steel beams 12 feet from stacked cardboard on Side C with no written hot work permit, no fire-resistant tarps, and no assigned fire watch.",
+     "decision_prompt": "What is the CFI's required action under NFPA 51B and NFPA 1?",
+     "options": [
+      "Allow cutting to finish in 20 minutes",
+      "Order immediate stop of hot work until an NFPA 51B permit is issued, combustibles within 35 feet are relocated/shielded, a charged extinguisher is staged, and a dedicated fire watch is assigned",
+      "Move only the Side D paint cabinet",
+      "Issue a citation under ICC IBC instead"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Molten slag traveling 12 feet into cardboard pallets frequently causes delayed smoldering industrial fires.",
+     "debrief_rationale": "NFPA 51B requires permit authorization, 35-foot clearance or approved shielding, extinguisher staging, and post-work fire watch before hot work resumes.",
+     "difficulty": 3,
+     "citation_id": "cfi-cit-01"
+    }
+   },
+   {
+    "registryId": "s11a:cfi-sc-02",
+    "sourceId": "cfi-sc-02",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "scenario_id": "cfi-sc-02",
+     "domain_id": "cfi-dom-02",
+     "title": "Refusal of Entry During Scheduled Annual Inspection",
+     "setting": "Private self-storage facility, non-emergency annual NFPA inspection",
+     "side_layout": {
+      "side_a_front": "Leasing office and keypad gate",
+      "side_b_left": "Climate-controlled building 1",
+      "side_c_back": "Drive-up storage rows",
+      "side_d_right": "Perimeter fence"
+     },
+     "situation_brief": "You arrive at the Side A leasing office in uniform with credentials for a routine annual inspection. The owner states you may not enter without a warrant. No smoke, alarm, or imminent hazard is observed.",
+     "decision_prompt": "What legal and administrative procedure must the CFI follow?",
+     "options": [
+      "Step past the owner into Side B because fire codes override consent",
+      "Politely acknowledge refusal, exit the premises without conflict, document date/time/statement, and coordinate with agency counsel for an administrative inspection warrant",
+      "Call law enforcement to arrest the owner immediately",
+      "Write up assumed interior violations from the street"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Warrantless non-emergency entry over explicit objection violates constitutional protections and invalidates enforcement actions.",
+     "debrief_rationale": "Professional due process requires respecting refusal in non-emergencies and securing an administrative warrant through proper legal channels.",
+     "difficulty": 3,
+     "citation_id": "cfi-cit-02"
+    }
+   },
+   {
+    "registryId": "s11a:cfi-sc-03",
+    "sourceId": "cfi-sc-03",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "scenario_id": "cfi-sc-03",
+     "domain_id": "cfi-dom-03",
+     "title": "Overdue NFPA 25 5-Year Obstruction Investigation & Deficient Fire Doors",
+     "setting": "Existing hospital wing inspected under NFPA 101 Existing Healthcare & NFPA 25/80",
+     "side_layout": {
+      "side_a_front": "Main emergency drive",
+      "side_b_left": "Sprinkler riser closet",
+      "side_c_back": "Corridor smoke-barrier double doors",
+      "side_d_right": "Dietary kitchen"
+     },
+     "situation_brief": "Riser records on Side B show the last NFPA 25 internal pipe investigation was 8 years ago, and the Side C corridor smoke/fire barrier doors fail to latch when released due to a bent coordinator bar.",
+     "decision_prompt": "Which NFPA-anchored corrective order is accurate?",
+     "options": [
+      "Require scheduling the overdue NFPA 25 5-year internal inspection and repairing the Side C door coordinator/latching assembly per NFPA 80 and NFPA 101 Existing Healthcare",
+      "Exempt the hospital because it is an existing building",
+      "Disable the Side C magnetic hold-opens permanently in the open position",
+      "Cite only 2021 IBC sections"
+     ],
+     "correct_index": 0,
+     "safety_trigger": "Unlatched smoke/fire barrier doors in a defend-in-place healthcare facility compromise compartmentation for non-ambulatory patients.",
+     "debrief_rationale": "Existing healthcare occupancies still require strict NFPA 25 ITM compliance and positive-latching barrier doors under NFPA 80 and NFPA 101.",
+     "difficulty": 4,
+     "citation_id": "cfi-cit-03"
+    }
+   },
+   {
+    "registryId": "s11a:cfi-sc-04",
+    "sourceId": "cfi-sc-04",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "cfi",
+    "namespace": "s11a",
+    "sourceFile": "recovered/cfi/session11-unified/05_cfi.json",
+    "item": {
+     "scenario_id": "cfi-sc-04",
+     "domain_id": "cfi-dom-04",
+     "title": "Commercial Kitchen NFPA 96 Grease Buildup & Missing K-Class",
+     "setting": "High-volume charbroiler kitchen inside a hotel",
+     "side_layout": {
+      "side_a_front": "Dining room doors",
+      "side_b_left": "Fryer and charbroiler hood line",
+      "side_c_back": "Rear alley grease bin",
+      "side_d_right": "Dishwashing station"
+     },
+     "situation_brief": "Baffle filters above the Side B charbroiler are missing two panels, heavy grease drips from the plenum, the hood suppression semi-annual tag is 11 months old, and only an ABC dry-chemical extinguisher is mounted nearby.",
+     "decision_prompt": "Which set of NFPA 96 and NFPA 10 violations must be cited?",
+     "options": [
+      "Missing baffle filters, excessive grease accumulation, overdue semi-annual hood suppression maintenance, and absence of a Class K portable extinguisher within required travel distance",
+      "Only the missing baffle filter",
+      "No violation because an ABC extinguisher is present",
+      "Approve operation if the chef turns down the gas"
+     ],
+     "correct_index": 0,
+     "safety_trigger": "Missing filters draw flame directly into grease-laden exhaust ducts, and ABC extinguishers cannot saponify deep-fat fryer fires effectively.",
+     "debrief_rationale": "NFPA 96 requires intact listed grease filters, scheduled hood cleaning, semi-annual suppression servicing, and Class K extinguishers per NFPA 10.",
+     "difficulty": 3,
+     "citation_id": "cfi-cit-04"
+    }
+   }
+  ],
+  "exercises": [
+   {
+    "registryId": "supp:CFI-NAV-01",
+    "sourceId": "CFI-NAV-01",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "cfi",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/cfi/code_navigation_exercises_s13.json",
+    "item": {
+     "id": "CFI-NAV-01",
+     "module_id": "cfi-M1",
+     "prompt": "Identify the 2024 NFPA standard and chapter housing Fire Inspector JPRs.",
+     "strategy": "NFPA 1030 (2024) consolidated fire prevention quals; Fire Inspector sits in Ch. 7.",
+     "target_ref": "NFPA 1030 (2024) Ch. 7 [UNVERIFIED]",
+     "verification_status": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "supp:CFI-NAV-02",
+    "sourceId": "CFI-NAV-02",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "cfi",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/cfi/code_navigation_exercises_s13.json",
+    "item": {
+     "id": "CFI-NAV-02",
+     "module_id": "cfi-M1",
+     "prompt": "Select legal steps when routine non-emergency entry is refused.",
+     "strategy": "Leave peacefully, document, coordinate AHJ counsel for administrative warrant.",
+     "target_ref": "NFPA 1 Ch. 1 / IFSTA 9th Ed. [UNVERIFIED]",
+     "verification_status": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "supp:CFI-NAV-03",
+    "sourceId": "CFI-NAV-03",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "cfi",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/cfi/code_navigation_exercises_s13.json",
+    "item": {
+     "id": "CFI-NAV-03",
+     "module_id": "cfi-M2",
+     "prompt": "Choose the correct NFPA 101 occupancy chapter for a 20-year-old office tower.",
+     "strategy": "Existing Business Occupancies (Ch. 39), NOT New Business (Ch. 38) and NOT ICC IBC Group B.",
+     "target_ref": "NFPA 101 Ch. 39 [UNVERIFIED]",
+     "verification_status": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "supp:CFI-NAV-04",
+    "sourceId": "CFI-NAV-04",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "cfi",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/cfi/code_navigation_exercises_s13.json",
+    "item": {
+     "id": "CFI-NAV-04",
+     "module_id": "cfi-M2",
+     "prompt": "Cite wooden door wedge and cardboard boxes under an enclosed exit stair landing.",
+     "strategy": "Cite NFPA 101 Ch. 7 exit enclosure storage ban & NFPA 80 fire door self-closing/latching.",
+     "target_ref": "NFPA 101 Sec. 7.2.2.5.3 / NFPA 80 [UNVERIFIED]",
+     "verification_status": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "supp:CFI-NAV-05",
+    "sourceId": "CFI-NAV-05",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "cfi",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/cfi/code_navigation_exercises_s13.json",
+    "item": {
+     "id": "CFI-NAV-05",
+     "module_id": "cfi-M3",
+     "prompt": "Assign legal duty for sprinkler ITM and cite missing 5-year internal pipe check.",
+     "strategy": "Property owner/designated representative holds ITM responsibility; 5-year obstruction audit mandatory.",
+     "target_ref": "NFPA 25 Ch. 4 & Ch. 14 [UNVERIFIED]",
+     "verification_status": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "supp:CFI-NAV-06",
+    "sourceId": "CFI-NAV-06",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "cfi",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/cfi/code_navigation_exercises_s13.json",
+    "item": {
+     "id": "CFI-NAV-06",
+     "module_id": "cfi-M3",
+     "prompt": "Respond to a 4-day unaddressed 'TROUBLE — NAC 2 OPEN' at the Side A FACU.",
+     "strategy": "Require immediate service, impairment tagging, AHJ notification, and fire watch if impaired.",
+     "target_ref": "NFPA 72 Ch. 14 / NFPA 25 Ch. 15 [UNVERIFIED]",
+     "verification_status": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "supp:CFI-NAV-07",
+    "sourceId": "CFI-NAV-07",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "cfi",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/cfi/code_navigation_exercises_s13.json",
+    "item": {
+     "id": "CFI-NAV-07",
+     "module_id": "cfi-M4",
+     "prompt": "Enforce combustible separation and post-work monitoring for interior welding.",
+     "strategy": "Apply 35-ft clearance/protection, written hot work permit, extinguisher, and fire watch.",
+     "target_ref": "NFPA 51B [UNVERIFIED]",
+     "verification_status": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "supp:CFI-NAV-08",
+    "sourceId": "CFI-NAV-08",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "cfi",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/cfi/code_navigation_exercises_s13.json",
+    "item": {
+     "id": "CFI-NAV-08",
+     "module_id": "cfi-M4",
+     "prompt": "Audit high-volume commercial cooking exhaust cleaning schedule & missing hood filters.",
+     "strategy": "Verify tight-fitting listed filters and quarterly cleaning interval for high-volume cooking.",
+     "target_ref": "NFPA 96 Table 12.4 [UNVERIFIED]",
+     "verification_status": "UNVERIFIED"
+    }
+   }
+  ]
+ }
+}

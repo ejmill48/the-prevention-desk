@@ -1,0 +1,3592 @@
+{
+ "trackId": "do",
+ "label": "Driver/Operator",
+ "standardsFamily": "IFSTA Pumping & Aerial Apparatus D/O Handbook 4th Ed. / NFPA 1010",
+ "sequencePosition": null,
+ "outsideRuledSequence": true,
+ "registry": "the-prevention-desk/shared-curriculum",
+ "registryVersion": "2026-12-19.3",
+ "source": "recovery-2026-12-19 (provisionally accepted production baseline, Dec 19 2026; pending Slappy2 verification; SME approval NOT GRANTED)",
+ "access": "DEV_ONLY_UNVERIFIED",
+ "totals": {
+  "checks": 10,
+  "flashcards": 65,
+  "questions": 70,
+  "scenarios": 17
+ },
+ "provenance": [
+  {
+   "recoveredPath": "recovered/do/original/flashcards_50.json",
+   "sha256": "5bc803eb49ebab184411156c754a232c346a7634aaaf187072bf079372a75556",
+   "kind": "flashcards",
+   "namespace": "orig",
+   "itemsBound": 50
+  },
+  {
+   "recoveredPath": "recovered/do/original/interactive_checks.json",
+   "sha256": "409e7f189898440a1421b4b0a7e9b7ab5f0d4fa25bcd7df4855354271a887ec9",
+   "kind": "interactive_checks",
+   "namespace": "orig",
+   "itemsBound": 5
+  },
+  {
+   "recoveredPath": "recovered/do/original/quiz_bank_50.json",
+   "sha256": "4d72f6fbdddcc78fdf8d38fc9ae0a5f79425ee9dc355b02fe62e69faec5eebda",
+   "kind": "quiz_bank",
+   "namespace": "orig",
+   "itemsBound": 50
+  },
+  {
+   "recoveredPath": "recovered/do/original/scenarios_10.json",
+   "sha256": "31de7cbca7ca53027d84e9a4fdeb2b8bc30531b7d0e12403a0f111c9eb990bf7",
+   "kind": "scenarios",
+   "namespace": "orig",
+   "itemsBound": 10
+  },
+  {
+   "recoveredPath": "recovered/do/session11-unified/08_driver_operator.json",
+   "sha256": "250dfe77c8aedf824d46838d2c658dc85fb674643905695c6f4d32e22873a67b",
+   "kind": "unified_track",
+   "namespace": "s11a",
+   "itemsBound": 44
+  },
+  {
+   "recoveredPath": "recovered/supplementary/do/realistic_tactical_scenarios_s1x.json",
+   "sha256": "7ba8813f61e7008e73c439608d0f9e73214fe33e7c8556188ad3415237b7920a",
+   "kind": "realistic_scenarios",
+   "namespace": "supp",
+   "itemsBound": 3
+  }
+ ],
+ "items": {
+  "questions": [
+   {
+    "registryId": "orig:DO-Q01",
+    "sourceId": "DO-Q01",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q01",
+     "chapter": "Ch. 11",
+     "citation": "NFPA 1010 (2024)",
+     "question": "Which NFPA 1010 (2024) chapters cover Driver/Operator General, Pumper, and Aerial JPRs?",
+     "options": [
+      "Chapters 1, 2, 3",
+      "Chapters 6, 7, 8",
+      "Chapters 11, 12, and 13",
+      "Chapters 15, 16, 17"
+     ],
+     "answer_index": 2,
+     "rationale": "NFPA 1010 consolidated legacy NFPA 1002 into Ch. 11 (General), Ch. 12 (Pumper), and Ch. 13 (Aerial).",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q02",
+    "sourceId": "DO-Q02",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q02",
+     "chapter": "Ch. 1",
+     "citation": "IFSTA Ch. 1",
+     "question": "On a single-vehicle air brake check, what is the maximum allowable STATIC leak rate with brakes released?",
+     "options": [
+      "2 psi/min",
+      "5 psi/min",
+      "10 psi/min",
+      "15 psi/min"
+     ],
+     "answer_index": 0,
+     "rationale": "Single vehicle static drop <= 2 psi/min (<= 3 psi/min combination).",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q03",
+    "sourceId": "DO-Q03",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q03",
+     "chapter": "Ch. 1",
+     "citation": "IFSTA Ch. 1",
+     "question": "What is the maximum allowable APPLIED air brake leak rate on a single vehicle?",
+     "options": [
+      "1 psi/min",
+      "3 psi/min",
+      "8 psi/min",
+      "12 psi/min"
+     ],
+     "answer_index": 1,
+     "rationale": "Applied pedal drop <= 3 psi/min single (<= 4 psi/min combination).",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q04",
+    "sourceId": "DO-Q04",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q04",
+     "chapter": "Ch. 1",
+     "citation": "IFSTA Ch. 1",
+     "question": "Between what pressures does a parking spring-brake valve automatically pop out?",
+     "options": [
+      "5–10 psi",
+      "20–45 psi",
+      "65–80 psi",
+      "100–120 psi"
+     ],
+     "answer_index": 1,
+     "rationale": "Spring brakes engage automatically between 20–45 psi.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q05",
+    "sourceId": "DO-Q05",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q05",
+     "chapter": "Ch. 1",
+     "citation": "IFSTA Ch. 1",
+     "question": "What is the minimum legal tread depth for FRONT STEER tires on a fire apparatus?",
+     "options": [
+      "1/32 in.",
+      "2/32 in.",
+      "4/32 in.",
+      "10/32 in."
+     ],
+     "answer_index": 2,
+     "rationale": "Steer tires require 4/32 in. minimum tread depth (rear drive tires 2/32 in.).",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q06",
+    "sourceId": "DO-Q06",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q06",
+     "chapter": "Ch. 1",
+     "citation": "IFSTA Ch. 1",
+     "question": "What visual clue around wheel lug nuts signals potentially loose wheel studs?",
+     "options": [
+      "Fresh water drops",
+      "Rust streaks radiating outward from the nut",
+      "Clean chrome",
+      "Tire wax"
+     ],
+     "answer_index": 1,
+     "rationale": "Fretting rust streaks indicate movement under loose lug nuts.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q07",
+    "sourceId": "DO-Q07",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q07",
+     "chapter": "Ch. 2",
+     "citation": "IFSTA Ch. 2",
+     "question": "What legal standard applies to emergency vehicle operators even when running lights and sirens?",
+     "options": [
+      "Absolute immunity",
+      "Due regard for the safety of all persons",
+      "Right-of-way over trains",
+      "No speed limits ever"
+     ],
+     "answer_index": 1,
+     "rationale": "Lights and sirens only request right-of-way; drivers remain liable for reckless operation.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q08",
+    "sourceId": "DO-Q08",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q08",
+     "chapter": "Ch. 2",
+     "citation": "IFSTA Ch. 2",
+     "question": "What is the recommended MINIMUM following distance for a heavy fire apparatus on dry pavement?",
+     "options": [
+      "1 second",
+      "2 seconds",
+      "4 seconds (or more in bad weather)",
+      "10 feet"
+     ],
+     "answer_index": 2,
+     "rationale": "Heavy apparatus need longer stopping distances — minimum 4 seconds dry daylight.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q09",
+    "sourceId": "DO-Q09",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q09",
+     "chapter": "Ch. 2",
+     "citation": "IFSTA Ch. 2",
+     "question": "Where should the ground spotter stand while guiding a backing pumper?",
+     "options": [
+      "Directly behind the center bumper out of view",
+      "Visible inside the driver's left-side (Side B) mirror",
+      "Inside the cab",
+      "Across the street"
+     ],
+     "answer_index": 1,
+     "rationale": "Always stop immediately whenever you lose sight of the ground spotter.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q10",
+    "sourceId": "DO-Q10",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q10",
+     "chapter": "Ch. 2",
+     "citation": "IFSTA Ch. 2",
+     "question": "What hazard is caused by partially filled water tanks during sharp highway lane changes?",
+     "options": [
+      "Free-surface liquid surge shifting weight unexpectedly",
+      "Instant ice",
+      "Pump freezing",
+      "Dry bearings"
+     ],
+     "answer_index": 0,
+     "rationale": "Sloshing water drives severe rollover forces if taken too fast.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q11",
+    "sourceId": "DO-Q11",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q11",
+     "chapter": "Ch. 3",
+     "citation": "IFSTA Ch. 3",
+     "question": "Which building side should engine companies normally leave CLEAR for arriving aerial/truck apparatus?",
+     "options": [
+      "Side A frontage",
+      "Side C alley",
+      "Side D neighbor lot",
+      "Side B grass"
+     ],
+     "answer_index": 0,
+     "rationale": "Keeping Side A open preserves optimal ladder reach and scrub area.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q12",
+    "sourceId": "DO-Q12",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q12",
+     "chapter": "Ch. 3",
+     "citation": "IFSTA Ch. 3",
+     "question": "What minimum distance defines a prudent structural COLLAPSE ZONE for apparatus staging?",
+     "options": [
+      "10 feet from wall",
+      "Half building height",
+      "At least 1.5× the building height",
+      "Directly beside Side A curb"
+     ],
+     "answer_index": 2,
+     "rationale": "Exterior masonry walls falling outward threaten crews/apparatus within 1.5× height.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q13",
+    "sourceId": "DO-Q13",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q13",
+     "chapter": "Ch. 3",
+     "citation": "IFSTA Ch. 3",
+     "question": "At a roadway crash, how should the blocking apparatus angle its front wheels in a 'fend-off' position?",
+     "options": [
+      "Straight into the victims",
+      "Turned AWAY from the protected work zone",
+      "Parallel to median",
+      "Curled left"
+     ],
+     "answer_index": 1,
+     "rationale": "Wheels turned away redirect the truck away from crews if struck from behind.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q14",
+    "sourceId": "DO-Q14",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q14",
+     "chapter": "Ch. 4",
+     "citation": "IFSTA Ch. 4",
+     "question": "Approximately how much does ONE gallon of fresh water weigh?",
+     "options": [
+      "4.2 lb",
+      "6.8 lb",
+      "8.33 lb",
+      "12.5 lb"
+     ],
+     "answer_index": 2,
+     "rationale": "1 gallon = 8.33 lb (1 cu ft = 7.48 gal = 62.4 lb).",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q15",
+    "sourceId": "DO-Q15",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q15",
+     "chapter": "Ch. 4",
+     "citation": "IFSTA Ch. 4",
+     "question": "One vertical foot of water column exerts how many psi of hydrostatic head pressure?",
+     "options": [
+      "0.12 psi",
+      "0.434 psi (rounded to 0.5 psi/ft on fireground)",
+      "1.0 psi",
+      "2.304 psi"
+     ],
+     "answer_index": 1,
+     "rationale": "0.434 psi/ft; fireground math rounds cleanly to 0.5 psi/ft or 5 psi/floor.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q16",
+    "sourceId": "DO-Q16",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q16",
+     "chapter": "Ch. 4",
+     "citation": "IFSTA Ch. 4",
+     "question": "What is the MINIMUM residual pressure permitted on a municipal water main/hydrant while pumping?",
+     "options": [
+      "0 psi",
+      "5 psi",
+      "20 psi",
+      "80 psi"
+     ],
+     "answer_index": 2,
+     "rationale": "Maintaining >= 20 psi prevents main collapse and dangerous back-siphonage.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q17",
+    "sourceId": "DO-Q17",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q17",
+     "chapter": "Ch. 4",
+     "citation": "IFSTA Ch. 4",
+     "question": "What destructive phenomenon occurs when a gate valve or nozzle shuts too quickly?",
+     "options": [
+      "Cavitation",
+      "Water hammer",
+      "Priming loss",
+      "Air lock"
+     ],
+     "answer_index": 1,
+     "rationale": "Instant deceleration sends damaging pressure shockwaves back into hose and pump.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q18",
+    "sourceId": "DO-Q18",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q18",
+     "chapter": "Ch. 5",
+     "citation": "IFSTA Ch. 5",
+     "question": "What is the standard Nozzle Pressure (NP) for a SOLID-STREAM (smooth-bore) handline?",
+     "options": [
+      "25 psi",
+      "50 psi",
+      "80 psi",
+      "100 psi"
+     ],
+     "answer_index": 1,
+     "rationale": "Handline smooth-bore = 50 psi; master stream smooth-bore = 80 psi.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q19",
+    "sourceId": "DO-Q19",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q19",
+     "chapter": "Ch. 5",
+     "citation": "IFSTA Ch. 5",
+     "question": "What is the standard Nozzle Pressure (NP) for a SOLID-STREAM MASTER STREAM?",
+     "options": [
+      "50 psi",
+      "80 psi",
+      "100 psi",
+      "150 psi"
+     ],
+     "answer_index": 1,
+     "rationale": "Solid-stream master streams operate at 80 psi NP.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q20",
+    "sourceId": "DO-Q20",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q20",
+     "chapter": "Ch. 5",
+     "citation": "IFSTA Ch. 5",
+     "question": "What is the standard Nozzle Pressure (NP) for a standard FOG / combination nozzle?",
+     "options": [
+      "50 psi",
+      "75 psi",
+      "100 psi",
+      "150 psi"
+     ],
+     "answer_index": 2,
+     "rationale": "Standard fog nozzles require 100 psi NP (low-pressure models run at 50 or 75 psi).",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q21",
+    "sourceId": "DO-Q21",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q21",
+     "chapter": "Ch. 6",
+     "citation": "IFSTA Ch. 6",
+     "question": "In the friction-loss formula FL = C × Q² × L, what does 'Q' represent?",
+     "options": [
+      "Flow in gallons per second",
+      "Flow in HUNDREDS of GPM",
+      "Length in feet",
+      "Hose diameter"
+     ],
+     "answer_index": 1,
+     "rationale": "Example: 200 GPM means Q = 2.0, so Q² = 4.0.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q22",
+    "sourceId": "DO-Q22",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q22",
+     "chapter": "Ch. 6",
+     "citation": "IFSTA Ch. 6",
+     "question": "What is the standard friction-loss coefficient (C) for 100 ft of 1-3/4 in. attack hose?",
+     "options": [
+      "0.08",
+      "2.0",
+      "15.5",
+      "24.0"
+     ],
+     "answer_index": 2,
+     "rationale": "1-3/4 in. hose carries C = 15.5; 2-1/2 in. carries C = 2.0.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q23",
+    "sourceId": "DO-Q23",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q23",
+     "chapter": "Ch. 6",
+     "citation": "IFSTA Ch. 6",
+     "question": "What is the standard friction-loss coefficient (C) for 100 ft of 2-1/2 in. hose?",
+     "options": [
+      "0.2",
+      "0.8",
+      "2.0",
+      "15.5"
+     ],
+     "answer_index": 2,
+     "rationale": "C = 2.0 for 2-1/2 in. hose.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q24",
+    "sourceId": "DO-Q24",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q24",
+     "chapter": "Ch. 6",
+     "citation": "IFSTA Ch. 6",
+     "question": "What is the standard friction-loss coefficient (C) for 100 ft of 5 in. Large Diameter Hose (LDH)?",
+     "options": [
+      "0.08",
+      "0.2",
+      "0.8",
+      "2.0"
+     ],
+     "answer_index": 0,
+     "rationale": "5 in. LDH carries extremely low friction loss (C = 0.08).",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q25",
+    "sourceId": "DO-Q25",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q25",
+     "chapter": "Ch. 7",
+     "citation": "IFSTA Ch. 7",
+     "question": "Calculate friction loss for 200 ft of 2-1/2 in. hose (C=2.0) flowing 300 GPM.",
+     "options": [
+      "12 psi",
+      "18 psi",
+      "36 psi",
+      "72 psi"
+     ],
+     "answer_index": 2,
+     "rationale": "FL = 2.0 × (3)² × 2 = 2 × 9 × 2 = 36 psi.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q26",
+    "sourceId": "DO-Q26",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q26",
+     "chapter": "Ch. 7",
+     "citation": "IFSTA Ch. 7",
+     "question": "What elevation pressure adjustment applies when pumping UP to the 5th floor (4 floors above ground)?",
+     "options": [
+      "Subtract 20 psi",
+      "Add 20 psi",
+      "Add 5 psi",
+      "0 psi"
+     ],
+     "answer_index": 1,
+     "rationale": "4 floors above ground × 5 psi/floor = +20 psi added to PDP.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q27",
+    "sourceId": "DO-Q27",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q27",
+     "chapter": "Ch. 7",
+     "citation": "IFSTA Ch. 7",
+     "question": "Standard appliance loss (APL) added for wye/siamese/standpipe appliances flowing >= 350 GPM is:",
+     "options": [
+      "0 psi",
+      "10 psi",
+      "50 psi",
+      "100 psi"
+     ],
+     "answer_index": 1,
+     "rationale": "Add 0 psi below 350 GPM; add 10 psi at or above 350 GPM.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q28",
+    "sourceId": "DO-Q28",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q28",
+     "chapter": "Ch. 8",
+     "citation": "IFSTA Ch. 8",
+     "question": "What is the standard default pump discharge pressure when supplying a building Fire Department Connection (FDC) if no higher calculation is posted?",
+     "options": [
+      "50 psi",
+      "100 psi",
+      "150 psi",
+      "250 psi"
+     ],
+     "answer_index": 2,
+     "rationale": "150 psi baseline covers typical sprinkler/standpipe risers unless signage specifies higher.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q29",
+    "sourceId": "DO-Q29",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q29",
+     "chapter": "Ch. 9",
+     "citation": "IFSTA Ch. 9",
+     "question": "Which type of pump is used as the MAIN fire pump on nearly all modern fire engines?",
+     "options": [
+      "Piston positive-displacement",
+      "Centrifugal (non-positive displacement)",
+      "Rotary gear",
+      "Diaphragm"
+     ],
+     "answer_index": 1,
+     "rationale": "Centrifugal pumps move high flows smoothly and utilize existing intake pressure.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q30",
+    "sourceId": "DO-Q30",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q30",
+     "chapter": "Ch. 9",
+     "citation": "IFSTA Ch. 9",
+     "question": "On a two-stage fire pump, which transfer-valve position delivers MAXIMUM GPM volume?",
+     "options": [
+      "Pressure (Series)",
+      "Volume (Parallel)",
+      "Neutral",
+      "Relief"
+     ],
+     "answer_index": 1,
+     "rationale": "Parallel (Volume) feeds both impellers independently for >50% rated capacity.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q31",
+    "sourceId": "DO-Q31",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q31",
+     "chapter": "Ch. 9",
+     "citation": "IFSTA Ch. 9",
+     "question": "Which transfer-valve position on a two-stage pump delivers MAXIMUM PSI pressure?",
+     "options": [
+      "Volume (Parallel)",
+      "Pressure (Series)",
+      "Tank fill",
+      "Prime"
+     ],
+     "answer_index": 1,
+     "rationale": "Series (Pressure) routes impeller 1 discharge directly into impeller 2.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q32",
+    "sourceId": "DO-Q32",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q32",
+     "chapter": "Ch. 9",
+     "citation": "IFSTA Ch. 9",
+     "question": "What protects a pump from overheating when all attack lines are closed briefly while idling in pump gear?",
+     "options": [
+      "Draining oil",
+      "Cracking the tank-fill/recirculation valve slightly",
+      "Shutting radiator fan off",
+      "Opening priming valve"
+     ],
+     "answer_index": 1,
+     "rationale": "Moving water through recirculation keeps seals and impellers cool.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q33",
+    "sourceId": "DO-Q33",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q33",
+     "chapter": "Ch. 9",
+     "citation": "IFSTA Ch. 9",
+     "question": "Which pressure-control device automatically adjusts ENGINE RPM to maintain constant discharge pressure?",
+     "options": [
+      "Tank gauge",
+      "Electronic pressure governor",
+      "Priming pump",
+      "Ball valve"
+     ],
+     "answer_index": 1,
+     "rationale": "Electronic governors hold steady pressure (or RPM mode) automatically.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q34",
+    "sourceId": "DO-Q34",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q34",
+     "chapter": "Ch. 10",
+     "citation": "IFSTA Ch. 10",
+     "question": "What type of pump is the PRIMER used to evacuate air before drafting?",
+     "options": [
+      "Centrifugal",
+      "Positive-displacement (e.g., rotary vane)",
+      "Jet siphon",
+      "Booster"
+     ],
+     "answer_index": 1,
+     "rationale": "Centrifugal pumps cannot move air; positive-displacement primers pull the vacuum.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q35",
+    "sourceId": "DO-Q35",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q35",
+     "chapter": "Ch. 10",
+     "citation": "IFSTA Ch. 10",
+     "question": "What is the MAXIMUM PRACTICAL drafting lift for dependable fireground pumping at sea level?",
+     "options": [
+      "10 ft",
+      "20 ft",
+      "33.9 ft",
+      "50 ft"
+     ],
+     "answer_index": 1,
+     "rationale": "Theoretical lift is 33.9 ft; dependable practical lift tops out around 20 ft.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q36",
+    "sourceId": "DO-Q36",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q36",
+     "chapter": "Ch. 10",
+     "citation": "IFSTA Ch. 10",
+     "question": "What minimum clearance of water should surround a submerged hard-suction strainer?",
+     "options": [
+      "2 inches",
+      "6 inches",
+      "24 inches",
+      "10 feet"
+     ],
+     "answer_index": 2,
+     "rationale": "24 in. prevents sucking silt from bottom or pulling vortex air from surface.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q37",
+    "sourceId": "DO-Q37",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q37",
+     "chapter": "Ch. 11",
+     "citation": "IFSTA Ch. 11",
+     "question": "In a relay pumping operation, which pumper sits at the hydrant or draft site and drives total flow?",
+     "options": [
+      "Attack pumper",
+      "Source (supply) pumper",
+      "Aerial platform",
+      "Chief buggy"
+     ],
+     "answer_index": 1,
+     "rationale": "Place the highest-capacity pumper at the water source.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q38",
+    "sourceId": "DO-Q38",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q38",
+     "chapter": "Ch. 11",
+     "citation": "IFSTA Ch. 11",
+     "question": "What residual intake pressure should be maintained at each receiving pumper during a relay?",
+     "options": [
+      "0 psi",
+      "20–50 psi",
+      "150 psi",
+      "250 psi"
+     ],
+     "answer_index": 1,
+     "rationale": "Maintaining 20–50 psi ensures zero cavitation without over-pressurizing hoses.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q39",
+    "sourceId": "DO-Q39",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q39",
+     "chapter": "Ch. 12",
+     "citation": "IFSTA Ch. 12",
+     "question": "In rural water shuttle operations, which device balances water levels between multiple portable folding dump tanks?",
+     "options": [
+      "Nozzle tip",
+      "Jet siphon",
+      "Relief valve",
+      "Foam eductor"
+     ],
+     "answer_index": 1,
+     "rationale": "Jet siphons use a small stream to pull water swiftly across connected dump tanks.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q40",
+    "sourceId": "DO-Q40",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q40",
+     "chapter": "Ch. 12",
+     "citation": "IFSTA Ch. 12",
+     "question": "A tanker delivers 2,000 gallons per round trip taking 10 minutes total cycle time. What is its GPM delivery rate?",
+     "options": [
+      "100 GPM",
+      "200 GPM",
+      "500 GPM",
+      "1,000 GPM"
+     ],
+     "answer_index": 1,
+     "rationale": "2,000 gallons ÷ 10 minutes = 200 GPM sustained flow.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q41",
+    "sourceId": "DO-Q41",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q41",
+     "chapter": "Ch. 13",
+     "citation": "IFSTA Ch. 13",
+     "question": "At what typical concentration range is Class A foam proportioned?",
+     "options": [
+      "0.1%–1.0%",
+      "3%–6%",
+      "10%–15%",
+      "50%"
+     ],
+     "answer_index": 0,
+     "rationale": "Class A foam lowers water surface tension at ultra-low 0.1%–1.0% ratios.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q42",
+    "sourceId": "DO-Q42",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q42",
+     "chapter": "Ch. 13",
+     "citation": "IFSTA Ch. 13",
+     "question": "What does CAFS stand for?",
+     "options": [
+      "Clean Air Fire System",
+      "Compressed Air Foam System",
+      "Central Aerial Flow Switch",
+      "Chemical Additive Fuel Spray"
+     ],
+     "answer_index": 1,
+     "rationale": "CAFS injects compressed air into foam solution creating lightweight clingy foam.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q43",
+    "sourceId": "DO-Q43",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q43",
+     "chapter": "Ch. 14",
+     "citation": "IFSTA Ch. 14",
+     "question": "During annual pumping apparatus service testing, how long must the pump hold 100% rated capacity at 150 psi?",
+     "options": [
+      "5 minutes",
+      "10 minutes",
+      "20 minutes",
+      "60 minutes"
+     ],
+     "answer_index": 2,
+     "rationale": "Annual test: 100%@150 psi (20 min), 70%@200 psi (10 min), 50%@250 psi (10 min).",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q44",
+    "sourceId": "DO-Q44",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q44",
+     "chapter": "Ch. 14",
+     "citation": "IFSTA Ch. 14",
+     "question": "What vacuum reading must a healthy pump hold during annual dry vacuum testing?",
+     "options": [
+      "5 in. Hg",
+      "10 in. Hg",
+      "22 in. Hg",
+      "40 in. Hg"
+     ],
+     "answer_index": 2,
+     "rationale": "NFPA pump vacuum tests verify 22 in. Hg pull with minimal decay.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q45",
+    "sourceId": "DO-Q45",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q45",
+     "chapter": "Ch. 15",
+     "citation": "IFSTA Ch. 15",
+     "question": "Which aerial apparatus type features a separate steerable rear axle for tight urban cornering?",
+     "options": [
+      "Straight truck",
+      "Tractor-Drawn Aerial (TDA / Tiller)",
+      "Brush engine",
+      "Tender"
+     ],
+     "answer_index": 1,
+     "rationale": "TDAs offer superior maneuverability through narrow intersections.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q46",
+    "sourceId": "DO-Q46",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q46",
+     "chapter": "Ch. 16",
+     "citation": "IFSTA Ch. 16",
+     "question": "Which building zones offer the strongest structural aerial corner placement?",
+     "options": [
+      "Middle of long weak wood wall",
+      "Strong masonry building corners",
+      "Directly over basement grates",
+      "Beneath power lines"
+     ],
+     "answer_index": 1,
+     "rationale": "Corners resist outward collapse longest and expand scrub-area access.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q47",
+    "sourceId": "DO-Q47",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q47",
+     "chapter": "Ch. 16",
+     "citation": "IFSTA Ch. 16",
+     "question": "How many rungs should an aerial ladder extend above the roofline for safe firefighter stepping during roof ventilation?",
+     "options": [
+      "0 rungs (flush)",
+      "2–5 rungs",
+      "12–15 rungs",
+      "Below gutter"
+     ],
+     "answer_index": 1,
+     "rationale": "2–5 rungs give firefighters a secure handhold mounting/dismounting the roof.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q48",
+    "sourceId": "DO-Q48",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q48",
+     "chapter": "Ch. 17",
+     "citation": "IFSTA Ch. 17",
+     "question": "Why place heavy cribbing/outrigger pads beneath aerial stabilizer feet?",
+     "options": [
+      "Looks neat",
+      "Spread concentrated loads across wider surface area to prevent sinking/tipping",
+      "Protect paint",
+      "Block traffic"
+     ],
+     "answer_index": 1,
+     "rationale": "Pads reduce pounds per square inch exerted on asphalt or soil.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q49",
+    "sourceId": "DO-Q49",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q49",
+     "chapter": "Ch. 17",
+     "citation": "IFSTA Ch. 17",
+     "question": "Which visual confirmation must glow BEFORE raising an aerial device off its cradle?",
+     "options": [
+      "Red fault light",
+      "Green stabilizer-locked / interlock indicator lights",
+      "Low-air warning",
+      "Dome light"
+     ],
+     "answer_index": 1,
+     "rationale": "Never bypass stabilizer interlocks.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:DO-Q50",
+    "sourceId": "DO-Q50",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/quiz_bank_50.json",
+    "item": {
+     "id": "DO-Q50",
+     "chapter": "Ch. 18",
+     "citation": "IFSTA Ch. 18",
+     "question": "How does operating an aerial ladder at a LOW horizontal angle affect safe tip load capacity?",
+     "options": [
+      "Increases tip load",
+      "Drops safe tip load sharply due to leverage",
+      "No effect",
+      "Doubles capacity"
+     ],
+     "answer_index": 1,
+     "rationale": "Always consult the manufacturer's angle-and-extension load chart.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-q-001",
+    "sourceId": "driver_operator-q-001",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "item_id": "driver_operator-q-001",
+     "domain_id": "driver_operator-dom-01",
+     "objective_id": "do-obj-1.1",
+     "stem": "Which hydraulic formula calculates Friction Loss (FL) in fire hose?",
+     "options": [
+      "FL = C × Q × L",
+      "FL = C × Q² × L",
+      "FL = Q / (C × L)",
+      "FL = 0.5 × H"
+     ],
+     "correct_index": 1,
+     "rationale": "Friction loss scales with the SQUARE of flow rate Q (in hundreds of GPM): FL = C × Q² × L.",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "IFSTA Pumping & Aerial 4th Ed. (2024) / NFPA 1010 Ch. 11–13",
+     "citation_id": "do-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-q-002",
+    "sourceId": "driver_operator-q-002",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "item_id": "driver_operator-q-002",
+     "domain_id": "driver_operator-dom-02",
+     "objective_id": "do-obj-2.2",
+     "stem": "If you double the flow rate (GPM) through the same length and diameter of fire hose, friction loss increases by what factor?",
+     "options": [
+      "2 times",
+      "3 times",
+      "4 times",
+      "8 times"
+     ],
+     "correct_index": 2,
+     "rationale": "Because FL varies with Q², doubling flow (2²) quadruples friction loss.",
+     "difficulty": 3,
+     "bloom_level": "understand",
+     "edition_pin": "IFSTA Pumping & Aerial 4th Ed. (2024) / NFPA 1010 Ch. 11–13",
+     "citation_id": "do-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-q-003",
+    "sourceId": "driver_operator-q-003",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "item_id": "driver_operator-q-003",
+     "domain_id": "driver_operator-dom-03",
+     "objective_id": "do-obj-3.1",
+     "stem": "What is the standard Nozzle Pressure (NP) for a hand-held smooth-bore nozzle?",
+     "options": [
+      "50 psi",
+      "75 psi",
+      "80 psi",
+      "100 psi"
+     ],
+     "correct_index": 0,
+     "rationale": "Smooth-bore handlines operate at 50 psi NP (master stream smooth-bore tips at 80 psi) [UNVERIFIED].",
+     "difficulty": 1,
+     "bloom_level": "remember",
+     "edition_pin": "IFSTA Pumping & Aerial 4th Ed. (2024) / NFPA 1010 Ch. 11–13",
+     "citation_id": "do-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-q-004",
+    "sourceId": "driver_operator-q-004",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "item_id": "driver_operator-q-004",
+     "domain_id": "driver_operator-dom-04",
+     "objective_id": "do-obj-4.2",
+     "stem": "What is the standard Nozzle Pressure (NP) for a smooth-bore master stream tip (such as a deck gun or ladder pipe)?",
+     "options": [
+      "50 psi",
+      "80 psi",
+      "100 psi",
+      "150 psi"
+     ],
+     "correct_index": 1,
+     "rationale": "Master stream smooth-bore nozzles operate at 80 psi NP [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "IFSTA Pumping & Aerial 4th Ed. (2024) / NFPA 1010 Ch. 11–13",
+     "citation_id": "do-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-q-005",
+    "sourceId": "driver_operator-q-005",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "item_id": "driver_operator-q-005",
+     "domain_id": "driver_operator-dom-01",
+     "objective_id": "do-obj-1.1",
+     "stem": "How much elevation pressure change occurs per foot of vertical height difference?",
+     "options": [
+      "0.25 psi/ft",
+      "0.434 psi/ft (field rule: 0.5 psi/ft)",
+      "1.5 psi/ft",
+      "5.0 psi/ft"
+     ],
+     "correct_index": 1,
+     "rationale": "Exact hydrostatic head is 0.434 psi/ft; fireground calculations standardly use 0.5 psi/ft (or 5 psi per story) [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "IFSTA Pumping & Aerial 4th Ed. (2024) / NFPA 1010 Ch. 11–13",
+     "citation_id": "do-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-q-006",
+    "sourceId": "driver_operator-q-006",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "item_id": "driver_operator-q-006",
+     "domain_id": "driver_operator-dom-02",
+     "objective_id": "do-obj-2.2",
+     "stem": "When pumping DOWNHILL to a nozzle positioned 40 feet below the engine, how does elevation affect PDP?",
+     "options": [
+      "Add 20 psi",
+      "Subtract 20 psi",
+      "No change",
+      "Multiply by 2"
+     ],
+     "correct_index": 1,
+     "rationale": "Gravity assists downhill flow: 40 ft × 0.5 psi/ft = 20 psi elevation gain subtracted from required PDP.",
+     "difficulty": 3,
+     "bloom_level": "apply",
+     "edition_pin": "IFSTA Pumping & Aerial 4th Ed. (2024) / NFPA 1010 Ch. 11–13",
+     "citation_id": "do-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-q-007",
+    "sourceId": "driver_operator-q-007",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "item_id": "driver_operator-q-007",
+     "domain_id": "driver_operator-dom-03",
+     "objective_id": "do-obj-3.1",
+     "stem": "Compute FL for 300 ft of 2-1/2 inch hose (C = 2) flowing 250 GPM.",
+     "options": [
+      "12.5 psi",
+      "37.5 psi",
+      "75.0 psi",
+      "150.0 psi"
+     ],
+     "correct_index": 1,
+     "rationale": "FL = 2 × (2.5)² × 3 = 2 × 6.25 × 3 = 37.5 psi [UNVERIFIED C-factor].",
+     "difficulty": 3,
+     "bloom_level": "apply",
+     "edition_pin": "IFSTA Pumping & Aerial 4th Ed. (2024) / NFPA 1010 Ch. 11–13",
+     "citation_id": "do-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-q-008",
+    "sourceId": "driver_operator-q-008",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "item_id": "driver_operator-q-008",
+     "domain_id": "driver_operator-dom-04",
+     "objective_id": "do-obj-4.2",
+     "stem": "What is the standard appliance friction loss (AL) added for master stream appliances, wyes, or Siamese connections when total flow exceeds 350 GPM?",
+     "options": [
+      "5 psi",
+      "10 psi (wye/Siamese) or 25 psi (master stream appliance) [UNVERIFIED]",
+      "60 psi",
+      "Zero psi"
+     ],
+     "correct_index": 1,
+     "rationale": "Standard fireground rules add 10 psi for wyes/Siamese over 350 GPM and 25 psi for master stream appliances [UNVERIFIED].",
+     "difficulty": 3,
+     "bloom_level": "remember",
+     "edition_pin": "IFSTA Pumping & Aerial 4th Ed. (2024) / NFPA 1010 Ch. 11–13",
+     "citation_id": "do-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-q-009",
+    "sourceId": "driver_operator-q-009",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "item_id": "driver_operator-q-009",
+     "domain_id": "driver_operator-dom-01",
+     "objective_id": "do-obj-1.1",
+     "stem": "On a two-stage centrifugal fire pump, which transfer-valve setting connects impellers in PARALLEL to maximize flow volume?",
+     "options": [
+      "Pressure (Series) mode",
+      "Volume (Parallel) mode",
+      "Primer mode",
+      "Tank-fill mode"
+     ],
+     "correct_index": 1,
+     "rationale": "Volume (Parallel) mode feeds both impellers directly from intake to maximize GPM capacity.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "IFSTA Pumping & Aerial 4th Ed. (2024) / NFPA 1010 Ch. 11–13",
+     "citation_id": "do-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-q-010",
+    "sourceId": "driver_operator-q-010",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "item_id": "driver_operator-q-010",
+     "domain_id": "driver_operator-dom-02",
+     "objective_id": "do-obj-2.2",
+     "stem": "When should a Driver/Operator avoid switching the two-stage pump transfer valve between Volume and Pressure?",
+     "options": [
+      "While engine is idling at 40 psi",
+      "While pumping at high pressure/flow (generally >50–100 psi) because sudden pressure spikes can injure nozzle crews and damage the pump",
+      "When apparatus is parked on flat ground",
+      "During morning check at zero flow"
+     ],
+     "correct_index": 1,
+     "rationale": "Shifting transfer valves under high pressure causes violent discharge pressure surges; reduce throttle/pressure before shifting per manufacturer limits.",
+     "difficulty": 3,
+     "bloom_level": "apply",
+     "edition_pin": "IFSTA Pumping & Aerial 4th Ed. (2024) / NFPA 1010 Ch. 11–13",
+     "citation_id": "do-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-q-011",
+    "sourceId": "driver_operator-q-011",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "item_id": "driver_operator-q-011",
+     "domain_id": "driver_operator-dom-03",
+     "objective_id": "do-obj-3.1",
+     "stem": "What physical force actually moves water from a pond up through hard suction hose into a fire pump during drafting?",
+     "options": [
+      "Pump impeller pulling water by magnetic suction",
+      "Atmospheric air pressure pushing down on the open water surface once the primer creates a partial vacuum inside the pump",
+      "Gravity pulling upward",
+      "Centrifugal discharge pressure"
+     ],
+     "correct_index": 1,
+     "rationale": "Priming lowers internal pressure; outside atmospheric pressure (14.7 psi at sea level) pushes water up into the pump.",
+     "difficulty": 3,
+     "bloom_level": "understand",
+     "edition_pin": "IFSTA Pumping & Aerial 4th Ed. (2024) / NFPA 1010 Ch. 11–13",
+     "citation_id": "do-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-q-012",
+    "sourceId": "driver_operator-q-012",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "item_id": "driver_operator-q-012",
+     "domain_id": "driver_operator-dom-04",
+     "objective_id": "do-obj-4.2",
+     "stem": "What is the practical maximum vertical lift for fire apparatus drafting at sea level?",
+     "options": [
+      "10 feet",
+      "Approximately 20 feet (theoretical max 33.8 ft)",
+      "50 feet",
+      "100 feet"
+     ],
+     "correct_index": 1,
+     "rationale": "Due to friction, vapor pressure, and primer efficiency, practical lift tops out around 20 feet at sea level (and decreases ~1 ft per 1,000 ft of altitude) [UNVERIFIED].",
+     "difficulty": 3,
+     "bloom_level": "remember",
+     "edition_pin": "IFSTA Pumping & Aerial 4th Ed. (2024) / NFPA 1010 Ch. 11–13",
+     "citation_id": "do-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-q-013",
+    "sourceId": "driver_operator-q-013",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "item_id": "driver_operator-q-013",
+     "domain_id": "driver_operator-dom-01",
+     "objective_id": "do-obj-1.1",
+     "stem": "While pumping from a hydrant with static pressure 60 psi and one line flowing, residual intake pressure drops to 48 psi (20% drop). Approximately how much additional water is available from that hydrant?",
+     "options": [
+      "None — hydrant is tapped out",
+      "Roughly one additional stream of equal volume (if drop is 16–25%, ~1x more; if ≤10% drop, ~3x more) [UNVERIFIED]",
+      "Ten times more volume",
+      "Hydrant must be shut down immediately"
+     ],
+     "correct_index": 1,
+     "rationale": "The percentage-drop method estimates remaining hydrant capacity from static-to-residual pressure drop (≤10% = 3x, 11–15% = 2x, 16–25% = 1x) [UNVERIFIED].",
+     "difficulty": 4,
+     "bloom_level": "analyze",
+     "edition_pin": "IFSTA Pumping & Aerial 4th Ed. (2024) / NFPA 1010 Ch. 11–13",
+     "citation_id": "do-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-q-014",
+    "sourceId": "driver_operator-q-014",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "item_id": "driver_operator-q-014",
+     "domain_id": "driver_operator-dom-02",
+     "objective_id": "do-obj-2.2",
+     "stem": "What happens if a Driver/Operator operates a centrifugal pump for several minutes with all discharge valves and the tank-to-pump/circulator closed?",
+     "options": [
+      "Pump cools down automatically",
+      "Water churning inside the volute overheats rapidly, risking scalding steam injury and melted pump seals",
+      "Intake pressure rises infinitely",
+      "Primer engages automatically"
+     ],
+     "correct_index": 1,
+     "rationale": "Without water circulation (tank-fill cracked or booster/pump cooler open), dead-headed pump water rapidly boils and damages seals.",
+     "difficulty": 3,
+     "bloom_level": "understand",
+     "edition_pin": "IFSTA Pumping & Aerial 4th Ed. (2024) / NFPA 1010 Ch. 11–13",
+     "citation_id": "do-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-q-015",
+    "sourceId": "driver_operator-q-015",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "item_id": "driver_operator-q-015",
+     "domain_id": "driver_operator-dom-03",
+     "objective_id": "do-obj-3.1",
+     "stem": "Why must pump discharge valves and hydrant stems be opened and closed SLOWLY?",
+     "options": [
+      "To save wear on handle paint",
+      "To prevent sudden destructive pressure surges known as water hammer that can burst hose, mains, or nozzles",
+      "To speed up foam eduction",
+      "Because gauges lag by 2 minutes"
+     ],
+     "correct_index": 1,
+     "rationale": "Rapid valve closure halts moving water momentum abruptly, creating severe water hammer spikes.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "IFSTA Pumping & Aerial 4th Ed. (2024) / NFPA 1010 Ch. 11–13",
+     "citation_id": "do-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-q-016",
+    "sourceId": "driver_operator-q-016",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "item_id": "driver_operator-q-016",
+     "domain_id": "driver_operator-dom-04",
+     "objective_id": "do-obj-4.2",
+     "stem": "During relay pumping between a source pumper and an attack pumper, what minimum residual intake pressure should generally be maintained at the receiving (attack) pumper?",
+     "options": [
+      "0 psi",
+      "20 psi",
+      "120 psi",
+      "200 psi"
+     ],
+     "correct_index": 1,
+     "rationale": "Maintaining ~20 psi residual intake pressure at the attack pumper prevents supply-hose collapse and pump cavitation [UNVERIFIED].",
+     "difficulty": 3,
+     "bloom_level": "remember",
+     "edition_pin": "IFSTA Pumping & Aerial 4th Ed. (2024) / NFPA 1010 Ch. 11–13",
+     "citation_id": "do-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-q-017",
+    "sourceId": "driver_operator-q-017",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "item_id": "driver_operator-q-017",
+     "domain_id": "driver_operator-dom-01",
+     "objective_id": "do-obj-1.1",
+     "stem": "When spotting an aerial apparatus on a hill or street with noticeable slope, which positioning orientation improves stability?",
+     "options": [
+      "Perpendicular across a steep camber without checking limits",
+      "Positioned uphill/downhill aligned with the grade within manufacturer slope limits, with stabilizers fully deployed and auxiliary pads seated",
+      "Wheels unchocked in neutral",
+      "Outriggers placed directly atop a storm drain grate"
+     ],
+     "correct_index": 1,
+     "rationale": "Aligning within manufacturer grade specs, wheel-chocking, and avoiding hollow vaults/manholes under outriggers prevent aerial tip-over.",
+     "difficulty": 4,
+     "bloom_level": "apply",
+     "edition_pin": "IFSTA Pumping & Aerial 4th Ed. (2024) / NFPA 1010 Ch. 11–13",
+     "citation_id": "do-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-q-018",
+    "sourceId": "driver_operator-q-018",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "item_id": "driver_operator-q-018",
+     "domain_id": "driver_operator-dom-02",
+     "objective_id": "do-obj-2.2",
+     "stem": "Which NFPA 1010 (2024) chapters consolidated legacy NFPA 1002 Driver/Operator professional qualifications?",
+     "options": [
+      "Chapters 1–3",
+      "Chapters 11–13",
+      "Chapters 20–22",
+      "Appendix Z"
+     ],
+     "correct_index": 1,
+     "rationale": "NFPA 1010 (2024) consolidated Firefighter and Driver/Operator JPRs, placing Driver/Operator in Chapters 11–13 [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "IFSTA Pumping & Aerial 4th Ed. (2024) / NFPA 1010 Ch. 11–13",
+     "citation_id": "do-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-q-019",
+    "sourceId": "driver_operator-q-019",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "item_id": "driver_operator-q-019",
+     "domain_id": "driver_operator-dom-03",
+     "objective_id": "do-obj-3.1",
+     "stem": "What is the required Driver/Operator response when approaching a red traffic signal or stop sign while responding emergent with lights and sirens?",
+     "options": [
+      "Proceed through at 35 mph if horn is sounding",
+      "Come to a complete stop, account for every lane of traffic making eye contact, and proceed only when all lanes yield safely",
+      "Flash headlights and accelerate",
+      "Follow directly behind the ambulance without slowing"
+     ],
+     "correct_index": 1,
+     "rationale": "Emergency lights request right-of-way; coming to a complete stop at negative right-of-way intersections prevents catastrophic apparatus collisions.",
+     "difficulty": 2,
+     "bloom_level": "apply",
+     "edition_pin": "IFSTA Pumping & Aerial 4th Ed. (2024) / NFPA 1010 Ch. 11–13",
+     "citation_id": "do-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-q-020",
+    "sourceId": "driver_operator-q-020",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "item_id": "driver_operator-q-020",
+     "domain_id": "driver_operator-dom-04",
+     "objective_id": "do-obj-4.2",
+     "stem": "What happens to the allowable tip load capacity of an aerial ladder when transitioning from an uncharged ladder to flowing a 1,000 GPM elevated master stream?",
+     "options": [
+      "Tip load capacity increases",
+      "Nozzle reaction force and water weight inside the waterway significantly reduce remaining allowable personnel tip load—check the manufacturer's wet vs. dry load chart",
+      "Load chart no longer applies",
+      "Stabilizers may be retracted"
+     ],
+     "correct_index": 1,
+     "rationale": "Water weight and master-stream reaction impose heavy bending loads, reducing rated tip capacity per manufacturer wet-waterway charts.",
+     "difficulty": 3,
+     "bloom_level": "analyze",
+     "edition_pin": "IFSTA Pumping & Aerial 4th Ed. (2024) / NFPA 1010 Ch. 11–13",
+     "citation_id": "do-cit-04",
+     "quarantined": false
+    }
+   }
+  ],
+  "checks": [
+   {
+    "registryId": "orig:DO-CHK-01",
+    "sourceId": "DO-CHK-01",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/interactive_checks.json",
+    "item": {
+     "id": "DO-CHK-01",
+     "title": "PDP Calculation Check",
+     "citation": "IFSTA 4th Ed. Ch. 7–8",
+     "prompt": "Calculate PDP for 200 ft of 1-3/4 in. hose (C=15.5) flowing 150 GPM to a 100 psi fog nozzle on the 3rd floor (+2 floors = +10 psi EP, APL=0).",
+     "options": [
+      "140 psi",
+      "160 psi",
+      "180 psi",
+      "210 psi"
+     ],
+     "correct_index": 2,
+     "feedback": "FL = 15.5 × (1.5)² × 2 = 69.75 ≈ 70 psi. PDP = 100 + 70 + 0 + 10 = 180 psi."
+    }
+   },
+   {
+    "registryId": "orig:DO-CHK-02",
+    "sourceId": "DO-CHK-02",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/interactive_checks.json",
+    "item": {
+     "id": "DO-CHK-02",
+     "title": "Cavitation Immediate Action",
+     "citation": "IFSTA 4th Ed. Ch. 9–10",
+     "prompt": "While flowing three lines from a hydrant, the pump starts rattling like gravel and gauges swing wildly. What do you do FIRST?",
+     "options": [
+      "Throttle UP to max RPM",
+      "Throttle DOWN engine RPM immediately and check intake supply",
+      "Shut the tank-to-pump valve",
+      "Leave the pump panel"
+     ],
+     "correct_index": 1,
+     "feedback": "Rattling like gravel is cavitation. Throttle down immediately to restore intake pressure above vapor pressure."
+    }
+   },
+   {
+    "registryId": "orig:DO-CHK-03",
+    "sourceId": "DO-CHK-03",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/interactive_checks.json",
+    "item": {
+     "id": "DO-CHK-03",
+     "title": "Air-Brake Low-Air Warning",
+     "citation": "IFSTA 4th Ed. Ch. 1",
+     "prompt": "During your morning air-brake leak-down test on a single pumper, at what pressure must the low-air warning alarm activate?",
+     "options": [
+      "15 psi",
+      "30 psi",
+      "At or above 60 psi",
+      "110 psi"
+     ],
+     "correct_index": 2,
+     "feedback": "Low-air warning alarm must activate at or above 60 psi before spring brakes pop out between 20–45 psi."
+    }
+   },
+   {
+    "registryId": "orig:DO-CHK-04",
+    "sourceId": "DO-CHK-04",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/interactive_checks.json",
+    "item": {
+     "id": "DO-CHK-04",
+     "title": "Polar Solvent Foam Match",
+     "citation": "IFSTA 4th Ed. Ch. 13",
+     "prompt": "An ethanol (polar solvent) tanker leaks fuel into a burning retention basin. Which foam type must you proportion?",
+     "options": [
+      "Standard non-AR protein foam",
+      "Alcohol-Resistant (AR) Class B foam",
+      "Class A dish soap",
+      "Plain water only"
+     ],
+     "correct_index": 1,
+     "feedback": "Polar solvents dissolve non-AR foams rapidly; always apply Alcohol-Resistant (AR) foam."
+    }
+   },
+   {
+    "registryId": "orig:DO-CHK-05",
+    "sourceId": "DO-CHK-05",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/interactive_checks.json",
+    "item": {
+     "id": "DO-CHK-05",
+     "title": "Aerial Power-Line Clearance",
+     "citation": "IFSTA 4th Ed. Ch. 16",
+     "prompt": "What is the MINIMUM clearance distance required between an operating aerial ladder and energized standard distribution power lines?",
+     "options": [
+      "2 feet",
+      "5 feet",
+      "10 feet (greater for high-voltage transmission lines)",
+      "Zero if wearing rubber boots"
+     ],
+     "correct_index": 2,
+     "feedback": "Always keep at least 10 feet clearance from energized lines (more for higher voltage transmission lines)."
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-kc-01",
+    "sourceId": "driver_operator-kc-01",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "check_id": "driver_operator-kc-01",
+     "lesson_id": "driver_operator-les-01",
+     "domain_id": "driver_operator-dom-01",
+     "format": "single_select",
+     "prompt": "Calculate the Pump Discharge Pressure (PDP) for 200 ft of 1-3/4 inch hose (C = 15.5) flowing 150 GPM through a 100 psi fog nozzle on level ground (no appliance loss).",
+     "options": [
+      "135 psi",
+      "170 psi (rounded from 169.75 psi)",
+      "210 psi",
+      "115 psi"
+     ],
+     "correct_index": 1,
+     "rationale": "FL = 15.5 × (1.5)² × 2 = 15.5 × 2.25 × 2 = 69.75 psi. PDP = 100 + 69.75 = 169.75 (~170 psi) [UNVERIFIED C-factor].",
+     "difficulty": 3,
+     "citation_id": "do-cit-01"
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-kc-02",
+    "sourceId": "driver_operator-kc-02",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "check_id": "driver_operator-kc-02",
+     "lesson_id": "driver_operator-les-01",
+     "domain_id": "driver_operator-dom-02",
+     "format": "applied_field",
+     "prompt": "While pumping from a hydrant, you hear a sound like gravel rattling inside the pump housing and discharge pressure fluctuates despite rising RPMs. What condition is occurring?",
+     "options": [
+      "Normal volume-mode priming",
+      "Pump cavitation due to water demand exceeding available intake supply",
+      "Excessive priming oil",
+      "Closed tank fill valve"
+     ],
+     "correct_index": 1,
+     "rationale": "Cavitation occurs when intake supply cannot keep up with pump discharge demand; throttle back or secure additional supply immediately.",
+     "difficulty": 3,
+     "citation_id": "do-cit-02"
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-kc-03",
+    "sourceId": "driver_operator-kc-03",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "check_id": "driver_operator-kc-03",
+     "lesson_id": "driver_operator-les-01",
+     "domain_id": "driver_operator-dom-03",
+     "format": "side_orientation",
+     "prompt": "An aerial ladder is spotting to scrub both the front street facade and the left exposure wall of a 4-story brick building. Which building corner gives optimal two-side coverage?",
+     "options": [
+      "Side A / Side B corner (Front-Left)",
+      "Side C / Side D corner (Back-Right)",
+      "Center of Side C alley",
+      "Downwind behind Side D"
+     ],
+     "correct_index": 0,
+     "rationale": "Spotting on the Side A (Front) / Side B (Left) corner allows the turntable to scrub both Front and Left faces.",
+     "difficulty": 2,
+     "citation_id": "do-cit-03"
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-kc-04",
+    "sourceId": "driver_operator-kc-04",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "check_id": "driver_operator-kc-04",
+     "lesson_id": "driver_operator-les-01",
+     "domain_id": "driver_operator-dom-04",
+     "format": "sequence_priority",
+     "prompt": "What is the approximate elevation pressure loss when pumping up to the 5th floor of a commercial building (using standard 5 psi per story rule above the 1st floor)?",
+     "options": [
+      "5 psi",
+      "20 psi",
+      "25 psi",
+      "50 psi"
+     ],
+     "correct_index": 1,
+     "rationale": "Four stories of elevation gain above the 1st floor (floors 2, 3, 4, 5) × 5 psi/story = 20 psi added to PDP [UNVERIFIED].",
+     "difficulty": 3,
+     "citation_id": "do-cit-04"
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-kc-05",
+    "sourceId": "driver_operator-kc-05",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "check_id": "driver_operator-kc-05",
+     "lesson_id": "driver_operator-les-01",
+     "domain_id": "driver_operator-dom-01",
+     "format": "boundary_check",
+     "prompt": "What is the standard minimum safe clearance distance to maintain between an aerial ladder and energized standard distribution overhead power lines?",
+     "options": [
+      "2 feet",
+      "5 feet",
+      "10 feet (greater for higher voltages)",
+      "30 inches"
+     ],
+     "correct_index": 2,
+     "rationale": "Maintain at least 10 feet minimum clearance from energized overhead power lines (increasing with voltage) [UNVERIFIED].",
+     "difficulty": 2,
+     "citation_id": "do-cit-01"
+    }
+   }
+  ],
+  "flashcards": [
+   {
+    "registryId": "orig:DO-FC01",
+    "sourceId": "DO-FC01",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC01",
+     "ref": "NFPA 1010",
+     "front": "Driver/Operator General chapter",
+     "back": "Chapter 11."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC02",
+    "sourceId": "DO-FC02",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC02",
+     "ref": "NFPA 1010",
+     "front": "Driver/Operator Pumper chapter",
+     "back": "Chapter 12."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC03",
+    "sourceId": "DO-FC03",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC03",
+     "ref": "NFPA 1010",
+     "front": "Driver/Operator Aerial chapter",
+     "back": "Chapter 13."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC04",
+    "sourceId": "DO-FC04",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC04",
+     "ref": "IFSTA Ch. 1",
+     "front": "Single-vehicle static air brake leak max",
+     "back": "2 psi/min (3 psi/min combination)."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC05",
+    "sourceId": "DO-FC05",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC05",
+     "ref": "IFSTA Ch. 1",
+     "front": "Single-vehicle applied air brake leak max",
+     "back": "3 psi/min (4 psi/min combination)."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC06",
+    "sourceId": "DO-FC06",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC06",
+     "ref": "IFSTA Ch. 1",
+     "front": "Low-air warning alarm minimum",
+     "back": "Activates >= 60 psi."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC07",
+    "sourceId": "DO-FC07",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC07",
+     "ref": "IFSTA Ch. 1",
+     "front": "Spring-brake automatic pop-out range",
+     "back": "20–45 psi."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC08",
+    "sourceId": "DO-FC08",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC08",
+     "ref": "IFSTA Ch. 1",
+     "front": "Min steer vs. drive tire tread depth",
+     "back": "4/32 in. steer; 2/32 in. drive."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC09",
+    "sourceId": "DO-FC09",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC09",
+     "ref": "IFSTA Ch. 2",
+     "front": "Emergency driving legal standard",
+     "back": "Due regard for safety of all persons."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC10",
+    "sourceId": "DO-FC10",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC10",
+     "ref": "IFSTA Ch. 2",
+     "front": "Dry daylight following distance",
+     "back": "Minimum 4 seconds."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC11",
+    "sourceId": "DO-FC11",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC11",
+     "ref": "IFSTA Ch. 2",
+     "front": "Backing ground-spotter rule",
+     "back": "Visible in Side B mirror — stop immediately if unseen."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC12",
+    "sourceId": "DO-FC12",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC12",
+     "ref": "IFSTA Ch. 3",
+     "front": "Structure collapse zone rule",
+     "back": "At least 1.5× building height."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC13",
+    "sourceId": "DO-FC13",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC13",
+     "ref": "IFSTA Ch. 3",
+     "front": "Fend-off wheel angle",
+     "back": "Turn front wheels AWAY from work zone."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC14",
+    "sourceId": "DO-FC14",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC14",
+     "ref": "IFSTA Ch. 4",
+     "front": "Weight of 1 gallon of water",
+     "back": "8.33 lb."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC15",
+    "sourceId": "DO-FC15",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC15",
+     "ref": "IFSTA Ch. 4",
+     "front": "Hydrostatic head per vertical foot",
+     "back": "0.434 psi/ft (round to 0.5 psi/ft or 5 psi/floor)."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC16",
+    "sourceId": "DO-FC16",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC16",
+     "ref": "IFSTA Ch. 4",
+     "front": "Minimum hydrant residual pressure",
+     "back": "20 psi."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC17",
+    "sourceId": "DO-FC17",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC17",
+     "ref": "IFSTA Ch. 4",
+     "front": "Shockwave from closing valve too fast",
+     "back": "Water hammer."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC18",
+    "sourceId": "DO-FC18",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC18",
+     "ref": "IFSTA Ch. 5",
+     "front": "Smooth-bore handline NP",
+     "back": "50 psi."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC19",
+    "sourceId": "DO-FC19",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC19",
+     "ref": "IFSTA Ch. 5",
+     "front": "Smooth-bore master stream NP",
+     "back": "80 psi."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC20",
+    "sourceId": "DO-FC20",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC20",
+     "ref": "IFSTA Ch. 5",
+     "front": "Standard fog nozzle NP",
+     "back": "100 psi."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC21",
+    "sourceId": "DO-FC21",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC21",
+     "ref": "IFSTA Ch. 5",
+     "front": "Freeman smooth-bore flow formula",
+     "back": "Q = 29.7 × d² × √NP."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC22",
+    "sourceId": "DO-FC22",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC22",
+     "ref": "IFSTA Ch. 6",
+     "front": "Friction loss formula",
+     "back": "FL = C × Q² × L (Q in 100s GPM, L in 100s ft)."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC23",
+    "sourceId": "DO-FC23",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC23",
+     "ref": "IFSTA Ch. 6",
+     "front": "C-value: 1-3/4 in. hose",
+     "back": "15.5."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC24",
+    "sourceId": "DO-FC24",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC24",
+     "ref": "IFSTA Ch. 6",
+     "front": "C-value: 2-1/2 in. hose",
+     "back": "2.0."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC25",
+    "sourceId": "DO-FC25",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC25",
+     "ref": "IFSTA Ch. 6",
+     "front": "C-value: 3 in. hose (2-1/2 in. couplings)",
+     "back": "0.8."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC26",
+    "sourceId": "DO-FC26",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC26",
+     "ref": "IFSTA Ch. 6",
+     "front": "C-value: 4 in. LDH",
+     "back": "0.2."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC27",
+    "sourceId": "DO-FC27",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC27",
+     "ref": "IFSTA Ch. 6",
+     "front": "C-value: 5 in. LDH",
+     "back": "0.08."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC28",
+    "sourceId": "DO-FC28",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC28",
+     "ref": "IFSTA Ch. 7",
+     "front": "PDP master formula",
+     "back": "PDP = NP + FL + APL + EP."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC29",
+    "sourceId": "DO-FC29",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC29",
+     "ref": "IFSTA Ch. 7",
+     "front": "Appliance loss >= 350 GPM",
+     "back": "10 psi (0 psi below 350 GPM)."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC30",
+    "sourceId": "DO-FC30",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC30",
+     "ref": "IFSTA Ch. 8",
+     "front": "Default FDC supply PDP",
+     "back": "150 psi (unless posted higher)."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC31",
+    "sourceId": "DO-FC31",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC31",
+     "ref": "IFSTA Ch. 9",
+     "front": "Main fire pump design",
+     "back": "Centrifugal (non-positive displacement)."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC32",
+    "sourceId": "DO-FC32",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC32",
+     "ref": "IFSTA Ch. 9",
+     "front": "Two-stage Volume (Parallel) use",
+     "back": "Maximum GPM (>50% rated capacity)."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC33",
+    "sourceId": "DO-FC33",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC33",
+     "ref": "IFSTA Ch. 9",
+     "front": "Two-stage Pressure (Series) use",
+     "back": "Maximum PSI (standpipes / long lays)."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC34",
+    "sourceId": "DO-FC34",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC34",
+     "ref": "IFSTA Ch. 9",
+     "front": "Cavitation sound & immediate fix",
+     "back": "Rattling gravel sound -> throttle DOWN immediately."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC35",
+    "sourceId": "DO-FC35",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC35",
+     "ref": "IFSTA Ch. 9",
+     "front": "Prevent overheating during idle standby",
+     "back": "Crack tank-fill / recirculation valve slightly."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC36",
+    "sourceId": "DO-FC36",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC36",
+     "ref": "IFSTA Ch. 10",
+     "front": "Primer pump design",
+     "back": "Positive-displacement (evacuates air)."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC37",
+    "sourceId": "DO-FC37",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC37",
+     "ref": "IFSTA Ch. 10",
+     "front": "Theoretical vs. practical draft lift",
+     "back": "33.9 ft theoretical; <= 20 ft practical."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC38",
+    "sourceId": "DO-FC38",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC38",
+     "ref": "IFSTA Ch. 10",
+     "front": "Min water around suction strainer",
+     "back": "24 inches."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC39",
+    "sourceId": "DO-FC39",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC39",
+     "ref": "IFSTA Ch. 11",
+     "front": "Relay pumping intake residual cushion",
+     "back": "20–50 psi."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC40",
+    "sourceId": "DO-FC40",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC40",
+     "ref": "IFSTA Ch. 12",
+     "front": "Water shuttle dump-tank equalizer",
+     "back": "Jet siphon."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC41",
+    "sourceId": "DO-FC41",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC41",
+     "ref": "IFSTA Ch. 13",
+     "front": "Class A foam proportioning range",
+     "back": "0.1%–1.0%."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC42",
+    "sourceId": "DO-FC42",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC42",
+     "ref": "IFSTA Ch. 13",
+     "front": "Polar solvent Class B foam",
+     "back": "Alcohol-Resistant (AR) foam."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC43",
+    "sourceId": "DO-FC43",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC43",
+     "ref": "IFSTA Ch. 14",
+     "front": "Annual service test: 100% capacity",
+     "back": "150 psi for 20 minutes."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC44",
+    "sourceId": "DO-FC44",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC44",
+     "ref": "IFSTA Ch. 14",
+     "front": "Annual service test: 70% capacity",
+     "back": "200 psi for 10 minutes."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC45",
+    "sourceId": "DO-FC45",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC45",
+     "ref": "IFSTA Ch. 14",
+     "front": "Annual service test: 50% capacity",
+     "back": "250 psi for 10 minutes."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC46",
+    "sourceId": "DO-FC46",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC46",
+     "ref": "IFSTA Ch. 14",
+     "front": "Annual dry vacuum test target",
+     "back": "22 in. Hg."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC47",
+    "sourceId": "DO-FC47",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC47",
+     "ref": "IFSTA Ch. 16",
+     "front": "Minimum aerial power-line clearance",
+     "back": "10 feet (more for high-voltage)."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC48",
+    "sourceId": "DO-FC48",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC48",
+     "ref": "IFSTA Ch. 16",
+     "front": "Aerial roof ventilation extension",
+     "back": "2–5 rungs above roofline."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC49",
+    "sourceId": "DO-FC49",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC49",
+     "ref": "IFSTA Ch. 17",
+     "front": "Before raising aerial off cradle",
+     "back": "Green stabilizer-locked / interlock lights ON."
+    }
+   },
+   {
+    "registryId": "orig:DO-FC50",
+    "sourceId": "DO-FC50",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/flashcards_50.json",
+    "item": {
+     "id": "DO-FC50",
+     "ref": "Side A–D",
+     "front": "Orientation rule",
+     "back": "Side A = Front, Side B = Left, Side C = Back, Side D = Right."
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-fc-001",
+    "sourceId": "driver_operator-fc-001",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "card_id": "driver_operator-fc-001",
+     "domain_id": "driver_operator-dom-01",
+     "front": "Master PDP Formula",
+     "back": "PDP = NP + FL + AL ± EP (add EP uphill, subtract EP downhill).",
+     "field_cue": "Always verify smooth-bore vs. fog NP first.",
+     "difficulty": 2,
+     "citation_id": "do-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-fc-002",
+    "sourceId": "driver_operator-fc-002",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "card_id": "driver_operator-fc-002",
+     "domain_id": "driver_operator-dom-02",
+     "front": "Friction Loss Formula",
+     "back": "FL = C × Q² × L (Q in hundreds of GPM; L in hundreds of feet).",
+     "field_cue": "Doubling flow = 4× friction loss.",
+     "difficulty": 2,
+     "citation_id": "do-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-fc-003",
+    "sourceId": "driver_operator-fc-003",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "card_id": "driver_operator-fc-003",
+     "domain_id": "driver_operator-dom-03",
+     "front": "Standard Nozzle Pressures",
+     "back": "Smooth-bore handline = 50 psi; Smooth-bore master = 80 psi; Standard fog = 100 psi (low-pressure fog 75/50 psi) [UNVERIFIED].",
+     "field_cue": "Confirm nozzle markings on every preconnect.",
+     "difficulty": 1,
+     "citation_id": "do-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-fc-004",
+    "sourceId": "driver_operator-fc-004",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "card_id": "driver_operator-fc-004",
+     "domain_id": "driver_operator-dom-04",
+     "front": "Elevation Pressure Rule",
+     "back": "0.5 psi per foot (exact 0.434 psi/ft), or 5 psi per story above/below 1st floor [UNVERIFIED].",
+     "field_cue": "5th floor = 4 stories up = +20 psi.",
+     "difficulty": 2,
+     "citation_id": "do-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-fc-005",
+    "sourceId": "driver_operator-fc-005",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "card_id": "driver_operator-fc-005",
+     "domain_id": "driver_operator-dom-01",
+     "front": "Volume vs. Pressure Mode",
+     "back": "Volume (Parallel) = high GPM / moderate psi; Pressure (Series) = high psi (high-rise/long lays).",
+     "field_cue": "Drop RPM/pressure before switching transfer valve.",
+     "difficulty": 2,
+     "citation_id": "do-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-fc-006",
+    "sourceId": "driver_operator-fc-006",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "card_id": "driver_operator-fc-006",
+     "domain_id": "driver_operator-dom-02",
+     "front": "Pump Cavitation Signs",
+     "back": "Gravel-rattling sound in pump, dropping/erratic discharge pressure despite rising RPMs, vacuum/low intake reading.",
+     "field_cue": "Throttle down or increase intake water supply.",
+     "difficulty": 2,
+     "citation_id": "do-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-fc-007",
+    "sourceId": "driver_operator-fc-007",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "card_id": "driver_operator-fc-007",
+     "domain_id": "driver_operator-dom-03",
+     "front": "Drafting Physics & Practical Lift",
+     "back": "Atmospheric pressure (14.7 psi) pushes water into primed pump; practical lift ~20 ft at sea level [UNVERIFIED].",
+     "field_cue": "Needs minimum 24 inches water above strainer.",
+     "difficulty": 3,
+     "citation_id": "do-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-fc-008",
+    "sourceId": "driver_operator-fc-008",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "card_id": "driver_operator-fc-008",
+     "domain_id": "driver_operator-dom-04",
+     "front": "Hydrant Percentage-Drop Method",
+     "back": "≤10% drop = 3× more flow; 11–15% = 2× more; 16–25% = 1× more; >25% = near max capacity [UNVERIFIED].",
+     "field_cue": "Compare static vs. residual on intake gauge.",
+     "difficulty": 3,
+     "citation_id": "do-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-fc-009",
+    "sourceId": "driver_operator-fc-009",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "card_id": "driver_operator-fc-009",
+     "domain_id": "driver_operator-dom-01",
+     "front": "Dead-Headed Pump Overheating",
+     "back": "Running pump with all discharges closed boils water inside volute; crack tank-fill or open pump cooler.",
+     "field_cue": "Prevents seal damage and scalding steam.",
+     "difficulty": 2,
+     "citation_id": "do-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-fc-010",
+    "sourceId": "driver_operator-fc-010",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "card_id": "driver_operator-fc-010",
+     "domain_id": "driver_operator-dom-02",
+     "front": "Water Hammer Prevention",
+     "back": "Open and close hydrant stems, pump discharges, and nozzles slowly.",
+     "field_cue": "Prevents burst hoses and water-main breaks.",
+     "difficulty": 1,
+     "citation_id": "do-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-fc-011",
+    "sourceId": "driver_operator-fc-011",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "card_id": "driver_operator-fc-011",
+     "domain_id": "driver_operator-dom-03",
+     "front": "Relay Pumping Target Intake",
+     "back": "Maintain ~20 psi residual intake pressure at receiving pumper [UNVERIFIED].",
+     "field_cue": "Prevents supply hose collapse and cavitation.",
+     "difficulty": 2,
+     "citation_id": "do-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-fc-012",
+    "sourceId": "driver_operator-fc-012",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "card_id": "driver_operator-fc-012",
+     "domain_id": "driver_operator-dom-04",
+     "front": "Aerial Power-Line Clearance",
+     "back": "Minimum 10 feet from standard energized overhead lines (greater for high-voltage transmission) [UNVERIFIED].",
+     "field_cue": "Assign a dedicated overhead spotter.",
+     "difficulty": 2,
+     "citation_id": "do-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-fc-013",
+    "sourceId": "driver_operator-fc-013",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "card_id": "driver_operator-fc-013",
+     "domain_id": "driver_operator-dom-01",
+     "front": "Aerial Stabilizer Ground Rule",
+     "back": "Always use auxiliary ground pads; NEVER set outriggers on manholes, storm grates, vaults, or soft shoulders.",
+     "field_cue": "Full deployment + level check before elevation.",
+     "difficulty": 2,
+     "citation_id": "do-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-fc-014",
+    "sourceId": "driver_operator-fc-014",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "card_id": "driver_operator-fc-014",
+     "domain_id": "driver_operator-dom-02",
+     "front": "Negative Right-of-Way Rule",
+     "back": "Complete stop at red lights, stop signs, and blind intersections even with lights/sirens active.",
+     "field_cue": "Lights request right-of-way; they do not guarantee it.",
+     "difficulty": 1,
+     "citation_id": "do-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-fc-015",
+    "sourceId": "driver_operator-fc-015",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "card_id": "driver_operator-fc-015",
+     "domain_id": "driver_operator-dom-03",
+     "front": "Driver/Operator Standards Basis",
+     "back": "IFSTA Pumping & Aerial Apparatus Driver/Operator Handbook 4th Ed. (2024) / NFPA 1010 (2024) Ch. 11–13.",
+     "field_cue": "Consolidates legacy NFPA 1002 JPRs.",
+     "difficulty": 1,
+     "citation_id": "do-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   }
+  ],
+  "scenarios": [
+   {
+    "registryId": "orig:DO-SC01",
+    "sourceId": "DO-SC01",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/scenarios_10.json",
+    "item": {
+     "id": "DO-SC01",
+     "title": "Single-Line Residential Attack PDP",
+     "side_context": "Side A driveway; 200 ft 1-3/4 in. line to Side A front door.",
+     "situation": "Interior crew calls for 150 GPM on a 100 psi fog nozzle on floor 1 (0 EP).",
+     "expected_actions": [
+      "Open tank-to-pump, engage pump smoothly.",
+      "Compute FL = 15.5 × 2.25 × 2 = 70 psi.",
+      "Set PDP to 170 psi smoothly (prevent water hammer).",
+      "Establish continuous hydrant supply immediately."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:DO-SC02",
+    "sourceId": "DO-SC02",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/scenarios_10.json",
+    "item": {
+     "id": "DO-SC02",
+     "title": "Sudden Cavitation on Rural Hydrant",
+     "side_context": "Side D dead-end hydrant flowing master stream.",
+     "situation": "Pump begins rattling loudly like gravel; compound gauge dips to vacuum.",
+     "expected_actions": [
+      "Throttle down engine RPM immediately.",
+      "Check for kinked/collapsed supply hose.",
+      "Close one discharge or coordinate reduced GPM with IC.",
+      "Verify >=20 psi residual before ramping back up."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:DO-SC03",
+    "sourceId": "DO-SC03",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/scenarios_10.json",
+    "item": {
+     "id": "DO-SC03",
+     "title": "Aerial Setup Near Overhead Power Lines",
+     "side_context": "Side A commercial facade; 7,200 V distribution lines at 28 ft.",
+     "situation": "Truck company requests ladder to 3rd-floor window near Side B corner.",
+     "expected_actions": [
+      "Maintain >=10 ft clearance strictly from energized wires.",
+      "Position at strong Side A/B corner away from soft soil/vaults.",
+      "Deploy stabilizer pads cleanly until interlock greens glow.",
+      "Confirm load chart angle before climbing."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:DO-SC04",
+    "sourceId": "DO-SC04",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/scenarios_10.json",
+    "item": {
+     "id": "DO-SC04",
+     "title": "Multi-Lane Highway Crash Fend-Off",
+     "side_context": "Side A highway southbound lane; rain reducing visibility.",
+     "situation": "Engine arrives first behind overturned passenger sedan.",
+     "expected_actions": [
+      "Stop 150 ft upstream angled 25°.",
+      "Turn front wheels AWAY from downstream work zone.",
+      "Keep warning lights active per TIM SOP.",
+      "Verify all crew exit non-traffic side wearing ANSI vests."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:DO-SC05",
+    "sourceId": "DO-SC05",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/scenarios_10.json",
+    "item": {
+     "id": "DO-SC05",
+     "title": "Static Pond Drafting Operation",
+     "side_context": "Side C farm pond with 14-ft vertical lift.",
+     "situation": "Rural engine must supply 500 GPM shuttle fill from pond.",
+     "expected_actions": [
+      "Confirm lift <=20 ft practical limit & >=24 in. water around strainer.",
+      "Prime positive-displacement primer until steady discharge.",
+      "Open discharge slowly; switch governor to RPM/steady draft mode.",
+      "Monitor intake vacuum continuously for debris clog."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:DO-SC06",
+    "sourceId": "DO-SC06",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/scenarios_10.json",
+    "item": {
+     "id": "DO-SC06",
+     "title": "Two-Stage Transfer Valve Shift",
+     "side_context": "Side A high-rise standpipe supply.",
+     "situation": "Single-stage pressure approaches limit supplying 12th-floor fire.",
+     "expected_actions": [
+      "Check pressure vs. volume demand.",
+      "Drop throttle to safe shift pressure (<50 psi).",
+      "Shift transfer valve smoothly to PRESSURE (Series) mode.",
+      "Ramp up smoothly to required standpipe PDP."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:DO-SC07",
+    "sourceId": "DO-SC07",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/scenarios_10.json",
+    "item": {
+     "id": "DO-SC07",
+     "title": "Backing Engine into Tight Station Bay",
+     "side_context": "Side C station apron; crew moving gear.",
+     "situation": "Rain dims rear mirrors during late-night return.",
+     "expected_actions": [
+      "Assign ground spotter visible in Side B mirror.",
+      "Lower driver window, turn radio down.",
+      "Stop immediately if spotter vanishes from mirror.",
+      "Complete post-return wheel chock & shore-power check."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:DO-SC08",
+    "sourceId": "DO-SC08",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/scenarios_10.json",
+    "item": {
+     "id": "DO-SC08",
+     "title": "Relay Pumping Over 1,500 ft Driveway",
+     "side_context": "Side A street hydrant feeding Side C remote barn.",
+     "situation": "Two engines lay 5-in. LDH up gravel drive.",
+     "expected_actions": [
+      "Place largest-capacity pumper at hydrant source.",
+      "Maintain 20–50 psi intake cushion at attack pumper.",
+      "Open valves slowly to avoid slamming couplings.",
+      "Coordinate throttle ramps cleanly via dedicated radio channel."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:DO-SC09",
+    "sourceId": "DO-SC09",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/scenarios_10.json",
+    "item": {
+     "id": "DO-SC09",
+     "title": "Failed Morning Air-Brake Test",
+     "side_context": "Side B apparatus bay prior to shift change.",
+     "situation": "Static drop measures 6 psi/min (exceeding 2 psi/min limit).",
+     "expected_actions": [
+      "Tag apparatus OUT OF SERVICE immediately.",
+      "Notify company officer & fleet maintenance.",
+      "Transfer essential gear to reserve engine.",
+      "Log exact test readings in daily maintenance record."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:DO-SC10",
+    "sourceId": "DO-SC10",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "do",
+    "namespace": "orig",
+    "sourceFile": "recovered/do/original/scenarios_10.json",
+    "item": {
+     "id": "DO-SC10",
+     "title": "Annual 100%/70%/50% Pump Service Test",
+     "side_context": "Dedicated draft test pit.",
+     "situation": "Engine undergoes NFPA annual certification test.",
+     "expected_actions": [
+      "Verify 22 in. Hg dry vacuum pull first.",
+      "Run 100%@150 psi (20 min), 70%@200 psi (10 min), 50%@250 psi (10 min).",
+      "Verify gauges, relief valve/governor, and priming speed.",
+      "Archive signed test certificate in permanent fleet log."
+     ]
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-sc-01",
+    "sourceId": "driver_operator-sc-01",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "scenario_id": "driver_operator-sc-01",
+     "domain_id": "driver_operator-dom-01",
+     "title": "Two-Line Residential Attack — Sudden Intake Pressure Drop",
+     "setting": "Engine 4 pumping on a 6-inch dead-end street hydrant on Side A (Front)",
+     "side_layout": {
+      "side_a_front": "Engine 4 connected via 5-inch LDH to Side A hydrant",
+      "side_b_left": "1-3/4 in primary attack line (150 GPM) entering doorway",
+      "side_c_back": "Backup 2-1/2 in line (250 GPM) charging",
+      "side_d_right": "Neighboring exposure house"
+     },
+     "situation_brief": "With the Side B line flowing 150 GPM, hydrant residual is 42 psi (static was 55 psi). When Command opens the Side C 2-1/2 inch backup line (250 GPM), your compound intake gauge plunges to 5 psi and the pump rattles like gravel.",
+     "decision_prompt": "What immediate pump-panel action prevents pump damage and loss of attack streams?",
+     "options": [
+      "Increase throttle to maximum RPM immediately",
+      "Recognize incipient cavitation from hydrant supply starvation; throttle back to stabilize intake pressure near 20 psi, notify Command immediately that hydrant is at max flow, and request a second water supply/relay engine",
+      "Close the Side B attack line without warning interior firefighters",
+      "Switch the transfer valve to Pressure mode at full RPM"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Continuing to rev a cavitating pump can collapse supply lines, destroy the impeller, and abruptly drop interior attack streams.",
+     "debrief_rationale": "Stabilizing intake pressure near 20 psi while alerting Command for a second supply source preserves reliable flow to interior crews.",
+     "difficulty": 4,
+     "citation_id": "do-cit-01"
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-sc-02",
+    "sourceId": "driver_operator-sc-02",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "scenario_id": "driver_operator-sc-02",
+     "domain_id": "driver_operator-dom-02",
+     "title": "High-Rise Standpipe Supply Calculation on Side A",
+     "setting": "Six-story commercial office building, fire on Floor 6",
+     "side_layout": {
+      "side_a_front": "Standpipe FDC 100 feet from engine (two 3-inch lines)",
+      "side_b_left": "Stairwell A riser",
+      "side_c_back": "Loading bay",
+      "side_d_right": "Park lot"
+     },
+     "situation_brief": "Crews connect a 150-foot 2-1/2 inch standpipe pack (100 psi fog nozzle, 250 GPM) on the 6th floor. Standard department standpipe SOP requires 100 psi NP + 25 psi standpipe allowance + FL + elevation (5 stories × 5 psi = 25 psi).",
+     "decision_prompt": "Which pump mode and hydraulic discipline should the Driver/Operator apply?",
+     "options": [
+      "Pump at 100 psi flat regardless of building height",
+      "Include 25 psi elevation loss for 5 stories above ground plus hose/standpipe friction loss, select appropriate pump mode (Pressure if required PDP exceeds Volume limits), and verify FDC pressure does not exceed system max rating",
+      "Subtract 25 psi because water falls down",
+      "Connect only a single 1-3/4 inch line to the FDC"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Under-pumping a 6th-floor standpipe leaves interior crews with limp streams; over-pressurizing beyond system rating can rupture risers.",
+     "debrief_rationale": "Accurate elevation + standpipe + hose friction loss calculations paired with verified max FDC pressure ensure safe high-rise water delivery.",
+     "difficulty": 4,
+     "citation_id": "do-cit-02"
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-sc-03",
+    "sourceId": "driver_operator-sc-03",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "scenario_id": "driver_operator-sc-03",
+     "domain_id": "driver_operator-dom-03",
+     "title": "Rural Pond Drafting Failure — Loss of Prime",
+     "setting": "Rural barn fire, Engine 7 setting up draft from a 4-foot-deep farm pond on Side B",
+     "side_layout": {
+      "side_a_front": "Gravel lane toward burning barn",
+      "side_b_left": "Farm pond 12 feet below road grade",
+      "side_c_back": "Open pasture",
+      "side_d_right": "Water shuttle dump tank"
+     },
+     "situation_brief": "During priming from the Side B pond, the vacuum gauge fails to climb past 5 inHg and no water enters the pump despite the strainer being submerged 30 inches below the surface.",
+     "decision_prompt": "What is the most likely mechanical cause to troubleshoot first?",
+     "options": [
+      "Pond water is too warm",
+      "Air leak in the hard suction hose coupling/gasket, an open drain/bleeder valve, or an open discharge/tank-fill valve preventing vacuum formation",
+      "Elevation lift of 12 feet exceeds theoretical limit",
+      "Too much water depth above the strainer"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Delayed draft setup starves attack operations during a fast-moving rural structure fire.",
+     "debrief_rationale": "12 feet is well within the ~20-foot practical lift; inability to pull vacuum almost always stems from an air leak at suction gaskets or an open pump drain/valve.",
+     "difficulty": 3,
+     "citation_id": "do-cit-03"
+    }
+   },
+   {
+    "registryId": "s11a:driver_operator-sc-04",
+    "sourceId": "driver_operator-sc-04",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "do",
+    "namespace": "s11a",
+    "sourceFile": "recovered/do/session11-unified/08_driver_operator.json",
+    "item": {
+     "scenario_id": "driver_operator-sc-04",
+     "domain_id": "driver_operator-dom-04",
+     "title": "Aerial Corner Spot with Overhead Distribution Lines",
+     "setting": "Three-story mixed-use brick building, fire through roof on Side C",
+     "side_layout": {
+      "side_a_front": "Main street with energized 12 kV distribution lines running 14 feet off the Side A curb",
+      "side_b_left": "Clear side street with no overhead wires and solid concrete curb",
+      "side_c_back": "Active roof fire",
+      "side_d_right": "Narrow alley with utility vault cover"
+     },
+     "situation_brief": "Command orders Truck 2 to position for defensive elevated master-stream operations. Overhead 12 kV wires run along Side A, Side D has a hollow utility vault, and Side B is completely clear overhead with firm pavement.",
+     "decision_prompt": "Where should the Driver/Operator spot and stabilize Truck 2?",
+     "options": [
+      "Directly beneath the Side A 12 kV lines and extend upward through the wires",
+      "Spot on Side B (Left) on solid pavement outside the collapse zone where overhead clearance exceeds 10 feet and no underground vaults sit beneath stabilizer pads",
+      "Place outriggers directly on the Side D utility vault cover",
+      "Operate without deploying stabilizers to save 90 seconds"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Overhead power-line contact electrocutes aerial personnel, and hollow vaults collapse under outrigger point loads.",
+     "debrief_rationale": "Side B offers clear overhead air space (>10 ft from lines), solid footing free of vaults, and safe collapse-zone geometry.",
+     "difficulty": 4,
+     "citation_id": "do-cit-04"
+    }
+   },
+   {
+    "registryId": "supp:DO-SCEN-01",
+    "sourceId": "DO-SCEN-01",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "do",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/do/realistic_tactical_scenarios_s1x.json",
+    "item": {
+     "scenario_id": "DO-SCEN-01",
+     "title": "3rd-Floor Apartment Attack — PDP Calculation & Tank-to-Hydrant Transition",
+     "module_refs": [
+      "do-M2",
+      "do-M3"
+     ],
+     "critical_checkpoints": [
+      "Calculate exact PDP for 200 ft 1-3/4 in. line flowing 150 GPM at 75 psi nozzle to Floor 3 (+20 ft): NP 75 + FL 70 + EL 10 = 155 psi.",
+      "Bleed air from incoming LDH supply line BEFORE opening gated intake valve, slowly open intake, balance throttle, then close Tank-to-Pump and crack Tank Fill."
+     ],
+     "citations": [
+      {
+       "authority": "IFSTA",
+       "document": "Pumping & Aerial D/O Handbook",
+       "edition": "4th Ed. (2024)",
+       "section_ref": "Ch. 7, 8, 9 [UNVERIFIED]",
+       "verification_status": "UNVERIFIED"
+      }
+     ]
+    }
+   },
+   {
+    "registryId": "supp:DO-SCEN-02",
+    "sourceId": "DO-SCEN-02",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "do",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/do/realistic_tactical_scenarios_s1x.json",
+    "item": {
+     "scenario_id": "DO-SCEN-02",
+     "title": "Commercial Warehouse Master Stream — Cavitation Recovery & Transfer Valve",
+     "module_refs": [
+      "do-M2",
+      "do-M3"
+     ],
+     "critical_checkpoints": [
+      "Recognize marble-rattling sound and residual intake pressure dropping to 12 psi (<20 psi minimum) as active pump cavitation.",
+      "Throttle back smoothly to restore >=20 psi residual intake pressure, confirm Parallel (Volume) mode for high-GPM flow, and request secondary hydrant supply."
+     ],
+     "citations": [
+      {
+       "authority": "IFSTA",
+       "document": "Pumping & Aerial D/O Handbook",
+       "edition": "4th Ed. (2024)",
+       "section_ref": "Ch. 6, 9 [UNVERIFIED]",
+       "verification_status": "UNVERIFIED"
+      }
+     ]
+    }
+   },
+   {
+    "registryId": "supp:DO-SCEN-03",
+    "sourceId": "DO-SCEN-03",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "do",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/do/realistic_tactical_scenarios_s1x.json",
+    "item": {
+     "scenario_id": "DO-SCEN-03",
+     "title": "Side A Aerial Spotting — Subsurface Vault, 10-ft Power Line & 1.5x Collapse Zone",
+     "module_refs": [
+      "do-M1",
+      "do-M4"
+     ],
+     "critical_checkpoints": [
+      "Reposition 8 ft forward to avoid placing Side B outrigger over a sidewalk utility vault grate; deploy auxiliary pads and confirm lock pins.",
+      "Verify >=10 ft overhead clearance from energized distribution wires and keep apparatus outside the 1.5x masonry wall collapse zone before elevating turntable."
+     ],
+     "citations": [
+      {
+       "authority": "IFSTA",
+       "document": "Pumping & Aerial D/O Handbook",
+       "edition": "4th Ed. (2024)",
+       "section_ref": "Ch. 5, 13, 14, 15 [UNVERIFIED]",
+       "verification_status": "UNVERIFIED"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

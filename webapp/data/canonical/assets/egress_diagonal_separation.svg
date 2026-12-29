@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="Exit Diagonal Separation Diagram">
+  <rect width="640" height="300" fill="#0b1220"/>
+  <rect x="80" y="45" width="480" height="200" fill="#162036" stroke="#cbd5e1" stroke-width="3"/>
+  <line x1="80" y1="45" x2="560" y2="245" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="8,5"/>
+  <circle cx="80" cy="45" r="7" fill="#10b981"/><circle cx="560" cy="245" r="7" fill="#10b981"/>
+  <text x="320" y="28" fill="#fde68a" font-size="14" font-weight="700" text-anchor="middle" font-family="system-ui">Overall Diagonal = √(Length² + Width²)</text>
+  <text x="320" y="138" fill="#fcd34d" font-size="13" font-weight="700" text-anchor="middle" font-family="system-ui">Non-Sprinklered: ≥ 1/2 D  |  Sprinklered: ≥ 1/3 D</text>
+  <text x="118" y="39" fill="#6ee7b7" font-size="11" font-weight="700" font-family="system-ui">EXIT 1 (Side A/B)</text>
+  <text x="455" y="266" fill="#6ee7b7" font-size="11" font-weight="700" font-family="system-ui">EXIT 2 (Side C/D)</text>
+</svg>

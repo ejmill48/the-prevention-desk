@@ -1,0 +1,212 @@
+[
+  {
+    "tag": "fresh0",
+    "path": "/practice/fi1/study-plan",
+    "status": 200,
+    "pageErrors": 0,
+    "ms": 2883
+  },
+  {
+    "tag": "same-ctx-repeat0",
+    "path": "/practice/fi1/study-plan",
+    "status": 200,
+    "pageErrors": 0,
+    "ms": 2651
+  },
+  {
+    "tag": "fresh1",
+    "path": "/practice/fi1/study-plan",
+    "status": 200,
+    "pageErrors": 0,
+    "ms": 2701
+  },
+  {
+    "tag": "same-ctx-repeat1",
+    "path": "/practice/fi1/study-plan",
+    "status": 200,
+    "pageErrors": 0,
+    "ms": 2699
+  },
+  {
+    "tag": "fresh2",
+    "path": "/practice/fi1/study-plan",
+    "status": 200,
+    "pageErrors": 0,
+    "ms": 2664
+  },
+  {
+    "tag": "same-ctx-repeat2",
+    "path": "/practice/fi1/study-plan",
+    "status": 200,
+    "pageErrors": 0,
+    "ms": 2596
+  },
+  {
+    "tag": "fresh3",
+    "path": "/practice/fi1/study-plan",
+    "status": 200,
+    "pageErrors": 0,
+    "ms": 2693
+  },
+  {
+    "tag": "same-ctx-repeat3",
+    "path": "/practice/fi1/study-plan",
+    "status": 200,
+    "pageErrors": 0,
+    "ms": 2565
+  },
+  {
+    "tag": "fresh0",
+    "path": "/practice/fi1/system",
+    "status": 200,
+    "pageErrors": 0,
+    "ms": 2792
+  },
+  {
+    "tag": "same-ctx-repeat0",
+    "path": "/practice/fi1/system",
+    "status": 200,
+    "pageErrors": 0,
+    "ms": 2588
+  },
+  {
+    "tag": "fresh1",
+    "path": "/practice/fi1/system",
+    "status": 200,
+    "pageErrors": 0,
+    "ms": 2870
+  },
+  {
+    "tag": "same-ctx-repeat1",
+    "path": "/practice/fi1/system",
+    "status": 200,
+    "pageErrors": 0,
+    "ms": 2595
+  },
+  {
+    "tag": "fresh2",
+    "path": "/practice/fi1/system",
+    "status": 200,
+    "pageErrors": 0,
+    "ms": 2740
+  },
+  {
+    "tag": "same-ctx-repeat2",
+    "path": "/practice/fi1/system",
+    "status": 200,
+    "pageErrors": 0,
+    "ms": 2601
+  },
+  {
+    "tag": "fresh3",
+    "path": "/practice/fi1/system",
+    "status": 200,
+    "pageErrors": 0,
+    "ms": 2753
+  },
+  {
+    "tag": "same-ctx-repeat3",
+    "path": "/practice/fi1/system",
+    "status": 200,
+    "pageErrors": 0,
+    "ms": 2600
+  },
+  {
+    "tag": "fresh0",
+    "path": "/practice/fi2/study-plan",
+    "status": 200,
+    "pageErrors": 0,
+    "ms": 2643
+  },
+  {
+    "tag": "same-ctx-repeat0",
+    "path": "/practice/fi2/study-plan",
+    "status": 200,
+    "pageErrors": 0,
+    "ms": 2580
+  },
+  {
+    "tag": "fresh1",
+    "path": "/practice/fi2/study-plan",
+    "status": 200,
+    "pageErrors": 0,
+    "ms": 2749
+  },
+  {
+    "tag": "same-ctx-repeat1",
+    "path": "/practice/fi2/study-plan",
+    "status": 200,
+    "pageErrors": 1,
+    "ms": 2699
+  },
+  {
+    "tag": "fresh2",
+    "path": "/practice/fi2/study-plan",
+    "status": 200,
+    "pageErrors": 0,
+    "ms": 2781
+  },
+  {
+    "tag": "same-ctx-repeat2",
+    "path": "/practice/fi2/study-plan",
+    "status": 200,
+    "pageErrors": 0,
+    "ms": 2576
+  },
+  {
+    "tag": "fresh3",
+    "path": "/practice/fi2/study-plan",
+    "status": 200,
+    "pageErrors": 1,
+    "ms": 3007
+  },
+  {
+    "tag": "same-ctx-repeat3",
+    "path": "/practice/fi2/study-plan",
+    "status": 200,
+    "pageErrors": 0,
+    "ms": 2579
+  },
+  {
+    "tag": "fresh-control",
+    "path": "/cert/fi1/tab-map",
+    "status": 200,
+    "pageErrors": 0,
+    "ms": 2823
+  },
+  {
+    "tag": "repeat-control",
+    "path": "/cert/fi1/tab-map",
+    "status": 200,
+    "pageErrors": 0,
+    "ms": 2633
+  },
+  {
+    "tag": "fresh-control",
+    "path": "/kids-corner/certificate",
+    "status": 404,
+    "pageErrors": 4,
+    "ms": 2694
+  },
+  {
+    "tag": "repeat-control",
+    "path": "/kids-corner/certificate",
+    "status": 404,
+    "pageErrors": 4,
+    "ms": 2560
+  },
+  {
+    "tag": "fresh-control",
+    "path": "/nonexistent-xyz",
+    "status": 404,
+    "pageErrors": 0,
+    "ms": 2630
+  },
+  {
+    "tag": "repeat-control",
+    "path": "/nonexistent-xyz",
+    "status": 404,
+    "pageErrors": 0,
+    "ms": 2539
+  }
+]

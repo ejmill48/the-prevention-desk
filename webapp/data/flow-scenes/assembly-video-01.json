@@ -1,0 +1,112 @@
+{
+ "id": "VV-01",
+ "manifestId": "assembly-video-01",
+ "title": "Assembly / Banquet Hall",
+ "grade": "RECONCILED-ACTIVE",
+ "status": "playable-isolated-dev",
+ "learnerActivation": false,
+ "credentialAwarded": false,
+ "smeReview": "pending",
+ "lessonBindingProposal": "FI-ASSEMBLY-EGRESS-01 (PROPOSAL)",
+ "sceneOrientation": "Interior assembly; camera enters Side A, travels aisle to Side C exit doors",
+ "durationSec": 23.04,
+ "resolution": "1280x720",
+ "media": {
+  "src": "media/assembly-video-01.mp4",
+  "bytes": 9978821,
+  "sha256": "9b962b9874155c4502be2351dcde66a3c00a872ebcad9de8604c5c33430f8adb",
+  "custodyFile": "video-banquet-assembly01-9b962b98.mp4"
+ },
+ "mediaPointer": {
+  "custodyFile": "video-banquet-assembly01-9b962b98.mp4",
+  "bytes": 9978821,
+  "sha256": "9b962b9874155c4502be2351dcde66a3c00a872ebcad9de8604c5c33430f8adb"
+ },
+ "captions": "captions/assembly-video-01.vtt",
+ "findings": [
+  {
+   "id": "assembly-video-01-f1",
+   "tSec": 1,
+   "windowSec": [
+    0,
+    5
+   ],
+   "description": "Cardboard boxes stacked beside wall-mounted extinguisher, extinguisher sign cropped at frame edge",
+   "hotspot": {
+    "x": 880,
+    "y": 420,
+    "estimated": true,
+    "label": "estimated"
+   },
+   "prompt": "What do you observe here?",
+   "choices": [
+    "Cardboard boxes stacked beside wall-mounted extinguisher, extinguisher sign cropped at frame edge",
+    "Nothing notable in this area",
+    "Equipment is fully compliant as shown"
+   ],
+   "correctIndex": 0,
+   "feedbackCorrect": "Correct observation for this rendered scene. SME review pending \u2014 not technical evidence.",
+   "feedbackIncorrect": "Not what this frame shows. Re-watch the segment and compare."
+  },
+  {
+   "id": "assembly-video-01-f2",
+   "tSec": 7,
+   "windowSec": [
+    5,
+    11
+   ],
+   "description": "Yellow extension cord snaking across central aisle between banquet tables",
+   "hotspot": {
+    "x": 700,
+    "y": 650,
+    "estimated": true,
+    "label": "estimated"
+   },
+   "prompt": "What do you observe here?",
+   "choices": [
+    "Yellow extension cord snaking across central aisle between banquet tables",
+    "Nothing notable in this area",
+    "Equipment is fully compliant as shown"
+   ],
+   "correctIndex": 0,
+   "feedbackCorrect": "Correct observation for this rendered scene. SME review pending \u2014 not technical evidence.",
+   "feedbackIncorrect": "Not what this frame shows. Re-watch the segment and compare."
+  },
+  {
+   "id": "assembly-video-01-f3",
+   "tSec": 14,
+   "windowSec": [
+    12,
+    18
+   ],
+   "description": "Far double exit doors with panic hardware, EXIT sign legible, path clear; speakers/cases beside, not blocking",
+   "hotspot": {
+    "x": 430,
+    "y": 560,
+    "estimated": true,
+    "label": "estimated"
+   },
+   "prompt": "What do you observe here?",
+   "choices": [
+    "Far double exit doors with panic hardware, EXIT sign legible, path clear; speakers/cases beside, not blocking",
+    "Nothing notable in this area",
+    "Equipment is fully compliant as shown"
+   ],
+   "correctIndex": 0,
+   "feedbackCorrect": "Correct observation for this rendered scene. SME review pending \u2014 not technical evidence.",
+   "feedbackIncorrect": "Not what this frame shows. Re-watch the segment and compare."
+  }
+ ],
+ "accuracyFlags": [
+  "Extinguisher sign cropped at t=1s edge; no garbled text seen in sampled frames"
+ ],
+ "sourcePrompt": {
+  "status": "RECONSTRUCTED \u2014 original Flow prompt NOT held",
+  "text": "RECONSTRUCTED (not original): Photorealistic first-person walkthrough, assembly / banquet hall, interior assembly; camera enters side a, travels aisle to side c exit doors; consistent equipment, no readable invented brand text, 15s, 24fps."
+ },
+ "evidenceNote": "AI-generated imagery; frame findings are rendered-scene observations, NOT verified technical evidence. Instructional approval requires SME review.",
+ "gate": {
+  "minContinuouslyPlayedFraction": 0.8,
+  "seekCounts": false
+ }
+}

@@ -1,0 +1,17 @@
+== Unified ingestion gate battery ==
+  ✓ U0 host driver emits normalized items for the positive package
+  ✓ U0 positive control: unified ACCEPT with fixture reviewer packet
+  ✓ U0 provenance established only because the (fixture) packet verified at C01/C04
+  ✓ U0b positive without packet: unified ACCEPT
+  ✓ U0b provenance honestly NOT ESTABLISHED without a packet
+  ✓ U1 fixture is the authentic FO1 bundle (sha256 670728f0…)
+  ✓ U1 authentic FO1 bundle REJECTED by the unified gate
+  ✓ U1 substantive defect caught: duplicate keyed option text in FO1-CMD-033 and FO1-CMD-055
+  ✓ U1 substantive defect caught: ledger↔master mapping inconsistency on 85/110
+  ✓ U1 no schema-artifact flood (correctOption / rationales spellings are read as valid)
+  ✓ U2a one flipped body byte REJECTED on manifest mismatch
+  ✓ U2a Gate v3 layer also fires on the tampered bytes (C02)
+  ✓ U2b altered manifest hash REJECTED on manifest mismatch
+  ✓ U3 script-carrying member REJECTED on ACTIVE_CONTENT (rejected, never sanitized in)
+  ✓ U4 body with no MANIFEST.sha256 REJECTED on MISSING_MANIFEST
+== Unified gate battery: 15 passed, 0 failed ==

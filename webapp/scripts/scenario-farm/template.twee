@@ -1,0 +1,117 @@
+:: StoryTitle
+Scenario Farm — starter template (clone this file; replace every REPLACE marker)
+
+:: StoryData
+{
+  "ifid": "REPLACE-WITH-A-FRESH-UUID",
+  "format": "Harlowe",
+  "format-version": "3.3.9",
+  "start": "s0"
+}
+
+:: Conventions [notes]
+THE SCENARIO FARM CONTRACT (v1) — how to author in this file.
+
+THE PIPELINE: you author here, the converter compiles this file to a
+paper-incident package, and the EXISTING validator judges the package.
+A package the validator does not clear never proceeds. Validator-clean
+never means accurate — the SME pass still judges truth, bound to the
+package's content hash. Twine never ships to students; this text file
+is the source of truth and lives in git.
+
+PASSAGES
+- One passage = one state. State passages are named s0, s1, s2, …
+  The passage StoryData names as "start" is the initial state.
+- v1 bound (plan around it): at most 12 states; the tight shape is
+  arrive → develop → decide. Level 1 (Package: level) allows at most
+  8 states, at most 6 traffic lines, and no escalated state.
+- Tags on a state passage: "debrief" marks the debrief state (every
+  path must end at one); "escalated" marks an escalated state
+  (Level 2 requires at least one); exactly one of "conditions" /
+  "actions" / "needs" may tag a state to mark which scaffold prompt
+  its decision point serves.
+- Passages tagged "notes" (like this one) are author documentation.
+  They are excluded from the package and listed in the conversion
+  report.
+
+RESERVED PASSAGES
+- Package: "key: value" lines — id, version, class, level, author,
+  door, and the six imagery lines (imagery-source, imagery-rights,
+  imagery-license, imagery-releases, imagery-marks,
+  imagery-reviewer). The reviewer must differ from the author.
+- FactSheet: one fact per line, in order. Lines become f1, f2, …
+  automatically. Every claim anywhere else traces to these ids.
+- Hooks: one registered citation per line:
+    NFPA 1561 | pinpoint: what the citation pins down | governs: c2
+    NFPA 13 | absent-by-design
+  A citation that appears in learner text but is not registered here
+  fails validation — pinpoint or absent, never decorative.
+
+STATE BODIES
+- Each plain line is a radio-traffic line. End it with a bracket
+  trailer carrying its fact trace:
+    The line itself. [f1, f3]
+  Trailer tokens: fact ids (fN) · trigger — on-entry (default),
+  on-decision (add choice=<choice-id>), after-delay (add delay=<sec>)
+  · mayday (Level 2+ only). A line with no trailer has no trace and
+  the validator will fail it loudly — by design.
+- Links stand on their OWN line and are the choices:
+    [[choice-id->s1]]
+  The link text IS the choice id: lowercase, digits, hyphens.
+  A bare [[s2]] also works; the converter derives its choice id as
+  to-s2 and logs the derivation in the conversion report.
+- A link to a consideration passage ([[c1]]) attaches that
+  consideration to the state instead of making an edge.
+
+CONSIDERATIONS
+- A passage tagged "consideration", named c1, c2, … Its body is the
+  consideration text, ending with a trailer of its fact ids; add the
+  token "floor" to mark a floor consideration:
+    The text of the consideration. [f2 floor]
+
+NOT IN V1 — the converter REFUSES these, by name, and emits nothing:
+Twine macros (<<…>>), variables ($name, _name), freeform HTML,
+StoryScript / StoryStylesheet content, prose link text, links inside
+a text line, unknown tags or Package keys. It never improvises a
+mapping. If the converter refuses, the loss report names every
+construct it found — fix the story, not the report.
+
+BOILERPLATE YOU DO NOT WRITE: the converter stamps the estate's
+standard scaffold prompts, session surfaces, and artifact template
+(with the boundary sentence) — identical on every package.
+
+:: Package
+id: REPLACE-scenario-id
+version: 0.1
+class: REPLACE (e.g. structure)
+level: 1
+author: REPLACE — author name
+door: REPLACE (a scenario door id, e.g. sizeup1)
+imagery-source: REPLACE — where the scene imagery comes from
+imagery-rights: REPLACE — its rights id / basis
+imagery-license: REPLACE — maker's license
+imagery-releases: REPLACE — persons releases position
+imagery-marks: REPLACE — marks / location permission position
+imagery-reviewer: REPLACE — sensitivity reviewer (must differ from the author)
+
+:: FactSheet
+REPLACE — the first scene fact, stated plainly.
+REPLACE — the second scene fact.
+
+:: Hooks
+NFPA 1561 | pinpoint: REPLACE — what this citation pins down | governs: c1
+
+:: s0 [conditions]
+REPLACE — the opening traffic line, from dispatch. [on-entry f1, f2]
+[[first-choice->s1]]
+[[straight-to-debrief->s2]]
+
+:: s1 [actions]
+REPLACE — what develops when the first choice is taken. [on-decision choice=first-choice f2]
+[[c1]]
+[[wrap->s2]]
+
+:: s2 [debrief]
+
+:: c1 [consideration]
+REPLACE — the consideration text: what the size-up had to carry, traced to its facts. [f1 floor]

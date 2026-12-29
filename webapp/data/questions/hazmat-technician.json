@@ -1,0 +1,762 @@
+[
+ {
+  "id": "haztech-001",
+  "cert": "hazmat-technician",
+  "domain": "Analyze the Incident",
+  "subsection": "NFPA 470 §11.2.1 — Hazard and Response Information Collection and Interpretation",
+  "stem": "NFPA 470 Chapter 11 organizes the Hazardous Materials Technician JPRs under five duty families. Which set names them, in the chapter's own order?",
+  "options": [
+   "Analyze the Incident · Response Planning · Action Plan Implementation · Evaluating and Reporting Progress · Terminating the Incident",
+   "Recognition and Identification · Initiate Protective Actions · Notification · Decontamination · Termination",
+   "Surveying the Incident · Selecting PPE · Product Control · Mass Decontamination · Debriefing",
+   "Hazard Assessment · Entry Planning · Leak Control · Progress Evaluation · Scene Transfer"
+  ],
+  "answerIndex": 0,
+  "explanation": "The chapter's duty structure stands in five families: §11.2 Analyze, §11.3 Response Planning, §11.4 Action Plan Implementation, §11.5 Evaluating and Reporting Progress, §11.6 Terminating the Incident. §11.1 is front matter, not a duty family. One distractor set lists Awareness-level duties from Chapter 5; the others mix single JPRs and tasks into family names the chapter does not carry.",
+  "citation": "NFPA 470 (2022) §§11.2–11.6 · Gate T-1 read return (Nov 9, 2026), locus T1-L22 (MAP) — VERIFIED · locus T1-L01 (MAP)",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-002",
+  "cert": "hazmat-technician",
+  "domain": "Analyze the Incident",
+  "subsection": "NFPA 470 §11.2.1 — Hazard and Response Information Collection and Interpretation",
+  "stem": "Under §11.1 of NFPA 470, the Technician chapter's own JPRs are carried in which sections?",
+  "options": [
+   "§§11.1 through 11.5",
+   "§§11.2 through 11.6",
+   "§§11.3 through 11.7",
+   "§§11.2 through 11.5"
+  ],
+  "answerIndex": 1,
+  "explanation": "§11.1.4 places the chapter's own JPRs at §§11.2–11.6. §11.1 itself is the General front matter — it states the technician role and the prerequisite bases; it carries no JPRs of the level.",
+  "citation": "NFPA 470 (2022) §11.1.4 · Gate T-1 read return (Nov 9, 2026), locus T1-L01 (MAP) — VERIFIED · locus T1-L03",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-003",
+  "cert": "hazmat-technician",
+  "domain": "Analyze the Incident",
+  "subsection": "NFPA 470 §11.2.1 — Hazard and Response Information Collection and Interpretation",
+  "stem": "Chapter 11 states the base on which the Technician JPRs are built. That base is:",
+  "options": [
+   "The Operations competencies of Chapter 6, restated in full inside Chapter 11",
+   "Mission-specific competencies the AHJ assigns after certification",
+   "The Awareness JPRs of §§5.1–5.4 and the Operations JPRs of §§7.2–7.6, presupposed by cross-reference",
+   "No base — the Technician JPRs stand alone and presuppose nothing"
+  ],
+  "answerIndex": 2,
+  "explanation": "§§11.1.2–11.1.3 presuppose the Awareness base (§§5.1–5.4) and the Operations base (§§7.2–7.6) by cross-reference rather than restating them — which is why Technician items test this level's own JPRs and never re-ask the rungs below. §11.1.5 separately allows AHJ mission-specific additions; that addition is not the base.",
+  "citation": "NFPA 470 (2022) §§11.1.2–11.1.3 · Gate T-1 read return (Nov 9, 2026), locus T1-L04 — VERIFIED · locus T1-L24",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-004",
+  "cert": "hazmat-technician",
+  "domain": "Analyze the Incident",
+  "subsection": "NFPA 470 §11.2.1 — Hazard and Response Information Collection and Interpretation",
+  "stem": "Beyond the Awareness and Operations bases it presupposes, what does §11.1.5 of the Technician chapter provide for?",
+  "options": [
+   "A waiver of the Operations prerequisite for experienced responders",
+   "The chapter's general knowledge requirements",
+   "Certification of technicians by the authority having jurisdiction",
+   "Mission-specific competencies added by the AHJ"
+  ],
+  "answerIndex": 3,
+  "explanation": "§11.1.5 carries AHJ mission-specific additions to the level. The chapter's general knowledge requirements stand at §11.1.6 — and stand there as Reserved. Nothing in §11.1 waives the presupposed bases, and the standard certifies no one.",
+  "citation": "NFPA 470 (2022) §11.1.5 · Gate T-1 read return (Nov 9, 2026), locus T1-L04 — VERIFIED · locus T1-L01 (MAP)",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-005",
+  "cert": "hazmat-technician",
+  "domain": "Analyze the Incident",
+  "subsection": "NFPA 470 §11.2.1 — Hazard and Response Information Collection and Interpretation",
+  "stem": "In the Technician chapter's front matter, the General Knowledge Requirements section (§11.1.6) stands as:",
+  "options": [
+   "Reserved — it carries no requirements",
+   "The chapter's longest requirements list",
+   "Incorporated by reference to Chapter 10",
+   "Applicable only to AHJ mission-specific competencies"
+  ],
+  "answerIndex": 0,
+  "explanation": "§11.1.6 is Reserved: the slot exists in the chapter's structure and carries nothing. The general skills requirement that does stand in the front matter is §11.1.7, communication.",
+  "citation": "NFPA 470 (2022) §11.1.6 · Gate T-1 read return (Nov 9, 2026), locus T1-L01 (MAP) — VERIFIED",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-006",
+  "cert": "hazmat-technician",
+  "domain": "Analyze the Incident",
+  "subsection": "NFPA 470 §11.2.1 — Hazard and Response Information Collection and Interpretation",
+  "stem": "Which subject belongs to the requisite knowledge of §11.2.1, Hazard and Response Information Collection and Interpretation?",
+  "options": [
+   "Ensemble donning and doffing sequences",
+   "Reference-information types, their uses, and their limits",
+   "Debriefing and critique process",
+   "Technical decontamination while working in PPE"
+  ],
+  "answerIndex": 1,
+  "explanation": "§11.2.1's requisite knowledge runs to reference information — its types, uses, and limits — together with hazard and response terms, exposure signs and effects, container lading and pressure methods, and the information to be communicated. Ensemble work belongs to §11.4.2's skills; debriefing belongs to §11.6.1.",
+  "citation": "NFPA 470 (2022) §11.2.1 (A) Requisite Knowledge · Gate T-1 read return (Nov 9, 2026), locus T1-L05 (MAP) — VERIFIED — subject heads as returned",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-007",
+  "cert": "hazmat-technician",
+  "domain": "Analyze the Incident",
+  "subsection": "NFPA 470 §11.2.1 — Hazard and Response Information Collection and Interpretation",
+  "stem": "Which performance belongs to the requisite skills of §11.2.1?",
+  "options": [
+   "Selecting an ensemble for an entry",
+   "Developing the incident action plan",
+   "Determining a radiation rate from container labels",
+   "Overpacking a nonbulk container"
+  ],
+  "answerIndex": 2,
+  "explanation": "§11.2.1's requisite skills include collecting and interpreting hazard and response information, identifying signs of exposure, and determining a radiation rate from container labels — a determination made from the label, at this section's grain. Ensemble selection is §11.3.2's JPR; action-plan development is §11.3.4's; overpacking stands at §11.4.3.3.",
+  "citation": "NFPA 470 (2022) §11.2.1 (B) Requisite Skills · Gate T-1 read return (Nov 9, 2026), locus T1-L05 (MAP) — VERIFIED — subject heads as returned",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-008",
+  "cert": "hazmat-technician",
+  "domain": "Analyze the Incident",
+  "subsection": "NFPA 470 §11.2.1 — Hazard and Response Information Collection and Interpretation",
+  "stem": "A technician is handed the reference sources, container data, and field reports for an incident and told to build the hazard picture the plan will rest on. The JPR being performed is:",
+  "options": [
+   "§11.2.3 Assessing Container Condition",
+   "§11.2.4 Predicting Behavior",
+   "§11.2.2 Detection, Monitoring, and Sampling",
+   "§11.2.1 Hazard and Response Information Collection and Interpretation"
+  ],
+  "answerIndex": 3,
+  "explanation": "Collecting and interpreting hazard and response information is §11.2.1's own JPR — the first of the Analyze family. Assessing a container's condition (§11.2.3), predicting behavior (§11.2.4), and sampling (§11.2.2) are its neighbors, each a separate JPR with its own givens.",
+  "citation": "NFPA 470 (2022) §11.2.1 · Gate T-1 read return (Nov 9, 2026), locus T1-L01 (MAP) — VERIFIED",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-009",
+  "cert": "hazmat-technician",
+  "domain": "Analyze the Incident",
+  "subsection": "NFPA 470 §11.2.2 — Detection, Monitoring, and Sampling",
+  "stem": "The Analyze family carries a dedicated JPR for detection, monitoring, and sampling. It stands at:",
+  "options": [
+   "§11.2.2",
+   "§11.2.4",
+   "§11.2.1",
+   "§11.2.5"
+  ],
+  "answerIndex": 0,
+  "explanation": "§11.2.2 is Detection, Monitoring, and Sampling, verified at JPR-statement grain. Its neighbors: §11.2.1 collects and interprets hazard and response information; §11.2.4 predicts behavior; §11.2.5 estimates outcomes.",
+  "citation": "NFPA 470 (2022) §11.2.2 · Gate T-1 read return (Nov 9, 2026), locus T1-L10 — VERIFIED",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-010",
+  "cert": "hazmat-technician",
+  "domain": "Analyze the Incident",
+  "subsection": "NFPA 470 §11.2.2 — Detection, Monitoring, and Sampling",
+  "stem": "A technician takes samples and runs detection instruments to characterize an incident atmosphere. Which statement about this JPR is correct at the chapter's grain?",
+  "options": [
+   "It keys instrument action-level values the technician must memorize",
+   "It stands as its own JPR in the Analyze family, at statement grain",
+   "It is performed inside the Response Planning family",
+   "It is a mission-specific competency found only in specialty chapters"
+  ],
+  "answerIndex": 1,
+  "explanation": "§11.2.2 stands in the Analyze family (§11.2) as its own JPR, verified at statement grain. No threshold or action-level value keys from it in this bank — figures of that class are not held at this rung. It is a general Technician JPR, not a specialty-chapter competency.",
+  "citation": "NFPA 470 (2022) §11.2.2 · Gate T-1 read return (Nov 9, 2026), locus T1-L10 — VERIFIED",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-011",
+  "cert": "hazmat-technician",
+  "domain": "Analyze the Incident",
+  "subsection": "NFPA 470 §11.2.3 — Assessing Container Condition",
+  "stem": "In the Analyze family, the condition of the container itself — its type and condition taken as a given of the incident — is assessed under:",
+  "options": [
+   "§11.4.3.2 Controlling Container Leaks",
+   "§11.2.1 as its whole subject",
+   "§11.2.3 Assessing Container Condition",
+   "§11.3.1 Strategies and Tactics"
+  ],
+  "answerIndex": 2,
+  "explanation": "§11.2.3 is Assessing Container Condition. It is not §11.4.3.2 — controlling a container's leak is an implementation JPR in a different family, performed later and on a different given. Identification of the material stands at component level inside §§11.2.1/11.2.3, not as a standalone JPR statement.",
+  "citation": "NFPA 470 (2022) §11.2.3 · Gate T-1 read return (Nov 9, 2026), locus T1-L01 (MAP) — VERIFIED",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-012",
+  "cert": "hazmat-technician",
+  "domain": "Analyze the Incident",
+  "subsection": "NFPA 470 §11.2.4 — Predicting Behavior",
+  "stem": "Which pairing of Analyze-family JPRs is correct?",
+  "options": [
+   "Predicting Behavior (§11.2.4) estimates endangered areas; Estimating Outcomes (§11.2.5) predicts container failure modes",
+   "Both JPRs sit in Response Planning, not Analyze",
+   "Estimating Outcomes (§11.2.5) is the chapter's sampling JPR",
+   "Predicting Behavior (§11.2.4) projects what the material and container will do; Estimating Outcomes (§11.2.5) projects consequences — endangered-area concentrations and areas of potential harm"
+  ],
+  "answerIndex": 3,
+  "explanation": "The two are companions with distinct objects: §11.2.4 predicts behavior; §11.2.5 estimates outcomes, including endangered-area concentrations and areas of potential harm. Both stand in §11.2 Analyze; sampling is §11.2.2.",
+  "citation": "NFPA 470 (2022) §§11.2.4–11.2.5 · Gate T-1 read return (Nov 9, 2026), locus T1-L06 — VERIFIED",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-013",
+  "cert": "hazmat-technician",
+  "domain": "Response Planning",
+  "subsection": "NFPA 470 §11.3.1 — Strategies and Tactics",
+  "stem": "The Response Planning family (§11.3) contains four JPR sections. Which set names them?",
+  "options": [
+   "Strategies and Tactics · PPE Selection · Decontamination Method Selection · Action Plan Development",
+   "Action Plan Development · Decontamination Method Selection · Performing Assigned Roles in ICS · Product Control",
+   "Strategies and Tactics · PPE Use · Mass Decontamination · Evaluating Progress",
+   "PPE Selection · Action Plan Development · Rescue · Terminating the Incident"
+  ],
+  "answerIndex": 0,
+  "explanation": "§11.3 runs §11.3.1 Strategies and Tactics · §11.3.2 PPE Selection · §11.3.3 Decontamination Method Selection · §11.3.4 Action Plan Development. Performing assigned ICS roles (§11.4.1), product control (§11.4.3.1), and PPE use (§11.4.2) are implementation JPRs in §11.4.",
+  "citation": "NFPA 470 (2022) §§11.3.1–11.3.4 · Gate T-1 read return (Nov 9, 2026), locus T1-L01 (MAP) — VERIFIED · locus T1-L22 (MAP)",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-014",
+  "cert": "hazmat-technician",
+  "domain": "Response Planning",
+  "subsection": "NFPA 470 §11.3.1 — Strategies and Tactics",
+  "stem": "A plan proposes an offensive strategy — stopping the release — rather than a defensive one. Where does the offensive/defensive distinction itself stand in Chapter 11?",
+  "options": [
+   "In the JPR statement of §11.3.1",
+   "At requisite-knowledge level within §11.3.1",
+   "In §11.4.3 Performing Control Functions",
+   "In the chapter's front matter, §11.1"
+  ],
+  "answerIndex": 1,
+  "explanation": "Strategy and tactic selection stands at JPR-statement grain in §11.3.1, but the offensive-versus-defensive distinction stands at requisite-knowledge level inside the same section — a finer grain, and the reason this bank keys the selection JPR and not the distinction as a statement-level proposition.",
+  "citation": "NFPA 470 (2022) §11.3.1 · Gate T-1 read return (Nov 9, 2026), locus T1-L12 — strategy selection VERIFIED at statement grain; the offensive/defensive distinction PRESENT AT A DIFFERENT GRAIN (requisite knowledge) — VERIFIED",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-015",
+  "cert": "hazmat-technician",
+  "domain": "Response Planning",
+  "subsection": "NFPA 470 §11.3.2 — PPE Selection",
+  "stem": "PPE selection for a technician entry is its own JPR. It stands at:",
+  "options": [
+   "§11.4.2",
+   "§9.2, carried up from Operations",
+   "§11.3.2",
+   "§11.3.4"
+  ],
+  "answerIndex": 2,
+  "explanation": "§11.3.2 is PPE Selection, in the Response Planning family — the selection discipline is a planning act. §11.4.2 is PPE Use, the implementation of the selection. §9.2 is the Operations mission-specific PPE section, a rung below, presupposed and not restated.",
+  "citation": "NFPA 470 (2022) §11.3.2 · Gate T-1 read return (Nov 9, 2026), locus T1-L13 — VERIFIED",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-016",
+  "cert": "hazmat-technician",
+  "domain": "Response Planning",
+  "subsection": "NFPA 470 §11.3.2 — PPE Selection",
+  "stem": "Which statement correctly places PPE selection and PPE use in the Technician chapter?",
+  "options": [
+   "Both selection and use stand in §11.4.2",
+   "Selection is an Analyze-family JPR at §11.2.2",
+   "Use (§11.4.2) precedes selection (§11.3.2) in the chapter's order",
+   "Selection (§11.3.2) is a Response Planning JPR; use (§11.4.2) is an Action Plan Implementation JPR — the plan selects, the implementation wears"
+  ],
+  "answerIndex": 3,
+  "explanation": "The chapter separates the decisions across families: §11.3.2 selects, in planning; §11.4.2 uses, in implementation. The order on the page follows the incident's logic — selection before use.",
+  "citation": "NFPA 470 (2022) §§11.3.2 · 11.4.2 · Gate T-1 read return (Nov 9, 2026), locus T1-L13 — VERIFIED · locus T1-L01 (MAP)",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-017",
+  "cert": "hazmat-technician",
+  "domain": "Response Planning",
+  "subsection": "NFPA 470 §11.3.3 — Decontamination Method Selection",
+  "stem": "Decontamination method selection (§11.3.3) and decontamination implementation (§11.4.5) stand in Chapter 11 as:",
+  "options": [
+   "A selection JPR in Response Planning, separate from the implementation sections in §11.4",
+   "One shared section covering both",
+   "Planning-level prerequisites restated from Chapter 7",
+   "Subsections of §11.4.3 Performing Control Functions"
+  ],
+  "answerIndex": 0,
+  "explanation": "§11.3.3 selects the method, in Response Planning; §11.4.5 implements decontamination, in Action Plan Implementation — two distinct loci. The shared-section condition does not apply here, and neither stands under §11.4.3, which carries the control functions.",
+  "citation": "NFPA 470 (2022) §§11.3.3 · 11.4.5 · Gate T-1 read return (Nov 9, 2026), locus T1-L14 — VERIFIED · locus T1-L18",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-018",
+  "cert": "hazmat-technician",
+  "domain": "Response Planning",
+  "subsection": "NFPA 470 §11.3.4 — Action Plan Development",
+  "stem": "Developing the action plan for a technician-level response is keyed at:",
+  "options": [
+   "§11.3.1",
+   "§11.3.4",
+   "§11.3.3",
+   "§11.4.1"
+  ],
+  "answerIndex": 1,
+  "explanation": "§11.3.4 is Action Plan Development — the last of the Response Planning family. §11.3.1 selects strategies and tactics, §11.3.3 selects the decontamination method, and §11.4.1 performs assigned roles inside the ICS once the plan is being implemented.",
+  "citation": "NFPA 470 (2022) §11.3.4 · Gate T-1 read return (Nov 9, 2026), locus T1-L11 — VERIFIED",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-019",
+  "cert": "hazmat-technician",
+  "domain": "Response Planning",
+  "subsection": "NFPA 470 §11.3.4 — Action Plan Development",
+  "stem": "The action plan a technician team will implement is developed under §11.3.4. The roles the team then performs inside the incident command system are carried at:",
+  "options": [
+   "§11.3.4 itself, as part of the same JPR",
+   "§11.1.7 General Skills Requirements",
+   "§11.4.1 Performing Assigned Roles in ICS",
+   "§11.5.1 Evaluating and Reporting Progress"
+  ],
+  "answerIndex": 2,
+  "explanation": "Development (§11.3.4, planning) and performance (§11.4.1, implementation) are separate JPRs in separate families. §11.1.7 carries the front matter's general skill — communication — not ICS role performance.",
+  "citation": "NFPA 470 (2022) §§11.3.4 · 11.4.1 · Gate T-1 read return (Nov 9, 2026), locus T1-L11 — VERIFIED · locus T1-L15",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-020",
+  "cert": "hazmat-technician",
+  "domain": "Action Plan Implementation",
+  "subsection": "NFPA 470 §11.4.1 — Performing Assigned Roles in ICS",
+  "stem": "Performing assigned roles in the ICS is the implementation family's opening JPR, at:",
+  "options": [
+   "§11.4.3",
+   "§11.3.4",
+   "§11.5.1",
+   "§11.4.1"
+  ],
+  "answerIndex": 3,
+  "explanation": "§11.4.1 is Performing Assigned Roles in ICS — §11.4's first section. §11.4.3 carries the control functions; §11.3.4 develops the plan the roles serve; §11.5.1 evaluates and reports progress.",
+  "citation": "NFPA 470 (2022) §11.4.1 · Gate T-1 read return (Nov 9, 2026), locus T1-L15 — VERIFIED",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-021",
+  "cert": "hazmat-technician",
+  "domain": "Action Plan Implementation",
+  "subsection": "NFPA 470 §11.4.2 — PPE Use",
+  "stem": "Which set belongs to the requisite knowledge of §11.4.2, PPE Use?",
+  "options": [
+   "PPE types matched to hazards, PPE capabilities and limits, ensemble requirements, and entry safety procedures",
+   "Reference-information types and their limits",
+   "Debriefing purpose, documentation, and closeout",
+   "Container lading and pressure methods"
+  ],
+  "answerIndex": 0,
+  "explanation": "§11.4.2's requisite knowledge runs to PPE itself: types and matching hazards, capabilities and limits, selection and use, ensemble requirements, and entry safety procedures. Reference-information types belong to §11.2.1; debriefing and closeout belong to §11.6.1; container lading and pressure methods belong to §11.2.1's knowledge as well.",
+  "citation": "NFPA 470 (2022) §11.4.2 (A) Requisite Knowledge · Gate T-1 read return (Nov 9, 2026), locus T1-L05 (MAP) — VERIFIED — subject heads as returned",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-022",
+  "cert": "hazmat-technician",
+  "domain": "Action Plan Implementation",
+  "subsection": "NFPA 470 §11.4.2 — PPE Use",
+  "stem": "Which performance belongs to the requisite skills of §11.4.2, PPE Use?",
+  "options": [
+   "Estimating endangered-area concentrations",
+   "Testing, inspecting, donning, working in, and doffing PPE — including technical decontamination while in PPE and emergency procedures",
+   "Predicting a container's behavior",
+   "Developing the action plan"
+  ],
+  "answerIndex": 1,
+  "explanation": "§11.4.2's skills are the PPE work itself: test, inspect, don, work in, and doff the ensemble — with technical decontamination performed while in PPE and emergency procedures carried as skills. Estimating outcomes (§11.2.5), predicting behavior (§11.2.4), and developing the plan (§11.3.4) belong to other JPRs.",
+  "citation": "NFPA 470 (2022) §11.4.2 (B) Requisite Skills · Gate T-1 read return (Nov 9, 2026), locus T1-L05 (MAP) — VERIFIED — subject heads as returned",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-023",
+  "cert": "hazmat-technician",
+  "domain": "Action Plan Implementation",
+  "subsection": "NFPA 470 §11.4.3 — Performing Control Functions",
+  "stem": "§11.4.3 Performing Control Functions carries four subsections. Which set names them?",
+  "options": [
+   "Mass Decontamination · Technical Decontamination · Rescue · Victim Recovery",
+   "Strategies and Tactics · PPE Selection · Decontamination Method Selection · Action Plan Development",
+   "Product Control · Controlling Container Leaks · Overpacking Nonbulk and Radioactive Materials Containers · Liquid Product Transfer",
+   "Detection and Monitoring · Sampling · Assessing Container Condition · Predicting Behavior"
+  ],
+  "answerIndex": 2,
+  "explanation": "§11.4.3.1 Product Control · §11.4.3.2 Controlling Container Leaks · §11.4.3.3 Overpacking Nonbulk and Radioactive Materials Containers · §11.4.3.4 Liquid Product Transfer. Decontamination stands at §11.4.5 and rescue at §11.4.4 — siblings under §11.4, not subsections of the control functions.",
+  "citation": "NFPA 470 (2022) §§11.4.3.1–11.4.3.4 · Gate T-1 read return (Nov 9, 2026), locus T1-L01 (MAP) — VERIFIED",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-024",
+  "cert": "hazmat-technician",
+  "domain": "Action Plan Implementation",
+  "subsection": "NFPA 470 §11.4.3.1 — Product Control",
+  "stem": "The Technician level's defining JPR — product control, stopping the release itself — stands at:",
+  "options": [
+   "§9.6, the mission-specific product control of Chapter 9",
+   "§11.3.1 Strategies and Tactics",
+   "§11.4.3.2, as part of controlling container leaks",
+   "§11.4.3.1, under §11.4.3 Performing Control Functions"
+  ],
+  "answerIndex": 3,
+  "explanation": "§11.4.3.1 is Product Control, the first subsection of §11.4.3 Performing Control Functions — verified at the well. §9.6 is the Operations mission-specific product-control section: the defensive rung's own keying, presupposed here, not this level's JPR. Leak control is its own subsection, §11.4.3.2.",
+  "citation": "NFPA 470 (2022) §11.4.3.1 · Gate T-1 read return (Nov 9, 2026), locus T1-L16 — VERIFIED",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-025",
+  "cert": "hazmat-technician",
+  "domain": "Action Plan Implementation",
+  "subsection": "NFPA 470 §11.4.3.2 — Controlling Container Leaks",
+  "stem": "Controlling leaks from a container stands at §11.4.3.2. In this bank it keys:",
+  "options": [
+   "At JPR-statement grain — the JPR and its place among the control functions, not technique steps",
+   "The leak-control technique steps for each container type",
+   "The specific patching materials rated for the product involved",
+   "Nothing — the section was not verified"
+  ],
+  "answerIndex": 0,
+  "explanation": "§11.4.3.2 verified at statement grain only. Technique step-sequences for specific containers and fittings are the keyed text's interior substance, which stands behind its own gate (GATE T-2) and keys nothing in this bank; no material rating of any kind is held at this rung.",
+  "citation": "NFPA 470 (2022) §11.4.3.2 · Gate T-1 read return (Nov 9, 2026), locus T1-L17 — STATEMENT GRAIN ONLY — VERIFIED",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-026",
+  "cert": "hazmat-technician",
+  "domain": "Action Plan Implementation",
+  "subsection": "NFPA 470 §11.4.3.3 — Overpacking Nonbulk and Radioactive Materials Containers",
+  "stem": "Overpacking — of nonbulk and of radioactive materials containers — stands as a control function at:",
+  "options": [
+   "§11.4.3.4",
+   "§11.4.3.3",
+   "§11.4.5.2",
+   "§11.2.3"
+  ],
+  "answerIndex": 1,
+  "explanation": "§11.4.3.3 is Overpacking Nonbulk and Radioactive Materials Containers. §11.4.3.4 is liquid product transfer; §11.4.5.2 is technical decontamination; §11.2.3 assesses container condition in the Analyze family.",
+  "citation": "NFPA 470 (2022) §11.4.3.3 · Gate T-1 read return (Nov 9, 2026), locus T1-L01 (MAP) — VERIFIED",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-027",
+  "cert": "hazmat-technician",
+  "domain": "Action Plan Implementation",
+  "subsection": "NFPA 470 §11.4.3.4 — Liquid Product Transfer",
+  "stem": "The fourth control function in §11.4.3's set is:",
+  "options": [
+   "Rescue of an incapacitated entry team member",
+   "Mass decontamination",
+   "Liquid product transfer",
+   "Progress reporting"
+  ],
+  "answerIndex": 2,
+  "explanation": "§11.4.3.4 is Liquid Product Transfer, completing the control functions: product control, leak control, overpacking, transfer. Rescue stands at §11.4.4, mass decontamination at §11.4.5.1, and progress reporting at §11.5.1.",
+  "citation": "NFPA 470 (2022) §11.4.3.4 · Gate T-1 read return (Nov 9, 2026), locus T1-L01 (MAP) — VERIFIED",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-028",
+  "cert": "hazmat-technician",
+  "domain": "Action Plan Implementation",
+  "subsection": "NFPA 470 §11.4.4 — Rescue",
+  "stem": "Rescue in the Technician chapter stands inside Action Plan Implementation, at §11.4.4, with two subsections. They are:",
+  "options": [
+   "Emergency decontamination and technical decontamination",
+   "Strategies and tactics",
+   "Operating as a backup team and assisting in debriefing",
+   "Rescue an Incapacitated Entry Team Member (§11.4.4.1) and Victim Rescue and Recovery (§11.4.4.2)"
+  ],
+  "answerIndex": 3,
+  "explanation": "§11.4.4.1 rescues an incapacitated entry team member; §11.4.4.2 is victim rescue and recovery. Rescue sits in Chapter 11 under implementation — not in the Analyze or Planning families, where the companion competency chapter places its rescue material.",
+  "citation": "NFPA 470 (2022) §§11.4.4.1–11.4.4.2 · Gate T-1 read return (Nov 9, 2026), locus T1-L01 (MAP) — VERIFIED · locus T1-L02 (MAP)",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-029",
+  "cert": "hazmat-technician",
+  "domain": "Action Plan Implementation",
+  "subsection": "NFPA 470 §11.4.5 — Decontamination",
+  "stem": "Implementation-side decontamination (§11.4.5) splits into two subsections. They are:",
+  "options": [
+   "Mass Decontamination (§11.4.5.1) and Technical Decontamination (§11.4.5.2)",
+   "Emergency decontamination (§11.4.5.1) and gross decontamination (§11.4.5.2)",
+   "Victim decontamination (§11.4.5.1) and corridor decontamination (§11.4.5.2)",
+   "Personnel decontamination (§11.4.5.1) and equipment decontamination (§11.4.5.2)"
+  ],
+  "answerIndex": 0,
+  "explanation": "§11.4.5.1 is Mass Decontamination — performed on victims; §11.4.5.2 is Technical Decontamination — performed on entry personnel and equipment. Emergency decontamination is the Operations level's own keyed form (§7.5) and is not this chapter's subsection pair.",
+  "citation": "NFPA 470 (2022) §§11.4.5.1–11.4.5.2 · Gate T-1 read return (Nov 9, 2026), locus T1-L18 — VERIFIED",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-030",
+  "cert": "hazmat-technician",
+  "domain": "Action Plan Implementation",
+  "subsection": "NFPA 470 §11.4.5.2 — Technical Decontamination",
+  "stem": "Technical decontamination under §11.4.5.2 is performed on:",
+  "options": [
+   "Victims at the incident scene",
+   "Entry personnel and equipment",
+   "The general public downwind",
+   "Containers before transfer"
+  ],
+  "answerIndex": 1,
+  "explanation": "§11.4.5.2's object is entry personnel and equipment — the team and its tools coming out. Victims are the object of §11.4.5.1, mass decontamination.",
+  "citation": "NFPA 470 (2022) §11.4.5.2 · Gate T-1 read return (Nov 9, 2026), locus T1-L18 — VERIFIED",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-031",
+  "cert": "hazmat-technician",
+  "domain": "Evaluating and Reporting Progress",
+  "subsection": "NFPA 470 §11.5.1 — Evaluating and Reporting Progress",
+  "stem": "The Evaluating and Reporting Progress family (§11.5) carries how many JPR sections?",
+  "options": [
+   "Five, §§11.5.1–11.5.5",
+   "Three, §§11.5.1–11.5.3",
+   "One — §11.5.1 alone",
+   "Two, §§11.5.1–11.5.2"
+  ],
+  "answerIndex": 2,
+  "explanation": "§11.5 carries a single JPR section, §11.5.1 — evaluating and reporting the progress of assigned tasks, including the effectiveness of the actions taken. It is the chapter's smallest duty family.",
+  "citation": "NFPA 470 (2022) §11.5.1 · Gate T-1 read return (Nov 9, 2026), locus T1-L20 — VERIFIED · locus T1-L01 (MAP)",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-032",
+  "cert": "hazmat-technician",
+  "domain": "Evaluating and Reporting Progress",
+  "subsection": "NFPA 470 §11.5.1 — Evaluating and Reporting Progress",
+  "stem": "§11.5.1's progress evaluation reaches beyond task completion. It expressly includes:",
+  "options": [
+   "The AHJ's certification decision",
+   "A critique of the incident for the record",
+   "The cost of the response",
+   "The effectiveness of the actions taken"
+  ],
+  "answerIndex": 3,
+  "explanation": "Evaluating progress under §11.5.1 covers the progress of assigned tasks including whether the actions taken are working — the effectiveness limb is part of the JPR, standing in this family rather than folded in from elsewhere. Debriefing and critique belong to §11.6.1, termination.",
+  "citation": "NFPA 470 (2022) §11.5.1 · Gate T-1 read return (Nov 9, 2026), locus T1-L20 — VERIFIED",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-033",
+  "cert": "hazmat-technician",
+  "domain": "Terminating the Incident",
+  "subsection": "NFPA 470 §11.6.1 — Terminating the Incident",
+  "stem": "Which subjects belong to the requisite knowledge of §11.6.1, Terminating the Incident?",
+  "options": [
+   "Debriefing and critique — their purpose and process — together with documentation and closeout/transfer",
+   "PPE types and ensemble requirements",
+   "Reference-information types, uses, and limits",
+   "Container lading and pressure methods"
+  ],
+  "answerIndex": 0,
+  "explanation": "§11.6.1's knowledge is termination knowledge: why debriefing and critique are done and how, the documentation the incident requires, and closeout/transfer. PPE types belong to §11.4.2; reference information and container lading belong to §11.2.1.",
+  "citation": "NFPA 470 (2022) §11.6.1 (A) Requisite Knowledge · Gate T-1 read return (Nov 9, 2026), locus T1-L05 (MAP) — VERIFIED — subject heads as returned",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-034",
+  "cert": "hazmat-technician",
+  "domain": "Terminating the Incident",
+  "subsection": "NFPA 470 §11.6.1 — Terminating the Incident",
+  "stem": "Which performance belongs to the requisite skills of §11.6.1?",
+  "options": [
+   "Donning and doffing PPE",
+   "Communicating observations at debriefings and completing documentation and closeout",
+   "Determining a radiation rate from container labels",
+   "Sampling an unknown atmosphere"
+  ],
+  "answerIndex": 1,
+  "explanation": "Termination's skills are communicative and documentary: bring observations to the debriefing, complete the documentation, close out. Donning and doffing are §11.4.2's skills; the radiation-rate determination is §11.2.1's; sampling is §11.2.2's JPR.",
+  "citation": "NFPA 470 (2022) §11.6.1 (B) Requisite Skills · Gate T-1 read return (Nov 9, 2026), locus T1-L05 (MAP) — VERIFIED — subject heads as returned",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-035",
+  "cert": "hazmat-technician",
+  "domain": "Terminating the Incident",
+  "subsection": "NFPA 470 §11.6.1 — Terminating the Incident",
+  "stem": "The Technician chapter closes with a single termination JPR. It stands at:",
+  "options": [
+   "§11.5.1",
+   "§10.6.1, in the competency chapter",
+   "§11.6.1, under §11.6 Terminating the Incident",
+   "§11.4.5.2"
+  ],
+  "answerIndex": 2,
+  "explanation": "§11.6.1, under the chapter's fifth duty family, §11.6 Terminating the Incident — debriefing, documentation, and closeout/transfer. §11.5.1 evaluates and reports progress, a family earlier; §11.4.5.2 is technical decontamination.",
+  "citation": "NFPA 470 (2022) §11.6.1 · Gate T-1 read return (Nov 9, 2026), locus T1-L21 — VERIFIED",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-036",
+  "cert": "hazmat-technician",
+  "domain": "Chapter Frame and Scope",
+  "subsection": "NFPA 470 Ch. 11 — Chapter Frame",
+  "stem": "Every JPR section sampled from Chapter 11 — first, middle, and last of its 21 JPR sections — carries the same internal substructure. It is:",
+  "options": [
+   "A competency statement followed by annex material",
+   "A JPR statement alone, with skills carried in Chapter 10",
+   "Knowledge requirements only; skills stand in the specialty chapters",
+   "A JPR statement followed by (A) requisite knowledge and (B) requisite skills"
+  ],
+  "answerIndex": 3,
+  "explanation": "The substructure stands in all three sampled sections (§§11.2.1 · 11.4.2 · 11.6.1): statement, then (A) requisite knowledge, then (B) requisite skills. That uniformity is what lets this bank key requisite-substance items at the sampled sections — and only at them.",
+  "citation": "NFPA 470 (2022) Ch. 11 (sampled §§11.2.1 · 11.4.2 · 11.6.1) · Gate T-1 read return (Nov 9, 2026), locus T1-L05 (MAP) — VERIFIED",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-037",
+  "cert": "hazmat-technician",
+  "domain": "Chapter Frame and Scope",
+  "subsection": "NFPA 470 Ch. 11 — Chapter Frame",
+  "stem": "How many JPR sections does Chapter 11 carry in total, across its five duty families?",
+  "options": [
+   "21",
+   "16",
+   "19",
+   "31"
+  ],
+  "answerIndex": 0,
+  "explanation": "Twenty-one JPR sections stand at §§11.2.1–11.6.1: five in Analyze, four in Response Planning, five JPR sections in Implementation (carrying nine numbered subsections), and one each in Evaluating/Reporting and Terminating. The chapter's 31 subsections and 37 numbered entries are larger counts — they include the §11.1 front matter and the numbered subsections below JPR level.",
+  "citation": "NFPA 470 (2022) §§11.2.1–11.6.1 · Gate T-1 read return (Nov 9, 2026), locus T1-L01 (MAP) — VERIFIED · locus T1-L22 (MAP)",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-038",
+  "cert": "hazmat-technician",
+  "domain": "Chapter Frame and Scope",
+  "subsection": "NFPA 470 Ch. 11 — Chapter Frame",
+  "stem": "Chapter 10 (Technician Competencies) and Chapter 11 (Technician JPRs) pair as mirror chapters. The pairing is:",
+  "options": [
+   "Fully paired — every competency section has an identical JPR counterpart",
+   "Partially paired — the six main headings mirror, with named exceptions: §10.2.1's surveying substance spreads across §§11.2.1–11.2.3, rescue sits in Ch. 11 under implementation, and §10.5.2 folds into §11.5.1",
+   "Unpaired — the chapters treat unrelated subjects",
+   "Paired only at the front matter"
+  ],
+  "answerIndex": 1,
+  "explanation": "The six main headings mirror six of six, but the chapters are partially paired: §10.2.1 (surveying, including identifying containers and contents) has no standalone JPR counterpart — its substance spreads across §§11.2.1, 11.2.2, and 11.2.3; rescue stands in Ch. 11 under implementation (§11.4.4) rather than at the competency chapter's analyze/planning loci; and decontamination-effectiveness (§10.5.2) folds into §11.5.1. Tranche 1 therefore keys to Ch. 11 alone and prints that basis.",
+  "citation": "NFPA 470 (2022) Ch. 10 / Ch. 11 · Gate T-1 read return (Nov 9, 2026), locus T1-L02 (MAP) — VERIFIED",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-039",
+  "cert": "hazmat-technician",
+  "domain": "Chapter Frame and Scope",
+  "subsection": "NFPA 470 Ch. 11 — Chapter Frame",
+  "stem": "The Technician specialties — tank car, cargo tank, intermodal tank, marine, bulk storage, radiological, and the advanced specialties — carry their JPRs:",
+  "options": [
+   "Inside Chapter 11, as §§11.7 and following",
+   "Nowhere; NFPA 470 carries no specialty JPRs",
+   "In their own chapters, outside Chapter 11 — Chapter 11 is general Technician only",
+   "In an annex to Chapter 11"
+  ],
+  "answerIndex": 2,
+  "explanation": "No specialty section stands inside Ch. 11: the specialties carry their JPRs in their own chapters (Chs. 20–44), and two chapters stand in the table of contents beyond the set the loci filing expected — Ch. 38 Advanced Chemical Risk Assessment and Ch. 42 Weapons of Mass Destruction. Tranche 1's scope line follows: general Technician only.",
+  "citation": "NFPA 470 (2022) Ch. 11 (scope) · Gate T-1 read return (Nov 9, 2026), locus T1-L23 (MAP) — VERIFIED",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ },
+ {
+  "id": "haztech-040",
+  "cert": "hazmat-technician",
+  "domain": "Chapter Frame and Scope",
+  "subsection": "NFPA 470 Ch. 11 — Chapter Frame",
+  "stem": "Chapter 11's front matter (§11.1) is best described as:",
+  "options": [
+   "A sixth duty family carrying the chapter's prerequisite JPRs",
+   "The chapter's certification requirements",
+   "Reserved in whole",
+   "Front matter, not a duty family — it states the technician role (§11.1.1), the presupposed Awareness and Operations bases (§§11.1.2–11.1.3), the chapter's own JPR range (§11.1.4), AHJ mission-specific additions (§11.1.5), a Reserved general-knowledge slot (§11.1.6), and the general skill of communication (§11.1.7)"
+  ],
+  "answerIndex": 3,
+  "explanation": "§11.1 is the chapter's General front matter. It frames the level; it is not one of the five duty families, and it certifies no one — the standard is a professional-qualification standard, and Washington's certification pathway stands outside this bank's claims.",
+  "citation": "NFPA 470 (2022) §11.1 · Gate T-1 read return (Nov 9, 2026), locus T1-L01 (MAP) — VERIFIED · loci T1-L03 · T1-L04",
+  "flagged": false,
+  "reviewStatus": "eric-approved",
+  "testPlan": "NFPA 470 Technician (Ch. 10 competencies / Ch. 11 JPRs)"
+ }
+]

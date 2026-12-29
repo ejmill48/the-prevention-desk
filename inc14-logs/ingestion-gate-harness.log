@@ -1,0 +1,20 @@
+== Ingestion gate battery ==
+  ✓ F1 positive: ruled SAMPLE body package ACCEPTED
+  ✓ F2 fixture is the custodied AdvExp01 archive (sha256 6867724f…)
+  ✓ F2 genuine AdvExp01 REJECTED for the ERG routing defect on content
+  ✓ F3 fixture ground truth: 20 items parsed from the custodied doc, keys A12/B8/C0/D0 (matches the verified QA record)
+  ✓ F3 FO-I regression REJECTED on content (key concentration), despite the 'balanced' metadata claim
+  ✓ F4 one flipped byte REJECTED on manifest mismatch
+  ✓ F5 scoredSimulationEligible:true REJECTED wherever it is asserted
+  ✓ F6 quarantined player bytes REJECTED by content hash under a renamed file
+  ✓ F7a zero-member zip REJECTED
+  ✓ F7b zero-byte file REJECTED (fail closed)
+  ✓ F8 unknown lesson code REJECTED
+  ✓ F9 substituted title REJECTED — content must match the identity it claims
+  ✓ F10 one shared rationale across 20 items REJECTED (grouped rationales)
+  ✓ F11 preserved nav-v4-of-record archive present in custody (sha256 377b5f7e…)
+  ✓ F11 tree registry is byte-identical to the preserved authoritative registry (sha256 3f56235d…)
+  ✓ F11 152 identities: none missing, additional, duplicated, or substituted (ordered set equal)
+  ✓ F11 body pins + registry version agree (correction-2026-12-19.4)
+  ✓ F12 authentic rejected FO-I archive REJECTED by the gate on substantive content
+== Ingestion gate battery: 18 passed, 0 failed, 0 blocked (external custody) ==

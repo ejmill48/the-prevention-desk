@@ -1,0 +1,18 @@
+server status 200
+AXE academy-hub /academies status=200 violationRules=0 violationNodes=0 incomplete=2 passes=38 :: 
+AXE lesson /academies/FF1-M1-L01 status=200 violationRules=0 violationNodes=0 incomplete=2 passes=41 :: 
+AXE practice /practice/ff1 status=200 violationRules=0 violationNodes=0 incomplete=2 passes=40 :: 
+AXE flashcards /flashcards status=200 violationRules=0 violationNodes=0 incomplete=2 passes=37 :: 
+AXE search /academies/search status=200 violationRules=0 violationNodes=0 incomplete=2 passes=44 :: 
+AXE passport /academies/passport status=200 violationRules=0 violationNodes=0 incomplete=2 passes=40 :: 
+AXE objectives /academies/objectives status=200 violationRules=0 violationNodes=0 incomplete=2 passes=37 :: 
+AXE remediation /academies/remediation status=200 violationRules=0 violationNodes=0 incomplete=2 passes=40 :: 
+LH academy-hub /academies perf=78 a11y=100 bp=96 seo=100 LCP=1.2 s TBT=930 ms CLS=0.06 bytes=Total size was 553 KiB failed=14
+LH lesson /academies/FF1-M1-L01 perf=80 a11y=100 bp=96 seo=100 LCP=1.2 s TBT=830 ms CLS=0 bytes=Total size was 583 KiB failed=12
+LH practice /practice/ff1 perf=79 a11y=100 bp=96 seo=100 LCP=1.2 s TBT=940 ms CLS=0 bytes=Total size was 600 KiB failed=13
+LH flashcards /flashcards perf=61 a11y=100 bp=96 seo=100 LCP=4.9 s TBT=940 ms CLS=0 bytes=Total size was 577 KiB failed=14
+LH search /academies/search perf=77 a11y=100 bp=96 seo=100 LCP=1.1 s TBT=1,060 ms CLS=0 bytes=Total size was 1,261 KiB failed=13
+LH passport /academies/passport perf=71 a11y=100 bp=96 seo=100 LCP=1.4 s TBT=2,140 ms CLS=0 bytes=Total size was 642 KiB failed=14
+LH objectives /academies/objectives perf=68 a11y=100 bp=96 seo=100 LCP=1.2 s TBT=2,170 ms CLS=0.113 bytes=Total size was 564 KiB failed=16
+LH remediation /academies/remediation perf=75 a11y=100 bp=96 seo=100 LCP=1.7 s TBT=1,220 ms CLS=0 bytes=Total size was 683 KiB failed=14
+DONE

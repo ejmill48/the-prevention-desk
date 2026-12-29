@@ -1,0 +1,423 @@
+{
+ "config": {
+  "desired_retention": 0.9,
+  "learning_steps": [],
+  "relearning_steps": [],
+  "enable_fuzzing": false,
+  "maximum_interval": 36500
+ },
+ "parameters": [
+  0.212,
+  1.2931,
+  2.3065,
+  8.2956,
+  6.4133,
+  0.8334,
+  3.0194,
+  0.001,
+  1.8722,
+  0.1666,
+  0.796,
+  1.4835,
+  0.0614,
+  0.2629,
+  1.6483,
+  0.6014,
+  1.8729,
+  0.5425,
+  0.0912,
+  0.0658,
+  0.1542
+ ],
+ "scenarios": [
+  {
+   "label": "fresh-miss-then-goods",
+   "steps": [
+    {
+     "rating": 1,
+     "at_day": 0,
+     "extra_hours": 0,
+     "stability": 0.212,
+     "difficulty": 6.4133,
+     "due_day_offset": 1,
+     "state": 2
+    },
+    {
+     "rating": 3,
+     "at_day": 1,
+     "extra_hours": 0,
+     "stability": 1.8867876195204154,
+     "difficulty": 6.402115069296838,
+     "due_day_offset": 3,
+     "state": 2
+    },
+    {
+     "rating": 3,
+     "at_day": 3,
+     "extra_hours": 0,
+     "stability": 6.269161317502347,
+     "difficulty": 6.3909413235243795,
+     "due_day_offset": 9,
+     "state": 2
+    },
+    {
+     "rating": 3,
+     "at_day": 8,
+     "extra_hours": 0,
+     "stability": 15.982853817859132,
+     "difficulty": 6.379778751497693,
+     "due_day_offset": 24,
+     "state": 2
+    },
+    {
+     "rating": 3,
+     "at_day": 20,
+     "extra_hours": 0,
+     "stability": 36.27540177866896,
+     "difficulty": 6.368627342043034,
+     "due_day_offset": 56,
+     "state": 2
+    },
+    {
+     "rating": 4,
+     "at_day": 45,
+     "extra_hours": 0,
+     "stability": 106.9102369804805,
+     "difficulty": 5.140420191016515,
+     "due_day_offset": 152,
+     "state": 2
+    }
+   ]
+  },
+  {
+   "label": "fresh-good-then-lapse",
+   "steps": [
+    {
+     "rating": 3,
+     "at_day": 0,
+     "extra_hours": 0,
+     "stability": 2.3065,
+     "difficulty": 2.118103970459016,
+     "due_day_offset": 2,
+     "state": 2
+    },
+    {
+     "rating": 3,
+     "at_day": 2,
+     "extra_hours": 0,
+     "stability": 10.964332335820698,
+     "difficulty": 2.111214235785395,
+     "due_day_offset": 13,
+     "state": 2
+    },
+    {
+     "rating": 1,
+     "at_day": 9,
+     "extra_hours": 0,
+     "stability": 1.4689194907747092,
+     "difficulty": 7.392238132342694,
+     "due_day_offset": 10,
+     "state": 2
+    },
+    {
+     "rating": 3,
+     "at_day": 10,
+     "extra_hours": 0,
+     "stability": 3.479415532166818,
+     "difficulty": 7.38007426350719,
+     "due_day_offset": 13,
+     "state": 2
+    },
+    {
+     "rating": 3,
+     "at_day": 13,
+     "extra_hours": 0,
+     "stability": 8.429259070849955,
+     "difficulty": 7.3679225585405215,
+     "due_day_offset": 21,
+     "state": 2
+    }
+   ]
+  },
+  {
+   "label": "fresh-easy-run",
+   "steps": [
+    {
+     "rating": 4,
+     "at_day": 0,
+     "extra_hours": 0,
+     "stability": 8.2956,
+     "difficulty": 1.0,
+     "due_day_offset": 8,
+     "state": 2
+    },
+    {
+     "rating": 4,
+     "at_day": 15,
+     "extra_hours": 0,
+     "stability": 95.50778429167745,
+     "difficulty": 1.0,
+     "due_day_offset": 111,
+     "state": 2
+    },
+    {
+     "rating": 3,
+     "at_day": 60,
+     "extra_hours": 0,
+     "stability": 230.07826669609597,
+     "difficulty": 1.0,
+     "due_day_offset": 290,
+     "state": 2
+    }
+   ]
+  },
+  {
+   "label": "fresh-hard-then-goods",
+   "steps": [
+    {
+     "rating": 2,
+     "at_day": 0,
+     "extra_hours": 0,
+     "stability": 1.2931,
+     "difficulty": 5.112170705601056,
+     "due_day_offset": 1,
+     "state": 2
+    },
+    {
+     "rating": 3,
+     "at_day": 2,
+     "extra_hours": 0,
+     "stability": 6.574701842817031,
+     "difficulty": 5.102286904192293,
+     "due_day_offset": 9,
+     "state": 2
+    },
+    {
+     "rating": 2,
+     "at_day": 5,
+     "extra_hours": 0,
+     "stability": 11.571735615364274,
+     "difficulty": 6.733898182869418,
+     "due_day_offset": 17,
+     "state": 2
+    },
+    {
+     "rating": 3,
+     "at_day": 9,
+     "extra_hours": 0,
+     "stability": 19.181565633993003,
+     "difficulty": 6.722392653983388,
+     "due_day_offset": 28,
+     "state": 2
+    }
+   ]
+  },
+  {
+   "label": "same-day-second-review",
+   "steps": [
+    {
+     "rating": 1,
+     "at_day": 0,
+     "extra_hours": 0,
+     "stability": 0.212,
+     "difficulty": 6.4133,
+     "due_day_offset": 1,
+     "state": 2
+    },
+    {
+     "rating": 3,
+     "at_day": 0,
+     "extra_hours": 6,
+     "stability": 0.24668918777567272,
+     "difficulty": 6.402115069296838,
+     "due_day_offset": 1,
+     "state": 2
+    },
+    {
+     "rating": 3,
+     "at_day": 1,
+     "extra_hours": 0,
+     "stability": 0.2842063592758949,
+     "difficulty": 6.3909413235243795,
+     "due_day_offset": 2,
+     "state": 2
+    },
+    {
+     "rating": 1,
+     "at_day": 2,
+     "extra_hours": 0,
+     "stability": 0.12628381136404143,
+     "difficulty": 8.798955323938301,
+     "due_day_offset": 3,
+     "state": 2
+    },
+    {
+     "rating": 3,
+     "at_day": 3,
+     "extra_hours": 0,
+     "stability": 0.7745957504954825,
+     "difficulty": 8.785384737911201,
+     "due_day_offset": 4,
+     "state": 2
+    }
+   ]
+  },
+  {
+   "label": "same-day-again",
+   "steps": [
+    {
+     "rating": 3,
+     "at_day": 0,
+     "extra_hours": 0,
+     "stability": 2.3065,
+     "difficulty": 2.118103970459016,
+     "due_day_offset": 2,
+     "state": 2
+    },
+    {
+     "rating": 1,
+     "at_day": 0,
+     "extra_hours": 3,
+     "stability": 0.7750839828558984,
+     "difficulty": 7.394502741279718,
+     "due_day_offset": 1,
+     "state": 2
+    },
+    {
+     "rating": 3,
+     "at_day": 1,
+     "extra_hours": 0,
+     "stability": 0.8281648000472626,
+     "difficulty": 7.382336607835277,
+     "due_day_offset": 2,
+     "state": 2
+    }
+   ]
+  },
+  {
+   "label": "long-gap-lapse",
+   "steps": [
+    {
+     "rating": 3,
+     "at_day": 0,
+     "extra_hours": 0,
+     "stability": 2.3065,
+     "difficulty": 2.118103970459016,
+     "due_day_offset": 2,
+     "state": 2
+    },
+    {
+     "rating": 3,
+     "at_day": 3,
+     "extra_hours": 0,
+     "stability": 13.826903694354568,
+     "difficulty": 2.111214235785395,
+     "due_day_offset": 17,
+     "state": 2
+    },
+    {
+     "rating": 1,
+     "at_day": 90,
+     "extra_hours": 0,
+     "stability": 2.251335477832003,
+     "difficulty": 7.392238132342694,
+     "due_day_offset": 92,
+     "state": 2
+    },
+    {
+     "rating": 3,
+     "at_day": 91,
+     "extra_hours": 0,
+     "stability": 4.285965788332559,
+     "difficulty": 7.38007426350719,
+     "due_day_offset": 95,
+     "state": 2
+    },
+    {
+     "rating": 4,
+     "at_day": 100,
+     "extra_hours": 0,
+     "stability": 24.203470716558822,
+     "difficulty": 6.489845540207452,
+     "due_day_offset": 124,
+     "state": 2
+    }
+   ]
+  },
+  {
+   "label": "hard-grind",
+   "steps": [
+    {
+     "rating": 2,
+     "at_day": 0,
+     "extra_hours": 0,
+     "stability": 1.2931,
+     "difficulty": 5.112170705601056,
+     "due_day_offset": 1,
+     "state": 2
+    },
+    {
+     "rating": 2,
+     "at_day": 1,
+     "extra_hours": 0,
+     "stability": 3.2494117658571677,
+     "difficulty": 6.7404595108297,
+     "due_day_offset": 4,
+     "state": 2
+    },
+    {
+     "rating": 2,
+     "at_day": 2,
+     "extra_hours": 0,
+     "stability": 4.682642283260335,
+     "difficulty": 7.821393497998797,
+     "due_day_offset": 7,
+     "state": 2
+    },
+    {
+     "rating": 3,
+     "at_day": 4,
+     "extra_hours": 0,
+     "stability": 7.876499370317169,
+     "difficulty": 7.808800473797637,
+     "due_day_offset": 12,
+     "state": 2
+    },
+    {
+     "rating": 3,
+     "at_day": 7,
+     "extra_hours": 0,
+     "stability": 12.365918091042822,
+     "difficulty": 7.7962200426206785,
+     "due_day_offset": 19,
+     "state": 2
+    }
+   ]
+  }
+ ],
+ "retrievability_probe": {
+  "stability_after_first_good": 2.3065,
+  "values": [
+   {
+    "elapsed": 0,
+    "r": 1.0
+   },
+   {
+    "elapsed": 1,
+    "r": 0.9468474993825461
+   },
+   {
+    "elapsed": 2,
+    "r": 0.9094932559773545
+   },
+   {
+    "elapsed": 5,
+    "r": 0.8388614268145294
+   },
+   {
+    "elapsed": 10,
+    "r": 0.7743669167614039
+   }
+  ]
+ }
+}

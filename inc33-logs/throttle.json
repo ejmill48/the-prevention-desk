@@ -1,0 +1,170 @@
+[
+  {
+    "path": "/practice/fi2/study-plan",
+    "rate": 4,
+    "i": 0,
+    "status": 200,
+    "pageErrors": 0
+  },
+  {
+    "path": "/practice/fi2/study-plan",
+    "rate": 4,
+    "i": 1,
+    "status": 200,
+    "pageErrors": 0
+  },
+  {
+    "path": "/practice/fi2/study-plan",
+    "rate": 4,
+    "i": 2,
+    "status": 200,
+    "pageErrors": 0
+  },
+  {
+    "path": "/practice/fi2/study-plan",
+    "rate": 4,
+    "i": 3,
+    "status": 200,
+    "pageErrors": 0
+  },
+  {
+    "path": "/practice/fi2/study-plan",
+    "rate": 10,
+    "i": 0,
+    "status": 200,
+    "pageErrors": 0
+  },
+  {
+    "path": "/practice/fi2/study-plan",
+    "rate": 10,
+    "i": 1,
+    "status": 200,
+    "pageErrors": 0
+  },
+  {
+    "path": "/practice/fi2/study-plan",
+    "rate": 10,
+    "i": 2,
+    "status": 200,
+    "pageErrors": 0
+  },
+  {
+    "path": "/practice/fi2/study-plan",
+    "rate": 10,
+    "i": 3,
+    "status": 200,
+    "pageErrors": 0
+  },
+  {
+    "path": "/practice/fi1/system",
+    "rate": 4,
+    "i": 0,
+    "status": 200,
+    "pageErrors": 0
+  },
+  {
+    "path": "/practice/fi1/system",
+    "rate": 4,
+    "i": 1,
+    "status": 200,
+    "pageErrors": 0
+  },
+  {
+    "path": "/practice/fi1/system",
+    "rate": 4,
+    "i": 2,
+    "status": 200,
+    "pageErrors": 0
+  },
+  {
+    "path": "/practice/fi1/system",
+    "rate": 4,
+    "i": 3,
+    "status": 200,
+    "pageErrors": 0
+  },
+  {
+    "path": "/practice/fi1/system",
+    "rate": 10,
+    "i": 0,
+    "status": 200,
+    "pageErrors": 0
+  },
+  {
+    "path": "/practice/fi1/system",
+    "rate": 10,
+    "i": 1,
+    "status": 200,
+    "pageErrors": 0
+  },
+  {
+    "path": "/practice/fi1/system",
+    "rate": 10,
+    "i": 2,
+    "status": 200,
+    "pageErrors": 0
+  },
+  {
+    "path": "/practice/fi1/system",
+    "rate": 10,
+    "i": 3,
+    "status": 200,
+    "pageErrors": 0
+  },
+  {
+    "path": "/practice/fi1/study-plan",
+    "rate": 10,
+    "i": 0,
+    "status": 200,
+    "pageErrors": 0
+  },
+  {
+    "path": "/practice/fi1/study-plan",
+    "rate": 10,
+    "i": 1,
+    "status": 200,
+    "pageErrors": 0
+  },
+  {
+    "path": "/practice/fi1/study-plan",
+    "rate": 10,
+    "i": 2,
+    "status": 200,
+    "pageErrors": 0
+  },
+  {
+    "path": "/practice/fi1/study-plan",
+    "rate": 10,
+    "i": 3,
+    "status": 200,
+    "pageErrors": 0
+  },
+  {
+    "path": "/cert/fi1/tab-map",
+    "rate": 10,
+    "i": 0,
+    "status": 200,
+    "pageErrors": 0
+  },
+  {
+    "path": "/cert/fi1/tab-map",
+    "rate": 10,
+    "i": 1,
+    "status": 200,
+    "pageErrors": 0
+  },
+  {
+    "path": "/cert/fi1/tab-map",
+    "rate": 10,
+    "i": 2,
+    "status": 200,
+    "pageErrors": 0
+  },
+  {
+    "path": "/cert/fi1/tab-map",
+    "rate": 10,
+    "i": 3,
+    "status": 200,
+    "pageErrors": 0
+  }
+]

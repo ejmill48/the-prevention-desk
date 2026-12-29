@@ -1,0 +1,126 @@
+{
+  "kids-certificate": {
+    "path": "/start-here/kids-corner/certificate",
+    "status": 404,
+    "bodyHead": "Skip to main content Back to the Station THE PREVENTION DESK FIND IT FAST. WALK IN READY. 404 — NOT AT THIS DESK That page isn’t here The page you asked for doesn’t exist — it may have moved, or the link was typed wrong. Nothing is lost: every desk and sample at the Desk is one or two taps from the ",
+    "msgs": [
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      },
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      },
+      {
+        "type": "error",
+        "text": "eval() is not supported in this environment. If this page was served with a `Content-Security-Policy` header, make sure that `unsafe-eval` is included. React requires eval() in development mode for various debugging features like reconstructing callstacks from a different environment.\nReact will never use eval() in production mode"
+      },
+      {
+        "type": "error",
+        "text": "WebSocket connection to 'ws://127.0.0.1:3144/_next/hmr?id=bXFjsvRT1bd04Nj4ZoZy6' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      },
+      {
+        "type": "error",
+        "text": "WebSocket connection to 'ws://127.0.0.1:3144/_next/hmr?id=bXFjsvRT1bd04Nj4ZoZy6' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      },
+      {
+        "type": "error",
+        "text": "WebSocket connection to 'ws://127.0.0.1:3144/_next/hmr?id=bXFjsvRT1bd04Nj4ZoZy6' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      },
+      {
+        "type": "error",
+        "text": "WebSocket connection to 'ws://127.0.0.1:3144/_next/hmr?id=bXFjsvRT1bd04Nj4ZoZy6' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      }
+    ]
+  },
+  "study-plan": {
+    "path": "/practice/fi1/study-plan",
+    "status": 200,
+    "bodyHead": "Skip to main content CERTIFICATIONS Back to the Station THE PREVENTION DESK FIND IT FAST. WALK IN READY. Academies Passport Training Lab Fire/EMS Cadets Get Hired Products Departments Hold on — you are being dispatched. Checking your account; the plan opens next. THE PREVENTION DESK Built by profess",
+    "msgs": [
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      },
+      {
+        "type": "error",
+        "text": "eval() is not supported in this environment. If this page was served with a `Content-Security-Policy` header, make sure that `unsafe-eval` is included. React requires eval() in development mode for various debugging features like reconstructing callstacks from a different environment.\nReact will never use eval() in production mode"
+      },
+      {
+        "type": "error",
+        "text": "WebSocket connection to 'ws://127.0.0.1:3144/_next/hmr?id=VPdKBGZ8ygPXRlYYmyeaC' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      },
+      {
+        "type": "error",
+        "text": "WebSocket connection to 'ws://127.0.0.1:3144/_next/hmr?id=VPdKBGZ8ygPXRlYYmyeaC' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      },
+      {
+        "type": "error",
+        "text": "WebSocket connection to 'ws://127.0.0.1:3144/_next/hmr?id=VPdKBGZ8ygPXRlYYmyeaC' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      },
+      {
+        "type": "error",
+        "text": "WebSocket connection to 'ws://127.0.0.1:3144/_next/hmr?id=VPdKBGZ8ygPXRlYYmyeaC' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      }
+    ]
+  },
+  "exam-system": {
+    "path": "/practice/fi1/system",
+    "status": 200,
+    "bodyHead": "Skip to main content CERTIFICATIONS Back to the Station THE PREVENTION DESK FIND IT FAST. WALK IN READY. Academies Passport Training Lab Fire/EMS Cadets Get Hired Products Departments ICC FIRE INSPECTOR I · EXAM SYSTEM Fire Inspector I Exam System The full question bank with timed practice and per-d",
+    "msgs": [
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      },
+      {
+        "type": "error",
+        "text": "eval() is not supported in this environment. If this page was served with a `Content-Security-Policy` header, make sure that `unsafe-eval` is included. React requires eval() in development mode for various debugging features like reconstructing callstacks from a different environment.\nReact will never use eval() in production mode"
+      },
+      {
+        "type": "error",
+        "text": "WebSocket connection to 'ws://127.0.0.1:3144/_next/hmr?id=iWIcAV5sGfRPrA9ypLa31' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      },
+      {
+        "type": "error",
+        "text": "WebSocket connection to 'ws://127.0.0.1:3144/_next/hmr?id=iWIcAV5sGfRPrA9ypLa31' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      },
+      {
+        "type": "error",
+        "text": "WebSocket connection to 'ws://127.0.0.1:3144/_next/hmr?id=iWIcAV5sGfRPrA9ypLa31' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      }
+    ]
+  },
+  "breathing-control": {
+    "path": "/profession/wellbeing/guided-breathing",
+    "status": 200,
+    "bodyHead": "Skip to main content Back to the Station THE PREVENTION DESK FIND IT FAST. WALK IN READY. The Profession › Mental Health Debriefing › Guided Breathing Mental Health Debriefing Help Now Today's Briefing Support Systems The Job and Your Mind Brother/Sister For Families Family Rhythms Your Support Plan",
+    "msgs": [
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      },
+      {
+        "type": "error",
+        "text": "eval() is not supported in this environment. If this page was served with a `Content-Security-Policy` header, make sure that `unsafe-eval` is included. React requires eval() in development mode for various debugging features like reconstructing callstacks from a different environment.\nReact will never use eval() in production mode"
+      },
+      {
+        "type": "error",
+        "text": "WebSocket connection to 'ws://127.0.0.1:3144/_next/hmr?id=yoS5hWl0OFL2leTfxtBvu' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      },
+      {
+        "type": "error",
+        "text": "WebSocket connection to 'ws://127.0.0.1:3144/_next/hmr?id=yoS5hWl0OFL2leTfxtBvu' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      },
+      {
+        "type": "error",
+        "text": "WebSocket connection to 'ws://127.0.0.1:3144/_next/hmr?id=yoS5hWl0OFL2leTfxtBvu' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      },
+      {
+        "type": "error",
+        "text": "WebSocket connection to 'ws://127.0.0.1:3144/_next/hmr?id=yoS5hWl0OFL2leTfxtBvu' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      }
+    ]
+  }
+}

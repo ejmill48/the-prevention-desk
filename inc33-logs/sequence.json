@@ -1,0 +1,142 @@
+[
+  {
+    "a": "/cert/hazmat-awareness/photo-id",
+    "b": "/practice/fi1/study-plan",
+    "i": 0,
+    "ea": 0,
+    "eb": 1
+  },
+  {
+    "a": "/cert/hazmat-awareness/photo-id",
+    "b": "/practice/fi1/study-plan",
+    "i": 1,
+    "ea": 0,
+    "eb": 0
+  },
+  {
+    "a": "/cert/hazmat-awareness/photo-id",
+    "b": "/practice/fi1/study-plan",
+    "i": 2,
+    "ea": 0,
+    "eb": 1
+  },
+  {
+    "a": "/cert/hazmat-awareness/photo-id",
+    "b": "/practice/fi1/study-plan",
+    "i": 3,
+    "ea": 0,
+    "eb": 1
+  },
+  {
+    "a": "/start-here/kids-corner/coloring/fire-engine/color",
+    "b": "/practice/fi1/study-plan",
+    "i": 0,
+    "ea": 4,
+    "eb": 0
+  },
+  {
+    "a": "/start-here/kids-corner/coloring/fire-engine/color",
+    "b": "/practice/fi1/study-plan",
+    "i": 1,
+    "ea": 4,
+    "eb": 0
+  },
+  {
+    "a": "/start-here/kids-corner/coloring/fire-engine/color",
+    "b": "/practice/fi1/study-plan",
+    "i": 2,
+    "ea": 4,
+    "eb": 0
+  },
+  {
+    "a": "/start-here/kids-corner/coloring/fire-engine/color",
+    "b": "/practice/fi1/study-plan",
+    "i": 3,
+    "ea": 4,
+    "eb": 0
+  },
+  {
+    "a": "/profession/wellbeing/guided-breathing",
+    "b": "/practice/fi1/study-plan",
+    "i": 0,
+    "ea": 0,
+    "eb": 0
+  },
+  {
+    "a": "/profession/wellbeing/guided-breathing",
+    "b": "/practice/fi1/study-plan",
+    "i": 1,
+    "ea": 0,
+    "eb": 0
+  },
+  {
+    "a": "/profession/wellbeing/guided-breathing",
+    "b": "/practice/fi1/study-plan",
+    "i": 2,
+    "ea": 0,
+    "eb": 0
+  },
+  {
+    "a": "/profession/wellbeing/guided-breathing",
+    "b": "/practice/fi1/study-plan",
+    "i": 3,
+    "ea": 0,
+    "eb": 0
+  },
+  {
+    "a": "/practice/fi1/study-plan",
+    "b": "/practice/fi1/system",
+    "i": 0,
+    "ea": 0,
+    "eb": 0
+  },
+  {
+    "a": "/practice/fi1/study-plan",
+    "b": "/practice/fi1/system",
+    "i": 1,
+    "ea": 1,
+    "eb": 0
+  },
+  {
+    "a": "/practice/fi1/study-plan",
+    "b": "/practice/fi1/system",
+    "i": 2,
+    "ea": 0,
+    "eb": 0
+  },
+  {
+    "a": "/practice/fi1/study-plan",
+    "b": "/practice/fi1/system",
+    "i": 3,
+    "ea": 0,
+    "eb": 0
+  },
+  {
+    "a": "/cert/fi1/tab-map?l=1",
+    "b": "/practice/fi1/system",
+    "i": 0,
+    "ea": 0,
+    "eb": 1
+  },
+  {
+    "a": "/cert/fi1/tab-map?l=1",
+    "b": "/practice/fi1/system",
+    "i": 1,
+    "ea": 0,
+    "eb": 0
+  },
+  {
+    "a": "/cert/fi1/tab-map?l=1",
+    "b": "/practice/fi1/system",
+    "i": 2,
+    "ea": 0,
+    "eb": 0
+  },
+  {
+    "a": "/cert/fi1/tab-map?l=1",
+    "b": "/practice/fi1/system",
+    "i": 3,
+    "ea": 0,
+    "eb": 1
+  }
+]

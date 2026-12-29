@@ -595,7 +595,7 @@ export default function ProfilePage() {
         <div className="card">
           <span className="status">Free shelf — yours</span>
           <h3>Start studying — free</h3>
-          <p>Every desk&apos;s 15-question sample, playable now. Finish one and save the report —
+          <p>Every desk&apos;s sample, playable now. Finish one and save the report —
             it lands in your diagnostics below.</p>
           <ul className="includes" style={{ marginLeft: 18, marginTop: 10 }}>
             {CERT_ORDER.map((c) => (
@@ -693,7 +693,7 @@ export default function ProfilePage() {
             <h3>✍️ Practice</h3>
             <p>
               Every desk&apos;s practice, laid out by certification — the free
-              15-question samples and the full Exam Systems in your library, every
+              samples and the full Exam Systems in your library, every
               question with the why, cited to the code.
             </p>
             <p style={{ marginTop: 10, marginBottom: 0, color: "var(--ember)", fontWeight: 700 }}>

@@ -310,7 +310,7 @@ ${opts}
       <p class="taste-sub">Five questions from the Fire Inspector II sample pack — the same fixed fifteen every member starts with. Pick an answer and the key opens: the explanation, and the code section behind it. No account, no email. This is the work, not a trailer.</p>
 ${cards}
       <p class="taste-score" role="status"></p>
-      <p class="taste-close" hidden>That&rsquo;s the taste. The full 15-question sample — and the bank behind it — opens with the Station. Join the launch list and the sample pack is yours the day we open.</p>
+      <p class="taste-close" hidden>That&rsquo;s the taste. The full sample — and the bank behind it — opens with the Station. Join the launch list and the sample pack is yours the day we open.</p>
     </section>`;
 }
 
@@ -618,7 +618,7 @@ ${tasteBlock()}
          exempt in GATE_PUBLIC_PATHS so this door traverses. -->
     <section class="capture" aria-label="Try Quick 10">
       <h2>Try Quick 10.</h2>
-      <p class="capture-line">The first 10 questions of each track&rsquo;s fixed 15-question sample pack, free to play. No account, no email. <a href="/quick-10">Open the Quick 10 window &rarr;</a></p>
+      <p class="capture-line">The first 10 questions of each track&rsquo;s sample pack, free to play. No account, no email. <a href="/quick-10">Open the Quick 10 window &rarr;</a></p>
     </section>
 ${visitorAnswerBlock()}
     <section class="strip" aria-label="At the Desk right now">

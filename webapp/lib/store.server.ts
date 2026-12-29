@@ -215,6 +215,15 @@ let cache: DbShape | null = null;
  * refreshDevStoreIfFileChanged below and lib/account.server.ts).
  */
 let cacheFingerprint: string | null = null;
+/**
+ * C9: the exact bytes of the last committed state, kept beside the
+ * fingerprint so a failed persist can restore them. `undefined`
+ * means the committed bytes are UNKNOWN (the load failed for a
+ * non-ENOENT reason — loadUnavailable): persist failures then report
+ * failure WITHOUT rolling back, because there is no known-good base
+ * to roll back to. `null` is the known committed "no file" state.
+ */
+let lastCommittedRaw: string | null | undefined = undefined;
 const NO_FILE = "no-file";
 function fingerprint(raw: string | null): string {
   return raw === null ? NO_FILE : createHash("sha256").update(raw).digest("hex");
@@ -320,12 +329,15 @@ async function load(): Promise<DbShape> {
         const raw = await fs.readFile(DB_PATH, "utf8");
         cache = parseDb(raw);
         cacheFingerprint = fingerprint(raw);
+        lastCommittedRaw = raw;
       } catch (e) {
         if ((e as { code?: string })?.code === "ENOENT") {
           cache = { ...EMPTY };
+          lastCommittedRaw = null;
         } else {
           loadUnavailable = true;
           cache = freshEmpty();
+          lastCommittedRaw = undefined;
         }
         cacheFingerprint = fingerprint(null);
       }
@@ -335,20 +347,54 @@ async function load(): Promise<DbShape> {
   return loadPromise;
 }
 
-let persistChain: Promise<void> = Promise.resolve();
+let persistChain: Promise<boolean> = Promise.resolve(true);
 
-async function persist(): Promise<void> {
+/**
+ * C9 cure (Inc396 split-verdict limb): persist REPORTS its outcome
+ * and, on failure, restores the last committed state. The pre-cure
+ * shape swallowed the write error (`catch {}` — "dev store degrades
+ * to in-memory"), so a denied write left the cache ahead of the
+ * durable file while callers reported success — Slappy2's actual-dev
+ * gate caught a denied write returning "committed" with memory
+ * changed and the durable original intact, and a full PUT answering
+ * 200 with a fresh token over a write that never landed.
+ *
+ * The cured semantics: a persist either lands whole (the cache IS
+ * the committed state; returns true) or fails (returns false, and
+ * the cache is rolled back to the last committed bytes, so memory
+ * never claims more than the disk holds). A mutation whose persist
+ * fails is reverted with the rollback — including any not-yet-durable
+ * mutation the failed snapshot carried; that is the honest price of
+ * the whole-file shape, and it is strictly better than the silent
+ * divergence it replaces. When the committed bytes are unknown
+ * (loadUnavailable), no rollback is attempted — there is no
+ * known-good base — but the failure is still reported.
+ */
+async function persist(): Promise<boolean> {
   // Inc396: serialize whole-file writes through a chain, snapshotting
   // the cache at execution time, so a delayed persist can never land
   // after a newer one and revert the file to an older state.
-  const run = async () => {
-    if (!cache) return;
+  const run = async (): Promise<boolean> => {
+    if (!cache) return true;
     const raw = JSON.stringify(cache, null, 1);
     try {
       await fs.writeFile(DB_PATH, raw, "utf8");
       cacheFingerprint = fingerprint(raw);
+      lastCommittedRaw = raw;
+      return true;
     } catch {
-      // read-only filesystem etc. — dev store degrades to in-memory
+      if (lastCommittedRaw !== undefined) {
+        if (lastCommittedRaw === null) {
+          cache = freshEmpty();
+        } else {
+          try {
+            cache = parseDb(lastCommittedRaw);
+          } catch {
+            cache = freshEmpty();
+          }
+        }
+      }
+      return false;
     }
   };
   persistChain = persistChain.then(run, run);
@@ -380,11 +426,13 @@ export async function refreshDevStoreIfFileChanged(): Promise<void> {
   if (raw === null) {
     cache = freshEmpty();
     cacheFingerprint = fingerprint(null);
+    lastCommittedRaw = null;
     return;
   }
   try {
     cache = parseDb(raw);
     cacheFingerprint = fingerprint(raw);
+    lastCommittedRaw = raw;
   } catch {
     // torn read — keep the cache; do not destroy state on a guess
   }
@@ -1690,7 +1738,14 @@ export class DevFileStore implements Store {
     if (!matches) return "superseded";
     if (i >= 0) db.runStates[i] = record;
     else db.runStates.push(record);
-    await persist();
+    // C9: "committed" is a durable claim, not a memory claim. A
+    // persist that failed has already rolled the cache back to the
+    // previous committed state (see persist()); the save reports
+    // "unavailable" so the route answers 503 and issues NO token,
+    // instead of the pre-cure 200 + fresh token over a write that
+    // never landed.
+    const durable = await persist();
+    if (!durable) return "unavailable";
     return "committed";
   }
 

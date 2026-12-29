@@ -20,9 +20,15 @@ export async function generateMetadata(props: PageProps<"/practice/[cert]">) {
   if (!isCertSlug(cert)) return {};
   const info = CERTS[cert];
   const pName = info.productName ?? info.name;
+  // Row 9 count-copy cure (Dec 28, 2026): the stated count is the
+  // SERVED count derived once from sampleFor — the same derivation
+  // the H1, the hold disclosure, and the cert door read — so the
+  // metadata can never assert the nominal pack size as current
+  // while a hold shortens the pack (FF-I serves 14 under ff1-143).
+  const servedCount = sampleFor(cert).length;
   return {
     title: `${pName} — Free Sample Practice — The Prevention Desk`,
-    description: `The free sample for ${info.name}: 15 original practice questions drawn from the Desk's bank, graded on the spot with the source citation and why each wrong answer is wrong. No account needed.`,
+    description: `The free sample for ${info.name}: ${servedCount} original practice questions drawn from the Desk's bank, graded on the spot with the source citation and why each wrong answer is wrong. No account needed.`,
     alternates: { canonical: `/practice/${cert}` },
     openGraph: {
       type: "website",
@@ -30,13 +36,13 @@ export async function generateMetadata(props: PageProps<"/practice/[cert]">) {
       url: `/practice/${cert}`,
       locale: "en_US",
       title: `${pName} — Free Sample Practice — The Prevention Desk`,
-      description: `The free sample for ${info.name}: 15 original practice questions drawn from the Desk's bank, graded on the spot with the source citation and why each wrong answer is wrong. No account needed.`,
+      description: `The free sample for ${info.name}: ${servedCount} original practice questions drawn from the Desk's bank, graded on the spot with the source citation and why each wrong answer is wrong. No account needed.`,
       images: [{ url: "/og-image.png", width: 1200, height: 630, type: "image/png", alt: `${pName} — Free Sample Practice — The Prevention Desk` }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${pName} — Free Sample Practice — The Prevention Desk`,
-      description: `The free sample for ${info.name}: 15 original practice questions drawn from the Desk's bank, graded on the spot with the source citation and why each wrong answer is wrong. No account needed.`,
+      description: `The free sample for ${info.name}: ${servedCount} original practice questions drawn from the Desk's bank, graded on the spot with the source citation and why each wrong answer is wrong. No account needed.`,
       images: [{ url: "/og-image.png", width: 1200, height: 630, type: "image/png", alt: `${pName} — Free Sample Practice — The Prevention Desk` }],
     },
   };
@@ -81,7 +87,7 @@ export default async function SamplePracticePage(props: PageProps<"/practice/[ce
           The band is this face's header only — the sample run
           below it and every stem stay image-free. */}
       <TrackBand desk={cert} variant="setlist">
-        <h1>{pShort} — free 15-question sample</h1>
+        <h1>{pShort} — free {sample.length}-question sample</h1>
       </TrackBand>
       <p className="lede">
         {info.sampleNote} Answer, get the explanation and the citation on the spot, and see your

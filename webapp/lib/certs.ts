@@ -99,7 +99,7 @@ export const CERTS: Record<CertSlug, CertInfo> = {
     ],
     blueprintNote:
       "Blueprint frame (ICC Exam 67): the four areas above are the blueprint's own — General Inspection Administration 20 · General Provisions for Fire Safety 36 · Occupancies 22 · Regulated Materials and Processes 22. The bank is allocated across the four areas.",
-    sampleNote: "15 free questions drawn from the Inspector II bank.",
+    sampleNote: "Free sample questions drawn from the Inspector II bank.",
     tip: "Hot work ends, the fire watch doesn't — it stays 30 more minutes (2021 IFC §3504.2.1). And in the warehouse: storage 18 inches below sprinkler deflectors, every aisle, every time.",
     game: { name: "Exam 67 Sprint", emoji: "🏆" },
   pathNote:
@@ -132,7 +132,7 @@ export const CERTS: Record<CertSlug, CertInfo> = {
       "Occupancies",
       "Regulated Materials and Processes",
     ],
-    sampleNote: "15 free questions drawn from the Inspector I bank.",
+    sampleNote: "Free sample questions drawn from the Inspector I bank.",
     tip: "Two extinguisher duties, two clocks: the owner's documented monthly visual check, and certified annual maintenance. Current tags with five missing months of initials is still a violation (75 ft max travel for Class A).",
     game: { name: "Code Basics Sprint", emoji: "🔰" },
   pathNote:
@@ -182,7 +182,7 @@ export const CERTS: Record<CertSlug, CertInfo> = {
       "Occupancy Requirements",
     ],
     sampleNote:
-      "15 free questions drawn from the CFI bank across administration, systems, hazmat, and occupancy.",
+      "Free sample questions drawn from the CFI bank across administration, systems, hazmat, and occupancy.",
     tip: "13 builds it, 25 maintains it. Design and installation questions live in NFPA 13; inspection, testing, and maintenance questions live in NFPA 25. Half of CFI prep is knowing which book the question is in.",
     game: { name: "Which Standard?", emoji: "📏" },
   pathNote:
@@ -220,7 +220,7 @@ export const CERTS: Record<CertSlug, CertInfo> = {
       "Area 12 — Hazardous Materials Awareness Interface",
       "Area 13 — Fire & Life-Safety Basics",
     ],
-    sampleNote: "15 free questions drawn from the Firefighter I bank across the Chapter 6 JPR areas.",
+    sampleNote: "Free sample questions drawn from the Firefighter I bank across the Chapter 6 JPR areas.",
     tip: "Set the ladder at 75 degrees: base out about a quarter of the working length — roughly 6 feet for a 24-foot ladder. Too flat slides, too steep tips.",
     game: { name: "Size-Up Challenge", emoji: "🚒" },
   pathNote:
@@ -255,7 +255,7 @@ export const CERTS: Record<CertSlug, CertInfo> = {
       "Area 9 — Water Supply & Hydraulics Basics",
       "Area 10 — Communications, Reports & Documentation",
     ],
-    sampleNote: "15 free questions drawn from the Firefighter II bank across the Chapter 7 JPR areas.",
+    sampleNote: "Free sample questions drawn from the Firefighter II bank across the Chapter 7 JPR areas.",
     tip: "Friction loss climbs with the square of the flow: double the GPM and you get roughly four times the loss in the same line. When the line feels dead, check the math before the nozzle.",
     game: { name: "The Senior Firefighter", emoji: "🧑‍🚒" },
   pathNote:
@@ -288,7 +288,7 @@ export const CERTS: Record<CertSlug, CertInfo> = {
       "Secondary Assessment",
       "Scene Size-Up & Safety",
     ],
-    sampleNote: "15 free scenario questions drawn from the EMT bank, written the way the adaptive exam thinks: assess, decide, act.",
+    sampleNote: "Free sample scenario questions drawn from the EMT bank, written the way the adaptive exam thinks: assess, decide, act.",
     tip: "Chest pain with a systolic under ~90–100? Hold the nitro, transport promptly, and consult medical control. Aspirin is the time-critical move; nitro with a low BP makes it worse.",
     game: { name: "Patient Call", emoji: "🚑" },
   productNote:

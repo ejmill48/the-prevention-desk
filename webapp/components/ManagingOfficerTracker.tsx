@@ -130,7 +130,7 @@ function subscribeMarks(onChange: () => void) {
   };
 }
 
-function readMarksView(): Marks {
+export function readMarksView(): Marks {
   let raw: string | null = null;
   try {
     raw = localStorage.getItem(STORE_KEY);
@@ -143,7 +143,15 @@ function readMarksView(): Marks {
     try {
       const parsed = JSON.parse(raw) as unknown;
       if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
-        view = parsed as Marks;
+        /* CX3c source-audit cure (Dec 29, 2026): the marks shape
+           is boolean-only — a non-boolean value (a hand-edited or
+           foreign store) is not a mark and never counts toward
+           completion. Boolean entries pass through untouched;
+           the stored bytes themselves are never rewritten by a
+           read. */
+        for (const [k, v] of Object.entries(parsed as Record<string, unknown>)) {
+          if (typeof v === "boolean") view[k] = v;
+        }
       }
     } catch {
       view = {};
@@ -153,11 +161,17 @@ function readMarksView(): Marks {
   return view;
 }
 
-function writeMark(id: string, next: boolean): boolean {
+export function writeMark(id: string, next: boolean): boolean {
   const out = { ...readMarksView(), [id]: next };
+  const payload = JSON.stringify(out);
   let ok = true;
   try {
-    localStorage.setItem(STORE_KEY, JSON.stringify(out));
+    localStorage.setItem(STORE_KEY, payload);
+    /* CX3c source-audit cure: a non-throwing setItem is not
+       proof — the write counts only when the readback is the
+       exact payload, so a silent drop is reported as a failed
+       write instead of wearing a saved mark. */
+    if (localStorage.getItem(STORE_KEY) !== payload) ok = false;
   } catch {
     /* CX3c C2: a failed write is reported to the caller — the mark
        reverts on re-read and the face must say why, never silently. */
@@ -169,18 +183,29 @@ function writeMark(id: string, next: boolean): boolean {
 }
 
 /* CX3c C2: read health is a named state — corrupt marks and a blocked
-   read never collapse silently to "nothing marked". */
-function readMarksHealth(): "none" | "saved" | "corrupt" | "blocked" {
+   read never collapse silently to "nothing marked".
+   CX3c source-audit cure (Dec 29, 2026): only a missing key is
+   "none" (existing empty-string bytes are corrupt, not none),
+   and an object whose values are not all booleans is the wrong
+   shape — corrupt, not saved. */
+export function readMarksHealth(): "none" | "saved" | "corrupt" | "blocked" {
   let raw: string | null;
   try {
     raw = localStorage.getItem(STORE_KEY);
   } catch {
     return "blocked";
   }
-  if (!raw) return "none";
+  if (raw === null) return "none";
   try {
     const parsed = JSON.parse(raw) as unknown;
-    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? "saved" : "corrupt";
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return "corrupt";
+    }
+    return Object.values(parsed as Record<string, unknown>).every(
+      (v) => typeof v === "boolean",
+    )
+      ? "saved"
+      : "corrupt";
   } catch {
     return "corrupt";
   }
@@ -260,8 +285,27 @@ export default function ManagingOfficerTracker() {
     setHydrated(true);
   }, []);
 
+  /* CX3c source-audit cure (Dec 29, 2026): health was assigned
+     only at mount, so a corrupt/blocked warning could persist
+     after a successful edit healed the store, and a cross-tab
+     change never moved it. Health is re-read on every store
+     change this face can observe — its own writes (the change
+     event writeMark dispatches) and other tabs' writes (the
+     storage event) — so the warning always describes the bytes
+     as they stand now. */
+  useEffect(() => {
+    const refresh = () => setHealth(readMarksHealth());
+    window.addEventListener(CHANGE_EVENT, refresh);
+    window.addEventListener("storage", refresh);
+    return () => {
+      window.removeEventListener(CHANGE_EVENT, refresh);
+      window.removeEventListener("storage", refresh);
+    };
+  }, []);
+
   function toggle(id: string, next: boolean) {
     setWriteFailed(!writeMark(id, next));
+    setHealth(readMarksHealth());
   }
 
   return (

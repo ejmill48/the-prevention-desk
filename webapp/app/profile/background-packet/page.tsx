@@ -51,6 +51,10 @@ const SEVERITY_ORDER: { key: PacketFinding["severity"]; label: string }[] = [
 export default function BackgroundPacketPage() {
   const { user, ready } = useAuth();
   const [owned, setOwned] = useState<boolean | null>(null);
+  // CX3b B1: a failed ownership check is its own state — it never
+  // wears the not-owned face (which carries the buy ask).
+  const [loadError, setLoadError] = useState(false);
+  const [loadRound, setLoadRound] = useState(0);
   const [doc, setDoc] = useState<PacketDoc>(EMPTY_PACKET);
   const [busy, setBusy] = useState(false);
   const [checkBusy, setCheckBusy] = useState(false);
@@ -68,16 +72,16 @@ export default function BackgroundPacketPage() {
           setOwned(data.owned);
           if (data.owned && data.doc) setDoc(data.doc);
         } else if (!cancelled) {
-          setOwned(false);
+          setLoadError(true);
         }
       } catch {
-        if (!cancelled) setOwned(false);
+        if (!cancelled) setLoadError(true);
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [user]);
+  }, [user, loadRound]);
 
   if (!ready) {
     // O1-20: holding skeleton of this door (title, what the Builder
@@ -211,6 +215,28 @@ export default function BackgroundPacketPage() {
           </p>
           <p className="sample-cta">
             <Link href="/profile/success/hiring-road">🛣️ The Road In →</Link>
+          </p>
+        </div>
+      </section>
+    );
+  }
+
+  if (owned === null && loadError) {
+    // CX3b B1: load-failed face — grants nothing, denies nothing,
+    // shows no packet content and no buy ask; retry recovers.
+    return (
+      <section>
+        <div className="form-card">
+          <h1>🗂️ Background Packet Builder</h1>
+          <p role="alert" className="lede" style={{ fontSize: "1.02rem" }}>
+            We couldn&apos;t check your packet access just now — a connection or server
+            hiccup. That says nothing about whether the Builder is yours: nothing is
+            granted and nothing is denied by a failed check.
+          </p>
+          <p style={{ marginTop: 18 }}>
+            <button type="button" className="btn" onClick={() => { setLoadError(false); setLoadRound((r) => r + 1); }}>
+              Try checking again
+            </button>
           </p>
         </div>
       </section>
@@ -709,8 +735,11 @@ export default function BackgroundPacketPage() {
             Delete packet
           </button>
         </p>
-        <p role="status" style={msg ? { marginTop: 8, color: msg.ok ? "var(--ok, #2F6B2F)" : "var(--bad, #8c2b1d)" } : { margin: 0 }}>
-          {msg ? msg.text : ""}
+        <p role="status" style={msg?.ok ? { marginTop: 8, color: "var(--ok, #2F6B2F)" } : { margin: 0 }}>
+          {msg?.ok ? msg.text : ""}
+        </p>
+        <p role="alert" style={msg && !msg.ok ? { marginTop: 8, color: "var(--bad, #8c2b1d)" } : { margin: 0 }}>
+          {msg && !msg.ok ? msg.text : ""}
         </p>
       </div>
 

@@ -34,6 +34,9 @@ export default function DataExport() {
   const [loaded, setLoaded] = useState(false);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  // CX3b B1: a failed load never wears the not-requested face.
+  const [loadError, setLoadError] = useState(false);
+  const [loadRound, setLoadRound] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -42,10 +45,10 @@ export default function DataExport() {
         const res = await fetch("/api/member/export-request");
         if (res.ok) {
           const data = (await res.json()) as { request: ExportRequestRecord | null };
-          if (!cancelled) setRequest(data.request);
-        }
+          if (!cancelled) { setRequest(data.request); setLoadError(false); }
+        } else if (!cancelled) setLoadError(true);
       } catch {
-        // state unknown — the card renders its not-yet-requested face
+        if (!cancelled) setLoadError(true);
       } finally {
         if (!cancelled) setLoaded(true);
       }
@@ -53,7 +56,7 @@ export default function DataExport() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [loadRound]);
 
   async function onRequest() {
     setBusy(true);
@@ -121,6 +124,10 @@ export default function DataExport() {
               ? `Export sent — requested ${requestedOn}`
               : `Export requested ${requestedOn} — being prepared`}
           </span>
+        ) : loadError ? (
+          <button type="button" className="gbtn alt" onClick={() => { setLoadError(false); setLoaded(false); setLoadRound((r) => r + 1); }}>
+            Try checking again
+          </button>
         ) : (
           <><button type="button" className="gbtn alt" onClick={() => void onRequest()} disabled={busy || !loaded} aria-busy={busy}>
             {busy ? "Filing…" : "Request my data export"}
@@ -134,11 +141,10 @@ export default function DataExport() {
           it&apos;ll be chased down.
         </p>
       )}
-      {msg && (
-        <p className={msg.ok ? "form-ok" : "form-error"} role={msg.ok ? "status" : "alert"} style={{ marginTop: 10 }}>
-          {msg.text}
-        </p>
-      )}
+      <p role="status" style={!loaded ? { marginTop: 10 } : { margin: 0 }}>{!loaded ? "Checking whether you've already filed a request…" : ""}</p>
+      <p role="alert" className="form-error" style={loadError ? { marginTop: 10 } : { margin: 0 }}>{loadError ? "We couldn't check whether you've already filed a request — a filed request, if you have one, is still on file. Try checking again before filing another." : ""}</p>
+      <p className="form-ok" role="status" style={msg?.ok ? { marginTop: 10 } : { margin: 0 }}>{msg?.ok ? msg.text : ""}</p>
+      <p className="form-error" role="alert" style={msg && !msg.ok ? { marginTop: 10 } : { margin: 0 }}>{msg && !msg.ok ? msg.text : ""}</p>
     </div>
   );
 }

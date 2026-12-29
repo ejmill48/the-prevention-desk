@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/lib/auth";
 
 /**
@@ -29,8 +29,13 @@ const KIND_LABEL: Record<string, string> = {
 
 export default function InboxPage() {
   const { user, ready } = useAuth();
-  const [letters, setLetters] = useState<LetterItem[]>([]);
+  // CX3b B1: null = still loading; load failure is its own face.
+  const [letters, setLetters] = useState<LetterItem[] | null>(null);
+  const [loadError, setLoadError] = useState(false);
+  const [readMsg, setReadMsg] = useState<string | null>(null);
+  const [readError, setReadError] = useState<string | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
+  const openHeadingRef = useRef<HTMLHeadingElement>(null);
 
   const load = useCallback(async () => {
     try {
@@ -38,14 +43,15 @@ export default function InboxPage() {
       if (res.ok) {
         const d = (await res.json()) as { letters: LetterItem[] };
         setLetters(d.letters);
-      }
-    } catch { /* an empty inbox renders honestly below */ }
+        setLoadError(false);
+      } else setLoadError(true);
+    } catch { setLoadError(true); }
   }, []);
 
   // eslint-disable-next-line react-hooks/set-state-in-effect -- async load: every setState runs after an awaited fetch, no synchronous cascading render (rule traces the call, not the await boundary)
   useEffect(() => { if (user) void load(); }, [user, load]);
 
-  if (!ready) return (<section><h1>📬 Desk Inbox</h1><p role="status" className="lede">Stand by — loading your account…</p></section>);
+  if (!ready) return (<section><h1>📬 Desk Inbox</h1><p className="lede">Stand by — loading your account…</p></section>);
   if (!user) {
     return (
       <section><div className="form-card"><h1>📬 Desk Inbox</h1>
@@ -57,14 +63,21 @@ export default function InboxPage() {
   async function openLetter(letter: LetterItem) {
     setOpenId(letter.id);
     if (!letter.read) {
+      setReadMsg(null); setReadError(null);
       try {
-        await fetch("/api/gethired/inbox/read", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ letterId: letter.id }) });
-        setLetters((prev) => prev.map((l) => (l.id === letter.id ? { ...l, read: true } : l)));
-      } catch { /* read-marking is a nicety; the letter still opens */ }
+        const res = await fetch("/api/gethired/inbox/read", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ letterId: letter.id }) });
+        if (!res.ok) throw new Error("read-mark failed");
+        setLetters((prev) => (prev ? prev.map((l) => (l.id === letter.id ? { ...l, read: true } : l)) : prev));
+        setReadMsg("Letter marked read.");
+      } catch { setReadError("That letter opened, but marking it read didn't land — it may still show as unread."); }
     }
   }
 
-  const open = letters.find((l) => l.id === openId) ?? null;
+  const open = letters?.find((l) => l.id === openId) ?? null;
+
+  // CX3b B2: opening a letter moves focus to its heading (announce
+  // OR focus — the letter no longer mounts inside a live region).
+  useEffect(() => { if (openId) openHeadingRef.current?.focus(); }, [openId]);
 
   return (
     <>
@@ -83,12 +96,15 @@ export default function InboxPage() {
       </section>
 
       <section style={{ paddingTop: 0 }}>
-        {letters.length === 0 && (
+        <p role="status" style={letters === null && !loadError ? undefined : { margin: 0 }}>{letters === null && !loadError ? "Loading your letters…" : readMsg ?? ""}</p>
+        <p role="alert" style={loadError || readError ? { color: "var(--bad, #8c2b1d)" } : { margin: 0 }}>{loadError ? "Your letters couldn't be loaded just now — this is not an empty inbox." : readError ?? ""}</p>
+        {loadError && (<p><button type="button" className="btn alt" onClick={() => { setLoadError(false); void load(); }}>Try loading your letters again</button></p>)}
+        {letters !== null && letters.length === 0 && (
           <div className="card"><span className="status">No letters yet</span>
-            <p style={{ marginTop: 8 }}>Letters arrive the day after you submit a Get Hired application. <Link href="/profile/get-hired">Start a PRACTICE run →</Link></p></div>
+            <p role="status" style={{ marginTop: 8 }}>No letters yet. Letters arrive the day after you submit a Get Hired application. <Link href="/profile/get-hired">Start a PRACTICE run →</Link></p></div>
         )}
         <ul role="list" style={{ listStyle: "none", padding: 0 }}>
-          {letters.map((letter) => (
+          {(letters ?? []).map((letter) => (
             <li key={letter.id} style={{ marginTop: 10 }}>
               {letter.revealed ? (
                 <button type="button" className="gbtn" style={{ width: "100%", textAlign: "left" }} onClick={() => void openLetter(letter)}>
@@ -106,12 +122,12 @@ export default function InboxPage() {
       </section>
 
       {open && open.revealed && (
-        <section style={{ paddingTop: 0 }} aria-live="polite">
+        <section style={{ paddingTop: 0 }}>
           <div className="card" style={{ borderWidth: 2 }}>
             <p style={{ letterSpacing: "0.06em", fontSize: ".85rem" }}>
               THE PREVENTION DESK · THE HIRING BOARD — <b>PRACTICE</b>
             </p>
-            <h2 style={{ fontSize: "1.4rem", margin: "8px 0" }}>{open.subject}</h2>
+            <h2 ref={openHeadingRef} tabIndex={-1} style={{ fontSize: "1.4rem", margin: "8px 0" }}>{open.subject}</h2>
             <pre style={{ whiteSpace: "pre-wrap", fontFamily: "inherit", fontSize: "1rem", lineHeight: 1.55 }}>{open.body}</pre>
             <p style={{ marginTop: 14 }}>
               <Link href={`/profile/get-hired/${open.runId}`}>Open the run room →</Link>

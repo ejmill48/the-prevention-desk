@@ -32,6 +32,8 @@ export default function ProfilePhoto({
   const [staged, setStaged] = useState<{ url: string; blob: Blob } | null>(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  // CX3b B1: loading / no-photo (404) / load-failed are three faces.
+  const [photoState, setPhotoState] = useState<"loading" | "ready" | "error">("loading");
   const inputRef = useRef<HTMLInputElement>(null);
   const urlRef = useRef<string | null>(null);
   const stagedRef = useRef<string | null>(null);
@@ -54,11 +56,15 @@ export default function ProfilePhoto({
       if (res.ok) {
         const blob = await res.blob();
         adoptUrl(URL.createObjectURL(blob));
-      } else {
+        setPhotoState("ready");
+      } else if (res.status === 404) {
         adoptUrl(null);
+        setPhotoState("ready");
+      } else {
+        setPhotoState("error");
       }
     } catch {
-      adoptUrl(null);
+      setPhotoState("error");
     }
   }
 
@@ -149,6 +155,7 @@ export default function ProfilePhoto({
       const res = await fetch("/api/member/photo", { method: "DELETE" });
       if (!res.ok) throw new Error("remove failed");
       adoptUrl(null);
+      setPhotoState("ready");
       setMsg({ ok: true, text: "Picture removed." });
     } catch {
       setMsg({ ok: false, text: "That picture didn't come off — try again." });
@@ -223,10 +230,15 @@ export default function ProfilePhoto({
             type="button"
             className="btn"
             onClick={() => inputRef.current?.click()}
-            disabled={busy}
-           aria-busy={busy}>
-            {busy ? "Saving…" : photoUrl ? "Replace picture" : "Add your picture"}
-          </button><span role="status" className="sr-only">{busy ? "Saving…" : ""}</span>
+            disabled={busy || photoState === "loading"}
+           aria-busy={busy || photoState === "loading"}>
+            {busy ? "Saving…" : photoState === "loading" ? "Loading your picture…" : photoUrl ? "Replace picture" : "Add your picture"}
+          </button><span role="status" className="sr-only">{busy ? "Saving…" : photoState === "loading" ? "Loading your picture…" : ""}</span>
+          {photoState === "error" && (
+            <button type="button" className="btn alt" onClick={() => { setPhotoState("loading"); void loadPhoto(); }}>
+              Try loading your picture again
+            </button>
+          )}
           {photoUrl && (
             <button type="button" className="btn alt" onClick={() => void onRemove()} disabled={busy} aria-busy={busy}>
               Remove picture
@@ -240,11 +252,9 @@ export default function ProfilePhoto({
           yours alone — nobody else can see it.") stood here. His
           words: there's no point to having all this. The buttons
           say what they do; the privacy is architecture, not copy. */}
-      {msg && (
-        <p className={msg.ok ? "form-ok" : "form-error"} role={msg.ok ? "status" : "alert"} style={{ margin: "10px auto 0", textAlign: "center", maxWidth: 320 }}>
-          {msg.text}
-        </p>
-      )}
+      <p role="alert" className="form-error" style={photoState === "error" ? { margin: "10px auto 0", textAlign: "center", maxWidth: 320 } : { margin: 0 }}>{photoState === "error" ? "Your picture couldn't be loaded just now — that doesn't mean you don't have one." : ""}</p>
+      <p className="form-ok" role="status" style={msg?.ok ? { margin: "10px auto 0", textAlign: "center", maxWidth: 320 } : { margin: 0 }}>{msg?.ok ? msg.text : ""}</p>
+      <p className="form-error" role="alert" style={msg && !msg.ok ? { margin: "10px auto 0", textAlign: "center", maxWidth: 320 } : { margin: 0 }}>{msg && !msg.ok ? msg.text : ""}</p>
     </>
   );
 }

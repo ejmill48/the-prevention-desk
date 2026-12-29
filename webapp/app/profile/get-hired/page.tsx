@@ -39,18 +39,21 @@ export default function GetHiredDashboardPage() {
   const [data, setData] = useState<DashData | null>(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
+  // CX3b B1: load failure is its own face, never loading-forever.
+  const [loadError, setLoadError] = useState(false);
 
   const load = useCallback(async () => {
     try {
       const res = await fetch("/api/gethired");
-      if (res.ok) setData((await res.json()) as DashData);
-    } catch { /* the door copy below still teaches the game */ }
+      if (res.ok) { setData((await res.json()) as DashData); setLoadError(false); }
+      else setLoadError(true);
+    } catch { setLoadError(true); }
   }, []);
 
   // eslint-disable-next-line react-hooks/set-state-in-effect -- async load: every setState runs after an awaited fetch, no synchronous cascading render (rule traces the call, not the await boundary)
   useEffect(() => { if (user) void load(); }, [user, load]);
 
-  if (!ready) return (<section><h1>🎯 Get Hired — PRACTICE</h1><p role="status" className="lede">Stand by — loading your account…</p></section>);
+  if (!ready) return (<section><h1>🎯 Get Hired — PRACTICE</h1><p className="lede">Stand by — loading your account…</p></section>);
 
   if (!user) {
     return (
@@ -141,7 +144,10 @@ export default function GetHiredDashboardPage() {
                 whichever comes first. The wait is never sold back to you; only a rerun is ever priced.
               </p>
             </div>
-          ) : (<p role="status" style={{ marginTop: 8 }}>Loading your loop status…</p>)}
+          ) : null}
+          <p role="status" style={!a && !loadError ? { marginTop: 8 } : { margin: 0 }}>{!a && !loadError ? "Loading your loop status…" : ""}</p>
+          <p role="alert" style={!a && loadError ? { marginTop: 8, color: "var(--bad, #8c2b1d)" } : { margin: 0 }}>{!a && loadError ? "Your loop status couldn't be loaded just now — that says nothing about your loops or eligibility." : ""}</p>
+          {!a && loadError && (<p style={{ marginTop: 8 }}><button type="button" className="btn alt" onClick={() => { setLoadError(false); void load(); }}>Try loading your loop status again</button></p>)}
           <p role="alert" style={msg ? { color: "var(--bad, #8c2b1d)" } : { margin: 0 }}>{msg ?? ""}</p>
           <p style={{ marginTop: 12 }}>
             {data?.activeRun ? (

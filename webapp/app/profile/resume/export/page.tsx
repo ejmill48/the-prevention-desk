@@ -190,7 +190,8 @@ export default function ResumeExportPage() {
       {!hasDocument ? (
         <section style={{ paddingTop: 0 }}>
           <div className="card">
-            <span className="status">Nothing to export yet</span>
+            {/* CX3b B2: full-face empty replacement takes focus. */}
+            <span className="status" tabIndex={-1} ref={(el) => { el?.focus(); }}>Nothing to export yet</span>
             <p style={{ marginTop: 8 }}>
               There&apos;s no saved resume document yet — the export renders from the resume
               you build and turn in. Build it first, then come back here and the document is

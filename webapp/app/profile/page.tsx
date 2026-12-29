@@ -77,6 +77,9 @@ export default function ProfilePage() {
   const [saveMsg, setSaveMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [saving, setSaving] = useState(false);
   const [attempts, setAttempts] = useState<AttemptRecord[] | null>(null);
+  // CX3b B1: attempts load failure never wears the zero face.
+  const [attemptsError, setAttemptsError] = useState(false);
+  const [attemptsRound, setAttemptsRound] = useState(0);
   const [localDiags, setLocalDiags] = useState<LocalDiag[]>([]);
 
   // Sync the form from the loaded profile (React's adjust-during-render
@@ -103,12 +106,12 @@ export default function ProfilePage() {
         const res = await fetch("/api/attempts");
         if (res.ok) {
           const data = (await res.json()) as { attempts: AttemptRecord[] };
-          if (!cancelled) setAttempts(data.attempts);
+          if (!cancelled) { setAttempts(data.attempts); setAttemptsError(false); }
         } else if (!cancelled) {
-          setAttempts([]);
+          setAttemptsError(true);
         }
       } catch {
-        if (!cancelled) setAttempts([]);
+        if (!cancelled) setAttemptsError(true);
       }
       try {
         const found: LocalDiag[] = [];
@@ -134,7 +137,7 @@ export default function ProfilePage() {
     return () => {
       cancelled = true;
     };
-  }, [userId]);
+  }, [userId, attemptsRound]);
 
   // "Now" for the exam countdown, captured on mount (render stays pure).
   const [todayMs, setTodayMs] = useState<number | null>(null);
@@ -583,8 +586,14 @@ export default function ProfilePage() {
                   year: "numeric",
                 })}</time>
               </p>
+            ) : attempts === null ? (
+              <p role="status">
+                {attemptsError
+                  ? "Your graded runs couldn't be loaded just now — that doesn't mean you have none."
+                  : "Loading your graded runs…"}
+              </p>
             ) : (
-              <p>
+              <p role="status">
                 No graded runs yet — your first sample is free, and it lands in your
                 diagnostics the moment you save the report.
               </p>
@@ -799,10 +808,22 @@ export default function ProfilePage() {
 <div className="card">
           <span className="status">Diagnostics</span>
           <h3>My diagnostics — Tool Roll history</h3>
-          {attempts === null ? (
+          {attempts === null && attemptsError ? (
+            <>
+              <p role="alert" style={{ color: "var(--bad, #8c2b1d)" }}>
+                Your diagnostics couldn&apos;t be loaded just now — this is not an empty
+                record, and nothing saved has been lost by a failed load.
+              </p>
+              <p style={{ marginTop: 8 }}>
+                <button type="button" className="gbtn alt" onClick={() => { setAttemptsError(false); setAttemptsRound((r) => r + 1); }}>
+                  Try loading your diagnostics again
+                </button>
+              </p>
+            </>
+          ) : attempts === null ? (
             <LoadingShape shape="lines" note="Stand by — loading your graded runs…" />
           ) : attempts.length === 0 && localDiags.length === 0 ? (
-            <p>
+            <p role="status">
               No diagnostics saved yet — finish any free sample above and save the report, or run
               an Exam System set, and it lands here: score, date, and the weakest domain to work
               next.
@@ -1160,7 +1181,8 @@ export default function ProfilePage() {
               Optional — set it and your profile counts down and paces to the day.
             </p>
           </div>
-          {saveMsg && <p className={saveMsg.ok ? "form-ok" : "form-error"} role={saveMsg.ok ? "status" : "alert"}>{saveMsg.text}</p>}
+          <p className="form-ok" role="status" style={saveMsg?.ok ? undefined : { margin: 0 }}>{saveMsg?.ok ? saveMsg.text : ""}</p>
+          <p className="form-error" role="alert" style={saveMsg && !saveMsg.ok ? undefined : { margin: 0 }}>{saveMsg && !saveMsg.ok ? saveMsg.text : ""}</p>
           <div style={{ marginTop: 16 }}>
             <button type="submit" className="gbtn" disabled={saving} aria-busy={saving}>
               {saving ? "Saving…" : "Save changes"}

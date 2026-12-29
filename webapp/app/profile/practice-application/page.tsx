@@ -26,6 +26,9 @@ export default function PracticeApplicationPage() {
   const { user, ready } = useAuth();
   const [answers, setAnswers] = useState<PracticeAnswers>(EMPTY_PRACTICE);
   const [history, setHistory] = useState<PracticeSubmissionRecord[]>([]);
+  // CX3b B4+B1: history region present while loading; failure named.
+  const [historyState, setHistoryState] = useState<"loading" | "ready" | "error">("loading");
+  const [historyRound, setHistoryRound] = useState(0);
   const [latest, setLatest] = useState<PracticeSubmissionRecord | null>(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -57,16 +60,16 @@ export default function PracticeApplicationPage() {
         const res = await fetch("/api/career/practice-application");
         if (res.ok) {
           const data = (await res.json()) as { submissions: PracticeSubmissionRecord[] };
-          if (!cancelled) setHistory(data.submissions);
-        }
+          if (!cancelled) { setHistory(data.submissions); setHistoryState("ready"); }
+        } else if (!cancelled) setHistoryState("error");
       } catch {
-        /* history is a nicety; the form works without it */
+        if (!cancelled) setHistoryState("error");
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [user]);
+  }, [user, historyRound]);
 
   if (!ready) {
     // O1-20: the loading state is a holding skeleton of this door —
@@ -357,9 +360,8 @@ export default function PracticeApplicationPage() {
               {busy ? "Judging…" : "Submit — judge it and correct it"}
             </button><span role="status" className="sr-only">{busy ? "Judging…" : ""}</span>
           </p>
-          <p role="status" style={msg ? { color: msg.ok ? "var(--ok, #2F6B2F)" : "var(--bad, #8c2b1d)" } : { margin: 0 }}>
-            {msg ? msg.text : ""}
-          </p>
+          <p role="status" style={msg?.ok ? { color: "var(--ok, #2F6B2F)" } : { margin: 0 }}>{msg?.ok ? msg.text : ""}</p>
+          <p role="alert" style={msg && !msg.ok ? { color: "var(--bad, #8c2b1d)" } : { margin: 0 }}>{msg && !msg.ok ? msg.text : ""}</p>
         </section>
       </form>
 
@@ -412,9 +414,12 @@ export default function PracticeApplicationPage() {
         </section>
       )}
 
-      {history.length > 0 && (
-        <section style={{ paddingTop: 0 }}>
+      <section style={{ paddingTop: 0 }}>
           <h2>Your practice history</h2>
+          <p role="status" style={historyState !== "ready" || history.length === 0 ? undefined : { margin: 0 }}>{historyState === "loading" ? "Loading your practice history…" : historyState === "ready" && history.length === 0 ? "No practice submissions yet — your judged attempts will stand here." : ""}</p>
+          <p role="alert" style={historyState === "error" ? { color: "var(--bad, #8c2b1d)" } : { margin: 0 }}>{historyState === "error" ? "Your practice history couldn't be loaded just now — that doesn't mean you have none; the form above still works." : ""}</p>
+          {historyState === "error" && (<p style={{ marginTop: 8 }}><button type="button" className="gbtn alt" onClick={() => { setHistoryState("loading"); setHistoryRound((r) => r + 1); }}>Try loading your practice history again</button></p>)}
+          {history.length > 0 && (
           <ul style={{ marginLeft: 18 }}>
             {history.map((s) => (
               <li key={s.id} style={{ marginTop: 6 }}>
@@ -427,8 +432,8 @@ export default function PracticeApplicationPage() {
               </li>
             ))}
           </ul>
-        </section>
-      )}
+          )}
+      </section>
 
       <section style={{ paddingTop: 0 }}>
         <h2>Keep going</h2>

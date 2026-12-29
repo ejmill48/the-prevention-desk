@@ -41,6 +41,8 @@ export default function ResumeBuilderPage() {
   const [loadError, setLoadError] = useState(false);
   const [loadRound, setLoadRound] = useState(0);
   const [reviews, setReviews] = useState<CareerReviewRecord[]>([]);
+  // CX3b B1: reviews load failure gets its own face (sharpening 1).
+  const [reviewsError, setReviewsError] = useState(false);
   const [busy, setBusy] = useState(false);
   const [reviewBusy, setReviewBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -65,11 +67,11 @@ export default function ResumeBuilderPage() {
         }
         if (revRes.ok) {
           const data = (await revRes.json()) as { reviews: CareerReviewRecord[] };
-          if (!cancelled) setReviews(data.reviews);
-        }
+          if (!cancelled) { setReviews(data.reviews); setReviewsError(false); }
+        } else if (!cancelled) setReviewsError(true);
         if (!cancelled && !docRes.ok) setLoadError(true);
       } catch {
-        if (!cancelled) setLoadError(true);
+        if (!cancelled) { setLoadError(true); setReviewsError(true); }
       }
     })();
     return () => {
@@ -472,9 +474,8 @@ export default function ResumeBuilderPage() {
               <span className="cite">Last saved <time dateTime={doc.updatedAt}>{new Date(doc.updatedAt).toLocaleString()}</time>.</span>
             )}
           </p>
-          <p role="status" style={msg ? { color: msg.ok ? "var(--ok, #2F6B2F)" : "var(--bad, #8c2b1d)" } : { margin: 0 }}>
-            {msg ? msg.text : ""}
-          </p>
+          <p role="status" style={msg?.ok ? { color: "var(--ok, #2F6B2F)" } : { margin: 0 }}>{msg?.ok ? msg.text : ""}</p>
+          <p role="alert" style={msg && !msg.ok ? { color: "var(--bad, #8c2b1d)" } : { margin: 0 }}>{msg && !msg.ok ? msg.text : ""}</p>
           <p>
             <Link className="gbtn" href="/profile/resume/export">
               📄 Export my resume — print / save as PDF →
@@ -582,11 +583,12 @@ export default function ResumeBuilderPage() {
               {reviewBusy ? "Reviewing…" : "Review my saved resume"}
             </button><span role="status" className="sr-only">{reviewBusy ? "Reviewing…" : ""}</span>
           </p>
-          <p role="status" style={reviewMsg ? { color: reviewMsg.ok ? "var(--ok, #2F6B2F)" : "var(--bad, #8c2b1d)" } : { margin: 0 }}>
-            {reviewMsg ? reviewMsg.text : ""}
-          </p>
+          <p role="status" style={reviewMsg?.ok ? { color: "var(--ok, #2F6B2F)" } : { margin: 0 }}>{reviewMsg?.ok ? reviewMsg.text : ""}</p>
+          <p role="alert" style={reviewMsg && !reviewMsg.ok ? { color: "var(--bad, #8c2b1d)" } : { margin: 0 }}>{reviewMsg && !reviewMsg.ok ? reviewMsg.text : ""}</p>
         </div>
 
+        <p role="alert" style={reviewsError ? { color: "var(--bad, #8c2b1d)", marginTop: 16 } : { margin: 0 }}>{reviewsError ? "Your saved reviews couldn't be loaded just now — that doesn't mean you have none, and your document above is unaffected." : ""}</p>
+        {reviewsError && (<p style={{ marginTop: 8 }}><button type="button" className="gbtn alt" onClick={() => { setReviewsError(false); setLoadRound((r) => r + 1); }}>Try loading your reviews again</button></p>)}
         {reviews.map((rev) => (
           <div className="card" key={rev.id} style={{ marginTop: 16 }}>
             <span className="status">

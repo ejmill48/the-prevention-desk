@@ -3274,10 +3274,10 @@ console.log("\n== J-remediation-loop · Increment 22 remediation study loop ==")
       else if (t[1] === "button") button++;
     }
   }
-  check(total === 952 && typeless === 0,
-    "J-button-type.1 census: 952 buttons (CX3b Commit A 5 retry buttons typed; (CX3h Studio fragment dismiss; Inc401 study-plan retry/start-fresh 2 typed; Inc384 Mayday save-retry 1 typed; Inc275 PasswordRevealToggle 1 typed; Inc267 NotebookFace 5 restored typed; Inc266 ReservationClaimForm 1 submit restored typed; Inc265 B1Probe 8 restored typed; Inc264 Quick10Runner 6 + page 1 submit restored typed; Inc263 StationDisplay 4 restored typed; Inc261 FieldTrainingUnlock 2 restored typed; Inc260 MaydayReceived 6 + TriageCallSprint 9 restored typed) estate-wide, 0 typeless (55 cured Inc50; Inc209 Mayday chain 3 JSX buttons consolidated to 1 mapped button; Inc226 PlayerFrame Close restored typed; Inc228 BeatTheBoard 5 restored typed; Inc232 CorrectionReportForm 1, Inc233 SecondAttemptFlow 3 restored typed; Inc252 Intro1 34 restored typed; Inc253 Intro2 19 restored typed; Inc254 Intro3 18 restored typed; Inc255 Intro4 18 restored typed; Inc256 Intro5 16 restored typed)");
-  check(button === 923 && submit === 29,
-    "J-button-type.2 type split 923 button (CX3b Commit A 5 retry; CX3h dismiss) / 29 submit — genuine form submits untouched");
+  check(total === 955 && typeless === 0,
+    "J-button-type.1 census: 955 buttons (CX3b Commit B 3 retry; Commit A 5 retry buttons typed; (CX3h Studio fragment dismiss; Inc401 study-plan retry/start-fresh 2 typed; Inc384 Mayday save-retry 1 typed; Inc275 PasswordRevealToggle 1 typed; Inc267 NotebookFace 5 restored typed; Inc266 ReservationClaimForm 1 submit restored typed; Inc265 B1Probe 8 restored typed; Inc264 Quick10Runner 6 + page 1 submit restored typed; Inc263 StationDisplay 4 restored typed; Inc261 FieldTrainingUnlock 2 restored typed; Inc260 MaydayReceived 6 + TriageCallSprint 9 restored typed) estate-wide, 0 typeless (55 cured Inc50; Inc209 Mayday chain 3 JSX buttons consolidated to 1 mapped button; Inc226 PlayerFrame Close restored typed; Inc228 BeatTheBoard 5 restored typed; Inc232 CorrectionReportForm 1, Inc233 SecondAttemptFlow 3 restored typed; Inc252 Intro1 34 restored typed; Inc253 Intro2 19 restored typed; Inc254 Intro3 18 restored typed; Inc255 Intro4 18 restored typed; Inc256 Intro5 16 restored typed)");
+  check(button === 926 && submit === 29,
+    "J-button-type.2 type split 926 button (CX3b Commit B 3 retry; Commit A 5 retry; CX3h dismiss) / 29 submit — genuine form submits untouched");
   const curedFiles = [
     "app/error.tsx", "app/global-error.tsx", "components/DailyBoardGame.tsx",
     "components/IbcQuiz.tsx", "components/InspectionRunner.tsx", "components/TgCasebook.tsx",
@@ -5181,8 +5181,8 @@ console.log("\n== J-remediation-loop · Increment 22 remediation study loop ==")
   const ask = fs.readFileSync(path.join(WEBAPP, "components/AskTheDesk.tsx"), "utf8");
   check(forgot.includes('className={sent ? "form-ok" : undefined}') && forgot.includes('role="status"'),
     "J-form-result-announcement.1 forgot-password sent line is role status, words unchanged");
-  check(profile.includes('role={saveMsg.ok ? "status" : "alert"}'),
-    "J-form-result-announcement.2 profile save result is status when ok, alert when error");
+  check(profile.includes('<p className="form-ok" role="status"') && profile.includes('<p className="form-error" role="alert"') && !profile.includes('role={saveMsg'),
+    "J-form-result-announcement.2 CX3b conformed: profile save result fills pre-existing status when ok, alert when error");
   check((record.match(/role=\{\w+Msg\.ok \? "status" : "alert"\}/g) || []).length === 5,
     "J-form-result-announcement.3 all five ProfessionalRecord results carry conditional role");
   check(quiz.includes('<p className={submitError ? "form-error" : undefined} role="alert"') && quiz.includes('{submitError ?? ""}'),
@@ -5474,7 +5474,7 @@ console.log("\n== J-remediation-loop · Increment 22 remediation study loop ==")
     }
   }
   check(swaps === 64 && busied === 64, "J-busy-button.1 all 64 busy label-swap buttons (Inc266 ReservationClaimForm submit conformed aria-busy + mirror; Inc265 B1Probe start conformed aria-busy + mirror, grading nested label aria-busy; Inc232 form, Inc233 flow, Inc252 Intro1Notes saves conformed) carry aria-busy");
-  check(excluded === 71, "J-busy-button.2 CX3b ProfilePhoto loading mirror + four non-button loading lines + 62 sr-only busy mirrors (Inc266 ReservationClaimForm + Inc265 B1Probe + Inc154 + Inc232 form + Inc233 flow) remain excluded from button swaps");
+  check(excluded === 72, "J-busy-button.2 CX3b ProfilePhoto loading mirror + four non-button loading lines + 62 sr-only busy mirrors (Inc266 ReservationClaimForm + Inc265 B1Probe + Inc154 + Inc232 form + Inc233 flow) remain excluded from button swaps");
   const mini = fs.readFileSync(path.join(WEBAPP, "components/MiniDiagnostic.tsx"), "utf8");
   check((mini.match(/aria-busy=\{busy\}/g) || []).length === 2, "J-busy-button.3 MiniDiagnostic start + nested grading buttons both busy-state");
   const quiz = fs.readFileSync(path.join(WEBAPP, "components/QuizEngine.tsx"), "utf8");
@@ -9940,15 +9940,15 @@ console.log("\n== J-remediation-loop · Increment 22 remediation study loop ==")
   const all = files.map((f) => fs.readFileSync(f, "utf8")).join("\n");
   const literals = [...all.matchAll(/(?<!data-)role="([^"]*)"/g)].map((m) => m[1]);
   const known = new Set(["status","list","group","alert","note","img","region","radio","presentation","progressbar","radiogroup","gridcell","dialog","search","grid","tablist","tab","button"]);
-  check(literals.length === 720 && new Set(literals).size === 18 &&
+  check(literals.length === 732 && new Set(literals).size === 18 &&
     [...new Set(literals)].every((v) => known.has(v)),
-    "J-role-token-ceiling.1 ceiling pin: 720 literal roles (709 + CX3b Commit A pre-existing status/alert containers net +11; 707 + CX3h Commit E Studio alert+status x2; 701 + CX3h Commit D TIC loading/error/empty status+alert x6; 699 + CX3h Commit C door/anatomy empty status x2; 696 + CX3h Commit B unknown-mark img + race/unknown status x2; 694 + Inc402 Item4 LessonReader + BandInspectorGate storage-error alerts; 693 + Inc401 study-plan unsaved status; 690 + CX3e gate status + LessonReader finish alert + BandSelector write alert) over exactly the 18 known concrete values, no new token drifts in");
+    "J-role-token-ceiling.1 ceiling pin: 732 literal roles (720 + CX3b Commit B net +12; 709 + CX3b Commit A pre-existing status/alert containers net +11; 707 + CX3h Commit E Studio alert+status x2; 701 + CX3h Commit D TIC loading/error/empty status+alert x6; 699 + CX3h Commit C door/anatomy empty status x2; 696 + CX3h Commit B unknown-mark img + race/unknown status x2; 694 + Inc402 Item4 LessonReader + BandInspectorGate storage-error alerts; 693 + Inc401 study-plan unsaved status; 690 + CX3e gate status + LessonReader finish alert + BandSelector write alert) over exactly the 18 known concrete values, no new token drifts in");
   check(literals.every((v) => /^[a-z]+$/.test(v)),
     "J-role-token-ceiling.2 single-token grammar total: no multi-token fallback, empty, whitespace-padded or uppercase role value");
   const exprs = [...all.matchAll(/(?<!data-)role=\{([^}]*)\}/g)].map((m) => m[1].trim());
-  check(exprs.length === 10 && exprs.every((e) =>
+  check(exprs.length === 9 && exprs.every((e) =>
     /^(?:\w+(?:\.\w+)? \? "(?:status|alert)" : "(?:status|alert)"|\w+ === \w+(?:\.\w+)? \? undefined : "note")$/.test(e)),
-    "J-role-token-ceiling.3 expression roles x10 (CX3b Commit A retired 2 msg ternaries) stay in the status/alert and note-or-undefined ternary set, no variable/prop/template role");
+    "J-role-token-ceiling.3 expression roles x9 (CX3b Commit B retired saveMsg ternary; Commit A retired 2 msg ternaries) stay in the status/alert and note-or-undefined ternary set, no variable/prop/template role");
   check(!/setAttribute\(\s*["']role["']/.test(all) && !/(?<!data-)role=\{`/.test(all),
     "J-role-token-ceiling.4 no imperative or template role writer: setAttribute(role) and template-literal role both zero");
   const keys = read("lib/radio-group-keys.ts");
@@ -11292,8 +11292,8 @@ console.log("\n== J-remediation-loop · Increment 22 remediation study loop ==")
     count(/WebkitTapHighlightColor/g) === 0,
     "J-tap-highlight-ceiling.1 singleton exactly one -webkit-tap-highlight-color:transparent, inline WebkitTapHighlightColor x0 app+components+lib+public 991 files — first second declaration is reviewed");
   check(count(/body \{ -webkit-tap-highlight-color: transparent; \}/g, cssSrc) === 1 &&
-    count(/<button[\s>]/g) === 994,
-    "J-tap-highlight-ceiling.2 sole declaration on body inherits estate-wide over 994 buttons (CX3b Commit A 5 retry; CX3h dismiss) — suppression scope is inheritance, not per-control intent on record");
+    count(/<button[\s>]/g) === 997,
+    "J-tap-highlight-ceiling.2 sole declaration on body inherits estate-wide over 997 buttons (CX3b Commit B 3 retry; Commit A 5 retry; CX3h dismiss) — suppression scope is inheritance, not per-control intent on record");
   check(count(/:active/g, cssSrc) === 5 &&
     count(/:focus-visible/g, cssSrc) === 55 &&
     count(/outline\s*:/g, cssSrc) === 21,
@@ -13545,6 +13545,26 @@ console.log("\n== J-remediation-loop · Increment 22 remediation study loop ==")
     pp.includes("Loading your picture…") && pp.includes("doesn't mean you don't have one") &&
     !de.includes("{msg && (") && !pp.includes("{msg && ("),
     "J-cx3b.3 DataExport loading/load-failed never wear not-requested; ProfilePhoto loading/no-photo(404)/load-failed distinct; msg fills pre-existing status/alert");
+}
+
+// J-cx3b Commit B · profile hosts (B1+B2+B3+B4+B5 limbs)
+{
+  console.log("\n== J-cx3b · profile hosts (Commit B) ==");
+  const read=(f)=>fs.readFileSync(path.join(WEBAPP,f),"utf8");
+  const prof=read("app/profile/page.tsx");
+  check(prof.includes("setAttemptsError(true)") && !prof.includes("setAttempts([])") &&
+    prof.includes("Try loading your diagnostics again") && prof.includes("No diagnostics saved yet") &&
+    !prof.includes("role={saveMsg"),
+    "J-cx3b.4 profile attempts load failure never wears zero faces, retry present, zero copy status, saveMsg fills pre-existing status/alert");
+  const res=read("app/profile/resume/page.tsx"), exp=read("app/profile/resume/export/page.tsx");
+  check(res.includes("setReviewsError(true)") && res.includes("Try loading your reviews again") &&
+    res.includes('<p role="alert" style={msg && !msg.ok') && res.includes('<p role="alert" style={reviewMsg && !reviewMsg.ok') &&
+    exp.includes("el?.focus()"),
+    "J-cx3b.5 resume reviews region own error face+retry (document F-W3 undisturbed), write/review errors alert; export empty face takes focus");
+  const pa=read("app/profile/practice-application/page.tsx");
+  check(pa.includes('historyState') && pa.includes("Loading your practice history…") &&
+    pa.includes("Try loading your practice history again") && pa.includes('<p role="alert" style={msg && !msg.ok'),
+    "J-cx3b.6 practice history region present while loading, load failure named with retry, write errors alert success status");
 }
 
 console.log(`\n== Journey battery: ${passed} passed, ${failed} failed, ${skipped} skipped ==`);

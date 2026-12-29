@@ -169,7 +169,7 @@ function NonePracticals({ cert }: { cert: CertSlug }) {
           desk&apos;s free sample:
         </p>
         <p>
-          <Link href={`/practice/${cert}`}>Play the free 15-question sample →</Link>
+          <Link href={`/practice/${cert}`}>Play the free sample →</Link>
         </p>
         <PracticalsCta
           join={

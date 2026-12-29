@@ -3,7 +3,7 @@ import { connection } from "next/server";
 import { CERTS } from "@/lib/certs";
 import { getServerAccess } from "@/lib/entitlements.server";
 import { isSystemMembershipFenced } from "@/lib/entitlements";
-import { bankFor, toPublicSet } from "@/lib/questions";
+import { bankFor, sampleFor, toPublicSet } from "@/lib/questions";
 import { practiceExclusions, withoutExcluded } from "@/lib/measurement.server";
 import { emtSystemRunQuestions, pilotRunCount } from "@/lib/pilots.server";
 import { EXAM_LABELS, examRoster } from "@/lib/exam-sets";
@@ -94,7 +94,7 @@ export default async function SystemExamRun({
         </div>
         <p style={{ marginTop: 16 }}>
           Not ready to buy? The{" "}
-          <Link href={`/practice/${cert}`}>free 15-question sample</Link> is the honest preview.
+          <Link href={`/practice/${cert}`}>free {sampleFor(cert).length}-question sample</Link> is the honest preview.
         </p>
       </>
     );

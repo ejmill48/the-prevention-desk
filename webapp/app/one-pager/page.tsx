@@ -165,7 +165,7 @@ export default function OnePagerPage() {
             sheet — owner-ladder prices print on owner surfaces only.
             Cost groups 01–04 stand as numbered. */}
         <p>
-          <b>Membership.</b> Free member account (The Desk List) — free 15-question sample pack
+          <b>Membership.</b> Free member account (The Desk List) — free sample pack
           per certification, limited games, code calculators. Prevention Desk PLUS — the PLUS games
           (Lookup Racer in the Desk app, plus the Training Lab&apos;s word games — two fire-code crosswords and a daily word search — same PLUS account), 50-question Timed Run (Fire Inspector II), archives, the full FI-II Exam Bank flashcard deck: 3 months
           $39 · 6 months $65 · 1 year $99, rate locked for the term.

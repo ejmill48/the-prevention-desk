@@ -61,7 +61,7 @@ export default function MissionSlot() {
             <span className="seg-box" aria-hidden="true">
               ○
             </span>
-            <Link href="/practice/ff1">Then a free 15-question sample — any track</Link>
+            <Link href="/practice/ff1">Then a free sample — any track</Link>
           </li>
         </ul>
         <p className="cite" style={{ marginTop: 10 }}>

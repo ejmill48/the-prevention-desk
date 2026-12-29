@@ -357,7 +357,7 @@ export function buildLibraryCatalog(
     const review = BANK_REVIEWS[c];
     items.push({
       key: `sample:${c}`,
-      title: `${CERTS[c].short} — free 15-question sample`,
+      title: `${CERTS[c].short} — free sample`,
       cert: c,
       type: "Sample",
       access: "member",

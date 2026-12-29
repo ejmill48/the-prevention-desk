@@ -20,7 +20,7 @@ import { supabaseConfigured } from "./auth.supabase";
 import { LAB_CARDS, labAllowed } from "./lab-lookup";
 import { buildLibraryCatalog, itemAccess, LIBRARY_KEYS, type LibraryItem } from "./library";
 import { productBySlug } from "./products";
-import { isSimQuestion, questionById } from "./questions";
+import { isSimQuestion, questionById, sampleFor } from "./questions";
 import { noteScreenBlocks } from "./note-screen.server";
 import { recordOpsError } from "./observability.server";
 import { DevFileStore } from "./store.server";
@@ -283,7 +283,7 @@ export function resolvePointer(p: CollectionPointer, access: ServerAccess): Reso
         `Your account doesn't cover the ${CERTS[meta.cert].short} Exam System.`;
       sampleDoor = {
         href: `/practice/${meta.cert}`,
-        label: "Play the free 15-question sample →",
+        label: `Play the free ${sampleFor(meta.cert).length}-question sample →`,
       };
     }
   }

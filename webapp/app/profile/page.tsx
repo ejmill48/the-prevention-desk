@@ -601,7 +601,7 @@ export default function ProfilePage() {
             {CERT_ORDER.map((c) => (
               <li key={c}>
                 <Link href={`/practice/${c}`}>
-                  {CERTS[c].short} — free 15-question sample →
+                  {CERTS[c].short} — free sample →
                 </Link>
               </li>
             ))}

@@ -609,7 +609,7 @@ export function gatePage(
     <p class="tester-jump">For Reviewers: <a href="#tester-door" id="tester-jump-link">enter with your password &darr;</a></p>
     <section class="capture" aria-label="Get the launch email">
       <h2>Get the launch email.</h2>
-      <p class="capture-line">The Prevention Desk opens soon &mdash; exam prep for firefighter, EMT, and fire inspector candidates, built by professionals, backed by the code. Join the launch list and you&rsquo;ll get the free 15-question sample pack the day we open, at founding prices.</p>
+      <p class="capture-line">The Prevention Desk opens soon &mdash; exam prep for firefighter, EMT, and fire inspector candidates, built by professionals, backed by the code. Join the launch list and you&rsquo;ll get the free sample pack the day we open, at founding prices.</p>
       ${captureBlock("", next, listState)}
     </section>
 ${tasteBlock()}
@@ -696,7 +696,7 @@ ${stripItems}
     <p class="gotrain" aria-hidden="true">GO TRAIN.</p>
     <section class="capture capture-plain" aria-label="Get the launch email">
       <h2>Get the launch email.</h2>
-      <p class="capture-line">The Prevention Desk opens soon &mdash; exam prep for firefighter, EMT, and fire inspector candidates, built by professionals, backed by the code. Join the launch list and you&rsquo;ll get the free 15-question sample pack the day we open, at founding prices.</p>
+      <p class="capture-line">The Prevention Desk opens soon &mdash; exam prep for firefighter, EMT, and fire inspector candidates, built by professionals, backed by the code. Join the launch list and you&rsquo;ll get the free sample pack the day we open, at founding prices.</p>
       ${captureBlock("-2", next, listState)}
     </section>
     <section class="gate-social" aria-label="Follow The Prevention Desk on social media">

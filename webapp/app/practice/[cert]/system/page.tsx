@@ -9,6 +9,7 @@ import { isSystemMembershipFenced } from "@/lib/entitlements";
 import { practiceExclusions } from "@/lib/measurement.server";
 import { pilotRunCount } from "@/lib/pilots.server";
 import { EXAM_IDS, EXAM_LABELS, examRoster } from "@/lib/exam-sets";
+import { sampleFor } from "@/lib/questions";
 import ExamScoreLines from "@/components/ExamScoreLines";
 import type { Metadata } from "next";
 
@@ -119,7 +120,7 @@ async function SystemGate({ params }: { params: Promise<{ cert: string }> }) {
         </div>
         <p style={{ marginTop: 16 }}>
           Not ready to buy? The{" "}
-          <Link href={`/practice/${cert}`}>free 15-question sample</Link> is the honest preview.
+          <Link href={`/practice/${cert}`}>free {sampleFor(cert).length}-question sample</Link> is the honest preview.
         </p>
       </>
     );

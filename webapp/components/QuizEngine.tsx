@@ -1472,7 +1472,7 @@ export default function QuizEngine(props: Props) {
                   {verdict}
                 </p>
                 <p style={{ color: "var(--slate)" }}>
-                  A 15-question sample diagnostic — a snapshot, not a prediction.
+                  A {result.total}-question sample diagnostic — a snapshot, not a prediction.
                 </p>
                 <InstructorLine
                   seed={result.correct * 31 + result.total * 7}

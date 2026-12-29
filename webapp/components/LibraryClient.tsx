@@ -118,7 +118,7 @@ export default function LibraryClient({ items }: { items: LibraryItem[] }) {
       <div className="form-card">
         <p className="lede" style={{ fontSize: "1.02rem" }}>
           Your library lives in your account. A free account opens the member shelf — every
-          desk&apos;s 15-question sample, the calculators, the Lab — and keeps everything you
+          desk&apos;s sample, the calculators, the Lab — and keeps everything you
           buy in one place, labeled clearly, free or paid.
         </p>
         <p style={{ marginTop: 18 }}>

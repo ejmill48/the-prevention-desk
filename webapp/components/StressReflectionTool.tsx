@@ -2,6 +2,11 @@
 
 import { useEffect, useState } from "react";
 import PrintButton from "@/components/PrintButton";
+import {
+  clearVerified,
+  readStoredObject,
+  writeVerified,
+} from "@/lib/wellbeing-store";
 
 /**
  * Stress Reflection — W8 pattern (Mental Health Briefing §6 tool, Stage 2 Batch 2).
@@ -91,6 +96,49 @@ const chipStyle: React.CSSProperties = {
   cursor: "pointer",
 };
 
+type LoadState = "none" | "saved" | "corrupt" | "blocked";
+
+/* CX3c source-audit cure (Dec 29, 2026): the load classification
+   is the shared wellbeing-store shape — missing key, unreadable
+   storage, and bytes that are not a plain JSON object (invalid
+   JSON, JSON null, primitives, arrays, empty-string bytes) are
+   distinct outcomes; a stored JSON null is corrupt, never a
+   blocked read, and wrong-shape bytes are never rendered as a
+   saved reflection. The load never writes, so stored bytes
+   survive every classification untouched. */
+export function loadStressReflection(
+  storage: Storage,
+): { state: ReflectionState; loadState: LoadState } {
+  const load = readStoredObject(storage, STORAGE_KEY);
+  if (load.kind !== "object") return { state: { ...EMPTY }, loadState: load.kind };
+  const parsed = load.value;
+  return {
+    loadState: "saved",
+    state: {
+      stressors: Array.isArray(parsed.stressors) ? parsed.stressors.filter((x) => typeof x === "string") : [],
+      stressorNotes: typeof parsed.stressorNotes === "string" ? parsed.stressorNotes : "",
+      helps: Array.isArray(parsed.helps) ? parsed.helps.filter((x) => typeof x === "string") : [],
+      helpNotes: typeof parsed.helpNotes === "string" ? parsed.helpNotes : "",
+      nextStep: typeof parsed.nextStep === "string" ? parsed.nextStep : "",
+    },
+  };
+}
+
+/** Save is claimed only on an exact readback (CX3c source-audit
+ *  cure): a non-throwing setItem that silently drops the write
+ *  no longer wears "saved". */
+export function saveStressReflection(
+  storage: Storage,
+  state: ReflectionState,
+): boolean {
+  return writeVerified(storage, STORAGE_KEY, JSON.stringify(state));
+}
+
+/** Erased is claimed only when the key reads back absent. */
+export function clearStressReflection(storage: Storage): boolean {
+  return clearVerified(storage, STORAGE_KEY);
+}
+
 export default function StressReflectionTool() {
   const [state, setState] = useState<ReflectionState>(EMPTY);
   const [loaded, setLoaded] = useState(false);
@@ -104,26 +152,10 @@ export default function StressReflectionTool() {
   const [savedOnce, setSavedOnce] = useState(false);
 
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (!raw) {
-        // eslint-disable-next-line react-hooks/set-state-in-effect -- hydration read: localStorage saved reflection is browser-only and initial state is the server-rendered default; a lazy initializer would hydration-mismatch — one mount update, no cascade
-        setLoadState("none");
-      } else {
-        const parsed = JSON.parse(raw) as Partial<ReflectionState>;
-        setState({
-          stressors: Array.isArray(parsed.stressors) ? parsed.stressors.filter((x) => typeof x === "string") : [],
-          stressorNotes: typeof parsed.stressorNotes === "string" ? parsed.stressorNotes : "",
-          helps: Array.isArray(parsed.helps) ? parsed.helps.filter((x) => typeof x === "string") : [],
-          helpNotes: typeof parsed.helpNotes === "string" ? parsed.helpNotes : "",
-          nextStep: typeof parsed.nextStep === "string" ? parsed.nextStep : "",
-        });
-        setLoadState("saved");
-      }
-    } catch (e) {
-      /* CX3c C1: corrupt save vs blocked read are different faces. */
-      setLoadState(e instanceof SyntaxError ? "corrupt" : "blocked");
-    }
+    const result = loadStressReflection(window.localStorage);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- hydration read: localStorage saved reflection is browser-only and initial state is the server-rendered default; a lazy initializer would hydration-mismatch — one mount update, no cascade
+    setState(result.state);
+    setLoadState(result.loadState);
     setLoaded(true);
   }, []);
 
@@ -131,17 +163,13 @@ export default function StressReflectionTool() {
     setState(next);
     setCleared(false);
     setClearFailed(false);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      setSaveFailed(false);
-      setSavedOnce(true);
-    } catch {
-      /* CX3c C1: a failed write changes the claim in the same act —
-         the alert below speaks and the saved claim is withdrawn.
-         Typed content remains on screen for printing. */
-      setSaveFailed(true);
-      setSavedOnce(false);
-    }
+    /* CX3c C1 + source-audit cure: the saved claim rests on an
+       exact readback, not on a non-throwing setItem — a silent
+       drop withdraws the claim in the same act, the alert below
+       speaks, and typed content remains on screen for printing. */
+    const ok = saveStressReflection(window.localStorage, next);
+    setSaveFailed(!ok);
+    setSavedOnce(ok);
   }
 
   function toggle(group: "stressors" | "helps", id: string) {
@@ -155,11 +183,10 @@ export default function StressReflectionTool() {
       setConfirmingClear(true);
       return;
     }
-    try {
-      window.localStorage.removeItem(STORAGE_KEY);
-    } catch {
-      /* CX3c C1: a failed clear never reports erased — content and
-         the stored copy stay, and the alert names the failure. */
+    if (!clearStressReflection(window.localStorage)) {
+      /* CX3c C1 + source-audit cure: an unverified clear never
+         reports erased — content and the stored copy stay, and
+         the alert names the failure. */
       setConfirmingClear(false);
       setClearFailed(true);
       return;

@@ -2,6 +2,11 @@
 
 import { useEffect, useState } from "react";
 import PrintButton from "@/components/PrintButton";
+import {
+  clearVerified,
+  readStoredObject,
+  writeVerified,
+} from "@/lib/wellbeing-store";
 
 /**
  * W8 — Your Support Plan, the tool (Stage 2 build, Oct 23, 2026).
@@ -55,22 +60,25 @@ const EMPTY: Plan = {
 };
 
 /* CX3c C1: load outcome is a named state — no-saved-plan, corrupt
-   save and blocked read never collapse to the same blank form. */
+   save and blocked read never collapse to the same blank form.
+   CX3c source-audit cure (Dec 29, 2026): the classification is the
+   shared wellbeing-store shape — bytes that are not a plain JSON
+   object (invalid JSON, JSON null, primitives, arrays,
+   empty-string bytes) are corrupt, never a saved plan rendered
+   blank; only a missing key is "none" and only an unreadable
+   store is "blocked". The load never writes, so stored bytes
+   survive every classification untouched. */
 type LoadState = "none" | "saved" | "corrupt" | "blocked";
 
-function loadPlan(): { plan: Plan; loadState: LoadState } {
-  let raw: string | null;
-  try {
-    raw = window.localStorage.getItem(STORAGE_KEY);
-  } catch {
-    return { plan: EMPTY, loadState: "blocked" };
-  }
-  if (!raw) return { plan: EMPTY, loadState: "none" };
-  try {
-    const parsed = JSON.parse(raw) as Partial<Plan>;
-    return {
-      loadState: "saved",
-      plan: {
+export function loadPlanFrom(
+  storage: Storage,
+): { plan: Plan; loadState: LoadState } {
+  const load = readStoredObject(storage, STORAGE_KEY);
+  if (load.kind !== "object") return { plan: EMPTY, loadState: load.kind };
+  const parsed = load.value as Partial<Plan>;
+  return {
+    loadState: "saved",
+    plan: {
       people: [0, 1, 2].map((i) => ({
         name: parsed.people?.[i]?.name ?? "",
         reach: parsed.people?.[i]?.reach ?? "",
@@ -79,13 +87,26 @@ function loadPlan(): { plan: Plan; loadState: LoadState } {
       eap: { name: parsed.eap?.name ?? "", reach: parsed.eap?.reach ?? "" },
       chaplain: { name: parsed.chaplain?.name ?? "", reach: parsed.chaplain?.reach ?? "" },
       counselor: { name: parsed.counselor?.name ?? "", reach: parsed.counselor?.reach ?? "" },
-        helps: typeof parsed.helps === "string" ? parsed.helps : "",
-        firstMoves: typeof parsed.firstMoves === "string" ? parsed.firstMoves : "",
-      },
-    };
-  } catch {
-    return { plan: EMPTY, loadState: "corrupt" };
-  }
+      helps: typeof parsed.helps === "string" ? parsed.helps : "",
+      firstMoves: typeof parsed.firstMoves === "string" ? parsed.firstMoves : "",
+    },
+  };
+}
+
+function loadPlan(): { plan: Plan; loadState: LoadState } {
+  return loadPlanFrom(window.localStorage);
+}
+
+/** Save is claimed only on an exact readback (CX3c source-audit
+ *  cure): a non-throwing setItem that silently drops the write
+ *  no longer wears "saved". */
+export function saveSupportPlan(storage: Storage, plan: Plan): boolean {
+  return writeVerified(storage, STORAGE_KEY, JSON.stringify(plan));
+}
+
+/** Erased is claimed only when the key reads back absent. */
+export function clearSupportPlan(storage: Storage): boolean {
+  return clearVerified(storage, STORAGE_KEY);
 }
 
 const inputStyle: React.CSSProperties = {
@@ -182,26 +203,23 @@ export default function SupportPlanTool() {
     setPlan(next);
     setCleared(false);
     setClearFailed(false);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      setSaveFailed(false);
-      setSavedOnce(true);
-    } catch {
-      /* CX3c C1: failed write withdraws the saved claim same-act;
-         the plan stays on screen and prints. */
-      setSaveFailed(true);
-      setSavedOnce(false);
-    }
+    /* CX3c C1 + source-audit cure: the saved claim rests on an
+       exact readback, not on a non-throwing setItem — a silent
+       drop withdraws the claim in the same act; the plan stays
+       on screen and prints. */
+    const ok = saveSupportPlan(window.localStorage, next);
+    setSaveFailed(!ok);
+    setSavedOnce(ok);
   };
 
   const setPerson = (i: number, v: Contact) =>
     updatePlan({ ...plan, people: plan.people.map((c, j) => (j === i ? v : c)) });
 
   const clearAll = () => {
-    try {
-      window.localStorage.removeItem(STORAGE_KEY);
-    } catch {
-      /* CX3c C1: failed clear never reports erased — plan stays. */
+    if (!clearSupportPlan(window.localStorage)) {
+      /* CX3c C1 + source-audit cure: an unverified clear never
+         reports erased — the plan stays, on screen and in the
+         store, until a readback proves the key is gone. */
       setConfirmingClear(false);
       setClearFailed(true);
       return;

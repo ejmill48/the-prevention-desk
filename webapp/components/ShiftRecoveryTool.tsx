@@ -2,6 +2,11 @@
 
 import { useEffect, useState } from "react";
 import PrintButton from "@/components/PrintButton";
+import {
+  clearVerified,
+  readStoredObject,
+  writeVerified,
+} from "@/lib/wellbeing-store";
 
 /**
  * Shift Recovery Planner — W8 pattern (Mental Health Briefing §6 tool,
@@ -100,6 +105,40 @@ const hintStyle: React.CSSProperties = {
   fontWeight: 400,
 };
 
+type LoadState = "none" | "saved" | "corrupt" | "blocked";
+
+/* CX3c source-audit cure (Dec 29, 2026): the load classification
+   is the shared wellbeing-store shape — missing key, unreadable
+   storage, and bytes that are not a plain JSON object (invalid
+   JSON, JSON null, primitives, arrays, empty-string bytes) are
+   distinct outcomes; a stored JSON null is corrupt, never a
+   blocked read, and wrong-shape bytes are never rendered as a
+   saved plan. The load never writes, so stored bytes survive
+   every classification untouched. */
+export function loadShiftRecovery(
+  storage: Storage,
+): { plan: PlanState; loadState: LoadState } {
+  const load = readStoredObject(storage, STORAGE_KEY);
+  if (load.kind !== "object") return { plan: { ...EMPTY }, loadState: load.kind };
+  const next: PlanState = { notes: "" };
+  for (const key of Object.keys(EMPTY)) {
+    next[key] = typeof load.value[key] === "string" ? (load.value[key] as string) : "";
+  }
+  return { plan: next, loadState: "saved" };
+}
+
+/** Save is claimed only on an exact readback (CX3c source-audit
+ *  cure): a non-throwing setItem that silently drops the write
+ *  no longer wears "saved". */
+export function saveShiftRecovery(storage: Storage, plan: PlanState): boolean {
+  return writeVerified(storage, STORAGE_KEY, JSON.stringify(plan));
+}
+
+/** Erased is claimed only when the key reads back absent. */
+export function clearShiftRecovery(storage: Storage): boolean {
+  return clearVerified(storage, STORAGE_KEY);
+}
+
 export default function ShiftRecoveryTool() {
   const [state, setState] = useState<PlanState>(EMPTY);
   const [loaded, setLoaded] = useState(false);
@@ -113,25 +152,10 @@ export default function ShiftRecoveryTool() {
   const [savedOnce, setSavedOnce] = useState(false);
 
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (!raw) {
-        // eslint-disable-next-line react-hooks/set-state-in-effect -- hydration read: localStorage saved plan is browser-only and initial state is the server-rendered default; a lazy initializer would hydration-mismatch — one mount update, no cascade
-        setLoadState("none");
-      } else {
-        const parsed = JSON.parse(raw) as Record<string, unknown>;
-        const next: PlanState = { notes: "" };
-        for (const key of Object.keys(EMPTY)) {
-          next[key] = typeof parsed[key] === "string" ? (parsed[key] as string) : "";
-        }
-        setState(next);
-        setLoadState("saved");
-      }
-    } catch (e) {
-      /* CX3c C1: corrupt save vs blocked read are different faces —
-         neither is a blank form wearing "no saved plan". */
-      setLoadState(e instanceof SyntaxError ? "corrupt" : "blocked");
-    }
+    const result = loadShiftRecovery(window.localStorage);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- hydration read: localStorage saved plan is browser-only and initial state is the server-rendered default; a lazy initializer would hydration-mismatch — one mount update, no cascade
+    setState(result.plan);
+    setLoadState(result.loadState);
     setLoaded(true);
   }, []);
 
@@ -139,17 +163,13 @@ export default function ShiftRecoveryTool() {
     setState(next);
     setCleared(false);
     setClearFailed(false);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      setSaveFailed(false);
-      setSavedOnce(true);
-    } catch {
-      /* CX3c C1: a failed write changes the claim in the same act —
-         the alert below speaks and the saved claim is withdrawn.
-         Typed content remains on screen for printing. */
-      setSaveFailed(true);
-      setSavedOnce(false);
-    }
+    /* CX3c C1 + source-audit cure: the saved claim rests on an
+       exact readback, not on a non-throwing setItem — a silent
+       drop withdraws the claim in the same act, the alert below
+       speaks, and typed content remains on screen for printing. */
+    const ok = saveShiftRecovery(window.localStorage, next);
+    setSaveFailed(!ok);
+    setSavedOnce(ok);
   }
 
   function clearAll() {
@@ -157,11 +177,10 @@ export default function ShiftRecoveryTool() {
       setConfirmingClear(true);
       return;
     }
-    try {
-      window.localStorage.removeItem(STORAGE_KEY);
-    } catch {
-      /* CX3c C1: a failed clear never reports erased — content and
-         the stored copy stay, and the alert names the failure. */
+    if (!clearShiftRecovery(window.localStorage)) {
+      /* CX3c C1 + source-audit cure: an unverified clear never
+         reports erased — content and the stored copy stay, and
+         the alert names the failure. */
       setConfirmingClear(false);
       setClearFailed(true);
       return;

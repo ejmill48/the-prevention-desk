@@ -78,13 +78,13 @@ export function studyLinksFor(slug: string): { href: string; label: string }[] {
   if (cert && (slug === `${cert}-system` || slug === `${cert}-system-upgrade`)) {
     return [systemLink(cert)];
   }
-  // The Gauge (adopted Oct 29, 2026): the door's library home is
-  // the run itself; the completion rung delivers the Exam System,
-  // so its door is the system's, like the system-upgrade's.
-  if (cert && slug === `${cert}-gauge`) {
-    return [{ href: `/gauge/${cert}`, label: `Run the ${CERTS[cert].short} Gauge →` }];
-  }
-  if (cert && slug === `${cert}-gauge-upgrade`) {
+  // The Gauge (adopted Oct 29, 2026): the completion rung delivers
+  // the Exam System, so its door is the system's, like the
+  // system-upgrade's. The run door itself (/gauge/[track]) RETIRED
+  // Dec 28, 2026 (seat charge, Row 7-family cures): the route does
+  // not exist and every Gauge door 404'd — the gauge slug's library
+  // home is the system's until Gauge is ruled live.
+  if (cert && (slug === `${cert}-gauge` || slug === `${cert}-gauge-upgrade`)) {
     return [systemLink(cert)];
   }
   switch (slug) {

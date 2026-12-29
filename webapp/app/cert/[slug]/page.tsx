@@ -8,7 +8,6 @@ import {
 } from "@/lib/certs";
 import { STUDY_PLAN_LIVE } from "@/lib/launch-state";
 import { bankFor, domainsFor, sampleFor, sampleHoldNote } from "@/lib/questions";
-import { isGaugeTrack } from "@/lib/gauge";
 import { READINESS_LIMITS_LINE } from "@/lib/readiness-limits";
 import { isCfiSaleFenced, money, productsForCert } from "@/lib/products";
 import { RESET_PRICE_LINE } from "@/lib/second-attempt";
@@ -319,20 +318,12 @@ export default async function CertPage(props: PageProps<"/cert/[slug]">) {
           <Link className="btn alt" href={`/practice/${slug}/system`}>
             Exam System (owners + PLUS)
           </Link>
-          {/* The Gauge door (adopted Oct 29, 2026, on Money's
-              scoping): the $29 self-serve diagnostic door for this
-              track — fifty timed questions from the live bank, the
-              domain-mapped report, the study map. Its home face is
-              /gauge/[track]; the price prints on the door because
-              the Gauge door's one number is its price, of record.
-              The five live exam tracks carry it; CFI and
-              Driver/Operator carry none (CFI is fenced pre-flip and
-              Money proposed no interest offer for either). */}
-          {isGaugeTrack(slug) && (
-            <Link className="btn alt" href={`/gauge/${slug}`}>
-              The Gauge — $29 →
-            </Link>
-          )}
+          {/* The Gauge door (adopted Oct 29, 2026) RETIRED Dec 28,
+              2026 (seat charge, Row 7-family cures): /gauge/[track]
+              has no route — every Gauge door 404'd. The doors retire
+              until Gauge is ruled live; honest absence over a dead
+              door. The engine (lib/gauge.ts) and its entitlements
+              stand untouched; building the route is not this cure. */}
           {/* N-04 (Needs Register, ruled Oct 23, 2026): the FI-1 desk
               names the IBC throughout but doored nowhere to its module;
               one door in the practice row, straight to it. FI-1 only —

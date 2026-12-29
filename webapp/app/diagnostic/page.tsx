@@ -58,25 +58,11 @@ export default function DiagnosticPage() {
           <Link href="/diagnostic/mini">The 10-Question Mini-Check</Link>.
         </p>
       </div>
-      {/* The Gauge (adopted Oct 29, 2026): the self-serve sibling
-          instrument doors here because both offers appear on this
-          page — its FI-I door plus the distinction line, in the
-          adoption addendum's own words. This is an added card: the
-          Diagnostic's own ruled faces are undisturbed, nothing on
-          this page edited or moved. */}
-      <div className="card">
-        <h2>Or run the self-serve Gauge</h2>
-        <p>
-          The Gauge is self-serve end to end, no SME time: fifty timed Fire Inspector I
-          questions drawn from the live bank, an automated score report mapped to the
-          exam&apos;s domains, and the track&apos;s study map — $29 for the FI-I track, and
-          Gauge owners complete to the full Exam System so the two together cost exactly its
-          shelf price.{" "}
-          <Link href="/gauge/fi1">The FI-I Gauge</Link>. The program above is the different
-          instrument: enrolled, with the Day 0 profile and fourteen days of Early Training
-          plans built from your numbers.
-        </p>
-      </div>
+      {/* The Gauge card (adopted Oct 29, 2026) RETIRED Dec 28, 2026
+          (seat charge, Row 7-family cures): its only door pointed at
+          /gauge/fi1, and /gauge/[track] has no route — the card was an
+          added card, so removing it restores this page's ruled faces
+          undisturbed. The doors retire until Gauge is ruled live. */}
       <Suspense fallback={null}>
         <EntitlementsDegradedGate />
       </Suspense>

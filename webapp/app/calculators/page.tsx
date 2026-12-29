@@ -77,7 +77,7 @@ async function CalculatorsGate() {
       <div className="locknote">
         🔒 Members only — the code calculators are part of the free member library. Become a
         member (free, just your email) to unlock them, along with the limited games, the
-        flashcard decks, and a library for your free 15-question packs.
+        flashcard decks, and a library for your free sample packs.
         <br />
         <Link className="btn" href="/signup" style={{ marginTop: 12 }}>
           Join free

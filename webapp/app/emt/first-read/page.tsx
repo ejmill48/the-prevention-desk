@@ -177,7 +177,7 @@ export default function FirstReadPage() {
         <h2>Two free doors, kept different on purpose</h2>
         <p>
           This page gives you the <strong>read</strong>. The Free Sample Pack gives
-          you <strong>questions</strong> — the same fixed fifteen per track, for every
+          you <strong>questions</strong> — the same fixed pack, for every
           viewer. They are different doors because they do different work: take the
           method to the questions and watch what changes.
         </p>

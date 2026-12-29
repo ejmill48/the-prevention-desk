@@ -404,7 +404,7 @@ export const SITE_MAP: SiteMapEntry[] = [
     path: "/practice/<cert>",
     surface: "web",
     blurb:
-      "Every desk has a practice page at /practice/<desk> (for example /practice/fi2): the free 15-question practice run and the Exam System door, and — on the Fire Inspector desks — the IBC module door. The Fire Inspector II practice page also carries the 8-Week Tour study-plan card.",
+      "Every desk has a practice page at /practice/<desk> (for example /practice/fi2): the free sample practice run and the Exam System door, and — on the Fire Inspector desks — the IBC module door. The Fire Inspector II practice page also carries the 8-Week Tour study-plan card.",
     keywords: "practice runs questions drill where do i practice start a run",
   },
   {
@@ -449,7 +449,7 @@ export const SITE_MAP: SiteMapEntry[] = [
     path: "/practice/<cert>/worked",
     surface: "web",
     blurb:
-      "Every desk's practice page carries free worked samples at /practice/<desk>/worked — real Desk questions walked through answer by answer, reasoning shown, so you can judge the material before you own the packet. The Quick 10 window at /quick-10, restored in Increment 264, is the free sample pack public window: the first 10 questions of each track fixed 15, free to play with no account or email; the last 5 never leave the gate.",
+      "Every desk's practice page carries free worked samples at /practice/<desk>/worked — real Desk questions walked through answer by answer, reasoning shown, so you can judge the material before you own the packet. The Quick 10 window at /quick-10, restored in Increment 264, is the free sample pack public window: the first 10 questions of each track's sample pack, free to play with no account or email; the rest never leave the gate.",
     keywords: "worked samples worked examples free examples walkthrough reasoning sample questions",
   },
   {
@@ -951,7 +951,7 @@ export const SITE_MAP: SiteMapEntry[] = [
     path: "/products",
     surface: "web",
     blurb:
-      "The full catalog — packets, guides, systems, bundles, PLUS — with prices and what each one holds, is on the Products page. Every product page gives a real taste before any price: free samples and the 15-question taste come first. The prices also stand on the public pricing page at /pricing.",
+      "The full catalog — packets, guides, systems, bundles, PLUS — with prices and what each one holds, is on the Products page. Every product page gives a real taste before any price: free samples and the sample taste come first. The prices also stand on the public pricing page at /pricing.",
     keywords: "products pricing prices catalog buy shop cost plans plus bundles packets",
   },
   {

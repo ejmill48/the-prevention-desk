@@ -184,7 +184,7 @@ async function GlossaryGate() {
         <div className="locknote">
           🔒 Members only — the glossary is part of the free member library. Become a member
           (free, just your email) to unlock it, along with the limited games, the flashcard
-          decks, the code calculators, and a library for your free 15-question packs.
+          decks, the code calculators, and a library for your free sample packs.
           <br />
           <Link className="btn" href="/signup" style={{ marginTop: 12 }}>
             Join free

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 564" width="100%" role="img" aria-labelledby="emt-card-title emt-card-desc">
+  <!-- Website-lane RESPONSIVE RE-AUTHORING (Website Construction Increment 07, 2026-12-19).
+       Derived from the Batch 10B original EMT-M2-L01_SAMPLE_OPQRST_PocketCard.svg
+       (sha256 2c809b535bce64999d0d9f014f96c63c0d5218d1e7443baea58d6165b6557446), which is
+       HELD UNBOUND: its fixed 760-wide layout scales labels to ~7.2px at a 390px viewport
+       (Slappy2 QA). This re-authoring preserves the original's text content, palette and
+       labels verbatim; only the geometry changed: single-column stacked panels on a
+       360-unit fluid viewBox, no fixed pixel width, smallest text 11.5 units
+       (~11px effective at a 350px render). The original remains in Batch 10B custody,
+       unmodified and unwired. -->
+  <title id="emt-card-title">EMT-M2-L01 SAMPLE and OPQRST Pocket Card</title>
+  <desc id="emt-card-desc">Two-column quick reference for EMT-Basic structured patient history using SAMPLE and OPQRST. Address primary-assessment life threats first.</desc>
+  <rect x="0" y="0" width="360" height="564" rx="14" fill="#0F172A"/>
+  <rect x="0" y="0" width="360" height="64" rx="14" fill="#1E3A5F"/>
+  <text x="16" y="27" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF">EMT-M2-L01 • SAMPLE &amp; OPQRST</text>
+  <text x="16" y="45" font-family="Inter, Arial, sans-serif" font-size="11.5" fill="#BFDBFE">EMT-Basic Structured Patient History</text>
+  <text x="16" y="60" font-family="Inter, Arial, sans-serif" font-size="11.5" fill="#BFDBFE">Address Primary-Assessment Life Threats First</text>
+
+  <rect x="12" y="76" width="336" height="200" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+  <text x="28" y="104" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" fill="#38BDF8">SAMPLE HISTORY</text>
+  <text x="28" y="132" font-family="Inter, Arial, sans-serif" font-size="12" fill="#F8FAFC"><tspan font-weight="800" fill="#7DD3FC">S</tspan>  Signs (objective) &amp; Symptoms (subjective)</text>
+  <text x="28" y="155" font-family="Inter, Arial, sans-serif" font-size="12" fill="#F8FAFC"><tspan font-weight="800" fill="#7DD3FC">A</tspan>  Allergies + exact reaction</text>
+  <text x="28" y="178" font-family="Inter, Arial, sans-serif" font-size="12" fill="#F8FAFC"><tspan font-weight="800" fill="#7DD3FC">M</tspan>  Medications (Rx, OTC, missed doses)</text>
+  <text x="28" y="201" font-family="Inter, Arial, sans-serif" font-size="12" fill="#F8FAFC"><tspan font-weight="800" fill="#7DD3FC">P</tspan>  Pertinent past medical history</text>
+  <text x="28" y="224" font-family="Inter, Arial, sans-serif" font-size="12" fill="#F8FAFC"><tspan font-weight="800" fill="#7DD3FC">L</tspan>  Last oral intake (time &amp; type)</text>
+  <text x="28" y="247" font-family="Inter, Arial, sans-serif" font-size="12" fill="#F8FAFC"><tspan font-weight="800" fill="#7DD3FC">E</tspan>  Events leading up to incident</text>
+
+  <rect x="12" y="288" width="336" height="200" rx="10" fill="#1E293B" stroke="#F59E0B" stroke-width="2"/>
+  <text x="28" y="316" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" fill="#FBBF24">OPQRST PAIN / COMPLAINT</text>
+  <text x="28" y="344" font-family="Inter, Arial, sans-serif" font-size="12" fill="#F8FAFC"><tspan font-weight="800" fill="#FDE68A">O</tspan>  Onset (sudden vs. gradual?)</text>
+  <text x="28" y="367" font-family="Inter, Arial, sans-serif" font-size="12" fill="#F8FAFC"><tspan font-weight="800" fill="#FDE68A">P</tspan>  Provocation / Palliation</text>
+  <text x="28" y="390" font-family="Inter, Arial, sans-serif" font-size="12" fill="#F8FAFC"><tspan font-weight="800" fill="#FDE68A">Q</tspan>  Quality (open-ended, exact words)</text>
+  <text x="28" y="413" font-family="Inter, Arial, sans-serif" font-size="12" fill="#F8FAFC"><tspan font-weight="800" fill="#FDE68A">R</tspan>  Region / Radiation</text>
+  <text x="28" y="436" font-family="Inter, Arial, sans-serif" font-size="12" fill="#F8FAFC"><tspan font-weight="800" fill="#FDE68A">S</tspan>  Severity (0–10 scale, reassess)</text>
+  <text x="28" y="459" font-family="Inter, Arial, sans-serif" font-size="12" fill="#F8FAFC"><tspan font-weight="800" fill="#FDE68A">T</tspan>  Time (start, duration, trend)</text>
+
+  <text x="16" y="516" font-family="Inter, Arial, sans-serif" font-size="11.5" fill="#94A3B8">The Prevention Desk • EMT-Basic Scope Only</text>
+  <text x="16" y="533" font-family="Inter, Arial, sans-serif" font-size="11.5" fill="#94A3B8">(No Paramedic Lane) • DEV_ONLY_UNVERIFIED</text>
+  <text x="16" y="550" font-family="Inter, Arial, sans-serif" font-size="11.5" fill="#94A3B8">PENDING SME — NOT GRANTED</text>
+</svg>

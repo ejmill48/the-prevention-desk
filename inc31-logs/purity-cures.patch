@@ -1,0 +1,145 @@
+diff --git a/webapp/components/FieldModeDrills.tsx b/webapp/components/FieldModeDrills.tsx
+index 1011913..1c2cc88 100644
+--- a/webapp/components/FieldModeDrills.tsx
++++ b/webapp/components/FieldModeDrills.tsx
+@@ -1,6 +1,6 @@
+ "use client";
+ 
+-import { useEffect, useRef, useState } from "react";
++import { useCallback, useEffect, useRef, useState } from "react";
+ import type { PublicDrill } from "@/lib/fieldmode";
+ 
+ /**
+@@ -60,7 +60,7 @@ export default function FieldModeDrills({
+     setError(null);
+   }, [index]);
+ 
+-  async function answer(choice: number) {
++  const answer = useCallback(async (choice: number) => {
+     if (!drill || current || busy) return;
+     setBusy(true);
+     const seconds = Math.max(
+@@ -89,7 +89,7 @@ export default function FieldModeDrills({
+     } finally {
+       setBusy(false);
+     }
+-  }
++  }, [drill, current, busy, stateId]);
+ 
+   if (done) {
+     const correct = answered.filter((a) => a.grade.correct).length;
+diff --git a/webapp/components/GuidedBreathingTool.tsx b/webapp/components/GuidedBreathingTool.tsx
+index 49b842c..5e8c88b 100644
+--- a/webapp/components/GuidedBreathingTool.tsx
++++ b/webapp/components/GuidedBreathingTool.tsx
+@@ -1,6 +1,6 @@
+ "use client";
+ 
+-import { useEffect, useRef, useState } from "react";
++import { useCallback, useEffect, useRef, useState } from "react";
+ 
+ /**
+  * Guided Breathing — no-data exercise (Mental Health Briefing §6 tool,
+@@ -71,7 +71,7 @@ export default function GuidedBreathingTool() {
+     }
+   }, []);
+ 
+-  function playCue(kind: Phase["kind"]) {
++  const playCue = useCallback((kind: Phase["kind"]) => {
+     if (!soundOnRef.current) return;
+     try {
+       if (!audioCtx.current) {
+@@ -94,12 +94,12 @@ export default function GuidedBreathingTool() {
+     } catch {
+       /* audio is an optional cue — silence is a fine failure mode */
+     }
+-  }
++  }, []);
+ 
+-  function phaseElapsedMs(): number {
++  const phaseElapsedMs = useCallback((): number => {
+     const e = engine.current;
+     return e.phaseElapsedAtPause + (running ? Date.now() - e.startedAt : 0);
+-  }
++  }, [running]);
+ 
+   // The pace loop — advances phases while running. Runs always; acts only
+   // when the engine is running.
+@@ -125,9 +125,9 @@ export default function GuidedBreathingTool() {
+       setTick((t) => t + 1);
+     }, 100);
+     return () => window.clearInterval(iv);
+-  }, [running, patternId]);
++  }, [running, patternId, playCue]);
+ 
+-  function startPause() {
++  const startPause = useCallback(() => {
+     const e = engine.current;
+     if (running) {
+       e.phaseElapsedAtPause = phaseElapsedMs();
+@@ -137,7 +137,7 @@ export default function GuidedBreathingTool() {
+       setRunning(true);
+       playCue(pattern.phases[e.phaseIdx].kind);
+     }
+-  }
++  }, [running, pattern, phaseElapsedMs, playCue]);
+ 
+   function reset() {
+     const e = engine.current;
+@@ -149,7 +149,7 @@ export default function GuidedBreathingTool() {
+     setTick((t) => t + 1);
+   }
+ 
+-  function choosePattern(id: string) {
++  const choosePattern = useCallback((id: string) => {
+     setPatternId(id);
+     const e = engine.current;
+     e.phaseIdx = 0;
+@@ -158,7 +158,7 @@ export default function GuidedBreathingTool() {
+     e.startedAt = Date.now();
+     setRunning(false);
+     setTick((t) => t + 1);
+-  }
++  }, []);
+ 
+   const phase = pattern.phases[engine.current.phaseIdx];
+   const elapsed = phaseElapsedMs();
+diff --git a/webapp/components/LabRookieRuns.tsx b/webapp/components/LabRookieRuns.tsx
+index aa9fbae..8a5a09b 100644
+--- a/webapp/components/LabRookieRuns.tsx
++++ b/webapp/components/LabRookieRuns.tsx
+@@ -1,6 +1,6 @@
+ "use client";
+ 
+-import { useEffect, useMemo, useRef, useState } from "react";
++import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+ import {
+   FIRST_YEAR_MARK, ROOKIE_ITEMS, ROOKIE_STUDY_CARD, type RookieItem,
+ } from "@/lib/lab-rookie";
+@@ -111,7 +111,7 @@ export default function LabRookieRuns() {
+   const [picked, setPicked] = useState<number | null>(null);
+   const [result, setResult] = useState<StoredRun | null>(null);
+   const [store, setStore] = useState<Store>(() => ({ attempts: 0 }));
+-  const itemStart = useRef<number>(Date.now());
++  const itemStart = useRef<number>(0);
+ 
+   // PLI §5 conform (Nov 6, 2026): the Drill tab's entry path
+   // does not always pass through startRun, so the first item's
+@@ -140,7 +140,7 @@ export default function LabRookieRuns() {
+     setPhase("run");
+   }
+ 
+-  function pick(optIndex: number) {
++  const pick = useCallback((optIndex: number) => {
+     if (!current || picked !== null) return;
+     setPicked(optIndex);
+     const seconds = (Date.now() - itemStart.current) / 1000;
+@@ -165,7 +165,7 @@ export default function LabRookieRuns() {
+         setStore(updated);
+       }
+     }, 650);
+-  }
++  }, [current, picked, answers, items.length, tab]);
+ 
+   const M = FIRST_YEAR_MARK;
+   const best = tab === "recall" ? store.recallBest : store.drillBest;

@@ -1,0 +1,38 @@
+name: TPD Mandatory Educational Ingestion Gate (P0)
+
+on:
+  pull_request:
+    paths:
+      - "content/**"
+      - "shared/curriculum.json"
+      - "gates/**"
+  push:
+    branches:
+      - "increment-04*"
+      - "integration/**"
+
+permissions:
+  contents: read
+
+jobs:
+  mandatory-ingest-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run 12-control gate regression & bypass suite
+        run: python3 gates/test_mandatory_gate_and_bypasses.py
+
+      - name: Verify pending package (fail-closed)
+        if: env.TPD_PACKAGE_ZIP != ''
+        run: |
+          python3 gates/mandatory_gate.py \
+            --package "$TPD_PACKAGE_ZIP" \
+            --manifest "$TPD_PACKAGE_MANIFEST" \
+            --reviewer-packet "$TPD_REVIEWER_PACKET"

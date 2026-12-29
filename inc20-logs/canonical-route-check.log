@@ -1,0 +1,539 @@
+PASS  slot census — 152 slots
+PASS  slot IDs unique
+PASS  no anonymous slots
+PASS  every slot resolves to /academies/[lessonId]
+PASS  quarantined body preserved byte-exact at held location: HM_AWARENESS-M2-L02
+PASS  quarantined body absent from servable tree: HM_AWARENESS-M2-L02
+PASS  body bound + hash-verified: DO-M2-L01 — player
+PASS  body bound + hash-verified: FF1-M2-L01 — lesson-md
+PASS  body bound + hash-verified: FF1-M1-L04 — lesson-md
+PASS  body bound + hash-verified: EMT-M2-L01 — lesson-md
+PASS  EMT-M2-L01 exception CLOSED_BY_DELIVERY, SAMPLE body bound (v4)
+PASS  supplemental body bound + hash-verified: CFI-M1-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: CFI-M1-L01
+PASS  supplemental body bound + hash-verified: CFI-M1-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: CFI-M1-L02
+PASS  supplemental body bound + hash-verified: CFI-M1-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: CFI-M1-L03
+PASS  supplemental body bound + hash-verified: CFI-M2-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: CFI-M2-L01
+PASS  supplemental body bound + hash-verified: CFI-M2-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: CFI-M2-L02
+PASS  supplemental body bound + hash-verified: CFI-M2-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: CFI-M2-L03
+PASS  supplemental body bound + hash-verified: DO-M1-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: DO-M1-L01
+PASS  supplemental body bound + hash-verified: DO-M1-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: DO-M1-L02
+PASS  supplemental body bound + hash-verified: DO-M1-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: DO-M1-L03
+PASS  supplemental body bound + hash-verified: DO-M2-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: DO-M2-L02
+PASS  supplemental body bound + hash-verified: DO-M2-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: DO-M2-L03
+PASS  supplemental body bound + hash-verified: DO-M3-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: DO-M3-L01
+PASS  supplemental body bound + hash-verified: DO-M3-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: DO-M3-L02
+PASS  supplemental body bound + hash-verified: EMT-M1-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: EMT-M1-L01
+PASS  supplemental body bound + hash-verified: EMT-M1-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: EMT-M1-L02
+PASS  supplemental body bound + hash-verified: EMT-M1-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: EMT-M1-L03
+PASS  supplemental body bound + hash-verified: EMT-M1-L04 — lesson-md
+PASS  supplemental binding does not shadow the registry: EMT-M1-L04
+PASS  supplemental body bound + hash-verified: EMT-M1-L05 — lesson-md
+PASS  supplemental binding does not shadow the registry: EMT-M1-L05
+PASS  supplemental body bound + hash-verified: EMT-M2-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: EMT-M2-L02
+PASS  supplemental body bound + hash-verified: EMT-M2-L04 — lesson-md
+PASS  supplemental binding does not shadow the registry: EMT-M2-L04
+PASS  supplemental body bound + hash-verified: FF1-M1-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: FF1-M1-L01
+PASS  supplemental body bound + hash-verified: FF1-M1-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: FF1-M1-L02
+PASS  supplemental body bound + hash-verified: FF1-M1-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: FF1-M1-L03
+PASS  supplemental body bound + hash-verified: FF1-M1-L05 — lesson-md
+PASS  supplemental binding does not shadow the registry: FF1-M1-L05
+PASS  supplemental body bound + hash-verified: FF1-M2-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: FF1-M2-L02
+PASS  supplemental body bound + hash-verified: FF1-M2-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: FF1-M2-L03
+PASS  supplemental body bound + hash-verified: FF2-M1-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: FF2-M1-L01
+PASS  supplemental body bound + hash-verified: FF2-M1-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: FF2-M1-L02
+PASS  supplemental body bound + hash-verified: FF2-M1-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: FF2-M1-L03
+PASS  supplemental body bound + hash-verified: FF2-M2-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: FF2-M2-L02
+PASS  supplemental body bound + hash-verified: FI1-M1-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI1-M1-L01
+PASS  supplemental body bound + hash-verified: FI1-M1-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI1-M1-L02
+PASS  supplemental body bound + hash-verified: FI1-M1-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI1-M1-L03
+PASS  supplemental body bound + hash-verified: FI1-M1-L04 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI1-M1-L04
+PASS  supplemental body bound + hash-verified: FI1-M2-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI1-M2-L01
+PASS  supplemental body bound + hash-verified: FI2-M1-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI2-M1-L01
+PASS  supplemental body bound + hash-verified: FI2-M1-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI2-M1-L02
+PASS  supplemental body bound + hash-verified: FI2-M1-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI2-M1-L03
+PASS  supplemental body bound + hash-verified: FI2-M1-L04 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI2-M1-L04
+PASS  supplemental body bound + hash-verified: FI2-M2-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI2-M2-L01
+PASS  supplemental body bound + hash-verified: FO1-M1-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: FO1-M1-L01
+PASS  supplemental body bound + hash-verified: FO1-M1-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: FO1-M1-L02
+PASS  supplemental body bound + hash-verified: FO1-M1-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: FO1-M1-L03
+PASS  supplemental body bound + hash-verified: FO1-M2-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: FO1-M2-L02
+PASS  supplemental body bound + hash-verified: FO1-M2-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: FO1-M2-L03
+PASS  supplemental body bound + hash-verified: HM_AWARENESS-M1-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: HM_AWARENESS-M1-L01
+PASS  supplemental body bound + hash-verified: HM_AWARENESS-M1-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: HM_AWARENESS-M1-L02
+PASS  supplemental body bound + hash-verified: HM_AWARENESS-M2-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: HM_AWARENESS-M2-L01
+PASS  supplemental body bound + hash-verified: HM_AWARENESS-M3-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: HM_AWARENESS-M3-L01
+PASS  supplemental body bound + hash-verified: HM_OPERATIONS-M1-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: HM_OPERATIONS-M1-L01
+PASS  supplemental body bound + hash-verified: HM_OPERATIONS-M1-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: HM_OPERATIONS-M1-L02
+PASS  supplemental body bound + hash-verified: HM_OPERATIONS-M1-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: HM_OPERATIONS-M1-L03
+PASS  supplemental body bound + hash-verified: HM_OPERATIONS-M2-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: HM_OPERATIONS-M2-L01
+PASS  supplemental body bound + hash-verified: HM_OPERATIONS-M2-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: HM_OPERATIONS-M2-L02
+PASS  supplemental body bound + hash-verified: HM_TECHNICIAN-M1-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: HM_TECHNICIAN-M1-L01
+PASS  supplemental body bound + hash-verified: HM_TECHNICIAN-M1-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: HM_TECHNICIAN-M1-L02
+PASS  supplemental body bound + hash-verified: HM_TECHNICIAN-M1-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: HM_TECHNICIAN-M1-L03
+PASS  supplemental body bound + hash-verified: HM_TECHNICIAN-M2-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: HM_TECHNICIAN-M2-L01
+PASS  supplemental body bound + hash-verified: HM_TECHNICIAN-M2-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: HM_TECHNICIAN-M2-L02
+PASS  supplemental body bound + hash-verified: EMT-M2-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: EMT-M2-L03
+PASS  supplemental body bound + hash-verified: EMT-M2-L05 — lesson-md
+PASS  supplemental binding does not shadow the registry: EMT-M2-L05
+PASS  supplemental body bound + hash-verified: EMT-M3-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: EMT-M3-L01
+PASS  supplemental body bound + hash-verified: EMT-M3-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: EMT-M3-L02
+PASS  supplemental body bound + hash-verified: HM_AWARENESS-M3-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: HM_AWARENESS-M3-L02
+PASS  supplemental body bound + hash-verified: HM_OPERATIONS-M2-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: HM_OPERATIONS-M2-L03
+PASS  supplemental body bound + hash-verified: HM_TECHNICIAN-M2-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: HM_TECHNICIAN-M2-L03
+PASS  supplemental body bound + hash-verified: DO-M3-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: DO-M3-L03
+PASS  supplemental body bound + hash-verified: DO-M4-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: DO-M4-L01
+PASS  supplemental body bound + hash-verified: FF1-M2-L04 — lesson-md
+PASS  supplemental binding does not shadow the registry: FF1-M2-L04
+PASS  supplemental body bound + hash-verified: FF1-M2-L05 — lesson-md
+PASS  supplemental binding does not shadow the registry: FF1-M2-L05
+PASS  supplemental body bound + hash-verified: FF1-M3-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: FF1-M3-L01
+PASS  supplemental body bound + hash-verified: FF2-M2-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: FF2-M2-L01
+PASS  supplemental body bound + hash-verified: FF2-M2-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: FF2-M2-L03
+PASS  supplemental body bound + hash-verified: CFI-M2-L04 — lesson-md
+PASS  supplemental binding does not shadow the registry: CFI-M2-L04
+PASS  supplemental body bound + hash-verified: FI1-M2-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI1-M2-L02
+PASS  supplemental body bound + hash-verified: FI1-M2-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI1-M2-L03
+PASS  supplemental body bound + hash-verified: FI2-M1-L05 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI2-M1-L05
+PASS  supplemental body bound + hash-verified: FI2-M2-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI2-M2-L02
+PASS  supplemental body bound + hash-verified: FO1-M3-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: FO1-M3-L01
+PASS  supplemental body bound + hash-verified: FO1-M3-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: FO1-M3-L02
+PASS  supplemental body bound + hash-verified: DO-M4-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: DO-M4-L02
+PASS  supplemental body bound + hash-verified: DO-M4-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: DO-M4-L03
+PASS  supplemental body bound + hash-verified: FF1-M3-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: FF1-M3-L02
+PASS  supplemental body bound + hash-verified: FO1-M3-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: FO1-M3-L03
+PASS  supplemental body bound + hash-verified: FO1-M4-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: FO1-M4-L01
+PASS  supplemental body bound + hash-verified: FO1-M4-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: FO1-M4-L02
+PASS  supplemental body bound + hash-verified: FO1-M4-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: FO1-M4-L03
+PASS  supplemental body bound + hash-verified: FF1-M3-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: FF1-M3-L03
+PASS  supplemental body bound + hash-verified: FF1-M3-L04 — lesson-md
+PASS  supplemental binding does not shadow the registry: FF1-M3-L04
+PASS  supplemental body bound + hash-verified: FF1-M4-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: FF1-M4-L01
+PASS  supplemental body bound + hash-verified: FF1-M4-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: FF1-M4-L02
+PASS  supplemental body bound + hash-verified: FF1-M4-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: FF1-M4-L03
+PASS  supplemental body bound + hash-verified: FF1-M4-L04 — lesson-md
+PASS  supplemental binding does not shadow the registry: FF1-M4-L04
+PASS  supplemental body bound + hash-verified: FF2-M2-L04 — lesson-md
+PASS  supplemental binding does not shadow the registry: FF2-M2-L04
+PASS  supplemental body bound + hash-verified: FF2-M3-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: FF2-M3-L01
+PASS  supplemental body bound + hash-verified: FF2-M3-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: FF2-M3-L02
+PASS  supplemental body bound + hash-verified: FF2-M3-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: FF2-M3-L03
+PASS  supplemental body bound + hash-verified: FF2-M4-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: FF2-M4-L01
+PASS  supplemental body bound + hash-verified: FF2-M4-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: FF2-M4-L02
+PASS  supplemental body bound + hash-verified: FF2-M4-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: FF2-M4-L03
+PASS  supplemental body bound + hash-verified: FF2-M4-L04 — lesson-md
+PASS  supplemental binding does not shadow the registry: FF2-M4-L04
+PASS  supplemental body bound + hash-verified: HM_OPERATIONS-M3-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: HM_OPERATIONS-M3-L01
+PASS  supplemental body bound + hash-verified: HM_OPERATIONS-M3-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: HM_OPERATIONS-M3-L02
+PASS  supplemental body bound + hash-verified: HM_OPERATIONS-M4-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: HM_OPERATIONS-M4-L01
+PASS  supplemental body bound + hash-verified: HM_OPERATIONS-M4-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: HM_OPERATIONS-M4-L02
+PASS  supplemental body bound + hash-verified: HM_TECHNICIAN-M3-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: HM_TECHNICIAN-M3-L01
+PASS  supplemental body bound + hash-verified: HM_TECHNICIAN-M3-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: HM_TECHNICIAN-M3-L02
+PASS  supplemental body bound + hash-verified: HM_TECHNICIAN-M3-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: HM_TECHNICIAN-M3-L03
+PASS  supplemental body bound + hash-verified: EMT-M3-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: EMT-M3-L03
+PASS  supplemental body bound + hash-verified: EMT-M3-L04 — lesson-md
+PASS  supplemental binding does not shadow the registry: EMT-M3-L04
+PASS  supplemental body bound + hash-verified: EMT-M3-L05 — lesson-md
+PASS  supplemental binding does not shadow the registry: EMT-M3-L05
+PASS  supplemental body bound + hash-verified: EMT-M4-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: EMT-M4-L01
+PASS  supplemental body bound + hash-verified: HM_TECHNICIAN-M4-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: HM_TECHNICIAN-M4-L01
+PASS  supplemental body bound + hash-verified: HM_TECHNICIAN-M4-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: HM_TECHNICIAN-M4-L02
+PASS  supplemental body bound + hash-verified: HM_TECHNICIAN-M4-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: HM_TECHNICIAN-M4-L03
+PASS  supplemental body bound + hash-verified: EMT-M4-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: EMT-M4-L02
+PASS  supplemental body bound + hash-verified: EMT-M4-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: EMT-M4-L03
+PASS  supplemental body bound + hash-verified: EMT-M4-L04 — lesson-md
+PASS  supplemental binding does not shadow the registry: EMT-M4-L04
+PASS  supplemental body bound + hash-verified: EMT-M4-L05 — lesson-md
+PASS  supplemental binding does not shadow the registry: EMT-M4-L05
+PASS  supplemental body bound + hash-verified: FI1-M2-L04 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI1-M2-L04
+PASS  supplemental body bound + hash-verified: FI1-M3-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI1-M3-L01
+PASS  supplemental body bound + hash-verified: FI1-M3-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI1-M3-L02
+PASS  supplemental body bound + hash-verified: CFI-M3-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: CFI-M3-L01
+PASS  supplemental body bound + hash-verified: FI1-M3-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI1-M3-L03
+PASS  supplemental body bound + hash-verified: FI1-M3-L04 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI1-M3-L04
+PASS  supplemental body bound + hash-verified: FI1-M4-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI1-M4-L01
+PASS  supplemental body bound + hash-verified: FI1-M4-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI1-M4-L02
+PASS  supplemental body bound + hash-verified: FI1-M4-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI1-M4-L03
+PASS  supplemental body bound + hash-verified: FI1-M4-L04 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI1-M4-L04
+PASS  supplemental body bound + hash-verified: CFI-M3-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: CFI-M3-L02
+PASS  supplemental body bound + hash-verified: CFI-M3-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: CFI-M3-L03
+PASS  supplemental body bound + hash-verified: CFI-M3-L04 — lesson-md
+PASS  supplemental binding does not shadow the registry: CFI-M3-L04
+PASS  supplemental body bound + hash-verified: CFI-M4-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: CFI-M4-L01
+PASS  supplemental body bound + hash-verified: CFI-M4-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: CFI-M4-L02
+PASS  supplemental body bound + hash-verified: CFI-M4-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: CFI-M4-L03
+PASS  supplemental body bound + hash-verified: FI2-M2-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI2-M2-L03
+PASS  supplemental body bound + hash-verified: FI2-M2-L04 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI2-M2-L04
+PASS  supplemental body bound + hash-verified: FI2-M3-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI2-M3-L01
+PASS  supplemental body bound + hash-verified: FI2-M3-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI2-M3-L02
+PASS  supplemental body bound + hash-verified: FI2-M3-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI2-M3-L03
+PASS  supplemental body bound + hash-verified: FI2-M3-L04 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI2-M3-L04
+PASS  supplemental body bound + hash-verified: FI2-M3-L05 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI2-M3-L05
+PASS  supplemental body bound + hash-verified: FI2-M4-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI2-M4-L01
+PASS  supplemental body bound + hash-verified: FI2-M4-L02 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI2-M4-L02
+PASS  supplemental body bound + hash-verified: FI2-M4-L03 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI2-M4-L03
+PASS  supplemental body bound + hash-verified: FI2-M4-L04 — lesson-md
+PASS  supplemental binding does not shadow the registry: FI2-M4-L04
+PASS  supplemental body bound + hash-verified: FO1-M2-L01 — lesson-md
+PASS  supplemental binding does not shadow the registry: FO1-M2-L01
+PASS  considered-not-bound stays unbound: HMO-M2-L01
+PASS  considered-not-bound stays unbound: FO1-M1-L02 (Batch 10B body)
+PASS  considered-not-bound stays unbound: FO1-M2-L01 (Batch 10B body)
+PASS  considered-not-bound stays unbound: Recovery academy guides (11 track-level lessons, Sessions 01–10 originals)
+PASS  considered-not-bound stays unbound: Means of Egress FI-I pilot (framework lesson means-of-egress-fi1)
+PASS  considered-not-bound stays unbound: Session 11A scaffolding (domains / objectives / lesson structure, 11 tracks)
+PASS  considered-not-bound stays unbound: Session 15 EMT module_02 (secondary assessment / vitals / shock module file)
+PASS  considered-not-bound stays unbound: Fire-systems recovery episodes (5 video episodes)
+PASS  considered-not-bound stays unbound: ASM-OVL-03S / ASM-OVL-09S / ASM-OVL-19S (Batch 10B Assembly overlays)
+PASS  considered-not-bound stays unbound: EMT-M2-L01 pocket-card SVG (Batch 10B) — HELD FOR RESPONSIVE REWORK
+PASS  considered-not-bound stays unbound: HM_AWARENESS-M2-L02 (Batch 19 body — second body for an already-bound slot)
+PASS  considered-not-bound stays unbound: FO1 Command QA remediation package (Batch 11 — not a lesson body)
+PASS  considered-not-bound stays unbound: Session 20 package graphics for unbound lessons (5 of 6 SVGs)
+PASS  considered-not-bound stays unbound: AdvExp01 worked-calculations compendium (cross-academy, all 11 tracks)
+PASS  considered-not-bound stays unbound: AdvExp01 equipment laboratories + instructor guide
+PASS  considered-not-bound stays unbound: AdvExp01 HazMat Awareness practical scenarios
+PASS  reading component rides a bound slot: DO-M2-L01
+PASS  reading component hash-verified: DO-M2-L01 — Comprehensive reading — Pump Operations, Friction Loss & Safe Transitions
+PASS  asset rides a bound slot: EMT-M2-L01
+PASS  asset hash-verified: EMT-M2-L01 — SAMPLE & OPQRST pocket card — responsive re-authoring (website lane, Increment 07)
+PASS  asset rides a bound slot: CFI-M2-L03
+PASS  asset hash-verified: CFI-M2-L03 — Exit diagonal separation diagram (Session 20 package graphic)
+PASS  asset rides a bound slot: FI1-M2-L02
+PASS  asset hash-verified: FI1-M2-L02 — Commercial floor plan — Side A/B/C/D orientation diagram (Session 20 package graphic)
+PASS  asset rides a bound slot: FI1-M3-L01
+PASS  asset hash-verified: FI1-M3-L01 — Commercial floor plan — Side A/B/C/D orientation diagram (Session 20 package graphic)
+PASS  asset rides a bound slot: FI2-M2-L02
+PASS  asset hash-verified: FI2-M2-L02 — Commercial floor plan — Side A/B/C/D orientation diagram (Session 20 package graphic)
+PASS  asset rides a bound slot: FI1-M3-L04
+PASS  asset hash-verified: FI1-M3-L04 — Fire alarm control panel (FACP) diagram (Session 20 package graphic)
+PASS  asset rides a bound slot: CFI-M3-L03
+PASS  asset hash-verified: CFI-M3-L03 — Fire alarm control panel (FACP) diagram (Session 20 package graphic)
+PASS  asset rides a bound slot: FI2-M3-L03
+PASS  asset hash-verified: FI2-M3-L03 — HazMat control area layout diagram (Session 20 package graphic)
+PASS  asset rides a bound slot: CFI-M4-L01
+PASS  asset hash-verified: CFI-M4-L01 — HazMat control area layout diagram (Session 20 package graphic)
+PASS  asset rides a bound slot: FI2-M4-L02
+PASS  asset hash-verified: FI2-M4-L02 — Commercial kitchen suppression hood diagram (Session 20 package graphic)
+PASS  asset rides a bound slot: CFI-M4-L02
+PASS  asset hash-verified: CFI-M4-L02 — Commercial kitchen suppression hood diagram (Session 20 package graphic)
+PASS  asset rides a bound slot: FI2-M4-L03
+PASS  asset hash-verified: FI2-M4-L03 — Sprinkler riser assembly diagram (Session 20 package graphic)
+PASS  asset rides a bound slot: CFI-M3-L01
+PASS  asset hash-verified: CFI-M3-L01 — Sprinkler riser assembly diagram (Session 20 package graphic)
+PASS  uncoded bodies bound to no lesson
+PASS  Airway body absent from the webapp (uncoded, not in navigation)
+PASS  quarantined AdvExp01 UN1005 scenario absent from the webapp
+PASS  AdvExp01 scenarios record carries the UN1005 quarantine
+PASS  quarantine record carries the ERG routing defect + its fence targets
+PASS  every quarantined bank item exists in the recovered HMA bank (fence is real)
+PASS  reader item filter + lesson-page body fence are wired to the quarantine record
+PASS  ERG-defect signatures absent from the servable static tree
+PASS  held pocket-card SVG (original) absent from the webapp — the Increment 07 rework is a separate artifact, pinned below
+PASS  wired lessons joining canonical slots — 4 joined (incl. alias)
+INFO  wired lessons outside the 152 index: 7 (listed on the hub, not launched)
+PASS  reader bank present with questions+checks: HM_AWARENESS-M2-L02 (hm_awareness)
+PASS  reader bank present with questions+checks: DO-M2-L01 (do)
+PASS  reader bank present with questions+checks: FF1-M2-L01 (ff1)
+PASS  reader bank present with questions+checks: FF1-M1-L04 (ff1)
+PASS  reader bank present with questions+checks: EMT-M2-L01 (emt)
+PASS  cedar hall asset byte-exact: public/cedar-hall/cedar-hall-demo.html
+PASS  cedar hall asset byte-exact: public/cedar-hall/cedar-hall.svg
+PASS  cedar hall asset byte-exact: public/cedar-hall/cedar-hall-render.png
+PASS  cedar hall hotspots present — 4 hotspots (canonical frame has 6 — delta recorded on the page)
+PASS  no alert-only launch stubs in the navigation/lesson path
+PASS  11 wired lessons: launch resolves to reader content or explicit state — 4 reader launches, 7 explicit states, 0 alert stubs
+PASS  FI1-M3-L04 media slot unbound (collision unresolved — kitchen scene vs alarm control room scene)
+PASS  route page exists: app/academies/passport/page.tsx
+PASS  route page exists: app/academies/engines/page.tsx
+PASS  route page exists: app/academies/guided-practice/panel-evidence-lab/page.tsx
+PASS  route page exists: app/profile/miss-journal/page.tsx
+PASS  frame 10 asset byte-exact: public/panel-evidence-lab/frame10-guided.html
+PASS  frame 10 asset byte-exact: public/panel-evidence-lab/source-still.png
+PASS  frame 10 asset byte-exact: public/panel-evidence-lab/annotated-render.png
+PASS  frame 10 asset byte-exact: public/panel-evidence-lab/frame10-overlay.svg
+PASS  frame 10 asset byte-exact: data/panel-evidence-lab/points.json
+PASS  panel evidence regions present — 3 regions
+PASS  session 20 asset byte-exact: public/session20-engines/shared_engines/engines.js
+PASS  session 20 asset byte-exact: public/session20-engines/shared_engines/engines.css
+PASS  session 20 asset byte-exact: public/session20-engines/academies/fi1_academy.html
+PASS  session 20 asset byte-exact: public/session20-engines/academies/fi2_academy.html
+PASS  session 20 asset byte-exact: public/session20-engines/academies/cfi_academy.html
+PASS  pocket-card responsive rework present + hash-pinned (new website-lane artifact)
+PASS  pocket-card rework is fluid (360-unit viewBox, width 100%, no fixed 760 width)
+PASS  pocket-card rework smallest text >= 11.5 units — 20 text elements, min 11.5
+PASS  pocket-card rework recorded in supplemental assets for EMT-M2-L01
+PASS  engine exercises extractable from served page: fi1 — 16 exercises
+PASS  engine exercises extractable from served page: fi2 — 18 exercises
+PASS  engine exercises extractable from served page: cfi — 14 exercises
+PASS  engine link rides a bound slot: FI1-M1-L01
+PASS  engine exercise matches package linkage: FI1-M1-L01 — fi1 · code_navigation
+PASS  engine link rides a bound slot: FI1-M1-L02
+PASS  engine exercise matches package linkage: FI1-M1-L02 — fi1 · branching
+PASS  engine link rides a bound slot: FI1-M1-L03
+PASS  engine exercise matches package linkage: FI1-M1-L03 — fi1 · report_preparation
+PASS  engine link rides a bound slot: FI1-M1-L04
+PASS  engine exercise matches package linkage: FI1-M1-L04 — fi1 · document_review
+PASS  engine link rides a bound slot: FI1-M2-L01
+PASS  engine exercise matches package linkage: FI1-M2-L01 — fi1 · sequencing
+PASS  engine link rides a bound slot: FI2-M1-L01
+PASS  engine exercise matches package linkage: FI2-M1-L01 — fi2 · calculation
+PASS  engine link rides a bound slot: FI2-M1-L02
+PASS  engine exercise matches package linkage: FI2-M1-L02 — fi2 · measurement
+PASS  engine link rides a bound slot: FI2-M1-L03
+PASS  engine exercise matches package linkage: FI2-M1-L03 — fi2 · calculation
+PASS  engine link rides a bound slot: FI2-M1-L04
+PASS  engine exercise matches package linkage: FI2-M1-L04 — fi2 · code_navigation
+PASS  engine link rides a bound slot: FI2-M2-L01
+PASS  engine exercise matches package linkage: FI2-M2-L01 — fi2 · branching
+PASS  engine link rides a bound slot: CFI-M1-L01
+PASS  engine exercise matches package linkage: CFI-M1-L01 — cfi · code_navigation
+PASS  engine link rides a bound slot: CFI-M1-L02
+PASS  engine exercise matches package linkage: CFI-M1-L02 — cfi · branching
+PASS  engine link rides a bound slot: CFI-M1-L03
+PASS  engine exercise matches package linkage: CFI-M1-L03 — cfi · code_navigation
+PASS  engine link rides a bound slot: CFI-M2-L01
+PASS  engine exercise matches package linkage: CFI-M2-L01 — cfi · document_review
+PASS  engine link rides a bound slot: CFI-M2-L02
+PASS  engine exercise matches package linkage: CFI-M2-L02 — cfi · calculation
+PASS  engine link rides a bound slot: CFI-M2-L03
+PASS  engine exercise matches package linkage: CFI-M2-L03 — cfi · interactive_diagram
+PASS  engine link rides a bound slot: FI1-M2-L02
+PASS  engine exercise matches package linkage: FI1-M2-L02 — fi1 · equipment_recognition
+PASS  engine link rides a bound slot: FI1-M2-L03
+PASS  engine exercise matches package linkage: FI1-M2-L03 — fi1 · measurement
+PASS  engine link rides a bound slot: FI1-M2-L04
+PASS  engine exercise matches package linkage: FI1-M2-L04 — fi1 · document_review
+PASS  engine link rides a bound slot: FI1-M3-L01
+PASS  engine exercise matches package linkage: FI1-M3-L01 — fi1 · interactive_diagram
+PASS  engine link rides a bound slot: FI1-M3-L02
+PASS  engine exercise matches package linkage: FI1-M3-L02 — fi1 · calculation
+PASS  engine link rides a bound slot: FI1-M3-L03
+PASS  engine exercise matches package linkage: FI1-M3-L03 — fi1 · measurement
+PASS  engine link rides a bound slot: FI1-M3-L04
+PASS  engine exercise matches package linkage: FI1-M3-L04 — fi1 · equipment_recognition
+PASS  engine link rides a bound slot: FI1-M4-L01
+PASS  engine exercise matches package linkage: FI1-M4-L01 — fi1 · document_review
+PASS  engine link rides a bound slot: FI1-M4-L02
+PASS  engine exercise matches package linkage: FI1-M4-L02 — fi1 · calculation
+PASS  engine link rides a bound slot: FI1-M4-L03
+PASS  engine exercise matches package linkage: FI1-M4-L03 — fi1 · measurement
+PASS  engine link rides a bound slot: FI1-M4-L04
+PASS  engine exercise matches package linkage: FI1-M4-L04 — fi1 · multi_stage_capstone
+PASS  engine link rides a bound slot: FI2-M1-L05
+PASS  engine exercise matches package linkage: FI2-M1-L05 — fi2 · sequencing
+PASS  engine link rides a bound slot: FI2-M2-L02
+PASS  engine exercise matches package linkage: FI2-M2-L02 — fi2 · interactive_diagram
+PASS  engine link rides a bound slot: FI2-M2-L03
+PASS  engine exercise matches package linkage: FI2-M2-L03 — fi2 · document_review
+PASS  engine link rides a bound slot: FI2-M2-L04
+PASS  engine exercise matches package linkage: FI2-M2-L04 — fi2 · document_review
+PASS  engine link rides a bound slot: FI2-M3-L01
+PASS  engine exercise matches package linkage: FI2-M3-L01 — fi2 · code_navigation
+PASS  engine link rides a bound slot: FI2-M3-L02
+PASS  engine exercise matches package linkage: FI2-M3-L02 — fi2 · calculation
+PASS  engine link rides a bound slot: FI2-M3-L03
+PASS  engine exercise matches package linkage: FI2-M3-L03 — fi2 · equipment_recognition
+PASS  engine link rides a bound slot: FI2-M3-L04
+PASS  engine exercise matches package linkage: FI2-M3-L04 — fi2 · branching
+PASS  engine link rides a bound slot: FI2-M3-L05
+PASS  engine exercise matches package linkage: FI2-M3-L05 — fi2 · sequencing
+PASS  engine link rides a bound slot: FI2-M4-L01
+PASS  engine exercise matches package linkage: FI2-M4-L01 — fi2 · sequencing
+PASS  engine link rides a bound slot: FI2-M4-L02
+PASS  engine exercise matches package linkage: FI2-M4-L02 — fi2 · equipment_recognition
+PASS  engine link rides a bound slot: FI2-M4-L03
+PASS  engine exercise matches package linkage: FI2-M4-L03 — fi2 · equipment_recognition
+PASS  engine link rides a bound slot: FI2-M4-L04
+PASS  engine exercise matches package linkage: FI2-M4-L04 — fi2 · multi_stage_capstone
+PASS  engine link rides a bound slot: CFI-M2-L04
+PASS  engine exercise matches package linkage: CFI-M2-L04 — cfi · sequencing
+PASS  engine link rides a bound slot: CFI-M3-L01
+PASS  engine exercise matches package linkage: CFI-M3-L01 — cfi · equipment_recognition
+PASS  engine link rides a bound slot: CFI-M3-L02
+PASS  engine exercise matches package linkage: CFI-M3-L02 — cfi · document_review
+PASS  engine link rides a bound slot: CFI-M3-L03
+PASS  engine exercise matches package linkage: CFI-M3-L03 — cfi · equipment_recognition
+PASS  engine link rides a bound slot: CFI-M3-L04
+PASS  engine exercise matches package linkage: CFI-M3-L04 — cfi · calculation
+PASS  engine link rides a bound slot: CFI-M4-L01
+PASS  engine exercise matches package linkage: CFI-M4-L01 — cfi · equipment_recognition
+PASS  engine link rides a bound slot: CFI-M4-L02
+PASS  engine exercise matches package linkage: CFI-M4-L02 — cfi · equipment_recognition
+PASS  engine link rides a bound slot: CFI-M4-L03
+PASS  engine exercise matches package linkage: CFI-M4-L03 — cfi · multi_stage_capstone
+PASS  engine link count — 48 links (FI1 16 · FI2 18 · CFI 14 — Increment 08: every Session 20 exercise's lesson is now BODY_BOUND and linked)
+PASS  assembly asset byte-exact: data/assembly/assembly_cue_caption_rubric_b10.json
+PASS  assembly asset byte-exact: public/assembly/assembly_captions_b10.vtt
+PASS  assembly asset byte-exact: public/assembly/ASM-OVL-03S.svg
+PASS  assembly asset byte-exact: public/assembly/ASM-OVL-09S.svg
+PASS  assembly asset byte-exact: public/assembly/ASM-OVL-19S.svg
+PASS  assembly media reference is the unresolved placeholder (never a finished asset)
+PASS  assembly page states the caption draft status and the no-player state on its face
+PASS  route page exists: app/academies/guided-practice/assembly-observation/page.tsx
+PASS  miss-journal wiring stands: lib/miss-journal.server.ts
+PASS  miss-journal wiring stands: app/api/miss-journal/route.ts
+PASS  miss-journal wiring stands: app/api/miss-journal/entry/route.ts
+PASS  miss-journal wiring stands: app/profile/miss-journal/card/page.tsx
+PASS  miss-journal wiring stands: components/MissJournalFace.tsx
+PASS  journal seam rides the store's journal verbs and projects ownerId
+PASS  journal collection route carries the 401/409/503 component contract
+PASS  journal face mounts the live face component (no stale seam-absent claim)
+PASS  passport dimension register byte-exact (IKS canonical curriculum register)
+PASS  dimension register covers every canonical lesson — 152 rows; uncovered: none
+PASS  passport renders the S17 self-reported dimensions joined by lessonId
+PASS  the register's per-lesson completion percentage is never read or rendered in the Passport path
+PASS  Inc09: no two bound bodies share a content hash (no duplicated body standing in for two lessons) — 152 pins
+PASS  Inc09: all 150 lesson-md bodies verified for code + SME hold label + size + title — 3 named title-wording variants stand as recorded findings, not failures
+PASS  Inc09: every slot's registry record carries DEV_ONLY_UNVERIFIED access + PENDING SME — NOT GRANTED (the status labels of record live on the registry record and the body's SME line)
+PASS  Inc09: no orphan files in data/canonical/bodies (every file is a bound body, reading component, or bound asset) — none
+PASS  Inc09: EMT-M2-L01 remains bound to the SAMPLE & OPQRST standalone body at its ruled pin (candidate registry correction-2026-12-19.4) — e0f03087c3dc…
+PASS  Inc09: EMT-M2-L01 provenance note stands on the binding (production-lane EXPANSION from the Session 15 seed; NOT the recovered original standalone body)
+PASS  Inc09: the uncoded S28 Airway body (sha256 9e4babf7…) remains detached — bound to no lesson, under no code
+PASS  Inc09: the unfiltered recovered HMA bank contains all five fenced items (the fence has something real to remove) — 5 present
+PASS  Inc09: quarantine filter semantics remove every fenced item from practice sampling, all kinds
+PASS  Inc09: lib/canonical.ts practice sampling is wired through the quarantine filter
+PASS  Inc09: QOTD pool contains no quarantined item ID
+PASS  Inc09: QOTD pool carries no ERG routing-defect signature
+PASS  Inc09: AdvExp ERG-carrier signatures (FIG-HZ-ERG-01 / FC-HMA-002 / SUPP-HMO-004 / SIM-CASC-002) appear nowhere in the servable tree outside the quarantine ledger — none
+PASS  Inc09: closure gate defaults ENABLED and fails closed without GATE_PASSWORD (proxy.ts)
+PASS  Inc09: the Delivery Guard is built and its verdicts render on every lesson page
+PASS  Inc09: FI-I journey bundle JSON preserved byte-exact (Integration Support Pack member)
+PASS  Inc09: FI-I journey bundle MD preserved byte-exact
+PASS  Inc09: all 16 journey lessons resolve to canonical slots in this build
+PASS  Inc09: journey page states the bundle's NOT-RUNTIME-INTEGRATED status and the owed acceptance test on its face
+PASS  Inc09: academy hub links the FI-I journey surface
+PASS  Inc09: Career Passport and Miss Journal cross-link each other
+PASS  Inc09: FI1-M3-L04 links the Panel Evidence Lab as guided practice with the media binding explicitly NOT made (collision unresolved)
+PASS  Inc09: Increment 10r1 bundle staged byte-exact at the intake seam (outside the servable tree)
+PASS  Inc09: intake path documented (INTAKE.md at the seam)
+PASS  Inc09: no Increment 10r1 component has been integrated into the webapp (independent verification HOLD stands) — none present
+PASS  Inc10: ingestion boundary check passes — every servable content file is pinned by a record of record, held hashes absent, staged-package verdicts not overclaimed
+CENSUS  slots=152 bound=152 (registry 5 + supplemental 147) fail-closed=0 not-integrated=0
+RESULT  ALL CHECKS PASSED

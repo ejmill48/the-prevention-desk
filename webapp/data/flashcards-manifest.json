@@ -1,0 +1,23 @@
+{
+  "module": "Flashcards — 15-card starter decks (Site-Tree Migration fold)",
+  "phase": "Site-Tree Migration build pass — staged in tree only, not deployed",
+  "generatedBy": "webapp/scripts/build-flashcards-data.mjs",
+  "rule": "files/site/flashcards.html is the source of record; the deck object is copied verbatim. The baked page stays in the repo as record; it is never edited by this generator.",
+  "source": {
+    "file": "files/site/flashcards.html",
+    "sha256": "b493d519ee09af3db87d75568462837b211a93d56631f620e7f26059d1153877"
+  },
+  "decks": {
+    "fi2": 15,
+    "fi1": 15,
+    "cfi": 15,
+    "ff1": 15,
+    "ff2": 15,
+    "emt": 15
+  },
+  "totalCards": 90,
+  "output": {
+    "file": "data/flashcards-decks.json",
+    "sha256": "ab6a0313b8ed2210907cc582d228d63bdaf802dd2add70f162325f71a5515f38"
+  }
+}

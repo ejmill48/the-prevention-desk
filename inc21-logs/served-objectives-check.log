@@ -1,0 +1,12 @@
+== Served objectives check ==
+gate-on signed-out: /academies/objectives 401
+gate-on signed-out: /academies/search 401
+gate-on signed-out: /academies/search-index 401
+gate-on signed-out: /academies/FO1-M2-L01 401
+gate-off: /academies/objectives 200 census43=True notStated108=True origpool=0
+gate-off: /academies/FO1-M2-L01 200 grain=True origpool=0
+gate-off: /academies/FF1-M1-L01 200 grain=True origpool=0
+gate-off: /academies/DO-M2-L01 200 grain=True origpool=0
+gate-off: /academies/HM_AWARENESS-M2-L02 200 grain=True origpool=0
+gate-off: /academies/search-index 200 counts={'lesson': 152, 'question': 778, 'check': 109, 'flashcard': 714, 'scenario': 176, 'exercise': 18} entries=1947 objectivesCovered=44 access=DEV_ONLY_UNVERIFIED sme=0 origpool=0
+probe servers stopped (process groups terminated)

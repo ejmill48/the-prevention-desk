@@ -1,0 +1,90 @@
+static files 134 bytes 5613213
+.js 122 5280582 gzip~ 1519788
+.css 2 138591 gzip~ 28172
+.woff2 10 194040 gzip~ 194126
+
+Largest static:
+2377057 618936 .next/static/chunks/0e9no3xgu9z2a.js
+249165 64921 .next/static/chunks/459j5rz_23vdw.js
+235227 73784 .next/static/chunks/3h3m8j8o943in.js
+222039 62258 .next/static/chunks/2fpbcotat7j79.js
+169347 46629 .next/static/chunks/0_e4m2ew1jqro.js
+136225 27612 .next/static/chunks/3yht8zo_49ppk.css
+117737 31038 .next/static/chunks/2v5bmp10e8d21.js
+112594 39627 .next/static/chunks/0cz1d0mv5g_q7.js
+77773 25970 .next/static/chunks/2d0aey_27rlno.js
+69099 12699 .next/static/chunks/122wf_cx2hmkq.js
+55150 17764 .next/static/chunks/2ew_4qpwlm4t6.js
+51164 15926 .next/static/chunks/14p_d9il6q2_t.js
+47606 13303 .next/static/chunks/03h5wwnbkshqu.js
+45438 15072 .next/static/chunks/3u3kynvcpvsrx.js
+42488 14034 .next/static/chunks/3g3x39_gcuzz5.js
+40819 11836 .next/static/chunks/2g_qf5kulgakn.js
+40170 12381 .next/static/chunks/16jihhiebi-bl.js
+38917 11859 .next/static/chunks/2hltps7slodqf.js
+38896 11502 .next/static/chunks/00nlismn3yc69.js
+35676 13134 .next/static/chunks/05exr82x3d69q.js
+35612 9558 .next/static/chunks/0-o0i7eb8gpvy.js
+35283 9414 .next/static/chunks/28chkw3xs-ddd.js
+33014 8014 .next/static/chunks/36bwyi6ycgdw8.js
+30663 9024 .next/static/chunks/06-8ehp8nzzk5.js
+28956 7642 .next/static/chunks/1gutol3_40-ag.js
+
+html files 475 bytes 26418113 gzip sum 6670964
+Largest html:
+816315 43730 .next/server/app/academies/passport.html
+573886 131772 .next/server/app/academies/remediation.html
+237691 26412 .next/server/app/start-here/kids-corner/library/word-search.html
+211384 35973 .next/server/app/academies.html
+146415 25596 .next/server/app/start-here/kids-corner/coloring.html
+117103 28017 .next/server/app/academies/FI2-M2-L02.html
+115797 31156 .next/server/app/academies/FI1-M2-L02.html
+114030 31220 .next/server/app/academies/FI1-M3-L01.html
+113451 27256 .next/server/app/academies/FI2-M2-L01.html
+113091 31489 .next/server/app/academies/FI1-M3-L04.html
+111714 30839 .next/server/app/academies/FI1-M1-L04.html
+111472 27196 .next/server/app/academies/FI2-M3-L03.html
+110920 30143 .next/server/app/academies/FI1-M2-L01.html
+110700 26679 .next/server/app/academies/FI2-M4-L02.html
+110435 29633 .next/server/app/academies/FI1-M2-L03.html
+109979 26203 .next/server/app/academies/FI2-M3-L04.html
+109764 26217 .next/server/app/academies/FI2-M4-L03.html
+109746 27105 .next/server/app/academies/FI2-M3-L05.html
+109539 29861 .next/server/app/academies/FI1-M4-L02.html
+109134 30007 .next/server/app/academies/FI1-M4-L01.html
+108904 25862 .next/server/app/academies/FI2-M1-L04.html
+107970 30511 .next/server/app/academies/CFI-M2-L03.html
+107869 28968 .next/server/app/academies/FI1-M2-L04.html
+107091 28603 .next/server/app/academies/FI1-M3-L02.html
+107054 28443 .next/server/app/academies/HM_AWARENESS-M3-L01.html
+
+lesson html count 152 min 73917 .next/server/app/academies/DO-M2-L01.html median 96307 max 117103 .next/server/app/academies/FI2-M2-L02.html mean 96906 gzip mean 26208
+top lessons
+117103 28017 .next/server/app/academies/FI2-M2-L02.html
+115797 31156 .next/server/app/academies/FI1-M2-L02.html
+114030 31220 .next/server/app/academies/FI1-M3-L01.html
+113451 27256 .next/server/app/academies/FI2-M2-L01.html
+113091 31489 .next/server/app/academies/FI1-M3-L04.html
+111714 30839 .next/server/app/academies/FI1-M1-L04.html
+111472 27196 .next/server/app/academies/FI2-M3-L03.html
+110920 30143 .next/server/app/academies/FI1-M2-L01.html
+110700 26679 .next/server/app/academies/FI2-M4-L02.html
+110435 29633 .next/server/app/academies/FI1-M2-L03.html
+KEY 211384 35973 server/app/academies.html
+KEY 816315 43730 server/app/academies/passport.html
+KEY 573886 131772 server/app/academies/remediation.html
+KEY 11866 3989 server/app/flashcards.html
+KEY 36786 11669 server/app/index.html
+KEY 103940 29994 server/app/academies/FF1-M1-L01.html
+FIRSTLOAD server/app/academies.html html 211384 js 797634 jsgz 240049 css 138591 cssgz 28172 refs 17
+FIRSTLOAD server/app/academies/passport.html html 816315 js 801957 jsgz 241178 css 138591 cssgz 28172 refs 17
+FIRSTLOAD server/app/academies/remediation.html html 573886 js 799642 jsgz 240614 css 138591 cssgz 28172 refs 17
+FIRSTLOAD server/app/flashcards.html html 11866 js 771426 jsgz 243093 css 138591 cssgz 28172 refs 17
+FIRSTLOAD server/app/index.html html 36786 js 725562 jsgz 226012 css 138591 cssgz 28172 refs 15
+FIRSTLOAD server/app/academies/FF1-M1-L01.html html 103940 js 815946 jsgz 245147 css 138591 cssgz 28172 refs 17
+FIRSTLOAD server/app/academies/FI2-M2-L02.html html 117103 js 815946 jsgz 245147 css 138591 cssgz 28172 refs 17
+FIRSTLOAD server/app/academies/FI1-M2-L02.html html 115797 js 815946 jsgz 245147 css 138591 cssgz 28172 refs 17
+FIRSTLOAD server/app/academies/FI1-M3-L01.html html 114030 js 815946 jsgz 245147 css 138591 cssgz 28172 refs 17
+FIRSTLOAD server/app/academies/DO-M2-L01.html html 73917 js 815946 jsgz 245147 css 138591 cssgz 28172 refs 17
+
+rsc 2244 42688596

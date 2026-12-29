@@ -1,0 +1,13 @@
+PASS breathing :: 200 + Ready + Start — HTTP 200 sha=5410eaf395c5
+PASS breathing :: Start -> Breathe in + Pause 
+PASS breathing :: Pause -> Keep going 
+PASS breathing :: choosePattern -> Ready + Start + 4 · 6 
+PASS lab-ladder :: face identity captured (entitlement-gated signed-out) — HTTP 200 sha=799a4b5a377d
+PASS lab-ladder :: runs gated signed-out (no start button, as before) — gated
+PASS field-mode-wa :: face identity captured (grant-gated signed-out) — HTTP 404 sha=10f9a4bc33bc Skip to main content Dev mode — accounts & payments are local simulations. They activate at launch. CERTIFICATIONS Back 
+PASS get-hired :: signed-out face renders — HTTP 200 sha=db8553c62d62 Skip to main content Dev mode — accounts & payments are local simulations. They activate at launch. CERTIFICATIONS Back 
+PASS inbox :: signed-out face renders — HTTP 200 sha=e38a193ca4e4 Skip to main content Dev mode — accounts & payments are local simulations. They activate at launch. CERTIFICATIONS Back 
+PASS profile :: signed-out face renders — HTTP 200 sha=f124375fb662 Skip to main content Dev mode — accounts & payments are local simulations. They activate at launch. CERTIFICATIONS Back 
+PASS console :: no page errors (resource 4xx excluded by type) — Failed to load resource: the server responded with a status of 404 (Not Found) | Failed to load resource: the server responded with a status of 404 (Not Found) | Refused to execute script from 'http:/
+
+== Playwright after: 11/11 pass ==

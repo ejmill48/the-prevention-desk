@@ -1,0 +1,112 @@
+{
+ "id": "VV-03",
+ "manifestId": "kitchen-hood",
+ "title": "Kitchen Hood / Suppression",
+ "grade": "ACTIVATE-CANDIDATE",
+ "status": "playable-isolated-dev",
+ "learnerActivation": false,
+ "credentialAwarded": false,
+ "smeReview": "pending",
+ "lessonBindingProposal": "FI-KITCHEN-HOOD-01 (PROPOSAL)",
+ "sceneOrientation": "Commercial kitchen; cooking line Side B under hood, extinguisher/pull Side C",
+ "durationSec": 15.019,
+ "resolution": "1920x1080",
+ "media": {
+  "src": "media/kitchen-hood.mp4",
+  "bytes": 13289752,
+  "sha256": "cc4ce70222788555c03f408b6c217e1835be888c05820cbb4efd1573f4080ae7",
+  "custodyFile": "video-kitchen-hood-cc4ce702.mp4"
+ },
+ "mediaPointer": {
+  "custodyFile": "video-kitchen-hood-cc4ce702.mp4",
+  "bytes": 13289752,
+  "sha256": "cc4ce70222788555c03f408b6c217e1835be888c05820cbb4efd1573f4080ae7"
+ },
+ "captions": "captions/kitchen-hood.vtt",
+ "findings": [
+  {
+   "id": "kitchen-hood-f1",
+   "tSec": 5,
+   "windowSec": [
+    3,
+    9
+   ],
+   "description": "Hood baffles with grease staining; suppression nozzles, some with red caps, some bare brass",
+   "hotspot": {
+    "x": 650,
+    "y": 300,
+    "estimated": true,
+    "label": "estimated"
+   },
+   "prompt": "What do you observe here?",
+   "choices": [
+    "Hood baffles with grease staining; suppression nozzles, some with red caps, some bare brass",
+    "Nothing notable in this area",
+    "Equipment is fully compliant as shown"
+   ],
+   "correctIndex": 0,
+   "feedbackCorrect": "Correct observation for this rendered scene. SME review pending \u2014 not technical evidence.",
+   "feedbackIncorrect": "Not what this frame shows. Re-watch the segment and compare."
+  },
+  {
+   "id": "kitchen-hood-f2",
+   "tSec": 10,
+   "windowSec": [
+    8,
+    14
+   ],
+   "description": "Red extinguisher with tag beside yellow manual pull station; fryer baskets left",
+   "hotspot": {
+    "x": 650,
+    "y": 720,
+    "estimated": true,
+    "label": "estimated"
+   },
+   "prompt": "What do you observe here?",
+   "choices": [
+    "Red extinguisher with tag beside yellow manual pull station; fryer baskets left",
+    "Nothing notable in this area",
+    "Equipment is fully compliant as shown"
+   ],
+   "correctIndex": 0,
+   "feedbackCorrect": "Correct observation for this rendered scene. SME review pending \u2014 not technical evidence.",
+   "feedbackIncorrect": "Not what this frame shows. Re-watch the segment and compare."
+  },
+  {
+   "id": "kitchen-hood-f3",
+   "tSec": 14,
+   "windowSec": [
+    12,
+    18
+   ],
+   "description": "Boxes on floor beside cooking line under hood",
+   "hotspot": {
+    "x": 430,
+    "y": 800,
+    "estimated": true,
+    "label": "estimated"
+   },
+   "prompt": "What do you observe here?",
+   "choices": [
+    "Boxes on floor beside cooking line under hood",
+    "Nothing notable in this area",
+    "Equipment is fully compliant as shown"
+   ],
+   "correctIndex": 0,
+   "feedbackCorrect": "Correct observation for this rendered scene. SME review pending \u2014 not technical evidence.",
+   "feedbackIncorrect": "Not what this frame shows. Re-watch the segment and compare."
+  }
+ ],
+ "accuracyFlags": [
+  "Manifest preview claimed 'nozzle caps off' \u2014 sampled frames show mixed caps on/off; verify per-nozzle before teaching. Pull-station text small/illegible"
+ ],
+ "sourcePrompt": {
+  "status": "RECONSTRUCTED \u2014 original Flow prompt NOT held",
+  "text": "RECONSTRUCTED (not original): Photorealistic first-person walkthrough, kitchen hood / suppression, commercial kitchen; cooking line side b under hood, extinguisher/pull side c; consistent equipment, no readable invented brand text, 15s, 24fps."
+ },
+ "evidenceNote": "AI-generated imagery; frame findings are rendered-scene observations, NOT verified technical evidence. Instructional approval requires SME review.",
+ "gate": {
+  "minContinuouslyPlayedFraction": 0.8,
+  "seekCounts": false
+ }
+}

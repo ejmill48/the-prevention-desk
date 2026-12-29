@@ -1,0 +1,168 @@
+{
+ "fi2": {
+  "name": "Fire Inspector II",
+  "color": "#B45309",
+  "cards": [
+   {
+    "d": "Regulated Materials and Processes",
+    "q": "One-hour separation is the baseline construction requirement that makes the control-area concept work: each control area gets its own MAQ allowance because the areas are compartmented from one another.",
+    "a": "Control area",
+    "w": "One-hour separation is the baseline construction requirement that makes the control-area concept work: each control area gets its own MAQ allowance because the areas are compartmented from one another.",
+    "c": "2021 IFC §5003.8.3",
+    "sourceItem": "fi2-032",
+    "reviewStatus": "verified"
+   },
+   {
+    "d": "Regulated Materials and Processes",
+    "q": "Class I liquids all flash below 100°F; flash point and boiling point together split them. Class IA flashes below 73.4°F and boils at or below 100°F (the most volatile), Class IB flashes below 73.4°F but boils above 100°F, and Class IC flashes between 73.4°F and 100°F.",
+    "a": "Class IA flammable liquid",
+    "w": "Class I liquids all flash below 100°F; flash point and boiling point together split them. Class IA flashes below 73.4°F and boils at or below 100°F (the most volatile), Class IB flashes below 73.4°F but boils above 100°F, and Class IC flashes between 73.4°F and 100°F.",
+    "c": "2021 IFC §202 (definitions of flammable liquid classes)",
+    "sourceItem": "fi2-030",
+    "reviewStatus": "verified"
+   },
+   {
+    "d": "General Provisions for Fire Safety",
+    "q": "When a required fire protection system is out of service, the code's two options are evacuation or an approved fire watch maintained until the system is back in service. Extra extinguishers are not an accepted substitute for a required system.",
+    "a": "Fire watch",
+    "w": "When a required fire protection system is out of service, the code's two options are evacuation or an approved fire watch maintained until the system is back in service. Extra extinguishers are not an accepted substitute for a required system.",
+    "c": "2021 IFC §901.7",
+    "sourceItem": "fi2-018",
+    "reviewStatus": "verified"
+   },
+   {
+    "d": "General Provisions for Fire Safety",
+    "q": "When a required fire protection system is out of service, the code's two options are evacuation or an approved fire watch maintained until the system is back in service. Extra extinguishers are not an accepted substitute for a required system.",
+    "a": "Impaired system",
+    "w": "When a required fire protection system is out of service, the code's two options are evacuation or an approved fire watch maintained until the system is back in service. Extra extinguishers are not an accepted substitute for a required system.",
+    "c": "2021 IFC §901.7",
+    "sourceItem": "fi2-018",
+    "reviewStatus": "verified"
+   },
+   {
+    "d": "General Provisions for Fire Safety",
+    "q": "Interior finish is the fuel that's already spread over every wall and ceiling in the room — how fast flame races across it decides how fast the room becomes untenable. The flame spread index comes from the tunnel test (ASTM E84), scaled from 0 for cement board to 100 for red oak. Class A (0–25) is the slowest-spreading group, and it's what's required where occupants have the least time and fewest ways out. All three classes cap smoke-developed index at 450 for the same reason: it's the smoke, not the flame front, that incapacitates people first. Read the bands as speed limits on fire growth across a surface — A is the slowest traffic, C the fastest the code allows indoors.",
+    "a": "Class A interior finish",
+    "w": "Interior finish is the fuel that's already spread over every wall and ceiling in the room — how fast flame races across it decides how fast the room becomes untenable. The flame spread index comes from the tunnel test (ASTM E84), scaled from 0 for cement board to 100 for red oak. Class A (0–25) is the slowest-spreading group, and it's what's required where occupants have the least time and fewest ways out. All three classes cap smoke-developed index at 450 for the same reason: it's the smoke, not the flame front, that incapacitates people first. Read the bands as speed limits on fire growth across a surface — A is the slowest traffic, C the fastest the code allows indoors.",
+    "c": "2021 IFC §803.1.2",
+    "sourceItem": "fi2-016",
+    "reviewStatus": "verified"
+   },
+   {
+    "d": "General Provisions for Fire Safety",
+    "q": "Thirty feet in either direction from fire department vehicle access is the standpipe trigger. The rule protects firefighters from having to hand-lay hose up multiple floors or down into deep basements.",
+    "a": "Class I standpipe",
+    "w": "Thirty feet in either direction from fire department vehicle access is the standpipe trigger. The rule protects firefighters from having to hand-lay hose up multiple floors or down into deep basements.",
+    "c": "2021 IFC §905.3.1",
+    "sourceItem": "fi2-007",
+    "reviewStatus": "verified"
+   },
+   {
+    "d": "General Inspection Administration",
+    "q": "The permit system has two families: construction permits authorize installing or modifying systems and equipment (alarms, sprinklers, special suppression), while operational permits authorize conducting an operation or maintaining a condition the code regulates (hot work, hazardous materials storage, tents, places of assembly).",
+    "a": "Construction permit",
+    "w": "The permit system has two families: construction permits authorize installing or modifying systems and equipment (alarms, sprinklers, special suppression), while operational permits authorize conducting an operation or maintaining a condition the code regulates (hot work, hazardous materials storage, tents, places of assembly).",
+    "c": "2021 IFC §105.5–§105.6",
+    "sourceItem": "fi2-049",
+    "reviewStatus": "verified"
+   },
+   {
+    "d": "General Inspection Administration",
+    "q": "The permit system has two families: construction permits authorize installing or modifying systems and equipment (alarms, sprinklers, special suppression), while operational permits authorize conducting an operation or maintaining a condition the code regulates (hot work, hazardous materials storage, tents, places of assembly).",
+    "a": "Operational permit",
+    "w": "The permit system has two families: construction permits authorize installing or modifying systems and equipment (alarms, sprinklers, special suppression), while operational permits authorize conducting an operation or maintaining a condition the code regulates (hot work, hazardous materials storage, tents, places of assembly).",
+    "c": "2021 IFC §105.5–§105.6",
+    "sourceItem": "fi2-049",
+    "reviewStatus": "verified"
+   },
+   {
+    "d": "Regulated Materials and Processes",
+    "q": "The HMIS is data — each material, its hazard class, where it is stored and used, and in what quantity. The HMMP is the operating plan the fire code official may additionally require for a facility: the management, handling, training, and emergency procedures that show the inventory will be run safely.",
+    "a": "Hazardous materials management plan (HMMP)",
+    "w": "The HMIS is data — each material, its hazard class, where it is stored and used, and in what quantity. The HMMP is the operating plan the fire code official may additionally require for a facility: the management, handling, training, and emergency procedures that show the inventory will be run safely.",
+    "c": "2021 IFC §5001.5 (hazardous materials management plan and inventory statement)",
+    "sourceItem": "fi2-draft-006",
+    "reviewStatus": "eric-approved"
+   },
+   {
+    "d": "General Inspection Administration",
+    "q": "The code requires the notice to allow a reasonable period for voluntary compliance; what is reasonable scales with the hazard (an imminent life-safety hazard justifies a much shorter fuse than a paperwork deficiency). It is unlawful to continue a violation beyond the period set in the notice.",
+    "a": "Notice of violation",
+    "w": "The code requires the notice to allow a reasonable period for voluntary compliance; what is reasonable scales with the hazard (an imminent life-safety hazard justifies a much shorter fuse than a paperwork deficiency). It is unlawful to continue a violation beyond the period set in the notice.",
+    "c": "2021 IFC §112.3",
+    "sourceItem": "fi2-044",
+    "reviewStatus": "verified"
+   },
+   {
+    "d": "General Inspection Administration",
+    "q": "A stop work order has to survive an argument. In writing, it fixes exactly which work stops and the code basis for stopping it — no 'he said' about scope — and served on the person doing or directing the work, it makes the order enforceable and starts that person's appeal rights running. A verbal order to whoever happens to be standing there evaporates the moment it's disputed. Work covered by the order stays stopped until the fire code official authorizes it to resume.",
+    "a": "Stop work order",
+    "w": "A stop work order has to survive an argument. In writing, it fixes exactly which work stops and the code basis for stopping it — no 'he said' about scope — and served on the person doing or directing the work, it makes the order enforceable and starts that person's appeal rights running. A verbal order to whoever happens to be standing there evaporates the moment it's disputed. Work covered by the order stays stopped until the fire code official authorizes it to resume.",
+    "c": "2021 IFC §113.2",
+    "sourceItem": "fi2-047",
+    "reviewStatus": "verified"
+   },
+   {
+    "d": "General Inspection Administration",
+    "q": "The limits-of-authority rule is a boundary candidates must know cold: the board can interpret and, within limits, modify application — it cannot waive the code. An inspector whose notice is \"waived\" by a board should be looking at whether the action was actually a lawful modification.",
+    "a": "Board of appeals",
+    "w": "The limits-of-authority rule is a boundary candidates must know cold: the board can interpret and, within limits, modify application — it cannot waive the code. An inspector whose notice is \"waived\" by a board should be looking at whether the action was actually a lawful modification.",
+    "c": "2021 IFC §111.2",
+    "sourceItem": "fi2-046",
+    "reviewStatus": "verified"
+   }
+  ]
+ },
+ "forms": {
+  "fi2": {
+   "Control area": [
+    "term-match",
+    "definition-recall"
+   ],
+   "Class IA flammable liquid": [
+    "term-match",
+    "definition-recall"
+   ],
+   "Fire watch": [
+    "term-match",
+    "definition-recall"
+   ],
+   "Impaired system": [
+    "term-match",
+    "definition-recall"
+   ],
+   "Class A interior finish": [
+    "term-match",
+    "definition-recall"
+   ],
+   "Class I standpipe": [
+    "term-match",
+    "definition-recall"
+   ],
+   "Construction permit": [
+    "term-match",
+    "definition-recall"
+   ],
+   "Operational permit": [
+    "term-match",
+    "definition-recall"
+   ],
+   "Hazardous materials management plan (HMMP)": [
+    "term-match",
+    "definition-recall"
+   ],
+   "Notice of violation": [
+    "term-match",
+    "definition-recall"
+   ],
+   "Stop work order": [
+    "term-match",
+    "definition-recall"
+   ],
+   "Board of appeals": [
+    "term-match",
+    "definition-recall"
+   ]
+  }
+ }
+}

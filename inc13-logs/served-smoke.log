@@ -1,0 +1,21 @@
+== Served smoke: booting production build (GATE_ENABLED=0, dev posture) ==
+  ✓ server ready on the production build
+  ✓ GET /academies 200, hub carries the FI-I journey card
+  ✓ GET /academies/FF1-M1-L01 200, Delivery Guard verdict renders (learner delivery BLOCKED under closure)
+  ✓ GET /academies/EMT-M2-L01 200, bound SAMPLE body served
+  ✓ GET /academies/FO1-M2-L01 200, bound Inc03 R2 body served under DEV_ONLY / PENDING SME labels (bound at Increment 11 via the unified gate)
+  ✓ GET /academies/HM_AWARENESS-M2-L02 200, quarantine fence served
+  ✓ quarantined lesson page embeds no player frame for the fenced body
+  ✓ GET the quarantined player URL directly → 404 (moved out of the servable tree)
+  ✓ GET /academies/guided-practice/fi1-journey 200, bundle status on its face
+  ✓ GET /academies/guided-practice/panel-evidence-lab 200
+  ✓ GET /academies/passport 200, carries the Miss Journal cross-link
+  ✓ GET /profile/miss-journal 200, carries the Career Passport cross-link
+  ✓ POST /api/miss-journal/entry signed-out → 401 (journal writes require the owner's session)
+  ✓ GET /api/qotd/today 200
+  ✓ GET /academies hub carries the Increment 10 resume, remediation and Flow media entries
+  ✓ GET /academies/FF1-M1-L01 carries ordered progression navigation
+  ✓ GET /academies/remediation 200, remediation surface serves with its bound-content fence
+  ✓ GET /academies/guided-practice/flow-media 200, Flow player surface serves with descriptive-captions labeling
+  ✓ GET /academies/guided-practice/fi1-journey carries the Increment 10 website-lane runtime
+== Served smoke: 19 passed, 0 failed ==

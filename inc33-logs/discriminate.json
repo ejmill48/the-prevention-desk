@@ -1,0 +1,104 @@
+[
+  {
+    "path": "/",
+    "finalUrl": "/",
+    "status": 200,
+    "pageErrors": 0
+  },
+  {
+    "path": "/nonexistent-xyz",
+    "finalUrl": "/nonexistent-xyz",
+    "status": 404,
+    "pageErrors": 0
+  },
+  {
+    "path": "/kids-corner",
+    "finalUrl": "/kids-corner",
+    "status": 404,
+    "pageErrors": 4
+  },
+  {
+    "path": "/kids-corner/certificate",
+    "finalUrl": "/kids-corner/certificate",
+    "status": 404,
+    "pageErrors": 4
+  },
+  {
+    "path": "/start-here/kids-corner/certificate",
+    "finalUrl": "/kids-corner/certificate",
+    "status": 404,
+    "pageErrors": 4
+  },
+  {
+    "path": "/cert/bogus-cert",
+    "finalUrl": "/cert/bogus-cert",
+    "status": 404,
+    "pageErrors": 0
+  },
+  {
+    "path": "/junior-fire-academy",
+    "finalUrl": "/junior-fire-academy",
+    "status": 200,
+    "pageErrors": 0
+  },
+  {
+    "path": "/cadet",
+    "finalUrl": "/cadet",
+    "status": 200,
+    "pageErrors": 0
+  },
+  {
+    "path": "/practice/fi1/study-plan",
+    "finalUrl": "/practice/fi1/study-plan",
+    "status": 200,
+    "pageErrors": 1
+  },
+  {
+    "path": "/practice/ff1/study-plan",
+    "finalUrl": "/practice/ff1/study-plan",
+    "status": 404,
+    "pageErrors": 0
+  },
+  {
+    "path": "/practice/fi2/study-plan",
+    "finalUrl": "/practice/fi2/study-plan",
+    "status": 200,
+    "pageErrors": 1
+  },
+  {
+    "path": "/practice/fi1/system",
+    "finalUrl": "/practice/fi1/system",
+    "status": 200,
+    "pageErrors": 1
+  },
+  {
+    "path": "/practice/ff1/system",
+    "finalUrl": "/practice/ff1/system",
+    "status": 200,
+    "pageErrors": 1
+  },
+  {
+    "path": "/practice/fi1",
+    "finalUrl": "/practice/fi1",
+    "status": 200,
+    "pageErrors": 0
+  },
+  {
+    "path": "/practice/fi1/system",
+    "finalUrl": "/practice/fi1/system",
+    "status": 200,
+    "pageErrors": 0
+  },
+  {
+    "path": "/practice/fi1/system",
+    "finalUrl": "/practice/fi1/system",
+    "status": 200,
+    "pageErrors": 0
+  },
+  {
+    "path": "/practice/fi1/study-plan",
+    "finalUrl": "/practice/fi1/study-plan",
+    "status": 200,
+    "pageErrors": 0
+  }
+]

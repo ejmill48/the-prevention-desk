@@ -1,0 +1,342 @@
+== Journey battery: compiling lib/canonical.ts + lib/practice-state.ts standalone ==
+  ✓ standalone compile produced canonical.js
+  ✓ standalone compile produced practice-state.js
+
+== Global posture ==
+  ✓ G1 the index carries exactly 11 academies
+  ✓ G2 slot census is 152
+  ✓ G3 SME stands 0/152 — nothing in this battery upgrades it
+  ✓ G4 Passport boundary: serverVerified false, credentialAward false
+  ✓ G5 scoredSimulationEligible is never true in the canonical data
+  ✓ G6 HazMat Technician is present but outside the ruled sequence (development-only)
+
+== J-ff1 · Firefighter I (18 lessons) ==
+  ✓ J-ff1.1 hub: group label is the canonical track label
+  ✓ J-ff1.2 hub: the academy lists lessons
+  ✓ J-ff1.3 reader: every bound body resolves byte-exact (quarantined fenced)
+  ✓ J-ff1.4 practice: bound items are served
+  ✓ J-ff1.4b practice: the full servable bank serves by default (Increment 14 seating) — no dialect is silently dropped
+  ✓ J-ff1.5 practice: every item has a stem, options, and an in-range key
+  ✓ J-ff1.5b practice: every served key is the bank's own declared key
+  ✓ J-ff1.6 practice: no quarantined item is served
+  ✓ J-ff1.7 practice: the sample is deterministic across calls
+  ✓ J-ff1.8 flashcards: the canonical layer exposes the bound deck
+  ✓ J-ff1.9 flashcards: the bound deck is served
+  ✓ J-ff1.10 flashcards: every card carries its bound front and back
+  ✓ J-ff1.11 flashcards: no quarantined card is served
+  ✓ J-ff1.19 seating: the full servable flashcard deck is seated
+  ✓ J-ff1.20 seating: rotating practice windows seat every servable question/check across the academy's faces
+  ✓ J-ff1.21 seating: bound scenarios serve, none quarantined, decision keys in range
+  ✓ J-ff1.22 seating: rotating scenario windows seat every servable scenario across the academy's faces
+  ✓ J-ff1.12 progress: first finalized attempt records 1 credit
+  ✓ J-ff1.13 progress: per-item detail records under the same attempt
+  ✓ J-ff1.14 progress: the detail is readable back for remediation
+  ✓ J-ff1.15 progress: replay of the same attempt is idempotent (0 credit)
+  ✓ J-ff1.16 passport: the finalized lesson stands in the store the Passport renders, credit exactly 1
+  ✓ J-ff1.17 passport: every recorded event keeps serverVerified/credentialAward false
+  ✓ J-ff1.18 passport: practice XP totals 1 after this academy
+
+== J-emt · NREMT EMT (20 lessons) ==
+  ✓ J-emt.1 hub: group label is the canonical track label
+  ✓ J-emt.2 hub: the academy lists lessons
+  ✓ J-emt.3 reader: every bound body resolves byte-exact (quarantined fenced)
+  ✓ J-emt.4 practice: bound items are served
+  ✓ J-emt.4b practice: the full servable bank serves by default (Increment 14 seating) — no dialect is silently dropped
+  ✓ J-emt.5 practice: every item has a stem, options, and an in-range key
+  ✓ J-emt.5b practice: every served key is the bank's own declared key
+  ✓ J-emt.6 practice: no quarantined item is served
+  ✓ J-emt.7 practice: the sample is deterministic across calls
+  ✓ J-emt.8 flashcards: the canonical layer exposes the bound deck
+  ✓ J-emt.9 flashcards: the bound deck is served
+  ✓ J-emt.10 flashcards: every card carries its bound front and back
+  ✓ J-emt.11 flashcards: no quarantined card is served
+  ✓ J-emt.19 seating: the full servable flashcard deck is seated
+  ✓ J-emt.20 seating: rotating practice windows seat every servable question/check across the academy's faces
+  ✓ J-emt.21 seating: bound scenarios serve, none quarantined, decision keys in range
+  ✓ J-emt.22 seating: rotating scenario windows seat every servable scenario across the academy's faces
+  ✓ J-emt.12 progress: first finalized attempt records 1 credit
+  ✓ J-emt.13 progress: per-item detail records under the same attempt
+  ✓ J-emt.14 progress: the detail is readable back for remediation
+  ✓ J-emt.15 progress: replay of the same attempt is idempotent (0 credit)
+  ✓ J-emt.16 passport: the finalized lesson stands in the store the Passport renders, credit exactly 1
+  ✓ J-emt.17 passport: every recorded event keeps serverVerified/credentialAward false
+  ✓ J-emt.18 passport: practice XP totals 2 after this academy
+
+== J-hm_awareness · HazMat Awareness (6 lessons) ==
+  ✓ J-hm_awareness.1 hub: group label is the canonical track label
+  ✓ J-hm_awareness.2 hub: the academy lists lessons
+  ✓ J-hm_awareness.3 reader: every bound body resolves byte-exact (quarantined fenced)
+  ✓ J-hm_awareness.4 practice: bound items are served
+  ✓ J-hm_awareness.4b practice: the full servable bank serves by default (Increment 14 seating) — no dialect is silently dropped
+  ✓ J-hm_awareness.5 practice: every item has a stem, options, and an in-range key
+  ✓ J-hm_awareness.5b practice: every served key is the bank's own declared key
+  ✓ J-hm_awareness.6 practice: no quarantined item is served
+  ✓ J-hm_awareness.7 practice: the sample is deterministic across calls
+  ✓ J-hm_awareness.8 flashcards: the canonical layer exposes the bound deck
+  ✓ J-hm_awareness.9 flashcards: the bound deck is served
+  ✓ J-hm_awareness.10 flashcards: every card carries its bound front and back
+  ✓ J-hm_awareness.11 flashcards: no quarantined card is served
+  ✓ J-hm_awareness.19 seating: the full servable flashcard deck is seated
+  ✓ J-hm_awareness.20 seating: rotating practice windows seat every servable question/check across the academy's faces
+  ✓ J-hm_awareness.21 seating: bound scenarios serve, none quarantined, decision keys in range
+  ✓ J-hm_awareness.22 seating: rotating scenario windows seat every servable scenario across the academy's faces
+  ✓ J-hm_awareness.12 progress: first finalized attempt records 1 credit
+  ✓ J-hm_awareness.13 progress: per-item detail records under the same attempt
+  ✓ J-hm_awareness.14 progress: the detail is readable back for remediation
+  ✓ J-hm_awareness.15 progress: replay of the same attempt is idempotent (0 credit)
+  ✓ J-hm_awareness.16 passport: the finalized lesson stands in the store the Passport renders, credit exactly 1
+  ✓ J-hm_awareness.17 passport: every recorded event keeps serverVerified/credentialAward false
+  ✓ J-hm_awareness.18 passport: practice XP totals 3 after this academy
+
+== J-hm_operations · HazMat Operations (10 lessons) ==
+  ✓ J-hm_operations.1 hub: group label is the canonical track label
+  ✓ J-hm_operations.2 hub: the academy lists lessons
+  ✓ J-hm_operations.3 reader: every bound body resolves byte-exact (quarantined fenced)
+  ✓ J-hm_operations.4 practice: bound items are served
+  ✓ J-hm_operations.4b practice: the full servable bank serves by default (Increment 14 seating) — no dialect is silently dropped
+  ✓ J-hm_operations.5 practice: every item has a stem, options, and an in-range key
+  ✓ J-hm_operations.5b practice: every served key is the bank's own declared key
+  ✓ J-hm_operations.6 practice: no quarantined item is served
+  ✓ J-hm_operations.7 practice: the sample is deterministic across calls
+  ✓ J-hm_operations.8 flashcards: the canonical layer exposes the bound deck
+  ✓ J-hm_operations.9 flashcards: the bound deck is served
+  ✓ J-hm_operations.10 flashcards: every card carries its bound front and back
+  ✓ J-hm_operations.11 flashcards: no quarantined card is served
+  ✓ J-hm_operations.19 seating: the full servable flashcard deck is seated
+  ✓ J-hm_operations.20 seating: rotating practice windows seat every servable question/check across the academy's faces
+  ✓ J-hm_operations.21 seating: bound scenarios serve, none quarantined, decision keys in range
+  ✓ J-hm_operations.22 seating: rotating scenario windows seat every servable scenario across the academy's faces
+  ✓ J-hm_operations.12 progress: first finalized attempt records 1 credit
+  ✓ J-hm_operations.13 progress: per-item detail records under the same attempt
+  ✓ J-hm_operations.14 progress: the detail is readable back for remediation
+  ✓ J-hm_operations.15 progress: replay of the same attempt is idempotent (0 credit)
+  ✓ J-hm_operations.16 passport: the finalized lesson stands in the store the Passport renders, credit exactly 1
+  ✓ J-hm_operations.17 passport: every recorded event keeps serverVerified/credentialAward false
+  ✓ J-hm_operations.18 passport: practice XP totals 4 after this academy
+
+== J-ff2 · Firefighter II (14 lessons) ==
+  ✓ J-ff2.1 hub: group label is the canonical track label
+  ✓ J-ff2.2 hub: the academy lists lessons
+  ✓ J-ff2.3 reader: every bound body resolves byte-exact (quarantined fenced)
+  ✓ J-ff2.4 practice: bound items are served
+  ✓ J-ff2.4b practice: the full servable bank serves by default (Increment 14 seating) — no dialect is silently dropped
+  ✓ J-ff2.5 practice: every item has a stem, options, and an in-range key
+  ✓ J-ff2.5b practice: every served key is the bank's own declared key
+  ✓ J-ff2.6 practice: no quarantined item is served
+  ✓ J-ff2.7 practice: the sample is deterministic across calls
+  ✓ J-ff2.8 flashcards: the canonical layer exposes the bound deck
+  ✓ J-ff2.9 flashcards: the bound deck is served
+  ✓ J-ff2.10 flashcards: every card carries its bound front and back
+  ✓ J-ff2.11 flashcards: no quarantined card is served
+  ✓ J-ff2.19 seating: the full servable flashcard deck is seated
+  ✓ J-ff2.20 seating: rotating practice windows seat every servable question/check across the academy's faces
+  ✓ J-ff2.21 seating: bound scenarios serve, none quarantined, decision keys in range
+  ✓ J-ff2.22 seating: rotating scenario windows seat every servable scenario across the academy's faces
+  ✓ J-ff2.12 progress: first finalized attempt records 1 credit
+  ✓ J-ff2.13 progress: per-item detail records under the same attempt
+  ✓ J-ff2.14 progress: the detail is readable back for remediation
+  ✓ J-ff2.15 progress: replay of the same attempt is idempotent (0 credit)
+  ✓ J-ff2.16 passport: the finalized lesson stands in the store the Passport renders, credit exactly 1
+  ✓ J-ff2.17 passport: every recorded event keeps serverVerified/credentialAward false
+  ✓ J-ff2.18 passport: practice XP totals 5 after this academy
+
+== J-fi1 · ICC Fire Inspector I (16 lessons) ==
+  ✓ J-fi1.1 hub: group label is the canonical track label
+  ✓ J-fi1.2 hub: the academy lists lessons
+  ✓ J-fi1.3 reader: every bound body resolves byte-exact (quarantined fenced)
+  ✓ J-fi1.4 practice: bound items are served
+  ✓ J-fi1.4b practice: the full servable bank serves by default (Increment 14 seating) — no dialect is silently dropped
+  ✓ J-fi1.5 practice: every item has a stem, options, and an in-range key
+  ✓ J-fi1.5b practice: every served key is the bank's own declared key
+  ✓ J-fi1.6 practice: no quarantined item is served
+  ✓ J-fi1.7 practice: the sample is deterministic across calls
+  ✓ J-fi1.8 flashcards: the canonical layer exposes the bound deck
+  ✓ J-fi1.9 flashcards: the bound deck is served
+  ✓ J-fi1.10 flashcards: every card carries its bound front and back
+  ✓ J-fi1.11 flashcards: no quarantined card is served
+  ✓ J-fi1.19 seating: the full servable flashcard deck is seated
+  ✓ J-fi1.20 seating: rotating practice windows seat every servable question/check across the academy's faces
+  ✓ J-fi1.21 seating: bound scenarios serve, none quarantined, decision keys in range
+  ✓ J-fi1.22 seating: rotating scenario windows seat every servable scenario across the academy's faces
+  ✓ J-fi1.12 progress: first finalized attempt records 1 credit
+  ✓ J-fi1.13 progress: per-item detail records under the same attempt
+  ✓ J-fi1.14 progress: the detail is readable back for remediation
+  ✓ J-fi1.15 progress: replay of the same attempt is idempotent (0 credit)
+  ✓ J-fi1.16 passport: the finalized lesson stands in the store the Passport renders, credit exactly 1
+  ✓ J-fi1.17 passport: every recorded event keeps serverVerified/credentialAward false
+  ✓ J-fi1.18 passport: practice XP totals 6 after this academy
+
+== J-fi2 · ICC Fire Inspector II (18 lessons) ==
+  ✓ J-fi2.1 hub: group label is the canonical track label
+  ✓ J-fi2.2 hub: the academy lists lessons
+  ✓ J-fi2.3 reader: every bound body resolves byte-exact (quarantined fenced)
+  ✓ J-fi2.4 practice: bound items are served
+  ✓ J-fi2.4b practice: the full servable bank serves by default (Increment 14 seating) — no dialect is silently dropped
+  ✓ J-fi2.5 practice: every item has a stem, options, and an in-range key
+  ✓ J-fi2.5b practice: every served key is the bank's own declared key
+  ✓ J-fi2.6 practice: no quarantined item is served
+  ✓ J-fi2.7 practice: the sample is deterministic across calls
+  ✓ J-fi2.8 flashcards: the canonical layer exposes the bound deck
+  ✓ J-fi2.9 flashcards: the bound deck is served
+  ✓ J-fi2.10 flashcards: every card carries its bound front and back
+  ✓ J-fi2.11 flashcards: no quarantined card is served
+  ✓ J-fi2.19 seating: the full servable flashcard deck is seated
+  ✓ J-fi2.20 seating: rotating practice windows seat every servable question/check across the academy's faces
+  ✓ J-fi2.21 seating: bound scenarios serve, none quarantined, decision keys in range
+  ✓ J-fi2.22 seating: rotating scenario windows seat every servable scenario across the academy's faces
+  ✓ J-fi2.12 progress: first finalized attempt records 1 credit
+  ✓ J-fi2.13 progress: per-item detail records under the same attempt
+  ✓ J-fi2.14 progress: the detail is readable back for remediation
+  ✓ J-fi2.15 progress: replay of the same attempt is idempotent (0 credit)
+  ✓ J-fi2.16 passport: the finalized lesson stands in the store the Passport renders, credit exactly 1
+  ✓ J-fi2.17 passport: every recorded event keeps serverVerified/credentialAward false
+  ✓ J-fi2.18 passport: practice XP totals 7 after this academy
+
+== J-cfi · NFPA Certified Fire Inspector (14 lessons) ==
+  ✓ J-cfi.1 hub: group label is the canonical track label
+  ✓ J-cfi.2 hub: the academy lists lessons
+  ✓ J-cfi.3 reader: every bound body resolves byte-exact (quarantined fenced)
+  ✓ J-cfi.4 practice: bound items are served
+  ✓ J-cfi.4b practice: the full servable bank serves by default (Increment 14 seating) — no dialect is silently dropped
+  ✓ J-cfi.5 practice: every item has a stem, options, and an in-range key
+  ✓ J-cfi.5b practice: every served key is the bank's own declared key
+  ✓ J-cfi.6 practice: no quarantined item is served
+  ✓ J-cfi.7 practice: the sample is deterministic across calls
+  ✓ J-cfi.8 flashcards: the canonical layer exposes the bound deck
+  ✓ J-cfi.9 flashcards: the bound deck is served
+  ✓ J-cfi.10 flashcards: every card carries its bound front and back
+  ✓ J-cfi.11 flashcards: no quarantined card is served
+  ✓ J-cfi.19 seating: the full servable flashcard deck is seated
+  ✓ J-cfi.20 seating: rotating practice windows seat every servable question/check across the academy's faces
+  ✓ J-cfi.21 seating: bound scenarios serve, none quarantined, decision keys in range
+  ✓ J-cfi.22 seating: rotating scenario windows seat every servable scenario across the academy's faces
+  ✓ J-cfi.12 progress: first finalized attempt records 1 credit
+  ✓ J-cfi.13 progress: per-item detail records under the same attempt
+  ✓ J-cfi.14 progress: the detail is readable back for remediation
+  ✓ J-cfi.15 progress: replay of the same attempt is idempotent (0 credit)
+  ✓ J-cfi.16 passport: the finalized lesson stands in the store the Passport renders, credit exactly 1
+  ✓ J-cfi.17 passport: every recorded event keeps serverVerified/credentialAward false
+  ✓ J-cfi.18 passport: practice XP totals 8 after this academy
+
+== J-hm_technician · HazMat Technician (12 lessons) ==
+  ✓ J-hm_technician.1 hub: group label is the canonical track label
+  ✓ J-hm_technician.2 hub: the academy lists lessons
+  ✓ J-hm_technician.3 reader: every bound body resolves byte-exact (quarantined fenced)
+  ✓ J-hm_technician.4 practice: bound items are served
+  ✓ J-hm_technician.4b practice: the full servable bank serves by default (Increment 14 seating) — no dialect is silently dropped
+  ✓ J-hm_technician.5 practice: every item has a stem, options, and an in-range key
+  ✓ J-hm_technician.5b practice: every served key is the bank's own declared key
+  ✓ J-hm_technician.6 practice: no quarantined item is served
+  ✓ J-hm_technician.7 practice: the sample is deterministic across calls
+  ✓ J-hm_technician.8 flashcards: the canonical layer exposes the bound deck
+  ✓ J-hm_technician.9 flashcards: the bound deck is served
+  ✓ J-hm_technician.10 flashcards: every card carries its bound front and back
+  ✓ J-hm_technician.11 flashcards: no quarantined card is served
+  ✓ J-hm_technician.19 seating: the full servable flashcard deck is seated
+  ✓ J-hm_technician.20 seating: rotating practice windows seat every servable question/check across the academy's faces
+  ✓ J-hm_technician.21 seating: bound scenarios serve, none quarantined, decision keys in range
+  ✓ J-hm_technician.22 seating: rotating scenario windows seat every servable scenario across the academy's faces
+  ✓ J-hm_technician.12 progress: first finalized attempt records 1 credit
+  ✓ J-hm_technician.13 progress: per-item detail records under the same attempt
+  ✓ J-hm_technician.14 progress: the detail is readable back for remediation
+  ✓ J-hm_technician.15 progress: replay of the same attempt is idempotent (0 credit)
+  ✓ J-hm_technician.16 passport: the finalized lesson stands in the store the Passport renders, credit exactly 1
+  ✓ J-hm_technician.17 passport: every recorded event keeps serverVerified/credentialAward false
+  ✓ J-hm_technician.18 passport: practice XP totals 9 after this academy
+
+== J-do · Driver/Operator (12 lessons) ==
+  ✓ J-do.1 hub: group label is the canonical track label
+  ✓ J-do.2 hub: the academy lists lessons
+  ✓ J-do.3 reader: every bound body resolves byte-exact (quarantined fenced)
+  ✓ J-do.4 practice: bound items are served
+  ✓ J-do.4b practice: the full servable bank serves by default (Increment 14 seating) — no dialect is silently dropped
+  ✓ J-do.5 practice: every item has a stem, options, and an in-range key
+  ✓ J-do.5b practice: every served key is the bank's own declared key
+  ✓ J-do.6 practice: no quarantined item is served
+  ✓ J-do.7 practice: the sample is deterministic across calls
+  ✓ J-do.8 flashcards: the canonical layer exposes the bound deck
+  ✓ J-do.9 flashcards: the bound deck is served
+  ✓ J-do.10 flashcards: every card carries its bound front and back
+  ✓ J-do.11 flashcards: no quarantined card is served
+  ✓ J-do.19 seating: the full servable flashcard deck is seated
+  ✓ J-do.20 seating: rotating practice windows seat every servable question/check across the academy's faces
+  ✓ J-do.21 seating: bound scenarios serve, none quarantined, decision keys in range
+  ✓ J-do.22 seating: rotating scenario windows seat every servable scenario across the academy's faces
+  ✓ J-do.12 progress: first finalized attempt records 1 credit
+  ✓ J-do.13 progress: per-item detail records under the same attempt
+  ✓ J-do.14 progress: the detail is readable back for remediation
+  ✓ J-do.15 progress: replay of the same attempt is idempotent (0 credit)
+  ✓ J-do.16 passport: the finalized lesson stands in the store the Passport renders, credit exactly 1
+  ✓ J-do.17 passport: every recorded event keeps serverVerified/credentialAward false
+  ✓ J-do.18 passport: practice XP totals 10 after this academy
+
+== J-fo1 · Fire Officer I (12 lessons) ==
+  ✓ J-fo1.1 hub: group label is the canonical track label
+  ✓ J-fo1.2 hub: the academy lists lessons
+  ✓ J-fo1.3 reader: every bound body resolves byte-exact (quarantined fenced)
+  ✓ J-fo1.4 practice: bound items are served
+  ✓ J-fo1.4b practice: the full servable bank serves by default (Increment 14 seating) — no dialect is silently dropped
+  ✓ J-fo1.5 practice: every item has a stem, options, and an in-range key
+  ✓ J-fo1.5b practice: every served key is the bank's own declared key
+  ✓ J-fo1.6 practice: no quarantined item is served
+  ✓ J-fo1.7 practice: the sample is deterministic across calls
+  ✓ J-fo1.8 flashcards: the canonical layer exposes the bound deck
+  ✓ J-fo1.9 flashcards: the bound deck is served
+  ✓ J-fo1.10 flashcards: every card carries its bound front and back
+  ✓ J-fo1.11 flashcards: no quarantined card is served
+  ✓ J-fo1.19 seating: the full servable flashcard deck is seated
+  ✓ J-fo1.20 seating: rotating practice windows seat every servable question/check across the academy's faces
+  ✓ J-fo1.21 seating: bound scenarios serve, none quarantined, decision keys in range
+  ✓ J-fo1.22 seating: rotating scenario windows seat every servable scenario across the academy's faces
+  ✓ J-fo1.12 progress: first finalized attempt records 1 credit
+  ✓ J-fo1.13 progress: per-item detail records under the same attempt
+  ✓ J-fo1.14 progress: the detail is readable back for remediation
+  ✓ J-fo1.15 progress: replay of the same attempt is idempotent (0 credit)
+  ✓ J-fo1.16 passport: the finalized lesson stands in the store the Passport renders, credit exactly 1
+  ✓ J-fo1.17 passport: every recorded event keeps serverVerified/credentialAward false
+  ✓ J-fo1.18 passport: practice XP totals 11 after this academy
+
+== J-ex · lesson-bound exercises ==
+  ✓ J-ex.1 exercises: FI-II's 18 lesson-bound exercises are seated on their lessons
+  ✓ J-ex.2 exercises: every seated exercise carries options and an in-range key
+
+== J-key · non-integer key index negative fixture ==
+  ✓ J-key.1 practice: non-integer key index (question 0.5, check 0.5) never serves; integer key serves
+  ✓ J-key.2 scenarios: non-integer decision key index never serves; integer key serves
+  ✓ J-key.3 exercises: non-integer key index never serves; integer key serves
+
+== J-orig · original-pool layer, seating gate closed ==
+  ✓ J-orig.1 gate: manifest rulingReference null + bankOfRecord candidate on ff2/fi2 — no ruling recorded
+  ✓ J-orig.2 gate: readOriginalBank returns null for ff2/fi2 although layer files exist
+  ✓ J-orig.3 faces unchanged: zero origpool items serve on any academy; every served item is recovered/academy
+  ✓ J-orig.4 manifest↔file: layer file bytes + SHA-256 match manifest pins (ff2/fi2)
+  ✓ J-orig.5 counts reconcile: ff2 150/150 gross, fi2 191 envelopes / 484 gross / 293 alsoIn copies
+  ✓ J-orig.6 custody: every envelope payload is verbatim vs its carrier source; source pins match; every gross record accounted exactly once
+  ✓ J-orig.7 fences: every envelope DEV_ONLY_UNVERIFIED / SME PENDING / candidate / academy grain; scoredSimulationEligible never true
+  ✓ J-orig.8 totals: original layer reports null while gate closed; recovered totals unchanged, never summed
+  ✓ J-orig.9 shadow gate: null ruling seats nothing even with the layer file present
+  ✓ J-orig.10 shadow gate-open: original items seat after recovered, labeled candidate/academy, explanation carried as rationale
+  ✓ J-orig.11 shadow integer guard: answerIndex 0.5 / -1 / out-of-range / string never serve
+  ✓ J-orig.12 shadow quarantine fence: origpool item with fenced sourceId never serves
+  ✓ J-orig.13 shadow windows: rotating windows seat every servable original item across faces
+  ✓ J-orig.14 shadow totals: layers reported separately from manifest, never summed
+
+== J-study · Increment 17 study-journey polish ==
+  ✓ J-study.1 shuffle is a permutation of the real ff1 deck (65 cards), bound order unmutated
+  ✓ J-study.2 shuffle is seed-deterministic and actually reorders the deck
+  ✓ J-study.3 a different seed deals a different order
+  ✓ J-study.4 flashcard marks record in the practice-state store; the latest mark per card wins
+  ✓ J-study.5 every mark carries serverVerified:false / credentialAward:false; history is kept
+  ✓ J-study.6 marks grant no credit: practice XP and finalized events unchanged
+  ✓ J-study.7 invalid track / lesson / mark value fail closed — nothing recorded
+  ✓ J-study.8 a throwing storage write returns {saved:false, saveError}, never throws, records nothing
+  ✓ J-study.9 flashcard session summary counts known / still-learning / unmarked over the deck
+  ✓ J-study.10 practice summary counts answered / correct / missed / unanswered; unanswered is never a miss
+  ✓ J-study.11 miss-journal candidates are missed registryIds only, capped at the session cap
+  ✓ J-study.12 summary carries counts only — no percentage, no score; empty answers summarize empty
+  ✓ J-study.13 flashcard face: shuffle / known / still-learning / review-unknown on the practice-state store, holds on the face
+  ✓ J-study.14 reader face: session summary + miss-journal surfacing at the ruled cap, id-only, nothing auto-written
+  ✓ J-study.15 Passport face: empty-state guidance when nothing is finalized, boundary flags false, flashcard marks surfaced
+  ✓ J-study.16 holds: no Talk to Dispatch surface added; scoredSimulationEligible never true on touched faces
+
+== Journey battery: 307 passed, 0 failed ==

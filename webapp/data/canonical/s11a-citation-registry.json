@@ -1,0 +1,1060 @@
+{
+ "title": "S11A citation registry recovered from Session 11A unified tracks",
+ "date": "2026-12-26",
+ "status": "BOUND_DEV_ONLY_UNVERIFIED_NOT_SEATED",
+ "sme": "0/152 isolated tree",
+ "source_zip": {
+  "name": "TPD_Session11A_UnifiedSchema_11Tracks_Engines_20261218.zip",
+  "drive_id": "1naK6uZ5ZOIdTXgDDxlYg-VBgbpqyq3NV",
+  "bytes": 173398,
+  "sha256": "e7fb8f3ce4cc6071252c7cfeffe4886d544565377990f03b10c4e35f162551eb"
+ },
+ "totals": {
+  "tracks": 11,
+  "citation_records": 44,
+  "distinct_citation_ids": 44,
+  "verification_status": {
+   "UNVERIFIED": 44
+  },
+  "evidence_label": {
+   "UNVERIFIED": 44
+  },
+  "authority_body": {
+   "ICC": 8,
+   "IFSTA": 18,
+   "NFPA": 11,
+   "NREMT": 4,
+   "DOT_PHMSA": 3
+  },
+  "item_references": 484,
+  "lesson_references": 44
+ },
+ "records": [
+  {
+   "track_id": "fi1",
+   "source_file": "tracks/01_fi1.json",
+   "source_bytes": 48665,
+   "source_sha256": "40ae5f67320a05b748e85768724e7f2d79670f53c98ce8ccbf0ffe8cc6aa8126",
+   "item_reference_count": 12,
+   "lesson_reference_count": 1,
+   "citation_id": "fi1-cit-01",
+   "authority_body": "ICC",
+   "document_title": "International Fire Code (IFC)",
+   "edition": "2021",
+   "section_ref": "Chapter 10, Sec. 1002–1003",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "fi1",
+   "source_file": "tracks/01_fi1.json",
+   "source_bytes": 48665,
+   "source_sha256": "40ae5f67320a05b748e85768724e7f2d79670f53c98ce8ccbf0ffe8cc6aa8126",
+   "item_reference_count": 11,
+   "lesson_reference_count": 1,
+   "citation_id": "fi1-cit-02",
+   "authority_body": "ICC",
+   "document_title": "International Fire Code (IFC)",
+   "edition": "2021",
+   "section_ref": "Chapter 10, Sec. 1004 & Table 1004.5",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "fi1",
+   "source_file": "tracks/01_fi1.json",
+   "source_bytes": 48665,
+   "source_sha256": "40ae5f67320a05b748e85768724e7f2d79670f53c98ce8ccbf0ffe8cc6aa8126",
+   "item_reference_count": 11,
+   "lesson_reference_count": 1,
+   "citation_id": "fi1-cit-03",
+   "authority_body": "ICC",
+   "document_title": "International Fire Code (IFC)",
+   "edition": "2021",
+   "section_ref": "Chapter 10, Sec. 1010 Doors, Gates and Turnstiles",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "fi1",
+   "source_file": "tracks/01_fi1.json",
+   "source_bytes": 48665,
+   "source_sha256": "40ae5f67320a05b748e85768724e7f2d79670f53c98ce8ccbf0ffe8cc6aa8126",
+   "item_reference_count": 10,
+   "lesson_reference_count": 1,
+   "citation_id": "fi1-cit-04",
+   "authority_body": "ICC",
+   "document_title": "International Fire Code (IFC)",
+   "edition": "2021",
+   "section_ref": "Chapter 10, Sec. 1008, 1013, 1028 & 1032 Maintenance",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "fi2",
+   "source_file": "tracks/02_fi2.json",
+   "source_bytes": 50075,
+   "source_sha256": "e552b96cce099f1d00b74f127cf7e692198f5b691ac52add5777946040456bf3",
+   "item_reference_count": 12,
+   "lesson_reference_count": 1,
+   "citation_id": "fi2-cit-01",
+   "authority_body": "ICC",
+   "document_title": "International Building Code (IBC)",
+   "edition": "2021",
+   "section_ref": "Chapters 3, 5 & 6 Occupancy & Construction",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "fi2",
+   "source_file": "tracks/02_fi2.json",
+   "source_bytes": 50075,
+   "source_sha256": "e552b96cce099f1d00b74f127cf7e692198f5b691ac52add5777946040456bf3",
+   "item_reference_count": 11,
+   "lesson_reference_count": 1,
+   "citation_id": "fi2-cit-02",
+   "authority_body": "ICC",
+   "document_title": "International Building Code (IBC)",
+   "edition": "2021",
+   "section_ref": "Chapter 7 Fire and Smoke Protection Features",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "fi2",
+   "source_file": "tracks/02_fi2.json",
+   "source_bytes": 50075,
+   "source_sha256": "e552b96cce099f1d00b74f127cf7e692198f5b691ac52add5777946040456bf3",
+   "item_reference_count": 11,
+   "lesson_reference_count": 1,
+   "citation_id": "fi2-cit-03",
+   "authority_body": "ICC",
+   "document_title": "International Fire Code (IFC)",
+   "edition": "2021",
+   "section_ref": "Chapter 9 Fire Protection and Life Safety Systems",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "fi2",
+   "source_file": "tracks/02_fi2.json",
+   "source_bytes": 50075,
+   "source_sha256": "e552b96cce099f1d00b74f127cf7e692198f5b691ac52add5777946040456bf3",
+   "item_reference_count": 10,
+   "lesson_reference_count": 1,
+   "citation_id": "fi2-cit-04",
+   "authority_body": "ICC",
+   "document_title": "International Fire Code (IFC)",
+   "edition": "2021",
+   "section_ref": "Chapters 32 & 50 High-Piled Storage & Hazardous Materials",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "ff1",
+   "source_file": "tracks/03_ff1.json",
+   "source_bytes": 48732,
+   "source_sha256": "beaea9557cbe6cef9192744466bffd77fd5306463d479739765e9aae966da3f3",
+   "item_reference_count": 12,
+   "lesson_reference_count": 1,
+   "citation_id": "ff1-cit-01",
+   "authority_body": "IFSTA",
+   "document_title": "Essentials of Fire Fighting",
+   "edition": "8th Edition",
+   "section_ref": "Chapters 2, 3 & 5 Safety, Comms, PPE & SCBA (NFPA 1010 2024 JPR basis)",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "ff1",
+   "source_file": "tracks/03_ff1.json",
+   "source_bytes": 48732,
+   "source_sha256": "beaea9557cbe6cef9192744466bffd77fd5306463d479739765e9aae966da3f3",
+   "item_reference_count": 11,
+   "lesson_reference_count": 1,
+   "citation_id": "ff1-cit-02",
+   "authority_body": "IFSTA",
+   "document_title": "Essentials of Fire Fighting",
+   "edition": "8th Edition",
+   "section_ref": "Chapters 4 & 11 Fire Dynamics & Ground Ladders (NFPA 1010 2024 JPR basis)",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "ff1",
+   "source_file": "tracks/03_ff1.json",
+   "source_bytes": 48732,
+   "source_sha256": "beaea9557cbe6cef9192744466bffd77fd5306463d479739765e9aae966da3f3",
+   "item_reference_count": 11,
+   "lesson_reference_count": 1,
+   "citation_id": "ff1-cit-03",
+   "authority_body": "IFSTA",
+   "document_title": "Essentials of Fire Fighting",
+   "edition": "8th Edition",
+   "section_ref": "Chapters 8, 9 & 12 Forcible Entry, Search & Ventilation (NFPA 1010 2024 JPR basis)",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "ff1",
+   "source_file": "tracks/03_ff1.json",
+   "source_bytes": 48732,
+   "source_sha256": "beaea9557cbe6cef9192744466bffd77fd5306463d479739765e9aae966da3f3",
+   "item_reference_count": 10,
+   "lesson_reference_count": 1,
+   "citation_id": "ff1-cit-04",
+   "authority_body": "IFSTA",
+   "document_title": "Essentials of Fire Fighting",
+   "edition": "8th Edition",
+   "section_ref": "Chapters 13–16 Water Supply, Hose, Suppression & Overhaul (NFPA 1010 2024 JPR basis)",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "ff2",
+   "source_file": "tracks/04_ff2.json",
+   "source_bytes": 49979,
+   "source_sha256": "c5fe2666dcac2152f751320396819ae696637c25024ed4f6f64b18ae35e7c928",
+   "item_reference_count": 12,
+   "lesson_reference_count": 1,
+   "citation_id": "ff2-cit-01",
+   "authority_body": "IFSTA",
+   "document_title": "Essentials of Fire Fighting",
+   "edition": "8th Edition",
+   "section_ref": "Chapters 17 & 19 Command Support & Coordinated Interior Attack (NFPA 1010 2024 JPR basis)",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "ff2",
+   "source_file": "tracks/04_ff2.json",
+   "source_bytes": 49979,
+   "source_sha256": "c5fe2666dcac2152f751320396819ae696637c25024ed4f6f64b18ae35e7c928",
+   "item_reference_count": 11,
+   "lesson_reference_count": 1,
+   "citation_id": "ff2-cit-02",
+   "authority_body": "IFSTA",
+   "document_title": "Essentials of Fire Fighting",
+   "edition": "8th Edition",
+   "section_ref": "Chapter 18 Foam Fire Fighting, Liquid & Gas Fires (NFPA 1010 2024 JPR basis)",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "ff2",
+   "source_file": "tracks/04_ff2.json",
+   "source_bytes": 49979,
+   "source_sha256": "c5fe2666dcac2152f751320396819ae696637c25024ed4f6f64b18ae35e7c928",
+   "item_reference_count": 11,
+   "lesson_reference_count": 1,
+   "citation_id": "ff2-cit-03",
+   "authority_body": "IFSTA",
+   "document_title": "Essentials of Fire Fighting",
+   "edition": "8th Edition",
+   "section_ref": "Chapter 20 Vehicle Extrication & Technical Rescue Support (NFPA 1010 2024 JPR basis)",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "ff2",
+   "source_file": "tracks/04_ff2.json",
+   "source_bytes": 49979,
+   "source_sha256": "c5fe2666dcac2152f751320396819ae696637c25024ed4f6f64b18ae35e7c928",
+   "item_reference_count": 10,
+   "lesson_reference_count": 1,
+   "citation_id": "ff2-cit-04",
+   "authority_body": "IFSTA",
+   "document_title": "Essentials of Fire Fighting",
+   "edition": "8th Edition",
+   "section_ref": "Chapters 21–22 Origin/Cause Preservation & Maintenance/Testing (NFPA 1010 2024 JPR basis)",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "cfi",
+   "source_file": "tracks/05_cfi.json",
+   "source_bytes": 48685,
+   "source_sha256": "1d9877af5a88bdedaf7e08c7741bc96e298dc669d833ae4723c560f025b286f8",
+   "item_reference_count": 12,
+   "lesson_reference_count": 1,
+   "citation_id": "cfi-cit-01",
+   "authority_body": "NFPA",
+   "document_title": "NFPA 1030 Standard for Professional Qualifications for Fire Prevention Program Positions",
+   "edition": "2024",
+   "section_ref": "Chapter 7 Fire Inspector I/II JPRs",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "cfi",
+   "source_file": "tracks/05_cfi.json",
+   "source_bytes": 48685,
+   "source_sha256": "1d9877af5a88bdedaf7e08c7741bc96e298dc669d833ae4723c560f025b286f8",
+   "item_reference_count": 11,
+   "lesson_reference_count": 1,
+   "citation_id": "cfi-cit-02",
+   "authority_body": "NFPA",
+   "document_title": "NFPA 101 Life Safety Code & NFPA 1 Fire Code",
+   "edition": "Referenced Edition",
+   "section_ref": "NFPA 101 Ch. 6–7 & NFPA 1 Ch. 1",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "cfi",
+   "source_file": "tracks/05_cfi.json",
+   "source_bytes": 48685,
+   "source_sha256": "1d9877af5a88bdedaf7e08c7741bc96e298dc669d833ae4723c560f025b286f8",
+   "item_reference_count": 11,
+   "lesson_reference_count": 1,
+   "citation_id": "cfi-cit-03",
+   "authority_body": "NFPA",
+   "document_title": "NFPA 13, NFPA 25, NFPA 72 & NFPA 10",
+   "edition": "Referenced Editions",
+   "section_ref": "Installation and ITM Verification Standards",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "cfi",
+   "source_file": "tracks/05_cfi.json",
+   "source_bytes": 48685,
+   "source_sha256": "1d9877af5a88bdedaf7e08c7741bc96e298dc669d833ae4723c560f025b286f8",
+   "item_reference_count": 10,
+   "lesson_reference_count": 1,
+   "citation_id": "cfi-cit-04",
+   "authority_body": "IFSTA",
+   "document_title": "Fire Inspection and Code Enforcement",
+   "edition": "9th Edition (2023)",
+   "section_ref": "Inspection Administration, NFPA 220 Construction & Special Hazards",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "emt",
+   "source_file": "tracks/06_emt.json",
+   "source_bytes": 48569,
+   "source_sha256": "3dabf0fbe394afb333a57c563e39eda41e95e90a03dba44feea61b20b42dee80",
+   "item_reference_count": 12,
+   "lesson_reference_count": 1,
+   "citation_id": "emt-cit-01",
+   "authority_body": "NREMT",
+   "document_title": "NREMT 2025 EMT Examination Blueprint",
+   "edition": "2025",
+   "section_ref": "5-Domain Clinical Judgment Structure",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "emt",
+   "source_file": "tracks/06_emt.json",
+   "source_bytes": 48569,
+   "source_sha256": "3dabf0fbe394afb333a57c563e39eda41e95e90a03dba44feea61b20b42dee80",
+   "item_reference_count": 11,
+   "lesson_reference_count": 1,
+   "citation_id": "emt-cit-02",
+   "authority_body": "NREMT",
+   "document_title": "National EMS Education Standards (EMT Level)",
+   "edition": "2021/Current",
+   "section_ref": "Airway, Respiration, Ventilation & Primary Assessment",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "emt",
+   "source_file": "tracks/06_emt.json",
+   "source_bytes": 48569,
+   "source_sha256": "3dabf0fbe394afb333a57c563e39eda41e95e90a03dba44feea61b20b42dee80",
+   "item_reference_count": 11,
+   "lesson_reference_count": 1,
+   "citation_id": "emt-cit-03",
+   "authority_body": "NREMT",
+   "document_title": "National EMS Education Standards (EMT Level)",
+   "edition": "2021/Current",
+   "section_ref": "Medical Emergencies & EMT Pharmacology Scope",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "emt",
+   "source_file": "tracks/06_emt.json",
+   "source_bytes": 48569,
+   "source_sha256": "3dabf0fbe394afb333a57c563e39eda41e95e90a03dba44feea61b20b42dee80",
+   "item_reference_count": 10,
+   "lesson_reference_count": 1,
+   "citation_id": "emt-cit-04",
+   "authority_body": "NREMT",
+   "document_title": "National EMS Education Standards (EMT Level)",
+   "edition": "2021/Current",
+   "section_ref": "Trauma Management & EMS Operations",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "hazmat_awareness",
+   "source_file": "tracks/07a_hazmat_awareness.json",
+   "source_bytes": 48649,
+   "source_sha256": "6e5505cd967e98aebf91760db58b40675b47ed6d532468d37926176fca184445",
+   "item_reference_count": 12,
+   "lesson_reference_count": 1,
+   "citation_id": "hma-cit-01",
+   "authority_body": "NFPA",
+   "document_title": "NFPA 470 Hazardous Materials/WMD Standard for Responders",
+   "edition": "2022",
+   "section_ref": "Chapter 5 Awareness Level Competencies",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "hazmat_awareness",
+   "source_file": "tracks/07a_hazmat_awareness.json",
+   "source_bytes": 48649,
+   "source_sha256": "6e5505cd967e98aebf91760db58b40675b47ed6d532468d37926176fca184445",
+   "item_reference_count": 11,
+   "lesson_reference_count": 1,
+   "citation_id": "hma-cit-02",
+   "authority_body": "DOT_PHMSA",
+   "document_title": "Emergency Response Guidebook (ERG)",
+   "edition": "2024",
+   "section_ref": "Yellow, Blue, Orange, Green & White Sections",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "hazmat_awareness",
+   "source_file": "tracks/07a_hazmat_awareness.json",
+   "source_bytes": 48649,
+   "source_sha256": "6e5505cd967e98aebf91760db58b40675b47ed6d532468d37926176fca184445",
+   "item_reference_count": 11,
+   "lesson_reference_count": 1,
+   "citation_id": "hma-cit-03",
+   "authority_body": "IFSTA",
+   "document_title": "Hazardous Materials for First Responders",
+   "edition": "6th Edition",
+   "section_ref": "Recognition, Identification, Placards, NFPA 704 & GHS",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "hazmat_awareness",
+   "source_file": "tracks/07a_hazmat_awareness.json",
+   "source_bytes": 48649,
+   "source_sha256": "6e5505cd967e98aebf91760db58b40675b47ed6d532468d37926176fca184445",
+   "item_reference_count": 10,
+   "lesson_reference_count": 1,
+   "citation_id": "hma-cit-04",
+   "authority_body": "NFPA",
+   "document_title": "NFPA 704 Standard System for Identification of the Hazards of Materials for Emergency Response",
+   "edition": "Referenced Edition",
+   "section_ref": "Health/Flammability/Instability/Special Diamond",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "hazmat_operations",
+   "source_file": "tracks/07b_hazmat_operations.json",
+   "source_bytes": 51792,
+   "source_sha256": "eeca269817fe33ad4f2afe8f5b6c36f4c27f7df3046024b7148b0b5e93c19ea2",
+   "item_reference_count": 12,
+   "lesson_reference_count": 1,
+   "citation_id": "hmo-cit-01",
+   "authority_body": "NFPA",
+   "document_title": "NFPA 470 Hazardous Materials/WMD Standard for Responders",
+   "edition": "2022",
+   "section_ref": "Chapter 7 Operations Core Competencies",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "hazmat_operations",
+   "source_file": "tracks/07b_hazmat_operations.json",
+   "source_bytes": 51792,
+   "source_sha256": "eeca269817fe33ad4f2afe8f5b6c36f4c27f7df3046024b7148b0b5e93c19ea2",
+   "item_reference_count": 11,
+   "lesson_reference_count": 1,
+   "citation_id": "hmo-cit-02",
+   "authority_body": "NFPA",
+   "document_title": "NFPA 470 Hazardous Materials/WMD Standard for Responders",
+   "edition": "2022",
+   "section_ref": "Chapter 9 Operations Mission-Specific (PPE, Product Control, Mass/Tech Decon)",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "hazmat_operations",
+   "source_file": "tracks/07b_hazmat_operations.json",
+   "source_bytes": 51792,
+   "source_sha256": "eeca269817fe33ad4f2afe8f5b6c36f4c27f7df3046024b7148b0b5e93c19ea2",
+   "item_reference_count": 11,
+   "lesson_reference_count": 1,
+   "citation_id": "hmo-cit-03",
+   "authority_body": "IFSTA",
+   "document_title": "Hazardous Materials for First Responders",
+   "edition": "6th Edition",
+   "section_ref": "APIET, Control Zones, Defensive Confinement & Decon",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "hazmat_operations",
+   "source_file": "tracks/07b_hazmat_operations.json",
+   "source_bytes": 51792,
+   "source_sha256": "eeca269817fe33ad4f2afe8f5b6c36f4c27f7df3046024b7148b0b5e93c19ea2",
+   "item_reference_count": 10,
+   "lesson_reference_count": 1,
+   "citation_id": "hmo-cit-04",
+   "authority_body": "DOT_PHMSA",
+   "document_title": "Emergency Response Guidebook (ERG)",
+   "edition": "2024",
+   "section_ref": "Protective Actions & Fire/Spill Control Guidance",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "hazmat_technician",
+   "source_file": "tracks/07c_hazmat_technician.json",
+   "source_bytes": 51143,
+   "source_sha256": "4eb1e99679d18f8ec3466904e89d7ff79aa65003d6b8feb6ab2d0bac76956717",
+   "item_reference_count": 12,
+   "lesson_reference_count": 1,
+   "citation_id": "hmt-cit-01",
+   "authority_body": "NFPA",
+   "document_title": "NFPA 470 Hazardous Materials/WMD Standard for Responders",
+   "edition": "2022",
+   "section_ref": "Chapter 11 Technician Level Competencies",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "hazmat_technician",
+   "source_file": "tracks/07c_hazmat_technician.json",
+   "source_bytes": 51143,
+   "source_sha256": "4eb1e99679d18f8ec3466904e89d7ff79aa65003d6b8feb6ab2d0bac76956717",
+   "item_reference_count": 11,
+   "lesson_reference_count": 1,
+   "citation_id": "hmt-cit-02",
+   "authority_body": "IFSTA",
+   "document_title": "Hazardous Materials Technician",
+   "edition": "3rd Edition",
+   "section_ref": "Air Monitoring, Container Damage, Offensive Control & Level A PPE",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "hazmat_technician",
+   "source_file": "tracks/07c_hazmat_technician.json",
+   "source_bytes": 51143,
+   "source_sha256": "4eb1e99679d18f8ec3466904e89d7ff79aa65003d6b8feb6ab2d0bac76956717",
+   "item_reference_count": 11,
+   "lesson_reference_count": 1,
+   "citation_id": "hmt-cit-03",
+   "authority_body": "NFPA",
+   "document_title": "NFPA 1990 / 1991 / 1992 Protective Ensembles for Hazardous Materials",
+   "edition": "Referenced Edition",
+   "section_ref": "Vapor-Protective & Liquid-Splash Ensembles",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "hazmat_technician",
+   "source_file": "tracks/07c_hazmat_technician.json",
+   "source_bytes": 51143,
+   "source_sha256": "4eb1e99679d18f8ec3466904e89d7ff79aa65003d6b8feb6ab2d0bac76956717",
+   "item_reference_count": 10,
+   "lesson_reference_count": 1,
+   "citation_id": "hmt-cit-04",
+   "authority_body": "DOT_PHMSA",
+   "document_title": "Emergency Response Guidebook (ERG)",
+   "edition": "2024",
+   "section_ref": "Container Identification & Technical Response Reference",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "driver_operator",
+   "source_file": "tracks/08_driver_operator.json",
+   "source_bytes": 51085,
+   "source_sha256": "250dfe77c8aedf824d46838d2c658dc85fb674643905695c6f4d32e22873a67b",
+   "item_reference_count": 12,
+   "lesson_reference_count": 1,
+   "citation_id": "do-cit-01",
+   "authority_body": "IFSTA",
+   "document_title": "Pumping and Aerial Apparatus Driver/Operator Handbook",
+   "edition": "4th Edition (2024)",
+   "section_ref": "Chapters 2–5 Inspection, Air Brakes & Emergency Driving",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "driver_operator",
+   "source_file": "tracks/08_driver_operator.json",
+   "source_bytes": 51085,
+   "source_sha256": "250dfe77c8aedf824d46838d2c658dc85fb674643905695c6f4d32e22873a67b",
+   "item_reference_count": 11,
+   "lesson_reference_count": 1,
+   "citation_id": "do-cit-02",
+   "authority_body": "IFSTA",
+   "document_title": "Pumping and Aerial Apparatus Driver/Operator Handbook",
+   "edition": "4th Edition (2024)",
+   "section_ref": "Chapters 7–8 Fireground Hydraulics & PDP Calculations",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "driver_operator",
+   "source_file": "tracks/08_driver_operator.json",
+   "source_bytes": 51085,
+   "source_sha256": "250dfe77c8aedf824d46838d2c658dc85fb674643905695c6f4d32e22873a67b",
+   "item_reference_count": 11,
+   "lesson_reference_count": 1,
+   "citation_id": "do-cit-03",
+   "authority_body": "IFSTA",
+   "document_title": "Pumping and Aerial Apparatus Driver/Operator Handbook",
+   "edition": "4th Edition (2024)",
+   "section_ref": "Chapters 9–12 Pump Operations, Drafting & Relay Pumping",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "driver_operator",
+   "source_file": "tracks/08_driver_operator.json",
+   "source_bytes": 51085,
+   "source_sha256": "250dfe77c8aedf824d46838d2c658dc85fb674643905695c6f4d32e22873a67b",
+   "item_reference_count": 10,
+   "lesson_reference_count": 1,
+   "citation_id": "do-cit-04",
+   "authority_body": "NFPA",
+   "document_title": "NFPA 1010 Standard on Professional Qualifications for Firefighters",
+   "edition": "2024",
+   "section_ref": "Chapters 11–13 Driver/Operator JPRs (consolidating NFPA 1002)",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "fire_officer_1",
+   "source_file": "tracks/09_fire_officer_1.json",
+   "source_bytes": 53080,
+   "source_sha256": "26d8bf2d2ddb3708ca9ddfe367a0fc18f08df82bee24e3826a534bf7f7f26aa4",
+   "item_reference_count": 12,
+   "lesson_reference_count": 1,
+   "citation_id": "fo1-cit-01",
+   "authority_body": "IFSTA",
+   "document_title": "Fire and Emergency Services Company Officer",
+   "edition": "7th Edition (2025)",
+   "section_ref": "Chapters 1–6 Leadership, Supervision, HR & Company Training",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "fire_officer_1",
+   "source_file": "tracks/09_fire_officer_1.json",
+   "source_bytes": 53080,
+   "source_sha256": "26d8bf2d2ddb3708ca9ddfe367a0fc18f08df82bee24e3826a534bf7f7f26aa4",
+   "item_reference_count": 11,
+   "lesson_reference_count": 1,
+   "citation_id": "fo1-cit-02",
+   "authority_body": "IFSTA",
+   "document_title": "Fire and Emergency Services Company Officer",
+   "edition": "7th Edition (2025)",
+   "section_ref": "Chapters 7–11 Administration, Community Relations, Safety & Pre-Incident Plans",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "fire_officer_1",
+   "source_file": "tracks/09_fire_officer_1.json",
+   "source_bytes": 53080,
+   "source_sha256": "26d8bf2d2ddb3708ca9ddfe367a0fc18f08df82bee24e3826a534bf7f7f26aa4",
+   "item_reference_count": 11,
+   "lesson_reference_count": 1,
+   "citation_id": "fo1-cit-03",
+   "authority_body": "IFSTA",
+   "document_title": "Fire and Emergency Services Company Officer",
+   "edition": "7th Edition (2025)",
+   "section_ref": "Chapters 12–16 Incident Command, Size-Up, Risk Management & Origin/Cause",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  },
+  {
+   "track_id": "fire_officer_1",
+   "source_file": "tracks/09_fire_officer_1.json",
+   "source_bytes": 53080,
+   "source_sha256": "26d8bf2d2ddb3708ca9ddfe367a0fc18f08df82bee24e3826a534bf7f7f26aa4",
+   "item_reference_count": 10,
+   "lesson_reference_count": 1,
+   "citation_id": "fo1-cit-04",
+   "authority_body": "NFPA",
+   "document_title": "NFPA 1020 Standard for Fire and Emergency Services Instructor, Fire Officer, and Emergency Medical Services Officer Professional Qualifications",
+   "edition": "2025",
+   "section_ref": "Chapter 9 Fire Officer I JPRs (consolidating legacy NFPA 1021)",
+   "verification_status": "UNVERIFIED",
+   "evidence_label": "UNVERIFIED",
+   "verification_note": "UNVERIFIED — Requires authorized code/textbook line-by-line confirmation before live publication."
+  }
+ ],
+ "recovered_binding": [
+  {
+   "trackId": "cfi",
+   "file": "recovered-cfi.json",
+   "bytes": 134143,
+   "sha256": "8366c430d75ac074d22545aa0882afb1deb052eb003eddfba0d07095f87463f7",
+   "s11a_provenance": [
+    {
+     "recoveredPath": "recovered/cfi/session11-unified/05_cfi.json",
+     "sha256": "1d9877af5a88bdedaf7e08c7741bc96e298dc669d833ae4723c560f025b286f8",
+     "kind": "unified_track",
+     "namespace": "s11a",
+     "itemsBound": 44
+    }
+   ],
+   "s11a_items": 44,
+   "s11a_buckets": {
+    "questions": 20,
+    "checks": 5,
+    "flashcards": 15,
+    "scenarios": 4
+   },
+   "citation_id_counts": {
+    "cfi-cit-01": 12,
+    "cfi-cit-02": 11,
+    "cfi-cit-03": 11,
+    "cfi-cit-04": 10
+   },
+   "has_citations_table": false
+  },
+  {
+   "trackId": "do",
+   "file": "recovered-do.json",
+   "bytes": 117593,
+   "sha256": "e72e28a5e13082de3143073f811dd7faa7d4e1c166ee0e4b709f441026e571c3",
+   "s11a_provenance": [
+    {
+     "recoveredPath": "recovered/do/session11-unified/08_driver_operator.json",
+     "sha256": "250dfe77c8aedf824d46838d2c658dc85fb674643905695c6f4d32e22873a67b",
+     "kind": "unified_track",
+     "namespace": "s11a",
+     "itemsBound": 44
+    }
+   ],
+   "s11a_items": 44,
+   "s11a_buckets": {
+    "questions": 20,
+    "checks": 5,
+    "flashcards": 15,
+    "scenarios": 4
+   },
+   "citation_id_counts": {
+    "do-cit-01": 12,
+    "do-cit-02": 11,
+    "do-cit-03": 11,
+    "do-cit-04": 10
+   },
+   "has_citations_table": false
+  },
+  {
+   "trackId": "emt",
+   "file": "recovered-emt.json",
+   "bytes": 126165,
+   "sha256": "c32ca298d7bf9c5d4566bd33977e1823a79b886c12a38cdf2348f7f578a4b271",
+   "s11a_provenance": [
+    {
+     "recoveredPath": "recovered/emt/session11-unified/06_emt.json",
+     "sha256": "3dabf0fbe394afb333a57c563e39eda41e95e90a03dba44feea61b20b42dee80",
+     "kind": "unified_track",
+     "namespace": "s11a",
+     "itemsBound": 44
+    }
+   ],
+   "s11a_items": 44,
+   "s11a_buckets": {
+    "questions": 20,
+    "checks": 5,
+    "flashcards": 15,
+    "scenarios": 4
+   },
+   "citation_id_counts": {
+    "emt-cit-01": 12,
+    "emt-cit-02": 11,
+    "emt-cit-03": 11,
+    "emt-cit-04": 10
+   },
+   "has_citations_table": false
+  },
+  {
+   "trackId": "ff1",
+   "file": "recovered-ff1.json",
+   "bytes": 131817,
+   "sha256": "7c35d57a2108860ce8ce5851cd5d884d9219560b27537162140c57f76a514722",
+   "s11a_provenance": [
+    {
+     "recoveredPath": "recovered/ff1/session11-unified/03_ff1.json",
+     "sha256": "beaea9557cbe6cef9192744466bffd77fd5306463d479739765e9aae966da3f3",
+     "kind": "unified_track",
+     "namespace": "s11a",
+     "itemsBound": 44
+    }
+   ],
+   "s11a_items": 44,
+   "s11a_buckets": {
+    "questions": 20,
+    "checks": 5,
+    "flashcards": 15,
+    "scenarios": 4
+   },
+   "citation_id_counts": {
+    "ff1-cit-01": 12,
+    "ff1-cit-02": 11,
+    "ff1-cit-03": 11,
+    "ff1-cit-04": 10
+   },
+   "has_citations_table": false
+  },
+  {
+   "trackId": "ff2",
+   "file": "recovered-ff2.json",
+   "bytes": 132814,
+   "sha256": "da26ec09e4c1469323baef628c797b7d0291cbd3462203c32eb48b269d68e45d",
+   "s11a_provenance": [
+    {
+     "recoveredPath": "recovered/ff2/session11-unified/04_ff2.json",
+     "sha256": "c5fe2666dcac2152f751320396819ae696637c25024ed4f6f64b18ae35e7c928",
+     "kind": "unified_track",
+     "namespace": "s11a",
+     "itemsBound": 44
+    }
+   ],
+   "s11a_items": 44,
+   "s11a_buckets": {
+    "questions": 20,
+    "checks": 5,
+    "flashcards": 15,
+    "scenarios": 4
+   },
+   "citation_id_counts": {
+    "ff2-cit-01": 12,
+    "ff2-cit-02": 11,
+    "ff2-cit-03": 11,
+    "ff2-cit-04": 10
+   },
+   "has_citations_table": false
+  },
+  {
+   "trackId": "fi1",
+   "file": "recovered-fi1.json",
+   "bytes": 150465,
+   "sha256": "e25c138cc6793c190290e33790b1f932c65bbb95d761bcd8a2b538ed9be249d6",
+   "s11a_provenance": [
+    {
+     "recoveredPath": "recovered/fi1/session11-unified/01_fi1.json",
+     "sha256": "40ae5f67320a05b748e85768724e7f2d79670f53c98ce8ccbf0ffe8cc6aa8126",
+     "kind": "unified_track",
+     "namespace": "s11a",
+     "itemsBound": 44
+    }
+   ],
+   "s11a_items": 44,
+   "s11a_buckets": {
+    "questions": 20,
+    "checks": 5,
+    "flashcards": 15,
+    "scenarios": 4
+   },
+   "citation_id_counts": {
+    "fi1-cit-01": 12,
+    "fi1-cit-02": 11,
+    "fi1-cit-03": 11,
+    "fi1-cit-04": 10
+   },
+   "has_citations_table": false
+  },
+  {
+   "trackId": "fi2",
+   "file": "recovered-fi2.json",
+   "bytes": 154811,
+   "sha256": "ee25e51cfc207cf5a17af1f90403d513ed354cc755fef7d76cd2fbf201467644",
+   "s11a_provenance": [
+    {
+     "recoveredPath": "recovered/fi2/session11-unified/02_fi2.json",
+     "sha256": "e552b96cce099f1d00b74f127cf7e692198f5b691ac52add5777946040456bf3",
+     "kind": "unified_track",
+     "namespace": "s11a",
+     "itemsBound": 44
+    }
+   ],
+   "s11a_items": 44,
+   "s11a_buckets": {
+    "questions": 20,
+    "checks": 5,
+    "flashcards": 15,
+    "scenarios": 4
+   },
+   "citation_id_counts": {
+    "fi2-cit-01": 12,
+    "fi2-cit-02": 11,
+    "fi2-cit-03": 11,
+    "fi2-cit-04": 10
+   },
+   "has_citations_table": false
+  },
+  {
+   "trackId": "fo1",
+   "file": "recovered-fo1.json",
+   "bytes": 128580,
+   "sha256": "10ee00b5f1a68f9d814585e100918b3a49a3ad0a375b81541e6af6f443c198cb",
+   "s11a_provenance": [
+    {
+     "recoveredPath": "recovered/fo1/session11-unified/09_fire_officer_1.json",
+     "sha256": "26d8bf2d2ddb3708ca9ddfe367a0fc18f08df82bee24e3826a534bf7f7f26aa4",
+     "kind": "unified_track",
+     "namespace": "s11a",
+     "itemsBound": 44
+    }
+   ],
+   "s11a_items": 44,
+   "s11a_buckets": {
+    "questions": 20,
+    "checks": 5,
+    "flashcards": 15,
+    "scenarios": 4
+   },
+   "citation_id_counts": {
+    "fo1-cit-01": 12,
+    "fo1-cit-02": 11,
+    "fo1-cit-03": 11,
+    "fo1-cit-04": 10
+   },
+   "has_citations_table": false
+  },
+  {
+   "trackId": "hm_awareness",
+   "file": "recovered-hm_awareness.json",
+   "bytes": 123054,
+   "sha256": "bb5253958ce80e7592e7402e377811c52eacff726a9f9ba51a2cb492ba67619e",
+   "s11a_provenance": [
+    {
+     "recoveredPath": "recovered/hm_awareness/session11-unified/07a_hazmat_awareness.json",
+     "sha256": "6e5505cd967e98aebf91760db58b40675b47ed6d532468d37926176fca184445",
+     "kind": "unified_track",
+     "namespace": "s11a",
+     "itemsBound": 44
+    }
+   ],
+   "s11a_items": 44,
+   "s11a_buckets": {
+    "questions": 20,
+    "checks": 5,
+    "flashcards": 15,
+    "scenarios": 4
+   },
+   "citation_id_counts": {
+    "hma-cit-01": 12,
+    "hma-cit-02": 11,
+    "hma-cit-03": 11,
+    "hma-cit-04": 10
+   },
+   "has_citations_table": false
+  },
+  {
+   "trackId": "hm_operations",
+   "file": "recovered-hm_operations.json",
+   "bytes": 126623,
+   "sha256": "724214bf553481d09b7f01bf41bb234d0eac3ef6a3eb3ae26b36b45370453693",
+   "s11a_provenance": [
+    {
+     "recoveredPath": "recovered/hm_operations/session11-unified/07b_hazmat_operations.json",
+     "sha256": "eeca269817fe33ad4f2afe8f5b6c36f4c27f7df3046024b7148b0b5e93c19ea2",
+     "kind": "unified_track",
+     "namespace": "s11a",
+     "itemsBound": 44
+    }
+   ],
+   "s11a_items": 44,
+   "s11a_buckets": {
+    "questions": 20,
+    "checks": 5,
+    "flashcards": 15,
+    "scenarios": 4
+   },
+   "citation_id_counts": {
+    "hmo-cit-01": 12,
+    "hmo-cit-02": 11,
+    "hmo-cit-03": 11,
+    "hmo-cit-04": 10
+   },
+   "has_citations_table": false
+  },
+  {
+   "trackId": "hm_technician",
+   "file": "recovered-hm_technician.json",
+   "bytes": 124948,
+   "sha256": "71098ae82c1500474d95534761b848409ae88c94eede344d5bd427fda1ff6087",
+   "s11a_provenance": [
+    {
+     "recoveredPath": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+     "sha256": "4eb1e99679d18f8ec3466904e89d7ff79aa65003d6b8feb6ab2d0bac76956717",
+     "kind": "unified_track",
+     "namespace": "s11a",
+     "itemsBound": 44
+    }
+   ],
+   "s11a_items": 44,
+   "s11a_buckets": {
+    "questions": 20,
+    "checks": 5,
+    "flashcards": 15,
+    "scenarios": 4
+   },
+   "citation_id_counts": {
+    "hmt-cit-01": 12,
+    "hmt-cit-02": 11,
+    "hmt-cit-03": 11,
+    "hmt-cit-04": 10
+   },
+   "has_citations_table": false
+  }
+ ],
+ "bound": "Inc200 Dec 26 2026 beside recovered layer; records verbatim, all UNVERIFIED; no seating, scoring, or citation-correctness claim"
+}

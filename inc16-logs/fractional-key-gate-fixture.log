@@ -1,0 +1,2 @@
+REJECT  ANSWER_IDENTITY  original-ff2.json: item origpool:fix-half has no single identifiable correct answer
+VERDICT  REJECT (1 reason) — fail closed, nothing ingested

@@ -10,7 +10,11 @@ import {
   STUDY_PLAN_FI2_TOTAL,
   STUDY_PLAN_FI2_WEEKS,
 } from "@/lib/study-plan-fi2";
-import { isStudyPlanDraftLive } from "@/lib/study-plan-drafts";
+import {
+  STUDY_PLAN_DRAFTS,
+  isStudyPlanDraftLive,
+  visibleStudyPlanWeeks,
+} from "@/lib/study-plan-drafts";
 import type { Metadata } from "next";
 
 /* Member/utility surface — noindex by class (SEO census, Oct 23, 2026;
@@ -45,9 +49,11 @@ export async function generateMetadata(
  * DOM behind a client-side reveal — the fold never ships what it
  * locks). Plan text is lib/study-plan-fi2.ts, verbatim from the
  * composed page; the checklist keeps the page's own on-device
- * progress record (pd_plan_fi2). FI-I/CFI-I drafts are staged behind
- * an explicit closed gate (see PlanGate) and 404 here until Eric's
- * accuracy pass — FI-II behavior is unchanged.
+ * progress record (pd_plan_fi2). FI-I/CFI-I drafts were staged behind
+ * an explicit closed gate (see PlanGate) until Eric's accuracy pass
+ * landed Nov 7, 2026; the gate flipped then, and the render path
+ * below landed Dec 28, 2026 (Row 7-family cure 3) — FI-II behavior
+ * is unchanged.
  */
 export default function StudyPlanPage(props: PageProps<"/practice/[cert]/study-plan">) {
   return (
@@ -63,37 +69,66 @@ async function PlanGate({ params }: { params: Promise<{ cert: string }> }) {
   await connection();
   const { cert } = await params;
   if (!isCertSlug(cert)) notFound();
-  // DRAFT GATE (2026-10-22, Worker A): FI-I and CFI-I study plans are
-  // staged as DRAFTS in lib/study-plan-drafts.ts (status: "draft") for
-  // Eric's reserved accuracy pass. isStudyPlanDraftLive() is false for
-  // both, so this branch notFound()s exactly as the route always has —
-  // draft content never serves as final. After Eric's pass, the gate
-  // flip is a reviewed change: this branch then renders the draft plan
-  // with the same server serialization as FI-II below (member ?
-  // full weeks : Week 1 alone, via visibleStudyPlanWeeks +
-  // STUDY_PLAN_DRAFTS[cert] and the generalized StudyPlanChecklist
-  // props), whose staging shape already exists in
-  // components/StudyPlanDraftPreview.tsx (non-routed).
-  if (cert === "fi1" || cert === "cfi") {
-    // LAUNCH STATE (Gate-Off Readiness Ledger, Oct 26, 2026; census
-    // items 9–10): the F-5 named gate face ("This plan is in its
-    // accuracy review") was the honest behind-the-gate state; under
-    // the Launch Completeness Law it may not serve at gate-off, so
-    // until Eric's accuracy pass lands the route is the designed
-    // soft-404 like every unbuilt plan route. The FINISH restores
-    // in one change: isStudyPlanDraftLive(cert) → true, the slug
-    // joins STUDY_PLAN_LIVE (lib/launch-state.ts), and this branch
-    // falls through to the render path the draft gate describes.
-    if (!isStudyPlanDraftLive(cert)) notFound();
-    // Draft-live path (post-pass): falls through to the shared
-    // render below once the generalized draft serialization lands
-    // with the flip — until then a live draft still 404s rather
-    // than serving unserialized content.
-    notFound();
-  }
-  if (cert !== "fi2") notFound();
   const info = CERTS[cert];
   const pShort = info.productShort ?? info.short;
+  // DRAFT GATE — FLIPPED (Eric's accuracy pass, Nov 7, 2026, 20:33
+  // PST; WG-06): the FI-I and CFI-I study plans staged in
+  // lib/study-plan-drafts.ts passed whole; STUDY_PLAN_DRAFT_LIVE
+  // stands true for both and both slugs joined STUDY_PLAN_LIVE
+  // (lib/launch-state.ts) in the same change. The render below is
+  // the generalized serialization the gate always prescribed —
+  // member ? full weeks : Week 1 alone, via visibleStudyPlanWeeks +
+  // STUDY_PLAN_DRAFTS[cert] and the generalized StudyPlanChecklist
+  // props, the staging shape of components/StudyPlanDraftPreview.tsx
+  // with its draft banner swapped for the live header. It landed
+  // Dec 28, 2026 (seat charge, Row 7-family cure 3): until then this
+  // branch still notFound()ed unconditionally after the live check,
+  // so the passed plans 404'd while every record said live — the
+  // records-disagree defect QA's Inc398 rendered check caught at
+  // served grain. Behind a closed gate (either flag ever false
+  // again) the route is the designed soft-404, as before.
+  if (cert === "fi1" || cert === "cfi") {
+    if (!isStudyPlanDraftLive(cert)) notFound();
+    const plan = STUDY_PLAN_DRAFTS[cert];
+    const draftAccess = await getServerAccess();
+    const draftMember = draftAccess.user !== null;
+    const draftWeeks = visibleStudyPlanWeeks(plan.weeks, draftMember);
+    const firstFullWeek = plan.meta.totalWeeks > 1 ? 2 : 1;
+    return (
+      <>
+        <p className="qotd-domain">{info.productName ?? info.name} · Study plan</p>
+        <h1 style={{ fontSize: "2.2rem", margin: "8px 0 10px" }}>
+          🗓️ {plan.meta.planLabel}
+        </h1>
+        <p className="lede" style={{ maxWidth: 680 }}>
+          {plan.meta.exam.name} — {plan.meta.exam.questions} questions, {plan.meta.exam.hours}{" "}
+          hours, open book. References: {plan.meta.exam.references}. Check tasks off as you
+          finish them — your progress saves on this device, where anyone who uses this
+          browser can see and change it; signing out clears it.{" "}
+          <b>Week 1 is open to everyone; the full plan is member content.</b>
+        </p>
+        <p className="cite" style={{ maxWidth: 680 }}>
+          {plan.meta.scopeNote}
+        </p>
+
+        <StudyPlanChecklist
+          weeks={draftWeeks}
+          allKeys={plan.keys}
+          total={plan.total}
+          member={draftMember}
+          storageKey={plan.meta.storageKey}
+          totalWeeks={plan.meta.totalWeeks}
+          fullPlanHeading={`Weeks ${firstFullWeek}–${plan.meta.totalWeeks} — the full plan`}
+          fullPlanWeeksPhrase={`Weeks ${firstFullWeek}–${plan.meta.totalWeeks}`}
+        />
+
+        <p style={{ marginTop: 16 }}>
+          <Link href={`/practice/${cert}`}>← Back to the {pShort} practice page</Link>
+        </p>
+      </>
+    );
+  }
+  if (cert !== "fi2") notFound();
   const access = await getServerAccess();
   const member = access.user !== null;
   const weeks = member ? STUDY_PLAN_FI2_WEEKS : STUDY_PLAN_FI2_WEEKS.slice(0, 1);

@@ -51,6 +51,10 @@ export default function InboxPage() {
   // eslint-disable-next-line react-hooks/set-state-in-effect -- async load: every setState runs after an awaited fetch, no synchronous cascading render (rule traces the call, not the await boundary)
   useEffect(() => { if (user) void load(); }, [user, load]);
 
+  // CX3b B2: opening a letter moves focus to its heading (announce
+  // OR focus — the letter no longer mounts inside a live region).
+  useEffect(() => { if (openId) openHeadingRef.current?.focus(); }, [openId]);
+
   if (!ready) return (<section><h1>📬 Desk Inbox</h1><p className="lede">Stand by — loading your account…</p></section>);
   if (!user) {
     return (
@@ -75,9 +79,6 @@ export default function InboxPage() {
 
   const open = letters?.find((l) => l.id === openId) ?? null;
 
-  // CX3b B2: opening a letter moves focus to its heading (announce
-  // OR focus — the letter no longer mounts inside a live region).
-  useEffect(() => { if (openId) openHeadingRef.current?.focus(); }, [openId]);
 
   return (
     <>

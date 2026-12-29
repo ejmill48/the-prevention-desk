@@ -1,0 +1,74 @@
+[
+ {
+  "id": "icc-deck-001",
+  "class": "icc-challenge",
+  "lesson": 1,
+  "type": "Recall",
+  "front": "LCAN",
+  "back": "Location · Conditions · Actions · Needs — the progress report's order.",
+  "citation": "FF-II Academy model module §2.11 · terms at §2.2 (NFPA 1010 (2024) §7.3 · §7.2.1 · §7.5.3)"
+ },
+ {
+  "id": "icc-deck-002",
+  "class": "icc-challenge",
+  "lesson": 1,
+  "type": "Recall",
+  "front": "PAR",
+  "back": "a by-crew accounting answered with facts, or stated as unknown — never estimated.",
+  "citation": "FF-II Academy model module §2.11 · terms at §2.2 (NFPA 1010 (2024) §7.3 · §7.2.1 · §7.5.3)"
+ },
+ {
+  "id": "icc-deck-003",
+  "class": "icc-challenge",
+  "lesson": 1,
+  "type": "Recall",
+  "front": "The FF-II's three moves outside an assignment",
+  "back": "report · request · answer for your crew.",
+  "citation": "FF-II Academy model module §2.11 · terms at §2.2 (NFPA 1010 (2024) §7.3 · §7.2.1 · §7.5.3)"
+ },
+ {
+  "id": "icc-deck-004",
+  "class": "icc-challenge",
+  "lesson": 1,
+  "type": "Recall",
+  "front": "Escalation trigger",
+  "back": "an observed condition that changes what the incident is; your duty is to transmit it.",
+  "citation": "FF-II Academy model module §2.11 · terms at §2.2 (NFPA 1010 (2024) §7.3 · §7.2.1 · §7.5.3)"
+ },
+ {
+  "id": "icc-deck-005",
+  "class": "icc-challenge",
+  "lesson": 1,
+  "type": "Recall",
+  "front": "Task lead",
+  "back": "direction of the hands on your assigned task; ends where the assignment ends.",
+  "citation": "FF-II Academy model module §2.11 · terms at §2.2 (NFPA 1010 (2024) §7.3 · §7.2.1 · §7.5.3)"
+ },
+ {
+  "id": "icc-deck-006",
+  "class": "icc-challenge",
+  "lesson": 1,
+  "type": "Recall",
+  "front": "False PAR",
+  "back": "reporting a crew's status you have not verified; a critical fail — it removes your crew from the rescue map.",
+  "citation": "FF-II Academy model module §2.11 · terms at §2.2 (NFPA 1010 (2024) §7.3 · §7.2.1 · §7.5.3)"
+ },
+ {
+  "id": "icc-deck-007",
+  "class": "icc-challenge",
+  "lesson": 1,
+  "type": "Recall",
+  "front": "Last-seen report",
+  "back": "where, when, doing what, heading where — facts only, limits stated.",
+  "citation": "FF-II Academy model module §2.11 · terms at §2.2 (NFPA 1010 (2024) §7.3 · §7.2.1 · §7.5.3)"
+ },
+ {
+  "id": "icc-deck-008",
+  "class": "icc-challenge",
+  "lesson": 1,
+  "type": "Recall",
+  "front": "Mayday",
+  "back": "the firefighter-emergency transmission; it owns the radio; it is never spent on equipment or water.",
+  "citation": "FF-II Academy model module §2.11 · terms at §2.2 (NFPA 1010 (2024) §7.3 · §7.2.1 · §7.5.3)"
+ }
+]

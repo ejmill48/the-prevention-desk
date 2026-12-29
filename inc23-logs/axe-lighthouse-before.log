@@ -1,0 +1,18 @@
+server status 200
+AXE academy-hub /academies status=200 violationRules=2 violationNodes=2 incomplete=2 passes=38 :: label-content-name-mismatch(serious,1) region(moderate,1)
+AXE lesson /academies/FF1-M1-L01 status=200 violationRules=2 violationNodes=2 incomplete=2 passes=41 :: label-content-name-mismatch(serious,1) region(moderate,1)
+AXE practice /practice/ff1 status=200 violationRules=3 violationNodes=3 incomplete=2 passes=40 :: heading-order(moderate,1) label-content-name-mismatch(serious,1) region(moderate,1)
+AXE flashcards /flashcards status=200 violationRules=2 violationNodes=2 incomplete=2 passes=37 :: label-content-name-mismatch(serious,1) region(moderate,1)
+AXE search /academies/search status=200 violationRules=2 violationNodes=2 incomplete=2 passes=44 :: label-content-name-mismatch(serious,1) region(moderate,1)
+AXE passport /academies/passport status=200 violationRules=2 violationNodes=2 incomplete=2 passes=40 :: label-content-name-mismatch(serious,1) region(moderate,1)
+AXE objectives /academies/objectives status=200 violationRules=2 violationNodes=2 incomplete=2 passes=37 :: label-content-name-mismatch(serious,1) region(moderate,1)
+AXE remediation /academies/remediation status=200 violationRules=2 violationNodes=2 incomplete=2 passes=40 :: label-content-name-mismatch(serious,1) region(moderate,1)
+LH academy-hub /academies perf=74 a11y=100 bp=96 seo=100 LCP=1.2 s TBT=1,540 ms CLS=0 bytes=Total size was 553 KiB failed=13
+LH lesson /academies/FF1-M1-L01 perf=70 a11y=100 bp=96 seo=100 LCP=1.2 s TBT=2,950 ms CLS=0.057 bytes=Total size was 583 KiB failed=14
+LH practice /practice/ff1 perf=78 a11y=98 bp=96 seo=100 LCP=1.2 s TBT=1,020 ms CLS=0 bytes=Total size was 600 KiB failed=15
+LH flashcards /flashcards perf=59 a11y=100 bp=96 seo=100 LCP=5.0 s TBT=1,130 ms CLS=0 bytes=Total size was 577 KiB failed=14
+LH search /academies/search perf=75 a11y=100 bp=96 seo=100 LCP=1.1 s TBT=1,330 ms CLS=0 bytes=Total size was 1,261 KiB failed=13
+LH passport /academies/passport perf=70 a11y=100 bp=96 seo=100 LCP=1.4 s TBT=3,150 ms CLS=0 bytes=Total size was 643 KiB failed=14
+LH objectives /academies/objectives perf=81 a11y=100 bp=96 seo=100 LCP=1.3 s TBT=800 ms CLS=0 bytes=Total size was 564 KiB failed=13
+LH remediation /academies/remediation perf=75 a11y=100 bp=96 seo=100 LCP=1.7 s TBT=1,180 ms CLS=0 bytes=Total size was 683 KiB failed=14
+DONE

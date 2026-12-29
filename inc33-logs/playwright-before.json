@@ -1,0 +1,792 @@
+{
+  "label": "before",
+  "totalPageErrors": 67,
+  "results": [
+    {
+      "viewport": "phone390",
+      "face": "breathing",
+      "path": "/profession/wellbeing/guided-breathing",
+      "status": 200,
+      "bodySha": "27b8be20e8d5e588669628a5a360dd485ac7f115139f0978a52e1e795fa34f6c",
+      "bodyLen": 3604,
+      "valsSha": "b8d31e852725afb1e26d53bab6095b2bff1749c9275be13ed1c05a56ed31ec09",
+      "pageErrorCount": 0,
+      "pageErrors": [],
+      "consoleErrorCount": 5
+    },
+    {
+      "viewport": "phone390",
+      "face": "shift-recovery",
+      "path": "/profession/wellbeing/shift-recovery",
+      "status": 200,
+      "bodySha": "46c4f14806d469e79f771ba8237e8bbb7f0fc2c79c74add43302e1653cb74eea",
+      "bodyLen": 4810,
+      "valsSha": "77126078aa6461a27f2ac64c2da1786c7ff4cba560dc17a5369c84cf44eaba35",
+      "pageErrorCount": 0,
+      "pageErrors": [],
+      "consoleErrorCount": 5
+    },
+    {
+      "viewport": "phone390",
+      "face": "sleep-routine",
+      "path": "/profession/wellbeing/sleep-routine",
+      "status": 200,
+      "bodySha": "b09c149f81cfc6de687533c7c708d85eb4874ea74cbb607dbd95dec9e954e5eb",
+      "bodyLen": 4652,
+      "valsSha": "aed9c9b51e2b5ca0e32ff9bdde05e84cbdfb794cd73e41e0faaff2e74f46ac86",
+      "pageErrorCount": 0,
+      "pageErrors": [],
+      "consoleErrorCount": 6
+    },
+    {
+      "viewport": "phone390",
+      "face": "stress-reflection",
+      "path": "/profession/wellbeing/stress-reflection",
+      "status": 200,
+      "bodySha": "4f71f6cf7910e3709d69917a34542998a56180b6ab0eb68f0d3f6d06432c1385",
+      "bodyLen": 4756,
+      "valsSha": "d44ff364879c396a50710d515ca62b99345c56b72260190545c8d6018d70fab5",
+      "pageErrorCount": 0,
+      "pageErrors": [],
+      "consoleErrorCount": 6
+    },
+    {
+      "viewport": "phone390",
+      "face": "support-plan",
+      "path": "/profession/wellbeing/support-plan",
+      "status": 200,
+      "bodySha": "243f2ce683e1825f469dce6d749ef003f47f7c8e8616ccceff0c5fbc3366b36d",
+      "bodyLen": 4239,
+      "valsSha": "c33e73280b35cdc09791e97f55c9a08d7cd41d0be2a6360c3cf6ab6133aa070c",
+      "pageErrorCount": 0,
+      "pageErrors": [],
+      "consoleErrorCount": 5
+    },
+    {
+      "viewport": "phone390",
+      "face": "tab-map-ok",
+      "path": "/cert/fi1/tab-map?l=1",
+      "status": 200,
+      "bodySha": "a69d6d16dd422f0e42190aae2e247fbb96a345e4359cfc437eb0646c0bd4c284",
+      "bodyLen": 7568,
+      "valsSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pageErrorCount": 0,
+      "pageErrors": [],
+      "consoleErrorCount": 7
+    },
+    {
+      "viewport": "phone390",
+      "face": "tab-map-idle",
+      "path": "/cert/fi1/tab-map",
+      "status": 200,
+      "bodySha": "e16fe2dea5cbf6887c6621e63aaa587ed9e02cf0fb0e953edd7eeb179830119f",
+      "bodyLen": 7307,
+      "valsSha": "c514d9110fc7839e59573854b6af6c9983eae071926f57dd837c4f8c0ce4c2a3",
+      "pageErrorCount": 0,
+      "pageErrors": [],
+      "consoleErrorCount": 7
+    },
+    {
+      "viewport": "phone390",
+      "face": "kids-certificate",
+      "path": "/start-here/kids-corner/certificate",
+      "status": 404,
+      "bodySha": "97be20236c62833dba1727aff81f90707e801cbb5ffc48245e695775b8877e0c",
+      "bodyLen": 660,
+      "valsSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pageErrorCount": 4,
+      "pageErrors": [
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        }
+      ],
+      "consoleErrorCount": 6
+    },
+    {
+      "viewport": "phone390",
+      "face": "kids-passport",
+      "path": "/start-here/kids-corner/passport",
+      "status": 404,
+      "bodySha": "97be20236c62833dba1727aff81f90707e801cbb5ffc48245e695775b8877e0c",
+      "bodyLen": 660,
+      "valsSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pageErrorCount": 4,
+      "pageErrors": [
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        }
+      ],
+      "consoleErrorCount": 6
+    },
+    {
+      "viewport": "phone390",
+      "face": "kids-spot-hazard",
+      "path": "/start-here/kids-corner/games/spot-the-fire-hazard",
+      "status": 404,
+      "bodySha": "97be20236c62833dba1727aff81f90707e801cbb5ffc48245e695775b8877e0c",
+      "bodyLen": 660,
+      "valsSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pageErrorCount": 4,
+      "pageErrors": [
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        }
+      ],
+      "consoleErrorCount": 6
+    },
+    {
+      "viewport": "phone390",
+      "face": "kids-station-tour",
+      "path": "/start-here/kids-corner/station-tour",
+      "status": 404,
+      "bodySha": "97be20236c62833dba1727aff81f90707e801cbb5ffc48245e695775b8877e0c",
+      "bodyLen": 660,
+      "valsSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pageErrorCount": 4,
+      "pageErrors": [
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        }
+      ],
+      "consoleErrorCount": 6
+    },
+    {
+      "viewport": "phone390",
+      "face": "kids-escape-plan",
+      "path": "/start-here/kids-corner/escape-plan",
+      "status": 404,
+      "bodySha": "97be20236c62833dba1727aff81f90707e801cbb5ffc48245e695775b8877e0c",
+      "bodyLen": 660,
+      "valsSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pageErrorCount": 4,
+      "pageErrors": [
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        }
+      ],
+      "consoleErrorCount": 6
+    },
+    {
+      "viewport": "phone390",
+      "face": "kids-escape-game",
+      "path": "/start-here/kids-corner/games/escape-plan-challenge",
+      "status": 404,
+      "bodySha": "97be20236c62833dba1727aff81f90707e801cbb5ffc48245e695775b8877e0c",
+      "bodyLen": 660,
+      "valsSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pageErrorCount": 4,
+      "pageErrors": [
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        }
+      ],
+      "consoleErrorCount": 7
+    },
+    {
+      "viewport": "phone390",
+      "face": "kids-lesson-1",
+      "path": "/start-here/kids-corner/lessons/lesson-1",
+      "status": 404,
+      "bodySha": "97be20236c62833dba1727aff81f90707e801cbb5ffc48245e695775b8877e0c",
+      "bodyLen": 660,
+      "valsSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pageErrorCount": 4,
+      "pageErrors": [
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        }
+      ],
+      "consoleErrorCount": 6
+    },
+    {
+      "viewport": "phone390",
+      "face": "kids-coloring",
+      "path": "/start-here/kids-corner/coloring/fire-engine/color",
+      "status": 404,
+      "bodySha": "97be20236c62833dba1727aff81f90707e801cbb5ffc48245e695775b8877e0c",
+      "bodyLen": 660,
+      "valsSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pageErrorCount": 4,
+      "pageErrors": [
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        }
+      ],
+      "consoleErrorCount": 6
+    },
+    {
+      "viewport": "phone390",
+      "face": "photo-id",
+      "path": "/cert/hazmat-awareness/photo-id",
+      "status": 200,
+      "bodySha": "f6cd7cbdf2ee6e37fa9046b6b6dd997d6457981e2a7ab366dc412cb5fee18318",
+      "bodyLen": 1470,
+      "valsSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pageErrorCount": 0,
+      "pageErrors": [],
+      "consoleErrorCount": 6
+    },
+    {
+      "viewport": "phone390",
+      "face": "study-plan",
+      "path": "/practice/fi1/study-plan",
+      "status": 200,
+      "bodySha": "d6aa0d8edba6ed17e9d54f80b2b02c93bccb842393f8ffb2d95691f23a5adaa8",
+      "bodyLen": 1429,
+      "valsSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pageErrorCount": 1,
+      "pageErrors": [
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at ih (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:97591)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139396)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)\n    at sX (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159638)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:158923"
+        }
+      ],
+      "consoleErrorCount": 6
+    },
+    {
+      "viewport": "phone390",
+      "face": "exam-system",
+      "path": "/practice/fi1/system",
+      "status": 200,
+      "bodySha": "8b02262125f553bdd80dd907a3be843476285dd3ad8e5b75e4ac20bcbceaeb33",
+      "bodyLen": 1600,
+      "valsSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pageErrorCount": 1,
+      "pageErrors": [
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at ih (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:97591)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139396)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)\n    at sX (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159638)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:158923"
+        }
+      ],
+      "consoleErrorCount": 6
+    },
+    {
+      "viewport": "desktop1280",
+      "face": "breathing",
+      "path": "/profession/wellbeing/guided-breathing",
+      "status": 200,
+      "bodySha": "98298d0981d77f88302765354b0669554655b08c812ab927e3631607deeb2ee1",
+      "bodyLen": 3645,
+      "valsSha": "b8d31e852725afb1e26d53bab6095b2bff1749c9275be13ed1c05a56ed31ec09",
+      "pageErrorCount": 0,
+      "pageErrors": [],
+      "consoleErrorCount": 5
+    },
+    {
+      "viewport": "desktop1280",
+      "face": "shift-recovery",
+      "path": "/profession/wellbeing/shift-recovery",
+      "status": 200,
+      "bodySha": "324436dcce5e6b6fa76cc1d8de4e8aca184acec5e54b9f5a88f471458721f5fa",
+      "bodyLen": 4851,
+      "valsSha": "77126078aa6461a27f2ac64c2da1786c7ff4cba560dc17a5369c84cf44eaba35",
+      "pageErrorCount": 0,
+      "pageErrors": [],
+      "consoleErrorCount": 5
+    },
+    {
+      "viewport": "desktop1280",
+      "face": "sleep-routine",
+      "path": "/profession/wellbeing/sleep-routine",
+      "status": 200,
+      "bodySha": "4c02bc83835f725ed8634dda7cb96049ca24d67c77cfba1326db8b38c59bdcac",
+      "bodyLen": 4693,
+      "valsSha": "aed9c9b51e2b5ca0e32ff9bdde05e84cbdfb794cd73e41e0faaff2e74f46ac86",
+      "pageErrorCount": 0,
+      "pageErrors": [],
+      "consoleErrorCount": 5
+    },
+    {
+      "viewport": "desktop1280",
+      "face": "stress-reflection",
+      "path": "/profession/wellbeing/stress-reflection",
+      "status": 200,
+      "bodySha": "b3379c9d5a338fdc15db57da8d217ab71bd0c37c2ca99a9e851a5a205bc92859",
+      "bodyLen": 4797,
+      "valsSha": "d44ff364879c396a50710d515ca62b99345c56b72260190545c8d6018d70fab5",
+      "pageErrorCount": 0,
+      "pageErrors": [],
+      "consoleErrorCount": 5
+    },
+    {
+      "viewport": "desktop1280",
+      "face": "support-plan",
+      "path": "/profession/wellbeing/support-plan",
+      "status": 200,
+      "bodySha": "6d8243032192f323e9d4573121d3ac645010c43160dbdc90c29121f13ad6ce6e",
+      "bodyLen": 4280,
+      "valsSha": "c33e73280b35cdc09791e97f55c9a08d7cd41d0be2a6360c3cf6ab6133aa070c",
+      "pageErrorCount": 0,
+      "pageErrors": [],
+      "consoleErrorCount": 6
+    },
+    {
+      "viewport": "desktop1280",
+      "face": "tab-map-ok",
+      "path": "/cert/fi1/tab-map?l=1",
+      "status": 200,
+      "bodySha": "6c96e4061326cab2d0a48d001864bda9a5d39357a5827392c4e1859536350259",
+      "bodyLen": 7627,
+      "valsSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pageErrorCount": 0,
+      "pageErrors": [],
+      "consoleErrorCount": 7
+    },
+    {
+      "viewport": "desktop1280",
+      "face": "tab-map-idle",
+      "path": "/cert/fi1/tab-map",
+      "status": 200,
+      "bodySha": "9dc68390caed8472b66d9eb63e96054a5e9fe0040bca68327894cb16aa4095bc",
+      "bodyLen": 7366,
+      "valsSha": "c514d9110fc7839e59573854b6af6c9983eae071926f57dd837c4f8c0ce4c2a3",
+      "pageErrorCount": 0,
+      "pageErrors": [],
+      "consoleErrorCount": 6
+    },
+    {
+      "viewport": "desktop1280",
+      "face": "kids-certificate",
+      "path": "/start-here/kids-corner/certificate",
+      "status": 404,
+      "bodySha": "06f19b9b48f6388191ad3cab71715bcb72b08f6569706a86666bd353c312bad9",
+      "bodyLen": 701,
+      "valsSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pageErrorCount": 4,
+      "pageErrors": [
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        }
+      ],
+      "consoleErrorCount": 6
+    },
+    {
+      "viewport": "desktop1280",
+      "face": "kids-passport",
+      "path": "/start-here/kids-corner/passport",
+      "status": 404,
+      "bodySha": "06f19b9b48f6388191ad3cab71715bcb72b08f6569706a86666bd353c312bad9",
+      "bodyLen": 701,
+      "valsSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pageErrorCount": 4,
+      "pageErrors": [
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        }
+      ],
+      "consoleErrorCount": 6
+    },
+    {
+      "viewport": "desktop1280",
+      "face": "kids-spot-hazard",
+      "path": "/start-here/kids-corner/games/spot-the-fire-hazard",
+      "status": 404,
+      "bodySha": "06f19b9b48f6388191ad3cab71715bcb72b08f6569706a86666bd353c312bad9",
+      "bodyLen": 701,
+      "valsSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pageErrorCount": 4,
+      "pageErrors": [
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        }
+      ],
+      "consoleErrorCount": 7
+    },
+    {
+      "viewport": "desktop1280",
+      "face": "kids-station-tour",
+      "path": "/start-here/kids-corner/station-tour",
+      "status": 404,
+      "bodySha": "06f19b9b48f6388191ad3cab71715bcb72b08f6569706a86666bd353c312bad9",
+      "bodyLen": 701,
+      "valsSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pageErrorCount": 4,
+      "pageErrors": [
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        }
+      ],
+      "consoleErrorCount": 7
+    },
+    {
+      "viewport": "desktop1280",
+      "face": "kids-escape-plan",
+      "path": "/start-here/kids-corner/escape-plan",
+      "status": 404,
+      "bodySha": "06f19b9b48f6388191ad3cab71715bcb72b08f6569706a86666bd353c312bad9",
+      "bodyLen": 701,
+      "valsSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pageErrorCount": 4,
+      "pageErrors": [
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        }
+      ],
+      "consoleErrorCount": 6
+    },
+    {
+      "viewport": "desktop1280",
+      "face": "kids-escape-game",
+      "path": "/start-here/kids-corner/games/escape-plan-challenge",
+      "status": 404,
+      "bodySha": "06f19b9b48f6388191ad3cab71715bcb72b08f6569706a86666bd353c312bad9",
+      "bodyLen": 701,
+      "valsSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pageErrorCount": 4,
+      "pageErrors": [
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        }
+      ],
+      "consoleErrorCount": 6
+    },
+    {
+      "viewport": "desktop1280",
+      "face": "kids-lesson-1",
+      "path": "/start-here/kids-corner/lessons/lesson-1",
+      "status": 404,
+      "bodySha": "06f19b9b48f6388191ad3cab71715bcb72b08f6569706a86666bd353c312bad9",
+      "bodyLen": 701,
+      "valsSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pageErrorCount": 4,
+      "pageErrors": [
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        }
+      ],
+      "consoleErrorCount": 7
+    },
+    {
+      "viewport": "desktop1280",
+      "face": "kids-coloring",
+      "path": "/start-here/kids-corner/coloring/fire-engine/color",
+      "status": 404,
+      "bodySha": "06f19b9b48f6388191ad3cab71715bcb72b08f6569706a86666bd353c312bad9",
+      "bodyLen": 701,
+      "valsSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pageErrorCount": 4,
+      "pageErrors": [
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        },
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at r4 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:47759)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:145297\n    at sx (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:148206)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139457)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)"
+        }
+      ],
+      "consoleErrorCount": 6
+    },
+    {
+      "viewport": "desktop1280",
+      "face": "photo-id",
+      "path": "/cert/hazmat-awareness/photo-id",
+      "status": 200,
+      "bodySha": "08f265d7a40c88a94a9b9fba6737d165390401a860bc7ddce27f26831536b4bf",
+      "bodyLen": 1529,
+      "valsSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pageErrorCount": 0,
+      "pageErrors": [],
+      "consoleErrorCount": 8
+    },
+    {
+      "viewport": "desktop1280",
+      "face": "study-plan",
+      "path": "/practice/fi1/study-plan",
+      "status": 200,
+      "bodySha": "10f9a4bc33bc19442380314924d4ba089857a4917ecb815018167191992b7358",
+      "bodyLen": 1488,
+      "valsSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pageErrorCount": 1,
+      "pageErrors": [
+        {
+          "kind": "pageerror",
+          "text": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "stack": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at r1 (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:46391)\n    at ih (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:97591)\n    at sw (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139396)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139241\n    at sb (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:139249)\n    at su (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:134418)\n    at sZ (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:161080)\n    at sK (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159294)\n    at sX (http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:159638)\n    at http://127.0.0.1:3143/_next/static/chunks/2-l2u3u_d9wz_.js:31:158923"
+        }
+      ],
+      "consoleErrorCount": 9
+    },
+    {
+      "viewport": "desktop1280",
+      "face": "exam-system",
+      "path": "/practice/fi1/system",
+      "status": 200,
+      "bodySha": "1858a235229414e19dc0c4f789f096587f5abaedbf7aef7c75038d8d4d6b66f8",
+      "bodyLen": 1659,
+      "valsSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pageErrorCount": 0,
+      "pageErrors": [],
+      "consoleErrorCount": 8
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+webapp/node_modules/
+webapp/.next/
+webapp/out/
+*.zip
+webapp/public/flow-media/*.mp4
+__pycache__/

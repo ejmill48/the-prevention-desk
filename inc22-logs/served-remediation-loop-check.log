@@ -1,0 +1,14 @@
+== Served remediation-loop check ==
+  ✓ gate-on signed-out /academies/remediation 401 (got 401)
+  ✓ gate-on /academies/remediation zero origpool strings
+  ✓ gate-on signed-out /profile/miss-journal 401 (got 401)
+  ✓ gate-on /profile/miss-journal zero origpool strings
+  ✓ gate-off /academies/remediation 200 (got 200)
+  ✓ gate-off remediation carries holds
+  ✓ gate-off remediation carries loop wording
+  ✓ gate-off remediation zero origpool strings
+  ✓ gate-off /profile/miss-journal 200 (got 200)
+  ✓ gate-off journal carries holds
+  ✓ gate-off journal zero origpool strings
+probe servers stopped (process groups terminated)
+== Served loop check: ALL PASSED ==

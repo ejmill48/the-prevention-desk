@@ -1,0 +1,114 @@
+{
+  "document_id": "TPD-FI1-INTEGRATED-JOURNEY-BUNDLE-20261219",
+  "academy_track": "FIRE_INSPECTOR_I",
+  "certification_lane": "ICC Exam 66 / 2021 IFC & 2021 IBC (STRICTLY SEPARATE from NFPA 1030 CFI)",
+  "status": "EDUCATIONAL_INPUTS_READY_NOT_RUNTIME_INTEGRATED",
+  "scoredSimulationEligible": false,
+  "standing_holds": [
+    "PENDING SME \u2014 NOT GRANTED",
+    "ICC != NFPA != NREMT",
+    "CLOSURE_ACTIVE / RC1 HOLD"
+  ],
+  "canonical_lessons_16": [
+    {
+      "id": "FI1-M1-L01",
+      "drive_id": "1xHl8DFpzNRVmycbmLkZiEl17GXKVopnA_kWwPhdKjXc",
+      "status": "COMPLETE_DRAFT"
+    },
+    {
+      "id": "FI1-M1-L02",
+      "drive_id": "1LkI6WGNtNUMZ-3J4lLVrg2BGssQU2Ix0FU9rCcyIwo4",
+      "status": "COMPLETE_DRAFT"
+    },
+    {
+      "id": "FI1-M1-L03",
+      "drive_id": "1WDq2Hrx5a15b4Tq8Xl2_gYHYjdg2HNcH3QSaXnsF2ZI",
+      "status": "COMPLETE_DRAFT"
+    },
+    {
+      "id": "FI1-M1-L04",
+      "drive_id": "1NdbV0QpEzJtd3Uue9M3d3x79Tk9XwdjPQYt5GMw5EEg",
+      "status": "COMPLETE_DRAFT"
+    },
+    {
+      "id": "FI1-M2-L01",
+      "drive_id": "1KCVbWcQKazCvojyjtE3ymkqzKem9pyyby0LwdJCe8ig",
+      "status": "COMPLETE_DRAFT"
+    },
+    {
+      "id": "FI1-M2-L02",
+      "drive_id": "16Rp3fnTK57508l_y2T7JEtzc6C8IQHhsnRcpw0axwpI",
+      "status": "COMPLETE_DRAFT"
+    },
+    {
+      "id": "FI1-M2-L03",
+      "drive_id": "15Nnp5HDnDXfo1Oa-wnZK0FynGEv5jgfKqD4je1ok0hk",
+      "status": "COMPLETE_DRAFT"
+    },
+    {
+      "id": "FI1-M2-L04",
+      "drive_id": "1lwTmwnto7APED2Vi1PJ-TLWmKUOlqLHsObHatxtdF4A",
+      "status": "COMPLETE_DRAFT"
+    },
+    {
+      "id": "FI1-M3-L01",
+      "drive_id": "1d1slWznVZwDxOhFcGt3sikDtDLLJzSyIU1bc3BAiyNM",
+      "status": "COMPLETE_DRAFT"
+    },
+    {
+      "id": "FI1-M3-L02",
+      "drive_id": "1cmyWwDdW0WYr3GeVXlx66mcZnjUSBlMvWpC6G7DLsyw",
+      "status": "COMPLETE_DRAFT"
+    },
+    {
+      "id": "FI1-M3-L03",
+      "drive_id": "1GGt1hfV_issNWijnF678ul3EAHMpZETx-Wz4QS7oIhQ",
+      "status": "COMPLETE_DRAFT"
+    },
+    {
+      "id": "FI1-M3-L04",
+      "drive_id": "1-l_z2lpi3hf1g29Rq-dKw8t2KGhYnss5nRL1PmYKbVQ",
+      "status": "COMPLETE_DRAFT"
+    },
+    {
+      "id": "FI1-M4-L01",
+      "drive_id": "1K659-bOV97AOTrdrh4R7kBHj3I5WTs7v75_jKyI9Gp0",
+      "status": "COMPLETE_DRAFT"
+    },
+    {
+      "id": "FI1-M4-L02",
+      "drive_id": "1dZ-qLJcIMjSUZ8kHhkJtvTisN48ZsuOa8SJoxc6OAG8",
+      "status": "COMPLETE_DRAFT"
+    },
+    {
+      "id": "FI1-M4-L03",
+      "drive_id": "1d7Kqh_-AMlu0zEGnNqZoJ1kMdRYtP2cSUrRfH2GrlbE",
+      "status": "COMPLETE_DRAFT"
+    },
+    {
+      "id": "FI1-M4-L04",
+      "drive_id": "18U8AL8rpbE2EaY2jRh3_Cqza9bECF5ewjjTRvjuAe3g",
+      "status": "COMPLETE_DRAFT"
+    }
+  ],
+  "supporting_assets": {
+    "AdvExp19_pilot_walkthrough": "1vzwCkyMUt7r7hIE-GoXzSEdDQDuDUGkdIY8mgujr9Kk",
+    "fi1_question_bank_g2_json": "1mqvLI9wf2h7hLOm8orrp87Jxe7xfyJOwCwdNAIuCM3Y",
+    "fi1_expansion_s28_json": "1Mrpd9fhvJpz1KW4bfJIYT2M255uAilGNSZ_w0GdsJG8",
+    "fi1_field_inspection_simulator_html": "15iPaBSpiKPDGojYBMJTJ5stdJAlKSs9CNVBxXQ7Jsf4",
+    "fi1_egress_interactive_lab_html": "1jh5PlRNXg_dfCELM3pjacfjg_KcVJKuoY9DPZbSnlks",
+    "FI1_FI2_Fire_Inspection_Comprehensive_md": "1WDmiBtma-4mIDQyukBj8VnMLE6PJquTnzMAa-y5IuF0",
+    "TPD_Fire_Prevention_Manuals_FI1_FI2_CFI_V1": "15GxNEFvpgxVwyRy-2m9Tf9gVevxdgYaUIPmjU5UlKzY",
+    "AdvExp08_LAB_FI1_01": "Mercantile Egress & Extinguisher Field Audit (FI1-M2-L01, ICC 66) \u2014 spec only, not runtime",
+    "NFPA_CFI_separate_lane": "1RdWoIryDyK0n-bNrFxjtAombU_SM_9VqKddAhUVF970 (DO NOT merge into ICC 66 FI-I)"
+  },
+  "required_serial_acceptance_test_script": [
+    "1. Start Fire Inspector I joined build flow on existing Increment 04 / Expo integrated target (NO separate demo).",
+    "2. Complete a partial mercantile walkthrough / inspection attempt while OFFLINE (capture Side A/B/C/D findings + occupant load calc + 18 in sprinkler clearance + 30x36x78 electrical clearance + 75 ft Class A travel + >=5 ft dumpster setback).",
+    "3. Force-terminate app process while offline; relaunch and verify durable local state resumption with zero lost fields.",
+    "4. Restore connectivity and trigger a DUPLICATED sync attempt (verifying operation-specific ack, stable retry ID, account isolation, and Batch 07 concurrent-sync regression guard so attempt B is NOT dropped when attempt A acks).",
+    "5. Record instructor observation & feedback against AdvExp08 LAB-FI1-01 rubric criteria (Pass / Needs Coaching).",
+    "6. Verify exactly 4 SEPARATE Career Passport record types are written (e.g., Lesson Completion, Practical Exercise Attempt, Instructor Observation, Reinspection/Documentation).",
+    "7. Fail one specific LAB-FI1-01 rubric criterion and verify EXACTLY 1 targeted Miss Journal follow-up entry is generated and tied to that failed criterion ID (no duplicates, no generic catch-all)."
+  ]
+}

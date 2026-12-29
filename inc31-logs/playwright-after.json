@@ -1,0 +1,121 @@
+{
+  "label": "after",
+  "results": [
+    {
+      "face": "breathing",
+      "name": "200 + Ready + Start",
+      "pass": true,
+      "evidence": "HTTP 200 sha=5410eaf395c5"
+    },
+    {
+      "face": "breathing",
+      "name": "Start -> Breathe in + Pause",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "face": "breathing",
+      "name": "Pause -> Keep going",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "face": "breathing",
+      "name": "choosePattern -> Ready + Start + 4 · 6",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "face": "lab-ladder",
+      "name": "face identity captured (entitlement-gated signed-out)",
+      "pass": true,
+      "evidence": "HTTP 200 sha=799a4b5a377d"
+    },
+    {
+      "face": "lab-ladder",
+      "name": "runs gated signed-out (no start button, as before)",
+      "pass": true,
+      "evidence": "gated"
+    },
+    {
+      "face": "field-mode-wa",
+      "name": "face identity captured (grant-gated signed-out)",
+      "pass": true,
+      "evidence": "HTTP 404 sha=10f9a4bc33bc Skip to main content Dev mode — accounts & payments are local simulations. They activate at launch. CERTIFICATIONS Back "
+    },
+    {
+      "face": "get-hired",
+      "name": "signed-out face renders",
+      "pass": true,
+      "evidence": "HTTP 200 sha=db8553c62d62 Skip to main content Dev mode — accounts & payments are local simulations. They activate at launch. CERTIFICATIONS Back "
+    },
+    {
+      "face": "inbox",
+      "name": "signed-out face renders",
+      "pass": true,
+      "evidence": "HTTP 200 sha=e38a193ca4e4 Skip to main content Dev mode — accounts & payments are local simulations. They activate at launch. CERTIFICATIONS Back "
+    },
+    {
+      "face": "profile",
+      "name": "signed-out face renders",
+      "pass": true,
+      "evidence": "HTTP 200 sha=f124375fb662 Skip to main content Dev mode — accounts & payments are local simulations. They activate at launch. CERTIFICATIONS Back "
+    },
+    {
+      "face": "console",
+      "name": "no page errors (resource 4xx excluded by type)",
+      "pass": true,
+      "evidence": "Failed to load resource: the server responded with a status of 404 (Not Found) | Failed to load resource: the server responded with a status of 404 (Not Found) | Refused to execute script from 'http://127.0.0.1:3141/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, "
+    }
+  ],
+  "consoleErrs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://127.0.0.1:3141/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://127.0.0.1:3141/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://127.0.0.1:3141/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://127.0.0.1:3141/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://127.0.0.1:3141/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://127.0.0.1:3141/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://127.0.0.1:3141/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://127.0.0.1:3141/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://127.0.0.1:3141/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://127.0.0.1:3141/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://127.0.0.1:3141/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://127.0.0.1:3141/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

@@ -1,0 +1,3570 @@
+{
+ "trackId": "ff2",
+ "label": "Firefighter II",
+ "standardsFamily": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024)",
+ "sequencePosition": 5,
+ "outsideRuledSequence": false,
+ "registry": "the-prevention-desk/shared-curriculum",
+ "registryVersion": "2026-12-19.3",
+ "source": "recovery-2026-12-19 (provisionally accepted production baseline, Dec 19 2026; pending Slappy2 verification; SME approval NOT GRANTED)",
+ "access": "DEV_ONLY_UNVERIFIED",
+ "totals": {
+  "checks": 10,
+  "flashcards": 65,
+  "questions": 70,
+  "scenarios": 17
+ },
+ "provenance": [
+  {
+   "recoveredPath": "recovered/ff2/original/flashcards_50.json",
+   "sha256": "d8627722cad2dbe87132e584dc7c361de3dc84f4ccb11f72bb3b3d01dddcd779",
+   "kind": "flashcards",
+   "namespace": "orig",
+   "itemsBound": 50
+  },
+  {
+   "recoveredPath": "recovered/ff2/original/interactive_checks.json",
+   "sha256": "db43ea485f4952744f31151b9f646c4ca09d6682c077bac974e71a5cc92e9f7a",
+   "kind": "interactive_checks",
+   "namespace": "orig",
+   "itemsBound": 5
+  },
+  {
+   "recoveredPath": "recovered/ff2/original/quiz_bank_50.json",
+   "sha256": "4743d99318205c4af48d7f367238cbac58b613ec1059bfeeaed1bdd1a99578ad",
+   "kind": "quiz_bank",
+   "namespace": "orig",
+   "itemsBound": 50
+  },
+  {
+   "recoveredPath": "recovered/ff2/original/scenarios_10.json",
+   "sha256": "158125304bbadda926790d18f5661b5d5852ced5707509b9f8962e3883241a73",
+   "kind": "scenarios",
+   "namespace": "orig",
+   "itemsBound": 10
+  },
+  {
+   "recoveredPath": "recovered/ff2/session11-unified/04_ff2.json",
+   "sha256": "c5fe2666dcac2152f751320396819ae696637c25024ed4f6f64b18ae35e7c928",
+   "kind": "unified_track",
+   "namespace": "s11a",
+   "itemsBound": 44
+  },
+  {
+   "recoveredPath": "recovered/supplementary/ff2/realistic_tactical_scenarios_s1x.json",
+   "sha256": "e6880b2a51cf7689c5c8c95c82cceca39370d5a6f145a7bd25c346fd4e5fe34d",
+   "kind": "realistic_scenarios",
+   "namespace": "supp",
+   "itemsBound": 3
+  }
+ ],
+ "items": {
+  "questions": [
+   {
+    "registryId": "orig:FF2-Q01",
+    "sourceId": "FF2-Q01",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q01",
+     "question": "Which IFSTA Essentials 8th Edition chapter contains NIMS-ICS 200 incident command information?",
+     "options": {
+      "A": "FF-II Chapter 1 — Incident Scene Operations",
+      "B": "FF-II Chapter 5",
+      "C": "FF-II Chapter 7",
+      "D": "FF-I Chapter 1"
+     },
+     "correct_answer": "A",
+     "rationale": "IFSTA 8th Ed. places NIMS-ICS 200 material directly in FF-II Chapter 1. (IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.1.2) — PRIMARY-READ).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.1.2)",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q02",
+    "sourceId": "FF2-Q02",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q02",
+     "question": "Which underlying standard contains the Firefighter II JPRs correlated to IFSTA 8th Edition?",
+     "options": {
+      "A": "NFPA 1010 (2024), Chapter 7",
+      "B": "NFPA 1010 (2024), Chapter 6",
+      "C": "NFPA 1010 (2024), Chapter 5",
+      "D": "ICC IBC Chapter 9"
+     },
+     "correct_answer": "A",
+     "rationale": "Firefighter II JPRs moved from NFPA 1001 Ch. 5 to NFPA 1010 (2024) Ch. 7. (IFSTA 8th Ed. FF-II / App. A (JPR: NFPA 1010, 2024 Ch. 7) — PRIMARY-READ).",
+     "citation": "IFSTA 8th Ed. FF-II / App. A (JPR: NFPA 1010, 2024 Ch. 7)",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q03",
+    "sourceId": "FF2-Q03",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q03",
+     "question": "What new standalone JPR was added to Firefighter II in NFPA 1010 (2024)?",
+     "options": {
+      "A": "7.3.3 — Thermal Imaging",
+      "B": "6.1.1 — Uniform Inspection",
+      "C": "4.2.2 — Telephone Calls",
+      "D": "8.1.1 — Arson Warrants"
+     },
+     "correct_answer": "A",
+     "rationale": "Thermal Imaging (JPR 7.3.3) was added at the Firefighter II level in 2024. (IFSTA 8th Ed. FF-II Ch. 2 (JPR: NFPA 1010, 2024 §7.3.3) — PRIMARY-READ).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 2 (JPR: NFPA 1010, 2024 §7.3.3)",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q04",
+    "sourceId": "FF2-Q04",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q04",
+     "question": "When naming incident command on arrival, which identifier is clearest on the radio?",
+     "options": {
+      "A": "A geographic/location name (e.g., 'Oak Street Command')",
+      "B": "Your personal badge number",
+      "C": "The color of the sky",
+      "D": "Your apparatus mileage"
+     },
+     "correct_answer": "A",
+     "rationale": "Geographic command names stay constant even after command transfers. (IFSTA 8th Ed. FF-II Ch. 1 — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 1",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q05",
+    "sourceId": "FF2-Q05",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q05",
+     "question": "Which incident mode emphasizes exterior master streams and exposure protection due to extreme collapse risk?",
+     "options": {
+      "A": "Offensive mode",
+      "B": "Defensive mode",
+      "C": "Investigative mode",
+      "D": "Standby mode"
+     },
+     "correct_answer": "B",
+     "rationale": "Defensive operations prioritize responder safety when interior rescue/attack is untenable. (IFSTA 8th Ed. FF-II Ch. 1 — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 1",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q06",
+    "sourceId": "FF2-Q06",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q06",
+     "question": "What essential element belongs in every transfer-of-command briefing?",
+     "options": {
+      "A": "Casual speculation on blame",
+      "B": "Status, unit locations, hazards, water supply, and PAR accountability",
+      "C": "Personal lunch orders",
+      "D": "Future vacation dates"
+     },
+     "correct_answer": "B",
+     "rationale": "Structured briefings keep command seamless and accountability intact. (IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.1.2) — PRIMARY-READ).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.1.2)",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q07",
+    "sourceId": "FF2-Q07",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q07",
+     "question": "What tone and content belong in a written incident report?",
+     "options": {
+      "A": "Observed facts, times, conditions, and actions taken",
+      "B": "Emotional opinions about occupants",
+      "C": "Guesses about insurance coverage",
+      "D": "Unverified rumors"
+     },
+     "correct_answer": "A",
+     "rationale": "Incident reports are legal public records and must remain factual and objective. (IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.2.1) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.2.1)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q08",
+    "sourceId": "FF2-Q08",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q08",
+     "question": "When coordinating an interior attack, what must be confirmed before committing interior teams to IDLH?",
+     "options": {
+      "A": "Freshly waxed apparatus",
+      "B": "Continuous water supply and two-in/two-out RIT readiness",
+      "C": "Painted hose couplings",
+      "D": "Unlocked office cabinets"
+     },
+     "correct_answer": "B",
+     "rationale": "Water supply and rapid rescue support safeguard interior attack teams. (IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.2.2) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 1 (JPR: NFPA 1010, 2024 §7.2.2)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q09",
+    "sourceId": "FF2-Q09",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q09",
+     "question": "What happens to unprotected steel beams when heated toward 1,000°F–1,100°F?",
+     "options": {
+      "A": "They gain double strength",
+      "B": "They expand longitudinally and soften/lose strength rapidly",
+      "C": "They turn into concrete",
+      "D": "They char slowly"
+     },
+     "correct_answer": "B",
+     "rationale": "Thermal expansion pushes masonry walls outward and steel rapidly loses load capacity. (IFSTA 8th Ed. FF-II Ch. 2 (JPR: NFPA 1010, 2024 §7.3.2) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 2 (JPR: NFPA 1010, 2024 §7.3.2)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q10",
+    "sourceId": "FF2-Q10",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q10",
+     "question": "What phenomenon causes concrete surfaces to flake or pop explosively under intense fire heat?",
+     "options": {
+      "A": "Saponification",
+      "B": "Spalling",
+      "C": "Cavitation",
+      "D": "Rollover"
+     },
+     "correct_answer": "B",
+     "rationale": "Trapped moisture inside concrete turns to steam and fractures the surface layer. (IFSTA 8th Ed. FF-II Ch. 2 — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 2",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q11",
+    "sourceId": "FF2-Q11",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q11",
+     "question": "What minimum exterior collapse zone distance is recommended for an unstable 30-foot masonry wall?",
+     "options": {
+      "A": "10 feet",
+      "B": "20 feet",
+      "C": "45 feet (at least 1.5× wall height)",
+      "D": "5 feet"
+     },
+     "correct_answer": "C",
+     "rationale": "Collapse zones extend at least 1.5 times the height of the threatened wall. (IFSTA 8th Ed. FF-II Ch. 2 — UNVERIFIED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 2",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q12",
+    "sourceId": "FF2-Q12",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q12",
+     "question": "Which surfaces block Thermal Imaging Camera (TIC) infrared readings from showing objects behind them?",
+     "options": {
+      "A": "Light smoke only",
+      "B": "Glass, standing water, and dense solid walls",
+      "C": "Dry cotton curtains",
+      "D": "Open doorways"
+     },
+     "correct_answer": "B",
+     "rationale": "TICs read surface infrared energy and reflect off glass or glossy surfaces. (IFSTA 8th Ed. FF-II Ch. 2 (JPR: NFPA 1010, 2024 §7.3.3) — PRIMARY-READ).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 2 (JPR: NFPA 1010, 2024 §7.3.3)",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q13",
+    "sourceId": "FF2-Q13",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q13",
+     "question": "What does a TIC directly measure on scene?",
+     "options": {
+      "A": "Exact ambient breathable air temperature",
+      "B": "Relative surface radiant thermal energy",
+      "C": "Carbon monoxide concentration",
+      "D": "Wall structural thickness"
+     },
+     "correct_answer": "B",
+     "rationale": "TICs depict radiant surface temperature differences, not ambient air toxicity or gas levels. (IFSTA 8th Ed. FF-II Ch. 2 (JPR: NFPA 1010, 2024 §7.3.3) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 2 (JPR: NFPA 1010, 2024 §7.3.3)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q14",
+    "sourceId": "FF2-Q14",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q14",
+     "question": "Which structural warning sign strongly suggests impending collapse?",
+     "options": {
+      "A": "Clean dry brickwork",
+      "B": "Bowing exterior walls, sagging rooflines, or cracking mortar joints",
+      "C": "Normal upright chimneys",
+      "D": "Cool basement temperatures"
+     },
+     "correct_answer": "B",
+     "rationale": "Deformation and new cracking indicate overloaded or failing structural members. (IFSTA 8th Ed. FF-II Ch. 2 — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 2",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q15",
+    "sourceId": "FF2-Q15",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q15",
+     "question": "Why must laminated windshield glass be managed differently from tempered side glass during extrication?",
+     "options": {
+      "A": "It shatters into cubes immediately",
+      "B": "It resists shattering and typically requires sawing/cutting after taping",
+      "C": "It dissolves in water",
+      "D": "It ignites on contact"
+     },
+     "correct_answer": "B",
+     "rationale": "Laminated glass uses a plastic interlayer holding shards together during impact. (IFSTA 8th Ed. FF-II Ch. 3 — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 3",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q16",
+    "sourceId": "FF2-Q16",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q16",
+     "question": "When supporting a technical rescue incident without technician certification, where should Firefighter II crews operate?",
+     "options": {
+      "A": "Unassisted inside the hot hazard trench",
+      "B": "Within assigned support zones (staging, lighting, air, tool support, perimeter)",
+      "C": "Solo inside permit confined spaces",
+      "D": "Above unanchored cliff edges"
+     },
+     "correct_answer": "B",
+     "rationale": "Stay inside your trained support perimeter while specialists perform technical entry. (IFSTA 8th Ed. FF-II Ch. 3 (JPR: NFPA 1010, 2024 §7.4.2) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 3 (JPR: NFPA 1010, 2024 §7.4.2)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q17",
+    "sourceId": "FF2-Q17",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q17",
+     "question": "What does 'peek before you cut' mean during vehicle extrication?",
+     "options": {
+      "A": "Checking the rearview mirror",
+      "B": "Peeling interior plastic trim to inspect for undeployed airbag inflators/cylinders",
+      "C": "Looking under floor mats for keys",
+      "D": "Opening the fuel cap"
+     },
+     "correct_answer": "B",
+     "rationale": "Cutting pressurized SRS inflator cylinders can launch shrapnel or trigger sudden airbag deployment. (IFSTA 8th Ed. FF-II Ch. 3 (JPR: NFPA 1010, 2024 §7.4.1) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 3 (JPR: NFPA 1010, 2024 §7.4.1)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q18",
+    "sourceId": "FF2-Q18",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q18",
+     "question": "Which color insulated cabling identifies high-voltage systems in hybrid and electric vehicles?",
+     "options": {
+      "A": "Bright orange",
+      "B": "Light green",
+      "C": "Solid brown",
+      "D": "Pale gray"
+     },
+     "correct_answer": "A",
+     "rationale": "High-voltage EV/hybrid cabling is universally marked bright orange — never cut or pierce it. (IFSTA 8th Ed. FF-II Ch. 3 — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 3",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q19",
+    "sourceId": "FF2-Q19",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q19",
+     "question": "In what order are 12-volt vehicle battery cables disconnected during extrication hazard control?",
+     "options": {
+      "A": "Positive first, then negative",
+      "B": "Negative (ground) first, then positive",
+      "C": "Both simultaneously with one bolt cutter",
+      "D": "Never disconnect cables"
+     },
+     "correct_answer": "B",
+     "rationale": "Disconnecting negative first minimizes arcing risk if a wrench contacts the metal frame. (IFSTA 8th Ed. FF-II Ch. 3 — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 3",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q20",
+    "sourceId": "FF2-Q20",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q20",
+     "question": "Which critical step must precede placing rescuers inside or cutting an overturned vehicle?",
+     "options": {
+      "A": "Removing all tires first",
+      "B": "Stabilizing the vehicle with cribbing, chocks, or struts",
+      "C": "Breaking every window immediately",
+      "D": "Washing the windshield"
+     },
+     "correct_answer": "B",
+     "rationale": "Unstabilized vehicles can shift abruptly and crush rescuers or patients. (IFSTA 8th Ed. FF-II Ch. 3 (JPR: NFPA 1010, 2024 §7.4.1) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 3 (JPR: NFPA 1010, 2024 §7.4.1)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q21",
+    "sourceId": "FF2-Q21",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q21",
+     "question": "What type of foam is required for polar solvent fires such as alcohols or ethanol blends?",
+     "options": {
+      "A": "Plain water",
+      "B": "Class A wetting agent",
+      "C": "Alcohol-resistant (AR) Class B foam",
+      "D": "Dry sand only"
+     },
+     "correct_answer": "C",
+     "rationale": "Polar solvents dissolve standard foams unless an alcohol-resistant polymer barrier forms. (IFSTA 8th Ed. FF-II Ch. 4 (JPR: NFPA 1010, 2024 §7.3.1) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 4 (JPR: NFPA 1010, 2024 §7.3.1)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q22",
+    "sourceId": "FF2-Q22",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q22",
+     "question": "How does Class A foam primarily improve suppression of ordinary combustibles?",
+     "options": {
+      "A": "Freezes wood",
+      "B": "Lowers water surface tension so droplets penetrate deep into fuels",
+      "C": "Creates thick glass barriers",
+      "D": "Acts as a dry powder"
+     },
+     "correct_answer": "B",
+     "rationale": "Reduced surface tension lets water soak beneath surface char effectively. (IFSTA 8th Ed. FF-II Ch. 4 — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 4",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q23",
+    "sourceId": "FF2-Q23",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q23",
+     "question": "Which foam application method banks foam gently off a vertical tank wall or bulkhead onto a liquid fire?",
+     "options": {
+      "A": "Direct plunging",
+      "B": "Bank-down method",
+      "C": "Straight-stream agitation",
+      "D": "Fog blasting"
+     },
+     "correct_answer": "B",
+     "rationale": "Bank-down preserves the vapor-sealing foam blanket without splashing burning fuel. (IFSTA 8th Ed. FF-II Ch. 4 — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 4",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q24",
+    "sourceId": "FF2-Q24",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q24",
+     "question": "Which foam application method directs foam onto the ground ahead of a pool fire to flow across the liquid?",
+     "options": {
+      "A": "Roll-on method",
+      "B": "High-pressure piercing",
+      "C": "Splash-back method",
+      "D": "Vertical drop"
+     },
+     "correct_answer": "A",
+     "rationale": "Roll-on avoids plunging foam into the fuel surface. (IFSTA 8th Ed. FF-II Ch. 4 — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 4",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q25",
+    "sourceId": "FF2-Q25",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q25",
+     "question": "What catastrophic tank failure results from heating a pressurized liquefied-gas vessel until it ruptures violently?",
+     "options": {
+      "A": "BLEVE (Boiling Liquid Expanding Vapor Explosion)",
+      "B": "Flash point drift",
+      "C": "Water hammer",
+      "D": "Neutral plane drop"
+     },
+     "correct_answer": "A",
+     "rationale": "Cooling exposed tanks heavily from safe unmanned positions reduces BLEVE risk. (IFSTA 8th Ed. FF-II Ch. 4 — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 4",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q26",
+    "sourceId": "FF2-Q26",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q26",
+     "question": "Why must an in-line foam eductor match its rated nozzle flow exactly?",
+     "options": {
+      "A": "For hose color matching",
+      "B": "Mismatched nozzle flow prevents proper Venturi foam proportioning",
+      "C": "To avoid wetting the ground",
+      "D": "To keep gauge glass clean"
+     },
+     "correct_answer": "B",
+     "rationale": "Incorrect nozzle GPM disrupts Venturi suction and starves or over-concentrates foam. (IFSTA 8th Ed. FF-II Ch. 4 — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 4",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q27",
+    "sourceId": "FF2-Q27",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q27",
+     "question": "What are the four standard fire cause classifications?",
+     "options": {
+      "A": "Accidental, natural, incendiary, and undetermined",
+      "B": "Fast, slow, hot, and cold",
+      "C": "Urban, rural, marine, and forest",
+      "D": "Class A, B, C, and D"
+     },
+     "correct_answer": "A",
+     "rationale": "Investigators classify fire causes strictly into accidental, natural, incendiary, or undetermined. (IFSTA 8th Ed. FF-II Ch. 5 (JPR: NFPA 1010, 2024 §7.3.4) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 5 (JPR: NFPA 1010, 2024 §7.3.4)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q28",
+    "sourceId": "FF2-Q28",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q28",
+     "question": "What should a Firefighter II do when discovering a suspicious ignition device during overhaul?",
+     "options": {
+      "A": "Pick it up and place it on the truck bumper",
+      "B": "Leave it undisturbed, notify Command, and protect the scene perimeter",
+      "C": "Throw it into a dumpster",
+      "D": "Wash it clean with a booster line"
+     },
+     "correct_answer": "B",
+     "rationale": "Moving or washing evidence destroys fingerprints, tool marks, and scene integrity. (IFSTA 8th Ed. FF-II Ch. 5 (JPR: NFPA 1010, 2024 §7.3.4) — PRIMARY-READ).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 5 (JPR: NFPA 1010, 2024 §7.3.4)",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q29",
+    "sourceId": "FF2-Q29",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q29",
+     "question": "What record tracks every person who handles, secures, or transfers physical evidence from a fire scene?",
+     "options": {
+      "A": "Hydrant flow card",
+      "B": "Chain of custody",
+      "C": "Apparatus fuel log",
+      "D": "Shift meal sheet"
+     },
+     "correct_answer": "B",
+     "rationale": "Unbroken chain of custody ensures evidence remains admissible in legal proceedings. (IFSTA 8th Ed. FF-II Ch. 5 — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 5",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q30",
+    "sourceId": "FF2-Q30",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q30",
+     "question": "What legal basis is typically required to stay on private property solely for fire investigation after firefighting concludes?",
+     "options": {
+      "A": "No basis needed",
+      "B": "Owner consent or an administrative/criminal search warrant",
+      "C": "Driver's license check only",
+      "D": "Apparatus parking ticket"
+     },
+     "correct_answer": "B",
+     "rationale": "Consult AHJ legal counsel and obtain consent or warrant once active emergency ends. (IFSTA 8th Ed. FF-II Ch. 5 — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 5",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q31",
+    "sourceId": "FF2-Q31",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q31",
+     "question": "Why must crews record exact occupant statements verbatim without adding personal interpretation?",
+     "options": {
+      "A": "For social media quotes",
+      "B": "Interpretations introduce bias and compromise factual investigation accuracy",
+      "C": "To shorten paperwork",
+      "D": "To avoid radio traffic"
+     },
+     "correct_answer": "B",
+     "rationale": "Accurate direct observations support investigators and courts reliably. (IFSTA 8th Ed. FF-II Ch. 5 — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 5",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q32",
+    "sourceId": "FF2-Q32",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q32",
+     "question": "What indicates a potentially altered or forced entry discovered on arrival?",
+     "options": {
+      "A": "Closed factory door",
+      "B": "Fresh pry marks, broken locks, or bypassed alarm sensors unrelated to fire crew entry",
+      "C": "Dry sidewalk",
+      "D": "Parked neighbor vehicle"
+     },
+     "correct_answer": "B",
+     "rationale": "Arriving crews should note doors/windows already open or damaged prior to forcible entry. (IFSTA 8th Ed. FF-II Ch. 5 — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 5",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q33",
+    "sourceId": "FF2-Q33",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q33",
+     "question": "How should fire scene security log entries track personnel entering a restricted origin zone?",
+     "options": {
+      "A": "No logging required",
+      "B": "Name, unit, entry/exit times, and reason for entry",
+      "C": "Apparatus paint color",
+      "D": "Helmet sticker count"
+     },
+     "correct_answer": "B",
+     "rationale": "A continuous security log prevents unauthorized contamination or tampering. (IFSTA 8th Ed. FF-II Ch. 5 — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 5",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q34",
+    "sourceId": "FF2-Q34",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q34",
+     "question": "During annual hose service testing, why are pencil marks drawn at each coupling before pressurizing?",
+     "options": {
+      "A": "For inventory labeling",
+      "B": "To detect coupling slippage along the hose jacket under pressure",
+      "C": "To measure water temperature",
+      "D": "To color-code nozzle tips"
+     },
+     "correct_answer": "B",
+     "rationale": "Any gap opening between mark and coupling signals a failed/slipping coupling requiring removal from service. (IFSTA 8th Ed. FF-II Ch. 6 (JPR: NFPA 1010, 2024 §7.5.2) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 6 (JPR: NFPA 1010, 2024 §7.5.2)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q35",
+    "sourceId": "FF2-Q35",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q35",
+     "question": "Where should portable generators be test-run during routine weekly station maintenance?",
+     "options": {
+      "A": "Inside a closed sleeping quarter",
+      "B": "Outdoors in fresh air or connected to approved exhaust capture",
+      "C": "Inside an unventilated storage closet",
+      "D": "Inside the cab with windows shut"
+     },
+     "correct_answer": "B",
+     "rationale": "Carbon monoxide exhaust rapidly creates lethal atmospheres indoors. (IFSTA 8th Ed. FF-II Ch. 6 (JPR: NFPA 1010, 2024 §7.5.1) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 6 (JPR: NFPA 1010, 2024 §7.5.1)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q36",
+    "sourceId": "FF2-Q36",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q36",
+     "question": "What should happen immediately to any fire hose section that leaks, blisters, or slips a coupling during service testing?",
+     "options": {
+      "A": "Put it back on the engine front bumper",
+      "B": "Red-tag and remove it from service immediately",
+      "C": "Cover the leak with duct tape",
+      "D": "Use it only on Side C"
+     },
+     "correct_answer": "B",
+     "rationale": "Defective hose can rupture catastrophically under interior attack pressures. (IFSTA 8th Ed. FF-II Ch. 6 (JPR: NFPA 1010, 2024 §7.5.2) — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 6 (JPR: NFPA 1010, 2024 §7.5.2)",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q37",
+    "sourceId": "FF2-Q37",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q37",
+     "question": "What safety check applies to hydraulic rescue tool hoses during post-incident inspection?",
+     "options": {
+      "A": "Paint them red",
+      "B": "Inspect for nicks, abrasion, bulges, and fluid leaks under safe gloves/eye protection",
+      "C": "Bend them sharply to test stiffness",
+      "D": "Wrap with masking tape"
+     },
+     "correct_answer": "B",
+     "rationale": "Tiny high-pressure pinhole hydraulic leaks can inject fluid directly beneath skin. (IFSTA 8th Ed. FF-II Ch. 6 — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 6",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q38",
+    "sourceId": "FF2-Q38",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q38",
+     "question": "Which standard is commonly referenced for fire hose care, use, and annual service testing intervals?",
+     "options": {
+      "A": "NFPA 1962 (verify AHJ adoption)",
+      "B": "NFPA 13",
+      "C": "NFPA 72",
+      "D": "ICC IFC Chapter 5"
+     },
+     "correct_answer": "A",
+     "rationale": "Verify exact adopted edition and service test pressure tables with your AHJ. (IFSTA 8th Ed. FF-II Ch. 6 (JPR: NFPA 1010, 2024 §7.5.2) — UNVERIFIED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 6 (JPR: NFPA 1010, 2024 §7.5.2)",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q39",
+    "sourceId": "FF2-Q39",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q39",
+     "question": "What is the main purpose of inspecting GFCI protection on portable scene-lighting cords?",
+     "options": {
+      "A": "Increase brightness",
+      "B": "Protect firefighters from electrical shock hazards in wet environments",
+      "C": "Extend cord length",
+      "D": "Cool the lamp bulb"
+     },
+     "correct_answer": "B",
+     "rationale": "Ground-fault circuit interrupters cut power instantaneously when current leaks to ground. (IFSTA 8th Ed. FF-II Ch. 6 — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 6",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q40",
+    "sourceId": "FF2-Q40",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q40",
+     "question": "What is the primary operational value of a pre-incident survey?",
+     "options": {
+      "A": "Collecting municipal taxes",
+      "B": "Giving arriving crews factual data on construction, hazards, hydrants, and access before an emergency",
+      "C": "Selling alarms",
+      "D": "Replacing building permits"
+     },
+     "correct_answer": "B",
+     "rationale": "Accurate pre-plans speed tactical size-up and reduce surprises in low visibility. (IFSTA 8th Ed. FF-II Ch. 7 — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 7",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q41",
+    "sourceId": "FF2-Q41",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q41",
+     "question": "Which exterior details should a pre-incident plan consistently map using uniform terminology?",
+     "options": {
+      "A": "Sides A (Front), B (Left), C (Back), and D (Right)",
+      "B": "Only the owner's favorite window",
+      "C": "Nearby restaurant menus",
+      "D": "Street tree species"
+     },
+     "correct_answer": "A",
+     "rationale": "Consistent Side A–D mapping keeps every arriving company oriented identically. (IFSTA 8th Ed. FF-II Ch. 7 — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 7",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q42",
+    "sourceId": "FF2-Q42",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q42",
+     "question": "During a consented home fire safety survey, where should working smoke alarms be installed?",
+     "options": {
+      "A": "Garage ceiling only",
+      "B": "Inside every sleeping room, outside sleeping areas, and on every level including basements",
+      "C": "Kitchen stovetop directly",
+      "D": "Exterior mailbox post"
+     },
+     "correct_answer": "B",
+     "rationale": "Multi-level alarm coverage provides early escape warning before smoke blocks exits. (IFSTA 8th Ed. FF-II Ch. 7 — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 7",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q43",
+    "sourceId": "FF2-Q43",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q43",
+     "question": "What key element belongs in every family home fire escape plan?",
+     "options": {
+      "A": "Single exit route only",
+      "B": "Two ways out of each room and a designated outdoor meeting spot",
+      "C": "Hiding under beds",
+      "D": "Calling before exiting smoke"
+     },
+     "correct_answer": "B",
+     "rationale": "Redundant exits and a clear meeting spot ensure rapid evacuation and accountability. (IFSTA 8th Ed. FF-II Ch. 7 — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 7",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q44",
+    "sourceId": "FF2-Q44",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q44",
+     "question": "How should firefighters communicate during community risk reduction presentations?",
+     "options": {
+      "A": "Heavy technical jargon",
+      "B": "Clear, plain, age-appropriate language tailored to the audience",
+      "C": "Monotone legal code reading",
+      "D": "Fast acronyms without explanation"
+     },
+     "correct_answer": "B",
+     "rationale": "Plain-language messaging increases retention and real-world safety behavior. (IFSTA 8th Ed. FF-II Ch. 7 — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 7",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q45",
+    "sourceId": "FF2-Q45",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q45",
+     "question": "What should a home fire safety survey verify about electrical extension cords?",
+     "options": {
+      "A": "Running under carpets is safe",
+      "B": "Free of fraying, not overloaded, and never substituted for permanent wiring",
+      "C": "Taped directly to heaters",
+      "D": "Painted to match walls"
+     },
+     "correct_answer": "B",
+     "rationale": "Overloaded or concealed cords overheat unseen and ignite surrounding combustibles. (IFSTA 8th Ed. FF-II Ch. 7 — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 7",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q46",
+    "sourceId": "FF2-Q46",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q46",
+     "question": "When inspecting a commercial occupancy during a pre-incident survey, which fire protection feature should be recorded?",
+     "options": {
+      "A": "FDC locations, standpipes, riser rooms, and main shutoffs",
+      "B": "Employee parking preferences",
+      "C": "Breakroom snack brands",
+      "D": "Wall art colors"
+     },
+     "correct_answer": "A",
+     "rationale": "Knowing FDC and shutoff locations saves critical minutes during suppression. (IFSTA 8th Ed. FF-II Ch. 7 — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 7",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q47",
+    "sourceId": "FF2-Q47",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q47",
+     "question": "What should a firefighter remember about 'rain-down' foam application?",
+     "options": {
+      "A": "Use only inside small closets",
+      "B": "Arc foam above an open tank so droplets fall softly without agitating burning liquid",
+      "C": "Aim directly into the fuel center at max pressure",
+      "D": "Never use on Class B liquids"
+     },
+     "correct_answer": "B",
+     "rationale": "Gentle rain-down preserves the vapor-sealing blanket across large liquid surfaces. (IFSTA 8th Ed. FF-II Ch. 4 — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 4",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q48",
+    "sourceId": "FF2-Q48",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q48",
+     "question": "During fire origin and cause work, what does an inverted cone or V-pattern indicate?",
+     "options": {
+      "A": "Guaranteed arson automatically",
+      "B": "Potential directional fire travel cue that must be evaluated alongside full scene evidence",
+      "C": "Exact insurance payout",
+      "D": "Hydrant flow rate"
+     },
+     "correct_answer": "B",
+     "rationale": "Patterns require holistic analysis of ventilation, fuels, and suppression effects. (IFSTA 8th Ed. FF-II Ch. 5 — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 5",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q49",
+    "sourceId": "FF2-Q49",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q49",
+     "question": "Why do rescue scene operations establish hot, warm, and cold zones?",
+     "options": {
+      "A": "For media seating",
+      "B": "To control access, PPE levels, and keep untrained personnel outside active hazards",
+      "C": "To sort apparatus by paint color",
+      "D": "To store trash bags"
+     },
+     "correct_answer": "B",
+     "rationale": "Clear perimeter zoning reduces secondary responder injuries and clutter. (IFSTA 8th Ed. FF-II Ch. 3 — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 3",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-Q50",
+    "sourceId": "FF2-Q50",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FF2-Q50",
+     "question": "Which structural factor makes lightweight wood-truss floor fires especially urgent to monitor?",
+     "options": {
+      "A": "They cannot char",
+      "B": "Quiet rapid loss of strength leading to sudden floor collapse beneath crews",
+      "C": "They emit only cold steam",
+      "D": "They self-seal openings"
+     },
+     "correct_answer": "B",
+     "rationale": "Lightweight floor systems beneath crews warrant aggressive overhead/below checks before committing weight. (IFSTA 8th Ed. FF-II Ch. 2 — PACKAGE-ASSERTED).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 2",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "s11a:ff2-q-001",
+    "sourceId": "ff2-q-001",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "item_id": "ff2-q-001",
+     "domain_id": "ff2-dom-01",
+     "objective_id": "ff2-obj-1.1",
+     "stem": "What makes polar solvent fires incompatible with standard aqueous film-forming foam (AFFF)?",
+     "options": [
+      "Polar solvents are heavier than concrete",
+      "Water-miscible polar solvents draw water out of regular foam, breaking down the blanket",
+      "Polar solvents do not produce vapors",
+      "Standard foam freezes on contact"
+     ],
+     "correct_index": 1,
+     "rationale": "Alcohol-resistant (AR) foam forms a protective polymeric membrane preventing polar solvents from stripping water from the foam blanket.",
+     "difficulty": 3,
+     "bloom_level": "understand",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff2-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff2-q-002",
+    "sourceId": "ff2-q-002",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "item_id": "ff2-q-002",
+     "domain_id": "ff2-dom-02",
+     "objective_id": "ff2-obj-2.2",
+     "stem": "Which foam application technique is best suited when a vertical wall or tank shell stands directly behind a burning liquid spill?",
+     "options": [
+      "Bank-down method",
+      "Plunge method",
+      "Underwater injection",
+      "Dry sweep"
+     ],
+     "correct_index": 0,
+     "rationale": "The bank-down method bounces the foam stream off a vertical surface so it flows gently down onto the fuel surface.",
+     "difficulty": 2,
+     "bloom_level": "apply",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff2-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff2-q-003",
+    "sourceId": "ff2-q-003",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "item_id": "ff2-q-003",
+     "domain_id": "ff2-dom-03",
+     "objective_id": "ff2-obj-3.1",
+     "stem": "When cooling an impinged horizontal LP-gas storage tank, where should hose teams position themselves?",
+     "options": [
+      "Directly facing the rounded tank ends",
+      "Upwind/uphill at an angle to the sides of the tank, directing heavy cooling streams onto the upper vapor space",
+      "Standing on top of the relief valve",
+      "Downwind in the vapor path"
+     ],
+     "correct_index": 1,
+     "rationale": "Tank ends are the primary projectile zones during a BLEVE; crews stay off the ends and cool the heated vapor space above the liquid line.",
+     "difficulty": 3,
+     "bloom_level": "apply",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff2-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff2-q-004",
+    "sourceId": "ff2-q-004",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "item_id": "ff2-q-004",
+     "domain_id": "ff2-dom-04",
+     "objective_id": "ff2-obj-4.2",
+     "stem": "What color universally identifies high-voltage electrical cabling inside hybrid and battery-electric vehicles?",
+     "options": [
+      "Bright green",
+      "Bright orange",
+      "Matte gray",
+      "White with blue stripe"
+     ],
+     "correct_index": 1,
+     "rationale": "High-voltage EV/hybrid cabling is standardized as bright orange and must never be cut during extrication.",
+     "difficulty": 1,
+     "bloom_level": "remember",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff2-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff2-q-005",
+    "sourceId": "ff2-q-005",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "item_id": "ff2-q-005",
+     "domain_id": "ff2-dom-01",
+     "objective_id": "ff2-obj-1.1",
+     "stem": "Which hazard results from failing to bleed air from fire hose prior to pressurizing during annual service testing?",
+     "options": [
+      "Reduced water clarity",
+      "Violent whipping of hose and couplings if a failure occurs because compressed air stores explosive energy",
+      "Lower test gauge reading",
+      "Slower hose drying"
+     ],
+     "correct_index": 1,
+     "rationale": "Compressed air expands violently upon rupture; all air must be bled out before raising hose test pressure.",
+     "difficulty": 3,
+     "bloom_level": "understand",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff2-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff2-q-006",
+    "sourceId": "ff2-q-006",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "item_id": "ff2-q-006",
+     "domain_id": "ff2-dom-02",
+     "objective_id": "ff2-obj-2.2",
+     "stem": "Which foam proportioning device uses the Venturi principle to draw foam concentrate into the water stream at a specific inlet pressure?",
+     "options": [
+      "Positive-displacement rotary pump",
+      "In-line foam eductor",
+      "Check valve",
+      "Wye appliance"
+     ],
+     "correct_index": 1,
+     "rationale": "An in-line eductor creates a Venturi vacuum; it requires matched nozzle flow rate, correct inlet pressure (often 200 psi), and limited hose lay/elevation backpressure [UNVERIFIED].",
+     "difficulty": 3,
+     "bloom_level": "remember",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff2-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff2-q-007",
+    "sourceId": "ff2-q-007",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "item_id": "ff2-q-007",
+     "domain_id": "ff2-dom-03",
+     "objective_id": "ff2-obj-3.1",
+     "stem": "Why does excessive backpressure cause an in-line foam eductor to stop picking up foam concentrate?",
+     "options": [
+      "It freezes the concentrate",
+      "Backpressure destroys the pressure differential across the Venturi throat",
+      "It increases suction velocity",
+      "It opens the relief valve on the engine"
+     ],
+     "correct_index": 1,
+     "rationale": "Excessive hose length, kinks, elevation gain, or a partially closed nozzle creates backpressure that stops Venturi suction.",
+     "difficulty": 4,
+     "bloom_level": "analyze",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff2-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff2-q-008",
+    "sourceId": "ff2-q-008",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "item_id": "ff2-q-008",
+     "domain_id": "ff2-dom-04",
+     "objective_id": "ff2-obj-4.2",
+     "stem": "In a Class B liquid fire, which foam technique is used when neither roll-on nor bank-down surfaces are available?",
+     "options": [
+      "Rain-down method",
+      "Direct plunge into fuel",
+      "High-pressure solid stream",
+      "Fog sweep into liquid"
+     ],
+     "correct_index": 0,
+     "rationale": "The rain-down method arcs the foam stream upward so droplets fall gently onto the fuel surface without agitating burning liquid.",
+     "difficulty": 2,
+     "bloom_level": "apply",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff2-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff2-q-009",
+    "sourceId": "ff2-q-009",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "item_id": "ff2-q-009",
+     "domain_id": "ff2-dom-01",
+     "objective_id": "ff2-obj-1.1",
+     "stem": "What is the first operational step at a motor vehicle collision requiring extrication before touching the vehicle with hydraulic tools?",
+     "options": [
+      "Shatter the windshield",
+      "Scene size-up, traffic protection, hazard control, and vehicle stabilization",
+      "Cut the roof posts immediately",
+      "Remove the dashboard"
+     ],
+     "correct_index": 1,
+     "rationale": "Traffic control, fire/utility hazard control, and solid cribbing stabilization must precede all cutting or spreading.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff2-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff2-q-010",
+    "sourceId": "ff2-q-010",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "item_id": "ff2-q-010",
+     "domain_id": "ff2-dom-02",
+     "objective_id": "ff2-obj-2.2",
+     "stem": "What type of glass is typically used in passenger vehicle windshields compared to side windows?",
+     "options": [
+      "Tempered glass in windshields; laminated in side windows",
+      "Laminated safety glass in windshields (plastic interlayer holds shards); tempered glass in most side/rear windows (though newer vehicles increasingly use laminated side glass)",
+      "Plate glass throughout",
+      "Acrylic polycarbonate in all vehicles"
+     ],
+     "correct_index": 1,
+     "rationale": "Windshields use laminated glass requiring sawing/cutting, whereas tempered glass shatters into small cubes (verify newer vehicles for laminated side glass).",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff2-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff2-q-011",
+    "sourceId": "ff2-q-011",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "item_id": "ff2-q-011",
+     "domain_id": "ff2-dom-03",
+     "objective_id": "ff2-obj-3.1",
+     "stem": "When performing a pre-incident survey of a commercial building, which detail is highest priority for firefighter operational safety?",
+     "options": [
+      "Brand of office furniture",
+      "Construction type, roof/floor truss hazards, fire protection connections, utility shutoffs, and hazardous materials",
+      "Employee vacation schedules",
+      "Interior paint colors"
+     ],
+     "correct_index": 1,
+     "rationale": "Pre-incident plans document structural hazards, water/FDC locations, egress layouts, and special hazards before an emergency occurs.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff2-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff2-q-012",
+    "sourceId": "ff2-q-012",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "item_id": "ff2-q-012",
+     "domain_id": "ff2-dom-04",
+     "objective_id": "ff2-obj-4.2",
+     "stem": "What is the purpose of a fire alarm heat detector's rate-of-rise element?",
+     "options": [
+      "Detect slow smoldering smoke only",
+      "Activate when room temperature rises faster than a preset rate (typically 12–15°F per minute) [UNVERIFIED]",
+      "Measure carbon monoxide",
+      "Shut off sprinkler water"
+     ],
+     "correct_index": 1,
+     "rationale": "Rate-of-rise heat detectors react quickly to rapid temperature spikes from flaming fires while tolerating normal ambient changes.",
+     "difficulty": 3,
+     "bloom_level": "remember",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff2-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff2-q-013",
+    "sourceId": "ff2-q-013",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "item_id": "ff2-q-013",
+     "domain_id": "ff2-dom-01",
+     "objective_id": "ff2-obj-1.1",
+     "stem": "Which sprinkler system type keeps piping filled with pressurized air or nitrogen rather than water to prevent freezing in unheated areas?",
+     "options": [
+      "Wet-pipe system",
+      "Dry-pipe system",
+      "Residential loop system",
+      "Standpipe Class II"
+     ],
+     "correct_index": 1,
+     "rationale": "Dry-pipe systems hold water back at the dry-pipe valve using air/nitrogen pressure until a sprinkler activates.",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff2-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff2-q-014",
+    "sourceId": "ff2-q-014",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "item_id": "ff2-q-014",
+     "domain_id": "ff2-dom-02",
+     "objective_id": "ff2-obj-2.2",
+     "stem": "How does a deluge sprinkler system differ from a standard wet-pipe system?",
+     "options": [
+      "Deluge systems use closed fusible heads",
+      "Deluge systems use open sprinkler heads and a separate detection system that opens the deluge valve to flood the entire hazard area simultaneously",
+      "Deluge systems only use foam",
+      "Deluge systems operate without water supply"
+     ],
+     "correct_index": 1,
+     "rationale": "Deluge systems protect high-hazard areas by discharging water from all open heads simultaneously upon detection activation.",
+     "difficulty": 3,
+     "bloom_level": "understand",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff2-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff2-q-015",
+    "sourceId": "ff2-q-015",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "item_id": "ff2-q-015",
+     "domain_id": "ff2-dom-03",
+     "objective_id": "ff2-obj-3.1",
+     "stem": "During origin-and-cause preservation, what does spalling of concrete alone prove?",
+     "options": [
+      "Guaranteed gasoline accelerant use",
+      "Rapid surface heating and moisture expansion — NOT proof of accelerant without laboratory verification",
+      "Electrical short circuit exclusively",
+      "Structural soundness"
+     ],
+     "correct_index": 1,
+     "rationale": "Concrete spalling occurs from intense heat and thermal shock from many normal fuel loads and is never standalone proof of ignitable liquids.",
+     "difficulty": 4,
+     "bloom_level": "analyze",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff2-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff2-q-016",
+    "sourceId": "ff2-q-016",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "item_id": "ff2-q-016",
+     "domain_id": "ff2-dom-04",
+     "objective_id": "ff2-obj-4.2",
+     "stem": "Which tool maintenance practice keeps hydraulic extrication hoses safe for emergency service?",
+     "options": [
+      "Drag hoses across broken glass to test toughness",
+      "Inspect for cuts, bulges, leaks, and kink damage; wipe clean and keep couplers capped without touching pressurized pinholes with bare hands",
+      "Store folded tightly under heavy cribbing",
+      "Repair pinhole leaks with electrical tape"
+     ],
+     "correct_index": 1,
+     "rationale": "High-pressure hydraulic fluid injection injuries are severe; never probe leaks by hand and remove damaged hoses from service immediately.",
+     "difficulty": 3,
+     "bloom_level": "apply",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff2-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff2-q-017",
+    "sourceId": "ff2-q-017",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "item_id": "ff2-q-017",
+     "domain_id": "ff2-dom-01",
+     "objective_id": "ff2-obj-1.1",
+     "stem": "When transferring Command to a higher-ranking officer arriving on scene, what must the initial Firefighter II or company officer communicate?",
+     "options": [
+      "Only the apparatus number",
+      "Incident status, current conditions, actions taken, crew locations/accountability, and immediate resource needs",
+      "Only the weather report",
+      "Nothing until overhaul begins"
+     ],
+     "correct_index": 1,
+     "rationale": "A structured transfer-of-command briefing ensures continuity of accountability, strategy, and tactical assignments.",
+     "difficulty": 2,
+     "bloom_level": "apply",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff2-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff2-q-018",
+    "sourceId": "ff2-q-018",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "item_id": "ff2-q-018",
+     "domain_id": "ff2-dom-02",
+     "objective_id": "ff2-obj-2.2",
+     "stem": "Which technical rescue role falls within Firefighter II operational capability without advanced technician certification?",
+     "options": [
+      "Executing complex high-angle rope pickoffs solo",
+      "Supporting specialized rescue teams by controlling utilities, establishing hazard zones, managing lighting, and staging equipment",
+      "Entering unshored collapsing trenches",
+      "Performing underwater swift-water diving"
+     ],
+     "correct_index": 1,
+     "rationale": "FF-II supports technical rescue teams from safe zones without entering high-hazard specialist environments beyond training.",
+     "difficulty": 3,
+     "bloom_level": "understand",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff2-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff2-q-019",
+    "sourceId": "ff2-q-019",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "item_id": "ff2-q-019",
+     "domain_id": "ff2-dom-03",
+     "objective_id": "ff2-obj-3.1",
+     "stem": "Why must a Class B foam blanket be maintained and re-applied if broken by hose streams or foot traffic?",
+     "options": [
+      "To keep the ground clean",
+      "Breaking the foam blanket exposes liquid fuel and allows flammable vapors to escape and reignite",
+      "Foam evaporates instantly in sunlight",
+      "Blanket breaks increase water pressure"
+     ],
+     "correct_index": 1,
+     "rationale": "A continuous, unbroken foam blanket is essential to suppress flammable vapor release and prevent flash-back.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff2-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:ff2-q-020",
+    "sourceId": "ff2-q-020",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "item_id": "ff2-q-020",
+     "domain_id": "ff2-dom-04",
+     "objective_id": "ff2-obj-4.2",
+     "stem": "What is the correct testing interval for in-service municipal fire hose under standard fire-service maintenance practices?",
+     "options": [
+      "Every 5 years",
+      "Annually and after any repair or suspected damage [UNVERIFIED]",
+      "Only when leaks are visible",
+      "Once upon purchase"
+     ],
+     "correct_index": 1,
+     "rationale": "Standard fire-service maintenance requires annual service testing plus retesting after repair or damage [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "IFSTA Essentials 8th Ed. / NFPA 1010 (2024) JPR",
+     "citation_id": "ff2-cit-04",
+     "quarantined": false
+    }
+   }
+  ],
+  "checks": [
+   {
+    "registryId": "orig:FF2-K01",
+    "sourceId": "FF2-K01",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/interactive_checks.json",
+    "item": {
+     "id": "FF2-K01",
+     "title": "FF-II Check 1 — Transfer of Command Briefing (IFSTA 8th Ed. FF-II Ch. 1)",
+     "question": "You established initial command at a residential fire on Side A. A battalion chief arrives to relieve you. What is required during transfer of command?",
+     "options": [
+      "A. Hand over the radio silently and walk back to your truck",
+      "B. Provide a structured briefing covering status, crew locations, hazards, water supply, and PAR, then announce the transfer by radio",
+      "C. Tell crews to stop fighting fire until the next shift",
+      "D. Wait until overhaul ends before speaking to the chief"
+     ],
+     "correct_key": "B",
+     "rationale": "Formal transfer of command requires a complete situational briefing and radio announcement so all units know who holds authority (IFSTA 8th Ed. FF-II Ch. 1; underlying JPR: NFPA 1010, 2024 §7.1.2 — PRIMARY-READ).",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF2-K02",
+    "sourceId": "FF2-K02",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/interactive_checks.json",
+    "item": {
+     "id": "FF2-K02",
+     "title": "FF-II Check 2 — Thermal Imaging Limitation (IFSTA 8th Ed. FF-II Ch. 2)",
+     "question": "You scan an office door containing a large glass window with a Thermal Imaging Camera (TIC) and see a cool uniform reflection. What key TIC limitation applies?",
+     "options": [
+      "A. TICs show exact breathable air temperature inside rooms",
+      "B. TICs cannot see through glass, standing water, or dense solid walls and can reflect false thermal signatures",
+      "C. TICs always detect flames through reinforced concrete",
+      "D. Cool glass guarantees zero fire behind the door"
+     ],
+     "correct_key": "B",
+     "rationale": "Glass blocks infrared energy read by TICs and acts like a mirror; never rely on TIC readings through glazing (IFSTA 8th Ed. FF-II Ch. 2; underlying JPR: NFPA 1010, 2024 §7.3.3 — PRIMARY-READ).",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF2-K03",
+    "sourceId": "FF2-K03",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/interactive_checks.json",
+    "item": {
+     "id": "FF2-K03",
+     "title": "FF-II Check 3 — Vehicle Extrication Safety (IFSTA 8th Ed. FF-II Ch. 3)",
+     "question": "Before cutting the B-pillar of a late-model hybrid SUV during vehicle extrication, what safety steps must happen first?",
+     "options": [
+      "A. Cut straight through the pillar quickly without looking",
+      "B. Stabilize the vehicle, peel trim ('peek before you cut') for airbag inflators, and avoid bright orange high-voltage cables",
+      "C. Cut all orange cables first to disable the tires",
+      "D. Lift the vehicle with a hose line"
+     ],
+     "correct_key": "B",
+     "rationale": "Stabilization, peeking behind trim for SRS inflators, and avoiding orange high-voltage EV cables prevent lethal surprises (IFSTA 8th Ed. FF-II Ch. 3; underlying JPR: NFPA 1010, 2024 §7.4.1 — PACKAGE-ASSERTED).",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-K04",
+    "sourceId": "FF2-K04",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/interactive_checks.json",
+    "item": {
+     "id": "FF2-K04",
+     "title": "FF-II Check 4 — Pressurized Gas Fire Control (IFSTA 8th Ed. FF-II Ch. 4)",
+     "question": "A ruptured propane cylinder valve is venting a jet of pressurized flame. You cannot yet safely reach the shutoff valve. Should you extinguish the flame immediately?",
+     "options": [
+      "A. Yes — immediately knock down every visible flame",
+      "B. No — extinguishing pressurized gas without stopping flow creates an explosive vapor cloud; cool the tank from a safe position",
+      "C. Yes — push the tank indoors first",
+      "D. No — leave the tank uncooled and walk underneath it"
+     ],
+     "correct_key": "B",
+     "rationale": "Unignited leaking gas accumulates into an explosive cloud; cool tanks and protect exposures until flow can be shut off (IFSTA 8th Ed. FF-II Ch. 4; underlying JPR: NFPA 1010, 2024 §7.3.1 — PACKAGE-ASSERTED).",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-K05",
+    "sourceId": "FF2-K05",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/interactive_checks.json",
+    "item": {
+     "id": "FF2-K05",
+     "title": "FF-II Check 5 — Service Hose Testing Safety (IFSTA 8th Ed. FF-II Ch. 6)",
+     "question": "Why must all trapped air be bled completely from a fire hose line before raising it to annual service test pressure?",
+     "options": [
+      "A. Air turns hose couplings blue",
+      "B. Compressed air stores dangerous energy and can whip/burst violently if a hose or coupling fails",
+      "C. Water weighs less than air",
+      "D. Air prevents pencil marks from showing"
+     ],
+     "correct_key": "B",
+     "rationale": "Unlike water, air compresses heavily and releases explosive whipping force upon hose rupture (IFSTA 8th Ed. FF-II Ch. 6; underlying JPR: NFPA 1010, 2024 §7.5.2 — PACKAGE-ASSERTED).",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "s11a:ff2-kc-01",
+    "sourceId": "ff2-kc-01",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "check_id": "ff2-kc-01",
+     "lesson_id": "ff2-les-01",
+     "domain_id": "ff2-dom-01",
+     "format": "single_select",
+     "prompt": "Which foam application method directs the foam stream onto the ground in front of a pooled liquid fire so it glides gently across the fuel surface?",
+     "options": [
+      "Plunge method",
+      "Roll-on method",
+      "Direct subsurface jet",
+      "High-pressure straight fog"
+     ],
+     "correct_index": 1,
+     "rationale": "The roll-on method bounces foam off the ground ahead of a pooled spill so it rolls gently over the liquid without submerging or agitating fuel.",
+     "difficulty": 2,
+     "citation_id": "ff2-cit-01"
+    }
+   },
+   {
+    "registryId": "s11a:ff2-kc-02",
+    "sourceId": "ff2-kc-02",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "check_id": "ff2-kc-02",
+     "lesson_id": "ff2-les-01",
+     "domain_id": "ff2-dom-02",
+     "format": "applied_field",
+     "prompt": "Why must crews NOT extinguish a pressurized flammable gas leak fire before the fuel shutoff valve can be closed?",
+     "options": [
+      "Water ruins gas valves",
+      "Unburned escaping gas can accumulate into an explosive vapor cloud and violently reignite",
+      "Propane burns colder than water",
+      "Foam works better without shutoff"
+     ],
+     "correct_index": 1,
+     "rationale": "Extinguishing the flame while pressurized gas continues flowing creates a catastrophic vapor-cloud explosion hazard.",
+     "difficulty": 3,
+     "citation_id": "ff2-cit-02"
+    }
+   },
+   {
+    "registryId": "s11a:ff2-kc-03",
+    "sourceId": "ff2-kc-03",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "check_id": "ff2-kc-03",
+     "lesson_id": "ff2-les-01",
+     "domain_id": "ff2-dom-03",
+     "format": "side_orientation",
+     "prompt": "At a two-story warehouse fire, your crew advances to protect an exposed propane tank positioned behind the building. Which side designation describes that rear exposure?",
+     "options": [
+      "Side A (Front)",
+      "Side B (Left)",
+      "Side C (Back)",
+      "Side D (Right)"
+     ],
+     "correct_index": 2,
+     "rationale": "Side C always designates the rear/back of the incident structure.",
+     "difficulty": 1,
+     "citation_id": "ff2-cit-03"
+    }
+   },
+   {
+    "registryId": "s11a:ff2-kc-04",
+    "sourceId": "ff2-kc-04",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "check_id": "ff2-kc-04",
+     "lesson_id": "ff2-les-01",
+     "domain_id": "ff2-dom-04",
+     "format": "sequence_priority",
+     "prompt": "Before cutting the B-pillar of a modern passenger car during extrication, what safety check must be performed?",
+     "options": [
+      "Spray foam over the pillar",
+      "Perform 'peel and peek' to locate undeployed side-curtain airbag inflators and pretensioners",
+      "Cut rapidly through trim and steel together",
+      "Deflate all tires first without chocks"
+     ],
+     "correct_index": 1,
+     "rationale": "Peeling interior trim reveals stored-gas airbag cylinders and wiring before hydraulic blades make contact.",
+     "difficulty": 3,
+     "citation_id": "ff2-cit-04"
+    }
+   },
+   {
+    "registryId": "s11a:ff2-kc-05",
+    "sourceId": "ff2-kc-05",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "check_id": "ff2-kc-05",
+     "lesson_id": "ff2-les-01",
+     "domain_id": "ff2-dom-01",
+     "format": "boundary_check",
+     "prompt": "When a firefighter discovers two separate, unconnected areas of fire origin and an empty gasoline can in a bedroom, what is the proper FF-II action?",
+     "options": [
+      "Throw the can out the window during overhaul",
+      "Leave the items undisturbed, minimize overhaul in that area, maintain security, and notify the officer/investigator",
+      "Wash the floor thoroughly with a booster line",
+      "Take the evidence home for safekeeping"
+     ],
+     "correct_index": 1,
+     "rationale": "Preserving physical evidence in place and maintaining chain of custody is essential for fire investigation integrity.",
+     "difficulty": 2,
+     "citation_id": "ff2-cit-01"
+    }
+   }
+  ],
+  "flashcards": [
+   {
+    "registryId": "orig:FF2-FC01",
+    "sourceId": "FF2-FC01",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC01",
+     "front": "IFSTA 8th Ed. FF-II Ch. 1",
+     "back": "Incident Scene Operations (includes NIMS-ICS 200; JPR: NFPA 1010 §§7.1.2, 7.2.1–7.2.2).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 1",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC02",
+    "sourceId": "FF2-FC02",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC02",
+     "front": "IFSTA 8th Ed. FF-II Ch. 2",
+     "back": "Building Materials, Structural Collapse, and Effects of Fire Suppression (+ TIC JPR 7.3.3).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 2",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC03",
+    "sourceId": "FF2-FC03",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC03",
+     "front": "IFSTA 8th Ed. FF-II Ch. 3",
+     "back": "Technical Rescue Support and Vehicle Extrication Operations.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 3",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC04",
+    "sourceId": "FF2-FC04",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC04",
+     "front": "IFSTA 8th Ed. FF-II Ch. 4",
+     "back": "Foam Fire Fighting, Liquid Fires, and Gas Fires.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 4",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC05",
+    "sourceId": "FF2-FC05",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC05",
+     "front": "IFSTA 8th Ed. FF-II Ch. 5",
+     "back": "Fire Origin and Cause Determination.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 5",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC06",
+    "sourceId": "FF2-FC06",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC06",
+     "front": "IFSTA 8th Ed. FF-II Ch. 6",
+     "back": "Maintenance and Testing Responsibilities.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 6",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC07",
+    "sourceId": "FF2-FC07",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC07",
+     "front": "IFSTA 8th Ed. FF-II Ch. 7",
+     "back": "Community Risk Reduction (pre-incident & home safety surveys).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 7",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC08",
+    "sourceId": "FF2-FC08",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC08",
+     "front": "NFPA 1010 (2024) Ch. 7 Role",
+     "back": "Underlying JPR standard for Firefighter II (IFSTA 8th Ed. FF-II is primary curriculum).",
+     "citation": "IFSTA 8th Ed. FF-II / App. A",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC09",
+    "sourceId": "FF2-FC09",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC09",
+     "front": "JPR 7.3.3 (New in 2024)",
+     "back": "Standalone Thermal Imaging Camera (TIC) operation requirement at Firefighter II.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 2 (JPR: NFPA 1010 §7.3.3)",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC10",
+    "sourceId": "FF2-FC10",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC10",
+     "front": "Geographic Command Name",
+     "back": "Name command after street/location so it remains stable across command transfers.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 1",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC11",
+    "sourceId": "FF2-FC11",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC11",
+     "front": "Offensive vs. Defensive Mode",
+     "back": "Offensive attacks interior hazards; defensive uses exterior streams when interior is untenable.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 1",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC12",
+    "sourceId": "FF2-FC12",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC12",
+     "front": "Transfer of Command Briefing",
+     "back": "Cover status, active crew locations, hazards, water supply, and PAR; then announce by radio.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 1",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC13",
+    "sourceId": "FF2-FC13",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC13",
+     "front": "Incident Report Standard",
+     "back": "Record objective facts, times, conditions, and actions — never opinions or speculation.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 1",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC14",
+    "sourceId": "FF2-FC14",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC14",
+     "front": "Divisions vs. Groups",
+     "back": "Divisions organize geographically (e.g., floor); Groups organize functionally (e.g., Search).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 1",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC15",
+    "sourceId": "FF2-FC15",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC15",
+     "front": "Steel Failure Temperature",
+     "back": "Unprotected steel expands and weakens rapidly around 1,000°F–1,100°F.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 2",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC16",
+    "sourceId": "FF2-FC16",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC16",
+     "front": "Concrete Spalling",
+     "back": "Explosive surface flaking caused by heated trapped moisture converting to steam.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 2",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC17",
+    "sourceId": "FF2-FC17",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC17",
+     "front": "Collapse Zone Formula",
+     "back": "At least 1.5 times the height of the threatened wall.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 2",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC18",
+    "sourceId": "FF2-FC18",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC18",
+     "front": "TIC Core Limitations",
+     "back": "Cannot see through glass, standing water, or dense solid walls; reflective surfaces mislead.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 2",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC19",
+    "sourceId": "FF2-FC19",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC19",
+     "front": "TIC Measurement Type",
+     "back": "Measures relative radiant surface thermal energy, not ambient breathable air temperature.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 2",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC20",
+    "sourceId": "FF2-FC20",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC20",
+     "front": "Lightweight Truss Hazard",
+     "back": "Thin web members and gusset plates fail rapidly under direct fire impingement.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 2",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC21",
+    "sourceId": "FF2-FC21",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC21",
+     "front": "Laminated Windshield Glass",
+     "back": "Plastic interlayer resists shattering; tape/manage and cut/saw rather than punching cubes.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 3",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC22",
+    "sourceId": "FF2-FC22",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC22",
+     "front": "Tempered Side Glass",
+     "back": "Breaks cleanly into small granular cubes when struck at lower corner with spring punch.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 3",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC23",
+    "sourceId": "FF2-FC23",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC23",
+     "front": "Rescue Zone Control",
+     "back": "Hot (hazard), Warm (decon/support), Cold (command/staging/rehab).",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 3",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC24",
+    "sourceId": "FF2-FC24",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC24",
+     "front": "Peek Before You Cut",
+     "back": "Peel interior trim to verify absence of pressurized SRS airbag inflators before cutting pillars.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 3",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC25",
+    "sourceId": "FF2-FC25",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC25",
+     "front": "EV High-Voltage Cable Color",
+     "back": "Bright orange insulated cabling — never cut, crush, or pierce.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 3",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC26",
+    "sourceId": "FF2-FC26",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC26",
+     "front": "12V Battery Disconnect Order",
+     "back": "Disconnect negative (ground) cable first, then positive to minimize arcing.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 3",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC27",
+    "sourceId": "FF2-FC27",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC27",
+     "front": "Vehicle Stabilization Rule",
+     "back": "Always stabilize with chocks/cribbing/struts before rescuers enter or cut.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 3",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC28",
+    "sourceId": "FF2-FC28",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC28",
+     "front": "Class A Foam Action",
+     "back": "Reduces water surface tension so water penetrates deep into ordinary combustibles.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 4",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC29",
+    "sourceId": "FF2-FC29",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC29",
+     "front": "Polar Solvent Foam Requirement",
+     "back": "Alcohol-resistant (AR) Class B foam prevents alcohols/ketones from dissolving blanket.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 4",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC30",
+    "sourceId": "FF2-FC30",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC30",
+     "front": "Roll-On Foam Method",
+     "back": "Direct foam onto ground ahead of pool fire so it flows gently across fuel.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 4",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC31",
+    "sourceId": "FF2-FC31",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC31",
+     "front": "Bank-Down Foam Method",
+     "back": "Bounce foam off vertical wall/tank behind fire so it slides calmly over fuel.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 4",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC32",
+    "sourceId": "FF2-FC32",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC32",
+     "front": "Rain-Down Foam Method",
+     "back": "Arc foam above an open tank so droplets fall softly across the fuel surface.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 4",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC33",
+    "sourceId": "FF2-FC33",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC33",
+     "front": "Pressurized Gas Fire Rule",
+     "back": "Never extinguish leaking gas flame unless fuel flow valve can be shut off immediately.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 4",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC34",
+    "sourceId": "FF2-FC34",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC34",
+     "front": "BLEVE",
+     "back": "Boiling Liquid Expanding Vapor Explosion — cool exposed tanks heavily from safe unmanned positions.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 4",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC35",
+    "sourceId": "FF2-FC35",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC35",
+     "front": "In-Line Eductor Rule",
+     "back": "Nozzle GPM flow rating must match eductor flow rating for proper Venturi proportioning.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 4",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC36",
+    "sourceId": "FF2-FC36",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC36",
+     "front": "4 Fire Cause Classifications",
+     "back": "Accidental, natural, incendiary, and undetermined.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 5",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC37",
+    "sourceId": "FF2-FC37",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC37",
+     "front": "Chain of Custody",
+     "back": "Continuous written record of everyone handling, securing, or transferring evidence.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 5",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC38",
+    "sourceId": "FF2-FC38",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC38",
+     "front": "Scene Security Log",
+     "back": "Tracks name, unit, entry/exit time, and purpose inside restricted investigation zones.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 5",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC39",
+    "sourceId": "FF2-FC39",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC39",
+     "front": "Post-Incident Property Access",
+     "back": "Owner consent or search warrant generally required once active firefighting ends.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 5",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC40",
+    "sourceId": "FF2-FC40",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC40",
+     "front": "Fire Pattern Caution",
+     "back": "Interpret V-patterns/char depth holistically with ventilation and suppression effects.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 5",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC41",
+    "sourceId": "FF2-FC41",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC41",
+     "front": "Hose Test Coupling Marks",
+     "back": "Pencil marks drawn at couplings reveal slippage during pressurized service testing.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 6",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC42",
+    "sourceId": "FF2-FC42",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC42",
+     "front": "Hose Test Air-Bleed Rule",
+     "back": "Bleed all trapped air before raising pressure to prevent violent whipping on rupture.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 6",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC43",
+    "sourceId": "FF2-FC43",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC43",
+     "front": "Defective Hose Action",
+     "back": "Immediately red-tag and remove leaking, blistered, or slipped-coupling hose from service.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 6",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC44",
+    "sourceId": "FF2-FC44",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC44",
+     "front": "Generator Maintenance Location",
+     "back": "Test-run outdoors or with approved exhaust capture to avoid CO buildup.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 6",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC45",
+    "sourceId": "FF2-FC45",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC45",
+     "front": "Hydraulic Hose Inspection",
+     "back": "Check with gloves/eye protection; pinhole high-pressure leaks can inject fluid into skin.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 6",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC46",
+    "sourceId": "FF2-FC46",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC46",
+     "front": "GFCI Safety Check",
+     "back": "Verify ground-fault protection on scene lighting cords to prevent shock in wet areas.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 6",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC47",
+    "sourceId": "FF2-FC47",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC47",
+     "front": "Pre-Incident Survey Data",
+     "back": "Construction type, Side A–D access, hydrants/FDCs, utility shutoffs, hazmat, roof hazards.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 7",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC48",
+    "sourceId": "FF2-FC48",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC48",
+     "front": "Smoke Alarm Placement",
+     "back": "Inside every bedroom, outside sleeping areas, and on every level including basement.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 7",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC49",
+    "sourceId": "FF2-FC49",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC49",
+     "front": "Home Escape Plan Rule",
+     "back": "Two ways out of every room plus a designated outdoor meeting spot.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 7",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-FC50",
+    "sourceId": "FF2-FC50",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/flashcards_50.json",
+    "item": {
+     "id": "FF2-FC50",
+     "front": "CRR Delivery Style",
+     "back": "Plain, welcoming, age-appropriate language without unnecessary jargon.",
+     "citation": "IFSTA 8th Ed. FF-II Ch. 7",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "s11a:ff2-fc-001",
+    "sourceId": "ff2-fc-001",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "card_id": "ff2-fc-001",
+     "domain_id": "ff2-dom-01",
+     "front": "Class A vs. Class B Foam",
+     "back": "Class A reduces water surface tension for ordinary combustibles; Class B suppresses vapors on flammable/combustible liquids.",
+     "field_cue": "Match concentrate class and polarity before flowing.",
+     "difficulty": 2,
+     "citation_id": "ff2-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:ff2-fc-002",
+    "sourceId": "ff2-fc-002",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "card_id": "ff2-fc-002",
+     "domain_id": "ff2-dom-02",
+     "front": "Alcohol-Resistant (AR) Foam",
+     "back": "Required for polar solvents (alcohols/ketones) to form a membrane preventing foam breakdown.",
+     "field_cue": "Use gentle roll-on, bank-down, or rain-down.",
+     "difficulty": 3,
+     "citation_id": "ff2-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:ff2-fc-003",
+    "sourceId": "ff2-fc-003",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "card_id": "ff2-fc-003",
+     "domain_id": "ff2-dom-03",
+     "front": "Three Foam Application Methods",
+     "back": "Roll-on (off ground ahead), Bank-down (off vertical surface behind), Rain-down (lofted arc overhead).",
+     "field_cue": "Never plunge straight into burning liquid.",
+     "difficulty": 2,
+     "citation_id": "ff2-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:ff2-fc-004",
+    "sourceId": "ff2-fc-004",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "card_id": "ff2-fc-004",
+     "domain_id": "ff2-dom-04",
+     "front": "Pressurized Gas Fire Rule",
+     "back": "Cool the tank vapor space; NEVER extinguish flame until fuel flow can be shut off.",
+     "field_cue": "Stay off tank ends to avoid BLEVE projectile zone.",
+     "difficulty": 3,
+     "citation_id": "ff2-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:ff2-fc-005",
+    "sourceId": "ff2-fc-005",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "card_id": "ff2-fc-005",
+     "domain_id": "ff2-dom-01",
+     "front": "EV/Hybrid High-Voltage Color",
+     "back": "Bright orange conduits/cables — NEVER cut during vehicle extrication.",
+     "field_cue": "Confirm vehicle is powered down and immobilized.",
+     "difficulty": 1,
+     "citation_id": "ff2-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   },
+   {
+    "registryId": "s11a:ff2-fc-006",
+    "sourceId": "ff2-fc-006",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "card_id": "ff2-fc-006",
+     "domain_id": "ff2-dom-02",
+     "front": "Peel and Peek Rule",
+     "back": "Strip interior pillar trim before cutting A-, B-, or C-posts to spot undeployed airbag inflators.",
+     "field_cue": "Prevents severing pressurized gas cylinders.",
+     "difficulty": 2,
+     "citation_id": "ff2-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:ff2-fc-007",
+    "sourceId": "ff2-fc-007",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "card_id": "ff2-fc-007",
+     "domain_id": "ff2-dom-03",
+     "front": "Hydraulic Pinhole Leak Hazard",
+     "back": "High-pressure fluid can inject through skin and gloves; NEVER check hoses with hands.",
+     "field_cue": "Use cardboard or tag hose out of service immediately.",
+     "difficulty": 3,
+     "citation_id": "ff2-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:ff2-fc-008",
+    "sourceId": "ff2-fc-008",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "card_id": "ff2-fc-008",
+     "domain_id": "ff2-dom-04",
+     "front": "In-Line Eductor Failure Cause",
+     "back": "Excessive backpressure (kinks, long hose, elevation, mismatched nozzle GPM) stops foam pickup.",
+     "field_cue": "Verify nozzle GPM matches eductor rating.",
+     "difficulty": 3,
+     "citation_id": "ff2-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:ff2-fc-009",
+    "sourceId": "ff2-fc-009",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "card_id": "ff2-fc-009",
+     "domain_id": "ff2-dom-01",
+     "front": "Wet vs. Dry vs. Deluge Sprinklers",
+     "back": "Wet = water in pipes; Dry = pressurized air in pipes; Deluge = open heads + separate detection valve.",
+     "field_cue": "Check riser room valve type during pre-planning.",
+     "difficulty": 2,
+     "citation_id": "ff2-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:ff2-fc-010",
+    "sourceId": "ff2-fc-010",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "card_id": "ff2-fc-010",
+     "domain_id": "ff2-dom-02",
+     "front": "Concrete Spalling Myth",
+     "back": "Spalling indicates rapid intense heating/moisture expansion — NOT automatic proof of liquid accelerant.",
+     "field_cue": "Preserve area for qualified investigator and lab testing.",
+     "difficulty": 3,
+     "citation_id": "ff2-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:ff2-fc-011",
+    "sourceId": "ff2-fc-011",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "card_id": "ff2-fc-011",
+     "domain_id": "ff2-dom-03",
+     "front": "Evidence Chain of Custody",
+     "back": "Document who found, guarded, and transferred physical evidence without unauthorized movement.",
+     "field_cue": "Minimize overhaul around suspected origin.",
+     "difficulty": 2,
+     "citation_id": "ff2-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:ff2-fc-012",
+    "sourceId": "ff2-fc-012",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "card_id": "ff2-fc-012",
+     "domain_id": "ff2-dom-04",
+     "front": "Hose Service Testing Safety",
+     "back": "Bleed all air before pressurizing; keep personnel clear of pressurized test lengths.",
+     "field_cue": "Compressed air causes violent whip if hose bursts.",
+     "difficulty": 2,
+     "citation_id": "ff2-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:ff2-fc-013",
+    "sourceId": "ff2-fc-013",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "card_id": "ff2-fc-013",
+     "domain_id": "ff2-dom-01",
+     "front": "Transfer of Command Briefing",
+     "back": "Report conditions, actions taken, crew locations/accountability, and resource needs.",
+     "field_cue": "Use Side A/B/C/D references consistently.",
+     "difficulty": 2,
+     "citation_id": "ff2-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:ff2-fc-014",
+    "sourceId": "ff2-fc-014",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "card_id": "ff2-fc-014",
+     "domain_id": "ff2-dom-02",
+     "front": "FF-II Technical Rescue Scope",
+     "back": "Establish perimeter, control utilities, provide lighting/staging — do not enter specialist hazard zones without technician training.",
+     "field_cue": "Keep non-essential crews back from trench lips.",
+     "difficulty": 2,
+     "citation_id": "ff2-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:ff2-fc-015",
+    "sourceId": "ff2-fc-015",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "card_id": "ff2-fc-015",
+     "domain_id": "ff2-dom-03",
+     "front": "FF-II Curriculum Basis",
+     "back": "IFSTA Essentials of Fire Fighting 8th Edition primary basis; NFPA 1010 (2024) underlying JPR only.",
+     "field_cue": "Never conflate with ICC building/fire codes.",
+     "difficulty": 1,
+     "citation_id": "ff2-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   }
+  ],
+  "scenarios": [
+   {
+    "registryId": "orig:FF2-SC01",
+    "sourceId": "FF2-SC01",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/scenarios_10.json",
+    "item": {
+     "id": "FF2-SC01",
+     "title": "FF-II Scenario 01 — Initial Command & Transfer (IFSTA 8th FF-II Ch. 1)",
+     "location": "Side A (Front)",
+     "situation": "First-due acting officer arrives on Side A (Front) with fire showing from Division 2 window. Battalion Chief arrives 6 minutes later.",
+     "action": "Establish named command on arrival ('Maple Street Command'), declare offensive mode, assign divisions, verify PAR, then give structured transfer briefing and announce transfer via radio.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF2-SC02",
+    "sourceId": "FF2-SC02",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/scenarios_10.json",
+    "item": {
+     "id": "FF2-SC02",
+     "title": "FF-II Scenario 02 — Structural Collapse Zone (IFSTA 8th FF-II Ch. 2)",
+     "location": "Side B (Left) Wall",
+     "situation": "A 30-foot unreinforced masonry wall on Side B (Left) begins bowing outward with cracking mortar during a defensive commercial fire.",
+     "action": "Call emergency traffic immediately, establish >=45 ft collapse zone (1.5× wall height), pull crews/apparatus back, and keep perimeter secured.",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-SC03",
+    "sourceId": "FF2-SC03",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/scenarios_10.json",
+    "item": {
+     "id": "FF2-SC03",
+     "title": "FF-II Scenario 03 — TIC Overhaul Scan (IFSTA 8th FF-II Ch. 2)",
+     "location": "Side C (Back) Interior",
+     "situation": "After knockdown in a Side C (Back) hallway, visibility is hazy and a mirror/glass cabinet hangs near a suspected hot wall.",
+     "action": "Operate TIC recognizing glass/mirror reflection limits, check surrounding drywall/ceiling for hidden heat pockets, verify physically before confirming extinguishment.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF2-SC04",
+    "sourceId": "FF2-SC04",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/scenarios_10.json",
+    "item": {
+     "id": "FF2-SC04",
+     "title": "FF-II Scenario 04 — Hybrid SUV Extrication (IFSTA 8th FF-II Ch. 3)",
+     "location": "Side A (Front) Roadway",
+     "situation": "Patient pinned in a side-resting hybrid SUV facing Side A (Front) lane with orange cables visible beneath the damaged dash.",
+     "action": "Stabilize vehicle with struts/cribbing first, disconnect 12V negative then positive, peel trim ('peek before you cut') around airbags, avoid all orange high-voltage cabling.",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-SC05",
+    "sourceId": "FF2-SC05",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/scenarios_10.json",
+    "item": {
+     "id": "FF2-SC05",
+     "title": "FF-II Scenario 05 — Technical Trench Support (IFSTA 8th FF-II Ch. 3)",
+     "location": "Side D (Right) Excavation",
+     "situation": "FF-II crew arrives first to an unshored 8-foot trench collapse on Side D (Right) before specialized rescue teams arrive.",
+     "action": "Establish hot/warm/cold zones, forbid entry into unshored trench, stage air/tools/lighting, shut nearby vibrating machinery, keep bystanders back.",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-SC06",
+    "sourceId": "FF2-SC06",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/scenarios_10.json",
+    "item": {
+     "id": "FF2-SC06",
+     "title": "FF-II Scenario 06 — Ethanol Fuel Pool Fire (IFSTA 8th FF-II Ch. 4)",
+     "location": "Side B (Left) Loading Bay",
+     "situation": "A spilled ethanol-blend flammable liquid ignites beside a concrete loading wall on Side B (Left).",
+     "action": "Select alcohol-resistant (AR) Class B foam matched to eductor GPM, apply gently using bank-down method off the concrete wall, monitor vapor blanket integrity.",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-SC07",
+    "sourceId": "FF2-SC07",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/scenarios_10.json",
+    "item": {
+     "id": "FF2-SC07",
+     "title": "FF-II Scenario 07 — Pressurized Propane Tank Fire (IFSTA 8th FF-II Ch. 4)",
+     "location": "Side C (Back) Yard",
+     "situation": "An exterior propane tank on Side C (Back) vents flame from its relief area; tank metal shows darkening and whistling pitch rises.",
+     "action": "Do not extinguish flame without shutting flow; apply heavy unmanned cooling streams from safe uphill/upwind position and withdraw immediately on worsening BLEVE cues.",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-SC08",
+    "sourceId": "FF2-SC08",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/scenarios_10.json",
+    "item": {
+     "id": "FF2-SC08",
+     "title": "FF-II Scenario 08 — Origin & Cause Preservation (IFSTA 8th FF-II Ch. 5)",
+     "location": "Side D (Right) Storage Room",
+     "situation": "During overhaul on Side D (Right), crew spots two separated plastic fuel jugs and an unusual floor pour pattern.",
+     "action": "Halt disturbance immediately, preserve scene with barrier tape, start scene security log, maintain chain of custody, notify Command/investigator, verify consent/warrant needs.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FF2-SC09",
+    "sourceId": "FF2-SC09",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/scenarios_10.json",
+    "item": {
+     "id": "FF2-SC09",
+     "title": "FF-II Scenario 09 — Annual Service Hose Testing (IFSTA 8th FF-II Ch. 6)",
+     "location": "Side A (Front) Station Apron",
+     "situation": "Testing 300 feet of 1.75-inch attack line on the Side A (Front) apron; one coupling mark shifts 1/2 inch under pressure.",
+     "action": "Bleed air before pressurizing, stand clear during hold, note slippage, release pressure slowly, red-tag defective section immediately, and log serial test result.",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "orig:FF2-SC10",
+    "sourceId": "FF2-SC10",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff2",
+    "namespace": "orig",
+    "sourceFile": "recovered/ff2/original/scenarios_10.json",
+    "item": {
+     "id": "FF2-SC10",
+     "title": "FF-II Scenario 10 — Pre-Incident Survey & Home Safety (IFSTA 8th FF-II Ch. 7)",
+     "location": "Side A–D Commercial & Residential",
+     "situation": "Company performs pre-incident survey of a Side A–D strip mall plus a consented residential safety visit nearby.",
+     "action": "Document Side A–D access, trusses, FDC/hydrants, shutoffs, and hazmat for mall; check multi-level smoke/CO alarms, cords, and 2-ways-out escape plan at residence.",
+     "evidence_label": "PACKAGE-ASSERTED"
+    }
+   },
+   {
+    "registryId": "s11a:ff2-sc-01",
+    "sourceId": "ff2-sc-01",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "scenario_id": "ff2-sc-01",
+     "domain_id": "ff2-dom-01",
+     "title": "Ethanol Tanker Spill Fire — Polar Solvent Foam Selection",
+     "setting": "Highway loading ramp with 400-gallon burning ethanol spill pooling near a concrete retaining wall",
+     "side_layout": {
+      "side_a_front": "Approach lane upwind",
+      "side_b_left": "Storm drain inlet",
+      "side_c_back": "Concrete retaining wall directly behind spill",
+      "side_d_right": "Grass embankment"
+     },
+     "situation_brief": "Dispatch confirms the cargo is E85/ethanol (polar solvent). Standard AFFF and AR-AFFF concentrates are both on the apparatus. A concrete retaining wall sits behind the spill on Side C (Back).",
+     "decision_prompt": "Which concentrate and application technique should the Firefighter II select?",
+     "options": [
+      "Standard hydrocarbon AFFF plunged directly into the center of the pool",
+      "Alcohol-resistant (AR) Class B foam applied gently using the bank-down method off the Side C retaining wall (or roll-on from Side A)",
+      "Class A foam at 0.5% with a solid water stream",
+      "Plain water fog swept vigorously into the fuel"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Standard AFFF breaks down on polar solvents, and plunging streams submerge foam and splash burning ethanol toward Side B storm drains.",
+     "debrief_rationale": "AR Class B foam applied via bank-down or roll-on builds an intact polymeric vapor barrier without agitating the fuel.",
+     "difficulty": 4,
+     "citation_id": "ff2-cit-01"
+    }
+   },
+   {
+    "registryId": "s11a:ff2-sc-02",
+    "sourceId": "ff2-sc-02",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "scenario_id": "ff2-sc-02",
+     "domain_id": "ff2-dom-02",
+     "title": "Impinged 500-Gallon Propane Tank on Side C",
+     "setting": "Rural equipment yard, wood shed burning 10 feet from a horizontal 500-gallon LP-gas tank",
+     "side_layout": {
+      "side_a_front": "Yard gate and hydrant supply",
+      "side_b_left": "Open gravel access upwind",
+      "side_c_back": "Horizontal propane tank with relief valve roaring",
+      "side_d_right": "Tank end facing metal storage trailer"
+     },
+     "situation_brief": "Flames from the shed impinge on the upper shell of the horizontal propane tank on Side C, and the pressure relief valve is venting flame vertically with rising pitch.",
+     "decision_prompt": "What is the safest initial FF-II tactical action?",
+     "options": [
+      "Advance straight toward the Side D tank end and extinguish the relief-valve flame immediately",
+      "Establish heavy unmanned/protected cooling streams aimed at the upper vapor space from the tank sides (staying off both domed ends) while keeping relief flame burning until fuel/heat is controlled",
+      "Use a booster line from 10 feet away",
+      "Close the relief valve with a wrench"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Rising relief-valve pitch and upper-shell impingement warn of impending BLEVE; tank ends are high-lethality projectile paths.",
+     "debrief_rationale": "Cooling the vapor space from the sides prevents metal weakening while avoiding vapor-cloud explosion from premature flame extinguishment.",
+     "difficulty": 4,
+     "citation_id": "ff2-cit-02"
+    }
+   },
+   {
+    "registryId": "s11a:ff2-sc-03",
+    "sourceId": "ff2-sc-03",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "scenario_id": "ff2-sc-03",
+     "domain_id": "ff2-dom-03",
+     "title": "Hybrid SUV Side-Impact Extrication",
+     "setting": "Two-lane arterial collision, driver pinned in late-model hybrid SUV resting on all four wheels",
+     "side_layout": {
+      "side_a_front": "Crumpled front engine/inverter bay",
+      "side_b_left": "Impacted driver doors jammed shut",
+      "side_c_back": "Intact rear hatch",
+      "side_d_right": "Passenger side clear"
+     },
+     "situation_brief": "The dashboard is silent ('Ready' light unknown) and you must remove the Side B (Left) doors and displace the B-pillar to extricate the pinned driver.",
+     "decision_prompt": "Which preparation sequence is mandatory before cutting the B-pillar?",
+     "options": [
+      "Cut the B-pillar immediately to save time",
+      "Stabilize vehicle, verify power-down/key-fob distance, deploy protection line, disconnect 12V auxiliary system per SOP, and peel-and-peek B-pillar trim for airbag inflators and orange HV cabling",
+      "Cut all orange cables under the rocker panel first",
+      "Lift the car by the bumper without cribbing"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Unstabilized silent-running hybrids can lurch unexpectedly, and blind cuts can trigger undeployed airbags or arc high-voltage cables.",
+     "debrief_rationale": "Stabilization, power-down verification, and peel-and-peek inspection eliminate hidden extrication hazards prior to hydraulic cutting.",
+     "difficulty": 4,
+     "citation_id": "ff2-cit-03"
+    }
+   },
+   {
+    "registryId": "s11a:ff2-sc-04",
+    "sourceId": "ff2-sc-04",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/ff2/session11-unified/04_ff2.json",
+    "item": {
+     "scenario_id": "ff2-sc-04",
+     "domain_id": "ff2-dom-04",
+     "title": "Suspected Incendiary Origin During Overhaul",
+     "setting": "Vacant commercial office after quick knockdown on Side B suite",
+     "side_layout": {
+      "side_a_front": "Glass storefront forced by first-in crew",
+      "side_b_left": "Back office with heavy localized floor char and melted plastic jug",
+      "side_c_back": "Locked steel rear door",
+      "side_d_right": "Undamaged conference room"
+     },
+     "situation_brief": "While beginning overhaul in the Side B office, you uncover a melted gasoline container beside a disconnected power strip and a second separate burned pile of paper in the Side D conference room.",
+     "decision_prompt": "How should you handle the scene?",
+     "options": [
+      "Sweep the melted jug into a trash bag and wash the floor clean",
+      "Halt overhaul in both areas immediately, leave items undisturbed, secure the perimeter, notify the company officer/fire investigator, and log observations",
+      "Move the jug to the conference room so both items are together",
+      "Leave the building unlocked and return to quarters"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Disturbing or washing away potential ignitable-liquid evidence destroys forensic integrity and chain of custody.",
+     "debrief_rationale": "FF-II crews preserve origin areas intact, minimize water disturbance, and maintain continuous custody until investigators take over.",
+     "difficulty": 3,
+     "citation_id": "ff2-cit-04"
+    }
+   },
+   {
+    "registryId": "supp:FF2-SCEN-01",
+    "sourceId": "FF2-SCEN-01",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff2",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/ff2/realistic_tactical_scenarios_s1x.json",
+    "item": {
+     "scenario_id": "FF2-SCEN-01",
+     "title": "Hybrid Sedan Intersection Entrapment — Stabilization & Peel-and-Peek",
+     "module_refs": [
+      "ff2-M2"
+     ],
+     "side_layout": {
+      "A": "Front hood facing oncoming traffic",
+      "B": "Driver side (pinned occupant)",
+      "C": "Rear hatch",
+      "D": "Passenger side against guardrail"
+     },
+     "critical_checkpoints": [
+      "Block traffic, deploy charged protection line, chock wheels, crib chassis, power OFF hybrid ignition, move key fob clear.",
+      "Peel interior trim on Side B A-pillar and B-pillar to expose hidden SRS cylinders and orange high-voltage lines before cutting.",
+      "Shield occupant cleanly before glass management and powered rescue tool cuts."
+     ],
+     "citations": [
+      {
+       "authority": "IFSTA",
+       "document": "Essentials of Fire Fighting",
+       "edition": "8th Ed.",
+       "section_ref": "Ch. 20 [UNVERIFIED]",
+       "verification_status": "UNVERIFIED"
+      }
+     ]
+    }
+   },
+   {
+    "registryId": "supp:FF2-SCEN-02",
+    "sourceId": "FF2-SCEN-02",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff2",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/ff2/realistic_tactical_scenarios_s1x.json",
+    "item": {
+     "scenario_id": "FF2-SCEN-02",
+     "title": "Fuel Tanker Spill & Propane Cylinder Valve Fire",
+     "module_refs": [
+      "ff2-M3"
+     ],
+     "side_layout": {
+      "A": "Upwind roadway staging",
+      "B": "Adjacent concrete retaining wall next to hydrocarbon pool",
+      "C": "Burning propane cylinder venting at relief valve",
+      "D": "Downhill storm grate"
+     },
+     "critical_checkpoints": [
+      "Apply Class B foam using Bank-Down off the Side B retaining wall or Roll-On ahead of the spill—NEVER plunge directly into burning fuel.",
+      "On the Side C pressurized propane cylinder, cool the upper vapor space from safe angle and do NOT extinguish the flame unless shutting off the fuel valve.",
+      "Transmit structured CAN reports to Command throughout mitigation."
+     ],
+     "citations": [
+      {
+       "authority": "IFSTA",
+       "document": "Essentials of Fire Fighting",
+       "edition": "8th Ed.",
+       "section_ref": "Ch. 18, 19 [UNVERIFIED]",
+       "verification_status": "UNVERIFIED"
+      }
+     ]
+    }
+   },
+   {
+    "registryId": "supp:FF2-SCEN-03",
+    "sourceId": "FF2-SCEN-03",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "ff2",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/ff2/realistic_tactical_scenarios_s1x.json",
+    "item": {
+     "scenario_id": "FF2-SCEN-03",
+     "title": "Strip-Mall Storage Unit Overhaul — Suspect Origin & Chain of Custody",
+     "module_refs": [
+      "ff2-M1",
+      "ff2-M4"
+     ],
+     "side_layout": {
+      "A": "Storefront glass entrance",
+      "B": "Shared firewall",
+      "C": "Rear storage corner with two disconnected pour patterns",
+      "D": "Adjacent retail unit"
+     },
+     "critical_checkpoints": [
+      "Keep SCBA on throughout overhaul until atmospheric monitoring verifies safe CO/HCN/O2 readings.",
+      "Stop disturbing Side C debris immediately upon spotting disconnected origin points and pour patterns; protect in place and preserve chain of custody for the fire investigator."
+     ],
+     "citations": [
+      {
+       "authority": "IFSTA",
+       "document": "Essentials of Fire Fighting",
+       "edition": "8th Ed.",
+       "section_ref": "Ch. 17, 21 [UNVERIFIED]",
+       "verification_status": "UNVERIFIED"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

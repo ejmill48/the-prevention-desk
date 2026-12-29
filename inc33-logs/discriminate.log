@@ -1,0 +1,17 @@
+/ -> / HTTP 200 pageErr=0
+/nonexistent-xyz -> /nonexistent-xyz HTTP 404 pageErr=0
+/kids-corner -> /kids-corner HTTP 404 pageErr=4
+/kids-corner/certificate -> /kids-corner/certificate HTTP 404 pageErr=4
+/start-here/kids-corner/certificate -> /kids-corner/certificate HTTP 404 pageErr=4
+/cert/bogus-cert -> /cert/bogus-cert HTTP 404 pageErr=0
+/junior-fire-academy -> /junior-fire-academy HTTP 200 pageErr=0
+/cadet -> /cadet HTTP 200 pageErr=0
+/practice/fi1/study-plan -> /practice/fi1/study-plan HTTP 200 pageErr=1
+/practice/ff1/study-plan -> /practice/ff1/study-plan HTTP 404 pageErr=0
+/practice/fi2/study-plan -> /practice/fi2/study-plan HTTP 200 pageErr=1
+/practice/fi1/system -> /practice/fi1/system HTTP 200 pageErr=1
+/practice/ff1/system -> /practice/ff1/system HTTP 200 pageErr=1
+/practice/fi1 -> /practice/fi1 HTTP 200 pageErr=0
+/practice/fi1/system -> /practice/fi1/system HTTP 200 pageErr=0
+/practice/fi1/system -> /practice/fi1/system HTTP 200 pageErr=0
+/practice/fi1/study-plan -> /practice/fi1/study-plan HTTP 200 pageErr=0

@@ -1,0 +1,18 @@
+== Boot A — GATE_ENABLED=0 (development posture) ==
+  ✓ 10x GET /flashcards signed-out -> 200 every time
+  ✓ signed-out face carries the member locknote
+  ✓ signed-out face serializes zero deck data
+  ✗ FAIL: zero `unstable value` warnings in server log after 10 signed-out /flashcards — count=10
+  ✓ GET /flashcards signed-in (dev session) -> 200
+  ✓ signed-in face carries the decks (entitlement behavior unchanged)
+  ✗ FAIL: still zero `unstable value` warnings after signed-in /flashcards — count=11
+  ✓ GET /library signed-out -> 200 (sibling EntitlementsDegradedGate face)
+  ✓ GET /daily-board signed-out -> 200 (sibling EntitlementsDegradedGate face)
+  ✓ GET /lab signed-out -> 200 (sibling EntitlementsDegradedGate face)
+  ✗ FAIL: still zero `unstable value` warnings after sibling gate faces — count=14
+== Boot B — GATE_ENABLED=1, GATE_PASSWORD set ==
+  ✓ no-cookie /flashcards -> 401 gate face (got 401)
+  ✓ gate face carries no deck data
+  ✓ zero `unstable value` warnings in gate-on server log
+
+== Prerender-warning probe: 11 passed, 3 failed ==

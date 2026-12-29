@@ -1,0 +1,10 @@
+== Boot A — GATE_ENABLED=1, GATE_PASSWORD set ==
+file:///home/hatch/workspace/website-construction-2026-12-19/webapp/scripts/gate-posture-probe.mjs:61
+  if (!ready) throw new Error(`server on ${port} did not boot`);
+                    ^
+
+Error: server on 3121 did not boot
+    at boot (file:///home/hatch/workspace/website-construction-2026-12-19/webapp/scripts/gate-posture-probe.mjs:61:21)
+    at async file:///home/hatch/workspace/website-construction-2026-12-19/webapp/scripts/gate-posture-probe.mjs:88:17
+
+Node.js v24.22.1

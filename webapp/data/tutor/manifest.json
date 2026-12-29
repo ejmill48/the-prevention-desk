@@ -1,0 +1,41 @@
+{
+ "generatedAt": "2026-12-27T04:22:19.863Z",
+ "chunks": 1195,
+ "questions": 1122,
+ "flaggedExcluded": 0,
+ "uncitedExcluded": [
+  "ff2-099"
+ ],
+ "perCert": {
+  "fi1": {
+   "sample": 15,
+   "packet": 165
+  },
+  "fi2": {
+   "sample": 15,
+   "packet": 143,
+   "timed": 102
+  },
+  "cfi": {
+   "sample": 15,
+   "packet": 309
+  },
+  "ff1": {
+   "sample": 14,
+   "packet": 147
+  },
+  "ff2": {
+   "sample": 15,
+   "packet": 134
+  },
+  "emt": {
+   "sample": 15,
+   "packet": 135
+  }
+ },
+ "glossaryTerms": 14,
+ "docChunks": 59,
+ "nonQuestionSource": "preserved verbatim from the previous corpus (73 chunks; glossary/doc sources absent from this tree)",
+ "certChunks": "runtime-derived from lib/certs.ts in lib/tutor/grounding.ts (single source, drift-free)",
+ "corpusHash": "ea7628c0851458f791ca5ec5d8816f1e0b05a17086f4d2b035e86f2e84152405"
+}

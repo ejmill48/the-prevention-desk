@@ -1,0 +1,108 @@
+== 1. Hash verification vs package MANIFEST_SHA256.csv pins ==
+Pin source: embedded in this harness from the package MANIFEST_SHA256.csv
+  (package TPD_Session20_Engines_FirePrevention_20261218.zip,
+   sha256 91aa5f2160e854eaac82a06df17d17b782308d92437422e7823a58f1824a32a2).
+  NOTE: extracted package manifest not found at /tmp/inc07/s20/TPD_Session20_Engines_FirePrevention/MANIFEST_SHA256.csv — relying on embedded pins only.
+  PASS served shared_engines/engines.js sha256=f0d84a832bc9… == pin
+  PASS served shared_engines/engines.css sha256=33681ca08358… == pin
+  PASS served academies/fi1_academy.html sha256=58d5f8e24dce… == pin
+  PASS served academies/fi2_academy.html sha256=4e13549a7a19… == pin
+  PASS served academies/cfi_academy.html sha256=38451af2ec30… == pin
+  SKIP package SVG not present at extracted path: graphics/svg/commercial_floorplan_sides.svg (pin f8fac93ed243… embedded; filename is in the package graphics set)
+  SKIP package SVG not present at extracted path: graphics/svg/egress_diagonal_separation.svg (pin 410c5191f91a… embedded; filename is in the package graphics set)
+  SKIP package SVG not present at extracted path: graphics/svg/fire_alarm_facp_diagram.svg (pin a7905d820271… embedded; filename is in the package graphics set)
+  SKIP package SVG not present at extracted path: graphics/svg/hazmat_control_area_layout.svg (pin db67cff9257d… embedded; filename is in the package graphics set)
+  SKIP package SVG not present at extracted path: graphics/svg/kitchen_suppression_hood.svg (pin 56b1f57f6343… embedded; filename is in the package graphics set)
+  SKIP package SVG not present at extracted path: graphics/svg/sprinkler_riser_assembly.svg (pin 7fcc185eacc9… embedded; filename is in the package graphics set)
+
+== 2. engines.js load in Node vm (parse + IIFE + export shape) ==
+  engines.js parsed and IIFE executed; window.TPD_ENGINES present: true
+  typeof TPD_ENGINES.initAcademy: function
+  initAcademy(storageKey, [], {}) completed under null-DOM stubs: loadState ran against the localStorage stub and renderAll() returned early because #academy-grid is absent (getElementById -> null). No DOM was rendered and no click handler was exercised; DOM rendering is NOT verified by this harness.
+
+== 3. Exercise extraction from SERVED academy HTML ==
+  fi1: storageKey=tpd_s20_fi1_v1 exercises=16 svgMap keys=6
+  fi2: storageKey=tpd_s20_fi2_v1 exercises=18 svgMap keys=6
+  cfi: storageKey=tpd_s20_cfi_v1 exercises=14 svgMap keys=6
+  Total extracted: 48 exercises (expected 48)
+
+== 4. Cross-check vs source_verification/priority_48_fp_verification.csv ==
+  NOTE: live CSV not found at extracted package path — using the embedded fallback copy of priority_48_fp_verification.csv.
+  Lesson-code set equality: PASS (48 codes on both sides)
+  Engine kind, key_status and pathway agree with the CSV for every lesson.
+
+== 5. Per-engine-kind summary ==
+  calculation: 7 exercise(s), 7/7 contract-valid
+  measurement: 4 exercise(s), 4/4 contract-valid
+  sequencing: 5 exercise(s), 5/5 contract-valid
+  document_review: 7 exercise(s), 7/7 contract-valid
+  code_navigation: 5 exercise(s), 5/5 contract-valid
+  interactive_diagram: 3 exercise(s), 3/3 contract-valid
+  equipment_recognition: 9 exercise(s), 9/9 contract-valid
+  branching: 4 exercise(s), 4/4 contract-valid
+  report_preparation: 1 exercise(s), 1/1 contract-valid
+  multi_stage_capstone: 3 exercise(s), 3/3 contract-valid
+
+== Per-academy exercise list (lesson_code — engine) ==
+  fi1 (16):
+    FI1-M1-L01 — code_navigation
+    FI1-M1-L02 — branching
+    FI1-M1-L03 — report_preparation
+    FI1-M1-L04 — document_review
+    FI1-M2-L01 — sequencing
+    FI1-M2-L02 — equipment_recognition
+    FI1-M2-L03 — measurement
+    FI1-M2-L04 — document_review
+    FI1-M3-L01 — interactive_diagram
+    FI1-M3-L02 — calculation
+    FI1-M3-L03 — measurement
+    FI1-M3-L04 — equipment_recognition
+    FI1-M4-L01 — document_review
+    FI1-M4-L02 — calculation
+    FI1-M4-L03 — measurement
+    FI1-M4-L04 — multi_stage_capstone
+  fi2 (18):
+    FI2-M1-L01 — calculation
+    FI2-M1-L02 — measurement
+    FI2-M1-L03 — calculation
+    FI2-M1-L04 — code_navigation
+    FI2-M1-L05 — sequencing
+    FI2-M2-L01 — branching
+    FI2-M2-L02 — interactive_diagram
+    FI2-M2-L03 — document_review
+    FI2-M2-L04 — document_review
+    FI2-M3-L01 — code_navigation
+    FI2-M3-L02 — calculation
+    FI2-M3-L03 — equipment_recognition
+    FI2-M3-L04 — branching
+    FI2-M3-L05 — sequencing
+    FI2-M4-L01 — sequencing
+    FI2-M4-L02 — equipment_recognition
+    FI2-M4-L03 — equipment_recognition
+    FI2-M4-L04 — multi_stage_capstone
+  cfi (14):
+    CFI-M1-L01 — code_navigation
+    CFI-M1-L02 — branching
+    CFI-M1-L03 — code_navigation
+    CFI-M2-L01 — document_review
+    CFI-M2-L02 — calculation
+    CFI-M2-L03 — interactive_diagram
+    CFI-M2-L04 — sequencing
+    CFI-M3-L01 — equipment_recognition
+    CFI-M3-L02 — document_review
+    CFI-M3-L03 — equipment_recognition
+    CFI-M3-L04 — calculation
+    CFI-M4-L01 — equipment_recognition
+    CFI-M4-L02 — equipment_recognition
+    CFI-M4-L03 — multi_stage_capstone
+
+== Notes and NOT VERIFIED ==
+  NOTE: handler tolerance semantics are `p.tolerance || 0.5` (engines.js), so a declared tolerance of 0 is treated as 0.5 at runtime; declared values were validated as data and the declared expected answer passes under both readings.
+  NOTE: academy exercise counts are fi1=16, fi2=18, cfi=14 (total 48), matching the package's own tests/executed_test_evidence.json academy_counts.
+  NOT VERIFIED: DOM rendering of any widget (no real DOM in this harness; initAcademy was only proven to load and to no-op render under null-DOM stubs).
+  NOT VERIFIED: click-handler behavior in a browser, scoring/XP persistence in a real browser, keyboard/screen-reader behavior — no browser was used.
+  NOT VERIFIED: subject-matter correctness of any answer key — all 48 keys carry key_status PRACTICE_KEY_PENDING_SME_APPROVAL (sme_approved=FALSE in the linkage CSV) and no SME approval is claimed.
+  NOT VERIFIED: the package zip's own hash was not recomputed by this harness; pins come from the package MANIFEST_SHA256.csv as embedded above.
+
+ENGINES HARNESS: 48/48 exercises contract-valid
+Harness result: PASS (hashes, vm load, CSV cross-check, all contracts)

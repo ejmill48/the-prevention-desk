@@ -1,0 +1,129 @@
+{
+  "title": "Check citation overlay — prose pins transcribed (Increment 202)",
+  "date": "2026-12-26",
+  "status": "BOUND_DEV_ONLY_UNVERIFIED",
+  "sme": "0/152 isolated tree",
+  "note": "15 orig interactive_checks (FF1/FF2/FI1) carried their citation pin only in rationale prose, with no citation field, so every face rendered them uncited. This overlay binds each pin verbatim from the item's own rationale with its evidence label attached, so the fence travels with the pin. Transcription, not verification: PLI verification is what removes or upgrades a label. Bank bytes stay exact and provenance pins do not move (Inc200/201 overlay shape); the packet's R1 in-bank field binding is executed as this overlay for that reason. Release per item: PLI-verified pin, label updated in the same increment. Source packet: UNCITED-CHECKS24-PLI-PACKET-dec26-2026.md (5,425 B, SHA-256 849409c6e28d979eed1f08c0489fab919a487bf906ef7a14abeb678ac76a36e7, Catalog 1pmLx2lNzGdWoCdP0PJ7OqviKmhS5AR4b).",
+  "items": [
+    {
+      "trackId": "ff1",
+      "registryId": "orig:FF1-K01",
+      "sourceId": "FF1-K01",
+      "kind": "check",
+      "citation": "IFSTA 8th Ed. FF-I Ch. 6 & Ch. 15; NFPA 1010 (2024) §6.1.2",
+      "evidenceLabel": "PRIMARY-READ"
+    },
+    {
+      "trackId": "ff1",
+      "registryId": "orig:FF1-K02",
+      "sourceId": "FF1-K02",
+      "kind": "check",
+      "citation": "IFSTA 8th Ed. FF-I Ch. 3; NFPA 1010 (2024) §6.2.3",
+      "evidenceLabel": "PRIMARY-READ"
+    },
+    {
+      "trackId": "ff1",
+      "registryId": "orig:FF1-K03",
+      "sourceId": "FF1-K03",
+      "kind": "check",
+      "citation": "IFSTA 8th Ed. FF-I Ch. 9; NFPA 1010 (2024) §6.3.6",
+      "evidenceLabel": "PACKAGE-ASSERTED"
+    },
+    {
+      "trackId": "ff1",
+      "registryId": "orig:FF1-K04",
+      "sourceId": "FF1-K04",
+      "kind": "check",
+      "citation": "IFSTA 8th Ed. FF-I Ch. 5 & Ch. 12; NFPA 1010 (2024) §6.3.11",
+      "evidenceLabel": "PACKAGE-ASSERTED"
+    },
+    {
+      "trackId": "ff1",
+      "registryId": "orig:FF1-K05",
+      "sourceId": "FF1-K05",
+      "kind": "check",
+      "citation": "IFSTA 8th Ed. FF-I Ch. 14; NFPA 1010 (2024) §6.3.21",
+      "evidenceLabel": "PRIMARY-READ"
+    },
+    {
+      "trackId": "ff2",
+      "registryId": "orig:FF2-K01",
+      "sourceId": "FF2-K01",
+      "kind": "check",
+      "citation": "IFSTA 8th Ed. FF-II Ch. 1; NFPA 1010 (2024) §7.1.2",
+      "evidenceLabel": "PRIMARY-READ"
+    },
+    {
+      "trackId": "ff2",
+      "registryId": "orig:FF2-K02",
+      "sourceId": "FF2-K02",
+      "kind": "check",
+      "citation": "IFSTA 8th Ed. FF-II Ch. 2; NFPA 1010 (2024) §7.3.3",
+      "evidenceLabel": "PRIMARY-READ"
+    },
+    {
+      "trackId": "ff2",
+      "registryId": "orig:FF2-K03",
+      "sourceId": "FF2-K03",
+      "kind": "check",
+      "citation": "IFSTA 8th Ed. FF-II Ch. 3; NFPA 1010 (2024) §7.4.1",
+      "evidenceLabel": "PACKAGE-ASSERTED"
+    },
+    {
+      "trackId": "ff2",
+      "registryId": "orig:FF2-K04",
+      "sourceId": "FF2-K04",
+      "kind": "check",
+      "citation": "IFSTA 8th Ed. FF-II Ch. 4; NFPA 1010 (2024) §7.3.1",
+      "evidenceLabel": "PACKAGE-ASSERTED"
+    },
+    {
+      "trackId": "ff2",
+      "registryId": "orig:FF2-K05",
+      "sourceId": "FF2-K05",
+      "kind": "check",
+      "citation": "IFSTA 8th Ed. FF-II Ch. 6; NFPA 1010 (2024) §7.5.2",
+      "evidenceLabel": "PACKAGE-ASSERTED"
+    },
+    {
+      "trackId": "fi1",
+      "registryId": "orig:K01",
+      "sourceId": "K01",
+      "kind": "check",
+      "citation": "2021 IFC Ch. 2; 2021 IBC 1028",
+      "evidenceLabel": "PACKAGE-ASSERTED / UNVERIFIED"
+    },
+    {
+      "trackId": "fi1",
+      "registryId": "orig:K02",
+      "sourceId": "K02",
+      "kind": "check",
+      "citation": "2021 IFC 1010.1.2.1",
+      "evidenceLabel": "PACKAGE-ASSERTED / UNVERIFIED"
+    },
+    {
+      "trackId": "fi1",
+      "registryId": "orig:K03",
+      "sourceId": "K03",
+      "kind": "check",
+      "citation": "2021 IFC 1010.2.9",
+      "evidenceLabel": "UNVERIFIED"
+    },
+    {
+      "trackId": "fi1",
+      "registryId": "orig:K04",
+      "sourceId": "K04",
+      "kind": "check",
+      "citation": "2021 IFC 1008.3.5",
+      "evidenceLabel": "UNVERIFIED"
+    },
+    {
+      "trackId": "fi1",
+      "registryId": "orig:K05",
+      "sourceId": "K05",
+      "kind": "check",
+      "citation": "2021 IFC 1032.2",
+      "evidenceLabel": "PACKAGE-ASSERTED / UNVERIFIED"
+    }
+  ]
+}

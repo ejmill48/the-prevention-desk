@@ -1,0 +1,1 @@
+global-error anchor is not present in the prerendered _global-error.html shell (client boundary); identity proof for Inc30 is source-diff comment-only + build/tsc, not prerender comparison.

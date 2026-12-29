@@ -1,0 +1,37 @@
+:: StoryTitle
+Farm Proof Fixture B — deliberately unrepresentable test input (published nowhere)
+
+:: StoryData
+{
+  "ifid": "FARM-FIXTURE-B-0000-0000-000000000002",
+  "format": "Harlowe",
+  "format-version": "3.3.9",
+  "start": "s0"
+}
+
+:: Package
+id: pi-farm-fixture-b
+version: 0.1
+class: structure
+level: 1
+author: farm-proof-lane
+door: sizeup1
+imagery-source: Test fixture — text only
+imagery-rights: n/a — farm proof fixture
+imagery-license: Desk-produced test input
+imagery-releases: no persons depicted
+imagery-marks: no identifiable marks or locations
+imagery-reviewer: checker-lane
+
+:: FactSheet
+Smoke showing from a single-story residence on side A.
+
+:: Hooks
+NFPA 1561 | pinpoint: incident management system — command established and announced
+
+:: s0
+<<set $crew = 2>> The crew is $crew strong and moving <b>fast</b> on the first line. [on-entry f1]
+[[Assign the engine|s1]]
+[[hold->s1]]
+
+:: s1 [debrief]

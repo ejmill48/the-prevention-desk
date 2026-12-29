@@ -1,0 +1,33 @@
+import { NextResponse } from "next/server";
+import { gradeB1ProbeSession } from "@/lib/b1-probe.server";
+
+/**
+ * Grade a probe run (G-23). The wire is never trusted: telemetry is
+ * sanitized against the session's own fifteen items and graded
+ * server-side, from the set. A session grades once — a second submit
+ * is refused, and its first result stands as issued (the client
+ * holds it). The graded transition is what moves the set_finished
+ * counter, exactly once.
+ */
+export async function POST(request: Request) {
+  let body: Record<string, unknown> = {};
+  try {
+    body = (await request.json()) as Record<string, unknown>;
+  } catch {
+    return NextResponse.json({ error: "That request didn't parse." }, { status: 400 });
+  }
+  const token = typeof body.token === "string" ? body.token : "";
+  if (!token) return NextResponse.json({ error: "No session token." }, { status: 400 });
+
+  const outcome = await gradeB1ProbeSession(token, body.telemetry);
+  if ("state" in outcome) {
+    if (outcome.state === "unknown") {
+      return NextResponse.json({ error: "That probe session isn't on file." }, { status: 404 });
+    }
+    return NextResponse.json(
+      { error: "This probe run has already been graded — a session grades once." },
+      { status: 409 },
+    );
+  }
+  return NextResponse.json({ result: outcome.result });
+}

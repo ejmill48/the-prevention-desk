@@ -1,0 +1,382 @@
+
+> webapp@0.1.0 build
+> node assemble.mjs && node scripts/ingestion-boundary-check.mjs && next build
+
+assemble: all 0 files rebuilt and verified
+== Ingestion boundary check ==
+  ✓ every servable content file is pinned by a record of record (185 accounted)
+  ✓ held-hash sweep clean across 185 servable files (quarantined player only at data/canonical/quarantined/HM_AWARENESS-M2-L02__player.html)
+  ✓ staged incoming/increment-10/tpd_engineering_increment_10r1_bundle.zip: gate verdict exit 1 (REJECT) and the seam receipt does not overclaim
+  ✓ practiceItemsFor remains the quarantine-filtered sampling path in lib/canonical.ts
+  ✓ no app/component reads a recovered bank directly
+
+== Ingestion boundary check: BOUNDARIES HOLD ==
+▲ Next.js 16.4.2 (Turbopack)
+✓ Running next.config.ts took 67ms
+- Cache Components enabled
+- Partial Prefetching enabled
+- Experiments (use with caution):
+  · proxyClientMaxBodySize: 33554432
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 91s
+  Running TypeScript ...
+  Finished TypeScript in 8.3s ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/555) ...
+[dev-routes] blocked dev/entitlements: fence closed — PD_DEV_ROUTES is not "1"
+[dev-routes] blocked dev/entitlements: fence closed — PD_DEV_ROUTES is not "1"
+  Generating static pages using 3 workers (138/555) 
+  Generating static pages using 3 workers (277/555) 
+  Generating static pages using 3 workers (416/555) 
+[dev-routes] blocked dev/benchmark: fence closed — PD_DEV_ROUTES is not "1"
+[dev-routes] blocked dev/benchmark: fence closed — PD_DEV_ROUTES is not "1"
+✓ Generating static pages using 3 workers (555/555) in 26.7s
+  Finalizing page optimization ...
+
+Route (app)
+┌ ◐ /
+├ ○ /_not-found
+├ ○ /academies
+├   /academies/[lessonId]
+│ ├ ◐ /academies/[lessonId]
+│ ├ ○ /academies/EMT-M1-L01
+│ ├ ○ /academies/EMT-M1-L02
+│ └ ◐ [+150 more paths]
+├ ○ /academies/engines
+├ ○ /academies/guided-practice/assembly-observation
+├ ○ /academies/guided-practice/cedar-hall
+├ ○ /academies/guided-practice/fi1-journey
+├ ○ /academies/guided-practice/flow-media
+├ ○ /academies/guided-practice/panel-evidence-lab
+├ ○ /academies/passport
+├ ○ /academies/remediation
+├ ○ /account-deleted
+├ ƒ /api/account/delete
+├ ƒ /api/app/unlock
+├ ƒ /api/attempts
+├ ƒ /api/auth-events
+├ ƒ /api/bureau/admin
+├ ƒ /api/bureau/seam
+├ ƒ /api/career/background-packet
+├ ƒ /api/career/background-packet/check
+├ ƒ /api/career/practice-application
+├ ƒ /api/career/resume
+├ ƒ /api/career/resume/review
+├ ƒ /api/client-errors
+├ ƒ /api/component-codes
+├ ƒ /api/component-codes/reveal
+├ ƒ /api/dev/benchmark
+├ ƒ /api/dev/comp
+├ ƒ /api/dev/diagnostic-grant
+├ ƒ /api/dev/discount-codes
+├ ƒ /api/dev/entitlements
+├ ƒ /api/dev/owner-grant
+├ ƒ /api/dev/register
+├ ƒ /api/dev/reviewer
+├ ƒ /api/diagnostic/mini/consent
+├ ƒ /api/diagnostic/mini/start
+├ ƒ /api/diagnostic/mini/submit
+├ ƒ /api/diagnostic/orientation
+├ ƒ /api/diagnostic/reps
+├ ƒ /api/diagnostic/start
+├ ƒ /api/diagnostic/state
+├ ƒ /api/diagnostic/submit
+├ ƒ /api/field-mode/grade
+├ ƒ /api/games/check
+├ ƒ /api/gate
+├ ƒ /api/gethired
+├ ƒ /api/gethired/draw
+├ ƒ /api/gethired/inbox
+├ ƒ /api/gethired/inbox/read
+├ ƒ /api/gethired/interview
+├ ƒ /api/gethired/interview/path
+├ ƒ /api/gethired/interview/submit
+├ ƒ /api/gethired/run/[id]
+├ ƒ /api/gethired/run/[id]/abandon
+├ ƒ /api/gethired/run/[id]/proofread
+├ ƒ /api/gethired/run/[id]/resume
+├ ƒ /api/gethired/run/[id]/submit
+├ ƒ /api/grade
+├ ƒ /api/ibc/grade
+├ ƒ /api/kids-consent
+├ ƒ /api/lab/fixwork
+├ ƒ /api/lab/telemetry
+├ ƒ /api/launch-list
+├ ƒ /api/member/applications
+├ ƒ /api/member/collections
+├ ƒ /api/member/collections/[id]
+├ ƒ /api/member/collections/[id]/items
+├ ƒ /api/member/collections/[id]/items/[itemId]
+├ ƒ /api/member/collections/[id]/questions
+├ ƒ /api/member/dates
+├ ƒ /api/member/editions
+├ ƒ /api/member/export
+├ ƒ /api/member/export-request
+├ ƒ /api/member/favorites
+├ ƒ /api/member/files
+├ ƒ /api/member/photo
+├ ƒ /api/member/rail
+├ ƒ /api/member/rail/evaluate
+├ ƒ /api/member/record
+├ ƒ /api/member/recordings
+├ ƒ /api/member/recordings/[id]
+├ ƒ /api/member/recordings/[id]/coaching
+├ ƒ /api/member/recordings/consent
+├ ƒ /api/member/sprint-interest
+├ ƒ /api/miss-journal
+├ ƒ /api/miss-journal/entry
+├ ƒ /api/mobile/session
+├ ƒ /api/plus-code
+├ ƒ /api/qotd/today
+├ ƒ /api/questions/flag
+├ ƒ /api/runs
+├ ƒ /api/tutor/chat
+├ ƒ /api/tutor/explain
+├ ƒ /api/tutor/history
+├ ƒ /api/tutor/plan
+├ ƒ /api/tutor/reeval
+├ ƒ /api/tutor/welcome
+├ ƒ /api/vouchers
+├ ƒ /api/vouchers/reveal
+├ ƒ /api/webhooks/lemonsqueezy
+├ ƒ /auth/confirm
+├ ◐ /bureau/training-officer
+├ ◐ /bureau/training-officer/managing-officer
+├ ○ /cadet
+├ ○ /cadet/academy
+├ ○ /cadet/emt-class
+├ ◐ /calculators
+├   /cert/[slug]
+│ ├ ◐ /cert/[slug]
+│ ├ ◐ /cert/ff1
+│ ├ ◐ /cert/emt
+│ └ ◐ [+4 more paths]
+├ ○ /cert/cfi/bridge
+├ ○ /cert/cfi/first-read
+├ ◐ /cert/driver-operator
+├ ○ /cert/fi1/first-read
+├ ○ /cert/fi1/tab-map
+├ ◐ /cert/hazmat-awareness
+├ ◐ /cert/hazmat-awareness/erg-drill
+├ ◐ /cert/hazmat-awareness/photo-id
+├ ◐ /cert/hazmat-awareness/practicals
+├ ○ /cert/hazmat-awareness/test-day
+├ ◐ /cert/hazmat-operations
+├ ◐ /cert/hazmat-operations/photo-id
+├ ○ /code-watch
+├ ◐ /corrections
+├ ○ /corrections-policy
+├ ◐ /daily-board
+├ ○ /departments
+├ ◐ /dev/benchmark
+├ ◐ /dev/cohort-report
+├ ◐ /diagnostic
+├ ◐ /diagnostic/mini
+├ ◐ /diagnostic/orientation
+├ ◐ /diagnostic/orientation-2024
+├ ◐ /diagnostic/reps
+├ ○ /dump-vs-desk
+├ ○ /edition-checker
+├ ○ /emt/first-read
+├ ◐ /field-mode
+├   /field-mode/[state]
+│ └ ◐ /field-mode/[state]
+├ ◐ /flashcards
+├ ○ /forgot-password
+├ ○ /get-hired
+├ ○ /gift
+├ ○ /help
+├ ◐ /inspection
+├   /inspection/[scenario]
+│ └ ◐ /inspection/[scenario]
+├ ƒ /junior-fire-academy
+├ ƒ /junior-fire-academy/confirm
+├ ○ /kit/ff1
+├ ○ /kit/fi2
+├ ◐ /lab
+├   /lab/[activity]
+│ ├ ◐ /lab/[activity]
+│ ├ ◐ /lab/ladder
+│ ├ ◐ /lab/skeleton
+│ └ ◐ [+44 more paths]
+├ ○ /lab/casebook
+├ ○ /lab/clear-path
+├ ○ /lab/erg-walk
+├ ○ /lab/fix-the-work
+├ ○ /lab/incident-commander
+├ ○ /lab/mark-stem
+├ ○ /lab/name-that-knot
+├ ○ /lab/pump-panel
+├ ○ /lab/right-hospital
+├ ○ /lab/rookie-hose
+├ ○ /lab/rookie-scba
+├ ○ /lab/studio
+├ ○ /lab/technician-walk
+├ ◐ /lab/word-games
+├ ◐ /legal
+├ ◐ /library
+├   /library/collections/[id]
+│ └ ◐ /library/collections/[id]
+├ ◐ /library/exam-day-checklist
+├ ○ /library/posters
+├ ◐ /library/starter-10
+├ ◐ /library/tab-highlight
+├ ○ /llms.txt
+├ ƒ /login
+├ ○ /maps
+├ ○ /officers
+├ ○ /one-pager
+├ ○ /practicals
+├   /practice/[cert]
+│ ├ ◐ /practice/[cert]
+│ ├ ○ /practice/ff1
+│ ├ ○ /practice/emt
+│ └ ◐ [+4 more paths]
+├   /practice/[cert]/cite
+│ └ ◐ /practice/[cert]/cite
+├   /practice/[cert]/ibc
+│ └ ◐ /practice/[cert]/ibc
+├   /practice/[cert]/ibc/flashcards
+│ └ ◐ /practice/[cert]/ibc/flashcards
+├   /practice/[cert]/ibc/quiz/[section]
+│ └ ◐ /practice/[cert]/ibc/quiz/[section]
+├   /practice/[cert]/ibc/read/[section]
+│ └ ◐ /practice/[cert]/ibc/read/[section]
+├   /practice/[cert]/ibc/test
+│ └ ◐ /practice/[cert]/ibc/test
+├   /practice/[cert]/sim
+│ └ ◐ /practice/[cert]/sim
+├   /practice/[cert]/sim/taste
+│ └ ◐ /practice/[cert]/sim/taste
+├   /practice/[cert]/study-plan
+│ └ ◐ /practice/[cert]/study-plan
+├   /practice/[cert]/subjects/[subject]/flashcards
+│ └ ◐ /practice/[cert]/subjects/[subject]/flashcards
+├   /practice/[cert]/system
+│ └ ◐ /practice/[cert]/system
+├   /practice/[cert]/worked
+│ ├ ◐ /practice/[cert]/worked
+│ ├ ○ /practice/ff1/worked
+│ ├ ○ /practice/emt/worked
+│ └ ◐ [+4 more paths]
+├ ◐ /pricing
+├ ◐ /privacy
+├ ○ /products
+├ ○ /profession
+├ ○ /profession/success
+├ ○ /profession/success/hiring-road
+├   /profession/success/hiring-road/[stage]
+│ ├ ◐ /profession/success/hiring-road/[stage]
+│ ├ ○ /profession/success/hiring-road/application
+│ ├ ○ /profession/success/hiring-road/written-testing
+│ └ ◐ [+6 more paths]
+├ ○ /profession/success/inspector-career
+├ ○ /profession/success/interviews
+├ ○ /profession/success/resume
+├ ○ /profession/success/watch-outs
+├ ○ /profession/wellbeing
+├ ○ /profession/wellbeing/families
+├ ○ /profession/wellbeing/family-rhythms
+├ ○ /profession/wellbeing/grounding
+├ ○ /profession/wellbeing/guided-breathing
+├ ○ /profession/wellbeing/help-now
+├ ○ /profession/wellbeing/helping-a-brother
+├ ○ /profession/wellbeing/job-and-mind
+├ ○ /profession/wellbeing/leadership
+├ ○ /profession/wellbeing/resources
+├ ○ /profession/wellbeing/shift-recovery
+├ ○ /profession/wellbeing/sleep-routine
+├ ○ /profession/wellbeing/stress-reflection
+├ ○ /profession/wellbeing/support-plan
+├ ○ /profession/wellbeing/support-systems
+├ ƒ /profession/wellbeing/todays-briefing
+├   /profession/wellbeing/todays-briefing/[slug]
+│ ├ ◐ /profession/wellbeing/todays-briefing/[slug]
+│ ├ ○ /profession/wellbeing/todays-briefing/supporting-a-coworker
+│ ├ ○ /profession/wellbeing/todays-briefing/the-drive-home
+│ └ ◐ [+6 more paths]
+├ ○ /profile
+├ ○ /profile/background-packet
+├ ○ /profile/background-packet/sample
+├ ○ /profile/get-hired
+├   /profile/get-hired/[runId]
+│ └ ◐ /profile/get-hired/[runId]
+├   /profile/get-hired/[runId]/interview
+│ └ ◐ /profile/get-hired/[runId]/interview
+├   /profile/get-hired/[runId]/offer
+│ └ ◐ /profile/get-hired/[runId]/offer
+├   /profile/get-hired/[runId]/path
+│ └ ◐ /profile/get-hired/[runId]/path
+├ ○ /profile/inbox
+├ ○ /profile/miss-journal
+├ ◐ /profile/miss-journal/card
+├ ○ /profile/practice-application
+├ ○ /profile/resume
+├ ○ /profile/resume/export
+├ ◐ /qotd
+├ ◐ /qotd/archive
+├ ◐ /refund
+├ ƒ /reset-password
+├ ◐ /reviews
+├ ○ /robots.txt
+├ ○ /seat-assignment
+├ ƒ /signup
+├ ○ /sitemap.xml
+├   /source/[questionId]
+│ └ ◐ /source/[questionId]
+├ ○ /start-here
+├ ○ /start-here/kids-corner
+├ ○ /start-here/kids-corner/certificate
+├ ○ /start-here/kids-corner/coloring
+├   /start-here/kids-corner/coloring/[sheet]
+│ ├ ◐ /start-here/kids-corner/coloring/[sheet]
+│ ├ ○ /start-here/kids-corner/coloring/fire-engine
+│ ├ ○ /start-here/kids-corner/coloring/ladder-truck
+│ └ ◐ [+18 more paths]
+├   /start-here/kids-corner/coloring/[sheet]/color
+│ ├ ◐ /start-here/kids-corner/coloring/[sheet]/color
+│ ├ ○ /start-here/kids-corner/coloring/fire-engine/color
+│ ├ ○ /start-here/kids-corner/coloring/ladder-truck/color
+│ └ ◐ [+18 more paths]
+├ ○ /start-here/kids-corner/educators
+├ ○ /start-here/kids-corner/educators/tour-activity-sheet
+├ ○ /start-here/kids-corner/escape-plan
+├ ○ /start-here/kids-corner/games/drive-the-fire-truck
+├ ○ /start-here/kids-corner/games/escape-plan-challenge
+├ ○ /start-here/kids-corner/games/firefighter-gear-match
+├ ○ /start-here/kids-corner/games/junior-fire-inspector
+├ ○ /start-here/kids-corner/games/spot-the-fire-hazard
+├ ○ /start-here/kids-corner/lessons
+├   /start-here/kids-corner/lessons/[lesson]
+│ ├ ◐ /start-here/kids-corner/lessons/[lesson]
+│ ├ ○ /start-here/kids-corner/lessons/lesson-1
+│ ├ ○ /start-here/kids-corner/lessons/lesson-2
+│ └ ◐ [+8 more paths]
+├ ○ /start-here/kids-corner/library
+├ ○ /start-here/kids-corner/library/bingo
+├ ○ /start-here/kids-corner/library/home-safety-checklist
+├ ○ /start-here/kids-corner/library/meeting-place-worksheet
+├ ○ /start-here/kids-corner/library/vocabulary
+├ ○ /start-here/kids-corner/library/word-search
+├ ○ /start-here/kids-corner/meet-the-crew
+├ ○ /start-here/kids-corner/passport
+├ ○ /start-here/kids-corner/station-tour
+├ ○ /start-here/kids-corner/stories
+├   /start-here/kids-corner/stories/[story]
+│ ├ ◐ /start-here/kids-corner/stories/[story]
+│ ├ ○ /start-here/kids-corner/stories/story-1
+│ ├ ○ /start-here/kids-corner/stories/story-2
+│ └ ◐ [+7 more paths]
+├ ◐ /terms
+├ ◐ /walk-the-path
+├ ◐ /watch-me-first
+└ ◐ /why-rounds
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)             prerendered as static content
+◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content
+ƒ  (Dynamic)            server-rendered on demand
+

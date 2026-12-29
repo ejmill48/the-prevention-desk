@@ -1,0 +1,3670 @@
+{
+ "trackId": "fi1",
+ "label": "ICC Fire Inspector I",
+ "standardsFamily": "ICC 2021 IFC/IBC",
+ "sequencePosition": 6,
+ "outsideRuledSequence": false,
+ "registry": "the-prevention-desk/shared-curriculum",
+ "registryVersion": "2026-12-19.3",
+ "source": "recovery-2026-12-19 (provisionally accepted production baseline, Dec 19 2026; pending Slappy2 verification; SME approval NOT GRANTED)",
+ "access": "DEV_ONLY_UNVERIFIED",
+ "totals": {
+  "checks": 10,
+  "exercises": 8,
+  "flashcards": 65,
+  "questions": 72,
+  "scenarios": 14
+ },
+ "provenance": [
+  {
+   "recoveredPath": "recovered/fi1/original/flashcards_50.json",
+   "sha256": "07788774fc1e99602191709ebaae537aec7a489faeccb600a902e01947ad235c",
+   "kind": "flashcards",
+   "namespace": "orig",
+   "itemsBound": 50
+  },
+  {
+   "recoveredPath": "recovered/fi1/original/interactive_checks.json",
+   "sha256": "36eb4559e6d1c7c8ed6b293639886cbc318d3030e03ea32cb28202749f11f3e9",
+   "kind": "interactive_checks",
+   "namespace": "orig",
+   "itemsBound": 5
+  },
+  {
+   "recoveredPath": "recovered/fi1/original/quiz_bank_50.json",
+   "sha256": "60a56687dc4774f82d9199c832410b85202dd6404150880b436ad6eeb8971a93",
+   "kind": "quiz_bank",
+   "namespace": "orig",
+   "itemsBound": 50
+  },
+  {
+   "recoveredPath": "recovered/fi1/original/scenarios_10.json",
+   "sha256": "24569aafad8cd017013d5b94c3f9aa4d0b0f50525d7f9a59090416a84f9bacf6",
+   "kind": "scenarios",
+   "namespace": "orig",
+   "itemsBound": 10
+  },
+  {
+   "recoveredPath": "recovered/fi1/session11-unified/01_fi1.json",
+   "sha256": "40ae5f67320a05b748e85768724e7f2d79670f53c98ce8ccbf0ffe8cc6aa8126",
+   "kind": "unified_track",
+   "namespace": "s11a",
+   "itemsBound": 44
+  },
+  {
+   "recoveredPath": "recovered/supplementary/fi1/vid_fi1_01_egress_clearances_checks.json",
+   "sha256": "66883d069aedef62dbce823af85d78e39d646026192cca95ec4cf14a15f251b9",
+   "kind": "video_knowledge_checks",
+   "namespace": "supp",
+   "itemsBound": 2
+  },
+  {
+   "recoveredPath": "recovered/supplementary/fi1/code_navigation_exercises_s13.json",
+   "sha256": "06cb9835b8772b70082fcb8d2e85c5e8adeeb9d74167d26ce0e4751580eee4a1",
+   "kind": "code_navigation_exercises",
+   "namespace": "supp",
+   "itemsBound": 8
+  }
+ ],
+ "items": {
+  "questions": [
+   {
+    "registryId": "orig:FI1-EG-Q01",
+    "sourceId": "FI1-EG-Q01",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q01",
+     "question": "Which three components make up a complete means of egress system under the 2021 IFC?",
+     "options": {
+      "A": "Exit access, exit, and exit discharge",
+      "B": "Corridor, stairway, and lobby",
+      "C": "Entryway, hallway, and parking lot",
+      "D": "Aisle, fire barrier, and hydrant"
+     },
+     "correct_answer": "A",
+     "rationale": "2021 IFC Chapter 2 defines a means of egress as comprising three separate and distinct parts: exit access, exit, and exit discharge.",
+     "citation": "2021 IFC Ch. 2",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q02",
+    "sourceId": "FI1-EG-Q02",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q02",
+     "question": "What is the minimum required clear width and height of a public way under the 2021 IFC?",
+     "options": {
+      "A": "8 feet wide by 8 feet high",
+      "B": "10 feet wide by 10 feet high",
+      "C": "12 feet wide by 10 feet high",
+      "D": "20 feet wide by 13 feet 6 inches high"
+     },
+     "correct_answer": "B",
+     "rationale": "A public way is a street, alley, or other parcel of land open to the outside air with a clear width and height of not less than 10 feet.",
+     "citation": "2021 IFC Ch. 2",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q03",
+    "sourceId": "FI1-EG-Q03",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q03",
+     "question": "When facing the street-address front of a building during an inspection, which side designation represents the left exterior wall?",
+     "options": {
+      "A": "Side A",
+      "B": "Side B",
+      "C": "Side C",
+      "D": "Side D"
+     },
+     "correct_answer": "B",
+     "rationale": "Standard fire-service side naming designates Side A as front, Side B as left, Side C as back/rear, and Side D as right.",
+     "citation": "TPD Standard Convention (PRIMARY-READ)",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q04",
+    "sourceId": "FI1-EG-Q04",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q04",
+     "question": "An interior exit stairway serving a 5-story office building generally requires what fire-resistance rating for its shaft enclosure?",
+     "options": {
+      "A": "30-minute fire partition",
+      "B": "1-hour fire barrier",
+      "C": "2-hour fire barrier",
+      "D": "4-hour fire wall"
+     },
+     "correct_answer": "C",
+     "rationale": "Interior exit stairways connecting four or more stories generally require a 2-hour fire-resistance-rated enclosure.",
+     "citation": "2021 IBC 1023.2",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q05",
+    "sourceId": "FI1-EG-Q05",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q05",
+     "question": "Where is combustible storage permitted inside an enclosed interior exit stairway?",
+     "options": {
+      "A": "Under the bottom flight of stairs if sprinklered",
+      "B": "On the top landing if 36 inches remain clear",
+      "C": "Nowhere; storage is strictly prohibited",
+      "D": "In a locked metal cabinet on the ground floor"
+     },
+     "correct_answer": "C",
+     "rationale": "An interior exit stairway enclosure shall not be used for any purpose that has the potential to interfere with egress, and combustible storage is strictly prohibited.",
+     "citation": "2021 IFC 1023.2 / 1032.3",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q06",
+    "sourceId": "FI1-EG-Q06",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q06",
+     "question": "At what occupant load threshold must a side-hinged egress door swing in the direction of egress travel?",
+     "options": {
+      "A": "25 or more persons",
+      "B": "50 or more persons",
+      "C": "75 or more persons",
+      "D": "100 or more persons"
+     },
+     "correct_answer": "B",
+     "rationale": "Doors must swing in the direction of egress travel where serving a room or area with an occupant load of 50 or more persons or a Group H occupancy.",
+     "citation": "2021 IFC 1010.1.2.1",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q07",
+    "sourceId": "FI1-EG-Q07",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q07",
+     "question": "What is the minimum clear opening width required for most swinging means of egress doors?",
+     "options": {
+      "A": "28 inches",
+      "B": "30 inches",
+      "C": "32 inches",
+      "D": "36 inches"
+     },
+     "correct_answer": "C",
+     "rationale": "The clear opening width of swinging egress doors shall be not less than 32 inches measured between the face of the door at 90 degrees and the latch jamb stop.",
+     "citation": "2021 IFC 1010.1.1",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q08",
+    "sourceId": "FI1-EG-Q08",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q08",
+     "question": "What is the maximum permitted leaf width of a swinging means of egress door?",
+     "options": {
+      "A": "36 inches",
+      "B": "42 inches",
+      "C": "48 inches",
+      "D": "60 inches"
+     },
+     "correct_answer": "C",
+     "rationale": "Swinging door leaves in a means of egress shall not exceed 48 inches in width to ensure manageable opening force and swing arc.",
+     "citation": "2021 IFC 1010.1.1",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q09",
+    "sourceId": "FI1-EG-Q09",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q09",
+     "question": "What is the minimum required ceiling height along a means of egress path?",
+     "options": {
+      "A": "7 feet 0 inches (84 inches)",
+      "B": "7 feet 6 inches (90 inches)",
+      "C": "8 feet 0 inches (96 inches)",
+      "D": "6 feet 8 inches (80 inches)"
+     },
+     "correct_answer": "B",
+     "rationale": "The means of egress shall have a ceiling height of not less than 7 feet 6 inches above the finished floor, with specific exceptions for projections down to 80 inches.",
+     "citation": "2021 IFC 1003.2",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q10",
+    "sourceId": "FI1-EG-Q10",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q10",
+     "question": "Objects protruding from corridor walls with leading edges between 27 and 80 inches above the floor may project no more than how far into the path?",
+     "options": {
+      "A": "2 inches",
+      "B": "4 inches",
+      "C": "6 inches",
+      "D": "8 inches"
+     },
+     "correct_answer": "B",
+     "rationale": "Wall-mounted protruding objects between 27 inches and 80 inches above the floor must not protrude more than 4 inches into the horizontal circulation path.",
+     "citation": "2021 IFC 1003.3.3",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q11",
+    "sourceId": "FI1-EG-Q11",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q11",
+     "question": "Which occupancies require a permanent, legible occupant load sign posted in a conspicuous place near the main exit?",
+     "options": {
+      "A": "All Group B office suites",
+      "B": "Every room or space that is an assembly occupancy",
+      "C": "Only buildings over 10,000 square feet",
+      "D": "Group S-1 warehouses only"
+     },
+     "correct_answer": "B",
+     "rationale": "Every room or space that is an assembly occupancy shall have the occupant load posted in a conspicuous place near the main exit or exit access doorway.",
+     "citation": "2021 IFC 1004.9",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q12",
+    "sourceId": "FI1-EG-Q12",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q12",
+     "question": "How many releasing operations are permitted to unlatch a standard required means of egress door from the egress side?",
+     "options": {
+      "A": "One releasing operation",
+      "B": "Two releasing operations",
+      "C": "Up to three if clearly labeled",
+      "D": "Two, if one is a thumb-turn deadbolt"
+     },
+     "correct_answer": "A",
+     "rationale": "The unlatching of any door or leaf shall not require more than one releasing operation.",
+     "citation": "2021 IFC 1010.2.1",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q13",
+    "sourceId": "FI1-EG-Q13",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q13",
+     "question": "Which of the following is required when a key-operated locking device is used on an eligible main exterior entrance door?",
+     "options": {
+      "A": "A 1-inch high sign stating THIS DOOR TO REMAIN UNLOCKED WHEN THIS SPACE IS OCCUPIED",
+      "B": "A spare key mounted in a break-glass box",
+      "C": "Approval from the local police department only",
+      "D": "A 15-second delayed egress alarm"
+     },
+     "correct_answer": "A",
+     "rationale": "Under the key-operated main entrance exception, a durable sign with 1-inch minimum lettering on a contrasting background must be posted on or adjacent to the door.",
+     "citation": "2021 IFC 1010.2.4",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q14",
+    "sourceId": "FI1-EG-Q14",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q14",
+     "question": "Can the key-operated main entrance locking exception be applied to a Side C rear service exit door?",
+     "options": {
+      "A": "Yes, if the sign is posted",
+      "B": "No, it applies only to the main exterior door or doors",
+      "C": "Yes, if the building is sprinklered",
+      "D": "Yes, for occupant loads under 100"
+     },
+     "correct_answer": "B",
+     "rationale": "The key-operated locking exception is restricted strictly to the main exterior door or doors in eligible occupancies, never rear or secondary exits.",
+     "citation": "2021 IFC 1010.2.4",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q15",
+    "sourceId": "FI1-EG-Q15",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q15",
+     "question": "Which occupancies require panic hardware or fire exit hardware on latching egress doors at an occupant load of 50 or more?",
+     "options": {
+      "A": "Group B and Group M",
+      "B": "Group A and Group E",
+      "C": "Group S and Group F",
+      "D": "Group R-2 and Group U"
+     },
+     "correct_answer": "B",
+     "rationale": "Doors serving Group A or Group E occupancies with an occupant load of 50 or more, and any Group H occupancy, require panic or fire exit hardware when latching/locking hardware is provided.",
+     "citation": "2021 IFC 1010.2.9",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q16",
+    "sourceId": "FI1-EG-Q16",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q16",
+     "question": "What is the primary code difference between panic hardware and fire exit hardware?",
+     "options": {
+      "A": "Panic hardware is painted red; fire exit hardware is silver",
+      "B": "Fire exit hardware is fire-rated and prohibited from having mechanical dogging",
+      "C": "Panic hardware requires electricity; fire exit hardware does not",
+      "D": "Fire exit hardware is only for exterior doors"
+     },
+     "correct_answer": "B",
+     "rationale": "Fire exit hardware is listed for both egress and fire-resistance exposure and cannot have mechanical dogging so the door remains positively latched during a fire.",
+     "citation": "2021 IFC 1010.2.9",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q17",
+    "sourceId": "FI1-EG-Q17",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q17",
+     "question": "What is the standard maximum release delay for an approved delayed egress locking system after pressure is applied?",
+     "options": {
+      "A": "5 seconds",
+      "B": "15 seconds (up to 30 seconds where approved)",
+      "C": "45 seconds",
+      "D": "60 seconds"
+     },
+     "correct_answer": "B",
+     "rationale": "Delayed egress locks must release within 15 seconds (or up to 30 seconds where approved by the fire code official) and immediately upon fire alarm/sprinkler activation or power loss.",
+     "citation": "2021 IFC 1010.2.13",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q18",
+    "sourceId": "FI1-EG-Q18",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q18",
+     "question": "Delayed egress locking systems are generally permitted only in buildings equipped throughout with what?",
+     "options": {
+      "A": "Security cameras",
+      "B": "An automatic sprinkler system or approved automatic smoke/heat detection system",
+      "C": "Two-way radio communication",
+      "D": "Standpipe systems"
+     },
+     "correct_answer": "B",
+     "rationale": "Delayed egress locks require the building to be equipped throughout with an automatic sprinkler system or an approved automatic smoke or heat detection system.",
+     "citation": "2021 IFC 1010.2.13",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q19",
+    "sourceId": "FI1-EG-Q19",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q19",
+     "question": "For sensor-release electrically locked egress doors, where must the manual 'PUSH TO EXIT' button be located?",
+     "options": {
+      "A": "At the reception desk",
+      "B": "40 to 48 inches above the floor and within 5 feet of the door",
+      "C": "Above the door frame",
+      "D": "Outside the building on Side A"
+     },
+     "correct_answer": "B",
+     "rationale": "The manual unlocking device must be located 40 to 48 inches vertically above the floor and within 5 feet of the secured doors, directly interrupting power for at least 30 seconds.",
+     "citation": "2021 IFC 1010.2.12",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q20",
+    "sourceId": "FI1-EG-Q20",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q20",
+     "question": "What is the minimum normal illumination level required at the walking surface of a means of egress?",
+     "options": {
+      "A": "0.1 footcandle",
+      "B": "0.5 footcandle",
+      "C": "1 footcandle (11 lux)",
+      "D": "5 footcandles"
+     },
+     "correct_answer": "C",
+     "rationale": "The means of egress illumination level under normal power shall be not less than 1 footcandle (11 lux) at the walking surface.",
+     "citation": "2021 IFC 1008.2.1",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q21",
+    "sourceId": "FI1-EG-Q21",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q21",
+     "question": "What is the minimum required duration for emergency power serving means of egress illumination?",
+     "options": {
+      "A": "30 minutes",
+      "B": "60 minutes",
+      "C": "90 minutes",
+      "D": "4 hours"
+     },
+     "correct_answer": "C",
+     "rationale": "Emergency power systems must provide illumination for a duration of not less than 90 minutes.",
+     "citation": "2021 IFC 1008.3.5",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q22",
+    "sourceId": "FI1-EG-Q22",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q22",
+     "question": "At the start of a 90-minute emergency illumination test, what is the minimum required average and point-minimum illumination along the egress path?",
+     "options": {
+      "A": "Average 1 fc, minimum 0.1 fc",
+      "B": "Average 5 fc, minimum 1 fc",
+      "C": "Average 0.6 fc, minimum 0.06 fc",
+      "D": "Average 2 fc, minimum 0.5 fc"
+     },
+     "correct_answer": "A",
+     "rationale": "Initial emergency illumination must average at least 1 footcandle with no point less than 0.1 footcandle (permitted to decline to 0.6 fc avg / 0.06 fc min at 90 minutes).",
+     "citation": "2021 IFC 1008.3.5",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q23",
+    "sourceId": "FI1-EG-Q23",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q23",
+     "question": "How often must battery-powered emergency lighting equipment undergo a 30-second functional test and a 90-minute full-duration test?",
+     "options": {
+      "A": "Weekly 30-second; semi-annual 90-minute",
+      "B": "Monthly 30-second; annual 90-minute",
+      "C": "Quarterly 30-second; biennial 90-minute",
+      "D": "Annual 30-second only"
+     },
+     "correct_answer": "B",
+     "rationale": "Emergency lighting equipment requires a 30-second functional test at 30-day intervals and a full 90-minute test annually, with written records maintained.",
+     "citation": "2021 IFC 1032.10",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q24",
+    "sourceId": "FI1-EG-Q24",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q24",
+     "question": "What is the maximum viewing distance permitted from any point in an exit access corridor to the nearest visible exit sign?",
+     "options": {
+      "A": "50 feet",
+      "B": "75 feet",
+      "C": "100 feet (or the listed viewing distance, whichever is less)",
+      "D": "150 feet"
+     },
+     "correct_answer": "C",
+     "rationale": "Exit signs shall be placed so no point in an exit access corridor or exit passageway is more than 100 feet or the listed viewing distance from the nearest visible exit sign.",
+     "citation": "2021 IFC 1013.1",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q25",
+    "sourceId": "FI1-EG-Q25",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q25",
+     "question": "Where are low-level (floor-proximity) exit signs mounted 6 to 18 inches above the floor specifically required?",
+     "options": {
+      "A": "All Group B offices",
+      "B": "Group R-1 (hotels and motels) guestroom corridors",
+      "C": "Group S-2 parking garages",
+      "D": "One- and two-family dwellings"
+     },
+     "correct_answer": "B",
+     "rationale": "Group R-1 occupancies require floor-level exit signs mounted 6 to 18 inches above the floor to remain visible beneath a smoke layer.",
+     "citation": "2021 IFC 1013.2",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q26",
+    "sourceId": "FI1-EG-Q26",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q26",
+     "question": "Which 2021 IFC section specifically requires that required means of egress be continuously maintained free from obstructions or impediments to full instant use?",
+     "options": {
+      "A": "IFC 1032.2",
+      "B": "IFC 1001.1",
+      "C": "IFC 903.2",
+      "D": "IFC 507.1"
+     },
+     "correct_answer": "A",
+     "rationale": "2021 IFC Section 1032.2 governs the reliability of the means of egress, requiring continuous maintenance free from obstructions or impediments.",
+     "citation": "2021 IFC 1032.2",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q27",
+    "sourceId": "FI1-EG-Q27",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q27",
+     "question": "Under 2021 IFC Section 1032.3, which exterior condition constitutes a citable egress obstruction?",
+     "options": {
+      "A": "Painted curbs",
+      "B": "Accumulation of snow and ice blocking an exterior exit discharge door",
+      "C": "A sidewalk wider than 5 feet",
+      "D": "Exterior LED floodlights"
+     },
+     "correct_answer": "B",
+     "rationale": "IFC 1032.3 explicitly requires the means of egress to be free from obstructions that would prevent its use, including the accumulation of snow and ice.",
+     "citation": "2021 IFC 1032.3",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q28",
+    "sourceId": "FI1-EG-Q28",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q28",
+     "question": "Why does the 2021 IFC prohibit placing mirrors on or adjacent to exit doors in a manner that confuses the direction of egress?",
+     "options": {
+      "A": "Mirrors are combustible",
+      "B": "Mirrors can disorient occupants in smoke or panic, causing them to walk toward a reflection instead of the exit",
+      "C": "Mirrors increase corridor width",
+      "D": "Mirrors block sprinkler spray"
+     },
+     "correct_answer": "B",
+     "rationale": "Reflective surfaces on or adjacent to exit doors can confuse occupants during an emergency and are prohibited under IFC 1032.3.",
+     "citation": "2021 IFC 1032.3",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q29",
+    "sourceId": "FI1-EG-Q29",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q29",
+     "question": "What is the minimum required corridor width for an office building (Group B) with an occupant load of 50 or more?",
+     "options": {
+      "A": "32 inches",
+      "B": "36 inches",
+      "C": "44 inches",
+      "D": "60 inches"
+     },
+     "correct_answer": "C",
+     "rationale": "Standard minimum corridor width is 44 inches for occupant loads of 50 or more, and 36 inches for occupant loads of less than 50.",
+     "citation": "2021 IFC Table 1020.3",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q30",
+    "sourceId": "FI1-EG-Q30",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q30",
+     "question": "What is the minimum required corridor width in an educational occupancy (Group E) with an occupant load of 100 or more?",
+     "options": {
+      "A": "44 inches",
+      "B": "60 inches",
+      "C": "72 inches",
+      "D": "96 inches"
+     },
+     "correct_answer": "C",
+     "rationale": "Educational occupancies with an occupant load of 100 or more require a minimum corridor width of 72 inches.",
+     "citation": "2021 IFC Table 1020.3",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q31",
+    "sourceId": "FI1-EG-Q31",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q31",
+     "question": "An exterior egress court serving an exit discharge must be kept clear and unobstructed. Which 2021 IBC section addresses egress courts?",
+     "options": {
+      "A": "IBC 1028.5",
+      "B": "IBC 1004.1",
+      "C": "IBC 1015.2",
+      "D": "IBC 1030.1"
+     },
+     "correct_answer": "A",
+     "rationale": "2021 IBC Section 1028.5 governs egress courts serving as part of the exit discharge to a public way.",
+     "citation": "2021 IBC 1028.5",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q32",
+    "sourceId": "FI1-EG-Q32",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q32",
+     "question": "During a Side C rear inspection, you find a chain-link security gate across the exit discharge walkway locked with a padlock. What is the correct inspector action?",
+     "options": {
+      "A": "Note it as a minor housekeeping item for next year",
+      "B": "Cite as an immediate life safety violation and require unlocking before leaving if occupied",
+      "C": "Allow it if the manager keeps the key at the register",
+      "D": "Approve it if an exit sign is hung on the fence"
+     },
+     "correct_answer": "B",
+     "rationale": "A padlocked gate across a required exit discharge traps occupants and is an imminent life safety violation under IFC 1032.2.",
+     "citation": "2021 IFC 1032.2",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q33",
+    "sourceId": "FI1-EG-Q33",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q33",
+     "question": "When inspecting a 4-story apartment building, what signage is required inside the enclosed interior exit stairways at each floor landing?",
+     "options": {
+      "A": "Tenant directory",
+      "B": "Stairway identification sign stating stair ID, floor level, roof access, and level of exit discharge",
+      "C": "No smoking sign only",
+      "D": "Fire extinguisher inspection tag"
+     },
+     "correct_answer": "B",
+     "rationale": "Buildings four or more stories require stairway identification signs at each landing indicating stair designation, floor level, terminus/roof access, and exit discharge level.",
+     "citation": "2021 IFC 1023.9",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q34",
+    "sourceId": "FI1-EG-Q34",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q34",
+     "question": "What is the difference between gross floor area and net floor area in occupant load calculations?",
+     "options": {
+      "A": "Gross includes exterior parking; net does not",
+      "B": "Gross includes interior walls/corridors/closets; net includes only actual occupied space",
+      "C": "Net is always larger than gross",
+      "D": "There is no difference in the 2021 IFC"
+     },
+     "correct_answer": "B",
+     "rationale": "Gross floor area includes the space within the inside perimeter of exterior walls; net floor area excludes accessory unoccupied areas like corridors, restrooms, and mechanical rooms.",
+     "citation": "2021 IFC Ch. 2",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q35",
+    "sourceId": "FI1-EG-Q35",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q35",
+     "question": "A restaurant has a rated fire door separating the kitchen corridor from an interior exit stairway, propped open with a wooden wedge. What is the violation?",
+     "options": {
+      "A": "Improper door width",
+      "B": "Compromised fire door assembly / propped-open rated exit door",
+      "C": "Missing panic hardware",
+      "D": "Excessive travel distance"
+     },
+     "correct_answer": "B",
+     "rationale": "Propping open a fire-resistance-rated exit door with a wedge defeats the self-closing, positive-latching barrier required to keep smoke out of the stairway.",
+     "citation": "2021 IFC 1032.2",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q36",
+    "sourceId": "FI1-EG-Q36",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q36",
+     "question": "Which locking arrangement is strictly prohibited on a required egress door in an occupied retail store?",
+     "options": {
+      "A": "A single-motion lever handle",
+      "B": "A panic bar",
+      "C": "A slide bolt or barrel bolt on the egress side",
+      "D": "An approved delayed egress lock with sprinklers"
+     },
+     "correct_answer": "C",
+     "rationale": "Manually operated flush bolts, surface bolts, slide bolts, and barrel bolts are prohibited on required means of egress doors.",
+     "citation": "2021 IFC 1010.2.5",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q37",
+    "sourceId": "FI1-EG-Q37",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q37",
+     "question": "What is a horizontal exit?",
+     "options": {
+      "A": "An exterior exit door at ground level",
+      "B": "A fire wall or fire barrier dividing a floor into two separate fire areas providing an area of refuge",
+      "C": "A wide corridor with two exit signs",
+      "D": "A ramp leading to the parking lot"
+     },
+     "correct_answer": "B",
+     "rationale": "A horizontal exit uses a fire-resistance-rated fire wall or fire barrier to allow occupants to move horizontally into a protected area of refuge on the same floor.",
+     "citation": "2021 IFC Ch. 2",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q38",
+    "sourceId": "FI1-EG-Q38",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q38",
+     "question": "If a retail store stacks seasonal merchandise pallets in an exit access aisle, reducing the clear width to 24 inches, which egress component is obstructed?",
+     "options": {
+      "A": "Exit discharge",
+      "B": "Exit",
+      "C": "Exit access",
+      "D": "Public way"
+     },
+     "correct_answer": "C",
+     "rationale": "Interior aisles leading toward an exit are part of the exit access.",
+     "citation": "2021 IFC Ch. 2 / 1032.3",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q39",
+    "sourceId": "FI1-EG-Q39",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q39",
+     "question": "What must a Fire Inspector I do to verify that a required egress door is actually unlocked and operable?",
+     "options": {
+      "A": "Ask the store manager if it works",
+      "B": "Look at the thumb-turn from across the room",
+      "C": "Physically operate the door hardware from the egress side",
+      "D": "Check the previous year's inspection report"
+     },
+     "correct_answer": "C",
+     "rationale": "Physical functional testing from the egress side is essential; visual inspection alone misses jammed latches, hidden bolts, and painted-shut doors.",
+     "citation": "2021 IFC 1032.2",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q40",
+    "sourceId": "FI1-EG-Q40",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q40",
+     "question": "Which standard governs the Fire Inspector I Means of Egress pilot at The Prevention Desk?",
+     "options": {
+      "A": "NFPA 101 Life Safety Code",
+      "B": "2021 International Fire Code (IFC) Chapter 10",
+      "C": "OSHA 1910 Subpart E only",
+      "D": "2015 Uniform Fire Code"
+     },
+     "correct_answer": "B",
+     "rationale": "Per the Dec 18, 2026 ruling, 2021 IFC Chapter 10 governs the Fire Inspector I Means of Egress pilot; ICC and NFPA standards are never conflated.",
+     "citation": "Dec 18 Ruling (PRIMARY-READ)",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q41",
+    "sourceId": "FI1-EG-Q41",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q41",
+     "question": "What is the maximum permitted force to release panic hardware on a required egress door?",
+     "options": {
+      "A": "5 pounds",
+      "B": "15 pounds",
+      "C": "30 pounds",
+      "D": "50 pounds"
+     },
+     "correct_answer": "B",
+     "rationale": "The actuating portion of panic hardware must unlatch the door with a maximum force of 15 pounds.",
+     "citation": "2021 IFC 1010.2.9",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q42",
+    "sourceId": "FI1-EG-Q42",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q42",
+     "question": "In a Group A nightclub with an occupant load of 300, who is responsible for verifying that all exits are unlocked and unobstructed prior to opening?",
+     "options": {
+      "A": "The local fire marshal",
+      "B": "Trained crowd managers / building management",
+      "C": "The electrical contractor",
+      "D": "The security alarm monitoring company"
+     },
+     "correct_answer": "B",
+     "rationale": "Trained crowd managers and building management are responsible for pre-opening egress verification and maintaining clear egress paths during events.",
+     "citation": "2021 IFC 403 / 1032.2",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q43",
+    "sourceId": "FI1-EG-Q43",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q43",
+     "question": "When inspecting a photoluminescent exit sign, what must the inspector verify?",
+     "options": {
+      "A": "That it has a 9-volt backup battery",
+      "B": "That it is UL 924 listed and continuously illuminated by a reliable, non-switched charging light source",
+      "C": "That it is painted green",
+      "D": "That it is mounted at least 12 feet high"
+     },
+     "correct_answer": "B",
+     "rationale": "Photoluminescent exit signs must be listed (UL 924) and charged continuously by an approved, reliable light source that cannot be inadvertently switched off.",
+     "citation": "2021 IFC 1013.5",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q44",
+    "sourceId": "FI1-EG-Q44",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q44",
+     "question": "A directional exit sign in a T-intersection corridor has both left and right chevrons removed, even though the right branch is a dead-end mechanical room. What is the defect?",
+     "options": {
+      "A": "Insufficient battery backup",
+      "B": "Incorrect directional chevron misleading occupants toward a dead end",
+      "C": "Sign mounted too low",
+      "D": "No defect if the corridor is sprinklered"
+     },
+     "correct_answer": "B",
+     "rationale": "Directional exit signs must accurately indicate the path of egress travel; a chevron pointing into a dead end creates a life safety hazard.",
+     "citation": "2021 IFC 1013.1",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q45",
+    "sourceId": "FI1-EG-Q45",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q45",
+     "question": "An exterior exit stairway serves a 2-story commercial building. Can the tenant store wooden pallets underneath the exterior stairs?",
+     "options": {
+      "A": "Yes, because it is outdoors",
+      "B": "No, combustible storage under exterior stairways is prohibited",
+      "C": "Yes, if covered with a tarp",
+      "D": "Yes, if a fire extinguisher is nearby"
+     },
+     "correct_answer": "B",
+     "rationale": "Combustible materials shall not be stored in exits or enclosures for stairways and ramps, including under exterior stairways.",
+     "citation": "2021 IFC 315.3.2 / 1032.3",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q46",
+    "sourceId": "FI1-EG-Q46",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q46",
+     "question": "If a building has an occupant load of 120 in a single assembly room, how many exits are minimally required?",
+     "options": {
+      "A": "One exit",
+      "B": "Two exits",
+      "C": "Three exits",
+      "D": "Four exits"
+     },
+     "correct_answer": "B",
+     "rationale": "Spaces with an occupant load of 50 or more in Group A generally require at least two exits or exit access doorways.",
+     "citation": "2021 IFC Table 1006.2.1",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q47",
+    "sourceId": "FI1-EG-Q47",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q47",
+     "question": "When two exits are required from a room or story, why must they be placed remotely from each other?",
+     "options": {
+      "A": "To balance foot traffic",
+      "B": "So a single fire or smoke event does not block both exits simultaneously",
+      "C": "To reduce construction costs",
+      "D": "To simplify electrical wiring"
+     },
+     "correct_answer": "B",
+     "rationale": "Remoteness (typically 1/2 the diagonal distance, or 1/3 in sprinklered buildings) prevents a single fire from cutting off both means of egress.",
+     "citation": "2021 IFC 1007.1.1",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q48",
+    "sourceId": "FI1-EG-Q48",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q48",
+     "question": "In a building equipped throughout with an automatic sprinkler system, the minimum separation distance between two required exits may be reduced from 1/2 the diagonal to what fraction?",
+     "options": {
+      "A": "1/3 of the length of the maximum overall diagonal dimension",
+      "B": "1/4 of the diagonal dimension",
+      "C": "1/5 of the diagonal dimension",
+      "D": "No reduction is permitted"
+     },
+     "correct_answer": "A",
+     "rationale": "Where a building is equipped throughout with an automatic sprinkler system, the minimum exit separation distance is reduced to not less than one-third of the maximum overall diagonal dimension.",
+     "citation": "2021 IFC 1007.1.1",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q49",
+    "sourceId": "FI1-EG-Q49",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q49",
+     "question": "What is the required mounting height range for operable door hardware (handles, pulls, latches, locks) on a means of egress door?",
+     "options": {
+      "A": "24 to 36 inches above the floor",
+      "B": "34 to 48 inches above the floor",
+      "C": "48 to 60 inches above the floor",
+      "D": "Any height reachable by an adult"
+     },
+     "correct_answer": "B",
+     "rationale": "Operable parts of door hardware must be mounted not less than 34 inches and not more than 48 inches above the finished floor.",
+     "citation": "2021 IFC 1010.2.3",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-Q50",
+    "sourceId": "FI1-EG-Q50",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI1-EG-Q50",
+     "question": "If an inspector discovers a locked exit door in an occupied restaurant during a busy dinner service, what is the required abatement timeline?",
+     "options": {
+      "A": "30 days",
+      "B": "14 days",
+      "C": "Immediate on-the-spot correction before the inspector leaves",
+      "D": "Next annual inspection"
+     },
+     "correct_answer": "C",
+     "rationale": "A locked or blocked required exit in an occupied building is an imminent life safety hazard requiring immediate abatement.",
+     "citation": "2021 IFC 1032.2",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "s11a:fi1-q-001",
+    "sourceId": "fi1-q-001",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "item_id": "fi1-q-001",
+     "domain_id": "fi1-dom-01",
+     "objective_id": "fi1-obj-1.1",
+     "stem": "Which segment of the means of egress connects the termination of an interior exit stairway to the public way?",
+     "options": [
+      "Exit access",
+      "Exit discharge",
+      "Common path of travel",
+      "Horizontal assembly"
+     ],
+     "correct_index": 1,
+     "rationale": "Exit discharge runs from the termination of an exit to a public way.",
+     "difficulty": 1,
+     "bloom_level": "remember",
+     "edition_pin": "2021 IFC (ICC)",
+     "citation_id": "fi1-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi1-q-002",
+    "sourceId": "fi1-q-002",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "item_id": "fi1-q-002",
+     "domain_id": "fi1-dom-02",
+     "objective_id": "fi1-obj-2.2",
+     "stem": "At what minimum occupant load does 2021 IFC generally require side-hinged swinging egress doors to swing in the direction of egress travel?",
+     "options": [
+      "10 or more",
+      "25 or more",
+      "50 or more",
+      "100 or more"
+     ],
+     "correct_index": 2,
+     "rationale": "Under 2021 IFC Chapter 10, doors serving an occupant load of 50 or more (and Group H occupancies) must swing in the direction of egress travel [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "2021 IFC (ICC)",
+     "citation_id": "fi1-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi1-q-003",
+    "sourceId": "fi1-q-003",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "item_id": "fi1-q-003",
+     "domain_id": "fi1-dom-03",
+     "objective_id": "fi1-obj-3.1",
+     "stem": "A wooden wedge is discovered holding open a fire-rated interior exit stairway door. What is the primary hazard?",
+     "options": [
+      "Increased energy consumption",
+      "Compromise of smoke and fire separation protecting the vertical exit enclosure",
+      "Minor paint wear on the frame",
+      "Reduced corridor lighting"
+     ],
+     "correct_index": 1,
+     "rationale": "Wedging fire-rated stairway doors open defeats compartmentalization and allows smoke and heat to render the exit unusable.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "2021 IFC (ICC)",
+     "citation_id": "fi1-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi1-q-004",
+    "sourceId": "fi1-q-004",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "item_id": "fi1-q-004",
+     "domain_id": "fi1-dom-04",
+     "objective_id": "fi1-obj-4.2",
+     "stem": "Which condition makes an exterior fenced patio noncompliant as an exit discharge?",
+     "options": [
+      "Concrete surface with exterior lighting",
+      "A padlocked gate preventing free travel to the public way",
+      "Width matching the exit door",
+      "Direct line of sight to the street"
+     ],
+     "correct_index": 1,
+     "rationale": "An exit discharge cannot terminate in an enclosed yard or fenced area unless safe, unobstructed passage to the public way or a compliant safe dispersal area is maintained.",
+     "difficulty": 3,
+     "bloom_level": "apply",
+     "edition_pin": "2021 IFC (ICC)",
+     "citation_id": "fi1-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi1-q-005",
+    "sourceId": "fi1-q-005",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "item_id": "fi1-q-005",
+     "domain_id": "fi1-dom-01",
+     "objective_id": "fi1-obj-1.1",
+     "stem": "Where must an approved occupant load sign be posted in a Group A assembly space?",
+     "options": [
+      "Inside the mechanical room",
+      "In a conspicuous place near the main exit or exit access doorway",
+      "On the exterior roof hatch",
+      "Inside the manager's locked office"
+     ],
+     "correct_index": 1,
+     "rationale": "Assembly spaces require conspicuous posting of maximum occupant load near the main exit or exit access doorway [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "2021 IFC (ICC)",
+     "citation_id": "fi1-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi1-q-006",
+    "sourceId": "fi1-q-006",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "item_id": "fi1-q-006",
+     "domain_id": "fi1-dom-02",
+     "objective_id": "fi1-obj-2.2",
+     "stem": "What is the required operational characteristic of manual unlatching devices on standard egress doors?",
+     "options": [
+      "Two separate hand motions plus a keypad PIN",
+      "Readily openable from the egress side without keys, special knowledge, or effort",
+      "Keyed lock permitted if a spare key hangs nearby",
+      "Requires foot pedal plus upper slide bolt"
+     ],
+     "correct_index": 1,
+     "rationale": "2021 IFC requires egress doors to unlatch in a single operation without keys, tools, or special knowledge.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "2021 IFC (ICC)",
+     "citation_id": "fi1-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi1-q-007",
+    "sourceId": "fi1-q-007",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "item_id": "fi1-q-007",
+     "domain_id": "fi1-dom-03",
+     "objective_id": "fi1-obj-3.1",
+     "stem": "Why does 2021 IFC limit protruding objects along egress corridors?",
+     "options": [
+      "To maximize wall space for posters",
+      "To prevent visual and physical head/body obstructions for occupants moving rapidly or with visual impairments",
+      "To simplify drywall installation",
+      "To reduce HVAC airflow resistance"
+     ],
+     "correct_index": 1,
+     "rationale": "Protruding object limits prevent head strikes and maintain effective clear egress width during emergency evacuation.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "2021 IFC (ICC)",
+     "citation_id": "fi1-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi1-q-008",
+    "sourceId": "fi1-q-008",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "item_id": "fi1-q-008",
+     "domain_id": "fi1-dom-04",
+     "objective_id": "fi1-obj-4.2",
+     "stem": "Which measurement governs net vs. gross floor area when computing occupant load from Table 1004.5?",
+     "options": [
+      "Always gross area regardless of use",
+      "Always net area regardless of use",
+      "The specific net or gross designation assigned to the function of space in Table 1004.5",
+      "Exterior lot acreage"
+     ],
+     "correct_index": 2,
+     "rationale": "Table 1004.5 specifies whether each function of space uses net or gross floor area per occupant [UNVERIFIED].",
+     "difficulty": 3,
+     "bloom_level": "apply",
+     "edition_pin": "2021 IFC (ICC)",
+     "citation_id": "fi1-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi1-q-009",
+    "sourceId": "fi1-q-009",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "item_id": "fi1-q-009",
+     "domain_id": "fi1-dom-01",
+     "objective_id": "fi1-obj-1.1",
+     "stem": "An exit sign in a long corridor has a burned-out lamp and cannot be read from 60 feet away. Which maintenance requirement is violated?",
+     "options": [
+      "Fire apparatus access road width",
+      "Continuous illumination and visibility of exit signage",
+      "Roof ventilation clearance",
+      "Standpipe hose thread sizing"
+     ],
+     "correct_index": 1,
+     "rationale": "Exit signs must be maintained illuminated and clearly visible from any direction of exit access travel whenever occupied.",
+     "difficulty": 2,
+     "bloom_level": "apply",
+     "edition_pin": "2021 IFC (ICC)",
+     "citation_id": "fi1-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi1-q-010",
+    "sourceId": "fi1-q-010",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "item_id": "fi1-q-010",
+     "domain_id": "fi1-dom-02",
+     "objective_id": "fi1-obj-2.2",
+     "stem": "During an emergency lighting test, battery backup units must sustain required egress illumination for what standard duration under 2021 IFC?",
+     "options": [
+      "15 minutes",
+      "30 minutes",
+      "90 minutes",
+      "240 minutes"
+     ],
+     "correct_index": 2,
+     "rationale": "Emergency egress lighting power supplies are standardly required to operate for not less than 90 minutes [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "2021 IFC (ICC)",
+     "citation_id": "fi1-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi1-q-011",
+    "sourceId": "fi1-q-011",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "item_id": "fi1-q-011",
+     "domain_id": "fi1-dom-03",
+     "objective_id": "fi1-obj-3.1",
+     "stem": "A tenant installs a secondary surface-mounted slide bolt at the top of a rear exit door for night security and forgets to unlock it during business hours. How is this classified?",
+     "options": [
+      "Acceptable if the front door is unlocked",
+      "An unlawful egress obstruction and prohibited locking arrangement",
+      "Compliant if labeled 'For Employees Only'",
+      "Minor housekeeping note with no code basis"
+     ],
+     "correct_index": 1,
+     "rationale": "All required exits must remain readily openable from the egress side during occupancy; slide bolts are prohibited on required egress doors.",
+     "difficulty": 3,
+     "bloom_level": "apply",
+     "edition_pin": "2021 IFC (ICC)",
+     "citation_id": "fi1-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi1-q-012",
+    "sourceId": "fi1-q-012",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "item_id": "fi1-q-012",
+     "domain_id": "fi1-dom-04",
+     "objective_id": "fi1-obj-4.2",
+     "stem": "Which statement accurately distinguishes ICC Fire Inspector I authority from NFPA standards?",
+     "options": [
+      "ICC IFC and NFPA 101 are identical legal documents",
+      "ICC IFC is a distinct model code body and must not be conflated with NFPA standards during enforcement",
+      "NFPA automatically supersedes adopted ICC fire codes",
+      "Inspectors may blend IFC and NFPA tables within one calculation arbitrarily"
+     ],
+     "correct_index": 1,
+     "rationale": "ICC and NFPA publish separate code families; inspectors enforce the specific code adopted by the jurisdiction without conflation.",
+     "difficulty": 3,
+     "bloom_level": "analyze",
+     "edition_pin": "2021 IFC (ICC)",
+     "citation_id": "fi1-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi1-q-013",
+    "sourceId": "fi1-q-013",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "item_id": "fi1-q-013",
+     "domain_id": "fi1-dom-01",
+     "objective_id": "fi1-obj-1.1",
+     "stem": "A 3,000 sq ft net assembly room with standing space (5 sq ft net per occupant) yields what calculated occupant load?",
+     "options": [
+      "300 occupants",
+      "450 occupants",
+      "600 occupants",
+      "150 occupants"
+     ],
+     "correct_index": 2,
+     "rationale": "3,000 sq ft divided by 5 sq ft per occupant equals 600 occupants [UNVERIFIED Table 1004.5 factor].",
+     "difficulty": 3,
+     "bloom_level": "apply",
+     "edition_pin": "2021 IFC (ICC)",
+     "citation_id": "fi1-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi1-q-014",
+    "sourceId": "fi1-q-014",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "item_id": "fi1-q-014",
+     "domain_id": "fi1-dom-02",
+     "objective_id": "fi1-obj-2.2",
+     "stem": "What must an inspector verify when an exit access passes through an intervening room?",
+     "options": [
+      "The intervening room is a locked storage closet",
+      "The intervening room is an accessory space with a discernible, unobstructed path that cannot be locked",
+      "The intervening room is a kitchen or restroom",
+      "The intervening room contains hazardous materials"
+     ],
+     "correct_index": 1,
+     "rationale": "Exit access may pass through an adjoining or intervening space only if it provides a clear, unobstructed, unlocked path and is not a prohibited space such as a closet, storage room, or restroom.",
+     "difficulty": 4,
+     "bloom_level": "analyze",
+     "edition_pin": "2021 IFC (ICC)",
+     "citation_id": "fi1-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi1-q-015",
+    "sourceId": "fi1-q-015",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "item_id": "fi1-q-015",
+     "domain_id": "fi1-dom-03",
+     "objective_id": "fi1-obj-3.1",
+     "stem": "Which condition requires panic hardware rather than standard lever hardware on a swinging egress door?",
+     "options": [
+      "Single-family bedroom door",
+      "Group A assembly space with occupant load of 50 or more where doors are latched or locked",
+      "Small 3-person private office",
+      "Exterior janitor closet door"
+     ],
+     "correct_index": 1,
+     "rationale": "Group A and E occupancies with occupant load of 50 or more require panic or fire exit hardware on latching/locking egress doors [UNVERIFIED].",
+     "difficulty": 3,
+     "bloom_level": "apply",
+     "edition_pin": "2021 IFC (ICC)",
+     "citation_id": "fi1-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi1-q-016",
+    "sourceId": "fi1-q-016",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "item_id": "fi1-q-016",
+     "domain_id": "fi1-dom-04",
+     "objective_id": "fi1-obj-4.2",
+     "stem": "When inspecting exit stairs, what should an inspector check beneath the stair flight inside an interior exit stairway?",
+     "options": [
+      "Cardboard boxes stacked neatly",
+      "Absence of combustible storage or unauthorized enclosures",
+      "Spare paint cans on metal shelving",
+      "Holiday decorations sealed in plastic bins"
+     ],
+     "correct_index": 1,
+     "rationale": "Combustible storage is strictly prohibited within exit enclosures and under unenclosed stairways unless specifically separated per code.",
+     "difficulty": 2,
+     "bloom_level": "apply",
+     "edition_pin": "2021 IFC (ICC)",
+     "citation_id": "fi1-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi1-q-017",
+    "sourceId": "fi1-q-017",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "item_id": "fi1-q-017",
+     "domain_id": "fi1-dom-01",
+     "objective_id": "fi1-obj-1.1",
+     "stem": "How should doors that could be mistaken for an exit (such as a storeroom off an exit corridor) be handled?",
+     "options": [
+      "Leave unlabeled",
+      "Mark clearly with a sign identifying actual use, such as 'Not an Exit' or 'Storeroom'",
+      "Install a green exit sign above them",
+      "Remove the door leaf completely"
+     ],
+     "correct_index": 1,
+     "rationale": "Doors, passageways, or stairways that are not exits and may be mistaken for an exit must be identified to prevent occupant confusion.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "2021 IFC (ICC)",
+     "citation_id": "fi1-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi1-q-018",
+    "sourceId": "fi1-q-018",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "item_id": "fi1-q-018",
+     "domain_id": "fi1-dom-02",
+     "objective_id": "fi1-obj-2.2",
+     "stem": "What is the minimum number of exits or exit access doorways generally required from a space when occupant load or common path of travel exceeds single-exit thresholds?",
+     "options": [
+      "One wider exit",
+      "Two separate exits or exit access doorways",
+      "Three exits in all cases",
+      "Four exits regardless of occupancy"
+     ],
+     "correct_index": 1,
+     "rationale": "When occupant load or common path of egress travel exceeds code limits for one exit, at least two separated exits or exit access doorways are required.",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "2021 IFC (ICC)",
+     "citation_id": "fi1-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi1-q-019",
+    "sourceId": "fi1-q-019",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "item_id": "fi1-q-019",
+     "domain_id": "fi1-dom-03",
+     "objective_id": "fi1-obj-3.1",
+     "stem": "A corridor exit door swings into a 44-inch corridor and reduces the clear corridor width by more than half when fully open. What defect is present?",
+     "options": [
+      "Compliant clearance",
+      "Door encroachment violation restricting required egress width",
+      "Valid exception for retail stores",
+      "Signage height defect"
+     ],
+     "correct_index": 1,
+     "rationale": "Swinging doors opening into a corridor must not reduce the required minimum width by more than half during swing, and when fully open may not project more than the allowed limit (typically 7 inches) [UNVERIFIED].",
+     "difficulty": 4,
+     "bloom_level": "analyze",
+     "edition_pin": "2021 IFC (ICC)",
+     "citation_id": "fi1-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi1-q-020",
+    "sourceId": "fi1-q-020",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "item_id": "fi1-q-020",
+     "domain_id": "fi1-dom-04",
+     "objective_id": "fi1-obj-4.2",
+     "stem": "Which element is mandatory on a legally defensible fire inspection correction notice?",
+     "options": [
+      "Personal opinion of the inspector",
+      "Exact adopted code edition, section reference, factual description of violation, and compliance deadline",
+      "Verbal warning with no written record",
+      "Citation to an unadopted code year"
+     ],
+     "correct_index": 1,
+     "rationale": "Defensible enforcement requires exact adopted code edition and section citations paired with objective factual observations and abatement dates.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "2021 IFC (ICC)",
+     "citation_id": "fi1-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "supp:V13-FI1-A",
+    "sourceId": "V13-FI1-A",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi1/vid_fi1_01_egress_clearances_checks.json",
+    "item": {
+     "id": "V13-FI1-A",
+     "prompt": "What minimum clear working space depth is required directly in front of an electrical panel under 2021 IFC [UNVERIFIED]?",
+     "choices": {
+      "A": "12 inches",
+      "B": "24 inches",
+      "C": "36 inches",
+      "D": "60 inches"
+     },
+     "correct_key": "C",
+     "rationale": "Electrical panels require 30 in. width x 36 in. depth x 78 in. height unobstructed working clearance [UNVERIFIED 2021 IFC Sec. 603.4]."
+    }
+   },
+   {
+    "registryId": "supp:V13-FI1-B",
+    "sourceId": "V13-FI1-B",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi1",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi1/vid_fi1_01_egress_clearances_checks.json",
+    "item": {
+     "id": "V13-FI1-B",
+     "prompt": "What is the maximum travel distance to a Class K portable extinguisher serving commercial deep-fat fryers [UNVERIFIED]?",
+     "choices": {
+      "A": "15 feet",
+      "B": "30 feet",
+      "C": "50 feet",
+      "D": "75 feet"
+     },
+     "correct_key": "B",
+     "rationale": "Class K extinguishers must remain unobstructed within 30 feet of commercial cooking appliances [UNVERIFIED 2021 IFC Sec. 906.1]."
+    }
+   }
+  ],
+  "checks": [
+   {
+    "registryId": "orig:K01",
+    "sourceId": "K01",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/interactive_checks.json",
+    "item": {
+     "id": "K01",
+     "timestamp": "00:01:24.000",
+     "title": "Three-Part Egress Identification",
+     "visual_prompt": "Split-screen floor plan showing (1) an office aisle, (2) a 2-hour enclosed interior exit stairway, and (3) a paved exterior walkway leading to Side A street.",
+     "question": "Which component of the means of egress runs from the termination of an interior exit stairway to the public way?",
+     "options": [
+      "A. Exit access",
+      "B. Exit",
+      "C. Exit discharge",
+      "D. Common path of travel"
+     ],
+     "correct_key": "C",
+     "rationale": "Exit discharge is the portion of a means of egress system between the termination of an exit and a public way (2021 IFC Ch. 2; 2021 IBC 1028 — UNVERIFIED).",
+     "evidence_label": "PACKAGE-ASSERTED / UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:K02",
+    "sourceId": "K02",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/interactive_checks.json",
+    "item": {
+     "id": "K02",
+     "timestamp": "00:02:08.500",
+     "title": "Door Swing Threshold (Defect 2 Cured Alignment)",
+     "visual_prompt": "Graphic displaying a Group A dining room with an occupant load of 64 and an inward-swinging exterior exit door on Side C.",
+     "question": "A Group A dining room has a calculated occupant load of 64. Which direction must its required egress doors swing?",
+     "options": [
+      "A. Inward toward the dining room to protect exterior pedestrians",
+      "B. In the direction of egress travel",
+      "C. Either direction, as long as a lever handle is installed",
+      "D. Outward only if the occupant load exceeds 100"
+     ],
+     "correct_key": "B",
+     "rationale": "Doors must swing in the direction of egress travel where serving a room or area with an occupant load of 50 or more persons or a Group H occupancy (2021 IFC 1010.1.2.1 — UNVERIFIED).",
+     "evidence_label": "PACKAGE-ASSERTED / UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:K03",
+    "sourceId": "K03",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/interactive_checks.json",
+    "item": {
+     "id": "K03",
+     "timestamp": "00:02:48.500",
+     "title": "Panic Hardware vs. Fire Exit Hardware",
+     "visual_prompt": "Close-up comparison of a standard panic bar with a hex-key dogging hole next to a UL-listed fire exit hardware bar on a 90-minute stair door.",
+     "question": "Why is mechanical dogging strictly prohibited on fire exit hardware installed on an interior exit stairway fire door?",
+     "options": [
+      "A. Mechanical dogging increases the door opening force above 30 pounds",
+      "B. A fire door must positively latch during a fire to prevent smoke and flame from pushing it open",
+      "C. Mechanical dogging voids the 90-minute emergency lighting battery",
+      "D. Fire exit hardware is only permitted on Side A main entrances"
+     ],
+     "correct_key": "B",
+     "rationale": "Fire exit hardware is tested for both egress and fire exposure and must positively latch; mechanical dogging holds the latch retracted and defeats fire-door performance (2021 IFC 1010.2.9 — UNVERIFIED).",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:K04",
+    "sourceId": "K04",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/interactive_checks.json",
+    "item": {
+     "id": "K04",
+     "timestamp": "00:03:04.000",
+     "title": "Emergency Illumination Duration",
+     "visual_prompt": "Inspector pressing the PUSH TO TEST button on a wall-mounted emergency light unit in a dark corridor.",
+     "question": "Under 2021 IFC Section 1008.3.5, what is the minimum required operating duration for emergency means of egress illumination upon failure of normal power?",
+     "options": [
+      "A. 30 minutes",
+      "B. 60 minutes",
+      "C. 90 minutes",
+      "D. 120 minutes"
+     ],
+     "correct_key": "C",
+     "rationale": "Emergency power systems for means of egress illumination must provide power for a duration of not less than 90 minutes (2021 IFC 1008.3.5 — UNVERIFIED).",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:K05",
+    "sourceId": "K05",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/interactive_checks.json",
+    "item": {
+     "id": "K05",
+     "timestamp": "00:03:27.500",
+     "title": "Compliant Hold-Open Method for Fire Doors",
+     "visual_prompt": "Wooden door wedge propped under a rated corridor fire door with a red violation tag overlay.",
+     "question": "A busy medical office wants to keep a rated interior exit stairway door open during clinic hours. What is the only code-compliant method?",
+     "options": [
+      "A. A rubber doorstop removed at the end of each shift",
+      "B. A listed magnetic hold-open device tied to the fire alarm or smoke detection system",
+      "C. A fusible-link chain attached to the door closer",
+      "D. A sign instructing staff to close the door if they smell smoke"
+     ],
+     "correct_key": "B",
+     "rationale": "Fire doors must self-close and latch; only a listed automatic-closing hold-open device activated by smoke detection/fire alarm is permitted (2021 IFC 1032.2 — UNVERIFIED).",
+     "evidence_label": "PACKAGE-ASSERTED / UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "s11a:fi1-kc-01",
+    "sourceId": "fi1-kc-01",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "check_id": "fi1-kc-01",
+     "lesson_id": "fi1-les-01",
+     "domain_id": "fi1-dom-01",
+     "format": "single_select",
+     "prompt": "Which three segments make up a complete means of egress under 2021 IFC Chapter 10?",
+     "options": [
+      "Corridor, lobby, and parking lot",
+      "Exit access, exit, and exit discharge",
+      "Primary aisle, fire wall, and curb",
+      "Vestibule, ramp, and fire lane"
+     ],
+     "correct_index": 1,
+     "rationale": "2021 IFC Chapter 10 defines means of egress as three continuous segments: exit access, exit, and exit discharge leading to a public way.",
+     "difficulty": 2,
+     "citation_id": "fi1-cit-01"
+    }
+   },
+   {
+    "registryId": "s11a:fi1-kc-02",
+    "sourceId": "fi1-kc-02",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "check_id": "fi1-kc-02",
+     "lesson_id": "fi1-les-01",
+     "domain_id": "fi1-dom-02",
+     "format": "applied_field",
+     "prompt": "During a retail inspection, you find stock pallets reducing an exit access corridor to 24 inches wide. Which immediate principle applies?",
+     "options": [
+      "Allow temporary storage for 48 hours",
+      "Require immediate clearance to maintain unobstructed egress width",
+      "Ignore if sprinklered",
+      "Relocate the exit sign only"
+     ],
+     "correct_index": 1,
+     "rationale": "Egress paths must remain continuously unobstructed to their required width whenever the building is occupied.",
+     "difficulty": 2,
+     "citation_id": "fi1-cit-02"
+    }
+   },
+   {
+    "registryId": "s11a:fi1-kc-03",
+    "sourceId": "fi1-kc-03",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "check_id": "fi1-kc-03",
+     "lesson_id": "fi1-les-01",
+     "domain_id": "fi1-dom-03",
+     "format": "side_orientation",
+     "prompt": "Facing the main street entrance of a strip mall, you inspect a rear service exit door that opens into an alley. Which side designation applies to that rear wall?",
+     "options": [
+      "Side A (Front)",
+      "Side B (Left)",
+      "Side C (Back)",
+      "Side D (Right)"
+     ],
+     "correct_index": 2,
+     "rationale": "Standard orientation designates Side A as Front, Side B as Left, Side C as Back, and Side D as Right.",
+     "difficulty": 1,
+     "citation_id": "fi1-cit-03"
+    }
+   },
+   {
+    "registryId": "s11a:fi1-kc-04",
+    "sourceId": "fi1-kc-04",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "check_id": "fi1-kc-04",
+     "lesson_id": "fi1-les-01",
+     "domain_id": "fi1-dom-04",
+     "format": "sequence_priority",
+     "prompt": "Which door hardware finding constitutes an immediate egress violation in an occupied assembly room with 120 occupants?",
+     "options": [
+      "Listed panic bar releasing in one motion",
+      "Key-operated deadbolt locked on the egress side during business hours",
+      "Self-closing hinge on rated stairway door",
+      "Lever handle releasing with single downward motion"
+     ],
+     "correct_index": 1,
+     "rationale": "Egress doors must open readily from the egress side without requiring a key, tool, or special knowledge during occupancy.",
+     "difficulty": 3,
+     "citation_id": "fi1-cit-04"
+    }
+   },
+   {
+    "registryId": "s11a:fi1-kc-05",
+    "sourceId": "fi1-kc-05",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "check_id": "fi1-kc-05",
+     "lesson_id": "fi1-les-01",
+     "domain_id": "fi1-dom-01",
+     "format": "boundary_check",
+     "prompt": "An inspector writing a notice of violation in a 2021 IFC jurisdiction should cite which authority?",
+     "options": [
+      "Only the adopted 2021 IFC section applicable to the violation",
+      "Any fire standard with similar wording regardless of adoption",
+      "A manufacturer brochure",
+      "Verbal preference of the property manager"
+     ],
+     "correct_index": 0,
+     "rationale": "ICC codes are legally distinct from NFPA standards; citations must reference the exact adopted ICC code edition and section.",
+     "difficulty": 2,
+     "citation_id": "fi1-cit-01"
+    }
+   }
+  ],
+  "flashcards": [
+   {
+    "registryId": "orig:FI1-EG-FC01",
+    "sourceId": "FI1-EG-FC01",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC01",
+     "front": "Which three components make up a complete means of egress system under the 2021 IFC?",
+     "back": "Exit access, exit, and exit discharge — 2021 IFC Chapter 2 defines a means of egress as comprising three separate and distinct parts: exit access, exit, and exit discharge.",
+     "citation": "2021 IFC Ch. 2",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC02",
+    "sourceId": "FI1-EG-FC02",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC02",
+     "front": "What is the minimum required clear width and height of a public way under the 2021 IFC?",
+     "back": "10 feet wide by 10 feet high — A public way is a street, alley, or other parcel of land open to the outside air with a clear width and height of not less than 10 feet.",
+     "citation": "2021 IFC Ch. 2",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC03",
+    "sourceId": "FI1-EG-FC03",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC03",
+     "front": "When facing the street-address front of a building during an inspection, which side designation represents the left exterior wall?",
+     "back": "Side B — Standard fire-service side naming designates Side A as front, Side B as left, Side C as back/rear, and Side D as right.",
+     "citation": "TPD Standard Convention (PRIMARY-READ)",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC04",
+    "sourceId": "FI1-EG-FC04",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC04",
+     "front": "An interior exit stairway serving a 5-story office building generally requires what fire-resistance rating for its shaft enclosure?",
+     "back": "2-hour fire barrier — Interior exit stairways connecting four or more stories generally require a 2-hour fire-resistance-rated enclosure.",
+     "citation": "2021 IBC 1023.2",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC05",
+    "sourceId": "FI1-EG-FC05",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC05",
+     "front": "Where is combustible storage permitted inside an enclosed interior exit stairway?",
+     "back": "Nowhere; storage is strictly prohibited — An interior exit stairway enclosure shall not be used for any purpose that has the potential to interfere with egress, and combustible storage is strictly prohibited.",
+     "citation": "2021 IFC 1023.2 / 1032.3",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC06",
+    "sourceId": "FI1-EG-FC06",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC06",
+     "front": "At what occupant load threshold must a side-hinged egress door swing in the direction of egress travel?",
+     "back": "50 or more persons — Doors must swing in the direction of egress travel where serving a room or area with an occupant load of 50 or more persons or a Group H occupancy.",
+     "citation": "2021 IFC 1010.1.2.1",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC07",
+    "sourceId": "FI1-EG-FC07",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC07",
+     "front": "What is the minimum clear opening width required for most swinging means of egress doors?",
+     "back": "32 inches — The clear opening width of swinging egress doors shall be not less than 32 inches measured between the face of the door at 90 degrees and the latch jamb stop.",
+     "citation": "2021 IFC 1010.1.1",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC08",
+    "sourceId": "FI1-EG-FC08",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC08",
+     "front": "What is the maximum permitted leaf width of a swinging means of egress door?",
+     "back": "48 inches — Swinging door leaves in a means of egress shall not exceed 48 inches in width to ensure manageable opening force and swing arc.",
+     "citation": "2021 IFC 1010.1.1",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC09",
+    "sourceId": "FI1-EG-FC09",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC09",
+     "front": "What is the minimum required ceiling height along a means of egress path?",
+     "back": "7 feet 6 inches (90 inches) — The means of egress shall have a ceiling height of not less than 7 feet 6 inches above the finished floor, with specific exceptions for projections down to 80 inches.",
+     "citation": "2021 IFC 1003.2",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC10",
+    "sourceId": "FI1-EG-FC10",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC10",
+     "front": "Objects protruding from corridor walls with leading edges between 27 and 80 inches above the floor may project no more than how far into the path?",
+     "back": "4 inches — Wall-mounted protruding objects between 27 inches and 80 inches above the floor must not protrude more than 4 inches into the horizontal circulation path.",
+     "citation": "2021 IFC 1003.3.3",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC11",
+    "sourceId": "FI1-EG-FC11",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC11",
+     "front": "Which occupancies require a permanent, legible occupant load sign posted in a conspicuous place near the main exit?",
+     "back": "Every room or space that is an assembly occupancy — Every room or space that is an assembly occupancy shall have the occupant load posted in a conspicuous place near the main exit or exit access doorway.",
+     "citation": "2021 IFC 1004.9",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC12",
+    "sourceId": "FI1-EG-FC12",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC12",
+     "front": "How many releasing operations are permitted to unlatch a standard required means of egress door from the egress side?",
+     "back": "One releasing operation — The unlatching of any door or leaf shall not require more than one releasing operation.",
+     "citation": "2021 IFC 1010.2.1",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC13",
+    "sourceId": "FI1-EG-FC13",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC13",
+     "front": "Which of the following is required when a key-operated locking device is used on an eligible main exterior entrance door?",
+     "back": "A 1-inch high sign stating THIS DOOR TO REMAIN UNLOCKED WHEN THIS SPACE IS OCCUPIED — Under the key-operated main entrance exception, a durable sign with 1-inch minimum lettering on a contrasting background must be posted on or adjacent to the door.",
+     "citation": "2021 IFC 1010.2.4",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC14",
+    "sourceId": "FI1-EG-FC14",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC14",
+     "front": "Can the key-operated main entrance locking exception be applied to a Side C rear service exit door?",
+     "back": "No, it applies only to the main exterior door or doors — The key-operated locking exception is restricted strictly to the main exterior door or doors in eligible occupancies, never rear or secondary exits.",
+     "citation": "2021 IFC 1010.2.4",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC15",
+    "sourceId": "FI1-EG-FC15",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC15",
+     "front": "Which occupancies require panic hardware or fire exit hardware on latching egress doors at an occupant load of 50 or more?",
+     "back": "Group A and Group E — Doors serving Group A or Group E occupancies with an occupant load of 50 or more, and any Group H occupancy, require panic or fire exit hardware when latching/locking hardware is provided.",
+     "citation": "2021 IFC 1010.2.9",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC16",
+    "sourceId": "FI1-EG-FC16",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC16",
+     "front": "What is the primary code difference between panic hardware and fire exit hardware?",
+     "back": "Fire exit hardware is fire-rated and prohibited from having mechanical dogging — Fire exit hardware is listed for both egress and fire-resistance exposure and cannot have mechanical dogging so the door remains positively latched during a fire.",
+     "citation": "2021 IFC 1010.2.9",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC17",
+    "sourceId": "FI1-EG-FC17",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC17",
+     "front": "What is the standard maximum release delay for an approved delayed egress locking system after pressure is applied?",
+     "back": "15 seconds (up to 30 seconds where approved) — Delayed egress locks must release within 15 seconds (or up to 30 seconds where approved by the fire code official) and immediately upon fire alarm/sprinkler activation or power loss.",
+     "citation": "2021 IFC 1010.2.13",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC18",
+    "sourceId": "FI1-EG-FC18",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC18",
+     "front": "Delayed egress locking systems are generally permitted only in buildings equipped throughout with what?",
+     "back": "An automatic sprinkler system or approved automatic smoke/heat detection system — Delayed egress locks require the building to be equipped throughout with an automatic sprinkler system or an approved automatic smoke or heat detection system.",
+     "citation": "2021 IFC 1010.2.13",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC19",
+    "sourceId": "FI1-EG-FC19",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC19",
+     "front": "For sensor-release electrically locked egress doors, where must the manual 'PUSH TO EXIT' button be located?",
+     "back": "40 to 48 inches above the floor and within 5 feet of the door — The manual unlocking device must be located 40 to 48 inches vertically above the floor and within 5 feet of the secured doors, directly interrupting power for at least 30 seconds.",
+     "citation": "2021 IFC 1010.2.12",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC20",
+    "sourceId": "FI1-EG-FC20",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC20",
+     "front": "What is the minimum normal illumination level required at the walking surface of a means of egress?",
+     "back": "1 footcandle (11 lux) — The means of egress illumination level under normal power shall be not less than 1 footcandle (11 lux) at the walking surface.",
+     "citation": "2021 IFC 1008.2.1",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC21",
+    "sourceId": "FI1-EG-FC21",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC21",
+     "front": "What is the minimum required duration for emergency power serving means of egress illumination?",
+     "back": "90 minutes — Emergency power systems must provide illumination for a duration of not less than 90 minutes.",
+     "citation": "2021 IFC 1008.3.5",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC22",
+    "sourceId": "FI1-EG-FC22",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC22",
+     "front": "At the start of a 90-minute emergency illumination test, what is the minimum required average and point-minimum illumination along the egress path?",
+     "back": "Average 1 fc, minimum 0.1 fc — Initial emergency illumination must average at least 1 footcandle with no point less than 0.1 footcandle (permitted to decline to 0.6 fc avg / 0.06 fc min at 90 minutes).",
+     "citation": "2021 IFC 1008.3.5",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC23",
+    "sourceId": "FI1-EG-FC23",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC23",
+     "front": "How often must battery-powered emergency lighting equipment undergo a 30-second functional test and a 90-minute full-duration test?",
+     "back": "Monthly 30-second; annual 90-minute — Emergency lighting equipment requires a 30-second functional test at 30-day intervals and a full 90-minute test annually, with written records maintained.",
+     "citation": "2021 IFC 1032.10",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC24",
+    "sourceId": "FI1-EG-FC24",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC24",
+     "front": "What is the maximum viewing distance permitted from any point in an exit access corridor to the nearest visible exit sign?",
+     "back": "100 feet (or the listed viewing distance, whichever is less) — Exit signs shall be placed so no point in an exit access corridor or exit passageway is more than 100 feet or the listed viewing distance from the nearest visible exit sign.",
+     "citation": "2021 IFC 1013.1",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC25",
+    "sourceId": "FI1-EG-FC25",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC25",
+     "front": "Where are low-level (floor-proximity) exit signs mounted 6 to 18 inches above the floor specifically required?",
+     "back": "Group R-1 (hotels and motels) guestroom corridors — Group R-1 occupancies require floor-level exit signs mounted 6 to 18 inches above the floor to remain visible beneath a smoke layer.",
+     "citation": "2021 IFC 1013.2",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC26",
+    "sourceId": "FI1-EG-FC26",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC26",
+     "front": "Which 2021 IFC section specifically requires that required means of egress be continuously maintained free from obstructions or impediments to full instant use?",
+     "back": "IFC 1032.2 — 2021 IFC Section 1032.2 governs the reliability of the means of egress, requiring continuous maintenance free from obstructions or impediments.",
+     "citation": "2021 IFC 1032.2",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC27",
+    "sourceId": "FI1-EG-FC27",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC27",
+     "front": "Under 2021 IFC Section 1032.3, which exterior condition constitutes a citable egress obstruction?",
+     "back": "Accumulation of snow and ice blocking an exterior exit discharge door — IFC 1032.3 explicitly requires the means of egress to be free from obstructions that would prevent its use, including the accumulation of snow and ice.",
+     "citation": "2021 IFC 1032.3",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC28",
+    "sourceId": "FI1-EG-FC28",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC28",
+     "front": "Why does the 2021 IFC prohibit placing mirrors on or adjacent to exit doors in a manner that confuses the direction of egress?",
+     "back": "Mirrors can disorient occupants in smoke or panic, causing them to walk toward a reflection instead of the exit — Reflective surfaces on or adjacent to exit doors can confuse occupants during an emergency and are prohibited under IFC 1032.3.",
+     "citation": "2021 IFC 1032.3",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC29",
+    "sourceId": "FI1-EG-FC29",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC29",
+     "front": "What is the minimum required corridor width for an office building (Group B) with an occupant load of 50 or more?",
+     "back": "44 inches — Standard minimum corridor width is 44 inches for occupant loads of 50 or more, and 36 inches for occupant loads of less than 50.",
+     "citation": "2021 IFC Table 1020.3",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC30",
+    "sourceId": "FI1-EG-FC30",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC30",
+     "front": "What is the minimum required corridor width in an educational occupancy (Group E) with an occupant load of 100 or more?",
+     "back": "72 inches — Educational occupancies with an occupant load of 100 or more require a minimum corridor width of 72 inches.",
+     "citation": "2021 IFC Table 1020.3",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC31",
+    "sourceId": "FI1-EG-FC31",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC31",
+     "front": "An exterior egress court serving an exit discharge must be kept clear and unobstructed. Which 2021 IBC section addresses egress courts?",
+     "back": "IBC 1028.5 — 2021 IBC Section 1028.5 governs egress courts serving as part of the exit discharge to a public way.",
+     "citation": "2021 IBC 1028.5",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC32",
+    "sourceId": "FI1-EG-FC32",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC32",
+     "front": "During a Side C rear inspection, you find a chain-link security gate across the exit discharge walkway locked with a padlock. What is the correct inspector action?",
+     "back": "Cite as an immediate life safety violation and require unlocking before leaving if occupied — A padlocked gate across a required exit discharge traps occupants and is an imminent life safety violation under IFC 1032.2.",
+     "citation": "2021 IFC 1032.2",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC33",
+    "sourceId": "FI1-EG-FC33",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC33",
+     "front": "When inspecting a 4-story apartment building, what signage is required inside the enclosed interior exit stairways at each floor landing?",
+     "back": "Stairway identification sign stating stair ID, floor level, roof access, and level of exit discharge — Buildings four or more stories require stairway identification signs at each landing indicating stair designation, floor level, terminus/roof access, and exit discharge level.",
+     "citation": "2021 IFC 1023.9",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC34",
+    "sourceId": "FI1-EG-FC34",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC34",
+     "front": "What is the difference between gross floor area and net floor area in occupant load calculations?",
+     "back": "Gross includes interior walls/corridors/closets; net includes only actual occupied space — Gross floor area includes the space within the inside perimeter of exterior walls; net floor area excludes accessory unoccupied areas like corridors, restrooms, and mechanical rooms.",
+     "citation": "2021 IFC Ch. 2",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC35",
+    "sourceId": "FI1-EG-FC35",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC35",
+     "front": "A restaurant has a rated fire door separating the kitchen corridor from an interior exit stairway, propped open with a wooden wedge. What is the violation?",
+     "back": "Compromised fire door assembly / propped-open rated exit door — Propping open a fire-resistance-rated exit door with a wedge defeats the self-closing, positive-latching barrier required to keep smoke out of the stairway.",
+     "citation": "2021 IFC 1032.2",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC36",
+    "sourceId": "FI1-EG-FC36",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC36",
+     "front": "Which locking arrangement is strictly prohibited on a required egress door in an occupied retail store?",
+     "back": "A slide bolt or barrel bolt on the egress side — Manually operated flush bolts, surface bolts, slide bolts, and barrel bolts are prohibited on required means of egress doors.",
+     "citation": "2021 IFC 1010.2.5",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC37",
+    "sourceId": "FI1-EG-FC37",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC37",
+     "front": "What is a horizontal exit?",
+     "back": "A fire wall or fire barrier dividing a floor into two separate fire areas providing an area of refuge — A horizontal exit uses a fire-resistance-rated fire wall or fire barrier to allow occupants to move horizontally into a protected area of refuge on the same floor.",
+     "citation": "2021 IFC Ch. 2",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC38",
+    "sourceId": "FI1-EG-FC38",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC38",
+     "front": "If a retail store stacks seasonal merchandise pallets in an exit access aisle, reducing the clear width to 24 inches, which egress component is obstructed?",
+     "back": "Exit access — Interior aisles leading toward an exit are part of the exit access.",
+     "citation": "2021 IFC Ch. 2 / 1032.3",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC39",
+    "sourceId": "FI1-EG-FC39",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC39",
+     "front": "What must a Fire Inspector I do to verify that a required egress door is actually unlocked and operable?",
+     "back": "Physically operate the door hardware from the egress side — Physical functional testing from the egress side is essential; visual inspection alone misses jammed latches, hidden bolts, and painted-shut doors.",
+     "citation": "2021 IFC 1032.2",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC40",
+    "sourceId": "FI1-EG-FC40",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC40",
+     "front": "Which standard governs the Fire Inspector I Means of Egress pilot at The Prevention Desk?",
+     "back": "2021 International Fire Code (IFC) Chapter 10 — Per the Dec 18, 2026 ruling, 2021 IFC Chapter 10 governs the Fire Inspector I Means of Egress pilot; ICC and NFPA standards are never conflated.",
+     "citation": "Dec 18 Ruling (PRIMARY-READ)",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC41",
+    "sourceId": "FI1-EG-FC41",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC41",
+     "front": "What is the maximum permitted force to release panic hardware on a required egress door?",
+     "back": "15 pounds — The actuating portion of panic hardware must unlatch the door with a maximum force of 15 pounds.",
+     "citation": "2021 IFC 1010.2.9",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC42",
+    "sourceId": "FI1-EG-FC42",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC42",
+     "front": "In a Group A nightclub with an occupant load of 300, who is responsible for verifying that all exits are unlocked and unobstructed prior to opening?",
+     "back": "Trained crowd managers / building management — Trained crowd managers and building management are responsible for pre-opening egress verification and maintaining clear egress paths during events.",
+     "citation": "2021 IFC 403 / 1032.2",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC43",
+    "sourceId": "FI1-EG-FC43",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC43",
+     "front": "When inspecting a photoluminescent exit sign, what must the inspector verify?",
+     "back": "That it is UL 924 listed and continuously illuminated by a reliable, non-switched charging light source — Photoluminescent exit signs must be listed (UL 924) and charged continuously by an approved, reliable light source that cannot be inadvertently switched off.",
+     "citation": "2021 IFC 1013.5",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC44",
+    "sourceId": "FI1-EG-FC44",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC44",
+     "front": "A directional exit sign in a T-intersection corridor has both left and right chevrons removed, even though the right branch is a dead-end mechanical room. What is the defect?",
+     "back": "Incorrect directional chevron misleading occupants toward a dead end — Directional exit signs must accurately indicate the path of egress travel; a chevron pointing into a dead end creates a life safety hazard.",
+     "citation": "2021 IFC 1013.1",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC45",
+    "sourceId": "FI1-EG-FC45",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC45",
+     "front": "An exterior exit stairway serves a 2-story commercial building. Can the tenant store wooden pallets underneath the exterior stairs?",
+     "back": "No, combustible storage under exterior stairways is prohibited — Combustible materials shall not be stored in exits or enclosures for stairways and ramps, including under exterior stairways.",
+     "citation": "2021 IFC 315.3.2 / 1032.3",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC46",
+    "sourceId": "FI1-EG-FC46",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC46",
+     "front": "If a building has an occupant load of 120 in a single assembly room, how many exits are minimally required?",
+     "back": "Two exits — Spaces with an occupant load of 50 or more in Group A generally require at least two exits or exit access doorways.",
+     "citation": "2021 IFC Table 1006.2.1",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC47",
+    "sourceId": "FI1-EG-FC47",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC47",
+     "front": "When two exits are required from a room or story, why must they be placed remotely from each other?",
+     "back": "So a single fire or smoke event does not block both exits simultaneously — Remoteness (typically 1/2 the diagonal distance, or 1/3 in sprinklered buildings) prevents a single fire from cutting off both means of egress.",
+     "citation": "2021 IFC 1007.1.1",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC48",
+    "sourceId": "FI1-EG-FC48",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC48",
+     "front": "In a building equipped throughout with an automatic sprinkler system, the minimum separation distance between two required exits may be reduced from 1/2 the diagonal to what fraction?",
+     "back": "1/3 of the length of the maximum overall diagonal dimension — Where a building is equipped throughout with an automatic sprinkler system, the minimum exit separation distance is reduced to not less than one-third of the maximum overall diagonal dimension.",
+     "citation": "2021 IFC 1007.1.1",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC49",
+    "sourceId": "FI1-EG-FC49",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC49",
+     "front": "What is the required mounting height range for operable door hardware (handles, pulls, latches, locks) on a means of egress door?",
+     "back": "34 to 48 inches above the floor — Operable parts of door hardware must be mounted not less than 34 inches and not more than 48 inches above the finished floor.",
+     "citation": "2021 IFC 1010.2.3",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "orig:FI1-EG-FC50",
+    "sourceId": "FI1-EG-FC50",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/flashcards_50.json",
+    "item": {
+     "id": "FI1-EG-FC50",
+     "front": "If an inspector discovers a locked exit door in an occupied restaurant during a busy dinner service, what is the required abatement timeline?",
+     "back": "Immediate on-the-spot correction before the inspector leaves — A locked or blocked required exit in an occupied building is an imminent life safety hazard requiring immediate abatement.",
+     "citation": "2021 IFC 1032.2",
+     "evidence_label": "UNVERIFIED — pending authorized 2021 IFC/IBC verification"
+    }
+   },
+   {
+    "registryId": "s11a:fi1-fc-001",
+    "sourceId": "fi1-fc-001",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "card_id": "fi1-fc-001",
+     "domain_id": "fi1-dom-01",
+     "front": "Three components of a Means of Egress",
+     "back": "Exit access, exit, and exit discharge leading continuously to a public way.",
+     "field_cue": "Trace from desk -> rated stair -> street curb.",
+     "difficulty": 1,
+     "citation_id": "fi1-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fi1-fc-002",
+    "sourceId": "fi1-fc-002",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "card_id": "fi1-fc-002",
+     "domain_id": "fi1-dom-02",
+     "front": "Exit Access definition",
+     "back": "Portion of means of egress leading from any occupied point to an exit.",
+     "field_cue": "Includes aisles, corridors, and open floor travel paths.",
+     "difficulty": 1,
+     "citation_id": "fi1-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fi1-fc-003",
+    "sourceId": "fi1-fc-003",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "card_id": "fi1-fc-003",
+     "domain_id": "fi1-dom-03",
+     "front": "Exit Discharge definition",
+     "back": "Portion between termination of an exit and a public way.",
+     "field_cue": "Check exterior alleys and gates on Side C (Back).",
+     "difficulty": 1,
+     "citation_id": "fi1-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fi1-fc-004",
+    "sourceId": "fi1-fc-004",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "card_id": "fi1-fc-004",
+     "domain_id": "fi1-dom-04",
+     "front": "Door swing trigger (occupant load)",
+     "back": "Occupant load of 50 or more (and Group H) requires doors to swing in direction of egress travel [UNVERIFIED].",
+     "field_cue": "Count seats/area first, then check hinge side.",
+     "difficulty": 2,
+     "citation_id": "fi1-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fi1-fc-005",
+    "sourceId": "fi1-fc-005",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "card_id": "fi1-fc-005",
+     "domain_id": "fi1-dom-01",
+     "front": "Single-motion unlatching rule",
+     "back": "Egress doors must open readily from egress side without keys, special knowledge, or excessive effort.",
+     "field_cue": "Slide bolts and thumb-turn deadbolts fail on required exits.",
+     "difficulty": 2,
+     "citation_id": "fi1-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fi1-fc-006",
+    "sourceId": "fi1-fc-006",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "card_id": "fi1-fc-006",
+     "domain_id": "fi1-dom-02",
+     "front": "Emergency egress lighting duration",
+     "back": "Minimum 90 minutes under battery or emergency power backup [UNVERIFIED].",
+     "field_cue": "Verify annual 90-minute test logs and 30-second test button.",
+     "difficulty": 2,
+     "citation_id": "fi1-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fi1-fc-007",
+    "sourceId": "fi1-fc-007",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "card_id": "fi1-fc-007",
+     "domain_id": "fi1-dom-03",
+     "front": "Panic hardware threshold (Group A/E)",
+     "back": "Required on latching/locking egress doors when Group A or E occupant load is 50 or more [UNVERIFIED].",
+     "field_cue": "Touch-bar must extend across at least half the door leaf width.",
+     "difficulty": 3,
+     "citation_id": "fi1-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fi1-fc-008",
+    "sourceId": "fi1-fc-008",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "card_id": "fi1-fc-008",
+     "domain_id": "fi1-dom-04",
+     "front": "Door projection limit when fully open",
+     "back": "Fully open door may not project more than 7 inches into required corridor width [UNVERIFIED].",
+     "field_cue": "Measure pinch point between open leaf and opposite wall.",
+     "difficulty": 3,
+     "citation_id": "fi1-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fi1-fc-009",
+    "sourceId": "fi1-fc-009",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "card_id": "fi1-fc-009",
+     "domain_id": "fi1-dom-01",
+     "front": "Storage inside exit stairways",
+     "back": "Prohibited — exit enclosures cannot be used for any purpose that could interfere with egress.",
+     "field_cue": "Zero boxes, racks, or custodial carts in stairwells.",
+     "difficulty": 1,
+     "citation_id": "fi1-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fi1-fc-010",
+    "sourceId": "fi1-fc-010",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "card_id": "fi1-fc-010",
+     "domain_id": "fi1-dom-02",
+     "front": "Wedged fire-rated exit doors",
+     "back": "Violation — defeats self-closing smoke and fire containment of the exit enclosure.",
+     "field_cue": "Pull the wedge immediately and document violation.",
+     "difficulty": 1,
+     "citation_id": "fi1-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fi1-fc-011",
+    "sourceId": "fi1-fc-011",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "card_id": "fi1-fc-011",
+     "domain_id": "fi1-dom-03",
+     "front": "Occupant load posting requirement",
+     "back": "Conspicuous sign near main exit or exit access doorway in assembly spaces [UNVERIFIED].",
+     "field_cue": "Confirm posted count matches approved floor plan.",
+     "difficulty": 2,
+     "citation_id": "fi1-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fi1-fc-012",
+    "sourceId": "fi1-fc-012",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "card_id": "fi1-fc-012",
+     "domain_id": "fi1-dom-04",
+     "front": "ICC vs. NFPA authority rule",
+     "back": "ICC (IFC/IBC) and NFPA are separate code families; never conflate sections across authorities.",
+     "field_cue": "Cite only the jurisdiction's adopted code edition.",
+     "difficulty": 2,
+     "citation_id": "fi1-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fi1-fc-013",
+    "sourceId": "fi1-fc-013",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "card_id": "fi1-fc-013",
+     "domain_id": "fi1-dom-01",
+     "front": "Intervening room restriction",
+     "back": "Exit access may not pass through kitchens, storerooms, closets, or spaces subject to locking.",
+     "field_cue": "Verify door hardware along the entire exit access path.",
+     "difficulty": 3,
+     "citation_id": "fi1-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fi1-fc-014",
+    "sourceId": "fi1-fc-014",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "card_id": "fi1-fc-014",
+     "domain_id": "fi1-dom-02",
+     "front": "Exit sign visibility rule",
+     "back": "Internally or externally illuminated, continuously visible from any direction of exit access travel.",
+     "field_cue": "Check directional chevrons at corridor turns.",
+     "difficulty": 2,
+     "citation_id": "fi1-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fi1-fc-015",
+    "sourceId": "fi1-fc-015",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "card_id": "fi1-fc-015",
+     "domain_id": "fi1-dom-03",
+     "front": "Inspection Diagram Side Orientation (A–D)",
+     "back": "Side A = Front, Side B = Left, Side C = Back, Side D = Right.",
+     "field_cue": "Use consistently on inspection diagrams and photo logs.",
+     "difficulty": 1,
+     "citation_id": "fi1-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 2.0,
+      "initial_difficulty": 4.6
+     }
+    }
+   }
+  ],
+  "scenarios": [
+   {
+    "registryId": "orig:SC-01",
+    "sourceId": "SC-01",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/scenarios_10.json",
+    "item": {
+     "id": "SC-01",
+     "title": "Side C Dumpster Obstruction",
+     "occupancy": "Group A-2 Restaurant",
+     "situation": "During your exterior walk around Side C (rear), you find a commercial grease bin and two pallets of fryer oil stacked 6 inches from the outward-swinging rear exit door.",
+     "inspector_action": "Document with photos, notify manager immediately, require immediate relocation of bin and pallets to restore full 90-degree door swing and clear discharge path to the public way.",
+     "citation": "2021 IFC 1032.2 / 1032.3",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:SC-02",
+    "sourceId": "SC-02",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/scenarios_10.json",
+    "item": {
+     "id": "SC-02",
+     "title": "Wooden Wedge Under Stairway Fire Door",
+     "occupancy": "Group B 4-Story Office",
+     "situation": "On the 3rd floor, the 2-hour interior exit stairway door on Side B (left) is propped open with a wooden doorstop so staff can move between floors without badges.",
+     "inspector_action": "Remove wedge immediately, test self-closing and positive latching, cite IFC 1032.2, and explain that only a listed magnetic hold-open tied to the fire alarm is compliant.",
+     "citation": "2021 IFC 1032.2 / IBC 1023.2",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:SC-03",
+    "sourceId": "SC-03",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/scenarios_10.json",
+    "item": {
+     "id": "SC-03",
+     "title": "Dogged Fire Exit Hardware",
+     "occupancy": "Group E High School",
+     "situation": "The 90-minute rated fire door leading from the main corridor into Stairway 1 (Side D right) has its push bar mechanically dogged down with a hex key.",
+     "inspector_action": "Require immediate un-dogging and replacement with listed fire exit hardware (no dogging capability) so the fire door positively latches.",
+     "citation": "2021 IFC 1010.2.9",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:SC-04",
+    "sourceId": "SC-04",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/scenarios_10.json",
+    "item": {
+     "id": "SC-04",
+     "title": "Missing Main Entrance Unlock Sign",
+     "occupancy": "Group M Retail Store",
+     "situation": "The Side A (front) main entrance glass door has a key-operated deadbolt. It is unlocked during business hours, but no sign is posted above or adjacent to the door.",
+     "inspector_action": "Cite 2021 IFC 1010.2.4; require installation of a durable 1-inch lettering sign stating 'THIS DOOR TO REMAIN UNLOCKED WHEN THIS SPACE IS OCCUPIED' on a contrasting background.",
+     "citation": "2021 IFC 1010.2.4",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:SC-05",
+    "sourceId": "SC-05",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/scenarios_10.json",
+    "item": {
+     "id": "SC-05",
+     "title": "Slide Bolt on Rear Service Exit",
+     "occupancy": "Group M Grocery Store",
+     "situation": "The Side C (back) stockroom exit door has a panic bar AND a heavy steel slide bolt installed at the top of the door to prevent employee theft.",
+     "inspector_action": "Immediate abatement required. Slide bolts require a second operation and are strictly prohibited on required egress doors while occupied.",
+     "citation": "2021 IFC 1010.2.1 / 1010.2.5",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:SC-06",
+    "sourceId": "SC-06",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/scenarios_10.json",
+    "item": {
+     "id": "SC-06",
+     "title": "Dead Emergency Light Battery",
+     "occupancy": "Group A-2 Banquet Hall",
+     "situation": "Pressing the PUSH TO TEST button on two emergency light units in the Side B (left) corridor produces no illumination. No monthly or annual test logs exist.",
+     "inspector_action": "Cite 2021 IFC 1008.3 and 1032.10; order immediate repair/replacement of batteries and establishment of monthly 30-second and annual 90-minute test logs.",
+     "citation": "2021 IFC 1008.3.5 / 1032.10",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:SC-07",
+    "sourceId": "SC-07",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/scenarios_10.json",
+    "item": {
+     "id": "SC-07",
+     "title": "Padlocked Exterior Egress Court Gate",
+     "occupancy": "Group R-2 Multifamily",
+     "situation": "An interior exit stairway discharges into a fenced Side D (right) egress court leading to the street, but the chain-link gate at the sidewalk is secured with a padlock.",
+     "inspector_action": "Immediate abatement required. Require removal of padlock or installation of code-compliant egress-side panic/single-motion hardware.",
+     "citation": "2021 IBC 1028.5 / IFC 1032.2",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:SC-08",
+    "sourceId": "SC-08",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/scenarios_10.json",
+    "item": {
+     "id": "SC-08",
+     "title": "Missing Assembly Occupant Load Sign",
+     "occupancy": "Group A-2 Brewpub",
+     "situation": "A newly remodeled brewpub with seating for 140 patrons has no occupant load sign posted anywhere near the Side A (front) main exit.",
+     "inspector_action": "Cite 2021 IFC 1004.9; require permanent, legible occupant load sign verified against approved occupancy permit posted conspicuously near the main exit.",
+     "citation": "2021 IFC 1004.9",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:SC-09",
+    "sourceId": "SC-09",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/scenarios_10.json",
+    "item": {
+     "id": "SC-09",
+     "title": "Backwards Exit Sign Chevron",
+     "occupancy": "Group R-1 Hotel",
+     "situation": "On the 2nd floor corridor, a wall-mounted exit sign points right toward a dead-end linen closet instead of left toward the Side B interior exit stairway.",
+     "inspector_action": "Cite 2021 IFC 1013.1; require immediate correction of directional chevron and verify low-level exit signs (6–18 in. above floor) are also present and illuminated.",
+     "citation": "2021 IFC 1013.1 / 1013.2",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:SC-10",
+    "sourceId": "SC-10",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fi1",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi1/original/scenarios_10.json",
+    "item": {
+     "id": "SC-10",
+     "title": "Combustible Storage Under Stairway",
+     "occupancy": "Group B Medical Clinic",
+     "situation": "Inside the ground-floor landing of the Side C interior exit stairway, janitorial staff have stored 12 boxes of paper towels and plastic trash liners under the lower flight.",
+     "inspector_action": "Cite 2021 IFC 1032.3 / IBC 1023.2; require immediate removal of all combustible materials from the enclosed exit stairway.",
+     "citation": "2021 IFC 1032.3 / IBC 1023.2",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "s11a:fi1-sc-01",
+    "sourceId": "fi1-sc-01",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "scenario_id": "fi1-sc-01",
+     "domain_id": "fi1-dom-01",
+     "title": "Blocked Rear Exit Discharge in Retail Strip Center",
+     "setting": "Single-story mercantile tenant space, 6,400 sq ft, mid-day routine inspection",
+     "side_layout": {
+      "side_a_front": "Main customer glass entry facing boulevard",
+      "side_b_left": "Shared demising wall with cafe",
+      "side_c_back": "Service alley with rear exit door blocked by shrink-wrapped pallets and a locked chain-link enclosure",
+      "side_d_right": "Shared demising wall with dry cleaner"
+     },
+     "situation_brief": "During a routine inspection, the Side A front entrance is clear, but the required second exit on Side C (Back) opens into a fenced storage pen filled with merchandise pallets and secured by a padlocked gate.",
+     "decision_prompt": "What is the most appropriate immediate inspector action under 2021 IFC Chapter 10 maintenance provisions?",
+     "options": [
+      "Allow 30 days to move pallets since Side A is clear",
+      "Order immediate removal of pallets and unlocking of the Side C exit discharge to restore unobstructed travel to the public way, and issue a formal written violation notice",
+      "Issue a verbal reminder only because the store has sprinklers",
+      "Instruct the manager to remove the Side C exit sign"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Blocked exit discharge traps occupants behind a locked exterior barrier during a front-of-store fire.",
+     "debrief_rationale": "Both required exits must remain continuously unobstructed all the way to the public way; removing signage never cures a required exit deficiency.",
+     "difficulty": 3,
+     "citation_id": "fi1-cit-01"
+    }
+   },
+   {
+    "registryId": "s11a:fi1-sc-02",
+    "sourceId": "fi1-sc-02",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "scenario_id": "fi1-sc-02",
+     "domain_id": "fi1-dom-02",
+     "title": "Overcrowded Nightclub Assembly Inspection",
+     "setting": "Group A-2 tavern and music venue, Friday evening operational check",
+     "side_layout": {
+      "side_a_front": "Primary double doors with bouncer check-in",
+      "side_b_left": "Exterior masonry wall along narrow walkway",
+      "side_c_back": "Secondary egress door with a chain wrapped around the panic bar",
+      "side_d_right": "Bar counter and kitchen service corridor"
+     },
+     "situation_brief": "Posted occupant load is 140, headcount shows 168 patrons inside, and the Side C (Back) exit panic bar is chained shut to prevent unpaid re-entry.",
+     "decision_prompt": "Which sequence of actions best addresses the life-safety hazards?",
+     "options": [
+      "Wait until the band finishes before unchaining the door",
+      "Demand immediate removal of the chain on Side C, halt entry until occupancy drops to or below 140, and document both violations under 2021 IFC",
+      "Only cite the overcrowding and ignore the chain because security is nearby",
+      "Close Side A and route everyone through the kitchen on Side D"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Chained panic hardware in an overcrowded Group A occupancy creates catastrophic rapid-evacuation risk.",
+     "debrief_rationale": "Chained exits and exceeded occupant load are imminent life-safety hazards requiring immediate on-scene abatement before continuing operations.",
+     "difficulty": 4,
+     "citation_id": "fi1-cit-02"
+    }
+   },
+   {
+    "registryId": "s11a:fi1-sc-03",
+    "sourceId": "fi1-sc-03",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "scenario_id": "fi1-sc-03",
+     "domain_id": "fi1-dom-03",
+     "title": "Propped Interior Exit Stairway Doors in Mid-Rise Office",
+     "setting": "Four-story Group B business building, annual fire prevention walkthrough",
+     "side_layout": {
+      "side_a_front": "Main lobby and street plaza",
+      "side_b_left": "West interior exit stairway enclosure",
+      "side_c_back": "Loading dock and parking deck",
+      "side_d_right": "East interior exit stairway enclosure"
+     },
+     "situation_brief": "On floors 2 and 3, tenants have placed rubber wedges under the Side B (Left) fire-rated stairway doors for airflow, and maintenance stored six cardboard supply boxes beneath the first-floor stair landing.",
+     "decision_prompt": "How should the inspector classify and document these findings?",
+     "options": [
+      "Document both wedged fire doors and stairway storage as 2021 IFC egress/fire-protection maintenance violations requiring prompt removal",
+      "Approve the wedges because floors are small",
+      "Allow boxes under the stairs if stacked below 4 feet",
+      "Cite NFPA 101 instead of the jurisdiction's adopted 2021 IFC"
+     ],
+     "correct_index": 0,
+     "safety_trigger": "Propped exit doors and combustible storage inside a stair enclosure compromise the protected vertical escape shaft.",
+     "debrief_rationale": "Interior exit stairways must remain free of storage and maintain self-closing/latching door integrity under adopted 2021 IFC rules.",
+     "difficulty": 3,
+     "citation_id": "fi1-cit-03"
+    }
+   },
+   {
+    "registryId": "s11a:fi1-sc-04",
+    "sourceId": "fi1-sc-04",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fi1",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi1/session11-unified/01_fi1.json",
+    "item": {
+     "scenario_id": "fi1-sc-04",
+     "domain_id": "fi1-dom-04",
+     "title": "Darkened Corridor & Non-Functioning Emergency Lights",
+     "setting": "Windowless basement training facility, Group B/E mixed use",
+     "side_layout": {
+      "side_a_front": "Exterior ramp to street level",
+      "side_b_left": "Classroom wing corridor",
+      "side_c_back": "Mechanical room and secondary exit stair",
+      "side_d_right": "Storage rooms off corridor"
+     },
+     "situation_brief": "Pressing the test switch on three wall-mounted emergency light units along the Side B (Left) corridor produces no illumination, and one illuminated exit sign above the Side C stair door is completely dark.",
+     "decision_prompt": "Which compliance finding and follow-up documentation are required?",
+     "options": [
+      "Pass the inspection if standard overhead fluorescent lights are on",
+      "Cite non-functional emergency lighting and unlit exit signage under 2021 IFC, require repair, and request verification of required 30-second/90-minute test logs",
+      "Recommend installing glow-in-the-dark tape instead of repairing circuits",
+      "Defer until next year's inspection cycle"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "A power outage in a windowless basement leaves occupants in total darkness without working emergency illumination.",
+     "debrief_rationale": "Emergency egress lighting and illuminated exit signs must be maintained operable at all times with documented periodic testing.",
+     "difficulty": 3,
+     "citation_id": "fi1-cit-04"
+    }
+   }
+  ],
+  "exercises": [
+   {
+    "registryId": "supp:FI1-NAV-01",
+    "sourceId": "FI1-NAV-01",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "fi1",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi1/code_navigation_exercises_s13.json",
+    "item": {
+     "id": "FI1-NAV-01",
+     "module_id": "fi1-M1",
+     "prompt": "Cite proper procedure when a business owner refuses routine non-emergency entry.",
+     "strategy": "2021 IFC Ch. 1 Right of Entry -> leave peacefully, document, seek administrative warrant.",
+     "target_ref": "2021 IFC Sec. 104.3 [UNVERIFIED]",
+     "verification_status": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "supp:FI1-NAV-02",
+    "sourceId": "FI1-NAV-02",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "fi1",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi1/code_navigation_exercises_s13.json",
+    "item": {
+     "id": "FI1-NAV-02",
+     "module_id": "fi1-M2",
+     "prompt": "Cite a secondary slide bolt added to a Side C retail exit door.",
+     "strategy": "2021 IFC Ch. 10 Door Operations -> single-motion unlatching without keys/tools/special effort.",
+     "target_ref": "2021 IFC Sec. 1010.2 [UNVERIFIED]",
+     "verification_status": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "supp:FI1-NAV-03",
+    "sourceId": "FI1-NAV-03",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "fi1",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi1/code_navigation_exercises_s13.json",
+    "item": {
+     "id": "FI1-NAV-03",
+     "module_id": "fi1-M2",
+     "prompt": "Verify when key-operated deadbolts are permitted on a mercantile main entrance.",
+     "strategy": "Check main exterior entrance exception + mandatory 'THIS DOOR TO REMAIN UNLOCKED...' signage.",
+     "target_ref": "2021 IFC Sec. 1010.2.4 [UNVERIFIED]",
+     "verification_status": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "supp:FI1-NAV-04",
+    "sourceId": "FI1-NAV-04",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "fi1",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi1/code_navigation_exercises_s13.json",
+    "item": {
+     "id": "FI1-NAV-04",
+     "module_id": "fi1-M2",
+     "prompt": "Cite pallets stacked outside Side C rear exit blocking walkway to the street.",
+     "strategy": "2021 IFC Ch. 10 Maintenance of Means of Egress -> continuous unobstructed exit discharge.",
+     "target_ref": "2021 IFC Sec. 1032.2 / 1032.3 [UNVERIFIED]",
+     "verification_status": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "supp:FI1-NAV-05",
+    "sourceId": "FI1-NAV-05",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "fi1",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi1/code_navigation_exercises_s13.json",
+    "item": {
+     "id": "FI1-NAV-05",
+     "module_id": "fi1-M3",
+     "prompt": "Cite cartons stacked 6 inches below sprinkler heads in a stockroom.",
+     "strategy": "2021 IFC Ch. 3 General Precautions Against Fire -> 18 in. clearance below sprinkler deflectors.",
+     "target_ref": "2021 IFC Sec. 315.3.1 [UNVERIFIED]",
+     "verification_status": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "supp:FI1-NAV-06",
+    "sourceId": "FI1-NAV-06",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "fi1",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi1/code_navigation_exercises_s13.json",
+    "item": {
+     "id": "FI1-NAV-06",
+     "module_id": "fi1-M3",
+     "prompt": "Cite an unmounted extinguisher with an expired annual tag and missing Class K near fryer.",
+     "strategy": "2021 IFC Ch. 9 Portable Fire Extinguishers -> required class, 30 ft Class K travel, mounting, maintenance.",
+     "target_ref": "2021 IFC Sec. 906.1–906.9 [UNVERIFIED]",
+     "verification_status": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "supp:FI1-NAV-07",
+    "sourceId": "FI1-NAV-07",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "fi1",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi1/code_navigation_exercises_s13.json",
+    "item": {
+     "id": "FI1-NAV-07",
+     "module_id": "fi1-M4",
+     "prompt": "Cite boxes stored 10 in. in front of a 208V electrical panel and daisy-chained space heater.",
+     "strategy": "2021 IFC Ch. 6 Electrical Equipment -> 30x36x78 in. working clearance & prohibition of extension cords/RPT abuse.",
+     "target_ref": "2021 IFC Sec. 603.4 & 603.6 [UNVERIFIED]",
+     "verification_status": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "supp:FI1-NAV-08",
+    "sourceId": "FI1-NAV-08",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "fi1",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi1/code_navigation_exercises_s13.json",
+    "item": {
+     "id": "FI1-NAV-08",
+     "module_id": "fi1-M4",
+     "prompt": "Cite a 2-cubic-yard dumpster parked 2 ft from combustible wood siding/eaves.",
+     "strategy": "2021 IFC Ch. 3 Combustible Waste Material -> 5 ft minimum separation from combustible walls/eaves.",
+     "target_ref": "2021 IFC Sec. 304.3.3 [UNVERIFIED]",
+     "verification_status": "UNVERIFIED"
+    }
+   }
+  ]
+ }
+}

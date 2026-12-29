@@ -1,0 +1,6 @@
+== Served search check (probe servers from leak/gate/smoke run) ==
+gate-on 3121 signed-out: /academies/search 401, /academies/search-index 401
+gate-off 3123: /academies/search 200, /academies/search-index 200
+index counts {'lesson': 152, 'question': 778, 'check': 109, 'flashcard': 714, 'scenario': 176, 'exercise': 18} entries 1947 objectivesCovered 42 access DEV_ONLY_UNVERIFIED sme 0
+origpool strings in served index: 0
+Search the Academies

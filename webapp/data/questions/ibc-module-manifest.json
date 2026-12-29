@@ -1,0 +1,82 @@
+{
+  "module": "IBC Module (2021 IBC in FI-I / FI-II)",
+  "phase": "Phase 3 wiring — staged in tree only, not deployed",
+  "generatedBy": "webapp/scripts/build-ibc-module-data.mjs",
+  "rule": "Pool artifacts are the source of record; outputs are verbatim copies. Bank files change only via LANDED-MANIFEST composition.",
+  "tracks": {
+    "fi1": {
+      "file": "ibc-fi1.json",
+      "items": 44,
+      "sha256": "fef340f7bcc83e9c1d3038b414caa83d1ebf1edb585c5ff4485e847646904a3f",
+      "sources": [
+        {
+          "file": "fi1-batch-01.json",
+          "sha256": "f6ed666b9c4c13afba63a0edf77ab47b4b4fcfa714ec99856a8f1aba453e9958",
+          "items": 9
+        },
+        {
+          "file": "fi1-batch-02.json",
+          "sha256": "bb94c46f572f1c4d5ca0ad6c676b73d578013bcdef33e4c9daff58dc96294dbf",
+          "items": 9
+        },
+        {
+          "file": "fi1-batch-03.json",
+          "sha256": "a37f13df98ecab862c83a1132ccf966ea7f8e4f5e5f35ef85f42bf1cd5f83f92",
+          "items": 9
+        },
+        {
+          "file": "fi1-batch-04.json",
+          "sha256": "a4aeb44f1661ac6999e4d062657d09949f26294b9b045edeaf2d82c32b8f3b84",
+          "items": 9
+        },
+        {
+          "file": "fi1-batch-05.json",
+          "sha256": "4d2d93f31aae46656c320f37e6ff5b1b06eda653ccb621916344eab52f4a439a",
+          "items": 8
+        }
+      ]
+    },
+    "fi2": {
+      "file": "ibc-fi2.json",
+      "items": 85,
+      "sha256": "525a98924571d28327464dc60c2484588904874f20c0f04072c78bb0fb5c4721",
+      "sources": [
+        {
+          "file": "fi2-batch-01.json",
+          "sha256": "b8dbd410598a1f6f2423dc51dc3ea07e1eac849b884ffb3968ce7a18c254c29e",
+          "items": 9
+        },
+        {
+          "file": "fi2-batch-02.json",
+          "sha256": "f27eefbb866164258e7ba9bee775042237cf65029ca75abdacde6cc9100546a5",
+          "items": 9
+        },
+        {
+          "file": "fi2-batch-03.json",
+          "sha256": "01373f5b8f611a2e35ad2b3823b2421e02cf175929942abd176e71e4d4fdcb72",
+          "items": 9
+        },
+        {
+          "file": "fi2-batch-04.json",
+          "sha256": "1f4f486798b5bcfa1861cf7f05763b045369ec86ed860bdfba75eb7b77b893da",
+          "items": 9
+        },
+        {
+          "file": "fi2-batch-05.json",
+          "sha256": "e200cf264320ad496289e1753f679d0af0d566791e2d2a3923ab04bfd916649f",
+          "items": 8
+        },
+        {
+          "file": "fi2-batch-06.json",
+          "sha256": "92a0c1bfd41a15d57fba19a0479e8ac5984d227cecaa9318319dcdd028473d4e",
+          "items": 8
+        },
+        {
+          "file": "fi2-batch-07-session1.json",
+          "sha256": "6bb13830ff05bad489971114b1967d1cc47dbd5bca170a992aba666e7aaef675",
+          "items": 33
+        }
+      ]
+    }
+  }
+}

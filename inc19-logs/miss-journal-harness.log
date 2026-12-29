@@ -1,0 +1,60 @@
+== Miss journal: compiling lib/miss-journal.ts standalone ==
+  ✓ standalone compile produced miss-journal.js
+
+== A · ruled constants ==
+  ✓ A1 the cause list carries exactly six causes
+  ✓ A2 exactly one cause carries the pair mark
+  ✓ A3 the pair cause is derived, and is mixed-up-pair
+  ✓ A4 the session cap is three (hard rule)
+  ✓ A5 the retry gap is 48 hours
+  ✓ A6 cause labels resolve from the list
+  ✓ A7 an unknown cause reads as unrecorded, never invented
+
+== B · intake parser (the allowlist is the fence) ==
+  ✓ B1 a well-formed question entry parses
+  ✓ B2 the parsed record carries no owner field — the seam derives the owner
+  ✓ B3 an owner id in the body is ignored by construction
+  ✓ B4 a topic-line entry parses
+  ✓ B5 the pair cause without its pair cannot stand
+  ✓ B6 the pair cause with its pair parses and keeps the pair
+  ✓ B7 a pair riding another cause is forced null — the shape is the fence
+  ✓ B8 an unknown cause is refused
+  ✓ B9 an unknown cert is refused
+  ✓ B10 an empty thought is refused
+  ✓ B11 an empty fix is refused
+  ✓ B12 non-object bodies are refused
+  ✓ B13 overlong text is capped at the field cap, never stored whole beyond it
+  ✓ B14 a stem field in the body is dropped — there is no stem-paste path
+
+== C · retry derivation (the single rule) ==
+  ✓ C1 no outcomes yet → due at createdAt + 48h
+  ✓ C2 a still-shaky retry re-dues at +48h from that retry
+  ✓ C3 a held outcome takes the entry out of rotation — the due moment that brought the member to it stands
+  ✓ C4 before the gap the state is waiting
+  ✓ C5 after the gap the state is due
+  ✓ C6 a last-held entry reads held at any clock — state derives from history, never a stored flag
+
+== D · session grouping + the pattern view ==
+  ✓ D1 entries group by session
+  ✓ D2 the cap counts standing entries — a full session has no room
+  ✓ D3 sessions order newest first by latest entry
+  ✓ D4 one entry in the window is never a pattern
+  ✓ D5 the window is the rolling 7 days — older entries stand outside it
+  ✓ D6 the top cause is the member's own most frequent, counted
+  ✓ D7 ties are named whole — every cause at the maximum count is returned
+  ✓ D8 pairs group on the member's own words, trimmed and case-folded
+
+== E · Increment 08 wiring statics ==
+  ✓ E1 the seam stands at lib/miss-journal.server.ts
+  ✓ E2 the collection route stands
+  ✓ E3 the entry-act route stands
+  ✓ E4 the card route stands at /profile/miss-journal/card
+  ✓ E5 the seam projects ownerId off every read
+  ✓ E6 the seam's dev branch rides the store's journal verbs
+  ✓ E7 the collection route carries the components' contract: 401 sign-in · 409 cap · 503 unavailable
+  ✓ E8 the entry route carries the delete + retry acts
+  ✓ E9 the card page renders blank cards from the ruled cause list
+  ✓ E10 the journal face no longer claims the seam is absent
+
+== Miss-journal battery: 46 passed, 0 failed ==
+ALL CHECKS PASSED

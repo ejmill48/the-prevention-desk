@@ -1,0 +1,67 @@
+:: StoryTitle
+Farm Proof Fixture A — hand-authored test input (not a scenario; published nowhere)
+
+:: StoryData
+{
+  "ifid": "FARM-FIXTURE-A-0000-0000-000000000001",
+  "format": "Harlowe",
+  "format-version": "3.3.9",
+  "start": "s0"
+}
+
+:: ReadMe [notes]
+Test input for the Scenario Farm proof harness. Hand-authored for the
+harness only: it exercises the Package / FactSheet / Hooks passages,
+scaffold + debrief tags, all three traffic triggers, a consideration
+attachment, a governed floor consideration, an absent-by-design hook,
+and one bare link (whose derived choice id must appear in the
+conversion report). It is not Desk scenario content.
+
+:: Package
+id: pi-farm-fixture-a
+version: 0.1
+class: structure
+level: 1
+author: farm-proof-lane
+door: sizeup1
+imagery-source: Test fixture — text only, no imagery produced
+imagery-rights: n/a — farm proof fixture; no image exists
+imagery-license: Desk-produced test input; no third-party maker
+imagery-releases: no persons depicted
+imagery-marks: no identifiable marks or locations
+imagery-reviewer: checker-lane
+
+:: FactSheet
+Two-story ordinary-construction storefront, light smoke showing from the second-floor windows on side A.
+The alarm panel reports a waterflow alarm on the second-floor sprinkler zone.
+The business is closed for the night and the keyholder is ten minutes out.
+A standpipe outlet is located in the side A stairwell at the second-floor landing.
+
+:: Hooks
+NFPA 1561 | pinpoint: incident management system — command established and announced | governs: c2
+NFPA 13 | absent-by-design
+
+:: s0 [conditions]
+Dispatch: smoke showing from a storefront, panel reporting waterflow on the second floor. [on-entry f1, f2]
+[[c2]]
+[[advance-stair->s1]]
+[[hold-position->s2]]
+
+:: s1 [actions]
+The crew at the stairwell door reports heat pushing at the door seams and smoke banking down. [on-decision choice=advance-stair f4]
+The sprinkler is holding the fire to one room on the second floor. [after-delay delay=45 f2]
+[[c1]]
+[[commit-attack->s3]]
+[[fall-back->s2]]
+
+:: s3 [needs]
+The attack crew reports the fire room darkened down and asks for the floor above to be checked before anyone calls it controlled. [on-entry f3]
+[[s2]]
+
+:: s2 [debrief]
+
+:: c1 [consideration]
+The standpipe outlet's location is reported before crews commit to the stair, not discovered after they are on the floor. [f4 floor]
+
+:: c2 [consideration]
+Command is announced on arrival so every later report has one place to land. [f1 floor]

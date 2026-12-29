@@ -1,0 +1,80 @@
+/kids-corner/certificate {
+ "servedStatus": 404,
+ "finalUrl": "/kids-corner/certificate",
+ "pageErrors": 4,
+ "servedHasCertifications": true,
+ "servedHasAcademiesNav": true,
+ "servedBytes": 28617,
+ "dom": {
+  "text": "Skip to main content Dev mode — accounts & payments are local simulations. They activate at launch. Back to the Station THE PREVENTION DESK FIND IT FAST. WALK IN READY. My Career 404 — NOT AT THIS DESK That page isn’t here The page you asked for doesn’t exist — it may have moved, or the link was typed wrong. Nothing is lost: every desk and sample at the Desk is one or two taps from the Station — t",
+  "navs": [
+   "Account"
+  ],
+  "headerText": "Back to the Station THE PREVENTION DESK FIND IT FAST. WALK IN READY. My Career",
+  "footerText": "THE PREVENTION DESK Built by professionals. Backed by the code. ✓Every question sourced to IFSTA, NFPA, or ICC text. ✓Challenges are free — the log is public. Questions? HereToHelp@thepreventiondesk.com · Help & Contact © 2026 The Prevention Desk.",
+  "buttons": []
+ }
+}
+/nonexistent-xyz {
+ "servedStatus": 404,
+ "finalUrl": "/nonexistent-xyz",
+ "pageErrors": 0,
+ "servedHasCertifications": true,
+ "servedHasAcademiesNav": true,
+ "servedBytes": 28617,
+ "dom": {
+  "text": "Skip to main content Dev mode — accounts & payments are local simulations. They activate at launch. CERTIFICATIONS Back to the Station THE PREVENTION DESK FIND IT FAST. WALK IN READY. My Career Academies Passport Training Lab Fire/EMS Cadets Get Hired Products Departments 404 — NOT AT THIS DESK That page isn’t here The page you asked for doesn’t exist — it may have moved, or the link was typed wro",
+  "navs": [
+   "Account",
+   "Main"
+  ],
+  "headerText": "CERTIFICATIONS Back to the Station THE PREVENTION DESK FIND IT FAST. WALK IN READY. My Career Academies Passport Training Lab Fire/EMS Cadets Get Hired Products Departments",
+  "footerText": "THE PREVENTION DESK Built by professionals. Backed by the code. ✓Every question sourced to IFSTA, NFPA, or ICC text. ✓Challenges are free — the log is public. Questions? HereToHelp@thepreventiondesk.com · Help & Contact Products The Profession Officers & Departments Crew packs Code Calculators My Li",
+  "buttons": [
+   "Certifications",
+   "Dispatch — open the Talk to Dispatch chat box"
+  ]
+ }
+}
+/profession/wellbeing/guided-breathing {
+ "servedStatus": 200,
+ "finalUrl": "/profession/wellbeing/guided-breathing",
+ "pageErrors": 0,
+ "servedHasCertifications": false,
+ "servedHasAcademiesNav": false,
+ "servedBytes": 41880,
+ "dom": {
+  "text": "Skip to main content Dev mode — accounts & payments are local simulations. They activate at launch. Back to the Station THE PREVENTION DESK FIND IT FAST. WALK IN READY. My Career The Profession › Mental Health Debriefing › Guided Breathing Mental Health Debriefing Help Now Today's Briefing Support Systems The Job and Your Mind Brother/Sister For Families Family Rhythms Your Support Plan Stress Ref",
+  "navs": [
+   "Account",
+   "Breadcrumb",
+   "Mental Health Debriefing — pages"
+  ],
+  "headerText": "Back to the Station THE PREVENTION DESK FIND IT FAST. WALK IN READY. My Career",
+  "footerText": "THE PREVENTION DESK Built by professionals. Backed by the code. ✓Every question sourced to IFSTA, NFPA, or ICC text. ✓Challenges are free — the log is public. Questions? HereToHelp@thepreventiondesk.com · Help & Contact © 2026 The Prevention Desk.",
+  "buttons": [
+   "Box breathing — 4 · 4 · 4 · 4",
+   "Long exhale — in 4, out 6",
+   "Start",
+   "Reset",
+   "🖨️ Print this page"
+  ]
+ }
+}
+/start-here/kids-corner/certificate {
+ "servedStatus": 404,
+ "finalUrl": "/kids-corner/certificate",
+ "pageErrors": 4,
+ "servedHasCertifications": false,
+ "servedHasAcademiesNav": false,
+ "servedBytes": 24,
+ "dom": {
+  "text": "Skip to main content Dev mode — accounts & payments are local simulations. They activate at launch. Back to the Station THE PREVENTION DESK FIND IT FAST. WALK IN READY. My Career 404 — NOT AT THIS DESK That page isn’t here The page you asked for doesn’t exist — it may have moved, or the link was typed wrong. Nothing is lost: every desk and sample at the Desk is one or two taps from the Station — t",
+  "navs": [
+   "Account"
+  ],
+  "headerText": "Back to the Station THE PREVENTION DESK FIND IT FAST. WALK IN READY. My Career",
+  "footerText": "THE PREVENTION DESK Built by professionals. Backed by the code. ✓Every question sourced to IFSTA, NFPA, or ICC text. ✓Challenges are free — the log is public. Questions? HereToHelp@thepreventiondesk.com · Help & Contact © 2026 The Prevention Desk.",
+  "buttons": []
+ }
+}

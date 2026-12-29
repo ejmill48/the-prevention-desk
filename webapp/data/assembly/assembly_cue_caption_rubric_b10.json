@@ -1,0 +1,78 @@
+{
+  "schema_version": "tpd.assembly.cue_rubric.v1",
+  "package_id": "TPD_Batch10_Curriculum_AssemblyCueRubric_And_EMT_M2_L01_20261219",
+  "status": "DEV_ONLY_PENDING_SME",
+  "sme_approval": "PENDING SME \u2014 NOT GRANTED",
+  "scored_use_authorized": false,
+  "server_verified": false,
+  "credential_award": false,
+  "media_custody": {
+    "historical_assembly_player_bytes": 114346,
+    "historical_assembly_player_sha256": "174993def64ed9e20485d23154f2b2b472e76f9fcbebbb480007b8175a7bd684",
+    "original_mp4_preserved": true,
+    "portable_media_ref": "MEDIA_REF_ASSEMBLY_ORIG_MP4_PENDING_PROTECTED_URL",
+    "local_path_forbidden": true,
+    "note": "Website and App lanes must resolve portable_media_ref through an isolated protected URL or offline bundle; never embed producer-local file paths."
+  },
+  "playback_and_scoring_rules": {
+    "require_sequential_playback_for_cues": true,
+    "allow_seek_jump_cue_burst": false,
+    "reissue_cues_on_replay": true,
+    "reject_blank_submit": true,
+    "reject_select_all_exploit": true,
+    "require_supporting_evidence_text_min_chars": 20,
+    "xp_policy_ref": "tpd_practice_state_v1 / practice_xp_replay_guard.js (Session 28A)",
+    "award_xp_once_per_canonical_lesson_on_finalized_pass": true,
+    "replay_practice_xp_delta": 0,
+    "interrupted_attempt_xp_delta": 0
+  },
+  "checkpoints": [
+    {
+      "cue_id": "ASM-CUE-03S",
+      "timestamp_sec": 3,
+      "pause_required": true,
+      "classification": "OBSERVATION_ONLY",
+      "visible_evidence": "Boxes are visible in the frame near the wall area.",
+      "not_established_by_frame": "Extinguisher location, unobstructed physical access, mounting height, inspection tag, and pressure status are NOT visible or verified.",
+      "required_follow_up_action": "Conduct physical on-site access check and verify extinguisher visibility, unobstructed clearance, and current inspection record before classifying as a deficiency.",
+      "distractors": [
+        "Cite immediately as a verified fire-extinguisher obstruction violation from the 3-second frame alone.",
+        "Mark the extinguisher out of service and issue an immediate abatement order without physical inspection."
+      ],
+      "correct_classification": "observation_requiring_verification"
+    },
+    {
+      "cue_id": "ASM-CUE-09S",
+      "timestamp_sec": 9,
+      "pause_required": true,
+      "classification": "OBSERVATION_ONLY",
+      "visible_evidence": "An electrical cord is visible routed along the area shown at 9 seconds.",
+      "not_established_by_frame": "Whether the cord is temporary, damaged, overloaded, GFCI-protected, permanent-wiring substitute, or covered by site authorization/records is NOT established by the video frame alone.",
+      "required_follow_up_action": "Inspect cord route, physical condition, plug/load configuration, duration of use, and site electrical records before making a compliance determination.",
+      "distractors": [
+        "Log as a confirmed permanent-wiring deficiency strictly from the 9-second still image.",
+        "Ignore the cord completely because it appears stationary."
+      ],
+      "correct_classification": "observation_requiring_verification"
+    },
+    {
+      "cue_id": "ASM-CUE-19S",
+      "timestamp_sec": 19,
+      "pause_required": true,
+      "classification": "OBSERVATION_ONLY",
+      "visible_evidence": "Exit doors and an audible/visual (AV) notification device are visible at 19 seconds.",
+      "not_established_by_frame": "Egress clearance width, door swing mechanics, latching/hardware force, illumination, and AV device operability/audibility are NOT established by the video frame alone.",
+      "required_follow_up_action": "Measure egress clearance, test door swing/hardware operation, and inspect current fire alarm/AV testing records before classifying compliance status.",
+      "distractors": [
+        "Certify the exit doors and AV device as fully compliant because they are visible on screen.",
+        "Cite both the door swing and AV strobe as inoperable solely from the paused video frame."
+      ],
+      "correct_classification": "observation_requiring_verification"
+    }
+  ],
+  "conditional_apparatus_clips": {
+    "FF1-M2-L05": "Visible tool recognition ONLY. No readiness, operation, or graded qualification claims.",
+    "FF1-M1-L01": "Station-bay orientation ONLY. No readiness, operation, or graded qualification claims.",
+    "vftc_002_notice": "These clips must NOT be presented as the missing dedicated VFTC-002 video."
+  }
+}

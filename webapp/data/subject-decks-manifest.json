@@ -1,0 +1,13 @@
+{
+ "module": "Subject decks (Audit Wave A2 \u2014 bank-seeded subject study decks)",
+ "generatedBy": "App seating act (A2-01, Nov 10, 2026) \u2014 no generator: the deck seats verbatim from its staged file of record into data/subject-decks.json, on the IBC Module decks' pattern (data/ibc-flashcards-manifest.json's form).",
+ "rule": "Deck of record copied verbatim at parsed-value grain: every card's fields (d \u00b7 q \u00b7 a \u00b7 w \u00b7 c \u00b7 sourceItem \u00b7 subject \u00b7 reviewStatus) byte-equal to the staged file, staged order preserved. The staged file's sha256 must match the deck's sourceSha256 below at any re-derivation. PLI's seed proof on the staged file (byte-equal q \u00b7 a \u00b7 w \u00b7 c \u00b7 reviewStatus to the source bank items) carries to the seat unchanged.",
+ "decks": {
+  "fi2-administration": {
+   "source": "files/Audit Wave - A2-01 FI-II ADMINISTRATION DECK (Staged) - 2026-11-10.json",
+   "sourceSha256": "39e1bc42beb0a06e2b32680a194f7cf1eb1fdc2d26856d096b53d64b2a4ea533",
+   "cards": 10
+  }
+ },
+ "outputSha256": "d9041689030459ebbec2fe13e55a8ffb17d112d1566dc1c6800451279cd1a35a"
+}

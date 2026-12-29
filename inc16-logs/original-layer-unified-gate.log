@@ -1,0 +1,1726 @@
+── Layer 1 — content gate (ingestion-gate.mjs) ──
+REJECT  UNTRUSTED_CITATION  original-ff2.json: item origpool:ff2-099 names no recognized authority in its citation/provenance fields (nearest field reads 'Area 10 — Communications, Reports & Documentation') — per-item provenance must name an authority of record (NFPA / IFSTA / IBC / IFC / NREMT / WAC / ERG / OSHA / DOT)
+VERDICT  REJECT (1 reason) — fail closed, nothing ingested
+── Layer 2 — Gate v3 (mandatory_gate.py via host driver) ──
+{
+  "gate": "mandatory_gate_v3 (host driver, Increment 11)",
+  "package_name": "inc16-gate-pkg",
+  "v3_raw_passed": false,
+  "v3_raw_failure_count": 1024,
+  "items_declared": 341,
+  "provenance_established": false,
+  "substantive_failures": [],
+  "provenance_absence": [
+    "[C01_REVIEWER_PROVENANCE] Missing protected independent reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-001: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-002: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-003: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-004: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-005: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-006: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-007: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-008: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-009: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-010: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-011: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-012: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-013: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-014: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-015: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-016: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-017: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-018: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-019: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-020: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-021: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-022: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-023: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-024: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-025: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-026: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-027: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-028: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-029: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-030: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-031: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-032: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-033: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-034: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-035: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-036: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-037: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-038: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-039: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-040: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-041: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-042: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-043: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-044: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-045: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-046: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-047: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-048: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-049: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-050: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-051: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-052: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-053: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-054: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-055: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-056: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-057: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-058: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-059: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-060: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-061: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-062: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-063: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-064: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-065: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-066: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-067: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-068: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-069: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-070: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-071: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-072: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-073: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-074: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-075: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-076: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-077: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-078: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-079: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-080: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-081: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-082: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-083: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-084: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-085: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-086: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-087: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-088: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-089: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-090: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-091: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-092: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-093: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-094: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-095: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-096: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-097: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-098: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-099: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-100: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-101: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-102: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-103: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-104: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-105: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-106: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-107: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-108: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-109: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-110: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-111: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-112: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-113: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-114: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-115: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-116: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-117: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-118: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-119: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-120: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-121: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-122: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-123: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-124: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-125: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-126: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-127: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-128: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-129: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-130: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-131: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-132: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-133: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-134: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-135: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-136: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-137: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-138: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-139: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-140: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-141: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-142: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-143: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-144: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-145: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-146: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-147: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-148: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-149: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] ff2-150: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-001: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-002: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-003: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-004: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-005: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-006: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-007: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-008: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-009: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-010: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-011: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-012: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-013: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-014: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-015: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-016: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-017: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-018: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-019: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-020: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-021: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-022: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-023: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-024: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-025: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-026: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-027: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-028: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-029: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-030: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-031: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-032: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-033: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-034: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-035: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-036: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-037: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-038: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-039: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-040: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-041: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-042: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-043: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-044: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-045: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-046: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-047: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-048: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-049: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-050: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-draft-001: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-draft-002: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-draft-003: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-draft-004: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-draft-005: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-draft-006: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-001: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-002: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-003: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-004: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-005: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-006: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-007: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-008: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-009: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-010: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-011: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-012: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-013: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-014: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-015: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-016: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-017: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-018: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-019: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-020: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-021: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-022: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-023: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-024: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-025: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-026: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-027: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-028: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-029: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-030: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-031: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-032: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-033: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-034: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-035: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-036: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-037: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-038: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-039: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-040: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-041: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-042: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-043: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-044: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-045: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-046: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-047: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-048: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-049: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-timed-050: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-001: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-002: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-003: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-004: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-005: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-006: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-007: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-008: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-009: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-010: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-011: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-012: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-013: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-014: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-015: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-016: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-017: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-018: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-019: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-020: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-021: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-022: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-023: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-024: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-025: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-026: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-027: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-028: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-029: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-030: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-031: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-032: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-033: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-034: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-035: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-036: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-037: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-038: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-039: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-040: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-041: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-042: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-043: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-044: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-045: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-046: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-047: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-048: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-049: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-050: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-051: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-052: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-001: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-002: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-003: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-004: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-005: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-006: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-007: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-008: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-009: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-010: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-011: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-012: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-013: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-014: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-015: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-016: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-017: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-018: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-019: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-020: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-021: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-022: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-023: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-024: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-025: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-026: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-027: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-028: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-029: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-030: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-031: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-032: missing entry in reviewer packet.",
+    "[C04_REVIEWER_EVIDENCE] fi2-ibc-draft-033: missing entry in reviewer packet."
+  ],
+  "schema_absence": [
+    "[C08_CANONICAL_LESSON_MAP] ff2-001: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-001: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-002: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-002: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-003: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-003: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-004: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-004: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-005: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-005: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-006: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-006: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-007: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-007: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-008: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-008: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-009: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-009: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-010: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-010: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-011: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-011: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-012: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-012: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-013: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-013: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-014: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-014: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-015: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-015: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-016: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-016: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-017: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-017: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-018: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-018: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-019: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-019: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-020: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-020: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-021: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-021: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-022: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-022: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-023: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-023: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-024: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-024: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-025: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-025: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-026: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-026: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-027: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-027: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-028: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-028: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-029: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-029: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-030: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-030: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-031: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-031: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-032: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-032: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-033: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-033: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-034: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-034: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-035: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-035: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-036: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-036: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-037: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-037: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-038: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-038: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-039: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-039: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-040: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-040: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-041: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-041: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-042: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-042: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-043: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-043: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-044: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-044: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-045: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-045: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-046: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-046: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-047: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-047: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-048: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-048: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-049: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-049: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-050: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-050: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-051: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-051: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-052: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-052: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-053: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-053: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-054: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-054: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-055: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-055: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-056: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-056: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-057: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-057: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-058: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-058: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-059: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-059: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-060: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-060: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-061: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-061: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-062: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-062: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-063: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-063: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-064: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-064: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-065: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-065: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-066: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-066: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-067: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-067: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-068: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-068: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-069: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-069: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-070: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-070: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-071: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-071: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-072: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-072: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-073: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-073: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-074: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-074: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-075: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-075: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-076: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-076: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-077: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-077: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-078: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-078: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-079: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-079: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-080: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-080: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-081: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-081: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-082: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-082: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-083: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-083: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-084: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-084: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-085: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-085: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-086: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-086: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-087: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-087: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-088: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-088: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-089: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-089: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-090: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-090: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-091: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-091: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-092: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-092: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-093: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-093: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-094: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-094: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-095: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-095: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-096: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-096: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-097: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-097: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-098: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-098: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-099: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-099: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-100: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-100: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-101: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-101: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-102: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-102: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-103: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-103: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-104: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-104: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-105: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-105: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-106: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-106: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-107: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-107: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-108: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-108: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-109: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-109: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-110: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-110: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-111: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-111: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-112: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-112: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-113: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-113: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-114: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-114: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-115: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-115: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-116: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-116: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-117: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-117: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-118: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-118: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-119: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-119: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-120: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-120: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-121: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-121: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-122: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-122: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-123: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-123: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-124: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-124: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-125: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-125: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-126: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-126: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-127: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-127: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-128: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-128: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-129: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-129: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-130: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-130: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-131: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-131: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-132: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-132: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-133: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-133: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-134: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-134: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-135: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-135: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-136: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-136: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-137: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-137: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-138: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-138: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-139: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-139: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-140: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-140: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-141: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-141: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-142: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-142: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-143: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-143: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-144: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-144: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-145: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-145: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-146: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-146: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-147: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-147: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-148: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-148: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-149: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-149: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] ff2-150: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] ff2-150: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-001: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-001: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-002: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-002: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-003: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-003: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-004: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-004: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-005: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-005: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-006: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-006: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-007: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-007: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-008: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-008: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-009: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-009: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-010: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-010: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-011: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-011: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-012: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-012: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-013: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-013: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-014: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-014: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-015: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-015: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-016: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-016: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-017: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-017: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-018: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-018: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-019: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-019: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-020: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-020: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-021: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-021: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-022: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-022: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-023: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-023: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-024: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-024: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-025: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-025: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-026: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-026: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-027: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-027: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-028: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-028: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-029: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-029: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-030: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-030: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-031: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-031: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-032: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-032: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-033: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-033: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-034: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-034: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-035: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-035: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-036: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-036: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-037: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-037: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-038: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-038: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-039: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-039: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-040: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-040: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-041: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-041: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-042: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-042: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-043: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-043: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-044: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-044: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-045: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-045: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-046: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-046: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-047: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-047: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-048: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-048: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-049: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-049: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-050: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-050: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-draft-001: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-draft-001: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-draft-002: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-draft-002: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-draft-003: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-draft-003: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-draft-004: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-draft-004: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-draft-005: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-draft-005: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-draft-006: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-draft-006: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-001: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-001: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-002: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-002: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-003: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-003: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-004: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-004: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-005: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-005: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-006: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-006: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-007: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-007: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-008: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-008: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-009: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-009: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-010: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-010: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-011: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-011: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-012: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-012: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-013: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-013: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-014: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-014: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-015: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-015: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-016: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-016: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-017: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-017: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-018: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-018: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-019: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-019: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-020: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-020: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-021: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-021: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-022: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-022: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-023: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-023: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-024: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-024: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-025: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-025: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-026: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-026: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-027: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-027: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-028: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-028: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-029: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-029: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-030: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-030: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-031: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-031: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-032: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-032: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-033: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-033: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-034: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-034: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-035: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-035: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-036: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-036: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-037: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-037: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-038: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-038: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-039: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-039: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-040: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-040: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-041: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-041: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-042: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-042: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-043: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-043: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-044: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-044: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-045: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-045: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-046: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-046: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-047: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-047: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-048: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-048: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-049: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-049: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-timed-050: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-timed-050: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-001: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-001: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-002: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-002: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-003: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-003: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-004: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-004: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-005: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-005: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-006: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-006: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-007: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-007: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-008: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-008: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-009: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-009: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-010: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-010: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-011: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-011: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-012: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-012: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-013: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-013: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-014: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-014: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-015: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-015: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-016: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-016: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-017: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-017: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-018: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-018: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-019: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-019: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-020: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-020: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-021: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-021: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-022: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-022: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-023: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-023: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-024: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-024: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-025: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-025: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-026: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-026: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-027: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-027: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-028: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-028: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-029: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-029: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-030: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-030: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-031: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-031: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-032: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-032: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-033: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-033: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-034: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-034: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-035: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-035: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-036: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-036: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-037: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-037: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-038: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-038: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-039: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-039: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-040: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-040: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-041: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-041: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-042: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-042: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-043: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-043: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-044: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-044: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-045: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-045: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-046: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-046: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-047: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-047: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-048: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-048: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-049: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-049: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-050: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-050: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-051: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-051: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-052: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-052: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-001: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-001: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-002: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-002: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-003: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-003: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-004: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-004: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-005: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-005: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-006: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-006: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-007: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-007: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-008: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-008: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-009: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-009: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-010: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-010: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-011: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-011: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-012: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-012: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-013: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-013: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-014: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-014: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-015: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-015: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-016: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-016: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-017: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-017: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-018: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-018: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-019: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-019: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-020: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-020: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-021: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-021: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-022: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-022: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-023: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-023: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-024: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-024: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-025: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-025: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-026: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-026: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-027: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-027: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-028: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-028: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-029: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-029: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-030: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-030: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-031: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-031: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-032: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-032: missing instructional lesson_body.",
+    "[C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-033: unknown canonical lesson_id ''.",
+    "[C08_MISSING_CONTENT] fi2-ibc-draft-033: missing instructional lesson_body."
+  ],
+  "approval_state": "PENDING SME \u2014 NOT GRANTED"
+}
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-001: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-001: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-002: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-002: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-003: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-003: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-004: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-004: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-005: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-005: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-006: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-006: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-007: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-007: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-008: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-008: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-009: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-009: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-010: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-010: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-011: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-011: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-012: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-012: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-013: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-013: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-014: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-014: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-015: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-015: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-016: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-016: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-017: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-017: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-018: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-018: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-019: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-019: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-020: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-020: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-021: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-021: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-022: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-022: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-023: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-023: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-024: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-024: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-025: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-025: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-026: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-026: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-027: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-027: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-028: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-028: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-029: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-029: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-030: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-030: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-031: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-031: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-032: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-032: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-033: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-033: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-034: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-034: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-035: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-035: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-036: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-036: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-037: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-037: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-038: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-038: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-039: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-039: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-040: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-040: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-041: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-041: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-042: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-042: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-043: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-043: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-044: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-044: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-045: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-045: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-046: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-046: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-047: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-047: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-048: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-048: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-049: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-049: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-050: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-050: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-051: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-051: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-052: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-052: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-053: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-053: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-054: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-054: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-055: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-055: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-056: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-056: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-057: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-057: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-058: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-058: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-059: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-059: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-060: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-060: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-061: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-061: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-062: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-062: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-063: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-063: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-064: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-064: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-065: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-065: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-066: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-066: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-067: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-067: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-068: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-068: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-069: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-069: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-070: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-070: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-071: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-071: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-072: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-072: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-073: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-073: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-074: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-074: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-075: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-075: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-076: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-076: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-077: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-077: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-078: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-078: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-079: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-079: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-080: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-080: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-081: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-081: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-082: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-082: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-083: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-083: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-084: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-084: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-085: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-085: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-086: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-086: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-087: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-087: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-088: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-088: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-089: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-089: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-090: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-090: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-091: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-091: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-092: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-092: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-093: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-093: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-094: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-094: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-095: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-095: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-096: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-096: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-097: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-097: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-098: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-098: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-099: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-099: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-100: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-100: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-101: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-101: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-102: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-102: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-103: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-103: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-104: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-104: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-105: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-105: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-106: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-106: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-107: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-107: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-108: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-108: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-109: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-109: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-110: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-110: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-111: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-111: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-112: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-112: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-113: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-113: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-114: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-114: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-115: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-115: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-116: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-116: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-117: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-117: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-118: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-118: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-119: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-119: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-120: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-120: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-121: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-121: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-122: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-122: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-123: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-123: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-124: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-124: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-125: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-125: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-126: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-126: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-127: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-127: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-128: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-128: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-129: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-129: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-130: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-130: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-131: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-131: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-132: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-132: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-133: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-133: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-134: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-134: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-135: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-135: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-136: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-136: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-137: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-137: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-138: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-138: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-139: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-139: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-140: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-140: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-141: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-141: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-142: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-142: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-143: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-143: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-144: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-144: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-145: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-145: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-146: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-146: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-147: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-147: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-148: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-148: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-149: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-149: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] ff2-150: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] ff2-150: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-001: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-001: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-002: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-002: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-003: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-003: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-004: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-004: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-005: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-005: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-006: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-006: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-007: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-007: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-008: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-008: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-009: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-009: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-010: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-010: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-011: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-011: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-012: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-012: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-013: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-013: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-014: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-014: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-015: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-015: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-016: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-016: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-017: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-017: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-018: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-018: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-019: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-019: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-020: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-020: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-021: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-021: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-022: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-022: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-023: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-023: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-024: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-024: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-025: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-025: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-026: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-026: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-027: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-027: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-028: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-028: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-029: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-029: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-030: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-030: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-031: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-031: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-032: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-032: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-033: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-033: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-034: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-034: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-035: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-035: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-036: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-036: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-037: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-037: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-038: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-038: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-039: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-039: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-040: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-040: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-041: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-041: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-042: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-042: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-043: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-043: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-044: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-044: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-045: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-045: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-046: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-046: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-047: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-047: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-048: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-048: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-049: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-049: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-050: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-050: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-draft-001: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-draft-001: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-draft-002: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-draft-002: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-draft-003: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-draft-003: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-draft-004: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-draft-004: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-draft-005: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-draft-005: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-draft-006: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-draft-006: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-001: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-001: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-002: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-002: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-003: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-003: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-004: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-004: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-005: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-005: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-006: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-006: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-007: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-007: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-008: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-008: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-009: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-009: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-010: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-010: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-011: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-011: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-012: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-012: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-013: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-013: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-014: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-014: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-015: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-015: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-016: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-016: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-017: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-017: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-018: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-018: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-019: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-019: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-020: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-020: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-021: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-021: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-022: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-022: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-023: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-023: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-024: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-024: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-025: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-025: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-026: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-026: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-027: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-027: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-028: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-028: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-029: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-029: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-030: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-030: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-031: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-031: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-032: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-032: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-033: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-033: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-034: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-034: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-035: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-035: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-036: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-036: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-037: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-037: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-038: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-038: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-039: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-039: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-040: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-040: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-041: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-041: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-042: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-042: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-043: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-043: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-044: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-044: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-045: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-045: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-046: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-046: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-047: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-047: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-048: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-048: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-049: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-049: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-timed-050: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-timed-050: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-001: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-001: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-002: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-002: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-003: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-003: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-004: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-004: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-005: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-005: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-006: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-006: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-007: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-007: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-008: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-008: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-009: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-009: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-010: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-010: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-011: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-011: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-012: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-012: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-013: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-013: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-014: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-014: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-015: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-015: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-016: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-016: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-017: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-017: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-018: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-018: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-019: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-019: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-020: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-020: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-021: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-021: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-022: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-022: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-023: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-023: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-024: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-024: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-025: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-025: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-026: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-026: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-027: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-027: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-028: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-028: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-029: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-029: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-030: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-030: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-031: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-031: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-032: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-032: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-033: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-033: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-034: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-034: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-035: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-035: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-036: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-036: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-037: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-037: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-038: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-038: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-039: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-039: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-040: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-040: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-041: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-041: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-042: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-042: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-043: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-043: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-044: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-044: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-045: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-045: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-046: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-046: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-047: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-047: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-048: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-048: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-049: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-049: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-050: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-050: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-051: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-051: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-052: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-052: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-001: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-001: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-002: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-002: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-003: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-003: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-004: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-004: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-005: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-005: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-006: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-006: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-007: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-007: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-008: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-008: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-009: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-009: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-010: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-010: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-011: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-011: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-012: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-012: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-013: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-013: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-014: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-014: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-015: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-015: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-016: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-016: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-017: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-017: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-018: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-018: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-019: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-019: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-020: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-020: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-021: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-021: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-022: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-022: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-023: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-023: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-024: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-024: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-025: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-025: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-026: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-026: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-027: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-027: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-028: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-028: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-029: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-029: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-030: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-030: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-031: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-031: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-032: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-032: missing instructional lesson_body.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_CANONICAL_LESSON_MAP] fi2-ibc-draft-033: unknown canonical lesson_id ''.
+NOTED   GATE_V3_SCHEMA_ABSENCE  [C08_MISSING_CONTENT] fi2-ibc-draft-033: missing instructional lesson_body.
+PROVENANCE: NOT ESTABLISHED — no verified independent reviewer packet (Gate v3 C01/C04 absence recorded); no independent review is claimed and SME stands 0/152
+VERDICT  REJECT — unified ingestion gate, fail closed, nothing ingested

@@ -1,0 +1,4065 @@
+{
+ "trackId": "fi2",
+ "label": "ICC Fire Inspector II",
+ "standardsFamily": "ICC 2021 IFC/IBC",
+ "sequencePosition": 7,
+ "outsideRuledSequence": false,
+ "registry": "the-prevention-desk/shared-curriculum",
+ "registryVersion": "2026-12-19.3",
+ "source": "recovery-2026-12-19 (provisionally accepted production baseline, Dec 19 2026; pending Slappy2 verification; SME approval NOT GRANTED)",
+ "access": "DEV_ONLY_UNVERIFIED",
+ "totals": {
+  "checks": 10,
+  "exercises": 18,
+  "flashcards": 65,
+  "questions": 76,
+  "scenarios": 14
+ },
+ "provenance": [
+  {
+   "recoveredPath": "recovered/fi2/original/flashcards_50.json",
+   "sha256": "b96be519b9a8b8df0aaaa962ce6ffcb44d8c24397491b4bc97719599e256d089",
+   "kind": "flashcards",
+   "namespace": "orig",
+   "itemsBound": 50
+  },
+  {
+   "recoveredPath": "recovered/fi2/original/interactive_checks.json",
+   "sha256": "6f571ba22ca81e8cd91a50301da62be546d71912363c160056d0ffa3455bf842",
+   "kind": "interactive_checks",
+   "namespace": "orig",
+   "itemsBound": 5
+  },
+  {
+   "recoveredPath": "recovered/fi2/original/quiz_bank_50.json",
+   "sha256": "ed15c13701239a61ae943a64501093e2167619bdbff2b8ad0ea59831fdeda321",
+   "kind": "quiz_bank",
+   "namespace": "orig",
+   "itemsBound": 50
+  },
+  {
+   "recoveredPath": "recovered/fi2/original/scenarios_10.json",
+   "sha256": "70777ce442415289aaf2f695a1b5e4786ac58eff267b309abd636705c042b06f",
+   "kind": "scenarios",
+   "namespace": "orig",
+   "itemsBound": 10
+  },
+  {
+   "recoveredPath": "recovered/fi2/session11-unified/02_fi2.json",
+   "sha256": "e552b96cce099f1d00b74f127cf7e692198f5b691ac52add5777946040456bf3",
+   "kind": "unified_track",
+   "namespace": "s11a",
+   "itemsBound": 44
+  },
+  {
+   "recoveredPath": "recovered/supplementary/fi2/vid_fi2_01_egress_separation_checks.json",
+   "sha256": "1ba6146d8414618055c2c83c1fffe46b4e20f5909050798c13f44402c943f862",
+   "kind": "video_knowledge_checks",
+   "namespace": "supp",
+   "itemsBound": 2
+  },
+  {
+   "recoveredPath": "recovered/supplementary/fi2/vid_fi2_02_fire_barriers_mixed_occ_checks.json",
+   "sha256": "2a64c2a9538617ed4c2975ee7f1d3eb19bc79db57480199d4aaf92549cdd83ad",
+   "kind": "video_knowledge_checks",
+   "namespace": "supp",
+   "itemsBound": 1
+  },
+  {
+   "recoveredPath": "recovered/supplementary/fi2/vid_fi2_03_control_areas_acceptance_checks.json",
+   "sha256": "472323798c41e29cd038fd6399b62064d746bf55bcf9a7e4dc9cb3494b857798",
+   "kind": "video_knowledge_checks",
+   "namespace": "supp",
+   "itemsBound": 1
+  },
+  {
+   "recoveredPath": "recovered/supplementary/fi2/vid_fi2_m2_barrier_continuity_checks.json",
+   "sha256": "b92cb075b75c873230ef13ede7a5b9188c91917a40504539db79c9e7e488f07d",
+   "kind": "video_knowledge_checks",
+   "namespace": "supp",
+   "itemsBound": 1
+  },
+  {
+   "recoveredPath": "recovered/supplementary/fi2/vid_fi2_m4_acceptance_witnessing_checks.json",
+   "sha256": "9e49f71448456c8bb3841e58e389c4fb68867d07a07af30314dc7eb49985107e",
+   "kind": "video_knowledge_checks",
+   "namespace": "supp",
+   "itemsBound": 1
+  },
+  {
+   "recoveredPath": "recovered/supplementary/fi2/fi2_18_exercises_manifest_s19.json",
+   "sha256": "33d86ad2135a087f1d216b5ddca85661fb5acfa9707ff88d2d4f82d330f30f65",
+   "kind": "simulator_exercises",
+   "namespace": "supp",
+   "itemsBound": 18
+  }
+ ],
+ "items": {
+  "questions": [
+   {
+    "registryId": "orig:FI2-Q01",
+    "sourceId": "FI2-Q01",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q01",
+     "question": "[Set 1] Which document inventories hazardous materials by hazard class and quantity per control area?",
+     "options": {
+      "A": "HMIS",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "HMIS is required to verify code compliance and defensible enforcement (2021 IFC Ch. 50 — UNVERIFIED).",
+     "citation": "2021 IFC Ch. 50",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q02",
+    "sourceId": "FI2-Q02",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q02",
+     "question": "[Set 1] What must accompany a sprinkler system impairment exceeding 4 hours in an occupied building?",
+     "options": {
+      "A": "Fire watch and impairment tag/notification",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Fire watch and impairment tag/notification is required to verify code compliance and defensible enforcement (2021 IFC 901.7 — UNVERIFIED).",
+     "citation": "2021 IFC 901.7",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q03",
+    "sourceId": "FI2-Q03",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q03",
+     "question": "[Set 1] Which test verifies fire pump flow and pressure performance against curve specs?",
+     "options": {
+      "A": "Annual/acceptance churn and flow test",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Annual/acceptance churn and flow test is required to verify code compliance and defensible enforcement (2021 IFC 913 — UNVERIFIED).",
+     "citation": "2021 IFC 913",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q04",
+    "sourceId": "FI2-Q04",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q04",
+     "question": "[Set 1] What is required when a tenant converts a storage room into a 120-person assembly space?",
+     "options": {
+      "A": "Change-of-use and egress/system review",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Change-of-use and egress/system review is required to verify code compliance and defensible enforcement (2021 IFC 102 — UNVERIFIED).",
+     "citation": "2021 IFC 102",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q05",
+    "sourceId": "FI2-Q05",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q05",
+     "question": "[Set 1] Which device supervises a sprinkler control valve's open position?",
+     "options": {
+      "A": "Tamper switch / supervisory circuit",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Tamper switch / supervisory circuit is required to verify code compliance and defensible enforcement (2021 IFC 901.7 — UNVERIFIED).",
+     "citation": "2021 IFC 901.7",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q06",
+    "sourceId": "FI2-Q06",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q06",
+     "question": "[Set 1] What must be verified on a Type I commercial hood suppression system?",
+     "options": {
+      "A": "Nozzle coverage, interlocks, and service tag",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Nozzle coverage, interlocks, and service tag is required to verify code compliance and defensible enforcement (2021 IFC 904 — UNVERIFIED).",
+     "citation": "2021 IFC 904",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q07",
+    "sourceId": "FI2-Q07",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q07",
+     "question": "[Set 1] Why are FDC caps and plugs required during inspections?",
+     "options": {
+      "A": "Prevent debris, corrosion, and blockages",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Prevent debris, corrosion, and blockages is required to verify code compliance and defensible enforcement (2021 IFC 912 — UNVERIFIED).",
+     "citation": "2021 IFC 912",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q08",
+    "sourceId": "FI2-Q08",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q08",
+     "question": "[Set 1] What is the primary purpose of a fire barrier?",
+     "options": {
+      "A": "Resist fire and smoke spread between fire areas",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Resist fire and smoke spread between fire areas is required to verify code compliance and defensible enforcement (2021 IBC 707 — UNVERIFIED).",
+     "citation": "2021 IBC 707",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q09",
+    "sourceId": "FI2-Q09",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q09",
+     "question": "[Set 1] Which records should an Inspector II review for fire alarm reliability?",
+     "options": {
+      "A": "ITM inspection, test, and trouble logs",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "ITM inspection, test, and trouble logs is required to verify code compliance and defensible enforcement (2021 IFC 907 — UNVERIFIED).",
+     "citation": "2021 IFC 907",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q10",
+    "sourceId": "FI2-Q10",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q10",
+     "question": "[Set 1] How should incompatible hazardous chemicals be stored?",
+     "options": {
+      "A": "Physically separated / diked per compatibility",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Physically separated / diked per compatibility is required to verify code compliance and defensible enforcement (2021 IFC 5003 — UNVERIFIED).",
+     "citation": "2021 IFC 5003",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q11",
+    "sourceId": "FI2-Q11",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q11",
+     "question": "[Set 2] Which document inventories hazardous materials by hazard class and quantity per control area?",
+     "options": {
+      "A": "HMIS",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "HMIS is required to verify code compliance and defensible enforcement (2021 IFC Ch. 50 — UNVERIFIED).",
+     "citation": "2021 IFC Ch. 50",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q12",
+    "sourceId": "FI2-Q12",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q12",
+     "question": "[Set 2] What must accompany a sprinkler system impairment exceeding 4 hours in an occupied building?",
+     "options": {
+      "A": "Fire watch and impairment tag/notification",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Fire watch and impairment tag/notification is required to verify code compliance and defensible enforcement (2021 IFC 901.7 — UNVERIFIED).",
+     "citation": "2021 IFC 901.7",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q13",
+    "sourceId": "FI2-Q13",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q13",
+     "question": "[Set 2] Which test verifies fire pump flow and pressure performance against curve specs?",
+     "options": {
+      "A": "Annual/acceptance churn and flow test",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Annual/acceptance churn and flow test is required to verify code compliance and defensible enforcement (2021 IFC 913 — UNVERIFIED).",
+     "citation": "2021 IFC 913",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q14",
+    "sourceId": "FI2-Q14",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q14",
+     "question": "[Set 2] What is required when a tenant converts a storage room into a 120-person assembly space?",
+     "options": {
+      "A": "Change-of-use and egress/system review",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Change-of-use and egress/system review is required to verify code compliance and defensible enforcement (2021 IFC 102 — UNVERIFIED).",
+     "citation": "2021 IFC 102",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q15",
+    "sourceId": "FI2-Q15",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q15",
+     "question": "[Set 2] Which device supervises a sprinkler control valve's open position?",
+     "options": {
+      "A": "Tamper switch / supervisory circuit",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Tamper switch / supervisory circuit is required to verify code compliance and defensible enforcement (2021 IFC 901.7 — UNVERIFIED).",
+     "citation": "2021 IFC 901.7",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q16",
+    "sourceId": "FI2-Q16",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q16",
+     "question": "[Set 2] What must be verified on a Type I commercial hood suppression system?",
+     "options": {
+      "A": "Nozzle coverage, interlocks, and service tag",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Nozzle coverage, interlocks, and service tag is required to verify code compliance and defensible enforcement (2021 IFC 904 — UNVERIFIED).",
+     "citation": "2021 IFC 904",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q17",
+    "sourceId": "FI2-Q17",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q17",
+     "question": "[Set 2] Why are FDC caps and plugs required during inspections?",
+     "options": {
+      "A": "Prevent debris, corrosion, and blockages",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Prevent debris, corrosion, and blockages is required to verify code compliance and defensible enforcement (2021 IFC 912 — UNVERIFIED).",
+     "citation": "2021 IFC 912",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q18",
+    "sourceId": "FI2-Q18",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q18",
+     "question": "[Set 2] What is the primary purpose of a fire barrier?",
+     "options": {
+      "A": "Resist fire and smoke spread between fire areas",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Resist fire and smoke spread between fire areas is required to verify code compliance and defensible enforcement (2021 IBC 707 — UNVERIFIED).",
+     "citation": "2021 IBC 707",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q19",
+    "sourceId": "FI2-Q19",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q19",
+     "question": "[Set 2] Which records should an Inspector II review for fire alarm reliability?",
+     "options": {
+      "A": "ITM inspection, test, and trouble logs",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "ITM inspection, test, and trouble logs is required to verify code compliance and defensible enforcement (2021 IFC 907 — UNVERIFIED).",
+     "citation": "2021 IFC 907",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q20",
+    "sourceId": "FI2-Q20",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q20",
+     "question": "[Set 2] How should incompatible hazardous chemicals be stored?",
+     "options": {
+      "A": "Physically separated / diked per compatibility",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Physically separated / diked per compatibility is required to verify code compliance and defensible enforcement (2021 IFC 5003 — UNVERIFIED).",
+     "citation": "2021 IFC 5003",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q21",
+    "sourceId": "FI2-Q21",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q21",
+     "question": "[Set 3] Which document inventories hazardous materials by hazard class and quantity per control area?",
+     "options": {
+      "A": "HMIS",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "HMIS is required to verify code compliance and defensible enforcement (2021 IFC Ch. 50 — UNVERIFIED).",
+     "citation": "2021 IFC Ch. 50",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q22",
+    "sourceId": "FI2-Q22",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q22",
+     "question": "[Set 3] What must accompany a sprinkler system impairment exceeding 4 hours in an occupied building?",
+     "options": {
+      "A": "Fire watch and impairment tag/notification",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Fire watch and impairment tag/notification is required to verify code compliance and defensible enforcement (2021 IFC 901.7 — UNVERIFIED).",
+     "citation": "2021 IFC 901.7",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q23",
+    "sourceId": "FI2-Q23",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q23",
+     "question": "[Set 3] Which test verifies fire pump flow and pressure performance against curve specs?",
+     "options": {
+      "A": "Annual/acceptance churn and flow test",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Annual/acceptance churn and flow test is required to verify code compliance and defensible enforcement (2021 IFC 913 — UNVERIFIED).",
+     "citation": "2021 IFC 913",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q24",
+    "sourceId": "FI2-Q24",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q24",
+     "question": "[Set 3] What is required when a tenant converts a storage room into a 120-person assembly space?",
+     "options": {
+      "A": "Change-of-use and egress/system review",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Change-of-use and egress/system review is required to verify code compliance and defensible enforcement (2021 IFC 102 — UNVERIFIED).",
+     "citation": "2021 IFC 102",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q25",
+    "sourceId": "FI2-Q25",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q25",
+     "question": "[Set 3] Which device supervises a sprinkler control valve's open position?",
+     "options": {
+      "A": "Tamper switch / supervisory circuit",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Tamper switch / supervisory circuit is required to verify code compliance and defensible enforcement (2021 IFC 901.7 — UNVERIFIED).",
+     "citation": "2021 IFC 901.7",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q26",
+    "sourceId": "FI2-Q26",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q26",
+     "question": "[Set 3] What must be verified on a Type I commercial hood suppression system?",
+     "options": {
+      "A": "Nozzle coverage, interlocks, and service tag",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Nozzle coverage, interlocks, and service tag is required to verify code compliance and defensible enforcement (2021 IFC 904 — UNVERIFIED).",
+     "citation": "2021 IFC 904",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q27",
+    "sourceId": "FI2-Q27",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q27",
+     "question": "[Set 3] Why are FDC caps and plugs required during inspections?",
+     "options": {
+      "A": "Prevent debris, corrosion, and blockages",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Prevent debris, corrosion, and blockages is required to verify code compliance and defensible enforcement (2021 IFC 912 — UNVERIFIED).",
+     "citation": "2021 IFC 912",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q28",
+    "sourceId": "FI2-Q28",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q28",
+     "question": "[Set 3] What is the primary purpose of a fire barrier?",
+     "options": {
+      "A": "Resist fire and smoke spread between fire areas",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Resist fire and smoke spread between fire areas is required to verify code compliance and defensible enforcement (2021 IBC 707 — UNVERIFIED).",
+     "citation": "2021 IBC 707",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q29",
+    "sourceId": "FI2-Q29",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q29",
+     "question": "[Set 3] Which records should an Inspector II review for fire alarm reliability?",
+     "options": {
+      "A": "ITM inspection, test, and trouble logs",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "ITM inspection, test, and trouble logs is required to verify code compliance and defensible enforcement (2021 IFC 907 — UNVERIFIED).",
+     "citation": "2021 IFC 907",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q30",
+    "sourceId": "FI2-Q30",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q30",
+     "question": "[Set 3] How should incompatible hazardous chemicals be stored?",
+     "options": {
+      "A": "Physically separated / diked per compatibility",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Physically separated / diked per compatibility is required to verify code compliance and defensible enforcement (2021 IFC 5003 — UNVERIFIED).",
+     "citation": "2021 IFC 5003",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q31",
+    "sourceId": "FI2-Q31",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q31",
+     "question": "[Set 4] Which document inventories hazardous materials by hazard class and quantity per control area?",
+     "options": {
+      "A": "HMIS",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "HMIS is required to verify code compliance and defensible enforcement (2021 IFC Ch. 50 — UNVERIFIED).",
+     "citation": "2021 IFC Ch. 50",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q32",
+    "sourceId": "FI2-Q32",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q32",
+     "question": "[Set 4] What must accompany a sprinkler system impairment exceeding 4 hours in an occupied building?",
+     "options": {
+      "A": "Fire watch and impairment tag/notification",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Fire watch and impairment tag/notification is required to verify code compliance and defensible enforcement (2021 IFC 901.7 — UNVERIFIED).",
+     "citation": "2021 IFC 901.7",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q33",
+    "sourceId": "FI2-Q33",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q33",
+     "question": "[Set 4] Which test verifies fire pump flow and pressure performance against curve specs?",
+     "options": {
+      "A": "Annual/acceptance churn and flow test",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Annual/acceptance churn and flow test is required to verify code compliance and defensible enforcement (2021 IFC 913 — UNVERIFIED).",
+     "citation": "2021 IFC 913",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q34",
+    "sourceId": "FI2-Q34",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q34",
+     "question": "[Set 4] What is required when a tenant converts a storage room into a 120-person assembly space?",
+     "options": {
+      "A": "Change-of-use and egress/system review",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Change-of-use and egress/system review is required to verify code compliance and defensible enforcement (2021 IFC 102 — UNVERIFIED).",
+     "citation": "2021 IFC 102",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q35",
+    "sourceId": "FI2-Q35",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q35",
+     "question": "[Set 4] Which device supervises a sprinkler control valve's open position?",
+     "options": {
+      "A": "Tamper switch / supervisory circuit",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Tamper switch / supervisory circuit is required to verify code compliance and defensible enforcement (2021 IFC 901.7 — UNVERIFIED).",
+     "citation": "2021 IFC 901.7",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q36",
+    "sourceId": "FI2-Q36",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q36",
+     "question": "[Set 4] What must be verified on a Type I commercial hood suppression system?",
+     "options": {
+      "A": "Nozzle coverage, interlocks, and service tag",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Nozzle coverage, interlocks, and service tag is required to verify code compliance and defensible enforcement (2021 IFC 904 — UNVERIFIED).",
+     "citation": "2021 IFC 904",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q37",
+    "sourceId": "FI2-Q37",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q37",
+     "question": "[Set 4] Why are FDC caps and plugs required during inspections?",
+     "options": {
+      "A": "Prevent debris, corrosion, and blockages",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Prevent debris, corrosion, and blockages is required to verify code compliance and defensible enforcement (2021 IFC 912 — UNVERIFIED).",
+     "citation": "2021 IFC 912",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q38",
+    "sourceId": "FI2-Q38",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q38",
+     "question": "[Set 4] What is the primary purpose of a fire barrier?",
+     "options": {
+      "A": "Resist fire and smoke spread between fire areas",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Resist fire and smoke spread between fire areas is required to verify code compliance and defensible enforcement (2021 IBC 707 — UNVERIFIED).",
+     "citation": "2021 IBC 707",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q39",
+    "sourceId": "FI2-Q39",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q39",
+     "question": "[Set 4] Which records should an Inspector II review for fire alarm reliability?",
+     "options": {
+      "A": "ITM inspection, test, and trouble logs",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "ITM inspection, test, and trouble logs is required to verify code compliance and defensible enforcement (2021 IFC 907 — UNVERIFIED).",
+     "citation": "2021 IFC 907",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q40",
+    "sourceId": "FI2-Q40",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q40",
+     "question": "[Set 4] How should incompatible hazardous chemicals be stored?",
+     "options": {
+      "A": "Physically separated / diked per compatibility",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Physically separated / diked per compatibility is required to verify code compliance and defensible enforcement (2021 IFC 5003 — UNVERIFIED).",
+     "citation": "2021 IFC 5003",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q41",
+    "sourceId": "FI2-Q41",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q41",
+     "question": "[Set 5] Which document inventories hazardous materials by hazard class and quantity per control area?",
+     "options": {
+      "A": "HMIS",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "HMIS is required to verify code compliance and defensible enforcement (2021 IFC Ch. 50 — UNVERIFIED).",
+     "citation": "2021 IFC Ch. 50",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q42",
+    "sourceId": "FI2-Q42",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q42",
+     "question": "[Set 5] What must accompany a sprinkler system impairment exceeding 4 hours in an occupied building?",
+     "options": {
+      "A": "Fire watch and impairment tag/notification",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Fire watch and impairment tag/notification is required to verify code compliance and defensible enforcement (2021 IFC 901.7 — UNVERIFIED).",
+     "citation": "2021 IFC 901.7",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q43",
+    "sourceId": "FI2-Q43",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q43",
+     "question": "[Set 5] Which test verifies fire pump flow and pressure performance against curve specs?",
+     "options": {
+      "A": "Annual/acceptance churn and flow test",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Annual/acceptance churn and flow test is required to verify code compliance and defensible enforcement (2021 IFC 913 — UNVERIFIED).",
+     "citation": "2021 IFC 913",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q44",
+    "sourceId": "FI2-Q44",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q44",
+     "question": "[Set 5] What is required when a tenant converts a storage room into a 120-person assembly space?",
+     "options": {
+      "A": "Change-of-use and egress/system review",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Change-of-use and egress/system review is required to verify code compliance and defensible enforcement (2021 IFC 102 — UNVERIFIED).",
+     "citation": "2021 IFC 102",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q45",
+    "sourceId": "FI2-Q45",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q45",
+     "question": "[Set 5] Which device supervises a sprinkler control valve's open position?",
+     "options": {
+      "A": "Tamper switch / supervisory circuit",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Tamper switch / supervisory circuit is required to verify code compliance and defensible enforcement (2021 IFC 901.7 — UNVERIFIED).",
+     "citation": "2021 IFC 901.7",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q46",
+    "sourceId": "FI2-Q46",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q46",
+     "question": "[Set 5] What must be verified on a Type I commercial hood suppression system?",
+     "options": {
+      "A": "Nozzle coverage, interlocks, and service tag",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Nozzle coverage, interlocks, and service tag is required to verify code compliance and defensible enforcement (2021 IFC 904 — UNVERIFIED).",
+     "citation": "2021 IFC 904",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q47",
+    "sourceId": "FI2-Q47",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q47",
+     "question": "[Set 5] Why are FDC caps and plugs required during inspections?",
+     "options": {
+      "A": "Prevent debris, corrosion, and blockages",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Prevent debris, corrosion, and blockages is required to verify code compliance and defensible enforcement (2021 IFC 912 — UNVERIFIED).",
+     "citation": "2021 IFC 912",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q48",
+    "sourceId": "FI2-Q48",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q48",
+     "question": "[Set 5] What is the primary purpose of a fire barrier?",
+     "options": {
+      "A": "Resist fire and smoke spread between fire areas",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Resist fire and smoke spread between fire areas is required to verify code compliance and defensible enforcement (2021 IBC 707 — UNVERIFIED).",
+     "citation": "2021 IBC 707",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q49",
+    "sourceId": "FI2-Q49",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q49",
+     "question": "[Set 5] Which records should an Inspector II review for fire alarm reliability?",
+     "options": {
+      "A": "ITM inspection, test, and trouble logs",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "ITM inspection, test, and trouble logs is required to verify code compliance and defensible enforcement (2021 IFC 907 — UNVERIFIED).",
+     "citation": "2021 IFC 907",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-Q50",
+    "sourceId": "FI2-Q50",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/quiz_bank_50.json",
+    "item": {
+     "id": "FI2-Q50",
+     "question": "[Set 5] How should incompatible hazardous chemicals be stored?",
+     "options": {
+      "A": "Physically separated / diked per compatibility",
+      "B": "Cosmetic signage only",
+      "C": "Verbal assurance without records",
+      "D": "Deferred to next decade"
+     },
+     "correct_answer": "A",
+     "rationale": "Physically separated / diked per compatibility is required to verify code compliance and defensible enforcement (2021 IFC 5003 — UNVERIFIED).",
+     "citation": "2021 IFC 5003",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "s11a:fi2-q-001",
+    "sourceId": "fi2-q-001",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "item_id": "fi2-q-001",
+     "domain_id": "fi2-dom-01",
+     "objective_id": "fi2-obj-1.1",
+     "stem": "Under 2021 IBC Chapter 3, an institutional facility providing 24-hour supervised custodial care for more than 16 persons incapable of self-preservation is classified as which occupancy group?",
+     "options": [
+      "Group B",
+      "Group I-2",
+      "Group M",
+      "Group S-2"
+     ],
+     "correct_index": 1,
+     "rationale": "Group I-2 covers medical, surgical, psychiatric, nursing, or custodial care on a 24-hour basis for more than five persons incapable of self-preservation [UNVERIFIED].",
+     "difficulty": 3,
+     "bloom_level": "remember",
+     "edition_pin": "2021 IFC / 2021 IBC (ICC)",
+     "citation_id": "fi2-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi2-q-002",
+    "sourceId": "fi2-q-002",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "item_id": "fi2-q-002",
+     "domain_id": "fi2-dom-02",
+     "objective_id": "fi2-obj-2.2",
+     "stem": "Which construction type in 2021 IBC Chapter 6 consists entirely of noncombustible materials with the highest required structural fire-resistance ratings?",
+     "options": [
+      "Type I-A",
+      "Type III-B",
+      "Type IV-HT",
+      "Type V-B"
+     ],
+     "correct_index": 0,
+     "rationale": "Type I-A provides the highest level of noncombustible fire-resistance protection in IBC Table 601 [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "2021 IFC / 2021 IBC (ICC)",
+     "citation_id": "fi2-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi2-q-003",
+    "sourceId": "fi2-q-003",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "item_id": "fi2-q-003",
+     "domain_id": "fi2-dom-03",
+     "objective_id": "fi2-obj-3.1",
+     "stem": "What distinguishes a fire wall from a fire barrier under 2021 IBC Chapter 7?",
+     "options": [
+      "Fire walls have lower ratings",
+      "A fire wall maintains structural stability allowing collapse on either side without collapsing the wall, creating separate buildings for area limits",
+      "Fire walls cannot have rated doors",
+      "Fire barriers must extend through the roof in all cases"
+     ],
+     "correct_index": 1,
+     "rationale": "Fire walls provide structural independence so each side functions as a separate building for height and area purposes [UNVERIFIED].",
+     "difficulty": 4,
+     "bloom_level": "understand",
+     "edition_pin": "2021 IFC / 2021 IBC (ICC)",
+     "citation_id": "fi2-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi2-q-004",
+    "sourceId": "fi2-q-004",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "item_id": "fi2-q-004",
+     "domain_id": "fi2-dom-04",
+     "objective_id": "fi2-obj-4.2",
+     "stem": "In a sprinklered building, what is the standard minimum clearance required between top of ordinary storage and standard-spray sprinkler deflectors under 2021 IFC?",
+     "options": [
+      "6 inches",
+      "12 inches",
+      "18 inches",
+      "48 inches"
+     ],
+     "correct_index": 2,
+     "rationale": "Standard-spray sprinklers require at least 18 inches of vertical clearance below deflectors so the spray pattern develops unobstructed [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "2021 IFC / 2021 IBC (ICC)",
+     "citation_id": "fi2-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi2-q-005",
+    "sourceId": "fi2-q-005",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "item_id": "fi2-q-005",
+     "domain_id": "fi2-dom-01",
+     "objective_id": "fi2-obj-1.1",
+     "stem": "Which document summarizes hazardous material types, hazard classes, and maximum quantities stored inside a regulated facility?",
+     "options": [
+      "Certificate of Occupancy only",
+      "Hazardous Materials Inventory Statement (HMIS)",
+      "Elevator inspection tag",
+      "Backflow preventer receipt"
+     ],
+     "correct_index": 1,
+     "rationale": "2021 IFC Chapter 50 requires an HMIS when hazardous materials exceed permit thresholds [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "2021 IFC / 2021 IBC (ICC)",
+     "citation_id": "fi2-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi2-q-006",
+    "sourceId": "fi2-q-006",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "item_id": "fi2-q-006",
+     "domain_id": "fi2-dom-02",
+     "objective_id": "fi2-obj-2.2",
+     "stem": "How do allowable MAQs per control area change as you move to upper stories of a multi-story building?",
+     "options": [
+      "They increase on higher floors",
+      "They remain identical on every floor",
+      "The permitted percentage of MAQ decreases and maximum control areas per floor decrease on higher stories",
+      "Upper floors are exempt from MAQs"
+     ],
+     "correct_index": 2,
+     "rationale": "2021 IFC Table 5003.8.3.2 reduces both the allowable percentage of MAQ per control area and number of control areas on upper floors due to firefighting difficulty [UNVERIFIED].",
+     "difficulty": 4,
+     "bloom_level": "analyze",
+     "edition_pin": "2021 IFC / 2021 IBC (ICC)",
+     "citation_id": "fi2-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi2-q-007",
+    "sourceId": "fi2-q-007",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "item_id": "fi2-q-007",
+     "domain_id": "fi2-dom-03",
+     "objective_id": "fi2-obj-3.1",
+     "stem": "Which condition makes a Fire Department Connection (FDC) noncompliant during a 2021 IFC Chapter 9 inspection?",
+     "options": [
+      "Breakable caps installed",
+      "Signage identifying automatic sprinkler system",
+      "Landscaping shrubs and a parked dumpster blocking clear access within 3 feet",
+      "Installed on Side A facing the fire lane"
+     ],
+     "correct_index": 2,
+     "rationale": "FDCs must remain immediately accessible, unobstructed, and visible with required working clearance.",
+     "difficulty": 2,
+     "bloom_level": "apply",
+     "edition_pin": "2021 IFC / 2021 IBC (ICC)",
+     "citation_id": "fi2-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi2-q-008",
+    "sourceId": "fi2-q-008",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "item_id": "fi2-q-008",
+     "domain_id": "fi2-dom-04",
+     "objective_id": "fi2-obj-4.2",
+     "stem": "An accessory occupancy under 2021 IBC Section 508.2 generally cannot exceed what fraction of the story area in which it is located?",
+     "options": [
+      "5 percent",
+      "10 percent",
+      "25 percent",
+      "50 percent"
+     ],
+     "correct_index": 1,
+     "rationale": "Accessory occupancies are generally limited to not more than 10 percent of the building area of the story in which they are located [UNVERIFIED].",
+     "difficulty": 3,
+     "bloom_level": "remember",
+     "edition_pin": "2021 IFC / 2021 IBC (ICC)",
+     "citation_id": "fi2-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi2-q-009",
+    "sourceId": "fi2-q-009",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "item_id": "fi2-q-009",
+     "domain_id": "fi2-dom-01",
+     "objective_id": "fi2-obj-1.1",
+     "stem": "Which fire protection feature must automatically close to prevent fire spread where an HVAC duct penetrates a 2-hour rated fire barrier?",
+     "options": [
+      "Manual balancing vane",
+      "Listed fire damper (and smoke damper where required)",
+      "Plastic louver grille",
+      "Flexible aluminum boot"
+     ],
+     "correct_index": 1,
+     "rationale": "Duct penetrations through fire-resistance-rated barriers require listed fire dampers per 2021 IBC Section 717 [UNVERIFIED].",
+     "difficulty": 3,
+     "bloom_level": "understand",
+     "edition_pin": "2021 IFC / 2021 IBC (ICC)",
+     "citation_id": "fi2-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi2-q-010",
+    "sourceId": "fi2-q-010",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "item_id": "fi2-q-010",
+     "domain_id": "fi2-dom-02",
+     "objective_id": "fi2-obj-2.2",
+     "stem": "A commercial kitchen hood suppression system is inspected. Which manual control must be accessible along a path of egress?",
+     "options": [
+      "Roof exhaust fan disconnect only",
+      "Manual activation device located along a path of egress at required height and distance from the hazard",
+      "Water main curb key",
+      "Grease trap lid"
+     ],
+     "correct_index": 1,
+     "rationale": "2021 IFC Chapter 9 requires a clearly identified manual actuation station located at or near a means of egress from the cooking area [UNVERIFIED].",
+     "difficulty": 3,
+     "bloom_level": "apply",
+     "edition_pin": "2021 IFC / 2021 IBC (ICC)",
+     "citation_id": "fi2-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi2-q-011",
+    "sourceId": "fi2-q-011",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "item_id": "fi2-q-011",
+     "domain_id": "fi2-dom-03",
+     "objective_id": "fi2-obj-3.1",
+     "stem": "At what storage height does general combustible storage normally enter the scope of 2021 IFC Chapter 32 high-piled combustible storage?",
+     "options": [
+      "Over 6 feet for all commodities",
+      "Over 12 feet (or over 6 feet for high-hazard commodities)",
+      "Over 25 feet only",
+      "Over 40 feet only"
+     ],
+     "correct_index": 1,
+     "rationale": "High-piled combustible storage applies to combustible materials in closely packed piles or racks exceeding 12 feet, or exceeding 6 feet for high-hazard commodities such as Group A plastics [UNVERIFIED].",
+     "difficulty": 3,
+     "bloom_level": "remember",
+     "edition_pin": "2021 IFC / 2021 IBC (ICC)",
+     "citation_id": "fi2-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi2-q-012",
+    "sourceId": "fi2-q-012",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "item_id": "fi2-q-012",
+     "domain_id": "fi2-dom-04",
+     "objective_id": "fi2-obj-4.2",
+     "stem": "What is the purpose of a spare sprinkler cabinet in a riser room?",
+     "options": [
+      "Decorative display",
+      "Providing matching replacement sprinklers and the proper sprinkler wrench for prompt restoration after activation or damage",
+      "Storing extra paint and rags",
+      "Holding keys to tenant spaces"
+     ],
+     "correct_index": 1,
+     "rationale": "2021 IFC Chapter 9 requires spare sprinklers matching installed types/temperatures plus a manufacturer-listed wrench.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "2021 IFC / 2021 IBC (ICC)",
+     "citation_id": "fi2-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi2-q-013",
+    "sourceId": "fi2-q-013",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "item_id": "fi2-q-013",
+     "domain_id": "fi2-dom-01",
+     "objective_id": "fi2-obj-1.1",
+     "stem": "A facility stores Class I flammable liquids in approved flammable liquid storage cabinets inside a sprinklered control area. How does 2021 IFC treat the MAQ?",
+     "options": [
+      "No adjustment permitted",
+      "MAQ may be increased per code footnotes for approved cabinets and automatic sprinkler protection where both apply",
+      "MAQ becomes unlimited",
+      "Cabinets eliminate the need for SDS"
+     ],
+     "correct_index": 1,
+     "rationale": "2021 IFC Table 5003.1.1 footnotes permit specific percentage increases for approved storage cabinets and automatic sprinklers when conditions are met [UNVERIFIED].",
+     "difficulty": 4,
+     "bloom_level": "analyze",
+     "edition_pin": "2021 IFC / 2021 IBC (ICC)",
+     "citation_id": "fi2-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi2-q-014",
+    "sourceId": "fi2-q-014",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "item_id": "fi2-q-014",
+     "domain_id": "fi2-dom-02",
+     "objective_id": "fi2-obj-2.2",
+     "stem": "Which supervisory signal condition must transmit to an approved supervising station on a monitored sprinkler system?",
+     "options": [
+      "Normal water pressure",
+      "Partial closure of a main sprinkler control valve (tamper switch activation)",
+      "Routine thermostat adjustment",
+      "Lobby light switch off"
+     ],
+     "correct_index": 1,
+     "rationale": "Control valves on supervised sprinkler systems must send a supervisory signal before valve closure exceeds two revolutions or one-fifth travel [UNVERIFIED].",
+     "difficulty": 3,
+     "bloom_level": "understand",
+     "edition_pin": "2021 IFC / 2021 IBC (ICC)",
+     "citation_id": "fi2-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi2-q-015",
+    "sourceId": "fi2-q-015",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "item_id": "fi2-q-015",
+     "domain_id": "fi2-dom-03",
+     "objective_id": "fi2-obj-3.1",
+     "stem": "What inspection verification applies to fire-resistance-rated doors in a 2-hour fire barrier?",
+     "options": [
+      "Unlabeled hollow-core wood door is acceptable",
+      "Intact fire-rating label, positive latching, self-closing hardware, and compliant perimeter gaps",
+      "Painted-over label is acceptable without documentation",
+      "Door may be propped open with a fire extinguisher"
+     ],
+     "correct_index": 1,
+     "rationale": "Opening protectives require legible rating labels, self-closing and positive-latching operation, and compliant clearances.",
+     "difficulty": 3,
+     "bloom_level": "apply",
+     "edition_pin": "2021 IFC / 2021 IBC (ICC)",
+     "citation_id": "fi2-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi2-q-016",
+    "sourceId": "fi2-q-016",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "item_id": "fi2-q-016",
+     "domain_id": "fi2-dom-04",
+     "objective_id": "fi2-obj-4.2",
+     "stem": "Which material combination represents an incompatible chemical storage violation under 2021 IFC Chapter 50?",
+     "options": [
+      "Water-based latex paint beside empty pallets",
+      "Strong acids stored directly beside cyanides or strong oxidizers without required separation",
+      "Steel bolts beside copper fittings",
+      "Sealed sandbags beside gravel"
+     ],
+     "correct_index": 1,
+     "rationale": "Incompatible materials that react to produce heat, toxic gas, or explosion must be separated by approved distance, noncombustible partitions, or separate storage cabinets.",
+     "difficulty": 3,
+     "bloom_level": "apply",
+     "edition_pin": "2021 IFC / 2021 IBC (ICC)",
+     "citation_id": "fi2-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi2-q-017",
+    "sourceId": "fi2-q-017",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "item_id": "fi2-q-017",
+     "domain_id": "fi2-dom-01",
+     "objective_id": "fi2-obj-1.1",
+     "stem": "During a standpipe inspection in a 6-story building, what must the inspector verify on stairwell hose valves?",
+     "options": [
+      "Valve handles removed for theft prevention",
+      "Intact caps, unobstructed clearance, matching fire department threads, and closed drip-free valves",
+      "Valves painted shut",
+      "Garden hose adapters installed"
+     ],
+     "correct_index": 1,
+     "rationale": "Standpipe outlets must remain accessible, properly capped, and fitted with compatible threads for fire department operations.",
+     "difficulty": 2,
+     "bloom_level": "apply",
+     "edition_pin": "2021 IFC / 2021 IBC (ICC)",
+     "citation_id": "fi2-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi2-q-018",
+    "sourceId": "fi2-q-018",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "item_id": "fi2-q-018",
+     "domain_id": "fi2-dom-02",
+     "objective_id": "fi2-obj-2.2",
+     "stem": "Why must 2021 IFC/IBC FI-II study materials remain explicitly edition-pinned rather than mixing 2024 code tables?",
+     "options": [
+      "Editions never change",
+      "Threshold tables, occupancy definitions, and Chapter 9/32/50 details shift between ICC editions; mixing years causes false exam answers and invalid citations",
+      "2024 ICC codes are identical to NFPA 1",
+      "Code editions only affect residential homes"
+     ],
+     "correct_index": 1,
+     "rationale": "Edition pinning ensures exam keys and field citations match the exact 2021 IFC/IBC cycle without edition drift.",
+     "difficulty": 3,
+     "bloom_level": "analyze",
+     "edition_pin": "2021 IFC / 2021 IBC (ICC)",
+     "citation_id": "fi2-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi2-q-019",
+    "sourceId": "fi2-q-019",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "item_id": "fi2-q-019",
+     "domain_id": "fi2-dom-03",
+     "objective_id": "fi2-obj-3.1",
+     "stem": "A warehouse changes from storing canned goods (Class I) to expanded Group A plastic cups in cardboard cartons without notifying the fire department. What is the key fire-protection concern?",
+     "options": [
+      "Lower heat release rate",
+      "Substantially higher heat release rate and fire growth that may exceed the existing sprinkler design density",
+      "Reduced pallet weight",
+      "Improved aisle visibility"
+     ],
+     "correct_index": 1,
+     "rationale": "Upgrading commodity hazard to Group A plastics can overwhelm a sprinkler system designed only for Class I–III commodities, requiring hydraulic re-evaluation.",
+     "difficulty": 4,
+     "bloom_level": "analyze",
+     "edition_pin": "2021 IFC / 2021 IBC (ICC)",
+     "citation_id": "fi2-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:fi2-q-020",
+    "sourceId": "fi2-q-020",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "item_id": "fi2-q-020",
+     "domain_id": "fi2-dom-04",
+     "objective_id": "fi2-obj-4.2",
+     "stem": "What is the inspector's required action upon finding an expired annual inspection tag and a red impairment tag still hanging on a fire alarm panel with no active fire watch?",
+     "options": [
+      "Schedule a routine check next quarter",
+      "Verify live system operational status immediately, enforce 2021 IFC impairment/fire watch rules, and issue an urgent correction order",
+      "Remove the red tag personally",
+      "Ignore if smoke alarms exist in one office"
+     ],
+     "correct_index": 1,
+     "rationale": "An impaired fire alarm system without required fire watch or verified restoration is an active life-safety deficiency under 2021 IFC Section 901.7.",
+     "difficulty": 4,
+     "bloom_level": "apply",
+     "edition_pin": "2021 IFC / 2021 IBC (ICC)",
+     "citation_id": "fi2-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "supp:VCHK-01A",
+    "sourceId": "VCHK-01A",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi2/vid_fi2_01_egress_separation_checks.json",
+    "item": {
+     "id": "VCHK-01A",
+     "prompt": "In a fully sprinklered 72 ft x 54 ft banquet hall (90 ft diagonal), what is the minimum exit separation?",
+     "choices": {
+      "A": "18 ft",
+      "B": "30 ft",
+      "C": "45 ft",
+      "D": "60 ft"
+     },
+     "correct_key": "B",
+     "rationale": "90 ft / 3 = 30 ft under the sprinklered 1/3 diagonal rule [UNVERIFIED 2021 IFC Sec. 1007.1.1].",
+     "remediation_lesson": "academy/fi2_flagship/module_01_complex_egress_occupant_load.md"
+    }
+   },
+   {
+    "registryId": "supp:VCHK-01B",
+    "sourceId": "VCHK-01B",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi2/vid_fi2_01_egress_separation_checks.json",
+    "item": {
+     "id": "VCHK-01B",
+     "prompt": "Does passing aggregate door width (64.0 in. >= 44.2 in.) waive a failed exit separation measurement?",
+     "choices": {
+      "A": "Yes, if exit signs are illuminated",
+      "B": "No, egress width, remoteness, and unobstructed discharge must each pass independently",
+      "C": "Yes, under NFPA 101",
+      "D": "Only for existing kitchens"
+     },
+     "correct_key": "B",
+     "rationale": "Each life-safety egress requirement is evaluated independently under 2021 IFC/IBC Ch. 10 [UNVERIFIED].",
+     "remediation_lesson": "academy/fi2_flagship/module_01_complex_egress_occupant_load.md"
+    }
+   },
+   {
+    "registryId": "supp:VCHK-02A",
+    "sourceId": "VCHK-02A",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi2/vid_fi2_02_fire_barriers_mixed_occ_checks.json",
+    "item": {
+     "id": "VCHK-02A",
+     "prompt": "What is required to repair three unsealed conduits piercing a 1-hour rated fire barrier?",
+     "choices": {
+      "A": "Pink fiberglass batt insulation",
+      "B": "Standard painter's caulk",
+      "C": "A listed through-penetration firestop system matching the assembly",
+      "D": "Sheet metal tape"
+     },
+     "correct_key": "C",
+     "rationale": "Rated barrier penetrations require listed firestop assemblies verified by manufacturer design specs [UNVERIFIED 2021 IFC Sec. 703 / IBC Sec. 714].",
+     "remediation_lesson": "academy/fi2_flagship/module_02_mixed_occupancy_construction_barriers.md"
+    }
+   },
+   {
+    "registryId": "supp:VCHK-03A",
+    "sourceId": "VCHK-03A",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi2/vid_fi2_03_control_areas_acceptance_checks.json",
+    "item": {
+     "id": "VCHK-03A",
+     "prompt": "During acceptance testing, a sprinkler waterflow alarm activates in 95 seconds and the OS&Y tamper switch fails to signal. What is the inspector's proper action?",
+     "choices": {
+      "A": "Adjust the retard chamber personally",
+      "B": "Fail acceptance, document both deficiencies, and schedule a full contractor re-test",
+      "C": "Issue verbal approval",
+      "D": "Ignore the tamper switch"
+     },
+     "correct_key": "B",
+     "rationale": "Inspectors witness and document objective performance; contractors correct defects before verified re-testing [UNVERIFIED 2021 IFC Ch. 9].",
+     "remediation_lesson": "academy/fi2_flagship/module_04_fire_protection_acceptance_witnessing.md"
+    }
+   },
+   {
+    "registryId": "supp:V13-FI2M2-A",
+    "sourceId": "V13-FI2M2-A",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi2/vid_fi2_m2_barrier_continuity_checks.json",
+    "item": {
+     "id": "V13-FI2M2-A",
+     "prompt": "What documentation should an FI-II inspector request at re-inspection to verify a repaired rated-wall conduit penetration?",
+     "choices": {
+      "A": "A verbal assurance from the tenant",
+      "B": "Manufacturer cut-sheets for the listed through-penetration firestop system matching penetrant and substrate",
+      "C": "A receipt for latex paint",
+      "D": "An NFPA 1030 certificate"
+     },
+     "correct_key": "B",
+     "rationale": "Listed firestop design cut-sheets verify the installed assembly matches tested hourly ratings [UNVERIFIED 2021 IFC Sec. 703.1 / IBC Sec. 714]."
+    }
+   },
+   {
+    "registryId": "supp:V13-FI2M4-A",
+    "sourceId": "V13-FI2M4-A",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "fi2",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi2/vid_fi2_m4_acceptance_witnessing_checks.json",
+    "item": {
+     "id": "V13-FI2M4-A",
+     "prompt": "During a UL 300 kitchen hood acceptance test, gas fryers shut down automatically but an electric flat-top griddle under the same hood stays energized. What is the determination?",
+     "choices": {
+      "A": "Pass because gas shut off",
+      "B": "Fail acceptance until all gas and electrical cooking appliances beneath the hood shut down automatically on activation",
+      "C": "Grant a 30-day verbal waiver",
+      "D": "Remove the Class K extinguisher"
+     },
+     "correct_key": "B",
+     "rationale": "All fuel and electric power sources supplying appliances beneath the protected hood must automatically shut off [UNVERIFIED 2021 IFC Sec. 904.13]."
+    }
+   }
+  ],
+  "checks": [
+   {
+    "registryId": "orig:FI2-K01",
+    "sourceId": "FI2-K01",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/interactive_checks.json",
+    "item": {
+     "id": "FI2-K01",
+     "title": "FI-II Check 1",
+     "question": "A sprinkler control valve has a closed indicator on the FACP. What is the first inspector action?",
+     "options": [
+      "A. Ignore until annual ITM",
+      "B. Verify valve position, fire watch, and immediate restoration",
+      "C. Paint the valve red",
+      "D. Remove supervisory wiring"
+     ],
+     "correct_key": "B",
+     "rationale": "Unapproved valve closure impairs suppression and requires immediate verification and impairment controls.",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-K02",
+    "sourceId": "FI2-K02",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/interactive_checks.json",
+    "item": {
+     "id": "FI2-K02",
+     "title": "FI-II Check 2",
+     "question": "Which kitchen hood item must be verified during a Type I system inspection?",
+     "options": [
+      "A. Exterior paint color",
+      "B. Listed suppression, fuel/power shutoff interlock, and service tag",
+      "C. Dining room carpet",
+      "D. Parking stall striping"
+     ],
+     "correct_key": "B",
+     "rationale": "Commercial cooking suppression requires listed coverage, interlocks, and current service records.",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-K03",
+    "sourceId": "FI2-K03",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/interactive_checks.json",
+    "item": {
+     "id": "FI2-K03",
+     "title": "FI-II Check 3",
+     "question": "When auditing hazardous materials, what reconciles container risk against control-area limits?",
+     "options": [
+      "A. HMMP/HMIS and SDS records vs. physical storage",
+      "B. Utility bill history",
+      "C. Employee dress code",
+      "D. Lobby signage only"
+     ],
+     "correct_key": "A",
+     "rationale": "Maximum allowable quantities per control area require reconciling actual inventories with HMMP/HMIS.",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-K04",
+    "sourceId": "FI2-K04",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/interactive_checks.json",
+    "item": {
+     "id": "FI2-K04",
+     "title": "FI-II Check 4",
+     "question": "A contractor leaves an unsealed 4-inch conduit opening through a 2-hour fire barrier. What is required?",
+     "options": [
+      "A. Tape over it",
+      "B. Listed firestop assembly matching the barrier rating",
+      "C. Annual review",
+      "D. No action"
+     ],
+     "correct_key": "B",
+     "rationale": "Penetrations through fire-resistance-rated barriers require listed firestop systems.",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-K05",
+    "sourceId": "FI2-K05",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/interactive_checks.json",
+    "item": {
+     "id": "FI2-K05",
+     "title": "FI-II Check 5",
+     "question": "Which building side designates the rear exterior wall under TPD conventions?",
+     "options": [
+      "A. Side A",
+      "B. Side B",
+      "C. Side C",
+      "D. Side D"
+     ],
+     "correct_key": "C",
+     "rationale": "Side A = Front, Side B = Left, Side C = Back, Side D = Right.",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "s11a:fi2-kc-01",
+    "sourceId": "fi2-kc-01",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "check_id": "fi2-kc-01",
+     "lesson_id": "fi2-les-01",
+     "domain_id": "fi2-dom-01",
+     "format": "single_select",
+     "prompt": "When a building uses the nonseparated mixed-occupancy option under 2021 IBC Section 508.3, which rule applies?",
+     "options": [
+      "Least restrictive protection applies",
+      "Most restrictive fire protection and allowable height/area provisions apply to the entire building area",
+      "No fire protection is needed",
+      "Each tenant picks its own code edition"
+     ],
+     "correct_index": 1,
+     "rationale": "Nonseparated occupancies require applying the most restrictive provisions of the involved occupancy groups across the combined building area [UNVERIFIED].",
+     "difficulty": 3,
+     "citation_id": "fi2-cit-01"
+    }
+   },
+   {
+    "registryId": "s11a:fi2-kc-02",
+    "sourceId": "fi2-kc-02",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "check_id": "fi2-kc-02",
+     "lesson_id": "fi2-les-01",
+     "domain_id": "fi2-dom-02",
+     "format": "applied_field",
+     "prompt": "You find an unsealed 4-inch conduit bundle passing through a 2-hour rated fire barrier. What is the inspection finding?",
+     "options": [
+      "Acceptable if wires are insulated",
+      "Breach of rated fire barrier requiring a listed through-penetration firestop system",
+      "Compliant in sprinklered buildings",
+      "Only a housekeeping issue"
+     ],
+     "correct_index": 1,
+     "rationale": "Through-penetrations in fire-resistance-rated assemblies must be protected by an approved, listed firestop system matching the assembly rating.",
+     "difficulty": 3,
+     "citation_id": "fi2-cit-02"
+    }
+   },
+   {
+    "registryId": "s11a:fi2-kc-03",
+    "sourceId": "fi2-kc-03",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "check_id": "fi2-kc-03",
+     "lesson_id": "fi2-les-01",
+     "domain_id": "fi2-dom-03",
+     "format": "side_orientation",
+     "prompt": "A warehouse fire sprinkler riser on Side B (Left) is shut down for a 10-hour valve replacement. What does 2021 IFC Section 901.7 require?",
+     "options": [
+      "Wait until the next business day to inform anyone",
+      "Tag the system out of service, notify the fire code official and monitoring station, and institute an approved fire watch or evacuate",
+      "Silence the trouble signal only",
+      "Close only the Side A front entrance"
+     ],
+     "correct_index": 1,
+     "rationale": "System impairments exceeding threshold durations require formal tagging, authority notification, and approved fire watch or building evacuation [UNVERIFIED].",
+     "difficulty": 3,
+     "citation_id": "fi2-cit-03"
+    }
+   },
+   {
+    "registryId": "s11a:fi2-kc-04",
+    "sourceId": "fi2-kc-04",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "check_id": "fi2-kc-04",
+     "lesson_id": "fi2-les-01",
+     "domain_id": "fi2-dom-04",
+     "format": "sequence_priority",
+     "prompt": "What happens when a facility stores hazardous materials above the Maximum Allowable Quantity (MAQ) within a single control area?",
+     "options": [
+      "No change if drums are labeled",
+      "The area triggers Group H high-hazard occupancy requirements",
+      "A standard fire extinguisher satisfies code",
+      "The facility converts to Group B"
+     ],
+     "correct_index": 1,
+     "rationale": "Exceeding MAQs per control area under 2021 IFC Chapter 50 triggers Group H occupancy classification and specialized safeguards [UNVERIFIED].",
+     "difficulty": 4,
+     "citation_id": "fi2-cit-04"
+    }
+   },
+   {
+    "registryId": "s11a:fi2-kc-05",
+    "sourceId": "fi2-kc-05",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "check_id": "fi2-kc-05",
+     "lesson_id": "fi2-les-01",
+     "domain_id": "fi2-dom-01",
+     "format": "boundary_check",
+     "prompt": "During a 2021 IFC Chapter 32 high-piled storage inspection, why are clear transverse flue spaces mandatory in rack storage?",
+     "options": [
+      "For forklift visibility only",
+      "To allow rising heat plumes to activate ceiling sprinklers rapidly and let water penetrate to the seat of the fire",
+      "To hold empty shrink wrap",
+      "To increase pallet density"
+     ],
+     "correct_index": 1,
+     "rationale": "Blocked flue spaces delay sprinkler activation and shield the fire seat from overhead discharge.",
+     "difficulty": 3,
+     "citation_id": "fi2-cit-01"
+    }
+   }
+  ],
+  "flashcards": [
+   {
+    "registryId": "orig:FI2-FC01",
+    "sourceId": "FI2-FC01",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC01",
+     "front": "[Set 1] Which document inventories hazardous materials by hazard class and quantity per control area?",
+     "back": "HMIS — HMIS is required to verify code compliance and defensible enforcement (2021 IFC Ch. 50 — UNVERIFIED).",
+     "citation": "2021 IFC Ch. 50",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC02",
+    "sourceId": "FI2-FC02",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC02",
+     "front": "[Set 1] What must accompany a sprinkler system impairment exceeding 4 hours in an occupied building?",
+     "back": "Fire watch and impairment tag/notification — Fire watch and impairment tag/notification is required to verify code compliance and defensible enforcement (2021 IFC 901.7 — UNVERIFIED).",
+     "citation": "2021 IFC 901.7",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC03",
+    "sourceId": "FI2-FC03",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC03",
+     "front": "[Set 1] Which test verifies fire pump flow and pressure performance against curve specs?",
+     "back": "Annual/acceptance churn and flow test — Annual/acceptance churn and flow test is required to verify code compliance and defensible enforcement (2021 IFC 913 — UNVERIFIED).",
+     "citation": "2021 IFC 913",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC04",
+    "sourceId": "FI2-FC04",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC04",
+     "front": "[Set 1] What is required when a tenant converts a storage room into a 120-person assembly space?",
+     "back": "Change-of-use and egress/system review — Change-of-use and egress/system review is required to verify code compliance and defensible enforcement (2021 IFC 102 — UNVERIFIED).",
+     "citation": "2021 IFC 102",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC05",
+    "sourceId": "FI2-FC05",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC05",
+     "front": "[Set 1] Which device supervises a sprinkler control valve's open position?",
+     "back": "Tamper switch / supervisory circuit — Tamper switch / supervisory circuit is required to verify code compliance and defensible enforcement (2021 IFC 901.7 — UNVERIFIED).",
+     "citation": "2021 IFC 901.7",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC06",
+    "sourceId": "FI2-FC06",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC06",
+     "front": "[Set 1] What must be verified on a Type I commercial hood suppression system?",
+     "back": "Nozzle coverage, interlocks, and service tag — Nozzle coverage, interlocks, and service tag is required to verify code compliance and defensible enforcement (2021 IFC 904 — UNVERIFIED).",
+     "citation": "2021 IFC 904",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC07",
+    "sourceId": "FI2-FC07",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC07",
+     "front": "[Set 1] Why are FDC caps and plugs required during inspections?",
+     "back": "Prevent debris, corrosion, and blockages — Prevent debris, corrosion, and blockages is required to verify code compliance and defensible enforcement (2021 IFC 912 — UNVERIFIED).",
+     "citation": "2021 IFC 912",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC08",
+    "sourceId": "FI2-FC08",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC08",
+     "front": "[Set 1] What is the primary purpose of a fire barrier?",
+     "back": "Resist fire and smoke spread between fire areas — Resist fire and smoke spread between fire areas is required to verify code compliance and defensible enforcement (2021 IBC 707 — UNVERIFIED).",
+     "citation": "2021 IBC 707",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC09",
+    "sourceId": "FI2-FC09",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC09",
+     "front": "[Set 1] Which records should an Inspector II review for fire alarm reliability?",
+     "back": "ITM inspection, test, and trouble logs — ITM inspection, test, and trouble logs is required to verify code compliance and defensible enforcement (2021 IFC 907 — UNVERIFIED).",
+     "citation": "2021 IFC 907",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC10",
+    "sourceId": "FI2-FC10",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC10",
+     "front": "[Set 1] How should incompatible hazardous chemicals be stored?",
+     "back": "Physically separated / diked per compatibility — Physically separated / diked per compatibility is required to verify code compliance and defensible enforcement (2021 IFC 5003 — UNVERIFIED).",
+     "citation": "2021 IFC 5003",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC11",
+    "sourceId": "FI2-FC11",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC11",
+     "front": "[Set 2] Which document inventories hazardous materials by hazard class and quantity per control area?",
+     "back": "HMIS — HMIS is required to verify code compliance and defensible enforcement (2021 IFC Ch. 50 — UNVERIFIED).",
+     "citation": "2021 IFC Ch. 50",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC12",
+    "sourceId": "FI2-FC12",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC12",
+     "front": "[Set 2] What must accompany a sprinkler system impairment exceeding 4 hours in an occupied building?",
+     "back": "Fire watch and impairment tag/notification — Fire watch and impairment tag/notification is required to verify code compliance and defensible enforcement (2021 IFC 901.7 — UNVERIFIED).",
+     "citation": "2021 IFC 901.7",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC13",
+    "sourceId": "FI2-FC13",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC13",
+     "front": "[Set 2] Which test verifies fire pump flow and pressure performance against curve specs?",
+     "back": "Annual/acceptance churn and flow test — Annual/acceptance churn and flow test is required to verify code compliance and defensible enforcement (2021 IFC 913 — UNVERIFIED).",
+     "citation": "2021 IFC 913",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC14",
+    "sourceId": "FI2-FC14",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC14",
+     "front": "[Set 2] What is required when a tenant converts a storage room into a 120-person assembly space?",
+     "back": "Change-of-use and egress/system review — Change-of-use and egress/system review is required to verify code compliance and defensible enforcement (2021 IFC 102 — UNVERIFIED).",
+     "citation": "2021 IFC 102",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC15",
+    "sourceId": "FI2-FC15",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC15",
+     "front": "[Set 2] Which device supervises a sprinkler control valve's open position?",
+     "back": "Tamper switch / supervisory circuit — Tamper switch / supervisory circuit is required to verify code compliance and defensible enforcement (2021 IFC 901.7 — UNVERIFIED).",
+     "citation": "2021 IFC 901.7",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC16",
+    "sourceId": "FI2-FC16",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC16",
+     "front": "[Set 2] What must be verified on a Type I commercial hood suppression system?",
+     "back": "Nozzle coverage, interlocks, and service tag — Nozzle coverage, interlocks, and service tag is required to verify code compliance and defensible enforcement (2021 IFC 904 — UNVERIFIED).",
+     "citation": "2021 IFC 904",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC17",
+    "sourceId": "FI2-FC17",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC17",
+     "front": "[Set 2] Why are FDC caps and plugs required during inspections?",
+     "back": "Prevent debris, corrosion, and blockages — Prevent debris, corrosion, and blockages is required to verify code compliance and defensible enforcement (2021 IFC 912 — UNVERIFIED).",
+     "citation": "2021 IFC 912",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC18",
+    "sourceId": "FI2-FC18",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC18",
+     "front": "[Set 2] What is the primary purpose of a fire barrier?",
+     "back": "Resist fire and smoke spread between fire areas — Resist fire and smoke spread between fire areas is required to verify code compliance and defensible enforcement (2021 IBC 707 — UNVERIFIED).",
+     "citation": "2021 IBC 707",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC19",
+    "sourceId": "FI2-FC19",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC19",
+     "front": "[Set 2] Which records should an Inspector II review for fire alarm reliability?",
+     "back": "ITM inspection, test, and trouble logs — ITM inspection, test, and trouble logs is required to verify code compliance and defensible enforcement (2021 IFC 907 — UNVERIFIED).",
+     "citation": "2021 IFC 907",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC20",
+    "sourceId": "FI2-FC20",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC20",
+     "front": "[Set 2] How should incompatible hazardous chemicals be stored?",
+     "back": "Physically separated / diked per compatibility — Physically separated / diked per compatibility is required to verify code compliance and defensible enforcement (2021 IFC 5003 — UNVERIFIED).",
+     "citation": "2021 IFC 5003",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC21",
+    "sourceId": "FI2-FC21",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC21",
+     "front": "[Set 3] Which document inventories hazardous materials by hazard class and quantity per control area?",
+     "back": "HMIS — HMIS is required to verify code compliance and defensible enforcement (2021 IFC Ch. 50 — UNVERIFIED).",
+     "citation": "2021 IFC Ch. 50",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC22",
+    "sourceId": "FI2-FC22",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC22",
+     "front": "[Set 3] What must accompany a sprinkler system impairment exceeding 4 hours in an occupied building?",
+     "back": "Fire watch and impairment tag/notification — Fire watch and impairment tag/notification is required to verify code compliance and defensible enforcement (2021 IFC 901.7 — UNVERIFIED).",
+     "citation": "2021 IFC 901.7",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC23",
+    "sourceId": "FI2-FC23",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC23",
+     "front": "[Set 3] Which test verifies fire pump flow and pressure performance against curve specs?",
+     "back": "Annual/acceptance churn and flow test — Annual/acceptance churn and flow test is required to verify code compliance and defensible enforcement (2021 IFC 913 — UNVERIFIED).",
+     "citation": "2021 IFC 913",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC24",
+    "sourceId": "FI2-FC24",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC24",
+     "front": "[Set 3] What is required when a tenant converts a storage room into a 120-person assembly space?",
+     "back": "Change-of-use and egress/system review — Change-of-use and egress/system review is required to verify code compliance and defensible enforcement (2021 IFC 102 — UNVERIFIED).",
+     "citation": "2021 IFC 102",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC25",
+    "sourceId": "FI2-FC25",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC25",
+     "front": "[Set 3] Which device supervises a sprinkler control valve's open position?",
+     "back": "Tamper switch / supervisory circuit — Tamper switch / supervisory circuit is required to verify code compliance and defensible enforcement (2021 IFC 901.7 — UNVERIFIED).",
+     "citation": "2021 IFC 901.7",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC26",
+    "sourceId": "FI2-FC26",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC26",
+     "front": "[Set 3] What must be verified on a Type I commercial hood suppression system?",
+     "back": "Nozzle coverage, interlocks, and service tag — Nozzle coverage, interlocks, and service tag is required to verify code compliance and defensible enforcement (2021 IFC 904 — UNVERIFIED).",
+     "citation": "2021 IFC 904",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC27",
+    "sourceId": "FI2-FC27",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC27",
+     "front": "[Set 3] Why are FDC caps and plugs required during inspections?",
+     "back": "Prevent debris, corrosion, and blockages — Prevent debris, corrosion, and blockages is required to verify code compliance and defensible enforcement (2021 IFC 912 — UNVERIFIED).",
+     "citation": "2021 IFC 912",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC28",
+    "sourceId": "FI2-FC28",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC28",
+     "front": "[Set 3] What is the primary purpose of a fire barrier?",
+     "back": "Resist fire and smoke spread between fire areas — Resist fire and smoke spread between fire areas is required to verify code compliance and defensible enforcement (2021 IBC 707 — UNVERIFIED).",
+     "citation": "2021 IBC 707",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC29",
+    "sourceId": "FI2-FC29",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC29",
+     "front": "[Set 3] Which records should an Inspector II review for fire alarm reliability?",
+     "back": "ITM inspection, test, and trouble logs — ITM inspection, test, and trouble logs is required to verify code compliance and defensible enforcement (2021 IFC 907 — UNVERIFIED).",
+     "citation": "2021 IFC 907",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC30",
+    "sourceId": "FI2-FC30",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC30",
+     "front": "[Set 3] How should incompatible hazardous chemicals be stored?",
+     "back": "Physically separated / diked per compatibility — Physically separated / diked per compatibility is required to verify code compliance and defensible enforcement (2021 IFC 5003 — UNVERIFIED).",
+     "citation": "2021 IFC 5003",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC31",
+    "sourceId": "FI2-FC31",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC31",
+     "front": "[Set 4] Which document inventories hazardous materials by hazard class and quantity per control area?",
+     "back": "HMIS — HMIS is required to verify code compliance and defensible enforcement (2021 IFC Ch. 50 — UNVERIFIED).",
+     "citation": "2021 IFC Ch. 50",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC32",
+    "sourceId": "FI2-FC32",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC32",
+     "front": "[Set 4] What must accompany a sprinkler system impairment exceeding 4 hours in an occupied building?",
+     "back": "Fire watch and impairment tag/notification — Fire watch and impairment tag/notification is required to verify code compliance and defensible enforcement (2021 IFC 901.7 — UNVERIFIED).",
+     "citation": "2021 IFC 901.7",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC33",
+    "sourceId": "FI2-FC33",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC33",
+     "front": "[Set 4] Which test verifies fire pump flow and pressure performance against curve specs?",
+     "back": "Annual/acceptance churn and flow test — Annual/acceptance churn and flow test is required to verify code compliance and defensible enforcement (2021 IFC 913 — UNVERIFIED).",
+     "citation": "2021 IFC 913",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC34",
+    "sourceId": "FI2-FC34",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC34",
+     "front": "[Set 4] What is required when a tenant converts a storage room into a 120-person assembly space?",
+     "back": "Change-of-use and egress/system review — Change-of-use and egress/system review is required to verify code compliance and defensible enforcement (2021 IFC 102 — UNVERIFIED).",
+     "citation": "2021 IFC 102",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC35",
+    "sourceId": "FI2-FC35",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC35",
+     "front": "[Set 4] Which device supervises a sprinkler control valve's open position?",
+     "back": "Tamper switch / supervisory circuit — Tamper switch / supervisory circuit is required to verify code compliance and defensible enforcement (2021 IFC 901.7 — UNVERIFIED).",
+     "citation": "2021 IFC 901.7",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC36",
+    "sourceId": "FI2-FC36",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC36",
+     "front": "[Set 4] What must be verified on a Type I commercial hood suppression system?",
+     "back": "Nozzle coverage, interlocks, and service tag — Nozzle coverage, interlocks, and service tag is required to verify code compliance and defensible enforcement (2021 IFC 904 — UNVERIFIED).",
+     "citation": "2021 IFC 904",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC37",
+    "sourceId": "FI2-FC37",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC37",
+     "front": "[Set 4] Why are FDC caps and plugs required during inspections?",
+     "back": "Prevent debris, corrosion, and blockages — Prevent debris, corrosion, and blockages is required to verify code compliance and defensible enforcement (2021 IFC 912 — UNVERIFIED).",
+     "citation": "2021 IFC 912",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC38",
+    "sourceId": "FI2-FC38",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC38",
+     "front": "[Set 4] What is the primary purpose of a fire barrier?",
+     "back": "Resist fire and smoke spread between fire areas — Resist fire and smoke spread between fire areas is required to verify code compliance and defensible enforcement (2021 IBC 707 — UNVERIFIED).",
+     "citation": "2021 IBC 707",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC39",
+    "sourceId": "FI2-FC39",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC39",
+     "front": "[Set 4] Which records should an Inspector II review for fire alarm reliability?",
+     "back": "ITM inspection, test, and trouble logs — ITM inspection, test, and trouble logs is required to verify code compliance and defensible enforcement (2021 IFC 907 — UNVERIFIED).",
+     "citation": "2021 IFC 907",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC40",
+    "sourceId": "FI2-FC40",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC40",
+     "front": "[Set 4] How should incompatible hazardous chemicals be stored?",
+     "back": "Physically separated / diked per compatibility — Physically separated / diked per compatibility is required to verify code compliance and defensible enforcement (2021 IFC 5003 — UNVERIFIED).",
+     "citation": "2021 IFC 5003",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC41",
+    "sourceId": "FI2-FC41",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC41",
+     "front": "[Set 5] Which document inventories hazardous materials by hazard class and quantity per control area?",
+     "back": "HMIS — HMIS is required to verify code compliance and defensible enforcement (2021 IFC Ch. 50 — UNVERIFIED).",
+     "citation": "2021 IFC Ch. 50",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC42",
+    "sourceId": "FI2-FC42",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC42",
+     "front": "[Set 5] What must accompany a sprinkler system impairment exceeding 4 hours in an occupied building?",
+     "back": "Fire watch and impairment tag/notification — Fire watch and impairment tag/notification is required to verify code compliance and defensible enforcement (2021 IFC 901.7 — UNVERIFIED).",
+     "citation": "2021 IFC 901.7",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC43",
+    "sourceId": "FI2-FC43",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC43",
+     "front": "[Set 5] Which test verifies fire pump flow and pressure performance against curve specs?",
+     "back": "Annual/acceptance churn and flow test — Annual/acceptance churn and flow test is required to verify code compliance and defensible enforcement (2021 IFC 913 — UNVERIFIED).",
+     "citation": "2021 IFC 913",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC44",
+    "sourceId": "FI2-FC44",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC44",
+     "front": "[Set 5] What is required when a tenant converts a storage room into a 120-person assembly space?",
+     "back": "Change-of-use and egress/system review — Change-of-use and egress/system review is required to verify code compliance and defensible enforcement (2021 IFC 102 — UNVERIFIED).",
+     "citation": "2021 IFC 102",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC45",
+    "sourceId": "FI2-FC45",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC45",
+     "front": "[Set 5] Which device supervises a sprinkler control valve's open position?",
+     "back": "Tamper switch / supervisory circuit — Tamper switch / supervisory circuit is required to verify code compliance and defensible enforcement (2021 IFC 901.7 — UNVERIFIED).",
+     "citation": "2021 IFC 901.7",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC46",
+    "sourceId": "FI2-FC46",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC46",
+     "front": "[Set 5] What must be verified on a Type I commercial hood suppression system?",
+     "back": "Nozzle coverage, interlocks, and service tag — Nozzle coverage, interlocks, and service tag is required to verify code compliance and defensible enforcement (2021 IFC 904 — UNVERIFIED).",
+     "citation": "2021 IFC 904",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC47",
+    "sourceId": "FI2-FC47",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC47",
+     "front": "[Set 5] Why are FDC caps and plugs required during inspections?",
+     "back": "Prevent debris, corrosion, and blockages — Prevent debris, corrosion, and blockages is required to verify code compliance and defensible enforcement (2021 IFC 912 — UNVERIFIED).",
+     "citation": "2021 IFC 912",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC48",
+    "sourceId": "FI2-FC48",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC48",
+     "front": "[Set 5] What is the primary purpose of a fire barrier?",
+     "back": "Resist fire and smoke spread between fire areas — Resist fire and smoke spread between fire areas is required to verify code compliance and defensible enforcement (2021 IBC 707 — UNVERIFIED).",
+     "citation": "2021 IBC 707",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC49",
+    "sourceId": "FI2-FC49",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC49",
+     "front": "[Set 5] Which records should an Inspector II review for fire alarm reliability?",
+     "back": "ITM inspection, test, and trouble logs — ITM inspection, test, and trouble logs is required to verify code compliance and defensible enforcement (2021 IFC 907 — UNVERIFIED).",
+     "citation": "2021 IFC 907",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-FC50",
+    "sourceId": "FI2-FC50",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/flashcards_50.json",
+    "item": {
+     "id": "FI2-FC50",
+     "front": "[Set 5] How should incompatible hazardous chemicals be stored?",
+     "back": "Physically separated / diked per compatibility — Physically separated / diked per compatibility is required to verify code compliance and defensible enforcement (2021 IFC 5003 — UNVERIFIED).",
+     "citation": "2021 IFC 5003",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "s11a:fi2-fc-001",
+    "sourceId": "fi2-fc-001",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "card_id": "fi2-fc-001",
+     "domain_id": "fi2-dom-01",
+     "front": "Separated vs. Nonseparated Mixed Occupancy",
+     "back": "Separated uses rated fire barriers between uses; nonseparated applies the most restrictive protection/height/area rules across the whole area [UNVERIFIED].",
+     "field_cue": "Check 2021 IBC Section 508.",
+     "difficulty": 3,
+     "citation_id": "fi2-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fi2-fc-002",
+    "sourceId": "fi2-fc-002",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "card_id": "fi2-fc-002",
+     "domain_id": "fi2-dom-02",
+     "front": "Accessory Occupancy Area Limit",
+     "back": "Generally limited to 10% of the story's building area [UNVERIFIED].",
+     "field_cue": "Confirm no Group H hazard inside accessory space.",
+     "difficulty": 2,
+     "citation_id": "fi2-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fi2-fc-003",
+    "sourceId": "fi2-fc-003",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "card_id": "fi2-fc-003",
+     "domain_id": "fi2-dom-03",
+     "front": "Fire Wall vs. Fire Barrier",
+     "back": "Fire wall is structurally independent and creates separate buildings; fire barrier separates occupancies/shafts within one building.",
+     "field_cue": "Look for parapet/structural independence on fire walls.",
+     "difficulty": 3,
+     "citation_id": "fi2-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fi2-fc-004",
+    "sourceId": "fi2-fc-004",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "card_id": "fi2-fc-004",
+     "domain_id": "fi2-dom-04",
+     "front": "Standard Sprinkler Storage Clearance",
+     "back": "Minimum 18 inches clear below standard-spray sprinkler deflectors [UNVERIFIED].",
+     "field_cue": "Check top warehouse racks and mezzanines.",
+     "difficulty": 2,
+     "citation_id": "fi2-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fi2-fc-005",
+    "sourceId": "fi2-fc-005",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "card_id": "fi2-fc-005",
+     "domain_id": "fi2-dom-01",
+     "front": "High-Piled Combustible Storage Trigger",
+     "back": "Storage >12 ft high (or >6 ft for high-hazard commodities like Group A plastics/tires) [UNVERIFIED].",
+     "field_cue": "Triggers 2021 IFC Chapter 32 requirements.",
+     "difficulty": 3,
+     "citation_id": "fi2-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fi2-fc-006",
+    "sourceId": "fi2-fc-006",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "card_id": "fi2-fc-006",
+     "domain_id": "fi2-dom-02",
+     "front": "Transverse Flue Space Function",
+     "back": "Allows rising heat to activate overhead sprinklers quickly and permits water penetration between rack loads.",
+     "field_cue": "Verify pallets do not bridge rack uprights.",
+     "difficulty": 2,
+     "citation_id": "fi2-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fi2-fc-007",
+    "sourceId": "fi2-fc-007",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "card_id": "fi2-fc-007",
+     "domain_id": "fi2-dom-03",
+     "front": "Control Area & MAQ",
+     "back": "Bounded space where hazardous materials stay at or below Maximum Allowable Quantities; exceeding MAQ triggers Group H [UNVERIFIED].",
+     "field_cue": "Audit HMIS against 2021 IFC Table 5003.1.1.",
+     "difficulty": 3,
+     "citation_id": "fi2-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fi2-fc-008",
+    "sourceId": "fi2-fc-008",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "card_id": "fi2-fc-008",
+     "domain_id": "fi2-dom-04",
+     "front": "Upper-Story MAQ Reduction",
+     "back": "Allowable MAQ percentage and number of control areas decrease on higher floors [UNVERIFIED].",
+     "field_cue": "Never apply ground-floor MAQs to 4th-floor labs.",
+     "difficulty": 4,
+     "citation_id": "fi2-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 1.25,
+      "initial_difficulty": 7.9
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fi2-fc-009",
+    "sourceId": "fi2-fc-009",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "card_id": "fi2-fc-009",
+     "domain_id": "fi2-dom-01",
+     "front": "Impairment Fire Watch Trigger",
+     "back": "Required when a mandated fire protection system is out of service beyond code threshold (typically >4 hours in 24h) [UNVERIFIED].",
+     "field_cue": "Verify tagging, monitoring notice, and patrol log.",
+     "difficulty": 3,
+     "citation_id": "fi2-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fi2-fc-010",
+    "sourceId": "fi2-fc-010",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "card_id": "fi2-fc-010",
+     "domain_id": "fi2-dom-02",
+     "front": "Through-Penetration Firestop",
+     "back": "Listed tested system sealing pipe/cable/conduit openings through fire-resistance-rated walls or floors.",
+     "field_cue": "Drywall mud or standard foam is NOT approved firestop.",
+     "difficulty": 2,
+     "citation_id": "fi2-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fi2-fc-011",
+    "sourceId": "fi2-fc-011",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "card_id": "fi2-fc-011",
+     "domain_id": "fi2-dom-03",
+     "front": "Fire Damper vs. Smoke Damper",
+     "back": "Fire damper closes on heat (fusible link) to maintain fire rating; smoke damper closes on smoke detection to stop smoke migration.",
+     "field_cue": "Verify access panels for periodic damper testing.",
+     "difficulty": 3,
+     "citation_id": "fi2-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fi2-fc-012",
+    "sourceId": "fi2-fc-012",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "card_id": "fi2-fc-012",
+     "domain_id": "fi2-dom-04",
+     "front": "FDC Field Checklist",
+     "back": "Accessible, 36-in clear, intact caps/plugs, free-swiveling couplings, legible system sign.",
+     "field_cue": "Check Side A front approach and fire-lane clearance.",
+     "difficulty": 2,
+     "citation_id": "fi2-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fi2-fc-013",
+    "sourceId": "fi2-fc-013",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "card_id": "fi2-fc-013",
+     "domain_id": "fi2-dom-01",
+     "front": "Incompatible HazMat Storage",
+     "back": "Materials that react dangerously (e.g., acids + cyanides or oxidizers + flammables) require approved separation.",
+     "field_cue": "Inspect secondary containment trays for mixed drums.",
+     "difficulty": 3,
+     "citation_id": "fi2-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fi2-fc-014",
+    "sourceId": "fi2-fc-014",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "card_id": "fi2-fc-014",
+     "domain_id": "fi2-dom-02",
+     "front": "Spare Sprinkler Cabinet",
+     "back": "Must hold matching head types/temperatures plus the listed sprinkler wrench.",
+     "field_cue": "Count spares relative to total system head count.",
+     "difficulty": 2,
+     "citation_id": "fi2-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:fi2-fc-015",
+    "sourceId": "fi2-fc-015",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "card_id": "fi2-fc-015",
+     "domain_id": "fi2-dom-03",
+     "front": "2021 IFC/IBC Edition Pinning",
+     "back": "FI-II track is strictly pinned to 2021 IFC and 2021 IBC; ICC is strictly separate from NFPA.",
+     "field_cue": "Never cite 2024 tables against a 2021 adoption.",
+     "difficulty": 2,
+     "citation_id": "fi2-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   }
+  ],
+  "scenarios": [
+   {
+    "registryId": "orig:FI2-SC01",
+    "sourceId": "FI2-SC01",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/scenarios_10.json",
+    "item": {
+     "id": "FI2-SC01",
+     "title": "FI-II Field Scenario 01 — FDC & riser room",
+     "location": "Side A (Front)",
+     "situation": "During an Inspector II audit at Side A (Front), a deficiency affects FDC & riser room with incomplete ITM documentation.",
+     "action": "Document facts and photos, issue written NOV citing applicable 2021 IFC/IBC section, require fire watch if impaired, and schedule reinspection.",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-SC02",
+    "sourceId": "FI2-SC02",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/scenarios_10.json",
+    "item": {
+     "id": "FI2-SC02",
+     "title": "FI-II Field Scenario 02 — Fire-barrier penetrations",
+     "location": "Side B (Left)",
+     "situation": "During an Inspector II audit at Side B (Left), a deficiency affects Fire-barrier penetrations with incomplete ITM documentation.",
+     "action": "Document facts and photos, issue written NOV citing applicable 2021 IFC/IBC section, require fire watch if impaired, and schedule reinspection.",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-SC03",
+    "sourceId": "FI2-SC03",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/scenarios_10.json",
+    "item": {
+     "id": "FI2-SC03",
+     "title": "FI-II Field Scenario 03 — HazMat storage & diking",
+     "location": "Side C (Back)",
+     "situation": "During an Inspector II audit at Side C (Back), a deficiency affects HazMat storage & diking with incomplete ITM documentation.",
+     "action": "Document facts and photos, issue written NOV citing applicable 2021 IFC/IBC section, require fire watch if impaired, and schedule reinspection.",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-SC04",
+    "sourceId": "FI2-SC04",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/scenarios_10.json",
+    "item": {
+     "id": "FI2-SC04",
+     "title": "FI-II Field Scenario 04 — Hood exhaust & dampers",
+     "location": "Side D (Right)",
+     "situation": "During an Inspector II audit at Side D (Right), a deficiency affects Hood exhaust & dampers with incomplete ITM documentation.",
+     "action": "Document facts and photos, issue written NOV citing applicable 2021 IFC/IBC section, require fire watch if impaired, and schedule reinspection.",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-SC05",
+    "sourceId": "FI2-SC05",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/scenarios_10.json",
+    "item": {
+     "id": "FI2-SC05",
+     "title": "FI-II Field Scenario 05 — FDC & riser room",
+     "location": "Side A (Front)",
+     "situation": "During an Inspector II audit at Side A (Front), a deficiency affects FDC & riser room with incomplete ITM documentation.",
+     "action": "Document facts and photos, issue written NOV citing applicable 2021 IFC/IBC section, require fire watch if impaired, and schedule reinspection.",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-SC06",
+    "sourceId": "FI2-SC06",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/scenarios_10.json",
+    "item": {
+     "id": "FI2-SC06",
+     "title": "FI-II Field Scenario 06 — Fire-barrier penetrations",
+     "location": "Side B (Left)",
+     "situation": "During an Inspector II audit at Side B (Left), a deficiency affects Fire-barrier penetrations with incomplete ITM documentation.",
+     "action": "Document facts and photos, issue written NOV citing applicable 2021 IFC/IBC section, require fire watch if impaired, and schedule reinspection.",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-SC07",
+    "sourceId": "FI2-SC07",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/scenarios_10.json",
+    "item": {
+     "id": "FI2-SC07",
+     "title": "FI-II Field Scenario 07 — HazMat storage & diking",
+     "location": "Side C (Back)",
+     "situation": "During an Inspector II audit at Side C (Back), a deficiency affects HazMat storage & diking with incomplete ITM documentation.",
+     "action": "Document facts and photos, issue written NOV citing applicable 2021 IFC/IBC section, require fire watch if impaired, and schedule reinspection.",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-SC08",
+    "sourceId": "FI2-SC08",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/scenarios_10.json",
+    "item": {
+     "id": "FI2-SC08",
+     "title": "FI-II Field Scenario 08 — Hood exhaust & dampers",
+     "location": "Side D (Right)",
+     "situation": "During an Inspector II audit at Side D (Right), a deficiency affects Hood exhaust & dampers with incomplete ITM documentation.",
+     "action": "Document facts and photos, issue written NOV citing applicable 2021 IFC/IBC section, require fire watch if impaired, and schedule reinspection.",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-SC09",
+    "sourceId": "FI2-SC09",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/scenarios_10.json",
+    "item": {
+     "id": "FI2-SC09",
+     "title": "FI-II Field Scenario 09 — FDC & riser room",
+     "location": "Side A (Front)",
+     "situation": "During an Inspector II audit at Side A (Front), a deficiency affects FDC & riser room with incomplete ITM documentation.",
+     "action": "Document facts and photos, issue written NOV citing applicable 2021 IFC/IBC section, require fire watch if impaired, and schedule reinspection.",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "orig:FI2-SC10",
+    "sourceId": "FI2-SC10",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fi2",
+    "namespace": "orig",
+    "sourceFile": "recovered/fi2/original/scenarios_10.json",
+    "item": {
+     "id": "FI2-SC10",
+     "title": "FI-II Field Scenario 10 — Fire-barrier penetrations",
+     "location": "Side B (Left)",
+     "situation": "During an Inspector II audit at Side B (Left), a deficiency affects Fire-barrier penetrations with incomplete ITM documentation.",
+     "action": "Document facts and photos, issue written NOV citing applicable 2021 IFC/IBC section, require fire watch if impaired, and schedule reinspection.",
+     "evidence_label": "UNVERIFIED"
+    }
+   },
+   {
+    "registryId": "s11a:fi2-sc-01",
+    "sourceId": "fi2-sc-01",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "scenario_id": "fi2-sc-01",
+     "domain_id": "fi2-dom-01",
+     "title": "Unpermitted Commodity Upgrade in Distribution Warehouse",
+     "setting": "45,000 sq ft Group S-1 warehouse, 24-foot double-row racks",
+     "side_layout": {
+      "side_a_front": "Office suite and main visitor entrance",
+      "side_b_left": "Fire sprinkler riser room and exterior FDC",
+      "side_c_back": "Six truck loading docks",
+      "side_d_right": "Exterior firefighter access doors every 100 feet"
+     },
+     "situation_brief": "Previously approved for Class II paper goods, the tenant now stacks unexpanded Group A plastic automotive parts to 22 feet, bridging transverse flue spaces and stacking boxes 8 inches below sprinkler deflectors.",
+     "decision_prompt": "Which coordinated 2021 IFC Chapter 9 and Chapter 32 enforcement package is required?",
+     "options": [
+      "Approve storage because sprinklers are present",
+      "Order immediate restoration of 18-inch deflector clearance and flue spaces, and require engineering verification that sprinkler design matches Group A plastics under 2021 IFC Ch. 32",
+      "Require only extra portable extinguishers",
+      "Move the FDC from Side B to Side C"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "High-hazard Group A plastics stacked near deflectors with blocked flues can rapidly overpower an ordinary-hazard sprinkler system.",
+     "debrief_rationale": "Commodity class upgrades require verifying sprinkler hydraulic adequacy alongside restoring mandatory clearances and flue spaces.",
+     "difficulty": 4,
+     "citation_id": "fi2-cit-01"
+    }
+   },
+   {
+    "registryId": "s11a:fi2-sc-02",
+    "sourceId": "fi2-sc-02",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "scenario_id": "fi2-sc-02",
+     "domain_id": "fi2-dom-02",
+     "title": "Breached 2-Hour Fire Barrier in Mixed-Use Facility",
+     "setting": "Two-story building with Group S-1 repair bay (Side C) separated from Group B offices (Side A)",
+     "side_layout": {
+      "side_a_front": "Customer reception and administrative offices",
+      "side_b_left": "Employee parking and electrical room",
+      "side_c_back": "Auto service bays with roll-up doors",
+      "side_d_right": "Parts mezzanine"
+     },
+     "situation_brief": "IT contractors recently pulled 30 network cables through an unsealed 6-inch jagged hole above the suspended ceiling in the 2-hour fire barrier separating Side A offices from Side C repair bays.",
+     "decision_prompt": "What corrective requirement applies under 2021 IBC Chapter 7 and 2021 IFC?",
+     "options": [
+      "Fill the gap with standard expanding polyurethane insulation foam",
+      "Require installation of a UL/listed through-penetration firestop system matching the 2-hour F-rating and documentation of the listed design",
+      "Cover the hole with ceiling tile",
+      "Downgrade the barrier to non-rated verbally"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Unsealed penetrations allow rapid smoke and flame migration from a vehicle bay fire into occupied offices.",
+     "debrief_rationale": "Only a tested, listed through-penetration firestop assembly restores the required 2-hour fire barrier continuity.",
+     "difficulty": 3,
+     "citation_id": "fi2-cit-02"
+    }
+   },
+   {
+    "registryId": "s11a:fi2-sc-03",
+    "sourceId": "fi2-sc-03",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "scenario_id": "fi2-sc-03",
+     "domain_id": "fi2-dom-03",
+     "title": "Unreported Sprinkler Valve Closure and Impairment",
+     "setting": "Three-story assisted living facility (Group I-1/I-2 boundary)",
+     "side_layout": {
+      "side_a_front": "Main portico and fire alarm annunciator panel",
+      "side_b_left": "Dedicated fire riser room",
+      "side_c_back": "Courtyard patio",
+      "side_d_right": "Service driveway and generator"
+     },
+     "situation_brief": "During inspection, the Side A annunciator displays a supervisory trouble condition active for 14 hours. In the Side B riser room, the floor-2 sectional control valve is closed for a leaky head with no impairment tag and no fire watch.",
+     "decision_prompt": "What is the Inspector II's immediate priority action?",
+     "options": [
+      "Allow staff 7 days to call a sprinkler contractor",
+      "Initiate immediate impairment protocols under 2021 IFC Sec. 901.7: verify/establish continuous fire watch, tag the impaired zone, notify dispatch/fire code official, and require expedited repair",
+      "Silence the Side A panel to stop disturbance",
+      "Open the valve without checking the leaking pipe"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "An unmonitored, shut-off sprinkler zone in a sleeping/care occupancy removes primary life-safety suppression.",
+     "debrief_rationale": "Never blindly open an isolated valve without confirming pipe integrity; enforce immediate fire watch, tagging, and urgent repair.",
+     "difficulty": 4,
+     "citation_id": "fi2-cit-03"
+    }
+   },
+   {
+    "registryId": "s11a:fi2-sc-04",
+    "sourceId": "fi2-sc-04",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "fi2",
+    "namespace": "s11a",
+    "sourceFile": "recovered/fi2/session11-unified/02_fi2.json",
+    "item": {
+     "scenario_id": "fi2-sc-04",
+     "domain_id": "fi2-dom-04",
+     "title": "Chemical Storage Exceeding Control-Area MAQ",
+     "setting": "Industrial finishing shop storing Class IB flammable solvents and organic peroxides",
+     "side_layout": {
+      "side_a_front": "Sales counter and shipping desk",
+      "side_b_left": "Spray booth",
+      "side_c_back": "Drums stacked along rear wall without secondary containment",
+      "side_d_right": "Open compressor shed"
+     },
+     "situation_brief": "Drum inventory on Side C shows 420 gallons of Class IB flammable liquids outside cabinets in a single unsprinklered control area, alongside oxidizer containers stored directly adjacent on the same pallet.",
+     "decision_prompt": "Which 2021 IFC Chapter 50 compliance determination applies?",
+     "options": [
+      "Compliant if the shop posts 'No Smoking' signs",
+      "Quantities exceed single control-area MAQs and exhibit incompatible storage without secondary containment; order immediate hazard separation/reduction below MAQ or Group H compliance",
+      "Move drums onto Side A front sidewalk permanently",
+      "Reclassify the solvents as Class IIIB combustible"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Excess flammable liquids stored adjacent to oxidizers without containment create severe spill-fire and explosion potential.",
+     "debrief_rationale": "Inspector II enforces immediate incompatible-material separation and reduction within lawful control-area MAQs unless engineered and permitted as Group H.",
+     "difficulty": 4,
+     "citation_id": "fi2-cit-04"
+    }
+   }
+  ],
+  "exercises": [
+   {
+    "registryId": "supp:FI2-M1-L01",
+    "sourceId": "FI2-M1-L01",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "fi2",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi2/fi2_18_exercises_manifest_s19.json",
+    "item": {
+     "lesson_code": "FI2-M1-L01",
+     "module_id": "fi2-M1",
+     "title": "Net vs. Gross Floor Area & Multi-Space Load Totals",
+     "engine_type": "calculation",
+     "prompt": "A 2,400 sq ft multipurpose room uses a 15 net sq ft/occupant factor. What is the design occupant load?",
+     "options": [
+      "160 occupants",
+      "120 occupants",
+      "240 occupants"
+     ],
+     "answer_index": 0,
+     "rationale": "Divide 2,400 sq ft by 15 net sq ft/occupant = 160 occupants. Verify adopted ICC/IBC table factor.",
+     "standards_family": "ICC",
+     "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL"
+    }
+   },
+   {
+    "registryId": "supp:FI2-M1-L02",
+    "sourceId": "FI2-M1-L02",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "fi2",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi2/fi2_18_exercises_manifest_s19.json",
+    "item": {
+     "lesson_code": "FI2-M1-L02",
+     "module_id": "fi2-M1",
+     "title": "Required Exit Count & Diagonal Separation (1/2 vs. 1/3 Rule)",
+     "engine_type": "interactive_diagram",
+     "prompt": "For a 120 ft × 90 ft fully sprinklered assembly hall (diagonal = 150 ft), what is the minimum exit separation?",
+     "options": [
+      "50 ft (1/3 rule)",
+      "75 ft (1/2 rule)",
+      "30 ft"
+     ],
+     "answer_index": 0,
+     "rationale": "Diagonal = sqrt(120^2 + 90^2) = 150 ft. Fully sprinklered allows 1/3 diagonal = 50 ft.",
+     "standards_family": "ICC",
+     "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL"
+    }
+   },
+   {
+    "registryId": "supp:FI2-M1-L03",
+    "sourceId": "FI2-M1-L03",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "fi2",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi2/fi2_18_exercises_manifest_s19.json",
+    "item": {
+     "lesson_code": "FI2-M1-L03",
+     "module_id": "fi2-M1",
+     "title": "Egress Capacity Width, Common Path & Dead-End Audits",
+     "engine_type": "visual_inspection",
+     "prompt": "On Side B, a dead-end corridor exceeds the maximum allowed length for its occupancy without an exit. First field action?",
+     "options": [
+      "Document measured length accurately and flag for abatement",
+      "Ignore because doors are unlocked",
+      "Estimate visually from Side A"
+     ],
+     "answer_index": 0,
+     "rationale": "Always tape-measure dead-end corridors and document exact dimensions objectively.",
+     "standards_family": "ICC",
+     "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL"
+    }
+   },
+   {
+    "registryId": "supp:FI2-M1-L04",
+    "sourceId": "FI2-M1-L04",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "fi2",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi2/fi2_18_exercises_manifest_s19.json",
+    "item": {
+     "lesson_code": "FI2-M1-L04",
+     "module_id": "fi2-M1",
+     "title": "Stairway Enclosures, Exit Passageways & Horizontal Exits",
+     "engine_type": "code_navigation",
+     "prompt": "Which code family governs stairway enclosure ratings inside an ICC-adopted jurisdiction?",
+     "options": [
+      "Adopted ICC/IBC/IFC family (separated from NFPA)",
+      "Mix NFPA chapters into ICC notices"
+     ],
+     "answer_index": 0,
+     "rationale": "Keep ICC and NFPA certification pathways strictly separated.",
+     "standards_family": "ICC",
+     "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL"
+    }
+   },
+   {
+    "registryId": "supp:FI2-M1-L05",
+    "sourceId": "FI2-M1-L05",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "fi2",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi2/fi2_18_exercises_manifest_s19.json",
+    "item": {
+     "lesson_code": "FI2-M1-L05",
+     "module_id": "fi2-M1",
+     "title": "Assembly Seating, Aisles & Exterior Discharge Capacity",
+     "engine_type": "sequencing",
+     "prompt": "What sequence validates exterior exit discharge safety on Side C?",
+     "options": [
+      "Check clear width, verify unobstructed discharge to public way, confirm illumination",
+      "Verify carpet color, then ignore Side C exterior"
+     ],
+     "answer_index": 0,
+     "rationale": "Exit discharge must remain continuous, unobstructed, and properly illuminated to a public way.",
+     "standards_family": "ICC",
+     "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL"
+    }
+   },
+   {
+    "registryId": "supp:FI2-M2-L01",
+    "sourceId": "FI2-M2-L01",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "fi2",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi2/fi2_18_exercises_manifest_s19.json",
+    "item": {
+     "lesson_code": "FI2-M2-L01",
+     "module_id": "fi2-M2",
+     "title": "Separated vs. Non-Separated Mixed Occupancy Rules",
+     "engine_type": "branching_decision",
+     "prompt": "An owner combines Business (B) and Storage (S-1) without a rated separation wall. Which method applies?",
+     "options": [
+      "Non-separated mixed occupancy — apply most restrictive requirements",
+      "Ignore the higher-hazard occupancy"
+     ],
+     "answer_index": 0,
+     "rationale": "Without rated barriers, the most restrictive occupancy provisions govern the shared area.",
+     "standards_family": "ICC",
+     "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL"
+    }
+   },
+   {
+    "registryId": "supp:FI2-M2-L02",
+    "sourceId": "FI2-M2-L02",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "fi2",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi2/fi2_18_exercises_manifest_s19.json",
+    "item": {
+     "lesson_code": "FI2-M2-L02",
+     "module_id": "fi2-M2",
+     "title": "Fire Barriers, Fire Partitions, Smoke Barriers & Opening Protectives",
+     "engine_type": "equipment_recognition",
+     "prompt": "During inspection of a rated fire barrier door on Side D, the self-closer is propped open with a wood wedge. Action?",
+     "options": [
+      "Order immediate wedge removal and verify positive latching",
+      "Leave wedged for airflow"
+     ],
+     "answer_index": 0,
+     "rationale": "Unapproved wedges defeat fire-barrier continuity and smoke containment.",
+     "standards_family": "ICC",
+     "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL"
+    }
+   },
+   {
+    "registryId": "supp:FI2-M2-L03",
+    "sourceId": "FI2-M2-L03",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "fi2",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi2/fi2_18_exercises_manifest_s19.json",
+    "item": {
+     "lesson_code": "FI2-M2-L03",
+     "module_id": "fi2-M2",
+     "title": "Through-Penetration Firestopping & Construction Types I–V",
+     "engine_type": "visual_inspection",
+     "prompt": "You spot an unsealed 4-inch cable bundle passing through a 2-hour rated wall in the Side B riser room. Finding?",
+     "options": [
+      "Flag missing listed through-penetration firestop system",
+      "Approve if cables are neatly tied"
+     ],
+     "answer_index": 0,
+     "rationale": "Rated assemblies require listed firestop systems installed per manufacturer detail.",
+     "standards_family": "ICC",
+     "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL"
+    }
+   },
+   {
+    "registryId": "supp:FI2-M2-L04",
+    "sourceId": "FI2-M2-L04",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "fi2",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi2/fi2_18_exercises_manifest_s19.json",
+    "item": {
+     "lesson_code": "FI2-M2-L04",
+     "module_id": "fi2-M2",
+     "title": "Atriums, Shafts & Fire/Smoke Damper Field Audits",
+     "engine_type": "documentation_review",
+     "prompt": "Which record verifies periodic fire/smoke damper testing during a building audit?",
+     "options": [
+      "Dated damper inspection/test report listing IDs and pass/fail status",
+      "Verbal statement from receptionist"
+     ],
+     "answer_index": 0,
+     "rationale": "Written, dated test logs with device identifiers establish auditable compliance.",
+     "standards_family": "ICC",
+     "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL"
+    }
+   },
+   {
+    "registryId": "supp:FI2-M3-L01",
+    "sourceId": "FI2-M3-L01",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "fi2",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi2/fi2_18_exercises_manifest_s19.json",
+    "item": {
+     "lesson_code": "FI2-M3-L01",
+     "module_id": "fi2-M3",
+     "title": "2021 IFC Ch. 50 Hazard Classes & MAQ Tables",
+     "engine_type": "code_navigation",
+     "prompt": "Where are Maximum Allowable Quantities (MAQ) per control area established in the 2021 IFC framework?",
+     "options": [
+      "2021 IFC Chapter 50 MAQ tables (ICC family)",
+      "Unrelated electrical panel label"
+     ],
+     "answer_index": 0,
+     "rationale": "Verify material hazard class and aggregate quantity against the adopted IFC Ch. 50 tables.",
+     "standards_family": "ICC",
+     "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL"
+    }
+   },
+   {
+    "registryId": "supp:FI2-M3-L02",
+    "sourceId": "FI2-M3-L02",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "fi2",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi2/fi2_18_exercises_manifest_s19.json",
+    "item": {
+     "lesson_code": "FI2-M3-L02",
+     "module_id": "fi2-M3",
+     "title": "Control Area Aggregation, Cabinet/Sprinkler Modifiers & Group H Triggers",
+     "engine_type": "calculation",
+     "prompt": "When a space stores hazardous materials above modified MAQ limits inside a single control area, what triggers?",
+     "options": [
+      "Group H occupancy requirements or additional control-area separation",
+      "Automatic waiver of fire walls"
+     ],
+     "answer_index": 0,
+     "rationale": "Exceeding allowable MAQ even after approved cabinet/sprinkler modifiers triggers Group H evaluation.",
+     "standards_family": "ICC",
+     "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL"
+    }
+   },
+   {
+    "registryId": "supp:FI2-M3-L03",
+    "sourceId": "FI2-M3-L03",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "fi2",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi2/fi2_18_exercises_manifest_s19.json",
+    "item": {
+     "lesson_code": "FI2-M3-L03",
+     "module_id": "fi2-M3",
+     "title": "Secondary Containment, Ventilation & Incompatible Separation",
+     "engine_type": "equipment_recognition",
+     "prompt": "Oxidizers and flammable liquids are stored side-by-side on the same open pallet on Side C. Immediate correction?",
+     "options": [
+      "Separate incompatible materials per IFC requirements with containment",
+      "Stack them higher to save floor space"
+     ],
+     "answer_index": 0,
+     "rationale": "Incompatible hazard classes require approved physical separation and spill containment.",
+     "standards_family": "ICC",
+     "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL"
+    }
+   },
+   {
+    "registryId": "supp:FI2-M3-L04",
+    "sourceId": "FI2-M3-L04",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "fi2",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi2/fi2_18_exercises_manifest_s19.json",
+    "item": {
+     "lesson_code": "FI2-M3-L04",
+     "module_id": "fi2-M3",
+     "title": "Multi-Story Control Area Reductions & Flammable Finishing",
+     "engine_type": "branching_decision",
+     "prompt": "How does maximum allowable percentage per control area typically change on higher floors above grade?",
+     "options": [
+      "Reduces progressively on upper stories as required by IFC control-area tables",
+      "Doubles every floor upward"
+     ],
+     "answer_index": 0,
+     "rationale": "Elevated floors carry stricter MAQ reductions and fewer permitted control areas.",
+     "standards_family": "ICC",
+     "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL"
+    }
+   },
+   {
+    "registryId": "supp:FI2-M3-L05",
+    "sourceId": "FI2-M3-L05",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "fi2",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi2/fi2_18_exercises_manifest_s19.json",
+    "item": {
+     "lesson_code": "FI2-M3-L05",
+     "module_id": "fi2-M3",
+     "title": "Compressed Gases, Cryogenics & Industrial Storage Audits",
+     "engine_type": "visual_inspection",
+     "prompt": "High-pressure compressed gas cylinders stand freestanding without chains beside a Side D doorway. Action?",
+     "options": [
+      "Require upright securing against tipping with protective valve caps",
+      "Lay cylinders horizontally across the exit"
+     ],
+     "answer_index": 0,
+     "rationale": "Unsecured cylinders become missile hazards if valve stems shear during a fall.",
+     "standards_family": "ICC",
+     "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL"
+    }
+   },
+   {
+    "registryId": "supp:FI2-M4-L01",
+    "sourceId": "FI2-M4-L01",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "fi2",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi2/fi2_18_exercises_manifest_s19.json",
+    "item": {
+     "lesson_code": "FI2-M4-L01",
+     "module_id": "fi2-M4",
+     "title": "Witnessing Sprinkler Hydrostatic, Main-Drain & Waterflow Tests",
+     "engine_type": "sequencing",
+     "prompt": "What sequence documents a witnessed main-drain test objectively?",
+     "options": [
+      "Record static pressure, open drain to full flow and log residual, close and verify recovery",
+      "Close valve and leave system shut"
+     ],
+     "answer_index": 0,
+     "rationale": "Log static, residual, and recovery pressures—and confirm control valves remain open.",
+     "standards_family": "ICC",
+     "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL"
+    }
+   },
+   {
+    "registryId": "supp:FI2-M4-L02",
+    "sourceId": "FI2-M4-L02",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "fi2",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi2/fi2_18_exercises_manifest_s19.json",
+    "item": {
+     "lesson_code": "FI2-M4-L02",
+     "module_id": "fi2-M4",
+     "title": "Fire Alarm NAC/SLC/Supervisory & Kitchen Hood Interlock Acceptance",
+     "engine_type": "equipment_recognition",
+     "prompt": "During kitchen hood suppression acceptance testing, which interlock must trigger automatically?",
+     "options": [
+      "Fuel/power shutoff to protected appliances and fire alarm notification",
+      "Turning off exit signs"
+     ],
+     "answer_index": 0,
+     "rationale": "Hood activation must interrupt cooking fuel/electric power and transmit supervisory/alarm signals.",
+     "standards_family": "ICC",
+     "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL"
+    }
+   },
+   {
+    "registryId": "supp:FI2-M4-L03",
+    "sourceId": "FI2-M4-L03",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "fi2",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi2/fi2_18_exercises_manifest_s19.json",
+    "item": {
+     "lesson_code": "FI2-M4-L03",
+     "module_id": "fi2-M4",
+     "title": "Standpipes, Fire Pumps & Smoke Control Acceptance Witnessing",
+     "engine_type": "documentation_review",
+     "prompt": "Which document should accompany a fire pump acceptance test?",
+     "options": [
+      "Certified pump curve & flow test sheet comparing churn, 100%, and 150% flow",
+      "Blank sticky note"
+     ],
+     "answer_index": 0,
+     "rationale": "Acceptance compares measured field test points against the manufacturer's certified pump curve.",
+     "standards_family": "ICC",
+     "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL"
+    }
+   },
+   {
+    "registryId": "supp:FI2-M4-L04",
+    "sourceId": "FI2-M4-L04",
+    "kind": "exercise",
+    "bucket": "exercises",
+    "academy": "fi2",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/fi2/fi2_18_exercises_manifest_s19.json",
+    "item": {
+     "lesson_code": "FI2-M4-L04",
+     "module_id": "fi2-M4",
+     "title": "Code Modifications, Appeals & FI-II Full Capstone",
+     "engine_type": "report_preparation",
+     "prompt": "What belongs inside a defensible FI-II Notice of Violation capstone report?",
+     "options": [
+      "Objective sensory facts, Side A–D location, verified adopted ICC section, and clear compliance deadline",
+      "Personal opinion and sarcasm"
+     ],
+     "answer_index": 0,
+     "rationale": "Every inspection report is a potential public legal record—keep findings factual and citable.",
+     "standards_family": "ICC",
+     "key_status": "PRACTICE_KEY_PENDING_SME_APPROVAL"
+    }
+   }
+  ]
+ }
+}

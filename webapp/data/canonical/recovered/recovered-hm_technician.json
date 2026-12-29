@@ -1,0 +1,3590 @@
+{
+ "trackId": "hm_technician",
+ "label": "HazMat Technician",
+ "standardsFamily": "NFPA 470 (2022) Technician",
+ "sequencePosition": null,
+ "outsideRuledSequence": true,
+ "registry": "the-prevention-desk/shared-curriculum",
+ "registryVersion": "2026-12-19.3",
+ "source": "recovery-2026-12-19 (provisionally accepted production baseline, Dec 19 2026; pending Slappy2 verification; SME approval NOT GRANTED)",
+ "access": "DEV_ONLY_UNVERIFIED",
+ "totals": {
+  "checks": 10,
+  "flashcards": 65,
+  "questions": 70,
+  "scenarios": 17
+ },
+ "provenance": [
+  {
+   "recoveredPath": "recovered/hm_technician/original/flashcards_50.json",
+   "sha256": "c917f968a596cdac29e708805c141e87a0790a7a4b96b552c684ae1ea8fb77e9",
+   "kind": "flashcards",
+   "namespace": "orig",
+   "itemsBound": 50
+  },
+  {
+   "recoveredPath": "recovered/hm_technician/original/interactive_checks.json",
+   "sha256": "fdf3200337e728a884bf4a9d7fcb22cfae84b91b62fa7679e7477e734fdacf84",
+   "kind": "interactive_checks",
+   "namespace": "orig",
+   "itemsBound": 5
+  },
+  {
+   "recoveredPath": "recovered/hm_technician/original/quiz_bank_50.json",
+   "sha256": "1b4025c5090c434f7e0bb2cbdffb39fadb3611f43bcf096ad421cfc292304172",
+   "kind": "quiz_bank",
+   "namespace": "orig",
+   "itemsBound": 50
+  },
+  {
+   "recoveredPath": "recovered/hm_technician/original/scenarios_10.json",
+   "sha256": "fea66db0e1e63ebba29d13c3e7832f5fe35c6cbc94554aa6ab85a5dde99f2076",
+   "kind": "scenarios",
+   "namespace": "orig",
+   "itemsBound": 10
+  },
+  {
+   "recoveredPath": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+   "sha256": "4eb1e99679d18f8ec3466904e89d7ff79aa65003d6b8feb6ab2d0bac76956717",
+   "kind": "unified_track",
+   "namespace": "s11a",
+   "itemsBound": 44
+  },
+  {
+   "recoveredPath": "recovered/supplementary/hm_technician/realistic_tactical_scenarios_s1x.json",
+   "sha256": "e41fe04bd8d3e67174bc61793b062ddc95dd1e6893fff5c5658f91e4e7c02edf",
+   "kind": "realistic_scenarios",
+   "namespace": "supp",
+   "itemsBound": 3
+  }
+ ],
+ "items": {
+  "questions": [
+   {
+    "registryId": "orig:HMT-Q01",
+    "sourceId": "HMT-Q01",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q01",
+     "topic": "Ch. 11",
+     "citation": "NFPA 470 (2022) Ch. 11",
+     "question": "Which NFPA 470 (2022) chapter establishes Hazardous Materials Technician JPRs?",
+     "options": [
+      "Chapter 5",
+      "Chapter 7",
+      "Chapter 9",
+      "Chapter 11"
+     ],
+     "answer_index": 3,
+     "rationale": "Ch. 5 = Awareness, Ch. 7 = Operations Core, Ch. 9 = Ops Mission-Specific, Ch. 11 = Technician.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q02",
+    "sourceId": "HMT-Q02",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q02",
+     "topic": "Ch. 11",
+     "citation": "NFPA 470 Ch. 11",
+     "question": "What core capability separates Technicians from Operations responders?",
+     "options": [
+      "Calling dispatch",
+      "Offensive Hot Zone entry to plug, patch, and stop active leaks under an IAP",
+      "Setting cold-zone cones",
+      "Reading placards"
+     ],
+     "answer_index": 1,
+     "rationale": "Technicians perform offensive containment and advanced monitoring inside the Hot Zone.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q03",
+    "sourceId": "HMT-Q03",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q03",
+     "topic": "Toxicology",
+     "citation": "IFSTA Tech 3rd",
+     "question": "Which exposure limit represents the maximum 15-minute short-term concentration allowed?",
+     "options": [
+      "TLV-TWA",
+      "TLV-STEL",
+      "IDLH",
+      "LD₅₀"
+     ],
+     "answer_index": 1,
+     "rationale": "STEL caps brief 15-minute spikes up to 4 times per shift spaced >=60 min apart.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q04",
+    "sourceId": "HMT-Q04",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q04",
+     "topic": "Toxicology",
+     "citation": "IFSTA Tech 3rd",
+     "question": "Which exposure limit must NEVER be exceeded, even instantaneously?",
+     "options": [
+      "TLV-TWA",
+      "TLV-STEL",
+      "TLV-C (Ceiling)",
+      "PEL"
+     ],
+     "answer_index": 2,
+     "rationale": "Ceiling values mark zero-exceedance acute hazard thresholds.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q05",
+    "sourceId": "HMT-Q05",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q05",
+     "topic": "Toxicology",
+     "citation": "IFSTA Tech 3rd",
+     "question": "What respiratory protection is mandatory inside an IDLH atmosphere?",
+     "options": [
+      "Dust mask",
+      "Level C APR",
+      "Positive-pressure SCBA or SAR with escape bottle",
+      "No mask needed"
+     ],
+     "answer_index": 2,
+     "rationale": "IDLH atmospheres threaten immediate death or irreversible harm within 30 minutes.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q06",
+    "sourceId": "HMT-Q06",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q06",
+     "topic": "Toxicology",
+     "citation": "IFSTA Tech 3rd",
+     "question": "On an LD₅₀ scale, a substance measuring 5 mg/kg compared to 1,000 mg/kg is:",
+     "options": [
+      "Much less toxic",
+      "Significantly MORE toxic",
+      "Identical",
+      "Non-hazardous"
+     ],
+     "answer_index": 1,
+     "rationale": "Lower lethal dose values indicate drastically greater potency/toxicity.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q07",
+    "sourceId": "HMT-Q07",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q07",
+     "topic": "Chemistry",
+     "citation": "IFSTA Tech 3rd",
+     "question": "What is the approximate liquid-to-gas expansion ratio of liquid propane (LPG)?",
+     "options": [
+      "10:1",
+      "50:1",
+      "270:1",
+      "2,000:1"
+     ],
+     "answer_index": 2,
+     "rationale": "One gallon of liquid propane flashes into roughly 270 gallons of heavy flammable vapor.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q08",
+    "sourceId": "HMT-Q08",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q08",
+     "topic": "Chemistry",
+     "citation": "IFSTA Tech 3rd",
+     "question": "What is the approximate liquid-to-gas expansion ratio of liquid oxygen (LOX)?",
+     "options": [
+      "50:1",
+      "270:1",
+      "460:1",
+      "860:1"
+     ],
+     "answer_index": 3,
+     "rationale": "Cryogenic LOX expands ~860×, rapidly creating extreme oxygen-enrichment fire hazards.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q09",
+    "sourceId": "HMT-Q09",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q09",
+     "topic": "Chemistry",
+     "citation": "IFSTA Tech 3rd",
+     "question": "Above a gas's critical temperature, what happens when pressure increases?",
+     "options": [
+      "It freezes solid instantly",
+      "It cannot be liquefied by pressure alone",
+      "It becomes water",
+      "It loses all toxicity"
+     ],
+     "answer_index": 1,
+     "rationale": "Above critical temperature, no amount of pressure condenses the gas back to liquid.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q10",
+    "sourceId": "HMT-Q10",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q10",
+     "topic": "Chemistry",
+     "citation": "IFSTA Tech 3rd",
+     "question": "Why are aged, crusty white crystals around an old diethyl ether bottle lid treated as an extreme bomb hazard?",
+     "options": [
+      "Strong bleach",
+      "Shock-sensitive explosive organic peroxides",
+      "Dry salt",
+      "Safe calcium"
+     ],
+     "answer_index": 1,
+     "rationale": "Friction from twisting the cap can detonate accumulated organic peroxides.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q11",
+    "sourceId": "HMT-Q11",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q11",
+     "topic": "Chemistry",
+     "citation": "IFSTA Tech 3rd",
+     "question": "Which acid penetrates intact skin rapidly and depletes bone calcium, risking delayed lethal cardiac arrhythmia?",
+     "options": [
+      "Vinegar",
+      "Citric acid",
+      "Hydrofluoric acid (HF)",
+      "Carbonic acid"
+     ],
+     "answer_index": 2,
+     "rationale": "HF requires specialized calcium-gluconate medical care and strict PPE.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q12",
+    "sourceId": "HMT-Q12",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q12",
+     "topic": "Chemistry",
+     "citation": "IFSTA Tech 3rd",
+     "question": "What triggers a classic BLEVE during a tank fire?",
+     "options": [
+      "Snow on ground",
+      "Flame impingement on the upper vapor space weakening the shell faster than relief valves vent",
+      "Cold rainwater",
+      "Painted logo"
+     ],
+     "answer_index": 1,
+     "rationale": "Liquid keeps lower walls cool; flame on the dry vapor space overheats steel to failure.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q13",
+    "sourceId": "HMT-Q13",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q13",
+     "topic": "Chemistry",
+     "citation": "IFSTA Tech 3rd",
+     "question": "Which foam type is REQUIRED for polar-solvent fires such as ethanol or acetone?",
+     "options": [
+      "Plain water",
+      "Alcohol-Resistant (AR) foam",
+      "Standard non-AR protein foam only",
+      "Salt water"
+     ],
+     "answer_index": 1,
+     "rationale": "Polar solvents mix with water and dissolve conventional non-AR foam blankets.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q14",
+    "sourceId": "HMT-Q14",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q14",
+     "topic": "Chemistry",
+     "citation": "IFSTA Tech 3rd",
+     "question": "Which chemical functional group family contains benzene, toluene, and xylene?",
+     "options": [
+      "Alkanes",
+      "Aromatic hydrocarbons",
+      "Ketones",
+      "Peroxides"
+     ],
+     "answer_index": 1,
+     "rationale": "Aromatics contain benzene rings carrying heightened toxicity/carcinogenicity.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q15",
+    "sourceId": "HMT-Q15",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q15",
+     "topic": "Monitoring",
+     "citation": "NFPA 470 §11.2.2",
+     "question": "Which hazard should Technicians screen FIRST outside an unknown release perimeter?",
+     "options": [
+      "pH",
+      "Ionizing radiation",
+      "RAM speed",
+      "Colorimetric ammonia tube"
+     ],
+     "answer_index": 1,
+     "rationale": "Detect invisible radiation fields early before approaching closer.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q16",
+    "sourceId": "HMT-Q16",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q16",
+     "topic": "Monitoring",
+     "citation": "NFPA 470 §11.2.2",
+     "question": "Which ionizing radiation type is stopped by a sheet of paper or intact skin, yet is deadly if inhaled/ingested?",
+     "options": [
+      "Gamma",
+      "Beta",
+      "Alpha",
+      "Neutron"
+     ],
+     "answer_index": 2,
+     "rationale": "Alpha particles have low penetration but high internal biological damage.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q17",
+    "sourceId": "HMT-Q17",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q17",
+     "topic": "Monitoring",
+     "citation": "NFPA 470 §11.2.2",
+     "question": "Which ionizing radiation type requires dense lead, concrete, or earth shielding?",
+     "options": [
+      "Alpha",
+      "Beta",
+      "Gamma",
+      "Visible light"
+     ],
+     "answer_index": 2,
+     "rationale": "High-energy gamma photons penetrate deeply through tissue and light clothing.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q18",
+    "sourceId": "HMT-Q18",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q18",
+     "topic": "Monitoring",
+     "citation": "NFPA 470 §11.2.2",
+     "question": "Under the Inverse Square Law, moving from 4 feet to 12 feet (3× distance) from a gamma source reduces dose rate to:",
+     "options": [
+      "1/2",
+      "1/3",
+      "1/9",
+      "1/16"
+     ],
+     "answer_index": 2,
+     "rationale": "1 / 3² = 1/9 of the original radiation dose rate.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q19",
+    "sourceId": "HMT-Q19",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q19",
+     "topic": "Monitoring",
+     "citation": "NFPA 470 §11.2.2",
+     "question": "Why must oxygen percentage be verified BEFORE trusting catalytic-bead LEL sensor readings?",
+     "options": [
+      "Saves battery",
+      "Low O₂ causes CGI sensors to under-read flammable concentrations dangerously",
+      "Stops wind",
+      "Checks humidity"
+     ],
+     "answer_index": 1,
+     "rationale": "Catalytic combustion needs oxygen to register true %LEL.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q20",
+    "sourceId": "HMT-Q20",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q20",
+     "topic": "Monitoring",
+     "citation": "NFPA 470 §11.2.2",
+     "question": "A Photoionization Detector (PID) equipped with a 10.6 eV UV lamp detects chemicals with ionization potential:",
+     "options": [
+      "Greater than 12 eV only",
+      "Less than or equal to 10.6 eV",
+      "Only radioactive metals",
+      "Only methane"
+     ],
+     "answer_index": 1,
+     "rationale": "Lamp photon energy must equal or exceed the vapor's ionization potential.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q21",
+    "sourceId": "HMT-Q21",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q21",
+     "topic": "Monitoring",
+     "citation": "NFPA 470 §11.2.2",
+     "question": "Which handheld analytical instrument identifies unknown solids/liquids non-destructively directly through glass or plastic?",
+     "options": [
+      "Compass",
+      "FTIR or Raman spectrometer",
+      "pH strip",
+      "Pitot gauge"
+     ],
+     "answer_index": 1,
+     "rationale": "Raman/FTIR laser/infrared spectroscopy reads molecular fingerprints non-invasively.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q22",
+    "sourceId": "HMT-Q22",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q22",
+     "topic": "Monitoring",
+     "citation": "IFSTA Tech 3rd",
+     "question": "What do colorimetric detector tubes (Draeger/Rae) require to return accurate ppm readings?",
+     "options": [
+      "Exact specified pump stroke count and undamaged tube",
+      "Shaking underwater",
+      "Boiling first",
+      "Direct sunlight"
+     ],
+     "answer_index": 0,
+     "rationale": "Wrong stroke count or expired tubes distort concentration estimates.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q23",
+    "sourceId": "HMT-Q23",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q23",
+     "topic": "Monitoring",
+     "citation": "IFSTA Tech 3rd",
+     "question": "What does KI starch paper quickly screen for on an unknown chemical sample?",
+     "options": [
+      "Flammability",
+      "Oxidizers",
+      "Radiation",
+      "Temperature"
+     ],
+     "answer_index": 1,
+     "rationale": "Potassium iodide (KI) starch paper darkens rapidly in the presence of strong oxidizers.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q24",
+    "sourceId": "HMT-Q24",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q24",
+     "topic": "Containers",
+     "citation": "NFPA 470 §11.2.3",
+     "question": "Which container damage type involves a smooth depression with ZERO metal removal?",
+     "options": [
+      "Gouge",
+      "Dent",
+      "Crack",
+      "Score"
+     ],
+     "answer_index": 1,
+     "rationale": "Smooth dents deform metal without gouging out wall thickness unless crossing a weld.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q25",
+    "sourceId": "HMT-Q25",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q25",
+     "topic": "Containers",
+     "citation": "NFPA 470 §11.2.3",
+     "question": "Which container damage condition carries the HIGHEST immediate catastrophic rupture risk?",
+     "options": [
+      "Light paint scuff",
+      "Deep sharp gouge or dent crossing a weld seam on a pressurized tank",
+      "Dust on wheels",
+      "Dirty stencil"
+     ],
+     "answer_index": 1,
+     "rationale": "Metal loss plus weld-zone stress concentrates force toward sudden tearing.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q26",
+    "sourceId": "HMT-Q26",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q26",
+     "topic": "Containers",
+     "citation": "IFSTA Tech 3rd",
+     "question": "What causes a 'wheel burn' on a derailed rail tank car?",
+     "options": [
+      "Chemical spill",
+      "Localized friction heating/gouging from derailed railcar wheels rubbing the tank shell",
+      "Lightning",
+      "Acid rain"
+     ],
+     "answer_index": 1,
+     "rationale": "Friction weakens steel temper right where mechanical stress peaks.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q27",
+    "sourceId": "HMT-Q27",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q27",
+     "topic": "Containers",
+     "citation": "IFSTA Tech 3rd",
+     "question": "What is the safest decision when a pressurized railcar displays a deep crack crossing a longitudinal weld?",
+     "options": [
+      "Tap gently with hammer",
+      "Abort close-in plugging and transition to remote protection/withdrawal",
+      "Climb on dome",
+      "Light flare beside it"
+     ],
+     "answer_index": 1,
+     "rationale": "Never commit entry crews against an actively compromised pressurized weld.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q28",
+    "sourceId": "HMT-Q28",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q28",
+     "topic": "PPE",
+     "citation": "NFPA 470 §11.4",
+     "question": "Which NFPA ensemble level corresponds to EPA Level A totally encapsulating vapor-tight protection?",
+     "options": [
+      "Class 1",
+      "Class 2",
+      "Class 3",
+      "Class 4"
+     ],
+     "answer_index": 0,
+     "rationale": "Class 1 provides maximum gas/vapor-tight skin and respiratory encapsulation.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q29",
+    "sourceId": "HMT-Q29",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q29",
+     "topic": "PPE",
+     "citation": "NFPA 470 §11.4",
+     "question": "Which test verifies a Class 1 (Level A) vapor-tight suit holds air pressure without leaks?",
+     "options": [
+      "Visual color check only",
+      "Pressure-decay / air-inflation leak test",
+      "Submerging in oil",
+      "Drop test"
+     ],
+     "answer_index": 1,
+     "rationale": "Pressure-decay testing confirms seam, zipper, and exhaust valve integrity.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q30",
+    "sourceId": "HMT-Q30",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q30",
+     "topic": "PPE",
+     "citation": "NFPA 470 §11.4",
+     "question": "What two metrics appear on ASTM chemical permeation breakthrough charts?",
+     "options": [
+      "Price & color",
+      "Breakthrough time and permeation rate",
+      "Height & weight",
+      "Wind & rain"
+     ],
+     "answer_index": 1,
+     "rationale": "Breakthrough time dictates maximum safe working contact window.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q31",
+    "sourceId": "HMT-Q31",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q31",
+     "topic": "PPE",
+     "citation": "NFPA 470 §11.4",
+     "question": "What MUST be positioned at the Warm Zone boundary before an Entry Team crosses into the Hot Zone?",
+     "options": [
+      "Media van",
+      "Equally protected Backup/RIT Team and charged technical decon",
+      "Tow truck",
+      "Empty bench"
+     ],
+     "answer_index": 1,
+     "rationale": "Never launch Hot Zone entry without backup rescue and decon operational.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q32",
+    "sourceId": "HMT-Q32",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q32",
+     "topic": "PPE",
+     "citation": "IFSTA Tech 3rd",
+     "question": "Which electrical rating must radios carried into a potentially flammable vapor atmosphere meet?",
+     "options": [
+      "Standard consumer toy radio",
+      "Intrinsically safe (Class I, Div. 1)",
+      "Bluetooth speaker",
+      "Water-resistant only"
+     ],
+     "answer_index": 1,
+     "rationale": "Non-intrinsically safe switches can ignite explosive atmospheres.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q33",
+    "sourceId": "HMT-Q33",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q33",
+     "topic": "Control",
+     "citation": "NFPA 470 §11.5",
+     "question": "Which hand-tool alloy reduces mechanical spark risk around flammable leaks?",
+     "options": [
+      "Carbon steel",
+      "Beryllium-copper or bronze non-sparking tools",
+      "Flint steel",
+      "Bare iron"
+     ],
+     "answer_index": 1,
+     "rationale": "Non-sparking alloys minimize frictional spark energy.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q34",
+    "sourceId": "HMT-Q34",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q34",
+     "topic": "Control",
+     "citation": "NFPA 470 §11.5",
+     "question": "What is the proper cable connection ORDER before transferring flammable liquid between two metal containers?",
+     "options": [
+      "Bond first, no ground",
+      "Ground to earth FIRST, then bond containers together",
+      "Pour first, ground later",
+      "Use rope instead"
+     ],
+     "answer_index": 1,
+     "rationale": "Grounding first drains charge safely before equalizing both vessels.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q35",
+    "sourceId": "HMT-Q35",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q35",
+     "topic": "Control",
+     "citation": "NFPA 470 §11.5",
+     "question": "Why use a submerged fill pipe during flammable liquid transfer?",
+     "options": [
+      "Faster spilling",
+      "Prevents static-generating free-fall splashing inside the vapor space",
+      "Looks cleaner",
+      "Cools floor"
+     ],
+     "answer_index": 1,
+     "rationale": "Splash filling builds dangerous electrostatic charge inside flammable vapor spaces.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q36",
+    "sourceId": "HMT-Q36",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q36",
+     "topic": "Control",
+     "citation": "NFPA 470 §11.5",
+     "question": "What oversized container is standard for overpacking a leaking 55-gallon drum?",
+     "options": [
+      "30-gallon trash bin",
+      "85-gallon or 95-gallon salvage drum",
+      "Cardboard box",
+      "Plastic bag"
+     ],
+     "answer_index": 1,
+     "rationale": "Salvage drums safely enclose damaged 55-gallon drums for compliant transport.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q37",
+    "sourceId": "HMT-Q37",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q37",
+     "topic": "Control",
+     "citation": "NFPA 470 §11.5",
+     "question": "Which Chlorine Institute Kit fits 100-lb and 150-lb chlorine cylinders?",
+     "options": [
+      "Kit A",
+      "Kit B",
+      "Kit C",
+      "Kit D"
+     ],
+     "answer_index": 0,
+     "rationale": "Kit A = 100/150-lb cylinders.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q38",
+    "sourceId": "HMT-Q38",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q38",
+     "topic": "Control",
+     "citation": "NFPA 470 §11.5",
+     "question": "Which Chlorine Institute Kit fits 1-ton chlorine containers?",
+     "options": [
+      "Kit A",
+      "Kit B",
+      "Kit C",
+      "Kit D"
+     ],
+     "answer_index": 1,
+     "rationale": "Kit B = 1-ton horizontal containers.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q39",
+    "sourceId": "HMT-Q39",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q39",
+     "topic": "Control",
+     "citation": "NFPA 470 §11.5",
+     "question": "Which Chlorine Institute Kit fits chlorine rail tank cars and cargo tanks?",
+     "options": [
+      "Kit A",
+      "Kit B",
+      "Kit C",
+      "Kit D"
+     ],
+     "answer_index": 2,
+     "rationale": "Kit C = bulk railcar and cargo tank pressure domes.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q40",
+    "sourceId": "HMT-Q40",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q40",
+     "topic": "Control",
+     "citation": "IFSTA Tech 3rd",
+     "question": "Which mild chemical safely neutralizes small acid spills when approved by the IAP?",
+     "options": [
+      "Strong sodium hydroxide pellets",
+      "Sodium bicarbonate (baking soda)",
+      "Gasoline",
+      "Concentrated bleach"
+     ],
+     "answer_index": 1,
+     "rationale": "Mild buffering minimizes violent heat and boiling splashes.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q41",
+    "sourceId": "HMT-Q41",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q41",
+     "topic": "Control",
+     "citation": "IFSTA Tech 3rd",
+     "question": "What dangerous reaction occurs if strong acid and strong base are dumped rapidly together?",
+     "options": [
+      "Turns cold immediately",
+      "Violent exothermic heat, boiling, splattering, and toxic fumes",
+      "Instant evaporation with no risk",
+      "Freezes solid"
+     ],
+     "answer_index": 1,
+     "rationale": "Rapid neutralization releases huge heat — never rush neutralization reactions.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q42",
+    "sourceId": "HMT-Q42",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q42",
+     "topic": "Control",
+     "citation": "IFSTA Tech 3rd",
+     "question": "Why is wooden plug swelling monitored carefully on some reactive leaks?",
+     "options": [
+      "Turns green",
+      "Wood can degrade or react with strong oxidizers/acids (use compatible rubber/neoprene where needed)",
+      "Expensive wood",
+      "Floats away"
+     ],
+     "answer_index": 1,
+     "rationale": "Always match plug/gasket elastomers to chemical compatibility charts.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q43",
+    "sourceId": "HMT-Q43",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q43",
+     "topic": "Control",
+     "citation": "IFSTA Tech 3rd",
+     "question": "What must occur with a backup team while Entry Team plugs a drum leak?",
+     "options": [
+      "Take lunch",
+      "Remain dressed in matching PPE with radio contact and decon ready",
+      "Wash engine",
+      "Leave scene"
+     ],
+     "answer_index": 1,
+     "rationale": "Immediate rescue capability is non-negotiable during Hot Zone work.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q44",
+    "sourceId": "HMT-Q44",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q44",
+     "topic": "Decon",
+     "citation": "NFPA 470 Ch. 11",
+     "question": "Why log exact chemical identity and contact duration on reusable Level A suit tags?",
+     "options": [
+      "Inventory color",
+      "To track cumulative permeation/degradation before exceeding safe service limits",
+      "Insurance billing only",
+      "Uniform size"
+     ],
+     "answer_index": 1,
+     "rationale": "Repeated chemical exposure degrades elastomer integrity over time.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q45",
+    "sourceId": "HMT-Q45",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q45",
+     "topic": "Decon",
+     "citation": "NFPA 470 Ch. 11",
+     "question": "How should contaminated disposable PPE be separated from reusable tools at decon?",
+     "options": [
+      "Pile together",
+      "Segregate into clearly labeled hazardous-waste drums vs. decon tool trays",
+      "Throw in station dumpster",
+      "Rinse in kitchen sink"
+     ],
+     "answer_index": 1,
+     "rationale": "Proper segregation prevents secondary exposure and meets waste regulations.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q46",
+    "sourceId": "HMT-Q46",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q46",
+     "topic": "Term",
+     "citation": "NFPA 470 Ch. 11",
+     "question": "Who typically takes legal custody of long-term site remediation after emergency stabilization?",
+     "options": [
+      "Random bystander",
+      "Responsible party's licensed environmental contractor / regulatory agency (EPA/state DEQ)",
+      "Local library",
+      "Media crew"
+     ],
+     "answer_index": 1,
+     "rationale": "Fire/HazMat stabilizes acute life/safety hazards; certified contractors remediate long term.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q47",
+    "sourceId": "HMT-Q47",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q47",
+     "topic": "Term",
+     "citation": "NFPA 470 Ch. 11",
+     "question": "What core occupational record MUST be preserved for every Technician who entered the Hot Zone?",
+     "options": [
+      "Shoe brand",
+      "Exact chemical, entry duration, PPE worn, suit damage, and post-entry vitals",
+      "Lunch order",
+      "Mileage"
+     ],
+     "answer_index": 1,
+     "rationale": "Supports long-term medical surveillance and legal compliance.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q48",
+    "sourceId": "HMT-Q48",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q48",
+     "topic": "Term",
+     "citation": "IFSTA Tech 3rd",
+     "question": "What is the purpose of a post-incident critique (After-Action Review)?",
+     "options": [
+      "Blame junior staff",
+      "Identify lessons learned to improve safety, SOPs, and training",
+      "Hide mistakes",
+      "Close radio channels"
+     ],
+     "answer_index": 1,
+     "rationale": "Constructive AARs strengthen future response readiness.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q49",
+    "sourceId": "HMT-Q49",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q49",
+     "topic": "Term",
+     "citation": "IFSTA Tech 3rd",
+     "question": "What backup communication method applies if a Level A radio fails inside the Hot Zone?",
+     "options": [
+      "Yell loudly through visor",
+      "Standard visual hand signals with Entry/Safety officer",
+      "Text message later",
+      "Ignore signal"
+     ],
+     "answer_index": 1,
+     "rationale": "Pre-briefed hand signals ensure immediate abort/assist communication.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "orig:HMT-Q50",
+    "sourceId": "HMT-Q50",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/quiz_bank_50.json",
+    "item": {
+     "id": "HMT-Q50",
+     "topic": "Safety",
+     "citation": "NFPA 470 Ch. 11",
+     "question": "Which authority MUST approve any Technician offensive Hot Zone entry plan before crossing the Hot Line?",
+     "options": [
+      "Driver alone",
+      "Incident Commander (IC) via written IAP with Safety Officer sign-off",
+      "Media reporter",
+      "Truck salesperson"
+     ],
+     "answer_index": 1,
+     "rationale": "Disciplined IAP approval prevents freelance entries and protects responder lives.",
+     "evidence_label": "PRIMARY-READ"
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-q-001",
+    "sourceId": "hazmat_technician-q-001",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "item_id": "hazmat_technician-q-001",
+     "domain_id": "hazmat_technician-dom-01",
+     "objective_id": "hmt-obj-1.1",
+     "stem": "Why does a catalytic-bead combustible gas (LEL) sensor fail to read accurately in an oxygen-deficient (<10–16% O2) space?",
+     "options": [
+      "Oxygen cools the sensor too much",
+      "The bead requires oxygen to catalytically burn the flammable gas and generate the resistance shift; without oxygen it reads falsely low",
+      "Low oxygen melts the wheatstone bridge",
+      "Catalytic sensors only read radiation"
+     ],
+     "correct_index": 1,
+     "rationale": "Catalytic-bead LEL detectors rely on combustion at the sensor; low oxygen suppresses combustion and masks explosive atmospheres.",
+     "difficulty": 4,
+     "bloom_level": "understand",
+     "edition_pin": "NFPA 470 (2022) Ch. 11 / IFSTA Tech 3rd Ed. / ERG 2024",
+     "citation_id": "hmt-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-q-002",
+    "sourceId": "hazmat_technician-q-002",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "item_id": "hazmat_technician-q-002",
+     "domain_id": "hazmat_technician-dom-02",
+     "objective_id": "hmt-obj-2.2",
+     "stem": "What is the purpose of applying a Correction Factor (CF) when reading a PID calibrated to isobutylene?",
+     "options": [
+      "Convert ppm to psi",
+      "Adjust the meter readout so it reflects the true concentration of a specific known target chemical relative to the isobutylene calibration gas",
+      "Measure wind speed",
+      "Increase battery voltage"
+     ],
+     "correct_index": 1,
+     "rationale": "Multiplying the displayed isobutylene-equivalent reading by the target chemical's CF gives true concentration.",
+     "difficulty": 3,
+     "bloom_level": "apply",
+     "edition_pin": "NFPA 470 (2022) Ch. 11 / IFSTA Tech 3rd Ed. / ERG 2024",
+     "citation_id": "hmt-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-q-003",
+    "sourceId": "hazmat_technician-q-003",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "item_id": "hazmat_technician-q-003",
+     "domain_id": "hazmat_technician-dom-03",
+     "objective_id": "hmt-obj-3.1",
+     "stem": "Which Chlorine Institute Emergency Kit fits a standard 150-pound vertical chlorine cylinder?",
+     "options": [
+      "Kit A",
+      "Kit B",
+      "Kit C",
+      "Kit M"
+     ],
+     "correct_index": 0,
+     "rationale": "Kit A is designed for 100-lb and 150-lb chlorine cylinders [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 470 (2022) Ch. 11 / IFSTA Tech 3rd Ed. / ERG 2024",
+     "citation_id": "hmt-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-q-004",
+    "sourceId": "hazmat_technician-q-004",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "item_id": "hazmat_technician-q-004",
+     "domain_id": "hazmat_technician-dom-04",
+     "objective_id": "hmt-obj-4.2",
+     "stem": "Which Chlorine Institute Emergency Kit fits a pressurized chlorine rail tank car dome valve leak?",
+     "options": [
+      "Kit A",
+      "Kit B",
+      "Kit C",
+      "Kit A plus tape"
+     ],
+     "correct_index": 2,
+     "rationale": "Kit C covers chlorine rail tank car and cargo tank dome valve assemblies [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 470 (2022) Ch. 11 / IFSTA Tech 3rd Ed. / ERG 2024",
+     "citation_id": "hmt-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-q-005",
+    "sourceId": "hazmat_technician-q-005",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "item_id": "hazmat_technician-q-005",
+     "domain_id": "hazmat_technician-dom-01",
+     "objective_id": "hmt-obj-1.1",
+     "stem": "Which DOT highway cargo tank is an insulated, double-walled cryogenic vessel operating at extremely cold temperatures (such as liquid nitrogen or LOX)?",
+     "options": [
+      "DOT-406",
+      "DOT-407",
+      "MC-331",
+      "MC-338"
+     ],
+     "correct_index": 3,
+     "rationale": "MC-338 cargo tanks are vacuum-insulated cryogenic vessels [UNVERIFIED].",
+     "difficulty": 3,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 470 (2022) Ch. 11 / IFSTA Tech 3rd Ed. / ERG 2024",
+     "citation_id": "hmt-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-q-006",
+    "sourceId": "hazmat_technician-q-006",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "item_id": "hazmat_technician-q-006",
+     "domain_id": "hazmat_technician-dom-02",
+     "objective_id": "hmt-obj-2.2",
+     "stem": "Which DOT highway cargo tank typically features external stiffening rings and carries corrosive acids/bases?",
+     "options": [
+      "DOT-406",
+      "DOT-412 / MC-312",
+      "MC-331",
+      "Dry bulk hopper"
+     ],
+     "correct_index": 1,
+     "rationale": "DOT-412 / MC-312 smaller-diameter tanks with heavy external circumferential stiffening rings carry high-density corrosives [UNVERIFIED].",
+     "difficulty": 3,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 470 (2022) Ch. 11 / IFSTA Tech 3rd Ed. / ERG 2024",
+     "citation_id": "hmt-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-q-007",
+    "sourceId": "hazmat_technician-q-007",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "item_id": "hazmat_technician-q-007",
+     "domain_id": "hazmat_technician-dom-03",
+     "objective_id": "hmt-obj-3.1",
+     "stem": "What is the primary danger of a 'rail burn' or 'wheel burn' on a derailed pressurized tank car shell?",
+     "options": [
+      "Cosmetic paint scratch only",
+      "Intense localized friction heat alters metal grain structure and reduces wall strength, raising rupture risk under internal pressure",
+      "Improves weld strength",
+      "Eliminates internal pressure"
+     ],
+     "correct_index": 1,
+     "rationale": "Thermal/mechanical weakening from rail/wheel burns creates fracture initiation zones on pressurized shells.",
+     "difficulty": 4,
+     "bloom_level": "understand",
+     "edition_pin": "NFPA 470 (2022) Ch. 11 / IFSTA Tech 3rd Ed. / ERG 2024",
+     "citation_id": "hmt-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-q-008",
+    "sourceId": "hazmat_technician-q-008",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "item_id": "hazmat_technician-q-008",
+     "domain_id": "hazmat_technician-dom-04",
+     "objective_id": "hmt-obj-4.2",
+     "stem": "What is the recommended pH paper field test technique when testing an unknown dry solid powder?",
+     "options": [
+      "Touch dry pH paper directly to dry powder without moisture",
+      "Moisten the pH paper first with distilled/clean water so hydrogen/hydroxide ions can dissociate and register pH",
+      "Dip the paper in gasoline",
+      "Heat the powder with a lighter"
+     ],
+     "correct_index": 1,
+     "rationale": "pH measures hydrogen ion activity in aqueous solution; dry pH strips will not react reliably with dry solids unless dampened.",
+     "difficulty": 3,
+     "bloom_level": "apply",
+     "edition_pin": "NFPA 470 (2022) Ch. 11 / IFSTA Tech 3rd Ed. / ERG 2024",
+     "citation_id": "hmt-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-q-009",
+    "sourceId": "hazmat_technician-q-009",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "item_id": "hazmat_technician-q-009",
+     "domain_id": "hazmat_technician-dom-01",
+     "objective_id": "hmt-obj-1.1",
+     "stem": "Which radiation type is stopped by a sheet of paper or outer dead skin layer externally, yet poses a severe internal biological hazard if inhaled or ingested?",
+     "options": [
+      "Alpha particles",
+      "Gamma rays",
+      "X-rays",
+      "Fast neutrons"
+     ],
+     "correct_index": 0,
+     "rationale": "Alpha particles have high ionizing power over very short range—easily shielded externally but dangerous if internalized.",
+     "difficulty": 3,
+     "bloom_level": "understand",
+     "edition_pin": "NFPA 470 (2022) Ch. 11 / IFSTA Tech 3rd Ed. / ERG 2024",
+     "citation_id": "hmt-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-q-010",
+    "sourceId": "hazmat_technician-q-010",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "item_id": "hazmat_technician-q-010",
+     "domain_id": "hazmat_technician-dom-02",
+     "objective_id": "hmt-obj-2.2",
+     "stem": "What are the three fundamental ALARA principles for minimizing external ionizing radiation exposure?",
+     "options": [
+      "Air, Light, and Acid",
+      "Time (minimize), Distance (maximize — inverse square law), and Shielding (appropriate dense barrier)",
+      "Temperature, Density, and Speed",
+      "Absorption, Adsorption, and Dilution"
+     ],
+     "correct_index": 1,
+     "rationale": "Time, Distance, and Shielding govern radiation dose reduction.",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 470 (2022) Ch. 11 / IFSTA Tech 3rd Ed. / ERG 2024",
+     "citation_id": "hmt-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-q-011",
+    "sourceId": "hazmat_technician-q-011",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "item_id": "hazmat_technician-q-011",
+     "domain_id": "hazmat_technician-dom-03",
+     "objective_id": "hmt-obj-3.1",
+     "stem": "When should a Level A vapor-protective suit undergo an inflation/pressure leak test?",
+     "options": [
+      "Never",
+      "During periodic maintenance/inspection schedules and after repair or suspected damage per manufacturer/NFPA guidelines",
+      "Only while the technician is inside the Hot Zone",
+      "Every 10 years"
+     ],
+     "correct_index": 1,
+     "rationale": "Pressure testing verifies seam, zipper, and exhaust valve integrity before relying on a vapor-tight suit.",
+     "difficulty": 3,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 470 (2022) Ch. 11 / IFSTA Tech 3rd Ed. / ERG 2024",
+     "citation_id": "hmt-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-q-012",
+    "sourceId": "hazmat_technician-q-012",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "item_id": "hazmat_technician-q-012",
+     "domain_id": "hazmat_technician-dom-04",
+     "objective_id": "hmt-obj-4.2",
+     "stem": "Why are non-sparking tools (brass, bronze, or beryllium-copper) mandatory during offensive containment of Class 2.1 or Class 3 flammable releases?",
+     "options": [
+      "They are lighter to carry",
+      "Standard steel tools can strike sparks capable of igniting flammable vapors in the LEL–UEL range",
+      "They resist strong acids better than glass",
+      "They are required for radio reception"
+     ],
+     "correct_index": 1,
+     "rationale": "Preventing mechanical ignition sparks is critical inside flammable atmospheres.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "NFPA 470 (2022) Ch. 11 / IFSTA Tech 3rd Ed. / ERG 2024",
+     "citation_id": "hmt-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-q-013",
+    "sourceId": "hazmat_technician-q-013",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "item_id": "hazmat_technician-q-013",
+     "domain_id": "hazmat_technician-dom-01",
+     "objective_id": "hmt-obj-1.1",
+     "stem": "What does the 'IDLH' atmospheric concentration threshold signify?",
+     "options": [
+      "Safe 8-hour workplace limit",
+      "Immediately Dangerous to Life or Health — atmospheric level posing immediate threat to life, irreversible health effects, or impaired escape ability",
+      "Lower Explosive Limit",
+      "Normal ambient air"
+     ],
+     "correct_index": 1,
+     "rationale": "IDLH environments require maximum respiratory protection (positive-pressure SCBA).",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 470 (2022) Ch. 11 / IFSTA Tech 3rd Ed. / ERG 2024",
+     "citation_id": "hmt-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-q-014",
+    "sourceId": "hazmat_technician-q-014",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "item_id": "hazmat_technician-q-014",
+     "domain_id": "hazmat_technician-dom-02",
+     "objective_id": "hmt-obj-2.2",
+     "stem": "What is the operational role of the 'overpack' (salvage) drum in Technician containment?",
+     "options": [
+      "Burning leaking product",
+      "Enclosing a leaking or damaged smaller drum (e.g., 55-gal inside an 85-gal salvage drum) to stop further release safely",
+      "Increasing drum pressure",
+      "Storing clean decon water"
+     ],
+     "correct_index": 1,
+     "rationale": "Salvage overpack drums safely encapsulate leaking 55-gallon drums for secure handling and disposal.",
+     "difficulty": 2,
+     "bloom_level": "understand",
+     "edition_pin": "NFPA 470 (2022) Ch. 11 / IFSTA Tech 3rd Ed. / ERG 2024",
+     "citation_id": "hmt-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-q-015",
+    "sourceId": "hazmat_technician-q-015",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "item_id": "hazmat_technician-q-015",
+     "domain_id": "hazmat_technician-dom-03",
+     "objective_id": "hmt-obj-3.1",
+     "stem": "During air monitoring of an unknown vapor inside a building, why must the Technician sample at multiple vertical heights (floor, waist, ceiling)?",
+     "options": [
+      "To calibrate the screen brightness",
+      "Different gases stratify by vapor density—heavy gases pool near the floor while light gases rise to the ceiling",
+      "Meters only work upside down",
+      "To check room temperature"
+     ],
+     "correct_index": 1,
+     "rationale": "Multi-level sampling prevents missing heavy floor-hugging vapors or buoyant ceiling gases.",
+     "difficulty": 3,
+     "bloom_level": "apply",
+     "edition_pin": "NFPA 470 (2022) Ch. 11 / IFSTA Tech 3rd Ed. / ERG 2024",
+     "citation_id": "hmt-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-q-016",
+    "sourceId": "hazmat_technician-q-016",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "item_id": "hazmat_technician-q-016",
+     "domain_id": "hazmat_technician-dom-04",
+     "objective_id": "hmt-obj-4.2",
+     "stem": "Which pre-entry medical monitoring finding should disqualify a Technician from donning Level A PPE until cleared?",
+     "options": [
+      "Normal baseline pulse and hydration",
+      "Markedly elevated resting blood pressure, fever/illness, tachycardia, or dehydration",
+      "Recent completion of equipment check",
+      "Wearing cotton undergarments"
+     ],
+     "correct_index": 1,
+     "rationale": "Level A encapsulation induces severe heat stress and cardiovascular load; abnormal baseline vitals require medical hold.",
+     "difficulty": 3,
+     "bloom_level": "apply",
+     "edition_pin": "NFPA 470 (2022) Ch. 11 / IFSTA Tech 3rd Ed. / ERG 2024",
+     "citation_id": "hmt-cit-04",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-q-017",
+    "sourceId": "hazmat_technician-q-017",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "item_id": "hazmat_technician-q-017",
+     "domain_id": "hazmat_technician-dom-01",
+     "objective_id": "hmt-obj-1.1",
+     "stem": "Why can silicone vapors, lead compounds, or high concentrations of H2S poison a catalytic-bead LEL sensor?",
+     "options": [
+      "They clean the platinum coil",
+      "They coat or permanently degrade the catalyst surface, causing dead/under-reading LEL responses",
+      "They double the battery life",
+      "They turn the display blue"
+     ],
+     "correct_index": 1,
+     "rationale": "Sensor poisons permanently reduce sensitivity; bump-test before every deployment.",
+     "difficulty": 4,
+     "bloom_level": "understand",
+     "edition_pin": "NFPA 470 (2022) Ch. 11 / IFSTA Tech 3rd Ed. / ERG 2024",
+     "citation_id": "hmt-cit-01",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-q-018",
+    "sourceId": "hazmat_technician-q-018",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "item_id": "hazmat_technician-q-018",
+     "domain_id": "hazmat_technician-dom-02",
+     "objective_id": "hmt-obj-2.2",
+     "stem": "In a hazardous materials Incident Command structure, which Technician-level officer verifies suit compatibility, decon readiness, entry times, and medical monitoring?",
+     "options": [
+      "Public Information Officer",
+      "Hazardous Materials Safety Officer (HMSO)",
+      "Logistics Food Unit Leader",
+      "Staging Area Driver"
+     ],
+     "correct_index": 1,
+     "rationale": "The HazMat Safety Officer oversees entry risk assessment, PPE verification, air/time tracking, and backup readiness.",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 470 (2022) Ch. 11 / IFSTA Tech 3rd Ed. / ERG 2024",
+     "citation_id": "hmt-cit-02",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-q-019",
+    "sourceId": "hazmat_technician-q-019",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "item_id": "hazmat_technician-q-019",
+     "domain_id": "hazmat_technician-dom-03",
+     "objective_id": "hmt-obj-3.1",
+     "stem": "What is the upper limit of a chemical's flammable range (UEL) hazard during emergency mitigation?",
+     "options": [
+      "An atmosphere above the UEL is completely safe forever",
+      "An atmosphere above the UEL ('too rich') will immediately enter the explosive flammable range as soon as fresh air/ventilation dilutes it",
+      "UEL vapors cannot displace oxygen",
+      "UEL liquids cannot burn"
+     ],
+     "correct_index": 1,
+     "rationale": "Too-rich atmospheres are extremely dangerous because any air dilution pulls them straight into the explosive zone.",
+     "difficulty": 4,
+     "bloom_level": "analyze",
+     "edition_pin": "NFPA 470 (2022) Ch. 11 / IFSTA Tech 3rd Ed. / ERG 2024",
+     "citation_id": "hmt-cit-03",
+     "quarantined": false
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-q-020",
+    "sourceId": "hazmat_technician-q-020",
+    "kind": "question",
+    "bucket": "questions",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "item_id": "hazmat_technician-q-020",
+     "domain_id": "hazmat_technician-dom-04",
+     "objective_id": "hmt-obj-4.2",
+     "stem": "Which NFPA 470 (2022) chapter defines Hazardous Materials Technician competencies?",
+     "options": [
+      "Chapter 5",
+      "Chapter 7",
+      "Chapter 9",
+      "Chapter 11"
+     ],
+     "correct_index": 3,
+     "rationale": "NFPA 470 (2022) Chapter 11 establishes Technician competencies, strictly distinct from Ch. 5 Awareness and Ch. 7/9 Operations [UNVERIFIED].",
+     "difficulty": 2,
+     "bloom_level": "remember",
+     "edition_pin": "NFPA 470 (2022) Ch. 11 / IFSTA Tech 3rd Ed. / ERG 2024",
+     "citation_id": "hmt-cit-04",
+     "quarantined": false
+    }
+   }
+  ],
+  "checks": [
+   {
+    "registryId": "orig:HMT-CHK-01",
+    "sourceId": "HMT-CHK-01",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/interactive_checks.json",
+    "item": {
+     "id": "HMT-CHK-01",
+     "title": "Chlorine Institute Kit Selection",
+     "citation": "NFPA 470 Ch. 11",
+     "prompt": "A horizontal 1-ton chlorine container develops a leaking angle valve on Side B. Which Chlorine Institute Emergency Kit applies?",
+     "options": [
+      "Kit A",
+      "Kit B",
+      "Kit C",
+      "Kit D"
+     ],
+     "correct_index": 1,
+     "feedback": "Kit A = 100/150-lb cylinders; Kit B = 1-ton containers; Kit C = rail tank cars & cargo tanks."
+    }
+   },
+   {
+    "registryId": "orig:HMT-CHK-02",
+    "sourceId": "HMT-CHK-02",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/interactive_checks.json",
+    "item": {
+     "id": "HMT-CHK-02",
+     "title": "Inverse Square Law (Gamma)",
+     "citation": "NFPA 470 Ch. 11",
+     "prompt": "A survey meter reads 400 mR/hr at 5 feet from a gamma source. What will it read if you step back to 10 feet?",
+     "options": [
+      "200 mR/hr",
+      "100 mR/hr",
+      "50 mR/hr",
+      "400 mR/hr"
+     ],
+     "correct_index": 1,
+     "feedback": "Doubling distance drops intensity to 1/4: 400 ÷ 4 = 100 mR/hr."
+    }
+   },
+   {
+    "registryId": "orig:HMT-CHK-03",
+    "sourceId": "HMT-CHK-03",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/interactive_checks.json",
+    "item": {
+     "id": "HMT-CHK-03",
+     "title": "Oxygen & CGI/LEL Dependency",
+     "citation": "NFPA 470 §11.2.2",
+     "prompt": "Inside an inerted storage tank reading 8% oxygen, your catalytic-bead LEL meter shows 0% LEL. What should you conclude?",
+     "options": [
+      "Tank is 100% vapor-free",
+      "Reading is UNRELIABLE — catalytic bead sensors require adequate oxygen to burn gas accurately",
+      "Enter immediately without SCBA",
+      "Safe to weld"
+     ],
+     "correct_index": 1,
+     "feedback": "Always verify ambient O₂ (19.5%–23.5%) before trusting catalytic bead LEL meters."
+    }
+   },
+   {
+    "registryId": "orig:HMT-CHK-04",
+    "sourceId": "HMT-CHK-04",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/interactive_checks.json",
+    "item": {
+     "id": "HMT-CHK-04",
+     "title": "Bonding vs. Grounding",
+     "citation": "NFPA 470 §11.5",
+     "prompt": "During flammable liquid transfer between two drums, which action equalizes electrical potential BETWEEN the two containers?",
+     "options": [
+      "Painting both lids",
+      "Bonding cable connected directly between both metal containers",
+      "Spraying dry sand",
+      "Opening the plastic cap"
+     ],
+     "correct_index": 1,
+     "feedback": "Bonding equalizes potential between containers; grounding connects to earth to drain charge away."
+    }
+   },
+   {
+    "registryId": "orig:HMT-CHK-05",
+    "sourceId": "HMT-CHK-05",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/interactive_checks.json",
+    "item": {
+     "id": "HMT-CHK-05",
+     "title": "LD₅₀ Toxicity Interpretation",
+     "citation": "NFPA 470 §11.2",
+     "prompt": "Chemical X has an LD₅₀ of 2 mg/kg while Chemical Y has an LD₅₀ of 500 mg/kg. Which chemical is MORE toxic?",
+     "options": [
+      "Chemical X (2 mg/kg)",
+      "Chemical Y (500 mg/kg)",
+      "Both equal",
+      "Cannot compare"
+     ],
+     "correct_index": 0,
+     "feedback": "Lower LD₅₀/LC₅₀ values mean far less dose is required to kill 50% of the population — higher acute toxicity."
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-kc-01",
+    "sourceId": "hazmat_technician-kc-01",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "check_id": "hazmat_technician-kc-01",
+     "lesson_id": "hazmat_technician-les-01",
+     "domain_id": "hazmat_technician-dom-01",
+     "format": "single_select",
+     "prompt": "A 10.6 eV PID lamp is used to sample a gas whose Ionization Potential (IP) is 12.1 eV (such as methane). What will the PID display?",
+     "options": [
+      "Exact concentration in ppm",
+      "Zero / no response because the lamp energy is lower than the gas's ionization potential",
+      "Automatic explosion alarm",
+      "pH reading"
+     ],
+     "correct_index": 1,
+     "rationale": "A PID can only ionize and detect compounds whose IP is LESS than the lamp's eV rating.",
+     "difficulty": 3,
+     "citation_id": "hmt-cit-01"
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-kc-02",
+    "sourceId": "hazmat_technician-kc-02",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "check_id": "hazmat_technician-kc-02",
+     "lesson_id": "hazmat_technician-les-01",
+     "domain_id": "hazmat_technician-dom-02",
+     "format": "applied_field",
+     "prompt": "Which Chlorine Institute Emergency Kit is engineered specifically for a leaking 1-ton horizontal chlorine container?",
+     "options": [
+      "Kit A",
+      "Kit B",
+      "Kit C",
+      "Kit D"
+     ],
+     "correct_index": 1,
+     "rationale": "Chlorine Kit A = 100/150-lb cylinders; Kit B = 1-ton containers; Kit C = rail tank cars and highway cargo tanks [UNVERIFIED].",
+     "difficulty": 2,
+     "citation_id": "hmt-cit-02"
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-kc-03",
+    "sourceId": "hazmat_technician-kc-03",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "check_id": "hazmat_technician-kc-03",
+     "lesson_id": "hazmat_technician-les-01",
+     "domain_id": "hazmat_technician-dom-03",
+     "format": "side_orientation",
+     "prompt": "During an offensive Hot Zone reconnaissance on Side C (Back) of a chemical tank farm, the entry team's 4-gas meter reads O2 = 11.2% and catalytic-bead LEL = 4%. What is the critical technician interpretation?",
+     "options": [
+      "The atmosphere is definitely below the explosive range",
+      "The oxygen-deficient atmosphere compromises catalytic-bead LEL accuracy; explosive vapors may still be dangerously high",
+      "The battery is full",
+      "SCBA can be removed"
+     ],
+     "correct_index": 1,
+     "rationale": "Catalytic-bead LEL sensors need sufficient oxygen to oxidize vapors; low O2 invalidates low LEL readings.",
+     "difficulty": 4,
+     "citation_id": "hmt-cit-03"
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-kc-04",
+    "sourceId": "hazmat_technician-kc-04",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "check_id": "hazmat_technician-kc-04",
+     "lesson_id": "hazmat_technician-les-01",
+     "domain_id": "hazmat_technician-dom-04",
+     "format": "sequence_priority",
+     "prompt": "During flammable liquid transfer from a damaged drum into a salvage tank, what does 'bonding' accomplish?",
+     "options": [
+      "Secures the drum to the truck bumper",
+      "Electrically connects the two conductive containers to equalize static electrical potential and prevent an ignition spark across the gap",
+      "Seals the bunghole airtight",
+      "Neutralizes acids"
+     ],
+     "correct_index": 1,
+     "rationale": "Bonding eliminates static potential difference between transferring and receiving containers; grounding connects to earth.",
+     "difficulty": 3,
+     "citation_id": "hmt-cit-04"
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-kc-05",
+    "sourceId": "hazmat_technician-kc-05",
+    "kind": "check",
+    "bucket": "checks",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "check_id": "hazmat_technician-kc-05",
+     "lesson_id": "hazmat_technician-les-01",
+     "domain_id": "hazmat_technician-dom-01",
+     "format": "boundary_check",
+     "prompt": "Before committing a 2-person Level A Technician entry team into the Hot Zone, what MUST be staged and ready?",
+     "options": [
+      "Only a handheld radio",
+      "A fully suited Level A backup team, active technical decon corridor, and completed pre-entry medical monitoring baselines",
+      "A single awareness observer",
+      "Unprotected EMS crew inside the Hot Zone"
+     ],
+     "correct_index": 1,
+     "rationale": "NFPA 470 Ch. 11 and OSHA HAZWOPER require pre-entry medical baselines, staged technical decon, and an equally protected backup entry team.",
+     "difficulty": 3,
+     "citation_id": "hmt-cit-01"
+    }
+   }
+  ],
+  "flashcards": [
+   {
+    "registryId": "orig:HMT-FC01",
+    "sourceId": "HMT-FC01",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC01",
+     "ref": "NFPA 470",
+     "front": "HazMat Technician chapter",
+     "back": "Chapter 11."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC02",
+    "sourceId": "HMT-FC02",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC02",
+     "ref": "Toxicology",
+     "front": "TLV-TWA meaning",
+     "back": "8-hour/day, 40-hour/week safe average (ACGIH)."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC03",
+    "sourceId": "HMT-FC03",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC03",
+     "ref": "Toxicology",
+     "front": "TLV-STEL meaning",
+     "back": "15-minute short-term max (4×/day, >=60 min apart)."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC04",
+    "sourceId": "HMT-FC04",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC04",
+     "ref": "Toxicology",
+     "front": "TLV-C (Ceiling) meaning",
+     "back": "Never exceed even instantaneously."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC05",
+    "sourceId": "HMT-FC05",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC05",
+     "ref": "Toxicology",
+     "front": "PEL regulator",
+     "back": "OSHA legally enforceable exposure limit."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC06",
+    "sourceId": "HMT-FC06",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC06",
+     "ref": "Toxicology",
+     "front": "IDLH respirator requirement",
+     "back": "Positive-pressure SCBA or SAR with escape bottle."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC07",
+    "sourceId": "HMT-FC07",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC07",
+     "ref": "Toxicology",
+     "front": "LD₅₀ / LC₅₀ scale rule",
+     "back": "LOWER number = MORE toxic."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC08",
+    "sourceId": "HMT-FC08",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC08",
+     "ref": "Chemistry",
+     "front": "Propane (LPG) liquid-to-gas expansion ratio",
+     "back": "~270:1."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC09",
+    "sourceId": "HMT-FC09",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC09",
+     "ref": "Chemistry",
+     "front": "Chlorine expansion ratio",
+     "back": "~460:1."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC10",
+    "sourceId": "HMT-FC10",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC10",
+     "ref": "Chemistry",
+     "front": "Liquid oxygen (LOX) expansion ratio",
+     "back": "~860:1."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC11",
+    "sourceId": "HMT-FC11",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC11",
+     "ref": "Chemistry",
+     "front": "Critical temperature",
+     "back": "Above this temp, gas cannot be liquefied by pressure alone."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC12",
+    "sourceId": "HMT-FC12",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC12",
+     "ref": "Chemistry",
+     "front": "ERG Guide suffix 'P'",
+     "back": "Polymerization hazard (violent exothermic runaway)."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC13",
+    "sourceId": "HMT-FC13",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC13",
+     "ref": "Chemistry",
+     "front": "BLEVE primary trigger",
+     "back": "Flame impingement on tank vapor space weakening steel shell."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC14",
+    "sourceId": "HMT-FC14",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC14",
+     "ref": "Chemistry",
+     "front": "Foam required for polar solvents (ethanol/acetone)",
+     "back": "Alcohol-Resistant (AR) foam."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC15",
+    "sourceId": "HMT-FC15",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC15",
+     "ref": "Chemistry",
+     "front": "Aged diethyl ether crystal hazard",
+     "back": "Shock-sensitive explosive organic peroxides."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC16",
+    "sourceId": "HMT-FC16",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC16",
+     "ref": "Chemistry",
+     "front": "Hydrofluoric acid (HF) unique danger",
+     "back": "Penetrates skin & depletes bone calcium (delayed lethal arrhythmia)."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC17",
+    "sourceId": "HMT-FC17",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC17",
+     "ref": "Radiation",
+     "front": "Alpha shielding",
+     "back": "Paper / intact skin (deadly if inhaled/ingested)."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC18",
+    "sourceId": "HMT-FC18",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC18",
+     "ref": "Radiation",
+     "front": "Beta shielding",
+     "back": "Plastic / aluminum / turnout gear."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC19",
+    "sourceId": "HMT-FC19",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC19",
+     "ref": "Radiation",
+     "front": "Gamma shielding",
+     "back": "Dense lead, concrete, or earth."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC20",
+    "sourceId": "HMT-FC20",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC20",
+     "ref": "Radiation",
+     "front": "Inverse Square Law",
+     "back": "Double distance = 1/4 dose rate; triple distance = 1/9."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC21",
+    "sourceId": "HMT-FC21",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC21",
+     "ref": "Monitoring",
+     "front": "Mandatory first gas check before trusting CGI/LEL",
+     "back": "Oxygen (O₂ must be 19.5%–23.5%)."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC22",
+    "sourceId": "HMT-FC22",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC22",
+     "ref": "Monitoring",
+     "front": "PID 10.6 eV lamp detection rule",
+     "back": "Detects vapors with Ionization Potential <= 10.6 eV."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC23",
+    "sourceId": "HMT-FC23",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC23",
+     "ref": "Monitoring",
+     "front": "Non-destructive solid/liquid ID tech",
+     "back": "Raman & FTIR handheld spectrometers."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC24",
+    "sourceId": "HMT-FC24",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC24",
+     "ref": "Monitoring",
+     "front": "KI starch paper test",
+     "back": "Screens for strong oxidizers."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC25",
+    "sourceId": "HMT-FC25",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC25",
+     "ref": "Containers",
+     "front": "Smooth depression with zero metal loss",
+     "back": "Dent."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC26",
+    "sourceId": "HMT-FC26",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC26",
+     "ref": "Containers",
+     "front": "Linear scratch removing minimal metal",
+     "back": "Score."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC27",
+    "sourceId": "HMT-FC27",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC27",
+     "ref": "Containers",
+     "front": "Deep wide groove removing wall thickness",
+     "back": "Gouge (high rupture risk)."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC28",
+    "sourceId": "HMT-FC28",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC28",
+     "ref": "Containers",
+     "front": "Railcar wheel burn",
+     "back": "Friction heating/gouge altering steel temper."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC29",
+    "sourceId": "HMT-FC29",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC29",
+     "ref": "Containers",
+     "front": "Weld-seam damage rule",
+     "back": "Any gouge/crack crossing a weld sharply spikes rupture risk."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC30",
+    "sourceId": "HMT-FC30",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC30",
+     "ref": "PPE",
+     "front": "Class 1 / EPA Level A",
+     "back": "Totally encapsulating vapor-tight suit + internal SCBA/SAR."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC31",
+    "sourceId": "HMT-FC31",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC31",
+     "ref": "PPE",
+     "front": "Class 2 / EPA Level B",
+     "back": "Liquid splash-protective suit + SCBA."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC32",
+    "sourceId": "HMT-FC32",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC32",
+     "ref": "PPE",
+     "front": "Level A integrity check",
+     "back": "Pressure-decay / air-inflation leak test."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC33",
+    "sourceId": "HMT-FC33",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC33",
+     "ref": "PPE",
+     "front": "ASTM permeation chart metrics",
+     "back": "Breakthrough time & permeation rate."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC34",
+    "sourceId": "HMT-FC34",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC34",
+     "ref": "PPE",
+     "front": "Radio safety rating in flammable zones",
+     "back": "Intrinsically safe (Class I, Div. 1)."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC35",
+    "sourceId": "HMT-FC35",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC35",
+     "ref": "PPE",
+     "front": "Backup team readiness rule",
+     "back": "Matching-or-higher PPE, dressed, radioed, decon charged."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC36",
+    "sourceId": "HMT-FC36",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC36",
+     "ref": "Control",
+     "front": "Non-sparking tool alloy",
+     "back": "Beryllium-copper or bronze."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC37",
+    "sourceId": "HMT-FC37",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC37",
+     "ref": "Control",
+     "front": "Bonding definition",
+     "back": "Equalizes electrical potential BETWEEN two containers."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC38",
+    "sourceId": "HMT-FC38",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC38",
+     "ref": "Control",
+     "front": "Grounding definition",
+     "back": "Connects container to EARTH to drain static charge."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC39",
+    "sourceId": "HMT-FC39",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC39",
+     "ref": "Control",
+     "front": "Flammable transfer connection order",
+     "back": "Ground FIRST, then bond containers."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC40",
+    "sourceId": "HMT-FC40",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC40",
+     "ref": "Control",
+     "front": "Submerged fill pipe purpose",
+     "back": "Prevents static-generating splash filling."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC41",
+    "sourceId": "HMT-FC41",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC41",
+     "ref": "Control",
+     "front": "Overpacking salvage drum size for 55-gal drum",
+     "back": "85-gallon or 95-gallon salvage drum."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC42",
+    "sourceId": "HMT-FC42",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC42",
+     "ref": "Control",
+     "front": "Chlorine Institute Kit A",
+     "back": "100-lb and 150-lb chlorine cylinders."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC43",
+    "sourceId": "HMT-FC43",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC43",
+     "ref": "Control",
+     "front": "Chlorine Institute Kit B",
+     "back": "1-ton chlorine containers."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC44",
+    "sourceId": "HMT-FC44",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC44",
+     "ref": "Control",
+     "front": "Chlorine Institute Kit C",
+     "back": "Chlorine rail tank cars & cargo tanks."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC45",
+    "sourceId": "HMT-FC45",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC45",
+     "ref": "Control",
+     "front": "Mild acid neutralizer",
+     "back": "Sodium bicarbonate (baking soda)."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC46",
+    "sourceId": "HMT-FC46",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC46",
+     "ref": "Control",
+     "front": "Rapid acid + base mixing hazard",
+     "back": "Violent exothermic heat, boiling, toxic gas evolution."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC47",
+    "sourceId": "HMT-FC47",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC47",
+     "ref": "Decon",
+     "front": "Why log chemical contact on reusable Level A suits",
+     "back": "Track cumulative permeation/degradation limits."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC48",
+    "sourceId": "HMT-FC48",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC48",
+     "ref": "Term",
+     "front": "Long-term site remediation handoff",
+     "back": "Responsible party's contractor / EPA / state DEQ."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC49",
+    "sourceId": "HMT-FC49",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC49",
+     "ref": "Term",
+     "front": "Core Technician exposure log items",
+     "back": "Chemical, duration, PPE worn, integrity, post-entry vitals."
+    }
+   },
+   {
+    "registryId": "orig:HMT-FC50",
+    "sourceId": "HMT-FC50",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/flashcards_50.json",
+    "item": {
+     "id": "HMT-FC50",
+     "ref": "Side A–D",
+     "front": "Orientation rule",
+     "back": "Side A = Front, Side B = Left, Side C = Back, Side D = Right."
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-fc-001",
+    "sourceId": "hazmat_technician-fc-001",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "card_id": "hazmat_technician-fc-001",
+     "domain_id": "hazmat_technician-dom-01",
+     "front": "Catalytic-Bead LEL Oxygen Rule",
+     "back": "Requires ≥10–16% O2 to read accurately; oxygen-deficient spaces cause falsely LOW LEL readings.",
+     "field_cue": "Always check O2 channel FIRST.",
+     "difficulty": 3,
+     "citation_id": "hmt-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-fc-002",
+    "sourceId": "hazmat_technician-fc-002",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "card_id": "hazmat_technician-fc-002",
+     "domain_id": "hazmat_technician-dom-02",
+     "front": "PID Ionization Potential Rule",
+     "back": "PID detects a gas ONLY when Gas IP < Lamp eV (typically 10.6 eV); multiply readout by Correction Factor (CF).",
+     "field_cue": "Methane (IP ~12.6 eV) reads 0 on a 10.6 eV PID.",
+     "difficulty": 3,
+     "citation_id": "hmt-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-fc-003",
+    "sourceId": "hazmat_technician-fc-003",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "card_id": "hazmat_technician-fc-003",
+     "domain_id": "hazmat_technician-dom-03",
+     "front": "Chlorine Kits A, B, C",
+     "back": "Kit A = 100/150-lb cylinder; Kit B = 1-ton container; Kit C = rail tank car / cargo tank [UNVERIFIED].",
+     "field_cue": "Confirm exact container type before entry.",
+     "difficulty": 2,
+     "citation_id": "hmt-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-fc-004",
+    "sourceId": "hazmat_technician-fc-004",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "card_id": "hazmat_technician-fc-004",
+     "domain_id": "hazmat_technician-dom-04",
+     "front": "DOT-412 vs. MC-338",
+     "back": "DOT-412 = external-ring corrosive tanker; MC-338 = vacuum-insulated cryogenic tanker [UNVERIFIED].",
+     "field_cue": "Also know DOT-406 (oval fuel) and MC-331 (rounded pressure).",
+     "difficulty": 3,
+     "citation_id": "hmt-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-fc-005",
+    "sourceId": "hazmat_technician-fc-005",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "card_id": "hazmat_technician-fc-005",
+     "domain_id": "hazmat_technician-dom-01",
+     "front": "Score vs. Gouge vs. Rail Burn",
+     "back": "Score = dragged metal thinning; Gouge = removed metal with sharp notch; Rail burn = friction heat weakening metallurgy.",
+     "field_cue": "Assess stressed pressure shells remotely first.",
+     "difficulty": 3,
+     "citation_id": "hmt-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-fc-006",
+    "sourceId": "hazmat_technician-fc-006",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "card_id": "hazmat_technician-fc-006",
+     "domain_id": "hazmat_technician-dom-02",
+     "front": "Bonding vs. Grounding",
+     "back": "Bonding = equalize static between two containers; Grounding = dissipate static to earth.",
+     "field_cue": "Mandatory with non-sparking tools on flammable transfers.",
+     "difficulty": 2,
+     "citation_id": "hmt-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-fc-007",
+    "sourceId": "hazmat_technician-fc-007",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "card_id": "hazmat_technician-fc-007",
+     "domain_id": "hazmat_technician-dom-03",
+     "front": "Dry Solid pH Testing",
+     "back": "Dampen pH strip with clean/distilled water first so dry powders dissociate ions.",
+     "field_cue": "Dry paper on dry powder yields false neutrals.",
+     "difficulty": 2,
+     "citation_id": "hmt-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-fc-008",
+    "sourceId": "hazmat_technician-fc-008",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "card_id": "hazmat_technician-fc-008",
+     "domain_id": "hazmat_technician-dom-04",
+     "front": "ALARA Radiation Principles",
+     "back": "Time (minimize), Distance (maximize / inverse square law), Shielding (match radiation type).",
+     "field_cue": "Alpha = severe internal hazard if inhaled/ingested.",
+     "difficulty": 2,
+     "citation_id": "hmt-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-fc-009",
+    "sourceId": "hazmat_technician-fc-009",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "card_id": "hazmat_technician-fc-009",
+     "domain_id": "hazmat_technician-dom-01",
+     "front": "Level A Entry Prerequisites",
+     "back": "Suit compatibility verified, pressure-tested, pre-entry medical vitals cleared, technical decon active, Level A backup team staged.",
+     "field_cue": "No solo Hot Zone entries.",
+     "difficulty": 3,
+     "citation_id": "hmt-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-fc-010",
+    "sourceId": "hazmat_technician-fc-010",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "card_id": "hazmat_technician-fc-010",
+     "domain_id": "hazmat_technician-dom-02",
+     "front": "UEL 'Too Rich' Trap",
+     "back": "Atmosphere above UEL is NOT safe—adding ventilation air immediately brings it down into the explosive range.",
+     "field_cue": "Monitor continuously during ventilation.",
+     "difficulty": 3,
+     "citation_id": "hmt-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-fc-011",
+    "sourceId": "hazmat_technician-fc-011",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "card_id": "hazmat_technician-fc-011",
+     "domain_id": "hazmat_technician-dom-03",
+     "front": "Catalytic Sensor Poisons",
+     "back": "Silicone vapors, leaded compounds, and heavy H2S/halogens degrade catalytic LEL beads.",
+     "field_cue": "Always bump-test before deployment.",
+     "difficulty": 3,
+     "citation_id": "hmt-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.5,
+      "initial_difficulty": 6.8
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-fc-012",
+    "sourceId": "hazmat_technician-fc-012",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "card_id": "hazmat_technician-fc-012",
+     "domain_id": "hazmat_technician-dom-04",
+     "front": "Multi-Level Air Sampling",
+     "back": "Sample floor, waist, and ceiling due to vapor density stratification.",
+     "field_cue": "Heavy vapors hug floors; light vapors hug ceilings.",
+     "difficulty": 2,
+     "citation_id": "hmt-cit-04",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-fc-013",
+    "sourceId": "hazmat_technician-fc-013",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "card_id": "hazmat_technician-fc-013",
+     "domain_id": "hazmat_technician-dom-01",
+     "front": "Salvage Overpack Drum",
+     "back": "85-gallon drum designed to encapsulate a leaking 55-gallon drum safely.",
+     "field_cue": "Inspect compatibility of overpack liner.",
+     "difficulty": 2,
+     "citation_id": "hmt-cit-01",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-fc-014",
+    "sourceId": "hazmat_technician-fc-014",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "card_id": "hazmat_technician-fc-014",
+     "domain_id": "hazmat_technician-dom-02",
+     "front": "HazMat Safety Officer (HMSO)",
+     "back": "Verifies PPE compatibility, entry briefings, air/time limits, medical monitoring, and decon readiness.",
+     "field_cue": "Reports to Safety/IC within HazMat Branch.",
+     "difficulty": 2,
+     "citation_id": "hmt-cit-02",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-fc-015",
+    "sourceId": "hazmat_technician-fc-015",
+    "kind": "flashcard",
+    "bucket": "flashcards",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "card_id": "hazmat_technician-fc-015",
+     "domain_id": "hazmat_technician-dom-03",
+     "front": "NFPA 470 Chapter 11 Scope",
+     "back": "Technician level: offensive Hot Zone monitoring, sampling, and source containment (plug/patch/overpack/capping) [UNVERIFIED].",
+     "field_cue": "Strictly separate from Ch. 5 Awareness and Ch. 7/9 Ops.",
+     "difficulty": 2,
+     "citation_id": "hmt-cit-03",
+     "fsrs_seed": {
+      "initial_stability_days": 1.75,
+      "initial_difficulty": 5.7
+     }
+    }
+   }
+  ],
+  "scenarios": [
+   {
+    "registryId": "orig:HMT-SC01",
+    "sourceId": "HMT-SC01",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/scenarios_10.json",
+    "item": {
+     "id": "HMT-SC01",
+     "title": "1-Ton Chlorine Drum Valve Leak",
+     "side_context": "Side B water-treatment bay; yellow cloud escaping.",
+     "situation": "An angle valve leaks on a horizontal 1-ton chlorine container.",
+     "expected_actions": [
+      "Approve IAP with Safety Officer; stage backup team & tech decon.",
+      "Don pressure-tested Class 1 (Level A) vapor-tight suit + SCBA.",
+      "Deploy Chlorine Institute Kit B with non-sparking tools.",
+      "Complete multi-station decon, medical monitoring, and exposure logs."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:HMT-SC02",
+    "sourceId": "HMT-SC02",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/scenarios_10.json",
+    "item": {
+     "id": "HMT-SC02",
+     "title": "Unknown Drum in Warehouse — Stepwise ID",
+     "side_context": "Side C abandoned pallet rack; unlabeled bulging metal drum.",
+     "situation": "Clear fuming liquid pools beneath drum with no shipping papers.",
+     "expected_actions": [
+      "Screen radiation first outside perimeter.",
+      "Verify O₂ -> LEL -> PID/toxics before opening anything.",
+      "Apply Raman/FTIR through container where feasible plus pH/KI starch paper.",
+      "Maintain Hot/Warm/Cold boundaries pending lab/contractor confirmation."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:HMT-SC03",
+    "sourceId": "HMT-SC03",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/scenarios_10.json",
+    "item": {
+     "id": "HMT-SC03",
+     "title": "Derailed Railcar with Weld-Seam Gouge",
+     "side_context": "Side D curved rail embankment; sharp gouge across longitudinal weld.",
+     "situation": "Pressurized tank car displays deep metal loss crossing weld seam with hissing relief valve.",
+     "expected_actions": [
+      "Identify extreme catastrophic rupture probability.",
+      "ABORT close-in plugging immediately.",
+      "Expand isolation perimeter far back upwind; apply remote cooling only if safe.",
+      "Coordinate railroad specialist & engineering structural evaluation."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:HMT-SC04",
+    "sourceId": "HMT-SC04",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/scenarios_10.json",
+    "item": {
+     "id": "HMT-SC04",
+     "title": "Flammable Liquid Drum Transfer — Static Safety",
+     "side_context": "Side A loading apron; punctured 55-gal acetone drum.",
+     "situation": "Need to transfer product safely into sound stainless receiver.",
+     "expected_actions": [
+      "Monitor %LEL continuously; stage AR-foam backup line.",
+      "Ground receiving & source vessels to earth FIRST, then bond together.",
+      "Use submerged fill pipe and non-sparking tools.",
+      "Allow settling before disconnecting cables in reverse order."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:HMT-SC05",
+    "sourceId": "HMT-SC05",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/scenarios_10.json",
+    "item": {
+     "id": "HMT-SC05",
+     "title": "Aged Diethyl Ether Bottle in High School Lab",
+     "side_context": "Side B chemical cabinet; crusty white crystals on cap threads.",
+     "situation": "Custodian reports 15-year-old bottle untouched on top shelf.",
+     "expected_actions": [
+      "Recognize shock-sensitive organic peroxide explosion hazard.",
+      "Do NOT lift, shake, or twist cap.",
+      "Isolate wing, evacuate upwind, notify bomb squad/specialized disposal.",
+      "Document location cleanly without disturbing shelf."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:HMT-SC06",
+    "sourceId": "HMT-SC06",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/scenarios_10.json",
+    "item": {
+     "id": "HMT-SC06",
+     "title": "Gamma Source Dropped on Loading Dock",
+     "side_context": "Side A industrial radiography bay; survey meter climbing rapidly.",
+     "situation": "400 mR/hr measured at 5 ft from unshielded capsule.",
+     "expected_actions": [
+      "Apply Time, Distance, Shielding immediately (at 10 ft = 100 mR/hr).",
+      "Establish strict radiation perimeter using calibrated dosimeters.",
+      "Notify radiation safety officer / state radiological agency.",
+      "Rotate technicians strictly under dosimetry limits if recovery authorized."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:HMT-SC07",
+    "sourceId": "HMT-SC07",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/scenarios_10.json",
+    "item": {
+     "id": "HMT-SC07",
+     "title": "Hydrofluoric Acid (HF) Small Splash",
+     "side_context": "Side D etching room; small bottle dropped.",
+     "situation": "Technician identifies fuming HF via SDS; one worker reports thumb sting.",
+     "expected_actions": [
+      "Recognize severe systemic bone-calcium hazard.",
+      "Initiate immediate decon + calcium-gluconate hospital alert.",
+      "Enter only with HF-compatible Class 1/2 PPE checked on permeation table.",
+      "Neutralize/contain safely strictly per IAP."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:HMT-SC08",
+    "sourceId": "HMT-SC08",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/scenarios_10.json",
+    "item": {
+     "id": "HMT-SC08",
+     "title": "Corroded 55-Gallon Drum Overpack",
+     "side_context": "Side C salvage pad; rusted rim weeping base solution.",
+     "situation": "Drum cannot be safely rolled or tipped without splitting.",
+     "expected_actions": [
+      "Don chemical-resistant splash/Level B PPE per pH check.",
+      "Hoist leaking drum cleanly into 85-gal or 95-gal salvage drum.",
+      "Seal lid, apply original hazard placard + SALVAGE marking.",
+      "Decon lifting sling/tools and log manifest for licensed disposal."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:HMT-SC09",
+    "sourceId": "HMT-SC09",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/scenarios_10.json",
+    "item": {
+     "id": "HMT-SC09",
+     "title": "Radio Failure Inside Class 1 (Level A) Suit",
+     "side_context": "Hot Zone interior, 40 ft inside warehouse.",
+     "situation": "Primary intrinsically safe radio drops dead mid-entry.",
+     "expected_actions": [
+      "Stop task immediately; partner establishes clear eye contact.",
+      "Use pre-briefed visual hand signals to Entry Officer at Warm edge.",
+      "Exit Hot Zone together immediately along marked egress line.",
+      "Deploy backup team only after troubleshooting and fresh IAP review."
+     ]
+    }
+   },
+   {
+    "registryId": "orig:HMT-SC10",
+    "sourceId": "HMT-SC10",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_technician",
+    "namespace": "orig",
+    "sourceFile": "recovered/hm_technician/original/scenarios_10.json",
+    "item": {
+     "id": "HMT-SC10",
+     "title": "Incident Termination & Contractor Handoff",
+     "side_context": "Side A Cold Zone Command Post.",
+     "situation": "Active leak stopped and atmospheric meters read normal clean air.",
+     "expected_actions": [
+      "Verify all entry crews cleared technical decon and post-entry vitals.",
+      "Complete formal debrief and constructive after-action critique.",
+      "Execute signed handoff to responsible party's environmental contractor/EPA.",
+      "Archive permanent occupational exposure records for all involved crews."
+     ]
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-sc-01",
+    "sourceId": "hazmat_technician-sc-01",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "scenario_id": "hazmat_technician-sc-01",
+     "domain_id": "hazmat_technician-dom-01",
+     "title": "Leaking 1-Ton Chlorine Container at Municipal Water Plant",
+     "setting": "Chlorine cylinder storage room inside water treatment facility",
+     "side_layout": {
+      "side_a_front": "Upwind plant gate and Cold Zone Command",
+      "side_b_left": "Warm Zone technical decon corridor",
+      "side_c_back": "Chlorine room with leaking fusible plug on 1-ton container",
+      "side_d_right": "Scrubber vent stack"
+     },
+     "situation_brief": "Remote camera confirms a slow gas leak from the side fusible plug of a horizontal 1-ton chlorine container in Side C. Wind blows from Side A toward Side C/D. Pre-entry medical baselines and Side B decon are ready.",
+     "decision_prompt": "Which PPE level and offensive containment kit should the HazMat Technician entry team deploy?",
+     "options": [
+      "Structural turnout gear with wooden golf tees",
+      "Level A vapor-protective ensemble over SCBA (with staged Level A backup team) deploying Chlorine Institute Emergency Kit B",
+      "Level C air-purifying respirator with Chlorine Kit A",
+      "Level B splash suit with Chlorine Kit C"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Chlorine gas causes severe pulmonary edema and skin/eye acid burns; Kit A fits cylinders and Kit C fits rail cars, NOT 1-ton containers.",
+     "debrief_rationale": "Level A vapor protection paired with Chlorine Kit B is engineered specifically for horizontal 1-ton chlorine container leaks.",
+     "difficulty": 4,
+     "citation_id": "hmt-cit-01"
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-sc-02",
+    "sourceId": "hazmat_technician-sc-02",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "scenario_id": "hazmat_technician-sc-02",
+     "domain_id": "hazmat_technician-dom-02",
+     "title": "Confined Space Vault Monitoring — Oxygen Deficiency Trap",
+     "setting": "Subsurface industrial solvent meter vault (Side B)",
+     "side_layout": {
+      "side_a_front": "Plant street entrance",
+      "side_b_left": "Open manhole to 10-foot deep piping vault",
+      "side_c_back": "Solvent storage tanks",
+      "side_d_right": "Pump house"
+     },
+     "situation_brief": "Lowering a pumped 4-gas meter into the Side B vault shows O2 = 9.4% and catalytic-bead LEL = 3% at the bottom level, while a 10.6 eV PID spikes to 1,450 ppm.",
+     "decision_prompt": "How must the HazMat Technician interpret these readings?",
+     "options": [
+      "Enter without SCBA since LEL is only 3%",
+      "Treat the vault as BOTH immediately lethal oxygen-deficient IDLH AND potentially explosive because <10% O2 blinds the catalytic-bead LEL sensor while the PID confirms heavy volatile organic vapors",
+      "Ignore the PID because the 4-gas meter is primary",
+      "Ventilate blindly with a non-intrinsically-safe box fan"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Low oxygen masks explosive vapors on catalytic beads; introducing a non-rated fan can trigger an immediate vault explosion.",
+     "debrief_rationale": "Recognizing oxygen-induced LEL suppression and cross-checking with PID prevents catastrophic confined-space entry or ignition errors.",
+     "difficulty": 5,
+     "citation_id": "hmt-cit-02"
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-sc-03",
+    "sourceId": "hazmat_technician-sc-03",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "scenario_id": "hazmat_technician-sc-03",
+     "domain_id": "hazmat_technician-dom-03",
+     "title": "Flammable Solvent Drum Overpack & Static Control",
+     "setting": "Warehouse chemical bay (Side C), punctured steel 55-gallon toluene drum dripping slowly",
+     "side_layout": {
+      "side_a_front": "Staging apron upwind",
+      "side_b_left": "Warm Zone decon line",
+      "side_c_back": "Punctured toluene drum in spill tray",
+      "side_d_right": "Electrical switchgear wall"
+     },
+     "situation_brief": "Toluene (Class 3 flammable liquid, IP ~8.8 eV) is leaking from a corroded chime seam on a 55-gallon steel drum on Side C. Technicians plan to transfer product and overpack the damaged drum.",
+     "decision_prompt": "Which offensive containment safety controls are mandatory?",
+     "options": [
+      "Use standard steel drum wrenches and ungrounded plastic funnels",
+      "Eliminate ignition sources, bond the leaking drum and receiving vessel together and ground the assembly, use non-sparking brass/beryllium-copper tools, maintain continuous LEL/PID monitoring, and stage charged foam protection",
+      "Roll the leaking drum rapidly across concrete toward Side D switchgear",
+      "Patch with duct tape only"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Static discharge or steel-tool sparks near toluene vapors can cause an immediate flash fire.",
+     "debrief_rationale": "Bonding, grounding, non-sparking tools, air monitoring, and charged foam backup control ignition risk during offensive flammable transfers.",
+     "difficulty": 4,
+     "citation_id": "hmt-cit-03"
+    }
+   },
+   {
+    "registryId": "s11a:hazmat_technician-sc-04",
+    "sourceId": "hazmat_technician-sc-04",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_technician",
+    "namespace": "s11a",
+    "sourceFile": "recovered/hm_technician/session11-unified/07c_hazmat_technician.json",
+    "item": {
+     "scenario_id": "hazmat_technician-sc-04",
+     "domain_id": "hazmat_technician-dom-04",
+     "title": "Derailed Pressurized LPG Rail Car with Gouged Weld Seam",
+     "setting": "Rural freight derailment, pressurized DOT-112 tank car resting on its side",
+     "side_layout": {
+      "side_a_front": "Upwind Command Post 2,500 ft out",
+      "side_b_left": "Rail embankment",
+      "side_c_back": "Derailed tank car with 14-inch deep gouge crossing circumferential weld",
+      "side_d_right": "Downwind pasture"
+     },
+     "situation_brief": "Zoom optical inspection from Side A reveals a deep metal-removing gouge intersecting a circumferential weld seam on the pressurized LPG rail car on Side C, with audible pressure creaking.",
+     "decision_prompt": "What risk-based Technician recommendation must be given to Incident Command?",
+     "options": [
+      "Send two Technicians immediately to hammer a patch over the gouge",
+      "Do NOT commit personnel close to the stressed tank shell; a deep gouge crossing a weld seam under internal pressure carries catastrophic sudden-failure risk—maintain full isolation distance and bring in rail/industry hot-tap/flaring specialists",
+      "Cool the gouge with ice water up close",
+      "Attempt to upright the rail car immediately while pressurized"
+     ],
+     "correct_index": 1,
+     "safety_trigger": "Gouges crossing weld seams on pressurized vessels can unzip catastrophically without warning.",
+     "debrief_rationale": "Risk-based Technician assessment recognizes when container structural integrity precludes close offensive entry in favor of remote isolation and specialist mitigation.",
+     "difficulty": 5,
+     "citation_id": "hmt-cit-04"
+    }
+   },
+   {
+    "registryId": "supp:HMT-SCEN-01",
+    "sourceId": "HMT-SCEN-01",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_technician",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/hm_technician/realistic_tactical_scenarios_s1x.json",
+    "item": {
+     "scenario_id": "HMT-SCEN-01",
+     "title": "Underground Chemical Vault — 7.2% O2 & Catalytic LEL False-Zero Trap",
+     "module_refs": [
+      "hm_technician-M1",
+      "hm_technician-M2"
+     ],
+     "critical_checkpoints": [
+      "Read O2 channel FIRST: 7.2% O2 is immediately lethal AND renders the catalytic bead LEL reading (0% LEL) completely UNRELIABLE (falsely low/zero!).",
+      "Require Level A TECP + SCBA (unknown/IDLH vapor atmosphere), stratified top/middle/bottom sampling with PID (checking 10.6 eV IP), and fully staffed Warm Zone technical decon + Backup Team before entry."
+     ],
+     "citations": [
+      {
+       "authority": "NFPA / IFSTA",
+       "document": "NFPA 470 (2022) Ch. 11 / IFSTA Tech 3rd Ed.",
+       "section_ref": "Multi-Gas Meter O2 Dependency & Level A PPE [UNVERIFIED]",
+       "verification_status": "UNVERIFIED"
+      }
+     ]
+    }
+   },
+   {
+    "registryId": "supp:HMT-SCEN-02",
+    "sourceId": "HMT-SCEN-02",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_technician",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/hm_technician/realistic_tactical_scenarios_s1x.json",
+    "item": {
+     "scenario_id": "HMT-SCEN-02",
+     "title": "Water-Treatment Plant 1-Ton Chlorine Container Valve Leak — Kit B & Level A",
+     "module_refs": [
+      "hm_technician-M2",
+      "hm_technician-M3"
+     ],
+     "critical_checkpoints": [
+      "Confirm vapor density (~2.5 — sinks into Side C basement/low sumps), check suit permeation breakthrough chart, pressure-test Level A TECP suits, and record pre-entry medical vitals.",
+      "Deploy Chlorine Institute Kit B (specifically engineered for 1-ton / 2,000-lb horizontal containers — NOT Kit A cylinders or Kit C railcars) with Level A Backup Team staged."
+     ],
+     "citations": [
+      {
+       "authority": "NFPA / IFSTA",
+       "document": "NFPA 470 (2022) Ch. 11 / IFSTA Tech 3rd Ed.",
+       "section_ref": "Chlorine Kits A/B/C & Level A Entry [UNVERIFIED]",
+       "verification_status": "UNVERIFIED"
+      }
+     ]
+    }
+   },
+   {
+    "registryId": "supp:HMT-SCEN-03",
+    "sourceId": "HMT-SCEN-03",
+    "kind": "scenario",
+    "bucket": "scenarios",
+    "academy": "hm_technician",
+    "namespace": "supp",
+    "sourceFile": "recovered/supplementary/hm_technician/realistic_tactical_scenarios_s1x.json",
+    "item": {
+     "scenario_id": "HMT-SCEN-03",
+     "title": "Overturned DOT-406 Gasoline Tanker — Bonding/Grounding Transfer & Waste Custody",
+     "module_refs": [
+      "hm_technician-M3",
+      "hm_technician-M4"
+     ],
+     "critical_checkpoints": [
+      "Inspect DOT-406 oval shell for scores/gouges before offensive off-loading.",
+      "Establish clean bare-metal BONDING between overturned tanker and recovery tanker PLUS earth GROUNDING verified with ohmmeter, intrinsically safe pump, and charged Class B foam standby line before starting transfer.",
+      "Complete post-entry technical decon, medical rehab, exposure logging, and formal waste-custody transfer to licensed cleanup contractor."
+     ],
+     "citations": [
+      {
+       "authority": "NFPA / IFSTA",
+       "document": "NFPA 470 (2022) Ch. 11 / IFSTA Tech 3rd Ed.",
+       "section_ref": "DOT-406 Transfer Bonding/Grounding & Termination [UNVERIFIED]",
+       "verification_status": "UNVERIFIED"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

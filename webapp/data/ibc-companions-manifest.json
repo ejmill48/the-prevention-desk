@@ -1,0 +1,28 @@
+{
+  "module": "IBC Study Companions — webapp reader data (Site-Tree Migration fold)",
+  "phase": "Site-Tree Migration build pass — staged in tree only, not deployed",
+  "generatedBy": "webapp/scripts/build-ibc-reader-data.mjs",
+  "rule": "The staged companion texts are the source of record; section bodies are copied verbatim. The companions are staged, verification-logged texts — not Eric-passed copy (inventory H-5); the reader presents them with their verification basis named and claims no pass.",
+  "exclusions": [
+    "The '## STAGED — NOT FOR DISTRIBUTION — THE PREVENTION DESK' banner heading (production scaffolding, one per text, asserted present before exclusion).",
+    "The front-matter '**Status:** Phase 1 draft, staged 2026-10-21…' line (production scaffolding naming an internal hidden_files/ path; its substance — verification against the 2021 IBC via the ICC viewer, ICC governs — is carried on the reader surface from the Verification Log)."
+  ],
+  "sources": {
+    "fi1": {
+      "file": "hidden_files/ibc-module-2026-10-21/FI-I IBC Study Companion - Recognition Cut - STAGED - 2026-10-21.md",
+      "sha256": "32d9c4bb60c53d130a11e7bde321a0dd7a81135ef1701ca8af19f7fced2f6380",
+      "words": 6427,
+      "sections": 11
+    },
+    "fi2": {
+      "file": "hidden_files/ibc-module-2026-10-21/FI-II IBC Study Companion - STAGED - 2026-10-21.md",
+      "sha256": "2d63610b378ddb94c8988f674a936599006b49518817ca0354feb11f212d977c",
+      "words": 18519,
+      "sections": 11
+    }
+  },
+  "output": {
+    "file": "data/ibc-companions.json",
+    "sha256": "7e93492be0980808b5bdbc26ac9393d1d50ef06efead4910b747154b4493912a"
+  }
+}

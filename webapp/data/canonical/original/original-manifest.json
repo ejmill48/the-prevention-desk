@@ -1,0 +1,358 @@
+{
+ "layer": "original",
+ "layerVersion": "original-pool-v2-2026-12-26",
+ "designRecord": "original-pool-layer-design-2026-12-23.md (Slippy lane, Dec 23 2026)",
+ "transform": "Each legacy record is wrapped verbatim as the envelope `item` payload (no field added, removed, or rewritten inside the payload). Envelope adds registryId origpool:<sourceId>, kind/bucket/academy/namespace, sourceFile + sourceSha256 of the carrier copy, alsoIn for every other copy of the same stem, lineage legacy-bank, access DEV_ONLY_UNVERIFIED, smeStatus PENDING SME — NOT GRANTED, bankOfRecord layered-both, attribution grain academy. FI-II dedupe: one envelope per distinct native ID/stem; carrier = first occurrence in the manifest source order (2021 carriers ruled Dec 26 2026).",
+ "seatingGate": "OPEN per track rulingReference — lib/canonical.ts readOriginalBank seats a track's labeled original layer after recovered (Inc14 rotating window) only where rulingReference is recorded; null still seats nothing. heldFromSeating registryIds are excluded from seating (custody unchanged). Isolated tree only; DEV_ONLY_UNVERIFIED; SME NOT GRANTED; unscored; search excluded.",
+ "access": "DEV_ONLY_UNVERIFIED",
+ "smeStatus": "PENDING SME — NOT GRANTED",
+ "scoredSimulationEligible": false,
+ "tracks": {
+  "ff2": {
+   "file": "data/canonical/original/original-ff2.json",
+   "bytes": 270745,
+   "sha256": "d0e82d233d1ca11c6942408873cc62d6b1c4246683769832c636a9acf2b7d1b5",
+   "countsByKind": {
+    "questions": 150
+   },
+   "grossSourceItems": 150,
+   "duplicateCopiesRecordedInAlsoIn": 0,
+   "sourceFiles": [
+    {
+     "sourceFile": "data/questions/ff2.json",
+     "bytes": 179763,
+     "sha256": "2c26f30b6684849966ffb4ccbe92e335df40755fb1ddbd96d614df8771852b38",
+     "itemsInSource": 150,
+     "envelopesCarried": 150
+    }
+   ],
+   "bankOfRecord": "layered-both",
+   "rulingReference": "Row 3 ruled C/B/B — Eric Miller, Dec 24 2026 20:24 PST, Gmail 1a2ab71b736ccb9c: FF-II/FI-II bank-of-record = both labeled layers; FF2-M3/FI2-M4 seating = Inc14 rotating window; FF2-Q38 no hold. Isolated tree only; DEV_ONLY_UNVERIFIED; SME not granted; unscored. Confirmed + propagation authorized by Eric Miller Dec 26 2026 14:53 PST ('All of them. Do whats recommended'): ff2-099 held pending PLI citation (340 seat + 1 held); FI-II 2021 carriers incl. both 037s carried flagged PLI-check-owed; search excluded; remediation labeled.",
+   "heldFromSeating": [
+    {
+     "registryId": "origpool:ff2-099",
+     "reason": "empty citation (sole uncited item of 150), UNTRUSTED_CITATION at ingestion gate; held from seating pending PLI citation — Eric Dec 26 2026 recommended hold; envelope/custody unchanged"
+    }
+   ],
+   "seatedQuestions": 149,
+   "namedDecisionsPending": [
+    "ff2-099 PLI citation owed (held from seating until cited; 149 of 150 seat)",
+    "ff2-111 cross-track reuse (same stem as Driver/Operator baseline do-071): serve in both academies ruled recommended Dec 26 2026 (keys agree); D/O dedupe still open",
+    "attribution grain beyond academy-level — NOT RULED (no ruled crosswalk); academy grain seats",
+    "citation-year normalization for 83 no-year NFPA 1010 citations — PLI scope, seat as-is, normalize after",
+    "legacy reviewStatus suppressed on faces (never SME) — ruled Dec 26 2026"
+   ],
+   "crossTrackReuse": [
+    {
+     "sourceId": "ff2-111",
+     "alsoInBaseline": "698 canonical baseline, Driver/Operator bank, do-071 (same stem, different options/key position, same keyed concept)"
+    }
+   ]
+  },
+  "fi2": {
+   "file": "data/canonical/original/original-fi2.json",
+   "bytes": 340762,
+   "sha256": "80296e86102b1595f6103b49432ca2eae42318ac3b53c365b80da4a27835fd47",
+   "countsByKind": {
+    "questions": 191
+   },
+   "grossSourceItems": 484,
+   "duplicateCopiesRecordedInAlsoIn": 293,
+   "sourceFiles": [
+    {
+     "sourceFile": "data/questions/fi2.json",
+     "bytes": 55879,
+     "sha256": "206be83fb76f4cfce5424d6db26a9801049c519ed5c679dacfb8399fa3c6a50f",
+     "itemsInSource": 56,
+     "envelopesCarried": 56
+    },
+    {
+     "sourceFile": "data/questions/fi2-2024.json",
+     "bytes": 55090,
+     "sha256": "d6d9a3561de3418dd9818cd19b05f3f94d1c38d730937c295b74066b9e2888af",
+     "itemsInSource": 55,
+     "envelopesCarried": 0
+    },
+    {
+     "sourceFile": "data/questions/fi2-timed.json",
+     "bytes": 93137,
+     "sha256": "1817be42a60bb9f06ac9efab76348f84c8cd20aee67f35a482553a11fdb2563d",
+     "itemsInSource": 102,
+     "envelopesCarried": 102
+    },
+    {
+     "sourceFile": "data/questions/fi2-timed-2024.json",
+     "bytes": 97270,
+     "sha256": "8a97cada766c13b093ea13240d6fac37c69053788dd2ec5da5ca3f6fda9ad392",
+     "itemsInSource": 101,
+     "envelopesCarried": 0
+    },
+    {
+     "sourceFile": "data/questions/ibc-fi2.json",
+     "bytes": 99522,
+     "sha256": "ad66d9d151fd964ad35d46368ad1ea52a7be9eb514e8e4d381cbf1200d94fe06",
+     "itemsInSource": 85,
+     "envelopesCarried": 33
+    },
+    {
+     "sourceFile": "data/questions/ibc-fi2-2024.json",
+     "bytes": 100647,
+     "sha256": "93f765a86b931c1ab35bfe9b7876b2a5d4b9a0320671450a7b16c46cdaac5979",
+     "itemsInSource": 85,
+     "envelopesCarried": 0
+    }
+   ],
+   "bankOfRecord": "layered-both",
+   "rulingReference": "Row 3 ruled C/B/B — Eric Miller, Dec 24 2026 20:24 PST, Gmail 1a2ab71b736ccb9c: FF-II/FI-II bank-of-record = both labeled layers; FF2-M3/FI2-M4 seating = Inc14 rotating window; FF2-Q38 no hold. Isolated tree only; DEV_ONLY_UNVERIFIED; SME not granted; unscored. Confirmed + propagation authorized by Eric Miller Dec 26 2026 14:53 PST ('All of them. Do whats recommended'): ff2-099 held pending PLI citation (340 seat + 1 held); FI-II 2021 carriers incl. both 037s carried flagged PLI-check-owed; search excluded; remediation labeled.",
+   "heldFromSeating": [],
+   "seatedQuestions": 191,
+   "namedDecisionsPending": [
+    "fi2-037 and fi2-timed-037 (2021-only stems): carried flagged, PLI validity check owed before any 2024 seating — validity NOT VERIFIED",
+    "attribution grain beyond academy-level — NOT RULED (no ruled crosswalk); academy grain seats",
+    "FI-II witnessing gap: this layer adds zero witnessing items; M4 remains recovered-only regardless",
+    "legacy reviewStatus (incl. eric-approved) suppressed on faces (never SME) — ruled Dec 26 2026"
+   ],
+   "crossTrackReuse": []
+  },
+  "fi1": {
+   "file": "data/canonical/original/original-fi1.json",
+   "bytes": 335838,
+   "sha256": "d5749979cdc0479eec23233698e4dfc3f53aeab586d681c90c1c53f9cef43ace",
+   "countsByKind": {
+    "questions": 180
+   },
+   "grossSourceItems": 363,
+   "duplicateCopiesRecordedInAlsoIn": 183,
+   "sourceFiles": [
+    {
+     "sourceFile": "data/questions/fi1.json",
+     "bytes": 203735,
+     "sha256": "741eb6407efbbb0d6807c3122daf7fdf6b95cec7847504094a6160ce88fa62f9",
+     "itemsInSource": 180,
+     "envelopesCarried": 180
+    },
+    {
+     "sourceFile": "data/questions/fi1-2024.json",
+     "bytes": 151638,
+     "sha256": "6e8a4f8282579bc7a98fa676629095c7a80403968022adcc8c8a7d6c72aa4692",
+     "itemsInSource": 139,
+     "envelopesCarried": 0
+    },
+    {
+     "sourceFile": "data/questions/ibc-fi1.json",
+     "bytes": 44324,
+     "sha256": "fef340f7bcc83e9c1d3038b414caa83d1ebf1edb585c5ff4485e847646904a3f",
+     "itemsInSource": 44,
+     "envelopesCarried": 0
+    }
+   ],
+   "bankOfRecord": "layered-both",
+   "rulingReference": "FI-I bank-of-record ruled layered-both — Eric Miller, Dec 26 2026 14:53 PST ('All of them. Do whats recommended') on FI-I packet D1-D7 recommended: recovered + legacy 180 as separate labeled layers; dual-year purchase form kept (2021 standing carriers seat, 2024 variant copies in alsoIn, not a replacement); dropped-41 are 2021-form only; draft-named 16 held from seating pending rename+grade; embedded-in-fi1 wording governs the 14 IBC option divergences (companion copies in alsoIn); Inc14 rotating window after recovered; academy grain; legacy reviewStatus suppressed. Isolated tree only; DEV_ONLY_UNVERIFIED; SME not granted; unscored.",
+   "heldFromSeating": [
+    {
+     "registryId": "origpool:fi1-draft-158",
+     "reason": "draft-named item inside standing bank; held from seating pending rename+grade (FI-I D4 recommended hold); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:fi1-draft-159",
+     "reason": "draft-named item inside standing bank; held from seating pending rename+grade (FI-I D4 recommended hold); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:fi1-draft-160",
+     "reason": "draft-named item inside standing bank; held from seating pending rename+grade (FI-I D4 recommended hold); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:fi1-draft-161",
+     "reason": "draft-named item inside standing bank; held from seating pending rename+grade (FI-I D4 recommended hold); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:fi1-ibc-draft-001",
+     "reason": "draft-named item inside standing bank; held from seating pending rename+grade (FI-I D4 recommended hold); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:fi1-ibc-draft-002",
+     "reason": "draft-named item inside standing bank; held from seating pending rename+grade (FI-I D4 recommended hold); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:fi1-ibc-draft-003",
+     "reason": "draft-named item inside standing bank; held from seating pending rename+grade (FI-I D4 recommended hold); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:fi1-ibc-draft-004",
+     "reason": "draft-named item inside standing bank; held from seating pending rename+grade (FI-I D4 recommended hold); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:fi1-ibc-draft-005",
+     "reason": "draft-named item inside standing bank; held from seating pending rename+grade (FI-I D4 recommended hold); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:fi1-ibc-draft-006",
+     "reason": "draft-named item inside standing bank; held from seating pending rename+grade (FI-I D4 recommended hold); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:fi1-ibc-draft-007",
+     "reason": "draft-named item inside standing bank; held from seating pending rename+grade (FI-I D4 recommended hold); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:fi1-ibc-draft-008",
+     "reason": "draft-named item inside standing bank; held from seating pending rename+grade (FI-I D4 recommended hold); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:fi1-draft-019",
+     "reason": "draft-named item inside standing bank; held from seating pending rename+grade (FI-I D4 recommended hold); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:fi1-draft-007",
+     "reason": "draft-named item inside standing bank; held from seating pending rename+grade (FI-I D4 recommended hold); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:fi1-draft-005",
+     "reason": "draft-named item inside standing bank; held from seating pending rename+grade (FI-I D4 recommended hold); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:fi1-draft-008",
+     "reason": "draft-named item inside standing bank; held from seating pending rename+grade (FI-I D4 recommended hold); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:fi1-009",
+     "reason": "citation 2021 IFC §102.1, cure to §102.2 UNVERIFIED, PLI owed; held from seating pending PLI; envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:fi1-056",
+     "reason": "fenced in place (Eric Option A Dec 23), PLI pinpoint audit owed; held from seating pending PLI; envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:fi1-057",
+     "reason": "staged citation cure reconstructed-not-received, PLI owed; held from seating pending PLI; envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:fi1-151",
+     "reason": "staged citation cure reconstructed-not-received, PLI owed; held from seating pending PLI; envelope/custody unchanged"
+    }
+   ],
+   "seatedQuestions": 160,
+   "namedDecisionsPending": [
+    "draft-named 16 held from seating pending rename+grade (FI-I D4)",
+    "fi1-009/fi1-056/fi1-057/fi1-151 citation cures PLI-owed, held from seating; tutor corpus fi1-057 divergence stands until cure lands or is rejected",
+    "dropped-41 (fi1-140..164 + draft 16) have no 2024 counterparts: 2021-form only ruled; building 2024 counterparts NOT authorized here",
+    "attribution grain beyond academy-level — NOT RULED (no ruled crosswalk); academy grain seats",
+    "legacy reviewStatus (incl. eric-approved) suppressed on faces (never SME) — ruled Dec 26 2026",
+    "Nov 7 2026 dual-year ruling scope is code-comment grain in packet; Dec 26 confirm keeps the form as built"
+   ],
+   "crossTrackReuse": []
+  },
+  "emt": {
+   "file": "data/canonical/original/original-emt.json",
+   "bytes": 309255,
+   "sha256": "4f3c588eaa1ae77622cd5e2a9a96b249f3f749fdb903facecfbf9825cca7cc16",
+   "countsByKind": {
+    "questions": 150
+   },
+   "grossSourceItems": 150,
+   "duplicateCopiesRecordedInAlsoIn": 0,
+   "sourceFiles": [
+    {
+     "sourceFile": "data/questions/emt.json",
+     "bytes": 213373,
+     "sha256": "b9066adc5303bd996460e88b6425497a5fdddb7fb0af984714b738e8e3cc75d6",
+     "itemsInSource": 150,
+     "envelopesCarried": 150
+    }
+   ],
+   "bankOfRecord": "layered-both",
+   "rulingReference": "EMT bank-of-record ruled layered-both — Eric Miller, Dec 26 2026 14:53 PST ('All of them. Do whats recommended') on EMT packet D1-D6 recommended: recovered + standing 150 as separate labeled layers; pilots 134 draft-held as labeled expansion candidate pending Eric accuracy pass (not in this layer, not seated); TEI emt-131..150 held from seating (answerIndex -1, multi-select shape unruled); standing pool carries BLS/ALS escalation core, recovered-layer escalation cure owed and named, no ALS skill taught as EMT skill, EMT-Basic only; Inc14 rotating window after recovered; academy grain; legacy reviewStatus suppressed. Isolated tree only; DEV_ONLY_UNVERIFIED; SME not granted; unscored.",
+   "heldFromSeating": [
+    {
+     "registryId": "origpool:emt-131",
+     "reason": "TEI-form item, answerIndex -1 (no single key); held from seating pending multi-select scoring-shape ruling (EMT D3); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:emt-132",
+     "reason": "TEI-form item, answerIndex -1 (no single key); held from seating pending multi-select scoring-shape ruling (EMT D3); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:emt-133",
+     "reason": "TEI-form item, answerIndex -1 (no single key); held from seating pending multi-select scoring-shape ruling (EMT D3); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:emt-134",
+     "reason": "TEI-form item, answerIndex -1 (no single key); held from seating pending multi-select scoring-shape ruling (EMT D3); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:emt-135",
+     "reason": "TEI-form item, answerIndex -1 (no single key); held from seating pending multi-select scoring-shape ruling (EMT D3); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:emt-136",
+     "reason": "TEI-form item, answerIndex -1 (no single key); held from seating pending multi-select scoring-shape ruling (EMT D3); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:emt-137",
+     "reason": "TEI-form item, answerIndex -1 (no single key); held from seating pending multi-select scoring-shape ruling (EMT D3); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:emt-138",
+     "reason": "TEI-form item, answerIndex -1 (no single key); held from seating pending multi-select scoring-shape ruling (EMT D3); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:emt-139",
+     "reason": "TEI-form item, answerIndex -1 (no single key); held from seating pending multi-select scoring-shape ruling (EMT D3); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:emt-140",
+     "reason": "TEI-form item, answerIndex -1 (no single key); held from seating pending multi-select scoring-shape ruling (EMT D3); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:emt-141",
+     "reason": "TEI-form item, answerIndex -1 (no single key); held from seating pending multi-select scoring-shape ruling (EMT D3); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:emt-142",
+     "reason": "TEI-form item, answerIndex -1 (no single key); held from seating pending multi-select scoring-shape ruling (EMT D3); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:emt-143",
+     "reason": "TEI-form item, answerIndex -1 (no single key); held from seating pending multi-select scoring-shape ruling (EMT D3); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:emt-144",
+     "reason": "TEI-form item, answerIndex -1 (no single key); held from seating pending multi-select scoring-shape ruling (EMT D3); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:emt-145",
+     "reason": "TEI-form item, answerIndex -1 (no single key); held from seating pending multi-select scoring-shape ruling (EMT D3); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:emt-146",
+     "reason": "TEI-form item, answerIndex -1 (no single key); held from seating pending multi-select scoring-shape ruling (EMT D3); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:emt-147",
+     "reason": "TEI-form item, answerIndex -1 (no single key); held from seating pending multi-select scoring-shape ruling (EMT D3); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:emt-148",
+     "reason": "TEI-form item, answerIndex -1 (no single key); held from seating pending multi-select scoring-shape ruling (EMT D3); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:emt-149",
+     "reason": "TEI-form item, answerIndex -1 (no single key); held from seating pending multi-select scoring-shape ruling (EMT D3); envelope/custody unchanged"
+    },
+    {
+     "registryId": "origpool:emt-150",
+     "reason": "TEI-form item, answerIndex -1 (no single key); held from seating pending multi-select scoring-shape ruling (EMT D3); envelope/custody unchanged"
+    }
+   ],
+   "seatedQuestions": 130,
+   "namedDecisionsPending": [
+    "pilots 134 (emt-pilots.json) draft expansion candidate pending Eric accuracy pass — not seated, not in this layer",
+    "TEI emt-131..150 held from seating; multi-select scoring shape NOT RULED",
+    "BLS/ALS escalation completion: standing pool carries escalation core (11/150 mention, keyed at emt-025/044/086/114); recovered questions 0/70 — recovered-layer escalation cure owed, named, not authored here",
+    "attribution grain beyond academy-level — NOT RULED (no ruled crosswalk); academy grain seats",
+    "legacy reviewStatus suppressed on faces (never SME) — ruled Dec 26 2026",
+    "SAMPLE & OPQRST owns EMT-M2-L01 (Dec 19 ruling) unchanged; bank seating does not move lesson binding"
+   ],
+   "crossTrackReuse": []
+  }
+ }
+}

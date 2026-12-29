@@ -3274,10 +3274,10 @@ console.log("\n== J-remediation-loop · Increment 22 remediation study loop ==")
       else if (t[1] === "button") button++;
     }
   }
-  check(total === 955 && typeless === 0,
-    "J-button-type.1 census: 955 buttons (CX3b Commit B 3 retry; Commit A 5 retry buttons typed; (CX3h Studio fragment dismiss; Inc401 study-plan retry/start-fresh 2 typed; Inc384 Mayday save-retry 1 typed; Inc275 PasswordRevealToggle 1 typed; Inc267 NotebookFace 5 restored typed; Inc266 ReservationClaimForm 1 submit restored typed; Inc265 B1Probe 8 restored typed; Inc264 Quick10Runner 6 + page 1 submit restored typed; Inc263 StationDisplay 4 restored typed; Inc261 FieldTrainingUnlock 2 restored typed; Inc260 MaydayReceived 6 + TriageCallSprint 9 restored typed) estate-wide, 0 typeless (55 cured Inc50; Inc209 Mayday chain 3 JSX buttons consolidated to 1 mapped button; Inc226 PlayerFrame Close restored typed; Inc228 BeatTheBoard 5 restored typed; Inc232 CorrectionReportForm 1, Inc233 SecondAttemptFlow 3 restored typed; Inc252 Intro1 34 restored typed; Inc253 Intro2 19 restored typed; Inc254 Intro3 18 restored typed; Inc255 Intro4 18 restored typed; Inc256 Intro5 16 restored typed)");
-  check(button === 926 && submit === 29,
-    "J-button-type.2 type split 926 button (CX3b Commit B 3 retry; Commit A 5 retry; CX3h dismiss) / 29 submit — genuine form submits untouched");
+  check(total === 956 && typeless === 0,
+    "J-button-type.1 census: 956 buttons (CX3b Commit C 1 retry; Commit B 3 retry; Commit A 5 retry buttons typed; (CX3h Studio fragment dismiss; Inc401 study-plan retry/start-fresh 2 typed; Inc384 Mayday save-retry 1 typed; Inc275 PasswordRevealToggle 1 typed; Inc267 NotebookFace 5 restored typed; Inc266 ReservationClaimForm 1 submit restored typed; Inc265 B1Probe 8 restored typed; Inc264 Quick10Runner 6 + page 1 submit restored typed; Inc263 StationDisplay 4 restored typed; Inc261 FieldTrainingUnlock 2 restored typed; Inc260 MaydayReceived 6 + TriageCallSprint 9 restored typed) estate-wide, 0 typeless (55 cured Inc50; Inc209 Mayday chain 3 JSX buttons consolidated to 1 mapped button; Inc226 PlayerFrame Close restored typed; Inc228 BeatTheBoard 5 restored typed; Inc232 CorrectionReportForm 1, Inc233 SecondAttemptFlow 3 restored typed; Inc252 Intro1 34 restored typed; Inc253 Intro2 19 restored typed; Inc254 Intro3 18 restored typed; Inc255 Intro4 18 restored typed; Inc256 Intro5 16 restored typed)");
+  check(button === 927 && submit === 29,
+    "J-button-type.2 type split 927 button (CX3b Commit C 1 retry; Commit B 3 retry; Commit A 5 retry; CX3h dismiss) / 29 submit — genuine form submits untouched");
   const curedFiles = [
     "app/error.tsx", "app/global-error.tsx", "components/DailyBoardGame.tsx",
     "components/IbcQuiz.tsx", "components/InspectionRunner.tsx", "components/TgCasebook.tsx",
@@ -3718,8 +3718,8 @@ console.log("\n== J-remediation-loop · Increment 22 remediation study loop ==")
   }
   check(inputs === 3 && landmarks === 3,
     "J-search-landmark.1 census: 3 type=search inputs, search landmarks 0 -> 3");
-  check(read("components/LearnerSearch.tsx").includes('<section role="search" aria-label="Search lessons and seated study items">'),
-    "J-search-landmark.2 LearnerSearch section is the named search landmark");
+  check(read("components/LearnerSearch.tsx").includes('<section role="search" aria-label="Search lessons and seated study items" aria-busy={load.status === "loading"}>'),
+    "J-search-landmark.2 CX3b conformed: LearnerSearch section is the named search landmark, aria-busy while index loads");
   check(read("components/LibraryClient.tsx").includes('role="search" aria-label="Search your library"') &&
         read("components/LibraryClient.tsx").includes('<label htmlFor="libSearch">Search your library</label>'),
     "J-search-landmark.3 LibraryClient search landmark named by its visible label, label unchanged");
@@ -5473,8 +5473,8 @@ console.log("\n== J-remediation-loop · Increment 22 remediation study loop ==")
       swaps++; if (t.slice(b, gt).includes("aria-busy")) busied++;
     }
   }
-  check(swaps === 64 && busied === 64, "J-busy-button.1 all 64 busy label-swap buttons (Inc266 ReservationClaimForm submit conformed aria-busy + mirror; Inc265 B1Probe start conformed aria-busy + mirror, grading nested label aria-busy; Inc232 form, Inc233 flow, Inc252 Intro1Notes saves conformed) carry aria-busy");
-  check(excluded === 72, "J-busy-button.2 CX3b ProfilePhoto loading mirror + four non-button loading lines + 62 sr-only busy mirrors (Inc266 ReservationClaimForm + Inc265 B1Probe + Inc154 + Inc232 form + Inc233 flow) remain excluded from button swaps");
+  check(swaps === 66 && busied === 66, "J-busy-button.1 all 66 busy (CX3b Commit C delete+consent) label-swap buttons (Inc266 ReservationClaimForm submit conformed aria-busy + mirror; Inc265 B1Probe start conformed aria-busy + mirror, grading nested label aria-busy; Inc232 form, Inc233 flow, Inc252 Intro1Notes saves conformed) carry aria-busy");
+  check(excluded === 75, "J-busy-button.2 CX3b ProfilePhoto loading mirror + four non-button loading lines + 62 sr-only busy mirrors (Inc266 ReservationClaimForm + Inc265 B1Probe + Inc154 + Inc232 form + Inc233 flow) remain excluded from button swaps");
   const mini = fs.readFileSync(path.join(WEBAPP, "components/MiniDiagnostic.tsx"), "utf8");
   check((mini.match(/aria-busy=\{busy\}/g) || []).length === 2, "J-busy-button.3 MiniDiagnostic start + nested grading buttons both busy-state");
   const quiz = fs.readFileSync(path.join(WEBAPP, "components/QuizEngine.tsx"), "utf8");
@@ -5937,7 +5937,7 @@ console.log("\n== J-remediation-loop · Increment 22 remediation study loop ==")
       if(d&&busyRe.test(d[1])){total++;if(tag.includes("aria-busy"))busied++;}
     }
   }
-  check(total===101&&busied===101,"J-busy-disabled.1 every busy-disabled button (101/101, Inc265 B1Probe 2 conformed) carries aria-busy");
+  check(total===103&&busied===103,"J-busy-disabled.1 every busy-disabled button (103/103, CX3b Commit C delete pair; Inc265 B1Probe 2 conformed) carries aria-busy");
   const read=(f)=>fs.readFileSync(path.join(WEBAPP,f),"utf8");
   check((read("components/ReviewerSection.tsx").match(/aria-busy=\{busy\}/g)||[]).length===8,
     "J-busy-disabled.2 ReviewerSection 8/8 busy buttons busy-state");
@@ -6017,7 +6017,7 @@ console.log("\n== J-remediation-loop · Increment 22 remediation study loop ==")
       if(/\{\s*[^?{}]{1,60}?\s*\?\s*"[^"]*…"\s*:/.test(src.slice(i+1,close)))swaps++;
     }
   }
-  check(swaps===64&&mirrors===65,"J-busy-announcement.1 every busy label-swap button (64/64, Inc266 ReservationClaimForm conformed + Inc265 B1Probe conformed + Inc232 form + Inc233 flow + Inc252 Intro1Notes conformed) has an always-rendered sr-only role=status mirror; 65th mirror is CX3h GateResolutionAnnouncer");
+  check(swaps===66&&mirrors===67,"J-busy-announcement.1 every busy label-swap button (66/66, CX3b Commit C delete+consent; Inc266 ReservationClaimForm conformed + Inc265 B1Probe conformed + Inc232 form + Inc233 flow + Inc252 Intro1Notes conformed) has an always-rendered sr-only role=status mirror; 67th mirror is CX3h GateResolutionAnnouncer");
   const read=(f)=>fs.readFileSync(path.join(WEBAPP,f),"utf8");
   check((read("components/CollectionDetailClient.tsx").match(/role="status" className="sr-only"/g)||[]).length===5,
     "J-busy-announcement.2 CollectionDetailClient 5/5 busy mirrors");
@@ -6037,8 +6037,8 @@ console.log("\n== J-remediation-loop · Increment 22 remediation study loop ==")
     .map((n)=>read(`components/${n}.tsx`));
   const condPanel=/\{\s*[^\n{}]{0,80}?(?:&&|\?)\s*\(?\s*<(?:p|span|div)\b[^>]*role="(?:alert|status)"/g;
   const hits=panelFiles.flatMap((src)=>src.match(condPanel)||[]);
-  check(hits.length===1 && hits[0].includes('phase === "transcribing"'),
-    "J-panel-announcement.1 excluded-list panels always rendered (sole remaining insertion: OralBoard transcribing inside persistent aria-live parent, filed)");
+  check(hits.length===0,
+    "J-panel-announcement.1 CX3b conformed: excluded-list panels always rendered, OralBoard transcribing status now pre-existing (sole filed insertion retired)");
   const answeredDivs=["CanonicalLessonReader","CanonicalScenarios","CanonicalExercises","RemediationPanel"]
     .reduce((n,name)=>n+((read(`components/${name}.tsx`).match(/<div role="status">\s*\{answered \? \(/g)||[]).length),0);
   check(answeredDivs===4 && read("components/CanonicalScenarios.tsx").includes('{isRevealed ? ('),
@@ -9882,12 +9882,12 @@ console.log("\n== J-remediation-loop · Increment 22 remediation study loop ==")
   const nonButton = srcs.flatMap(([f, s]) =>
     [...s.matchAll(/<(\w+)[^>]*aria-busy/g)].filter((m) => m[1] !== "button")
       .map(() => path.basename(f))).sort();
-  check(nonButton.join(",") === "BandInspectorGate.tsx,LoadingDoor.tsx,QotdSection.tsx,QuizEngine.tsx" &&
+  check(nonButton.join(",") === "BandInspectorGate.tsx,LearnerSearch.tsx,LoadingDoor.tsx,OralBoardRecorder.tsx,QotdSection.tsx,QuizEngine.tsx" &&
     read("components/kids/BandInspectorGate.tsx").includes('<div className="kids-game-card kids-band-gate" aria-busy="true">') &&
     read("components/LoadingDoor.tsx").includes('<div aria-busy="true">\n      <p className="cite" role="status">') &&
     read("components/QotdSection.tsx").includes('<div className="qotd" aria-busy="true">') &&
     read("components/QuizEngine.tsx").includes('<div className="game" inert={gated} aria-busy={gated}>'),
-    "J-busy-atomic.3 busy regions x4 named shapes: CX3e gate + status-note fallbacks + inert-guarded subtree, no busy-alone container");
+    "J-busy-atomic.3 busy regions x6 named shapes: CX3b LearnerSearch loading region + OralBoard consent-check article; CX3e gate + status-note fallbacks + inert-guarded subtree, no busy-alone container");
   check(count(/<[^>]*aria-busy[^>]*(?:aria-live|role="status"|role="alert")/g) === 0 &&
     count(/<[^>]*(?:aria-live|role="status"|role="alert")[^>]*aria-busy/g) === 0,
     "J-busy-atomic.4 busy never rides the live region itself, announcement stays a separate channel");
@@ -9940,9 +9940,9 @@ console.log("\n== J-remediation-loop · Increment 22 remediation study loop ==")
   const all = files.map((f) => fs.readFileSync(f, "utf8")).join("\n");
   const literals = [...all.matchAll(/(?<!data-)role="([^"]*)"/g)].map((m) => m[1]);
   const known = new Set(["status","list","group","alert","note","img","region","radio","presentation","progressbar","radiogroup","gridcell","dialog","search","grid","tablist","tab","button"]);
-  check(literals.length === 732 && new Set(literals).size === 18 &&
+  check(literals.length === 739 && new Set(literals).size === 18 &&
     [...new Set(literals)].every((v) => known.has(v)),
-    "J-role-token-ceiling.1 ceiling pin: 732 literal roles (720 + CX3b Commit B net +12; 709 + CX3b Commit A pre-existing status/alert containers net +11; 707 + CX3h Commit E Studio alert+status x2; 701 + CX3h Commit D TIC loading/error/empty status+alert x6; 699 + CX3h Commit C door/anatomy empty status x2; 696 + CX3h Commit B unknown-mark img + race/unknown status x2; 694 + Inc402 Item4 LessonReader + BandInspectorGate storage-error alerts; 693 + Inc401 study-plan unsaved status; 690 + CX3e gate status + LessonReader finish alert + BandSelector write alert) over exactly the 18 known concrete values, no new token drifts in");
+    "J-role-token-ceiling.1 ceiling pin: 739 literal roles (732 + CX3b Commit C net +7; 720 + CX3b Commit B net +12; 709 + CX3b Commit A pre-existing status/alert containers net +11; 707 + CX3h Commit E Studio alert+status x2; 701 + CX3h Commit D TIC loading/error/empty status+alert x6; 699 + CX3h Commit C door/anatomy empty status x2; 696 + CX3h Commit B unknown-mark img + race/unknown status x2; 694 + Inc402 Item4 LessonReader + BandInspectorGate storage-error alerts; 693 + Inc401 study-plan unsaved status; 690 + CX3e gate status + LessonReader finish alert + BandSelector write alert) over exactly the 18 known concrete values, no new token drifts in");
   check(literals.every((v) => /^[a-z]+$/.test(v)),
     "J-role-token-ceiling.2 single-token grammar total: no multi-token fallback, empty, whitespace-padded or uppercase role value");
   const exprs = [...all.matchAll(/(?<!data-)role=\{([^}]*)\}/g)].map((m) => m[1].trim());
@@ -11292,8 +11292,8 @@ console.log("\n== J-remediation-loop · Increment 22 remediation study loop ==")
     count(/WebkitTapHighlightColor/g) === 0,
     "J-tap-highlight-ceiling.1 singleton exactly one -webkit-tap-highlight-color:transparent, inline WebkitTapHighlightColor x0 app+components+lib+public 991 files — first second declaration is reviewed");
   check(count(/body \{ -webkit-tap-highlight-color: transparent; \}/g, cssSrc) === 1 &&
-    count(/<button[\s>]/g) === 997,
-    "J-tap-highlight-ceiling.2 sole declaration on body inherits estate-wide over 997 buttons (CX3b Commit B 3 retry; Commit A 5 retry; CX3h dismiss) — suppression scope is inheritance, not per-control intent on record");
+    count(/<button[\s>]/g) === 998,
+    "J-tap-highlight-ceiling.2 sole declaration on body inherits estate-wide over 998 buttons (CX3b Commit C 1 retry; Commit B 3 retry; Commit A 5 retry; CX3h dismiss) — suppression scope is inheritance, not per-control intent on record");
   check(count(/:active/g, cssSrc) === 5 &&
     count(/:focus-visible/g, cssSrc) === 55 &&
     count(/outline\s*:/g, cssSrc) === 21,
@@ -13565,6 +13565,28 @@ console.log("\n== J-remediation-loop · Increment 22 remediation study loop ==")
   check(pa.includes('historyState') && pa.includes("Loading your practice history…") &&
     pa.includes("Try loading your practice history again") && pa.includes('<p role="alert" style={msg && !msg.ok'),
     "J-cx3b.6 practice history region present while loading, load failure named with retry, write errors alert success status");
+}
+
+// J-cx3b Commit C · profile components (B1+B2+B3+B4+B5 limbs)
+{
+  console.log("\n== J-cx3b · profile components (Commit C) ==");
+  const read=(f)=>fs.readFileSync(path.join(WEBAPP,f),"utf8");
+  const nb=read("components/NotebookFace.tsx"), ih=read("components/InterviewHistory.tsx");
+  check(nb.includes('setNotice("Note deleted.")') && nb.includes('setNotice("Link added.")') &&
+    nb.includes("el?.focus()") && ih.includes('"loading" | "hidden" | "ready" | "error"') &&
+    !ih.includes("if (state !== \"ready\") return null") && ih.includes("Try loading your recordings again") &&
+    ih.includes('setDeleteNotice("Recording deleted.")') && ih.includes("disabled={deleting}"),
+    "J-cx3b.7 Notebook delete/add speak, unreachable face focuses; InterviewHistory loading/hidden/error/ready named, delete busy+try/catch+spoken");
+  const ob=read("components/OralBoardRecorder.tsx"), ls=read("components/LearnerSearch.tsx");
+  check(ob.includes("consentBusy") && ob.includes("disabled={consentBusy}") &&
+    (ob.match(/aria-live="polite"/g) || []).length === 1 && ob.includes("el?.focus()"),
+    "J-cx3b.8 OralBoard consent stamp busy-guarded, saved face focuses, live-mount faces conformed (recording label span retained)");
+  check(ls.includes('aria-busy={load.status === "loading"}') &&
+    ls.includes('<p role="alert"') && ls.includes("The search index could not be loaded.") &&
+    ls.includes("matches.") && ls.includes("Index ready:"),
+    "J-cx3b.9 LearnerSearch region aria-busy while loading, load error alert channel, status count copy untouched");
+  check(!read("components/MemberDates.tsx").includes("CX3b"),
+    "J-cx3b.10 MemberDates unmounted disposition held separate, untouched by CX3b cure");
 }
 
 console.log(`\n== Journey battery: ${passed} passed, ${failed} failed, ${skipped} skipped ==`);

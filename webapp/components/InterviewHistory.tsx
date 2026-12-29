@@ -117,6 +117,7 @@ function RecordingCard({
   const [coachingState, setCoachingState] = useState<string | null>(null);
   const [liveEntry, setLiveEntry] = useState(entry);
   const [notice, setNotice] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   const requestCoaching = async () => {
     setCoachingState("working");
@@ -125,7 +126,7 @@ function RecordingCard({
       const data = (await res.json()) as { state?: string; coaching?: RecordingEntry["coaching"] };
       if (data.state === "generated" && data.coaching) {
         setLiveEntry({ ...liveEntry, coaching: data.coaching });
-        setCoachingState(null);
+        setCoachingState("generated");
       } else if (data.state === "awaiting_criteria") {
         setCoachingState("awaiting");
       } else if (data.state === "no_transcript") {
@@ -139,11 +140,18 @@ function RecordingCard({
   };
 
   const doDelete = async () => {
-    const res = await fetch(`/api/member/recordings?id=${encodeURIComponent(entry.id)}`, {
-      method: "DELETE",
-    });
-    if (res.ok) onDeleted(entry.id);
-    else setNotice("That delete didn't land — try again.");
+    // CX3b B5: thrown delete notices; double-submit guarded.
+    setDeleting(true); setNotice(null);
+    try {
+      const res = await fetch(`/api/member/recordings?id=${encodeURIComponent(entry.id)}`, {
+        method: "DELETE",
+      });
+      if (res.ok) onDeleted(entry.id);
+      else { setNotice("That delete didn't land — try again."); setDeleting(false); }
+    } catch {
+      setNotice("That delete didn't land — try again.");
+      setDeleting(false);
+    }
   };
 
   return (
@@ -204,23 +212,17 @@ function RecordingCard({
               </button><span role="status" className="sr-only">{coachingState === "working" ? "Reading your words…" : ""}</span>
             </p>
           )}
-          {coachingState === "awaiting" && (
-            <p className="cite" role="status">
-              Coaching arrives when the Desk&apos;s coaching criteria are passed — your recording and
-              transcript are saved and waiting. Nothing is scored in the meantime.
-            </p>
-          )}
-          {coachingState === "no_transcript" && (
-            <p className="cite" role="status">
-              This recording has no corrected transcript, so there is nothing for coaching to
-              read — coaching works on your words, never your voice.
-            </p>
-          )}
-          {coachingState === "unavailable" && (
-            <p className="cite" role="status">
-              Coaching isn&apos;t available right now — your recording and transcript are saved.
-            </p>
-          )}
+          <p className="cite" role="status" style={coachingState && coachingState !== "working" ? undefined : { margin: 0 }}>
+            {coachingState === "generated"
+              ? "Coaching generated — it stands below, on your words."
+              : coachingState === "awaiting"
+                ? "Coaching arrives when the Desk's coaching criteria are passed — your recording and transcript are saved and waiting. Nothing is scored in the meantime."
+                : coachingState === "no_transcript"
+                  ? "This recording has no corrected transcript, so there is nothing for coaching to read — coaching works on your words, never your voice."
+                  : coachingState === "unavailable"
+                    ? "Coaching isn't available right now — your recording and transcript are saved."
+                    : ""}
+          </p>
           <p role="alert" style={notice ? undefined : { margin: 0 }}>{notice ?? ""}</p>
           <p style={{ marginTop: 12 }}>
             {confirming ? (
@@ -229,10 +231,10 @@ function RecordingCard({
                   Delete this recording? The audio, its transcript, and its coaching are removed
                   together.{" "}
                 </span>
-                <button type="button" className="gbtn" onClick={doDelete}>
-                  Delete it
-                </button>{" "}
-                <button type="button" className="gbtn alt" onClick={() => setConfirming(false)}>
+                <button type="button" className="gbtn" onClick={doDelete} disabled={deleting} aria-busy={deleting}>
+                  {deleting ? "Deleting…" : "Delete it"}
+                </button><span role="status" className="sr-only">{deleting ? "Deleting…" : ""}</span>{" "}
+                <button type="button" className="gbtn alt" onClick={() => setConfirming(false)} disabled={deleting} aria-busy={deleting}>
                   Keep it
                 </button>
               </>
@@ -249,7 +251,10 @@ function RecordingCard({
 }
 
 export default function InterviewHistory() {
-  const [state, setState] = useState<"loading" | "hidden" | "ready">("loading");
+  // CX3b B1+B4: loading / signed-out-hidden / load-error / ready
+  // are four named faces — none blank, none wearing another.
+  const [state, setState] = useState<"loading" | "hidden" | "ready" | "error">("loading");
+  const [deleteNotice, setDeleteNotice] = useState<string | null>(null);
   const [recordings, setRecordings] = useState<RecordingEntry[]>([]);
   const [compare, setCompare] = useState<RecordingEntry[]>([]);
   const [compareNote, setCompareNote] = useState<string | null>(null);
@@ -261,11 +266,12 @@ export default function InterviewHistory() {
         setState("hidden");
         return;
       }
+      if (!res.ok) { setState("error"); return; }
       const data = (await res.json()) as { recordings?: RecordingEntry[] };
       setRecordings(data.recordings ?? []);
       setState("ready");
     } catch {
-      setState("ready");
+      setState("error");
     }
   }, []);
 
@@ -274,7 +280,17 @@ export default function InterviewHistory() {
     void load();
   }, [load]);
 
-  if (state !== "ready") return null;
+  if (state !== "ready") {
+    return (
+      <div style={{ marginTop: 22 }}>
+        <h3>🎙️ Interview History — your recorded practice answers</h3>
+        <p role="status" style={state === "loading" ? undefined : { margin: 0 }}>{state === "loading" ? "Loading your recordings…" : ""}</p>
+        <p role="alert" style={state === "error" ? { color: "var(--bad, #8c2b1d)" } : { margin: 0 }}>{state === "error" ? "Your recordings couldn't be loaded just now — that doesn't mean you have none." : ""}</p>
+        {state === "hidden" && <p>Sign in to see your recorded practice answers — they live in your portal only.</p>}
+        {state === "error" && (<p style={{ marginTop: 8 }}><button type="button" className="gbtn alt" onClick={() => { setState("loading"); void load(); }}>Try loading your recordings again</button></p>)}
+      </div>
+    );
+  }
 
   const toggleCompare = (entry: RecordingEntry, checked: boolean) => {
     setCompareNote(null);
@@ -301,8 +317,9 @@ export default function InterviewHistory() {
         public profile. Nobody at the Desk listens to your recordings; coaching, when it runs,
         reads the transcript you corrected — the words, never the voice.
       </p>
+      <p role="status" style={deleteNotice ? undefined : { margin: 0 }}>{deleteNotice ?? ""}</p>
       {recordings.length === 0 ? (
-        <p>
+        <p role="status">
           No recordings yet.{" "}
           <Link href="/profile/success/interviews">Record your first answer</Link> in the
           Interviews room — you will hear yourself before anything is saved.
@@ -352,6 +369,7 @@ export default function InterviewHistory() {
                 onDeleted={(id) => {
                   setRecordings(recordings.filter((r) => r.id !== id));
                   setCompare(compare.filter((c) => c.id !== id));
+                  setDeleteNotice("Recording deleted.");
                 }}
                 compareChecked={compare.some((c) => c.id === entry.id)}
                 onCompareToggle={toggleCompare}

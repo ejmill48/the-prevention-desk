@@ -89,7 +89,7 @@ export default function LearnerSearch({ tracks }: { tracks: LearnerSearchTrack[]
   const filtered = trackId !== "all" || kind !== "all";
 
   return (
-    <section role="search" aria-label="Search lessons and seated study items">
+    <section role="search" aria-label="Search lessons and seated study items" aria-busy={load.status === "loading"}>
       <div
         style={{
           display: "flex",
@@ -147,7 +147,6 @@ export default function LearnerSearch({ tracks }: { tracks: LearnerSearchTrack[]
 
       <p role="status" aria-live="polite" style={{ color: "var(--slate)" }}>
         {load.status === "loading" && "Loading the search index…"}
-        {load.status === "error" && "The search index could not be loaded."}
         {load.status === "ready" &&
           !hasQuery &&
           `Index ready: ${load.index.entries.length} seated lessons and study items across ${tracks.length} academies. Type to search — every term must match.`}
@@ -158,6 +157,7 @@ export default function LearnerSearch({ tracks }: { tracks: LearnerSearchTrack[]
             : `${total} match${total === 1 ? "" : "es"}${total > results.length ? ` — showing the first ${results.length}; add a term or a filter to narrow` : ""}.`)}
       </p>
 
+      <p role="alert" style={load.status === "error" ? { color: "var(--bad, #8c2b1d)" } : { margin: 0 }}>{load.status === "error" ? "The search index could not be loaded." : ""}</p>
       {load.status === "error" && (
         <p>
           Nothing was searched and no results are being withheld — the index

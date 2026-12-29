@@ -70,6 +70,8 @@ function NoteBody({ note }: { note: NotebookNote }) {
 export default function NotebookFace({ memberKey }: { memberKey: string }) {
   const { data, commit } = useNotebookDevice(memberKey);
   const [error, setError] = useState<string | null>(null);
+  // CX3b B3: delete/add success speaks through a pre-existing status.
+  const [notice, setNotice] = useState<string | null>(null);
   const [linkRef, setLinkRef] = useState("");
   const [linkWords, setLinkWords] = useState("");
   const [printing, setPrinting] = useState(false);
@@ -103,7 +105,8 @@ export default function NotebookFace({ memberKey }: { memberKey: string }) {
       <div className="stack">
         <p className="labnote">{NOTEBOOK_FENCE_LINE}</p>
         <section className="card">
-          <h2>Your Notebook can&apos;t be reached on this device right now.</h2>
+          {/* CX3b B2: full-face replacement takes focus. */}
+          <h2 tabIndex={-1} ref={(el) => { el?.focus(); }}>Your Notebook can&apos;t be reached on this device right now.</h2>
           <p>
             Your Notebook lives in this browser&apos;s own storage — never on the Desk&apos;s
             servers — and this browser isn&apos;t allowing storage (it may be off, blocked, or
@@ -120,21 +123,21 @@ export default function NotebookFace({ memberKey }: { memberKey: string }) {
   const isEmpty = data.notes.length === 0 && data.links.length === 0;
 
   function removeNote(id: string) {
-    setError(null);
+    setError(null); setNotice(null);
     if (!commit((fresh) => removeNotebookNote(fresh, id))) {
       setError("That note didn't delete — try again.");
-    }
+    } else setNotice("Note deleted.");
   }
 
   function removeLink(id: string) {
-    setError(null);
+    setError(null); setNotice(null);
     if (!commit((fresh) => removeNotebookJournalLink(fresh, id))) {
       setError("That link didn't remove — try again.");
-    }
+    } else setNotice("Link removed.");
   }
 
   function addLink() {
-    setError(null);
+    setError(null); setNotice(null);
     const parsed = parseNotebookLink({ journalEntryId: linkRef, ownWords: linkWords });
     if (!parsed) {
       setError("That link needs the journal entry's reference — one entry at a time.");
@@ -147,6 +150,7 @@ export default function NotebookFace({ memberKey }: { memberKey: string }) {
     }
     setLinkRef("");
     setLinkWords("");
+    setNotice("Link added.");
   }
 
   function download() {
@@ -165,10 +169,13 @@ export default function NotebookFace({ memberKey }: { memberKey: string }) {
       <p className="labnote" role="alert" style={error ? undefined : { margin: 0 }}>
         {error ?? ""}
       </p>
+      <p className="labnote" role="status" style={notice ? undefined : { margin: 0 }}>
+        {notice ?? ""}
+      </p>
 
       {isEmpty ? (
         <section className="card">
-          <p>
+          <p role="status">
             No notes yet. Your Notebook opens inside your units — Intro 1&apos;s Study Notes
             (Stage 6) is its first surface, and your goal there is its first entry.
           </p>

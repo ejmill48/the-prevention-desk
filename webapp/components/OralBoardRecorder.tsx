@@ -60,6 +60,8 @@ export default function OralBoardRecorder() {
   const [draft, setDraft] = useState("");
   const [savedEntry, setSavedEntry] = useState<RecordingEntry | null>(null);
   const [denied, setDenied] = useState(false);
+  // CX3b B5: consent stamp double-submit guard.
+  const [consentBusy, setConsentBusy] = useState(false);
   /* The held take's playback URL as state, mirrored at the only two
    * write sites (finishTake sets it, discardTake clears it) alongside
    * blobUrlRef, which keeps the revoke bookkeeping. Render reads this
@@ -128,6 +130,7 @@ export default function OralBoardRecorder() {
 
   const stampConsent = async () => {
     setError(null);
+    setConsentBusy(true);
     try {
       const res = await fetch("/api/member/recordings/consent", { method: "POST" });
       if (res.status === 401) {
@@ -138,6 +141,8 @@ export default function OralBoardRecorder() {
       setPhase("ready");
     } catch {
       setError("The consent stamp didn't save — try again.");
+    } finally {
+      setConsentBusy(false);
     }
   };
 
@@ -307,7 +312,7 @@ export default function OralBoardRecorder() {
 
   if (phase === "loading") {
     return (
-      <article className="card" aria-live="polite">
+      <article className="card" aria-busy="true">
         <span className="status">Recorded practice</span>
         <p>Checking your recording consent…</p>
       </article>
@@ -344,9 +349,9 @@ export default function OralBoardRecorder() {
         </ul>
         <p role="alert" style={error ? undefined : { margin: 0 }}>{error ?? ""}</p>
         <p>
-          <button type="button" className="gbtn" onClick={stampConsent}>
-            I understand — turn on the recorder
-          </button>
+          <button type="button" className="gbtn" onClick={stampConsent} disabled={consentBusy} aria-busy={consentBusy}>
+            {consentBusy ? "Saving your consent…" : "I understand — turn on the recorder"}
+          </button><span role="status" className="sr-only">{consentBusy ? "Saving your consent…" : ""}</span>
         </p>
         <p className="cite">Consent version {CONSENT_VERSION}. Your stamp is recorded with its date; a new version re-asks before new recordings, and recordings already made stay yours.</p>
       </article>
@@ -355,9 +360,10 @@ export default function OralBoardRecorder() {
 
   if (phase === "saved") {
     return (
-      <article className="card" aria-live="polite">
+      <article className="card">
         <span className="status">Saved to your shelf</span>
-        <h3>That answer is on your Interview History shelf</h3>
+        {/* CX3b B2: full-face saved replacement takes focus. */}
+        <h3 tabIndex={-1} ref={(el) => { el?.focus(); }}>That answer is on your Interview History shelf</h3>
         <p>
           {savedEntry?.questionPrompt}
         </p>
@@ -482,15 +488,14 @@ export default function OralBoardRecorder() {
         )}
       </p>
       {(phase === "interrupted" || phase === "review" || phase === "transcribing") && blobUrl && (
-        <div aria-live="polite">
+        <div>
           <p>
             <b>Hear yourself first</b> — this playback is on your device; nothing has left it.
           </p>
           <audio controls preload="metadata" aria-label="Hear yourself first" src={blobUrl} style={{ width: "100%" }} />
           <p role="alert" style={error && phase === "review" ? undefined : { margin: 0 }}>{error && phase === "review" ? error : ""}</p>
-          {phase === "transcribing" ? (
-            <p role="status">{txStatus ?? "Transcribing on your device…"}</p>
-          ) : (
+          <p role="status" style={phase === "transcribing" ? undefined : { margin: 0 }}>{phase === "transcribing" ? (txStatus ?? "Transcribing on your device…") : ""}</p>
+          {phase === "transcribing" ? null : (
             <p>
               <button type="button" className="gbtn" onClick={transcribe}>
                 Transcribe on my device
@@ -511,7 +516,7 @@ export default function OralBoardRecorder() {
       )}
 
       {(phase === "correcting" || phase === "saving") && (
-        <div aria-live="polite">
+        <div>
           <div className="field">
             <label htmlFor="ob-transcript">
               <b>Your transcript — correct it before it counts.</b> Coaching reads the words you

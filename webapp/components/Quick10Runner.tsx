@@ -33,8 +33,10 @@ export interface Quick10Question {
 
 export default function Quick10Runner({
   questions,
+  sampleTotal,
 }: {
   questions: Quick10Question[];
+  sampleTotal: number;
 }) {
   const [picked, setPicked] = useState<(number | null)[]>(() =>
     questions.map(() => null),
@@ -74,7 +76,7 @@ export default function Quick10Runner({
           {answered} of {total} answered.
         </p>
         <p role="status" style={{ fontWeight: 700 }}>
-          That&rsquo;s the window. The full 15-question sample — and the
+          That&rsquo;s the window. The full {sampleTotal}-question sample — and the
           bank behind it — opens with the Station.
         </p>
         <p style={{ marginTop: 14 }}>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { sampleFor } from "@/lib/questions";
 
 /**
  * E1 room (Cadet/Header digestion, Oct 19, 2026): "Going to the
@@ -106,12 +107,12 @@ export default function CadetAcademyPage() {
         <h2>How the Desk fits academy season</h2>
         <p>
           The Firefighter I desk drills the NFPA 1010 knowledge side until it&apos;s
-          reflex, so class time goes to skills, not catch-up. Start free: fifteen
+          reflex, so class time goes to skills, not catch-up. Start free: {sampleFor("ff1").length}{" "}
           questions from the full Firefighter I bank, written to the standard and
           cited to it — the same questions the desk teaches from.
         </p>
         <p className="sample-cta" style={{ marginTop: 12 }}>
-          <Link href="/practice/ff1">Play the free sample — 15 questions →</Link>
+          <Link href="/practice/ff1">Play the free sample — {sampleFor("ff1").length} questions →</Link>
         </p>
         <p className="sample-cta">
           <Link href="/cert/ff1">The Firefighter I desk →</Link>

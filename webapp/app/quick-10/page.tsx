@@ -112,7 +112,7 @@ async function Quick10Face({
           </span>
         ))}
       </nav>
-      <Quick10Runner questions={questions} />
+      <Quick10Runner questions={questions} sampleTotal={sampleFor(cert).length} />
       <section aria-label="Get the launch email" style={{ marginTop: 32 }}>
         <h2>Get the launch email.</h2>
         <p>
